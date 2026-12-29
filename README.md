@@ -86,6 +86,12 @@ The hypothesis here is $M(X\mid\mathbf 0)$ in Section 7. It holds, for example, 
 - The ordinary scalar average and all its moments converge. The two least factors, for scalar and conditional mean-square errors, are described by lists on individual components.
 - For the scalar factor one countable family of homomorphisms into finite groups suffices across all components. For the conditional factor the choice of homomorphisms is made separately on each component. Example 56.3 shows that the factors can differ even on a system with an invariant base. The example uses a random sign at each odd prime.
 
+## Signed limits and norm convergence
+
+- [Theorem 58.1](sections/ordinary-signed.tex) gives an absolutely convergent series for the ordinary signed limit when $M(X\mid\mathbf 0)$ holds. It tests for vanishing against all partners by summing coefficients against explicit rows of a matrix. Theorem 58.2 groups the columns into finite classes to identify the smallest sufficient factor. Example 58.3 gives a mixing system where that factor is the whole space and some nonzero functions still give zero signed limit against every pair of partners.
+- [Section 59](sections/four.tex) uses the crossing argument with four positions obtained from two independent parameter pairs. [Theorem 60.1](sections/movingatom.tex) lets the target of an equation between two transported labels change with the averaging scale.
+- [Theorem 61.1](sections/ordnorm.tex) gives strong $L^2$ convergence of the average of $T_{P_j/P_i}g\,T_{P_k/P_i}h$ over the triangle for each choice of anchor $i$. It applies under the hypotheses of Theorem 56.1, including $M(X\mid\mathbf 0)$. The estimate for projecting the two inputs onto the scalar mean-square factor is uniform over all weights of modulus at most one. The end of Section 61 also treats the scalar laws when sampling uniformly from primitive triples, or from all triples, ordered by hypotenuse.
+
 ## Inverse results for the weighted average
 
 These proposed results concern the successive weights of Section 5. The order of the slots is $2mn,m^2-n^2,m^2+n^2$.
