@@ -118,60 +118,53 @@ Take $z$ uniform on $Z_N$ and put
 \[
  V_N=\min\{F_N(J(\alpha z)),F_N(J(\beta z))\}.
 \]
-Every limit law of $V_N$ is atomless, since the law of each
-rotated point is dominated by a fixed multiple of the uniform
-law on $E_N$. Denote by $L_i$, $1\le i\le8$, the same eight
-positive linear factors on $Z_N$ as in \eqref{eq:eightlines}.
-Each pair of distinct $L_i(z)$ has law dominated by a fixed multiple
-of uniform on $[2N]^2$, by injectivity of the linear map. The
-domination does not require independence of all eight forms.
-
-For each rational $t\in(0,1)$ let $k_N(t)$ be the largest index
-with $F_N(k_N(t))\le t$, allowing index zero. Write $U_t$ for
-the tuple of the $u_j$ up to this index. Rank the values of $U_t(n)$
-for $n\in[2N]$ by decreasing frequency, with arbitrary tie breaking.
-Write $R_{N,i,t}$ for the positive integer rank of $U_t(L_i(z))$.
-A rank greater than $K$ has frequency at most $1/K$. On
-$V_N>t$ the first $k_N(t)$ entries of all three lists agree within
-each rotation. In particular $U_t(P_1/P_2)$ is specified there
-for each rotation by the constants. Lemma~\ref{lem:atomic}
-and the domination by uniform triangular measure give
-\begin{equation}\label{eq:ranktail}
- \lim_{K\to\infty}\limsup_N
- \mathbb P\{V_N>t,\ R_{N,i,t}>K\}=0 .
-\end{equation}
-
-View ranks in the one-point compactification
-$\overline{\mathbb N}=\mathbb N\cup\{\infty\}$. Pass to a joint
-weak limit of $V_N$ and all the ranks, writing $V,R_{i,t}$ for
-the limiting coordinates. At the same time take a weak limit $\rho$
-of the whole rational-indexed rank list of one uniform random integer
-in $[2N]$. These limits exist on subsequences by countable compact
-metrizability. For distinct $i,j$ the law of the two limit lists is
-dominated by a fixed multiple of $\rho\otimes\rho$, by the preceding
-pair bound and passage to the limit on continuous tests.
-Define the measurable variables
+There is a fixed constant $C_1$ such that for every interval $I$
 \[
- S_i=\sup(\{t\in\mathbb Q\cap(0,1):R_{i,t}<\infty\}\cup\{0\}).
+                       \mathbb P(V_N\in I)\le C_1 |I|+o(1).
 \]
-Almost surely $S_i\ge V$ for every $i$, by \eqref{eq:ranktail}
-and countability. Also almost surely at most one $S_i$ can equal
-$V$. Indeed for two independent lists the values of their suprema
-can agree only at atoms of the individual distribution, up to
-probability zero. Pair domination gives the same conclusion here,
-and $V$ avoids the countable set of atoms.
+Indeed the minimum lies in $I$ only if one of the two entries does,
+the two rotated-point laws are each dominated by a fixed multiple
+of uniform measure on $E_N$, and the largest atom of $J$ given
+$E_N$ tends to zero.
 
-Consequently there is a fixed set of seven indices and, for each
-of those indices, a fixed rational $t_i$ and a fixed finite rank
-$r_i$ such that the event
+Use the eight forms $L_i$ of \eqref{eq:eightlines}. For $0\le t<1$
+put $k_N(t)=\max\{j\ge0:F_N(j)\le t\}$ and let $U_t$ be the tuple
+of homomorphisms up to that index, with $k_N(1)$ the full length.
+Call the value $U_t(n)$ heavy if its frequency on $[2N]$ is at
+least $\eta>0$. For fixed $n$ heaviness is nonincreasing in $t$.
+On $V_N>t$ the first $k_N(t)$ entries agree within each rotation,
+so $U_t(P_1/P_2)$ is specified there for each rotation.
+By Lemma~\ref{lem:atomic} and the rotated-point domination,
+for each $i$ we have
 \[
- V<\min_i t_i,\qquad R_{i,t_i}=r_i\quad\text{for these seven }i
+ \lim_{\eta\downarrow0}\limsup_N
+   \mathbb P\{V_N>t,\ U_t(L_i(z))\text{ is light}\}=0 .
 \]
-has positive probability. This follows by a countable union, and
-the same event before passage to the limit has probability bounded
-below since it is open. Put $t_0=\min_i t_i$. On this event
-all seven lists $U_{t_0}(L_i(z))$ are fixed, because $k_N(t)$
-is nondecreasing and each rank specifies a value.
+
+Take a partition into $m$ equal intervals $(t_{j-1},t_j]$
+of $[0,1]$, where $t_j=j/m$. Let $p_j$ be the probability
+for uniform $n\in[2N]$ that $U_{t_{j-1}}(n)$ is heavy and
+$U_{t_j}(n)$ is light. Thus $\sum p_j\le1$. At most $\sqrt m$
+intervals have $p_j>m^{-1/2}$, and the chance that $V_N$
+lies in one of them is $O(m^{-1/2})+o_m(1)$. In all remaining
+intervals the total chance of two or more forms changing from
+heavy to light in the same interval is at most
+\[
+              C_2\sum_{p_j\le m^{-1/2}} p_j^2\le C_2m^{-1/2}.
+\]
+Indeed the joint law of each distinct pair of $L_i(z)$ is
+dominated by a fixed multiple of uniform measure on $[2N]^2$,
+by injectivity of the pair map and $|Z_N|\gg N^2$.
+
+Fix $m$ large and then $\eta$ small. With probability bounded
+below, in the interval containing $V_N$ all eight labels are
+heavy at the left endpoint and at least seven remain heavy
+at the right endpoint. Here we used the rare-value bound at
+the finitely many left endpoints. By pigeonholing we can fix
+the interval, the seven slots and the seven right-endpoint
+prefix values on a subset of probability bounded below, since
+each slot has at most $1/\eta$ heavy values. Write $t_0$ for
+this right endpoint, so $V_N\le t_0$.
 
 These seven lists specify at least three of the four leg lists
 \[
@@ -186,7 +179,7 @@ fail to be all equal. Indeed for a rotation differing there the
 two legs differ from one another and from the common hypotenuse.
 If the other rotation differs later, its two entries both equal
 that hypotenuse. If both differ there, any three include a differing
-pair. Since $V_N<t_0$, this index is in the specified prefixes.
+pair. Since $V_N\le t_0$, this index is in the specified prefixes.
 It is thus fixed on the event, being the first disagreement of the
 three fixed lists. This forces an atom of $V_N$ of mass bounded
 below, contrary to the vanishing maximal atoms. The contradiction

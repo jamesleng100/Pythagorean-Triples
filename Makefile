@@ -3,7 +3,7 @@ PYTHON ?= python3
 THIRDS_FLAGS ?= -O3 -std=c++17
 SOURCES := main.tex $(wildcard sections/*.tex)
 
-.PHONY: all check check-thirds
+.PHONY: all check check-thirds check-two-maps
 all: pythagorean-triples.pdf three-colours.pdf finite-colours.pdf squares.pdf
 
 finite-colours.pdf: finite-colours.tex
@@ -39,6 +39,7 @@ check:
 	$(PYTHON) checks/prime_descent.py
 	$(PYTHON) checks/square_signs.py
 	$(PYTHON) checks/square_diagonal.py
+	$(PYTHON) checks/square_local.py
 
 build/square-thirds: checks/square_thirds.cpp
 	mkdir -p build
@@ -46,3 +47,10 @@ build/square-thirds: checks/square_thirds.cpp
 
 check-thirds: build/square-thirds checks/square_thirds.txt
 	./build/square-thirds < checks/square_thirds.txt
+
+build/square-two-maps: checks/square_two_maps.cpp
+	mkdir -p build
+	$(CXX) -O2 -std=c++17 $< -o $@
+
+check-two-maps: build/square-two-maps
+	./build/square-two-maps

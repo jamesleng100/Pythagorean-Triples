@@ -62,12 +62,13 @@ These proposed results concern the successive weights of Section 5. The order of
 
 The [separate note](squares.pdf) asks whether positive upper density along a multiplicative Følner sequence forces a nonconstant solution of $x^2+y^2=2z^2$. **The unrestricted question remains unresolved here.** The note is independent of the proposed finite-colour proof.
 
-- [Theorem 2.2](squares/elementary.tex) gives an unconditional bound of $7/11$ using four triples. Sections 3 and 4 include prime support criteria, finite checks for multiplicative colourings with values in the cyclic groups of orders two and three, and an exact identity theorem for arbitrary abelian group targets.
+- [Theorem 2.2](squares/elementary.tex) gives an unconditional bound of $7/11$ using four triples. Sections 3 and 4 include prime support criteria, finite checks for multiplicative colourings with values in the cyclic groups of orders two and three, and an exact identity theorem for arbitrary abelian group targets. [Proposition 3.5](squares/twomaps.tex) gives identical multisets of prime labels in the three terms whenever there are at most two labels on the eligible primes up to 1600.
 - [Theorem 5.1](squares/analytic.tex) proves recurrence at all positive densities under either of two spectral assumptions. One allows arbitrary behaviour at primes congruent to 3 and 5 modulo 8. A second uses a degree-eight parametrization and an extra approximation assumption only at primes congruent to 1 modulo 8.
 - [Theorem 6.1](squares/affine.tex) gives recurrence for affine extensions by square dilations over systems satisfying either hypothesis.
 - [Theorem 7.1](squares/sieve.tex) allows some aperiodic spectrum. It uses a sieve for several real quadratic forms and Gaussian rotations to leave the middle term unrestricted.
 - [Section 8](squares/exceptional.tex) gives a countable list of possible exceptional joint eigenvalues for each fixed finite grouping of the split primes. An avoiding event of measure $a$ must put at least $a^2/2$ of its spectral mass on this list. For rotations on the circle, recurrence holds outside at most countably many choices of the vector of rotation angles.
 - [Section 9](squares/powers.tex) uses powers of Gaussian integers to restrict the endpoint primes and allows hypotheses along a sequence of scales. [Section 10](squares/lift.tex) gives a criterion for each of the three prime supports separately and constructs arbitrarily thin sets of primes congruent to 1 modulo 8 on which the criterion suffices.
+- [Section 11](squares/brun.tex) prescribes pairwise coprime factors in all three terms and bounds the number of remaining prime factors. The latter can all come from a single arbitrarily sparse set of primes congruent to 1 modulo 8. One consequence is the $a^3$ bound if the transformations at 5 and 7 are weakly mixing and the translates of the event along the sparse set have compact closure. The section also treats actions obtained by rescaling a flow.
 
 ## Reproducing the files
 
@@ -77,6 +78,6 @@ With GNU Make, pdfLaTeX with the packages in `main.tex`, and Python 3.8 or later
 make -j2 all check
 ```
 
-The Python checks verify the rotation offsets and test the prime descent construction up to one million. The two Python checks for squares verify [a finite list for signs](checks/square_signs.py) and [two integer identities](checks/square_diagonal.py).
+The Python checks verify the rotation offsets and test the prime descent construction up to one million. The checks for squares verify [a finite list for signs](checks/square_signs.py) and [two integer identities](checks/square_diagonal.py), and test [local prescriptions](checks/square_local.py) at 123 primes.
 
-Run `make check-thirds` with a C++17 compiler supporting `__builtin_popcountll` to check Proposition 3.4 of the squares note. The [verifier](checks/square_thirds.cpp) uses [425 triples on 50 primes](checks/square_thirds.txt) and visits 340,027,479 partial assignments. These programs check particular arithmetic steps only. All arguments, including the measure-theoretic ones, require mathematical review.
+Run `make check-thirds` with a C++17 compiler supporting `__builtin_popcountll` to check Proposition 3.4 of the squares note. The [verifier](checks/square_thirds.cpp) uses [425 triples on 50 primes](checks/square_thirds.txt) and visits 340,027,479 partial assignments. Run `make check-two-maps` for the [two-label verification](checks/square_two_maps.cpp) of Proposition 3.5. These programs check particular arithmetic steps only. All arguments, including the measure-theoretic ones, require mathematical review.
