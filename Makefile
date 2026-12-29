@@ -3,7 +3,13 @@ PYTHON ?= python3
 SOURCES := main.tex $(wildcard sections/*.tex)
 
 .PHONY: all check
-all: pythagorean-triples.pdf three-colours.pdf
+all: pythagorean-triples.pdf three-colours.pdf squares.pdf
+
+squares.pdf: squares.tex $(wildcard squares/*.tex)
+	$(MAKE) --no-print-directory build/squares.pdf
+	cp build/squares.pdf $@
+
+build/squares.pdf: $(wildcard squares/*.tex)
 
 pythagorean-triples.pdf: $(SOURCES)
 	$(MAKE) --no-print-directory build/main.pdf
@@ -24,3 +30,5 @@ build/%.pdf: %.tex $(SOURCES)
 check:
 	$(PYTHON) checks/rotations.py
 	$(PYTHON) checks/prime_descent.py
+	$(PYTHON) checks/square_signs.py
+	$(PYTHON) checks/square_diagonal.py

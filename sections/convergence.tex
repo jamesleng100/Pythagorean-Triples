@@ -1,0 +1,293 @@
+\section{Successive convergence and scalar mean-square factors}\label{sec:convergence}
+
+All limits below use the weights of Section~\ref{sec:weighted} and the
+successive order $N,Y,K,r,L$. Write
+\[
+ c(f_1,f_2,f_3)=\int\prod_{i=1}^3 T_{P_i}f_i\,d\mu
+\]
+as a function of the sampled times. Convergence of its weighted
+average to $b$ means that the successive limsup of
+$|\mathbb E_*c-b|$ is zero. An analogous convention applies to
+other quantities, including $\mathbb E_*|c|^2$.
+
+As in Section~\ref{sec:tower}, successive ultralimits allow the ultrafilter for each parameter to depend on all
+the outer parameter values. Make these choices once and use the
+same procedure for every system. The proofs use precisely the
+fixed outer parameters before an inner limit, comparison on
+each fixed grid, and estimates with successive limsup zero.
+All these properties hold for this convention.
+With this convention agreement of every successive ultralimit
+of a bounded scalar quantity implies convergence in the indicated
+sense. Indeed apply successive limsup to its absolute difference
+from the candidate. Each limsup can be realized by a free
+ultrafilter, chosen separately at each tuple of outer parameters.
+Continuity of the absolute value gives the claim. Fixed independent
+ultrafilters alone would not justify the inference. For instance
+with $\mathbb N$ partitioned into disjoint infinite sets $A_j$,
+the successive limsup in $n$ then $j$ of $\mathbf 1_{A_j}(n)$ is one.
+Every product of fixed free ultrafilters gives zero.
+
+\subsection{Convergence on all standard systems}
+
+\begin{proposition}\label{prop:sqdconvergence}
+For any standard system and bounded tests, $\mathbb E_*c$ and
+$\mathbb E_*|c|^2$ converge. More generally all joint moments of
+any finite list of such scalar correlations and their conjugates
+converge.
+\end{proposition}
+
+\begin{proof}
+First take an ergodic system. By the minimal scalar inverse
+theorem we may project the three tests onto
+$\mathcal D_1,\mathcal D_{23},\mathcal D_{23}$ for every weighted
+ultralimit. It suffices to compute on the generating kernels
+$K_{\Phi_1},K_{\Phi_2,h_2},K_{\Phi_3,h_3}$ with
+$h_j\in L^\infty(\mathcal F(X_{\Phi_j}))$. Indeed their spans
+are dense and each trilinear integral has the fixed one-point
+marginals, so approximation can be made one slot at a time.
+
+On the joining over $X$ of three independent uniform choices
+$t_j\in\Phi_j(x)$, expand the product. Up to the factor
+$k_1k_2k_3$ of the sizes, replace $T_{P_3}h_3$ by $T_{P_2}h_3$
+using the weighted pair law. After division by $P_2$, the result is
+\[
+      \int T_{P_1/P_2}e_1(t_1+t_3)\,e_1(t_2+t_3)h_2h_3.
+\]
+On the invariant set $t_1+t_3\ne0$ its weighted average tends to
+zero even in absolute mean by the Haar law of $t_1+t_3$ there
+and Bessel's inequality. On the remaining set the first factor is
+one. The function $e_1(t_2+t_3)$ is orthogonal to $\mathcal F$
+on the further invariant restriction $t_2+t_3\ne0$. Indeed its
+distinct translates are orthonormal there, so its spectral measure
+is Haar and $\mathscr F$ is Haar-null. Consequently the limit is
+\[
+            k_1 k_2 k_3\int {\bf1}_{t_1=t_2=-t_3}\,h_2h_3 .
+\]
+It is independent of all choices of ultralimits, as required.
+
+For general systems apply this convergence on almost every
+ergodic component. The component limit is measurable, for
+example using successive ordinary limsups of the real and
+imaginary parts. Boundedness and successive applications of
+reverse Fatou to the absolute errors give the integral of the
+component limits. A joint moment is a signed average on a product
+system, with the indicated conjugates on individual coordinates.
+This proves all remaining assertions.
+\end{proof}
+
+The same argument gives a useful integration rule for any
+measurable decomposition into invariant systems once convergence
+on each system is known. No interchange of a nonmeasurable
+ultralimit and an integral is required.
+
+
+\subsection{Removing affine twists in mean square}
+
+Write $\mathcal K$ for the Kronecker factor and $\mathcal H_F$
+for the spectral factor where each measure is supported on
+countably many cosets of $\mathscr F$. As for $\mathcal H$,
+bounded tests on these factors can be approximated in $L^2$ by
+finite sums of bounded eigenfunctions or bounded functions with
+spectrum in one coset, respectively. Indeed use the circle
+extension with twist $\bar\gamma$ and the spectral factor
+of $\{1\}$ or $\mathscr F$ there to get contractive projections
+onto single cosets. This also proves the product and factor
+properties.
+
+Let $A=U\times K$ be an affine system as in
+Proposition~\ref{prop:sqdpyt}, with $U$ stationary and ergodic.
+The scalar moment of three tests $h_i(u)e_{v_i}(x)$ is zero
+outside finitely many slopes unless
+$(v_1,v_2,v_3)=(v,v,-v)$. Write $\alpha=\pi_v a$.
+We claim that even
+\begin{equation}\label{eq:convnonzero}
+ \lim\mathbb E_*
+ |c(h_1e_v,h_2e_v,h_3e_{-v})|^2>0
+\end{equation}
+forces $\alpha$ to be an affine coboundary on $U$.
+
+Indeed the average is a signed average on $A\times A$ with
+conjugate tests in the second coordinate. Decompose the
+independent product $U\times U$ into ergodic components of
+laws $\nu_d$. Almost every such component is a joining of
+two copies of $U$ by ergodicity of $U$, so is stationary by
+pullback to joinings. Above each component use the product
+Haar fibres $K^2$, which give invariant probability measures
+decomposing the given one on $A^2$. By
+Proposition~\ref{prop:sqdconvergence} we can integrate the
+component signed limits. Thus on a positive measure of $d$ these
+limits are nonzero. On those systems the weighted base law has
+its first point independent of the last two, by the stationary
+base independence proposition. Apply
+Proposition~\ref{prop:sqdpyt} with frequency $(v,-v)$ to obtain
+a measurable transfer on that component for
+\[
+                   \alpha(q,u)-\alpha(q,u').
+\]
+
+Here is a measurability detail allowing this conclusion to be
+used on the independent product. Work on Borel models,
+restricting to conull invariant sets on which all identities
+hold. Consider the relation of $d$ to probability measures on
+$U^2\times L$ which project to $\nu_d$, are invariant under
+the affine action with the displayed difference cocycle, and
+are graphs over $U^2$. This is Borel. For the graph condition
+fix a countable family of bounded continuous functions separating
+the points of $L$ and require each to be approximable in $L^2$
+of the measure by rational simple functions of a countable
+generating algebra of $U^2$. The invariant graph, if it exists,
+is unique as a measure, by homogeneous vanishing on the
+stationary component. Work on a Borel conull set of $d$
+projecting to the original marginals and having the stated
+stationarity. In fact the marginal condition alone makes it a
+joining and suffices for stationarity. Lusin--Novikov now gives
+a Borel domain and measurable selection. Integrate the selected
+measures there. Since $d$ is a measurable invariant function of
+$(u,u')$, the result is a graph over the corresponding invariant
+subdomain of $U^2$ of positive probability. Thus a transfer for
+the difference cocycle exists there. Apply
+Lemma~\ref{lem:sqduntwist} on $U\times U$ to prove the claim.
+
+When $\alpha$ is a coboundary, correct the fibre character by
+its transfer, writing
+$e_v(x)=e_1(S(u,x))\,e_1(a_v(u))$
+as in Proposition~\ref{prop:sqdpyt}. The homogeneous phases in
+$c$ cancel identically, leaving the base tests
+$H_i=h_i e_{\epsilon_i}(a_v)$, where
+$(\epsilon_1,\epsilon_2,\epsilon_3)=(1,1,-1)$. On $U$ one has
+\begin{align*}
+ \lim\mathbb E_*|c(H_1,H_2,H_3)|^2
+ &=\int_{U^2}\mathbb E(H_1\otimes\bar H_1\mid\mathcal I)
+          \prod_{i=2,3}\mathbb E(H_i\otimes\bar H_i\mid\mathcal F).
+\end{align*}
+This follows from the weighted independence law on each
+stationary ergodic component of $U^2$ and integration. The
+spectral projections disintegrate. For instance for any test
+and its projection onto $\mathscr F$, the spectral measures of
+the projection and its remainder are carried on disjoint Borel
+sets. Their component measures inherit those supports almost
+surely by the Fourier coefficient identities, giving the
+corresponding component projections. The argument for
+$\mathcal I$ is identical. The displayed right side vanishes
+if $H_1\perp\mathcal K$ or if $H_i\perp\mathcal H_F$ for
+$i=2$ or $3$, by the convolution formula for product spectral
+measures. Thus only these base factors contribute after the
+homogeneous correction.
+
+
+\subsection{The intrinsic mean-square factors}
+
+On an ergodic system $X$, define
+$\mathcal D_1^{(2)}(X)$ and $\mathcal D_{23}^{(2)}(X)$ by
+the same equivariant finite sets and kernels as in
+Theorem~\ref{thm:sqdscalar}, with weights
+$h\in L^\infty(\mathcal K(X_\Phi))$ at $1$ and
+$h\in L^\infty(\mathcal H_F(X_\Phi))$ at $2,3$.
+The kernels again span dense subspaces of the factors. In
+the multiplication proof invariant restrictions, pullbacks
+and conditional expectations preserve the specified spectral
+supports, so the proof for $\mathcal F$ applies verbatim.
+
+\begin{theorem}\label{thm:convsquare}
+For bounded tests on an ergodic standard system $X$, the tests
+in position $i$ giving $\lim\mathbb E_*|c|^2=0$ against all
+other bounded tests are exactly those perpendicular to
+$\mathcal D_1^{(2)}(X)$ at $1$ or to
+$\mathcal D_{23}^{(2)}(X)$ at $2,3$. These are accordingly the
+minimal factors for weighted mean-square error.
+\end{theorem}
+
+\begin{proof}
+For detection at position $1$ take an eigenfunction $h$ of
+eigenvalue $\gamma$ on $X_\Phi$. Use tests
+$f,K_{\Phi,\bar h},\overline{K_\Phi}$.
+Multiply $c$ by $\gamma(P_2/P_1)$.
+After dividing by $P_1$ the weight in position $2$ is
+$\bar h$ itself, so the diagonal gives
+$\langle f,K_{\Phi,h}\rangle$. As before the off-diagonal
+terms vanish even in weighted absolute mean by orthogonality
+of the distinct translates of the difference phase.
+
+At position $2$ take $h$ in a single coset $\gamma\mathscr F$.
+By the pair law and spectral integration,
+\[
+    \lim\mathbb E_*
+       \|T_{P_3/P_2}h-\gamma(P_3/P_2)h\|_2^2=0,
+\]
+and likewise for the reciprocal ratio. Use tests
+$K_\Phi,f,\overline{K_{\Phi,h}}$ and multiply $c$ by
+$\gamma(P_3/P_2)$. Similarly at position $3$ use
+$\overline{K_\Phi},\overline{K_{\Phi,h}},f$ and multiply $c$
+by $\gamma(P_2/P_3)$. Replacing the translated weight by its
+model gives the same diagonal inner product and the same
+vanishing off the diagonal as in Theorem~\ref{thm:sqdscalar}.
+Cauchy--Schwarz and density prove necessity at all positions.
+
+The relative-square inverse theorem controls the scalar
+mean-square error as well, so detection again shows that these
+fields are contained in $\mathcal Z_\square(X|B)$.
+Project onto the latter first, preserving the assumed
+orthogonality. Use its inclusion in the affine system of
+Theorem~\ref{thm:sqdscalar} and the calculation in the preceding
+subsection. More explicitly, for a contributing frequency in
+position $i$ write the Fourier coefficient of a projected test
+$f'$ after correcting the character as
+\[
+            H_i(u)=\int_K f'(u,x)e_{-\epsilon_i}(S(u,x))\,dx .
+\]
+For $H$ in $\mathcal K(U)$ at $1$ or in $\mathcal H_F(U)$
+at $2,3$ the inner product of $H_i$ with $H$ equals that of
+$f'$ with $H e_{\epsilon_i}(S)$. Project the latter test onto
+$X$. It is a normalized kernel $K_{\Phi,h}$ of the indicated
+kind, since each homogeneous coordinate is already defined on
+a finite extension of $X$, and taking conditional expectations
+preserves spectral supports. Thus every relevant $H_i$ is
+perpendicular to the required base field. Each frequency term
+therefore has vanishing weighted mean square.
+
+To justify the expansion with this orthogonality intact,
+approximate a bounded test by convolution in its compact group
+variable with positive trigonometric polynomials of mass one
+forming an approximate identity. These are finite Fourier sums
+which multiply each original coefficient by a scalar. For
+example use the squared modulus of the character sum over
+a finite F\o lner set in the countable dual, divided by the
+size of that set. The coefficients converge to one, giving
+$L^2$ approximation and preserving the bound. Trilinear
+correlations are continuous in each $L^1$ error uniformly
+in the times when the other two tests stay bounded. This
+proves sufficiency and the claim about minimality.
+\end{proof}
+
+\subsection{Approximation by two scalar phases}
+
+For any ergodic system and bounded tests, $c$ is in the
+weighted mean-square closure of finite linear combinations of
+\begin{equation}\label{eq:convphase}
+                 \gamma(P_1/P_3)\,\eta(P_2/P_3),
+             \qquad \gamma,\eta\in\widehat D .
+\end{equation}
+Indeed the proof just given reduces it, with arbitrarily small
+mean-square error, to finitely many base moments on $U$. In a base
+moment project onto $\mathcal K,\mathcal H_F,\mathcal H_F$
+respectively and approximate by bounded eigenfunctions and
+bounded single-coset tests using linearity. Dividing by $P_3$
+now gives \eqref{eq:convphase} times a constant, up to a term
+of vanishing weighted mean square. Here $\gamma$ is the first
+eigenvalue and $\eta$ represents the second coset. The last
+test can in fact be left unprojected for this step.
+
+The phases in \eqref{eq:convphase} are orthogonal in weighted
+mean unless both first characters agree and the second characters
+belong to the same $\mathscr F$-coset, in which case their
+difference has vanishing weighted mean square. This follows
+by applying the weighted theorem to three character tests with
+product one on a compact rotation system. Consequently the
+weighted mean square of $c$ is the sum of the squares of its
+weighted correlations with these phases, with one representative
+per second coset. The sums have at most countably many nonzero
+entries by the approximation result and Bessel's inequality.
+The limits of the individual coefficients exist by approximation
+or by Proposition~\ref{prop:sqdconvergence} applied jointly with
+the compact rotations.
+

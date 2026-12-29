@@ -1,0 +1,152 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype}
+\usepackage{enumitem,xcolor}
+\usepackage{hyperref}
+\definecolor{deepblue}{HTML}{184975}
+\hypersetup{colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+ pdftitle={Three squares in arithmetic progression and multiplicative density}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+\setlist{itemsep=0.3em,topsep=0.4em}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{1.5em}
+
+\title{Three squares in arithmetic progression\\and multiplicative density}
+\author{Research draft prepared with OpenAI Codex}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Do sets of positive upper multiplicative density contain distinct
+$x,y,z$ satisfying $x^2+y^2=2z^2$?
+We prove a bound using four triples, give recurrence criteria
+based on prime supports, and examine the obstruction from exact
+phase identities. A second approach proves recurrence for tests
+whose spectral measure is pretentious at the primes $1,7\bmod8$,
+with arbitrary behaviour on the other primes. Under an extra
+approximation condition we can restrict the spectral hypothesis
+to the class $1\bmod8$. We extend both results to affine
+extensions with square dilations on compact groups dual to rational
+vector spaces. The general positive-density question remains open
+in this draft.
+\end{abstract}
+\tableofcontents
+
+\section{The question and the recurrence formulation}
+Let $\Phi=(\Phi_N)$ be a sequence of finite nonempty subsets of
+$\mathbb N$ satisfying
+\[
+ \frac{|\Phi_N\triangle r\Phi_N|}{|\Phi_N|}\longrightarrow 0
+ \qquad(r\in\mathbb N).
+\]
+This is the multiplicative F\o lner condition. It holds for example
+for the products of the first $N$ primes with exponents from $0$
+to $N$, chosen independently. Write
+$\overline d_\Phi(A)=\limsup_N |A\cap\Phi_N|/|\Phi_N|$.
+
+\begin{question}\label{q:ap}
+If $\overline d_\Phi(A)>0$ for some such sequence, must $A$ contain
+three distinct positive integers $x,y,z$ with $x^2+y^2=2z^2$?
+\end{question}
+
+We use both orders of the endpoints, and $z$ always denotes the
+square root of the middle term. The diagonal $x=y=z$ would make
+the question trivial. For comparison,
+\href{https://arxiv.org/abs/2612.29376}{Hisatsuga, Miyazaki,
+Pohoata and Yang} give a negative result for density taken in
+ordinary intervals. See also
+\href{https://thomasbloom.org/notes/squares3ap.html}{Bloom's account}
+of constructions for ordinary density. In the present setting,
+multiples of any fixed integer $r$ have density one since
+$r\Phi_N\subset r\mathbb N$. In particular, removing all multiples
+of even one fixed integer to eliminate some triples would also
+remove the positive multiplicative density.
+
+\begin{proposition}\label{prop:sqcorrespond}
+An affirmative answer to Question~\ref{q:ap} for all $A,\Phi$
+is equivalent to the following recurrence statement.
+For every standard probability-preserving action $(T_q)$ of
+$D=\mathbb Q_{>0}^{\times}$ and every measurable $E$ of positive
+measure there are distinct positive integers $x,y,z$ as above with
+\[
+           \mu(T_x^{-1}E\cap T_y^{-1}E\cap T_z^{-1}E)>0.
+\]
+In this case the set of common multipliers $k$ placing all three
+entries in $A$ can always be taken of positive upper density
+along the original sequence.
+\end{proposition}
+
+\begin{proof}
+Extend $1_A$ by zero to $D$ and consider the point $w=1_A$ in
+$\{0,1\}^D$, with the action $(T_qw)(s)=w(qs)$. Take a limit of
+the empirical laws of $T_k w$, $k$ uniform in $\Phi_N$, along
+a subsequence realizing the upper density. This is an invariant
+probability by the F\o lner condition, first for each positive
+integer and then for its inverse. The event $E$ that the coordinate
+at $1$ is $1$ has measure $\overline d_\Phi(A)$. The triple
+intersection measures are limits of the corresponding proportions
+of multipliers by continuity of cylinder tests, proving the
+assertion in this direction.
+
+Conversely, if recurrence fails in some system, almost surely
+$A_w=\{n\in\mathbb N:T_nw\in E\}$ contains no such triple, by
+countability. For any fixed multiplicative F\o lner sequence
+the integral of $\overline d_\Phi(A_w)$ is at least $\mu(E)$,
+by reverse Fatou and measure preservation. This gives an avoiding
+set of positive upper density.
+\end{proof}
+
+Section~\ref{sec:sqel-density} answers the question affirmatively for
+$\overline d_\Phi(A)>7/11$. Sections~\ref{sec:sqel-support}
+and~\ref{sec:sqel-diagonal} give constructions and restrictions
+on possible obstructions. Theorem~\ref{sqan:recurrence} gives
+two spectral criteria for recurrence at every positive measure,
+and Theorem~\ref{thm:sqaffine} treats affine extensions. These
+results are independent of the proposed partition regularity
+proof for Pythagorean triples.
+
+\input{squares/elementary}
+\input{squares/analytic}
+\input{squares/affine}
+
+\section{The remaining difficulty}
+The parametrization used here takes
+$(x,y,z)=(m^2+2mn-n^2,m^2-2mn-n^2,m^2+n^2)$
+on a small sector. The two endpoints are norms in
+$\mathbb Q(\sqrt2)$ and the middle entry is a Gaussian norm.
+All three binary quadratics are irreducible over $\mathbb Q$.
+Thus even for the two endpoints one meets the averages
+\[
+ \mathbb E_{m,n}\xi(m^2+2mn-n^2)\,
+                  \overline{\xi(m^2-2mn-n^2)}
+\]
+when using the spectral theorem. The linear-form input with at
+most one irreducible quadratic in
+\href{https://arxiv.org/pdf/2407.08360}{Frantzikinakis, Klurman
+and Moreira, Theorem~3.1}, does not cover these averages. The two
+one-form drifts agree under hypothesis \textup{(I)}. This was
+how we avoided a two-form cancellation theorem.
+
+Even a general theorem for pair averages would leave the joint
+triple to analyse. For example, take the Haar action by
+$q^2$ on $L=\widehat{\mathbb Q}$. For every nonzero rational
+$a$, the translates of $e_a$ are orthogonal at distinct times.
+Each pair in any of our diffuse limiting triple laws is
+independent by character testing. Yet
+\[
+   (T_Ae_a)(T_Be_a)(T_Ce_{-2a})=1
+\]
+identically. Here the resulting three-term progression law
+does give recurrence, as in the proof of
+Theorem~\ref{thm:sqaffine}. Extending such a description to
+arbitrary actions would require further arguments.
+\end{document}
