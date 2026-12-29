@@ -93,6 +93,32 @@ def monomial(poly, h, word, weight):
         poly[h][bits] += weight
 
 
+def check_strip(scores):
+    """Construct a potential on four middle bits and two outer pairs."""
+    edges = []
+    for middle, top, bottom in product(range(32), range(8), range(8)):
+        def state(j):
+            return (((middle >> j) & 15) + 16*((top >> j) & 3)
+                    + 64*((bottom >> j) & 3))
+
+        square = top + 8*((middle >> 1) & 7) + 64*bottom
+        bad = bin(middle).count("1") < 3
+        edges.append((state(0), state(1), scores[square] - 1024*bad))
+
+    # A shortest path calculation suggests a potential. The explicit
+    # check below suffices regardless of how the potential was found.
+    phi = [0]*256
+    for _ in range(256):
+        old = phi[:]
+        for u, v, cost in edges:
+            phi[v] = min(phi[v], phi[u]+cost)
+        if old == phi:
+            break
+    assert len(edges) == 2048
+    assert all(cost + phi[u] - phi[v] >= 0 for u, v, cost in edges)
+    print("Verified the visit inequality on all 2048 strips.")
+
+
 def verify_certificate(path, stability=False):
     if not __debug__:
         raise RuntimeError("Assertions are needed for this check.")
@@ -164,23 +190,19 @@ def verify_certificate(path, stability=False):
             if bad:
                 penalty = max(penalty, (-score+bad-1)//bad)
             else:
-                assert score >= 0
+                if h == 1 or not stability:
+                    assert score >= 0
                 good += 1
         print(f"Shape {h} passed, {good} patterns without bad corners.")
     if stability:
-        assert (equalities, inequalities) == (60, 11)
-        assert D == 178*624 and cost == 781308 and penalty <= 598704
-        assert 8*cost+4*penalty <= (8*D*39)//4
-        # Row-major 3 by 5 array. Take three consecutive 3 by 3 squares.
-        for bits in range(1 << 15):
-            if bin((bits >> 5) & 31).count("1") == 3:
-                continue
-            total = 0
-            for j in range(3):
-                sub = sum(((bits >> (5*i+j)) & 7) << (3*i) for i in range(3))
-                total += scores[sub]
-            assert total >= 8*624
-        print("Verified the stability bound on all 32768 arrays.")
+        assert (equalities, inequalities) == (62, 12)
+        assert D == 18432 and cost == 127688 and penalty <= 102688
+        factor = Fraction(8*cost+4*penalty, 8*D)
+        assert factor <= Fraction(22379, 2304)
+        assert 8*D == 144*1024
+        assert 115*144 == 16560
+        assert factor + Fraction(5*138, 16560) <= Fraction(22475, 2304)
+        check_strip(scores)
     else:
         assert (equalities, inequalities) == (65, 11)
         assert (D, cost, penalty) == (306320, 1681480, 1448160)

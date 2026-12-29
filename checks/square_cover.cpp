@@ -93,10 +93,13 @@ void prepare() {
         constraints.push_back(row);
     }
     int windows = 0;
-    for (int h : height) windows += 3+h;
+    for (int h : height) {
+        if (h != 0 && h != 1) throw logic_error("Unexpected height");
+        windows += 1+h;
+    }
     cout << constraints.size() << " progressions, " << height.size()
          << " bases, " << windows << " windows\n";
-    if (int(constraints.size()) != 141 || height.size() != 107 || windows != 334)
+    if (int(constraints.size()) != 138 || height.size() != 103 || windows != 115)
         throw logic_error("Unexpected input");
 }
 
