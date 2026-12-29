@@ -141,3 +141,137 @@ on five points.
 This example already contains other progressions of squares,
 including $(1,7,5)$. The sharpness statement applies only to
 the four rows in Theorem~\ref{thm:sqrectangle}.
+
+\subsection{A strict improvement using more progressions}
+
+The four-row extremal example has exactly three visits to $E$
+on each string of five consecutive powers of $r=31/25$. We
+show that near equality forces this property with high
+probability. Other progressions then give a finite obstruction.
+
+\begin{lemma}\label{lem:sqfivevisits}
+Keep the notation of Theorem~\ref{thm:sqfifths}. There is a
+nonnegative function $W$ on $X$ such that
+\begin{align}
+ \int W\,d\mu&\le178(3-5a+39\eta/4),\label{eq:visitcost}\\
+ {\bf1}_{\{\sum_{j=0}^4 Z_{r^j}\ne3\}}
+                  &\le W+T_r W+T_{r^2}W .\label{eq:visitblock}
+\end{align}
+In particular if $a=3/5$ and $\eta=0$, almost surely every
+string of five consecutive visits has sum three, and
+$E_{r^5}=E$ modulo null sets. This holds for $s$ as well.
+\end{lemma}
+
+\begin{proof}
+Use \texttt{checks/square\_fifths\_stability.txt} for a second
+certificate in the format of Theorem~\ref{thm:sqfifths}.
+This time $D_0=111072=178\cdot624$. There are 60 identities
+and 11 predicates, with $\sum w|L|=781308$. The scores
+satisfy
+\[
+                   B_0\ge0,\qquad B_1+598704N\ge0 .
+\]
+By the expectation argument there,
+\[
+ \mathbb E B_0\le
+ 8D_0(3-5a)+(8\cdot781308+4\cdot598704)\eta
+                 \le 8D_0(3-5a+39\eta/4).
+\]
+This holds on array 0 for the fixed orientation $(r,s)$ at
+any common translate. Indeed changing orientation just
+permutes the square by a symmetry and applies a common dilation.
+The score itself is symmetrized.
+
+In a three-row array of five columns take the three scores
+$B_0$ on the three consecutive squares of side three.
+The additional certificate check is that their sum is at least
+$8\cdot624$ whenever the middle row sum differs from three.
+The same program \texttt{checks/square\_fifths.py} tests all
+$2^{15}$ inputs. Use $Z_{r^i s^j}$ in column $i=0,\ldots,4$
+and row $j=-1,0,1$. Take $W$ to be the first score divided
+by $8\cdot624$. This proves both inequalities. At equality
+compare adjacent strings to get the period. Interchanging the
+axes gives the last claim.
+\end{proof}
+
+\begin{theorem}\label{thm:sqstrict}
+In addition to the four progressions in
+Theorem~\ref{thm:sqrectangle}, use the 141 rows of
+\texttt{checks/square\_cover.txt}. Let $e$ be the largest
+intersection measure over this combined list. Then
+\begin{equation}\label{eq:sqstrict}
+                   5a-3+\frac1{59452}\ \le\ 10e .
+\end{equation}
+In particular a set $A$ of upper multiplicative density
+\[
+                          a>\frac35-\frac1{297260}
+\]
+contains a nonconstant progression of three squares. The
+common multipliers placing some row in $A$ have upper density
+at least $(5a-3+1/59452)/10$ along the same sequence.
+\end{theorem}
+
+\begin{proof}
+For each integer $n$ appearing in the 141 rows set
+\[
+       t(n)=v_{31}(n),\qquad b(n)=n(25/31)^{t(n)} ,
+                       \qquad n=b(n)r^{t(n)} .
+\]
+There are 107 distinct bases $b=b(n)$. Let $h_b$ be the
+largest $t(n)$ with base $b$. The finite combinatorial fact
+we use is the following.
+\begin{quote}
+For each base $b$ choose a two-element set
+$P_b\subset\mathbb Z/5\mathbb Z$. There is a row $(x,y,z)$
+of the 141 such that
+\[
+          \bigcup_{n\in\{x,y,z\}}(P_{b(n)}+t(n))
+                              \ne\mathbb Z/5\mathbb Z .
+\]
+\end{quote}
+The check is reproduced by \texttt{make check-cover}.
+The program \texttt{checks/square\_cover.cpp} first verifies
+the equation on the rows and computes the bases and shifts.
+For each row it lists the assignments to its three positions
+which cover all five residues and agree on repeated bases.
+There are only $10^3$ assignments to try per row. Start
+with all ten choices at each base. After fixing a choice,
+for each affected row keep only choices occurring in a listed
+assignment consistent with the current choices at all three
+positions. Iterate on each change. An empty list rules out
+that branch. Otherwise branch on all choices at one remaining
+undetermined base. This search is exhaustive since no step
+can delete a solution. At the very first branch one can take
+just $\{0,1\}$ and $\{0,2\}$ by simultaneous cyclic translation.
+All branches close, with 15304 search nodes in total.
+
+For each base consider the bits $Z_{b r^j}$ for $0\le j\le h_b+4$.
+Call a point good if for every base every five consecutive
+bits in this string have sum three. By
+\eqref{eq:visitblock}, the probability of failure for any
+given base is bounded by the expectation of
+\[
+                   \sum_{i=0}^{h_b+2} T_{b r^i} W .
+\]
+Indeed a failed string forces three consecutive terms of
+this nonnegative sum to total at least one. Since
+$\sum_b(h_b+3)=334$, the probability of not being good is at
+most $334\cdot178(3-5a+39e/4)$.
+
+At a good point every string agrees with its period-five
+extension by subtraction of adjacent sums. Take
+\[
+                 P_b=\{-j\bmod5:0\le j<5,\ Z_{b r^j}=0\}.
+\]
+The missing positions, indexed by $-j$, for the string
+$Z_{n r^j}$, $0\le j<5$, are precisely $P_{b(n)}+t(n)$.
+The finite fact gives a row and a $j$ for which all three
+bits are one. The probability of being good is therefore
+at most $5\cdot141e$ by the union bound and invariance.
+Adding both bounds gives
+\[
+          1\le59452(3-5a+39e/4)+705e ,
+\]
+which implies \eqref{eq:sqstrict}. The integer statement
+follows by the empirical limit of Proposition~\ref{prop:sqcorrespond}.
+\end{proof}

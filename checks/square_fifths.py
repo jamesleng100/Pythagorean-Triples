@@ -93,13 +93,13 @@ def monomial(poly, h, word, weight):
         poly[h][bits] += weight
 
 
-def main():
+def verify_certificate(path, stability=False):
     if not __debug__:
         raise RuntimeError("Assertions are needed for this check.")
     for x, y, z in TRIPLES:
         assert 0 < x < z < y and x*x+y*y == 2*z*z
     assert len(ORIENTATIONS) == 8
-    lines = DATA.read_text(encoding="ascii").splitlines()
+    lines = path.read_text(encoding="ascii").splitlines()
     D = int(lines[0])
     assert D > 0
     # Expected sum before the inequalities is 8D(3-5a).
@@ -148,6 +148,7 @@ def main():
         for u, v, w in CORNERS:
             assert completion(values[v]/values[u])[0] == values[w]/values[u]
     penalty = 0
+    scores = []
     for h in (0, 1):
         corners = [mask(h, t) for t in CORNERS] if h else []
         good = 0
@@ -157,6 +158,8 @@ def main():
                 forced = any(bits & v == v for _, v in test)
                 missing = any(bits & u == 0 for u, _ in test)
                 score += weight*(int(forced)-int(missing))
+            if h == 0:
+                scores.append(score)
             bad = sum(bits & m == m for m in corners)
             if bad:
                 penalty = max(penalty, (-score+bad-1)//bad)
@@ -164,13 +167,33 @@ def main():
                 assert score >= 0
                 good += 1
         print(f"Shape {h} passed, {good} patterns without bad corners.")
-    assert (equalities, inequalities) == (65, 11)
-    assert (D, cost, penalty) == (306320, 1681480, 1448160)
-    assert 8*cost+4*penalty <= 8*D*8
+    if stability:
+        assert (equalities, inequalities) == (60, 11)
+        assert D == 178*624 and cost == 781308 and penalty <= 598704
+        assert 8*cost+4*penalty <= (8*D*39)//4
+        # Row-major 3 by 5 array. Take three consecutive 3 by 3 squares.
+        for bits in range(1 << 15):
+            if bin((bits >> 5) & 31).count("1") == 3:
+                continue
+            total = 0
+            for j in range(3):
+                sub = sum(((bits >> (5*i+j)) & 7) << (3*i) for i in range(3))
+                total += scores[sub]
+            assert total >= 8*624
+        print("Verified the stability bound on all 32768 arrays.")
+    else:
+        assert (equalities, inequalities) == (65, 11)
+        assert (D, cost, penalty) == (306320, 1681480, 1448160)
+        assert 8*cost+4*penalty <= 8*D*8
     print(f"{equalities} identities, {inequalities} increasing predicates.")
     print(f"Denominator {D}, change cost {cost}, corner penalty {penalty}.")
     print("Coefficient of the largest intersection is at most",
           Fraction(8*cost+4*penalty, 8*D))
+
+
+def main():
+    verify_certificate(DATA)
+    verify_certificate(DATA.with_name("square_fifths_stability.txt"), True)
 
     # A matching example for the four prescribed triples.
     for p in (17, 31, 97, 5209):

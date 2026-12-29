@@ -3,7 +3,7 @@ PYTHON ?= python3
 THIRDS_FLAGS ?= -O3 -std=c++17
 SOURCES := main.tex $(wildcard sections/*.tex)
 
-.PHONY: all check check-thirds check-two-maps
+.PHONY: all check check-thirds check-two-maps check-cover
 all: pythagorean-triples.pdf three-colours.pdf finite-colours.pdf squares.pdf layouts.pdf
 
 layouts.pdf: layouts.tex
@@ -60,3 +60,10 @@ build/square-two-maps: checks/square_two_maps.cpp
 
 check-two-maps: build/square-two-maps
 	./build/square-two-maps
+
+build/square-cover: checks/square_cover.cpp
+	mkdir -p build
+	$(CXX) -O3 -std=c++17 $< -o $@
+
+check-cover: build/square-cover checks/square_cover.txt
+	./build/square-cover < checks/square_cover.txt
