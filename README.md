@@ -14,16 +14,18 @@ The [full manuscript](pythagorean-triples.pdf) also proposes a sharp density res
 
 The proof uses the common weighted average from Leng's two-colour result. For arbitrary finite colourings the main task is to understand the extra correlations that survive after the pair estimates. The standalone proof combines the two characteristics in several steps and omits the separate three-colour and inverse-theorem applications. Its section numbers differ from those in the full manuscript.
 
+The argument works with densities in a probability space. Section 8 uses the whole partition. When the phase vectors for positions 2 and 3 fall in the same small box, the conditional probability that those two positions both have colour $a$ is positive simultaneously for every locally possible colour $a$. Position 1 must have one of those colours. A single positive-density set gives no such guarantee. Section 1 gives the middle-third example.
+
 | Standalone sections | Main step |
 | --- | --- |
-| 2–4 | Construct a weighted joining and a tower of factors with two relative mixing estimates. |
+| 2–4 | Construct a weighted joining and the least factor satisfying a relative mixing estimate. |
 | 5–7 | Use the crossing argument for Rokhlin's problem to describe conditional triple correlations by matched phase lines. |
 | 8 | Show that avoidance forces a match between distinct labels on a finite list. |
 | 9–14 | Classify the linear relations needed when multiplication is respected up to factors in a finite set, assuming a scalar result in positive characteristic. |
 | 15–16 | Construct the action on labels and use its arithmetic to exclude the required matches. |
 | 17–18 | Prove the remaining scalar result by comparing field degrees, then deduce the claim for integer colourings. |
 
-The standalone version includes a relative-error estimate for additive perturbations in Proposition 11.2. This gives a short proof of the first differing coordinate argument in Section 12. The full manuscript retains the earlier proofs of these arithmetic steps.
+The standalone version constructs the least factor by intersection in Section 4 and uses four conditional expectations in Section 6. A relative-error estimate for additive perturbations in Proposition 11.2 gives a short proof of the first differing coordinate argument in Section 12. Section 13 compares the joint law of multiplicative values on linear forms with independent samples after removing the small primes. The full manuscript retains earlier proofs of these steps.
 
 The corresponding route through the full manuscript is as follows.
 
