@@ -1,0 +1,300 @@
+\section{Countably many exceptional classes}\label{sec:apexc}
+
+The freedom to take a different system at each point of a parameter
+space is useful here. We prove a restriction on all systems at once
+for a prescribed grouping of the split primes. In particular, when
+there are finitely many groups there is a single countable list of
+joint eigenvalues which can obstruct recurrence, even with arbitrary
+commuting maps outside those groups.
+
+\subsection{The amount of spectrum needed to obstruct recurrence}
+
+Continue to use $S=\{p:p\equiv1,7\bmod 8\}$. Put
+\[
+ \mathscr G=\{\xi\in\widehat D:\text{ for some }\chi,t,\
+        \lim_{X\to\infty}
+        \sum_{\substack{X<p\le X^2\\p\in S}}
+        |\xi(p)-\chi(p)p^{it}|^2/p=0\}.
+\]
+Here and below $\chi$ ranges over Dirichlet characters. This is
+a subgroup containing $\mathscr P_S$, by the triangle inequality,
+and a coset of $\mathscr P_S$ satisfies \textup{(a)} exactly when
+it lies in $\mathscr G$. The subgroup is Borel. To see this, fix
+$\chi$ and an integer $K$, and write $d_X(\xi,t)$ for the indicated
+sum. Restrict to $|t|\le K$. We can take $X$ integral, since
+changing $X$ to its integer part alters the sum by $O(1/X)$.
+The desired condition is
+\[
+  \bigcap_{\ell\ge1}\bigcup_{n\ge2}
+  \left\{\xi:\exists |t|\le K,\quad
+                  d_X(\xi,t)\le1/\ell\quad(X\ge n)\right\}.
+\]
+Each set in braces is compact by projection. For the converse
+in this characterization, any two distinct choices $t,t'$ have
+\[
+   \lim_{X\to\infty}\sum_{\substack{X<p\le X^2\\p\in S}}
+         |p^{it}-p^{it'}|^2/p=\log 2
+\]
+by the prime number theorem in fixed progressions and partial
+summation. Thus all the choices for sufficiently large $\ell$
+must be identical. Finally take the countable union over $\chi,K$.
+
+Call an event $E$ \emph{avoiding} when all its triple intersections
+for nonconstant solutions vanish. For a finite spectral measure
+$\sigma$ put
+\[
+  H(\sigma)=\bigcup\{L:L\text{ is a coset of }\mathscr P_S,\
+                                  \sigma(L)>0\}.
+\]
+Only countably many cosets occur. The following estimates also
+apply if $\liminf_{R\to\infty}D_R(1_E)=0$.
+
+\begin{proposition}\label{prop:apmass}
+Suppose $F=1_E$, $a=\mu(E)>0$ and $E$ is avoiding. If
+\eqref{eq:apnets} holds on the whole measure $\sigma=\sigma_F$
+with some choice of witnesses, then
+\begin{align}
+ \sigma(H(\sigma)\setminus\mathscr P_S)&\ge a^3/2,\label{eq:apmassp}\\
+ \sigma(H(\sigma)\setminus\mathscr G)&\ge a^3/3.\label{eq:apmassg}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+Let $\mathcal G$ denote the factor whose $L^2$ space is the
+closed sum of the spectral subspaces for the individual
+$\mathscr P_S$-cosets contained in $\mathscr G$. This is a factor
+by the multiplication argument at the end of
+Lemma~\ref{lem:apfactor}. In particular
+$\mathcal P_S\subseteq\mathcal G\subseteq\mathcal H_S$.
+Set
+\[
+     f=F_{\mathcal P_S},\qquad g=F_{\mathcal G},\qquad
+     h=F_{\mathcal H_S}.
+\]
+All three are between zero and one and have integral $a$. Write
+$\Lambda(U,V,W)$ for the average over \eqref{sqan:grid} of
+$\int T_AU\,T_BV\,T_CW\,d\mu$ at scales $Y,R$ in family
+\textup{(I)}. By \eqref{eq:aphred},
+\[
+     \Lambda(h,h,h)=\Lambda(h,h,F)=\Lambda(F,F,F)+o(1)=o(1)
+\]
+as $R\to\infty$ with $Y$ fixed. For the variant with vanishing
+lower limit, throughout the proof use a subsequence on which
+$D_R(F)\to0$, as in Corollary~\ref{cor:aploglower}.
+
+On the other hand, on suitable pairs of arbitrarily large scales,
+\[
+ \Lambda(g,g,g)=\Lambda(g,g,F)
+    =\Lambda(f,f,F)+o(1)
+    =\mathbb E_{Y,R}\int (T_Af)^2T_CF\,d\mu+o(1)\ge a^3-o(1).
+\]
+Indeed $g$ satisfies \textup{(a)} with zero diffuse part, so
+\eqref{eq:apflatred} applies. The remaining steps are
+\eqref{sqan:close} and the finite sum of squares with
+Cauchy--Schwarz at the end of the proof of
+Theorem~\ref{thm:apflat}. Choose the scales by the same recursion
+to make all errors small simultaneously.
+
+For the first estimate use the elementary inequality
+\[
+              t^2\le (u-t)^2+(v-t)^2+2uv,
+\]
+whose slack is $(u+v-t)^2$. Take $t=T_Af$, $u=T_Ah$, $v=T_Bh$,
+multiply by $T_CF$ and integrate and average. The errors from
+replacing $T_Af$ by $T_Bf$ in the second square tend to zero by
+\eqref{sqan:close}. We obtain $a^3\le2\|h-f\|_2^2$, as desired.
+For the second estimate put $b=h-g$. In expanding the difference
+of the two trilinear forms every term with a single $b$ vanishes
+by conditioning on $\mathcal G$. Consequently
+\[
+ \Lambda(h,h,h)-\Lambda(g,g,g)
+       =\Lambda(b,b,h)+\Lambda(b,g,b)+\Lambda(g,b,b).
+\]
+Each term has modulus at most $\|b\|_2^2$ by Cauchy--Schwarz.
+The spectral theorem now gives \eqref{eq:apmassg}.
+\end{proof}
+
+\subsection{A compactness lemma for common exceptional classes}
+
+\begin{lemma}\label{lem:apcommon}
+Let $Z$ be a compact metric space, $\sim$ an equivalence relation
+whose graph is $F_\sigma$ in $Z^2$, and $L$ a Borel union of
+classes. Let $\mathcal K$ be a compact convex family of positive
+measures of mass at most one, in the weak topology. Suppose that
+for each $\nu\in\mathcal K$ its classes of positive mass outside
+$L$ carry together mass at least $c>0$. There is a countable
+collection of classes outside $L$ whose union has mass at least
+$c$ for every $\nu\in\mathcal K$.
+\end{lemma}
+\begin{proof}
+If the conclusion fails, it also fails for some $c'$ with
+$0<c'<c$, by taking a union of countable collections. Consider
+the Borel set of pairs
+\[
+ \mathcal B=\{(\nu,\rho):\nu\in\mathcal K,\quad
+      0\le\rho\le\nu,\quad \rho(L)=0,\quad
+                           \nu(Z\setminus L)-\rho(Z)<c'\}.
+\]
+Evaluation on a Borel set is Borel by the monotone class theorem.
+There is an uncountable family of such pairs with no common
+positive-mass class for any two distinct second coordinates.
+Indeed, at each countable ordinal collect the countably many
+positive classes of all earlier second coordinates. Choose
+$\nu$ giving their union mass less than $c'$ and let $\rho$
+be its restriction off that union and $L$. This also shows
+$\rho(Z)>0$ at each stage.
+
+For two pairs the existence of a common positive class for
+$\rho,\rho'$ is equivalent to
+\[
+                 (\rho\otimes\rho')\{(z,z'):z\sim z'\}>0 .
+\]
+This follows by Fubini, using countability of the positive
+classes of $\rho'$. The relation on pairs is again $F_\sigma$,
+by writing the graph as a countable union of closed sets and
+using upper semicontinuity for the mass of each closed set
+under weak convergence of product measures.
+
+Here are details for passing to an atomless distribution on
+$\mathcal B$ retaining pairwise separation. Write $\mathcal B$
+as the continuous image of a complete separable metric space $W$.
+For this elementary Borel fact, in the compact metric ambient
+space the sets with such a representation are closed under
+countable unions by taking disjoint sums, and under countable
+intersections by taking the closed subset of the product on
+which all the images coincide. Open and closed sets have such
+representations, so the sets for which both they and their
+complements do form a $\sigma$-algebra containing the open sets.
+Lift one point for each member of the uncountable family to $W$.
+Discard the points that have a neighbourhood containing only
+countably many lifted points. This removes only countably many
+points, by second countability.
+
+The pulled-back relation is a union of an increasing sequence
+of closed sets $K_j\subset W^2$. Recursively take two open balls
+inside each preceding ball with disjoint closures contained
+in the parent, of diameters at most $2^{-j}$ at level $j$,
+each still meeting the retained set, so that the product of
+any two distinct closed balls at that level misses $K_j$.
+To do so, first choose the two distinct retained points in
+each parent, then shrink neighbourhoods of these finitely
+many points. Completeness gives a continuous map from the
+binary Cantor space to $W$ by nested closures, with distinct
+branches avoiding the relation. Push fair product measure
+forward to the space of pairs.
+
+Average the resulting $\nu,\rho$ to obtain $\bar\nu,\bar\rho$.
+Compactness and convexity give $\bar\nu\in\mathcal K$.
+The measure $\bar\rho$ has no positive class, since two
+independent branches are almost surely distinct and hence
+$(\bar\rho\otimes\bar\rho)\{z\sim z'\}=0$. Therefore all
+positive classes of $\bar\nu$ off $L$ together have mass at
+most $\bar\nu(Z\setminus L)-\bar\rho(Z)\le c'<c$, a contradiction.
+\end{proof}
+
+\subsection{A list depending only on the prime grouping}
+
+Partition $S$ into $S_0$ and nonempty sets $S_j$ indexed by a
+finite or countable set $J$ not containing $0$. Assume that for
+each $\epsilon>0$ there is $K<\infty$ such that on each sufficiently
+large interval $(X,X^2]$ at most $K$ of the sets $S_j$, $j\in J$,
+cover all of $S$ there up to a set of primes whose reciprocal
+sum is at most $\epsilon$. The chosen indices may depend on $X$.
+Call an action compatible if $T_p=T_{p'}$ whenever $p,p'$ belong
+to the same $S_j$, $j\in J$. The maps at primes in $S_0$ and
+outside $S$ are unrestricted apart from the action law.
+
+\begin{theorem}\label{thm:apexc}
+For each such grouping there is a countable list of cosets of
+$\mathscr P_S$ outside $\mathscr G$ with union $\mathscr L$ such
+that in \emph{every} compatible action, every avoiding event $E$
+of measure $a>0$ satisfies
+\[
+                    \sigma_{1_E}(\mathscr L)\ge a^3/3.
+\]
+A second countable list, allowing any cosets other than
+$\mathscr P_S$ itself, gives the bound $a^3/2$.
+\end{theorem}
+
+\begin{proof}
+Every spectral measure of a compatible action is supported
+on phases constant within each of the specified classes,
+by testing $T_{p/p'}-I$. Thus \eqref{eq:apnets} holds on the
+whole measure with trivial witnesses. Use one centre per
+chosen class, the function $\xi\mapsto\xi(p)$ for any prime
+in that class.
+
+Fix a rational $\alpha>0$. Code a point by
+$(1_E(T_q x))_{q\in D}\in\{0,1\}^D$. The invariant laws
+supported on the closed subspace given by
+\begin{align*}
+ \omega_{dp}&=\omega_{dp'} &&(d\in D,\ p,p'\in S_j,\ j\in J),\\
+ \omega_{dx}\omega_{dy}\omega_{dz}&=0
+ &&(d\in D,\ x^2+y^2=2z^2,\ x\ne y,\ x,y,z\in\mathbb N)
+\end{align*}
+with $\int\omega_1\ge\alpha$ form a compact convex family.
+They include the coded laws in question by invariance and
+countability. Conversely the shifts on each such law give a
+compatible action with avoiding coordinate event. Its spectral
+measure is the continuous affine image given by the Fourier
+coefficients $\int\omega_q\omega_1$, by density of trigonometric
+polynomials. Hence the spectral measures form a compact convex
+family as well.
+
+On $Z=\widehat D$ use the relation
+$\xi\sim\xi'$ if $\xi\overline{\xi'}\in\mathscr P_S$.
+Its graph is $F_\sigma$ by the compact projections in
+Section~\ref{sqan:section}. Apply Lemma~\ref{lem:apcommon}
+with $L=\mathscr G$ and $c=\alpha^3/3$ using
+Proposition~\ref{prop:apmass}. Take the union of the lists
+for all rational $\alpha>0$ and approach $a$ from below.
+For the other assertion take $L=\mathscr P_S$ and
+$c=\alpha^3/2$.
+\end{proof}
+
+\begin{corollary}\label{cor:apfreq}
+Suppose $J=\{1,\ldots,d\}$ and $\sum_{p\in S_j}1/p=\infty$
+for each $j\in J$. Write $R_j$ for the common transformation
+at these primes. There exists a countable set
+$\Lambda\subset\mathbb T^d\setminus\{0\}$, depending only
+on the grouping, such that for every avoiding event $E$ of
+measure $a>0$ the joint spectral measure of $1_E$ for the
+commuting $R_j$ gives mass at least $a^3/3$ to $\Lambda$.
+If $\sum_{p\in S_0}1/p<\infty$, one can obtain $a^3/2$.
+
+In particular, suppose the system is the circle with Haar
+measure and $R_j u=u+\theta_j$. Except for at most countably
+many $\theta\in\mathbb T^d$ there is recurrence for every
+positive-measure event, with arbitrary compatible choices
+of all the remaining transformations.
+\end{corollary}
+\begin{proof}
+Identify $\mathbb T=\mathbb R/\mathbb Z$ with the unit circle
+via $e(t)=\exp(2\pi i t)$. Choose one prime in each $S_j$ and
+evaluate phases at those primes to obtain the joint spectrum.
+Two phases constant within each $S_j$ and in the same
+$\mathscr P_S$-coset have images differing by a torsion point.
+Indeed their quotient takes finitely many values on the grouped
+primes. Suppose it is at finite squared distance there from
+$\chi(p)p^{it}$. Raise to a positive integer power $b$ killing
+$\chi$. If $t\ne0$, the values $p^{ibt}$ equidistribute on
+the unit circle on $S\cap(X,X^2]$ with weights $1/p$, by the
+prime number theorem and partial summation at each nonzero
+Fourier frequency. Removing $S_0$ has negligible weight. The
+mean squared distance to a fixed finite set is then bounded
+below, a contradiction. For $t=0$ the divergence in each
+class forces the $b$th powers of all the grouped values to be
+one.
+
+A phase identically one on the grouped primes belongs to
+$\mathscr G$ by the assumption on the weight of $S_0$ in each
+interval, and even to $\mathscr P_S$ if its reciprocal sum is
+finite. Take the image of the first list in
+Theorem~\ref{thm:apexc} on the compatible phases, adjoining the
+image of the second list in the finite-sum case. This gives
+the required countable set excluding zero. The circle action
+has joint spectrum supported on $\{k\theta:k\in\mathbb Z\}$.
+For each nonzero $k$, multiplication by $k$ on $\mathbb T^d$
+has finite fibres. This proves the last assertion.
+\end{proof}
+

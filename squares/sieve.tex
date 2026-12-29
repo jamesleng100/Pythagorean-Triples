@@ -1,0 +1,784 @@
+\section{Cancellation beyond the pretentious spectrum}
+\label{sec:apesieve}
+
+We now allow endpoint spectrum that is aperiodic even on the
+split primes of the two real forms. Put
+$S=\{p:p\equiv1,7\bmod8\}$, write $\mathscr P_S=\mathscr P(S)$,
+and take $A,B,C$ from family \textup{(I)}.
+No hypothesis here involves the prime transformations outside $S$.
+Two examples are worth singling out.
+\begin{itemize}
+\item For a single phase we can allow
+$\xi(p)=\chi(p)p^{i\tau}\exp(i\theta_p)$ on $S$ at large primes
+with $\theta_p\to0$, even if $\sum_{p\in S}\theta_p^2/p$
+diverges. For instance one can take
+$\theta_p=1/\sqrt{\log\log p}$ at sufficiently large primes,
+when the sum diverges by partial summation.
+\item Suppose that all primes in $S$ act by one fixed weakly
+mixing transformation $R$, so the restriction to integers
+supported on $S$ acts by $R^{\Omega(n)}$, with $\Omega$
+counting prime factors with multiplicity. The conclusion applies
+to every measurable set, with arbitrary commuting actions at
+the remaining primes.
+\end{itemize}
+
+\subsection{Statement}
+
+For a bounded test $F$ put $\sigma=\sigma_F$. Let $H$ be the union
+of the countably many cosets of $\mathscr P_S$ of positive
+$\sigma$-measure and put $\sigma_{\rm d}=\sigma|_{H^c}$.
+We use the following two assumptions together.
+\begin{enumerate}
+\item[\textup{(a)}] Each coset in $H$ has a representative $\lambda$
+with
+\begin{equation}\label{eq:apflat}
+       \lim_{X\to\infty}\sum_{\substack{X<p\le X^2\\p\in S}}
+                 \frac{|\lambda(p)-1|^2}{p}=0 .
+\end{equation}
+\item[\textup{(b)}] On $H^c$ choose Borel functions of $\xi$
+giving a Dirichlet character $\chi_\xi$ and a real number
+$\tau_\xi$. Put $w_\xi(p)=\chi_\xi(p)p^{i\tau_\xi}$, using value
+one at primes dividing the modulus, and
+$z_p(\xi)=\xi(p)\overline{w_\xi(p)}$.
+For every $\epsilon>0$ there must be $K<\infty$ such
+that, for all sufficiently large $X$, one can choose $K$
+vectors $b_j$ of pointwise modulus at most one in
+$L^2(\sigma_{\rm d})$ with
+\begin{equation}\label{eq:apnets}
+ \sum_{\substack{X<p\le X^2,\ p\in S\\
+        \min_j\|z_p-b_j\|_{L^2(\sigma_{\rm d})}>\epsilon}}
+                      \frac1p\le\epsilon .
+\end{equation}
+The vectors may depend on $X$. We require just one such Borel
+choice of witnesses, which can in particular be the trivial one.
+\end{enumerate}
+
+A null part of the spectrum imposes no condition. Property
+\eqref{eq:apflat} persists on multiplying by a phase at finite
+squared distance from one on $S$. Consequently on the cosets
+in $H$ satisfying \textup{(a)} we can choose witnesses $w_\xi$
+measurably so that $p\mapsto z_p(\xi)$ satisfies
+\eqref{eq:apflat}. Indeed use a fixed representative for each
+coset and the measurable choice in Section~\ref{sqan:section}
+for the quotient. If such witnesses exist on the whole spectrum
+up to a null set, both conditions hold. For \textup{(b)} take
+$b_1=1$ and use bounded convergence and Markov's inequality.
+The sums of $1/p$ on the indicated intervals are uniformly bounded.
+
+\begin{theorem}\label{thm:apflat}
+Suppose $F=1_E$ satisfies \textup{(a)} and \textup{(b)}, with
+$a=\mu(E)>0$. Then
+\[
+       \sup_{0<n<m/4}\int T_AF\,T_BF\,T_CF\,d\mu\ \ge a^3 .
+\]
+In addition, write $\mathcal P_S$ for the factor with spectral
+support in $\mathscr P_S$, constructed below. For bounded
+$F,G$ each satisfying \textup{(a)} and \textup{(b)}, and arbitrary
+bounded $H_0$, we have
+\begin{equation}\label{eq:apflatred}
+ \mathbb E\int T_A F\,T_B G\,T_C H_0\,d\mu
+ =
+ \mathbb E\int T_A F_{\mathcal P_S}\,
+             T_B G_{\mathcal P_S}\,T_C H_0\,d\mu +o(1)
+\end{equation}
+on every fixed sector $0<c_1<n/m<c_2<1/4$ with $m>0$ in a disk
+of radius $N$ tending to infinity, on any fixed residue class
+of $(m,n)$ modulo a fixed integer. The same holds with $c_1=0$
+and for the logarithmic averages \eqref{sqan:grid} at fixed $Y$.
+\end{theorem}
+
+In the weakly mixing example, the spectrum restricted to $S$ is
+concentrated on phases constant at all these primes. Its only
+possible atom is the value one, by weak mixing. Two such phases
+with distinct constant values cannot belong to the same
+$\mathscr P_S$-coset. Indeed the quotient would have to be
+close to $\chi(p)p^{it}$ on $p\equiv1$ modulo a multiple of
+8 and the conductor. For $t\ne0$ the prime number theorem in
+this progression and partial summation give
+$\sum_{p\le X}p^{-1+it}=O_t(1)$ there, so finite distance is
+impossible. For $t=0$ the constant must be one. This verifies
+\textup{(a)}, and \textup{(b)} uses just one centre.
+More generally, \textup{(b)} alone holds for finitely many
+prime maps and even for moving powers
+$R^{\lfloor\log\log p\rfloor}$, with just two centres in the
+latter case.
+
+The moving approximation \eqref{eq:apnets} and the use of
+independent small primes for the diffuse spectrum are inspired
+by the
+\href{https://itsdavis.com/solved-conjectures/results/pythagorean-averages/prime-approximation/}{prime approximation argument of OpenAI Codex and Davis}
+for the ordinary Pythagorean equation. Here we need cancellation
+also in single cosets, where taking absolute values too early
+loses essential information. To avoid hypotheses on $T_p$ at
+$p\equiv5\bmod8$ we compare Gaussian rotations, in the spirit
+of the K\'atai argument of
+\href{https://arxiv.org/pdf/2407.08360}{Frantzikinakis,
+Klurman and Moreira}.
+
+
+\subsection{A spectral factor from random products of split primes}
+\begin{lemma}\label{lem:apfactor}
+The spectral subspace associated to $\mathscr P_S$ is the
+$L^2$ space of an invariant factor $\mathcal P_S$. The closed
+sum of the spectral subspaces over its cosets, denoted by
+$L^2(\mathcal H_S)$, is likewise a factor space. Projections
+onto individual cosets preserve the essential supremum bound.
+\end{lemma}
+\begin{proof}
+We construct averages of translations with multiplier converging to
+$\mathbf1_{\mathscr P_S}$. Fix $Y\ge100$ integral and $M=Y!$.
+Form $U$ by selecting each $p\in S$, $Y<p\le X$, independently
+with probability $40/p$ and multiplying the selected primes.
+Put $D_1=U/U'$ with $U'$ an independent copy and take $D_2$
+an independent copy of $D_1$. Weight $q=D_1D_2$ by
+\[
+ W(q)={\bf1}_{q\equiv1\bmod M}\,w(Y\log q),\qquad
+ w(v)=(\sin(v)/v)^4,\quad w(0)=1 .
+\]
+All these fractions are units modulo $M$. Normalize by
+$\mathbb E W(q)$.
+
+For a phase $\rho$ on these primes put
+\[
+ D_X(\rho,t)=\sum_{\substack{Y<p\le X\\p\in S}}
+             \frac{|\rho(p)p^{it}-1|^2}{p},\qquad
+ L_X(\rho,t)=\prod_{\substack{Y<p\le X\\p\in S}}
+          |1+(40/p)(\rho(p)p^{it}-1)|^2 .
+\]
+Then $0\le L_X\le\exp(-20D_X)$. For fixed $Y$,
+\begin{equation}\label{eq:apfourierconcentration}
+ \limsup_{X\to\infty}\,(\log X)\int_{-4Y}^{4Y} L_X(\rho,t)\,dt\ll1
+\end{equation}
+with an absolute bound, and this expression is zero if
+$D_X(\rho,t)$ tends to infinity at every $t$ in the interval.
+For $|v|\le1/\log Y$ we have
+\[
+           D_X(1,v)\ \ge\ \log(1+|v|\log X)-O(1).
+\]
+Indeed by the prime number theorem in the two classes
+$1,7\bmod8$ with its standard fixed-modulus error and partial
+summation, the sum beginning at the first such prime equals
+$\int_2^X(1-\cos(v\log u))\,du/(u\log u)+O(1)$
+uniformly for $|v|\le1$. Removing the terms up to $Y$ costs
+$O(v^2\log^2Y)$, and the integral gives the bound by the
+substitution $s=|v|\log u$. For $1/\log Y\le |v|\le8Y$ the
+same calculation gives $\log\log X+O_Y(1)$.
+At a minimum $t_0$ of $D_X(\rho,\cdot)$ on the interval,
+the triangle inequality gives $D_X(\rho,t)\ge D_X(1,t-t_0)/4$.
+Hence
+\[
+ L_X(\rho,t)\le
+     \exp(-10D_X(\rho,t_0))\,\exp(-5D_X(1,t-t_0)/2).
+\]
+The second factor integrates to $O(1/\log X)$ in the stated
+limsup sense. In the divergence case the minimum tends to
+infinity by compactness and monotonicity of the partial sums.
+This proves \eqref{eq:apfourierconcentration}.
+
+Use $w(v)=\int\widehat w(t)e^{itv}\,dt$ with continuous
+nonnegative transform supported in $[-4,4]$ and positive at
+zero, by convolution of four interval indicators. Then
+\[
+ \mathbb E W(q)\xi(q)=\frac1{\varphi(M)Y}
+    \sum_{\chi\bmod M}\int\widehat w(t/Y)
+                        L_X(\xi\chi,t)^2\,dt .
+\]
+In particular this is $o_{Y,\xi}(1/\log X)$ for
+$\xi\notin\mathscr P_S$. Let $J$ be the subgroup of the units
+modulo $M$ reducing to $1$ or $7$ modulo 8. For $\xi=1$
+only characters trivial on $J$ can contribute at order
+$1/\log X$, by divergence for the other characters using the
+prime number theorem in fixed progressions. There are
+$\varphi(M)/|J|$ such characters. For each, $L_X(\chi,t)$
+is bounded below by an absolute positive constant for
+$|t|\le c/\log X$, since $D_X(1,t)\ll t^2\log^2 X$ and
+the product factors are uniformly near one there for small $c$.
+Consequently for all sufficiently large $X$ depending on $Y$,
+\[
+ \mathbb E W(q)\gg\frac{1}{|J|Y\log X},\qquad
+ \sup_s\mathbb E W(sD_1)\ll\frac{1}{|J|Y\log X}
+\]
+with absolute constants, where $s$ ranges over positive rational
+units modulo $M$. For the second bound take absolute values
+in the same expansion with a single $L_X$ and extra factors
+of modulus one. Likewise the first expectation is bounded
+above by this order with $w$ replaced by $(\sin v/v)^2$.
+
+Thus both $D_i$ under the weighted probability have laws
+dominated by an absolute constant times their original laws.
+For $\xi\in\mathscr P_S$, write its values at $p>Y$ in $S$
+as $\chi(p)p^{i\tau}\exp(i\theta_p)$ for $Y$ large enough,
+with $\sum_{p\in S}\theta_p^2/p<\infty$. The character cancels
+by congruence. The mean squared error from the exponential
+remainder is $O(\sum_{p>Y,\ p\in S}\theta_p^2/p)$ by this
+domination and the variance of the differences of independent
+Bernoulli variables for each $D_i$. The Archimedean factor
+differs from one in mean square by $O(\tau^2/Y^2)$, by the
+squared sinc bound and $v^2w(v)\le(\sin v/v)^2$.
+
+
+Sending $X$ and then $Y$ to infinity proves the multiplier
+assertion with successive limsup of the error zero. By the
+spectral theorem and reverse Fatou the averages converge
+strongly in this sense to the spectral projection. It is
+positive, preserves integrals and constants, and contracts
+the supremum norm. For a bounded function in its range the
+projection of the squared modulus dominates the squared
+modulus by Jensen's inequality, and equality follows by
+integrating. Polarization gives the algebra property. Projected
+bounded functions are dense in the range, so the bounded
+monotone class theorem proves the factor assertion.
+
+For a coset $\gamma\mathscr P_S$ extend by a circle with
+independent Haar coordinate $z$ acted on by $\bar\gamma(q)$.
+The $\mathcal P_S$-projection of $Fz$ is $z$ times the coset
+projection of $F$, giving the bound. Using two such coordinates
+shows that bounded functions in two single cosets multiply
+into the space for the product coset. Finite sums of these
+bounded functions are dense in the closed sum and form a
+unital self-adjoint algebra, proving the other factor assertion.
+\end{proof}
+
+\subsection{Independent small prime factors of several real forms}
+
+Take a fixed finite list $Q_i$ of pairwise nonproportional
+integral binary quadratics, each obtained from $A$ or $B$ by
+a rational invertible linear change of variables and a nonzero
+rational multiple. We use $|Q_i|$ for their positive values
+up to sign. On the lattice take a fixed residue class and a
+region $N\mathcal R$, where $\mathcal R$ is bounded of positive
+area with piecewise smooth boundary. Discard the origin.
+All constants may depend on these data. For large enough $M$,
+all primes $p>M$ avoid the finitely many exceptional divisors
+of the linear changes, discriminants, contents, resultants
+and grid modulus. For such $p$ the projective roots are simple,
+two per form on $S$ and none off $S$, with distinct forms
+having disjoint root sets.
+
+\begin{lemma}\label{lem:apsmall}
+Given $\epsilon>0$ and $M$ as above, for sufficiently small
+fixed $\theta>0$ the joint law of the indicators
+$1_{p\mid Q_i}$, $M<p\le N^\theta$, is within
+$\epsilon+O(1/M)+o(1)$ in total variation of the law of
+independent Bernoulli variables $X_{ip}$ with means
+\[
+                     \frac{2}{p}{\bf1}_{p\in S}.
+\]
+The choice of $\theta$ depends only on $\epsilon$ and the number
+of forms. The $o(1)$ term may depend on the region and grid.
+The same conclusion holds after any fixed subdivision into
+regions of this kind and residue classes whose new modulus
+has prime factors at most $M$.
+\end{lemma}
+\begin{proof}
+First compare to independent uniform residue pairs modulo
+the different primes, using the actual indicator definitions.
+For any set of primes of product $d\le N^{1/5}$ the joint
+residue law differs from uniform by $O(d/N)$ in total variation,
+by counting points on the grid in each residue class modulo $d$.
+Call a prime marked if any indicator is one. Its probability
+in the uniform model is $O(1/p)$.
+
+Divide $(M,N^\theta]$ into blocks indexed by $j\ge0$, by intersecting
+with
+\[
+                   (N^{\theta/2^{j+1}},N^{\theta/2^j}].
+\]
+The expected number of marked primes in each block in the
+model is at most a constant $B$ by the reciprocal prime bound.
+Use $r_j=r+j$ with $r$ a large positive integer. Choose $\theta$
+so $\theta\sum_{j\ge0}r_j2^{-j}<1/5$.
+
+For any test $g$ of the whole pattern, $|g|\le1$, expand by
+inclusion-exclusion in marked subsets. Precisely, a pattern
+$x$ consists of the marked primes with their nonzero indicator
+vectors, and
+\[
+        g(x)=\sum_{U\subseteq x}g^*(U),\qquad
+        g^*(U)=\sum_{V\subseteq U}(-1)^{|U|-|V|}g(V).
+\]
+Retain only $U$ with at most $r_j$ primes in each block.
+The expected truncated sums in the two laws differ by $o(1)$
+uniformly in $g$. Indeed there are at most $N^{1/5}$ possible
+underlying subsets of primes by their products. Each term,
+including the requirement that these primes be marked, tests
+only their residues, with coefficient bounded by
+$2^{\sum r_j}=N^{o(1)}$, the sum here taken over the
+$O(\log\log N)$ nonempty blocks. Thus the total comparison
+error is $O(N^{-3/5+o(1)})$.
+
+To bound the truncation error let $C_j$ be the actual number
+of marks in block $j$. Expansion and truncation in one block
+is the identity when $C_j\le r_j$. Otherwise its value as an
+operator on bounded tests, evaluated at that pattern, has
+norm at most
+\[
+       \sum_{a\le r_j}2^a\binom{C_j}{a}
+       \le 3^{r_j}\binom{C_j}{r_j},
+\]
+by counting subsets inside $r_j$-sets. These block operations
+commute and their product gives the indicated truncated sum.
+Consequently the error is bounded pointwise by
+\[
+  2\left(\prod_j\left(1+3^{r_j}\binom{C_j}{r_j}\right)-1\right).
+\]
+This is zero or an upper bound when all blocks are small,
+and otherwise bounds one plus the product of the norms on
+the large blocks. Its expectations agree up to $o(1)$ by
+the identical residue estimate after expanding the binomials
+as sums over subsets of primes. In the independent residue
+model its expectation is at most
+\[
+       2\left(\prod_{j\ge0}
+           \left(1+\frac{(3B)^{r_j}}{r_j!}\right)-1\right),
+\]
+which can be made arbitrarily small by taking $r$ large.
+Finally at each prime the uniform residue law of the indicator
+vector differs from the stated product law by $O(1/p^2)$.
+This follows by the disjoint projective roots, with the origin
+costing $1/p^2$. Summing these errors proves the lemma.
+\end{proof}
+
+Two other estimates will be used before subdividing the
+original region and grid. For all $p>M$ the divisibility
+probability of $Q_i$ is $O(1/p)$, as in the quadratic packing
+argument of Section~\ref{sqan:section}. Indeed the projective
+lines give lattices of shortest vector $\gg\sqrt p$ since
+$Q_i$ has no nonzero rational zero, and the common-divisor
+case uses $p\mathbb Z^2$. Here $p\ll N^2$ whenever divisibility
+occurs. The event that some common prime divisor of the input
+pair exceeds $M$ has probability $O(1/M)$ by counting multiples.
+Also $p^2\mid Q_i$ for some $M<p\le N^\theta$ costs
+$O(1/M)+o(1)$ by simple root lifting, counting the common
+divisor case separately, and the residue errors $O(p^2/N)$.
+We take $\theta<1/5$ throughout.
+
+
+\subsection{A vanishing estimate on real norms}
+
+\begin{lemma}\label{lem:apmany}
+For the list and regions of Lemma~\ref{lem:apsmall}, let there be
+at least two forms. Take bounded tests $F_i$ satisfying
+\textup{(a)} and \textup{(b)}. If one of them is orthogonal
+to $\mathcal P_S$, then
+\[
+       \mathbb E\int\prod_i T_{|Q_i|}F_i\,d\mu
+                          \longrightarrow0 .
+\]
+If some test is orthogonal to $\mathcal H_S$, the conclusion
+holds also with the absolute value of the integral inside
+the average. In this last assertion it suffices to assume
+\eqref{eq:apnets} on the \emph{whole} spectral measure of
+each test with some choice of $w_\xi$, dropping \textup{(a)}
+altogether.
+\end{lemma}
+\begin{proof}
+Split every test into its $\mathcal H_S$-projection and
+remainder. These are bounded by Lemma~\ref{lem:apfactor},
+and the spectral measures are restrictions to $H$ and $H^c$
+for the corresponding original tests. Thus the assumptions
+pass to both pieces. By linearity and rescaling, take tests
+bounded by one, each with spectrum either in the countable
+union $H$ of its positive-mass cosets or giving zero mass
+to every coset. In the latter case call the test diffuse.
+If any test is diffuse, choose one as $F_1$. Otherwise take
+$F_1\perp\mathcal P_S$. Fix another index $b\ne1$ and divide
+all the arguments by $|Q_b|$ using invariance. The test at $b$
+is now fixed.
+
+For each $i\ne b$ choose the spectral data $w_\xi,z_p(\xi)$
+described in the statement, separately for the test $F_i$.
+When no diffuse test occurs, for a vector in a countable union of the specified cosets
+always take the data satisfying \eqref{eq:apflat} almost
+everywhere for $z_p$. If any diffuse test occurs we use
+only \eqref{eq:apnets} for all the tests. This follows on the
+whole measure from \textup{(a)} and \textup{(b)} together by
+adjoining the centre one on the part satisfying \textup{(a)}.
+We describe a model for the spectral
+multiplier on $F_i$. Put
+\[
+    a_j=\prod_{p\le M}p^{v_p(Q_j)},\qquad
+    b_j=|Q_j|/a_j,\qquad
+    x_{jp}=1_{p\mid Q_j}.
+\]
+The symbols $b_j$ here denote integers. Fix a small tolerance
+$\delta>0$. Choose $M$ large enough that for every test the
+witnesses with modulus or $|\tau_\xi|$ above $M$ have spectral
+mass below $\delta^2$, and all the $O(1/M)$ errors just
+described are below $\delta$. On the retained part of the
+spectrum and outside the common-divisor and repeated-prime
+exceptions we have exactly
+\begin{align}
+ \xi(|Q_i/Q_b|)&=D_i(\xi)\,L_i(\xi)
+            \prod_{M<p\le N^\theta}
+                      z_p(\xi)^{x_{ip}-x_{bp}},\label{eq:apmodel}\\
+ D_i(\xi)&=\xi(a_i/a_b)\chi_\xi(b_i)
+             \overline{\chi_\xi(b_b)}(b_i/b_b)^{i\tau_\xi},\notag\\
+ L_i(\xi)&=\prod_{p>N^\theta}
+                  z_p(\xi)^{v_p(Q_i)-v_p(Q_b)}.\notag
+\end{align}
+In the first line $|Q_i/Q_b|$ means $|Q_i|/|Q_b|$.
+All primes above $M$ dividing a form on these inputs belong to $S$.
+
+Take $\theta$ as in Lemma~\ref{lem:apsmall} for tolerance
+$\delta$. We can replace $D_i$ by a constant vector on each
+piece of a fixed subdivision into sectors and residue classes,
+with $L^2(\sigma_{F_i})$ error $O(\delta)$ outside inputs of
+probability $O(\delta)+o(1)$. Here and below discarded spectral
+mass can be handled by setting the corresponding multiplier
+to zero. To see the claim, discard sufficiently large valuations
+at the finitely many $p\le M$. This costs arbitrarily little by
+the zero Haar measure of the polynomial zero sets in
+$\mathbb Z_p^2$, also on fixed grids. The remaining small
+parts $a_j$ and the residues of $b_j$ for the finitely many
+witness moduli are determined by a fixed refined grid with
+no new prime above $M$. Subdivide angles finely for
+$\log|Q_i/Q_b|$, first excluding small neighbourhoods of the
+finitely many real zero directions at arbitrarily small cost.
+All Archimedean exponents under consideration are bounded.
+This proves the claim.
+
+For the large prime factors, their total number in \eqref{eq:apmodel}
+counted with multiplicity is at most a fixed $J=J(\theta)$
+for large $N$, since $|Q_j|\ll N^2$. If no test is diffuse,
+we may replace every $L_i$ by one in
+mean squared $L^2(\sigma_{F_i})$ error $o(1)$ on the good
+inputs. Indeed the telescoping and Cauchy--Schwarz inequalities
+and the packing bound give an upper bound
+\[
+ C_J\int\sum_{\substack{N^\theta<p\le C N^2\\p\in S}}
+           \frac{|z_p(\xi)-1|^2}{p}\,d\sigma_{F_i}(\xi).
+\]
+The range is covered by a bounded number of intervals
+$(X,X^2]$ with $X\to\infty$, so this tends to zero by
+\eqref{eq:apflat} and bounded convergence.
+If any test is diffuse apply \eqref{eq:apnets} for every $i\ne b$ on those intervals
+at tolerance $\eta>0$. Encountering any exceptional prime
+costs $O_\theta(\eta)$ in probability by the packing bound
+on the original region. For all other inputs $L_i$ is within
+$J\eta$ in $L^2(\sigma_{F_i})$ of one of a bounded list of
+multipliers of modulus at most one. Use products of the
+centres and their conjugates, with repetitions. The list
+may move with $N$ but its length is bounded independently
+of $N$. Choose $\eta$ after $\theta$ so both costs are
+below $\delta$.
+
+We detail how these approximations are used. The spectral
+map $m\mapsto m(T)F_i$ is isometric from
+$L^2(\sigma_{F_i})$ to the cyclic space. Replace the multipliers
+in \eqref{eq:apmodel} as above to give model vectors, using
+the actual marks $x_{jp}$ for now. When a choice from a
+finite list is needed, choose a valid entry on each good input.
+For $i\ne1,b$ project the resulting function pointwise onto
+the closed unit disk. This cannot increase the error since
+the true function is bounded by one. Leave the vector in
+slot 1 unchanged by this last operation, so that it is linear
+in its multiplier. It has $L^2$ norm at most one. These changes
+cost $O(\delta)+o(1)$ in the average of the absolute errors of
+the integrals. Replace slot 1 first with all other tests bounded,
+then use Cauchy--Schwarz with this vector for each other
+replacement. Discarded inputs cost at most twice their
+probability. We can define the models arbitrarily on discarded
+cells of total small probability, for instance by using zero
+multipliers there.
+
+If a diffuse test occurs, bound the absolute model integral at
+each mark pattern by the maximum over all allowed choices from
+the finite lists. This maximum is at most one. If no such test
+occurs, keep the integral with its sign, since all $L_i$ have
+been replaced by one. On each retained cell define this formal
+maximum or integral on the entire cell, including inputs lost
+to exceptional large primes or repeated factors. Those losses
+have already been charged by boundedness. Both quantities are now functions only
+of the marks on each fixed cell. Apply Lemma~\ref{lem:apsmall}
+there. Thus at cost $O(\delta)+o(1)$ we may take all marks
+independent with the specified probabilities. Crucially the
+maximum was taken before the total variation estimate, so its
+error is independent of the lengths of the lists.
+
+In the product model reveal all marks except those of form 1.
+Fix any list choices. Only slot 1 now varies, and its multiplier
+has the form
+\[
+                h(\xi)\prod_{M<p\le N^\theta}
+                                  z_p(\xi)^{X_{1p}},\qquad |h|\le1 .
+\]
+If no test is diffuse, the squared norm of its expectation is
+at most
+\[
+ \int\exp\left(-c\sum_{\substack{M<p\le N^\theta\\p\in S}}
+                   |z_p(\xi)-1|^2/p\right)d\sigma_{F_1}(\xi).
+\]
+Here and below $c>0$ is absolute, using
+$|1-t+tz|^2=1-t(1-t)|1-z|^2$ for $|z|=1$. The bound tends to
+zero since $F_1\perp\mathcal P_S$. This handles the signed average.
+
+When $F_1$ is diffuse, let $V$ denote its random model vector.
+The expected squared inner product of $V$ with any fixed vector
+of norm at most one is at most the Hilbert--Schmidt norm of
+$\mathbb E(V\otimes\bar V)$ viewed as a positive operator.
+The square of that norm is at most
+\[
+ \iint\exp\left(-c\sum_{\substack{M<p\le N^\theta\\p\in S}}
+          |z_p(\xi)-z_p(\xi')|^2/p\right)
+                      d\sigma_{F_1}(\xi)d\sigma_{F_1}(\xi').
+\]
+Indeed in spectral coordinates the kernel is the expectation
+of the product of one multiplier with the conjugate of the other.
+A finite sum over the primes in $S$ of the squared discrepancy divided
+by $p$ would imply $\xi\overline{\xi'}\in\mathscr P_S$, by
+restoring the two witnesses. This occurs on a null set by
+Fubini and diffuseness. Thus the bound tends to zero, uniformly
+in the revealed marks and the list choices. For the other
+vector use the conjugate of the product of the other tests,
+of norm at most one. Sum the resulting bounds on the expected
+absolute values over the boundedly many choices to control
+the expectation of the maximum. We obtain a limsup bounded
+by $O(\delta)$ in both cases. Sending $\delta\downarrow0$
+proves the lemma.
+\end{proof}
+
+
+\subsection{Removal of the Gaussian norm}
+
+\begin{proof}[Proof of Theorem~\ref{thm:apflat}]
+First suppose one of $F,G$ is orthogonal to $\mathcal P_S$
+and the tests are bounded by one. Use $z=m+in$ and
+$N z=m^2+n^2$ for the Gaussian norm, writing $L$ for the disk
+radius in this proof. Write
+\[
+       V(z)=(T_{A(z)}F)(T_{B(z)}G).
+\]
+Set $V$ equal to zero off the prescribed region and grid.
+Fix a finite set $\mathcal L$ of Gaussian primes, one above
+each of a set of distinct rational primes $p\equiv1\bmod4$.
+Let $H=\sum_{\pi\in\mathcal L}1/N\pi$. It can be taken
+arbitrarily large. In the disk the function
+$\omega(z)=\sum_{\pi\in\mathcal L}1_{\pi\mid z}$ has limiting
+mean $H$ and limiting variance at most $H$, by lattice
+counting and coprimality as in Lemma~\ref{sqan:gaussian}.
+So in the desired average with normalization $1/L^2$
+we may insert $\omega(z)/H$ at cost $O(H^{-1/2})+o(1)$.
+This normalization suffices by the fixed positive density of
+the region and grid.
+
+Write $z=\pi w$ in the corresponding summands. The new
+average is
+\[
+  \frac{1}{HL^2}\sum_{0<|w|\le L}
+       \int T_{Nw}H_0\,
+              \sum_{\pi\in\mathcal L}T_{1/N\pi}V(\pi w)\,d\mu .
+\]
+By Cauchy--Schwarz its squared modulus is bounded by a
+constant times
+\[
+   \frac1{H^2 L^2}\sum_{0<|w|\le L}
+        \left\|\sum_{\pi\in\mathcal L}T_{1/N\pi}V(\pi w)\right\|_2^2 .
+\]
+The diagonal costs $O(1/H)+o(1)$, since $|w|\le L/\sqrt{N\pi}$
+in each term. For each fixed distinct pair $\pi,\pi'$
+the off-diagonal average tends to zero by Lemma~\ref{lem:apmany}
+applied to
+\[
+        A(\pi w),\ B(\pi w),\ A(\pi'w),\ B(\pi'w).
+\]
+Indeed the tests carry only fixed extra translations and
+conjugations, which preserve the hypotheses and the required
+orthogonality. The two grid and sector restrictions give a
+fixed intersection of the allowed kind, splitting into fixed
+residue classes as necessary. A zero-area intersection costs
+$o(1)$. For nonproportionality, the zero directions of $A$
+are a pair of perpendicular lines, and those of $B$ are
+rotated through $\pi/4$ from them, as is seen from
+$\cos(2\theta)\pm\sin(2\theta)$. Thus proportionality would
+require $\pi/\pi'$ to point along an axis or a diagonal.
+Its norm would be a rational square or twice one, impossible
+for the ratio of two distinct odd primes. This proves the
+vanishing by first letting $L$ tend to infinity and then
+choosing $H$ arbitrarily large. The proof made no approximation
+at all of the $C$-test.
+
+Now decompose both endpoint tests into their $\mathcal P_S$
+parts and remainders. These are bounded and still satisfy
+\textup{(a)} and \textup{(b)} by restriction of spectral
+measures. This proves \eqref{eq:apflatred}. Partial summation
+gives the logarithmic version.
+The same proof, now using the last assertion of
+Lemma~\ref{lem:apmany}, gives
+\begin{equation}\label{eq:aphred}
+ \mathbb E\int T_A F\,T_B G\,T_C H_0\,d\mu
+ =
+ \mathbb E\int T_A F_{\mathcal H_S}\,
+             T_B G_{\mathcal H_S}\,T_C H_0\,d\mu +o(1)
+\end{equation}
+if $F,G$ only satisfy \eqref{eq:apnets} on their whole
+spectral measures, regardless of \textup{(a)}.
+
+Finally take $F=G=H_0=1_E$ and $f=F_{\mathcal P_S}$. Use
+the logarithmic averages in family \textup{(I)}. By
+\eqref{eq:apflatred} and \eqref{sqan:close} the triple average
+equals
+\[
+            \mathbb E_{Y,R}\int (T_A f)^2 T_C F\,d\mu+o(1)
+\]
+in the same successive sense as in Section~\ref{sqan:section}.
+The non-error term is at least
+\[
+        \frac1a\left(\mathbb E_{Y,R}
+                            \int T_Af\,T_CF\,d\mu\right)^2
+      = \frac1a\left(\mathbb E_{Y,R}
+                            \int T_Af\,T_Cf\,d\mu\right)^2
+\]
+by Cauchy--Schwarz and invariance of the factor. By
+\eqref{sqan:mult} and the finite-scale sum of squares in the
+proof of Theorem~\ref{sqan:recurrence}, the last pair average
+can be made at least $a^2-o(1)$ simultaneously with arbitrarily
+small errors. In that argument $\sigma_f(\{1\})\ge a^2$ and
+$\|f\|_2^2\le a$. This proves the asserted $a^3$ bound.
+\end{proof}
+
+
+\subsection{Logarithmic lower bounds and affine extensions}
+\label{sec:aploglower}
+
+There is a useful strengthening of the existence statements. For a
+nonnegative bounded test $F$ on a system write
+\[
+  D_R(F)=\frac1{\log R}\sum_{\substack{0<n<m/4\\m^2+n^2\le R^2}}
+   \frac1{m^2+n^2}\int T_AF\,T_BF\,T_CF\,d\mu .
+\]
+\begin{corollary}\label{cor:aploglower}
+In Theorem~\ref{thm:apflat}, $\liminf_{R\to\infty}D_R(1_E)>0$.
+This conclusion also holds on any affine extension
+\[
+         T_q(u,x)=(T_q u,q^2x+a(q,u))
+\]
+as in Theorem~\ref{thm:sqaffine} of a standard system $U$
+where all bounded tests satisfy \textup{(a)} and \textup{(b)}.
+In the affine case it holds for every nonnegative bounded test
+of positive integral on the extension.
+\end{corollary}
+\begin{proof}
+For the first assertion, if the lower limit were zero, take
+a sequence of increasing integer scales on which $D_R$ tends
+to zero. Integer scales suffice by positivity and comparison
+to the preceding integer. We may require all scales in the
+proof of Theorem~\ref{thm:apflat} to be in this sequence.
+For any fixed $Y$, the corresponding average on
+\eqref{sqan:grid} tends to zero along it, by nonnegativity
+and comparison with $D_R$ up to a fixed factor depending on $Y$.
+The recursive choice of scales can therefore make all those
+triple averages arbitrarily small, contradicting the positive
+bound from the sum of squares.
+
+For the affine assertion suppose instead that $D_R$ for the
+test on the extension tends to zero on such a sequence.
+We first verify two properties of the base.
+
+\smallskip
+\noindent\emph{Rigidity.}
+There are distinct $r_j\in D$ with $T_{r_j}$ tending strongly
+to the identity on $L^2(U)$. Indeed, fix any finite collection
+of bounded tests and tolerance $\delta>0$. For each spectral
+measure use \eqref{eq:apnets} for the whole measure, using
+the chosen normalization $w_\xi$ on both parts. This is
+possible on the part with countably many cosets by
+\eqref{eq:apflat} and Markov's inequality. Take $\epsilon$
+so small that the total discarded reciprocal mass for the
+finite collection is less than $(\log 2)/4$ and the
+approximation errors are much smaller than $\delta$.
+Discard also spectral mass arbitrarily small for each test
+so that all moduli and exponents under consideration are bounded
+by a common constant. For large $X$ the available primes
+$p\in S\cap(X,X^2]$ have reciprocal sum bounded below by a
+positive constant, by the prime number theorem. Classify them
+by a choice of approximating centre for each test, by residues
+modulo the common multiple of all retained moduli and by
+$\log p$ in intervals of a fixed sufficiently small length.
+There are $O(\log X)$ classes, whereas there are $\gg X$
+available primes. Thus some distinct $p,p'$ give
+$\|T_p f-T_{p'}f\|_2<\delta$ for all the tests, by the
+spectral formula and uniform closeness of their $w_\xi$ on
+the retained spectrum. Take $r_j=p/p'$ at successively
+disjoint prime ranges with decreasing errors on a dense list.
+This proves rigidity. It persists on every finite joining
+of copies of the base by approximation with bounded products.
+
+\smallskip
+\noindent\emph{Joint laws.}
+On $\mathcal P_S(U)$ apply the joining assertion of
+Theorem~\ref{sqan:recurrence} in family \textup{(I)}.
+Again take every scale in the prescribed sequence. At the
+recursive selection of larger scales require also that the
+weighted triple averages on the extension for the specified
+test be below $1/\ell$ at every edge. This is possible by
+the fixed-$Y$ comparison in the first paragraph.
+By \eqref{eq:apflatred} we can in the same selection impose
+errors below $1/\ell$ for projecting both endpoint tests on
+the first $\ell$ members of a countable determining list on
+$U$. After this projection we may always project the middle
+test as well, by the factor property. Thus in each limiting
+edge law on $U$ all three states are independent over their
+prescribed $\mathcal P_S(U)$ coordinates, with the respective
+conditional laws. Take a simultaneous subsequential limit also
+on the extension, with zero triple integral on each edge.
+
+Consequently for any $k,m$ we can take a joining of $km$ base
+points $u_{i,a}$, $1\le i\le k$, $1\le a\le m$, such that
+each triple
+\begin{equation}\label{eq:sqdblowup}
+            (u_{j,a},u_{j,b},u_{i,c})\qquad
+            (i<j,\ a<b,\ 1\le c\le m)
+\end{equation}
+has one of these base laws. Namely take $m$ conditionally
+independent lifts above each of the $k$ points of the
+$\mathcal P_S$-joining, independently across rows.
+Use the corresponding extension law for each triple separately.
+
+\smallskip
+\noindent\emph{Cancellation of the affine translation terms.}
+As in the proof of Theorem~\ref{thm:sqaffine}, take the
+positive-measure set $E\subset U$ and the finite list of
+frequencies from \eqref{eq:sqdprofiles}--\eqref{eq:sqdnegative}.
+The rigidity calculation applies by the first property above.
+For every triple in \eqref{eq:sqdblowup} with all three
+vertices in $E$ record a witnessing frequency $v$ and a
+small arc of the negative half-circle containing the phase of
+its atom. Take the arcs from a fixed finite partition into
+pieces of diameter below $1/6$. The translation part of that
+atom is the combination with coefficients $1,1,-2$ of the
+three corresponding base cocycles projected by $\pi_v$.
+
+For large $k,m$ there is a sample with many rows each having
+many retained vertices. Indeed take a sample with at least
+$km\nu(E)$ such vertices by expectation. At least
+$k\nu(E)/2$ rows contain at least $m\nu(E)/2$ of them.
+Keep $M$ vertices on each such row in increasing order for a
+large fixed $M$. Colour each pair of rows by its entire array
+of colours on $[M]$ for the three local indices $(c,a,b)$.
+With $k$ large enough graph Ramsey gives three rows $i<j<l$
+having the same array. On strictly increasing triples $c<a<b$
+of local indices this common array gives a colouring of triples
+from $[M]$. Choose $M$ large enough at the outset that Ramsey
+gives six increasing indices
+\[
+                c<a_1<a_2<a_3<b_1<b_2
+\]
+all of whose triples have the same colour.
+
+Write $\phi_{ij}(a,b;c)$ for the atom at the common frequency,
+in the order of \eqref{eq:sqdblowup}. The expression
+\begin{align*}
+ &\phi_{ij}(a_1,a_2;c)+\phi_{ij}(a_1,a_3;c)
+       -\phi_{ij}(a_2,a_3;c)\\
+ &\qquad +\phi_{jl}(b_1,b_2;a_1)-\phi_{il}(b_1,b_2;c)
+\end{align*}
+vanishes. Indeed on the invariant joint domain for these atoms
+all translation parts cancel, vertex by vertex. The combination
+transforms homogeneously, so is zero by the rigidity property.
+But the sum of its five coefficients is one. If all five unit
+phases are within distance $1/6$ of a common point in the
+negative half-circle, the product with these signed exponents
+is within $5/6$ of that same point, hence cannot be one. This
+contradiction proves the assertion.
+\end{proof}

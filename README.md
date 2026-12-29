@@ -1,15 +1,26 @@
 # Pythagorean triples and finite colourings
 
-**Research draft for independent checking.** The [full manuscript](pythagorean-triples.pdf) proposes a proof for every finite number of colours. Theorem 37.9 in [Section 37](sections/sensors.tex) gives the partition regularity claim and its measure-theoretic strengthening. The argument is provisional and needs independent mathematical review.
+**Research draft for independent checking.** Start with [Partition regularity of Pythagorean triples](finite-colours.pdf). Theorem 1.1 proposes a proof for every finite number of colours and a strengthening for probability-preserving actions of the positive rationals. The argument is provisional and needs independent mathematical review.
 
-- [Full manuscript](pythagorean-triples.pdf) and [LaTeX source](main.tex)
-- [Shorter three-colour proof](three-colours.pdf) and [LaTeX source](three-colours.tex)
-- Both versions use the same [source sections](sections).
+- [Standalone finite-colour proof](finite-colours.pdf) and [single-file LaTeX source](finite-colours.tex)
+- [Full manuscript with inverse theorems](pythagorean-triples.pdf) and [LaTeX source](main.tex). The finite-colour claim here is Theorem 37.9 in [Section 37](sections/sensors.tex).
+- [Separate three-colour proof](three-colours.pdf) and [LaTeX source](three-colours.tex) share the early [source sections](sections) of the full manuscript.
 - [Three squares in arithmetic progression](squares.pdf) and [LaTeX source](squares.tex) address a separate multiplicative-density question.
 
 ## The finite-colour argument
 
-The proof uses the common weighted average from Leng's two-colour result. For arbitrary finite colourings the main task is to understand the extra correlations that survive after the pair estimates.
+The proof uses the common weighted average from Leng's two-colour result. For arbitrary finite colourings the main task is to understand the extra correlations that survive after the pair estimates. The standalone proof combines the two characteristics in several steps and omits the separate three-colour and inverse-theorem applications. Its section numbers differ from those in the full manuscript.
+
+| Standalone sections | Main step |
+| --- | --- |
+| 2–4 | Construct a weighted joining and a tower of factors with two relative mixing estimates. |
+| 5–7 | Use the crossing argument for Rokhlin's problem to describe conditional triple correlations by matched phase lines. |
+| 8 | Show that avoidance forces a match between distinct labels on a finite list. |
+| 9–14 | Classify the linear relations needed when multiplication is respected up to factors in a finite set, assuming a scalar result in positive characteristic. |
+| 15–16 | Construct the action on labels and use its arithmetic to exclude the required matches. |
+| 17–18 | Prove the remaining scalar result by comparing field degrees, then deduce the claim for integer colourings. |
+
+The corresponding route through the full manuscript is as follows.
 
 1. Sections 4–9 give the pair estimates, the tower of factors and a conditional inverse theorem. Theorem 9.1 describes triple correlations by matched phase lines on an extension.
 2. Sections 26–27 refine the description on ergodic components. If the monochromatic probability were zero, two different entries on a finite list of phase lines would have to match in a specified region.
@@ -53,7 +64,8 @@ The [separate note](squares.pdf) asks whether positive upper density along a mul
 - [Theorem 2.2](squares/elementary.tex) gives an unconditional bound of $7/11$ using four triples. Sections 3 and 4 include prime support criteria, a finite check for completely multiplicative signs, and an exact identity theorem for arbitrary abelian group targets.
 - [Theorem 5.1](squares/analytic.tex) proves recurrence at all positive densities under either of two spectral assumptions. One allows arbitrary behaviour at primes congruent to 3 and 5 modulo 8. A second uses a degree-eight parametrization and an extra approximation assumption only at primes congruent to 1 modulo 8.
 - [Theorem 6.1](squares/affine.tex) gives recurrence for affine extensions by square dilations over systems satisfying either hypothesis.
-
+- [Theorem 7.1](squares/sieve.tex) allows some aperiodic spectrum. It uses a sieve for several real quadratic forms and Gaussian rotations to leave the middle term unrestricted.
+- [Section 8](squares/exceptional.tex) gives a countable list of possible exceptional joint eigenvalues for each fixed finite grouping of the split primes. In particular, for rotations on the circle, recurrence holds outside at most countably many choices of the vector of rotation angles.
 
 ## Reproducing the files
 

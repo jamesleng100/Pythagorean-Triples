@@ -3,7 +3,11 @@ PYTHON ?= python3
 SOURCES := main.tex $(wildcard sections/*.tex)
 
 .PHONY: all check
-all: pythagorean-triples.pdf three-colours.pdf squares.pdf
+all: pythagorean-triples.pdf three-colours.pdf finite-colours.pdf squares.pdf
+
+finite-colours.pdf: finite-colours.tex
+	$(MAKE) --no-print-directory build/finite-colours.pdf
+	cp build/finite-colours.pdf $@
 
 squares.pdf: squares.tex $(wildcard squares/*.tex)
 	$(MAKE) --no-print-directory build/squares.pdf
@@ -19,7 +23,9 @@ three-colours.pdf: three-colours.tex $(SOURCES)
 	$(MAKE) --no-print-directory build/three-colours.pdf
 	cp build/three-colours.pdf $@
 
-build/%.pdf: %.tex $(SOURCES)
+build/main.pdf build/three-colours.pdf: $(SOURCES)
+
+build/%.pdf: %.tex
 	mkdir -p build
 	@set -e; for round in 1 2 3; do \
 	  $(PDFLATEX) -interaction=nonstopmode -halt-on-error -output-directory build $< > build/$*.out.log || \
