@@ -43,6 +43,7 @@ check:
 	$(PYTHON) checks/prime_descent.py
 	$(PYTHON) checks/square_signs.py
 	$(PYTHON) checks/square_diagonal.py
+	$(PYTHON) checks/square_rectangle.py
 	$(PYTHON) checks/square_local.py
 
 build/square-thirds: checks/square_thirds.cpp

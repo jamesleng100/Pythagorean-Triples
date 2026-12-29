@@ -800,7 +800,7 @@ convergence as well.
 
 \begin{theorem}\label{thm:apfinlist}
 Fix the partitions above, and $0<\alpha\le1$. There is a
-list $\Lambda$ of at most $512 b^2\alpha^{-12}$ nontrivial
+list $\Lambda$ of at most $768b^2\alpha^{-6}$ nontrivial
 $P$-cosets, independent of the system, with the following
 property. Let $F=1_E$ have mean $a\ge\alpha$. Suppose
 \[
@@ -808,32 +808,64 @@ property. Let $F=1_E$ have mean $a\ge\alpha$. Suppose
                      \qquad\text{within every class}.
 \]
 If $E$ is avoiding, its spectral measure gives mass at least
-$a^5/(8b)$ to the union of the listed cosets. For exact
+$a^2/(5\sqrt b)$ to the union of the listed cosets. For exact
 equalities within each class the size bound improves to
-$32 b^2\alpha^{-12}$.
+$48b^2\alpha^{-6}$.
 \end{theorem}
 
 \begin{proof}
-Take $\tau=\alpha^6/(16\sqrt b)$. List the nonzero
-coordinates in pairs with $|m(\chi,\psi)|\ge\tau$.
-There are at most $2b/\tau^2$ such coordinates.
-By H\"older the sum over pairs with $|m|<\tau$ has modulus
-at most $(\tau^2 b)^{1/4}=\alpha^3/4$. The term at $(0,0)$
-is $\int\mathbb E(F\mid\mathcal P)^3\,d\mu\ge a^3$.
-By avoidance and \eqref{eq:apneterror} the whole sum has
-modulus at most $\alpha^3/4$. The remaining pairs must
-therefore contribute at least $a^3/2$ in modulus. On these
-pairs
+Put $f=F_0$ and $w=\min(1,\alpha/f)$, taking $w=1$ where $f=0$.
+By avoidance,
+\eqref{eq:apneterror} and positivity of the modified joining,
 \[
- \sum |c(\chi,\psi)|^2
- \le 2\sum_{\chi\in\Lambda}\|F_\chi\|_2^2
-                           \sum_\psi\|F_\psi\|_2^2
- \le 2a\,\sigma_F\left(\bigcup_{\chi\in\Lambda}\chi P\right)
+       0\le\widetilde J(wF,F,F)
+            \le \widetilde J(F,F,F)\le \alpha^3/4 .
 \]
-by using the third test $F$ without projecting it, and
-Cauchy--Schwarz. The squared modulus of the contribution is
-at most $b$ times this bound, proving the assertion. Under
-exact equalities use $\tau=\alpha^6/(4\sqrt b)$.
+The last term can be replaced by zero in the exact case.
+Multiplication by the bounded $\mathcal P$-test $w$ commutes
+with each coset projection, by the product property and
+orthogonality. Thus the expansion has coefficients
+$\int w F_\chi F_\psi F_{-\chi-\psi}\,d\mu$.
+Pointwise the array $F_\chi F_\psi F_{-\chi-\psi}$ has
+$\ell^{4/3}$ norm at most $f^{3/2}$ by the proof of
+Lemma~\ref{lem:apbrunsymbol}, retaining $f$ instead of 1 in
+\eqref{eq:apcosetbessel}. Also $|F_\chi|\le f$ by the
+twisted ergodic averages and positivity of $F$.
+
+Let $\Lambda$ contain all nonzero coordinates of
+$(\chi,\psi,-\chi-\psi)$ when
+\[
+      |m(\chi,\psi)|\ge\tau,\qquad
+      \tau=\alpha^3/(16\sqrt b)
+\]
+in the approximate case. In the exact case take
+$\tau=\alpha^3/(4\sqrt b)$. Then
+$|\Lambda|\le3b/\tau^2$. The omitted terms cost at most
+\[
+       (\tau^2b)^{1/4}\int w f^{3/2}\,d\mu
+           \le (\tau^2b)^{1/4}\alpha\sqrt a
+\]
+by H\"older and Cauchy--Schwarz.
+The zero-frequency contribution is
+\[
+      \int wf^3\,d\mu\ge \alpha a^2-\tfrac4{27}\alpha^3
+\]
+since $t^2(1-t)\le4/27$ on $[0,1]$.
+In either case the retained terms other than $(0,0)$ therefore
+contribute at least $(19/54)\alpha a^2$ in modulus.
+
+At least two coordinates of each such triple are in $\Lambda$.
+Put $s=\sum_{\chi\in\Lambda}|F_\chi|^2$.
+For each of the three possible choices of two coordinates
+they determine the remaining one, whose coefficient is bounded
+by $f$. Thus the squared $\ell^2$ norm of the array of products
+on these terms is at most $3f^2s^2$ pointwise.
+By Cauchy--Schwarz their contribution has modulus at most
+\[
+        \sqrt{3b}\int wfs\,d\mu
+              \le\sqrt{3b}\,\alpha\int s\,d\mu .
+\]
+This proves the claim since $19/(54\sqrt3)>1/5$.
 \end{proof}
 
 In particular for a fixed grouping of $L_+$ into finitely
@@ -991,3 +1023,107 @@ Finally eigenfunctions for distinct frequencies are orthogonal
 in a separable space. This gives countability of the excluded
 scales for any fixed flow.
 \end{proof}
+
+\subsection{Capturing more spectral mass with a larger list}
+
+
+
+A larger finite list recovers almost the whole mass lower bound
+in the exact case, and an absolute proportion even in the
+approximate case.
+
+\begin{proposition}\label{prop:apfinlarge}
+Under the hypotheses of Theorem~\ref{thm:apfinlist}, fix
+$0<\delta\le1$. Put
+\[
+ N=\left\lceil\frac{6b^{1/4}}{\delta\alpha^{3/2}}\right\rceil,
+ \qquad r=\left\lceil\frac{48 b^2}{\delta^4\alpha^6}\right\rceil .
+\]
+There is a list of at most $(2N-1)^r$ nontrivial cosets carrying
+spectral mass at least $(1/2-\delta)a^2$ in the exact case.
+In the approximate case the list constructed with $\delta=1/8$
+carries mass at least $a^2/6$.
+\end{proposition}
+\begin{proof}
+Use the same definition of $\Lambda$ as in
+Theorem~\ref{thm:apfinlist}, now with
+$\tau=\delta^2\alpha^3/(4\sqrt b)$, so $|\Lambda|\le r$.
+Write $\lambda_1,\ldots,\lambda_d$ for its elements.
+Let $v$ be the distribution on $G$ of the sum of independent
+uniform multiples $j_i\lambda_i$ for $0\le j_i<N$.
+For $\gamma\in G$ put
+\[
+          \theta_\gamma=\sum_{\eta\in G}
+                     \sqrt{v(\eta)v(\eta+\gamma)} .
+\]
+The coefficients belong to $[0,1]$, equal one at zero, are
+symmetric, and vanish outside at most $(2N-1)^d$ elements.
+For $\gamma=\lambda_i$ we have $\theta_\gamma\ge1-1/N$ by
+the common mass under a unit shift of the $i$th integer.
+Take the nonzero elements of this support for the list.
+
+Set $h=\sum_\gamma\theta_\gamma F_\gamma$. Then $0\le h\le1$
+and $\mathbb E(h\mid\mathcal P)=f$. For positivity, on the
+subgroup generated by the primes of $L$ above a threshold $M$,
+average $T_q F$ over a F\o lner sequence with weight
+\[
+            \left|\sum_\eta\sqrt{v(\eta)}\,\eta(q)\right|^2 ,
+\]
+using the chosen representatives of the cosets.
+Distinct representatives from this sum remain distinct
+on every such subgroup, so the weight has mean one. The
+$L^2$ limit of the weighted averages therefore belongs to
+$[0,1]$. Letting $M$ tend to infinity gives exactly $h$ by
+the twisted mean ergodic theorem, since a quotient of two
+representatives agrees with the chosen representative of
+their difference on all sufficiently late prime subgroups.
+
+As earlier, put $f=F_0$. Take $0<c\le1$, $\beta=c\alpha$ and $w=\min(1,\beta/f)$.
+The argument of Theorem~\ref{thm:apfinlist}
+and the bound $\sum|m(\chi,\psi)|^4\le b$ give
+\[
+ \begin{split}
+ |\widetilde J(wh,h,h)-\widetilde J(wF,F,F)|
+ &\le\left((\tau^2 b)^{1/4}+3 b^{1/4}/N\right)
+                                  \int w f^{3/2}\,d\mu\\
+ &\le \delta\beta a^2 .
+ \end{split}
+\]
+Indeed one multiplies each product coefficient by the product
+of the three corresponding $\theta$ values. Its change is at
+most $3/N$ times the original modulus at every retained pair,
+and at most the original modulus elsewhere.
+
+
+For $x,y,z\ge0$ one has
+\[
+    2xyz+x^2+y^2+z^2-3(x+y+z)+9/2\ge0 .
+\]
+For $z\ge1$ use $x^2+y^2+2xyz\ge(x+y)^2$ and complete the
+squares. For $z\le1$ use $(1+z)(x+y)^2/2$ instead as the
+lower bound. Minimizing in $x+y$ leaves
+$z(2(z-1)^2+1)/(2(1+z))\ge0$.
+
+Under the modified joining the three $\mathcal P$-coordinates
+coincide since all primes used are in $L$ above $M$. Apply
+the last inequality to the three values of $h/f$ conditionally
+on this common coordinate where $f>0$. Each has conditional
+mean one, so with $s=\mathbb E((h-f)^2\mid\mathcal P)$ we get
+\[
+ \widetilde J(wh,h,h)
+  \ge\int w\left(\tfrac34 f^3-\tfrac32 fs\right)\,d\mu
+  \ge\tfrac34\left(\beta a^2-\tfrac4{27}\beta^3\right)
+                 -\tfrac32\beta\int s\,d\mu .
+\]
+Here $h=0$ almost surely on $\{f=0\}$. The integral of $s$
+is bounded by the spectral mass on our list, by orthogonality.
+Writing $e=\widetilde J(F,F,F)$, we have
+\[
+ \int s\,d\mu
+    \ge\left(\tfrac12-\tfrac{2c^2}{27}
+                 -\tfrac23\delta-\frac{2e}{3c\alpha^3}\right)a^2 .
+\]
+For $e=0$ take $c=\delta$. For $e\le\alpha^3/4$ take $c=1$
+and $\delta=1/8$, giving $19a^2/108>a^2/6$.
+\end{proof}
+
