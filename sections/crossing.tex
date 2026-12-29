@@ -1,0 +1,177 @@
+\section{The operator argument at a crossing}\label{sec:crossing}
+
+We use the three-slot case of the operator argument of
+OpenAI~\cite[\S4, in particular Proposition 4.8]{OAI} on Rokhlin's
+multiple-mixing problem. We give details here to specify all the
+conditional independence needed for the application. Neither a
+mixing theorem for a single transformation nor an extension of such
+a theorem to $D$ is being assumed.
+
+Let $\lambda$ be a law of $(x_1,x_2,x_3)$ with independent pairs,
+with the three marginal laws possibly different. Following
+\cite{OAI}, call the closed span in the $i$th $L^2$ space of
+\[
+ \mathbb E_\lambda(g(x_j)h(x_k)\mid x_i),\qquad \{i,j,k\}=\{1,2,3\},
+\]
+the \emph{active space}. An \emph{exact line} is the line through
+a phase $\chi_i$ appearing in a relation
+\begin{equation}\label{eq:exactline}
+ \chi_1(x_1)\chi_2(x_2)\chi_3(x_3)=c,\qquad |c|=1
+ \quad\lambda\text{-almost surely}.
+\end{equation}
+All phases are complex of modulus one. Each exact line lies in the
+active space. Exact lines at one position form a countable abelian
+group under multiplication modulo constants, with distinct members
+orthogonal. The two partner lines in \eqref{eq:exactline} are unique,
+and the matching is an isomorphism of groups. Indeed the three
+absolute means satisfy $a_i=a_j a_k$, so are all zero or all one.
+Apply this dichotomy to quotients of relations and use separability.
+
+\begin{proposition}[Operator square, {\cite[\S4]{OAI}}]\label{prop:cross}
+Suppose there is a square of nine random variables, in three rows
+and three columns, with the following properties in every ordering
+of its rows and columns.
+\begin{enumerate}
+\item Each row and each column has independent pairs.
+\item Given one whole row, any two columns are independent, each
+with its own column law conditioned on the cell in the given row.
+\item For a cell off the given row, its conditional law given that
+row and the two columns missing the cell is the law in its own
+row given the other two cells of that row.
+\end{enumerate}
+At every cell the row-active and column-active projections commute.
+Their intersection of ranges is spanned by the lines exact for
+both laws at that cell.
+\end{proposition}
+
+\begin{proof}
+Use the layout
+\[
+ \begin{array}{c|cc}
+ z&c&d\\\hline
+ x&a&b\\
+ y&e&f
+ \end{array}
+\]
+and write the lower square of conditional-expectation operators as
+\[
+ \begin{array}{ccc}
+ L^2(a)&\xleftarrow{\ F(x)\ }&L^2(b)\\
+ \big\uparrow{\scriptstyle K(c)}&&\big\uparrow{\scriptstyle N(d)}\\
+ L^2(e)&\xleftarrow{\ G(y)\ }&L^2(f).
+ \end{array}
+\]
+Thus $F(x)$ sends a function of $b$ to its conditional expectation
+given $a$ in the second row with $x$ fixed. The independent pairs
+make these contractions between fixed Hilbert spaces. Reversal is
+adjunction. The pairs $(x,y)$ and $(c,d)$ are independent given $z$,
+with all four single marginals independent of $z$, by the first two
+hypotheses. In particular any three of $x,y,c,d$ have product law.
+
+Given $z,x,y,c,d$, the two column pairs $(a,e),(b,f)$ have their
+own laws conditioned on $c,d$, respectively. The operator between
+their $L^2$ spaces restricts on functions of $b,f$ to $F,G$
+respectively, and its adjoint restricts on functions of $a,e$ to
+$F^*,G^*$, by the third hypothesis. Computing the cross inner
+products of functions of $a,f$, and then of $b,e$, therefore gives
+\begin{equation}\label{eq:rect}
+ FN=KG,\qquad F^*K=NG^* .
+\end{equation}
+All operator assertions use countable dense sets of tests on separable
+Hilbert spaces, so are simultaneous outside null sets.
+
+The smallest closed subspace containing the ranges of almost every
+$F(x)$ is the row-active space at $a$. Indeed the generating
+contractions are $\int w(x) F(x)h\,d\mu_x$ and one can vary $w,h$
+in testing orthogonality. This holds on each oriented edge of the
+square. By $FN=KG$ the operator $K(c)$ maps the row-active space
+at $e$ into that at $a$, since $c,y$ are independent. The adjoint
+of the second identity gives the reverse assertion for $K(c)^*$.
+Thus $K$ intertwines the row-active projections. Similarly $F$
+intertwines the column-active projections, using independence of
+$x,d$ and $x,c$. The same arguments work on all edges. Consequently
+the row projection at $a$ preserves the essential closed range span
+of $K$, so commutes with the column projection.
+
+Denote the intersection spaces by $D_v$ at each cell $v$. They are
+closed under conjugation. Each edge intertwines the projections onto
+the intersections, since it already has range in its own active
+space and kills the inactive space at its source. On restricting
+all edges to these intersections, the essential closed range spans
+are the entire targets, also for reverse edges. This follows by
+projecting the original spanning statements. One more consequence
+is that contractions onto $v$ of product tests in the other two
+intersection spaces of its row span $D_v$ and belong to $D_v$.
+Indeed the projection on the output can be moved to either input
+by the integral formula for contractions and the intertwining,
+and hence to both by idempotence. This argument extends from bounded
+tests by the bound $\|\mathbb E(gh\mid v)\|_2\le\|g\|_2\|h\|_2$
+from pair independence. It applies also to columns.
+
+Work now on the intersections. From \eqref{eq:rect} we get
+\[
+ KK^* F=F NN^*,\quad K^*K G=G N^*N,\quad
+ F^*F N=N G^*G,\quad FF^* K=K GG^* .
+\]
+All eight positive squares are fixed operators. For example in the
+first equation vary $c$ with $x,d$ fixed, using the product law.
+The difference of two values of $KK^*$ kills the ranges of almost
+all $F$, so is zero. The adjoint gives the assertion for $NN^*$,
+and the other identities give the rest. These squares are injective
+by the essential range spans of the operators and their adjoints.
+The polar parts $A(x),B(y),C(c),D(d)$ of $F,G,K,N$ are therefore
+unitaries, and
+\[
+ AD=CB .
+\]
+In fact $|F|N=N|G|$ by functional calculus, so $AN=KB$ by dense
+range of $|G|$. Taking polar parts proves the identity. The polar
+parts are measurable by strong approximation, for example using
+$F(F^*F+\epsilon)^{-1/2}$.
+
+For clarity we include the normalization of this unitary identity.
+Use the strong topology on unitaries. For a typical fixed $z_0$
+the identity holds on the product of the two conditional pair
+supports by continuity and conditional independence. Choose a pair
+from each support, and identify the four Hilbert spaces by these
+reference unitaries. The identity makes the identifications consistent.
+Thus both pair supports at $z_0$ contain $(1,1)$. Holding one pair
+there shows that the other pair is diagonal throughout its support,
+in both directions. The individual marginals are independent of $z$,
+so $A,B$ have a common law $\rho$, and $C,D$ a common law $\sigma$.
+Their supports contain the identity and commute with one another.
+
+For general $z$, condition on $z,C,D$. The laws of $A,B$ are both
+$\rho$, so $\rho=C\rho D^{-1}$. Unconditionally $C,D$ are independent,
+so this holds for every pair in $\operatorname{supp}(\sigma)^2$ by
+continuity. Likewise $\sigma=A\sigma B^{-1}$ throughout
+$\operatorname{supp}(\rho)^2$. Taking one entry to be the identity
+shows that the two supports coincide and are preserved by all their
+own left translations. Thus their common support is an abelian
+group $G$ of unitaries with invariant probability $\rho$. Conditional
+independence and the identity give
+\[
+ AB^{-1}=CD^{-1}=h(z)
+\]
+for a measurable $G$-valued function $h$. Indeed the two ratios are
+conditionally independent and equal.
+
+The group has a simultaneous eigenbasis. Average the conjugates of
+any positive injective trace-class operator by $\rho$. The result
+is still positive, injective and trace-class, and commutes with $G$.
+Diagonalize the commuting unitaries on its finite-dimensional positive
+eigenspaces. Products of integer powers of finitely many of the
+diagonal coordinates of $h(z)$ span $L^2(\sigma(h(z)))$ by
+trigonometric approximation and increasing conditional expectations.
+Each of these phases is exact in both directions at $z$, by the
+two expressions for $h$.
+
+Finally $D_x\subseteq L^2(\sigma(A(x)))$ because its spanning
+contractions from $D_a,D_b$ are coefficients of $F(x)=A(x)|F|$
+with $|F|$ fixed. Likewise $D_y\subseteq L^2(\sigma(B(y)))$.
+Conditionally on $z$ the pair $(A,B)$ has law $(h(z)U,U)$ with
+$U$ of law $\rho$. Thus the contractions from $D_x,D_y$ onto $z$
+are functions of $h(z)$, giving $D_z\subseteq L^2(\sigma(h(z)))$.
+This proves the spanning claim at $z$ and hence at every cell.
+\end{proof}
+

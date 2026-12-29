@@ -1,0 +1,146 @@
+\section{A weighted joining with one structured test}\label{sec:weighted}
+
+Here we use the common family of averages introduced by
+Leng~\cite[\S\S2--3]{Leng}. The same parameters allow us to apply
+a consequence of the pair argument to products of tests.
+Write $\mathcal I$ for the invariant factor.
+For $6\le r<K<Y$, independently sample
+\[
+ q_1=\prod_{p\le r}p^{e_p},\quad r<e_p\le3r/2,\qquad
+ q_2=\prod_{r<p\le K}p^{e_p},\quad K<e_p\le3K/2
+\]
+with uniform integral exponents. Put $Q=\prod_{p\le Y}p^{4Y}$.
+Choose $0\le b<Q$ by the Chinese remainder theorem as follows.
+\begin{itemize}
+\item At the primes up to $r$ require $b\equiv q_1/2\bmod q_1^2/2$.
+\item At $r<p\le K$ take $b\equiv1+p^{e_p}\bmod p^{e_p+1}$.
+\item At $K<p\le Y$ avoid the roots of $b(b^2-1)(b^2+1)\bmod p$.
+\end{itemize}
+Let $u=Qm+1$, $v=Qn+b$. On $m,n\in[N]$ put the probability weights
+proportional to
+\[
+ (m/n)\,{\bf1}_{[L,2L]}(\log(m/n)),\qquad L\ge2 .
+\]
+These choices ensure $u>v$ on the support. Use $\mathbb E_*$ for the
+joint average. Statements of convergence mean that the successive
+$\limsup$ of the absolute error is zero, taking
+$N,Y,K,r,L$ to infinity \emph{in this order}. This convention also
+applies to vector norms. With $L$ and the arithmetic parameters fixed,
+the weighted average on the square is approximated by finite linear
+combinations of the sector averages of Section~\ref{sec:mixed}.
+Indeed the shift in the ratio from $m/n$ to $u/v$ is asymptotically
+negligible away from $n/N=0$, and the piecewise continuous weight has
+positive integral. On the unit square its integral is $L/2$, by the
+substitution $s=\log(m/n)$ with $m$ fixed in the corresponding continuous
+integral.
+
+\begin{theorem}\label{thm:weighted}
+The spectral subspace of $\mathscr F$ is an invariant factor
+$\mathcal F$. For bounded $U,V,W$, if at least one belongs to
+$L^2(\mathcal H)$, then
+\begin{equation}\label{eq:weighted}
+ \mathbb E_*\int T_{P_1}U\,T_{P_2}V\,T_{P_3}W\,d\mu
+ \ \longrightarrow\
+ \int U_{\mathcal I}\,V_{\mathcal F}\,W_{\mathcal F}\,d\mu .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+First we detail the required phase estimates. At every $\xi\in\mathscr P$
+use \eqref{eq:pret}. Once $r$ is sufficiently large for $\xi$, $d\mid q_1$.
+The parts of $P_1,P_2,P_3$ supported on primes $\le Y$ are exactly
+$q_1,q_2,1$ respectively, and
+\[
+ P_1/q_1\equiv 1,\qquad P_2/q_2\equiv q_2^{-1},\qquad
+ P_3\equiv1\pmod {q_1}.
+\]
+In particular the character contribution on $P_1/q_1$ is $1$,
+even when $q_1$ is a multiple of the conductor. For $i=1,2$ set
+\[
+ R_1(s)=\frac{2e^{-s}}{1+e^{-2s}},\quad
+ R_2(s)=\frac{1-e^{-2s}}{1+e^{-2s}},\quad
+ \Delta=D_1(Y,N)-D_3(Y,N)=D_2(Y,N)-D_3(Y,N).
+\]
+By Lemma~\ref{lem:conc}, $\xi(P_i/P_3)$ is approximated in mean square
+by
+\begin{equation}\label{eq:crtscalar}
+ e^{i\Delta} R_i(\log(m/n))^{it}\,a_i(q_i),\qquad
+ a_1(q)=\xi(q)q^{-it},\qquad
+ a_2(q)=\xi(q)q^{-it}\overline{\chi(q)} .
+\end{equation}
+The error tends to zero as $N$ then $Y$ tend to infinity with the other
+parameters fixed and $r$ as above. In fact the weight costs only a
+constant depending on $L$, the concentration bound is uniform over
+the fixed grids after taking $\limsup_N$, and $P_i/P_3$ is asymptotic
+to $R_i(\log(m/n))$ in probability on the given sector.
+The drift $\Delta$ may depend on $N$ but is common to the grids.
+
+Let $\mathscr A=\{n\mapsto n^{it}:t\in\mathbb R\}$. If
+$\xi\in\mathscr P\setminus\mathscr A$, the $q_1$ average of $a_1$
+tends to zero as $r\to\infty$, by geometric summation at one prime
+where the phase differs from $p^{it}$. If
+$\xi\in\mathscr P\setminus\mathscr F$, for each sufficiently large
+fixed $r$ one can find such a discrepancy from $\chi(p)p^{it}$ above
+$r$. Thus the $q_2$ average of $a_2$ tends to zero as $K\to\infty$.
+If $\xi\in\mathscr F$, choose the exact model outside finitely many
+primes. For all sufficiently large $r$ one has $a_2(q_2)=1$ and
+$\Delta=0$. Also $R_2(s)^{it}$ tends uniformly to 1 for $s\ge L$
+as $L\to\infty$.
+
+For the pair $2,3$ the scalar ratio average therefore tends to
+$\mathbf 1_{\mathscr F}(\xi)$, using \eqref{eq:scalar} for $\xi$ aperiodic.
+By the spectral theorem and successive applications of reverse Fatou
+to bounded errors, the strong limit of $\mathbb E_* T_{P_2/P_3}$ is
+the orthogonal projection onto this subspace, in the successive sense
+above. It preserves constants and integrals, is positive, and is
+contractive on bounded functions in the supremum norm, since these
+properties hold before the limit. For a bounded function in its range,
+Jensen's inequality for this projection gives that the projection of
+its squared modulus dominates the squared modulus. Their integrals agree,
+so equality holds. Polarization and density of the projections of
+bounded functions give the factor assertion, as in Lemma~\ref{lem:Hfactor}.
+The invariant functions belong to this factor.
+
+By Theorem~\ref{thm:mixed} and the sector approximation, it now suffices
+to prove \eqref{eq:weighted} when all three functions are pretentious.
+Divide the arguments by $P_3$. Write $A_i=T_{P_i/P_3}$ and
+$\mathbb E_{q_i}$ for averaging just one of the two independently
+chosen dilation parameters. Put $U_A=\mathbf 1_{\mathscr A}(T)U$.
+The following estimates are in average squared $L^2$ norm over the
+remaining parameters, or over all parameters in differences where
+the original variable still occurs.
+\[
+\begin{split}
+ A_2 V-\mathbb E_{q_1}A_2 V&\longrightarrow0,\\
+ \mathbb E_{q_1}A_1(U-U_A)&\longrightarrow0,\\
+ A_1 U_A-B(\log(m/n))U_A&\longrightarrow0,\\
+ \mathbb E_{q_2}A_2 V-V_{\mathcal F}&\longrightarrow0 .
+\end{split}
+\]
+Here $B(s)$ is the spectral multiplier $R_1(s)^{it}$ on $\mathscr A$.
+The parameter $t$ is unique since $\log 2/\log 3$ is irrational, and
+the inverse parametrization is Borel by restriction to compact intervals.
+For the first estimate, \eqref{eq:crtscalar} for $i=2$ is independent
+of $q_1$, so it bounds the cell variance. The other three follow from
+the geometric sums, the exact Archimedean formula, and the $\mathscr F$
+case just established. In each case first form the scalar mean square
+errors and then integrate against the spectral measure, using the
+uniform bound 4 and reverse Fatou. No uniformity in $\xi$ is required.
+
+In the integral replace $A_2 V$ by its $q_1$ average, and take the
+$q_1$ average on $A_1 U$. Substitute $B(\log(m/n))U_A$ for the latter,
+then take the $q_2$ average on the former, obtaining $V_{\mathcal F}$
+up to vanishing error. All errors are controlled by Cauchy--Schwarz,
+since $W$ is bounded and the two moving factors have bounded $L^2$
+norms. Finally the limiting distribution of $\log(m/n)$ for fixed
+$L$ is uniform on $[L,2L]$. For $t\ne0$,
+\[
+ \frac1L\int_L^{2L}R_1(s)^{it}\,ds
+ =\frac{2^{it}}{L}\int_L^{2L}e^{-its}\,ds+O_t(e^{-2L})
+ \longrightarrow0.
+\]
+Thus the remaining vector average converges to $U_{\mathcal I}$.
+Projecting $W$ onto $\mathcal F$ in the resulting integral completes
+the proof.
+\end{proof}
+

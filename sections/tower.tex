@@ -1,0 +1,319 @@
+\section{Relative mixing and a tower of factors}\label{sec:tower}
+
+We will need joinings on extensions of a system, and then joinings
+of these joinings. All systems below are standard probability systems
+with an action of $D$. We work modulo null sets. A factor is
+$D$-invariant as a $\sigma$-field. We write $Y|U$ for an extension
+of a factor $U$ and $\eta_u$ for its conditional measures. All the
+actions preserve the corresponding measures, and conditional measures
+are equivariant almost surely by uniqueness of disintegration and
+countability of $D$.
+
+\subsection{Layouts and limits}
+A template is a finite list of indices $Q_i$ of the forms
+\[
+ c|AB|,\qquad c(A^2+B^2),
+\]
+where $c\in D$ and $A,B$ are independent rational linear forms in
+$u,v$, possibly different at different positions. A pair $i,j$ is
+\emph{separated} if the reduced ratio $Q_i/Q_j$ has at least one
+linear factor with exponent $1$ or $-1$ and at most one irreducible
+quadratic factor, of exponent $1$ or $-1$. All three pairs in the
+basic template $(P_1,P_2,P_3)$ are separated.
+
+The following observation will be used repeatedly. For any separated
+pair, and $\xi\notin\mathscr P$,
+\begin{equation}\label{eq:sepscalar}
+ \mathbb E_N \xi(Q_i/Q_j)\longrightarrow0.
+\end{equation}
+It holds on fixed grids and sectors too. Here and throughout we
+discard the $O(N)$ exceptional points of a fixed grid where indices
+vanish. This is again \cite[Theorem 3.1]{FKM2}. Clear denominators,
+cancel common factors and put the appropriate powers of $\xi$ on the
+distinct linear factors. At least one of these phases is aperiodic.
+If there is no quadratic, put a constant test on an auxiliary norm
+form. Signs are immaterial using absolute values.
+
+Fix any countable list of averaging procedures $\tau$. Each uses
+a template with finite index set $I_\tau$ and takes a limit of averages
+of the simultaneous translates by these indices. We allow
+\begin{itemize}
+\item a free ultralimit in $N$ of triangle averages, including any
+subsequence and fixed grids and sectors,
+\item successive ultralimits for the weighted averages of
+Section~\ref{sec:weighted}.
+\end{itemize}
+The same procedures will be used on \emph{all} systems. Each defines
+a joining $J_\tau(Y)$ on $Y^{I_\tau}$, with coordinates $y_i$, by
+\begin{equation}\label{eq:functor}
+ \int \prod_i f_i(y_i)\,dJ_\tau(Y)
+ =
+ \lim_\tau\mathbb E\int \prod_i T_{Q_i} f_i\,d\eta .
+\end{equation}
+Here $Y$ has measure $\eta$ and the $f_i$ are bounded measurable.
+Indeed, realize $Y$ on a compact metric space and take weak limits
+of the laws. The fixed marginals allow $L^1$ approximation by
+continuous functions one at a time. This gives \eqref{eq:functor},
+uniqueness, invariance under the diagonal action, and compatibility
+with all factor maps. In particular these are again standard
+$D$-systems. Any nonnegative bounded error tending to zero in
+unweighted triangular mean still tends to zero in a weighted limit,
+by comparison to a larger triangle for each fixed grid and weight
+before taking the outer limits. We will also use this comparison
+after a fixed nonsingular linear substitution, clearing denominators
+and allowing signs and a common dilation as in
+Theorem~\ref{thm:asymexact}.
+
+\subsection{Two relative estimates}
+Let $r=P_1/P_2$ on the basic triangle, and let $r'$ denote a second
+independent sample on that triangle of the same size. Write $M(Y|U)$
+for the following two estimates for all bounded $f,g$ on $Y$ with
+$f_U=0$:
+\begin{align}
+ &\mathbb E_N
+ \big\|\mathbb E(T_{Q_i/Q_j} f\cdot g\mid U)\big\|_2^2
+       \longrightarrow0
+       &&\text{for every separated pair},\label{eq:M1}\\
+ &\mathbb E_{r,r'}
+ \big\|\mathbb E(T_r f\cdot T_{r'} g\mid U)\big\|_2^2
+       \longrightarrow0 .\label{eq:M2}
+\end{align}
+It suffices to use the basic triangular averages in \eqref{eq:M1},
+by comparison for each fixed grid. These properties extend from
+uniformly bounded $L^2$-dense families by the contraction inequalities
+for conditional expectations. They imply that the invariant factor
+of $Y$ is contained in $U$, by testing a centered invariant function
+against its conjugate.
+
+Here are two elementary stability properties.
+\begin{lemma}\label{lem:stab}
+Suppose $M(Y|U)$.
+\begin{enumerate}
+\item For a separated pair $i,j$, in $J_\tau(Y)$ conditionally on
+the \emph{whole} array of $U$-coordinates, the two states $y_i,y_j$
+have law $\eta_{u_i}\otimes\eta_{u_j}$. Each single coordinate has
+law $\eta_{u_i}$ given the whole array, also at isolated positions.
+\item Over any joining of two copies of $U$, the extension obtained
+by taking conditionally independent copies of $Y$ with the respective
+conditional laws has property $M$ over that joining.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For the first assertion multiply two tests by arbitrary bounded
+functions of the $U$-coordinates. A centered term disappears by
+conditioning on $U$ in the original system and using \eqref{eq:M1},
+after dividing the indices by $Q_j$. For a single centered test the
+conditional expectation is already zero. This proves the kernel
+statements by product tests.
+
+For the second assertion use finite sums of products of bounded tests
+in the two coordinates. After centering over the base, each summand
+can be taken to have a centered test in at least one coordinate.
+The conditional correlations factor, and the appropriate estimate
+on that coordinate suffices since the other is bounded. Bounded
+approximation, for example by finite partitions, gives the result.
+\end{proof}
+
+On the relatively independent square $Y\times_U Y$, with measure
+$\int \eta_u\otimes\eta_u\,du$, a sufficient condition for $M(Y|U)$ is
+\begin{equation}\label{eq:relativeP}
+ f\otimes\bar f\perp\mathcal P(Y\times_U Y)
+ \qquad(f\text{ bounded},\ f_U=0).
+\end{equation}
+Indeed \eqref{eq:sepscalar} and the spectral theorem show that the
+average of the $Q_i/Q_j$ translates of $f\otimes\bar f$ tends to
+zero in $L^2$. Testing against $\bar g\otimes g$ gives
+\eqref{eq:M1}. For \eqref{eq:M2} take $Q_i/Q_j=r$ and use the
+independent average of the $r'$ translates of the second test,
+which has bounded norm. In particular, on an ergodic system with
+$\mathcal H$ trivial, $M$ holds over the trivial factor by the
+product argument for \eqref{eq:pairabsolute}.
+
+\subsection{Enlarging a factor}
+We give the details of the construction that will be used on both
+original actions and joinings. For bounded $f$ on $Y$ require that
+for every $\epsilon>0$ there be $k,L<\infty$ and approximations
+\begin{equation}\label{eq:module}
+ T_r f\simeq\sum_{a=1}^k b_{N,r,a}(u) F_{N,a}(y),
+ \qquad |b_{N,r,a}|,|F_{N,a}|\le L,
+\end{equation}
+with $\limsup_N$ of the mean squared $L^2$ error over $r$ less than
+$\epsilon$. In particular $k,L$ may depend on $\epsilon$ but are
+independent of $N$. Denote the resulting factor by $S(Y|U)$.
+To verify this terminology, the bounded functions with the approximation
+property contain the bounded functions on $U$, are stable under bounded
+$L^2$ limits, conjugation, linear combinations and $D$-translations.
+For a product first approximate the first factor using the supremum
+bound of the second. Then approximate the second using the uniform
+bound of the first approximation. This proves closure under
+multiplication, so the bounded monotone class theorem gives exactly
+the bounded functions of a factor.
+
+Starting at $U$, iterate $V\mapsto S(Y|V)$, taking joins at limit
+ordinals. Denote the stationary factor by $\mathsf C(Y|U)$. Stabilization
+occurs at a countable ordinal, since otherwise the strictly increasing
+successor steps would give uncountably many orthogonal unit vectors
+in $L^2(Y)$. Both constructions respect pullback. If $Y'$ extends
+$Y$ and $U'$ contains the pullback of $U$, then $S(Y'|U')$ contains
+the pullback of $S(Y|U)$, by \eqref{eq:module}, and the corresponding
+assertion for $C$ follows by transfinite induction.
+
+\begin{lemma}\label{lem:stationary}
+If $S(Y|U)=U$, then $M(Y|U)$. Hence $M(Y|\mathsf C(Y|U))$ always holds.
+\end{lemma}
+\begin{proof}
+Let $K\in L^\infty(\mathcal P(Y\times_U Y))$. We show for each
+bounded $V$ that
+\[
+ f(y)=\int K(y,z)V(z)\,d\eta_u(z)
+\]
+has property \eqref{eq:module}. By Lemma~\ref{lem:finitecells} on
+the relative square with $\gamma=1$, the translates $T_rK$ can
+be approximated to arbitrary accuracy in mean squared $L^2$ norm
+by boundedly many representatives depending on $N$. One may take an
+actual translate on each nonempty cell, since the mean squared
+distance of two independent samples from a cell is twice the cell
+variance. Approximate $K$ in $L^2$ once by a finite sum of products
+of bounded tests in its two variables. Translating this approximation
+for the representatives therefore gives an approximation for $T_r K$
+of the form
+\[
+ \sum_a c_{N,r,a} A_{N,a}(y) B_{N,a}(z)
+\]
+with boundedly many terms and uniformly bounded functions and scalars.
+Now $T_r f$ is obtained by integrating $T_rK$ against $T_rV$ in
+the second variable, by equivariance. The error costs at most a
+factor $\|V\|_\infty$ in norm, and the resulting coefficients of
+$A_{N,a}$ are bounded functions of $u$. This proves the claim.
+
+By stationarity each such $f$ is $U$-measurable. The same argument
+applies with the two variables exchanged. Testing on countable
+generating algebras, the first assertion makes $K(y,z)$ a function of
+$z$ alone on almost every fibre product, and the second makes it
+constant there. Thus $\mathcal P(Y\times_U Y)$ is contained in
+the common base, using the factor property of $\mathcal P$.
+This implies \eqref{eq:relativeP}.
+\end{proof}
+
+
+\begin{lemma}[Preservation of a conditional law]\label{lem:preserve}
+Suppose $M(X|B)$ and a system $Y$ has factors $X,U$ with
+$B\subset U$ and $\operatorname{Law}(x\mid U)=\mu_b$, the
+conditional law in $X$ over $B$. Then
+\[
+ \operatorname{Law}(x\mid \mathsf C(Y|U))=\mu_b .
+\]
+In particular $M(Y|U)$ implies $\mathsf C(Y|U)=U$.
+\end{lemma}
+\begin{proof}
+For bounded $f$ on $X$ with $f_B=0$ and any bounded $F_N$ on $Y$
+with $\|F_N\|_\infty\le L$, we have
+\begin{align*}
+ \mathbb E_r\|\mathbb E(T_r f\cdot\overline{F_N}\mid U)\|_2^2
+ &\le L^2
+ \left(\mathbb E_{r,r'}
+  \|\mathbb E(T_r f\cdot T_{r'}\bar f\mid U)\|_2^2\right)^{1/2}
+ \longrightarrow0 .
+\end{align*}
+In fact on $Y\times_U Y$ this is Cauchy--Schwarz against
+$F_N\otimes\overline{F_N}$ applied to
+$\mathbb E_r T_r(f\otimes\bar f)$. The conditional correlation
+inside the last norm is precisely the one on $X$ over $B$,
+so the limit follows from \eqref{eq:M2}.
+
+Pair $T_r f$ with the translates of a bounded function in $S(Y|U)$
+and average over $r$. For the approximation \eqref{eq:module} every
+term tends to zero by the estimate just proved. The error can be
+made arbitrarily small, and the original inner product is independent
+of $r$. This proves the lemma for $S$. Successor steps repeat this
+proof and limit steps use increasing conditional expectations. The
+last assertion takes $X=Y$, $B=U$.
+\end{proof}
+
+\subsection{Every coordinate of the weighted joining}
+In an ergodic $X$ set
+\[
+ B=\mathsf C(X|\mathcal H).
+\]
+Write $J_*$ for any of the successive weighted limits.
+One useful feature of the order of the three positions in
+Section~\ref{sec:weighted} is that it gives the following independence
+at \emph{every} step of this tower.
+
+\begin{proposition}\label{prop:independentB}
+In $J_*(X)$ the factor $B$ in position 1 is independent of the full
+pair in positions $2,3$. In fact \eqref{eq:weighted} holds as soon
+as any one of the three tests is $B$-measurable.
+\end{proposition}
+\begin{proof}
+This holds for $\mathcal H$ in position 1 by \eqref{eq:weighted}.
+Call the opposite pair system $Z$. For every centered $g\in L^2(Z)$
+the $\mathcal H(Z)$ part of $g$ is orthogonal in the joining to
+all functions of $x_1$. Indeed projection of that part onto position
+1 intertwines the representations of $D$, so has spectral support
+on countably many cosets of $\mathscr P$ there. Its projection onto
+$\mathcal H(X)$ vanishes by independence.
+
+For $g^\circ=g-g_{\mathcal H(Z)}$, one has
+\begin{equation}\label{eq:frame}
+ \sup_{\|v\|_2\le1}\mathbb E_r
+ |\langle T_r g^\circ,v\rangle_{L^2(Z)}|^2\longrightarrow0.
+\end{equation}
+In fact the left side is bounded by the norm of
+$\mathbb E_r T_r(g^\circ\otimes\overline{g^\circ})$ on $Z\times Z$,
+which tends to zero as in \eqref{eq:pairabsolute}.
+
+Suppose $V\subset X$ is an intermediate factor independent of $Z$
+in the joining. For bounded $f\in S(X|V)$ pair $T_r f(x_1)$
+with $T_r g^\circ(z)$ using \eqref{eq:module}. For each term, condition
+$F_{N,a}(x_1)$ on $(V_1,Z)$, obtaining a bounded function $K_N(v,z)$
+on their product probability space. Its contribution in absolute
+value after averaging is at most
+\[
+ L\int\mathbb E_r
+ |\langle K_N(v,\cdot), T_r g^\circ\rangle_{L^2(Z)}|\,d\nu_V(v),
+\]
+which tends to zero by \eqref{eq:frame}. As in
+Lemma~\ref{lem:preserve} this proves orthogonality to every centered
+$g$, hence independence for $S(X|V)$. Independence persists under
+increasing joins.
+
+For position 2 we prove by induction that $x_1$ is independent of
+$(V_2,x_3)$ when $V$ ranges over this tower. Again the case of
+$\mathcal H$ is Theorem~\ref{thm:weighted}. Assuming the assertion
+at $V$, test with $h(x_1) f(x_2) w(x_3)$ for bounded functions
+with $\int h=0$ and $f\in S(X|V)$. We may suppose
+$h\perp\mathcal H$, by Theorem~\ref{thm:weighted}. Translate
+all three tests by $r$ and use \eqref{eq:module} in position 2.
+Condition $F_{N,a}(x_2)$ on $(x_1,V_2,x_3)$, a product of the
+law of $x_1$ with the law of $(V_2,x_3)$ by induction. With the
+last two data fixed, the integral in $x_1$ is now a coefficient
+of $T_rh$ against a bounded vector independent of $r$.
+The remaining factors $b_{N,r,a}$ and $T_rw$ are bounded.
+Thus \eqref{eq:frame} applied to $h$ makes the average tend
+to zero. This proves the successor step. The proof for position
+3 exchanges 2 and 3. Increasing joins and the pair law in
+positions $2,3$ prove the full assertion.
+\end{proof}
+
+\begin{corollary}\label{cor:balanceB}
+In an ergodic system of proper three-colourings,
+$\mathbb E({\bf1}_{C=j}\mid B)=1/3$ for every $j$.
+\end{corollary}
+\begin{proof}
+Set $p(b)=(\mathbb E(f_j\mid B))_{j=0}^2$ with $f_j$ as in
+Section~\ref{sec:three}. By Lemmas~\ref{lem:stationary}
+and~\ref{lem:stab}, conditioning \eqref{eq:equal} in the weighted
+joining on the three $B$-coordinates gives
+\[
+ \sum_{i<k}p(b_i)\cdot p(b_k)=0
+\]
+almost surely. Indeed the rainbow probability is zero there.
+By Proposition~\ref{prop:independentB} and $\int p=0$ we may integrate
+out $b_1$ to obtain $p(b_2)\cdot p(b_3)=0$. The last two coordinates
+are independent copies over $\mathcal F$ by \eqref{eq:weighted}.
+Thus the integral of the squared dot product is the sum of the
+squared $L^2$ norms of $\mathbb E(p_j p_l\mid\mathcal F)$ for
+$0\le j,l\le2$. The diagonal terms imply $p=0$.
+\end{proof}
+

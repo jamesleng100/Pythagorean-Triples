@@ -1,0 +1,274 @@
+\section{A reduction for arbitrary multiplicative actions}\label{sec:mixed}
+
+Let $D=\mathbb Q_{>0}$ act by invertible measure-preserving
+transformations on a standard probability space $(X,\mu)$. We write
+$T_q U(x)=U(T_q x)$. For positive $u>v$ write
+\[
+ P_1=2uv,\qquad P_2=u^2-v^2,\qquad P_3=u^2+v^2.
+\]
+Unless specified otherwise, $\mathbb E_N$ denotes the uniform average
+over $1\le n<m\le N$ and $u=m,\ v=n$. The coordinates of a test
+$(U_1,U_2,U_3)$ always correspond to $(P_1,P_2,P_3)$ in this order.
+We will also allow fixed \emph{grids and sectors}. Take
+$u=Qm+a,v=Qn+b$ with $Q\ge1$ and $a,b\ge0$ integral, and restrict
+$(m,n)\in[N]^2$ by $u>v$ and $u/v\in I$ for a fixed interval
+$I\subset(1,\infty)$ of positive length. Normalize to mass one.
+Write
+\begin{equation}\label{eq:avg}
+ \Lambda_N(U_1,U_2,U_3)=
+ \mathbb E_N\int T_{P_1} U_1\,T_{P_2}U_2\,T_{P_3}U_3\,d\mu .
+\end{equation}
+With the absolute value on the difference of squares, the full box
+off the diagonal gives the same average as the basic triangle, by symmetry.
+The ratio $P_i/P_k$ is independent of a common dilation of $u,v$.
+Likewise an extra common multiplier $k$ on $P_1,P_2,P_3$ has no effect
+in \eqref{eq:avg}.
+
+\subsection{Three spectral subspaces}
+The compact dual $\widehat D$ consists of the completely multiplicative
+phases $\xi$ on the positive integers, extended to $D$. Denote by
+$\mathscr P$ the subgroup of pretentious phases, i.e.\ those for which
+\begin{equation}\label{eq:pret}
+ \sum_{p\nmid d}\frac{|\xi(p)-\chi(p)p^{it}|^2}{p}<\infty
+\end{equation}
+for a Dirichlet character $\chi$ modulo $d$ and $t\in\mathbb R$.
+The complement consists of aperiodic phases by the standard pretentiousness
+criterion (see \cite[\S4.1]{Fr}). Denote by $\mathscr F$ the subgroup
+where equality $\xi(p)=\chi(p)p^{it}$ holds outside a finite set of primes.
+These groups are Borel. For instance one can restrict $t$ to compact
+intervals and the sum to a bounded sublevel set, then project compact sets
+and take a countable union.
+
+Use $\sigma_U$ for the spectral measure of $U\in L^2(\mu)$, so that
+$\langle T_q U,U\rangle=\int \xi(q)\,d\sigma_U(\xi)$ with inner product
+linear in the first argument. Let $\mathcal P$ be the factor whose $L^2$
+space is the spectral subspace of $\mathscr P$. For the factor
+assertion, Frantzikinakis~\cite[Corollary 5.5]{Fr} gives a
+conjugation-closed algebra of bounded tests, valid for general
+multiplicative actions. These tests are dense in the subspace.
+Indeed the characterization by concentration around a single
+vector in \cite[Proposition 5.4(iii)]{Fr} persists on applying
+any Lipschitz truncation, by truncating the approximating vector
+as well. The bounded monotone class theorem now gives the factor.
+Similarly write $\mathcal F$ for the spectral
+subspace of $\mathscr F$ (the factor assertion is proved below).
+Finally define the closed subspace
+\[
+ L^2(\mathcal H)=
+ \bigoplus_{\gamma\mathscr P\in\widehat D/\mathscr P}
+ {\bf 1}_{\gamma\mathscr P}(T)L^2(\mu),
+\]
+where the summands are spectral subspaces. In other words $\sigma_U$
+is carried by countably many cosets of $\mathscr P$. The complementary
+condition $U\perp\mathcal H$ means
+\begin{equation}\label{eq:diffuse}
+ \sigma_U(\gamma\mathscr P)=0\quad\text{for every }\gamma\in\widehat D.
+\end{equation}
+We use no measurable selection of representatives in the quotient.
+The factor $\mathcal H$ contains both $\mathcal P$ and the Kronecker
+factor of the $D$-action.
+
+\begin{lemma}\label{lem:Hfactor}
+The subspace $L^2(\mathcal H)$ is the $L^2$ space of an invariant factor.
+Projection onto any one coset takes bounded functions to bounded functions
+with no increase in the essential supremum.
+\end{lemma}
+\begin{proof}
+On $X\times\mathbb S^1$ with independent Haar coordinate $z$ let
+$T_q z=\overline{\gamma(q)}z$. The $\mathcal P$-projection of $Uz$ in
+the extension equals $z$ times the projection of $U$ onto the coset
+$\gamma\mathscr P$, by the spectral theorem. This gives the bound.
+On the extension by two independent circles with twists $\gamma_1,\gamma_2$,
+two bounded functions in the respective cosets become $\mathcal P$-measurable
+after multiplication by the respective coordinates. Their product is still
+$\mathcal P$-measurable. Removing the coordinates shows that the original
+product lies in the coset $\gamma_1\gamma_2\mathscr P$.
+Thus the finite sums of bounded functions in single cosets form a
+unital self-adjoint algebra. The projection bound and truncation give
+density in the indicated closed sum. The monotone class theorem identifies
+this closure with the $L^2$ space of the generated factor.
+\end{proof}
+
+Write $U_{\mathcal B}=\mathbb E(U\mid\mathcal B)$ for any factor
+$\mathcal B$ and $U^\circ=U-U_{\mathcal H}$. We prove the following
+partial characteristic factor result.
+
+\begin{theorem}[Mixed terms]\label{thm:mixed}
+For any fixed grid and sector and any bounded functions,
+\[
+ \Lambda_N(U_1,U_2,U_3)
+ =
+ \Lambda_N((U_1)_{\mathcal P},(U_2)_{\mathcal P},(U_3)_{\mathcal P})
+ +\Lambda_N(U_1^\circ,U_2^\circ,U_3^\circ)+o(1).
+\]
+In particular if just one test belongs to $L^2(\mathcal H)$, the
+pretentious projections suffice. No ergodicity or finite generation is
+required.
+\end{theorem}
+
+For comparison, the prime approximation argument of Davis and OpenAI
+Codex~\cite{Davis} uses concentration in a single equivalence class of
+multiplicative phases, together with scalar cancellation. We give the
+factor version and the needed concentration argument explicitly.
+
+\subsection{An elementary concentration estimate}\label{sec:concentration}
+We record details to handle also the varying grids in
+Section~\ref{sec:weighted}. Fix $\xi\in\mathscr P$ and $\chi,t,d$ as
+in \eqref{eq:pret}. At primes $p\nmid d$ write
+$\xi(p)=\chi(p)p^{it}\exp(i\theta_p)$ with $-\pi<\theta_p\le\pi$.
+For $B\ge\max(2,d)$ and $i=1,2,3$ set
+\[
+ \rho_1(p)=\rho_2(p)=2,\qquad
+ \rho_3(p)=1+\left(\frac{-1}{p}\right),\qquad
+ D_i(B,N)=\sum_{B<p\le N^{1/10}}\rho_i(p)\theta_p/p .
+\]
+Here and below $p$ always denotes a prime.
+
+\begin{lemma}\label{lem:conc}
+Suppose $Q$ has no prime divisor above $B$. For each fixed $Q,a,b$,
+on the full square $[N]^2$, omitting zero values, one has
+\[
+ \limsup_{N\to\infty}\mathbb E_{[N]^2}
+ \left|\exp\left(i\sum_{p>B}v_p(|P_i|)\theta_p\right)
+                 -\exp(iD_i(B,N))\right|^2
+ \ll \sum_{p>B}\frac{|\theta_p|^2}{p}+\frac1B .
+\]
+The implied constant is absolute, in particular independent of the fixed
+grid. We use the estimate in the order $N\to\infty$ first.
+\end{lemma}
+\begin{proof}
+For $B<p\le N^{1/10}$ put $I_p={\bf 1}_{p\mid P_i}$.
+The proportion of zeros modulo $p$ is
+$\delta_p=\rho_i(p)/p+O(p^{-2})$ by counting the distinct lines,
+or just the origin if $-1$ is a nonsquare in the norm case.
+A square of residues modulo $l$ with $(l,Q)=1$ has distribution
+within $O(l/N)$ in total variation of uniform for $l\le N$.
+Apply this for $l=p,p^2,pp'$ and use the Chinese remainder theorem.
+The variance estimate is
+\[
+ \mathbb E\left|\sum_{B<p\le N^{1/10}}\theta_p(I_p-\delta_p)\right|^2
+ \ll \sum_{p>B}|\theta_p|^2/p+O(N^{4/10-1}).
+\]
+The difference of the two deterministic centerings is $O(B^{-1})$.
+The fraction on which any such $p^2$ divides $P_i$ is
+$O(B^{-1})+o(1)$. Indeed modulo $p^2$ there are $O(p^2)$ zeros,
+as follows by lifting the nonzero zeros modulo $p$ and counting multiples
+of $p$ in both variables separately. Zero values of $P_i$ occur on
+$O(N)$ pairs. These estimates suffice for the indicated small primes,
+since the exponentials are bounded.
+
+For larger primes, each nonzero value has $O(1)$ factors above
+$N^{1/10}$ counted with multiplicity once $N$ is sufficiently large
+for the fixed grid. The probability that $p\mid P_i\ne0$ is
+$O_{Q,a,b}(1/p)$. For the split forms, use the separate linear factors
+in a box of side $O_{Q,a,b}(N)$ and $p\ll_{Q,a,b}N$.
+For the norm form the zeros belong to at most two lattices of shortest
+nonzero vector at least $\sqrt p$, since every nonzero norm there
+is a positive multiple of $p$. Packing in the box gives
+$O_{Q,a,b}((1+N/\sqrt p)^2)$ points and $p\ll_{Q,a,b}N^2$.
+Cauchy--Schwarz bounds the mean square contribution to the phase from
+these primes by $O_{Q,a,b}(\sum_{p>N^{1/10}}|\theta_p|^2/p)=o(1)$.
+This proves the claim.
+\end{proof}
+
+
+\begin{lemma}\label{lem:finitecells}
+Let $i\ne k$ and $\sigma_U$ be supported on $\gamma\mathscr P$.
+For every $\epsilon>0$ and fixed grid and sector, there is a finite
+partition into congruence classes and subsectors, independent of $N$,
+and vectors $V_{N,C}$ of norm at most $\|U\|_2$, such that
+\[
+ \limsup_N\mathbb E_N
+ \|T_{P_i/P_k}U-\gamma(P_i/P_k)V_{N,C(m,n)}\|_2^2<\epsilon .
+\]
+\end{lemma}
+\begin{proof}
+Take the cell averages of
+$\overline{\gamma(P_i/P_k)}T_{P_i/P_k}U$. Use successively finer
+partitions by residues of $m,n$ modulo $j!$ and dyadic intervals
+of length $2^{-j}$ in $v/u$.
+By the spectral theorem the mean square error is the integral against
+$\sigma_U$ of the scalar mean square cell error for
+$\xi(P_i/P_k)$, with $\xi$ the spectral variable divided by $\gamma$.
+These errors are bounded by 1. It suffices by reverse Fatou and dominated
+convergence to prove, for each fixed $\xi\in\mathscr P$, that their
+$\limsup_N$ tends to zero as $j\to\infty$.
+
+Choose $B$ arbitrarily large including all primes dividing $Qd$. By
+Lemma~\ref{lem:conc} the tails above $B$ can be replaced by constant
+phases with mean square errors tending to zero as $B\to\infty$.
+Restricting to the given sector costs a fixed factor.
+For $l=i,k$ put $s_l=\prod_{p\le B}p^{v_p(P_l)}$. The remaining factors
+after taking out $P_l^{it}$ are
+\[
+ \xi(s_l)s_l^{-it}\chi(P_l/s_l).
+\]
+They are constant on congruence classes once the valuations are bounded
+and the modulus sufficiently divisible. For each fixed prime the proportion
+of pairs with arbitrarily high valuation tends to zero in the successive
+limits, since a nonzero polynomial has zero set of Haar measure zero on
+$\mathbb Z_p^2$ (apply Fubini and the univariate root bound).
+Finally $(P_i/P_k)^{it}$ is continuous as a function of $v/u$ away
+from 0 and 1, with the two endpoint intervals of vanishing mass.
+This supplies cell approximations with the required errors. Cell
+averages give at most these errors.
+\end{proof}
+
+\subsection{The scalar cancellation that is needed}
+For $\xi_1,\xi_2,\xi_3\in\widehat D$ with $\xi_1\xi_2\xi_3=1$ and at
+least one outside $\mathscr P$,
+\begin{equation}\label{eq:scalar}
+ \mathbb E_N\prod_{l=1}^3\xi_l(P_l)\longrightarrow0 .
+\end{equation}
+Indeed at least one of $\xi_1,\xi_2$ is aperiodic, since $\mathscr P$
+is a subgroup. Apply Frantzikinakis--Klurman--Moreira
+\cite[Theorem 3.1]{FKM2} with the four pairwise nonproportional
+linear forms $u,v,u-v,u+v$ and the irreducible $u^2+v^2$.
+The constant $\xi_1(2)$ is harmless. The theorem allows precisely
+the fixed grids and homogeneous convex sectors used here.
+The same conclusion holds on inserting a cell indicator as in
+Lemma~\ref{lem:finitecells}. Splitting into residue classes
+gives fixed grids again, up to $O(N)$ boundary terms.
+
+\begin{proof}[Proof of Theorem~\ref{thm:mixed}]
+Suppose first $U_i$ is supported on $\gamma\mathscr P$. Choose a
+permutation $(i,j,k)$ of the three indices. By invariance divide all
+arguments by $P_k$, so that $U_k$ stays fixed. Apply
+Lemma~\ref{lem:finitecells} in slot $i$, at a cost at most
+$\epsilon^{1/2}\|U_j\|_\infty\|U_k\|_\infty$ in the limit superior.
+On each of the finitely many cells the absolute value of the resulting
+term is at most
+\[
+ \|U\!{}_i\|_2\|U_k\|_\infty
+ \left\|\mathbb E_N{\bf1}_C\,\gamma(P_i/P_k)\,T_{P_j/P_k}U_j\right\|_2 .
+\]
+Its squared norm factor is the integral of
+\[
+ \left|\mathbb E_N{\bf1}_C\,
+       \gamma(P_i)\psi(P_j)\overline{\gamma\psi}(P_k)\right|^2
+\]
+against $\sigma_{U_j}(\psi)$. By \eqref{eq:scalar} and dominated
+convergence it tends to zero if $\gamma\notin\mathscr P$ or
+$U_j\perp\mathcal P$. As $\epsilon$ was arbitrary, a nonpretentious
+single coset in any slot gives zero in the limit. A pretentious test
+in one slot permits projection of both other tests onto $\mathcal P$,
+by choosing $j$ in turn and using bounded conditional expectations.
+
+If a test belongs to $L^2(\mathcal H)$, approximate its component
+orthogonal to $\mathcal P$ by finite sums of bounded nonpretentious
+single-coset tests in $L^2$. The other two functions are bounded so
+the error is uniform in $N$. This proves the assertion with at least
+one test from $\mathcal H$. Expanding each original test as its
+$\mathcal H$ projection plus its orthogonal complement proves the formula.
+\end{proof}
+
+A consequence for pair averages is useful. If $U\perp\mathcal H$,
+$V\in L^2(\mu)$ and $i\ne k$, then
+\begin{equation}\label{eq:pairabsolute}
+ \mathbb E_N|\langle T_{P_i/P_k}U,V\rangle|^2\longrightarrow0 .
+\end{equation}
+Indeed $U\otimes\overline U$ on the product system is orthogonal
+to $\mathcal P$ by \eqref{eq:diffuse}, Fubini and the convolution formula
+for its spectrum. Apply the spectral theorem and \eqref{eq:scalar}
+to its ratio average, and test against $V\otimes\overline V$.
+

@@ -1,0 +1,386 @@
+\section{A perfect-correlation inverse theorem}\label{sec:exact}
+
+Use the multiplicative group $D=\mathbb Q_{>0}$ and write $[r]$ for
+dilation by $|r|$ when $r\in\mathbb Q^\times$. The target of a phase
+can be $\mathbb T=\mathbb R/\mathbb Z$ in additive notation. Here we
+can allow arbitrary abelian groups, including groups with torsion.
+
+\begin{theorem}[Perfect correlations]\label{thm:exact}
+Let $L$ be an abelian group. Consider the equation
+\begin{equation}\label{eq:pex}
+ F(a)+G(b)=H(c)\qquad(a^2+b^2=c^2)
+\end{equation}
+on ordered triples of positive numbers, with both leg orders tested.
+\begin{enumerate}
+\item On $D$ all solutions are
+\[
+ F(q)=\alpha+\ell(q^2),\qquad G(q)=\beta+\ell(q^2),\qquad
+ H(q)=\alpha+\beta+\ell(q^2),
+\]
+where $\ell:(\mathbb Q,+)\to L$ is additive and $\alpha,\beta\in L$.
+\item There are absolute integers $M,K\ge1$ such that if
+$F,G,H:[N]\to L$ satisfy \eqref{eq:pex} on all ordered triples in $[N]$
+and $N\ge K R^2$, then for $1\le n\le R$
+\begin{equation}\label{eq:finite}
+ F(Mn)=\alpha+n^2 b,\qquad G(Mn)=\beta+n^2 b,\qquad
+ H(Mn)=\alpha+\beta+n^2 b
+\end{equation}
+for some $\alpha,\beta,b\in L$. The same applies on every further
+dilation $kMn$ with $kKR^2\le N$, with possibly different constants.
+\end{enumerate}
+\end{theorem}
+
+In particular this solves a finitary $100\%$ problem. If a product
+$u(a)v(b)\overline{w(c)}$ of three 1-bounded complex functions, averaged
+with strictly positive weights on all ordered triples in $[N]$, has
+modulus one, the products are all the same phase. On the participating
+vertices take arguments modulo one and adjust $w$ by a constant. This
+gives \eqref{eq:pex}. Taking $M$ divisible by $60$ and $K$ sufficiently
+large ensures the indicated vertices participate in every role.
+One can always enlarge $M$ by a fixed integral factor with a corresponding
+change of $K$.
+
+A loss of domain is natural. For example 1 and 2 never occur. Korec
+\cite{Korec} studied the one-function version on the nonnegative integers
+and exhibited periodic solutions. Even on a fixed dilate, the square-root
+scale of part 2 has an arithmetic explanation. For a prime $p\equiv3\bmod4$,
+a primitive triple with a coordinate divisible by $p$ has hypotenuse
+$\ge p^2/2$. Indeed $p$ cannot divide the hypotenuse, and must divide
+one of $m,n,m+n,m-n$ in the usual parametrization. Thus below this bound
+the multiples of $p$ form a union of entire triples, disconnected from
+their complement. One may set $F=H={\bf1}_{p\mid\cdot}$ and $G=0$
+there with target $\mathbb Z$. If $p\nmid M$, the rule \eqref{eq:finite}
+cannot hold all the way to $n=p$.
+
+Here is a version allowing an asymptotic hypothesis. We use
+$\mathbb E_N$ for the uniform average over $1\le n<m\le N$ and write
+\[
+ P_1=2mn,\qquad P_2=m^2-n^2,\qquad P_3=m^2+n^2 .
+\]
+\begin{theorem}[Asymptotic equality]\label{thm:asymexact}
+Let $D$ act by isometric automorphisms on an abelian group $L$ with
+a bounded translation-invariant metric $d$. Suppose $F,G,H\in L$ satisfy
+\begin{equation}\label{eq:perfectlim}
+ \liminf_N\mathbb E_N d([P_1]F+[P_2]G,[P_3]H)=0.
+\end{equation}
+Then $[a]F+[b]G=[c]H$ for \emph{every} positive rational
+Pythagorean triple. More precisely, there are invariant $\alpha,\beta$
+and an additive $\ell:\mathbb Q\to L$ with
+$[q]\ell(s)=\ell(q^2s)$ such that
+$F=\alpha+\ell(1)$, $G=\beta+\ell(1)$ and $H=\alpha+\beta+\ell(1)$.
+\end{theorem}
+
+The proof of both theorems uses the same identity on four rational
+rotations. The key point is to compare a rotation to its reflection
+before taking differences in the slope variable.
+
+\subsection{Formal dilation identities}
+Let $u,v$ be indeterminates. In the group ring over $\mathbb Z$ of
+$\mathbb Q(u,v)^\times/\{\pm1\}$, denote the monomial of a nonzero
+rational function $r$ by $[r]$, so $[r][s]=[rs]$.
+Take the free module with generators $F,G,H$ and impose
+\begin{equation}\label{eq:formal}
+ [2AB]F+[(A+B)(A-B)]G=[A^2+B^2]H
+\end{equation}
+for all linearly independent rational linear forms $A,B$ in $u,v$.
+Denote this quotient module by $\mathcal V$. Any identity here is a
+finite integer combination of the displayed relations multiplied by
+monomials. Substituting $A+B,A-B$ and dividing by $[2]$ shows that
+the relations also hold with $F,G$ interchanged.
+
+We say that a function on $\mathbb Q$ with values in an abelian group
+is polynomial of degree at most $k$ if
+$(S_h-1)^{k+1}$ annihilates it for every $h\in\mathbb Q$, where
+$S_h f(t)=f(t+h)$. This also gives vanishing of mixed differences
+of order $k+1$, since finitely many rational increments are integral
+multiples of a common increment.
+
+\begin{lemma}[A cycle of four rotations]\label{lem:cycle}
+There is an absolute $k$ such that for any independent forms $A,B$
+and $V=F,G$ the function
+\[
+ t\longmapsto [A+tB]V\quad(t\in\mathbb Q)
+\]
+is polynomial of degree at most $k$ in $\mathcal V$.
+\end{lemma}
+\begin{proof}
+Put $A_t=A+tB$. For $d>0$ rational introduce functions of $t$
+\[
+ X_V(t)=[A_t B]V,\qquad
+ Y_{V,d}(t)=\left[\frac{A_t^2-d^2B^2}{2d}\right]V,\qquad
+ Z_d(t)=\left[\frac{A_t^2+d^2B^2}{2d}\right]H .
+\]
+Take any positive rational triple $a^2+b^2=c^2$ and put
+\[
+ d=1/c,\quad h=a/(bc),\quad h'=b/(ac).
+\]
+For $(V,W)=(F,G)$ or $(G,F)$ one has
+\begin{align}
+ X_V(t)+Y_{W,1/c}(t)= Z_{1/c}(t)
+ &=Y_{V,1/b}(t+h)+Y_{W,1/a}(t-h')\notag\\
+ &=Y_{V,1/b}(t-h)+Y_{W,1/a}(t+h').\label{eq:rotation}
+\end{align}
+Indeed the first decomposition uses $A_t,dB$.
+For the second, put $s=(a+c)/b$ and use the two forms
+$A_t+s dB,s A_t-dB$, dividing the three indices by $2d(1+s^2)$.
+The identities $(s-s^{-1})/2=a/b$ and $(s+s^{-1})/2=c/b$
+give the two terms, with signs immaterial inside brackets.
+Reflecting $dB$ to $-dB$ gives the third decomposition.
+
+Write $D_h=S_h-S_{-h}$. Subtraction gives
+\begin{equation}\label{eq:sine}
+ D_hY_{V,1/b}=D_{h'}Y_{W,1/a}.
+\end{equation}
+Use successively the ordered triples
+\[
+ (15,20,25),\quad(20,48,52),\quad
+ (48,36,60),\quad(36,15,39),
+\]
+alternating the two generators at consecutive vertices of the cycle.
+By commutation of the shifts, the difference
+$\prod D_h-\prod D_{h'}$ kills $Y_{V,1/15}$ for either starting
+generator $V$. This involves no cancellation of a difference operator.
+All increments are multiples of $1/46800$ and their positive sums are
+$5699/46800$ and $5741/46800$, respectively. Hence, after multiplication
+by a shift and a sign, this operator is $P(S_{1/46800})$, where
+$P$ is a monic integer polynomial of degree $11482$ with constant
+coefficient a unit. The unequal sums ensure the two extreme coefficients
+cannot cancel.
+
+Scale all four triples by $1/(15d)$ to see that
+$P(S_{d/3120})Y_{V,d}=0$ for every positive rational $d$.
+Now use \eqref{eq:rotation} with $(a,b,c)$ proportional to $(3,4,5)$
+and $1/c=d$. The three indices of $Y$ are $d,5d/4,5d/3$.
+Consequently
+\begin{equation}\label{eq:unirec}
+ R(S_z)X_V=0\quad(z\in\mathbb Q_{>0}),\qquad
+ R(w)=P(w^{12})P(w^{15})P(w^{20}),
+\end{equation}
+by taking $z=d/(12\cdot3120)$.
+
+For completeness, such a recurrence at all rational scales implies
+polynomiality over \emph{any} abelian group. Put $k=\deg R$ and consider
+\[
+ \mathcal A=\mathbb Z[w,w^{-1}]/(R(w^j):j\ge1).
+\]
+Its additive group is finitely generated by at most $k$ elements by
+monicity and the unit constant term. On complexifying, each eigenvalue
+$\lambda$ of multiplication by $w$ satisfies $R(\lambda^j)=0$
+for every $j\ge1$, hence has order at most $k$. It follows that
+$(w^{k!}-1)^k$ belongs to the finite torsion subgroup of $\mathcal A$.
+Multiplication by $w$ has finite order on this subgroup. Taking $e$
+a common multiple of this order and $k!$ yields $(w^e-1)^{k+1}=0$
+in $\mathcal A$. Substitute $S_{h/e}$ for $w$ in this ideal identity
+and use \eqref{eq:unirec} for $h>0$. Negative increments follow by
+translation. Finally cancel $[B]$ from $X_V$. This proves the lemma.
+\end{proof}
+
+
+\subsection{From two independent forms to constant dilations}
+\begin{lemma}\label{lem:const}
+In $\mathcal V$ there are $D$-invariant $\alpha,\beta$ and an
+additive map $\ell:\mathbb Q\to\mathcal V$ with
+$[q]\ell(s)=\ell(q^2s)$ such that
+\[
+ [q]F=\alpha+\ell(q^2),\qquad [q]G=\beta+\ell(q^2)
+ \qquad(q\in D).
+\]
+All these values are in the subgroup generated by $[q]F,[q]G$,
+$q\in D$.
+\end{lemma}
+\begin{proof}
+For $V=F,G$ the function $r\mapsto [r]V$ on $\mathbb Q^\times$
+extends to a polynomial of degree $\le k$ on $\mathbb Q$. Indeed
+let $c_j=(-1)^{j-1}\binom{k+1}{j}$. By the vanishing difference
+of order $k+1$ in the direction $v$, for $r\ne0$,
+\begin{equation}\label{eq:interpol}
+ [r]V=[1/u]\sum_{j=1}^{k+1}c_j[ru+jv]V.
+\end{equation}
+The right side is polynomial in $r$ on the whole line by
+Lemma~\ref{lem:cycle}, now in the direction $u$. Its value at zero
+is $\sum_j c_j[j]V$ by the same difference rule on the extended line.
+Thus the extension only uses constant dilations. It is unique, since
+a polynomial vanishing away from zero vanishes at zero too.
+
+Recall that a polynomial $f:\mathbb Q\to L$ into any abelian group
+has a unique expression
+\[
+ f(r)=f(0)+\sum_{i=1}^k \ell_i(r^i)
+\]
+with additive maps $\ell_i:\mathbb Q\to L$. To see this, the top
+mixed difference is independent of the starting point and additive
+in every increment, by the difference product identity.
+A multiadditive map on $k$ copies of $\mathbb Q$ equals an additive
+map $D_0$ of the product. For instance, move integer factors between
+arguments using multiadditivity after passing to a common denominator.
+Subtract $D_0(r^k/k!)$ and induct, since its top mixed difference is
+$D_0$ of the product. This argument also gives uniqueness and uses
+division only in the domain. The space $\operatorname{Hom}(\mathbb Q,L)$
+is a rational vector space by precomposition with scalar multiplication.
+
+The extensions of $[r]F,[r]G$ are even. Hence only the even degrees
+can occur. Write these polynomials as
+\[
+ \alpha+\sum_{i\ge1}\ell_i(r^{2i}),\qquad
+ \beta+\sum_{i\ge1}\psi_i(r^{2i}).
+\]
+Uniqueness applied after a dilation $[q]$ gives invariance of the constants
+and $[q]\ell_i(s)=\ell_i(q^{2i}s)$, and similarly for $\psi_i$.
+
+We now compare two decompositions with the same norm. For rational
+$a>b>0$ put $\sigma=2ab/(a^2+b^2)$, $\tau=(a^2-b^2)/(a^2+b^2)$.
+Use the forms $u,tv$ in \eqref{eq:formal} for $t\ne0$ and compare with
+$au+btv,bu-atv$, dividing the latter indices by $a^2+b^2$.
+The $H$ terms cancel. Both sides of the remaining identity extend
+polynomially to $t=0$. Indeed an index which is a product of two
+linear factors can first be treated with separate parameters in the
+two factors. Each direction has degree at most $k$ by the cycle lemma
+and commutation. A factor which is a constant multiple of $t$ times
+$v$ uses the extension just constructed. The restriction to the
+diagonal has degree at most $2k$, by expanding
+$S_h^{(1)}S_h^{(2)}-1=(S_h^{(1)}-1)S_h^{(2)}+(S_h^{(2)}-1)$.
+The identity therefore persists at zero. It reads
+\[
+ [2uv]\alpha+[u^2]G=[\sigma u^2]F+[\tau u^2]G .
+\]
+Cancel $[u^2]$ and apply $[r]$ for $r\in D$. The first term
+$[2v/u]\alpha$ is fixed by every such dilation. Comparing coefficients
+of the resulting polynomials in $r$ gives
+\[
+ \sigma^{2i}\ell_i+\tau^{2i}\psi_i=\psi_i\qquad(i\ge1).
+\]
+Evenness allows comparison on the full rational line.
+Interchanging $\sigma,\tau$ is achieved by using $a+b,a-b$.
+Already $(\sigma,\tau)=(3/5,4/5)$ and its interchange give
+$\ell_i=\psi_i$, and $\sigma^{2i}+\tau^{2i}<1$ for $i>1$ eliminates
+all but the quadratic term. This proves the lemma.
+\end{proof}
+
+\subsection{Transfer and the finitary bound}
+\begin{proof}[Proof of Theorem~\ref{thm:asymexact}]
+Take a subsequence along which the error in \eqref{eq:perfectlim}
+tends to zero. Every identity in Lemma~\ref{lem:const} involving
+constant dilations transfers to $L$. To verify this statement, fix
+a finite expression in the generators \eqref{eq:formal} for the
+identity. Substitute positive integers $m,n\le\delta N$ for $u,v$,
+where $\delta>0$ is sufficiently small for all the finitely many
+forms involved. Avoid zeros and poles of all the nonzero rational
+functions used, which removes $O(N)$ pairs by the polynomial root
+bound. Each pair of independent forms $A,B$ can be cleared to
+integral forms by a fixed common denominator. Take the absolute
+values of the two resulting integers and put the larger first.
+Outside the omitted pairs these are distinct positive numbers at
+most $N$, and the map has bounded multiplicity by independence.
+The discrepancy of the corresponding relation is therefore $o(1)$
+on average, since the common denominator, the signs and any extra
+dilation monomial have no effect on the distance. By the triangle
+inequality the same holds for the given finite combination. Its
+discrepancy involves only constant indices, so it is zero.
+
+More formally this gives a homomorphism from the subgroup of
+$\mathcal V$ generated by constant dilations of $F,G$ into $L$
+taking them to the prescribed elements. Thus Lemma~\ref{lem:const}
+gives the two claimed representations. They imply
+$[P_1]F+[P_2]G=[P_3](\alpha+\beta+\ell(1))$ at every fixed parameter
+pair. Isometry and \eqref{eq:perfectlim} give
+$H=\alpha+\beta+\ell(1)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:exact}]
+First use the exact relations on $D$. In fact the same proof works
+in the universal $\mathbb Z[D]$-module on $F,G,H$ modulo
+$[a]F+[b]G-[c]H$ for every ordered rational triple. Give it the
+discrete metric and apply Theorem~\ref{thm:asymexact}.
+This yields the constant-dilation identities in that module. For
+an actual solution on $D$, let $[q]$ act on functions by
+$([q]U)(s)=U(qs)$ and evaluate at $s=1$. This proves part 1.
+The converse follows by additivity.
+
+We give details for the height bound in part 2. A relation in the
+universal rational module is a finite integer combination of
+rationally dilated triple equations. For any fixed finite list
+of such relations all indices used have a common denominator
+and a common upper bound. In particular this applies to the
+identities
+\begin{equation}\label{eq:seedshort}
+ \begin{gathered}
+ {}[n]F=F+(n^2-1)B_0,\qquad [n]G=G+(n^2-1)B_0,\\
+ {}[n]H=F+G+(n^2-2)B_0,\qquad B_0=F+G-H .
+ \end{gathered}
+\end{equation}
+for $1\le n\le k+1$.
+
+For $V=F,G$ we further have the identities
+\begin{equation}\label{eq:finiteforward}
+ \sum_{i=0}^{k+1}(-1)^i\binom{k+1}{i}[n+i]V=0,\qquad n\ge1.
+\end{equation}
+The essential extra fact is that they have derivations with a
+\emph{fixed} denominator and indices $O((n+1)^2)$.
+Here is how to track the indices.
+\begin{enumerate}
+\item The proof of Lemma~\ref{lem:cycle}, for a unit forward
+difference at zero, uses finitely many substitutions with forms
+which are fixed rational linear combinations of $A,B$. Before the
+final cancellation of $[B]$, all the monomial multipliers of
+\eqref{eq:formal} are constant rationals: the normalizations in
+\eqref{eq:rotation}, the leg interchange, and translations in $t$
+only involve constant scalings or substitutions $A\mapsto A+rB$.
+The ideal identity after \eqref{eq:unirec} uses finitely many such
+translations. The final cancellation introduces only $[1/B]$.
+\item To derive \eqref{eq:finiteforward} apply \eqref{eq:interpol}
+at $r=n+i$, then take the horizontal difference on its right side.
+All the vertical differences use $A=(n+i)u,B=v$, and all horizontal
+ones use $A=nu+jv,B=u$ with $1\le j\le k+1$. Thus the forms are
+linear combinations of $u,v$ with coefficients affine in $n$ of
+bounded rational denominators. The nonconstant denominators of the
+multipliers involve only $u,v$, to bounded powers, including the
+$[1/u]$ in \eqref{eq:interpol}.
+\item Specialize $u,v$ to positive integers from a fixed finite list
+so as to avoid the zero forms. Indeed for every $n\ge1$ the original
+pairs just listed are independent, so each of the finitely many
+nonzero linear forms to avoid rules out at most one ratio $u/v$.
+Use more distinct ratios than the number of forms. Quadratic norms
+are then positive too. This gives a fixed common denominator and
+the stated quadratic upper bound for every index used.
+\end{enumerate}
+
+Take one common denominator $M_0$ for these derivations and the fixed
+initial ones, and multiply all indices by $M_0$. For $N$ at least a
+fixed multiple of $R^2$ one may propagate the initial quadratic rules
+for $F(M_0 n),G(M_0 n)$ up to $5R$ using \eqref{eq:finiteforward}.
+The last coefficient is a unit, and quadratic polynomials obey the
+same difference rule. The triples with legs $3M_0n,4M_0n$ now give
+the rule for $H(5M_0n)$. Thus $M=5M_0$ works, with the original
+quadratic coefficient multiplied by $25$. Applying this result to
+$F(k\cdot),G(k\cdot),H(k\cdot)$ gives the final assertion.
+\end{proof}
+
+\begin{corollary}[Exact dynamical inverse]\label{cor:perfect}
+Let $(X,\mu,T)$ be a probability-preserving $D$-system. Suppose three
+1-bounded functions $F_1,F_2,F_3$ satisfy
+\[
+ \limsup_N\Re\,\mathbb E_N\int (T_{P_1}F_1)(T_{P_2}F_2)
+                    \overline{T_{P_3}F_3}\,d\mu=1 .
+\]
+Then there are invariant phases $u,v$ and an equivariant measurable map
+$\pi:X\to\widehat{\mathbb Q}$ such that
+\[
+ F_1=u e(\pi(1)),\qquad F_2=v e(\pi(1)),\qquad F_3=uv e(\pi(1)).
+\]
+Here $\pi(1)$ denotes the function $x\mapsto\pi(x)(1)$,
+$\widehat{\mathbb Q}=\operatorname{Hom}((\mathbb Q,+),\mathbb T)$,
+and equivariance means $\pi(T_q x)(r)=\pi(x)(q^2r)$.
+\end{corollary}
+\begin{proof}
+The modulus bound forces each $\int |F_i|\,d\mu=1$, so the functions
+are phases. On measurable phases modulo null sets use the metric
+$d(f,g)=\int |f-g|\,d\mu$ and the group law of multiplication.
+The squared pointwise distance from the product to 1 equals twice
+one minus twice its real part. Cauchy--Schwarz and
+Theorem~\ref{thm:asymexact} therefore give the representation.
+Choosing the countably many coordinates of $\ell$ simultaneously
+on a conull set gives the measurable equivariant map.
+If instead the limit superior of the modulus is one, first choose
+a subsequence converging to a phase and adjust $F_3$ by that phase.
+\end{proof}
+

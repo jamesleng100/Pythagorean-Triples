@@ -1,0 +1,22 @@
+PDFLATEX ?= pdflatex
+PYTHON ?= python3
+SOURCES := three-colours.tex $(wildcard sections/*.tex)
+
+.PHONY: all check
+all: three-colours.pdf
+
+three-colours.pdf: three-colours.tex $(SOURCES)
+	$(MAKE) --no-print-directory build/three-colours.pdf
+	cp build/three-colours.pdf $@
+
+build/%.pdf: %.tex $(SOURCES)
+	mkdir -p build
+	@set -e; for round in 1 2 3; do \
+	  $(PDFLATEX) -interaction=nonstopmode -halt-on-error -output-directory build $< > build/$*.out.log || \
+	  { tail -50 build/$*.out.log; exit 1; }; \
+	done
+	@grep -E 'Warning|Overfull|Output written' build/$*.out.log
+
+check:
+	$(PYTHON) checks/rotations.py
+	$(PYTHON) checks/prime_descent.py
