@@ -1,0 +1,416 @@
+\section{Partial colourings with a largest possible class}
+\label{sec:central}
+
+If one class attains the threshold $1/3$, its complement is a
+central arc on the cover, by Theorem~\ref{thm:sharpstability}.
+We determine the sharp additional coverage by one or two
+classes, including stability. We also give a sharp lower
+bound for the triple probability of a single set inside
+a central arc.
+
+\subsection{Passing from an arc to an interval of integers}
+
+On $K=\widehat V$ as in \eqref{eq:sharpformula} fix a nonzero
+character $\phi\in V$ and $0<c\le1/3$. Put
+\[
+ C=C(\phi,c)=\{s:\|\phi(s)\|_{\mathbb T}<c\}.
+\]
+For $s\in C$ let $t$ be the real representative of $\phi(s)$
+in $(-c,c)$. For an integer $b\ge2$ set
+\[
+          j_b(s)= b\big((\phi/b)(s)-t/b\big)\pmod b ,
+\]
+where one takes any real representative before multiplying
+by $b$. This is integer-valued modulo $b$. Under Haar measure
+on $C$ it is uniform independently of $t$, by projection to
+$\phi/b$. In a sum $s+s'=s''$ with all points in $C$ there
+is no wrap in $t$ since $3c\le1$. Thus $j_b$ respects this
+sum as well.
+
+The following table describes two alternatives for each
+number of classes. A row prescribes a set $B_i\subset C$ for
+each class, using $v=|t|/c$. Endpoints can be discarded.
+\[
+\begin{array}{c|l|l}
+ \ell&B_1&B_2\\ \hline
+ 1&v\in(1/2,1)&\\
+ 1&j_2=1&\\ \hline
+ 2&v\in(1/5,2/5)\cup(4/5,1)&v\in(2/5,4/5)\\
+ 2&j_5\in\{\pm1\}&j_5\in\{\pm2\}
+\end{array}
+\]
+Each row consists of disjoint sum-free sets, by taking
+absolute differences and sums in the interval rows and
+reducing modulo $b$ in the residue rows. Put
+$\lambda_1=1/2$ and $\lambda_2=4/5$.
+
+\begin{lemma}\label{lem:arcinterval}
+Let $\ell=1$ or $2$. If $H_1,\ldots,H_\ell\subset C$ satisfy
+\eqref{eq:essentiallysumfree}, then
+\[
+                 \left|\bigcup_i H_i\right|\le2c\lambda_\ell .
+\]
+If the left side is at least $2c(\lambda_\ell-\epsilon)$
+for sufficiently small $\epsilon\ge0$, then up to permuting
+the sets one row of the table satisfies
+\[
+        \sum_i |H_i\triangle B_i|
+                  \ll c\, \epsilon^{1/\ell}.
+\]
+The constants are absolute.
+\end{lemma}
+
+\begin{proof}
+Write $G=\ker\phi$ with Haar probability. Choose a rational
+linear functional $\lambda:V\to\mathbb Q$ with
+$\lambda(\phi)=1$ and put $\tau(t)(w)=t\lambda(w)\bmod1$.
+The positive half of $C$ has coordinates $\tau(t)+h$ with
+$0<t<c$, $h\in G$ and Haar measure $dt\,dh$, by disintegration.
+Use the negatives of these coordinates for the other half.
+
+There is an $h_0\in G$ generating a dense cyclic subgroup and
+satisfying $(\phi/b)(h_0)=1/b\bmod1$ for every $b$. Indeed
+$\widehat G=V/\mathbb Z\phi$ is the direct sum of
+$\mathbb Q/\mathbb Z$ in the $\phi$ direction and a countable
+rational vector space. Embed it into $\mathbb T$ by the usual
+inclusion on $\mathbb Q/\mathbb Z$ and by choosing real images
+of a basis of the remaining space rationally independent
+together with $1$. This embedding defines $h_0$. Density
+follows since no nontrivial character vanishes at $h_0$.
+
+First let the $H_i$ be open sum-free sets. Sample their
+positive parts along
+\[
+          s_j=j(\tau(c/n)+h_0),\qquad j\in[n].
+\]
+The pairs $(jc/n,jh_0)$ become equidistributed for the product
+of normalized Lebesgue measure on $[0,c]$ and Haar probability
+on $G$. This follows from the geometric series for each
+nontrivial character of $G$ on any subinterval of indices.
+For $j<n$ the value $j_b(s_j)$ is exactly $j$ modulo $b$.
+The index sets $\{j:s_j\in H_i\}$ are sum-free in $[n]$,
+ignoring $j=n$. Their union has size at most
+$\lceil n/2\rceil$ for one set and at most $n-\lfloor n/5\rfloor$
+for two by Hu's theorem. Openness and equidistribution give
+the bound $c\lambda_\ell$ on the positive side.
+
+We use the following results as stated in
+\href{https://arxiv.org/pdf/1705.02584}{Tran, Section~1.1,
+Theorem~1.1 and Proposition~3.2}. If a sum-free subset of
+$[n]$ has size at least $(1/2-\eta)n$, for small fixed $\eta>0$
+and large $n$, then it consists of odd numbers or has minimum
+at least its size, by Freiman's theorem. For two sum-free
+sets of union size at least $(4/5-\eta)n$, Tran's stability
+version of Hu's theorem gives, up to exchange, either the
+two residue classes of pairs in the table or the two indicated
+interval sets in $j/n$, with at most $O(\sqrt\eta)n$ elements
+in total outside the indicated sets. No disjointness is needed.
+
+If the positive side has union measure at least
+$c(\lambda_\ell-\epsilon')$, apply these results with any
+small $\eta>\epsilon'$ and sufficiently large $n$.
+One alternative occurs along a subsequence. The portions
+of the open sets lying outside the corresponding closed
+model regions on this half are open in the sampling
+coordinates. Thus equidistribution gives, in total,
+$O(c\eta^{1/\ell})$ measure outside the models. The model
+boundaries are null. In the interval alternative for one
+set we have included the possible extra $\eta n$ indices
+below $n/2$. The models are disjoint with total measure
+$c\lambda_\ell$, so the same estimate holds for symmetric
+differences. Let $\eta$ decrease to $\epsilon'$.
+Apply the same proof to the negative half. For measurable
+$H_i$ satisfying \eqref{eq:essentiallysumfree}, approximate
+in measure by the open sum-free sets in the proof of
+Theorem~\ref{thm:partial}, intersected with $C$. The
+conclusions pass to the limit since the list of models is
+finite.
+
+In the lemma's near-equality case each half has deficit
+at most $2c\epsilon$. The choices on the two halves must
+agree, including their labelling. Here are details. If one
+side uses intervals and the other uses residues, take two
+independent points of the same interval colour with distinct
+positive magnitudes, in decreasing order of magnitude.
+Their difference in the direction of the other half has
+uniform residue, so belongs to that colour there with
+probability bounded away from zero. This gives Schur triples
+of measure $\gg c^2$. For two interval models with colours
+exchanged, magnitudes close to $9c/10$ and $3c/10$ have
+difference close to $3c/5$, giving the same contradiction.
+For exchanged residue models use $1-(-1)=2$ modulo five.
+These positive lower bounds survive an $O(c\epsilon^{1/\ell})$
+error in each set. Indeed for any one changed point the
+other free point ranges over a set of measure at most $2c$.
+This contradicts \eqref{eq:essentiallysumfree} for small
+$\epsilon$ and finishes the proof.
+\end{proof}
+
+\subsection{The sharp additional coverage}
+
+In the following theorem use the common extension of a
+standard ergodic system in \eqref{eq:sharpformula}, interpreting
+sets defined by $s$ on this extension. We write $E_i$ for the
+lift of each event as well.
+
+\begin{theorem}\label{thm:arccover}
+For $\ell=1,2$ suppose $J(E_i)=0$ for $i\le\ell$.
+Then
+\[
+            \mu\left(C\cap\bigcup_i E_i\right)
+                                    \le 2c\lambda_\ell .
+\]
+For disjoint events with left side at least
+$2c(\lambda_\ell-\epsilon)$, for sufficiently small
+$\epsilon\ge0$, there is a row of the table with
+\[
+             \sum_i\mu((C\cap E_i)\triangle B_i)
+                            \ll c\,\epsilon^{1/\ell}
+\]
+after possibly exchanging the two events.
+\end{theorem}
+
+\begin{proof}
+Disjointify for the upper bound. For almost every $u$ the
+sets $H_i=C\cap\{g_{i,u}>0\}$ satisfy
+\eqref{eq:essentiallysumfree}, and
+\[
+     \langle 1_{H_i}*1_{-H_i}, f_i\rangle=0 ,
+\]
+by the proof of Theorem~\ref{thm:partial}. Since $\sum_i g_{i,u}$
+is at most one, Lemma~\ref{lem:arcinterval} and integration
+give the upper bound. For the stability assertion choose such
+a $u$ with $\int_C\sum_i g_{i,u}\ge2c(\lambda_\ell-\epsilon)$.
+Apply the lemma to get a row $B_i$, and put
+$\rho=\epsilon^{1/\ell}$. The two autocorrelations for
+$B_i$ and $H_i$ differ uniformly by $O(c\rho)$.
+
+In $C\setminus B_i$ the autocorrelation of $B_i$ exceeds any
+fixed constant times $c\rho$ off a set of measure $O(c\rho)$,
+for $\rho$ sufficiently small. For the residue rows each
+residue outside the prescribed set is a difference of two
+residues in that set, and the overlap in $t$ has length at
+least $c$. For an interval row the difference convolution is
+piecewise linear in $t$, positive throughout each complementary
+interval except possibly at finitely many points. Indeed
+for the one-colour row the differences of two points of
+the positive interval fill $(-c/2,c/2)$. For two colours
+the first model gives all distances in $(0,c/5)$ and
+$(2c/5,4c/5)$, and the second gives $(0,2c/5)$ and
+$(4c/5,c)$. Rescaling by $c$ gives the asserted uniform
+estimate. It follows that $\int_{C\setminus B_i} f_i\ll c\rho$.
+Since the $f_i$ are actual conditional probabilities, these
+bounds and the assumed lower bound give the claim.
+\end{proof}
+
+\begin{corollary}\label{cor:thirdfull}
+Let $E_0,E_1,E_2$ be disjoint events in a standard ergodic
+system, all with $J(E_i)=0$. Suppose $\mu(E_0)\ge1/3-\epsilon$
+for small $\epsilon\ge0$. Then
+\[
+                 \sum_{i=0}^2\mu(E_i)\le13/15+O(\epsilon).
+\]
+If the sum is at least $13/15-\epsilon$, then on a common
+signed solenoid factor $E_0$ differs by $O(\epsilon)$ from
+the middle third and $E_1,E_2$ by $O(\sqrt\epsilon)$ from
+one of the two-colour rows in the table with $c=1/3$.
+Both rows attain equality at $\epsilon=0$, with avoidance
+of every Pythagorean triple.
+\end{corollary}
+\begin{proof}
+By Theorem~\ref{thm:sharpstability} and its proof, $E_0$ is
+within $O(\epsilon)$ of the complement of $C(\phi,1/3)$
+on the cover for a nonzero $\phi$. Disjointness and
+Theorem~\ref{thm:arccover} give
+$1/3+(2/3)(4/5)+O(\epsilon)$ for the total and give the
+stability conclusion. For descent use the signed factor
+$[z]$ given there, with $z(q)=(q\phi)(s)$. The table uses
+only $z(1)$ and $z(1/5)$ and is unchanged by simultaneous
+negation. Both rows can be realized on the Haar solenoid
+itself. Sum-freeness proves avoidance.
+\end{proof}
+
+The same sharp bound $13/15$ holds asymptotically for three
+disjoint triple-free subsets of $\Phi_j$ when the first has
+density tending to $1/3$. For the upper bound pass to the
+empirical limit as in Theorem~\ref{thm:partial}.
+Every ergodic component outside a null set has first-class
+measure $1/3$, by Theorem~\ref{thm:sharpdensity}.
+For attainability, the Haar square action on the solenoid
+is ergodic. The averages of the three model indicators on
+$\Phi_j$ converge to their means in $L^2$ by the mean ergodic
+theorem. For each $j$ choose a point where all three errors
+tend to zero, possible by the sum of their squared norms.
+The orbit colouring at that point supplies the three sets.
+The argument gives no unconditional upper bound of $13/15$
+without a hypothesis on the first class.
+
+
+\subsection{The sharp bound inside a central arc}
+\label{sec:reviewcentral}
+\begin{theorem}\label{thm:reviewcentral}
+Suppose $0<c\le1/3$, $E\subseteq C(\phi,c)$, and $a=\mu(E)$.
+Then
+\begin{equation}\label{eq:reviewcentral}
+                      J(E)\ge3(a-c)_+^2 .
+\end{equation}
+The ring
+\begin{equation}\label{eq:reviewring}
+           c-a/2<\|\phi(s)\|_{\mathbb T}<c
+\end{equation}
+attains equality. For $c<a\le2c$ this is the unique equality
+case. For $a=c$ there is exactly one further possibility,
+\begin{equation}\label{eq:reviewhalf}
+                  (\phi/2)(s)\in I_c .
+\end{equation}
+The character $\phi/2$ exists uniquely since the dual is a
+rational vector space. Both possibilities occur on the Haar
+solenoid.
+\end{theorem}
+
+\begin{proof}
+We work with $p,f,g_u$ of \eqref{eq:sharpformula}. In fact
+the proof holds for any measurable $0\le p\le1$ supported
+over $C(\phi,c)$, with $J$ defined by that formula and with
+the asserted equality cases understood as assertions that
+$p$ is almost surely the corresponding indicator. For the
+conditional probability of an event this gives the same
+statement about the event itself.
+
+\smallskip\noindent
+\emph{The inequality.}
+Let $G=\ker\phi$ with normalized Haar measure. Choose a
+continuous homomorphism $\tau:\mathbb R\to K$ with
+$\phi(\tau(t))=t\bmod1$. For instance choose a rational
+linear functional $\lambda$ on $\widehat K$ with
+$\lambda(\phi)=1$ and set $\tau(t)(v)=t\lambda(v)\bmod1$.
+Thus the points $s$ of the central arc have coordinates
+$\pm(\tau(t)+h)$ with $0<t<c$, $h\in G$, off a null set.
+Haar measure on each side is $dt\,dh$ by disintegration
+over $\phi$.
+
+Use subscripts $+,-$ for the two restrictions in these
+coordinates and write
+\[
+     P=(f_++f_-)/2,\qquad U_\pm=(g_u)_\pm .
+\]
+For functions on $(0,c)\times G$ let
+\[
+ Q(A,B,H)=
+ \int_{\substack{t,r>0\\t+r<c}}\int_{G^2}
+ A(t,h)B(r,k)H(t+r,h+k)\,dh\,dk\,dt\,dr .
+\]
+Splitting by signs and, for opposite signs, by the larger
+absolute value gives
+\begin{equation}\label{eq:reviewQsplit}
+ J(E)=2\int_U\big[Q(P,U_+,U_+)+Q(P,U_-,U_-)
+                       +Q(U_+,U_-,P)\big]\,d\nu(u).
+\end{equation}
+Indeed for the same signs the sum is the largest in absolute
+value, and there is no wrap into the central arc since
+$3c\le1$. For opposite signs either the first or the second
+input is largest in absolute value, giving the other terms
+after changing variables.
+
+Write $L(x)=\int_0^x\int_G P(t,h)\,dh\,dt$, and let
+$V_\pm(x)$ be the analogous primitives for $U_\pm$. Thus
+$0\le L',V_\pm'\le1$, $L(c)=a/2$, and $L$ is the average
+of $V_\pm$ over $u$ and the two signs. At fixed output
+$(x,h)$ in the convolution of $A,B$, the input space has
+measure $x$. Using $AB\ge A+B-1$ for $[0,1]$-valued functions
+gives
+\begin{align*}
+ Q(P,U_\pm,U_\pm)&\ge \int_0^c(L+V_\pm-x)_+\,dV_\pm,\\
+ Q(U_+,U_-,P)&\ge\int_0^c(V_++V_--x)_+\,dL.
+\end{align*}
+The average of the last integral over $u$ is at least
+$\int_0^c(2L-x)_+\,dL$. For the first two, the identity
+\[
+ \int_0^c(L+V-x)_+\,dV
+  =\tfrac12(L(c)+V(c)-c)_+^2
+      +\int_0^c(1-L')(L+V-x)_+\,dx
+\]
+shows that this expression is convex in $V$. Hence its
+average over $u$ and the sign is bounded below by its
+value at $V=L$. Finally $x-L(x)\le c-a/2$ gives
+\[
+ J(E)\ge6\int_0^c(2L-x)_+\,dL
+     \ge6\int_0^{a/2}(v+a/2-c)_+\,dv=3(a-c)_+^2 .
+\]
+For the ring all profiles on the positive coordinate line
+are $1_{(c-a/2,c)}$, giving equality by direct integration
+in \eqref{eq:reviewQsplit}. The alternative
+\eqref{eq:reviewhalf} has measure $c$, lies in the central
+arc, and is sum-free since $c\le1/3$.
+
+\smallskip\noindent
+\emph{Equality at $a=c$.}
+The case $\ell=1$ of Theorem~\ref{thm:arccover} gives exactly
+the two asserted possibilities when $J(E)=0$. In the second
+case $j_2(s)=1$ is equivalent on $C$ to
+$(\phi/2)(s)\in I_c$. This argument applies to the profiles
+alone as well, by taking the integral of $f$ on any specified
+set of $s$ as the mass there.
+
+\smallskip\noindent
+\emph{Equality above $c$.}
+The case $a=2c$ is immediate, so put $\rho=2c-a\in(0,c)$.
+Equality in the last lower bound forces
+$x=L(x)+\rho/2$ for $dL$-almost every $x$ with
+$L(x)>\rho/2$. Taking such points with $L(x)\downarrow\rho/2$
+gives $L(\rho)=\rho/2$. Hence $L'=1$ on $(\rho,c)$ almost
+everywhere, and all profiles there equal one.
+
+In \eqref{eq:reviewQsplit} take the contribution with
+output $x=t+r>\rho$. Since all the output profiles are
+one, the convolution inequalities, even without taking
+positive parts, give a lower bound there of
+\[
+                 6\int_\rho^c(2L(x)-x)\,dx
+                     =3(c-\rho)^2=3(a-c)^2 .
+\]
+Thus the lower part, the functional applied to the profiles
+restricted to $C(\phi,\rho)$, gives zero. Its mass is $\rho$,
+so the preceding equality analysis applies. The coset
+possibility is impossible. In that case $L'=1/2$ on
+$(0,\rho)$ almost everywhere. For $x>\rho$ the mean
+error in the bounds without positive parts for
+$Q(P,U_\pm,U_\pm)$ at that $x$, averaged over signs and
+$u$, is exactly
+\[
+              \int_0^x(1-L'(t))(1-L'(x-t))\,dt .
+\]
+This follows by integrating $(1-P)(1-U_\pm)$ in the two
+independent input coordinates on $G$. It is positive for
+$\rho<x<\min(2\rho,c)$, contradicting equality. Thus the
+lower part is the ring with inner radius $\rho/2$. Together
+with the upper part this gives \eqref{eq:reviewring}.
+\end{proof}
+
+\begin{corollary}\label{cor:reviewgreedy}
+For a standard ergodic system, the lexicographically largest
+possible sequence of measures over all systems for pairwise
+disjoint events $E_i$ with $J(E_i)=0$ is
+\[
+                    1/3,\quad1/3,\quad1/6,\quad1/12,\ \ldots.
+\]
+In every maximizing sequence the first event is the middle
+third on a signed solenoid factor and the remaining region is
+$C(\phi,1/3)$ on the cover. At each later step, starting with
+region $C(\psi,c)$, either remove the ring of inner radius
+$c/2$, leaving $C(\psi,c/2)$, or remove the arc
+$(\psi/2)(s)\in I_c$, leaving $C(\psi/2,c/2)$. All choices
+are realized on the same factor, and the resulting events
+have zero intersection for every Pythagorean triple.
+\end{corollary}
+
+\begin{proof}
+Apply Theorem~\ref{thm:sharpstability} to the first event,
+then Theorem~\ref{thm:reviewcentral} successively. The two
+descriptions of the remaining region follow by inspection.
+All evaluations at $\phi/2^j$ on the cover, modulo simultaneous
+sign, are evaluations at $1/2^j$ on the first signed solenoid
+factor, so all events descend. Every indicated set is
+sum-free in its circle coordinate. This implies avoidance for
+all Pythagorean triples by the square action.
+\end{proof}

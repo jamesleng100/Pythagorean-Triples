@@ -72,6 +72,15 @@ These proposed results concern the successive weights of Section 5. The order of
 - Corollary 43.4 gives the asymptotic maximum size of a triple-free subset of a multiplicative Følner set. It also gives the limiting pattern statistics of all near-maximizers. For each fixed finite list of multipliers $r$, their joint membership indicators converge in distribution to the indicators of $r^2\theta$ modulo one in the middle third of the circle, for a common uniform $\theta$.
 - Corollary 43.5 gives a single finite average, depending only on the allowed error and a slope cutoff, which works for every system and event.
 
+## Partial colourings
+
+[Section 44](sections/partial.tex) asks how much of a multiplicative Følner set can be coloured with $k$ colours while avoiding every monochromatic Pythagorean triple. Theorem 44.1 identifies the limiting maximum proportion with the supremum of the measure of a union of $k$ open sum-free sets on the circle. This is another consequence of the proposed weighted inverse theorem.
+
+- Proposition 44.2 bounds the missing fraction using ordinary and modular Schur numbers. The additional asymptotic estimate uses [Korsky's preprint](https://hexagonmath.org/pdf/2612.08575v1).
+- Proposition 44.3 allows some monochromatic triples. Corollary 44.4 improves the bounds for the weighted monochromatic probability for many colours. Examples for four and five colours give upper bounds $1/76$ and $1/589$.
+- [Section 45](sections/central.tex) treats partial colourings with a class of density $1/3$. With three colours and this constraint, the maximum covered proportion is $13/15$. The proof uses Hu's theorem and [Tran's stability theorem](https://arxiv.org/abs/1705.02584). The optimal proportion without the constraint is left open.
+- Corollary 45.5 shows that maximizing each successive class in order gives measures $1/3, 1/3, 1/6, 1/12,\ldots$ and describes the choices at every step. In particular, maximizing the first two classes individually leaves a smaller total of $5/6$ for the first three.
+
 ## Three squares in arithmetic progression
 
 The [separate note](squares.pdf) asks whether positive upper density along a multiplicative Følner sequence forces a nonconstant solution of $x^2+y^2=2z^2$. **The unrestricted question remains unresolved here.** The note is independent of the proposed finite-colour proof.
