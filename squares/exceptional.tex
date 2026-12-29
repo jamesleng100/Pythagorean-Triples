@@ -46,73 +46,60 @@ $\sigma$ put
   H(\sigma)=\bigcup\{L:L\text{ is a coset of }\mathscr P_S,\
                                   \sigma(L)>0\}.
 \]
-Only countably many cosets occur. The following estimates also
-apply if $\liminf_{R\to\infty}D_R(1_E)=0$.
+Only countably many cosets occur. Let $\mathcal G$ denote the factor
+whose $L^2$ space is the closed sum of the spectral subspaces for
+the individual $\mathscr P_S$-cosets contained in $\mathscr G$.
+It is a factor by the multiplication argument at the end of
+Lemma~\ref{lem:apfactor}. In particular
+$\mathcal P_S\subseteq\mathcal G\subseteq\mathcal H_S$.
+Every bounded $\mathcal G$-measurable test satisfies
+\textup{(a)} and \textup{(b)}, with zero diffuse part.
 
 \begin{proposition}\label{prop:apmass}
-Suppose $F=1_E$, $a=\mu(E)>0$ and $E$ is avoiding. If
+Suppose $F=1_E$, $a=\mu(E)>0$ and $E$ is avoiding, or more
+generally $\liminf_{R\to\infty}D_R(F)=0$. If
 \eqref{eq:apnets} holds on the whole measure $\sigma=\sigma_F$
-with some choice of witnesses, then
+with some choice of witnesses, then with
+$g=F_{\mathcal G}$ and $h=F_{\mathcal H_S}$ we have
 \begin{align}
- \sigma(H(\sigma)\setminus\mathscr P_S)&\ge a^3/2,\label{eq:apmassp}\\
- \sigma(H(\sigma)\setminus\mathscr G)&\ge a^3/3.\label{eq:apmassg}
+ \mathbb P(h>0\mid\mathcal G)&\le 2/3\quad\text{almost surely},\label{eq:apfibremass}\\
+ \sigma(H(\sigma)\setminus\mathscr G)&\ge
+                   \tfrac12\|g\|_2^2\ge a^2/2.\label{eq:apmassg}
 \end{align}
 \end{proposition}
 
 \begin{proof}
-Let $\mathcal G$ denote the factor whose $L^2$ space is the
-closed sum of the spectral subspaces for the individual
-$\mathscr P_S$-cosets contained in $\mathscr G$. This is a factor
-by the multiplication argument at the end of
-Lemma~\ref{lem:apfactor}. In particular
-$\mathcal P_S\subseteq\mathcal G\subseteq\mathcal H_S$.
-Set
-\[
-     f=F_{\mathcal P_S},\qquad g=F_{\mathcal G},\qquad
-     h=F_{\mathcal H_S}.
-\]
-All three are between zero and one and have integral $a$. Write
-$\Lambda(U,V,W)$ for the average over \eqref{sqan:grid} of
-$\int T_AU\,T_BV\,T_CW\,d\mu$ at scales $Y,R$ in family
-\textup{(I)}. By \eqref{eq:aphred},
-\[
-     \Lambda(h,h,h)=\Lambda(h,h,F)=\Lambda(F,F,F)+o(1)=o(1)
-\]
-as $R\to\infty$ with $Y$ fixed. For the variant with vanishing
-lower limit, throughout the proof use a subsequence on which
-$D_R(F)\to0$, as in Corollary~\ref{cor:aploglower}.
+Apply \eqref{eq:aphred} on the whole sector with no grid
+restriction and use partial summation. Both endpoint tests
+become $h$, so we may also replace the middle test $F$ by
+$h$, by conditional expectation. Consequently
+$D_R(h)=D_R(F)+o(1)$.
 
-On the other hand, on suitable pairs of arbitrarily large scales,
+If \eqref{eq:apfibremass} fails, for some $\epsilon>0$ the event
 \[
- \Lambda(g,g,g)=\Lambda(g,g,F)
-    =\Lambda(f,f,F)+o(1)
-    =\mathbb E_{Y,R}\int (T_Af)^2T_CF\,d\mu+o(1)\ge a^3-o(1).
+    J=\{\mathbb P(h\ge\epsilon\mid\mathcal G)>2/3+\epsilon\}
 \]
-Indeed $g$ satisfies \textup{(a)} with zero diffuse part, so
-\eqref{eq:apflatred} applies. The remaining steps are
-\eqref{sqan:close} and the finite sum of squares with
-Cauchy--Schwarz at the end of the proof of
-Theorem~\ref{thm:apflat}. Choose the scales by the same recursion
-to make all errors small simultaneously.
+has positive probability. On
+$T_A^{-1}J\cap T_B^{-1}J\cap T_C^{-1}J$, each of
+$T_A h,T_B h,T_C h$ is at least $\epsilon$ with conditional
+probability greater than $2/3+\epsilon$ given $\mathcal G$.
+By the union bound they are simultaneously so with probability
+at least $3\epsilon$. Hence
+\[
+                  D_R(h)\ge3\epsilon^4 D_R(1_J).
+\]
+Corollary~\ref{cor:aploglower} applies to $1_J$, giving a
+positive lower limit on the right, a contradiction.
 
-For the first estimate use the elementary inequality
+Since $g=\mathbb E(h\mid\mathcal G)$, conditional Cauchy--Schwarz
+now gives $g^2\le(2/3)\mathbb E(h^2\mid\mathcal G)$. Therefore
 \[
-              t^2\le (u-t)^2+(v-t)^2+2uv,
+ \sigma(H(\sigma)\setminus\mathscr G)=
+       \|h-g\|_2^2=\|h\|_2^2-\|g\|_2^2\ge\tfrac12\|g\|_2^2.
 \]
-whose slack is $(u+v-t)^2$. Take $t=T_Af$, $u=T_Ah$, $v=T_Bh$,
-multiply by $T_CF$ and integrate and average. The errors from
-replacing $T_Af$ by $T_Bf$ in the second square tend to zero by
-\eqref{sqan:close}. We obtain $a^3\le2\|h-f\|_2^2$, as desired.
-For the second estimate put $b=h-g$. In expanding the difference
-of the two trilinear forms every term with a single $b$ vanishes
-by conditioning on $\mathcal G$. Consequently
-\[
- \Lambda(h,h,h)-\Lambda(g,g,g)
-       =\Lambda(b,b,h)+\Lambda(b,g,b)+\Lambda(g,b,b).
-\]
-Each term has modulus at most $\|b\|_2^2$ by Cauchy--Schwarz.
-The spectral theorem now gives \eqref{eq:apmassg}.
+The lower bound follows since $\int g\,d\mu=a$.
 \end{proof}
+
 
 \subsection{A compactness lemma for common exceptional classes}
 
@@ -210,10 +197,8 @@ $\mathscr P_S$ outside $\mathscr G$ with union $\mathscr L$ such
 that in \emph{every} compatible action, every avoiding event $E$
 of measure $a>0$ satisfies
 \[
-                    \sigma_{1_E}(\mathscr L)\ge a^3/3.
+                    \sigma_{1_E}(\mathscr L)\ge a^2/2.
 \]
-A second countable list, allowing any cosets other than
-$\mathscr P_S$ itself, gives the bound $a^3/2$.
 \end{theorem}
 
 \begin{proof}
@@ -245,11 +230,9 @@ On $Z=\widehat D$ use the relation
 $\xi\sim\xi'$ if $\xi\overline{\xi'}\in\mathscr P_S$.
 Its graph is $F_\sigma$ by the compact projections in
 Section~\ref{sqan:section}. Apply Lemma~\ref{lem:apcommon}
-with $L=\mathscr G$ and $c=\alpha^3/3$ using
+with $L=\mathscr G$ and $c=\alpha^2/2$ using
 Proposition~\ref{prop:apmass}. Take the union of the lists
 for all rational $\alpha>0$ and approach $a$ from below.
-For the other assertion take $L=\mathscr P_S$ and
-$c=\alpha^3/2$.
 \end{proof}
 
 \begin{corollary}\label{cor:apfreq}
@@ -259,8 +242,7 @@ at these primes. There exists a countable set
 $\Lambda\subset\mathbb T^d\setminus\{0\}$, depending only
 on the grouping, such that for every avoiding event $E$ of
 measure $a>0$ the joint spectral measure of $1_E$ for the
-commuting $R_j$ gives mass at least $a^3/3$ to $\Lambda$.
-If $\sum_{p\in S_0}1/p<\infty$, one can obtain $a^3/2$.
+commuting $R_j$ gives mass at least $a^2/2$ to $\Lambda$.
 
 In particular, suppose the system is the circle with Haar
 measure and $R_j u=u+\theta_j$. Except for at most countably
@@ -288,10 +270,8 @@ one.
 
 A phase identically one on the grouped primes belongs to
 $\mathscr G$ by the assumption on the weight of $S_0$ in each
-interval, and even to $\mathscr P_S$ if its reciprocal sum is
-finite. Take the image of the first list in
-Theorem~\ref{thm:apexc} on the compatible phases, adjoining the
-image of the second list in the finite-sum case. This gives
+interval. Take the image of the list in
+Theorem~\ref{thm:apexc} on the compatible phases. This gives
 the required countable set excluding zero. The circle action
 has joint spectrum supported on $\{k\theta:k\in\mathbb Z\}$.
 For each nonzero $k$, multiplication by $k$ on $\mathbb T^d$

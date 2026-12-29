@@ -89,7 +89,7 @@ blocks, two disjoint successive blocks and their union have the same
 colour. The fixed permutation followed by normalization is a group
 automorphism on the two ratios, giving the same contradiction.
 
-\section{Prime supports and multiplicative signs}\label{sec:sqel-support}
+\section{Prime supports and multiplicative colourings}\label{sec:sqel-support}
 
 The next two constructions use conditional expectations onto invariant
 factors. For a subgroup $G\le D$ let $P_G$ denote conditional
@@ -212,8 +212,54 @@ A monochromatic triple certifies all completions of that branch.
 The program verifies that all $2^{23}$ assignments are covered.
 \end{proof}
 
-Dilation therefore puts a triple inside any nonempty fibre of
-$\chi$. This calculation concerns multiplicative colourings.
+\subsection{Three values}
+
+\begin{proposition}\label{prop:sqel-thirds}
+For every homomorphism $\chi:D\to\mathbb Z/3\mathbb Z$ in
+additive notation there are integers
+$0<x<z<y\le41\,720\,441$ with
+\[
+          x^2+y^2=2z^2,\qquad \chi(x)=\chi(y)=\chi(z).
+\]
+\end{proposition}
+\begin{proof}[Computer-assisted proof]
+The data in \texttt{checks/square\_thirds.txt} consist of an
+ordered list of 50 primes and 425 triples. The verifier
+\texttt{checks/square\_thirds.cpp} checks primality, distinctness,
+the bounds and the quadratic equations by integer arithmetic.
+It also divides each entry fully into the prescribed primes.
+For a given triple, reduce the exponents of each prime modulo
+three. The verifier checks that every prime with a nonzero
+reduced exponent occurs with such an exponent in just one of
+the three entries, and that some exponent is nonzero.
+
+At a node of the search tree assign the next prime $p$ one of
+the three residues. Test precisely the triples for which $p$
+is the last prime having a nonzero reduced exponent. In each
+test the two entries independent of the new choice must
+already agree in colour, say $c$, if this triple is to be
+monochromatic. If they agree and the third entry has colour
+$b+e\chi(p)$, $e=1$ or $2$, the choice $\chi(p)=e(c-b)$
+gives a monochromatic triple. Remove this choice since every
+completion then has a solution. The code stores the positions
+of previously chosen residues 1 and 2 as two sets of bits,
+so the colours are computed by counting products of residues
+equal to 1 and 2.
+
+Negating the whole assignment preserves monochromaticity, so
+the first nonzero choice can be required to be 1. With this
+symmetry the program visits $340\,027\,479$ partial assignments
+and no unremoved complete assignment. Run \texttt{make check-thirds}
+to reproduce the calculation.
+\end{proof}
+
+Both propositions give a triple in every nonempty fibre on
+the integers. Given one monochromatic triple of common value $c$
+and an integer $n$ in the desired fibre, multiply the triple by
+$n x^{d-1}$ for $d=2$ or $3$ respectively, cancelling the original
+colour $c$ by the order of the target group. These are results
+for multiplicative colourings. In particular the finite search
+does not handle arbitrary three-colourings.
 
 \section{Extending exact identities to the diagonal}\label{sec:sqel-diagonal}
 

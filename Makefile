@@ -1,8 +1,9 @@
 PDFLATEX ?= pdflatex
 PYTHON ?= python3
+THIRDS_FLAGS ?= -O3 -std=c++17
 SOURCES := main.tex $(wildcard sections/*.tex)
 
-.PHONY: all check
+.PHONY: all check check-thirds
 all: pythagorean-triples.pdf three-colours.pdf finite-colours.pdf squares.pdf
 
 finite-colours.pdf: finite-colours.tex
@@ -38,3 +39,10 @@ check:
 	$(PYTHON) checks/prime_descent.py
 	$(PYTHON) checks/square_signs.py
 	$(PYTHON) checks/square_diagonal.py
+
+build/square-thirds: checks/square_thirds.cpp
+	mkdir -p build
+	$(CXX) $(THIRDS_FLAGS) $< -o $@
+
+check-thirds: build/square-thirds checks/square_thirds.txt
+	./build/square-thirds < checks/square_thirds.txt
