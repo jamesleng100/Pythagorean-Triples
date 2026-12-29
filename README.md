@@ -6,6 +6,7 @@
 - [Full manuscript with inverse theorems](pythagorean-triples.pdf) and [LaTeX source](main.tex). The finite-colour claim here is Theorem 37.9 in [Section 37](sections/sensors.tex).
 - [Separate three-colour proof](three-colours.pdf) and [LaTeX source](three-colours.tex) share the early [source sections](sections) of the full manuscript.
 - [Three squares in arithmetic progression](squares.pdf) and [LaTeX source](squares.tex) address a separate multiplicative-density question.
+- [Pairwise independence and symmetries of limiting correlations](layouts.pdf) and [LaTeX source](layouts.tex) develop an application of the ordered arrays from work on Rokhlin's problem.
 
 ## The finite-colour argument
 
@@ -19,6 +20,8 @@ The proof uses the common weighted average from Leng's two-colour result. For ar
 | 9–14 | Classify the linear relations needed when multiplication is respected up to factors in a finite set, assuming a scalar result in positive characteristic. |
 | 15–16 | Construct the action on labels and use its arithmetic to exclude the required matches. |
 | 17–18 | Prove the remaining scalar result by comparing field degrees, then deduce the claim for integer colourings. |
+
+The standalone version includes a relative-error estimate for additive perturbations in Proposition 11.2. This gives a short proof of the first differing coordinate argument in Section 12. The full manuscript retains the earlier proofs of these arithmetic steps.
 
 The corresponding route through the full manuscript is as follows.
 
@@ -36,7 +39,7 @@ In a hypothetical avoiding system, the expected number of equal pairs per triple
 3. Sections 8–9 construct a common family of orthogonal phase lines for conditional triple correlations. Theorem 9.1 uses extensions of the original system. The two conditioning arguments for the crossing of two arrays are important points to check.
 4. Sections 10–12 treat a closure property of events, classify the needed colour constraints on compact group cosets, and obtain the contradiction. The finite and infinite groups require different arguments.
 
-The argument at the first step of this outline uses special features of three colours. With four colours the pair bound can be strictly below one.
+Sections 4–5 and 7–9 share the methods of Sections 2–6 of the standalone finite-colour draft, including the operator argument at a crossing. The equality case in Section 6 is specific to three colours. With four colours the lower bound for the expected number of equal pairs drops to $3/4$. The separate three-colour proof avoids the arithmetic of projective actions, lifting and positive characteristic in Sections 9–17 of the standalone draft.
 
 ## Further results and limitations
 
@@ -68,7 +71,13 @@ The [separate note](squares.pdf) asks whether positive upper density along a mul
 - [Theorem 7.1](squares/sieve.tex) allows some aperiodic spectrum. It uses a sieve for several real quadratic forms and Gaussian rotations to leave the middle term unrestricted.
 - [Section 8](squares/exceptional.tex) gives a countable list of possible exceptional joint eigenvalues for each fixed finite grouping of the split primes. An avoiding event of measure $a$ must put at least $a^2/2$ of its spectral mass on this list. For rotations on the circle, recurrence holds outside at most countably many choices of the vector of rotation angles.
 - [Section 9](squares/powers.tex) uses powers of Gaussian integers to restrict the endpoint primes and allows hypotheses along a sequence of scales. [Section 10](squares/lift.tex) gives a criterion for each of the three prime supports separately and constructs arbitrarily thin sets of primes congruent to 1 modulo 8 on which the criterion suffices.
-- [Section 11](squares/brun.tex) prescribes pairwise coprime factors in all three terms and bounds the number of remaining prime factors. The latter can all come from a single arbitrarily sparse set of primes congruent to 1 modulo 8. One consequence is the $a^3$ bound if the transformations at 5 and 7 are weakly mixing and the translates of the event along the sparse set have compact closure. The section also treats actions obtained by rescaling a flow.
+- [Section 11](squares/brun.tex) prescribes pairwise coprime factors in all three terms and bounds the number of remaining prime factors. The latter can all come from a single arbitrarily sparse set of primes congruent to 1 modulo 8. One consequence is the $a^3$ bound if the transformations at 5 and 7 are weakly mixing and the translates of the event along the sparse set have compact closure.
+- Theorems 11.7–11.9 give a finite exceptional list at each fixed positive density, a common characteristic factor for suitable signed averages, and a result about rescaling a flow. The finite list allows approximate agreement of prime transformations within each class of a prescribed grouping on successive blocks in the sparse set.
+- [Section 12](squares/tail.tex) gives reductions using weak limits of translates and their products, including an application of the companion note.
+
+## Commuting transformations
+
+The [companion note](layouts.pdf) studies tuples of commuting transformations with pairwise independent limiting laws. Its main input is [OpenAI's work on Rokhlin's problem](https://github.com/openai/math/tree/main/preprints/Rokhlins-multiple-mixing-problem-for-one-transformation-September-23-2026). Theorem 1.2 describes an obstruction to joint independence by trace-class operators on the original space. Theorem 1.1 excludes it when a connected group acts weakly mixingly and commutes with the tuple. Section 4 treats the ordinary Pythagorean average under extra hypotheses, and recurrence for three squares for a class of mixing real actions with possibly unbounded prime parameters.
 
 ## Reproducing the files
 

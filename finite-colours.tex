@@ -2136,304 +2136,19 @@ for which
 fails has density zero.
 \end{theorem}
 
-We include the analytic input for the proof. An additive cube of
-dimension $d$ has vertices $x+\sum_{j\in J}h_j$ for
-$J\subseteq[d]$. Its alternating difference is denoted
-$\Delta_{h_1}\cdots\Delta_{h_d}F(x)$.
-
-\begin{lemma}\label{lem:cubedensity}
-Let $u=u_N:D\to\mathbb R$ be as in the theorem and $F(n)=n^2 u(n)$
-for $n>0$. Suppose for some fixed $d\ge2$ and a sequence of
-$N\to\infty$ there are $\gg N^{d+1}$ additive cubes in $X_N\subset[N]$
-of dimension $d$ with alternating difference of $F$ equal to zero.
-On a subsequence, $u_N$ is constant on subsets of $X_N$ of size
-$\gg N$.
-\end{lemma}
-
-\begin{proof}
-We give the details because both the coefficient sizes of a
-nil-polynomial and the multiplicative test used below may depend
-on $N$.
-
-\smallskip
-\noindent\emph{Reduction to polynomial coordinates.}
-Embed $[N]$ in a cyclic group of prime order between $2N$ and $4N$.
-The given cubes still count with no collisions of their initial
-points or increments. By Manners' theorem on approximate polynomials
-\cite[Definition 1.3.2 and Theorem 1.3.3]{Manners}, applied to this
-partial domain and with degree $d-1$, there are sets $A_N\subset X_N$,
-$|A_N|\gg N$, on which $F$ agrees exactly with a nil-polynomial of
-bounded complexity and dimension. We pass to subsequences throughout.
-
-Here is the precise consequence we use. After discarding at most
-a fixed fraction of $A_N$ at each of finitely many steps, there
-exist a fixed connected nilmanifold $H/\Lambda$, a polynomial
-sequence $h_N(n)$ in $H$ of bounded degree, and ordinary real
-polynomials $R_N$ of bounded degree such that
-\begin{equation}\label{eq:nilcoords}
- u(n)=R_N(t,z_N(n))/t^2\quad(n\in A_N),\qquad t=n/N\in[\delta,1]
+\begin{proposition}\label{prop:derivativeerror}
+For a varying homomorphism $u:D\to\mathbb R$, put
+$D_i=u(P_i)+a_i$, with $(a_1,a_2,a_3)=(a,b,c)$,
+and $\Delta=\max_{i,j}|D_i-D_j|$. For every $\epsilon_N\to0$,
+\begin{equation}\label{eq:ldapprox}
+ \mathbb P_N\{\Delta>0,\
+     |P_1^2D_1+P_2^2D_2-P_3^2D_3|\le\epsilon_N P_3^2\Delta\}=o(1).
 \end{equation}
-for some $\delta>0$. Here $z_N(n)$ is the Mal'cev coordinate vector
-in a unit fundamental box of $h_N(n)\Lambda$, and these orbits
-are asymptotically totally equidistributed. This means that for
-every fixed $\epsilon>0$ and all sufficiently large $N$ they are
-totally $\epsilon$-equidistributed in the sense of \cite{FH}.
-The trivial nilmanifold is allowed.
-
-To justify this consequence, bounded complexity in \cite[Appendix C]{Manners}
-allows a fixed filtered nilmanifold $G/\Gamma$ along a subsequence.
-Indeed the group operations in the prescribed coordinates have bounded
-degree and bounded rational data, and the lattice has integral coordinates.
-Lift the polynomial orbit pulled back to $\mathbb Z$ to a polynomial
-sequence $g_N(n)$ in $G$ by \cite[Proposition C.17]{Manners}.
-On $A_N$, $F$ is the value of a real polynomial map at a bounded
-lift of $g_N(n)\Gamma$ in $G$. This final map is an ordinary polynomial
-of bounded degree in group coordinates. This follows also by varying
-each coordinate in a Mal'cev product separately, using vanishing
-higher differences on the corresponding one-parameter subgroup
-and continuity, then polynomial interpolation in the separate variables.
-Boundedness of the lift implies boundedness of its coordinates
-by \cite[Proposition C.19]{Manners}.
-
-Apply the Green--Tao factorization theorem in the form
-\cite[Theorem 5.6]{FH} to write
-\[
- g_N(n)=\epsilon_N(n)h_N(n)\gamma_N(n).
-\]
-One may arrange bounded complexity, bounded smooth part, fixed
-rational subgroup $H$ for $h_N$ and asymptotic total
-equidistribution of $h_N$ in $H/(H\cap\Gamma)$ along a subsequence.
-Indeed if for no fixed bound $M$ there were factorizations of
-complexity $M$ with total equidistribution errors tending to zero
-along a subsequence, then for each $M$ some $\omega(M)>0$ would
-be impossible for all sufficiently large $N$. The theorem with
-that function $\omega$ gives a uniform finite bound on $M$, a
-contradiction. There are only finitely many subgroups in the
-theorem for each fixed bound.
-
-The last factor modulo $\Gamma$ takes values in a fixed finite
-set of rational points by bounded rationality. Restrict $A_N$ to
-one of these values $\alpha\Gamma$, retaining $\gg N$ elements.
-Write $h_N(n)=\widetilde h_N(n)\lambda_n$ with $\widetilde h_N(n)$
-in a bounded fundamental box of $H/(H\cap\Gamma)$ and
-$\lambda_n\in H\cap\Gamma$. The elements $\lambda_n\alpha\Gamma$
-take only finitely many values because $\alpha$ is rational and
-the lattices $\Gamma$ and $\alpha\Gamma\alpha^{-1}$ are commensurable.
-Restrict again to one value $\beta\Gamma$. The original bounded
-lift now has the form
-\[
- \epsilon_N(n)\widetilde h_N(n)\beta\gamma,\qquad\gamma\in\Gamma
-\]
-with only finitely many possibilities for $\gamma$, by boundedness
-and discreteness. Fix one of them on a further large subset.
-Multiplication and the inclusion of $H$ are polynomial in coordinates,
-and the coordinates of the polynomial sequence $\epsilon_N(n)$
-are ordinary polynomials in $n$ of bounded degree. This gives
-\eqref{eq:nilcoords} after dividing by $n^2$ and discarding a
-sufficiently short initial interval. Take $\Lambda=H\cap\Gamma$.
-
-\smallskip
-\noindent\emph{Removing the nonconstant terms.}
-Write $R_N(t,z)/t^2$ as a Laurent polynomial. We claim it must
-be constant for arbitrarily large $N$ in the subsequence. Otherwise
-subtract the constant term $c_N$ and divide by the largest absolute
-nonconstant coefficient $D_N>0$. The resulting Laurent polynomials
-converge along a subsequence uniformly on the indicated compact
-box to a nonconstant Laurent polynomial $R(t,z)$ with no constant
-term. Put $e(t)=\exp(2\pi it)$ and $w_N(n)=e((u(n)-c_N)/D_N)$.
-
-Write
-\[
- u(n)=u_0(n)-\sum_j a_j\{u_j(n)\}+b(n)
-\]
-by Lemma~\ref{lem:floor}, with $u_0,u_j$ real homomorphisms and
-$b$ finite valued. For varying homomorphisms just take $u_0=u$
-with no other terms. Pass to a subsequence with
-$a_j/D_N-k_{j,N}$ converging in $[0,1]$ for integers $k_{j,N}$,
-and $e(b/D_N)$ converging for each possible error $b$. Use the compact coordinates
-\[
- \omega_N(n)=\left(e\left((u_0(n)-c_N)/D_N-\sum_j k_{j,N}u_j(n)\right),
-                              (e(u_j(n)))_j\right).
-\]
-Each character is a constant times a multiplicative phase.
-Let $n$ be uniform on $[N]$. In every weak limit of the triples
-\[
- (n/N,z_N(n),\omega_N(n))
-\]
-the second coordinate is uniform on the box and independent of
-the other two.
-By \cite[Theorem 6.1]{FH}, the average of each character against
-any fixed mean-zero Lipschitz test of $h_N(n)\Lambda$, restricted
-to any interval of $n$ and normalized by $1/N$, is $o(1)$.
-This applies to $N$-dependent phases. Approximation, total
-equidistribution and the Haar-null boundary of the fundamental
-box give the assertion.
-
-For given limiting compact coordinates, $w_N$ has only finitely
-many possible limit values. Indeed multiply the first coordinate
-by one limiting error phase and by $e(-\sum_j t_j x_j)$, where
-$t_j$ are the limiting fractional coefficients and $x_j\in[0,1]$
-lift the remaining coordinates. This is a closed relation.
-On $A_N$, $w_N(n)=e(R(t,z_N(n)))+o(1)$ uniformly. Thus the
-limiting law gives positive mass to the closed condition that
-$t\in[\delta,1]$ and $e(R(t,z))$ is among the allowed values.
-If $R$ depends on $z$, then for almost every $t$ the section
-for each fixed compact coordinate has zero Lebesgue measure in
-$z$ by the polynomial zero-set bound. The product assertion
-rules this out. Thus $R$ depends only on $t$.
-
-There are distinct fixed primes $p,q$ and $\gg N$ integers $n$
-along a further subsequence with $pn,qn\in A_N$. For completeness,
-let $\mathcal P_0$ be a large fixed finite set of primes and
-$S=\sum_{p\in\mathcal P_0}1/p$. The number of these primes dividing
-a random integer in $[N]$ has mean $S+o(1)$ and variance at most
-$S+o(1)$ by the Chinese remainder theorem. Hence
-$\sum_{p\in\mathcal P_0}|A_N\cap p\mathbb Z|>2N$ for $S$
-sufficiently large. Counting the subsets $\{n:pn\in A_N\}$ of
-$[N]$ proves the assertion. On a subset of $\gg N$ such $n$, the value
-$d_N=u(pn)-u(qn)$ is constant, since it differs from $u(p/q)$
-by one of boundedly many errors. Thus there
-\[
- R(pn/N)-R(qn/N)=d_N/D_N+o(1).
-\]
-The right-hand main term is bounded, so has a convergent subsequence.
-The left-hand Laurent polynomial of $n/N$ is therefore constant
-on a set of positive measure, by the same closed-neighbourhood
-argument. Each of its coefficients of nonzero degree $j$ is
-$p^j-q^j$ times the corresponding coefficient of $R$, forcing
-$R$ to be constant. This contradiction proves the claim.
-
-\end{proof}
-
-\begin{proof}[Proof of Theorem~\ref{thm:derivative}]
-It suffices to work over $\mathbb R$ by embedding the countable
-rational span of the data in $\mathbb R$ as a rational vector
-space. For varying homomorphisms this embedding may depend on $N$.
-Let $E_N$ be any subsets of the triangles satisfying
-\eqref{eq:derivative} with $|E_N|\gg N^2$ on a subsequence.
-Regard the elements as Gaussian integers
-$m+in$.
-
-\smallskip
-\noindent\emph{Two rotations.}
-There are fixed Gaussian integers $\alpha,\beta$ of distinct
-odd prime norms such that for a subsequence there are $\gg N^2$
-Gaussian integers $z$ with $\alpha z,\beta z\in E_N$.
-In fact use a finite set of rational primes $p\equiv1\bmod4$
-with arbitrarily large reciprocal sum $S$ and choose a Gaussian
-prime $\pi_p$ of norm $p$ for each. By counting residues on the
-triangle and the Chinese remainder theorem, the number of these
-$\pi_p$ dividing a random Gaussian integer there has mean $S+o(1)$
-and variance at most $S+o(1)$. On a subsequence with
-$|E_N|\gg N^2$ this implies
-\[
- \sum_p\#\{z:\pi_p z\in E_N\}>20N^2
-\]
-for $S$ sufficiently large and then $N$ sufficiently large.
-All preimages lie in $[-N,N]^2$. Thus some two preimages overlap
-on $\gg N^2$ points, and the pair can be fixed on a subsequence.
-This is the elementary positive-set case of the Gaussian
-K\'atai argument used in \cite{FH,FKM2}.
-
-Apply \eqref{eq:derivative} at $\alpha z$ and $\beta z$, dividing
-each identity by the square of the corresponding prime norm.
-For a fixed map of finite defect, restrict to a subset of
-$\gg N^2$ points where the finitely many errors in evaluating
-$u$ on the two norm products and on the four products in the
-legs are all fixed. Absorb these in the constants.
-The hypotenuse becomes $|z|^2$ in each, with the fixed logarithmic
-term $u(|\alpha|^2)$ or $u(|\beta|^2)$ absorbed into the constants.
-Subtract to eliminate $u(|z|^2)$. On the resulting set we have
-\begin{equation}\label{eq:eightlines}
- \sum_{j=1}^8 c_j L_{j'}(z)^2 F(|L_j(z)|)=P(z),
-\end{equation}
-where $P$ is an ordinary polynomial of degree at most four,
-$c_j$ are nonzero constants, and $j'$ denotes the other linear
-factor in the same leg. Indeed each leg has the form $d L L'$
-for $d=1$ or $2$, and $u(d L L')=u(d)+u(|L|)+u(|L'|)$ up to the fixed errors.
-The eight integral linear forms are the two coordinates and their
-sum and difference for each rotation. They are pairwise
-nonproportional. A coincidence between the two groups would make
-the argument of $\alpha/\beta$ a multiple of $\pi/4$, hence its
-norm a rational square or twice a rational square. The ratio of
-the distinct odd prime norms has neither form.
-
-\smallskip
-\noindent\emph{Taking differences.}
-Designate any one of the eight forms as $L_1$. Use integral
-coordinates $(x,y)=(L_1(z),L_{1'}(z))$, with signs chosen positive
-as both original points lie in the triangle. The image set has
-size $\gg N^2$ in $[2N]^2$. Discard all $x$ having fewer than
-$\delta N$ preimages, with $\delta>0$ sufficiently small that
-$\gg N^2$ points remain. Call the surviving projection $X_N$.
-For each $j\ne1$ choose a nonzero integral direction $v_j$ in the kernel of $L_j$
-in these coordinates. Its first component is nonzero. Take
-three successive differences in each of the seven directions,
-with independent integral multiples of the direction vectors.
-Let $d=21$. There are $\gg N^{d+2}$ choices of the point and
-the $d$ multiples for which every vertex of this differencing
-cube is in the image set, with all multiples $O(N)$. To see
-this, for any dense subset of the box, the sum over $O(N)$ shifts
-along a fixed direction of its intersection sizes with its shifts
-is $\gg N^3$, by Cauchy--Schwarz on the $O(N)$ parallel lattice
-lines (take primitive directions). Hence $\gg N$ shifts retain
-a dense intersection. Iterate on that intersection for the
-remaining shifts. All constants may depend on the fixed data.
-
-Apply the mixed difference to \eqref{eq:eightlines} on these cubes.
-The right side vanishes since the total order exceeds four.
-Each term except the first vanishes because it has three
-differences preserving its argument of $F$
-and its remaining weight has degree two. The result as a function
-of $y$ with $x$ and all multiples fixed is a polynomial of degree
-at most two. For $\gg N^{d+1}$ choices of $x$ and the multiples
-there are at least three values of $y$, by the bound $2N$ on the
-number of choices for $y$. The leading coefficient is therefore
-zero. Up to $c_1$, that coefficient is
-$\Delta_{h_1}\cdots\Delta_{h_d}F(x)$ where the $h_i$ are the
-first components of the shifts. Each $h_i$ determines its multiple.
-All vertices in the $x$ direction lie in $X_N$.
-Lemma~\ref{lem:cubedensity} with ambient interval $[2N]$ proves
-the existence, after passing to a subsequence, of $\gg N$ values of $x$ in $X_N$ with
-$u(x)$ constant. By popularity of the projection, we can restrict
-the set of $z$ to these values while retaining $\gg N^2$ points.
-
-Repeat this argument on the restricted set for the other seven
-forms, one at a time. Thus on $\gg N^2$ points all eight values
-$u(L_j(z))$ are fixed at each $N$. Set
-\[
- A_\gamma=u(P_1(\gamma z))+a-u(|\gamma|^2),\qquad
- B_\gamma=u(P_2(\gamma z))+b-u(|\gamma|^2)
- \quad(\gamma=\alpha,\beta).
-\]
-For a map of finite defect subtract from both constants also the
-fixed error in evaluating $u(|\gamma|^2 |z|^2)$. These are constants
-on this set. Writing $\theta=\arg z$,
-\eqref{eq:derivative} says that
-\[
- B_\gamma+(A_\gamma-B_\gamma)
- \sin^2(2\theta+2\arg\gamma)=u(|z|^2)+c.
-\]
-Subtract the two equations. The three functions $1$ and
-$\sin^2(2\theta+2\arg\gamma)$ for $\gamma=\alpha,\beta$ are linearly
-independent, since $\arg(\alpha/\beta)$ is not a multiple of $\pi/4$.
-A nonzero combination vanishes on only boundedly many rays,
-each with $O(N)$ points. Hence $A_\gamma=B_\gamma$ for each
-rotation, which also gives equality with the right side.
-This proves \eqref{eq:derivativeconclusion} on a nonempty part of
-$E_N$. Taking $E_N$ to consist only of violations proves the
-uniform conclusion by contradiction.
-\end{proof}
-
-\section{Square relations through arbitrarily many levels}
-\label{sec:levels}
-
-We strengthen Theorem~\ref{thm:derivative} in a direction relevant to
-algebraic actions. A fixed bound on the length of a filtration would
-permit a union bound. Here the number of levels may grow arbitrarily
-fast with the averaging parameter. The new input for this step is
-the following statement on additive functions, in which no topology
-on the range is assumed.
+\end{proposition}
+The proof of Theorem~\ref{thm:derivative} below includes the
+proof of Proposition~\ref{prop:derivativeerror}.
+We will deduce the simultaneous result for arbitrarily many
+levels from this estimate.
 
 \subsection{A rare-value estimate on linear forms}
 Fix $d\ge3$ pairwise nonproportional integral linear forms $L_i$ in
@@ -2514,9 +2229,435 @@ polygon. The total bound is $O(\eta)+O_\eta(\sqrt\epsilon)$.
 This proves the lemma.
 \end{proof}
 
-In particular for the four leg factors $m,n,m+n,m-n$, apply
-the lemma to the affine equation specifying $U(P_1/P_2)$ for any
-homomorphism $U$. Here $C=2$, and any one slot can be designated.
+We also need an approximate version. Let $a_i$ be homomorphisms
+from $D$ to a common target $\mathbb R$ or $\mathbb T=\mathbb R/\mathbb Z$,
+possibly varying with $N$. Let $\mu_i$ be the law of $a_i(n)$
+for uniform $n\in[\lfloor CN\rfloor]$. Uniformly in $s$ and
+$R>0$ (with $R<1/4$ on the circle), at any designated slot $i$,
+\begin{equation}\label{eq:ldrare}
+ \lim_{\eta\downarrow0}\limsup_N
+ \mathbb P\left\{
+   \left|\sum_j a_j(L_j)-s\right|\le R,\
+       \mu_i(B(a_i(L_i),2R))<\eta\right\}=0 .
+\end{equation}
+Use closed balls in the respective metrics. Majorize the first
+indicator by twice $(1-|t|/(2R))_+$ applied to the difference,
+periodizing on the circle. This triangular kernel is the Fourier
+transform of a probability by the convolution of an interval
+with its reflection. Use this integral of characters in place
+of the annihilator integral above. In the final second moment
+two values must be within $2R$, leaving fewer than $\eta CN$
+choices for the second integer at a designated light value of
+the first. The same $O(\epsilon)+O_\epsilon(\sqrt\eta)$ results.
+
+\subsection{Multiplicative phases and the continuous coordinates}
+
+\begin{lemma}\label{lem:ldreplace}
+Write $z$ for the lattice point and $x=z/N$. For completely
+multiplicative phases $f_i$ varying with $N$, the following hold
+for products of $f_i(L_i(z))$, also
+under any fixed congruence restriction on $z$, meaning a nonempty
+union of residue classes. One may append auxiliary forms with constant
+tests if needed to have at least three forms.
+\begin{enumerate}
+\item If one phase has sums $o(N)$ on every fixed residue class
+intersected with any interval in $[\lfloor CN\rfloor]$, the
+product has mean $o(1)$ against any fixed bounded Riemann-integrable
+weight in $x$. This includes a fixed aperiodic phase.
+\item If all $f_i$ satisfy
+\begin{equation}\label{eq:ldbounded}
+           \sum_{p\le CN}|1-f_i(p)|^2/p=O(1),
+\end{equation}
+then for any such weight $\psi$ of integral zero,
+\begin{equation}\label{eq:ldind}
+          \mathbb E_z \psi(x)\prod_i f_i(L_i(z))=o(1).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Here is the common replacement argument. Designate one slot
+and suppose that for every fixed modulus $q$, on each of its
+residue classes the sums of its phase on all subintervals
+agree with the sums of its own residue averages up to $o(N)$.
+By residue averages we mean the averages on each such class in
+the full interval $[\lfloor CN\rfloor]$. One can then replace
+this phase in the product by its residue averages for some fixed
+modulus to arbitrarily small error. Indeed approximate the weight
+by polygonal steps. Replace the other phases by interval and
+residue tests as in Lemma~\ref{lem:atomic}. For fixed residue
+restrictions use additive characters and approximate
+the residue phases on the input box in normalized $L^1$ by
+boundedly many Fourier modes on the ambient prime group by
+rounding the frequencies and approximating the bounded remaining
+frequencies on that box. Earlier periodic replacements can simply
+be left among the tests. Now take a common modulus for the cells
+and restrictions. Fix one input variable so that the other has
+nonzero coefficient on the designated form. On each cell and
+residue class that form runs through boundedly many arithmetic
+progressions of step the modulus times the absolute coefficient.
+Use residue averages at this enlarged modulus and undo the other
+approximations. This is allowed since all their bounds were
+uniform in the bounded designated test. If the residue averages
+are $o(1)$ this proves the first assertion. Replacing all slots
+in turn, with each modulus chosen after the earlier ones, leaves
+only periodic tests and proves \eqref{eq:ldind} by Riemann sums
+once the stated interval condition holds.
+
+To verify the condition under \eqref{eq:ldbounded}, write $f=1*h$
+in Dirichlet convolution. We have $|h(p^j)|\le2$ and
+\[
+ \sum_{n\le CN}\frac{|h(n)|}n
+ \ll \exp\left(\sum_{p\le CN}|1-f(p)|/p\right)
+ \le \exp(O(\sqrt{\log\log N})).
+\]
+Also $\sum_{n\le CN}|h(n)|=o(N)$. To see this, insert $\log n$
+in the sum and split it as $\sum_{p^j\Vert n}j\log p$.
+By multiplicativity and $\sum_{p^j\le X}j\log p\ll X$ the
+result is $O(N\sum_{n\le CN}|h(n)|/n)=o(N\log N)$.
+This bounds the part above $\sqrt N$, and the smaller part
+is immediate. Consequently on each interval in $[\lfloor CN\rfloor]$
+intersected with any fixed residue class, the sum of $f$
+differs by $o(N)$ from the length of the interval times the
+corresponding full residue sum divided by $CN$. Indeed count
+multiples of each divisor in that class, with error $O(1)$
+per divisor.
+\end{proof}
+
+\subsection{Concentration and logarithmic drift}
+
+We need two elementary consequences of Hal\'asz's theorem.
+First, if $a:D\to\mathbb R$ is additive, possibly varying
+with $N$, and $a(n)$ on $[N]$ gives some interval of bounded
+length mass bounded away from zero, there is a bounded real
+$\kappa=\kappa_N$ such that for every fixed $t$ the phase
+\[
+               n\mapsto\exp(it(a(n)-\kappa\log n))
+\]
+satisfies \eqref{eq:ldbounded} with $C=1$, with a bound
+allowed to depend on $t$.
+
+Indeed integrate $|\mathbb E_n\exp(it a(n))|^2$ against a
+standard Gaussian. The integral is bounded below by the
+contribution of pairs in that interval. Thus on a set of
+$t$ of measure bounded below in some fixed bounded interval
+the mean has modulus bounded below. Hal\'asz's theorem gives
+\begin{equation}\label{eq:ldpret}
+ \sum_{p\le N}|\exp(it a(p))-p^{i\tau(t)}|^2/p\ll1,
+                  \qquad |\tau(t)|\ll1 ,
+\end{equation}
+as in \eqref{eq:halaszbound} below. Restrict this good set
+to an interval of length one, retaining a fixed lower bound
+for its measure. The differences include a symmetric open
+neighbourhood $O$ of zero of measure bounded below, obtained
+by positive overlap. Every element of $[-1,1]$ is a sum of
+boundedly many members of $O$. Indeed, take a shortest path
+from zero to the element with steps in $O$, staying in
+$[-1,1]$. Along the path the translates of $O$ every third
+step, intersected with $[-1,1]$, are disjoint. Each retains
+at least half its measure by symmetry and $O\subset[-1,1]$.
+Thus \eqref{eq:ldpret} holds throughout $[-1,1]$ with enlarged
+bounds. The prime sum calculation following \eqref{eq:halaszbound}
+gives $\tau(s+t)=\tau(s)+\tau(t)+O(1/\log N)$ whenever the
+three arguments lie there. Extend to the whole line by
+$\lfloor t\rfloor\tau(1)+\tau(\{t\})$. The same defect bound
+holds by considering the carry, and the original values on
+$[-1,1]$ change by $O(1/\log N)$. Homogenization as in
+Lemma~\ref{lem:floor} gives an additive function within
+$O(1/\log N)$ of the extension, necessarily $\kappa t$ since
+it is bounded on $[-1,1]$. Replacing $\tau(t)$ by $\kappa t$
+in \eqref{eq:ldpret} costs a bounded amount on this interval.
+Taking powers proves the assertion at any fixed $t$.
+
+Second, if $a:D\to\mathbb T$ is a \emph{fixed} homomorphism
+and the distribution of $a(n)$ on $[N]$ gives arcs of lengths
+tending to zero mass bounded away from zero along a subsequence,
+then $a$ has the finite-value property. Pass to a limiting
+distribution with an atom. A set of positive upper density of
+positive integers $j$ has Fourier coefficient of modulus bounded
+below in this distribution, by averaging squared coefficients
+and using the geometric sum on two copies. For each such $j$,
+Hal\'asz's theorem, followed by a subsequence in the bounded
+exponent, gives
+\[
+     \sum_p|\exp(2\pi i j a(p))-p^{i\tau_j}|^2/p\le C_0,
+                         \qquad |\tau_j|\le C_0
+\]
+for a common bound $C_0$. The exponents have $\tau_j/j$
+constant by comparing powers and uniqueness, so all vanish.
+Average over the indicated $j\le J$ along cutoffs of density
+at least $\delta>0$. For each $p$ with $a(p)$ of order
+larger than $8/\delta$, including infinite order, the average
+of $|\exp(2\pi i j a(p))-1|^2$ has lower limit bounded below
+in terms of $\delta$. Indeed fewer than half the selected
+indices can eventually give points in an arc of length
+$\delta/8$ about zero by equidistribution or periodicity.
+Summing over any finite set of such primes proves that their
+reciprocal sum is finite, as required.
+
+\subsection{A polynomial with random coefficients}
+
+At a single sample $z$ we freeze the values $u(L_i(z))$.
+This gives a polynomial in a separate argument $x$, which we
+then evaluate at the point $z/N$. The following lemma allows
+the size of the coefficients to vary without any prescribed
+growth bound.
+
+\begin{lemma}\label{lem:logcoefficient}
+Let $H_i$ be nonzero fixed homogeneous integral polynomials in
+two variables, all of the same degree. Let $B_N$ be any real
+homogeneous polynomial of that degree. For either a varying
+additive homomorphism $u:D\to\mathbb R$ or a fixed map
+$u:D\to\mathbb R$ with defects in a finite set of integers, put
+\[
+ Q=\sum_i H_i\,u(L_i(z))-B_N,\qquad \rho=\|Q\|,
+\]
+using the Euclidean norm of the coefficient vector.
+Here $x=z/N$ and $z$ is sampled as in Lemma~\ref{lem:atomic}.
+For every $\epsilon_N\to0$ we have
+\begin{equation}\label{eq:ldclaim}
+             \mathbb P\{|Q(x)|\le\epsilon_N\rho,\ \rho>0\}=o(1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\smallskip\noindent
+\emph{One scale.}
+For any fixed $K>1$ and any $R=R_N>0$,
+\begin{equation}\label{eq:ldannulus}
+           \mathbb P\{|Q(x)|\le\epsilon_N\rho,\ R\le\rho\le KR\}=o(1).
+\end{equation}
+First consider a homomorphism $u$. If the probability stays
+positive, apply \eqref{eq:ldrare} to a coefficient of $Q$
+in which $H_1$ is nonzero. This gives concentration of $u(n)/R$
+in an interval of bounded length on $[\lfloor CN\rfloor]$.
+Thus for some bounded $\kappa_N$ the previous subsection and
+\eqref{eq:ldind} give asymptotic independence of $x$ from
+\[
+          V_N=Q/R-\kappa_N\sum_i H_i\log L_i(x)
+\]
+in the following sense. For any continuous compactly supported
+test of $V_N$ the joint average against any continuous test
+of $x$ of integral zero is $o(1)$. For a smooth compactly
+supported test this follows by Fourier inversion and dominated
+convergence, since each character of $V_N$ gives a constant
+phase times a product as in \eqref{eq:ldind}. Indeed
+$\log L_i(x)=\log L_i(z)-\log N$ and we apply
+\eqref{eq:ldpret} with $a=u/R$ on $[\lfloor CN\rfloor]$,
+using the common correction $t\kappa_N$. Use uniform
+approximation for the rest. Pass to a subsequence where
+$\kappa_N\to\kappa$ and take a limit on the one-point
+compactification of the coefficient space. On the finite part
+the limiting variables are independent, with area law for $x$.
+We may restrict the claimed positive mass to a compact subpolygon
+in the interior, so $V_N$ is bounded on that event.
+The limit therefore has positive mass on
+\[
+  Q_*=V+\kappa\sum_iH_i\log L_i(x),\quad
+  1\le\|Q_*\|\le K,\qquad Q_*(x)=0 .
+\]
+For fixed $V$ this is impossible. If $\kappa=0$ use the
+polynomial zero-set bound. Otherwise the logarithmic expression
+cannot vanish on a set of positive area. Indeed on a generic
+line with a fixed direction transverse to every $L_i=0$,
+differentiate one more time than the common degree. The result
+is rational with distinct possible poles at the roots of the
+$L_i$. Each logarithmic term gives a genuine pole, as seen by
+expanding its nonzero polynomial coefficient at that root.
+Thus on almost every such line the analytic expression has a
+zero set of length zero. This proves \eqref{eq:ldannulus}.
+
+For fixed integer defects let $a$ be the real additive
+homomorphism within bounded distance of $u$ by homogenization.
+If $R\to\infty$, the previous argument applies to $a$, since
+the changed normalized coefficients differ by $o(1)$ and the
+same closed limiting conditions hold. Put
+$\eta(q)=u(q)\bmod1$, a fixed homomorphism to $\mathbb T$.
+If $R\to0$, even the event $|Q(x)|\le\epsilon_N\rho,\ 0<\rho\le KR$ has
+vanishing probability. Otherwise \eqref{eq:ldrare} on the
+circle at a coefficient containing $H_1$ gives concentration in
+shrinking arcs for a fixed nonzero multiple of $\eta(n)$.
+By the preceding subsection this implies the finite-value
+property for $\eta$, since multiplication by that nonzero
+integer has finite kernel on the circle. Thus outside sets of
+arbitrarily small probability the $\eta(L_i)$ range over a
+fixed finite list, by the prime counts for linear forms.
+Consequently $Q$ modulo integral coefficients has only boundedly
+many values for each $N$, and so does $Q$ in a bounded ball.
+For each such nonzero polynomial, normalize its coefficient
+vector and pass to a limit along a subsequence. The resulting
+nonzero polynomial has zero set of area zero, a contradiction.
+
+It remains to treat scales tending to a finite positive number.
+If some positive multiple of $\eta$ gives a pretentious phase,
+take a further multiple $j$ killing the Dirichlet character and
+write $\exp(2\pi i j\eta(n))=n^{2\pi i\beta} f(n)$ with $f$
+satisfying \eqref{eq:ldbounded}. Otherwise take $j=1,\beta=0$.
+Now
+\[
+            jQ-\beta\sum_i H_i\log L_i(x)
+                        \pmod{\mathbb Z^{\deg H_1+1}}
+\]
+is asymptotically independent of $x$ by \eqref{eq:ldind}
+applied to each torus character. Indeed in the second case a
+nonconstant product has an aperiodic factor. Take a limiting
+law again, including $Q$ in the compactified coefficient space
+so the closed conditions on the annulus pass to the limit.
+For any value of this torus coordinate there are
+only countably many possible lifts, and for each the same
+polynomial and logarithmic zero-set argument gives zero area
+under the condition $0<\|Q\|<\infty$ on a fixed compact annulus.
+This proves \eqref{eq:ldannulus} in all cases.
+
+\smallskip\noindent
+\emph{All scales.}
+Suppose \eqref{eq:ldclaim} fails. In the fixed-defect case the
+small-scale argument lets us assume $\rho\ge c_0>0$ on a
+positive-density subset. Use $a=u$ for a homomorphism and
+otherwise take $a$ as above. Write $D_0=\sup|u-a|$. We may
+also assume $|H_i(x)|\ge c_0$ for every $i$, by decreasing
+$c_0$. Call this positive-density event $E$.
+
+Let $\mu$ be the law of $a(n)$ on $[\lfloor CN\rfloor]$.
+For a scale $r>0$ call $a(n)$ heavy there if
+$\mu(B(a(n),C_1 r))\ge\eta$. For every slot, uniformly over
+$r>0$ in the homomorphism case and $r\ge c_0$ otherwise,
+\[
+ \lim_{\eta\downarrow0}\limsup_N
+ \mathbb P\{E,\ \rho\le r,\ a(L_i)\text{ light at }r\}=0.
+\]
+Indeed use \eqref{eq:ldrare} at a coefficient containing $H_i$,
+with $C_1$ large enough to absorb the fixed coefficients and
+the bounded error $D_0$.
+
+Partition the range of $\rho$ given $E$ into $m$ increasing
+intervals $(r_{j-1},r_j]$ of mass at most $1/m+o(1)$ each.
+This is possible by \eqref{eq:ldannulus}, taking $r_0$ smaller
+than the minimum value and $r_m$ at least the maximum. Take
+$r_0=c_0/2$ in the fixed-defect case. Let $p_j$ be the
+probability for uniform $n$ that $a(n)$ changes from light to
+heavy across this interval. Then $\sum p_j\le1$. At most
+$\sqrt m$ intervals have $p_j>m^{-1/2}$ and may be discarded
+at cost $O(m^{-1/2})+o_m(1)$. The chance of any two slots
+changing together on any remaining interval is $O(m^{-1/2})$
+by summing $O(p_j^2)$, since any distinct pair of forms has
+law dominated by a fixed multiple of uniform measure on the
+product of intervals. Choose $m$ large and then $\eta$ small.
+At the upper endpoint of the interval containing $\rho$ all
+slots are heavy outside a small exceptional set by the preceding
+bound. Hence on a subset of probability bounded below we may
+fix the interval and all but one of the slots which are heavy
+at its lower endpoint $r$. Each of these values is within
+$2C_1r$ of one of at most $1/\eta$ fixed centres, by taking a
+maximal disjoint collection of the heavy balls. Fix these
+centres on a further subset of probability bounded below.
+Then the corresponding $u(L_i)$ are specified up to $O(r)$,
+also in the fixed-defect case since $r\ge c_0/2$.
+
+Let $j$ be the remaining slot and project $Q$ orthogonally
+off the line spanned by $H_j$ in coefficient space. This
+projection is now specified up to $O(r)$ by one fixed vector
+$W_N$. The norm of the projection on $E$ is comparable to
+$\rho$. Indeed if
+$Q=Q^\perp+tH_j$ then
+$|t|c_0\le\epsilon_N\rho+O(\|Q^\perp\|)$ by evaluation at $x$,
+giving $\rho\ll\|Q^\perp\|$ for large $N$.
+Thus $\rho$ is comparable to $r+\|W_N\|$ throughout this
+subset, using also $\rho>r$. This contradicts
+\eqref{eq:ldannulus} and proves \eqref{eq:ldclaim}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:derivative} and Proposition~\ref{prop:derivativeerror}]
+It suffices to work with the two scalar cases of
+\eqref{eq:ldclaim}. For a varying homomorphism embed the countable
+rational span of the data in $\mathbb R$ as a rational vector
+space. For a fixed map first project modulo the rational span
+of its defects and argue in the same way, since this projection
+is a homomorphism. Then take finitely many rational coordinates
+on the span of the defects, extended linearly to the whole space
+and scaled by common denominators so that all defects are
+integers. These tests together separate points. Work in one
+such scalar case. Suppose the event in \eqref{eq:ldapprox}
+gives sets $E_N$ of size $\gg N^2$ on a subsequence, taking
+$\epsilon_N=0$ in the fixed-defect case. Regard their elements
+as Gaussian integers $m+in$.
+
+\smallskip
+\noindent\emph{Two rotations.}
+There are fixed Gaussian integers $\alpha,\beta$ of distinct
+odd prime norms such that for a subsequence there are $\gg N^2$
+Gaussian integers $z$ with $\alpha z,\beta z\in E_N$.
+In fact use a finite set of rational primes $p\equiv1\bmod4$
+with arbitrarily large reciprocal sum $S$ and choose a Gaussian
+prime $\pi_p$ of norm $p$ for each. By counting residues on the
+triangle and the Chinese remainder theorem, the number of these
+$\pi_p$ dividing a random Gaussian integer there has mean $S+o(1)$
+and variance at most $S+o(1)$. On a subsequence with
+$|E_N|\gg N^2$ this implies
+\[
+ \sum_p\#\{z:\pi_p z\in E_N\}>20N^2
+\]
+for $S$ sufficiently large and then $N$ sufficiently large.
+All preimages lie in $[-N,N]^2$. Thus some two preimages overlap
+on $\gg N^2$ points, and the pair can be fixed on a subsequence.
+This is the elementary positive-set case of the Gaussian
+K\'atai argument used in \cite{FH,FKM2}.
+
+Consider the left side minus the right side of
+\eqref{eq:derivative} at $\alpha z$ and $\beta z$, dividing
+each discrepancy by the square of the corresponding prime norm.
+For a fixed map of finite defect, restrict to a subset of
+$\gg N^2$ points where the finitely many errors in evaluating
+$u$ on the two norm products and on the four products in the
+legs are all fixed. Absorb these in the constants.
+The hypotenuse becomes $|z|^2$ in each, with the fixed logarithmic
+term $u(|\alpha|^2)$ or $u(|\beta|^2)$ absorbed into the constants.
+Subtract to eliminate $u(|z|^2)$. Freezing the additive function
+values at each sample gives a homogeneous polynomial
+\begin{equation}\label{eq:eightlines}
+        Q=\sum_{j=1}^8 c_j L_{j'}^2 L_j^2 u(L_j(z))-P ,
+\end{equation}
+where $P$ is a fixed homogeneous polynomial of degree four at
+each $N$, $c_j$ are fixed nonzero rationals, and $j'$ denotes
+the other factor of that leg. Indeed each leg has the form
+$d L L'$ with $d=1$ or $2$, and $u(dLL')=u(d)+u(L)+u(L')$
+up to the fixed errors. The eight integral linear forms are the
+two coordinates and their sum and difference at each rotation,
+with positive signs on the intersection polygon. They are
+pairwise nonproportional. A coincidence between rotations would
+make $\arg(\alpha/\beta)$ a multiple of $\pi/4$, hence its norm
+a rational square or twice a rational square, impossible for
+the ratio of distinct odd primes.
+
+Write $A_\gamma,B_\gamma,C_\gamma$ for the three values $D_i$
+at $\gamma z$ with $u(|\gamma|^2)$ and the fixed defect on the
+norm product subtracted from all three, for $\gamma=\alpha,\beta$.
+Then $C_\gamma=u(|z|^2)+c$ is common. Write $\Delta_\gamma$
+for their diameter. On the unit circle $Q$ is the difference
+of the two expressions
+\[
+             B_\gamma+(A_\gamma-B_\gamma)
+                  \sin^2(2\theta+2\arg\gamma).
+\]
+The constant function and these two squared sines are linearly
+independent since $\arg(\alpha/\beta)$ is not a multiple of
+$\pi/4$. Thus $|A_\gamma-B_\gamma|\ll\|Q\|$ for both rotations.
+At $\theta=\arg z$ each expression differs from the common
+$C_\gamma$ by at most $\epsilon_N\Delta_\gamma$.
+It follows that
+\[
+ \Delta_\gamma\le |A_\gamma-B_\gamma|+\epsilon_N\Delta_\gamma,
+ \qquad
+ |Q(z/N)|\ll\epsilon_N(\Delta_\alpha+\Delta_\beta).
+\]
+Hence $\|Q\|>0$ and $|Q(z/N)|\ll\epsilon_N\|Q\|$. Clear
+denominators of the fixed coefficients in \eqref{eq:eightlines}
+and use \eqref{eq:ldclaim} on the polygon specified by the two
+rotations lying in the triangle. This contradicts the number
+of points and proves the theorem.
+\end{proof}
+
+\section{Square relations through arbitrarily many levels}
+\label{sec:levels}
 
 \begin{theorem}[The first differing coordinate]\label{thm:levels}
 For each $N$ take a finite ordered list of homomorphisms
@@ -2535,92 +2676,19 @@ There is no dependence on the length of the list or on its entries.
 \end{theorem}
 
 \begin{proof}
-Suppose the indicated event $E_N$ has probability bounded below
-along a subsequence. At its first differing coordinate the three
-values must be pairwise distinct, since $P_1^2+P_2^2=P_3^2$.
-Theorem~\ref{thm:derivative} in its uniform form implies
-\[
- \max_j\mathbb P_N\{J=j\mid E_N\}=o(1).
-\]
-Let $F_N$ be the distribution function of $J$ given $E_N$,
-with $F_N(0)=0$. Thus $F_N(J)$ given $E_N$ tends in law to
-uniform on $[0,1]$.
-
-Choose $\alpha,\beta$ as in the two-rotation argument, so along a
-subsequence
-\[
- Z_N=\{z:\alpha z,\beta z\in E_N\},\qquad |Z_N|\gg N^2 .
-\]
-Take $z$ uniform on $Z_N$ and put
-\[
- V_N=\min\{F_N(J(\alpha z)),F_N(J(\beta z))\}.
-\]
-There is a fixed constant $C_1$ such that for every interval $I$
-\[
-                       \mathbb P(V_N\in I)\le C_1 |I|+o(1).
-\]
-Indeed the minimum lies in $I$ only if one of the two entries does,
-the two rotated-point laws are each dominated by a fixed multiple
-of uniform measure on $E_N$, and the largest atom of $J$ given
-$E_N$ tends to zero.
-
-Use the eight forms $L_i$ of \eqref{eq:eightlines}. For $0\le t<1$
-put $k_N(t)=\max\{j\ge0:F_N(j)\le t\}$ and let $U_t$ be the tuple
-of homomorphisms up to that index, with $k_N(1)$ the full length.
-Call the value $U_t(n)$ heavy if its frequency on $[2N]$ is at
-least $\eta>0$. For fixed $n$ heaviness is nonincreasing in $t$.
-On $V_N>t$ the first $k_N(t)$ entries agree within each rotation,
-so $U_t(P_1/P_2)$ is specified there for each rotation.
-By Lemma~\ref{lem:atomic} and the rotated-point domination,
-for each $i$ we have
-\[
- \lim_{\eta\downarrow0}\limsup_N
-   \mathbb P\{V_N>t,\ U_t(L_i(z))\text{ is light}\}=0 .
-\]
-
-Take a partition into $m$ equal intervals $(t_{j-1},t_j]$
-of $[0,1]$, where $t_j=j/m$. Let $p_j$ be the probability
-for uniform $n\in[2N]$ that $U_{t_{j-1}}(n)$ is heavy and
-$U_{t_j}(n)$ is light. Thus $\sum p_j\le1$. At most $\sqrt m$
-intervals have $p_j>m^{-1/2}$, and the chance that $V_N$
-lies in one of them is $O(m^{-1/2})+o_m(1)$. In all remaining
-intervals the total chance of two or more forms changing from
-heavy to light in the same interval is at most
-\[
-              C_2\sum_{p_j\le m^{-1/2}} p_j^2\le C_2m^{-1/2}.
-\]
-Indeed the joint law of each distinct pair of $L_i(z)$ is
-dominated by a fixed multiple of uniform measure on $[2N]^2$,
-by injectivity of the pair map and $|Z_N|\gg N^2$.
-
-Fix $m$ large and then $\eta$ small. With probability bounded
-below, in the interval containing $V_N$ all eight labels are
-heavy at the left endpoint and at least seven remain heavy
-at the right endpoint. Here we used the rare-value bound at
-the finitely many left endpoints. By pigeonholing we can fix
-the interval, the seven slots and the seven right-endpoint
-prefix values on a subset of probability bounded below, since
-each slot has at most $1/\eta$ heavy values. Write $t_0$ for
-this right endpoint, so $V_N\le t_0$.
-
-These seven lists specify at least three of the four leg lists
-\[
- \big(u_j(P_l(\gamma z))+a_{l,j}-u_j(|\gamma|^2)\big)_{j\le k_N(t_0)},
- \quad l=1,2,\quad\gamma=\alpha,\beta .
-\]
-The corresponding adjusted hypotenuse list is common to the two
-rotations, since $P_3(\gamma z)=|\gamma|^2 |z|^2$. Up to the first
-of the two differing indices, exclusive, all four adjusted leg
-lists agree. At that first index, any three of the four leg entries
-fail to be all equal. Indeed for a rotation differing there the
-two legs differ from one another and from the common hypotenuse.
-If the other rotation differs later, its two entries both equal
-that hypotenuse. If both differ there, any three include a differing
-pair. Since $V_N\le t_0$, this index is in the specified prefixes.
-It is thus fixed on the event, being the first disagreement of the
-three fixed lists. This forces an atom of $V_N$ of mass bounded
-below, contrary to the vanishing maximal atoms. The contradiction
-proves \eqref{eq:firstcoord}.
+Embed each countable rational span of the relevant values in
+$\mathbb R$. At each $N$ combine the maps and constants into
+a single real homomorphism and three constants by taking their
+sums with weights $t^j$, $t>0$. At any pair in the event of
+\eqref{eq:firstcoord}, the diameter of the three combined
+entries has a nonzero leading term of order $t^J$ as $t\to0$.
+In the equation of \eqref{eq:ldapprox} every coefficient before
+$J$ cancels by equality of the three entries and
+$P_1^2+P_2^2=P_3^2$, and the coefficient at $J$ cancels by the
+hypothesis on the event. Thus one may take $t=t_N$ so small
+that all these pairs belong to the event of \eqref{eq:ldapprox}
+with $\epsilon_N=1/N$, since the triangle at this $N$ is finite.
+This proves the result.
 \end{proof}
 
 \begin{corollary}[Lifting from a residue field]\label{cor:local}
@@ -2779,64 +2847,16 @@ $n_i\in[\lfloor CN\rfloor]$ satisfy
 over all characters of $\prod A_i$, even for $N$-dependent data.
 \end{lemma}
 \begin{proof}
-It suffices to use phases $f=\chi_i\circ U_i$.
-For any fixed modulus and any fixed multiple of the ambient
-interval, the sum of $f$ on a subinterval intersected with a
-residue class differs from the number of terms times its mean
-on $[\lfloor CN\rfloor]$ by $o(N)$, uniformly. To verify this
-write $f=1*h$ in Dirichlet convolution. The function $h$ is
-multiplicative, supported on integers built from $S_N$, with
-$|h(p^k)|\le2$ for $k\ge1$. Thus
-\[
- \sum_d\frac{|h(d)|}d\ll1,\qquad
- \sum_{\epsilon N<d\le BN}\frac{|h(d)|}d=o(1)
- \quad(0<\epsilon<B<\infty\text{ fixed}).
-\]
-For the second estimate the mass of nonsquarefree integers tends
-to zero by the Euler product. The mass with more than $k$ prime
-factors can be made uniformly small by taking $k$ large, by
-inserting the weight $2^{\#\{p:p\mid d\}}$ in the first sum.
-In the remaining range at least one prime is $\ge(\epsilon N)^{1/k}$.
-For fixed product of the others it is in an interval of bounded
-endpoint ratio, whose reciprocal prime sum is $o(1)$ uniformly,
-by the prime number bound. This proves the estimates. In particular
-$\sum_{d\le BN}|h(d)|=o(N)$. Since the divisors in question
-are coprime to the fixed modulus, counting multiples proves the
-assertion on residue classes and intervals.
-
-We record why this implies uniform Gowers cancellation after
-centering. Take a prime $M$ between $BN$ and $2BN$ with $B$
-fixed sufficiently large for the polygon and forms. On
-$\mathbb Z/M\mathbb Z$ use the values of $f$ on $[M-1]$ and
-zero at residue zero. For every fixed $s\ge2$ its difference
-from the constant mean on $[\lfloor CN\rfloor]$ has $U^s$ norm
-$o(1)$. Indeed apply \cite[Theorem 8.1]{FH} at length $M-1$
-with ambient prime $M$. For any prescribed uniformity error the
-structured part is convolution with a probability kernel supported
-\emph{in frequency} within $O(1/M)$ of rationals of bounded
-denominator. There are boundedly many such frequencies. The
-nonzero Fourier coefficients there are $o(1)$ by the preceding
-residue-class estimate and partial summation, subtracting first
-the constant mean. The zero coefficient is the mean up to $o(1)$.
-The structured part is therefore uniformly constant up to $o(1)$.
-Letting the uniformity error go to zero proves the claim.
-
-Now expand the product separating each mean. Any term with a
-centered factor is $o(1)$ by the generalized von Neumann inequality,
-as in Lemma~\ref{lem:atomic}, with sufficiently many Cauchy--Schwarz
-steps. For clarity, the polygon and residue restrictions present
-no difficulty. On a box of integer representatives containing
-the polygon, the polygon indicator can be approximated in normalized
-$L^1$ by boundedly many Fourier modes at the ambient scale. Residue
-class weights give fixed rational phases, which can in turn be
-approximated by boundedly many modes modulo $M$ in normalized $L^1$
-by rounding each frequency to the nearest multiple of $1/M$
-and approximating the remaining phase on the unit box. Use
-representatives centered at zero if necessary, taking $B$ large.
-Each mode is absorbed into two other nonproportional forms.
-One can adjoin auxiliary pairwise nonproportional forms with
-constant tests if necessary. Thus only the product of the means
-remains, proving \eqref{eq:fourierclose}.
+Put $f_i=\chi_i\circ U_i$. Each phase satisfies
+\eqref{eq:ldbounded}, and for every fixed modulus all its
+residue averages agree with its mean up to $o(1)$. Indeed
+in the proof of \eqref{eq:ldind}, the convolution coefficients
+$h(n)$ are supported on integers coprime to that modulus for
+large $N$, and $\sum_{n\le CN}|h(n)|=o(N)$. Counting multiples
+in any residue class gives the assertion. The successive
+replacements there now leave just the product of the means.
+This argument applies to arbitrary sequences of characters,
+giving the stated uniformity.
 \end{proof}
 
 \subsection{Comparing a relation one level at a time}
@@ -3025,11 +3045,10 @@ $\chi$ gives $t_N=O(1/\log N)$ by the prime estimate in
 Lemma~\ref{lem:finiteatom}. Thus one can remove $p^{it_N}$ at bounded
 cost. Finite range in \eqref{eq:twistfinite} now implies that
 $\xi$ is structured, a contradiction. The argument is uniform
-by passage to subsequences. As in Lemma~\ref{lem:moving} the
-residue-class bounds and \cite[Theorem 8.1]{FH} imply $o(1)$
-Gowers norms at any fixed order, with the same padding convention.
-Hence a product with even one such character averages to $o(1)$
-on the polygon with any fixed congruence restriction. The model
+by passage to subsequences. Thus the first
+assertion of Lemma~\ref{lem:ldreplace} gives cancellation
+of any product with even one such character, also on any fixed
+congruence restriction. The model
 expectation of this product is zero by the independent lifts.
 
 For all other characters we work in the quotient. Split the
@@ -3234,15 +3253,16 @@ uniform samples from its image in total variation, uniformly
 for images of bounded order. To verify this, expand by characters
 of that finite group. A nontrivial frequency uses a nonprincipal
 multiplicative character modulo $p$ on at least one linear form.
-Its Gowers norms of every fixed order at least two on $\mathbb Z/p$
-are $o(1)$ uniformly. Indeed the normalized additive Fourier
-coefficients are $O(p^{-1/2})$ by the Gauss sum calculation.
-Apply \cite[Theorem 8.1]{FH} at length $p-1$ with ambient prime
-$p$, as in Lemma~\ref{lem:moving}. The boundedly many Fourier
-coefficients in the structured part are all $o(1)$ and the
-uniformity error is arbitrary. Thus the generalized von Neumann
-inequality on the eight independent directions gives $o(1)$
-for that mode. The omitted zeros cost $O(1/p)$.
+Extend each such character to a completely multiplicative
+phase by assigning value one at $p$. Its sums on intervals up
+to $Cp$ in every fixed residue class are $O_C(\sqrt p\log p)$
+by the Gauss sum bound and Fourier expansion of progressions,
+with at most $O_C(1)$ changed terms at multiples of $p$.
+Divide $[p]^2$ into finitely many polygons
+to keep all the forms away from zero and of constant sign.
+Using absolute values of forms costs only constant phase factors.
+The first assertion of Lemma~\ref{lem:ldreplace}, with $N=p$,
+therefore gives $o(1)$ for that mode. The omitted zeros cost $O(1/p)$.
 
 If $|B|$ were unbounded, some image of $B$ in
 $H_i/\operatorname{im}_i H^0$ would have unbounded order.
@@ -5606,10 +5626,6 @@ Graduate Texts in Mathematics \textbf{156}, Springer, 1995.
 \bibitem{Leng} J.~Leng,
 \href{https://arxiv.org/abs/2609.34676}{A new proof of two-color partition regularity of Pythagorean triples},
 arXiv:2609.34676v1.
-
-\bibitem{Manners} F.~Manners,
-\href{https://arxiv.org/abs/1811.00718}{Quantitative bounds in the inverse theorem for the Gowers $U^{s+1}$-norms over cyclic groups},
-arXiv:1811.00718v2.
 
 \bibitem{OAI} OpenAI,
 \href{https://github.com/openai/math/blob/main/preprints/Rokhlins-multiple-mixing-problem-for-one-transformation-September-23-2026/paper.pdf}{Rokhlin's multiple-mixing problem for one transformation},

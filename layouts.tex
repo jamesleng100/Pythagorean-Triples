@@ -1,0 +1,721 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype,enumitem,xcolor}
+\usepackage{hyperref}
+\definecolor{deepblue}{HTML}{184975}
+\hypersetup{colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+ pdftitle={Pairwise independence and symmetries of limiting correlations}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\setlist{itemsep=0.3em,topsep=0.4em}
+\setlength{\emergencystretch}{1.5em}
+\setcounter{tocdepth}{1}
+\title{Pairwise independence and symmetries\\of limiting correlations}
+\author{Research draft prepared with OpenAI Codex}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We use the ordered arrays in OpenAI's work on Rokhlin's
+problem to study finite tuples of commuting transformations.
+If all proper marginals converge to products, a surviving
+centred correlation gives positive trace-class operators
+on the original system with a summable orbit under its
+symmetries. The stabilizers are open. In particular, pairwise
+mixing implies joint mixing if a connected group of commuting
+symmetries acts weakly mixingly. We discuss multiplicative
+actions, including a case of recurrence for three squares in
+progression with unbounded prime parameters.
+\end{abstract}
+
+\section{Statements}
+
+Let $(X,\mu)$ be a standard probability space. Write
+$U_g f=f\circ g^{-1}$ for the unitary operator associated
+with an invertible measure-preserving transformation $g$.
+The topology on $\operatorname{Aut}(X,\mu)$ is strong operator
+convergence of these unitaries. Fix $k\ge3$. Consider maps
+$S_i(n)\in\operatorname{Aut}(X,\mu)$ for $i=1,\ldots,k$ and
+$n\in\mathbb N$. We require all the maps, including those
+at different $n$, to commute. Write
+\[
+  J_n=\operatorname{Law}\big(S_1(n)x,\ldots,S_k(n)x\big)
+                 \qquad(x\sim\mu).
+\]
+Convergence of these laws always means convergence against all
+bounded measurable product tests. Subsequential limits exist
+by separability, using compact metric models and the fixed
+marginals. Call the tuple \emph{pairwise mixing} if the
+two-coordinate marginals all tend to $\mu^{\otimes2}$.
+
+Let $G$ be any second countable topological group acting by
+measure-preserving transformations on $X$, with $g\mapsto U_g$
+strongly continuous. Suppose that its action commutes with all
+$S_i(n)$. The group need not be abelian. Write $L^2_0(X)$
+for the subspace of functions with integral zero.
+An action is weakly mixing if there is no nonzero
+finite-dimensional invariant subspace of $L^2_0(X)$.
+
+\begin{theorem}\label{thm:connectedlayouts}
+If the tuple is pairwise mixing and $G$ is connected and acts
+weakly mixingly, then $J_n\to\mu^{\otimes k}$.
+The same holds if every open subgroup of $G$ acts weakly mixingly.
+\end{theorem}
+
+For example, in a strongly continuous weakly mixing action
+of $\mathbb R^d$, any pairwise mixing tuple of translations
+is jointly mixing. Consequently a mixing $\mathbb R^d$-action
+is mixing of all finite orders. The assertion also applies
+to commuting tuples outside that action if they commute with it.
+
+Our main input is the ordered array construction and the
+classification through the counting operator in
+\href{https://github.com/openai/math/tree/main/preprints/Rokhlins-multiple-mixing-problem-for-one-transformation-September-23-2026}{OpenAI's preprint on Rokhlin's problem},
+Sections 3--5, abbreviated to \textup{[O]} below. For powers
+of a single weakly mixing transformation the implication from
+pairwise to joint mixing along arbitrary layouts is also the
+subject of \href{https://zenodo.org/records/23425701}{Lupini's
+preprint}. Here the maps defining the tuple can be unrelated
+to the group used to exclude the obstruction, apart from
+commutation. We use no entropy assumption in
+Theorem~\ref{thm:connectedlayouts}. We give separately the
+variant using one zero-entropy symmetry.
+
+\subsection{An obstruction on the original space}
+
+For a positive trace-class operator $K$ on $L^2_0(X)$ put
+\[
+      G_K=\{g\in G:U_gKU_g^{-1}=K\}.
+\]
+We use sums of positive operators in the sense of quadratic
+forms, bounded by the identity when indicated.
+For a joining $J$ of $k$ copies of $X$ with product proper
+marginals, let $\mathcal V_i(J)\subseteq L^2_0(X)$ be the closed
+linear span of the conditional expectations
+\[
+       \mathbb E_J\left(\prod_{j\ne i} f_j(x_j)
+                                  \,\middle|\,x_i\right)
+\]
+with all $f_j$ bounded and centred. These are centred by the
+proper marginal hypothesis.
+
+\begin{theorem}\label{thm:operator}
+Suppose $J_n\to J$ and all proper marginals of $J$ are products.
+There is a countable set $\mathcal K$ of nonzero positive
+trace-class operators on $L^2_0(X)$, possibly empty, such that
+\begin{enumerate}
+\item $G$ permutes $\mathcal K$ by unitary conjugation and
+      $\sum_{K\in\mathcal K}K\le I$,
+\item $G_K$ is open for each $K\in\mathcal K$,
+\item $\mathcal V_i(J)$ is contained in the closed linear span
+      of the ranges of $\mathcal K$ for each $i$.
+\end{enumerate}
+In particular if $\int\prod_i f_i(x_i)\,dJ\ne0$ for bounded
+centred real tests, each $f_i$ has nonzero projection on the
+range closure of one of these operators.
+\end{theorem}
+
+To deduce Theorem~\ref{thm:connectedlayouts}, suppose convergence
+fails. Pass to a subsequential limit and take a smallest subtuple
+with nonproduct marginal. Its length is at least three. Applying
+Theorem~\ref{thm:operator} to that subtuple gives a nonzero $K$,
+since a nonproduct joining with product proper marginals has a
+nonzero centred correlation by expansion. A positive eigenvalue
+of $K$ gives a nonzero finite-dimensional $G_K$-invariant
+subspace in $L^2_0(X)$. This contradicts the hypothesis. In a
+connected group every open subgroup is the whole group.
+
+\section{Extracting operators from the ordered arrays}
+
+\subsection{The structural input and equivariance}
+
+Choose a countable dense subgroup $\Lambda$ of $G$. For clarity
+we spell out how to use \textup{[O]} with this group of symmetries.
+No step of its single-transformation entropy reduction is needed.
+Fix a free ultrafilter on $\mathbb N$. For each $r\ge1$ take
+successive limits of the joint law of
+\begin{equation}\label{eq:ordered}
+ \left(S_{j_1}(n_1)\cdots S_{j_r}(n_r)x\right)_
+                      {(j_1,\ldots,j_r)\in[k]^r},
+\end{equation}
+first in $n_r$, then in $n_{r-1}$ and so on. Denote this law
+by $\rho_r$ and set $\rho_0=\mu$. We have $\rho_1=J$.
+The fixed one-coordinate marginals justify successive limits
+on any compact metric model by continuous approximation one
+test at a time. All the laws are diagonally $\Lambda$-invariant.
+Fixing any axis at one slot gives $\rho_{r-1}$ by commutativity
+and invariance. Any proper collection of last-axis planes is
+independent. Indeed, with the other indices $n_1,\ldots,n_{r-1}$
+fixed, product tests on a plane amount to a single bounded
+function translated by $S_{j_r}(n_r)$. The inner limit factors
+by the assumption on proper marginals. The remaining
+ultralimits preserve this factorization by multiplicativity.
+This argument requires no permutation symmetry of the axes.
+
+The needed conclusions of \textup{[O]}, Proposition 3.2 through
+Lemma 5.3, can now be stated as follows.
+\begin{enumerate}
+\item There is an extension $Y$ with equivariant maps $x:Y\to X$
+and $u:Y\to U$ whose images under the local law are independent.
+Write $\nu$ for the $U$-law and $\eta_u$ for the conditional
+laws of $Y$. In particular $x_*\eta_u=\mu$ almost surely.
+There is a joining of $k$ copies of $Y$ projecting to $J$.
+Its $U$-tuple $p=(u_1,\ldots,u_k)$ has law $\pi$ with
+independent pairs. Conditional on $p$, the single-coordinate
+laws are $\eta_{u_i}$ and all proper collections are independent.
+\item On $L^2(\eta_u)$ there is a measurable countable family
+$L(u)$ of orthogonal lines spanned by phases, including the
+constants. Under the conditional joining at $p$, these lines
+span the active space at $u_i$, namely the closed span of
+conditional expectations of bounded products at the other
+coordinates. For each $s\ne t$ there is a measurable matching
+bijection $\Phi_{st}(p):L(u_s)\to L(u_t)$.
+The lines and matchings are equivariant under $\Lambda$.
+\item Put $Z=\{(u,l):l\in L(u)\}$ and give it the measure
+$\xi$ obtained by counting over $\nu$. For fixed $s\ne t$
+let $M$ be the transition operator on $L^2(\xi)$ from
+$(u_s,l)$ to $(u_t,\Phi_{st}(p)l)$, sampling $p$ from
+$\pi(\cdot\mid u_s)$. It commutes with the unitary action
+of $\Lambda$ on this space and satisfies
+\begin{equation}\label{eq:m}
+       M=M^*MM=MMM^* .
+\end{equation}
+\end{enumerate}
+
+Here are details on the change of symmetry group in that
+invocation. In Definition 3.1 of \textup{[O]} take the local
+maps to be $\Lambda$-equivariant, and all array laws invariant
+under the simultaneous action. The initial object is
+\eqref{eq:ordered} with trivial parameter. In Proposition 3.2
+the same sequential saturation proof applies in this category.
+A sequential inverse limit carries the coordinatewise action,
+and independence and the conditional product property pass
+by bounded approximation and martingale convergence as in
+that proposition. The optimization over extensions needs
+only the countably many tests and data fields used there.
+The extensions in Lemma 3.4, which put the first axis into
+the local state, remain available. On that state use the
+diagonal action. The new parameter, consisting of the old
+parameters and the selected parent states, is equivariant,
+and each allowed coordinate projection is equivariant.
+The induction on the parent set in that lemma uses only
+saturation for the smaller parent sets and identities of
+conditional probabilities.
+
+The proofs of Proposition 3.5 through Lemma 5.1 then concern
+only probability kernels, conditional expectations and
+Hilbert spaces. In Proposition 5.2 the lines are intrinsic to
+the conditional laws, through the relations with constant
+product of the phases. Disintegration is equivariant for
+each symmetry, and their uniqueness and that of the partners
+therefore give simultaneous equivariance for the countable
+group. In Lemma 5.3 the counting law is unchanged. Equation
+\eqref{eq:m} is its identity (47) in the two orders of the
+chosen pair. Commutation of the transition with each symmetry
+follows from the equivariant kernels. This accounts for all
+uses of the original single time map in this structural input.
+
+\subsection{Finite blocks}
+
+We include the part of \textup{[O]}, Lemma 5.4, that we need.
+Let $\mathcal R$ be the closed span of the range of $M$.
+By \eqref{eq:m}, $M^*M$ fixes the range of $M$ and $MM^*$
+fixes the range of $M^*$. For the latter use the adjoint
+of $M=MMM^*$. Thus the two closed range spans agree and $M$
+is unitary on $\mathcal R$. Under the transition law from
+$z_s=(u_s,l)$ to $z_t=(u_t,\Phi_{st}(p)l)$ we have
+\[
+                  h(z_t)=(Mh)(z_s)\quad(h\in\mathcal R)
+\]
+almost everywhere, by equality of the two squared norms.
+The analogous assertion in reverse holds with $M^*$.
+
+Take a countable dense family in $\mathcal R$ containing a
+strictly positive function $v$. Such a function can be obtained
+by applying $M$ to the function taking value $2^{-j}$ at the
+$j$th line in each fibre. The probability kernel and equality
+of its marginals show strict positivity. Enlarge the family
+by all its images under $M,M^*$ and $\Lambda$ and record its
+values in a vector $\psi(z)$. Thus $\psi(z_s)$ and $\psi(z_t)$
+determine each other by fixed coordinate permutations.
+The same holds for $\psi(z)$ and $\psi(gz)$ for each
+$g\in\Lambda$.
+
+These vectors take only countably many values almost
+everywhere. In fact the target parameter $u_t$ conditional on
+$z_s$ still has law $\nu$ by independence of $u_s,u_t$ and
+counting of lines. For almost every source the specified
+target vector therefore appears in almost every target
+fibre. Fubini gives a single target fibre common to almost
+every source, and that fibre has only countably many lines.
+Use reverse determination for the assertion. Each level of
+positive measure has finite measure since $v$ is positive and
+square integrable. The resulting countably many levels $b$
+are permuted by $\Lambda$. Write $B_b(u)$ for the corresponding
+sets of lines at $u$. They are finite almost everywhere, with
+\[
+                  \int |B_b(u)|\,d\nu(u)<\infty .
+\]
+This integrability will suffice.
+
+\subsection{Projection to the original system}
+
+For each level $b$ define a positive operator $K_b$ on
+$L^2_0(X)$ by its quadratic form
+\begin{equation}\label{eq:k}
+ \langle K_b f,f\rangle =
+   \int\sum_{l\in B_b(u)}
+      \left|\int f(x(y))\,\overline{\chi_{u,l}(y)}
+                         \,d\eta_u(y)\right|^2d\nu(u).
+\end{equation}
+Here $\chi_{u,l}$ is any measurable unit representative.
+Bessel's inequality on each fibre and $x_*\eta_u=\mu$ give
+$\sum_b K_b\le I$. For each fixed $u,l$ the inner functional
+on $L^2_0(X)$ has norm at most one. Summing over an
+orthonormal basis of $L^2_0(X)$ proves
+$\operatorname{tr}(K_b)\le\int|B_b|\,d\nu$.
+Equivariance gives
+\[
+                 U_g K_b U_g^{-1}=K_{gb}\quad(g\in\Lambda).
+\]
+
+If $f$ is perpendicular to all these ranges, then by
+\eqref{eq:k} its pullback is orthogonal to all the lines
+almost surely over $u$. By the active space assertion and
+disintegration over $p$, its pairing with every product in
+the other slots vanishes. This argument also works for
+unbounded $L^2$ tests in the designated slot by Cauchy--Schwarz.
+Taking orthogonal complements gives the range assertion of
+Theorem~\ref{thm:operator}.
+
+Discard zero operators and retain one copy of each distinct
+operator, giving the set $\mathcal K$. The sum bound implies
+that for every fixed $f$ and $\epsilon>0$, only finitely many
+members have $\langle K f,f\rangle\ge\epsilon$. Consequently
+the weak operator closure of $\mathcal K$ adds at most zero,
+and each member is isolated within this closure. Indeed around
+a nonzero positive operator use such a strict lower bound to
+restrict to a finite set. Strong continuity on $X$ now gives
+$U_g K U_g^{-1}\in\mathcal K$ for every $g\in G$ by density
+of $\Lambda$, since a conjugate of $K\ne0$ is nonzero. The
+stabilizer is open by the same continuity and isolation.
+This proves Theorem~\ref{thm:operator}.
+
+\subsection{Induced representations and two variants}
+
+\begin{corollary}
+Suppose $G$ acts as in Theorem~\ref{thm:operator}.
+Every $\mathcal V_i(J)$ embeds equivariantly and isometrically
+into a countable direct sum of representations induced from
+finite-dimensional unitary representations of open subgroups
+of $G$. In particular, for any countable discrete group whose
+nonidentity elements all act weakly mixingly, these can be
+taken to be copies of the left regular representation.
+\end{corollary}
+
+\begin{proof}
+The spaces $\mathcal V_i(J)$ are invariant by diagonal
+invariance of $J$. Consider
+\[
+ W:L^2_0(X)\longrightarrow
+   \bigoplus_{K\in\mathcal K}\overline{\operatorname{Ran}K},
+       \qquad Wf=(K^{1/2}f)_K .
+\]
+This is a contraction by the sum bound. It intertwines the
+given representation with the action by $U_g$ from the
+$K$-summand to the $U_gKU_g^{-1}$-summand, by functional
+calculus. Its kernel is perpendicular to every
+$\mathcal V_i(J)$, so its polar part gives the asserted
+isometric embeddings. For each orbit of operators, the
+corresponding sum is the representation induced from the
+action of $G_K$ on the closed range at one representative
+$K$. Indeed choosing representatives for $G/G_K$ identifies
+each summand with a copy of that range and gives the usual
+action by translation of cosets and their stabilizer
+corrections. The coset space is discrete since $G_K$ is open.
+The positive eigenspaces decompose the stabilizer
+representation into finite-dimensional summands. If each
+nonidentity element acts weakly mixingly, every such stabilizer
+is trivial.
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:connectedlayouts} applies when some sequence
+of weakly mixing symmetries commuting with all the maps tends
+strongly to the identity. Indeed use the subgroup generated
+by the sequence, with the topology from the automorphism
+group. Each open subgroup contains a tail of the sequence.
+\end{remark}
+
+\begin{remark}
+The same arguments allow asymptotic commutation in place
+of exact commutation. For every fixed $g$ in the countable
+dense group of symmetries and every fixed $g=S_i(m)$ require
+\[
+      \|F\circ g\circ S_j(n)-F\circ S_j(n)\circ g\|_2\to0
+\]
+for all bounded $F$ and each $j$. The last-axis independence
+calculation in \eqref{eq:ordered} needs no commutation. For
+invariance move a fixed symmetry from left to right through
+each ordered product. When it crosses position $t$, the
+maps on the right can be removed from the error estimate by
+invariance of the input law and those on the left can be
+included in the test since their indices are fixed before
+the $n_t$-limit. Thus every crossing error vanishes in the
+successive limits. For consistency at a fixed axis use the
+same calculation to move its transformation across just the
+later axes. Its own index is fixed during those inner limits.
+\end{remark}
+
+\section{Consequences for countable abelian groups}
+
+Let $G$ now be a countable discrete abelian group. We use
+spectral measures with convention
+$\langle U_g f,f\rangle=\int\xi(g)\,d\sigma_f(\xi)$, with
+the inner product linear in the first variable.
+For $H\le G$ and $\chi\in\widehat H$ write
+$m_{H,\chi}$ for Haar probability on the coset
+\[
+          \{\xi\in\widehat G:\xi|_H=\chi\}
+\]
+of the annihilator $H^\perp$. The restriction map is onto
+by extension of characters, or by divisibility of the circle.
+
+\begin{corollary}\label{cor:bessel}
+In Theorem~\ref{thm:operator} there is a countable family
+of pairs $(H,\chi)$ such that every vector of every
+$\mathcal V_i(J)$ has spectral measure absolutely continuous
+with respect to a positive finite weighted sum of the
+$m_{H,\chi}$. If $U_g$ has no eigenvectors on $L^2_0(X)$
+for any $g\ne1$, only Haar measure on $\widehat G$ is needed.
+\end{corollary}
+\begin{proof}
+Let $K\in\mathcal K$ and $H=G_K$. Simultaneously diagonalize
+$H$ on the positive eigenspaces of $K$, which are finite
+dimensional. If $\psi$ is a resulting unit vector with
+$K\psi=\lambda\psi$, $U_h\psi=\chi(h)\psi$ for $h\in H$,
+the sum bound gives
+\[
+           \sum_{gH\in G/H}
+                |\langle f,U_g\psi\rangle|^2
+                    \le\lambda^{-1}\|f\|_2^2 .
+\]
+Indeed each coset corresponds to a distinct conjugate and
+each conjugate dominates $\lambda$ times the indicated
+rank-one projection. By duality and orthogonality on the
+coset of characters, for any trigonometric polynomial $P$
+on $\widehat G$ we obtain
+\[
+       \int |P|^2\,d\sigma_\psi
+            \le\lambda^{-1}\int |P|^2\,dm_{H,\chi}.
+\]
+To see this, collect terms in the same coset $gH$ using
+the phases $\chi(h)$ in both norms. Thus
+$\sigma_\psi\le\lambda^{-1}m_{H,\chi}$. Use the countably
+many eigenvectors just constructed and the closedness of
+the subspace with spectral measure absolutely continuous
+with respect to a given finite measure. If each nonidentity
+element is weakly mixing then $H$ must be trivial.
+\end{proof}
+
+In particular suppose every nonidentity element is weakly
+mixing and the maximal spectral type on $L^2_0(X)$ is singular
+with respect to Haar measure. Then pairwise mixing implies
+joint mixing for the commuting tuples of Section 1.
+Again one applies the result to a smallest failing subtuple.
+The absolute continuity restriction applies to the active
+space even when the system has both kinds of spectrum.
+
+\subsection{One weakly mixing symmetry of zero entropy}
+
+\begin{corollary}\label{cor:zero}
+If there is a weakly mixing invertible transformation $R$
+of zero Kolmogorov--Sinai entropy commuting with all the
+$S_i(n)$, every pairwise mixing tuple is jointly mixing.
+\end{corollary}
+\begin{proof}
+Take a smallest failing subtuple on a subsequence and a
+nonzero limiting correlation with centred finite-valued
+functions. Such witnesses can be chosen by approximation.
+For time $R$ the same arrays \eqref{eq:ordered} carry this
+witness. We recall exactly where the last steps of
+\textup{[O]} apply.
+
+Use Lemma 5.4 and Proposition 5.5 of \textup{[O]} with $R$
+as the time. The extraction in Proposition 5.5 uses only
+the nonzero level-one integral, the centred tests, independence
+of the $X$-state and the parameter, and the equivariant finite
+blocks. It gives one witness $f$, a finite block $B$ in a
+countable abelian group, an automorphism $A$ of this group
+and phase representatives on each typical fibre, orthogonal
+and multiplicative up to scalar phases, for which
+\[
+ \int\sum_{l\in B}
+      \left|\int f(R^r x(y))\,\chi^u_{A^r l}(y)\,d\eta_u(y)\right|
+                     d\nu(u)=c>0\qquad(r\ge0).
+\]
+Only the sums within the outer integral need to be measurable
+in $u$.
+
+For fixed $u,l$ the Ces\`aro mean of the summand tends to
+zero. Indeed the word of values of $f$ on the first $N$
+iterates of $R$ has entropy $o(N)$ by the finite partition
+definition of zero entropy. Hence the dissociated alternatives
+of \textup{[O]}, Lemma 6.4, are covered by its Lemma 6.3,
+including on each fixed arithmetic progression. In the
+polynomial alternative its Lemma 6.5 still holds with weak
+mixing. At degree zero, condition the fixed phase onto $X$
+and use the Ces\`aro mean of absolute correlations for a
+power of $R$. In the induction step its inequality (66)
+bounds the limsup for each fixed lag $h$ by
+$|\langle f\circ R^{ph},f\rangle|$ for the current centred
+function $f$ and a fixed positive step $p$. The mean over
+$h\le H$ tends to zero by weak mixing, which suffices in
+the van der Corput inequality. This proves the required
+cancellation. The finite block sum is bounded by
+$|B|\|f\|_\infty$, so averaging the display and using bounded
+convergence gives $c=0$, a contradiction.
+\end{proof}
+
+\section{Multiplicative applications}
+
+Write $D=\mathbb Q_{>0}^{\times}$. Suppose $T$ is a
+probability-preserving $D$-action and $\omega_N$ are
+probabilities on triples $(Q_1,Q_2,Q_3)\in D^3$. We write
+$T_q f=f\circ T_q$ in correlations. Consider the pair condition
+\begin{equation}\label{eq:pair}
+ \mathbb E_{\omega_N}
+     |\langle T_{Q_i/Q_j}f,g\rangle|^2\longrightarrow0
+          \qquad(i\ne j,\ f\in L^2_0(X),\ g\in L^2(X)).
+\end{equation}
+
+\begin{corollary}\label{cor:transfer}
+Assume \eqref{eq:pair}. If a connected group acting weakly
+mixingly as in Theorem~\ref{thm:connectedlayouts}, or a
+transformation as in Corollary~\ref{cor:zero}, commutes with
+$T$, then for all bounded tests
+\begin{equation}\label{eq:absolute}
+ \mathbb E_{\omega_N}
+ \left|\int\prod_{i=1}^3 T_{Q_i}f_i\,d\mu
+                  -\prod_{i=1}^3\int f_i\,d\mu\right|^2\to0.
+\end{equation}
+Without those extra symmetries, if $T_q$ is weakly mixing
+for each $q\ne1$, then \eqref{eq:absolute} still holds
+whenever at least one $f_i$ has singular spectrum with
+respect to Haar measure on $\widehat D$.
+\end{corollary}
+\begin{proof}
+If \eqref{eq:absolute} fails, choose a subsequence and events
+of uniformly positive probability on which the absolute error
+is bounded below. On these events choose deterministic triples
+giving the pairwise mixing property. This is possible by
+\eqref{eq:pair}, Chebyshev's inequality and a diagonal argument
+on countable dense lists of $f,g$. The first claim follows
+immediately. For the last claim take a limiting joining along
+a further subsequence. Its centred correlation is nonzero since
+all pair marginals are product. But the centred test with
+singular spectrum is orthogonal to the active space by
+Corollary~\ref{cor:bessel}, applied to $G=D$. Here centring
+preserves singularity and the space is closed under conjugation.
+\end{proof}
+
+\subsection{The ordinary Pythagorean average}
+
+Let $\omega_N$ be the law of
+\[
+              (2mn,\ m^2-n^2,\ m^2+n^2)
+                \qquad(1\le n<m\le N)
+\]
+with uniform sampling on the indicated triangle. Denote by
+$\mathscr P$ the subgroup of characters of $D$ agreeing with
+a Dirichlet character times $p^{it}$ at the primes up to
+an error square summable with weights $1/p$. If every centred
+test gives zero spectral mass to each coset of $\mathscr P$,
+then \eqref{eq:pair} holds.
+
+Indeed the spectral measure of $f\otimes\bar f$ on the square
+system gives zero mass to $\mathscr P$, by convolution and
+Fubini. For each character $\xi\notin\mathscr P$,
+$\mathbb E_{\omega_N}\xi(Q_i/Q_j)\to0$ by
+\href{https://arxiv.org/pdf/2407.08360}{Frantzikinakis,
+Klurman and Moreira, Theorem 3.1}. At least one linear
+factor carries $\xi$ or $\bar\xi$ and there is at most one
+irreducible quadratic. The spectral theorem and bounded
+convergence give \eqref{eq:pair}. Thus Corollary~\ref{cor:transfer}
+applies to the ordinary triangle without successive weights.
+
+The assumption on cosets alone does not suffice for
+\eqref{eq:absolute}. For example, on $\widehat{\mathbb Q}$
+with Haar law take the action of $q$ by $q^2$. Every nonzero
+frequency has translates orthogonal at distinct group elements,
+so nonconstant characters have Haar spectrum on $\widehat D$.
+By orthogonality of the character basis this gives absolute
+continuity for every centred test. The subgroup $\mathscr P$
+is Borel, by taking countable unions over the character,
+bounds for $t$ and bounds for the partial sums defining
+pretentiousness, projecting compact sets. It is proper. For
+instance, the phase with value $-1$ at every prime has
+divergent squared distance from each $\chi(p)p^{it}$, even
+restricting to $p\equiv1\bmod d$ for $d$ the modulus of
+$\chi$. This follows from the prime number theorem in
+arithmetic progressions by partial summation of
+$(2+2\cos(t\log p))/p$. By Steinhaus, a positive-measure
+subgroup would be open, hence the whole connected group
+$\widehat D=\prod_p\mathbb T$. Thus each coset is Haar null.
+Yet the character
+tests at frequencies $1,1,-1$ have constant product one
+in this average.
+
+\subsection{Three squares and unbounded real parameters}
+
+For $A^2+B^2=2C^2$ we give an application avoiding
+a two-form cancellation theorem. It uses a construction
+from Section 11 of the companion note \emph{Three squares
+in arithmetic progression and multiplicative density}.
+We include the part needed for the size estimate.
+
+\begin{lemma}\label{lem:logs}
+Let $L=\{p:p\equiv1\bmod8\}$. Fix distinct primes $p,q\in L$
+and an integer $k\ge1$. For every sufficiently large $j$
+there are integers $0<n<m/4$ such that $n/m\to0$,
+$\log m=O_{p,q,k}(j)$ and, writing
+\[
+     A=m^2+2mn-n^2,\quad B=m^2-2mn-n^2,\quad C=m^2+n^2 ,
+\]
+we have
+\[
+           A=p^j a_j,\qquad B=q^{kj}b_j,\qquad C=c_j ,
+\]
+where all the prime factors of $a_j b_j c_j$ belong to $L$
+and their minimum tends to infinity. One may also omit either
+or both prescriptions.
+\end{lemma}
+\begin{proof}
+Choose fixed positive integers $c,r$ with $c^2\equiv-1$ and
+$2r^2\equiv1$ modulo the prescribed primes, and put
+\[
+ \begin{split}
+ a&=3+c^2+2/c^2,\quad h=a+1,\quad
+ 4b=1+h-2r^2-h/(2r^2),\\
+ u&=s^2-bt^2,\quad v=st,\quad m=u^2+av^2,\quad n=2uv .
+ \end{split}
+\]
+Take $c$ large and then $r$ sufficiently large so
+$b(c^4-2)(4r^4-h)\ne0$. At prescribed primes with $s,t$
+units, $m/n\equiv s/(2t)$, so the two target forms have
+simple roots in $s/t$, disjoint from each other and from
+the middle form. Thus the required valuations are imposed
+by simple lifting, using moduli $p^{j+1},q^{kj+1}$.
+At all other primes up to $\sqrt j$ take $t$ divisible by
+the prime to a sufficiently large fixed power clearing all
+denominators, and $s\equiv1$ modulo the prime. Use no other
+prime factors of $t$. Thus $m,n$ are integral and the
+entries are units at these primes. The Chinese remainder
+theorem allows $s$ of logarithm $O_{p,q,k}(j)$ with
+$s\ge e^j$, since $\log t=O(\sqrt j\log j)=o(j)$.
+This also gives $0<n/m\to0$.
+
+At any remaining large prime divisor of $ABC$, the
+successive pairs $s,t$, $u,v$ and $m,n$ are nonzero
+projective pairs, since $a,b$ are units and the first
+pair is primitive. We must have $n\ne0$ there.
+Write $\lambda=m/n$, $\beta=u/v$ in this residue field.
+At an endpoint divisor $\lambda^2=3+2w$, $w^2=2$, and
+\[
+                (\beta-\lambda)^2=-(c-w/c)^2.
+\]
+At a middle divisor $\lambda^2=-1$, $\beta=\lambda(1+w)$
+with $w^2=h$ and
+\[
+              (2s/t-\beta)^2=-2\big(r+w/(2r)\big)^2.
+\]
+The factors in parentheses are nonzero outside a fixed
+finite set. In both cases $-1$ and $2$ are squares, giving
+the claim by the supplementary laws of quadratic reciprocity.
+\end{proof}
+
+\begin{theorem}\label{thm:sublog}
+Let $R$ be a strongly continuous mixing $\mathbb R^d$-action.
+Let $v:D\to\mathbb R^d$ be an additive homomorphism, so that
+$v(xy)=v(x)+v(y)$. Suppose there is a vector $c\in\mathbb R^d$
+with
+\[
+       w(p):=v(p)-c\log p=o(\log p)
+                       \quad(p\in L,\ p\to\infty).
+\]
+Then $T_q=R_{v(q)}$ satisfies
+\[
+ \sup_{A,B,C}\int T_A 1_E\,T_B 1_E\,T_C 1_E\,d\mu
+                      \ \ge\ \mu(E)^3
+\]
+for every event $E$. The supremum can be taken over the triples
+of Lemma~\ref{lem:logs} with $n/m$ arbitrarily small and all
+prime factors in $L$ above any given threshold.
+If $w$ is nonzero at infinitely many primes of $L$, one can
+obtain a product limit simultaneously on all bounded product
+tests. In this case one can also compose $T$ with any commuting
+$D$-action by elements of a compact group of transformations
+centralizing $R$.
+\end{theorem}
+\begin{proof}
+If $w$ vanishes on $L$ above a threshold, use the lemma with
+empty prescriptions. Since $A/C,B/C\to1$, the relative
+translation parameters tend to zero. The intersections tend
+to $\mu(E)$ by strong continuity.
+
+Otherwise fix distinct primes $p,q$ above the threshold in $L$
+with $w(p),w(q)$ nonzero and choose a positive integer $k$
+with $w(p)\ne k w(q)$. Apply Lemma~\ref{lem:logs}. For the
+auxiliary factors,
+\[
+        \|w(a_j)\|+\|w(b_j)\|+\|w(c_j)\|=o(j).
+\]
+Indeed the sum of their logarithms is $O(j)$ and the
+hypothesis holds uniformly beyond their least prime factor.
+Consequently
+\[
+ \begin{split}
+     v(A/C)&=j w(p)+o(j),\\
+     v(B/C)&=kj w(q)+o(j),\\
+     v(A/B)&=j(w(p)-k w(q))+o(j).
+ \end{split}
+\]
+These all escape every bounded set. Hence all pair laws
+converge to products by mixing. This remains so in the
+presence of the compact group, by uniform approximation on
+compact orbits. The maps commute with the connected weakly
+mixing group $R$, so Theorem~\ref{thm:connectedlayouts} gives
+the product limit.
+\end{proof}
+
+\begin{remark}
+In the product-limit case of Theorem~\ref{thm:sublog}, it
+suffices that there exist a real linear functional $\lambda$
+on $\mathbb R^d$ and $c_0\in\mathbb R$ such that
+\[
+       \lambda(v(p))-c_0\log p=o(\log p)
+            \qquad (p\in L,\ p\to\infty),
+\]
+with the left-hand side nonzero at infinitely many primes in
+$L$. Indeed the three estimates in the proof hold after
+application of $\lambda$, which already implies escape of
+the full vector differences. In this case all values in
+directions in $\ker\lambda$ are unrestricted.
+\end{remark}
+
+For example the values $v(p)=(\log p)^{3/4}$ at the primes
+of $L$ are allowed for a mixing flow, with arbitrary commuting
+transformations at the other primes since they do not occur.
+For a nonconstant test, compactness of the prime translates
+on any infinite subset of $L$ fails by mixing. Indeed choose
+a subsequence of these times with successive differences
+tending to infinity.
+\end{document}
