@@ -1,6 +1,6 @@
 # Pythagorean triples and finite colourings
 
-**Research draft for independent checking.** The [full manuscript](pythagorean-triples.pdf) proposes a proof for every finite number of colours. Theorem 37.9 on page 139 gives the partition regularity claim and its measure-theoretic strengthening. The argument is provisional and needs independent mathematical review.
+**Research draft for independent checking.** The [full manuscript](pythagorean-triples.pdf) proposes a proof for every finite number of colours. Theorem 37.9 in [Section 37](sections/sensors.tex) gives the partition regularity claim and its measure-theoretic strengthening. The argument is provisional and needs independent mathematical review.
 
 - [Full manuscript](pythagorean-triples.pdf) and [LaTeX source](main.tex)
 - [Shorter three-colour proof](three-colours.pdf) and [LaTeX source](three-colours.tex)
@@ -32,7 +32,7 @@ The full notes separate three questions.
 
 - **Recurrence.** The extension of recurrence to every positive-measure set in an arbitrary action is false. Section 1 gives the solenoid example and explains the relevant finite-cover condition.
 - **More colours.** Sections 13–24 treat structured actions, including affine actions on connected compact metrizable abelian groups with Haar probability. An action by scalars on the dual of a vector space is treated separately in Section 14. The later argument for general systems also applies to disconnected groups.
-- **Inverse theorems.** Section 25 gives a counterexample to ordinary convergence of the general correlation, and a candidate minimal characteristic factor with proof for connected affine Haar actions. Section 26 refines the conditional description of Theorem 9.1 by ergodic component. A general intrinsic Host–Kra classification is still missing.
+- **Inverse theorems.** Section 25 gives a counterexample to ordinary convergence of the general correlation, and a candidate minimal characteristic factor with proof for connected affine Haar actions. Section 26 refines the conditional description of Theorem 9.1 by ergodic component. For the weighted averages [Section 38](sections/intrinsic.tex) proposes an intrinsic two-way criterion on the relative square. Theorem 38.1 identifies a minimal factor for conditional mean-square error and a sufficient factor for scalar mean-square error. A general intrinsic classification for the ordinary unweighted averages remains open in this draft.
 
 Section 1 discusses [Leng](https://arxiv.org/abs/2609.34676), [Wesley](https://arxiv.org/abs/2609.39063), [Frantzikinakis, Klurman and Moreira on pairs](https://arxiv.org/abs/2309.10636) and [generalized pairs](https://arxiv.org/abs/2407.08360), and [Frantzikinakis and Mountakis](https://arxiv.org/abs/2508.09778). The full [bibliography](sections/references.tex) also identifies the work on Rokhlin's problem used for the operator argument.
 
