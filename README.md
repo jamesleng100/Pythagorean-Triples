@@ -25,7 +25,11 @@ The argument works with densities in a probability space. Section 8 uses the who
 | 15–16 | Construct the action on labels and use its arithmetic to exclude the required matches. |
 | 17–18 | Prove the remaining scalar result by comparing field degrees, then deduce the claim for integer colourings. |
 
-The standalone version constructs the least factor by intersection in Section 4 and uses four conditional expectations in Section 6. A relative-error estimate for additive perturbations in Proposition 11.2 gives a short proof of the first differing coordinate argument in Section 12. Section 13 compares the joint law of multiplicative values on linear forms with independent samples after removing the small primes. The full manuscript retains earlier proofs of these steps.
+The standalone version constructs the least factor by intersection in Section 4 and uses four conditional expectations in Section 6. Its arithmetic argument has several differences from the longer manuscript.
+
+- Proposition 11.2 allows the additive errors to take a bounded number of values, with no bound on their magnitude. Lemma 11.5 separates the dependence of compact group coordinates on the continuous parameters by a single logarithmic flow. In Section 12 the hypothesis bounds the number of possible vectors of errors jointly across all levels.
+- Section 13 compares the joint law of multiplicative values on linear forms with independent samples after removing local factors. Lemma 13.2 applies when every fixed prime eventually acts trivially.
+- Section 17 uses separable closures, differentials and an incidence argument in the rational projective plane. It avoids the algebraic group configuration used in the longer manuscript. The two arguments for the scalar problem have the same final objective of comparing field degrees at two large primes.
 
 The corresponding route through the full manuscript is as follows.
 
