@@ -184,3 +184,378 @@ in that order. There is always at least one such triangle.
 Taking expectations proves the result.
 \end{proof}
 
+\subsection{An intrinsic series and an inverse bound}
+
+Return to an ergodic standard system. Call an equivariant finite set $\Phi$ on $X$ transitive when
+$X_\Phi$ is ergodic. Distinct transitive sets are disjoint
+almost surely, by testing the invariant intersection on each
+extension. Every equivariant finite set splits into finitely
+many transitive ones. Indeed an invariant subset of $X_\Phi$
+of positive measure has constant conditional probability
+over $X$, at least $1/k_\Phi$ with $k_\Phi=|\Phi|$.
+Thus the invariant factor is finite and its atoms give the
+required equivariant subsets. For each such transitive $\Phi$
+write $k_\Phi=|\Phi|$ and put
+\[
+ A_\Phi(f)=\int f(x)e_{-1}(t)\,d\mu_\Phi(x,t),\qquad
+ H_\Phi(f)=\mathbb E_{\mu_\Phi}
+       (f(x)e_{-1}(t)\mid\mathcal F(X_\Phi)).
+\]
+Here $\mu_\Phi$ denotes the uniform extension law.
+
+\begin{theorem}\label{thm:orbitseries}
+The weighted limit with bounded tests $f_1,f_2,\overline{f_3}$ is
+\begin{equation}\label{eq:shortintrinsicseries}
+ \sum_{\Phi\ {\rm transitive}} k_\Phi A_\Phi(f_1)
+        \langle H_\Phi(f_2),H_\Phi(f_3)\rangle_{L^2(\mu_\Phi)} .
+\end{equation}
+In particular for a single event $E$ of measure $a$ it equals
+\[
+ a\|\mathbb E({\bf1}_E\mid\mathcal F(X))\|_2^2+
+ \sum_{\Phi\ne\{0\}} k_\Phi\,\Re A_\Phi({\bf1}_E)
+                              \|H_\Phi({\bf1}_E)\|_2^2 .
+\]
+These series are absolutely convergent and involve only the
+original system and its indicated finite sets.
+\end{theorem}
+
+\begin{proof}
+The maps $h\mapsto K_{\Phi,h}$ from
+$L^2(\mathcal F(X_\Phi))$ have mutually orthogonal images and
+multiply norms by $\sqrt{k_\Phi}$. It suffices to test bounded weights and extend by continuity.
+In a product over $X$ of two independent
+uniform choices $t,t'$, the off-diagonal terms vanish since
+$e_1(t-t')$ on $t\ne t'$ is perpendicular to the exact
+spectral factor there. Indeed the difference has Haar law on
+this invariant restriction, so the translates of this phase at
+distinct ratios are orthonormal. Their weighted mean along
+$P_3/P_2$ tends to zero in norm by the largest atom bound.
+Against tests in the exact factor the same mean has the
+inner product of the original phase in the limit by
+\eqref{eq:sqdpairdiag}. The product of the two weights
+belongs to that factor, also on the invariant restriction.
+
+The diagonal gives the asserted norm.
+In particular there are only countably many transitive sets
+up to null sets, by separability. The projection of $f$ onto
+each image is $K_{\Phi,H_\Phi(f)}$, and onto its constant-weight
+subspace it is $A_\Phi(f)K_\Phi$.
+
+On tests $K_{\Phi_1}, K_{\Phi_2,h}, \overline{K_{\Phi_3,g}}$
+expand over three independent choices above $X$. Moving the
+third weight to time $P_2$ by \eqref{eq:sqdpairdiag} and dividing by that time leaves,
+apart from the product of the sizes, the average of
+\[
+     \int T_{P_1/P_2}e_1(t_1-t_3)\,e_1(t_2-t_3)\,h\bar g .
+\]
+The part with $t_1\ne t_3$ vanishes by Bessel's inequality.
+On $t_1=t_3$ the part with $t_2\ne t_3$ vanishes by the same
+orthogonality to the exact factor as above. This gives zero unless the
+sets coincide. In that case the probability of three equal
+choices is $k_\Phi^{-2}$, so the contribution equals
+$k_\Phi\langle h,g\rangle$.
+Theorem~\ref{thm:sqdscalar} and successive approximation in
+the three slots give \eqref{eq:shortintrinsicseries}.
+Indeed the series is bounded in absolute sum by
+$\|f_1\|_2\|f_2\|_2\|f_3\|_2$ by Bessel and Cauchy--Schwarz.
+For approximation use bounded weights and let the finite
+sums increase one slot at a time, so that no uniform supremum
+bound on the partial sums is needed.
+\end{proof}
+
+\begin{corollary}\label{cor:orbitbound}
+If the value for $E$ is at most $a^3-\delta$,
+$\delta>0$, there exists a transitive $\Phi\ne\{0\}$ with
+\[
+ \Re A_\Phi({\bf1}_E)\le -\frac{\delta}{a(1-a)},\qquad
+              k_\Phi\le\frac{a^3(1-a)^3}{\delta^2}.
+\]
+\end{corollary}
+\begin{proof}
+Both $\sum_{\Phi\ne\{0\}} k_\Phi\|H_\Phi({\bf1}_E)\|_2^2$
+and $\sum_{\Phi\ne\{0\}}k_\Phi|A_\Phi({\bf1}_E)|^2$ are at
+most $a(1-a)$ by Bessel. The first bound in the series gives
+the claimed negative coefficient, and the second controls its
+orbit size.
+\end{proof}
+
+\subsection{Sharp dependence on the size of the deficit}
+\label{sec:orbitsharp}
+
+The exponent two in Corollary~\ref{cor:orbitbound} is optimal even for
+indicators of any fixed measure. Write $\varphi$ for the standard
+normal density and $z_a$ for its lower $a$-quantile.
+
+\begin{proposition}\label{prop:orbitsharp}
+Fix $0<a<1$. For $m$ tending to infinity through powers of two
+there are ergodic systems and events $E_m$ of measure $a$ with
+\[
+ \lim_*\mathbb E_*\int\prod_{i=1}^3T_{P_i}{\bf1}_{E_m}\,d\mu
+       =a^3-\frac{\varphi(z_a)^3+o(1)}{\sqrt m}.
+\]
+The same formula holds with the ordinary triangular limit.
+The smallest size of a transitive homogeneous set other than
+$\{0\}$ is exactly $m$. A set $\Phi$ of this size satisfies
+$\sqrt m\, A_\Phi({\bf1}_{E_m})\to-\varphi(z_a)$.
+\end{proposition}
+
+\begin{proof}
+Let $m=2^j\ge4$, $H=\langle\zeta_m\rangle$ the group of complex
+$m$th roots of unity, $D_m=\mathbb Q(\zeta_m)$, and
+$K_m=\widehat{D_m}$ the compact dual of its additive group.
+Use the Haar system on $K_m$ under multiplication by $q^2$,
+and let $X_m=K_m/H$ for the dual action of $H$.
+These systems are ergodic by the infinite orbits of all
+nontrivial characters. The limiting joining before quotienting
+is $(s,t,s+t)$ with independent Haar $s,t$. Indeed a character
+test with frequencies $b_i\in D_m$ requires
+\[
+               (b_1+b_3)P_1^2+(b_2+b_3)P_2^2=0.
+\]
+Unless both coefficients vanish this allows at most one slope,
+negligible on each fixed grid and on the ordinary triangle.
+For bounded $f$ on the quotient the limit with tests $f,f,\bar f$
+is thus
+\[
+   \sum_{\gamma\in D_m}
+       |\widehat f(\gamma)|^2\widehat f(\gamma),
+\]
+using Fourier coefficients upstairs. At every nonzero frequency
+these coefficients are constant on an orbit of size $m$.
+Hence the absolute contribution of all nonzero frequencies is
+at most $m^{-1/2}\|f-\int f\|_2^3$.
+
+In particular a nonzero transitive homogeneous set of size $k$
+requires $k\ge m$. Indeed its orbit sum $K_\Phi$ is centered,
+has squared norm $k$ and gives triple limit $k$ by the
+orthogonality and diagonal calculation above.
+Conversely on the class of $x\in K_m$ take
+\[
+    \Phi([x])=\{\, (r\mapsto x(\alpha r)):\alpha\in H\,\}
+                     \subseteq\widehat{\mathbb Q}.
+\]
+These points are distinct almost surely, since equality for two
+different indices at $r=1$ has probability zero. The set is
+homogeneous, and the uniform extension is ergodic as a factor
+of $K_m$ by selecting $\alpha=1$ upstairs. The normalized sum
+\[
+    S_m=m^{-1/2}K_\Phi
+        =m^{-1/2}\sum_{\alpha\in H}e^{2\pi i x(\alpha)}
+\]
+is real. For $n=m/2$, the elements $1,\zeta_m,\ldots,\zeta_m^{n-1}$
+are rationally independent by irreducibility of $t^n+1$
+(Eisenstein after translating by one). Therefore
+\[
+ S_m=n^{-1/2}\sum_{j=1}^n Z_j,\quad
+ Z_j=\sqrt2\cos(2\pi u_j),\qquad
+ u_j=x(\zeta_m^{j-1})
+\]
+with independent uniform $u_j\in\mathbb R/\mathbb Z$.
+The $Z_j$ are centered of variance one. Let $E_m$ be the
+sublevel set at the lower $a$-quantile of $S_m$. It has measure
+$a$ by continuity of the distribution, and its threshold tends
+to $z_a$ by the central limit theorem. Uniform integrability
+from the second moment gives
+\[
+ \sqrt m\,A_\Phi({\bf1}_{E_m})=\int {\bf1}_{E_m} S_m
+       \longrightarrow\int_{-\infty}^{z_a}z\varphi(z)\,dz
+       =-\varphi(z_a).
+\]
+This coefficient $A_\Phi$ is exactly the common Fourier
+coefficient on $H$.
+
+For completeness all other nonzero Fourier coefficients are
+$o(m^{-1/2})$ uniformly. Work in the torus with coordinates
+$u_j$, so frequencies are in $\mathbb Z^n$, with all other
+coefficients upstairs zero. A frequency with $s\ge2$ nonzero
+entries has at least $2^s\binom ns\gg n^2$ images under signs and
+permutations, with equal coefficients by symmetry. Thus those
+coefficients are $O(n^{-1})$ by Bessel. For frequencies supported
+on one entry, conditioning on that entry gives
+\[
+ \mathbb E({\bf1}_{E_m}\mid u_1)
+       =c_n-\frac{\varphi(z_a)}{\sqrt n}\,Z_1
+                     +o(n^{-1/2})
+\]
+uniformly, with a constant $c_n$. This follows by integrating
+the density of $(Z_2+\cdots+Z_n)/\sqrt{n-1}$ over the threshold
+shift of length $|Z_1|/\sqrt{n-1}$, since this density converges
+uniformly to $\varphi$.
+
+To verify the last fact, the characteristic function $\psi(t)$
+of $Z_1$ satisfies $|\psi(t)|=O(|t|^{-1/2})$ for $|t|\ge1$.
+In the defining circle integral discard intervals of radius
+$|t|^{-1/2}$ around the two stationary points and integrate
+by parts on the remaining arcs, splitting where the derivative
+changes monotonicity. Also $|\psi(t)|<1$ for $t\ne0$ and
+$|\psi(t)|\le e^{-ct^2}$ near zero. Thus
+$\psi(t/\sqrt N)^N\to e^{-t^2/2}$ in $L^1$. Indeed outside
+$|t|\le\epsilon\sqrt N$ the integral is bounded by
+$\sqrt N\,\|\psi\|_4^4\sup_{|u|\ge\epsilon}|\psi(u)|^{N-4}$,
+and inside use Gaussian domination for small $\epsilon$.
+Fourier inversion proves the assertion.
+
+Thus the coefficients outside $\{0\}\cup H$ contribute
+$o(m^{-1/2})$ to the triple sum by Parseval, proving the limit.
+\end{proof}
+
+\subsection{A lower bound for every extension carrying exact lines}
+\label{sec:coverbound}
+
+The finite sets in Theorem~\ref{thm:orbitseries} are defined
+on $X$ itself. To realize all exact lines of
+Theorem~\ref{thm:representation} simultaneously, the extension
+there may require arbitrarily large or even nonatomic fibres. Write
+$K=\widehat{\mathbb Q}$, use $[s]$ for the quotient identifying
+$s$ and $-s$, and give $X=(K/\{\pm1\})^I$ the product of the
+quotient Haar laws with the action induced by $s\mapsto q^2s$.
+Recall that $K$ is uniquely divisible by duality.
+Here $I$ is a nonempty finite or countably infinite set.
+The action has $M$ over the trivial factor. Indeed this holds on
+$K^I$ by testing characters in \eqref{eq:M2}, since the largest
+atom of $P_1/P_2$ tends to zero. It also holds on the quotient.
+In particular $X$ is ergodic and we take $B$ trivial.
+
+\begin{proposition}\label{prop:coverbound}
+In any representation as in Theorem~\ref{thm:representation}
+for the weighted joining of this $X$ with $B$ trivial, the
+conditional law on $Y$ over $(X,U)$ has no
+atom of mass greater than $2^{-|I|}$. In particular no extension
+with countable fibres suffices for infinite $I$. The bound is
+attained by $K^I$ with trivial base. These assertions hold also
+for the ordinary unweighted triangular limits if we impose the
+same conditional marginal and exact-line requirements.
+\end{proposition}
+
+\begin{proof}
+At every actual triple of translates and in each coordinate,
+the three quotient values $[s],[t],[z]$ satisfy the closed relation
+\begin{equation}\label{eq:foldrelation}
+                     [z]\in\{[s+t],[s-t]\}.
+\end{equation}
+It therefore holds almost surely in the joining. Fix a typical
+parameter $p$. The three marginal laws downstairs are still the
+full product quotient Haar laws since the law over $U$ is
+unchanged. Work in the conditional law $\lambda_p$.
+
+The exact line description realizes the three states as
+independent samples given three parameters $g,h,g+h$ in one
+compact metrizable abelian group $G$, where $g,h$ are independent
+Haar and each state uses only its own parameter, which is a
+function of that state. Indeed identify the three countable
+groups of exact lines by matching. Choose representatives
+multiplicatively in each group, by splitting off the constants
+using divisibility of the circle. More explicitly, extend the
+identity on the constant subgroup to a homomorphism from all
+the exact phases into the circle, by injectivity of divisible
+abelian groups. Its kernel gives the representatives. Evaluating these representatives
+gives a point in the compact dual $G$. Orthogonality gives Haar
+law, and the product constants are absorbed into the third point,
+also negating it. Formula~\eqref{eq:inverse} gives precisely the
+stated sampling law by Fourier expansion.
+
+Each downstairs coordinate is determined by its own parameter.
+For example sample the third state twice conditionally independently
+at $g+h$. If the two quotient values $[z],[z']$ differ, the
+first value belongs to the finite list $[(\pm z\pm z')/2]$ by
+\eqref{eq:foldrelation}. But the first state is independent of
+the two sampled third states and has nonatomic coordinate law.
+This is impossible. The same argument applies in any order.
+
+\paragraph{Choosing signs.}
+In one coordinate write these quotient values as
+$[a(g)],[b(h)],[c(g+h)]$, using measurable representatives.
+We claim that signs may be chosen depending only on the respective
+arguments so that
+\begin{equation}\label{eq:unfold}
+                        A(g)+B(h)=C(g+h)
+\end{equation}
+in $K$. For a fixed typical $r\in G$ form the sets
+\[
+ S_a(g)=\{[a(g+r)+a(g)],[a(g+r)-a(g)]\},
+\]
+and similarly $S_b(h),S_c(k)$. For independent $g,h$,
+$S_a(g)$ meets $S_b(h)$ almost surely, by comparing the two
+expressions for $[c(g+h+r)]$ from \eqref{eq:foldrelation}.
+Likewise $S_a(g)$ meets $S_c(k)$ for independent $g,k$, by
+comparing the expressions for $[b(k-g)]$ with inputs $g,k$
+and $g+r,k+r$.
+
+For any of these random sets only countably many individual values
+have positive probability of membership. Almost surely it contains
+at most one of these values, since prescribing both outputs confines
+the original coordinate to finitely many possibilities by halving.
+Two independent such sets can therefore meet almost surely only by
+sharing one fixed value almost surely. Indeed after conditioning on one of two independent
+sets every intersection must use a positive-probability value,
+and two independent unique choices agreeing almost surely
+must be constant. Hence all three contain a common fixed $[\Delta]$. We may take $\Delta\ne0$, since $[a(g+r)]=[a(g)]$
+has probability zero for independent Haar $g,r$.
+
+Choose $A(g)=\pm a(g)$ so that $[a(g+r)]=[A(g)+\Delta]$, and likewise
+$B,C$. Put $k=g+h$. Comparing the three ways to write the
+shifted third value gives
+\[
+          [C(k)+\Delta]=[A(g)+\Delta\pm B(h)]=[A(g)\pm (B(h)+\Delta)].
+\]
+The independent variables $A(g),B(h)$ are nonatomic. Comparing
+the finitely many possible signed identities, the coefficients of
+both variables and of $\Delta$ must agree, since $K$ is torsion-free.
+Thus the common value is $[A(g)+B(h)+\Delta]$. Also
+$C(k)=\pm A(g)\pm B(h)$ by \eqref{eq:foldrelation}. Comparing
+once more gives \eqref{eq:unfold}.
+
+\paragraph{The conditional masses.}
+Do this for every coordinate. The lifted $K^I$-valued first point
+$A(g)$ has joint Haar law. In fact every nontrivial character
+applied to it occurs in an exact relation by \eqref{eq:unfold}
+and hence has mean zero unless constant. Constancy is impossible
+since the downstairs law is the full quotient Haar law. A character
+involves finitely many coordinates, and none of the finitely many
+changes of signs in a nontrivial character can be constant on a
+positive Haar set. Thus given the first downstairs point the lifted
+point has independent fair signs. Since this lift is a function of
+the first state at our fixed $p$, disintegrating that state's law
+over its downstairs point proves the bound on almost every fibre.
+This conclusion concerns only the marginal at $u_1(p)$ and so
+holds for almost every $u$. The bound is measurable, for
+example by taking the decreasing limit of the largest cell mass
+on finite refining partitions that separate points.
+
+Finally on $K^I$ the joining is the law of $(s,t,s+t)$ with
+independent Haar $s,t$. Indeed in each character test the equation
+is $(a+c)P_1^2+(b+c)P_2^2=0$ for finitely supported rational
+vectors. Unless both coefficients vanish this allows at most
+one slope, negligible both on the ordinary triangle and on
+each fixed grid. Thus the joining is isomorphic to a product of two
+copies of $K^I$, has $M$ over the trivial factor, and is spanned
+in the required sense by the ordinary character matches. This
+gives equality in the bound.
+\end{proof}
+
+
+\paragraph{Other finite degrees.}
+In place of signs one may use a cyclic group $H$ of any
+order $m\ge2$. Take $K=\widehat{\mathbb Q(\zeta_m)}$ with
+the dual action of the $m$th roots of unity. Every nonzero
+field scalar acts invertibly, in particular the difference
+of two distinct members of $H$. The same proof gives
+$m^{-|I|}$ in place of $2^{-|I|}$ on $K/H$. Indeed the
+three-point relation becomes $[z]=[s+\alpha t]$ for some
+$\alpha\in H$, and prescribing two distinct outputs again
+confines the inputs to finite sets by subtraction and
+inversion of a nonzero difference. Use the displacement sets
+$\{[a(g+r)-\alpha a(g)]:\alpha\in H\}$, which have the same
+intersection and unique-atom properties for the same reason.
+After orienting by the common displacement $\Delta$ the comparison
+becomes
+\[
+ [C(k)+\Delta]=[A(g)+\Delta+\alpha B(h)]
+         =[A(g)+\beta(B(h)+\Delta)].
+\]
+Comparing the right two expressions forces the overall multiplier
+to be one by the coefficient of $A$, then $\beta=1$ by that of
+$\Delta$, and then $\alpha=1$. Comparing the left expression using
+$C(k)=\gamma A(g)+\gamma'B(h)$ forces $\gamma=\gamma'=1$.
+The character and fibre arguments now give the claimed bound,
+again attained by the full product.
