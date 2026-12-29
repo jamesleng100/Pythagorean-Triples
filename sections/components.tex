@@ -1,0 +1,269 @@
+\section{Which lines persist on an ergodic component?}
+\label{sec:components}
+
+We give more information on the lines in the weighted joining.
+It matters that the base of an extension can be large and that
+a joining of ergodic systems can fail to be ergodic.
+In this section $X$ is ergodic. As before take any $B$ with
+$M(X|B)$. We single out one procedure $*$, a weighted limit on
+the basic triple. We can simultaneously include all the other
+procedures of Theorem~\ref{thm:representation}.
+
+\begin{theorem}\label{thm:types}
+There is a choice of extension $Y|U$ in
+Theorem~\ref{thm:representation} with $Y$ ergodic.
+In the weighted joining let $d$ denote the ergodic component,
+with distribution $\rho$. The weighted exact lines admit the
+following description.
+\begin{enumerate}
+\item There is a countable collection of measurable sets $A$
+in the component space of positive $\rho$-measure, distinct
+modulo null sets. Each line occurring with positive conditional
+probability in any weighted slot at $u$ is assigned one such
+set $A$. This assignment is measurable and invariant under
+transport by $D$. Write $L_A(u)$ for the lines assigned $A$.
+\item For almost every weighted parameter $p$ with component $d$,
+the exact lines at position $i$ are precisely
+\[
+ \bigcup_{A:\ d\in A} L_A(u_i(p)).
+\]
+In particular this is a group, although a single $L_A(u)$ need
+not be one. The matching isomorphisms preserve the assigned
+sets. All these assertions hold at every slot of a typical
+parameter, simultaneously for all the listed lines.
+\item Fix a set $A$ in the collection and put
+$Z_A=\{(u,l):l\in L_A(u)\}$, with measure $\zeta_A$ obtained
+by counting over $\nu$. For almost every $d\in A$, let $K_{ij}^d$
+be the transition operator on $L^2(\zeta_A)$ from a point of
+slot $i$ to its matched point of slot $j$ in that component,
+as defined below. For
+\[
+ M_{12}=\frac1{\rho(A)}\int_A K_{12}^d\,d\rho(d)
+\]
+one has, for each $i\ne j$ and almost all $d\in A$,
+\begin{equation}\label{eq:componentidentity}
+ M_{12}=(K_{ij}^d)^* M_{12} K_{ij}^d .
+\end{equation}
+All these transitions act unitarily on the closed range span of
+$M_{12}$ and commute there with $M_{12}$ and with the $D$-action.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Sating with ergodicity.}
+In the energy construction of Section~\ref{sec:joining} take
+only ergodic objects and ergodic extensions, leaving the condition
+$\operatorname{Law}(x\mid U)=\mu_b$ unchanged. Sequential inverse
+limits stay ergodic, by conditioning invariant functions on each
+finite stage. Enlarging the base within the same system also
+remains allowed. The only step to check is using the joining
+$Z=J_\sigma(Y)$ as an extension. Instead use one ergodic component
+$Z_d$ at a time, with base $V_d$ the restriction of
+$V=\mathcal Q_\sigma$. This is legitimate for almost every $d$.
+In detail, $V$ contains the invariant factor by $M(Z|V)$, so
+all the conditional laws over $V$ used in that proof are unchanged
+upon passage to the components. Each slot has the original $Y$ law
+almost surely in $d$, by ergodicity of $Y$. Moreover
+$M(Z_d|V_d)$ holds almost surely. Indeed, the proof of
+Lemma~\ref{lem:stationary} gives \eqref{eq:relativeP} on $Z|V$.
+The relative square is the integral of the corresponding component
+relative squares. The spectral measure of a test is the integral
+of its component spectral measures, by the Fourier coefficient
+identities. Thus zero mass on the Borel set $\mathscr P$ passes
+to almost all components. Apply this to a countable generating
+algebra of bounded tests centered over $V$, then use bounded
+approximation to get \eqref{eq:relativeP} on the components.
+
+In the square construction take $J_\tau(Z_d)$, with the same
+outer procedure $\tau$ on every system. The rows and the
+conditional crossing arguments are unchanged. For columns the
+parameter law becomes $\pi_\sigma^d$, the conditional distribution
+of $q$ at component $d$. In particular \eqref{eq:singlecross}
+holds with $\pi_\sigma^d$ on the right. Since $d$ and the shared
+$U$-value are independent under $\pi_\sigma$, averaging this
+last marginal identity over $d$ supplies the same comparison
+of two independently sampled incident parameters as before.
+For precision, the needed assertion about two active projections
+and their common lines is a measurable property of just the two
+parameters. It holds under their product kernel over the shared
+$u$ with the column law $\pi_\sigma^d$ for almost every $d$,
+so holds after integrating those kernels. No measurability in $d$
+of the outer ultralimits on the different systems $Z_d$ is needed.
+This proves Theorem~\ref{thm:representation} for this choice of $Y$.
+
+\smallskip
+\noindent\emph{Membership of a weighted line.}
+Use the square with both procedures weighted, keeping the inner
+component $d$ fixed as just described. Given the full parameter
+$p$ of row $a$, the parameters of columns 1 and 2 are conditionally
+independent, with laws
+\[
+ \pi_*^d(dq\mid u_a(q)=u_j(p)),\qquad j=1,2.
+\]
+In fact the columns themselves are independent before conditioning,
+by \eqref{eq:weighted} on the ergodic system $Z_d$.
+Satedness for $\mathcal O_{\{1,2\}}$ gives conditional independence
+of the row and the two columns given the two shared states.
+Conditioning the independent columns on their respective shared
+states and then passing to parameters proves the assertion, as in
+\eqref{eq:singlecross}. For column 3 we still have its individual
+conditional law.
+
+Take a measurable choice of a matched triple of row lines at $p$.
+At each of its cells, the line either belongs to the column exact
+lines or is perpendicular to the column-active space. These facts
+hold for the chosen inner components outside one null set by
+the common list theorem and disintegration. The three membership
+indicators are equal almost surely. Indeed by the intertwining in
+Proposition~\ref{prop:cross}, the row Markov operators intertwine
+the column-active projections. On an exact line the relevant
+operator takes a unit representative to the conjugate of its
+matched partner times a scalar of modulus one depending on
+the remaining cell. The projections commute with conjugation,
+which proves equality.
+
+Thus the conditional probabilities of the three memberships given
+$p$ agree and equal zero or one, by conditional independence for
+the first two. If $l$ is a listed line at $u$, put
+\[
+ \theta_a(u,l;d)=
+ \pi_*^d\{q:l\text{ is exact at }a\mid u_a(q)=u\}.
+\]
+We use a jointly measurable version obtained by conditioning on
+$(d,u_a)$ in the original weighted parameter measure. The preceding
+argument says that on any weighted match the three functions of
+$d$ given by $\theta_a(u_j,l_j;d)$ agree in $L^1(\rho)$ and are
+indicator functions there. This follows first for each fixed
+typical $d$ and all countably many row choices almost surely in
+$p$, then by Fubini. Hence these facts apply at $\nu$-almost
+every $u$ to all lines occurring with positive conditional
+probability in a weighted slot. Call these lines weighted lines.
+
+The vector of three indicator functions indexed by $a$ is a
+measurable invariant of a weighted line under transport by $D$.
+Indeed $d$ is invariant and the conditional measures are equivariant.
+It takes only countably many values up to null sets. To see this
+use the matching of slots 1 and 2 and $u_1,u_2$ independent with
+law $\nu$. For a line occurring at slot 1 with positive conditional
+probability, its vector occurs with positive probability among
+the countably many listed vectors of a random second fibre.
+Only countably many vectors can do that, by taking the atoms of
+the countably many partial sections. The argument for lines
+occurring at slots 2 or 3 uses slot 1 as the independent partner.
+This is an equality test in a separable $L^1$ space.
+
+The three indicator functions of each such vector coincide
+modulo $\rho$-null sets. Indeed a vector occurring on a set of
+fibres of positive measure occurs on almost every fibre by
+ergodicity and invariance. At a typical $d$ indicated by the
+$a$th function, a typical parameter in that component therefore
+has a matched triple with this vector, by the zero-one conclusion
+at position $a$. All its other positions have partners with the
+same vector, so their functions also indicate $d$.
+Use countability of the vectors and conditional enumerations
+to make the statements simultaneous. The common set has positive
+measure by occurrence in a weighted slot. This proves parts 1
+and 2.
+
+
+\smallskip
+\noindent\emph{Transport of counting measure.}
+For $d\in A$ typical, lift $\pi_*^d$ by counting all matched
+triples of this type. That is, integrate the sum over $l_i\in
+L_A(u_i)$, taking its unique partners at the other slots. The
+lift does not depend on the choice of $i$ and has each one-slot
+marginal $\zeta_A$. It is $\sigma$-finite, by restricting any slot
+to its first $n$ labels and increasing $n$. Given $(u,l)$ at
+slot $i$, the parameter law is $\pi_*^d(dp\mid u_i=u)$ since
+every such $p$ gives a unique completion. Apply the matching to
+get the point at $j$. This probability kernel acting on functions
+defines $K_{ij}^d$. It is contractive, with adjoint $K_{ji}^d$,
+by the marginal and symmetry assertions. Equivariance makes it
+commute with $D$. The kernels can be taken measurable also in
+$d$, by the same disintegration convention as before.
+
+In the weighted square with inner component $d\in A$ fixed,
+take a match of type $A$ on row $i$. It can be extended down
+each column, since all these lines belong to the appropriate
+column groups by part 2. The other two rows are then also matched.
+Indeed, conditioning on the full square parameter as in
+Section~\ref{sec:joining}, the product of all nine representatives
+is constant by the column relations. So is its quotient by the
+row $i$ product. The two remaining rows are independent given
+this parameter, making each of their two products constant as
+well. This proves exactness. The columns preserve type, so these
+row matches have type $A$. It also follows that all row components
+belong to $A$ whenever one does. The argument works in each
+row order and with every possible initial label on a common
+conull set.
+
+Restrict to this event, of probability $\rho(A)$, normalize,
+and lift by counting the compatible arrays. Every row now has
+the lift of the weighted parameter law conditioned on its component
+in $A$. In particular its transition from 1 to 2 is $M_{12}$.
+Given a labelled row $i$, the transitions along columns 1 and 2
+to row $j$ are independent applications of $K_{ij}^d$ by the
+conditional independence of the two column parameters proved
+above. Indeed fixing the row label does not reweight the parameter
+kernel, since completion is unique on every compatible square.
+Testing the pair in row $j$ with two $L^2(\zeta_A)$ functions and
+conditioning on row $i$ proves \eqref{eq:componentidentity} as
+in \cite[Lemma 5.3]{OAI}.
+
+Write $M=M_{12}$ and $K=K_{ij}^d$. We have $M=K^*MK=KMK^*$,
+the second identity by reversal. Hence $M=PMP$ for both
+$P=K^*K$ and $P=KK^*$. Iteration and strong convergence of
+$P^n$ to the projection onto its fixed space show that both
+$P$ act as identity on the closed range spans of $M$ and $M^*$.
+It follows from $M=K^*MK$ that $KM=MK$, and likewise for $K^*$.
+Thus the closed range span is reducing and $K$ is unitary on it.
+This proves the theorem.
+\end{proof}
+
+One consequence is a version of the finite sets of labels
+in \cite[Lemma 5.4]{OAI} for a fixed type. We state the simpler
+case where the parameter action is weakly mixing.
+\begin{corollary}\label{cor:typeblocks}
+In Theorem~\ref{thm:types} suppose $U$ is weakly mixing.
+For every type $A$ there is a countable partition of its labels
+over $u$ into nonempty finite sets of fixed sizes almost surely.
+Transport by $D$ permutes the sets by an action on their index
+set independent of $u$. For almost every $d\in A$, weighted
+matching from slot 1 to slot 2 permutes these sets by a
+permutation depending only on $d$.
+\end{corollary}
+\begin{proof}
+Let $\mathcal R$ be the closed range span in the theorem.
+Choose in it a strictly positive vector $v$, for instance the
+image under $M_{12}$ of the function $2^{-n}$ on the $n$th
+label. Let $\psi(z)$ be a vector of values of a countable dense
+list of functions in $\mathcal R$, including $v$. Since the
+transitions $K_{12}^d$ restrict to unitaries on this space,
+$\psi(z_2)$ and $\psi(z_1)$ determine one another almost surely
+under the lifted law at typical fixed $d\in A$. In detail,
+$f(z_2)=(K_{12}^d f)(z_1)$ by equality of the two $L^2$ norms,
+and on the right any function of $\mathcal R$ is measurable
+with respect to $\psi$, by approximation. Use the adjoint for
+the reverse determination.
+
+The $(u_1,u_2)$ law in each such component is $\nu\otimes\nu$
+almost surely in $d$. Indeed the average over all components
+is this ergodic measure, by weak mixing. For one fixed typical
+$d\in A$, given a source $z_1$ the second base point still has
+law $\nu$. For almost every source its specified target
+$\psi$-value therefore occurs in almost every fibre. By Fubini
+choose one such target fibre common to almost all sources.
+It contains only countably many labels, and reverse determination
+shows that the essential range of $\psi$ is countable. Each
+positive-mass value has finite mass since $v>0$ is one of the
+coordinates and is square integrable. Its level gives a finite
+set of labels in almost every fibre. The action of $D$ preserves
+$\mathcal R$, hence permutes the levels by the same determination
+argument. The transition for almost every $d\in A$ also permutes
+them. In each case the marginals are equal. For one typical
+$d\in A$ the matching is a bijection on labels taking the entire
+sets to their corresponding sets. Thus the respective sizes
+coincide for an independent pair $u_1,u_2$, proving constancy
+and positivity of each size.
+\end{proof}
+

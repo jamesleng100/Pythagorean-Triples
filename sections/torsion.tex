@@ -1,0 +1,82 @@
+\section{A bounded-exponent comparison}\label{sec:torsion}
+
+There is an elementary analogue of the cube argument for groups of
+bounded exponent. It does not require nilmanifolds. The functions in
+the first two statements below are arbitrary, so the conclusions
+apply also to orbit maps of multiplicative actions on discrete groups.
+
+\begin{lemma}\label{lem:torsioncube}
+Fix $d,e\ge1$ and $\delta>0$. Suppose $A$ is an abelian group of
+exponent dividing $e$, $X\subset[N]$ and $f:X\to A$.
+If at least $\delta N^{d+1}$ additive cubes of dimension $d$
+have all vertices in $X$ and alternating sum of $f$ zero,
+then some value of $f$ has at least $c(d,e,\delta)N$ preimages,
+where $c(d,e,\delta)>0$.
+\end{lemma}
+\begin{proof}
+For $d=1$ this is the collision bound. For $d>1$ there are
+$\gg_{d,\delta}N$ increments $h$ such that
+$\Delta_h f(x)=f(x+h)-f(x)$ on $X\cap(X-h)$ has
+$\gg_{d,\delta}N^d$ good cubes of dimension $d-1$, by averaging
+over the last increment. By induction, for each such $h$ some
+difference $(h,b_h)$ occurs $\gg_{d,e,\delta}N$ times in the graph
+$\{(x,f(x)):x\in X\}\subset\mathbb Z\times A$. Its additive
+energy is therefore $\gg_{d,e,\delta}N^3$.
+
+The Balog--Szemer\'edi--Gowers theorem gives a graph subset $B$
+of size $\gg N$ with $|B-B|\ll |B|$. By the Pl\"unnecke--Ruzsa
+inequalities~\cite{TV}, $|(e+1)B|\ll_{d,e,\delta}|B|$, where the
+notation means a sumset. On the other hand
+\[
+ B+\{e b:b\in B\}\subset(e+1)B .
+\]
+The dilated set has $|B|$ elements since the first coordinates
+are distinct, and all its second coordinates vanish. Translating
+it by elements of $B$ with different second coordinates gives
+disjoint sets. Thus the number of values on $B$ is bounded, as
+required.
+\end{proof}
+
+\begin{corollary}\label{cor:torsionlinear}
+Let $L_1,\ldots,L_k$ be fixed pairwise nonproportional integral
+linear forms in two variables. Let $f_i:[\lfloor CN\rfloor]\to A$
+take values in a common abelian group of exponent dividing a fixed
+$e$. In a box of side $O(N)$ consider points with all
+$L_i\in[\lfloor CN\rfloor]$ and
+\[
+ \sum_i f_i(L_i)=b .
+\]
+If their number is $\gg N^2$, then on a subset of $\gg N^2$
+such points each individual $f_i(L_i)$ is constant. All implied
+constants may depend on the initial density, box, forms and $e$.
+\end{corollary}
+\begin{proof}
+For $k=1$ this is immediate. Otherwise single out the first form
+and discard its values with fewer than $\epsilon N$ preimages
+among the given points, for sufficiently small $\epsilon>0$.
+Take one difference in the kernel of each other form. The same
+count of dense intersections as in the proof of
+Theorem~\ref{thm:derivative} gives $\gg N^{k+1}$ differencing
+cubes in the box. In the first coordinate $L_1$ the increments
+are nonzero fixed multiples of the respective integral step
+parameters, so at most $O(N)$ such cubes project to any one cube.
+All other summands disappear, leaving $\gg N^k$ good cubes of
+dimension $k-1$ for $f_1$ on the retained projection.
+Lemma~\ref{lem:torsioncube} and the popularity of this projection
+give the desired dense restriction fixing $f_1$. Repeat on each
+of the remaining summands.
+\end{proof}
+
+For an action by automorphisms on a discrete group of bounded
+exponent this rules out positive-density relations
+$\sum_i[L_i]v_i=0$ whenever any one of the corresponding orbit
+maps has no atoms of mass bounded below along the intervals.
+The argument gives no such conclusion yet for
+$\sum_i[L_i L_{i'}]v_i=0$ as in \eqref{eq:fourproducts}. A shift
+in the kernel of $L_i$ preserves only one of the two indices in
+that composition. Also the proof of Lemma~\ref{lem:halasz} used
+connectedness of the dual of a torsion-free group. In a group of
+exponent $p$ the sum of arbitrarily many nontrivial independent
+increments can remain in a subgroup of order $p$. Thus a
+direct application of the module argument in
+Section~\ref{sec:sparse} to torsion would leave a gap.

@@ -1,0 +1,119 @@
+
+\section{A restriction in positive characteristic}\label{sec:escape}
+
+A difficulty left by Corollary~\ref{cor:connectedgroups} is the
+possibility of exact lines of finite order. In this section we
+give an estimate relevant to that difficulty. In particular it
+applies to arbitrary homomorphisms into the multiplicative group
+of an algebraic closure of a finite field. There are no nontrivial
+valuations of that field to distinguish the terms.
+
+Here $k$ is a countable field, $\lambda:D\to k^\times$ a
+homomorphism without the finite-value property, and
+$a_1,a_2,a_3\in k^\times$. For a triangle point use the notation
+\[
+ L_1=m,\quad L_2=n,\quad L_3=m+n,\quad L_4=m-n .
+\]
+Let $k_N$ be any sequence of subfields containing the coefficients
+and $\lambda(q)$ eventually for each fixed $q$. It need not be
+increasing.
+
+\begin{theorem}\label{thm:escape}
+The set of solutions to
+\begin{equation}\label{eq:fieldthree}
+ a_1\lambda(P_1)+a_2\lambda(P_2)+a_3\lambda(P_3)=0
+\end{equation}
+on which exactly one of the four values $\lambda(L_i)$ lies
+outside $k_N$ has triangular density tending to zero.
+There is no condition on the membership of $\lambda(P_3)$.
+\end{theorem}
+
+\begin{proof}
+If the result fails, fix the exceptional position on a subset
+of positive upper density. Use the two rotations $\alpha,\beta$
+of Theorem~\ref{thm:derivative}, so that on $\gg N^2$ inputs $z$
+both occurrences have this property. Normalize each equation by
+division by $\lambda(|\alpha|^2)$ or $\lambda(|\beta|^2)$ in order
+to make the last terms equal, and subtract. The coefficients now
+belong to $k_N$ for all sufficiently large $N$, including the
+constant arising from the factor 2.
+
+There is a $k_N$-linear functional $\phi:k\to k_N$ vanishing on
+$k_N$ and nonzero on the exceptional value in the first occurrence
+on $\gg N^2$ inputs. Indeed take the finite-dimensional span in
+$k/k_N$ of the values at issue. On choosing random coefficients
+from $\{0,1\}$ in a basis, the probability of a nonzero value
+on each nonzero vector is at least $1/2$ by varying one coefficient.
+Extend linearly after making a choice. Apply the functional
+to the difference equation. It annihilates one entire leg in
+each occurrence, and in the other it can be applied to the
+exceptional factor alone since its partner belongs to $k_N$.
+Consequently we have
+\begin{equation}\label{eq:phiescape}
+ \lambda(B_1)\phi(\lambda(A_1))=
+ c\,\lambda(B_2)\phi(\lambda(A_2))\ne0
+\end{equation}
+on $\gg N^2$ inputs, where $A_i$ is the exceptional factor,
+$B_i$ its partner in the same leg, and $c$ is a nonzero
+constant. These four positive linear forms are pairwise
+nonproportional, by the distinct prime norms.
+
+We recall why \eqref{eq:phiescape} is impossible even allowing
+arbitrary functions in place of $\phi(\lambda(A_i))$ and
+arbitrary nonzero $c$ depending on $N$. By the two-term argument
+in the proof of Theorem~\ref{thm:sparse}, for Haar-almost every
+character $\xi$ of the discrete group $k^\times$, the completely
+multiplicative function $\xi\circ\lambda$ is aperiodic. Indeed
+restriction to the subgroup $\lambda(D)$ sends Haar measure to
+Haar measure on its dual. For such $\xi$ the Gowers norms of
+$\xi\circ\lambda$ of every fixed order at least two tend to zero
+on intervals with the usual padding \cite[Theorem 2.5]{FH}.
+Insert the two nonvanishing conditions as indicators at $A_i$,
+and express equality by the integral of $\xi$ of the quotient.
+For a fixed typical $\xi$ the average of the product tends to
+zero by the generalized von Neumann inequality using $U^3$
+on $B_1$ with arbitrary bounded tests on the other three forms.
+The fixed polygon where both rotations land in the triangle
+is handled by the weight approximation of
+Lemma~\ref{lem:atomic}. Integrate by dominated convergence.
+This contradicts the lower bound for \eqref{eq:phiescape}.
+\end{proof}
+
+Here is one consequence for the problem of ruling out finite
+lists of equations simultaneously.
+
+\begin{corollary}\label{cor:escapelist}
+Suppose $k$ has positive characteristic and is algebraic over
+its prime field. Fix $\lambda$ as in Theorem~\ref{thm:escape}.
+There are a sequence $N_j\to\infty$ and subsets of the triangles
+of size at least $c N_j^2$, with an absolute $c>0$, such that
+for every fixed finite list of nonzero coefficient triples
+in $k^3$, only $o(N_j^2)$ points of the subsets satisfy
+\eqref{eq:fieldthree} for any triple on that list.
+\end{corollary}
+\begin{proof}
+Take finite subfields $k_j$ increasing to $k$ containing the
+values at primes up to $j$. For each $j$ the set of primes
+with $\lambda(p)\notin k_j$ has divergent reciprocal sum.
+As in Section~\ref{sec:field}, take the least $N_j$ where this
+sum through $N_j$ reaches a sufficiently small absolute
+$\epsilon>0$. Require that among the prime factors of the four
+$L_i$ counted with multiplicity precisely one prime outside
+the subfield in this sense occurs, and require it to divide $m$.
+The first-moment lower bound $\gg\epsilon$ and the pair
+bound $O(\epsilon^2)+o(1)$ there apply with just the four
+forms and give the stated positive size. Exactly one linear
+value escapes. Apply the theorem along this sequence for every
+triple with three nonzero coefficients, and the two-term estimate
+for the others. Only finitely many events have to be discarded.
+\end{proof}
+
+The escape condition can also be used for a map of finite defect
+into $\overline{\mathbb F}_\ell^\times$. Indeed its defects
+generate a finite subgroup. Modulo this subgroup the map is
+a homomorphism, which can be lifted to a homomorphism on $D$
+by lifting on the primes. The original and lifted maps differ by
+finite multipliers, so one may include these in the subfields
+and in the fixed coefficient list. Section~\ref{sec:sensors}
+will treat all cases, including simultaneous escape.
+

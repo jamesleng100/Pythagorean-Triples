@@ -1,9 +1,13 @@
 PDFLATEX ?= pdflatex
 PYTHON ?= python3
-SOURCES := three-colours.tex $(wildcard sections/*.tex)
+SOURCES := main.tex $(wildcard sections/*.tex)
 
 .PHONY: all check
-all: three-colours.pdf
+all: pythagorean-triples.pdf three-colours.pdf
+
+pythagorean-triples.pdf: $(SOURCES)
+	$(MAKE) --no-print-directory build/main.pdf
+	cp build/main.pdf $@
 
 three-colours.pdf: three-colours.tex $(SOURCES)
 	$(MAKE) --no-print-directory build/three-colours.pdf

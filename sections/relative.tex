@@ -1,0 +1,286 @@
+\section{Eliminating mismatches for fixed groups of lines}
+\label{sec:relative}
+
+We now prove a case of the obstruction criterion.
+The action on the lines will have a fixed description over the
+base but the functions representing the lines may have arbitrary
+base-dependent phase factors. There is also a difficulty in
+conditioning. A product with mean zero under a limit of translates
+can become a constant of modulus one when the parameter $p$ is
+revealed. We handle this using an extra quotient module.
+
+Consider an extension $Y|U$ with $M(Y|U)$. A \emph{fixed group
+of lines} will mean the following data.
+\begin{itemize}
+\item A countable abelian group $M$ with an action $[q]$ of $D$
+by group automorphisms.
+\item Measurable phases $F_v$ on $Y$ for $v\in M$. On almost every
+fibre their lines are orthogonal and multiply according to $M$,
+with the zero line represented by 1. The functions $T_q F_v$ and
+$F_{[q]v}$ differ by a $U$-measurable phase.
+\end{itemize}
+Here and below the line at zero means the line through the constant.
+We require only orthogonality within each fixed group, and do
+not require completeness.
+
+\begin{theorem}\label{thm:relrec}
+Use $X,B,Y,U$ as in Section~\ref{sec:obstruction}.
+Suppose for each type $A$ of Theorem~\ref{thm:types} there is a
+fixed group of lines with torsion-free group $M_A$ containing
+all lines of that type on almost every fibre.
+Then every finite colouring of $X$ has positive monochromatic
+probability in the weighted joining.
+\end{theorem}
+
+The group used for a match can depend on its type.
+For $M$ the dual of a connected compact abelian group this
+allows arbitrary measurable affine cocycles over $U$ with fixed
+linear part. Only the specified lines need such a description.
+
+\subsection{Two facts about orbits}
+Call a vector in a discrete $D$-module \emph{sparse} here if the map
+$D\to D/\operatorname{Stab}(v)$ has the finite-value property of
+Section~\ref{sec:scalar}. All references to sparse vectors in this
+section concern this action, without normalization.
+A fixed group of lines has no nonzero sparse vector. Indeed if
+$v\ne0$ were sparse, the labels $[r_1]v$ would be concentrated
+on a finite set to within an arbitrarily small error in upper
+density, by Section~\ref{sec:scalar}. But for each $w$,
+\[
+ \|\mathbb E(T_{r_1}F_v\cdot\overline{F_w}\mid U)\|_2^2
+  ={\bf1}_{[r_1]v=w}.
+\]
+This contradicts \eqref{eq:M1}. The same applies in the
+rationalization of a torsion-free $M$, by clearing denominators.
+
+Conversely, for any discrete $D$-module with no nonzero sparse
+vector, $v\ne0$ and any $w$, we have
+\begin{equation}\label{eq:orbitM}
+ \mathbb E_N{\bf1}_{[Q_i/Q_j]v=w}\longrightarrow0,\qquad
+ \mathbb E_{r,r'}{\bf1}_{[r]v=[r']w}\longrightarrow0
+\end{equation}
+for separated pairs and the $r,r'$ of \eqref{eq:M2}.
+In fact on the compact dual of the orbit group of $v$ the
+pretentious characters have measure zero, by the two-term
+argument in the proof of Theorem~\ref{thm:sparse}.
+Use \eqref{eq:sepscalar} and integrate absolute values.
+This is uniform in the target of the first test, so handles
+the second after fixing $r'$.
+
+\begin{lemma}\label{lem:truesquare}
+Let $M$ be a torsion-free fixed group of lines,
+$V=M\otimes\mathbb Q$ and $R_q=q^{-2}[q]$ on $V$. Put
+\[
+ \Sigma=\{v\in V:\{R_q v:q\in D\}\text{ is finite}\}.
+\]
+If a fixed tuple $v_i\in M$ satisfies
+\begin{equation}\label{eq:actualrel}
+ [P_1]v_1+[P_2]v_2+[P_3]v_3=0
+\end{equation}
+on a set of positive $\mathbb P_*$-measure, then all $v_i$
+belong to $\Sigma$, and on this set almost surely for $\mathbb P_*$
+\begin{equation}\label{eq:finitealign}
+ R_{r_1}v_1=R_{r_2}v_2=-v_3 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The set has positive upper triangular density by fixed-grid
+comparison. The proof of Theorem~\ref{thm:minimal} puts all
+three vectors in $V_2$, since $V_0=0$ by the preceding observation.
+Thus the joint action $R$ on the tuple is finite outside a
+summable set. Truncate the two ratios of this action to finitely
+many possibilities at an arbitrarily small cost in upper density.
+For fixed vectors $x=R_{r_1}v_1$, $y=R_{r_2}v_2$,
+\eqref{eq:actualrel} says
+\[
+ r_1^2(x-y)+y+v_3=0.
+\]
+Unless $x=y=-v_3$, this holds for at most one slope. Letting
+the truncation error go to zero proves \eqref{eq:finitealign}
+outside a set of triangular density zero, hence also outside
+a set of $\mathbb P_*$-measure zero.
+
+A fixed value of $R_{r_1}v_1$ at positive weighted frequency
+forces the full normalized orbit of $v_1$ to be finite. Indeed
+the $r_1$ average annihilates all nontrivial characters of
+the discrete orbit group for $R$, by Theorem~\ref{thm:weighted}.
+Integrating as in Lemma~\ref{lem:boundedquot} precludes an atom
+for any infinite group here, without an exponent hypothesis.
+Now one instance of \eqref{eq:finitealign} proves the same property
+for the other two vectors.
+\end{proof}
+
+\subsection{A quotient detecting one discrepancy}
+\begin{lemma}\label{lem:separatewrong}
+With $M,V,R,\Sigma$ as above, fix $m\in M\setminus\{0\}$.
+There are a $D$-submodule $K\le M$ and a finite-index subgroup
+$D_0\le D$ such that
+\begin{enumerate}
+\item $m\notin K$ and $M/K$ has no nonzero sparse vector,
+\item for each fixed tuple satisfying \eqref{eq:actualrel}
+with positive weighted frequency, $v_2+v_3\in K$ if the
+equation holds with positive weighted frequency on $r_2\in D_0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let $A=\mathbb Q[D]$. We construct submodules $C,N$ of $V$ with
+$C\cap N=0$, where $N$ is a nonzero submodule of $Am$.
+If $Am\cap\Sigma=0$, take $C=\Sigma,N=Am$ and $D_0=D$.
+Otherwise choose $0\ne w\in Am\cap\Sigma$ and take $N=Aw$.
+This is a finite-dimensional space with finite normalized action.
+Let $D_0$ be the kernel of this action on $N$.
+
+There is an equivariant projection $\pi:\Sigma\to N$.
+Indeed take any rational linear projection and average its
+conjugates under $R$. For each input this average is a finite
+average over a quotient of $D$, as the orbits of the input and
+of a basis of $N$ are finite. These averages agree under
+refinement, giving linearity and equivariance for $R$ and
+therefore also for $[q]$. Take $C=\ker\pi$. In both cases
+Lemma~\ref{lem:truesquare} shows that $v_2+v_3\in C$ under the
+hypotheses of part 2, using $R_{r_2}v_2=-v_3$.
+
+Enlarge $C$ to an $A$-submodule $C'$ maximal subject to
+$C'\cap N=0$, by the union-of-chains property. Then $m\notin C'$,
+and every nonzero submodule of $V/C'$ intersects the copy of $N$
+nontrivially. Sparse vectors form a submodule since any finite
+list of them has a common finite action off a summable set.
+There are no nonzero ones in $N$, hence none in $V/C'$.
+Set $K=M\cap C'$. This proves the lemma.
+\end{proof}
+
+\subsection{Passing to the conditional joining}
+For a finite-index subgroup $D_1$ let $J^{D_1}$ denote the weighted
+joining restricted to $r_2\in D_1$ and normalized. This means
+inserting the indicator before taking the successive limits.
+The normalizing constant is positive by expansion in the characters
+of $D/D_1$ and Theorem~\ref{thm:weighted}. The resulting joining
+is dominated by a fixed multiple of $J_*$, so identities of
+measurable functions there pass to $J^{D_1}$.
+
+\begin{lemma}\label{lem:relativeexclude}
+Take $m,K,D_0$ from Lemma~\ref{lem:separatewrong}. For any
+finite-index $D_1\subseteq D_0$, almost surely under $J^{D_1}$
+no matched triple for the original parameter $p$ in this fixed
+group has $v_2+v_3=m$.
+\end{lemma}
+\begin{proof}
+On the restricted joining let $Z$ be the factor generated by
+$U^3$ and the products
+\[
+ H_v=F_{v_1}(y_1)F_{v_2}(y_2)F_{v_3}(y_3),\qquad v\in M^3 .
+\]
+Write $s(v)=v_2+v_3\bmod K$. Use $W$ for the subfactor
+generated by $U^3$ and the $H_v$ with $s(v)=0$.
+These are factors, because of the multiplication and translation
+rules modulo phases on $U^3$.
+
+When $s(v)\ne0$, $H_v$ is perpendicular to $U^3$. Indeed test
+against a product on $U^3$. Before taking the limit, condition
+on $U$ at the initial point. The three phases there multiply
+to a $U$-measurable phase times the representative at
+$\sum[P_i]v_i$. By orthogonality the integral vanishes unless
+\eqref{eq:actualrel} holds. On the restriction this event has
+weighted frequency zero, by the choice of $K$. The same product
+test argument after multiplying by any $H_{v'}$ with $s(v')=0$
+shows $H_v\perp W$.
+
+Now $M(Z|W)$ holds. For products of a bounded base function
+and $H_v$ with $s(v)\ne0$, against a similar test at any
+$v'$, a conditional pair correlation over $W$ can be nonzero
+only when the corresponding translated classes in $M/K$ cancel.
+The two bounds \eqref{eq:orbitM} therefore suffice. These tests
+span by the algebra property, with bounded approximation for
+general tests and centering over $W$ obtained by discarding the
+zero classes.
+
+Apply Lemma~\ref{lem:preserve} on the full restricted joining,
+with factors $Z$ and $W$ over $W$. Every $H_v$ with $s(v)\ne0$
+is thus perpendicular to $\mathsf C(J^{D_1}|W)$.
+This last factor contains the pullback of the original
+$\mathcal Q_*$, modulo null sets of the restricted joining.
+Indeed starting with the inclusion of $U^3$ in $W$, each
+approximation \eqref{eq:module} carries over, since bounded
+domination increases the mean squared error by at most a fixed
+factor. Use transfinite induction and increasing joins.
+
+But on the $\mathcal Q_*$-measurable event that the three lines
+are matched, $H_v$ agrees with a $\mathcal Q_*$-measurable
+function of modulus one, by the definition of matching and
+disintegration in the original joining. Its orthogonality forces
+that event to have measure zero in $J^{D_1}$. Countability of
+$M$ proves the claim simultaneously for all the tuples.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:relrec}]
+Suppose there is a colouring with the stated probability zero.
+Apply Theorem~\ref{thm:obstruction} with $i=2$, $j=3$.
+Shrink its set $A$ to a set of positive measure on which for
+each of its first $M$ lines the following data are fixed.
+Record whether it is a weighted line, and if so record its
+type and its index in the prescribed group for that type.
+These are measurable countable data, so this restriction is
+possible. A line and its conjugate have the same type by the
+group property on each component.
+
+For each pair of distinct indices $k,k'\le M$ of weighted
+lines of the same type, their indices $v,v'$ in that group
+are distinct. A match of the second-slot line to the conjugate
+of the third-slot line would satisfy $v_2+v_3=v-v'\ne0$.
+The first-slot partner also belongs to that group by
+Theorem~\ref{thm:types}. Take $D_1$ to be the intersection of
+the finitely many subgroups given by Lemma~\ref{lem:separatewrong}
+for these differences, using $D$ for an empty intersection.
+By Lemma~\ref{lem:relativeexclude} none of these matches can
+occur in the restricted joining. Other matches between distinct
+indices in the list are already excluded by the type condition.
+
+It remains important to check that the region
+\eqref{eq:obstructionregion} still has positive probability.
+Insert the indicator of $r_2\in D_1$ by averaging the characters
+$\xi$ of the finite quotient. Each summand in the unnormalized
+probability is nonnegative. Indeed use the product of $Y$
+with the rotation on $D/D_1$, and use the tests
+\[
+ {\bf1}_{D_0}(b(u_1)),\quad
+ {\bf1}_A(u_2)\xi(z_2),\quad
+ {\bf1}_A(u_3)\overline{\xi(z_3)}
+\]
+in the three positions, where here $D_0$ denotes the set in
+$B$ from Theorem~\ref{thm:obstruction}, and $z_i$ denotes the
+finite coordinate. In each ergodic component of this product
+the projection to $Y$ has the original law. The first test
+therefore belongs to the tower of Proposition~\ref{prop:independentB}
+on the component by functoriality. That proposition gives
+a nonnegative mean times a squared norm. There are only finitely
+many components, since an invariant set has constant conditional
+probability over $Y$ by ergodicity and that probability is a
+multiple of $1/[D:D_1]$. Thus the calculation passes to the
+product. The trivial character gives strict positivity by
+Theorem~\ref{thm:obstruction}.
+
+We have found a positive part of the required region where none
+of the forced mismatches occurs, a contradiction since the
+restricted joining is dominated by a multiple of the original one.
+\end{proof}
+
+\begin{corollary}\label{cor:singleton}
+If $U$ is weakly mixing, all the groups in part 2 of
+Theorem~\ref{thm:types} are torsion-free almost surely, and all
+the finite sets in Corollary~\ref{cor:typeblocks} can be taken
+to have size one, then Theorem~\ref{thm:relrec} applies.
+\end{corollary}
+\begin{proof}
+For each type choose a typical component $d$ in its set.
+In that component take the full group of all lines at $u$
+listed in part 2 of Theorem~\ref{thm:types}. Its elements are
+enumerated by the disjoint union of the singleton index sets
+of the participating types. This index set is fixed, and $D$
+permutes it independently of $u$. The product table on it is
+also fixed. Indeed matching from 1 to 2 is a fixed permutation
+for this $d$, and it is a group isomorphism. The second table
+is thus determined by the first and vice versa. Since $u_1,u_2$
+are independent in the component by weak mixing, the tables
+are constant almost surely. Countably many choices give the
+required fixed groups.
+\end{proof}

@@ -1,0 +1,203 @@
+\subsection{Uniform degrees forced by integer slopes}
+
+For tuples $X,Y$ over an algebraically closed field $k$, write
+$X\sim Y$ if they have the same algebraic closure over $k$, and put
+\[
+ d_k(X\mid Y)=[k(X,Y):k(Y)],\qquad
+ R_k(X,Y)=\frac{d_k(X\mid Y)}{d_k(Y\mid X)}\quad(X\sim Y).
+\]
+We count inseparable degrees. For interalgebraic tuples,
+$R_k(X,Y)R_k(Y,Z)=R_k(X,Z)$, as one sees by computing the three
+ratios using degrees from the common overfield $k(X,Y,Z)$.
+
+Say that a tuple $X$ has witnesses of degree at most $D$ over
+a tuple $Y$ if for every coordinate $x$ of $X$ there is a
+polynomial $P(T,S)$ over $k$ of total degree at most $D$ such
+that $P(x,Y)=0$ and $P(T,Y)$ is a nonzero polynomial in $T$.
+The polynomial and its coefficients may depend on the tuples.
+
+\begin{lemma}\label{lem:slopedegrees}
+Let $k$ be algebraically closed of characteristic $\ell>0$ and
+$K$ an algebraically closed extension. For each nonzero
+$v\in\mathbb Z^3$ take a tuple $X_v\in K^r$, with $r\ge1$ fixed.
+Suppose the following hold.
+\begin{enumerate}
+\item Any three tuples with linearly independent index vectors
+over $\mathbb Q$ have joint transcendence degree $3r$ over $k$.
+\item For $u,v,u+v\ne0$, $X_{u+v}$ has witnesses of degree at
+most $D$ over $(X_u,X_v)$.
+\end{enumerate}
+Then $X_{n e_1}\sim X_{e_1}$ for all nonzero integers $n$. There
+is a constant $C_0=C_0(\ell,r,D)$ and an integer $r\le s\le 2r$,
+the latter possibly depending on the configuration, such that
+for every pair of distinct primes $p,q\ne\ell$ one has
+\[
+ R_k(X_{q e_1},X_{p e_1})=(p/q)^s\,a/b,\qquad
+ 1\le a,b\le C_0,\qquad a,b\in\mathbb Z .
+\]
+Here $e_i$ are the three standard basis vectors.
+\end{lemma}
+\begin{proof}
+For independent $u,v$ the tuples at $u,v,u+v$ have total
+transcendence degree $2r$, so any two determine the third
+algebraically. Also $X_{-u}\sim X_u$. Indeed the triple at
+$u+v,-u,v$ gives $X_{-u}\in\operatorname{acl}(X_u,X_v)$.
+Repeat with $w$ independent of $u,v$ and intersect the two
+algebraic closures, obtaining $X_{-u}\in\operatorname{acl}(X_u)$.
+Here all algebraic closures include the base. All points have
+rank $r$, so this gives interalgebraicity. Repeated addition
+gives the assertion for nonzero multiples. Clearing denominators
+now gives
+\begin{equation}\label{eq:sloperank}
+ \operatorname{trdeg}_k(X_v:v\in S)
+ =r\dim_{\mathbb Q}\operatorname{span}_{\mathbb Q} S
+\end{equation}
+for every finite set of indices $S$.
+
+\smallskip
+\noindent\emph{One group configuration.}
+All algebraic closures and dimensions in this proof are taken
+over the algebraically closed base, allowing a larger ambient
+algebraically closed field when necessary. We use the
+\href{https://arxiv.org/pdf/1806.03422#page=18}{abelian group
+configuration theorem of Hrushovski in the form of Bays and
+Breuillard, Theorem 3.3}. Their paragraph 3.0.1 explicitly allows
+arbitrary algebraically closed fields. Apply it to the seven
+tuples indexed by
+\[
+ e_1,e_2,e_3,\quad e_1+e_2,e_1+e_3,e_2+e_3,\quad e_1+e_2+e_3 .
+\]
+These form the diagram there with the six collinear triples
+obtained by adding disjoint subsums. The three two-term subsums
+are the exceptional triple in the statement. The assumed
+rank identities give algebraicity of each point over the other
+two on a line and independence for each required noncollinear
+triple. Thus, labelling the distinguished line by
+$e_1,e_2,e_1+e_2$, there are a connected commutative algebraic
+group $G$ of dimension $r$ over $k$ and independent generics
+$A,B\in G$ such that
+\[
+ X_{e_1}\sim A,\qquad X_{e_2}\sim B,\qquad X_{e_1+e_2}\sim A+B.
+\]
+Group elements are coded in algebraic coordinates over $k$.
+
+
+\smallskip
+\noindent\emph{A third direction in the same group.}
+Set $Z=X_{e_3}$, $W=X_{e_1+e_3}$ and $V=X_{e_2-e_3}$. The
+index vectors show that $Z$ is independent of $(W,V,A+B)$,
+since $A+B$ is algebraic over $W,V$. Take a copy $Z'$ of $Z$
+independent of all the data. There is a field automorphism over
+$k,W,V,A+B$ sending $Z$ to $Z'$. Indeed both are generic points
+of the same irreducible variety even over the algebraic closure
+of those parameters. Denote the images of $A,B$ by $A',B'$.
+Then
+\[
+ C=A'-A=B-B'\ \in\
+ \operatorname{acl}(A,Z,Z')\cap\operatorname{acl}(B,Z,Z')
+ =\operatorname{acl}(Z,Z').
+\]
+Here $A'\in\operatorname{acl}(W,Z')$ and
+$B'\in\operatorname{acl}(V,Z')$, by the corresponding original
+incidences. The last equality follows by independence of $A,B$
+over $Z,Z'$. Enlarge the base to $\operatorname{acl}(k,Z')$,
+retaining the notation $k$. This preserves all rank identities
+and all the original field degrees by independence and linear
+disjointness over the algebraically closed base. Over this base
+$A'\sim W$ and $B'\sim V$. In particular $A'$ is independent
+of $A$, so $C$ has dimension $r$ and $C\sim Z$. We now have
+independent generic points $A,B,C$ with
+\[
+ X_{e_1+e_3}\sim A+C,\qquad X_{e_2-e_3}\sim B-C .
+\]
+
+\smallskip
+\noindent\emph{Projective intersections.}
+If two rational planes have joint rank three and meet in the line
+through $s$, their associated algebraic closures intersect exactly
+in $\operatorname{acl}(X_s)$. Here one takes the algebraic closure
+of the tuples of any two independent integral vectors spanning a
+plane. The assertion follows by submodularity of transcendence
+degree since the planes have dimensions $2r,2r$ in the field,
+their join has dimension $3r$, and the intersection already contains
+$X_s$ of dimension $r$. Thus a group point of dimension $r$ in
+both closures is interalgebraic with $X_s$.
+
+For every integer $n$ we claim
+\[
+ X_{n e_1+e_2}\sim nA+B,\qquad
+ X_{n e_1+e_2-e_3}\sim nA+B-C .
+\]
+One statement implies the other using the plane spanned by
+$n e_1+e_2,e_3$, intersected with the plane spanned by
+$e_1,e_2-e_3$ or by $e_1,e_2$ respectively. The second statement
+at $n$ and the first at $n+1$ likewise imply each other by using
+the plane spanned by $n e_1+e_2-e_3,e_1+e_3$ and intersecting
+with one of the same two planes. Each candidate point has dimension
+$r$ because the coefficient of the independent generic $B$ is one.
+Starting at zero gives both claims in both directions.
+
+Since $X_{n e_1+e_2}$ and $X_{e_2}$ are independent for $n\ne0$,
+$nA$ has dimension $r$. Hence multiplication by every nonzero
+integer on $G$ is dominant with zero-dimensional kernel, and
+$nA\sim X_{n e_1}$.
+
+\smallskip
+\noindent\emph{Uniform control of the degrees.}
+For $n\ne0$ put
+\[
+ Y_n=X_{n e_1},\qquad Z_0=X_{e_2},\qquad U=X_{e_2-n e_1},
+ \qquad L=\operatorname{acl}(k,U).
+\]
+We have $U\sim B-nA$ and $X_{n e_1-e_2}\sim U$. By the
+rank formula $L$ is independent of $(Y_n,nA)$ and also
+of $(Z_0,B)$ separately. Extending constants to $L$ therefore
+preserves both relative indices for these two pairs, by linear
+disjointness over the algebraically closed base. Over $L$,
+$nA$ and $B$ generate the same field. Consequently
+\[
+ R_k(Y_n,nA)=R_L(Y_n,Z_0)R_k(Z_0,B).
+\]
+Both degrees between $Y_n,Z_0$ over $L$ are at most $D^r$.
+Use the addition witnesses at $n e_1,e_2-n e_1$ for one direction
+and at $e_2,n e_1-e_2$ for the other. In particular
+$R_k(Y_n,nA)=c_n R_k(Z_0,B)$ where $c_n$ is a quotient of two
+positive integers at most $D^r$. The factor involving the original
+group configuration is the same for every $n$.
+
+\smallskip
+\noindent\emph{The exact ratio.}
+By Chevalley's theorem the connected group is an extension of an
+abelian variety by a connected affine group. This affine group is a
+product of a torus and a connected unipotent group by commutativity
+and algebraic closedness. See
+\href{https://www.jmilne.org/math/Books/iAG2022.pdf#page=166}{Milne,
+\emph{Algebraic Groups}, Theorem 8.27} and
+\href{https://www.jmilne.org/math/Books/iAG2022.pdf#page=340}{Corollary 16.15}.
+A unipotent group in characteristic $\ell$ is killed by a fixed
+power of $\ell$, by a faithful upper unitriangular representation.
+Thus the unipotent part is trivial by the zero-dimensional kernel
+statement. Write $T$ for the torus of dimension $t$ and $J$ for
+the abelian quotient of dimension $r-t$. For $p\ne\ell$ one has
+\[
+ [k(A):k(pA)]=\deg[p]_G=p^{2r-t}.
+\]
+Indeed the kernel on $J$ has $p^{2(r-t)}$ points by
+\href{https://www.jmilne.org/math/CourseNotes/AV.pdf#page=39}{Milne,
+\emph{Abelian Varieties}, Theorem 7.2}.
+Each such point lifts to $p^t$ points of the kernel on $G$, by
+surjectivity of multiplication by $p$ on the torus and its
+kernel size. The degree equals the kernel size since the map
+is separable, its differential being multiplication by $p$,
+and a nonempty geometric fibre is a translate of the kernel.
+
+For distinct primes $p,q\ne\ell$ we have $k(pA,qA)=k(A)$ by
+B\'ezout's identity. Thus $R_k(qA,pA)=(p/q)^{2r-t}$. By
+multiplicativity,
+\[
+ R_k(X_{q e_1},X_{p e_1})
+ =R_k(Y_q,qA)\,(p/q)^{2r-t}\,R_k(pA,Y_p)=(p/q)^{2r-t}\,c_q/c_p.
+\]
+This proves the claim with $s=2r-t$ and $C_0=D^{2r}$.
+\end{proof}
+

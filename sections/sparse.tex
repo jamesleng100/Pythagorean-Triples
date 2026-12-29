@@ -1,0 +1,466 @@
+\section{Sparse scalar residues and general modules}
+\label{sec:sparse}
+
+The other branch of Theorem~\ref{thm:scalar} requires a different
+lifting argument. Let $R$ be a commutative local ring with maximal
+ideal $\mathfrak m$ and residue field of characteristic zero,
+let $M$ be an $R$-module and let $\lambda:D\to R^\times$ be a
+homomorphism. Write $\bar\lambda$ for its reduction in the residue
+field. Given $v_i\in M$, suppose
+\begin{equation}\label{eq:moduleidentity}
+ \lambda(P_1)v_1+\lambda(P_2)v_2+\lambda(P_3)v_3=0
+\end{equation}
+on a set of positive upper density.
+
+\begin{theorem}\label{thm:sparse}
+Suppose $\bar\lambda$ has the finite-value property of
+Section~\ref{sec:scalar}. Let $e\ge1$ be an integer with
+$\bar\lambda(p)^e=1$ outside a set of primes of summable
+reciprocals. Then
+\[
+ \sum_{p:\,(\lambda(p)^e-1)v_i\ne0}\frac1p<\infty
+ \qquad(i=1,2,3).
+\]
+\end{theorem}
+
+We first give three ingredients. The first is a uniform form of the
+atom argument. The second compares multiplicative data on linear
+forms with independent samples when all relevant primes move to
+infinity. The third explains how to test certain nonlinear relations
+without a complexity bound on their ambient groups.
+
+\subsection{A uniform bound for atoms}
+\begin{lemma}\label{lem:halasz}
+For a homomorphism $u:D\to V$ to a rational vector space and
+$x\in V$, if $\mathbb P_{n\in[N]}\{u(n)=x\}\ge\delta>0$, then
+\[
+ \sum_{p\le N:\,u(p)\ne0}\frac1p\ll_\delta 1.
+\]
+\end{lemma}
+\begin{proof}
+Let $G$ be the compact connected dual of the discrete torsion-free
+group $u(D)$. Fourier inversion of the collision probability
+as in Lemma~\ref{lem:cubedensity} shows that the set of $\xi\in G$
+with $|\mathbb E_{n\in[N]}\xi(u(n))|\ge\delta/2$ has measure
+$\gg_\delta1$. For this set, Hal\'asz's mean value theorem
+\cite[Theorem 2.1]{BGS} gives
+\begin{equation}\label{eq:halaszbound}
+ \sum_{p\le N}\frac{|\xi(u(p))-p^{it}|^2}p\ll_\delta1,\qquad
+ |t|\ll_\delta1
+\end{equation}
+for some $t$. Indeed take the parameter $T$ of that theorem
+large enough in terms of $\delta$.
+
+The same bounds, with larger constants, hold on all of $G$.
+To see this, let $A$ be the set of characters just obtained.
+The difference set $A-A$ in additive group notation contains an
+open symmetric neighbourhood $O$ of zero of measure $\gg_\delta1$.
+For example take the points where the overlap of $A$ with its
+translate is positive, using continuity of convolution. Choose a
+maximal disjoint family of translates of $O$. It has bounded size,
+and the corresponding translates of $O-O$ cover $G$. Their overlap
+graph is connected by connectedness of $G$, so every group element
+is a sum of $O_\delta(1)$ members of $O$, taking one translate
+centered at zero. Now apply the triangle inequality.
+
+Choose the $t(\xi)$ measurably, for instance by taking the least
+admissible value in a fixed compact interval. The bounds imply
+\[
+ |t(\xi\psi)-t(\xi)-t(\psi)|\ll_\delta1/\log N.
+\]
+Indeed for bounded $s$ the prime number theorem gives
+\[
+ \sum_{p\le N}\frac{1-\Re p^{is}}p
+   =\log(1+|s|\log N)+O(1)
+\]
+with a constant depending only on the bound for $s$.
+This follows by partial summation with the classical prime number
+theorem error term and integration of $(1-\cos(sv))/v$.
+Integrating the approximate additivity in $\psi$ shows that
+$|t(\xi)|\ll_\delta1/\log N$ for every $\xi$. Thus in
+\eqref{eq:halaszbound} we may take $t=0$ at bounded additional
+cost. Integration in $\xi$ proves the lemma.
+\end{proof}
+
+\subsection{Primes tending to infinity}
+Fix pairwise nonproportional integral linear forms $L_i$ in two
+variables, $1\le i\le d$, and a bounded polygon of positive area
+on which they are positive and bounded by $C$. Take the uniform
+distribution on the lattice points of its $N$th dilate, optionally
+restricted to any fixed nonempty union of residue classes modulo
+a fixed integer. We may ignore points on the boundary.
+
+\begin{lemma}\label{lem:moving}
+Suppose $S_N$ are sets of primes with
+$\sum_{p\in S_N}1/p\ll1$ and $\min S_N\to\infty$, with the
+empty set allowed. Let $U_i:D\to A_i$ be homomorphisms to
+discrete abelian groups trivial on primes outside $S_N$.
+The joint law $\mu_N$ of $(U_i(L_i))_i$ and the product law
+$\nu_N$ of $U_i(n_i)$ for independent uniform
+$n_i\in[\lfloor CN\rfloor]$ satisfy
+\begin{equation}\label{eq:fourierclose}
+ \sup_{\chi}\left|\int\chi\,d\mu_N-\int\chi\,d\nu_N\right|=o(1)
+\end{equation}
+over all characters of $\prod A_i$, even for $N$-dependent data.
+\end{lemma}
+\begin{proof}
+It suffices to use phases $f=\chi_i\circ U_i$.
+For any fixed modulus and any fixed multiple of the ambient
+interval, the sum of $f$ on a subinterval intersected with a
+residue class differs from the number of terms times its mean
+on $[\lfloor CN\rfloor]$ by $o(N)$, uniformly. To verify this
+write $f=1*h$ in Dirichlet convolution. The function $h$ is
+multiplicative, supported on integers built from $S_N$, with
+$|h(p^k)|\le2$ for $k\ge1$. Thus
+\[
+ \sum_d\frac{|h(d)|}d\ll1,\qquad
+ \sum_{\epsilon N<d\le BN}\frac{|h(d)|}d=o(1)
+ \quad(0<\epsilon<B<\infty\text{ fixed}).
+\]
+For the second estimate the mass of nonsquarefree integers tends
+to zero by the Euler product. The mass with more than $k$ prime
+factors can be made uniformly small by taking $k$ large, by
+inserting the weight $2^{\#\{p:p\mid d\}}$ in the first sum.
+In the remaining range at least one prime is $\ge(\epsilon N)^{1/k}$.
+For fixed product of the others it is in an interval of bounded
+endpoint ratio, whose reciprocal prime sum is $o(1)$ uniformly,
+by the prime number bound. This proves the estimates. In particular
+$\sum_{d\le BN}|h(d)|=o(N)$. Since the divisors in question
+are coprime to the fixed modulus, counting multiples proves the
+assertion on residue classes and intervals.
+
+We record why this implies uniform Gowers cancellation after
+centering. Take a prime $M$ between $BN$ and $2BN$ with $B$
+fixed sufficiently large for the polygon and forms. On
+$\mathbb Z/M\mathbb Z$ use the values of $f$ on $[M-1]$ and
+zero at residue zero. For every fixed $s\ge2$ its difference
+from the constant mean on $[\lfloor CN\rfloor]$ has $U^s$ norm
+$o(1)$. Indeed apply \cite[Theorem 8.1]{FH} at length $M-1$
+with ambient prime $M$. For any prescribed uniformity error the
+structured part is convolution with a probability kernel supported
+\emph{in frequency} within $O(1/M)$ of rationals of bounded
+denominator. There are boundedly many such frequencies. The
+nonzero Fourier coefficients there are $o(1)$ by the preceding
+residue-class estimate and partial summation, subtracting first
+the constant mean. The zero coefficient is the mean up to $o(1)$.
+The structured part is therefore uniformly constant up to $o(1)$.
+Letting the uniformity error go to zero proves the claim.
+
+Now expand the product separating each mean. Any term with a
+centered factor is $o(1)$ by the generalized von Neumann inequality,
+as in Lemma~\ref{lem:atomic}, with sufficiently many Cauchy--Schwarz
+steps. For clarity, the polygon and residue restrictions present
+no difficulty. On a box of integer representatives containing
+the polygon, the polygon indicator can be approximated in normalized
+$L^1$ by boundedly many Fourier modes at the ambient scale. Residue
+class weights give fixed rational phases, which can in turn be
+approximated by boundedly many modes modulo $M$ in normalized $L^1$
+by rounding each frequency to the nearest multiple of $1/M$
+and approximating the remaining phase on the unit box. Use
+representatives centered at zero if necessary, taking $B$ large.
+Each mode is absorbed into two other nonproportional forms.
+One can adjoin auxiliary pairwise nonproportional forms with
+constant tests if necessary. Thus only the product of the means
+remains, proving \eqref{eq:fourierclose}.
+\end{proof}
+
+\subsection{Comparing a relation one level at a time}
+For each $N$ let the abelian groups $A_i$ have finite decreasing
+filtrations $A_i=A_i^0\supseteq\cdots\supseteq A_i^h=0$, with
+$h$ allowed to depend on $N$. The level-$k$ prefix of $x_i$
+means its image in $A_i/A_i^k$. Suppose an event $E$ on
+$\prod_i A_i$ is tested by successive constraints $E_0,\ldots,E_h$
+on the respective prefixes with the following properties.
+\begin{enumerate}
+\item $E_0$ is trivial, $E_h=E$, and success at any level implies
+success at the preceding levels.
+\item At each level, given the prefixes in all but one slot, at
+most one prefix in the remaining slot can give success.
+\item For fixed successful prefixes at level $k-1$, the constraint
+at level $k$ is an affine additive equation on the new coordinates
+$A_i^{k-1}/A_i^k$, after choosing any lifts of the fixed prefixes.
+An empty set of solutions is allowed.
+\end{enumerate}
+We may take $E_0$ to be the whole space or the empty set.
+
+\begin{lemma}\label{lem:treecompare}
+Suppose \eqref{eq:fourierclose} holds and $\nu_N$ is a product
+measure, with $d$ fixed. Then
+\[
+ \mu_N(E)=\nu_N(E)+o(1).
+\]
+Moreover for each fixed $\eta>0$ the $\mu_N$-probability of
+$E$ with at least one value having marginal $\nu_N$-mass less
+than $\eta$ is at most $d\eta+o(1)$.
+\end{lemma}
+\begin{proof}
+All our discrete measures have countable support and we can
+restrict throughout to countable groups generated by the relevant
+data. By character integration, \eqref{eq:fourierclose} compares
+the probabilities of every coset of every subgroup, with uniform
+$o(1)$ error. This includes any simultaneous list of additive
+equations. The same holds for bounded linear combinations of a
+bounded number of such indicators.
+
+Mark a prefix in slot $i$ heavy if it has $\nu_N$-marginal
+mass at least $\eta$, taking $0<\eta<1$. There are at most
+$1/\eta$ heavy prefixes at any one level in that slot.
+Write $K_i$ for the first level at which the prefix is light,
+or $\infty$ if none. The event of being heavy at a given level
+is a union of boundedly many cosets. So is the successful event
+with only heavy final values, by taking individual tuples.
+On the product space, success with some light final value costs
+at most $d\eta$, by property 2 at the last level.
+
+It remains to give the same bound on the original space.
+Partition the ordered levels $1,\ldots,h$ into consecutively
+ordered intervals, isolating as singletons all levels where
+$\sum_i\nu_N(K_i=k)>\epsilon$. Group the others greedily into
+intervals $I$ of mass $\sum_i\nu_N(K_i\in I)\le2\epsilon$.
+There are $O_d(1/\epsilon)$ intervals. In an interval of small
+mass the event that two or more $K_i$ lie there has product
+probability at most the square of the mass. Its indicator is
+a bounded combination of coset indicators, using heavy prefixes
+just before and at the end of the interval. Therefore the total
+cost of such events under $\mu_N$ is $O_d(\epsilon)+o(1)$ for
+fixed $\eta,\epsilon$.
+
+For a successful tuple with at least one light final value,
+consider the first interval containing any $K_i$. Impose success
+only to the end of this interval. If it is a singleton, prescribe
+the heavy prefixes before it in all slots. There are boundedly
+many choices, and by property 3 the next condition inside this
+product of prefix cosets is a coset constraint or empty. Requiring
+a specified slot to become light at this step just excludes boundedly
+many heavy child prefixes. Thus the probability is compared with
+$o(1)$ error. For a nonsingleton interval, outside the discarded
+events there is a unique slot becoming light. Prescribe the heavy
+prefixes of the others at the end of the interval. By property 2
+the remaining prefix is determined if success is possible.
+Here too all these probabilities are compared with $o(1)$ error.
+
+The sum of the resulting product probabilities is at most $d\eta$,
+even if at a singleton we count each newly light slot separately.
+Indeed fix a candidate slot $i$ and the full values at all other
+slots. At the end of any interval there is at most one permitted
+prefix for $i$, and any two such prefixes are consistent by
+properties 1 and 2. They can thus exhibit a first light prefix
+in at most one of the intervals. At the end of that interval its
+mass is below $\eta$. Integrate in the other slots and sum in
+$i$. This gives the claimed bound after letting $\epsilon$ tend
+to zero. Finally let $\eta$ tend to zero to obtain the first
+conclusion.
+\end{proof}
+
+Here is the application to modules. Work in a local rational
+algebra $R_0$ with nilpotent maximal ideal $I$, $I^h=0$, on
+a module $M_0$. Pair the indices by an involution $i\mapsto i'$
+without fixed points. With one vector $w_i=w_{i'}$ and one unit
+$c_i=c_{i'}$ per pair consider
+\begin{equation}\label{eq:nilevent}
+ \sum_{i<i'}c_i\exp(b_i+b_{i'})w_i=0,\qquad b_i\in I.
+\end{equation}
+The individual additive labels are $X_i=b_iw_i\in A_i=I w_i$.
+Use the filtration by $A_i\cap I^k M_0$ starting with the
+whole group. Check the equation modulo $I^k M_0$ at level $k$.
+It is well defined on these prefixes, and given all but one,
+at most one remaining prefix solves it. Indeed
+$\exp(b)-\exp(b')$ is $b-b'$ times a unit.
+On changing the lifts of level $k-1$ by label increments
+$\Delta X_i\in I^{k-1}M_0$, the change in the equation at
+level $k$ is $\sum_i c_i\Delta X_i$ modulo $I^k M_0$.
+This follows from the exponential series since all exponent
+arguments lie in $I$. For $k=1$ all labels have zero prefix
+and the constraint can be empty. This proves all the properties,
+also for tests stopped at any earlier level, or after translating
+the labels by fixed elements.
+
+\subsection{Proof of the sparse lifting theorem}
+\begin{proof}[Proof of Theorem~\ref{thm:sparse}]
+We can assume the two leg vectors are both nonzero. If, for instance,
+$v_2=0$, fix one solution to express $v_3$ as a unit multiple
+of $v_1$. Then $\lambda(P_1/P_3)v_1$ is fixed on a set of
+positive upper density. To handle this case directly, let
+$\Gamma$ be $D$ modulo the stabilizer of $v_1$. A single value
+of $P_1/P_3$ in $\Gamma$ has positive upper density. Integrating
+characters as in Lemma~\ref{lem:cubedensity}, now using
+\eqref{eq:scalar}, gives a positive-measure subgroup of pretentious
+characters in $\widehat\Gamma$. Its Archimedean exponents vanish
+by compactness, and its Dirichlet characters have finite image.
+The kernel of the latter homomorphism on this open subgroup is
+open of finite index in $\widehat\Gamma$. Integrating the normalized
+prime sums over that kernel shows that the prime images in
+$\Gamma$ are in its finite annihilator outside a summable set.
+For each such prime some power of $\lambda(p)$ fixes $v_1$.
+If also $\bar\lambda(p)^e=1$, then $\lambda(p)^e-1$
+annihilates $v_1$, since
+$1+\lambda(p)^e+\cdots+\lambda(p)^{(k-1)e}$ is a unit for
+every $k\ge1$. This proves the result in the two-term case,
+including the other leg order. If both leg vectors vanish
+then so does $v_3$. In general one fixed solution expresses $v_3$
+as a linear combination of the legs, so it suffices to prove the
+assertion for the latter.
+
+Take two rotations $\alpha,\beta$ exactly as in the proof of
+Theorem~\ref{thm:derivative}, now with \eqref{eq:moduleidentity}
+as the tested equation. Divide by $\lambda(|\alpha|^2)$ and
+$\lambda(|\beta|^2)$ respectively and subtract. We obtain, on
+$\gg N^2$ points of a fixed dilated polygon as in
+Lemma~\ref{lem:moving}, a relation
+\begin{equation}\label{eq:fourproducts}
+ \sum_{i<i'} d_i\lambda(L_i)\lambda(L_{i'})w_i=0,
+\end{equation}
+where $d_i$ are units, $L_i$ are the same eight pairwise
+nonproportional forms as in \eqref{eq:eightlines}, paired by leg,
+and $w_i=w_{i'}$ is the corresponding leg vector.
+All forms are positive and $\le2N$ on the polygon. Only positive
+density of the relation on this polygon will be used.
+
+At each $N$ pass as in Corollary~\ref{cor:local} to a Noetherian
+local subring generated before localization by the relevant
+units and their inverses, including all $\lambda(p)$ for $p\le2N$
+and the $d_i$. Use the module generated by the two leg vectors over
+that subring. The module version of the Krull intersection theorem
+allows passage to a quotient $M_0$ modulo a high power of the
+maximal ideal so that every nonvanishing $(\lambda(p)^e-1)w_i$
+for $p\le2N$ remains nonzero. Thus we are in the setting of
+\eqref{eq:nilevent}, with a nilpotent ideal $I$ in the corresponding
+quotient ring $R_0$. All these data can vary with $N$.
+
+Let $\mathcal E=\{p:\bar\lambda(p)^e\ne1\}$. Define an additive
+homomorphism $U:D\to I$ on primes by
+\[
+ U(p)=e^{-1}\log(\lambda(p)^e)\quad
+   (p\le2N,\ p\notin\mathcal E),\qquad U(p)=0\quad\text{otherwise}.
+\]
+For nonexceptional primes in this range
+$\lambda(p)\exp(-U(p))$ is an $e$th root of unity, with at most
+$e$ possibilities since reduction on these roots is injective.
+The parts of the eight $L_i$ supported on $\mathcal E$ take only
+a fixed finite set of values outside a set of arbitrarily small
+upper density, by counting multiples on each linear form and
+truncating fixed valuations. Fixing such a finite set first and
+using a pigeonhole argument, \eqref{eq:fourproducts} implies
+\eqref{eq:nilevent} with $b_i=U(L_i)$ on a set of density
+bounded below. Here the coefficients $c_i$ are fixed at each $N$,
+absorbing all these choices. We now drop the restrictions on the
+choices and use just the equation itself.
+
+Let
+\[
+ A_N(k)=\sum_{\substack{p\le2N:\\
+       U(p)w_i\notin I^kM_0\ {\rm for\ some}\ i}}\frac1p.
+\]
+We must show $A_N(h)$ stays bounded on a subsequence with
+positive density in \eqref{eq:nilevent}, since the logarithm
+of a principal unit is its difference from one times a unit.
+We give details for the two possible behaviours of these sums.
+
+\smallskip
+\noindent\emph{Levels of bounded reciprocal sum.}
+Suppose $k=k_N$ has $\sup_N A_N(k)<\infty$. We show that at
+this level the sum is bounded in terms only of the lower density
+of the equation and the fixed forms, irrespective of the assumed
+bound. We also show that, on a subset of the solutions still of
+positive lower density along a subsequence, all eight prefixes of
+$U(L_i)w_i$ at this level are fixed for each $N$.
+
+Let $S_N$ be the set of primes counted in $A_N(k)$. Take a
+subsequence along which membership of each fixed prime stabilizes,
+also for each individual slot. The resulting set $S_\infty$ of
+eventually present primes has finite reciprocal sum. Split $U$
+on the active primes into contributions from $S_\infty$ and
+$S_N\setminus S_\infty$. The latter set has minimum tending to
+infinity. For the former we can use the model of independent
+Haar points in $\mathbb Z_p^2$, one at each $p\in S_\infty$,
+evaluating all eight valuations of $L_i$ at the same point for
+that prime. The joint profiles of these valuations take at most
+countably many values almost surely, since almost surely all but
+finitely many are zero. Actual profile probabilities can be
+approximated by imposing finitely many residue conditions, with
+arbitrarily small total error, by the same counting and truncation
+as for $\mathcal E$.
+
+More precisely the probability of \eqref{eq:nilevent} modulo
+$I^k M_0$ differs by $o(1)$ from the following model probability.
+Use the independent prime model at $S_\infty$ just described.
+Independently of it take independent uniform $n_i\in[2N]$ and
+use $U(n_i)w_i$ restricted to primes in $S_N\setminus S_\infty$
+for the remaining contributions. Add the two contributions slot
+by slot in the prefix groups. To justify the comparison, truncate
+the fixed profile to finitely many primes and bounded valuations
+at any desired error. On each of the resulting finitely many
+residue sets, Lemma~\ref{lem:moving} gives
+\eqref{eq:fourierclose} for the moving part. Apply
+Lemma~\ref{lem:treecompare} to the translated constraint, as
+verified after \eqref{eq:nilevent}. Now let the truncation error
+go to zero. The same argument with the light-value conclusion of
+that lemma shows that on the actual solutions outside a set of
+probability $\le 8\eta+o(1)$, each moving prefix takes one of
+at most $1/\eta$ specified values. Truncating the fixed profile
+again and choosing $\eta$ sufficiently small proves the assertion
+about eight fixed prefixes.
+
+The model probability is bounded below independently of the
+initial bound for $A_N(k)$. Since the equation determines any
+one prefix from all the others, each independent moving label
+has an atom of mass bounded below. Applying Lemma~\ref{lem:halasz}
+to each moving homomorphism modulo $I^k M_0$ bounds the reciprocal
+sum of $S_N\setminus S_\infty$ in terms of this lower bound alone.
+
+For the primes in $S_N\cap S_\infty$, fix a slot $i$ and
+consider those active in that slot. Apart from finitely many primes
+depending on the fixed forms, the probabilities that all eight
+valuations are zero and that just the $i$th valuation is one with
+all the others zero are $1-O(1/p)$ and $1/p+O(1/p^2)$, respectively.
+This follows by excluding the primes dividing the determinants
+of the pairs of forms. As in the proof of Theorem~\ref{thm:scalar},
+split off an independent fair choice of these two profiles with
+probability $1/(2p)$ at each such prime. Conditional on the set
+of chosen primes and on all remaining data, the other seven
+prefixes are fixed, and the $i$th prefix is a sum with nonzero
+increments in a rational vector space. For $l$ chosen primes its
+largest atom is at most $2^{-l}\binom l{\lfloor l/2\rfloor}$,
+by a real linear functional on the finite span and Sperner's
+theorem. If the sum of reciprocals were large then $l$ would
+be large with high probability, by the variance bound for
+independent Bernoulli variables. The positive lower bound in the
+model therefore bounds this reciprocal sum for each slot, again
+independently of the original bound. This proves both assertions
+for levels of bounded sum.
+
+\smallskip
+\noindent\emph{A jump to unbounded reciprocal sum.}
+Suppose $k=k_N\ge1$ has $A_N(k-1)$ bounded and $A_N(k)\to\infty$.
+By the preceding argument on a positive fraction of the solutions
+all level-$(k-1)$ prefixes are fixed. Choose lifts in the label
+groups. The level-$k$ test there is an affine equation with
+increments
+\[
+ \sum_i c_i\big(U(L_i)w_i-X_i^0\big)=\text{constant}
+ \pmod{I^k M_0}
+\]
+for fixed lifts $X_i^0$. Necessarily the preceding prefixes
+solve their equation. After moving the fixed terms to the right
+we can drop the preceding restrictions. Each remaining term
+is a homomorphism of $L_i$ into an additive rational vector
+space. Some slot along a subsequence has diverging reciprocal
+sum of primes acting nontrivially in this homomorphism, since the
+$c_i$ are units. The uniform estimate of Lemma~\ref{lem:atomic}
+applies to this slot as well. To be explicit, the same proof
+works with any fixed number of pairwise nonproportional forms on
+our polygon, arbitrary different homomorphisms in the slots and
+a fixed target at each $N$. In the character integral use the
+corresponding multiplicative phase for each form, with the
+uniformity norm of order one less than the number of forms.
+The rare-value test uses $[2N]$ and each form has $O(N)$ preimages.
+The polygon approximation is as in Lemma~\ref{lem:moving}.
+Thus this slot must have an atom of mass bounded below on
+$[2N]$. This contradicts Lemma~\ref{lem:halasz}.
+
+If $A_N(h)\to\infty$, take the first level with $A_N(k)$
+above a fixed threshold larger than the bound obtained for
+bounded-sum levels. On a subsequence the sums there either
+remain bounded, contradicting that bound, or tend to infinity,
+contradicting the jump argument. This proves Theorem~\ref{thm:sparse}.
+\end{proof}

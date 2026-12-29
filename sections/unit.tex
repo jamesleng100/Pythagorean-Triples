@@ -1,0 +1,259 @@
+\section{A uniform test for scalar characters in other characteristics}
+\label{sec:unit}
+
+The following estimate illustrates the difference between a family
+of finite quotient tests and a single scalar homomorphism of infinite
+range. The order bound here does not depend on the target
+characteristic. Let $u_p(q)=q p^{-v_p(q)}$ and take the same
+$r_1,r_2$ as in Section~\ref{sec:scalar}.
+
+\begin{theorem}\label{thm:otherchar}
+Let $K$ be a field of characteristic different from $p$, and let
+$\theta:\mathbb Z_p^\times\to K^\times$ be a continuous character
+with discrete target and image of order $d$.
+Take $z=(m,n)$ Haar in $\mathbb Z_p^2$ and the two
+rational functions $r_i=r_i(n/m)$. Uniformly in $p,K,\theta$ and
+$A,B,C\in K$ not all zero,
+\[
+ \mathbb P\big\{A\theta(u_p(r_1))+B\theta(u_p(r_2))+C=0\big\}
+ \ \longrightarrow\ 0\qquad(d\to\infty).
+\]
+One can also allow both character values to be
+replaced by arbitrary $b$th roots in an algebraic closure,
+with the same bounded $b$. The probability then refers to existence of
+choices of roots.
+\end{theorem}
+
+We give the auxiliary finite sum-product argument explicitly,
+using the method of \cite{TaoRing}. In the lemma $+$ refers to
+addition in a product ring.
+\begin{lemma}\label{lem:graph}
+Suppose $p\to\infty$, $K$ is a field of characteristic different
+from $p$, and $\theta:\mathbb F_p^\times\to K^\times$ has order
+$d\to\infty$. For bounded positive integers $b$ put
+\[
+ H=\{(u^2,v):u\in\mathbb F_p^\times,\ v^b=\theta(u)\}
+       \ \subset\ R=\mathbb F_p\times\overline K .
+\]
+For units $a_1,a_2,a_3\in R$, the number of solutions
+$a_1 h_1+a_2 h_2+a_3 h_3=0$ in $H^3$ is $o(p^2)$.
+\end{lemma}
+
+\begin{proof}
+$H$ is a subgroup of the units of order comparable to $p$.
+Each fibre of its first projection has size $O(1)$ and each
+fibre of its second projection has size $O(p/d)$. Suppose the
+solution count is $\gg p^2$. Then the additive energy of $H$ is
+$\gg p^3$. Indeed the mixed energy of $a_1H,a_2H$ has this lower
+bound by Cauchy--Schwarz over the possible sums in $-a_3H$,
+and is at most the geometric mean of their individual energies.
+By the Balog--Szemer\'edi--Gowers theorem there is $B\subset H$
+of size $\gg p$ and $|B-B|\ll p$.
+
+We use the following elementary rules. If $|B+rB|\le C p$,
+then $rB$ is covered by a bounded number of translates of $B-B$,
+by taking disjoint translates of $B$ maximally. Conversely such
+a covering implies $|B+rB|\ll p$ by the Pl\"unnecke--Ruzsa
+inequalities. Here bounds in either direction may depend on
+the starting bounds. Thus estimates $|B+rB|\ll p$ persist
+with changed constants for any bounded number of additions,
+subtractions and multiplications of the $r$'s. For multiplication
+cover $sB$ first, then $rB-rB$ in the resulting cover of $rsB$,
+using Pl\"unnecke--Ruzsa again. Inversion of units preserves the
+estimate by multiplying the sumset by the inverse.
+
+There are $\gg p$ elements $r\in H$ with $|B\cap rB|\gg p$,
+since the sum of these sizes is $|B|^2$. In fact for some fixed
+$b_0\in B$ there is a set $B'\subset B$ of size $\gg p$
+with this bound for all $r=b'/b_0$, $b'\in B'$, by counting
+the pairs realizing those ratios. For these $r$, $|B+rB|\ll p$
+by the Ruzsa triangle inequality with intermediate set $B\cap rB$.
+Rescale the set $B'$ by $b_0^{-1}$ and call the result $E$.
+Thus $|E|\gg p$, $|E-E|\ll p$ and $|E+rE|\ll p$ for all $r\in E$.
+The elementary rules hold for $E$ as well.
+
+There is an absolute bound $C_0$ relative to the last three
+implied constants such that for every \emph{fixed} $C$ and all
+sufficiently large $p$ in our sequence,
+\[
+ |E+rE|\le Cp\quad\Longrightarrow\quad |E+rE|\le C_0p .
+\]
+In fact the left side gives $\gg_C p^3$ quadruples
+$x+ry=x'+ry'$ in $E$. Among them those with $y-y'$ a nonunit
+number $o(p^3)$, by the fibre bounds on $H$, since $x'$ is
+determined. Thus $r=(x'-x)/(y-y')$ for a pair with unit
+denominator. The elementary rules give the asserted $C_0$
+independent of $C$.
+
+Enlarge $C_0$ to include $0,1$. The set
+$\{r:|E+rE|\le C_0p\}$ is now a subring for sufficiently large
+$p$, by the rules followed by the last implication with just
+one fixed larger constant. If $K$ has positive characteristic
+different from $p$, this ring contains $(1,0)$ by the Chinese
+remainder theorem. In characteristic zero it contains $(0,p)$.
+In the latter case the sumset has size $\gg p d$ since the
+increments have first coordinate zero and at least $\gg d$
+different second coordinates, and $E$ has $\gg p$ first
+coordinates. In the former case the same lower bound follows
+with reversed coordinates. Both are impossible.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:otherchar}]
+When a coefficient is zero, raising to the $b$th power reduces
+the assertion to small atoms for a single unit ratio under a
+character of large order. This was proved in
+Proposition~\ref{prop:assembly} and depends only on the kernels
+on the unit group. Assume $ABC\ne0$.
+
+First consider a sequence for which $\theta$ factors through
+$\mathbb F_p^\times$. Necessarily $p\to\infty$. Apart from
+probability $O(1/p)$ we have $m$ a unit and the slope $t=n/m$
+is away from the zeros and poles of both ratios modulo $p$.
+If the probability were bounded below, there would be $\gg p$
+such slopes in $\mathbb F_p$ with solutions, say with choices
+of roots $v_1(t),v_2(t)$. For each $u\in\mathbb F_p^\times$
+choose a $b$th root $v$ of $\theta(u)$. Then
+\[
+ \big((ur_1)^2,vv_1(t)\big),\qquad
+ \big((ur_2)^2,vv_2(t)\big),\qquad (u^2,v)
+\]
+are elements of $H$ as in Lemma~\ref{lem:graph}, and solve its
+equation for $a_1=(1,A)$, $a_2=(1,B)$, $a_3=(-1,C)$ by
+$r_1^2+r_2^2=1$. There are boundedly many preimages of an
+ordered triple, by the first coordinates alone, a contradiction.
+
+Suppose next that $\theta$ has conductor $p^k$, $k\ge2$.
+For $p\to\infty$ we can again discard all but the unit chart
+and slopes avoiding the zeros, poles and critical points modulo
+$p$, at cost $O(1/p)$. On the cell $t=t_0+p^{k-1}h$,
+$h\in\mathbb Z_p$, each ratio divided by its value at $t_0$
+is
+\[
+ 1+p^{k-1} h\,r'_i(t_0)/r_i(t_0) \pmod {p^k}.
+\]
+Thus the pair of character values varies uniformly in a coset
+of a cyclic group with $p$ elements, since the restriction to
+$1+p^{k-1}\mathbb Z_p$ has order $p$.
+
+For fixed $p$, necessarily $k\to\infty$. We give details for
+the analogous assertion with a growing number of elements.
+The law of $t$ is absolutely continuous with respect to Haar
+measure on $\mathbb Q_p$, by conditioning on $m$. It suffices to
+prove convergence to zero for Haar measure on any compact open
+ball, since null-probability conclusions then transfer by absolute
+continuity and exhaustion. Outside arbitrarily small measure
+we can work on finitely many balls avoiding the zeros, poles
+and critical points, with the valuations of $r_i,r'_i/r_i$
+bounded in absolute value. On these balls the expansion of
+$r_i(t_0+p^s h)/r_i(t_0)$ has error of valuation at least
+$2s-O(1)$ after its linear term, uniformly for $t_0$ in the
+prescribed balls and $h\in\mathbb Z_p$.
+This follows by clearing the denominator in the rational function.
+Take $s=\lceil 2k/3\rceil$ and condition on cosets modulo $p^s$
+in the balls. The unit part ratios then vary modulo $p^k$ by
+multipliers $1+p^s h\,r'_i(t_0)/r_i(t_0)$, homomorphisms in
+$h$ since the quadratic terms vanish. The joint image under
+$\theta$ has size tending to infinity. Indeed the first multiplier
+alone ranges over a subgroup $1+p^{s+O(1)}\mathbb Z_p$ modulo
+$p^k$, on which a character of conductor $p^k$ has order
+$p^{k-s+O(1)}$, by the cyclic structure of the principal units
+from depth two onwards.
+
+In either case condition on one of the indicated cells. If
+the image coset in the two coordinates has size $M$, all pairs
+of $b$th roots form a coset of a subgroup of
+$(\overline K^\times)^2$ of size at most $b^2 M$. A line
+$A x+B y+C=0$ with $ABC\ne0$ meets such a coset in at most
+$1+b\sqrt M$ points. Indeed the quotient of two distinct ordered
+points of intersection determines the pair, by intersecting
+the line with its multiplicative translate. The translate can
+equal the original line only for the identity quotient.
+Thus the proportion of successful values is at most
+$(1+b\sqrt M)/M$, which tends to zero. This proves the theorem.
+\end{proof}
+
+\subsection{Reassembling actions of bounded exponent}
+
+\begin{proposition}\label{prop:torsionassembly}
+Let a tuple in a countable $\mathbb Z[D]$-module of bounded
+exponent satisfy \eqref{eq:moduleidentity} on a set of positive
+upper density. Suppose a family of module maps jointly separates
+its generated module and the image of the tuple under each map
+has action finite outside a summable set. Then the whole tuple
+has action finite outside a summable set.
+\end{proposition}
+\begin{proof}
+It suffices to treat exponent $\ell^a$, since the primary components
+are canonical and there are finitely many of them. As before,
+consider any finite product of the image tests and its action
+group $H$, finite subgroup $F$ and model \eqref{eq:fixedmodel}.
+We have a common $\delta>0$ in the model bound, hence
+$B_0=|H^0|\le\delta^{-2}$. We bound the unit images $\theta_p$
+uniformly in the finite product.
+
+First consider the prime-to-$\ell$ parts. They have bounded
+order for $p=\ell$, by the structure of $\mathbb Z_\ell^\times$.
+Suppose their orders are unbounded along some sequence with
+$p\ne\ell$. There are at most two generators. For a lift $g$
+of an element of unbounded order in this part, chosen of
+order prime to $\ell$ in $F$, its action on the generated
+module $V$ reduced modulo $\ell V$ still has the same order.
+Indeed if an automorphism $1+B$ has $BV\subset\ell V$ then
+$B^a=0$ and $1+B$ has $\ell$-power order by the binomial
+expansion. Extend scalars on $V/\ell V$ to
+$\overline{\mathbb F}_\ell$. The prime-to-$\ell$ part of $F$
+acts diagonally, and some occurring character $\chi$ has order
+on such a $g$ tending to infinity along a subsequence. Otherwise
+the least common multiple of all occurring orders would be bounded.
+Extend $\chi$ trivially on the $\ell$-part of $F$.
+
+On this character space take coinvariants of the $\ell$-part
+of $F$. This quotient is nonzero since its augmentation ideal
+is nilpotent, generated by finitely many commuting nilpotents.
+Both operations are compatible with the whole $H$-action.
+At least one of the projected vectors is nonzero since their
+orbits span. On the resulting vector space $F$ acts by $\chi$.
+The character $\chi^{B_0}$ descends to $F/H^0$, and
+$\theta=\chi^{B_0}\circ\theta_p$ has order tending to infinity.
+Fix other data and the valuations at $p$ as in
+Proposition~\ref{prop:assembly}. Project and apply a linear
+functional nonzero on at least one of the nonzero coefficients.
+The scalar equation is exactly that of
+Theorem~\ref{thm:otherchar} allowing $B_0$th roots, since every
+lift of a unit component has this prescribed power under $\chi$.
+Its probability cannot be bounded below, a contradiction.
+
+For the $\ell$-parts first prescribe the now bounded prime-to-$\ell$
+components at the varying prime and fix the other data. If the
+orders at $p\ne\ell$ were unbounded, then $p\to\infty$. We would
+get \eqref{eq:twovary} for an element $g$ of unbounded $\ell$-power
+order on the generated module $Y$. The powers of $(\ell,g-1)$
+on this module terminate, and the order in successive quotients
+increases by a factor at most $\ell$, exactly as in the proof of
+Proposition~\ref{prop:mixedlift}. Thus the same fixed quotient
+test with the Weil bound rules out this case. This argument works
+over $\mathbb Z[D]$ since the nilpotence used there follows
+just from the exponent bound and the finite order of $g$.
+
+For $p=\ell$ repeat the determinant argument giving
+\eqref{eq:gminus}. The unit coefficient in that argument still
+gives an invertible operator because it is an integer prime to
+$\ell$ plus a polynomial in the nilpotent $g-1$ with zero
+constant term. Thus $(g-1)^lY\subset\ell Y$ for some bounded $l$.
+It follows that $(g-1)^{la}Y=0$ and $g$ has bounded order by
+the binomial expansion, since $a$ is fixed.
+
+All the individual unit images are therefore uniformly bounded.
+Item~\ref{it:allprimes} and the increasing finite product argument
+prove the assertion.
+\end{proof}
+
+In particular the positive-characteristic case of the algebraic
+criterion, when applied to a module of bounded exponent, gives
+the finite-value property for any tuple satisfying the relation
+on a set of positive upper density, without the Bohr restriction.
+Use Theorem~\ref{thm:primary} in each localization and then
+Proposition~\ref{prop:torsionassembly}. As in Lemma~\ref{lem:place}
+one may instead assume existence of a valuation with finite residue
+in every residue field that occurs.
+

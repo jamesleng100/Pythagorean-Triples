@@ -1,0 +1,163 @@
+\section{A finite obstruction to more colours}\label{sec:obstruction}
+
+In the three-colour argument it was important to know that rainbow
+triples disappear. We give a different necessary condition for
+avoidance, valid for any finite number of colours. It concerns only
+two of the three lists of lines in Theorem~\ref{thm:representation}.
+The third list can be arbitrary. Even the phases in the matching
+equations may depend on the full parameter.
+
+Use the weighted joining in Theorem~\ref{thm:types} with
+$B=\mathsf C(X|\mathcal H)$ for an ergodic $X$. Write $b(u)$ for the
+$B$ factor of $u$. Fix a measurable enumeration of the nonconstant
+lines in Theorem~\ref{thm:representation}, with no repetitions.
+Use unit phase representatives $\chi_{u,k}$,
+$1\le k\le n(u)\le\infty$. Write $\ell_k(u)$ for their lines.
+We compare a line at one position with a \emph{conjugate} line at
+another. For example, in the law $(x,y,x+y)$ on a compact abelian
+group, positions 1 and 3 have matched lines indexed by a character
+and its conjugate.
+
+\begin{theorem}\label{thm:obstruction}
+Suppose a finite measurable colouring on $X$ has zero monochromatic
+probability in its weighted joining. For each ordered choice of
+distinct $i,j$, with remaining position $s$, there are
+\begin{itemize}
+\item a set $D_0$ of positive measure in $B$,
+\item a positive-measure set $A\subseteq\{u:b(u)\in D_0\}$ in $U$,
+\item a finite integer $M$, with all first $M$ lines defined on $A$,
+\end{itemize}
+such that for almost every parameter $p$ with
+\begin{equation}\label{eq:obstructionregion}
+ u_i,u_j\in A,\qquad b(u_s)\in D_0 ,
+\end{equation}
+there is a match of $\ell_k(u_i)$ to $\overline{\ell_{k'}(u_j)}$
+with $1\le k,k'\le M$ and $k\ne k'$.
+The event \eqref{eq:obstructionregion} has positive probability
+even if $A$ is replaced by \emph{any} positive-measure subset of $A$.
+
+One may prescribe any positive-measure set in $U$ and require
+$A$ to be contained in it. One may also start with any measurable
+ordering and choice of representatives of the lines.
+\end{theorem}
+
+\begin{proof}
+For each colour $a$ write $f_a$ for its indicator, pulled back to $Y$,
+and put
+\[
+ d_a(b)=\mathbb E(f_a\mid B)(b),\qquad
+ v_{a,k}(u)=\int f_a\overline{\chi_{u,k}}\,d\eta_u .
+\]
+The conditional mean of $f_a$ at $u$ is $d_a(b(u))$.
+Choose $D_0$ where the set of colours of positive conditional
+mean is a fixed set $I$ and all their conditional means are
+at least $\delta>0$. Its preimage can be taken to meet
+the prescribed set in positive measure, by a countable cover.
+
+For every positive-measure $A$ over $D_0$,
+\eqref{eq:obstructionregion} has positive probability.
+In fact $B$ pulls back inside $\mathsf C(Y|\mathcal H(Y))$
+by functoriality, so Proposition~\ref{prop:independentB} applies
+to the indicator of $D_0$ in position $s$. If $s=1$ the probability is
+\[
+ \mu_B(D_0)\int\mathbb E({\bf1}_A\mid\mathcal F(Y))^2 .
+\]
+If $s=2$ or $3$ it is
+\[
+ \nu(A)\int\mathbb E({\bf1}_A\mid\mathcal F(Y))
+                 \mathbb E({\bf1}_{D_0}\mid\mathcal F(Y)),
+\]
+which is positive by inclusion. This uses ergodicity of the
+extension as in Theorem~\ref{thm:types}.
+
+Use Bessel's inequality and a further restriction to a set of
+positive measure so that, for each colour and some common $M$,
+\begin{equation}\label{eq:smalltail}
+ \left(\sum_{k>M}|v_{a,k}(u)|^2\right)^{1/2}<\delta^2/16 .
+\end{equation}
+If any fixed finite length $n(u)$ occurs on positive measure we
+can simply take that length for $M$, allowing zero for the moment.
+Otherwise restrict to infinite lists.
+We will make the coefficient vectors $v_{a,\bullet}$ on the
+first $M$ positions close in Euclidean norm to within $\delta^2/8$
+between any two points of the chosen set. We impose one more
+finite collection of closeness conditions.
+
+For each $J\subseteq[M]$ take a continuous function $K_J$ on the
+product of $|J|$ circles with $0\le K_J\le1$, supported where
+each coordinate has real part greater than $1/2$, and with
+nonnegative summable Fourier coefficients and strictly positive
+constant coefficient $\kappa_J$. Use the normalized autocorrelation
+of a nonnegative continuous function supported on a sufficiently
+small neighbourhood of the identity. For $J$ empty use 1.
+Choose a finite set of Fourier modes containing zero with
+omitted coefficient sum below $\kappa_J/4$. For all these modes
+$m$ require
+\begin{equation}\label{eq:momentcompare}
+ I_{J,m}(u)=\int\prod_{k\in J}\chi_{u,k}^{m_k}\,d\eta_u
+\end{equation}
+to differ between any two points by at most $\kappa_J/4$.
+All the restrictions are possible simultaneously by partitioning
+the joint bounded range into finitely many small sets. Take $A$
+to be one positive-measure part, inside the prescribed set.
+
+Fix a typical parameter in \eqref{eq:obstructionregion}.
+Suppose there is no indicated off-diagonal match. Let $J$ be the
+set of indices in $[M]$ which match to their own conjugate index.
+For each $k\in J$ the phase
+\[
+ \chi_{u_i,k}(y_i)\overline{\chi_{u_j,k}(y_j)}=b_k(y_s)
+\]
+is a function of $y_s$ alone under the conditional law. No
+normalization of the phase of this function has been imposed.
+By pair independence its joint moments satisfy
+\[
+ \int\prod_{k\in J} b_k^{m_k}\,d\eta_{u_s}
+ = I_{J,m}(u_i)\overline{I_{J,m}(u_j)} .
+\]
+Thus $\int K_J((b_k)_k)\,d\eta_{u_s}\ge\kappa_J/2$.
+Indeed each retained moment has real part at least
+$-\kappa_J/4$ by \eqref{eq:momentcompare}, the moment at zero
+is one, and the sum of the coefficients is at most one.
+In particular on a set of positive measure in slot $s$ all
+these phases simultaneously have real part greater than $1/2$.
+
+For $a\in I$, the conditional probability that positions $i,j$
+both have colour $a$, given $y_s$, is
+\[
+ d_a(b(u_i))d_a(b(u_j))
+ +\sum_{k\in J}v_{a,k}(u_i)\overline{v_{a,k}(u_j)}b_k(y_s)
+ +R_a(y_s),\qquad \|R_a\|_\infty\le\delta^2/8 .
+\]
+To verify the formula test against an arbitrary bounded function
+of $y_s$ and use \eqref{eq:inverse}, choosing conjugate representatives
+in position $j$. The residual sum is bounded absolutely by
+\eqref{eq:smalltail} in the two slots and the uniqueness of partners.
+Replacing the coefficient products by $|v_{a,k}(u_i)|^2$ costs
+at most $\delta^2/8$ more by Cauchy--Schwarz. Hence on the set
+just found all these conditional probabilities are at least
+$3\delta^2/4$. Almost surely the colour at $y_s$ belongs to $I$,
+so the conditional triple has positive monochromatic probability.
+This contradicts the almost sure vanishing of that probability.
+In particular $M=0,1$ cannot occur. The theorem follows.
+\end{proof}
+
+On a compact group the reason for the sign is simple.
+For each of finitely many sets $E_a$ of positive Haar measure,
+$E_a-E_a$ contains a neighbourhood of zero in the sense of positive
+overlap. These neighbourhoods have a common neighbourhood. This
+permits the colour of a translating point to be arbitrary.
+The joint moment calculation above substitutes for this argument
+when one only has a finite list of close coefficients and when
+some of its lines do not participate in the conditional joining.
+
+If the matchings on a fixed pair always take an index to its own
+conjugate whenever they are defined, in some measurably chosen
+labelling, Theorem~\ref{thm:obstruction} already gives recurrence
+for every finite colouring. More generally it suffices that for
+every finite initial list and every region
+\eqref{eq:obstructionregion} of the indicated kind, a positive
+part of the region admits no off-diagonal match on that list.
+Sections~\ref{sec:relative}--\ref{sec:blocks} prove this last
+assertion successively for several kinds of transport, ending
+with a reduction to the absence of torsion in the exact groups.
