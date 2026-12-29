@@ -27,8 +27,10 @@ The argument works with densities in a probability space. Section 8 uses the who
 
 The standalone version constructs the least factor by intersection in Section 4 and uses four conditional expectations in Section 6. Its arithmetic argument has several differences from the longer manuscript.
 
+- Section 2 includes the pair cancellation and factor arguments, with forward references to the arithmetic estimates. Section 10 proves a scale comparison using Bessel’s inequality for divisibility indicators. It treats scalar twists and atoms of group-valued multiplicative maps together.
 - Proposition 11.2 allows the additive errors to take a bounded number of values, with no bound on their magnitude. Lemma 11.5 separates the dependence of compact group coordinates on the continuous parameters by a single logarithmic flow. In Section 12 the hypothesis bounds the number of possible vectors of errors jointly across all levels.
 - Section 13 compares the joint law of multiplicative values on linear forms with independent samples after removing local factors. Lemma 13.2 applies when every fixed prime eventually acts trivially.
+- Section 14 uses the least submodule modulo which the first orbit is finite. A cocycle argument shows it is finitely generated, and Nakayama’s lemma makes it zero.
 - Section 17 uses separable closures, differentials and an incidence argument in the rational projective plane. It avoids the algebraic group configuration used in the longer manuscript. The two arguments for the scalar problem have the same final objective of comparing field degrees at two large primes.
 
 The corresponding route through the full manuscript is as follows.

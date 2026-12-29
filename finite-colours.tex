@@ -90,7 +90,16 @@ Lemma~\ref{lem:frobslopes} forces large inseparable degrees along
 one direction. Lemma~\ref{lem:transferaxes} and the multiplicative
 law give a conflicting upper bound.
 
-The proof uses measures, but it needs the whole partition in
+Two analytic estimates used in Sections~\ref{sec:mixed}--\ref{sec:weighted}
+are proved later. Lemma~\ref{lem:scalartwist} uses only Bessel's
+inequality and elementary prime estimates. The proof of
+Lemma~\ref{lem:ldreplace}(1) uses the decomposition of
+Frantzikinakis and Host~\cite{FH} as in Lemma~\ref{lem:atomic}.
+The check on eight linear forms following the two rotations in
+the proof of Theorem~\ref{thm:derivative} is algebraic. These
+steps are independent of the weighted joining.
+
+The proof uses measures and needs the whole partition in
 Section~\ref{sec:obstruction}. A single set of positive measure need
 not recur. For example, on the compact dual of $(\mathbb Q,+)$ with
 Haar probability let $T_qx=q^2 x$. The set where $x(1)$ belongs to
@@ -135,8 +144,14 @@ $\mathscr P$ the subgroup of pretentious phases, i.e.\ those for which
  \sum_{p\nmid d}\frac{|\xi(p)-\chi(p)p^{it}|^2}{p}<\infty
 \end{equation}
 for a Dirichlet character $\chi$ modulo $d$ and $t\in\mathbb R$.
-The complement consists of aperiodic phases by the standard pretentiousness
-criterion (see \cite[\S4.1]{Fr}). Denote by $\mathscr F$ the subgroup
+All phases outside $\mathscr P$ are aperiodic, meaning that
+their averages on each fixed arithmetic progression tend to zero
+(cf.~\cite[Proposition 4.1]{Fr}). Indeed a nonvanishing normalized
+sum on a residue class yields a Dirichlet twist with nonzero
+limiting mean on a subsequence, after dividing out a common
+divisor and expanding in characters on the units. Thus
+Lemma~\ref{lem:scalartwist} below gives \eqref{eq:pret}.
+Denote by $\mathscr F$ the subgroup
 where equality $\xi(p)=\chi(p)p^{it}$ holds outside a finite set of primes.
 These groups are Borel. For instance one can restrict $t$ to compact
 intervals and the sum to a bounded sublevel set, then project compact sets
@@ -145,14 +160,29 @@ and take a countable union.
 Use $\sigma_U$ for the spectral measure of $U\in L^2(\mu)$, so that
 $\langle T_q U,U\rangle=\int \xi(q)\,d\sigma_U(\xi)$ with inner product
 linear in the first argument. Let $\mathcal P$ be the factor whose $L^2$
-space is the spectral subspace of $\mathscr P$. For the factor
-assertion, Frantzikinakis~\cite[Corollary 5.5]{Fr} gives a
-conjugation-closed algebra of bounded tests, valid for general
-multiplicative actions. These tests are dense in the subspace.
-Indeed the characterization by concentration around a single
-vector in \cite[Proposition 5.4(iii)]{Fr} persists on applying
-any Lipschitz truncation, by truncating the approximating vector
-as well. The bounded monotone class theorem now gives the factor.
+space is the spectral subspace of $\mathscr P$. We recall the argument for this factor assertion
+(cf.~\cite[Proposition 5.4 and Corollary 5.5]{Fr}).
+Take $J=((1-\delta)N,N]\cap\mathbb N$, $0<\delta<1/2$.
+For $U\in L^2$, the spectral theorem gives
+\[
+ \tfrac12\mathbb E_{m,n\in J}
+   \|T_{M!m+1}U-T_{M!n+1}U\|_2^2
+  =\int (1-|\mathbb E_{n\in J}\xi(M!n+1)|^2)\,d\sigma_U(\xi).
+\]
+This tends to $\sigma_U(\widehat D\setminus\mathscr P)$ in
+successive $\limsup$ absolute error as $N,M\to\infty$ and
+then $\delta\downarrow0$. Indeed off $\mathscr P$ this is
+aperiodicity. On $\mathscr P$, for $M\ge d$, write
+$\xi(M!n+1)=(M!n+1)^{it}W_n$. By Lemma~\ref{lem:conc} below
+with $B=M$, $Q=M!$, $a=b=1$, $i=1$, the product $W_mW_n$
+is approximated by a constant in mean square on $[N]^2$.
+Hence $1-|\mathbb E_{[N]} W_n|^4$ tends to zero, and so does
+the variance of $W_n$ on $J$, at a cost at most $1/\delta$
+on restricting from $[N]$. The power has oscillation
+$O_t(\delta)$ on $J$. Integrate by successive reverse Fatou.
+The vanishing of the left side is preserved by Lipschitz
+truncations, conjugation and products of bounded tests.
+The bounded monotone class theorem now gives the factor.
 Similarly write $\mathcal F$ for the spectral
 subspace of $\mathscr F$ (the factor assertion is proved below).
 Finally define the closed subspace
@@ -323,15 +353,38 @@ least one outside $\mathscr P$,
  \mathbb E_N\prod_{l=1}^3\xi_l(P_l)\longrightarrow0 .
 \end{equation}
 Indeed at least one of $\xi_1,\xi_2$ is aperiodic, since $\mathscr P$
-is a subgroup. Apply Frantzikinakis--Klurman--Moreira
-\cite[Theorem 3.1]{FKM2} with the four pairwise nonproportional
-linear forms $u,v,u-v,u+v$ and the irreducible $u^2+v^2$.
-The constant $\xi_1(2)$ is harmless. The theorem allows precisely
-the fixed grids and homogeneous convex sectors used here.
-The same conclusion holds on inserting a cell indicator as in
-Lemma~\ref{lem:finitecells}. Splitting into residue classes
-gives fixed grids again, up to $O(N)$ boundary terms.
-
+is a subgroup. This is Frantzikinakis--Klurman--Moreira~\cite[Theorem 3.1]{FKM2}.
+Here is a direct deduction from the linear-forms estimate
+Lemma~\ref{lem:ldreplace}(1) below. On Gaussian integers $w=u+iv$,
+extend this product by zero off the given grid, box and sector,
+optionally imposing a cell as in Lemma~\ref{lem:finitecells}.
+Call the result $A_N(w)$. Take a fixed finite set of Gaussian
+primes $\pi$ of distinct odd prime norms, with
+$S=\sum_\pi|\pi|^{-2}$ arbitrarily large, using primes
+$1\bmod4$. Indeed $L(\sigma,\chi_{-4})$ has positive limit
+at one by the alternating series. The Euler product of
+$\zeta(\sigma)L(\sigma,\chi_{-4})$ therefore diverges at one,
+while its factors away from $1\bmod4$ have bounded product.
+On an enclosing square of side $O(N)$ the count
+$\sum_\pi{\bf1}_{\pi\mid w}$ has mean $S+o(1)$ and variance
+at most $S+o(1)$ by the Chinese remainder theorem.
+Consequently
+\[
+ S\left|\sum_w A_N(w)\right|
+ \le\left|\sum_z\sum_\pi A_N(\pi z)\right|+O(\sqrt S\,N^2).
+\]
+All preimages $z$ lie in a common square of side $O(N)$.
+Apply Cauchy--Schwarz in $z$. In
+$\sum_z|\sum_\pi A_N(\pi z)|^2$ the diagonal costs $O(SN^2)$.
+In any cross term the common norm phase cancels. The remaining
+eight linear forms are pairwise nonproportional as verified
+in the proof of Theorem~\ref{thm:derivative}, and at least
+one test is aperiodic. The support is a fixed dilated polygon
+with fixed residue conditions up to $O(N)$ boundary points,
+so the cross term is $o(N^2)$ by the cited lemma. Thus the
+normalized $\limsup$ is $O(S^{-1/2})$, as desired.
+The constants here may depend on the original grid and sector,
+and the little-oh terms may also depend on the fixed primes.
 \begin{proof}[Proof of Theorem~\ref{thm:mixed}]
 Suppose first $U_i$ is supported on $\gamma\mathscr P$. Choose a
 permutation $(i,j,k)$ of the three indices. By invariance divide all
@@ -1602,53 +1655,126 @@ sets of arbitrarily small upper density. In fact one may discard
 large exceptional primes by the estimates in Lemma~\ref{lem:conc}
 and truncate the valuations at finitely many small primes.
 
-\begin{lemma}\label{lem:finiteatom}
-Let $u:D\to H$ be a homomorphism to a discrete abelian group.
-If some value on $[N]$ has mass $\ge\delta$, there is a finite
-subgroup $F\le H$ of order bounded in terms of $\delta$ with
+\subsection{The dependence of multiplicative averages on scale}
+
+Let $w_N(n)$ be vectors of norm at most one in a Hilbert
+space depending on $N$. Assume $w_N(pn)=T_{N,p}w_N(n)$
+for unitaries $T_{N,p}$ and primes outside a fixed finite set.
+Write $B_N(s)$ for the average of $w_N$ up to $e^sN$.
+These functions are uniformly Lipschitz up to $o(1)$ on fixed
+compact intervals by counting the difference of intervals.
+For fixed $P,s$,
+\begin{equation}\label{eq:scalebessel}
+  \sum_{p\le P}\frac{\|B_N(s)-T_{N,p}B_N(s-\log p)\|^2}{p}
+        \le1+o(1),
+\end{equation}
+omitting the exceptional primes. Indeed on this interval
+the centered divisibility indicators have limiting squared
+norms $(p-1)/p^2$ and zero limiting cross terms. Use Bessel
+with their Gram matrix on each coordinate and sum.
+
+We use one elementary observation. For $0<\epsilon<1$ there
+is a $\delta>0$ such that after deleting any set of primes of
+finite reciprocal sum, arbitrarily large remaining primes $p,q$
+satisfy $\delta\le\log(q/p)\le\epsilon$. Indeed if this fails,
+divide each late log interval $[j,j+1)$ into at most
+$2/\epsilon$ pieces of length at most $\epsilon$. All remaining
+primes in each piece then have logs in a subinterval of length
+$\delta$. On $[X,e^\delta X]$ the reciprocal mass of primes is
+$O(\delta\log(1/\delta)/\log X)$ for small fixed $\delta$ and
+large $X$, by bounding their product via
+$\binom{\lfloor X\rfloor+\lceil2\delta X\rceil+1}
+         {\lceil2\delta X\rceil+1}$, allowing the lower endpoint
+prime separately. Summing contradicts
+$\sum_{p\le e^J}1/p\ge\log J-O(1)$ for small enough $\delta$.
+The latter bound follows by including the harmonic sum in the
+truncated Euler product.
+
+For fixed $h\ge0$ and any fixed finite list of $s$, there are
+unitaries $U_N$ in the group generated by the $T_{N,p}$ such that
+\begin{equation}\label{eq:scaletranslate}
+ B_N(s+h)=U_N B_N(s)+o(1)
+\end{equation}
+simultaneously for the list. Indeed fix $\epsilon,\delta$ as
+above and put $\tau=\epsilon\delta/(1+h)$. Use
+\eqref{eq:scalebessel} at a fixed $\tau$-mesh covering all
+intervals $[s,s+h]$. For fixed cutoff and large $N$ the primes
+giving a numerator norm above $\tau$ at any mesh point have
+bounded total reciprocal mass depending only on this mesh
+and $\tau$. Thus for sufficiently large fixed cutoff we find
+good $p,q$ with $a=\log(q/p)\in[\delta,\epsilon]$ by the
+same binomial estimate. By the Lipschitz bound, uniformly
+for $t,t+a$ in any one of these intervals,
 \[
- \sum_{p\le N:\,u(p)\notin F}1/p\ll_\delta1 .
+ B_N(t+a)=T_{N,q}T_{N,p}^{-1} B_N(t)+O(\tau).
+\]
+Indeed $t+a-\log q=t-\log p$. Iterate $\lfloor h/a\rfloor$
+times, costing $O(h\tau/\delta)$ by unitarity. The final gap
+is at most $\epsilon$. Let $\epsilon$ tend to zero to obtain
+the assertion. Negative shifts follow by inversion.
+
+\begin{lemma}\label{lem:finiteatom}
+Let $u_N:D\to H_N$ be homomorphisms to discrete abelian groups.
+If some value on $[N]$ has mass at least $\delta>0$, then
+there are subgroups $F_N\le H_N$ of order at most $1/\delta$
+with
+\[
+ \sup_{P\ge2}\limsup_N\sum_{p\le P:\,u_N(p)\notin F_N}1/p\ll_\delta1.
 \]
 \end{lemma}
 \begin{proof}
-Take $N\ge2$ as the smaller case is trivial.
-It suffices to prove this for finite $H$. Indeed restrict first
-to the finitely generated subgroup of prime values up to $N$
-and take its quotients modulo $j!$ times this subgroup.
-On a subsequence the list of primes mapping into the resulting
-$F$ is fixed. Their original values generate a subgroup of
-at most that bounded size, since the quotient maps are eventually
-injective on every fixed finite set.
+Use $w_N(n)=\delta_{u_N(n)}$ in $\ell^2(H_N)$, with translation
+by $u_N(p)$. Choose a threshold between
+$1/(\lfloor1/\delta\rfloor+1)$ and $\delta$ at distance
+$\gg_\delta1$ from all entries of $B_N(0)$, possible since
+only boundedly many exceed half the lower endpoint. Let $F_N$
+stabilize the nonempty superlevel set under translations,
+so its order is at most $1/\delta$.
 
-In $G=\widehat H$ the mean square of
-$\mathbb E_{n\in[N]}\xi(u(n))$ over $\xi$ equals the collision
-probability, at least $\delta^2$. Thus the modulus is at least
-$\delta/2$ on a set $A$ of proportion $\gg_\delta1$.
-Hal\'asz's theorem \cite[Theorem 2.1]{BGS} with a sufficiently
-large parameter gives, for $\xi\in A$,
-\begin{equation}\label{eq:halaszbound}
- \sum_{p\le N}\frac{|\xi(u(p))-p^{it}|^2}p\ll_\delta1,\qquad
- |t|\ll_\delta1
-\end{equation}
-for some $t$. By the triangle inequality this holds with enlarged
-bounds on the subgroup $G'$ generated by $AA^{-1}$. Indeed
-along a shortest word every second prefix translates $A$
-to disjoint sets, bounding the word length by $O_\delta(1)$.
-
-Choose such exponents on $G'$ and take one of largest modulus,
-say $t=t(\xi)$. For $s=2t-t(\xi^2)$ we have $|s|\ge |t|$ and
-\[
- 1\gg_\delta \sum_{p\le N}\frac{1-\Re p^{is}}p
-       \ge \log(1+|s|\log N)-O_\delta(1).
-\]
-Indeed the sum equals $\log(\zeta(\sigma)/|\zeta(\sigma+is)|)+O(1)$
-at $\sigma=1+1/\log N$, by Euler products and Chebyshev's
-bound for the tails and the change of weight. Compare the
-zeta sum with its integral to get the inequality. Hence all
-$|t|\ll_\delta 1/\log N$, so in \eqref{eq:halaszbound} we
-may take $t=0$ by Chebyshev's bound. Average over $G'$ to get
-the conclusion with $F=(G')^\perp$, of order $[G:G']$.
+By \eqref{eq:scaletranslate} with $s=0$, $B_N(h)$ is within
+$o(1)$ of a translate of $B_N(0)$, uniformly on fixed compact
+intervals of $h$ by a finite mesh. Thus the threshold remains
+separated there. On each such interval containing zero the
+superlevel set stays fixed for large $N$, since individual
+jumps are $o(1)$. Apply \eqref{eq:scalebessel} at zero.
+The numerator norms at primes outside the stabilizer are
+bounded below in terms of $\delta$ for each fixed cutoff,
+proving the claim.
 \end{proof}
+
+\begin{lemma}\label{lem:scalartwist}
+For completely multiplicative phases $f_N$ converging pointwise
+to $f$ and a fixed Dirichlet character $\chi$, take
+$w_N=f_N\overline\chi$. Along any subsequence where $B_N$
+converges on the rationals it converges to a continuous $B$
+on the line. If $B$ is nonzero then
+\[
+ B(s)=B(0)e^{its},\qquad
+ \sum_p |f(p)-\chi(p)p^{it}|^2/p<\infty
+\]
+for some real $t$.
+\end{lemma}
+\begin{proof}
+Now the operators in \eqref{eq:scaletranslate} are unit scalars,
+so for each $h$ we have $B(s+h)$ equal to one constant phase
+times $B(s)$ by including a fixed point of nonvanishing in the
+list. These phases form a continuous character. The prime
+estimate follows from \eqref{eq:scalebessel} at zero.
+\end{proof}
+
+For $t\ne0$ we have $\sum_p|1-p^{it}|^2/p=\infty$. Otherwise,
+on deleting the primes with $|1-p^{it}|>1/n$ in the elementary
+observation, we obtain a limiting gap $0<h<2\pi/|t|$ with
+$e^{ith}=1$. For a nonprincipal Dirichlet character $\chi$ the
+sum of $1/p$ over primes with $\chi(p)\ne1$ also diverges.
+Otherwise $|L(\sigma,\chi)|/\zeta(\sigma)$ stays bounded below
+as $\sigma\downarrow1$ by the Euler product, contradicting
+bounded partial sums of $\chi$. These facts give uniqueness by
+taking powers killing finite-order characters.
+In particular if $f(p)$ belongs
+to a fixed finite group off primes of finite reciprocal sum,
+the exponent is zero and $f(p)=\chi(p)$ outside another such set.
+
 
 \begin{lemma}\label{lem:fixedatom}
 Let $\eta:D\to A$ be a homomorphism. Suppose the largest atom of
@@ -1684,10 +1810,6 @@ Indeed in \eqref{eq:pret} fix one Dirichlet character and
 bounds on $|t|$, the exponent and the prime sum so as to
 retain positive measure. These conditions give a compact
 set by projecting closed conditions on bounded parameters.
-Uniqueness of the exponent follows on killing the characters
-by powers and using the prime sum bound above. Uniqueness of
-the character off the moduli follows by the prime number theorem
-in progressions.
 The differences of the compact set contain an interval about
 zero by continuity
 of translations in $L^1$. On this interval the Dirichlet
@@ -1744,7 +1866,9 @@ any finite set $E\subset B'$ and any function $a:E\to A'$,
            \pi f(r_1)=a(\sigma g(r_2))\}
  \le \frac{C(f,g)}{|\pi f(D)|},
 \]
-with right side zero for an infinite image. In particular a
+with right side zero for an infinite image. If $A'=B'$ the
+same bound holds for $\pi f(r_1)+\sigma g(r_2)=b$ at any
+fixed $b$, without restricting either value. In particular a
 single value of $f(r_1)$ of positive weighted frequency forces
 $f$ to have finite image. The same single-value conclusion holds with $r_1/r_2$
 in place of $r_1$.
@@ -1792,7 +1916,13 @@ finite set, and using the finite list of errors in
 boundedly many $l$, since the $\chi f(q_l)$ are distinct.
 Integrating and using translation invariance proves the bound.
 Condition on the second list and then take $n$ as large as
-possible to obtain the assertion. For $r_1/r_2$, the compact
+possible to obtain the assertion. For the sum condition take
+the same characters on the common target, separating the $n$
+specified first values. The condition that two allowed outputs
+sum to the prescribed point is again closed, by compactness of
+the lift parameters. Each allowed second output specifies only
+one first target, giving the same estimate by conditioning.
+For $r_1/r_2$, the compact
 coordinate alone is again Haar on the full image closure, since
 the coordinate at $r_1$ is independent of that at $r_2$.
 \end{proof}
@@ -2388,48 +2518,14 @@ test of this tuple has average $o(1)$ against any fixed bounded
 Riemann integrable weight in $x$ of area mean zero.
 \end{lemma}
 \begin{proof}
-For each $\xi\in\widehat G$ and Dirichlet character $\chi$,
-form $f_N(n)=\xi(v_N(n))\chi(n)$. By diagonal extraction
-assume pointwise limits $f$ and limits
-\[
- B(s)=\lim_N\frac1{e^sN}\sum_{n\le e^sN} f_N(n)
-\]
-for all real $s$. The dual is countable and rational $s$
-suffice, since the limits are Lipschitz with constant two.
-For each $s$ orthogonality of the centered divisibility
-indicators gives
-\begin{equation}\label{eq:driftbessel}
- \sum_p\frac{|B(s)-f(p)B(s-\log p)|^2}{p}\le1 .
-\end{equation}
-Indeed on $[\lfloor e^sN\rfloor]$ these indicators at finitely
-many primes have limiting squared norms $(1-1/p)/p$ and
-cross terms zero. Take limits in Bessel's inequality, using
-multiplicativity for the sum on multiples of $p$.
-
-Suppose $B(s_0)\ne0$. For any fixed $s,h$ there are arbitrarily
-large primes $p,q$ with $\log(q/p)$ as close as desired to $h$
-and arbitrarily small errors in \eqref{eq:driftbessel} at $p$
-for $s,s_0$ and at $q$ for $s+h,s_0+h$. Indeed the bad sets
-have finite reciprocal sum. Successive windows of any fixed
-small log-width near integers $j$ and $j+h$ each have reciprocal
-mass $\gg 1/j$ by the prime number theorem. Thus there are
-arbitrarily large $j$ with good primes in both windows.
-By uniform continuity the vectors
-$(B(s),B(s_0))$ and $(B(s+h),B(s_0+h))$ therefore agree
-up to a common unit phase, on taking a limit of
-$f(q)/f(p)$. Hence
-\[
- B(s+h)=B(s_0+h)B(s)/B(s_0),\qquad |B(s_0+h)|=|B(s_0)|.
-\]
-It follows that $B(s)=B(0)e^{its}$ for some real $t$, and
-\eqref{eq:driftbessel} gives $\sum_p |f(p)-p^{it}|^2/p<\infty$.
-
-For the $\xi$ giving some nonzero $B$, the exponents are
-independent of the Dirichlet twist and satisfy every integral
-relation among these $\xi$. Indeed multiply the corresponding
-prime approximations, then raise to a common power killing the
-Dirichlet characters. The prime estimate after
-\eqref{eq:halaszbound} forces the resulting exponent to vanish.
+Take pointwise limits of $v_N$ on a subsequence and apply
+Lemma~\ref{lem:scalartwist} simultaneously to
+$f_N=\xi\circ v_N$ for all $\xi\in\widehat G$ and all
+Dirichlet twists, by countability and diagonal extraction.
+For the $\xi$ giving some nonzero limit $B$, the exponents
+are independent of the twist and respect every integral
+relation among these $\xi$. Indeed multiply the prime
+approximations and use uniqueness.
 Extend the exponents additively to $\widehat G$ by divisibility
 of $\mathbb R$. By duality $\xi(\alpha(s))=e^{it(\xi)s}$
 defines a continuous homomorphism $\alpha$.
@@ -2764,7 +2860,7 @@ the finite-value property.
 \end{theorem}
 
 \subsection{Primes tending to infinity}
-Fix pairwise nonproportional integral linear forms $L_i$ in two
+Fix $d\ge3$ pairwise nonproportional integral linear forms $L_i$ in two
 variables, $1\le i\le d$, and a bounded polygon of positive area
 on which they are positive and bounded by $C$. Take the uniform
 distribution on the lattice points of its $N$th dilate, optionally
@@ -2786,12 +2882,9 @@ over all characters of $\prod_i A_i$.
 \begin{proof}
 Take any sequence of character tests, so $f_{i,N}=\chi_i\circ U_i$
 tends pointwise to one on the positive integers.
-Use the one-dimensional argument in Lemma~\ref{lem:torusdrift}
-on any subsequence, passing to a further subsequence to obtain
-the limits $B$ for each phase and each Dirichlet twist. A
-nonzero $B$ requires $\sum_p|\chi'(p)-p^{it}|^2/p<\infty$ for
-the twisting character $\chi'$. Thus $t=0$ and $\chi'$ is
-principal, by the uniqueness after Lemma~\ref{lem:fixedatom}.
+Apply Lemma~\ref{lem:scalartwist} on any subsequence, passing
+to a further subsequence for all fixed Dirichlet twists.
+A nonzero $B$ requires exponent zero and principal twist.
 This gives a constant limit density on the interval. On the
 units modulo any fixed integer the nonprincipal character sums
 are $o(N)$ on all subintervals. The principal character sums
@@ -2896,7 +2989,7 @@ of the initial atom size. Write $G_p=\mathbb Z_p^\times$.
 Let $U_N:D\to H_N$ be homomorphisms to finitely generated abelian
 groups and suppose there are subgroups $F_N$ of bounded order with
 \[
- \sum_{p\le CN:\ U_N(p)\notin F_N}1/p=O(1).
+ \sup_{B\ge2}\limsup_N\sum_{p\le B:\ U_N(p)\notin F_N}1/p<\infty.
 \]
 Assume $F_N$ is an $\ell$-group for a fixed prime $\ell$, or
 trivial. Pass to a subsequence. For each fixed large $P\ge\ell$
@@ -2919,41 +3012,34 @@ the polygon variables, leaving the product law unchanged.
 \end{lemma}
 
 \begin{proof}
-Identify the $F_N$ with $F$ on a subsequence. Let $f_N$ agree
-with $U_N$ at primes with values in $F_N$ and be trivial on
-other primes, extending multiplicatively. Pass to a subsequence
-so that each $\xi\in\widehat F$ either satisfies
-\[
- \sum_{p\le CN:\ \xi(f_N(p))\ne\chi(p)}1/p=O(1)
-\]
-for a fixed Dirichlet character $\chi$, or has no such further
-subsequence. Call the first characters structured. They form a
+Identify the $F_N$ with $F$ along a subsequence. At each fixed
+prime assume either $U_N(p)$ is eventually outside this subgroup
+or its value stabilizes in $F$. The outside primes have finite
+reciprocal sum by hypothesis. On them put $f(p)=1$ and on
+the rest take the stabilized value. Call $\xi\in\widehat F$
+structured if $\xi(f(p))$ equals a fixed Dirichlet character
+off primes of finite reciprocal sum. They form a
 subgroup, and the associated Dirichlet characters are unique on
-common units by the prime number theorem in progressions, so give
+common units by the observation after Lemma~\ref{lem:scalartwist}, so give
 a homomorphism at a common modulus $q$. Write $F^0$ for the
 annihilator of the structured subgroup. Duality gives a map
 $(\mathbb Z/q\mathbb Z)^\times\to F/F^0$ realizing these characters.
 Use its local components for $\theta_p$, trivial for $p\nmid q$.
 Apply each to the unit part at $p$ to get a homomorphism on $D$.
 The discrepancy $b$ between $U_N$ in $H_N/F^0$ and the product
-of these homomorphisms has prime support of bounded reciprocal
-sum up to $CN$. Take $h_p$ lifting $b(p)$.
+of these homomorphisms is eventually trivial at each fixed
+prime outside a set of finite reciprocal sum. Take $h_p$
+lifting $b(p)$.
 
 A character of $H_N$ nontrivial on $F^0$ gives a phase on $U_N$
 with sums $o(N)$ on every interval in $[CN]$ intersected with
-any fixed residue class. Otherwise fix its restriction $\xi$ to
-$F$ on a subsequence, divide out the common divisor of residue
-and modulus and expand in Dirichlet characters. A large initial
-sum of comparable length and Hal\'asz's theorem as in
-\eqref{eq:halaszbound} then give, for fixed $\chi$ and bounded $t$,
-\[
- \sum_{p\le CN}|\xi(f_N(p))-\chi(p)p^{it}|^2/p=O(1),
-\]
-since deleting the exceptional primes costs $O(1)$. Raising to a
-common multiple of the orders of $\xi,\chi$ gives $t=O(1/\log N)$
-by the prime estimate in Lemma~\ref{lem:finiteatom}, so we can
-remove $p^{it}$ at bounded cost. Finite range now makes $\xi$
-structured, a contradiction. Thus any tuple involving such a
+any fixed residue class. Otherwise take a subsequence with fixed restriction
+$\xi$ to $F$ and pointwise limiting phase at all primes.
+Away from primes of finite reciprocal sum this limit agrees
+with $\xi(f(p))$. Dividing out common divisors and expanding
+in Dirichlet characters therefore gives a nonzero twisted limit
+in Lemma~\ref{lem:scalartwist}, making $\xi$ structured,
+a contradiction. Thus any tuple involving such a
 character gives $o(1)$ in both laws, by
 Lemma~\ref{lem:ldreplace}(1) for the polygon. Indeed, truncating the valuations in $s$ to a sufficiently large
 fixed bound leaves just fixed residue conditions, with arbitrarily
@@ -2963,10 +3049,10 @@ For all other characters $R$ is tested through $H_N/F^0$, where
 \[
  R(n)=\prod_{p>P} b(p)^{v_p(n)}\theta_p(n/p^{v_p(n)}).
 \]
-Split the support of $b$ up to $CN$ into a fixed set of finite
-reciprocal sum and a set with minimum tending to infinity, by
-passing to pointwise convergent memberships and taking the
-eventually present primes as the fixed set. The fixed profile,
+Split the support of $b$ up to $CN$ into the part lying
+in a fixed set of finite reciprocal sum and a remainder whose
+minimum tends to infinity. Use the fixed exceptional set above.
+The fixed profile,
 including $p\mid q$, can be truncated to finitely many primes
 and bounded valuations at arbitrarily small cost by counting
 multiples and using summability. For each fixed truncation use
@@ -3081,8 +3167,8 @@ level-$k$ labels are fixed at each $N$.
 \end{enumerate}
 
 For the first claim apply Lemma~\ref{lem:finiteatom} in each $H_i$.
-Together these bounds give a bounded subgroup in $H$ with bounded
-exceptional reciprocal sum, by injectivity of $H\to\prod H_i$.
+Together these give a bounded subgroup in $H$ with the same
+fixed-cutoff property, by injectivity of $H\to\prod H_i$.
 Use Lemma~\ref{lem:finiteprofile} for $U$ on this quotient, with
 a cutoff $P$ chosen below (use $\ell=2$ in characteristic zero),
 and test \eqref{eq:primaryfour} on
@@ -3191,34 +3277,6 @@ large intervals. Lemma~\ref{lem:fixedatom} gives the assertion.
 
 \section{Lifting the finite-defect equations}\label{sec:deflift}
 
-\subsection{An additive test}
-\begin{lemma}\label{lem:defadd}
-Let $V$ be a rational vector space. Suppose $u,v:D\to V$
-have finite defect and $u(r_1)+v(r_2)=a$ with positive
-weighted frequency for some fixed $a\in V$. Then $u$ has
-finite image.
-\end{lemma}
-\begin{proof}
-After applying any rational linear functional to $\mathbb R$,
-the maps differ from real homomorphisms by bounded amounts. By \eqref{eq:escape}
-the first of those homomorphisms vanishes. Thus the range of
-$u$ is bounded under every real linear functional.
-
-Project the equation to the quotient by the subgroup generated
-by all defects of both functions. The two maps become homomorphisms.
-Embed the countable subgroup generated by their ranges and the
-target in a countable product of circles, using characters to
-separate points. By the compact law the first coordinate has
-Haar law on its image closure, independently of the second.
-Since equality to the target is closed, positive probability
-of the equation requires this first Haar law to have an atom.
-Thus the first map has finite image in the quotient.
-Now the range of $u$ is contained in
-a finitely generated additive group. It is bounded in each of
-the rational coordinates of a basis of this group, hence finite.
-
-\end{proof}
-
 \subsection{Principal units}
 Let $R$ be a commutative local algebra over $k=\mathbb Q$ or
 $k=\mathbb F_\ell$ with maximal ideal $\mathfrak m$. We return
@@ -3286,118 +3344,78 @@ gives $g(r_1)b_1=g(r_2)b_2=1$ in the original notation on
 solutions outside a set of triangular density zero. Now use
 Lemma~\ref{lem:defatom}.
 
-\paragraph{The induction for part 1.}
-Put $\Gamma=\langle g(D)\rangle$ and let $B\le\Gamma$ be the
-subgroup generated by the finitely many defects. We induct
-on its torsion-free rank. We either prove the claim directly
-or find a nonzero homomorphism $L:\Gamma\to\mathbb Q$ for
-which $L(g(D))$ is finite.
+\smallskip\noindent\emph{A minimal quotient for part 1.}
+Write $\Gamma=\langle g(D)\rangle$, let $B$ be generated by
+the defects, and let $M$ be the given module. There is a
+\emph{least} submodule $J\le M$ such that $g(D)w_1$ is finite
+modulo $J$. Indeed for any such submodule the size is bounded
+by a common constant. The second orbit value modulo the submodule
+on the solutions is then confined to a finite list and determines
+the first, so use Lemma~\ref{lem:defatom} on the two orbit
+quotients of $\Gamma$ and the original solution event.
+Finite intersections preserve finiteness. Thus the intersection
+of all such submodules works, since any finite list of distinct
+values there stays distinct at a finite intersection.
 
-\paragraph{The module in part 1.}
-Choose a solution with $a_i=g(r_i)$ for $i=1,2$, put $z_i=a_iw_i$
-and write $c_i(t)=(t-1)z_i$. At every solution
+Write $x=g(r_1),y=g(r_2)$. Restrict the solutions to a positive
+weighted event on which both $xw_1,yw_1$ are fixed modulo $J$.
+Choose one reference pair $x_0,y_0$ there and put
+$z_1=x_0w_1,z_2=y_0w_2$. Let $\Gamma_1$ be generated by
+\emph{both} $x/x_0$ and $y/y_0$ on this event, and $\Gamma_2$
+just by $y/y_0$. Then
 \[
- c_1(x)+c_2(y)=0,\qquad x=g(r_1)/a_1,\quad y=g(r_2)/a_2.
+ c_i(t)=(t-1)z_i\in J\quad(t\in\Gamma_i),\qquad
+ c_1(x/x_0)+c_2(y/y_0)=0 .
 \]
-Write $\Gamma_1=\Gamma$ and let $\Gamma_2$ be the subgroup
-generated by these $y$. The module $C$ generated by $c_1(\Gamma)$
-contains $c_2(\Gamma_2)$ by the cocycle identity
-$c_i(st)=c_i(s)+s c_i(t)$.
+Indeed the inclusions hold on generators by construction and
+the equation, hence everywhere by the cocycle rule
+$c_i(st)=c_i(s)+s c_i(t)$. Furthermore the submodule $C$
+generated by $c_1(\Gamma_1)$ contains $c_2(\Gamma_2)$.
 
-For each finite-index subgroup $B'\le B$ form
+\smallskip\noindent\emph{Finite generation.}
+Let $C'\le C$ be generated by $c_i(B\cap\Gamma_i)$ for both
+$i$. It is finitely generated by the cocycle rule since the
+intersections are subgroups of a finitely generated abelian
+group. Write $\Lambda=\Gamma/B$ and $\Lambda_i$ for the images
+of $\Gamma_i$. Then $B\cap\Gamma_1$ acts trivially on $C/C'$
+by $(b-1)c_1(t)=(t-1)c_1(b)$. Thus the two cocycles descend
+to $\Lambda_i$ with values in the $\Lambda_1$-module $C/C'$.
+
+Work over $A=k[\Lambda]$ localized at augmentation, writing
+$[t]$ for a monomial. The module $C/C'$ embeds in a module over
+$A$ since its action already extends to the localization of
+$k[\Lambda_1]$ at augmentation. Indeed each denominator acts by
+a unit in $R$, and the map of localized rings is faithfully flat,
+being flat and local by freeness over the subgroup ring.
+In this enlarged module adjoin $e_i$ with
+$([t]-1)e_i=c_i(t)$ for $t\in\Lambda_i$. This is possible since
+the cocycle rule defines a module map on the augmentation ideal
+of $k[\Lambda_i]$ with basis $[t]-1$ for $t\ne1$. Extend to
+the generated ideal in $A$ by flatness and quotient the sum
+with $Ae_1\oplus Ae_2$ by the two graphs. Projection to the
+free summands shows that $C/C'$ stays embedded.
+
+On our event
 \[
- C'=\langle c_i(B'\cap\Gamma_i): i=1,2\rangle_R .
+ [x][x_0]^{-1}e_1+[y][y_0]^{-1}e_2=e_1+e_2 .
 \]
-This is finitely generated, again by the cocycle identity.
-We claim $g(D)z_1$ is finite modulo $C'$, with a uniform size
-bound over all $B'$. Write $\Lambda=\Gamma/B'$ and $\Lambda_i$
-for the images of $\Gamma_i$. The group $B'$ acts trivially on
-$\bar C=C/C'$ by $(b-1)c_1(t)=(t-1)c_1(b)$, so $c_i$ descend
-to cocycles on $\Lambda_i$ with values in $\bar C$.
+Since $[g]$ is a homomorphism, Lemma~\ref{lem:ordinaryweighted}
+gives a finite first orbit. Hence $c_1(x/x_0)$ modulo $C'$
+takes finitely many values on this event. By
+Lemma~\ref{lem:defatom}, $g(D)w_1$ is finite modulo $C'$.
+Minimality now gives $J=C'$, so $J$ is finitely generated.
 
-To use Lemma~\ref{lem:ordinaryweighted}, work over the localization
-$A$ of $k[\Lambda]$ at the augmentation ideal. The module $\bar C$
-already has this action since a group-ring element of nonzero
-augmentation acts by a unit in $R$. We can adjoin $e_i$ with
-$([t]-1)e_i=c_i(t)$ on $\Gamma_i$, writing $[t]$ for the
-corresponding monomial. Indeed this prescription is a module
-map from the augmentation ideal of $k[\Lambda_i]$ to $\bar C$,
-by the cocycle identity on the basis $[t]-1$ for nonidentity
-classes. Extend to the generated ideal in $A$ by flatness
-(the group ring is free over the subgroup ring before localization).
-Quotient $\bar C\oplus A e_1\oplus A e_2$ by the graphs of these
-identifications. Projection to the free summands shows that
-$\bar C$ remains embedded.
+\smallskip\noindent\emph{Reduction modulo $\mathfrak m J$.}
+The cocycles on $\Gamma_i$ become additive modulo $\mathfrak m J$
+since all units are principal. Embed $J/\mathfrak m J$ in a
+divisible abelian group and extend the two homomorphisms
+to $\Gamma$. Composing with $g$ gives maps of finite defect
+whose sum on $r_1,r_2$ is constant on our event.
+Lemma~\ref{lem:defatom} makes the first image finite.
+Thus $xw_1\bmod\mathfrak m J$ has only finitely many values
+there. As before minimality gives $J=\mathfrak m J$.
+Nakayama yields $J=0$, proving part 1.
 
-Now $[g(r_1)][a_1]^{-1}e_1+[g(r_2)][a_2]^{-1}e_2=e_1+e_2$ on
-solutions. In $\Lambda$ the map $g$ differs from a homomorphism
-by factors in $B/B'$, by lifting on primes. Fix both corrections
-on a subset of positive weighted frequency. The monomials act
-by principal units, so Lemma~\ref{lem:ordinaryweighted} gives
-a finite orbit of $e_1$ under the homomorphism. Restore the finite
-factors to get finiteness of $c_1(g(D))$ modulo $C'$, as claimed.
-In the original module modulo $C'$ the second orbit value on
-solutions therefore also takes finitely many values and determines
-the first. Lemma~\ref{lem:defatom} on the two orbit quotients of
-$\Gamma$ gives the uniform bound, using the full solution event.
-
-\paragraph{Part 1 in characteristic zero.}
-Take $B'=B$. There are no correction factors and the finite orbit
-of $e_1$ is a singleton. Since the classes of $g(D)$ generate
-$\Lambda$, this gives $C=C'$, finitely generated. If $C=0$
-we are done. Otherwise some rational linear functional on
-$C/\mathfrak m C$ is nonzero on $c_1(\Gamma)$ by Nakayama.
-The two cocycles become additive in this quotient. Applying the
-functional and extending by divisibility gives homomorphisms
-$L_i:\Gamma\to\mathbb Q$ with $L_1\ne0$ and
-\[
- L_1(g(r_1))+L_2(g(r_2))=L_1(a_1)+L_2(a_2)
-\]
-at all solutions. Lemma~\ref{lem:defadd} gives the required
-finite image for $L=L_1$ composed with $g$.
-
-\paragraph{Part 1 in characteristic $\ell$.}
-Use $B_n=B^{\ell^n}$ for $B'$ and denote the resulting submodules
-by $C_n$. They decrease. Put $J=\bigcap_n C_n$. The set
-$g(D)z_1$ is finite modulo $J$ by the uniform bound, since
-any finite set of distinct values there stays distinct at some
-level. If the image of $\Gamma$ acting on $z_1$ modulo $J$ has
-positive torsion-free rank, a nonzero homomorphism from it to
-$\mathbb Q$ gives the desired $L$.
-
-Otherwise the image of $B$ is a finite $\ell$-group. Indeed
-$1+t+\cdots+t^{d-1}$ is a unit for $t\in1+\mathfrak m$ and
-$\ell\nmid d$. Thus $B_n$ fixes $z_1$ modulo $J$ for large
-$n$, hence acts trivially on $C/J$. Also for large $n$,
-$B_{n+1}\cap\Gamma_2=(B_n\cap\Gamma_2)^\ell$, since the
-$\ell$-primary torsion in $B/(B\cap\Gamma_2)$ has bounded
-exponent. For $t\in B_n\cap\Gamma_i$ we have
-\[
- c_i(t^\ell)=(1+t+\cdots+t^{\ell-1})c_i(t)\in J\cap\mathfrak m C_n
-\]
-by triviality on $C/J$ and reduction in the residue field.
-Hence $C_{n+1}=J$ eventually and $J=\mathfrak m J$, so $J=0$
-by finite generation. This proves the claim.
-
-\paragraph{Rank descent.}
-Now $L(B)\ne0$, since otherwise $L\circ g$ is a homomorphism
-with finite image in $\mathbb Q$, hence zero. Choose $b\in B$
-with $L(b)\ne0$ and a common $d>0$ such that $d t/L(b)$ is an
-integer for $t\in L(g(D))$. Adjoin a root $a^d=b$ by the monic
-extension localized at $(\mathfrak m,a-1)$. This is flat and
-local, hence faithfully flat even for inseparable roots. All
-original module elements remain distinct under scalar extension.
-Extend $L$ to $\langle\Gamma,a\rangle$ by $L(x)=L(x^d)/d$.
-Then
-\[
-             g'(q)=g(q)a^{-dL(g(q))/L(b)}
-\]
-has finite defect in $\langle B,a\rangle\cap\ker L$, of strictly
-smaller rank than $B$. Fix the two correcting powers at $r_1,r_2$
-on a subset of positive weighted frequency, absorb them into the
-vectors and apply induction. The fixed unit
-multiplying $w_1$ is invertible. Restoring the finitely many powers
-of $a$ and using injectivity gives the required finiteness.
 \end{proof}
 
 \subsection{The global conclusion}
@@ -4511,12 +4529,9 @@ Theorem~\ref{thm:faces} with $d=7$.
 Finally, a fixed homomorphism into the multiplicative group of
 \emph{any} field of characteristic $\ell$ without the finite-value
 property satisfies \eqref{eq:facemass}.
-Otherwise Lemma~\ref{lem:finiteatom} gives subgroups of bounded
-order containing the prime values up to $CN$ outside sets of
-bounded reciprocal sum, along a subsequence. All these subgroups
-lie in one finite group of roots of unity, since a subgroup
-of order at most $M$ consists of roots of $X^{M!}-1$.
-Let $N$ tend to infinity to obtain the finite-value property.
+Indeed otherwise use Lemma~\ref{lem:fixedatom} on an interval
+of comparable length, observing that signs at most double the
+multiplicity of a nonzero value.
 This proves $(\mathrm S_\ell)$.
 \end{proof}
 
@@ -5131,10 +5146,6 @@ of translates.
 \bibitem{Austin} T.~Austin,
 \href{https://arxiv.org/abs/0905.0518}{Pleasant extensions retaining algebraic structure, I},
 J. Anal. Math. \textbf{125} (2015), 1--36.
-
-\bibitem{BGS} A.~Balog, A.~Granville and K.~Soundararajan,
-\href{https://dms.umontreal.ca/~andrew/PDF/MultAPs.pdf}{Multiplicative functions in arithmetic progressions},
-Ann. Sci. Math. Qu\'ebec \textbf{36} (2012), 1--25.
 
 \bibitem{Davis} OpenAI Codex and C.~Davis,
 \href{https://itsdavis.com/solved-conjectures/results/pythagorean-averages/}{Pythagorean averages in multiplicative actions},
