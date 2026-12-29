@@ -2,6 +2,8 @@
 
 **Research draft for independent checking.** Start with [Partition regularity of Pythagorean triples](finite-colours.pdf). Theorem 1.1 proposes a proof for every finite number of colours and a strengthening for probability-preserving actions of the positive rationals. The argument is provisional and needs independent mathematical review.
 
+The [full manuscript](pythagorean-triples.pdf) also proposes a sharp density result in [Section 43](sections/density.tex). A set of upper density strictly greater than $1/3$ along any multiplicative Følner sequence must contain a Pythagorean triple. The threshold is attained by triple-free sets.
+
 - [Standalone finite-colour proof](finite-colours.pdf) and [single-file LaTeX source](finite-colours.tex)
 - [Full manuscript with inverse theorems](pythagorean-triples.pdf) and [LaTeX source](main.tex). The finite-colour claim here is Theorem 37.9 in [Section 37](sections/sensors.tex).
 - [Separate three-colour proof](three-colours.pdf) and [LaTeX source](three-colours.tex) share the early [source sections](sections) of the full manuscript.
@@ -60,6 +62,15 @@ These proposed results concern the successive weights of Section 5. The order of
 3. [Theorem 40.1](sections/signed.tex) describes the minimal factors for the scalar average by equivariant finite sets of solenoid points on the original system. The last two slots allow weights from the exact spectral factor on the corresponding finite extensions. Corollary 40.2 gives a second deduction of the weighted colouring result with an explicit Ramsey bound.
 4. [Section 41](sections/convergence.tex) proves successive convergence of the average and all scalar moments, and identifies minimal factors for the scalar mean-square error in ergodic systems.
 5. [Section 42](sections/multiplicity.tex) reduces the infimum of the weighted monochromatic probability to an optimization on the circle. It gives the sharp value $1/4$ for two colours and bounds the three-colour infimum strictly above $1/25$ and at most $2/35$.
+
+## Density and extremal sets
+
+[Section 43](sections/density.tex) uses the formula from Sections 38–41 for just one colour. These proposed results have the same provisional status as the inverse theorem.
+
+- Theorem 43.1 gives the sharp lower bound $\max(3a-1,0)^2/4$ for the weighted probability that all three entries lie in a given event of measure $a$. The proof applies [Christ and Iliopoulou's rearrangement inequality](https://arxiv.org/abs/1808.08368) on a compact connected abelian group and then Jensen's inequality. Above $1/3$ the ordinary triangular average also has positive limit inferior.
+- Theorem 43.2 describes extremal and near-extremal events using a factor of the square-dilation action on the solenoid, modulo sign. Proposition 43.3 explains why a finite family of avoiding events cannot cover a system.
+- Corollary 43.4 gives the asymptotic maximum size of a triple-free subset of a multiplicative Følner set. It also gives the limiting pattern statistics of all near-maximizers. For each fixed finite list of multipliers $r$, their joint membership indicators converge in distribution to the indicators of $r^2\theta$ modulo one in the middle third of the circle, for a common uniform $\theta$.
+- Corollary 43.5 gives a single finite average, depending only on the allowed error and a slope cutoff, which works for every system and event.
 
 ## Three squares in arithmetic progression
 
