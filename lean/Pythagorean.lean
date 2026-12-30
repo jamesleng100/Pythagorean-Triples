@@ -162,3 +162,9 @@ import Pythagorean.ProjectiveQuotient
 import Pythagorean.ScalarExtension
 import Pythagorean.ModelFinite
 import Pythagorean.SchurScalars
+import Pythagorean.SimpleImage
+import Pythagorean.SchurGroup
+import Pythagorean.DifferenceSum
+import Pythagorean.FiniteTests
+import Pythagorean.Forbid
+import Pythagorean.CentralTransfer

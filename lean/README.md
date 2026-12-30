@@ -33,6 +33,14 @@ The internal statement quantifies over every `r : ℕ` and every colouring `ℕ 
 | Two-term relations, prime reduction and simultaneous stabilizers | [Escape](Pythagorean/Escape.lean), [PrimeReduction](Pythagorean/PrimeReduction.lean), [Stabilizer](Pythagorean/Stabilizer.lean) |
 | From a representation and arithmetic hypotheses to the finite-colour conclusion | [Detection](Pythagorean/Detection.lean), [KernelProblem](Pythagorean/KernelProblem.lean), [Representation](Pythagorean/Representation.lean), [LabelExtension](Pythagorean/LabelExtension.lean) |
 
+| Arithmetic reduction | Source |
+| --- | --- |
+| Rationalization and removal of torsion in the cyclic subgroup | [Cyclic](Pythagorean/Cyclic.lean), [Rationalize](Pythagorean/Rationalize.lean), [CyclicHull](Pythagorean/CyclicHull.lean) |
+| Reduction to finite central kernel image and one chosen lift | [CentralSystem](Pythagorean/CentralSystem.lean), [CentralProblem](Pythagorean/CentralProblem.lean), [OrbitDescent](Pythagorean/OrbitDescent.lean) |
+| Reduction of the prime case by nilpotent differences | [Primary](Pythagorean/Primary.lean), [PrimeActive](Pythagorean/PrimeActive.lean), [PrimaryReduction](Pythagorean/PrimaryReduction.lean) |
+| From commuting operators to actions over fields | [Intertwiner](Pythagorean/Intertwiner.lean), [PairModule](Pythagorean/PairModule.lean), [OperatorRestriction](Pythagorean/OperatorRestriction.lean), [OperatorLift](Pythagorean/OperatorLift.lean) |
+| The resulting conditional theorem | [FieldCriterion](Pythagorean/FieldCriterion.lean) |
+
 ## What is left to prove
 
 In [Inverse.lean](Pythagorean/Inverse.lean) the theorem `partitionRegular_of_squares` reduces the problem to finding one choice of weights and ultrafilter with the following properties.
@@ -49,6 +57,8 @@ The further implication `partitionRegular_of_representation` keeps the first two
 * [`Labels.KernelProblem`](Pythagorean/KernelProblem.lean) asks for finite normalized orbits after a surviving arithmetic relation, subject to finite kernel orbits and escape at each of the three ratios. Lean separates this into `PrimeProblem` and `InfiniteProblem`. The former excludes nonzero relations killed by one prime. The latter concerns triples of elements of infinite order.
 
 The representation uses the actual graphs at the ratios `legOne` and `legTwo`. These are respectively the even leg and the difference of squares divided by the hypotenuse. In this slot ordering the middle label belongs to the difference of squares.
+
+The implication `partitionRegular_of_fields` reduces the kernel input further. It needs [an atom estimate](Pythagorean/Atoms.lean), [two projective corrections](Pythagorean/ProjectiveProblem.lean) and [two commuting field results](Pythagorean/FieldProblem.lean). The weights and representation hypotheses remain. From the Lean directory run `lake build Pythagorean.FieldCriterion` and `lake env lean CheckFields.lean` to inspect this statement.
 
 An axiom report for a conditional theorem gives no proof of its hypotheses.
 

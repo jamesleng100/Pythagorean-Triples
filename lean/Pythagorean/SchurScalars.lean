@@ -30,8 +30,8 @@ def linearAction (a : H →* R) : H →* (N ≃ₗ[Scalars R N] N) where
   toFun g :=
     { toFun v := a g • v
       invFun v := a (g⁻¹) • v
-      left_inv v := by rw [← mul_smul,← map_mul,inv_mul_cancel,map_one,one_smul]
-      right_inv v := by rw [← mul_smul,← map_mul,mul_inv_cancel,map_one,one_smul]
+      left_inv v := by dsimp only; rw [← mul_smul,← map_mul,inv_mul_cancel,map_one,one_smul]
+      right_inv v := by dsimp only; rw [← mul_smul,← map_mul,mul_inv_cancel,map_one,one_smul]
       map_add' := smul_add _
       map_smul' c v := (map_smul c.val (a g) v).symm }
   map_one' := by
@@ -57,6 +57,7 @@ theorem scalar (a : H →* R) (g : H)
     exact map_smul j (a g) v
   let c : Scalars R N := ⟨f,hf⟩
   have hn : c ≠ 0 := by
+    have : Nontrivial N := IsSimpleModule.nontrivial R N
     obtain ⟨v,hv⟩ := exists_ne (0:N)
     intro he
     have h : a g • v = 0 := congrArg (fun x : Scalars R N => x.val v) he

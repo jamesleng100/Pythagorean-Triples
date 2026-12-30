@@ -88,7 +88,7 @@ theorem CentralKernel.quotient_central (hc : CentralKernel σ R)
     {e : ℕ} (he : ∀ d g, Commute (R g) (R (d^e))) {k : H}
     (hk : quotientMap σ e k = 1) (g : H) : Commute (R g) (R k) := by
   have hh : σ.rangeRestrict k ∈ Labels.powers σ e :=
-    (QuotientGroup.eq_one_iff (Labels.powers σ e)).mp hk
+    (QuotientGroup.eq_one_iff (N := Labels.powers σ e) (σ.rangeRestrict k)).mp hk
   obtain ⟨⟨a,d,rfl⟩,hd⟩ := hh
   have h₀ : σ (d^e) = σ k := by
     rw [map_pow]

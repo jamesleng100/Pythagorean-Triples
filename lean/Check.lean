@@ -390,3 +390,17 @@ run_cmd do
 #print axioms Pythagorean.Projective.Model.finite
 #print axioms Pythagorean.Projective.Schur.scalar
 #print axioms Pythagorean.Projective.Schur.linearAction
+#print axioms Pythagorean.Projective.simple_image
+#print axioms Pythagorean.Projective.Schur.central
+#print axioms Pythagorean.Projective.Schur.groupAction_apply
+#print axioms Pythagorean.Projective.difference_sum
+#print axioms Pythagorean.Projective.ImageOf.nontrivial_action
+#print axioms Pythagorean.FiniteTest.pair
+#print axioms Pythagorean.FiniteTest.all
+#print axioms Pythagorean.FiniteTest.select
+#print axioms Pythagorean.FiniteTest.of_finite
+#print axioms Pythagorean.Labels.Forbid.patch
+#print axioms Pythagorean.Labels.Forbid.transfer
+#print axioms Pythagorean.Labels.Respects.commutes
+#print axioms Pythagorean.Labels.Generates.commutes
+#print axioms Pythagorean.Labels.Respects.powers
