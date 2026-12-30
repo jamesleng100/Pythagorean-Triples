@@ -1,6 +1,6 @@
 # Files saved on 2026-12-30 UTC
 
-The 648 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
+The 649 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
 Each directory identifies the research role. The two retrospective notes concern the previous day.
 
 ## 02:00 UTC
@@ -716,8 +716,9 @@ Each directory identifies the research role. The two retrospective notes concern
 | 15:41:15 | [`simplification/squares-digits-lift-cubic.tex`](simplification/squares-digits-lift-cubic.tex) | 4232 |
 | 15:41:20 | [`verification/232-rows-intro.tex`](verification/232-rows-intro.tex) | 4562 |
 | 15:41:20 | [`verification/235-rows-phases.tex`](verification/235-rows-phases.tex) | 3640 |
-| 15:41:46 | [`lead/ps-poles.tex`](lead/ps-poles.tex) | 4238 |
 | 15:41:47 | [`verification/240-rows-budget.tex`](verification/240-rows-budget.tex) | 4874 |
 | 15:41:55 | [`lead/ps-intro.tex`](lead/ps-intro.tex) | 5375 |
 | 15:42:26 | [`verification/241-rows-avoidance.tex`](verification/241-rows-avoidance.tex) | 4205 |
+| 15:43:00 | [`verification/242-rows-return.tex`](verification/242-rows-return.tex) | 3592 |
+| 15:43:54 | [`lead/ps-poles.tex`](lead/ps-poles.tex) | 4778 |
 

@@ -160,6 +160,7 @@ All times are UTC. Entries summarize work as it became available. The [research 
 | 15:24–15:29 | **Lead** found a four-edge identity for the sum of two moving labels with fixed endpoint weights. Applying it in both directions gives the two dilation laws in [Theorem 1.1](perfect-sums.pdf). The stationary rectangle restriction for arbitrary simultaneous signs remains unresolved. |
 | 15:29–15:34 | **Lead** wrote the profinite reflection argument. Two approximate negations yield an invariance, then varying a balanced cross ratio isolates each prescribed prime power. **Verification** checked the [fixed weights](research-record/2026-12-30/verification/238-perfect-edits.md) and supplied an [interpolation step](research-record/2026-12-30/verification/237-perfect-interpolate.tex) removing ergodicity. |
 | 15:34–15:42 | **Lead** allowed arbitrary weights at each row and column and recovered one fixed endpoint difference in [Theorem 6.1](perfect-sums.pdf). **Verification** [checked this extension](research-record/2026-12-30/verification/239-free-weights-review.md). **Lead** added a uniform finite bound at the cost of four extra congruence digits. The classification concerns mean squared modulus approaching one for a fixed label. |
+| 15:42–15:44 | **Verification** identified the need for a uniform argument for the two varying translations in Section 7 of [the full-correlation paper](perfect-sums.pdf) and supplied a linear fractional substitution. **Lead** inserted the missing step and rebuilt the nine-page paper. |
 
 ## 29 December 2026
 

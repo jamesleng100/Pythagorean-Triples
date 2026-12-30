@@ -1,0 +1,91 @@
+% Verification worker, 2026-12-30 15:42 UTC.
+\section{A return theorem with arbitrary errors}
+
+Use the finite problem of \TP, Section 1. For the grid
+$I_{N,j}=[N,(1+1/j)N]\cap(1+j!\Z)$ let $m,n$ be
+independent uniform draws, $C$ a subset of relative size
+at least $\alpha>0$, and $F_p:I_{N,j}\to\mathbb F_p^d$
+arbitrary for all odd primes. Sum in $\mathbb T^d$
+the contributions
+\[
+       \iota_p\left(
+         \frac{m-n}{(m+n)/p}(F_p(m)+F_p(n))\right)
+\]
+over $p\Vert m+n$ with $p\nmid mn$, where the quotient
+inside is taken in $\mathbb F_p$ and $\iota_p(a)=a/p\bmod1$
+coordinatewise. Denote this sum by $V$.
+
+\begin{corollary}
+For any $d\ge1$, $\alpha>0$, neighbourhood $U$ of zero
+and sufficiently large fixed even $l$, suppose
+\begin{equation}\label{eq:rbudget}
+        \sum_{p\in\mathscr B}
+             \frac{\Pr(m\in C,\ F_p(m)\ne0)}p
+                         \le \frac{10^{-5}}4\Pr(m\in C).
+\end{equation}
+Then $\Pr(m,n\in C,\ V\in U)$ has a uniform strictly
+positive lower limit as first $N$, then $j$ tend to
+infinity. The constant in \eqref{eq:rbudget} is absolute.
+The return bound can depend on $\alpha,d,U,l$.
+\end{corollary}
+
+\begin{proof}
+Since $w_p\le3/2$, by Markov's inequality a subset
+$C_0\subset C$ of relative grid size at least $\alpha/2$
+satisfies $\sum_p\nu_p\one_{F_p(m)\ne0}\le c$ on
+every row in $C_0$. Take $B_p=B'_p=\one_{C_0}\one_{F_p\ne0}$.
+Suppose there are counterexamples along $j\to\infty$,
+$j\,j!=o(L)$, and choose $s\to\infty$ so slowly that
+$s\le j$ and the return probability is $o(1/s)$.
+
+Take a nonnegative smooth bump $\rho$ supported in $U$
+and positive near zero with Fourier coefficients of
+absolute sum at most one. Use the comparison of \TP,
+Section 8, with low phase $V_z$ from $j<p\le z=N^{1/s}$.
+For each retained list and paired progressions extend
+$V_z$ using just the specified hits on this list, calling
+the extension $V_I$. On the support of $W_l(t)$ this is
+the actual low phase, since all the band primes exceed
+$z$. At each specified hit the two rows have fixed
+residues modulo $p^2$, so
+$F=\one_{C_0}(m)\one_{C_0}(n)\rho(V_I)$ has the
+required expansion. Apply Theorem~\ref{thm:rbudget}.
+
+Sum over the lists and residues with their grid
+probabilities as in that comparison. On the left the
+weight is bounded by $l!(3/2)^l$, since the low list
+is unique when the weight is nonzero. The avoidance
+factor ensures $V=V_I$ on the retained rows. On the
+right the ratio of $\Lambda_Q$ to the missing-prime
+probability $\prod_{j<p\le z,\ p\not\mid r}(1-1/p)$
+is
+\[
+            \kappa_N=\frac{lc_l^*}L
+                       \prod_{p\le z}(1-1/p)^{-1}
+                            \asymp_l 1/s.
+\]
+The discarded lists and residue pairs have probability
+$o_N(1)$ in the independent list model, including a cost
+at most $\sum_{p>j}p^{-2}$ for the pairs with $p^2\mid m+n$
+on the list. The sampling comparison of \TP, Section 1,
+converts the independent low average to the grid average
+with $o_N(1)$ error since $\log z=o(L)$. This gives
+
+\[
+  l!(3/2)^l\Pr(m,n\in C,\ V\in U)
+    \ \ge\ \kappa_N\left(\frac{(1-5c)^l}{l}
+          \E\one_{C_0}(m)\one_{C_0}(n)\rho(V_z)-o_N(1)\right).
+\]
+The low expectation has positive lower limit by the
+small-prime theorem of \TP, Sections 1--5, applied
+to a neighbourhood on which $\rho$ is bounded below
+by a positive constant. This contradicts the choice
+of $s$.
+\end{proof}
+
+The absolute allowance holds on the band in the hypothesis.
+There is no assumption on the arrays elsewhere. The proof
+does not bound the effect of unrestricted flags at all the
+prime positions of an entire band.
+\end{document}
+
