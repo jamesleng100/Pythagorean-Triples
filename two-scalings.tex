@@ -1,0 +1,1908 @@
+% 2026-12-30. Two independent scalings in the moving-label problem.
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype}
+\usepackage{enumitem,xcolor,hyperref}
+\definecolor{deepblue}{HTML}{184975}
+\hypersetup{colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+ pdftitle={Two independent scalings in the moving-label problem}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\one}{\mathbf1}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\PP}{\mathscr P}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\hs}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/e931a29c5871e5674fba208b291543d3196561d8/hyperbola.pdf}{[H]}}
+\newcommand{\A}{\mathbb A}
+\newcommand{\loc}{\mathcal E}
+\newcommand{\whZ}{\widehat{\Z}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\sparse}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/bf337128111982a3b39e5d6c2f01b200eb6efb65/sparse-prediction.pdf}{[S]}}
+\newcommand{\oppo}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/69cad2727cb564b473290acc94ae576a33d30628/opposite-intervals.pdf}{[I]}}
+\newcommand{\mx}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/f8e0eabbcb809694cc5ad85e413e6ba87ebb6194/rational-mixing.pdf}{[M]}}
+\newcommand{\ff}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/5566715c72c76ea2b8f3b352e8149f54c7c5efaf/affine-four.pdf}{[A]}}
+\newcommand{\pp}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/d9cbd5af592c399781aa554046a8a640662b1352/relative-poles.pdf}{[P]}}
+\title{Two independent scalings in the moving-label problem}
+\author{Research draft prepared with OpenAI Codex}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We model the two integers at every place and retain the
+actions scaling them separately. For a character with
+weight one in the numerator and minus one in the
+denominator, we get a dichotomy. One part of its law is
+Haar. The other is the projection of a fixed adelic
+coefficient times the ratio of the two variables. That
+coefficient is allowed to be random but is independent
+of the pair. A second application, with two numerators
+coinciding at almost all finite places, gives a test
+for conditional atoms on the factor of translations
+continuous in the adelic variable. At a prescribed
+nonzero displacement this factor is characteristic
+as soon as either class occurs twice along the orbit.
+A positive kernel on the relatively independent square
+gives an exact projection at each stage of a tower of
+factors. For the remaining term, nonvanishing requires
+prediction from labels in arbitrarily small neighbourhoods
+of the opposite ratio. We describe when such prediction
+passes to the intersection of the factors and give examples
+showing the limitations of the method.
+\end{abstract}
+
+\section{Statement}
+
+Use the adeles $\A$ of $\Q$ with additive Haar measure
+normalized by Lebesgue measure and by giving
+$\whZ=\prod_p\Z_p$ mass one at the finite places. Write
+$\A_+$ for the part with positive real coordinate.
+Almost every adele has every coordinate nonzero and
+infinitely many prime coordinates divisible by the prime.
+Coordinatewise quotients below are initially taken in
+the full product of the fields. Use
+\[
+  L=\operatorname{Hom}(\Q,\mathbb T),\qquad
+  \pi(a)(q)=q a_\infty+\sum_p\{q a_p\}_p\bmod 1,\qquad
+  e(t)=\exp(2\pi i t).
+\]
+The kernel of $\pi$ consists of tuples with finite
+components a single rational $r$ and real component $-r$.
+Let
+\[
+ \loc=\left\{a\in\A:
+        \sum_{p:\ a_p\notin p\Z_p}1/p<\infty\right\},\qquad
+                  E_1=\pi(\loc).
+\]
+This is the subgroup of \hs. The restriction to $\loc$
+is injective with Borel inverse, since no nonzero kernel
+element lies there.
+
+Consider a standard measure space with factor
+$(U,V)\in\A\times\A_+$ with product Haar law, meaning
+there are probability fibres over that measure. Suppose
+the positive rational pairs $(a,b)$ act by measure-preserving
+maps $D_{a,b}$ inducing $(U,V)\mapsto(aU,bV)$. For a
+measurable label $Z$ in $L$ assume
+\begin{equation}\label{eq:dueq}
+                Z\circ D_{a,b}=(a/b)Z,
+        \qquad (dZ)(q)=Z(dq).
+\end{equation}
+
+\begin{theorem}\label{thm:duhaar}
+Condition on any invariant event of positive measure,
+using a fixed sign of $U_\infty$. Then, conditionally
+on $U,V$, the law of $Z$ is a mixture of Haar measure
+on $L$ and
+\begin{equation}\label{eq:dulift}
+                        \pi\big((U/V)C\big),
+           \qquad C\in\loc .
+\end{equation}
+The mixing proportions and distribution of $C$ are
+independent of $U,V$. In the second alternative the
+actual coefficient is an invariant random variable,
+uniquely determined by $U,V,Z$, and $Z\in E_1$.
+In the first alternative $Z\notin E_1$ almost surely.
+\end{theorem}
+
+Conditioning on an invariant event here means restricting
+the probability on each fibre and normalizing. We will
+prove that its conditional probability is constant on
+each sign separately. Use a sign where this probability
+is positive. The same statement holds on relative powers
+over any invariant factor containing the two variables.
+In particular it applies to differences between two
+conditional copies of an equivariant label.
+% 2026-12-30. Conditional change of a smooth part.
+\section{Resampling the small primes}
+
+For $u\in\A$, the part of $u$ at primes at most $M$
+has a rational content
+\[
+              P_M(u)=\prod_{p\le M}p^{v_p(u_p)} .
+\]
+Take initially $u$ with $u_f\in\whZ$ and
+$u_\infty$ in a compact positive interval $I$ of
+nonzero length. Write $P=P_M(u)$ and $w=u/P$.
+The conditional law at fixed $w$ is uniform counting
+over integers $A$ with
+\begin{equation}\label{eq:dusmooth}
+      p\mid A\ \Longrightarrow\ p\le M,\qquad
+                             A w_\infty\in I .
+\end{equation}
+In fact $w_p$ is a unit for all $p\le M$ and integral
+elsewhere. On the part with any given $P$, division
+by $P$ preserves adelic Haar measure by the product
+formula. The same calculation holds on a measure-preserving
+extension with $w$ replaced by the image under $D_{1/P,1}$,
+taking $u=U$. It is just partition and change of variables,
+so any restrictions on the other variable can be retained.
+
+Under normalized Haar measure in this window, given
+$\epsilon>0$ one can choose $0<c<C<\infty$ so that
+\begin{equation}\label{eq:duwindow}
+            M^c\le1/w_\infty\le M^C
+\end{equation}
+except on a set of probability at most $\epsilon$ for
+large $M$. Indeed
+$\E\log P=\sum_{p\le M}(\log p)/(p-1)=O(\log M)$.
+For the lower tail bound the probability that no
+$p\in(M^{2c},M]$ divides $u$ by the product of the
+$1-1/p$, which tends to $2c$.
+
+Put $R=1/w_\infty$. Uniformly in \eqref{eq:duwindow},
+the points $Aw$ of \eqref{eq:dusmooth} become distributed
+as Haar probability on $I\times\whZ$ in the sense of each
+fixed continuous test. Moreover a frequency $\alpha\in\mathbb T$
+in the summation variable $A$ can be treated using full
+interval sums in place of the smooth sums, with a common
+positive density multiplier bounded away from zero and
+additive error $o(R)$, also after a fixed congruence.
+This follows by the proof of the smooth-sum estimate in
+\sparse, Section 6. To check uniformity, along any sequence
+pass to a subsequence with $\log M/\log R\to b>0$.
+Replacing the threshold by $R^b$ costs $o(R)$ by counting
+multiples of primes between the thresholds and Mertens'
+estimate. The estimate with fixed exponent applies to
+any subinterval by its proof. The density lower bound
+on $I$ follows from the same estimate on subintervals,
+or by the multiple count in that proof. Unit multiplication
+by $w$ on any fixed finite modulus just permutes the
+residue classes.
+
+It follows that every bounded measurable invariant of
+$u$ under positive rational scalings is constant almost
+everywhere on $\A_+$. Indeed on the indicated window
+its integral against any continuous test is unchanged
+by averaging that test over \eqref{eq:dusmooth}. Let
+$M\to\infty$ and then $\epsilon\to0$ to get the product
+of the averages. Exhaust the real half-line and use
+the countably many rational dilates of the window to
+cover all finite parts. Reflection gives the same result
+on the negative half. Using this in each variable proves
+the conditional probability claim of Section 1, also
+for the level sets of any invariant variable.
+% 2026-12-30. A local lift at the numerator.
+\section{A unique lift}
+
+\begin{proof}[Proof of Theorem~\ref{thm:duhaar}]
+Consider the condition
+\begin{equation}\label{eq:duloc}
+                Z\in\pi(U\A).
+\end{equation}
+Whenever it holds there is exactly one lift $z\in U\A$
+of $Z$, since $U\A$ misses every nonzero element of the
+kernel of $\pi$ almost surely. Indeed a fixed nonzero
+rational divided by $U_p$ is nonintegral infinitely often.
+This lift and the condition are Borel on the conull base
+under consideration, by Borel injectivity of
+$(U,x)\mapsto(U,\pi(Ux))$. The condition is invariant
+under both scalings. On it $C=Vz/U$ is an invariant
+adele by uniqueness. Its law is independent of $U,V$.
+Since $C/V$ is an adele, we must have $C\in\loc$
+almost surely. Indeed in an integral window for $V$,
+if a fixed $C$ is a unit on a set of primes of divergent
+reciprocal sum, then independently $p\mid V_p$ at
+infinitely many of those primes almost surely. Conversely,
+for $C\in\loc$, outside a set of primes of finite
+reciprocal sum $v_p(C_p)\ge1$. Almost surely $V_p$ is
+a unit on the exceptional set except at finitely many
+primes, has valuation at most one eventually, and
+$\sum_{p:\ p\mid V_p}1/p<\infty$. Thus $(U/V)C$
+belongs to $\loc$ almost surely. These arguments extend
+by rational dilates to all windows.
+
+On the complement of \eqref{eq:duloc} fix a nonzero
+rational $q$. For each fixed integer $k\ge1$ and almost
+every point with $U_f\in\whZ$,
+\begin{equation}\label{eq:dures}
+          P_M(U)\,\|Z(kq/P_M(U))\|_{\mathbb T}
+                                      \longrightarrow\infty .
+\end{equation}
+Indeed write $(kqZ)(1/P)=(c+r_P)/P$ modulo one with
+$0\le c<1$ and $r_P$ the coherent residue of an element
+$r\in\whZ$. Boundedness along a subsequence would imply
+$r_P\equiv n\bmod P$ with one bounded signed integer
+$n$ on a further subsequence. Thus $r-n$ lies in
+$U_f\whZ$ since the contents exhaust the valuations.
+Changing the real component from $c$ to $c+n$ gives
+a lift of $kqZ$ in $U\A$. This contradicts the
+complement condition, since $U\A$ is a rational subspace.
+
+Test $e(Z(q))$ against a real interval in $U$, a fixed
+residue condition on $U_f$ and any bounded test of $V$
+of finite support in measure. Restrict also by the
+invariant event in the theorem and the complement of
+\eqref{eq:duloc}. We can work on a positive integral
+window in $U$ as above, using $-U$ in the negative case
+and rational rescaling to cover nonintegral coordinates.
+Under resampling, the exponential becomes
+\[
+                           e\big(A Z(q/P)\big).
+\]
+The residue condition fixes a class modulo some $k$,
+since the finite components of $w$ are units on this
+modulus for large $M$. On \eqref{eq:duwindow} the
+absolute value of the normalized resampled sum is at
+most
+\[
+           o(1)+O_{c,C,I,k}\left(
+               \min\left(1,\frac1{P\|Z(kq/P)\|_{\mathbb T}}\right)
+                              \right)
+\]
+by Section 2 and the geometric sum. This holds evaluated
+at the original point since $R$ and $P$ are comparable.
+Use \eqref{eq:dures}, bounded convergence and then
+$\epsilon\to0$. The integral is zero. Fourier uniqueness
+gives conditional Haar law off \eqref{eq:duloc}. Finally
+Haar measure gives zero mass to $E_1$, by independent
+uniform finite residues and the criterion defining
+$\loc$ after a rational adjustment.
+\end{proof}
+% 2026-12-30. A closed convex family of conditional laws.
+\section{Escape in a quotient by a random denominator}
+
+For this section $V$ is uniform on a rectangle
+$J\times\whZ$ with $J$ a compact interval of positive
+length in the positive half-line. Write $\nu_*$ for the
+product of this law and Haar probability on $L$, and
+$\nu_W$ for the law of
+\[
+                      (V,\pi(W/V)),\qquad W\in\loc .
+\]
+Here $W$ is fixed and $W/V\in\loc$ almost surely.
+
+\begin{lemma}\label{lem:duclosure}
+The set of mixtures of $\nu_*$ and the $\nu_W$ is weakly
+closed. In particular for any law in this set, its
+restriction to the complement of $E_1$ in the second
+variable is a constant multiple of $\nu_*$.
+\end{lemma}
+
+\begin{proof}
+Use continuous tests in the first variable, involving
+only finitely many primes, times the character of any
+fixed nonzero rational $q$ in the second. At a prime
+outside the test and the prime support of $q$, the factor
+is
+\[
+  h_p(W)=\int_{\Z_p}e(\{qW_p/v\}_p)\,dv
+  =\begin{cases}
+       1-p^{-a-1}-p^{-a-2} & a=v_p(W_p)\ge0,\\
+       -1/p & a=-1,\\
+       0 & a<-1 .
+    \end{cases}
+\]
+At $W_p=0$ take the value one. This follows by conditioning
+on $v_p(v)$. The unit part after inversion is uniform,
+and the mean at conductor $p$ is $-1/(p-1)$ while that
+at higher conductor is zero. The product formula for
+this expectation follows by almost sure finiteness of
+the nonintegral coordinates of $W/V$.
+
+Consider a weakly converging sequence $\nu_{W_i}$.
+Unless the limit is $\nu_*$, some such test has
+nonvanishing limit. Thus the $W_i$ eventually lie
+in a compact subset of $\A$. Indeed a nonintegral
+component at a large prime costs at least the reduction
+to $1/p$ in absolute value, while escape at the real
+place or at a fixed prime gives decay by the
+Riemann--Lebesgue lemma after inversion of $v$.
+For this last argument approximate the test by products.
+Inversion away from zero sends Haar restrictions to
+absolutely continuous measures, and one can exclude a
+small neighbourhood of zero first.
+
+Pass to a subsequence with $W_i\to W$ in $\A$, so
+outside a fixed finite set $S$ all coordinates are
+integral. We must have $W\in\loc$, since otherwise the
+product over arbitrarily long fixed initial sets of
+primes already gives decay in the limit. Pass also to
+a limit of the tail multipliers
+$\prod_{p\notin S}h_p(W_i)$. It is between zero and
+$\prod_{p\notin S}h_p(W)$ by finite truncation. The
+latter product is positive. Their ratio $\lambda$ is
+unchanged on enlarging $S$, by continuity and positivity
+of each of the removed factors. Thus every test with
+$q\ne0$ has limiting integral $\lambda$ times its integral
+for $W$, enlarging $S$ to contain its exceptional primes.
+The limit is $\lambda\nu_W+(1-\lambda)\nu_*$.
+
+Finally the space of probabilities on the compact
+rectangle times $L$ is compact metrizable. Mixtures
+of the original laws are barycentres of probabilities
+on their compact closure. Every such barycentre is
+again a mixture of the same form. Indeed $\lambda$
+above is the mass on $E_1$ in the second variable and
+$W$ on that part is recovered by multiplying the unique
+$\loc$ lift by $V$. These recoveries are Borel, so they
+can be integrated. This proves closedness.
+\end{proof}
+% 2026-12-30. Two independent numerators in one horizontal component.
+\section{Two numerators}
+
+Let there be an intermediate variable $(V,z)$ with law
+$dV\,d\beta_V(z)$ such that $U$ has its independent
+Haar measure over this variable. The dilations act on
+$(V,z)$ by maps independent of $U$. Take two labels
+$Z^-,Z^+$ satisfying \eqref{eq:dueq} on any extensions
+and two bounded nonnegative dilation-invariant weights
+$F^-,F^+$ there. In the following experiment use the
+same $V,z$ and two independent Haar numerators $U,U'$,
+then lift the two triples independently by their
+conditional laws. We restrict to finite rectangles in
+the base when integrating.
+
+\begin{theorem}\label{thm:dutwo}
+Weight this experiment by $F^- F^+$. Given $U,U'$,
+the joint law of $V$ in the window of Section 4 and
+\[
+                   Z^-(U,V,z,\cdot)\ \pm\
+                         Z^+(U',V,z,\cdot)
+\]
+is, up to normalization, a mixture as in
+Lemma~\ref{lem:duclosure}. In particular off $E_1$
+the law of the sum or difference is Haar up to mass,
+also after conditioning on all three adelic variables.
+\end{theorem}
+
+\begin{proof}
+Use arbitrary intervals for the two real numerator
+coordinates avoiding zero, and congruence conditions
+on integral finite parts. Initially change the sampling
+at primes $p>M$ by taking $U'_p=U_p$, leaving the
+remaining coordinates independent. On the two base
+spaces each marginal is unchanged, so the original
+conditional probability kernels can still be used.
+Condition on the ratio $g=U'/U$. This is an id\`ele,
+equal to one past $M$. At a fixed ratio the remaining
+law on $U$ is absolutely continuous with respect to
+adelic Haar measure, with a density depending only
+on $U,g$. This follows from the ordinary change of
+variables at the real place and the finitely many
+primes involved, excluding zeros of measure zero.
+
+For each such $g$ use $U'=gU$ with $U$ now unrestricted.
+The two lifts over the common $V,z$ form a system of
+Section 1. Indeed multiplication by $g$ preserves the
+measure class of Haar measure, and the actions on $V,z$
+are the same. Relative independence therefore respects
+both scalings. Theorem~\ref{thm:duhaar} applies to the
+sum or difference, with the invariant product weight
+by integration of level sets. At each $U$ the coefficient
+in Section 4 can be taken to be $W=UC$, independent of
+$V$. Reinsert the density and integrate over $g,U$.
+This proves the mixture assertion averaged on the
+chosen numerator rectangles for the modified experiment.
+
+As $M$ grows this experiment converges on the tests
+needed here to the independent experiment. Indeed for
+a Fourier test of the sum or difference, integrate out
+the last two lifts. What remains is a product of bounded
+functions of $(U,V,z)$ and $(U',V,z)$, with the base
+restrictions. Approximate each in $L^1$ by a function
+using only finitely many prime coordinates of its own
+numerator. Each error is controlled by its unchanged
+marginal. On the approximants the integrals eventually
+agree exactly. Lemma~\ref{lem:duclosure} proves the
+assertion on the rectangle. Nonintegral numerator windows
+are handled by allowing the corresponding compact
+open sets at the finitely many additional primes in the
+same proof. Finally condition on the two numerators by
+differentiation along countable refining partitions and
+use closedness once more.
+\end{proof}
+% 2026-12-30. Continuous horizontal spectrum.
+\section{A projection onto the horizontal invariants and the base}
+
+Suppose in addition that there is a measure-preserving
+action $T_h$, $h\in\Q$, given on the base by
+$(U,V)\mapsto(U+hV,V)$ and satisfying
+\[
+                 D_{a,b}T_h=T_{ah/b}D_{a,b}.
+\]
+Let $\mathcal I$ denote its invariant sigma algebra,
+which includes $V$, and $\mathcal H=\mathcal I\vee\sigma(U)$.
+Both are preserved by dilations. Theorem~\ref{thm:dutwo}
+applies with $(V,z)$ the invariant factor. Indeed, on
+almost every $V$ the subgroup $\Q V$ is dense in $\A$.
+Its annihilator is zero by self-duality, since an
+annihilating character would have coefficient $x$ with
+$Vx$ in the kernel of $\pi$. Thus the conditional
+probability of any invariant event given $U,V$ is
+constant in $U$, by continuity of translations in local
+$L^1$. Use the invariant algebra modulo null sets for
+an equivalent probability, generated by countably many
+events by separability. Its joint law with $U,V$ therefore
+has the product form required in Section 5. On the
+invariant factor itself the probability law over $V$
+is understood using a window of mass one in $U$.
+
+\begin{lemma}\label{lem:duh}
+The conditional expectation $P_{\mathcal H}$ is on
+almost every $V$ the spectral projection for $T$ to
+$\pi(V\A)\subset L$.
+\end{lemma}
+\begin{proof}
+This is immediate on the range by the ordinary
+translation representation on $\A$ with invariant
+multiplicity. For the converse, on the indicated spectral
+subspace extend $T_h$ to a strongly continuous
+representation $R_t$ of $t\in\A$ with $R_{hV}=T_h$.
+Use the spectral multiplier at $t$ of the unique
+$x\in\A$ such that the spectral character is $\pi(Vx)$.
+This is jointly measurable in $V$ and the character by
+the same injectivity argument as in Section 3. Equivalently
+use the joint spectral theorem with multiplication by
+functions of $V$.
+
+For $f$ in this subspace write
+$G(t,\omega)=(R_t f)(\omega)$ with a jointly measurable
+version. Then $G(u-U(\omega),\omega)$ is invariant in
+$\omega$ for almost every $u\in\A$. Indeed changing
+$\omega$ by $T_h$ subtracts $hV$ in the parameter and
+applies $R_{hV}$ in the output. The assertion follows
+by Fubini on each $V$, using countably many $h$.
+Integrate this invariant field in $u$ against an
+approximate identity at $U(\omega)$. The result is
+$\mathcal H$-measurable and equals the corresponding
+average of $R_t f$ near zero. Strong continuity gives
+convergence to $f$ in $L^2$.
+\end{proof}
+
+Here is an inverse test with no topological quotient
+of $L$ by $E_1$. For an equivariant $Z$ define $A_Z$
+by whether its class has positive mass in the law of
+the second draw over $(V,z)$, allowing its numerator
+to vary with any fixed probability equivalent to Haar
+measure. Equivalently, for a given first draw test
+\[
+      \Pr\{ Z(U,V,z,\cdot)-Z(U',V,z,\cdot)\in E_1
+                   \mid \text{first draw}\}>0 .
+\]
+The event is measurable, independent modulo null sets
+of the equivalent weight on the second numerator, and
+dilation invariant. For the last assertion use the
+equivariance of the conditional laws and rational linearity
+of $E_1$.
+
+\begin{corollary}\label{cor:duproj}
+For bounded invariant $F$, nonzero $q\in\Q$ and any
+bounded base weight $w(U,V)$ of finite support in measure,
+\[
+  P_{\mathcal H}\big(w F e(Z(q))\big)
+    =P_{\mathcal H}\big(w F\one_{A_Z} e(Z(q))\big).
+\]
+Conversely for an invariant event $E$, if the left side
+with $F=\one_E$ vanishes for all such $w,q$, then
+$E\cap A_Z$ is null.
+\end{corollary}
+
+\begin{proof}
+First take $F\ge0$. Form
+$G(U,V,z)=\E(F\one_{A_Z^c}e(Z(q))\mid\mathcal H)$.
+By Theorem~\ref{thm:dutwo} for the difference with
+both weights $F\one_{A_Z^c}$, the integral over $z$ of
+$G(U,V,z)\overline{G(U',V,z)}$ is zero for almost every
+$U,U',V$. Indeed the difference belongs to $E_1$ with
+probability zero under the restriction, by definition.
+Integrate on any pair of equal finite numerator windows
+to see that the average of $G$ there vanishes. A countable
+generating family of windows gives $G=0$ almost everywhere.
+Linearity gives the first assertion.
+
+Conversely, integrate the two draws in $E$ against the
+same strictly positive probability density in the numerator.
+At almost every $V,z$ the nonzero Fourier coefficients
+of the restricted difference law vanish by the hypothesis.
+Thus its mass on $E_1$ is zero by Fourier uniqueness.
+A class atom of the unrestricted law is one of countably
+many such classes for that $V,z$. If $E$ met their union
+in positive conditional mass, one of them would still
+give positive probability to the difference event.
+This proves the converse.
+\end{proof}
+% 2026-12-30. A separability argument permits a prescribed displacement.
+\section{Testing a prescribed displacement}\label{sec:dufixed}
+
+Write $\omega=(U,V,z,\cdot)$ and use
+$P=P_{\mathcal H}$. Given $U,V$ and a point $z$ in the
+fibre over $V$, let the last variable have the conditional
+law over $\mathcal H$. For the two labels and weights of
+Theorem~\ref{thm:dutwo} on this system write $A^-,A^+$
+for the events of Corollary~\ref{cor:duproj}. Both
+projections use the same $\mathcal H$ and the same
+invariant variable $(V,z)$.
+
+\begin{theorem}\label{thm:dufixed}
+Fix $q\ne0$ in $\Q$. For almost every $V$ the following
+formula holds for $U,U'$ outside separate null sets in
+their respective variables. On the left all conditional
+expectations are evaluated using the indicated numerator.
+On the right the last variables are drawn independently
+at $U,U'$ over the same $V,z$.
+\begin{align*}
+ &\int P(F^- e(Z^-(q)))(U,V,z)
+              P(F^+ e(Z^+(q)))(U',V,z)\,d\beta_V(z)\\
+ &\quad=
+   \int \E\left(F^-F^+\one_{A^-}\one_{A^+}
+           \one_{\{Z^-+Z^+\in E_1\}}
+                e\big((Z^-+Z^+)(q)\big)\ \middle|\
+                            U,U',V,z\right)d\beta_V(z).
+\end{align*}
+In particular this holds at $U'=U+hV$ for every fixed
+$h\in\Q$. If both labels and weights are
+$\mathcal H$-measurable in the same system, the integral
+of their phase product conditional on $U,V$ is unchanged
+on restricting to
+\[
+                         Z^-+Z^+\circ T_h\in E_1 .
+\]
+\end{theorem}
+
+\begin{proof}
+By Corollary~\ref{cor:duproj} we can insert both $A$ events
+on the left. Theorem~\ref{thm:dutwo} applied with the
+restricted weights gives the identity for product-almost
+every $U,U'$ at almost every $V$. A null set for that
+product could contain the entire graph of the prescribed
+displacement. We show that the equality admits the
+stronger exceptional set stated.
+
+At fixed $V$ the left side is a pairing of two vector
+fields in the separable space $L^2(\beta_V)$. The right
+side also has this property, using a larger space. To
+see it, fix a probability equivalent to Haar for the
+numerator. At each $z$ list the positive-mass cosets
+of $Z^-$ and $-Z^+$ modulo $E_1$ with this numerator
+law and the corresponding conditional lifts. One can
+use a common random list by drawing infinitely many
+independent samples from the equally weighted mixture
+of the two laws. Keep first occurrences of each class
+of positive mass, testing by the Borel difference relation
+and integration. For almost every auxiliary list every
+positive-mass class occurs. The right side is the pairing
+of the vectors of conditional expectations restricted to
+the individual classes, in $L^2$ of $z$ and the auxiliary
+list with values in $\ell^2$. Indeed the two independent
+draws on the $A$ events have one of these classes almost
+surely, separately for almost every $U$ and almost every
+$U'$. The vector norms are bounded since the sums of
+the absolute values are bounded by the suprema of the
+weights. This construction needs no measurable choice
+of a transversal to the quotient.
+
+Subtract the two pairings by direct sum. A pairing
+$\langle v(U),w(U')\rangle$ in a separable Hilbert
+space which vanishes for product-almost every pair
+vanishes off separate null sets. Indeed use the closed
+linear spans of the two essential ranges. These spans
+are orthogonal, by continuity of the pairing and the
+definition of essential range. This proves the first
+claim, and translation of Haar measure gives the claim
+for fixed $h$. Finally for an $\mathcal H$-measurable
+label its event $A$ is conull by Corollary~\ref{cor:duproj}
+applied with weight one. The last variables are then
+unnecessary, and $T_h$ preserves $z$ by definition.
+\end{proof}
+% Verification worker, 30 December 2026, 16:54 UTC.
+% After Section 6 of two-scalings.tex.
+\section{Which classes occur more than once?}\label{sec:duclasses}
+
+We use the notation of Section 6. A useful special case
+of Section 2 dispenses with a smoothness restriction.
+Take $V$ in a window $\mathcal W=J\times\whZ$ as in
+Section 4, put $P=P_M(V)$, $w=V/P$, $R=1/w_\infty$ and
+restrict to
+\[
+                  G_M=\{M^{1/4}\le R\le M^{1/2}\}.
+\]
+Then $\one_{G_M}$ tends weakly against every integrable
+test to a positive constant on this window. Indeed for
+$n\le M$ the probability that $P=n$ is
+$n^{-1}\prod_{p\le M}(1-1/p)$, so Mertens' theorem and
+the harmonic sum give $e^{-\gamma}/4$, where $\gamma$
+is Euler's constant. The same limit holds given finitely
+many valuations and unit parts, since omitting finitely
+many primes from the product cancels the coprimality
+density in the harmonic sum. This argument applies at
+each fixed real coordinate in $J$. Use cylinder
+approximation and then conditional expectation for tests
+on extensions. On $G_M$ the resampling of $V$ amounts
+to choosing $b\in RJ\cap\Z$ uniformly and moving by
+$D_{1,b/P}$. All these integers are automatically smooth.
+The pair of old and new states is exchangeable, since
+given the divided state the two contents are independent
+uniform draws on this interval.
+
+\begin{proposition}\label{prop:duclass}
+For any equivariant $Z$, almost surely
+\[
+           A_Z=\{Z_h-Z_0\in E_1
+                        \text{ for some }h\in\Q\setminus\{0\}\},
+                    \qquad Z_h=Z\circ T_h .
+\]
+\end{proposition}
+
+\begin{proof}
+First observe that $A_Z$ pulls back unchanged to an
+extension with the same actions and base. Indeed every
+bounded horizontal invariant on the extension projects
+to a horizontal invariant downstairs. Thus the conditional
+law of an original variable given the extended invariant
+algebra is unchanged. For this assertion use a fixed
+strictly positive probability density on the two adelic
+variables, which leaves the conditional probabilities
+over the original system unchanged.
+
+Attach independent fair signs to the classes on $\Q$
+given by $Z_i-Z_j\in E_1$. Denote the sign at $i$ by
+$\sigma_i$. This extension is measurable by a fixed
+enumeration and first occurrences. Translation transports
+the indices by addition and $D_{a,b}$ by multiplication
+by $b/a$, which preserves the prescribed law. In
+particular $\sigma_0$ is dilation invariant. Put
+$E=A_Z^c$. By Corollary~\ref{cor:duproj}, for $q\ne0$,
+\[
+   \one_E \sigma_0 e(Z(q))
+\]
+has zero horizontal projection after any localization
+to a finite base window.
+
+Fix a compact numerator window $K$ and $s\in\{-1,1\}$.
+The following integrals tend to zero:
+\[
+  \int_{\{U\in K,\ V\in\mathcal W\}}
+      \one_{G_M}\one_E \sigma_0 e(-Z(q))
+                \E_{b\in RJ}\sigma_{s b/P}e(Z_{s b/P}(q)).
+\]
+Indeed the second function to be translated can be
+localized to $U\in K+s\mathcal W$. On almost every $V$
+the translation averages kill the spectrum outside
+$\pi(V\A)$ in $L^2$. For any such character $\xi$ use
+$P\|\xi(1/P)\|_{\mathbb T}\to\infty$, by the residue
+proof of \eqref{eq:dures} with $V$ replacing $U$.
+The geometric sum on the interval of length comparable
+to $P$ tends to zero. Apply Lemma~\ref{lem:duh} and
+bounded convergence.
+
+Integrate the signs and exchange the old and new
+states in the resampling. Equivariance turns the last
+integral into
+\[
+  \int_{\{U\in K,\ V\in\mathcal W\}}
+       \one_{G_M}\one_E\one_{\{Z_s-Z_0\in E_1\}}
+                  \E_{b\in RJ} e((Z_s-Z_0)(qP/b)).
+\]
+For $Z_s-Z_0=\pi(C)$ with $C\in\loc$ the inner mean
+converges on $G_M$, pointwise at the fixed state, to
+\[
+             \E_{V'\in\mathcal W}e(\pi(CV/V')(q)).
+\]
+In fact $bw$ becomes Haar in this window for every
+fixed finite set of places, by ordinary interval
+sampling and the unit property of $w$ there. Inversion
+is continuous off zero. Beyond any large cutoff a
+nonzero term in the phase requires $p\mid b$ at a prime
+of the sparse exceptional set of $C$, or $p^2\mid b$
+elsewhere. The costs are $O_J(1/p)$ and $O_J(1/p^2)$
+respectively, also for moving primes by counting
+multiples up to $R\max J$. This gives the limit.
+
+By bounded convergence and the weak limit of
+$\one_{G_M}$, the measure obtained from this last law
+on the indicated event without $G_M$ has every nonzero
+Fourier coefficient zero. It is supported on $E_1$,
+since $CV\in\loc$ and $V'$ is independent Haar in its
+window. Haar nullity forces its mass to be zero.
+Thus $E$ is disjoint modulo null sets from
+$\{Z_s-Z_0\in E_1\}$. Dilations $D_{a,a}$ cover
+nonintegral windows without changing $s$, and the
+other dilations give all nonzero rational displacements.
+
+For the converse fix almost any $V,z$ in the horizontal
+invariant factor. Use the conditional measure with
+unnormalized Haar numerator and probability fibres.
+It is preserved by every $T_h$ by disintegration. The
+positive-mass cosets under an equivalent probability
+are countably many. If the singleton event met one
+of these cosets in positive measure, restrict to a
+compact numerator window retaining positive measure.
+Infinitely many distinct translates of this set would
+be disjoint and contained in a common compact numerator
+window, since one can choose distinct $h$ with $hV$
+in a compact set. Disjointness follows from the singleton
+condition and existence of the shifts from density of
+$\Q V$. This contradicts the finite measure of the
+window and proves the converse.
+\end{proof}
+
+The same argument gives a useful mixed conclusion.
+For two equivariant labels $Z^-,Z^+$ and fixed $h\ne0$,
+\begin{equation}\label{eq:dumixedatom}
+   \{ Z^-+Z^+\circ T_h\in E_1\}
+                     \subset A_{Z^-}\cap T_h^{-1} A_{Z^+}
+                    \quad\text{modulo null sets}.
+\end{equation}
+Indeed assign the signs to the joint classes of the
+tagged labels $Z^-_i$ and $-Z^+_i$. In the first integral
+use $Z^-$ and its sign at zero, and $-Z^+$ with its own
+sign at the translated site. The latter input needs no
+orthogonality assumption. This proves the first inclusion.
+Reverse the roles and translate to obtain the second.
+% 2026-12-30. From a prescribed displacement to an ordinary interval of denominators.
+\section{Resampling at a prescribed displacement}\label{sec:dugrid}
+
+In the next arguments it suffices to have $T_h$ and
+$B_b=D_{1,b}$ with their earlier action on $U,V$ and
+commutation law. All horizontal projections refer to
+Lemma~\ref{lem:duh}. Capital $P$ will now denote an
+integer. We give the transfer details.
+
+Use the event $G_M$ and notation of
+Section~\ref{sec:duclasses}. It allows us to assume
+$M^{1/4}\le R\le M^{1/2}$ at the price of the constant
+$c=e^{-\gamma}/4$ in every fixed integral.
+
+Test on $U\in I$, $V\in J\times E$, where $I$ is a
+rectangle with a bounded real interval and a compact
+open finite part, $J$ a bounded interval a positive
+distance from zero, and $E\subset\whZ$ a residue condition.
+On inserting $\one_{G_M}$ change variables by
+$B_{1/P}$ and call the new denominator $w=V/P$.
+It has integral finite part, unit at all primes through
+$M$. Write $R=1/w_\infty$. Integrals now sum over
+\[
+    P\in R J,\qquad P w_f\in E,\qquad
+                           M^{1/4}\le R\le M^{1/2}.
+\]
+For any $B$-invariant functions $F,G$ and label $Z$
+with $Z\circ B_b=Z/b$ the original integrand
+$F\,T_1(G e(Z(q)))$ becomes
+\begin{equation}\label{eq:dugrid}
+                    F\,(T_PG)\, e((T_P Z)(q/P)).
+\end{equation}
+As usual $T_h$ on functions denotes composition with
+the point map. The new measure is the original measure
+restricted in $U,w$, by the product formula. On a window
+of bounded $U$ measure, the integral of $R$ over this
+range of $w$ is $O_J(1)$ times the window measure, since
+the unit probability is $O(1/\log M)$ and
+$\int dw_\infty/w_\infty=O_J(\log M)$ there. This bound
+will permit errors $o(R)$.
+
+\begin{lemma}\label{lem:duind}
+For bounded $B$-invariant $F,G$,
+\[
+ \E(F\,T_1 G\mid U,V)
+   =\E\big((P_{\mathcal H} F)\,T_1(P_{\mathcal H}G)
+                                                      \mid U,V\big).
+\]
+\end{lemma}
+\begin{proof}
+It suffices to take $P_{\mathcal H}G=0$, since
+$\mathcal H$ is preserved by $B$ and $T$. Localize
+$G$ to a fixed bounded rectangle of $U$ containing
+$I+V$ for the indicated windows. This preserves the
+centering. Sum \eqref{eq:dugrid} without the phase and
+divide by $R$. In the original fibre at $V$ the resulting
+operator acting on $G$ is
+\[
+  R^{-1}\sum_{n}T_{n/P}
+\]
+where $n$ runs over the displayed interval and residue
+conditions for $P$, with $w$ held fixed. This follows by
+undoing $B_{1/P}$ using $B$-invariance. The indices are
+the intersection of an interval with a bounded number
+of classes modulo a fixed $k$. For almost every fixed $V$
+the norm in that fibre tends to zero on $G_M$. Indeed every spectral character
+$\xi\notin\pi(V\A)$ has
+$P\|\xi(k/P)\|_{\mathbb T}\to\infty$ by
+\eqref{eq:dures} with $V$ replacing $U$. Use the
+geometric sum, Lemma~\ref{lem:duh}, and dominated
+convergence against the fixed spectral measure in that
+fibre. The norms of the localized inputs are uniformly
+bounded.
+ 
+To integrate in $w$, observe that there are $\gg_J R$
+choices of $P$ in the real interval, ignoring the
+residue condition. The fibre norm on this interval is
+the same after any of these changes of variables,
+since the maps are isomorphisms of the probability
+fibres together with the unchanged numerator measure.
+Average the bound over these choices and undo the
+changes. Dominated convergence on the original finite
+$V$ window now applies. This gives
+zero for the localized integral after multiplication by
+$c$, proving the identity.
+
+For a general compact open finite window use $P=P_M(kV)$
+with $k$ clearing the denominators. Then $k w_f$ is
+integral and a unit through $M$, the congruence
+conditions are on $Pkw_f$, and the measure bound acquires
+a constant depending on $k$. The spectral test is unchanged
+since $kV\A=V\A$.
+\end{proof}
+% Verification worker, 30 December 2026, 16:55 UTC.
+\section{A reciprocal array with Haar marginals}\label{sec:duarray}
+
+The following estimate is independent of the dynamical
+system. As before $L=\operatorname{Hom}(\Q,\mathbb T)$.
+Take $R\to\infty$ and integer indices $|i|,|j|\le CR$
+for a fixed constant $C$. For a matrix $B$ on these
+indices write
+\[
+    \|B\|_{\rm cut}=R^{-2}
+      \sup_{|a_i|,|b_j|\le1}\left|\sum_{i,j}a_i b_j B_{ij}\right|.
+\]
+
+\begin{lemma}\label{lem:duarray}
+Let $\xi_j$ be random variables in $L\cup\{*\}$,
+with each law restricted to $L$ bounded above by $C$
+times Haar measure. Their joint law is arbitrary.
+For deterministic $|w_{ij}|\le1$ put
+\[
+   B_{ij}=w_{ij}e\big(\xi_j(1/(j-i))\big)
+\]
+with zero entries when $j=i$ or $\xi_j=*$.
+Then $\E\|B\|_{\rm cut}=o(1)$ uniformly in these data.
+\end{lemma}
+
+\begin{proof}
+Cauchy--Schwarz in $i$ leaves the task of proving
+\[
+  R^{-2}\sum_{j,j'} \E\left|R^{-1}
+                   \sum_i B_{ij}\overline{B_{ij'}}\right|=o(1).
+\]
+Write $d=|j-i|$, $d'=|j'-i|$, omitting zero values,
+and use $P^+(d)$ for the largest prime factor, with
+$P^+(1)=1$. Fix $\epsilon>0$ small and
+$0<\delta<\epsilon/10$. Outside a proportion
+\[
+       O_C(1/\log(1/\epsilon))+O_{C,\epsilon}(\delta)+o(1)
+\]
+of the triples, both largest primes exceed $R^\epsilon$
+and their logarithms differ by more than $3\delta\log R$.
+Indeed at fixed $i$, count prime divisors of $d$ between
+$R^\epsilon$ and $R^{1/4}$. The mean is
+$\log(1/\epsilon)+O_C(1)$ and the variance is bounded by
+the mean plus $o(1)$, by counting residue classes to
+within one. The same holds for $d'$. To bound close
+pairs, sum $O_C(1/(pq))$ for primes above $R^\epsilon$
+up to $2CR$ with $|\log p-\log q|\le3\delta\log R$,
+by independence of $j,j'$ at fixed $i$. The inner
+reciprocal sum is $O_\epsilon(\delta)+o(1)$ by Mertens'
+estimate.
+
+Partition the remaining triples into finitely many
+deterministic sets, interchanging $j,j'$ if necessary,
+on each of which for some fixed $\alpha>\delta$,
+\[
+             P^+(d)>R^\alpha,\qquad
+             P^+(d')\le R^{\alpha-\delta}.
+\]
+One can use the grid of exponents in $\delta\Z$.
+Fix one such set and $j,j'$. We show the contribution
+of its $i$-sum has expected absolute value $o(1)$,
+uniformly in the columns, even taking a supremum over
+$\xi_{j'}\in L$.
+
+For the first column take Haar law by domination.
+Represent its character by an independent real part
+uniform on $[0,1)$ and integral finite parts independently
+Haar on $\Z_p$. Condition on the real part and the
+coordinates at primes at most $R^\alpha$. For a fixed
+second character the normalized sum has conditional mean
+zero, since each surviving denominator $d$ has a fresh
+prime acting through a nontrivial character. Changing
+the first character at one such $p$ changes the sum by
+$O_C(1/p)$, since $p\le 2CR$ and $p\mid j-i$ is required.
+The sum of squared change bounds is $O_C(R^{-\alpha})$.
+Thus for fixed $t>0$ the probability of magnitude
+exceeding $t$ is at most $4\exp(-c_C t^2R^\alpha)$.
+Indeed reveal the independent coordinates successively
+in the real and imaginary parts. A centred martingale
+increment bounded by $b$ has conditional exponential
+moment at parameter $s$ at most $\cosh(sb)\le e^{s^2b^2/2}$
+by convexity. Iterate and optimize.
+
+For the second character one needs only the residues
+modulo powers of $p\le R^{\alpha-\delta}$ up to $2CR$,
+giving $\exp(O_C(R^{\alpha-\delta}\log R))$ choices.
+Its real representative in $[0,1)$ costs at most
+$O_C(\log R/R)$ in the sum by comparison with zero.
+The union bound therefore permits the claimed supremum.
+Boundedness gives the expectation estimate. Summing the
+finitely many pieces and letting first $\delta$, then
+$\epsilon$, decrease to zero finishes the proof.
+\end{proof}
+% 2026-12-30. A fixed coupling with one oscillatory endpoint.
+\section{One moving evaluation at displacement one}\label{sec:duone}
+
+Retain the actions of Section~\ref{sec:dugrid}. Say that
+$F$ is measurable on the join of the base and the
+$B$-invariants when it is measurable with respect to
+$\sigma(U,V)$ and all functions invariant under $B_b$
+for every positive rational $b$.
+
+\begin{lemma}\label{lem:duone}
+Let $Z\circ B_b=Z/b$ and assume that given $U,V$ the
+law of $Z$ off $E_1$ is bounded by a fixed multiple of
+Haar measure. Take bounded $F,G$ on the join just
+described. For $q\ne0$ put $H=G e(Z(q))$. Then
+\[
+ \E(F\,T_1 H\mid U,V)
+     =\E((P_{\mathcal H} F)\,T_1(P_{\mathcal H} H)\mid U,V).
+\]
+Both sides vanish if $G$ is supported on $Z\notin E_1$.
+\end{lemma}
+\begin{proof}
+On $Z\in E_1$ the coordinate
+$W=V(\pi|_{\loc})^{-1}(Z)$ is $B$-invariant.
+The phase is a measurable function of $V,W$. Hence on
+this part the result follows from Lemma~\ref{lem:duind},
+which extends to functions on the join by multiplying by
+base weights and bounded approximation. For the remaining
+part, to show vanishing of both sides it suffices to
+show it on the left with $B$-invariant $F,G$, since
+$P_{\mathcal H}F$ then remains $B$-invariant and
+$T_1$ preserves $\mathcal H$. We absorb the indicator
+of $Z\notin E_1$ in $G$.
+
+Use the resampling formula \eqref{eq:dugrid}.
+Average also over integers $i\in[1,\epsilon R]$ in a
+fixed progression $0\bmod k$ and translate the state
+by $T_i$. Choose $k$ divisible enough that $iw_f$
+preserves the finite part of the numerator window
+by addition. On the real interval the boundary error
+is $O(\epsilon)$ after integration, by the bound on
+the integral of $R$. Thus we may keep this same
+window in the resulting integrals. With $j=i+P$ the
+transformed expression at $w$ is
+\[
+            (T_iF)(T_jG)\ e\big((T_j Z)(q/(j-i))\big).
+\]
+The interval and congruence restrictions for $i,P$
+are deterministic pair weights at fixed $w$. On the
+window of integration at fixed $w$, each $q T_j Z$,
+with a star assigned on $T_j Z\in E_1$, has its law
+off the star bounded by a fixed multiple of Haar
+after normalization. In fact $T_j$ simply moves the
+numerator window and $q$ is a nonzero rational.
+This use of the marginal hypothesis requires no
+independence in $j$.
+
+Apply Lemma~\ref{lem:duarray} conditionally at $w$.
+The averaged sum over $P$ costs $o(R)$ for fixed
+$\epsilon,k$, since the normalization in $i$ divides
+by $\gg_{\epsilon,k}R$. Integrate in $w$, send
+$\epsilon\to0$, then remove the constant $c$ from
+Section~\ref{sec:dugrid}. This proves the lemma.
+\end{proof}
+% 2026-12-30. Projection with a recurrent class on either side.
+\section{The characteristic factor on recurring classes}
+
+Return to the two scalings and translations on a
+single system. For bounded invariant weights $F^\pm$,
+equivariant labels $Z^\pm$ and $q\in\Q^\times$ put
+\[
+         f=F^- e(Z^-(q)),\qquad g=F^+ e(Z^+(q)).
+\]
+Write $A^\pm=A_{Z^\pm}$ and $P=P_{\mathcal H}$.
+
+\begin{theorem}\label{thm:duprojpair}
+For every $h\in\Q^\times$ we have the exact identity
+\begin{align*}
+ \E(f\,T_hg\mid U,V)
+    &=\E((Pf)\,T_h(Pg)\mid U,V)\\
+    &\quad+\E\big((f\one_{(A^-)^c})\,
+                  T_h(g\one_{(A^+)^c})\mid U,V\big).
+\end{align*}
+By Theorem~\ref{thm:dufixed} the first term uses only
+conditional draws whose sum of labels belongs to $E_1$.
+By Proposition~\ref{prop:duclass} the second uses only
+classes occurring once along the horizontal orbit, in
+each of the respective processes. In particular all
+terms with exactly one recurring class vanish. In fact,
+putting $\Xi=Z^-+T_h Z^+$, we have
+\begin{equation}\label{eq:duoff}
+ \E\big(\one_{A^-\cup T_h^{-1}A^+}\one_{\Xi\notin E_1}
+                        f\,T_hg\mid U,V\big)=0 .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+It suffices to work at $h=1$, by dilations and exchange
+of the endpoints, allowing the corresponding change of
+$q$. First suppose $f$ is supported on $A^-$. On an
+extension attach an independent sequence of reference
+labels $L_i$ drawn as follows. Given $V,z$, draw an
+independent numerator from a fixed probability equivalent
+to Haar and then a conditional state at this numerator
+and $V,z$. Take the value of $Z^-$ there. All reference
+draws are independent of the original state conditionally
+on $V,z$. They are held fixed by $T$ and divided by
+$b$ under $B_b$. This preserves the prescribed measures
+because $B_b$ leaves the numerator fixed. No action of
+the first scaling is needed on this extension.
+
+Almost surely on $A^-$ there is a first $i$ such that
+$Z^--L_i\in E_1$. Denote this event of first occurrence
+by $D_i$. Each $D_i$ is contained in $A^-$ modulo null
+sets by the conditional sampling law. It is $B$-invariant, and on it
+$W_i=V(\pi|_{\loc})^{-1}(Z^--L_i)$ is $B$-invariant as
+well. Thus on $D_i$ we can write
+\[
+   f\one_{D_i}=f_i e(L_i(q)),\qquad
+   f_i=\one_{D_i} F^- e\big(\pi(W_i/V)(q)\big).
+\]
+Here $f_i$ is in the join of Lemma~\ref{lem:duone}.
+For each fixed $i$ the label $L_i+Z^+$, with no
+restriction to $D_i$, has conditional law off $E_1$
+bounded by Haar given $U,V$. This is
+Theorem~\ref{thm:dutwo}, integrating the independent
+numerator with its chosen density. Since $L_i$ is
+translation invariant, move its exponential to the
+other endpoint and apply Lemma~\ref{lem:duone} with
+$Z=L_i+Z^+$. This projects both factors in the product
+$(f\one_{D_i})T_1g$ onto the extended horizontal factor.
+Indeed the moved exponential can be taken through both
+projections. Moreover on $D_i$ we have
+$\Xi\notin E_1$ precisely when $T_1(L_i+Z^+)\notin E_1$.
+The vanishing part of Lemma~\ref{lem:duone} therefore
+gives \eqref{eq:duoff} with the first restriction $D_i$.
+
+Summing over $i$ gives the identity for this restriction.
+The extended horizontal projection on original functions
+is the original projection. To see this, the conditional
+expectation of any bounded translation invariant upstairs
+is translation invariant downstairs by equivariance.
+One can multiply also by functions of $U,V$, proving
+the assertion by testing against generators of the
+extended horizontal factor. The convergence of the sum
+is in local $L^1$ by disjointness. The same conclusion
+holds with the second endpoint restricted to $A^+$ by
+exchanging endpoints and using the negative displacement
+version of Lemma~\ref{lem:duone}. Its proof uses
+$j=i-P$ with the negative sign absorbed into $q$.
+Finally the projections vanish on the complements by
+Corollary~\ref{cor:duproj}, giving the formula.
+\end{proof}
+% 2026-12-30. A relative compact extension in the two-scaling system.
+\section{Relative kernels}\label{sec:dukernels}
+
+Let $\BB$ be any factor preserved by the actions,
+containing $\sigma(U,V)$. Form the relatively independent
+square $\Omega=X\times_{\BB}X$, using the conditional
+probabilities $\mu_b$ on the fibres. It carries the same
+actions diagonally. On any such space $Y$ use
+$\mathcal H_Y=\sigma(U,V)\vee\mathcal I_Y(T)$.
+Write $\BB^+$ for the factor generated over $\BB$
+by the images of bounded functions under kernels
+measurable on $\mathcal H_\Omega$,
+\[
+           Kf(x)=\int K(x,x')f(x')\,d\mu_{b(x)}(x').
+\]
+Use bounded kernels, localizing to finite base windows
+whenever necessary. This factor is preserved by both
+actions. In what follows $P_\BB$ denotes conditional
+expectation. For any bounded $f$,
+\begin{equation}\label{eq:dukernel}
+  P_{\BB^+}f=0
+       \quad\Longleftrightarrow\quad
+  P_{\mathcal H_\Omega}(f\otimes\bar f)=0 .
+\end{equation}
+
+Indeed one implication follows from orthogonality
+to the kernel images. For the converse, on the relative
+power with variables $x,x_1,\ldots,x_r$ take the operator
+$L$ from functions of the last $r$ variables to functions
+of $x$ with kernel $\prod_i K_i(x,x_i)$, with all $K_i$
+horizontal. Then $LL^*$ has horizontal kernel on $\Omega$.
+This uses closure under products, pullbacks and projection
+under a factor map, the last because invariant functions
+project to invariant functions and base weights pass through
+the projection. Thus the right side of \eqref{eq:dukernel}
+implies $L^*f=0$ by its squared norm on each finite
+base window. This proves orthogonality to products of
+kernel images, allowing conjugates. The constant kernel
+includes $\BB$ in this algebra, which proves the claim.
+
+For a label $Z$ let
+\[
+  A_Z^{\BB}=\{x:\mu_{b(x)}
+      \{x':Z(x)-Z(x')\in E_1\}>0\}.
+\]
+The superscript always means conditioning on that factor
+at the \emph{same} base point. The unsuperscripted $A_Z$
+uses varying numerators as in Section 6. For equivariant
+$Z$ the event $A_Z^\BB$ is dilation invariant and
+\begin{equation}\label{eq:dureltest}
+  E\cap A_Z^\BB\text{ is null}\quad\Longleftrightarrow\quad
+  P_\BB(\one_E e(Z(q)))=0\quad\text{for all }q\in\Q^\times
+\end{equation}
+for each dilation-invariant event $E$. In fact on
+$\Omega$ with both copies in $E$, the difference label
+has conditional Haar law up to mass off $E_1$ given
+$U,V$, by Theorem~\ref{thm:duhaar}. Its mass on $E_1$
+is obtained by integrating the sum of squares of the
+restricted class masses in a fibre. This vanishes exactly
+on the left. Conversely the Fourier coefficients of
+the difference law on every finite base window are the
+squared norms of the corresponding projections there.
+If all the nontrivial ones vanish the law has no mass on
+$E_1$, proving the equivalence. In particular for every
+bounded dilation-invariant $F$ and $q\ne0$,
+\begin{equation}\label{eq:durelatom}
+    P_\BB(F e(Z(q)))=P_\BB(\one_{A_Z^\BB}F e(Z(q))).
+\end{equation}
+By testing invariant differences of events in
+\eqref{eq:dureltest}, these events increase as the factors
+increase, and at countable increasing joins the event is
+the union modulo null sets. Use nested projections and
+martingale convergence on finite base windows.
+
+\begin{lemma}\label{lem:dupsd}
+Given an equivariant $Z$ there is a dilation-invariant
+real symmetric kernel $0\le K\le1$ on $\Omega$, positive
+semidefinite on almost every fibre of $\BB$, such that
+\begin{align*}
+  K(x,x')>0 &\ \Longleftrightarrow\
+                 (x,x')\in A_{Z(x)-Z(x')},\\
+  a(x):=\int K(x,x')\,d\mu_{b(x)}(x')&>0\ \Longleftrightarrow\ x\in A_Z^{\BB^+}.
+\end{align*}
+The event in the first line uses the translations on
+$\Omega$.
+\end{lemma}
+
+\begin{proof}
+Let $W=Z(x)-Z(x')$. On $\Omega$ attach independent fair
+signs to the classes of the $W_h$ modulo $E_1$ as in
+Section~\ref{sec:duclasses}. Denote the extended system by
+$\widetilde\Omega$, the sign at zero by $\sigma$ and
+its horizontal projection by $P\sigma$. Set
+\[
+              K=\E(\sigma\,P\sigma\mid\Omega).
+\]
+This is dilation invariant. We verify positivity and
+support using the following approximation to $P$.
+
+On integral denominator windows take $P_M=P_M(V)$
+as in Section 2. Average $T_{n/P_M}$ over
+$1\le n\le\epsilon P_M$ with $k\mid n$, first letting
+$M\to\infty$ with fixed $\epsilon,k$ and then
+$\epsilon\downarrow0$ and $k$ increasing through factorials.
+Use zero when the range is empty. These averages approximate
+the horizontal projection strongly in the iterated sense.
+Indeed on the perpendicular space they tend to zero by
+the geometric sum in Section~\ref{sec:duclasses}. On the
+horizontal space they move $U$ by a real number bounded
+by $\epsilon V_\infty$ and a finite part in $k\whZ$,
+fixing the invariant variable. Use continuity of translations
+on the numerator, or first approximate by compactly
+supported continuous functions times invariants. Localize
+bounded inputs by enlarging the numerator window to contain
+all these translates. Simultaneous dilations cover the
+other windows.
+
+Consequently $K$ is a local $L^2$ limit of averages of
+\[
+ \E(\sigma\, T_h\sigma\mid\Omega)
+     =\one_{\{(T_h Z-Z)(x)-(T_h Z-Z)(x')\in E_1\}},
+ \qquad h=n/P_M .
+\]
+Each is a symmetric positive semidefinite kernel, as
+the form on a fibre is the sum of squared integrals over
+the positive-mass classes of $T_hZ-Z$. The choice of
+$h$ depends only on the base. These properties and the
+bounds $0\le K\le1$ pass to the limit, for instance by
+subsequence convergence in fibre $L^2$. This also gives
+vanishing on the complement of $A_W$ by
+Proposition~\ref{prop:duclass}.
+
+For the converse let $E=\{K=0\}$. The same approximants
+with the translated input multiplied by $\one_E$ give
+\[
+        0\le \E(\sigma\,P(\one_E\sigma)\mid\Omega)
+                                                      \le K .
+\]
+Multiplying by $\one_E$ and integrating on any finite
+base window gives $P(\one_E\sigma)=0$ by the squared
+norm identity. Now Lemma~\ref{lem:duind} applied to
+$\one_E\sigma$ and $\sigma$ gives
+$\one_E\one_{\{W_1-W_0\in E_1\}}=0$ almost surely after
+averaging the signs. For negative displacement use the
+same lemma with the inputs exchanged and translate.
+Dilation gives every nonzero rational displacement.
+Proposition~\ref{prop:duclass} proves the first assertion.
+
+Finally $D=\{a=0\}$ is dilation invariant. On $D\times_\BB D$
+the kernel vanishes almost surely, so $A_W$ is absent there.
+Apply Corollary~\ref{cor:duproj} on $\Omega$ with weight
+$\one_D\otimes\one_D$ and label $W$. Equations
+\eqref{eq:dukernel} and \eqref{eq:dureltest} show that
+$D\cap A_Z^{\BB^+}$ is null. Conversely take
+$D'=(A_Z^{\BB^+})^c$. The same two equations and the
+converse of Corollary~\ref{cor:duproj} imply $K=0$ on
+$D'\times_\BB D'$. Positivity of its quadratic form then
+gives $\int_{D'}a=0$ on every base window, as claimed.
+\end{proof}
+% 2026-12-30. A relative projection theorem.
+\section{A relative projection at fixed displacement}\label{sec:durelative}
+
+Use the labels and functions of Theorem~\ref{thm:duprojpair}.
+Fix $h\in\Q^\times$ and set
+\[
+        A=A_{Z^-}^{\BB^+},\qquad A'=A_{Z^+}^{\BB^+},
+        \qquad \Xi=Z^-+T_h Z^+,\qquad Q=P_{\BB^+}.
+\]
+Use $A_\Xi^\BB$ for the same conditional mass test even
+though $\Xi$ need not be equivariant.
+
+\begin{theorem}\label{thm:durelp}
+For every factor $\BB$ as in Section~\ref{sec:dukernels},
+\begin{align}
+ P_\BB(f\,T_hg)
+   &=P_\BB((Qf)\,T_h(Qg))+
+           P_\BB\big((\one_{A^c} f)T_h(\one_{(A')^c}g)\big),
+                                                  \label{eq:durproj}\\
+ P_\BB((Qf)\,T_h(Qg))
+   &=P_\BB\big(\one_A\one_{T_h^{-1}A'}\one_{A_\Xi^\BB}
+                                               f\,T_hg\big).
+                                                  \label{eq:dursum}
+\end{align}
+In particular the second line requires a conditional
+class atom of the sum over the \emph{preceding} factor.
+\end{theorem}
+
+\begin{proof}
+Use Lemma~\ref{lem:dupsd} for $Z^-$ and its kernel
+$K$. For a bounded $\Psi$ on $X$, positivity gives
+\begin{equation}\label{eq:ducs}
+  |P_\BB(a\Psi)|^2
+    \le \int K(x,x')\Psi(x)\overline{\Psi(x')}
+                             \,d\mu_b(x)\,d\mu_b(x').
+\end{equation}
+This is Cauchy--Schwarz with the constant function,
+whose squared kernel norm is at most one. The inequality
+also holds on any extension if we pull back $K$ in the
+two coordinates. Indeed the kernel then factors through
+fibrewise conditional expectation.
+
+Suppose first $Qg=0$. Take $\Psi=f\,T_hg$.
+On $\Omega$ the right side of \eqref{eq:ducs} concerns
+the two functions $K(f\otimes\bar f)$ and $g\otimes\bar g$
+at displacement $h$. The first is supported on the
+recurring event for its difference label. The second has
+zero horizontal projection by \eqref{eq:dukernel}.
+Theorem~\ref{thm:duprojpair} therefore gives zero after
+integrating the right side over any finite base window.
+Here and below, conditioning on the base is enough because
+the right side of \eqref{eq:ducs} is nonnegative.
+
+For general $g$ take $Y=X\times_{\BB^+}X$ with
+coordinates $x,y$ and set $g_*=g(x)-g(y)$. Then
+\[
+             P_{\BB^+(Y)}g_*=0 ,
+\]
+where the step on $Y$ starts from the original $\BB$.
+Indeed, if $Qg_0=0$ then $g_0(x)$ and $g_0(y)$ project
+to zero for that step by \eqref{eq:dukernel}. On the
+square of $Y$ over $\BB$ the tensor for either is the
+pullback of its original tensor and horizontal projection
+commutes with pullback. This follows by testing against
+horizontal functions upstairs, which project to horizontal
+functions downstairs. Apply this to $g_0=g-Qg$, noting
+that $(Qg)(x)=(Qg)(y)$.
+
+Use \eqref{eq:ducs} on $Y$ with
+$\Psi=f(x)T_hg_*$. Expand $g_*\otimes\bar g_*$ into
+four terms. In each, the first input still has a recurring
+class, since its equality at some nonzero displacement
+pulls back unchanged. Apply Theorem~\ref{thm:duprojpair}
+to each term and sum. The second projections add to
+zero by \eqref{eq:dukernel} on $Y$. Thus
+\[
+                 P_\BB\big(a f\,T_h(g-Qg)\big)=0
+\]
+after integration in $y$, using the equivariance of
+conditional measures. Replace $f$ by
+$f\one_A\min(n,1/a)$, with value zero when $a=0$.
+This changes only the bounded invariant weight.
+Let $n\to\infty$. Lemma~\ref{lem:dupsd} gives
+\[
+     P_\BB(\one_A f\,T_hg)
+        =P_\BB\big((Q f)\,T_h(Qg)\big)
+\]
+by \eqref{eq:durelatom} and the tower property.
+The corresponding result holds on restricting the other
+input, by reversing the displacement. The two results
+also apply with both restrictions, proving
+\eqref{eq:durproj} and the second line without
+$\one_{A_\Xi^\BB}$.
+
+To insert that indicator, let $Y=X\times_\BB X$
+with variables $x,y$. Apply \eqref{eq:ducs} on $Y$
+with the kernel pulled back from the first copy and
+\[
+       \Psi=f(x)\,(T_h g)(x)\,
+                 \one_{\{\Xi(x)-\Xi(y)\notin E_1\}} .
+\]
+We explain how to handle the last restriction, including
+its dependence on $y$. For each $n$ draw $n$ independent
+conditional copies $y_1,\ldots,y_n$ over $\BB$ and use
+the product of the $n$ restrictions in place of the one
+displayed. On this extended space attach independent
+fair signs per class and per $\ell$, using the two
+tagged processes
+\[
+  T_i(Z^-(x)-Z^-(y_\ell)),\qquad
+  -T_i(Z^+(x)-Z^+(y_\ell)),\qquad i\in\Q .
+\]
+For the $\ell$th pair the expectation of one minus
+the product of the signs at the first site $0$ and
+the second site $h$ is the required indicator. Products
+of these expressions expand into products of invariant
+weights at the two endpoints. On the relative square
+of this marked extension use independent marks on the
+two copies. Consequently \eqref{eq:duoff} applies with
+$K$ in the first weight and difference labels in $x,x'$.
+Integrating the marks gives zero for the integral of
+the right side of \eqref{eq:ducs} restricted to
+$\Xi(x)-\Xi(x')\notin E_1$ on any finite base window.
+Here the signs at index zero are invariant under
+dilations, as the displacements are permuted and the
+two tags are scaled by the same factor.
+
+Integrate out the $y_\ell$ in each copy. Their product
+of indicators yields $(1-p(x))^n$, where
+$p(x)=\mu_{b(x)}\{y:\Xi(x)-\Xi(y)\in E_1\}$, and
+likewise for $x'$. Let $n\to\infty$. With these limits
+inserted, the pairs with $\Xi(x)-\Xi(x')\in E_1$
+have measure zero by definition of $p$. Thus the
+\emph{whole} right side of \eqref{eq:ducs} for
+$\Psi=\one_{(A_\Xi^\BB)^c}f\,T_hg$ integrates to zero.
+Remove $a$ on $A$ as before and include the second
+restriction in $g$ to obtain \eqref{eq:dursum}.
+\end{proof}
+
+Start the tower at $\BB_0=\sigma(U,V)$, use this kernel
+step at successors and join at limits. Denote the stable
+factor by $\mathcal D$. It is reached at a countable
+ordinal, since strict successor increases would otherwise
+give an uncountable orthogonal family for an equivalent
+probability measure.
+
+\begin{corollary}\label{cor:dutower}
+In the base conditional average of $f\,T_hg$, decompose
+each endpoint by the first stage at which its label has
+a conditional class atom. Include the possibility of no
+such stage. Terms with different stages are zero. At
+stage zero the label must belong to $E_1$. At any
+successor stage $\alpha+1$ the contribution is unchanged
+if one requires $\Xi$ to have a conditional class atom
+over $\BB_\alpha$. The only term not covered by these
+descriptions has both classes diffuse over $\mathcal D$.
+\end{corollary}
+
+\begin{proof}
+Stage zero follows from Theorem~\ref{thm:duhaar} and
+Haar nullity of each class. The event of a first stage
+is dilation invariant, and countable limit stages have
+zero first mass by \eqref{eq:dureltest}. For different
+stages take the earlier one and use
+\eqref{eq:durproj} there, with the two first-stage
+events included in the weights. For equal successor stages use
+\eqref{eq:dursum} at the same step. If the earlier
+stage is zero, use both identities at the first step.
+On the part where one label is in $E_1$, the class of
+$\Xi$ is that of the other label. Only countably many
+classes of $\Xi$ have positive mass given the base.
+The other label off $E_1$ has conditional Haar law up
+to mass given this same base, also after translation.
+It hits none of these countably many classes almost
+surely. This settles the remaining case.
+\end{proof}
+% Verification worker, 30 December 2026, 17:02 UTC.
+% Uses the single-label theorem, the resampling window and Lemma duarray.
+\section{Prediction from ratios in arbitrarily small windows}
+\label{sec:dugerm}
+
+We give a further inverse estimate, also for the two
+singleton classes. Only the opposite \emph{labels}
+enter the predictor. Their accompanying bounded
+functions can be arbitrary dilation invariants.
+
+Write $\mathcal R=\R^\times\times\prod_p\Q_p^\times$
+with the product topology. The coordinatewise ratio of
+two independent Haar adeles belongs to $\mathcal R$
+almost surely. It need not be an id\`ele. Use two
+equivariant labels $Z^-,Z^+$ as in Section 6. For an
+open cylinder $O\subset\mathcal R$ define
+\[
+ \mathcal B_O
+  =\sigma\left(U,V,\,
+       \one_{\{(U+tV)/U\in O\}}Z^-_t:\ t\in\Q\right),
+                 \qquad Z^\pm_t=Z^\pm\circ T_t .
+\]
+Here the masked label is zero off its indicated event.
+This factor is preserved by both dilations since
+$t$ is reindexed by $b/a$ under $D_{a,b}$. Let
+\[
+      \alpha_O(\omega)=
+        \Pr\big\{Z^+(\omega)-Z^+(\omega')\in E_1
+                 \ \big|\ \omega\big\},
+      \qquad \omega'\sim\mu_{\mathcal B_O(\omega)} .
+\]
+This function is dilation invariant. For a dilation
+invariant event $E$ write
+\[
+       \beta_O^\pm(E)=
+         \E(\one_E\alpha_O\mid U,V)
+                  \quad\text{on }\{\pm U_\infty>0\}.
+\]
+These are constants by base ergodicity in Section 2.
+
+\begin{theorem}\label{thm:dugerm}
+Let $|F^\pm|\le1$ be dilation invariant and
+$f=F^- e(Z^-(q)),\,g=F^+ e(Z^+(q))$, $q\in\Q^\times$.
+For $h\in\Q^\times$ put
+$\lambda=U/(U+hV)$ and $\sigma=\operatorname{sgn}(U_\infty+hV_\infty)$.
+Almost everywhere on $\{\lambda\in O\}$,
+\begin{equation}\label{eq:dugerm}
+ \left|\E\big(f\, T_h(g\one_E)\mid U,V\big)\right|^8
+                  \le \beta_O^\sigma(E) .
+\end{equation}
+The reverse bound uses the two labels interchanged,
+the reciprocal ratio and the sign of $U_\infty$.
+\end{theorem}
+
+\begin{proof}
+By dilation take $h=s\in\{1,-1\}$, adjusting $q$.
+Use a numerator rectangle $K$ and denominator rectangle
+$\mathcal W=J\times E_0$ of finite positive Haar measures,
+$J$ compact in the positive reals and $E_0\subset\whZ$
+compact open. Take them sufficiently small that
+$\lambda\in O$ and the indicated sign is fixed,
+with these conditions persisting on a slight enlargement
+in the real numerator. Such rectangles after simultaneous
+rational scaling cover the stated region up to null sets.
+We will prove the same bound for the normalized integral
+on each such rectangle. Refinement then gives
+\eqref{eq:dugerm} by differentiation.
+
+Use the event $G_M$ of Section~\ref{sec:duclasses}
+and normalize on the resulting window. This does not
+change the limiting integral by the weak convergence
+there. At $V$ write
+\[
+     P=P_M(V),\quad w=V/P,\quad R=1/w_\infty,\quad
+     \mathcal D=\{b\in RJ\cap\Z:bw_f\in E_0\}.
+\]
+Resampling by $D_{1,b/P}$ for uniform $b\in\mathcal D$
+preserves the restricted measure. Indeed it resamples
+exactly the possible contents, with the finite window
+now included. We have $|\mathcal D|\asymp_{\mathcal W} R$
+by counting fixed residue classes. Also translate the
+state by $T_{i/P}$ with $i\in\mathcal J=[1,\epsilon R]\cap k\Z$,
+where $k$ is a fixed integer divisible enough that
+$i w_f$ preserves the finite part of $K$. The real
+boundary cost in the normalized integral is
+$O_K(\epsilon)$. With $j=i+s b$, the resulting array is
+\[
+   \E_{i\in\mathcal J,\ b\in\mathcal D}
+       F^-_{i/P}\,F^+_{j/P}\one_E\circ T_{j/P}\,
+         e\big((Z^-_{i/P}+Z^+_{j/P})(sqP/(j-i))\big).
+\]
+For sufficiently small fixed $\epsilon$, on the entire
+window we have
+\[
+       \frac{U+i w}{U+jw}\in O,\qquad
+       \operatorname{sgn}(U_\infty+jw_\infty)=\sigma
+\]
+for every such entry, by using $bw\in\mathcal W$.
+Thus the row label in that entry is measurable with
+respect to $\mathcal B_j=T_{j/P}^{-1}\mathcal B_O$.
+This notation concerns a fixed $V$, whose fibre
+carries Haar numerator and probability conditional laws.
+% Verification worker, 30 December 2026, 17:03 UTC.
+Work conditionally at almost every fixed $U,V$ in the
+rectangle. Cauchy--Schwarz in the state and $i$ removes
+the first endpoint function. The square of the modulus
+of the mean is then bounded by
+\begin{equation}\label{eq:dugpair}
+  \frac{1}{|\mathcal J|\,|\mathcal D|^2}
+       \sum_{j,j'}\E_\omega
+          \left|\sum_{i\in I(j,j')} a_i(\omega) r_i(\omega)\right| ,
+\end{equation}
+where $I(j,j')$ consists of $i\in\mathcal J$ with
+$s(j-i),s(j'-i)\in\mathcal D$. Put
+$d_i=sqP/(j-i)$, $d'_i=sqP/(j'-i)$ and
+\[
+ \begin{split}
+     a_i&=e\big(Z^-_{i/P}(d_i-d'_i)\big),\\
+     r_i&=(\one_E\circ T_{j/P})(\one_E\circ T_{j'/P})
+                e\big(Z^+_{j/P}(d_i)-Z^+_{j'/P}(d'_i)\big).
+ \end{split}
+\]
+We have dropped $F^+_{j/P}\overline{F^+_{j'/P}}$ after
+taking absolute values. Each $a_i$ is measurable on
+both $\mathcal B_j$ and $\mathcal B_{j'}$.
+
+Partition the triples as in Lemma~\ref{lem:duarray},
+discarding an arbitrarily small proportion of the
+$O(R^3)$ triples. This is allowed since
+$|\mathcal J|\,|\mathcal D|^2\gg_{\epsilon,k,\mathcal W}R^3$.
+On a piece with
+$P^+(|j-i|)>R^u$, $P^+(|j'-i|)\le R^{u-\delta}$,
+write $I_*$ for its $i$-set at these columns. For a
+nonempty set the conditional Gram bound gives
+\[
+ \left(\E_\omega\left|\E_{i\in I_*}a_i r_i\right|\right)^4
+ \le \E_{\omega,\omega'\mid\mathcal B_j}
+           \left|\E_{i\in I_*} r_i(\omega)
+                                      \overline{r_i(\omega')}\right|^2 .
+\]
+The expectation on the right uses the relatively
+independent pair at the fixed base point, including
+integration over the common factor. Indeed the square
+on the left before taking the fourth power is bounded
+by the mean absolute value of
+$\E(r_i\overline{r_{i'}}\mid\mathcal B_j)$ over
+$i,i'$ and the state. Apply Cauchy--Schwarz once more
+and expand the square.
+
+Write $\Delta Z_j=Z^+_{j/P}(\omega)-Z^+_{j/P}(\omega')$.
+On $\Delta Z_j\in E_1$ the right side contributes
+at most $\beta_O^\sigma(E)$. Indeed translating both
+states by $T_{j/P}$ gives a relative pair over
+$\mathcal B_O$ at $U+jw,V$, and the first event
+$\one_E\circ T_{j/P}$ is present. On the complement,
+$sqP\,\Delta Z_j$ has law bounded by Haar measure
+by Theorem~\ref{thm:duhaar} applied on the relative
+square over $\mathcal B_O$. These base statements hold
+simultaneously for all required translations since they
+are rational. Dropping the event factors in the
+upper bound, apply the dominant-column estimate in
+the proof of Lemma~\ref{lem:duarray}. The other
+character $sqP\,\Delta Z_{j'}$ may depend arbitrarily
+on the first. We conclude that
+\[
+ |I_*|
+   \left(\E_\omega\left|\E_{i\in I_*}a_i r_i\right|\right)^4
+              \le |I_*|\beta_O^\sigma(E)+o(R).
+\]
+Here the squared modulus of the normalized average
+is bounded by its modulus, so the error estimate is
+uniform even on short $I_*$. On the reverse pieces
+use $\mathcal B_{j'}$ and interchange the columns.
+
+There are finitely many pieces for a fixed discard
+tolerance, and $O(R^2)$ column pairs. The weights
+$|I_*|/(|\mathcal J|\,|\mathcal D|^2)$ sum to at most
+one, since each original triple $(i,b,b')$ is counted
+at most once. Thus \eqref{eq:dugpair} is at most
+$\beta_O^\sigma(E)^{1/4}$ in the upper limit, by
+Hölder's inequality, first sending $M$ to infinity
+then the discard tolerance to zero. The bound is
+uniform in the base point outside null sets.
+Integrate on the rectangle and send $\epsilon$
+to zero to obtain the stated eighth power.
+\end{proof}
+% Verification worker, 30 December 2026, 17:04 UTC.
+\subsection*{A limiting support statement}
+
+Choose countable refining partitions of $\mathcal R$
+into open cylinders up to boundaries of measure zero,
+shrinking to points in the product topology. For example
+use dyadic real intervals and successively finer compact
+open partitions in increasingly many finite coordinates.
+Write $O_n(\lambda)$ for the cells and put
+\[
+             \alpha_\lambda^*(\omega)
+               =\lim_{n\to\infty}\alpha_{O_n(\lambda)}(\omega)
+\]
+where the limit exists. We take zero otherwise. For any
+fixed $\lambda$ away from boundaries this limit exists
+almost surely. The same holds when the argument of
+$\alpha_\lambda^*$ is $T_h\omega$ and
+$\lambda=U/(U+hV)$ is the actual base ratio.
+
+Here are details of convergence. Work with an equivalent
+probability using a density in $U,V$. For any factor
+$\mathcal B$ containing $U,V$ adjoin to it the events
+that $Z^+$ and a $\mathcal B$-measurable label agree
+modulo $E_1$. Call this enlargement $\mathcal J(\mathcal B)$.
+Over $\mathcal B$ one can list the positive-mass classes
+of $Z^+$ by countably many $\mathcal B$-measurable
+representatives. Indeed draw an independent sequence
+from its conditional law by using auxiliary uniforms,
+then fix a sequence of uniforms that works almost
+everywhere, by Fubini. Keep first occurrences with
+positive mass. This list and its membership indicators
+suffice for the enlargement modulo null sets, since
+a specified class of zero conditional mass is missed
+almost surely. The conditional class mass $\alpha_{\mathcal B}$
+is measurable on the enlargement.
+
+If $\mathcal B'\subset\mathcal B$, the corresponding
+enlargements are nested in the same order and
+\[
+  \E\big(\alpha_{\mathcal B}\mid\mathcal J(\mathcal B')\big)
+                          \ge\alpha_{\mathcal B'} .
+\]
+In fact on a listed class of the smaller factor with
+mass $a>0$, let $b$ be the probability of this class
+given $\mathcal B$. The conditional mean on that
+class is $\E(b^2\mid\mathcal B')/a\ge a$. Elsewhere
+the required lower bound is zero. The bounded reverse
+submartingale convergence theorem now gives the claim
+for each fixed $\lambda$. The law of the entire countable
+family $(\alpha_O)_O$ given $U,V$ depends only on the
+numerator sign, by dilation invariance. Thus the same
+convergence holds at the actual base ratio, by evaluating
+this fixed law at each ratio and the column sign.
+
+In the conditional expectation of $f\,T_hg$ given
+$U,V$, one may impose both tests
+\[
+   \alpha_\lambda^*(T_h\omega)>0,\qquad
+   \widetilde\alpha_{\lambda^{-1}}^*(\omega)>0 ,
+\]
+where the tilde uses the interchanged labels.
+For a precise argument allow a bounded multiplier
+at each endpoint given by any measurable function of
+the base and the corresponding countable invariant
+family of class masses. The bound \eqref{eq:dugerm}
+continues to apply to unit-bounded multipliers,
+using the original right side for fixed $E$.
+Indeed take first finitely many choices of invariant
+multipliers according to base cells, and then approximate
+on finite windows in $L^1$. The upper bound persists
+by an almost everywhere convergent subsequence of
+the conditional expectations. Use at the column
+a continuous cutoff in $\alpha_{O_n(\lambda)}$
+equal to one at zero and supported below $\delta$.
+By \eqref{eq:dugerm} on each cell, with
+$E=\{\alpha_O<\delta\}$, the absolute value is at
+most $\delta^{1/8}$. Pass to the limit in $n$, then
+take $\delta$ to zero. This removes the zero set of
+the first test. Interchange the sites with the first
+test retained as a multiplier to remove the other.
+
+This statement concerns the limit of conditional class
+masses. We do not identify it with a class mass over
+the intersection of the shrinking factors. For a
+fixed ratio $\lambda\ne1$, an independent state with
+Haar base almost surely has no rational site exactly
+at that ratio. Nevertheless any nonvanishing
+correlation requires positive prediction mass from
+arbitrarily small surrounding windows.
+% 2026-12-30. When do conditional class masses pass to a decreasing intersection?
+\section{Prediction over a decreasing intersection}\label{sec:duescape}
+
+Here is a criterion for a fixed sequence of shrinking
+windows in the preceding section. It concerns a fixed
+ratio parameter independent of the state. More generally
+let $\BB_n$ be any decreasing sequence of factors
+containing $U,V$ and preserved by the two dilations.
+Write $\BB_\infty=\bigcap_n\BB_n$, completing throughout.
+No translation invariance is required. Fix a sign of
+$U_\infty$.
+
+For an equivariant label $Z$ use two independent copies
+given $\BB_n$. On $W=Z(x)-Z(x')\in E_1$ write
+$W=\pi((U/V)C)$ by Theorem~\ref{thm:duhaar}. Let
+$\rho_n$ be the subprobability law of $C$ there given
+the base. It is independent of the base on this sign,
+with total mass the mean conditional class mass. Include
+$n=\infty$ in this notation. For integers $m\ge1$ set
+\[
+  K_m=\left\{C:\ |C_\infty|\le m,\quad
+            m!\, C_f\in\whZ,\quad
+            \sum_{p:\ C_p\notin p\Z_p}1/p\le m\right\}.
+\]
+These are compact subsets of $\A$ by finite truncation,
+and they exhaust $\loc$.
+
+\begin{proposition}\label{prop:duescape}
+The label has conditional class atoms on a set of
+positive measure over $\BB_\infty$ on this sign if and
+only if some $m$ satisfies
+\[
+                   \limsup_n \rho_n(K_m)>0 .
+\]
+\end{proposition}
+
+\begin{proof}
+Restrict the numerator and denominator to compact
+real intervals of positive length with the prescribed
+signs, and integral finite parts. Use normalized laws.
+For $C\in\loc$ let $\tau_C$ be the law of
+$(U,V,\pi((U/V)C))$ on this window. Write $\tau_*$ for
+the law with an independent Haar character instead.
+The laws of $(U,V,W)$ for the relative pairs converge
+weakly to the corresponding law at $\BB_\infty$.
+Indeed for each character test times a base weight this
+is reverse martingale convergence of the projections of
+$e(Z(q))$, taking squared absolute values.
+
+For clarity, the compact closure of the $\tau_C$
+consists only of mixtures $\lambda\tau_C+(1-\lambda)\tau_*$
+and $\tau_*$. A sequence leaving every $K_m$ converges
+to $\tau_*$. For sequences inside a fixed $K_m$ any
+limit has $\lambda$ bounded below by a positive constant
+depending only on $m$. To check these statements repeat
+the proof of Lemma~\ref{lem:duclosure} with both variables
+integrated. Now at each prime outside the test and $q$,
+integration in $U_p$ first gives the multiplier
+\[
+          \Pr\{v_p(V_p)\le v_p(C_p)\}
+   =\begin{cases}1-p^{-a-1}&a=v_p(C_p)\ge0,\\
+                   0 & a<0 ,
+     \end{cases}
+\]
+with value one at $C_p=0$. Escape at the real place
+or a fixed prime gives decay by integration in the
+numerator at fixed nonzero denominator. Thus nonvanishing
+of a fixed test along a subsequence requires compactness
+in $\A$ and bounded reciprocal sum at the unit primes.
+On a compact set $K_m$, beyond the first $m$ primes
+the product of the factors is bounded below by
+$\exp(-2m-2\sum_p p^{-2})$. Taking a convergent
+subsequence of coefficients, the ratio of the limiting
+product to the product at the limit therefore lies
+between this bound and one. Enlarge the initial set of
+primes to include any fixed test as in Section 4. This
+proves all three assertions.
+
+If a positive fraction stays in a fixed $K_m$ along
+a subsequence, pass to a weak limit of the mixing laws
+on the compact closure of the $\tau_C$, separating
+that fraction. Its barycentre contributes positive
+mass on $W\in E_1$, as $\tau_*$ gives none and the
+other components just described have uniformly positive
+mass there. Conversely if every such fraction tends
+to zero, every nonzero-frequency test tends to zero
+by the escape assertion. Thus the limiting law has no
+mass on $E_1$. This proves the proposition.
+\end{proof}
+
+The distinction is real. Take $X$ with the base $U,V$,
+an independent Haar character $Z$ and independent
+standard real Gaussian variables $G_i$. Scale $Z$ as in
+\eqref{eq:dueq} and fix the $G_i$ under dilations.
+Let $\BB_n$ record $U,V$, all $G_i$ for $i>n$, and
+\[
+      Z_n=Z+\pi\left((U/V)(G_1+\cdots+G_n,0,0,\ldots)\right).
+\]
+These factors decrease. Given $\BB_n$ the first $n$
+Gaussians retain their original joint law, by Haar
+invariance. The conditional class mass is one. The
+coefficient of the difference has only its real entry
+nonzero, a centred Gaussian of variance $2n$, so it
+escapes every $K_m$. There are no conditional class
+atoms over the intersection. This example concerns
+general decreasing factors. It does not decide whether
+escape can occur for the particular ratio windows.
+% 2026-12-30. Lattice realization and the fixed displacement.
+\section{Application to a multiplicative action}
+
+Let $S_d$ be any probability-preserving action of
+$\Q_{>0}^\times$, $\xi$ a measurable $L$-valued label,
+and $C$ any event. For each $N$ put mass $N^{-2}$ at
+each pair of rationals $r,s$ with $s>0$, using the
+adelic coordinates
+\[
+       U=(r/N,(r)_p),\qquad V=(s/N,(s)_p).
+\]
+Over each pair take the original probability in $y$ and
+record, for $i\in\Q$,
+\[
+ X_i=\xi(S_{|r+i s|}y),\quad
+ C_i=\one_C(S_{|r+i s|}y),\quad Y_i=((r+i s)/s)X_i ,
+\]
+with zeros when the argument of $S$ vanishes.
+Use any subsequential vague limit on the adelic base
+times the compact metrizable space of arrays. Such limits
+exist by local mass bounds and have the product Haar
+marginal. Indeed a compact open residue condition on the
+finite coordinates gives a rational arithmetic progression,
+and the counts on real intervals are Riemann sums.
+On integral finite windows this is just counting integers
+in residue classes. Multiplication by a common positive
+integer gives the general case by the product formula.
+
+Changing $r$ to $r+h s$ shifts the array by $h$.
+Changing $(r,s,y)$ to $(ar,bs,S_{1/a}y)$ sends
+$(X_i,C_i,Y_i)$ to $(X_{bi/a},C_{bi/a},(a/b)Y_{bi/a})$.
+Both operations preserve the prelimit measures exactly
+and are continuous on the recorded coordinates. Thus
+the limit is a system of Section 6 with $Y_0$ equivariant.
+One may keep any countable number of labels and events
+simultaneously.
+
+On the window $r<0<r+s$ put $m=r+s,n=-r$.
+For $u=(m-n)/(m+n)$ the identity at each sample is
+\[
+  (\xi(S_m y)+\xi(S_n y))(u)=
+              2(Y_0+Y_1)(1)+X_0(1)-X_1(1).
+\]
+The two grid conditions $m,n\in[N,(1+1/j)N]\cap(1+j!\Z)$
+are exactly the corresponding real and finite windows
+for $U+V,-U$ with integral finite coordinates. At each
+fixed $j$ these are continuity sets. Hence their
+normalized means against continuous phase tests and the
+two cell indicators pass to the limit without any
+change of sampling. This retains, in particular, every
+fixed finite congruence obstruction discussed in \oppo,
+Section 7.
+
+\subsection*{Two obstructions in the abstract model}
+
+The singleton term in Theorem~\ref{thm:duprojpair} can
+be nonzero. Take an independent Haar variable $z\in L$
+and a fixed $\alpha\notin E_1$. Add an independent
+invariant fair sign $\varepsilon$ and use
+\[
+ T_h:(U,V,z)\mapsto(U+hV,V,z+h\varepsilon\alpha),\qquad
+ D_{a,b}:(U,V,z)\mapsto(aU,bV,(a/b)z).
+\]
+Put $Z=\operatorname{sgn}(U_\infty)z$. Its class occurs
+only once almost surely. On the same side a nonzero
+shift gives a nonzero rational multiple of $\alpha$
+in the difference, while on opposite sides the difference
+has conditional Haar law. Yet on $U_\infty<0<U_\infty+V_\infty$
+the sum $Z+T_1Z$ is exactly $\varepsilon\alpha$.
+
+Even a sum in $E_1$ need not be close to zero. Let $z$
+now be fixed by $T$ and take a further independent
+invariant fair sign $\varepsilon$. For
+$\beta=(1/2,0,0,\ldots)\in\loc$ put
+\[
+    Z=\operatorname{sgn}(U_\infty)
+             \left(z+\varepsilon\,\pi\big((U/V)\beta\big)\right).
+\]
+This label is horizontal and equivariant. On opposite
+sides the sum evaluated at one is always $1/2$ modulo
+one. Both constructions even allow the reflection that
+negates the numerator and label and reverses the
+translations. In each case leave $z$ unchanged and reverse
+$\varepsilon$.
+
+These examples concern the axioms for the two scalings
+and translations. We have not shown that they occur
+as the lattice limits above. Additional constraints
+from the original multiplicative action are needed
+to deduce a general return from this approach.
+\end{document}

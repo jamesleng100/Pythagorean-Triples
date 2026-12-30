@@ -1,0 +1,70 @@
+% Simplification worker, 2026-12-30 16:57 UTC.
+% Follows squares-cycle-scaled.tex.
+\section{A two-position estimate with no third prime}
+
+Use a row $m$ uniform on a progression of length $M$
+and the laws of Corollary~\ref{cor:cyclesmallwindow},
+with independent $p,q$ from the two indicated windows
+and the step coprime to the primes. Write $T_p=m\bmod p$.
+Let $g_p(m),W_q(m)$ be arbitrary vectors in Euclidean
+spaces depending on the respective primes, of norm at
+most two and one respectively. Define
+\[
+   (L_g f)(p,a)=\E_m(f(m)g_p(m)\mid T_p=a)
+\]
+as an operator on scalar $L^2(m)$ with target norm
+using the exact law of $(p,T_p)$.
+
+\begin{lemma}\label{lem:cycletwo}
+Under these assumptions, with $\sigma<\alpha/2$ in
+Corollary~\ref{cor:cyclesmallwindow}, we have
+\[
+ \E_{p,q,m}\one_{p\ne q}
+   \left\|\E(g_p W_q^*\mid T_p,T_q)\right\|_{\mathrm{HS}}^2
+      \le 4\left(\epsilon+\tfrac14\|L_g\|_{\mathrm{op}}^2
+                                      +o(1)\right)^{1/4}.
+\]
+The inner expectation keeps the two selected primes fixed.
+\end{lemma}
+
+\begin{proof}
+For distinct primes put
+\[
+       \Psi_{pq}(a,b)=
+          \tfrac12\E(g_p W_q^*\mid T_p=a,T_q=b)
+\]
+and put $\Psi_{pp}=0$. Each matrix has Hilbert--Schmidt
+norm at most one. Write $\Psi_m$ for the operator with
+kernel $\Psi_{pq}(T_p,T_q)$ from vector fields on $q$
+to vector fields on $p$, using the two prime laws.
+Write $\Psi$ for the operator with kernel
+$\Psi_{pq}(a,b)$ between fields on the prime-residue
+pairs with independent uniform residues. The left side
+of the claim is
+\[
+       2\E_m\langle g(m),\Psi_m W(m)\rangle
+                   \le4\E_m\|\Psi_m\|_{\mathrm{op}} .
+\]
+Hölder and Corollary~\ref{cor:cyclesmallwindow} give
+\[
+   \big(\E_m\|\Psi_m\|_{\mathrm{op}}\big)^4
+        \le \E_m\operatorname{tr}((\Psi_m\Psi_m^*)^2)
+        \le \operatorname{tr}((\Psi\Psi^*)^2)+\epsilon
+        \le \|\Psi\|_{\mathrm{op}}^2+\epsilon ,
+\]
+since $\|\Psi\|_{\mathrm{HS}}\le1$. Indeed expanding
+each trace gives exactly the four-cycle comparison.
+
+After unitarily transferring to uniform residues,
+$\Psi$ differs from $\tfrac12 L_g L_W^*$ by $o(1)$
+in operator norm. Off diagonal prime blocks the kernel
+changes by a relative $O(N^{-\alpha})$ factor, since
+both single and pair residue laws have this relative
+agreement with uniform. This costs $o(1)$ in
+Hilbert--Schmidt norm. On a common prime block the
+operator omitted is multiplication by the conditional
+matrix mean times half the geometric mean of the two
+prime masses, of operator norm $o(1)$. Finally
+$\|L_W\|_{\mathrm{op}}\le1$ by conditional Jensen.
+This proves the bound.
+\end{proof}

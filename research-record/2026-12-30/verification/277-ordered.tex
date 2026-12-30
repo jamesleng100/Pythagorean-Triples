@@ -1,0 +1,123 @@
+% Verification worker, 30 December 2026, 16:46 UTC.
+% Follows 276-circle-digits.tex.
+\subsection*{Small increments and monotone observations}
+
+Here is a second way of treating the largest prime.
+It permits a different measure-preserving map $R_p$
+commuting with $S$ at each prime. Assume these maps
+fix a base label $\lambda$ with residues $G_p$. For
+each nonzero integral $l$ write
+$f_p=l\cdot(F_p-G_p)$, and let $\mathcal A$ be the
+primes at which $f_p$ is not identically zero. Keep
+the allowance for initial errors from Section 1.
+If $\sum_{p\in\mathcal A}1/p=\infty$, impose the
+following assumptions, which may depend on $l$.
+\begin{enumerate}[label=(\roman*)]
+\item For $q<p$ in $\mathcal A$,
+$\Pr(f_q\circ R_p\ne f_q)\ll(q/p)^\alpha$ for some
+fixed $\alpha>0$.
+\item For fixed positive integers $a,b$, the increments
+$D_{p,a,b}=f_p\circ R_p^a-f_p\circ R_p^b$ lie in
+sets of size $p^{o(1)}$ with probability $1-o(1)$
+as $p\to\infty$ in $\mathcal A$.
+\item Writing $D=D_{p,a,b}$ in the probability below,
+\[
+    \lim_{H\to\infty}\limsup_{p\in\mathcal A,\ p\to\infty}
+       \E_{a,b\in[H]}\sup_{d\in\Q_{>0}^\times}
+                    \Pr(D+D\circ S_d=0)=0 .
+\]
+\end{enumerate}
+
+\begin{proposition}\label{prop:kpinc}
+Under these assumptions the return of $\lambda$ on
+extensions implies the return of $\xi$ on extensions.
+As before the hypothesis on $\lambda$ is unnecessary
+if every nonzero test has divergent active series.
+\end{proposition}
+
+For example on a common circle as above one may take
+\[
+      F_p(x)=G_p(x)+v_p\lfloor p\psi_{p,x}(\theta_p(x))\rfloor,
+       \qquad v_p\in\mathbb F_p^k .
+\]
+Here $\psi_{p,x}:\R\to\R$ is nondecreasing of degree
+one, meaning $\psi(t+1)=\psi(t)+1$, and depends
+measurably on $R$-invariant data. Suppose
+$\psi(t+h)-\psi(t)\ge c h$ for $h>0$ with fixed $c>0$.
+No upper continuity bound is required. Use $R_p=R_{1/p}$.
+Over the invariant data $\theta_p$ is uniform. For
+$a>b$ the nonnegative integer change before reduction
+modulo $p$ has mean $a-b$ by integration over a period,
+and is at least $c(a-b)-1$. This gives (i) by the same
+mean estimate at $q$ for shift $1/p$, and (ii) by
+truncation at $\log p$. Two such changes cannot sum to
+zero modulo $p$ on the truncated part for $|a-b|>1/c$
+and large $p$, provided $l\cdot v_p\ne0$. This gives
+(iii) by invariance.
+
+\begin{proof}
+As above fix $j$ and consider the four-cycle bound with
+invariant edge weights for the divergent terms. Choose
+$K,Y$ as in Theorem~\ref{thm:kpcircle} and use the
+largest active hit $p>Y$, again unique outside the
+stated errors. We may omit $p>N^{1-\epsilon}$ at
+cost $O_j(\epsilon)+o_N(1)$ by Mertens' estimate,
+for any fixed $0<\epsilon<1/2$. Average over $R_p^a$
+for $a\in[H]$, with $H$ fixed. Freezing all smaller
+observations now costs at most
+\[
+   O_{j,H}\left(\sum_{p>Y}\frac1p
+                \sum_{q<p}\frac{(q/p)^\alpha}{q}\right)=o_N(1).
+\]
+Indeed the inner sum is $O_\alpha(1/\log p)$ by
+partial summation and the outer series converges.
+
+For the surviving largest-prime phase take the absolute
+value of its $a$-average before integrating over $X$.
+This permits dropping the largest-prime condition and
+summing over all hits in the indicated range, separately
+on each possible edge. The sum of their probabilities
+is $O_j(K+1)$. By Cauchy--Schwarz it suffices to prove,
+uniformly for each such $p$, that
+\[
+ p\,\E_{m,n\in I}\one_{\{p\ {\rm hit}\}}\int
+ \left|\E_{a\in[H]} e_p\!\left(c_p\left(
+        f_p(R_p^a S_m x)+f_p(R_p^a S_n x)\right)\right)\right|^2
+\]
+tends to zero as $N\to\infty$ and then $H\to\infty$.
+Here $c_p=c(-m/n)$. On expansion the terms with
+$D(S_m x)+D(S_n x)=0$ are covered by (iii) and the
+one-prime bound. For fixed $a,b$ restrict each increment
+to the set in (ii) at cost $o_N(1)$ by invariance.
+Fix the two values whose sum $w$ is nonzero. At each
+$x$ the restrictions to these values are separate row
+and column weights.
+
+Write $m=u+ps$, $n=-u+pt$ with $1\le u<p$.
+Then $c_p=2u/(s+t)$ modulo $p$, with $p\nmid s+t$.
+The indices $s,t$ lie in a common integer interval
+of length $M\asymp_j N/p$, independent of $u$.
+The grid and value conditions can be included in
+separate weights depending also on $u$. The normalized
+contribution for this $w$ is therefore at most a
+constant depending on $j$ times
+\[
+   \E_{u\in\mathbb F_p^\times}
+      \left\|\one_{s+t\ne0\bmod p}\,
+                    e_p\left(\frac{2uw}{s+t}\right)\right\|_{\rm cut}
+          \ll (1/M+1/p)^{1/4}.
+\]
+The norm uses uniform points of that interval. Indeed
+take the fourth power upper bound before averaging
+in $u$. By orthogonality it is bounded by the probability
+that the alternating sum of the four reciprocals is zero.
+Clearing the nonzero denominators gives
+$(s-s')(t-t')(s+s'+t+t')=0\bmod p$, of probability
+$O(1/M+1/p)$. Since $M\gg_j p^\epsilon$, the bound
+survives summation over the $p^{o(1)}$ pairs of values.
+
+This proves the required estimate. Let $\epsilon$
+decrease and $K$ increase. The final argument of
+Theorem~\ref{thm:kpcircle} uses only weights fixed
+by all $R_p$, so gives the return here too.
+\end{proof}

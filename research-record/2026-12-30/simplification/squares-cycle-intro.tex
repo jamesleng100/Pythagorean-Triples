@@ -1,0 +1,147 @@
+% Simplification worker, 2026-12-30 16:46 UTC.
+% Standalone. Follow by squares-cycle-{modes,average,triangle,dilation,incidence,comparison,scaled,operators,labels}.tex.
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype}
+\usepackage{enumitem,xcolor,hyperref}
+\definecolor{deepblue}{HTML}{184975}
+\hypersetup{colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+ pdftitle={Four-cycle averages of arbitrary prime residue kernels}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf1}
+\title{Four-cycle averages of arbitrary prime residue kernels}
+\author{Research draft prepared with OpenAI Codex}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For four independent primes of order $P$ and one integer
+in an interval of length at least $P^{2+\delta}$, we bound
+the mean of four arbitrary edge functions of the two
+adjacent prime residues. A large average forces large
+ordinary box norm for a positive fraction of each family
+of edge functions. The proof takes two short periodic
+differences and tests the surviving diagonal pair of
+functions by a third period. A lattice estimate for the
+nonconstant Fourier modes and an incidence estimate at
+the constant modes keep the argument below the product
+of three primes. We then obtain full comparison with
+independent residues both on triangles and on four-cycles.
+For four-cycles a high-moment estimate on multiplicative
+characters controls diffuse Fourier spectra, while a
+second incidence bound rules out resonances of the
+large coefficients.
+\end{abstract}
+
+\section{The cycle estimate and a frequency incidence bound}
+
+Fix $\delta>0$. Let $p,q,r,s$ be independent primes in
+$[P,2P]$ with possibly different laws, each giving any
+one prime mass at most $P^{-1+o(1)}$. Let $m$ be uniform
+on an interval of $M\ge P^{2+\delta}$ consecutive
+integers. We may discard coincidences of two primes
+at a cost $o(1)$ throughout. For each pair $p,q$ take
+an arbitrary one-bounded function $U_{pq}$ on
+$\mathbb F_p\times\mathbb F_q$. Write $U_{pq}(m)$ for
+$U_{pq}(m\bmod p,m\bmod q)$ and use the same convention
+for three more families $V_{qr},W_{rs},Z_{sp}$.
+On any product of two finite probability spaces write
+\[
+       \|U\|_\square^4=\E_{a,a',b,b'}
+        U(a,b)\overline{U(a',b)U(a,b')}U(a',b')
+\]
+with independent draws. Use uniform laws for the fields.
+
+\begin{theorem}\label{thm:cyclebox}
+Uniformly in all the functions we have
+\[
+  \E_{p,q,r,s}
+     \left|\E_m U_{pq}(m)V_{qr}(m)W_{rs}(m)Z_{sp}(m)\right|^4
+      \le \E_{p,q}\|U_{pq}\|_\square^4+o(1).
+\]
+The same is true with any of the four edges on the right.
+\end{theorem}
+
+The theorem also holds on any progression whose step
+is coprime to all the primes, by absorbing its affine
+change of each residue into the functions. The edge
+tests may depend on both primes, but each uses only its
+own pair. We use $e(x)=\exp(2\pi i x)$ and $e_p(x)=e(x/p)$.
+
+\begin{lemma}\label{lem:cycleinc}
+Fix distinct primes $p,s\in[P,2P]$. For arbitrary
+$a_q\in\mathbb F_p$, $b_r\in\mathbb F_s$ and a fixed
+$0<\kappa<1/4$, we have
+\[
+   \Pr_{q,r}\left\{
+     \left\|\frac{r a_q}{p}+\frac{q b_r}{s}\right\|_{\T}
+                 \le P^{-\kappa},\quad (a_q,b_r)\ne(0,0)
+                 \right\}=o(1)
+\]
+uniformly in the choices.
+\end{lemma}
+
+\begin{proof}
+If it fails, there are at least $P^{2-o(1)}$ such pairs.
+By symmetry retain that many with $b_r\ne0$ and prune
+to $r$ having at least $P^{1-o(1)}$ good $q$ each.
+We will take a fixed finite number of further restrictions
+to sets of $P^{1-o(1)}$ of these $r$.
+
+For any such restriction and any fixed $0<\mu\le1$,
+two $q$ with difference $D$ satisfying
+$P^{\mu-\kappa/16}\le D\le P^\mu$ are both good for
+at least $P^{1-o(1)}$ retained $r$. Indeed divide the
+$q$ interval into intervals of length at most $P^\mu$.
+By Cauchy--Schwarz each $r$ has at least
+$P^{1+\mu-o(1)}$ ordered pairs in common intervals.
+Smaller differences are negligible. Now average over
+the $O(P^{1+\mu})$ possible pairs.
+
+Use this initially with $\mu=\kappa/16$. Fix the
+difference $d$ obtained and the corresponding difference
+$A$ of the $a_q$. Write $\langle x\rangle$ for the
+centred representative modulo one. On the retained set,
+\[
+     E_r=\left\langle\frac{r A}{p}+\frac{d b_r}{s}\right\rangle,
+                \qquad |E_r|\le 2P^{-\kappa}.
+\]
+Suppose $|E_r|\le P^{-\epsilon}$ with $\epsilon\ge\kappa/2$.
+Take $\mu=\min(1,\epsilon-\kappa/8)$ and use the pair
+selection again. We obtain $D$ as above and a difference
+$A_D$ with
+\[
+    F_r=\left\langle\frac{r A_D}{p}+\frac{D b_r}{s}\right\rangle,
+              \qquad |F_r|\le 2P^{-\kappa}
+\]
+on a further set of the same order. Then
+\[
+       \left\|\frac{r(D A-d A_D)}p\right\|_{\T}
+          \le D|E_r|+d|F_r|\ll P^{-\kappa/8}.
+\]
+If $D A-d A_D$ were nonzero modulo $p$ this could hold
+for only $O(P^{1-\kappa/8})$ integers $r$ in the range.
+Thus $D E_r=d F_r$ exactly, since both are small. This
+improves the bound to
+\[
+             |E_r|\le 2P^{-\mu-7\kappa/8}.
+\]
+Starting with $\epsilon=\kappa/2$, finitely many such
+steps give $\epsilon>1+\kappa/8$. Multiplying by $s$
+now shows $\|r s A/p\|_{\T}\ll P^{-\kappa/8}$ on
+$P^{1-o(1)}$ inputs, so $A=0$ since $p\ne s$.
+It follows that $b_r=0$ there since $0<d<s$ and
+$|E_r|<1/s$. This is a contradiction.
+\end{proof}

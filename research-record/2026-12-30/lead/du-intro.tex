@@ -1,0 +1,125 @@
+% 2026-12-30. Two independent scalings in the moving-label problem.
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype}
+\usepackage{enumitem,xcolor,hyperref}
+\definecolor{deepblue}{HTML}{184975}
+\hypersetup{colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+ pdftitle={Two independent scalings in the moving-label problem}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\one}{\mathbf1}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\PP}{\mathscr P}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\hs}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/e931a29c5871e5674fba208b291543d3196561d8/hyperbola.pdf}{[H]}}
+\newcommand{\A}{\mathbb A}
+\newcommand{\loc}{\mathcal E}
+\newcommand{\whZ}{\widehat{\Z}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\sparse}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/bf337128111982a3b39e5d6c2f01b200eb6efb65/sparse-prediction.pdf}{[S]}}
+\newcommand{\oppo}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/69cad2727cb564b473290acc94ae576a33d30628/opposite-intervals.pdf}{[I]}}
+\newcommand{\mx}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/f8e0eabbcb809694cc5ad85e413e6ba87ebb6194/rational-mixing.pdf}{[M]}}
+\newcommand{\ff}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/5566715c72c76ea2b8f3b352e8149f54c7c5efaf/affine-four.pdf}{[A]}}
+\newcommand{\pp}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/d9cbd5af592c399781aa554046a8a640662b1352/relative-poles.pdf}{[P]}}
+\title{Two independent scalings in the moving-label problem}
+\author{Research draft prepared with OpenAI Codex}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We model the two integers at every place and retain the
+actions scaling them separately. For a character with
+weight one in the numerator and minus one in the
+denominator, we get a dichotomy. One part of its law is
+Haar. The other is the projection of a fixed adelic
+coefficient times the ratio of the two variables. That
+coefficient is allowed to be random but is independent
+of the pair. A second application, with two numerators
+coinciding at almost all finite places, gives a test
+for conditional atoms on the factor of translations
+continuous in the adelic variable. At a prescribed
+nonzero displacement this factor is characteristic
+as soon as either class occurs twice along the orbit.
+A positive kernel on the relatively independent square
+gives an exact projection at each stage of a tower of
+factors. For the remaining term, nonvanishing requires
+prediction from labels in arbitrarily small neighbourhoods
+of the opposite ratio. We describe when such prediction
+passes to the intersection of the factors and give examples
+showing the limitations of the method.
+\end{abstract}
+
+\section{Statement}
+
+Use the adeles $\A$ of $\Q$ with additive Haar measure
+normalized by Lebesgue measure and by giving
+$\whZ=\prod_p\Z_p$ mass one at the finite places. Write
+$\A_+$ for the part with positive real coordinate.
+Almost every adele has every coordinate nonzero and
+infinitely many prime coordinates divisible by the prime.
+Coordinatewise quotients below are initially taken in
+the full product of the fields. Use
+\[
+  L=\operatorname{Hom}(\Q,\mathbb T),\qquad
+  \pi(a)(q)=q a_\infty+\sum_p\{q a_p\}_p\bmod 1,\qquad
+  e(t)=\exp(2\pi i t).
+\]
+The kernel of $\pi$ consists of tuples with finite
+components a single rational $r$ and real component $-r$.
+Let
+\[
+ \loc=\left\{a\in\A:
+        \sum_{p:\ a_p\notin p\Z_p}1/p<\infty\right\},\qquad
+                  E_1=\pi(\loc).
+\]
+This is the subgroup of \hs. The restriction to $\loc$
+is injective with Borel inverse, since no nonzero kernel
+element lies there.
+
+Consider a standard measure space with factor
+$(U,V)\in\A\times\A_+$ with product Haar law, meaning
+there are probability fibres over that measure. Suppose
+the positive rational pairs $(a,b)$ act by measure-preserving
+maps $D_{a,b}$ inducing $(U,V)\mapsto(aU,bV)$. For a
+measurable label $Z$ in $L$ assume
+\begin{equation}\label{eq:dueq}
+                Z\circ D_{a,b}=(a/b)Z,
+        \qquad (dZ)(q)=Z(dq).
+\end{equation}
+
+\begin{theorem}\label{thm:duhaar}
+Condition on any invariant event of positive measure,
+using a fixed sign of $U_\infty$. Then, conditionally
+on $U,V$, the law of $Z$ is a mixture of Haar measure
+on $L$ and
+\begin{equation}\label{eq:dulift}
+                        \pi\big((U/V)C\big),
+           \qquad C\in\loc .
+\end{equation}
+The mixing proportions and distribution of $C$ are
+independent of $U,V$. In the second alternative the
+actual coefficient is an invariant random variable,
+uniquely determined by $U,V,Z$, and $Z\in E_1$.
+In the first alternative $Z\notin E_1$ almost surely.
+\end{theorem}
+
+Conditioning on an invariant event here means restricting
+the probability on each fibre and normalizing. We will
+prove that its conditional probability is constant on
+each sign separately. Use a sign where this probability
+is positive. The same statement holds on relative powers
+over any invariant factor containing the two variables.
+In particular it applies to differences between two
+conditional copies of an equivariant label.

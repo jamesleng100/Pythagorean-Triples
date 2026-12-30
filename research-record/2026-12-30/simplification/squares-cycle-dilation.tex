@@ -1,0 +1,109 @@
+% Simplification worker, 2026-12-30 16:53 UTC.
+% Follows squares-cycle-triangle.tex.
+\section{Fourier mass near a moving arc}
+
+For four vertices a short arc specifies two unknown
+frequencies from the other two. To use this matching
+we control the spread of one vertex spectrum after
+multiplication by the opposite pair of primes.
+
+\begin{lemma}\label{lem:cycledilate}
+Fix a prime $q\in[P,2P]$. Take independent $p,r$
+with the laws of Section 1, omitting $q$, and arbitrary
+one-bounded $U_p,V_r$ on $\mathbb F_q$. Write
+$f_{pr}=U_p V_r$. For every fixed $0<\kappa<1/4$,
+\[
+     \E_{p,r}\sum_{\substack{\lambda\bmod q\\
+        0<\|pr\lambda/q\|_{\T}\le P^{-\kappa}}}
+               |\widehat f_{pr}(\lambda)|^2=o(1).
+\]
+Moreover, for every $0<\eta<1$,
+\begin{equation}\label{eq:cyclelight}
+   \E_{p,r}\sup_{\theta\in\T}
+       \sum_{\substack{\|pr\lambda/q-\theta\|_{\T}\le P^{-\kappa}\\
+                          |\widehat f_{pr}(\lambda)|\le\eta}}
+                 |\widehat f_{pr}(\lambda)|^2
+                                  \le \eta+o(1).
+\end{equation}
+All errors are uniform.
+\end{lemma}
+
+\begin{proof}
+Take $J=\lfloor P^{\kappa/2}\rfloor$ and let $h$
+be a difference of independent uniforms on $[J]$.
+We show
+\begin{equation}\label{eq:cycleautocorr}
+ \E_{p,r,h}\E_{a\bmod q}\Delta_{prh} f_{pr}(a)
+        =\E_{p,r}|\widehat f_{pr}(0)|^2+o(1).
+\end{equation}
+Fourier expansion of the left side weights the
+squared coefficients by $|D_J(pr\lambda/q)|^2$.
+These weights are nonnegative, one at zero and
+$1+o(1)$ on the arc in the first assertion. Thus
+\eqref{eq:cycleautocorr} suffices.
+
+Discard $h=0$ at cost $1/J$ and on the multiplicative
+group of $\mathbb F_q$ set
+\[
+      K(t)=(q-1)\Pr(h=t),\qquad
+      c_\chi=\E_{t\ne0} K(t)\overline{\chi(t)}
+\]
+for each multiplicative character $\chi$. For fixed
+integer $k>2/\kappa$ we have
+\begin{equation}\label{eq:cycledilatemoment}
+                          \sum_\chi |c_\chi|^{2k}\le P^{o(1)} .
+\end{equation}
+Indeed by orthogonality this sum equals $q-1$ times
+the probability that two independent products of $k$
+increments agree modulo $q$ and are nonzero. Each
+nonzero integer product has probability at most
+$J^{-k}P^{o(1)}$ by the divisor bound. There are
+$O(1+J^k/q)$ possible integers per residue, giving
+\eqref{eq:cycledilatemoment}.
+
+After writing $x=prh$, the left side of
+\eqref{eq:cycleautocorr} without $h=0$ is
+\[
+  \sum_\chi c_\chi
+      \E_{x\ne0,a}\chi(x)
+       \big(\E_p\overline{\chi(p)}\Delta_x U_p(a)\big)
+       \big(\E_r\overline{\chi(r)}\Delta_x V_r(a)\big).
+\]
+At each $x,a$, the sum over $\chi$ of squared moduli
+of the first parenthesis is at most
+$(q-1)\max_{t\bmod q}\Pr(p\bmod q=t)\le P^{o(1)}$
+by orthogonality. The other has the same bound.
+Consequently the characters with $|c_\chi|\le P^{-\gamma}$
+cost $o(1)$ by Cauchy--Schwarz for any fixed $\gamma>0$.
+There are at most $P^{2k\gamma+o(1)}$ others.
+
+For a nontrivial character at fixed $p,r$, the modulus
+of the inner average after taking $x,a$ first is at most
+\[
+ \sum_{\lambda\bmod q}|\widehat f_{pr}(\lambda)|^2
+         \left|\E_{x\ne0}\chi(x)e_q(\lambda x)\right|
+                       \le \frac{\sqrt q}{q-1}
+\]
+by the Gauss sum identity. This identity follows by
+squaring the sum and substituting $x=ty$ in its two
+variables. Choosing $\gamma<1/(4k)$ gives a negligible
+total. The trivial character gives the right side of
+\eqref{eq:cycleautocorr} up to $O(1/J+1/q)$. This
+proves the first assertion.
+
+For the second, square the mass in any indicated arc
+and put $w_\lambda=|\widehat f_{pr}(\lambda)|^2$.
+Diagonal terms cost at most $\eta^2$. Off the diagonal,
+the total for each difference $\xi\ne0$ is bounded by
+\[
+          \sum_\lambda w_{\lambda+\xi} w_\lambda
+             =\E_{t\bmod q}|\widehat{\Delta_t f_{pr}}(\xi)|^2 .
+\]
+Only $\|pr\xi/q\|_{\T}\le 2P^{-\kappa}$ can occur.
+Apply the first assertion at exponent $\kappa/2$ with
+$\Delta_t f_{pr}=(\Delta_t U_p)(\Delta_t V_r)$
+for fixed $t$, then average in $t$. The expected
+bound for all off-diagonal terms together is $o(1)$,
+independently of the centre. Cauchy--Schwarz gives
+\eqref{eq:cyclelight}.
+\end{proof}

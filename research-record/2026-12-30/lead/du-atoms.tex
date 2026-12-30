@@ -1,0 +1,89 @@
+% 2026-12-30. Projection with a recurrent class on either side.
+\section{The characteristic factor on recurring classes}
+
+Return to the two scalings and translations on a
+single system. For bounded invariant weights $F^\pm$,
+equivariant labels $Z^\pm$ and $q\in\Q^\times$ put
+\[
+         f=F^- e(Z^-(q)),\qquad g=F^+ e(Z^+(q)).
+\]
+Write $A^\pm=A_{Z^\pm}$ and $P=P_{\mathcal H}$.
+
+\begin{theorem}\label{thm:duprojpair}
+For every $h\in\Q^\times$ we have the exact identity
+\begin{align*}
+ \E(f\,T_hg\mid U,V)
+    &=\E((Pf)\,T_h(Pg)\mid U,V)\\
+    &\quad+\E\big((f\one_{(A^-)^c})\,
+                  T_h(g\one_{(A^+)^c})\mid U,V\big).
+\end{align*}
+By Theorem~\ref{thm:dufixed} the first term uses only
+conditional draws whose sum of labels belongs to $E_1$.
+By Proposition~\ref{prop:duclass} the second uses only
+classes occurring once along the horizontal orbit, in
+each of the respective processes. In particular all
+terms with exactly one recurring class vanish. In fact,
+putting $\Xi=Z^-+T_h Z^+$, we have
+\begin{equation}\label{eq:duoff}
+ \E\big(\one_{A^-\cup T_h^{-1}A^+}\one_{\Xi\notin E_1}
+                        f\,T_hg\mid U,V\big)=0 .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+It suffices to work at $h=1$, by dilations and exchange
+of the endpoints, allowing the corresponding change of
+$q$. First suppose $f$ is supported on $A^-$. On an
+extension attach an independent sequence of reference
+labels $L_i$ drawn as follows. Given $V,z$, draw an
+independent numerator from a fixed probability equivalent
+to Haar and then a conditional state at this numerator
+and $V,z$. Take the value of $Z^-$ there. All reference
+draws are independent of the original state conditionally
+on $V,z$. They are held fixed by $T$ and divided by
+$b$ under $B_b$. This preserves the prescribed measures
+because $B_b$ leaves the numerator fixed. No action of
+the first scaling is needed on this extension.
+
+Almost surely on $A^-$ there is a first $i$ such that
+$Z^--L_i\in E_1$. Denote this event of first occurrence
+by $D_i$. Each $D_i$ is contained in $A^-$ modulo null
+sets by the conditional sampling law. It is $B$-invariant, and on it
+$W_i=V(\pi|_{\loc})^{-1}(Z^--L_i)$ is $B$-invariant as
+well. Thus on $D_i$ we can write
+\[
+   f\one_{D_i}=f_i e(L_i(q)),\qquad
+   f_i=\one_{D_i} F^- e\big(\pi(W_i/V)(q)\big).
+\]
+Here $f_i$ is in the join of Lemma~\ref{lem:duone}.
+For each fixed $i$ the label $L_i+Z^+$, with no
+restriction to $D_i$, has conditional law off $E_1$
+bounded by Haar given $U,V$. This is
+Theorem~\ref{thm:dutwo}, integrating the independent
+numerator with its chosen density. Since $L_i$ is
+translation invariant, move its exponential to the
+other endpoint and apply Lemma~\ref{lem:duone} with
+$Z=L_i+Z^+$. This projects both factors in the product
+$(f\one_{D_i})T_1g$ onto the extended horizontal factor.
+Indeed the moved exponential can be taken through both
+projections. Moreover on $D_i$ we have
+$\Xi\notin E_1$ precisely when $T_1(L_i+Z^+)\notin E_1$.
+The vanishing part of Lemma~\ref{lem:duone} therefore
+gives \eqref{eq:duoff} with the first restriction $D_i$.
+
+Summing over $i$ gives the identity for this restriction.
+The extended horizontal projection on original functions
+is the original projection. To see this, the conditional
+expectation of any bounded translation invariant upstairs
+is translation invariant downstairs by equivariance.
+One can multiply also by functions of $U,V$, proving
+the assertion by testing against generators of the
+extended horizontal factor. The convergence of the sum
+is in local $L^1$ by disjointness. The same conclusion
+holds with the second endpoint restricted to $A^+$ by
+exchanging endpoints and using the negative displacement
+version of Lemma~\ref{lem:duone}. Its proof uses
+$j=i-P$ with the negative sign absorbed into $q$.
+Finally the projections vanish on the complements by
+Corollary~\ref{cor:duproj}, giving the formula.
+\end{proof}

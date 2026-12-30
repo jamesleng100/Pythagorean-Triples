@@ -1,0 +1,101 @@
+% Simplification worker, 2026-12-30 16:46 UTC.
+% Follows squares-cycle-intro.tex.
+\section{Two linked increments and a third period}
+
+Fix $0<\delta_0<\min(1/10,\delta/2)$ and put
+$H=\lfloor P^{\delta_0}\rfloor$. Let $h,k$ be independent
+differences of two independent uniforms in $[H]$.
+Write
+\[
+               D_H(\xi)=\E_{1\le j\le H} e(j\xi).
+\]
+Thus $\E e(h\xi)=|D_H(\xi)|^2$ and each value of $h$
+has mass at most $1/H$. For fixed distinct $p,q$ put
+\[
+          \alpha=h q r\bmod p,\qquad
+          \beta=k p s\bmod q .
+\]
+In the following estimate we omit coincidences among
+$p,q,r,s$ by using zero integrands there.
+
+\begin{lemma}\label{lem:cyclemodes}
+For any family of one-bounded functions
+$F_{\alpha,\beta}$ on $\mathbb F_p\times\mathbb F_q$,
+each of mean zero, uniformly
+\[
+   \E_{r,s,h,k}\E_m
+      \left|\E_{1\le t\le H} F_{\alpha,\beta}(m+t rs)\right|^2
+                                                 =o(1).
+\]
+Here the dependence on $r,s,h,k$ in the function itself
+uses only $\alpha,\beta$.
+\end{lemma}
+
+\begin{proof}
+The $m$ average may use uniform residues modulo $pq$,
+with error $O(pq/M)$. Drop $h=0$ or $k=0$ at cost
+$O(1/H)$, so $\alpha,\beta$ are nonzero. Parseval leaves
+the averages of
+\[
+       \sum_{(\lambda,\mu)\ne(0,0)}
+            |\widehat F_{\alpha,\beta}(\lambda,\mu)|^2
+            \left|D_H\!\left(
+                    rs\left(\frac{\lambda}p+\frac{\mu}q\right)
+                            \right)\right|^2 ,
+\]
+using normalized Fourier coefficients. For a fixed mode put
+$z=\lambda/p+\mu/q=A/(pq)$, nonzero modulo one.
+Outside $\|zrs\|_{\T}\le H^{-3/4}$ the squared geometric
+sum is $O(H^{-1/2})$. We show that for each fixed
+$\alpha,\beta$ and any fixed mode the number of quadruples
+$(r,s,h,k)$ giving these increments and satisfying
+\begin{equation}\label{eq:cycleclose}
+                         \|zrs\|_{\T}\le H^{-3/4}
+\end{equation}
+is $O(P^{o(1)}H^{7/4})$. This suffices because each
+quadruple has weight at most $P^{-2+o(1)}H^{-2}$, there
+are $O(P^2)$ increment pairs, and the squared Fourier
+masses sum to at most one at each pair.
+
+For fixed $s$, choose $1\le b\le \lceil\sqrt H\rceil$
+and an integer $u$ with
+\[
+                    |b z s-u/p|\le1/(p\sqrt H)
+\]
+by Dirichlet approximation. Suppose first $p\nmid u$.
+By \eqref{eq:cycleclose},
+$\|u r/p\|_{\T}\ll H^{-1/4}$. Thus there is an integer
+$v\equiv u r\bmod p$ of size $O(p H^{-1/4})$. We have
+\[
+                    h v\equiv u\alpha\bar q\bmod p ,
+\]
+with $\bar q$ the inverse modulo $p$. The right side is
+nonzero. There are $O(H^{3/4})$ possibilities for the
+integer $h v$, and hence $P^{o(1)}H^{3/4}$ possibilities
+for $h$ by the elementary divisor bound. Each determines
+$r$ modulo $p$, so gives at most two $r$ in the interval.
+There are $O(H)$ pairs $(k,s)$ for the given $\beta$,
+since each nonzero $k$ determines $s$ modulo $q$.
+This proves the desired count for these cases.
+
+Only $O(1)$ primes $s$ can have a choice with $p\mid u$.
+In fact such a choice gives a lattice point
+\[
+      (w,v),\quad w=bs,\quad
+      v\equiv A w\bmod pq,\quad
+      0<w\le 4P\sqrt H,\quad |v|\le q/\sqrt H .
+\]
+Here $v\ne0$ since $bs$ is coprime to $pq$ and
+$A\not\equiv0\bmod pq$. The determinant of any two
+such points is a multiple of $pq$ and is $O(P^2)$.
+If two are independent there are only boundedly many
+points, by taking determinants with this pair.
+Otherwise they are all integer multiples of a primitive
+integer vector $(w_0,v_0)$ with $w_0>0$ and $v_0\ne0$.
+Each multiplier has size at most $q/\sqrt H<P$, so
+the prime $s$ divides $w_0$. There are only boundedly
+many choices since $w_0\le4P\sqrt H$. Each exceptional
+$s$ determines $k$ modulo $q$, giving $O(1)$ pairs
+$(s,k)$. The remaining $(r,h)$ allow only $O(H)$
+choices. This completes the count.
+\end{proof}

@@ -1,0 +1,77 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype}
+\usepackage{enumitem,xcolor,hyperref}
+\definecolor{deepblue}{HTML}{184975}
+\hypersetup{colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+ pdftitle={Dilations at a prime power}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf1}
+% Simplification worker, 2026-12-30 17:05 UTC.
+% Standalone. Follow by squares-cycle-prime-{arithmetic,boxes,descent,application}.tex.
+\newcommand{\GT}{\href{https://arxiv.org/pdf/1311.6170}{Green--Tao}}
+\newcommand{\TZ}{\href{https://arxiv.org/pdf/1603.07815}{Tao--Ziegler}}
+\newcommand{\man}{\href{https://arxiv.org/pdf/1404.7742}{Manners}}
+\title{Dilations at a prime power}
+\author{Research draft prepared with OpenAI Codex}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove a short-progression estimate for the product
+of two arbitrary functions on a cyclic group of prime
+power order. Each function depends on one of two
+independent primes and the step is a power of their
+product. The proof promotes a failure of the estimate
+to a pair of periodic nilsequences, retaining the
+separate dependence on the primes. A descent on
+connected rational subgroups then reduces the
+obstruction to an elementary incidence estimate.
+\end{abstract}
+
+\section{Statement}
+
+Fix positive integers $I,J$ and a positive real $\rho$.
+Take independent primes $p,r$ of sizes $P^{1+o(1)}$
+with point masses at most $P^{-1+o(1)}$. Let $q$ be
+a prime avoided by both laws, with
+\[
+            q\ge P^\rho,\qquad Q=q^J\le P^{I+o(1)},
+          \qquad G=\Z/Q\Z,\qquad d_{pr}=p^I r^I.
+\]
+All group averages are uniform. For a function $f$
+on $G$ write $\widehat f(\lambda)=\E_a f(a)e(-a\lambda/Q)$,
+where $e(t)=\exp(2\pi i t)$.
+
+\begin{theorem}\label{thm:cpp}
+Let $U_p,V_r:G\to\mathbb C$ be arbitrary one-bounded
+functions and write $f_{pr}=U_p V_r$. For every
+fixed $\kappa>0$,
+\begin{equation}\label{eq:cppmain}
+     \E_{p,r}\sum_{\substack{\lambda\bmod Q\\
+       0<\|d_{pr}\lambda/Q\|_{\T}\le P^{-\kappa}}}
+               |\widehat f_{pr}(\lambda)|^2=o(1).
+\end{equation}
+The error is uniform in the functions.
+\end{theorem}
+
+Equivalently, on average over $p,r$ the mean of
+$f_{pr}$ on a progression of random initial point,
+step $d_{pr}$ and length $P^\epsilon$ agrees in
+mean square with its global mean, for each fixed
+$\epsilon>0$. Indeed use Parseval and geometric
+summation, taking $\kappa<\epsilon$ in one direction
+and $\epsilon<\kappa$ in the other.

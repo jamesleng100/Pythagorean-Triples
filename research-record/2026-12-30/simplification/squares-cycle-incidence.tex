@@ -1,0 +1,118 @@
+% Simplification worker, 2026-12-30 16:53 UTC.
+% Follows squares-cycle-dilation.tex.
+\section{An incidence estimate with two varying denominators}
+
+We use the following elementary consequence of averaging
+over primes at polynomially small tolerance. For fixed
+$\alpha\in(0,1)$, arbitrary $u_q\bmod q,v_s\bmod s$
+and $P^{3-o(1)}$ triples $q,s,r$ satisfying
+\begin{equation}\label{eq:cyclethree}
+    \left\|r\left(\frac{u_q}q+\frac{v_s}s\right)\right\|_{\T}
+                              \le P^{-\alpha},
+\end{equation}
+there is a subset of the same order with
+$u_q=v_s=0$. In fact the triples with one nonzero
+entry cannot number $P^{3-o(1)}$.
+
+To see this, first observe that if $\|r\theta\|_{\T}
+\le P^{-\alpha}$ for $P^{1-o(1)}$ primes $r$, then
+$\|\theta\|_{\T}\le P^{-1-\alpha/2}$ for large $P$.
+Two of these primes have a positive difference
+$d=P^{o(1)}$, so $\theta=a/d+\beta$ with
+$|\beta|\le 2P^{-\alpha}/d$. If $|\beta|P>P^{-\alpha/2}$,
+the number of solutions even among integers $r$ is
+\[
+  O\!\left(d(1+P|\beta|)
+                  \left(1+\frac{P^{-\alpha}}{d|\beta|}\right)\right)
+                           \le P^{1-\alpha/2+o(1)} .
+\]
+Indeed count separately in each residue modulo $d$
+and for each possible nearest integer after removing
+the integral part of $ra/d$. Hence
+$|\beta|\le P^{-1-\alpha/2}$, and $d\mid a$ since
+the primes are coprime to $d$.
+Now if \eqref{eq:cyclethree} has $P^{3-o(1)}$
+solutions with a nonzero entry, there are
+$P^{2-o(1)}$ pairs $(q,s)$ with a nonzero entry and
+\begin{equation}\label{eq:cycletwo}
+            \left\|\frac{u_q}q+\frac{v_s}s\right\|_{\T}
+                            \le P^{-1-\alpha/2}.
+\end{equation}
+But $v_s=0$ would force $u_q=0$, and otherwise
+multiplication by $q$ leaves only $O(P^{1-\alpha/2})$
+possible $q$ at fixed $s$. This proves both the
+three-variable and the two-variable assertions.
+
+\begin{lemma}\label{lem:cyclefourinc}
+Let $a_{p,q},b_{r,q}\in\mathbb F_q$ and
+$c_{p,s},d_{r,s}\in\mathbb F_s$ be arbitrary. For any
+fixed $0<\kappa<1/4$, the event
+\begin{align*}
+ \left\| r\left(\frac{a_{p,q}}q+\frac{c_{p,s}}s\right)
+         +p\left(\frac{b_{r,q}}q+\frac{d_{r,s}}s\right)
+                                      \right\|_{\T}
+                 &\le P^{-\kappa},\\
+ (r a_{p,q}+p b_{r,q},r c_{p,s}+p d_{r,s})
+                 &\ne(0,0)
+                        \quad\text{in }\mathbb F_q\times\mathbb F_s
+\end{align*}
+has probability $o(1)$.
+\end{lemma}
+
+\begin{proof}
+Suppose instead that there are $P^{4-o(1)}$ good
+quadruples. Retain $P^{3-o(1)}$ triples $q,r,s$ with
+$P^{1-o(1)}$ good $p$ each. The selection of pairs in
+Lemma~\ref{lem:cycleinc} applies unchanged with $p$
+in place of $q$ and the retained triples in place of
+$r$. We use it on successive subsets of $P^{3-o(1)}$
+triples.
+
+Start with a fixed pair of primes of difference
+$1\le l\le P^{\kappa/16}$ and write $A_q,C_s$ for
+the differences of their $a,c$ entries. Put
+\[
+    E_{q,r,s}=\left\langle
+       r\left(\frac{A_q}q+\frac{C_s}s\right)
+        +l\left(\frac{b_{r,q}}q+\frac{d_{r,s}}s\right)
+                                 \right\rangle .
+\]
+We have $|E_{q,r,s}|\le 2P^{-\kappa}$ on the retained
+set. Given $|E_{q,r,s}|\le P^{-\epsilon}$ there with
+$\epsilon\ge\kappa/2$, select as before a second fixed
+pair of difference
+$P^{\mu-\kappa/16}\le D\le P^\mu$ for
+$\mu=\min(1,\epsilon-\kappa/8)$. With corresponding
+differences $A'_q,C'_s$ and centred error
+$F_{q,r,s}$ of size at most $2P^{-\kappa}$ on the
+new set, we obtain
+\[
+ \left\|r\left(\frac{D A_q-l A'_q}q+
+                   \frac{D C_s-l C'_s}s\right)\right\|_{\T}
+      \le D |E_{q,r,s}|+l |F_{q,r,s}|
+                                    \ll P^{-\kappa/8}.
+\]
+By \eqref{eq:cyclethree}, applied with
+$\alpha=\kappa/16$, both numerators vanish in their
+fields on a further subset of the same order. Thus
+$D E_{q,r,s}=l F_{q,r,s}$ exactly. As in
+Lemma~\ref{lem:cycleinc}, finitely many steps give
+$|E_{q,r,s}|\le P^{-1-\kappa/8}$.
+
+For fixed $r$, the two-variable assertion
+\eqref{eq:cycletwo} now applies to the numerators
+$r A_q+l b_{r,q},r C_s+l d_{r,s}$. On $P^{3-o(1)}$
+triples both vanish in the respective fields. Each
+such triple still has $P^{1-o(1)}$ good choices of
+$p$. For these quadruples substitute
+$b_{r,q}=-r A_q/l$ and $d_{r,s}=-r C_s/l$ in the
+event, with field division. Its inequality becomes
+\eqref{eq:cyclethree} with
+\[
+                  u_q=a_{p,q}-p A_q/l,\qquad
+                  v_s=c_{p,s}-p C_s/l .
+\]
+Fix $p$ with $P^{3-o(1)}$ such triples. This time the
+nonzero condition requires at least one of $u_q,v_s$
+nonzero, contradicting \eqref{eq:cyclethree}.
+\end{proof}

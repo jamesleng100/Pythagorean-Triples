@@ -1,0 +1,176 @@
+% 2026-12-30. A relative projection theorem.
+\section{A relative projection at fixed displacement}\label{sec:durelative}
+
+Use the labels and functions of Theorem~\ref{thm:duprojpair}.
+Fix $h\in\Q^\times$ and set
+\[
+        A=A_{Z^-}^{\BB^+},\qquad A'=A_{Z^+}^{\BB^+},
+        \qquad \Xi=Z^-+T_h Z^+,\qquad Q=P_{\BB^+}.
+\]
+Use $A_\Xi^\BB$ for the same conditional mass test even
+though $\Xi$ need not be equivariant.
+
+\begin{theorem}\label{thm:durelp}
+For every factor $\BB$ as in Section~\ref{sec:dukernels},
+\begin{align}
+ P_\BB(f\,T_hg)
+   &=P_\BB((Qf)\,T_h(Qg))+
+           P_\BB\big((\one_{A^c} f)T_h(\one_{(A')^c}g)\big),
+                                                  \label{eq:durproj}\\
+ P_\BB((Qf)\,T_h(Qg))
+   &=P_\BB\big(\one_A\one_{T_h^{-1}A'}\one_{A_\Xi^\BB}
+                                               f\,T_hg\big).
+                                                  \label{eq:dursum}
+\end{align}
+In particular the second line requires a conditional
+class atom of the sum over the \emph{preceding} factor.
+\end{theorem}
+
+\begin{proof}
+Use Lemma~\ref{lem:dupsd} for $Z^-$ and its kernel
+$K$. For a bounded $\Psi$ on $X$, positivity gives
+\begin{equation}\label{eq:ducs}
+  |P_\BB(a\Psi)|^2
+    \le \int K(x,x')\Psi(x)\overline{\Psi(x')}
+                             \,d\mu_b(x)\,d\mu_b(x').
+\end{equation}
+This is Cauchy--Schwarz with the constant function,
+whose squared kernel norm is at most one. The inequality
+also holds on any extension if we pull back $K$ in the
+two coordinates. Indeed the kernel then factors through
+fibrewise conditional expectation.
+
+Suppose first $Qg=0$. Take $\Psi=f\,T_hg$.
+On $\Omega$ the right side of \eqref{eq:ducs} concerns
+the two functions $K(f\otimes\bar f)$ and $g\otimes\bar g$
+at displacement $h$. The first is supported on the
+recurring event for its difference label. The second has
+zero horizontal projection by \eqref{eq:dukernel}.
+Theorem~\ref{thm:duprojpair} therefore gives zero after
+integrating the right side over any finite base window.
+Here and below, conditioning on the base is enough because
+the right side of \eqref{eq:ducs} is nonnegative.
+
+For general $g$ take $Y=X\times_{\BB^+}X$ with
+coordinates $x,y$ and set $g_*=g(x)-g(y)$. Then
+\[
+             P_{\BB^+(Y)}g_*=0 ,
+\]
+where the step on $Y$ starts from the original $\BB$.
+Indeed, if $Qg_0=0$ then $g_0(x)$ and $g_0(y)$ project
+to zero for that step by \eqref{eq:dukernel}. On the
+square of $Y$ over $\BB$ the tensor for either is the
+pullback of its original tensor and horizontal projection
+commutes with pullback. This follows by testing against
+horizontal functions upstairs, which project to horizontal
+functions downstairs. Apply this to $g_0=g-Qg$, noting
+that $(Qg)(x)=(Qg)(y)$.
+
+Use \eqref{eq:ducs} on $Y$ with
+$\Psi=f(x)T_hg_*$. Expand $g_*\otimes\bar g_*$ into
+four terms. In each, the first input still has a recurring
+class, since its equality at some nonzero displacement
+pulls back unchanged. Apply Theorem~\ref{thm:duprojpair}
+to each term and sum. The second projections add to
+zero by \eqref{eq:dukernel} on $Y$. Thus
+\[
+                 P_\BB\big(a f\,T_h(g-Qg)\big)=0
+\]
+after integration in $y$, using the equivariance of
+conditional measures. Replace $f$ by
+$f\one_A\min(n,1/a)$, with value zero when $a=0$.
+This changes only the bounded invariant weight.
+Let $n\to\infty$. Lemma~\ref{lem:dupsd} gives
+\[
+     P_\BB(\one_A f\,T_hg)
+        =P_\BB\big((Q f)\,T_h(Qg)\big)
+\]
+by \eqref{eq:durelatom} and the tower property.
+The corresponding result holds on restricting the other
+input, by reversing the displacement. The two results
+also apply with both restrictions, proving
+\eqref{eq:durproj} and the second line without
+$\one_{A_\Xi^\BB}$.
+
+To insert that indicator, let $Y=X\times_\BB X$
+with variables $x,y$. Apply \eqref{eq:ducs} on $Y$
+with the kernel pulled back from the first copy and
+\[
+       \Psi=f(x)\,(T_h g)(x)\,
+                 \one_{\{\Xi(x)-\Xi(y)\notin E_1\}} .
+\]
+We explain how to handle the last restriction, including
+its dependence on $y$. For each $n$ draw $n$ independent
+conditional copies $y_1,\ldots,y_n$ over $\BB$ and use
+the product of the $n$ restrictions in place of the one
+displayed. On this extended space attach independent
+fair signs per class and per $\ell$, using the two
+tagged processes
+\[
+  T_i(Z^-(x)-Z^-(y_\ell)),\qquad
+  -T_i(Z^+(x)-Z^+(y_\ell)),\qquad i\in\Q .
+\]
+For the $\ell$th pair the expectation of one minus
+the product of the signs at the first site $0$ and
+the second site $h$ is the required indicator. Products
+of these expressions expand into products of invariant
+weights at the two endpoints. On the relative square
+of this marked extension use independent marks on the
+two copies. Consequently \eqref{eq:duoff} applies with
+$K$ in the first weight and difference labels in $x,x'$.
+Integrating the marks gives zero for the integral of
+the right side of \eqref{eq:ducs} restricted to
+$\Xi(x)-\Xi(x')\notin E_1$ on any finite base window.
+Here the signs at index zero are invariant under
+dilations, as the displacements are permuted and the
+two tags are scaled by the same factor.
+
+Integrate out the $y_\ell$ in each copy. Their product
+of indicators yields $(1-p(x))^n$, where
+$p(x)=\mu_{b(x)}\{y:\Xi(x)-\Xi(y)\in E_1\}$, and
+likewise for $x'$. Let $n\to\infty$. With these limits
+inserted, the pairs with $\Xi(x)-\Xi(x')\in E_1$
+have measure zero by definition of $p$. Thus the
+\emph{whole} right side of \eqref{eq:ducs} for
+$\Psi=\one_{(A_\Xi^\BB)^c}f\,T_hg$ integrates to zero.
+Remove $a$ on $A$ as before and include the second
+restriction in $g$ to obtain \eqref{eq:dursum}.
+\end{proof}
+
+Start the tower at $\BB_0=\sigma(U,V)$, use this kernel
+step at successors and join at limits. Denote the stable
+factor by $\mathcal D$. It is reached at a countable
+ordinal, since strict successor increases would otherwise
+give an uncountable orthogonal family for an equivalent
+probability measure.
+
+\begin{corollary}\label{cor:dutower}
+In the base conditional average of $f\,T_hg$, decompose
+each endpoint by the first stage at which its label has
+a conditional class atom. Include the possibility of no
+such stage. Terms with different stages are zero. At
+stage zero the label must belong to $E_1$. At any
+successor stage $\alpha+1$ the contribution is unchanged
+if one requires $\Xi$ to have a conditional class atom
+over $\BB_\alpha$. The only term not covered by these
+descriptions has both classes diffuse over $\mathcal D$.
+\end{corollary}
+
+\begin{proof}
+Stage zero follows from Theorem~\ref{thm:duhaar} and
+Haar nullity of each class. The event of a first stage
+is dilation invariant, and countable limit stages have
+zero first mass by \eqref{eq:dureltest}. For different
+stages take the earlier one and use
+\eqref{eq:durproj} there, with the two first-stage
+events included in the weights. For equal successor stages use
+\eqref{eq:dursum} at the same step. If the earlier
+stage is zero, use both identities at the first step.
+On the part where one label is in $E_1$, the class of
+$\Xi$ is that of the other label. Only countably many
+classes of $\Xi$ have positive mass given the base.
+The other label off $E_1$ has conditional Haar law up
+to mass given this same base, also after translation.
+It hits none of these countably many classes almost
+surely. This settles the remaining case.
+\end{proof}

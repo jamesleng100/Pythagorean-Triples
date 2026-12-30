@@ -1,0 +1,99 @@
+% Simplification worker, 2026-12-30 16:46 UTC.
+% Follows squares-cycle-modes.tex.
+\section{The four-cycle}
+
+For an increment $a$ write
+$\Delta_a f(m)=f(m+a)\overline{f(m)}$.
+For a fixed tuple, to remove the factor $V_{qr}$ use
+translation averages by $jqr$, $1\le j\le H$, and
+Cauchy--Schwarz in $m$. Then, to remove the resulting
+difference of $Z_{sp}$, repeat with translations by
+$jps$, using Cauchy--Schwarz also in the first increment.
+The translations cost $O(HP^2/M)=o(1)$ in endpoints.
+For $A=\E_m U_{pq}(m)V_{qr}(m)W_{rs}(m)Z_{sp}(m)$ this
+gives
+\begin{equation}\label{eq:cyclederiv}
+ |A|^4\le \Re\E_{h,k,m}
+     \Delta_{hqr}\Delta_{kps} U_{pq}(m)\,
+     \Delta_{hqr}\Delta_{kps} W_{rs}(m)+o(1).
+\end{equation}
+Indeed on expanding each square one can translate the
+base point back by one of the two shifts at the same
+endpoint cost. The remaining increment has the indicated
+difference law.
+
+For $U=U_{pq}$ set
+\[
+ C_U(\alpha,\beta)=\E_{a,b}
+ U(a+\alpha,b+\beta)\overline{U(a+\alpha,b)U(a,b+\beta)}
+                    U(a,b)
+\]
+with uniform field arguments. The first difference
+product in \eqref{eq:cyclederiv} has this mean over its
+period, with the increments from Section 2. We can
+replace it by $C_U(\alpha,\beta)$ at cost $o(1)$
+after averaging in the parameters. Indeed subtract
+this constant, average the difference over translates
+by $t rs$ for $1\le t\le H$, and use that the opposite
+factor is $rs$-periodic. Apply Cauchy--Schwarz and
+Lemma~\ref{lem:cyclemodes} to the centred function divided
+by two. The other factor can then be replaced by its
+mean at cost $O(rs/M)$. Thus
+\begin{equation}\label{eq:cyclemeans}
+   \E |A|^4\le
+     \Re\E_{p,q,r,s,h,k}
+       C_U(h q r,k p s)\,C_W(k p s,h q r)+o(1),
+\end{equation}
+where each argument uses the corresponding field.
+
+At fixed $\beta$ we have
+\[
+ C_U(\alpha,\beta)=
+       \sum_{\lambda\bmod p} c_{pq,\beta}(\lambda)e_p(\lambda\alpha),
+\qquad
+ c_{pq,\beta}(\lambda)=
+   \E_b\left|\E_a
+        U(a,b+\beta)\overline{U(a,b)} e_p(-\lambda a)\right|^2 .
+\]
+These coefficients are nonnegative of sum at most one.
+Use the analogous expansion in the second argument for
+$C_W$. After averaging over $h$ the resulting weights
+at $(\lambda,\mu)\in\mathbb F_p\times\mathbb F_s$ are
+multiplied by
+\[
+                 \left|D_H\!\left(qr\left(
+                    \frac{\lambda}p+\frac{\mu}s\right)\right)\right|^2 .
+\]
+Fix $p,s,k$. The two coefficient arrays, of masses at
+most one, now depend separately on $q$ and $r$.
+One can draw a frequency from each of them, using
+a dummy choice of zero contribution for the missing
+mass. The total from $(\lambda,\mu)\ne(0,0)$ is $o(1)$.
+Indeed outside distance $P^{-\delta_0/2}$ from an
+integer the squared sum is $o(1)$. For the remaining
+terms fix a draw for every $q$ and every $r$ and use
+Lemma~\ref{lem:cycleinc} with
+$a_q=q\lambda_q\bmod p$, $b_r=r\mu_r\bmod s$.
+The estimate is uniform in the draws.
+
+It remains to bound the term at $(0,0)$. Drop the
+second coefficient, bounded by one. In the first,
+\[
+ c_{pq,\beta}(0)=
+       \E_b\left|\E_a U(a,b+\beta)\overline{U(a,b)}\right|^2
+\]
+has nonnegative Fourier coefficients as a function
+of $\beta$, of sum at most one. Indeed expand the
+square and use the autocorrelation in $b$ of
+$U(a,b)\overline{U(a',b)}$. Its constant coefficient
+is $\|U\|_\square^4$. For each nonzero frequency
+$\xi\bmod q$ the average of $e_q(\xi k p s)$ over
+$k,s$ is bounded by
+\[
+         P^{-1+o(1)}\, 2 \sum_{t\bmod q}|D_H(t/q)|^2
+                                \ll P^{o(1)}/H=o(1).
+\]
+Here $p$ is coprime to $q$ and $H<q$. Coincident
+primes can again be restored at negligible cost.
+Substitution into \eqref{eq:cyclemeans} proves
+Theorem~\ref{thm:cyclebox}.

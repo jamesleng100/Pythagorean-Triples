@@ -1,0 +1,142 @@
+% Verification worker, 30 December 2026, 16:41 UTC.
+% A separate extension after prime-actions.tex, independent of 274--275.
+\section{Polynomial observations of a common circle}\label{sec:kpcircle}
+
+The following case allows the entire dilation action
+to be shared among all the primes. Suppose a
+measure-preserving circle action $R$ commutes with $S$
+on $X$. Let $\theta_p:X\to\mathbb T$ be measurable
+functions satisfying
+\[
+                 \theta_p(R_t x)=\theta_p(x)+t .
+\]
+They may all be the same function. Put
+$B_p=\lfloor p\{\theta_p\}\rfloor\in\mathbb F_p$,
+using representatives in $[0,1)$. Let $\lambda$ be
+an $R$-invariant label with first residues $G_p$.
+Write $P_p\in\mathbb F_p[t]^k$ for fixed vector
+polynomials of uniformly bounded degree with $P_p(0)=0$.
+
+\begin{theorem}\label{thm:kpcircle}
+Suppose the first residues of $\xi$ satisfy
+\[
+                    F_p=G_p+P_p(B_p),
+\]
+allowing the same errors as in Theorem~\ref{thm:kpmain}.
+If $\lambda$ has the return there, also on extensions,
+then so does $\xi$. No hypothesis on return of $\lambda$
+is needed if for every nonzero integral $l$,
+\[
+          \sum_{p:\ l\cdot P_p\ne0}\frac1p=\infty.
+\]
+\end{theorem}
+
+For instance one may use $P_p(t)=(t,t^2,\ldots,t^k)$
+at every prime, even on a single circle rotation.
+An irrational rotation among the $S_d$ on that circle
+makes the process of each first component generate
+the whole circle for $G_p=0$. Thus there need be no
+independence between the individual process factors.
+
+\begin{proof}
+Work with the product of the hit phases above $j$,
+with $j\ge4$. As in Section 1 the error of doing so
+tends to zero in successive mean. Fix $l$ and write
+$\mathcal A=\{p:l\cdot P_p\ne0\}$. For divergent
+$\sum_{\mathcal A}1/p$ we prove vanishing of the
+integrated cut norm on each fixed grid, including
+arbitrary one-bounded edge weights invariant under $R$.
+Take the four-cycle upper bound of \pc, Section 4.
+
+Fix $K$ large. Choose $Y=Y(N)\to\infty$ with
+\[
+       K\le\sum_{\substack{Y<p\le4N\\p\in\mathcal A}}1/p
+                     \le K+1 .
+\]
+With probability $1-O(1/K)-o_N(1)$ some hit at an
+active prime $p>Y$ occurs. Indeed count the divisors
+of $m+n$ in this set below $N^{1/4}$. Its mean is at
+least $K-O(1)-o_N(1)$ by the bounded reciprocal weight
+above $N^{1/4}$, and its variance is at most the mean
+plus $o_N(1)$ by counting each congruence to within
+$1/|I|$. Square divisibility or a common factor of $m,n$
+at such primes costs $o_N(1)$ by the two-divisibility
+counts. Also with probability $1-o_N(1)$ no prime
+above $Y$ divides two distinct sums.
+
+Take the largest active hit prime $p$ among the four
+edges. Fix $0<\delta<1/2$. Except on an additional
+event of probability $O_j((K+1)\delta)+o_N(1)$, all
+other active hits $q$ satisfy $q\le p^{1-\delta}$.
+Indeed the probability of divisibility of two indicated
+sums by distinct $p,q$ is $O_j(1/(pq))$. This holds
+also for the same sum by counting multiples of $pq$.
+Sum this estimate first over $p^{1-\delta}<q<p$
+using Mertens' estimate, then over $p$.
+
+On the remaining samples average the integrand of
+the state integral over the shifts $R_{a/p}$,
+$1\le a\le H_p=\lfloor p^{\delta/2}\rfloor$.
+The weights and all $G_q$ are unchanged, and the cost
+of freezing the smaller polynomial observations at
+their original values tends to zero in mean. Indeed
+at an endpoint with index $m$ or $n$ the change
+probability for $B_q$ is at most $qH_p/p$ by
+commutation and uniformity of $\theta_q$. Summed
+over all edge choices the expected cost is bounded by
+\[
+    O_j\left(\sum_{p>Y}\frac1p
+              \sum_{q\le p^{1-\delta}}\frac1q
+                                \frac{qH_p}{p}\right)
+                 \ll_j \sum_{p>Y}p^{-1-\delta/2}=o_N(1).
+\]
+The inner sum may include all smaller primes in
+the indicated range.
+
+At the two endpoints of the unique edge with $p$,
+the variable $B_p$ increases by $a$ in $\mathbb F_p$.
+If $l\cdot P_p$ has degree $d\ge1$ and leading
+coefficient $b$, the phase depending on $a$ is thus
+$e_p(\pm 2bc\,a^d+Q(a))$ with $c$ the hit digit and
+$\deg Q<d$. Uniformly for $p>d$ and $1\le H<p$,
+\[
+  \E_{c\in\mathbb F_p^\times}
+       \sup_{\deg Q<d}
+       \left|\E_{1\le a\le H}
+                   e_p(2bc\,a^d+Q(a))\right|^{2^d}
+                                      \ll_d 1/H .
+\]
+Indeed apply Cauchy--Schwarz $d$ times on a cyclic
+group of order between $8dH$ and $16dH$, extending
+by zero. Every supported cube lifts to an integer
+cube. Its alternating polynomial sum is
+$\pm 2bc\, d!\prod_i h_i$, independent of $Q$.
+Averaging over $c$ leaves an upper bound from cubes
+with a zero increment, of proportion $O_d(1/H)$.
+The fixed normalization cost depends only on $d$.
+
+At any specified edge a prescribed hit digit at $p$
+costs $O_j(1/p^2)$ in probability. Enumerate multiples
+of $p$ as the sum and then the single class of one
+index modulo $p$. Thus after taking roots the absolute
+state integral, averaged on the remaining samples,
+is $O_{j,D_0}(\sum_{p>Y}p^{-1} H_p^{-1/2^{D_0}})=o_N(1)$,
+where $D_0$ bounds all degrees. First let $N$ grow,
+then let $\delta$ decrease and finally $K$ grow.
+This proves the cut estimate.
+
+For $\sum_{\mathcal A}1/p<\infty$ the scalar phase
+agrees with that for $l\cdot\lambda$ in successive
+mean by the single divisibility count. In the positive
+bump argument impose smallness of the latter phases
+for all such terms in the finite truncation. These
+are $R$-invariant edge weights, and the assumed return
+of $\lambda$ gives positive successive lower mass together
+with both cell visits. If there are no such nonconstant
+terms use Cauchy--Schwarz for the cell visits alone.
+The divergent terms vanish even on an extension since
+the endpoint weights disappear before integrating
+on $X$. For the remaining terms the real parts are
+nonnegative up to vanishing mean error. This proves
+the claimed return.
+\end{proof}

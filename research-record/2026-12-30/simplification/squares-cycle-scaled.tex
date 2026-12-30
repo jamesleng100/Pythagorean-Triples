@@ -1,0 +1,124 @@
+% Simplification worker, 2026-12-30 16:56 UTC.
+% Follows squares-cycle-comparison.tex.
+\section{Two scales and matrix entries}
+
+\begin{proposition}\label{prop:cycleunequal}
+Theorem~\ref{thm:cyclecompare} holds when $p,r$ have
+size $P^{1+o(1)}$, $q,s$ have size $Q^{1+o(1)}$,
+$P^\rho\le Q\le P$ with fixed $\rho>0$, and each
+point mass is at most $P^{o(1)}$ divided by its
+respective scale. Keep $M\ge P^{2+\delta}$. The
+result holds on progressions of step coprime to the
+primes.
+
+It also holds when the edges are matrices acting
+between Euclidean spaces at the vertices, with
+Hilbert--Schmidt norms at most one and the trace of
+the cyclic product taken inside the averages. Each
+space may depend on its own prime with no bound on
+its dimension.
+\end{proposition}
+
+\begin{proof}
+We detail the scale changes in the proof. Take
+$\delta_0<\min(\rho/10,\delta/2)$ and use
+$\kappa<\min(\rho/4,\delta_0)$ for the incidence
+bounds. A set of full order below means a set of
+cardinality at least the product of its scales times
+$P^{-o(1)}$.
+
+In Lemma~\ref{lem:cycleinc}, $p,r$ have scale $P$ and
+$s,q$ have scale $Q$. Use $Q^{\mu-\kappa/16}\le D\le
+Q^\mu$ and tolerance $Q^{-\kappa}$ throughout its proof,
+which also handles the smaller tolerance $P^{-\kappa}$.
+The pair counts in the $q$ variable lose at most
+$P^{o(1)}$ factors, since its range has length
+$Q P^{o(1)}$. Any nonzero coefficient modulo $p$
+gives at most
+$P^{o(1)}(1+p Q^{-\kappa/8})$ solutions in the $r$
+variable to the small-distance test, of lower than
+full order. The final small error is less than $1/s$,
+as required.
+
+In Lemma~\ref{lem:cyclemodes}, the count for fixed
+increments and mode is still $P^{o(1)}H^{7/4}$.
+Each $h$ determines $r$ modulo $p$, and each $k$
+determines $s$ modulo $q$, allowing $P^{o(1)}$
+possibilities each. In the approximation argument
+$r/p\le P^{o(1)}$ suffices. The exceptional lattice
+now has $w\le Q P^{o(1)}\sqrt H$ and $|v|\le q/\sqrt H$.
+The determinants divided by $pq$ are $O(P^{o(1)})$
+since $Q\le P$, and in the collinear case each
+multiplier is smaller than $s$. Thus there are at
+most $P^{o(1)}$ exceptional $s$. The mode count
+is summed over at most $PQ P^{o(1)}$ increment pairs
+with individual quadruple weights at most
+$P^{o(1)}/(PQH^2)$. Section 3 now applies unchanged,
+using $Q^{-1}P^{o(1)}$ as the point-mass bound for
+$s$ when averaging the last nonzero frequency modulo
+$q$. The cycle may be reversed so that the selected
+edge always starts with a prime of scale $P$.
+
+In Lemma~\ref{lem:cycledilate} the point masses of
+$p,r$ after reduction modulo $q$ are bounded by
+$P^{o(1)}/q$, since $q\le P^{1+o(1)}$. All estimates
+there follow with $k>2/\kappa$ and $2k\gamma<\rho/2$.
+In \eqref{eq:cyclethree} the $r$ range now has length
+$P^{1+o(1)}$. In the nearest-integer count this
+replaces the factor $1+P|\beta|$ by
+$1+P^{1+o(1)}|\beta|$. Thus the same conclusion holds
+for full-order sets of $r$. Since $q,s\le P^{1+o(1)}$,
+multiplication by $q$ in \eqref{eq:cycletwo} leaves
+at most $P^{o(1)}(1+Q P^{-\alpha/2})$ choices when
+$v_s\ne0$. Lemma~\ref{lem:cyclefourinc} applies with
+full-order counts, as the differences there are taken
+in the variables of scale $P$. The divisor $l$ is
+less than both $q,s$. Finally any two primes have
+product at most $P^{2+o(1)}$, sufficient for the
+frequency matching and the short arc after multiplication
+by $pr$ in Section 7. This proves the scalar assertion.
+For a progression use the affine change of residues
+from Section 1.
+
+For the matrix assertion put independent vectors of
+independent random signs at every prime of each vertex
+class. For an edge matrix $U$ from the second space
+to the first, replace it by the scalar $\xi^* U\zeta$
+using the two endpoint vectors. Expectation of the
+product of four such scalars is the required trace,
+by the second moments. The eighth moments of individual
+scalars are bounded absolutely. Indeed apply the
+eighth-moment inequality for sums of independent signs
+to the first vector, and then to each row in the
+second vector, using Hölder on quadruples of rows.
+The result is bounded by a constant times
+$\|U\|_{\mathrm{HS}}^8$. Thus truncating each scalar
+at a large fixed height costs arbitrarily little
+by Hölder, uniformly at every residue tuple. Apply
+scalar comparison for each fixed collection of signs
+after scaling, then average and remove the truncation.
+This proves the proposition.
+\end{proof}
+
+\begin{corollary}\label{cor:cyclesmallwindow}
+Given $\alpha,\epsilon>0$, there is $\sigma>0$
+such that for all sufficiently large $N$ the comparison
+error in Proposition~\ref{prop:cycleunequal} is at most
+$\epsilon$ under the following hypotheses.
+The primes at opposite vertices have laws supported
+in one common interval $[B,BN^\sigma]$, with possibly
+different intervals for the two opposite pairs.
+Every prime lies in $[N^\alpha,(M/N^\alpha)^{1/2}]$,
+where $M\le N$ is the row length. Every point mass
+is at most $N^\sigma$ divided by the corresponding
+prime.
+\end{corollary}
+
+\begin{proof}
+Otherwise take counterexamples with $N\to\infty$ and
+$\sigma\to0$. Rotate the cycle to put the larger
+scale first. Taking maxima on the respective supports
+as $P,Q$ gives $P^\alpha\le Q\le P$ and
+$M\ge P^{2+\alpha}$. Apply
+Proposition~\ref{prop:cycleunequal}.
+\end{proof}

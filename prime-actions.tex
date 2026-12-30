@@ -43,7 +43,9 @@ prime valuations. A positive correlation controls the three
 parts separately and gives the same residual signs as in the
 finite-group case. Finally we replace the condition on
 overlaps by an estimate for prediction from the other
-primes sampled in a rectangle.
+primes sampled in a rectangle. We also treat a common
+circle observed through polynomials or increasing maps,
+using its small translations.
 \end{abstract}
 
 \section{The return}
@@ -952,4 +954,269 @@ $H$-translations of ratio $m/n$. By invariance this
 gives the original return, since $S_n x$ lies in the
 chosen fibre with its original positive probability
 and has its conditional law there.
+% Verification worker, 30 December 2026, 16:41 UTC.
+% A separate extension after prime-actions.tex, independent of 274--275.
+\section{Polynomial observations of a common circle}\label{sec:kpcircle}
+
+The following case allows the entire dilation action
+to be shared among all the primes. Suppose a
+measure-preserving circle action $R$ commutes with $S$
+on $X$. Let $\theta_p:X\to\mathbb T$ be measurable
+functions satisfying
+\[
+                 \theta_p(R_t x)=\theta_p(x)+t .
+\]
+They may all be the same function. Put
+$B_p=\lfloor p\{\theta_p\}\rfloor\in\mathbb F_p$,
+using representatives in $[0,1)$. Let $\lambda$ be
+an $R$-invariant label with first residues $G_p$.
+Write $P_p\in\mathbb F_p[t]^k$ for fixed vector
+polynomials of uniformly bounded degree with $P_p(0)=0$.
+
+\begin{theorem}\label{thm:kpcircle}
+Suppose the first residues of $\xi$ satisfy
+\[
+                    F_p=G_p+P_p(B_p),
+\]
+allowing the same errors as in Theorem~\ref{thm:kpmain}.
+If $\lambda$ has the return there, also on extensions,
+then so does $\xi$. No hypothesis on return of $\lambda$
+is needed if for every nonzero integral $l$,
+\[
+          \sum_{p:\ l\cdot P_p\ne0}\frac1p=\infty.
+\]
+\end{theorem}
+
+For instance one may use $P_p(t)=(t,t^2,\ldots,t^k)$
+at every prime, even on a single circle rotation.
+An irrational rotation among the $S_d$ on that circle
+makes the process of each first component generate
+the whole circle for $G_p=0$. Thus there need be no
+independence between the individual process factors.
+
+\begin{proof}
+Work with the product of the hit phases above $j$,
+with $j\ge4$. As in Section 1 the error of doing so
+tends to zero in successive mean. Fix $l$ and write
+$\mathcal A=\{p:l\cdot P_p\ne0\}$. For divergent
+$\sum_{\mathcal A}1/p$ we prove vanishing of the
+integrated cut norm on each fixed grid, including
+arbitrary one-bounded edge weights invariant under $R$.
+Take the four-cycle upper bound of \pc, Section 4.
+
+Fix $K$ large. Choose $Y=Y(N)\to\infty$ with
+\[
+       K\le\sum_{\substack{Y<p\le4N\\p\in\mathcal A}}1/p
+                     \le K+1 .
+\]
+With probability $1-O(1/K)-o_N(1)$ some hit at an
+active prime $p>Y$ occurs. Indeed count the divisors
+of $m+n$ in this set below $N^{1/4}$. Its mean is at
+least $K-O(1)-o_N(1)$ by the bounded reciprocal weight
+above $N^{1/4}$, and its variance is at most the mean
+plus $o_N(1)$ by counting each congruence to within
+$1/|I|$. Square divisibility or a common factor of $m,n$
+at such primes costs $o_N(1)$ by the two-divisibility
+counts. Also with probability $1-o_N(1)$ no prime
+above $Y$ divides two distinct sums.
+
+Take the largest active hit prime $p$ among the four
+edges. Fix $0<\delta<1/2$. Except on an additional
+event of probability $O_j((K+1)\delta)+o_N(1)$, all
+other active hits $q$ satisfy $q\le p^{1-\delta}$.
+Indeed the probability of divisibility of two indicated
+sums by distinct $p,q$ is $O_j(1/(pq))$. This holds
+also for the same sum by counting multiples of $pq$.
+Sum this estimate first over $p^{1-\delta}<q<p$
+using Mertens' estimate, then over $p$.
+
+On the remaining samples average the integrand of
+the state integral over the shifts $R_{a/p}$,
+$1\le a\le H_p=\lfloor p^{\delta/2}\rfloor$.
+The weights and all $G_q$ are unchanged, and the cost
+of freezing the smaller polynomial observations at
+their original values tends to zero in mean. Indeed
+at an endpoint with index $m$ or $n$ the change
+probability for $B_q$ is at most $qH_p/p$ by
+commutation and uniformity of $\theta_q$. Summed
+over all edge choices the expected cost is bounded by
+\[
+    O_j\left(\sum_{p>Y}\frac1p
+              \sum_{q\le p^{1-\delta}}\frac1q
+                                \frac{qH_p}{p}\right)
+                 \ll_j \sum_{p>Y}p^{-1-\delta/2}=o_N(1).
+\]
+The inner sum may include all smaller primes in
+the indicated range.
+
+At the two endpoints of the unique edge with $p$,
+the variable $B_p$ increases by $a$ in $\mathbb F_p$.
+If $l\cdot P_p$ has degree $d\ge1$ and leading
+coefficient $b$, the phase depending on $a$ is thus
+$e_p(\pm 2bc\,a^d+Q(a))$ with $c$ the hit digit and
+$\deg Q<d$. Uniformly for $p>d$ and $1\le H<p$,
+\[
+  \E_{c\in\mathbb F_p^\times}
+       \sup_{\deg Q<d}
+       \left|\E_{1\le a\le H}
+                   e_p(2bc\,a^d+Q(a))\right|^{2^d}
+                                      \ll_d 1/H .
+\]
+Indeed apply Cauchy--Schwarz $d$ times on a cyclic
+group of order between $8dH$ and $16dH$, extending
+by zero. Every supported cube lifts to an integer
+cube. Its alternating polynomial sum is
+$\pm 2bc\, d!\prod_i h_i$, independent of $Q$.
+Averaging over $c$ leaves an upper bound from cubes
+with a zero increment, of proportion $O_d(1/H)$.
+The fixed normalization cost depends only on $d$.
+
+At any specified edge a prescribed hit digit at $p$
+costs $O_j(1/p^2)$ in probability. Enumerate multiples
+of $p$ as the sum and then the single class of one
+index modulo $p$. Thus after taking roots the absolute
+state integral, averaged on the remaining samples,
+is $O_{j,D_0}(\sum_{p>Y}p^{-1} H_p^{-1/2^{D_0}})=o_N(1)$,
+where $D_0$ bounds all degrees. First let $N$ grow,
+then let $\delta$ decrease and finally $K$ grow.
+This proves the cut estimate.
+
+For $\sum_{\mathcal A}1/p<\infty$ the scalar phase
+agrees with that for $l\cdot\lambda$ in successive
+mean by the single divisibility count. In the positive
+bump argument impose smallness of the latter phases
+for all such terms in the finite truncation. These
+are $R$-invariant edge weights, and the assumed return
+of $\lambda$ gives positive successive lower mass together
+with both cell visits. If there are no such nonconstant
+terms use Cauchy--Schwarz for the cell visits alone.
+The divergent terms vanish even on an extension since
+the endpoint weights disappear before integrating
+on $X$. For the remaining terms the real parts are
+nonnegative up to vanishing mean error. This proves
+the claimed return.
+\end{proof}
+% Verification worker, 30 December 2026, 16:46 UTC.
+% Follows 276-circle-digits.tex.
+\subsection*{Small increments and monotone observations}
+
+Here is a second way of treating the largest prime.
+It permits a different measure-preserving map $R_p$
+commuting with $S$ at each prime. Assume these maps
+fix a base label $\lambda$ with residues $G_p$. For
+each nonzero integral $l$ write
+$f_p=l\cdot(F_p-G_p)$, and let $\mathcal A$ be the
+primes at which $f_p$ is not identically zero. Keep
+the allowance for initial errors from Section 1.
+If $\sum_{p\in\mathcal A}1/p=\infty$, impose the
+following assumptions, which may depend on $l$.
+\begin{enumerate}[label=(\roman*)]
+\item For $q<p$ in $\mathcal A$,
+$\Pr(f_q\circ R_p\ne f_q)\ll(q/p)^\alpha$ for some
+fixed $\alpha>0$.
+\item For fixed positive integers $a,b$, the increments
+$D_{p,a,b}=f_p\circ R_p^a-f_p\circ R_p^b$ lie in
+sets of size $p^{o(1)}$ with probability $1-o(1)$
+as $p\to\infty$ in $\mathcal A$.
+\item Writing $D=D_{p,a,b}$ in the probability below,
+\[
+    \lim_{H\to\infty}\limsup_{p\in\mathcal A,\ p\to\infty}
+       \E_{a,b\in[H]}\sup_{d\in\Q_{>0}^\times}
+                    \Pr(D+D\circ S_d=0)=0 .
+\]
+\end{enumerate}
+
+\begin{proposition}\label{prop:kpinc}
+Under these assumptions the return of $\lambda$ on
+extensions implies the return of $\xi$ on extensions.
+As before the hypothesis on $\lambda$ is unnecessary
+if every nonzero test has divergent active series.
+\end{proposition}
+
+For example on a common circle as above one may take
+\[
+      F_p(x)=G_p(x)+v_p\lfloor p\psi_{p,x}(\theta_p(x))\rfloor,
+       \qquad v_p\in\mathbb F_p^k .
+\]
+Here $\psi_{p,x}:\R\to\R$ is nondecreasing of degree
+one, meaning $\psi(t+1)=\psi(t)+1$, and depends
+measurably on $R$-invariant data. Suppose
+$\psi(t+h)-\psi(t)\ge c h$ for $h>0$ with fixed $c>0$.
+No upper continuity bound is required. Use $R_p=R_{1/p}$.
+Over the invariant data $\theta_p$ is uniform. For
+$a>b$ the nonnegative integer change before reduction
+modulo $p$ has mean $a-b$ by integration over a period,
+and is at least $c(a-b)-1$. This gives (i) by the same
+mean estimate at $q$ for shift $1/p$, and (ii) by
+truncation at $\log p$. Two such changes cannot sum to
+zero modulo $p$ on the truncated part for $|a-b|>1/c$
+and large $p$, provided $l\cdot v_p\ne0$. This gives
+(iii) by invariance.
+
+\begin{proof}
+As above fix $j$ and consider the four-cycle bound with
+invariant edge weights for the divergent terms. Choose
+$K,Y$ as in Theorem~\ref{thm:kpcircle} and use the
+largest active hit $p>Y$, again unique outside the
+stated errors. We may omit $p>N^{1-\epsilon}$ at
+cost $O_j(\epsilon)+o_N(1)$ by Mertens' estimate,
+for any fixed $0<\epsilon<1/2$. Average over $R_p^a$
+for $a\in[H]$, with $H$ fixed. Freezing all smaller
+observations now costs at most
+\[
+   O_{j,H}\left(\sum_{p>Y}\frac1p
+                \sum_{q<p}\frac{(q/p)^\alpha}{q}\right)=o_N(1).
+\]
+Indeed the inner sum is $O_\alpha(1/\log p)$ by
+partial summation and the outer series converges.
+
+For the surviving largest-prime phase take the absolute
+value of its $a$-average before integrating over $X$.
+This permits dropping the largest-prime condition and
+summing over all hits in the indicated range, separately
+on each possible edge. The sum of their probabilities
+is $O_j(K+1)$. By Cauchy--Schwarz it suffices to prove,
+uniformly for each such $p$, that
+\[
+ p\,\E_{m,n\in I}\one_{\{p\ {\rm hit}\}}\int
+ \left|\E_{a\in[H]} e_p\!\left(c_p\left(
+        f_p(R_p^a S_m x)+f_p(R_p^a S_n x)\right)\right)\right|^2
+\]
+tends to zero as $N\to\infty$ and then $H\to\infty$.
+Here $c_p=c(-m/n)$. On expansion the terms with
+$D(S_m x)+D(S_n x)=0$ are covered by (iii) and the
+one-prime bound. For fixed $a,b$ restrict each increment
+to the set in (ii) at cost $o_N(1)$ by invariance.
+Fix the two values whose sum $w$ is nonzero. At each
+$x$ the restrictions to these values are separate row
+and column weights.
+
+Write $m=u+ps$, $n=-u+pt$ with $1\le u<p$.
+Then $c_p=2u/(s+t)$ modulo $p$, with $p\nmid s+t$.
+The indices $s,t$ lie in a common integer interval
+of length $M\asymp_j N/p$, independent of $u$.
+The grid and value conditions can be included in
+separate weights depending also on $u$. The normalized
+contribution for this $w$ is therefore at most a
+constant depending on $j$ times
+\[
+   \E_{u\in\mathbb F_p^\times}
+      \left\|\one_{s+t\ne0\bmod p}\,
+                    e_p\left(\frac{2uw}{s+t}\right)\right\|_{\rm cut}
+          \ll (1/M+1/p)^{1/4}.
+\]
+The norm uses uniform points of that interval. Indeed
+take the fourth power upper bound before averaging
+in $u$. By orthogonality it is bounded by the probability
+that the alternating sum of the four reciprocals is zero.
+Clearing the nonzero denominators gives
+$(s-s')(t-t')(s+s'+t+t')=0\bmod p$, of probability
+$O(1/M+1/p)$. Since $M\gg_j p^\epsilon$, the bound
+survives summation over the $p^{o(1)}$ pairs of values.
+
+This proves the required estimate. Let $\epsilon$
+decrease and $K$ increase. The final argument of
+Theorem~\ref{thm:kpcircle} uses only weights fixed
+by all $R_p$, so gives the return here too.
+\end{proof}
 \end{document}

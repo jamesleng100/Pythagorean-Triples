@@ -1,0 +1,103 @@
+% Simplification worker, 2026-12-30 17:05 UTC.
+\section{Incidence at a prime power}
+
+We use the following elementary consequence of the
+polynomial recurrence lemma
+(\GT, Proposition 2.3). If $\|r^I\theta\|_{\T}\le
+P^{-\gamma}$ at $P^{1-o(1)}$ distinct integers
+$r$ of size $P^{1+o(1)}$, where $\gamma>0$ is fixed,
+then for some $1\le l\le P^{o(1)}$,
+\begin{equation}\label{eq:cpprec}
+                \|l\theta\|_{\T}\le P^{-I-\gamma+o(1)}.
+\end{equation}
+Apply the result on an interval $[1,P^{1+o(1)}]$
+containing the inputs, absorbing $I!$ in $l$. In
+particular for $\theta=z/Q$ this forces $z=0\bmod Q$.
+The same result gives a uniform power saving in
+the count when $z\ne0\bmod Q$, since a sequence
+of counts $P^{1-o(1)}$ is impossible. Thus for
+any fixed $\gamma>0$ and any $B\ge P^\gamma$ we have,
+for some $c>0$,
+\begin{equation}\label{eq:cppmix}
+   \sup_{z\ne0\bmod Q}
+    \E_r\left|\E_{|h|\le B} e(h r^I z/Q)\right|^2\le P^{-c}
+\end{equation}
+by geometric summation outside the arc of radius
+$P^{-\gamma/2}$ and the point-mass bound.
+
+\begin{lemma}\label{lem:cppinc}
+For arbitrary $A_p,B_r\in G$ and fixed $\gamma>0$,
+\[
+    \Pr_{p,r}\{0<
+       \|p^I r^I(A_p+B_r)/Q\|_{\T}\le P^{-\gamma}\}=o(1).
+\]
+\end{lemma}
+
+\begin{proof}
+Decrease $\gamma$ so that
+$0<\gamma<\min(\rho/4,1/4)$. Put
+$a_p=p^I A_p$, $b_r=r^I B_r$. Suppose we have
+$P^{2-o(1)}$ good pairs, with
+\[
+        0<\|(r^I a_p+p^I b_r)/Q\|_{\T}\le P^{-\gamma}.
+\]
+Retain $P^{1-o(1)}$ values of $r$ each with
+$P^{1-o(1)}$ good $p$.
+
+On any further restriction to $P^{1-o(1)}$ of these
+$r$, and for any fixed $0<\mu\le I$, we can take a
+fixed additive $I$-cube in $p$ whose vertices are
+all good for $P^{1-o(1)}$ retained $r$ and for which
+the absolute alternating sum $D$ of the $I$th
+powers satisfies
+\begin{equation}\label{eq:cppscale}
+                  P^{\mu-\gamma/16}\le D\ll_I P^\mu.
+\end{equation}
+Indeed put $L=\lfloor P^{\mu/I}\rfloor$ and divide
+the $p$ range into intervals of length $L$.
+In an interval of density $\beta$ of good $p$, the
+number of such cubes before the size restriction is
+at least $c_I\beta^{2^I} L^{I+1}$, by the Gowers
+inequality for the mean of its indicator extended by
+zero to a cyclic group of order $4I L$. Each cube
+there lifts to an ordinary integer cube, by lifting
+its two-dimensional faces. Summing by convexity gives
+$P^{1+\mu-o(1)}$ cubes at each $r$. Those having
+any step shorter than $L P^{-\gamma/(32I)}$ in
+absolute value give a negligible fraction by direct
+counting, including step zero. The absolute alternating
+sum is $I!$ times the product of the absolute steps,
+so \eqref{eq:cppscale} holds. Now average over the
+$P^{1+\mu+o(1)}$ possible cubes.
+
+Use this first at $\mu=\gamma/16$ to obtain a
+positive integer $d\ll_I P^{\gamma/16}$ and a
+corresponding signed combination $A$ of the $a_p$,
+with centred errors
+\[
+   E_r=\left\langle(r^I A+d b_r)/Q\right\rangle,
+                     \qquad |E_r|\le 2^I P^{-\gamma}.
+\]
+Here $\langle\cdot\rangle$ is the representative
+modulo one in $[-1/2,1/2)$. If $|E_r|\le P^{-\epsilon}$
+with $\epsilon\ge\gamma/2$, use another cube at
+$\mu=\min(I,\epsilon-\gamma/8)$. With the corresponding
+$D,A_D$ and errors $F_r$ we have on the further set
+\[
+  \|r^I(D A-d A_D)/Q\|_{\T}
+                 \le D|E_r|+d|F_r|\ll_I P^{-\gamma/8}.
+\]
+By \eqref{eq:cpprec} the numerator coefficient vanishes
+modulo $Q$. Thus $D E_r=d F_r$ exactly, which gives
+$|E_r|\ll_I P^{-\mu-7\gamma/8}$. Starting with
+$\epsilon=\gamma/2$ a fixed number of steps gives
+$\epsilon>I+\gamma/8$ and hence $E_r=0$.
+As $d<q$, we have $b_r=-r^I A/d$ in $G$.
+Each retained $r$ still has $P^{1-o(1)}$ good $p$.
+Fixing $p$ with that many retained good $r$ gives
+\[
+    0<\|r^I(a_p-p^I A/d)/Q\|_{\T}\le P^{-\gamma},
+\]
+where the inner coefficient uses division in $G$.
+This contradicts \eqref{eq:cpprec}.
+\end{proof}

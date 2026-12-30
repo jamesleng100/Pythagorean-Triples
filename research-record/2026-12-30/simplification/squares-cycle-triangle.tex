@@ -1,0 +1,161 @@
+% Simplification worker, 2026-12-30 16:50 UTC.
+% Follows squares-cycle-average.tex.
+\section{Exact comparison on triangles}
+
+\begin{theorem}\label{thm:cycletriangle}
+Under the assumptions of Section 1, for three arbitrary
+one-bounded edge functions of their own primes and residues,
+uniformly
+\[
+ \E_{p,q,r}\left|
+    \E_m U_{pq}(m)V_{qr}(m)W_{rp}(m)
+    -\E_{a,b,c}U_{pq}(a,b)V_{qr}(b,c)W_{rp}(c,a)\right|=o(1),
+\]
+where $a,b,c$ are independent uniform field elements.
+\end{theorem}
+
+\subsection{A common denominator}
+We first record the following variant of
+Lemma~\ref{lem:cycleinc}. For arbitrary
+$a_q,b_r\in\mathbb F_p$,
+\begin{equation}\label{eq:cyclesame}
+   \Pr_{q,r}\left\{0<
+        \left\|\frac{r a_q+q b_r}p\right\|_{\T}
+                             \le P^{-\kappa}\right\}=o(1).
+\end{equation}
+Indeed repeat the argument there with $s=p$ until
+$|E_r|<1/p$. This forces $r A+d b_r=0\bmod p$, so
+$b_r=c r$ for a fixed $c\in\mathbb F_p$ on the
+$P^{1-o(1)}$ retained values of $r$. Each still has
+$P^{1-o(1)}$ good $q$. But for each $q$ the condition
+$0<\|r(a_q+c q)/p\|_{\T}\le P^{-\kappa}$ holds for
+only $O(P^{1-\kappa})$ integers $r$, a contradiction.
+
+\subsection{The triangle box bound}
+Put $A=\E_m U_{pq}(m)V_{qr}(m)W_{rp}(m)$.
+Use the same two Cauchy--Schwarz steps as in
+\eqref{eq:cyclederiv}, with periods $qr,pr$.
+Only $U=U_{pq}$ survives. Consequently
+\[
+  \E|A|^4\le\Re\E_{p,q,r,h,k} C_U(h q r,k p r)+o(1).
+\]
+Expand $C_U(\alpha,\beta)$ in $\beta$ at fixed
+$\alpha=h q r$. Its nonnegative coefficients have sum
+at most one. Averaging over $k$ weights the coefficient
+at $\mu\bmod q$ by $|D_H(\mu p r/q)|^2$. For fixed
+$p,q,\alpha\ne0$ and $\mu\ne0$ there are at most
+$P^{o(1)} H^{3/4}$ choices of $(h,r)$ with this $\alpha$
+and $\|\mu p r/q\|_{\T}\le H^{-3/4}$. Indeed choose
+$1\le b\le\lceil\sqrt H\rceil$ and $u\in\Z$ with
+$|b\mu p/q-u/p|\le1/(p\sqrt H)$. We have $p\nmid u$,
+since otherwise $\|b\mu p/q\|_{\T}\ge1/q$ contradicts
+the approximation. The argument for $v\equiv u r\bmod p$
+in Lemma~\ref{lem:cyclemodes} gives the count. Each pair
+has mass at most $P^{-1+o(1)}/H$, so the nonzero modes
+cost $o(1)$ after summing in $\alpha$ and discarding
+$h=0$. The zero mode contributes the box norm to the
+fourth power plus $o(1)$, exactly as at the end of
+Section 3 by averaging over $h,r$. Hence
+\begin{equation}\label{eq:cycletriangular}
+                   \E|A|^4\le\E_{p,q}\|U_{pq}\|_\square^4+o(1).
+\end{equation}
+For the expectation with independent residues the same
+bound holds without error, by two Cauchy--Schwarz
+inequalities at fixed $c$.
+
+\subsection{Separating the edges}
+For each prime pair and any $\epsilon>0$, partition
+each residue space into $O_\epsilon(1)$ cells so
+that the conditional expectation of the edge on
+the resulting rectangles has residual of box norm
+at most $\epsilon$. To see this, let $R$ be the
+current residual, bounded by two. If its box norm
+exceeds $\epsilon$, fixing $a',b'$ in the box
+expression gives a correlation of $R(a,b)$
+of modulus at least $\epsilon^4/8$ against two
+one-bounded functions in $a,b$ separately. Round
+these functions to a mesh of width $c\epsilon^4$
+for an absolute sufficiently small $c$ and refine
+the partitions accordingly. The squared norm of
+the conditional expectation increases by at least
+$c'\epsilon^8$ by orthogonality. This proves the
+assertion. Applying \eqref{eq:cycletriangular}
+to each residual in succession costs $O(\epsilon)+o(1)$
+in both averages, since the other two retained
+functions are one-bounded. Expand the three
+conditional expectations into rectangles. It is
+now enough to prove the comparison for products
+\begin{equation}\label{eq:cycleseparated}
+    f_p(a)f_q(b)f_r(c),\qquad
+                f_p(a)=F_{p;q}(a)G_{p;r}(a)
+\end{equation}
+with the two other factors of the same form and all
+constituents one-bounded. In this notation $f_p$
+can depend on the whole triple. In contrast, each
+constituent uses only its indicated pair of primes.
+
+\subsection{Frequencies in a short arc}
+Suppose that the comparison fails for
+\eqref{eq:cycleseparated}. Smooth the sharp interval
+weight to $M^{-1}\psi((m-m_0)/M)$, where $m_0$ is
+the left endpoint, $\psi$ is smooth of compact support,
+and the $\ell^1$ error is sufficiently small. Weight
+the independent average also by the total mass of
+this weight. The comparison still fails. The Fourier
+sum $K_M(\theta)$ of this weight is
+$O_{\psi}(1+M\|\theta\|_{\T})^{-3}$, by three finite
+differences. Expand all three $f$ by normalized
+Fourier coefficients. The zero triple cancels.
+The resulting terms use $K_M(\theta)$ with
+\[
+           \theta=\lambda/p+\mu/q+\nu/r.
+\]
+On any arc of length $1/M$, any one frequency
+determines the other two uniquely, since the latter
+give distinct fractions spaced at least $1/(4P^2)$
+apart. Consequently the sum of absolute products of
+the three coefficients in that arc is at most one by
+Cauchy--Schwarz and Parseval. It is also bounded by
+the largest modulus of the first coefficient there.
+By summing the decay of $K_M$ we can discard
+$\|\theta\|_{\T}>C/M$ for a sufficiently large fixed
+$C$, retaining a failure. For large $P$ the same
+uniqueness holds on the entire remaining arc. Each
+nontrivial triple on it has all three frequencies
+nonzero.
+
+It follows that for some fixed $c_0>0$ and a positive
+proportion of prime triples there is a nonzero
+$\lambda\bmod p$ with
+\begin{equation}\label{eq:cyclewitness}
+ \left|\E_{a\bmod p}
+         F_{p;q}(a)G_{p;r}(a)e_p(-\lambda a)\right|\ge c_0,
+    \qquad
+        \|q r\lambda/p\|_{\T}\le 4C P^{-\delta}.
+\end{equation}
+Here we multiplied $\theta$ by $qr$. Fix $p$ with
+a positive proportion of good $(q,r)$. On each such
+pair choose one $\lambda_{qr}$ and a scalar $z_{qr}$
+of modulus one rotating the first correlation to a
+positive real. Put $z_{qr}=0$ elsewhere, extending the
+frequencies arbitrarily there. We have
+\[
+ \left|\E_{a,q,r}
+          F_{p;q}(a)G_{p;r}(a)z_{qr}e_p(-\lambda_{qr}a)\right|
+                \gg1 .
+\]
+At fixed $a$ apply the box inequality over $q,r$ and
+then average in $a$ by Jensen. Orthogonality in $a$
+shows that a positive proportion of rectangles have
+all four pairs good and
+\[
+          \lambda_{qr}-\lambda_{qr'}-\lambda_{q'r}
+                         +\lambda_{q'r'}=0\bmod p .
+\]
+Fix $q',r'$ to obtain $\lambda_{qr}=A_q+B_r$ on
+a positive proportion of good pairs. Since $q,r\ne p$
+and $\lambda_{qr}\ne0$, the second condition in
+\eqref{eq:cyclewitness} contradicts \eqref{eq:cyclesame}
+with $a_q=q A_q$, $b_r=r B_r$ and
+$0<\kappa<\min(\delta,1/4)$. This proves
+Theorem~\ref{thm:cycletriangle}.

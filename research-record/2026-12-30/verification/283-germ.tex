@@ -1,0 +1,84 @@
+% Verification worker, 30 December 2026, 17:03 UTC.
+Work conditionally at almost every fixed $U,V$ in the
+rectangle. Cauchy--Schwarz in the state and $i$ removes
+the first endpoint function. The square of the modulus
+of the mean is then bounded by
+\begin{equation}\label{eq:dugpair}
+  \frac{1}{|\mathcal J|\,|\mathcal D|^2}
+       \sum_{j,j'}\E_\omega
+          \left|\sum_{i\in I(j,j')} a_i(\omega) r_i(\omega)\right| ,
+\end{equation}
+where $I(j,j')$ consists of $i\in\mathcal J$ with
+$s(j-i),s(j'-i)\in\mathcal D$. Put
+$d_i=sqP/(j-i)$, $d'_i=sqP/(j'-i)$ and
+\[
+ \begin{split}
+     a_i&=e\big(Z^-_{i/P}(d_i-d'_i)\big),\\
+     r_i&=(\one_E\circ T_{j/P})(\one_E\circ T_{j'/P})
+                e\big(Z^+_{j/P}(d_i)-Z^+_{j'/P}(d'_i)\big).
+ \end{split}
+\]
+We have dropped $F^+_{j/P}\overline{F^+_{j'/P}}$ after
+taking absolute values. Each $a_i$ is measurable on
+both $\mathcal B_j$ and $\mathcal B_{j'}$.
+
+Partition the triples as in Lemma~\ref{lem:duarray},
+discarding an arbitrarily small proportion of the
+$O(R^3)$ triples. This is allowed since
+$|\mathcal J|\,|\mathcal D|^2\gg_{\epsilon,k,\mathcal W}R^3$.
+On a piece with
+$P^+(|j-i|)>R^u$, $P^+(|j'-i|)\le R^{u-\delta}$,
+write $I_*$ for its $i$-set at these columns. For a
+nonempty set the conditional Gram bound gives
+\[
+ \left(\E_\omega\left|\E_{i\in I_*}a_i r_i\right|\right)^4
+ \le \E_{\omega,\omega'\mid\mathcal B_j}
+           \left|\E_{i\in I_*} r_i(\omega)
+                                      \overline{r_i(\omega')}\right|^2 .
+\]
+The expectation on the right uses the relatively
+independent pair at the fixed base point, including
+integration over the common factor. Indeed the square
+on the left before taking the fourth power is bounded
+by the mean absolute value of
+$\E(r_i\overline{r_{i'}}\mid\mathcal B_j)$ over
+$i,i'$ and the state. Apply Cauchy--Schwarz once more
+and expand the square.
+
+Write $\Delta Z_j=Z^+_{j/P}(\omega)-Z^+_{j/P}(\omega')$.
+On $\Delta Z_j\in E_1$ the right side contributes
+at most $\beta_O^\sigma(E)$. Indeed translating both
+states by $T_{j/P}$ gives a relative pair over
+$\mathcal B_O$ at $U+jw,V$, and the first event
+$\one_E\circ T_{j/P}$ is present. On the complement,
+$sqP\,\Delta Z_j$ has law bounded by Haar measure
+by Theorem~\ref{thm:duhaar} applied on the relative
+square over $\mathcal B_O$. These base statements hold
+simultaneously for all required translations since they
+are rational. Dropping the event factors in the
+upper bound, apply the dominant-column estimate in
+the proof of Lemma~\ref{lem:duarray}. The other
+character $sqP\,\Delta Z_{j'}$ may depend arbitrarily
+on the first. We conclude that
+\[
+ |I_*|
+   \left(\E_\omega\left|\E_{i\in I_*}a_i r_i\right|\right)^4
+              \le |I_*|\beta_O^\sigma(E)+o(R).
+\]
+Here the squared modulus of the normalized average
+is bounded by its modulus, so the error estimate is
+uniform even on short $I_*$. On the reverse pieces
+use $\mathcal B_{j'}$ and interchange the columns.
+
+There are finitely many pieces for a fixed discard
+tolerance, and $O(R^2)$ column pairs. The weights
+$|I_*|/(|\mathcal J|\,|\mathcal D|^2)$ sum to at most
+one, since each original triple $(i,b,b')$ is counted
+at most once. Thus \eqref{eq:dugpair} is at most
+$\beta_O^\sigma(E)^{1/4}$ in the upper limit, by
+Hölder's inequality, first sending $M$ to infinity
+then the discard tolerance to zero. The bound is
+uniform in the base point outside null sets.
+Integrate on the rectangle and send $\epsilon$
+to zero to obtain the stated eighth power.
+\end{proof}

@@ -1,0 +1,184 @@
+% Simplification worker, 2026-12-30 16:57 UTC.
+% Follows squares-cycle-operators.tex.
+\section{Joint conditional laws at the full number of positions}
+
+We apply the two-position estimate to the regularity
+argument of the companion note
+\emph{Conditional laws of arbitrary labels on a few prime
+positions}. We include details to indicate exactly where
+the additional prime position can be removed.
+
+\begin{theorem}\label{thm:cyclelabels}
+Fix $n\ge2$ and $\alpha>0$. Let $m$ be uniform on an
+integer progression of length $M\le N$ and let $\nu$
+be a probability on primes coprime to the step with
+\[
+           N^\alpha\le p,\qquad p^n\le M/N^\alpha,\qquad
+                             \nu(p)\le N^{o(1)}/p.
+\]
+Take arbitrary vector labels $\phi_p(m)$ of norm at
+most one, in finite-dimensional Hilbert spaces depending
+on $p$. Given $\tau>0$, for large $N$ there is a
+partition $\mathcal R$ of the rows into
+$O_{n,\alpha,\tau}(1)$ cells such that the following
+holds for each $1\le k\le n$ and every scalar
+$|f(m)|\le1$. Take $\mathbf p=(p_1,\ldots,p_k)$
+independent with law $\nu$ conditioned to be distinct,
+and $\mathbf t$ independent uniform residues at the
+selected primes. Write $T_{\mathbf p}=(m\bmod p_i)_i$ and
+$b_{p,R}(t)=\E(\phi_p\mid m\in R,T_p=t)$, set to
+zero at empty cells. Then
+\[
+ \E_{\mathbf p,\mathbf t}
+   \left\|
+       \E_m\left(f\bigotimes_i\phi_{p_i}
+                                      \mid T_{\mathbf p}=\mathbf t\right)
+      -\sum_{R\in\mathcal R}\E_m(f\one_R)
+                             \bigotimes_i b_{p_i,R}(t_i)
+    \right\|^2\le\tau^2 .
+\]
+In particular for coordinate-vector labels one can use
+probability vectors also at empty cells. The norm is
+Euclidean on the tensor product.
+\end{theorem}
+
+\subsection{Revealing the residues}
+
+Let $B$ be the largest prime allowed. After fixing
+the residues at at most $n-1$ primes the remaining
+row progression has length $L\ge B N^\alpha-1$.
+For any Hilbert-valued $F$ on this progression and
+a new random prime $p$ avoiding the previous ones,
+with any law of point masses at most $N^{o(1)}/p$,
+\begin{equation}\label{eq:cyclels}
+     \E_p\|\E(F\mid T_p)-\E F\|_2^2
+                    \le N^{-\alpha+o(1)}\|F\|_2^2 .
+\end{equation}
+To see this, centre $F$ and write
+$G(\theta)=L^{-1}\sum_{j=1}^L F_j e(j\theta)$ on
+the reindexed progression. Each nonzero frequency
+$a/p$ receives the mass of $p$. For a dyadic range
+$U\le p<2U$, distinct frequencies have spacing
+at least $1/(4U^2)$ on the circle. Thus the mass
+in any interval of length $1/L$ is at most
+$N^{o(1)}(1/U+U/L)$. The same holds after multiplication
+by the progression step, which permutes the frequencies.
+Summing over ranges costs $N^{o(1)}$. On a partition
+into $L$ equal arcs the squared suprema of $\|G\|$
+sum to $O(\|F\|_2^2)$ by integrating
+$2L\|G\|^2+2L^{-1}\|G'\|^2$ on each arc and applying
+Parseval. Since all residues have probability at least
+$(1-o(1))/p$, Parseval for the unnormalized residue
+means gives \eqref{eq:cyclels}. Successive applications
+permit adding new random residues to any fixed list,
+through $n$ positions, with $o(1)$ change in the
+conditional mean in mean square. All joint residue laws
+needed here are uniformly within relative $O(N^{-\alpha})$
+of uniform.
+
+\subsection{One partition for the windows}
+
+Choose small $\epsilon,\delta>0$ depending on $n,\tau$.
+Partition the prime range into $J=O_{\alpha,\epsilon}(1)$
+intervals of multiplicative width $N^\sigma$, using
+Corollary~\ref{cor:cyclesmallwindow} at $\alpha/2$ and
+accuracy $\epsilon$, decreasing $\sigma$ if necessary.
+Discard windows of $\nu$-mass less than $\delta/J$,
+at total cost at most $\delta$ in probability. For
+the others take the normalized restricted laws.
+
+For a cell partition write
+\[
+      g_p(m)=\phi_p(m)-b_{p,\mathcal R(m)}(T_p).
+\]
+We may choose one partition of bounded cardinality
+with $\|L_g\|_{\mathrm{op}}^2\le\delta$ for every
+retained window law. Indeed, for any failure choose a
+unit field $u$ for which $F=L_g^*u$ satisfies
+$\|F\|_2^2>\delta$. Then
+\[
+          |F(m)|\le 2\E_p\|u(p,T_p)\|
+\]
+using this window law. The average without the factor
+two has mean at most one and variance $o(1)$ uniformly,
+by pair-residue equidistribution and the bound
+$\max_p\Pr(p)=o(1)$ on the diagonal contribution.
+Clip $F$ at height two and round to accuracy
+$\delta/16$ to obtain $f_0$ of norm at most three
+pointwise, with $\langle f_0,F\rangle$ of modulus
+at least $\delta/2$ for large $N$. Refine the
+partition by the values of $f_0$ and denote the new
+fields by $b'_p$, suppressing the cell and residue
+arguments. Then
+\[
+      \delta^2/4\le \|L_g f_0\|^2
+           =\E_p\|\E(f_0(b'_p-b_p)\mid T_p)\|^2_2
+           \le 9\E_{p,m}\|b'_p-b_p\|^2 .
+\]
+Thus the energy $\E_{p\sim\nu,m}\|b_p\|^2$ for the
+original law increases by at least $\delta^3/(36J)$.
+It is bounded by one, proving the partition assertion.
+
+\subsection{Leaving two positions free}
+
+Fix $2\le k\le n$ and a choice of retained window
+for each position. Select $k-2$ primes $\mathbf h$
+in the prescribed windows and their residues. Use
+the conditional row space for these choices. For the
+next prime $p$ with its prescribed window law, omitting
+the selected primes, the operator $L_g^{\mathbf h}$
+on this row with the original fields $g_p$ satisfies
+\begin{equation}\label{eq:cycleconditional}
+      \E_{\mathbf h,\mathbf t_{\mathbf h}}
+                    \|L_g^{\mathbf h}\|_{\mathrm{op}}^2
+                                      \le\delta+o(1).
+\end{equation}
+Indeed compare its Gram operator with the original
+$L_g L_g^*$ for that window, compressed away from
+the selected primes. Normalizing this restricted law
+costs a factor $1+o(1)$. As in Lemma~\ref{lem:cycletwo},
+transfer both operators to uniform residues and omit
+the diagonal prime blocks at $o(1)$ cost in operator
+norm. For distinct $p,p'$ the kernel, up to $o(1)$
+in Hilbert--Schmidt norm, is the conditional mean of
+$g_p g_{p'}^*$ given $T_p,T_{p'}$, with or without
+the additional conditioning on the selected residues.
+By \eqref{eq:cyclels} the squared Hilbert--Schmidt
+norm of the difference is $o(1)$ on average. Indeed
+first fix $p,p'$, then reveal the random $\mathbf h$
+and finally sum over $p,p'$. There are only $k$
+positions here. This proves \eqref{eq:cycleconditional}.
+
+The conditional row length is at least
+$B^2 N^\alpha-1$. Apply Lemma~\ref{lem:cycletwo}
+on it with the last two primes $p,q$. Changing the
+residue laws to uniform and conditioning all primes
+to be distinct cost $o(1)$. By Jensen and
+\eqref{eq:cycleconditional}, for arbitrary vectors
+$W_q$ of norm at most one depending on $\mathbf h$,
+$q$ and the entire row, we have
+\[
+   \E_{\mathbf p,\mathbf t}
+    \left\|\E(g_p W_q^*\mid T_{\mathbf p}=\mathbf t)
+                           \right\|_{\mathrm{HS}}^2
+                   \le 4(\epsilon+\delta/4+o(1))^{1/4}.
+\]
+Each term in telescoping the tensor product from the
+$\phi$ to the $b$ fields is of this form, placing
+the residual at $p$ and taking $W_q$ to be the
+conjugated tensor of the other factors including
+the scalar multiplier. For $k=1$ the direct bound
+is $\|L_g f\|^2\le\delta$. The expression left after
+telescoping is a sum over cells with coefficients
+$\E(f\one_R\mid T_{\mathbf p}=\mathbf t)$. Replace
+these by their means by \eqref{eq:cyclels}, at $o(1)$
+cost in mean square for the bounded number of cells.
+
+Finally the probability of a discarded window in
+the tuple is at most $n\delta+o(1)$ and the squared
+error there is at most four. The triangle inequality
+in mean square on the retained windows, followed by
+choosing $\epsilon,\delta$ sufficiently small and
+$N$ sufficiently large, proves
+Theorem~\ref{thm:cyclelabels}.
+\end{document}

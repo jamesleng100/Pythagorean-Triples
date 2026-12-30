@@ -1,0 +1,145 @@
+% Verification worker, 30 December 2026, 16:54 UTC.
+% After Section 6 of two-scalings.tex.
+\section{Which classes occur more than once?}\label{sec:duclasses}
+
+We use the notation of Section 6. A useful special case
+of Section 2 dispenses with a smoothness restriction.
+Take $V$ in a window $\mathcal W=J\times\whZ$ as in
+Section 4, put $P=P_M(V)$, $w=V/P$, $R=1/w_\infty$ and
+restrict to
+\[
+                  G_M=\{M^{1/4}\le R\le M^{1/2}\}.
+\]
+Then $\one_{G_M}$ tends weakly against every integrable
+test to a positive constant on this window. Indeed for
+$n\le M$ the probability that $P=n$ is
+$n^{-1}\prod_{p\le M}(1-1/p)$, so Mertens' theorem and
+the harmonic sum give $e^{-\gamma}/4$, where $\gamma$
+is Euler's constant. The same limit holds given finitely
+many valuations and unit parts, since omitting finitely
+many primes from the product cancels the coprimality
+density in the harmonic sum. This argument applies at
+each fixed real coordinate in $J$. Use cylinder
+approximation and then conditional expectation for tests
+on extensions. On $G_M$ the resampling of $V$ amounts
+to choosing $b\in RJ\cap\Z$ uniformly and moving by
+$D_{1,b/P}$. All these integers are automatically smooth.
+The pair of old and new states is exchangeable, since
+given the divided state the two contents are independent
+uniform draws on this interval.
+
+\begin{proposition}\label{prop:duclass}
+For any equivariant $Z$, almost surely
+\[
+           A_Z=\{Z_h-Z_0\in E_1
+                        \text{ for some }h\in\Q\setminus\{0\}\},
+                    \qquad Z_h=Z\circ T_h .
+\]
+\end{proposition}
+
+\begin{proof}
+First observe that $A_Z$ pulls back unchanged to an
+extension with the same actions and base. Indeed every
+bounded horizontal invariant on the extension projects
+to a horizontal invariant downstairs. Thus the conditional
+law of an original variable given the extended invariant
+algebra is unchanged. For this assertion use a fixed
+strictly positive probability density on the two adelic
+variables, which leaves the conditional probabilities
+over the original system unchanged.
+
+Attach independent fair signs to the classes on $\Q$
+given by $Z_i-Z_j\in E_1$. Denote the sign at $i$ by
+$\sigma_i$. This extension is measurable by a fixed
+enumeration and first occurrences. Translation transports
+the indices by addition and $D_{a,b}$ by multiplication
+by $b/a$, which preserves the prescribed law. In
+particular $\sigma_0$ is dilation invariant. Put
+$E=A_Z^c$. By Corollary~\ref{cor:duproj}, for $q\ne0$,
+\[
+   \one_E \sigma_0 e(Z(q))
+\]
+has zero horizontal projection after any localization
+to a finite base window.
+
+Fix a compact numerator window $K$ and $s\in\{-1,1\}$.
+The following integrals tend to zero:
+\[
+  \int_{\{U\in K,\ V\in\mathcal W\}}
+      \one_{G_M}\one_E \sigma_0 e(-Z(q))
+                \E_{b\in RJ}\sigma_{s b/P}e(Z_{s b/P}(q)).
+\]
+Indeed the second function to be translated can be
+localized to $U\in K+s\mathcal W$. On almost every $V$
+the translation averages kill the spectrum outside
+$\pi(V\A)$ in $L^2$. For any such character $\xi$ use
+$P\|\xi(1/P)\|_{\mathbb T}\to\infty$, by the residue
+proof of \eqref{eq:dures} with $V$ replacing $U$.
+The geometric sum on the interval of length comparable
+to $P$ tends to zero. Apply Lemma~\ref{lem:duh} and
+bounded convergence.
+
+Integrate the signs and exchange the old and new
+states in the resampling. Equivariance turns the last
+integral into
+\[
+  \int_{\{U\in K,\ V\in\mathcal W\}}
+       \one_{G_M}\one_E\one_{\{Z_s-Z_0\in E_1\}}
+                  \E_{b\in RJ} e((Z_s-Z_0)(qP/b)).
+\]
+For $Z_s-Z_0=\pi(C)$ with $C\in\loc$ the inner mean
+converges on $G_M$, pointwise at the fixed state, to
+\[
+             \E_{V'\in\mathcal W}e(\pi(CV/V')(q)).
+\]
+In fact $bw$ becomes Haar in this window for every
+fixed finite set of places, by ordinary interval
+sampling and the unit property of $w$ there. Inversion
+is continuous off zero. Beyond any large cutoff a
+nonzero term in the phase requires $p\mid b$ at a prime
+of the sparse exceptional set of $C$, or $p^2\mid b$
+elsewhere. The costs are $O_J(1/p)$ and $O_J(1/p^2)$
+respectively, also for moving primes by counting
+multiples up to $R\max J$. This gives the limit.
+
+By bounded convergence and the weak limit of
+$\one_{G_M}$, the measure obtained from this last law
+on the indicated event without $G_M$ has every nonzero
+Fourier coefficient zero. It is supported on $E_1$,
+since $CV\in\loc$ and $V'$ is independent Haar in its
+window. Haar nullity forces its mass to be zero.
+Thus $E$ is disjoint modulo null sets from
+$\{Z_s-Z_0\in E_1\}$. Dilations $D_{a,a}$ cover
+nonintegral windows without changing $s$, and the
+other dilations give all nonzero rational displacements.
+
+For the converse fix almost any $V,z$ in the horizontal
+invariant factor. Use the conditional measure with
+unnormalized Haar numerator and probability fibres.
+It is preserved by every $T_h$ by disintegration. The
+positive-mass cosets under an equivalent probability
+are countably many. If the singleton event met one
+of these cosets in positive measure, restrict to a
+compact numerator window retaining positive measure.
+Infinitely many distinct translates of this set would
+be disjoint and contained in a common compact numerator
+window, since one can choose distinct $h$ with $hV$
+in a compact set. Disjointness follows from the singleton
+condition and existence of the shifts from density of
+$\Q V$. This contradicts the finite measure of the
+window and proves the converse.
+\end{proof}
+
+The same argument gives a useful mixed conclusion.
+For two equivariant labels $Z^-,Z^+$ and fixed $h\ne0$,
+\begin{equation}\label{eq:dumixedatom}
+   \{ Z^-+Z^+\circ T_h\in E_1\}
+                     \subset A_{Z^-}\cap T_h^{-1} A_{Z^+}
+                    \quad\text{modulo null sets}.
+\end{equation}
+Indeed assign the signs to the joint classes of the
+tagged labels $Z^-_i$ and $-Z^+_i$. In the first integral
+use $Z^-$ and its sign at zero, and $-Z^+$ with its own
+sign at the translated site. The latter input needs no
+orthogonality assumption. This proves the first inclusion.
+Reverse the roles and translate to obtain the second.

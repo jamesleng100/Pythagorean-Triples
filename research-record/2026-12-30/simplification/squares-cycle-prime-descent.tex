@@ -1,0 +1,194 @@
+% Simplification worker, 2026-12-30 17:07 UTC.
+\section{A descent preserving the two parameters}
+
+\begin{lemma}\label{lem:cppnil}
+For any bounded-complexity periodic nilsequences
+$\psi_p,\phi_r$ as above, $F_{pr}=\psi_p\phi_r$ and
+fixed $\beta>0$, put $B=\lfloor P^\beta\rfloor$.
+Then
+\begin{equation}\label{eq:cppnilmean}
+      \E_{p,r,a}
+     \left|\E_{1\le h\le B}F_{pr}(a+d_{pr}h)
+                           -\E_{x\in G} F_{pr}(x)\right|^2=o(1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Suppose the assertion fails. On a set of pairs of
+probability bounded below, the inner mean square in
+$a$ is bounded below by a fixed positive number.
+Call these pairs bad. By restriction to two classes
+of primes of positive probability we may use fixed
+nilmanifolds $H_i/\Gamma_i$, $i=1,2$, and still have
+a positive probability of bad pairs. Normalize both
+polynomial sequences to start at the identity. Indeed
+left multiply by a constant to place the origin in a
+fixed compact set, if necessary after first right
+multiplying by a constant lattice element to choose
+a bounded lift. Equivalently first choose the bounded
+lift by right lattice translation and then remove it
+by left multiplication, absorbing only this bounded
+left translation into the test.
+
+At each stage we have a connected rational subgroup
+$H\le H_1\times H_2$, initially the whole product,
+and polynomials
+\[
+       g_{pr}(n)=(g_p(n),g'_r(n))\in H,\qquad g_{pr}(0)=1
+\]
+for all pairs in two retained prime classes, giving
+the same orbits on the ambient quotient as initially.
+The two coordinate sequences depend separately on
+$p,r$. Use $\Gamma=H\cap(\Gamma_1\times\Gamma_2)$.
+Each projected sequence has period $Q$ on $H/\Gamma$,
+and the product tests restricted there have uniformly
+bounded Lipschitz norms. The sequences are of bounded
+polynomial degree, possibly increasing after a descent.
+Here ordinary polynomial coordinates suffice, since
+on a nilpotent group polynomials of bounded coordinate
+degree are adapted to the lower central filtration
+with each level repeated sufficiently many times,
+by the Taylor expansion. The subgroup and its lattice
+are fixed at each step, passing to subsequences.
+
+For a bad pair use $a,b$ uniform on $[Q^2]$ and
+$h,h'$ uniform on $[B]$, independently. The following
+two arrays in $(H/\Gamma)^2$ have averages separated
+by a fixed amount against the product test with the
+second copy conjugated,
+\[
+       (g_{pr}(a+d_{pr}h),g_{pr}(a+d_{pr}h')),\qquad
+       (g_{pr}(a),g_{pr}(b)).
+\]
+This follows by expanding the mean square and using
+periodicity. At least one array fails equidistribution
+to a fixed accuracy. By the corrected multiparameter
+quantitative Leibman theorem
+(\GT, corrected Theorem 8.6 on p.~3), its composition
+with a nonzero horizontal character of bounded height
+has bounded $C^\infty$ norm on the indicated box.
+All side lengths tend to infinity. Passing to a
+positive proportion of bad pairs, we may fix both
+the array and the character. Write its components as
+real homomorphisms $\eta_1,\eta_2$ on $H$ taking
+integral values on $\Gamma$.
+
+Fix one nonzero component $\eta_i$ and write
+\[
+             \eta_i(g_{pr}(n))=\sum_{j=1}^D
+                                 \theta_{j,pr}\binom nj .
+\]
+Then $Q\theta_{j,pr}$ is integral for every $j$.
+Indeed the difference at step $Q$ is an integer-valued
+polynomial, and $\binom Qt$ is divisible by $Q$ for
+$1\le t\le D$, as $q>D$. Comparing binomial coefficients
+downwards proves the claim. For the independent array
+the $C^\infty$ bound gives
+$\|\theta_{j,pr}\|_{\T}\ll Q^{-2j}$ and hence integrality.
+For the first array, take $i=1$ by relabeling. Starting
+at the highest degree and dropping integer-valued terms,
+the coefficient of $\binom a{j-1}\binom h1$ is
+$d_{pr}\theta_{j,pr}$. No term from the second component
+uses $h$. Its distance to an integer is
+$O(Q^{-2(j-1)}B^{-1})$, forcing integrality for $j\ge2$
+since $d_{pr}$ is a unit modulo $Q$.
+For $j=1$ the coefficient $\theta_{1,pr}$ splits
+modulo one as $(A_p+B_r)/Q$. Indeed the four values
+of $g_{pr}(1)$ on any rectangle have zero alternating
+sum after applying $\eta_1$, since each coordinate
+depends only on one vertex. Fix a reference pair
+for the splitting. Lemma~\ref{lem:cppinc} now gives
+integrality on a positive proportion of the bad pairs.
+
+Thus there is a nonzero horizontal homomorphism
+$\eta:H\to\R$ for which $\eta(g_{pr}(n))$ is
+integer-valued on a positive proportion of bad pairs.
+We may take $\eta(\Gamma)=\Z$ by dividing by the
+generator of the lattice image. Indeed all binomial
+coefficients for the divided character have denominators
+dividing $Q$, coprime to that fixed generator.
+
+We explain the restriction and correction needed to
+pass to $\ker\eta$. The vector of binomial coefficients
+modulo one is a sum of separate functions of $p,r$,
+by the same rectangle identity. Thus its zero set is
+a disjoint union of rectangles pairing equal and
+opposite values. If the bad pairs there have mass
+$b>0$, rectangles with first-class mass less than
+$b/2$ have total mass at most $b/2$, by disjointness
+of the second classes. One remaining rectangle therefore
+contains bad pairs of mass at least $b^2/4$. Restrict
+to it. The polynomial $\eta(g_{pr}(n))$ is now
+integer-valued for every pair.
+
+Put $H^{(1)}=H\cap(H_1\times\{1\})$ and similarly
+$H^{(2)}$. These are connected rational subgroups,
+as seen in exponential coordinates. Let $l_i\Z$
+be the image of $\Gamma\cap H^{(i)}$ under $\eta$,
+with $l_i\ge0$. If $l_i=0$, the character vanishes
+on $H^{(i)}$ by compactness of its quotient. For
+$l_1>0$ restrict $p$ further so that at a fixed
+reference $r$ all integral binomial coefficients
+have fixed residues modulo $l_1$. Do the same for
+$r$ with $l_2$ when positive, always retaining a
+positive mass of bad pairs by finite pigeonholing.
+The rectangle identity makes the restriction on
+coefficient differences independent of the references.
+
+Fix $p_0,r_0$ in the resulting classes. In the
+identity
+\[
+     \eta(g_{pr}(n))=C(n)+C_p(n)+C'_r(n)
+\]
+use the reference value for $C$ and the two differences
+from the reference for $C_p,C'_r$. The latter are
+multiples of $l_1,l_2$ respectively as integer-valued
+polynomials, and vanish if the corresponding $l_i$
+is zero. This last assertion uses that varying only
+$p$ changes the group element by an element of
+$H^{(1)}$, and likewise for $r$. Choose
+$\gamma\in\Gamma$ of image one, and where $l_i>0$
+choose $\gamma_i\in\Gamma\cap H^{(i)}$ of image $l_i$.
+Replace the sequence by
+\[
+       g_{pr}(n)\gamma^{-C(n)}
+                 \gamma_1^{-C_p(n)/l_1}
+                 \gamma_2^{-C'_r(n)/l_2},
+\]
+omitting trivial corrections. It lies in $\ker\eta$,
+retains period $Q$ on its quotient, has the same
+projected orbit, and starts at the identity.
+Importantly its two coordinates still depend separately
+on the two primes. The new sequence has bounded
+polynomial degree by the finite group law in exponential
+coordinates. The kernel is connected rational of
+strictly smaller dimension, giving the next stage.
+Iteration reaches dimension zero, where the failure
+is impossible.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cpp}]
+Suppose \eqref{eq:cppmain} fails. Put
+$L=\lfloor P^{\kappa/2}\rfloor$ and let $j,j'$ be
+independent uniforms in $[L]$. Define
+\[
+    K_{pr}(a)=\tfrac12\left(
+         \E_{j,j'}\overline{f_{pr}(a+d_{pr}(j-j'))}
+                       -\E_x\overline{f_{pr}(x)}\right).
+\]
+It is one-bounded, has mean zero at every pair, and
+satisfies the near-invariance hypothesis of
+Proposition~\ref{prop:cppextract} with $\beta=\kappa/4$
+by moving the $j$ interval. By Parseval the assumed
+failure gives a positive lower bound for
+$\E_{p,r,a}K_{pr}(a) f_{pr}(a)$ along a subsequence,
+since the nonzero Fourier weights are nonnegative
+and tend uniformly to $1/2$ on the selected arc.
+Apply Proposition~\ref{prop:cppextract} to get a pair
+of nilsequences. In their resulting correlation
+replace the product by its progression mean using
+near-invariance of $K$. Lemma~\ref{lem:cppnil} and
+Cauchy--Schwarz permit replacement by the global
+mean, giving zero since $K$ is centred. This is the
+required contradiction.
+\end{proof}

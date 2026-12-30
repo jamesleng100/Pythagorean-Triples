@@ -1,0 +1,109 @@
+% Simplification worker, 2026-12-30 16:54 UTC.
+% Follows squares-cycle-incidence.tex.
+\section{Exact comparison on four-cycles}
+
+\begin{theorem}\label{thm:cyclecompare}
+Under the hypotheses of Theorem~\ref{thm:cyclebox},
+uniformly in all edge functions,
+\[
+ \E_{p,q,r,s}\left|
+    \E_m U_{pq}(m)V_{qr}(m)W_{rs}(m)Z_{sp}(m)
+    -\E_{a,b,c,d}U_{pq}(a,b)V_{qr}(b,c)W_{rs}(c,d)Z_{sp}(d,a)
+                         \right|=o(1),
+\]
+where $a,b,c,d$ are independent uniform field elements.
+\end{theorem}
+
+\begin{proof}
+As in Section 4, apply the box bound to reduce to
+products of four one-bounded vertex functions.
+For the independent average the box bound follows
+directly by fixing $c,d$ and using Cauchy--Schwarz.
+For the sampled average use Theorem~\ref{thm:cyclebox}.
+Write
+\[
+       f_{q;p,r}(b)=U_{q;p}(b)V_{q;r}(b),\qquad
+       f_{s;p,r}(d)=Z_{s;p}(d)W_{s;r}(d)
+\]
+for opposite vertex functions, and likewise for
+$p,r$. Each constituent only depends on its displayed
+pair. We abbreviate $f_{q;p,r}$ by $f_q$, etc.,
+and write $w_q(\lambda)=|\widehat f_q(\lambda)|^2$.
+
+Use the same smoothing as in Section 4. For distinct
+primes a Fourier arc of length $1/M$ now has the
+property that any two frequencies determine the other
+two uniquely. Thus by Cauchy--Schwarz the absolute
+products of the four Fourier coefficients in this arc
+sum to at most one. As before, a failure implies a
+positive average contribution at some fixed $C$ from
+nonzero tuples on
+\[
+        \left\|\frac{\lambda_p}p+\frac{\lambda_q}q+
+               \frac{\lambda_r}r+\frac{\lambda_s}s\right\|_{\T}
+                                  \le C/M .
+\]
+The same uniqueness holds there. The pair
+$(\lambda_q,\lambda_s)$ cannot be $(0,0)$ on these
+tuples. Multiplication by $pr$ gives
+\begin{equation}\label{eq:cyclepair}
+    \left\|pr\left(\frac{\lambda_q}q+\frac{\lambda_s}s\right)
+                       \right\|_{\T}\le 4C P^{-\delta}.
+\end{equation}
+Applying Cauchy--Schwarz between the two opposite pairs
+and bounding the sum of the $w_p w_r$ by one shows
+\[
+     \E_{p,q,r,s}
+       \sum_{\substack{(\lambda_q,\lambda_s)\ne(0,0)\\
+                       \text{\eqref{eq:cyclepair} holds}}}
+                   w_q(\lambda_q)w_s(\lambda_s)\gg1 .
+\]
+Choose a small fixed $\eta>0$. The terms with
+$w_q(\lambda_q)\le\eta^2$ cost at most $\eta+o(1)$.
+Indeed for each $\lambda_s$ apply the supremum in
+\eqref{eq:cyclelight}, with $0<\kappa<\min(\delta,1/4)$,
+to the sum in $\lambda_q$ and use
+$\sum w_s\le1$. Then average over $p,r$ for each $q$.
+The same applies to $w_s$. Hence we retain a positive
+proportion of quadruples with two frequencies satisfying
+\eqref{eq:cyclepair}, not both zero, each of coefficient
+modulus greater than $\eta$. There are at most
+$\eta^{-2}$ such frequencies at each vertex. By choosing
+fixed positions in the two lists we may require the
+frequencies to be
+$\lambda_q(p,r)$ and $\lambda_s(p,r)$, each depending
+on the indicated triple only, while retaining a positive
+proportion of quadruples.
+
+We claim that after a further restriction of positive
+proportion one can write
+\begin{equation}\label{eq:cyclesplit}
+       \lambda_q(p,r)=A_{p,q}+B_{r,q},\qquad
+       \lambda_s(p,r)=C_{p,s}+D_{r,s}
+\end{equation}
+in the respective fields. For the first, fix $q$ and
+weight each pair $p,r$ by the probability over $s$ of
+a retained quadruple. If its mean is $b_q$, the box
+argument at the end of Section 4 gives a weighted
+rectangle count at least $(\eta b_q)^4$ for
+rectangles with zero alternating sum of $\lambda_q$.
+Indeed use the pair weight as the modulus of the
+rotating scalar. Fix the opposite pair $p',r'$ by
+averaging, discarding the other three weights at
+cost of an upper bound. Thus the first splitting
+in \eqref{eq:cyclesplit} holds on pairs of total
+weight at least $(\eta b_q)^4$. The choice of the
+opposite pair may depend on $q$. Jensen gives a
+positive retained proportion. Repeat this argument
+at $s$ with the new set of quadruples to obtain the
+second splitting as well.
+
+Finally \eqref{eq:cyclepair} now contradicts
+Lemma~\ref{lem:cyclefourinc} with
+\[
+   a_{p,q}=p A_{p,q},\quad b_{r,q}=r B_{r,q},\quad
+   c_{p,s}=p C_{p,s},\quad d_{r,s}=r D_{r,s}.
+\]
+The nonzero requirement holds because $p,r$ are
+invertible in both fields. This proves the theorem.
+\end{proof}

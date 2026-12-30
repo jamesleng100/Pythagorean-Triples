@@ -1,0 +1,93 @@
+% Verification worker, 30 December 2026, 16:55 UTC.
+\section{A reciprocal array with Haar marginals}\label{sec:duarray}
+
+The following estimate is independent of the dynamical
+system. As before $L=\operatorname{Hom}(\Q,\mathbb T)$.
+Take $R\to\infty$ and integer indices $|i|,|j|\le CR$
+for a fixed constant $C$. For a matrix $B$ on these
+indices write
+\[
+    \|B\|_{\rm cut}=R^{-2}
+      \sup_{|a_i|,|b_j|\le1}\left|\sum_{i,j}a_i b_j B_{ij}\right|.
+\]
+
+\begin{lemma}\label{lem:duarray}
+Let $\xi_j$ be random variables in $L\cup\{*\}$,
+with each law restricted to $L$ bounded above by $C$
+times Haar measure. Their joint law is arbitrary.
+For deterministic $|w_{ij}|\le1$ put
+\[
+   B_{ij}=w_{ij}e\big(\xi_j(1/(j-i))\big)
+\]
+with zero entries when $j=i$ or $\xi_j=*$.
+Then $\E\|B\|_{\rm cut}=o(1)$ uniformly in these data.
+\end{lemma}
+
+\begin{proof}
+Cauchy--Schwarz in $i$ leaves the task of proving
+\[
+  R^{-2}\sum_{j,j'} \E\left|R^{-1}
+                   \sum_i B_{ij}\overline{B_{ij'}}\right|=o(1).
+\]
+Write $d=|j-i|$, $d'=|j'-i|$, omitting zero values,
+and use $P^+(d)$ for the largest prime factor, with
+$P^+(1)=1$. Fix $\epsilon>0$ small and
+$0<\delta<\epsilon/10$. Outside a proportion
+\[
+       O_C(1/\log(1/\epsilon))+O_{C,\epsilon}(\delta)+o(1)
+\]
+of the triples, both largest primes exceed $R^\epsilon$
+and their logarithms differ by more than $3\delta\log R$.
+Indeed at fixed $i$, count prime divisors of $d$ between
+$R^\epsilon$ and $R^{1/4}$. The mean is
+$\log(1/\epsilon)+O_C(1)$ and the variance is bounded by
+the mean plus $o(1)$, by counting residue classes to
+within one. The same holds for $d'$. To bound close
+pairs, sum $O_C(1/(pq))$ for primes above $R^\epsilon$
+up to $2CR$ with $|\log p-\log q|\le3\delta\log R$,
+by independence of $j,j'$ at fixed $i$. The inner
+reciprocal sum is $O_\epsilon(\delta)+o(1)$ by Mertens'
+estimate.
+
+Partition the remaining triples into finitely many
+deterministic sets, interchanging $j,j'$ if necessary,
+on each of which for some fixed $\alpha>\delta$,
+\[
+             P^+(d)>R^\alpha,\qquad
+             P^+(d')\le R^{\alpha-\delta}.
+\]
+One can use the grid of exponents in $\delta\Z$.
+Fix one such set and $j,j'$. We show the contribution
+of its $i$-sum has expected absolute value $o(1)$,
+uniformly in the columns, even taking a supremum over
+$\xi_{j'}\in L$.
+
+For the first column take Haar law by domination.
+Represent its character by an independent real part
+uniform on $[0,1)$ and integral finite parts independently
+Haar on $\Z_p$. Condition on the real part and the
+coordinates at primes at most $R^\alpha$. For a fixed
+second character the normalized sum has conditional mean
+zero, since each surviving denominator $d$ has a fresh
+prime acting through a nontrivial character. Changing
+the first character at one such $p$ changes the sum by
+$O_C(1/p)$, since $p\le 2CR$ and $p\mid j-i$ is required.
+The sum of squared change bounds is $O_C(R^{-\alpha})$.
+Thus for fixed $t>0$ the probability of magnitude
+exceeding $t$ is at most $4\exp(-c_C t^2R^\alpha)$.
+Indeed reveal the independent coordinates successively
+in the real and imaginary parts. A centred martingale
+increment bounded by $b$ has conditional exponential
+moment at parameter $s$ at most $\cosh(sb)\le e^{s^2b^2/2}$
+by convexity. Iterate and optimize.
+
+For the second character one needs only the residues
+modulo powers of $p\le R^{\alpha-\delta}$ up to $2CR$,
+giving $\exp(O_C(R^{\alpha-\delta}\log R))$ choices.
+Its real representative in $[0,1)$ costs at most
+$O_C(\log R/R)$ in the sum by comparison with zero.
+The union bound therefore permits the claimed supremum.
+Boundedness gives the expectation estimate. Summing the
+finitely many pieces and letting first $\delta$, then
+$\epsilon$, decrease to zero finishes the proof.
+\end{proof}

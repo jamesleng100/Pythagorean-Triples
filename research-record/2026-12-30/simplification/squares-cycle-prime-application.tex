@@ -1,0 +1,93 @@
+% Simplification worker, 2026-12-30 17:08 UTC.
+\section{Separated four-cycles at prime powers}
+
+We give an application to the comparison argument of
+the companion manuscript \emph{Four-cycle averages of
+arbitrary prime residue kernels}. All functions used
+here are one-bounded. Take $p,r$ as in Section 1,
+and independently take $q,s$ of sizes $S^{1+o(1)}$
+with point masses at most $S^{-1+o(1)}$, where
+$P^\rho\le S$ and $S^J\le P^{I+o(1)}$. Coincidences
+can be discarded. We use moduli $p^I,q^J,r^I,s^J$
+in this order.
+
+\begin{proposition}\label{prop:cppcycle}
+At vertex $q$ take a function on $\Z/q^J\Z$ of the
+form $f_q=U_{q;p}V_{q;r}$, each factor using only
+the displayed primes. Use the analogous convention
+at all four vertices. For $m$ uniform on an interval
+of size $M\ge P^{2I+\delta}$ with fixed $\delta>0$,
+\[
+     \E_{p,q,r,s}
+       \left|\E_m\prod_{v\in\{p,q,r,s\}}f_v(m)
+                   -\prod_{v\in\{p,q,r,s\}}\E f_v\right|=o(1),
+\]
+where each function is evaluated modulo its own
+prime power and its separate mean uses uniform residues.
+\end{proposition}
+
+\begin{proof}
+First, Theorem~\ref{thm:cpp} implies for fixed $q$
+and any fixed $\gamma,\eta>0$ that
+\[
+ \E_{p,r}\sup_{\theta\in\T}
+   \sum_{\substack{\|d_{pr}\lambda/q^J-\theta\|_{\T}\le P^{-\gamma}\\
+                        |\widehat f_q(\lambda)|\le\eta}}
+          |\widehat f_q(\lambda)|^2\le \eta+o(1).
+\]
+Indeed square the sum. Diagonal terms cost at most
+$\eta^2$, and for each difference $\xi\ne0$ the
+off-diagonal mass is at most
+$\E_t|\widehat{\Delta_t f_q}(\xi)|^2$ by Parseval.
+Only $\|d_{pr}\xi/q^J\|_{\T}\le2P^{-\gamma}$ can
+occur. Apply Theorem~\ref{thm:cpp} to the two
+differenced factors at each $t$.
+
+We recall the short Fourier reduction. Smooth the
+interval at arbitrarily small fixed cost, so its
+normalized Fourier weight is
+$O((1+M\|\theta\|_{\T})^{-3})$ by finite differences.
+In an arc of length $C/M$ for fixed $C$, any two
+of the four frequencies determine the other two,
+since each pair modulus has size at most $P^{2I+o(1)}$.
+Thus the sum of absolute products of coefficients
+there is at most one by Cauchy--Schwarz and Parseval.
+The zero tuple cancels. A failure would therefore
+give a positive contribution with
+$\|\sum_v \lambda_v/v^{j_v}\|_{\T}\le C/M$ for some
+fixed $C$, where $j_v$ is the exponent at $v$.
+Multiplication by $d_{pr}$ yields
+\[
+      \|d_{pr}(\lambda_q/q^J+\lambda_s/s^J)\|_{\T}
+                                    \le P^{-\delta+o(1)}
+             \qquad (\lambda_q,\lambda_s)\ne(0,0).
+\]
+By Cauchy--Schwarz between opposite pairs the mean
+mass of $|\widehat f_q(\lambda_q)|^2
+|\widehat f_s(\lambda_s)|^2$ on this event is bounded
+below. The moving-arc estimate just proved permits
+discarding either coefficient of modulus below a
+small fixed $\eta$ at total cost at most $2\eta+o(1)$.
+Choosing fixed positions in the two lists of at most
+$\eta^{-2}$ remaining coefficients gives frequencies
+depending on $q,p,r$ and on $s,p,r$ respectively
+on a positive proportion of quadruples.
+
+We may suppose
+$\lambda_q=A_{p,q}+B_{r,q}$,
+$\lambda_s=C_{p,s}+D_{r,s}$ on a further set of
+positive probability. To see this for $q$, fix $q$
+and weight $(p,r)$ by the probability over $s$ of a
+retained quadruple. Rotate the large Fourier coefficient
+to be positive real on the support of the weights.
+Cauchy--Schwarz in the two variables $p,r$ at fixed
+residue, Jensen, and orthogonality in that residue
+give a weighted rectangle count for zero alternating
+sum of the frequencies at least the fourth power of
+$\eta$ times the mean weight, with the whole product
+raised to the fourth power. More precisely the bound
+is $(\eta b)^4$ if the mean weight is $b$. Fix the
+opposite vertex and discard the other three weights
+to obtain the splitting on pairs of weight at least
+$(\eta b)^4$. Jensen in $q$ and repetition for $s$
+give the claim.
