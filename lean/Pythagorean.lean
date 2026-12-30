@@ -34,3 +34,14 @@ import Pythagorean.Functoriality
 import Pythagorean.Statement
 import Pythagorean.Extension
 import Pythagorean.Centered
+import Pythagorean.Mean
+import Pythagorean.SquareMixing
+import Pythagorean.Triangles
+import Pythagorean.Ordinary
+import Pythagorean.Copy
+import Pythagorean.CopyAction
+import Pythagorean.Fibres
+import Pythagorean.Ordering
+import Pythagorean.Synchronize
+import Pythagorean.CopyFactor
+import Pythagorean.HaarOrder
