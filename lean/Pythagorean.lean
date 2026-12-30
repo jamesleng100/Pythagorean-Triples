@@ -45,3 +45,5 @@ import Pythagorean.Ordering
 import Pythagorean.Synchronize
 import Pythagorean.CopyFactor
 import Pythagorean.HaarOrder
+import Pythagorean.RestrictedCopy
+import Pythagorean.RectangleTest

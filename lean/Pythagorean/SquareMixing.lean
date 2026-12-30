@@ -17,6 +17,7 @@ variable {V ι : Type*} {W : MeasurableSpace V} [m : MeasurableSpace V]
   {ν : Measure V} [IsProbabilityMeasure ν] {S : Action ν}
   {f g : V → ℝ} {A : Set V} {q : D} {u : ι → Weights} {F : Filter ι}
 
+omit [IsProbabilityMeasure ν] in
 theorem pairNorm_nonneg (S : Action ν) (A : Set V) (f : V → ℝ) (q : D) :
     0 ≤ pairNorm S A f q W :=
   integral_nonneg fun _ => norm_nonneg _
@@ -28,7 +29,7 @@ theorem pairNorm_bound (S : Action ν) (ha : MeasurableSet A) (hf : Integrable f
   refine (integral_norm_condExp_le (m := W) (μ := ν) (pairTest S A f q)).trans ?_
   have hle : (∫ x, ‖pairTest S A f q x‖ ∂ν) ≤ ∫ x, ‖f (S.T q x)‖ ∂ν := by
     refine integral_mono (hi.indicator ha).norm hi.norm (fun x => ?_)
-    by_cases hx : x ∈ A <;> simp [hx]
+    by_cases hx : x ∈ A <;> simp [pairTest,hx]
   exact hle.trans_eq ((S.preserves q).integral_comp (S.embedding q) (fun x => ‖f x‖))
 
 theorem pairNorm_approx (S : Action ν) (ha : MeasurableSet A)
@@ -75,7 +76,7 @@ theorem pairNorm_square (S : Action ν) (A : Set V) (q : D)
   have hsq : Integrable (fun x => ‖p x‖^2) ν := by
     simp only [sq]
     refine hi.norm.mul_bdd (c := |L|) hi.norm.aestronglyMeasurable ?_
-    simpa only [norm_norm,Real.norm_eq_abs] using h2
+    simpa only [Real.norm_eq_abs, abs_abs] using h2
   have hm : pairNorm S A f q W * ν.real univ ≤ (∫ x, ‖p x‖ ∂ν) := by
     rw [probReal_univ,mul_one]
     exact le_rfl

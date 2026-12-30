@@ -32,6 +32,7 @@ def skew (T : Action μ) (b : D → Y → H) (q : D) (w : Y × H) : Y × H :=
 variable [MeasurableMul₂ H] [IsProbabilityMeasure μ] {η : Measure H}
   [IsProbabilityMeasure η]
 
+omit [IsProbabilityMeasure μ] in
 theorem skew_measurable (hb : Cocycle T b) (q : D) : Measurable (skew T b q) :=
   ((T.preserves q).measurable.comp measurable_fst).prodMk
     (((hb.measurable q).comp measurable_fst).mul measurable_snd)

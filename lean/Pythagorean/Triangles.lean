@@ -63,7 +63,7 @@ theorem GridBound.respects (h : GridBound u l) : RespectsTriangles u l := by
   obtain ⟨N,A,hN,ha,hu⟩ := h
   intro f hf ht
   have hlim : Tendsto (fun i => A * area f (N i)) l (𝓝 0) := by
-    simpa only [mul_zero] using (ht.comp hN).const_mul A
+    simpa only [mul_zero,Function.comp_apply] using (ht.comp hN).const_mul A
   exact tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hlim
     (Eventually.of_forall fun i => (u i).mean_nonneg hf)
     (hu.mono fun i hi => Weights.area_le ha hi.1 hi.2 hf)

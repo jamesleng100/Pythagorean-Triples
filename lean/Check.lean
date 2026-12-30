@@ -131,3 +131,7 @@ run_cmd do
 #print axioms Pythagorean.Copy.Base.law_over_factor
 #print axioms Pythagorean.Copy.Base.invariant
 #print axioms Pythagorean.Ordering.left_preserves
+#print axioms Pythagorean.Copy.Base.rectangular
+#print axioms Pythagorean.Copy.Base.test_all
+#print axioms Pythagorean.zero_on_prod
+#print axioms Pythagorean.zero_on_block

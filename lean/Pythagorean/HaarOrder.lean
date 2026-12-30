@@ -21,6 +21,7 @@ def uniform : Measure H := Measure.haarMeasure (whole H)
 instance : IsProbabilityMeasure (uniform H) where
   measure_univ := Measure.haarMeasure_self (K₀ := whole H)
 
+omit [T2Space H] in
 theorem left_preserves (a : H) :
     MeasurePreserving (fun h => a*h) (uniform H) (uniform H) := by
   unfold uniform

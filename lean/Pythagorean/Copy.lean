@@ -23,7 +23,8 @@ variable {R Y : Type*} {U : MeasurableSpace Y} [m : MeasurableSpace R]
 
 structure Base (η : Measure R) (μ : Measure Y) (π : R → Y) (U : MeasurableSpace Y) : Prop where
   le : U ≤ n
-  proj : MeasurePreserving π η μ
+  proj : letI : MeasurableSpace Y := n
+         MeasurePreserving π η μ
 
 variable (h : Base η μ π U)
 
@@ -48,8 +49,8 @@ theorem Base.first (h : Base η μ π U) : MeasurePreserving Prod.fst h.law η :
 
 theorem Base.kernel_integral (h : Base η μ π U) {f : Y → ℝ} (hf : Integrable f μ) :
     (fun w => ∫ y, f y ∂h.kernel w) =ᵐ[η] (μ[f | U]) ∘ π := by
-  have he := h.proj.quasiMeasurePreserving.ae
-    (condExp_ae_eq_integral_condExpKernel h.le hf)
+  have he : ∀ᵐ w ∂η, (μ[f | U]) (π w) = ∫ y, f y ∂condExpKernel μ U (π w) :=
+    h.proj.quasiMeasurePreserving.ae (condExp_ae_eq_integral_condExpKernel h.le hf)
   filter_upwards [he] with w hw
   rw [Base.kernel,Kernel.comap_apply]
   exact hw.symm
@@ -80,7 +81,7 @@ theorem Base.second (h : Base η μ π U) : MeasurePreserving Prod.snd h.law μ 
   let f := B.indicator (fun _ => (1:ℝ))
   have hφ : Measurable (μ[f | U]) :=
     stronglyMeasurable_condExp.measurable.mono h.le le_rfl
-  have e := integral_map (μ := η) (f := μ[f | U]) h.proj.measurable.aemeasurable
+  have e := integral_map (μ := η) (φ := π) (f := μ[f | U]) h.proj.measurable.aemeasurable
     hφ.aestronglyMeasurable
   rw [h.proj.map_eq,integral_condExp h.le] at e
   refine e.symm.trans ?_
