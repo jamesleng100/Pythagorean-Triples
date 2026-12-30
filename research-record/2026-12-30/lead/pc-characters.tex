@@ -1,0 +1,186 @@
+% 2026-12-30. Character products.
+\section{Cancellation and return for the classified signs}
+\label{sec:pccharacters}
+Write $s=m+n$, $Q(s)=\prod_{p\mid s,\ p\in\mathcal L}p$ and
+$\chi_{Q(s)}=\prod_{p\mid Q(s)}\chi_p$, using the constant
+one for an empty product. Give every $\chi_p$ value zero at
+zero. The constraint \eqref{eq:pcsplitpr} makes $Q(s)$
+sufficiently small to complete sums on intervals even after
+taking four copies.
+
+\begin{lemma}\label{lem:pcquad}
+If $\sum_{p\in\mathcal L}1/p=\infty$, then
+\[
+  \E_{m,n\le N} a_m b_n h(s)e(\theta_s n)
+                             \chi_{Q(s)}(n)\longrightarrow0
+\]
+uniformly for one-bounded weights $a,b,h$ and arbitrary
+$\theta_s\in\mathbb T$.
+\end{lemma}
+\begin{proof}
+First
+\[
+     \sum_{p\le X,\ p\in\mathcal L}\frac{\log p}p=o(\log X).
+\]
+Indeed fix $r$ distinct odd primes as tests $k$ in
+\eqref{eq:pcsplitpr}. Off a sparse set the primes in question
+are $1\bmod 4$ and split for all $r$ tests. By quadratic
+reciprocity and the prime number theorem on the resulting
+fixed progressions their contribution divided by $\log X$
+has upper limit at most $2^{-r}$. A sparse set contributes
+zero in the limit by splitting off its initial segment.
+Let $r$ tend to infinity. Since
+$\Pr(p\mid s)\ll1/p$ for $p\le2N$, we have
+$\E\log Q(s)=o(\log N)$.
+
+By Cauchy--Schwarz twice, the fourth power of the target
+modulus is bounded by the mean of the rectangular product
+of $h(s)e(\theta_s n)\chi_{Q(s)}(n)$ with conjugates on
+opposite corners. Use independent $m,n,m',n'$ and hold fixed
+$s=m+n$, $v=m'-m$, $w=n'-n$. The four sums are
+$s,s+v,s+w,s+v+w$. The product $R$ of their four moduli is at
+most $N^{1/2}$ except with probability $o(1)$ by the first
+paragraph. For any fixed $B$ we may also require that some
+$p\in\mathcal L$, $p>B$, divides the first sum alone.
+Indeed for a fixed finite list the limiting residue law is
+independent over primes and the event at each prime has
+probability at least $(1-3/p)/p$. Let the list increase
+using divergence. Both exclusions depend only on $s,v,w$.
+
+For each remaining triple the permitted $n$ form an interval
+of length at most $N$. The phase is linear in $n$ times a
+constant. The character product is periodic of squarefree
+period dividing $R$, and every normalized Fourier coefficient
+has modulus at most $p^{-1/2}$. This follows by the Chinese
+remainder theorem applied to the least common multiple $q$
+of the four moduli. At the isolated prime the factor is a
+single quadratic character, with this bound by the Gauss sum
+identity, and all other local Fourier coefficients are bounded
+by one. Thus the interval sum with the linear phase is
+\[
+                     O(N B^{-1/2}+q\log(2q)).
+\]
+Indeed bound the term of nearest frequency trivially in the
+exponential sum, and sum the inverse frequency distances for
+the rest. Sum over $O(N^3)$ triples, divide by $N^4$, and
+let $N$ and then $B$ tend to infinity.
+\end{proof}
+
+At fixed $j$ this estimate applies on the grid by zero
+extension. Outside the exceptional samples already deleted
+in Section~\ref{sec:pcsign}, the product of the classified
+signs is
+\[
+  \chi_{Q(s)}(n)
+       \prod_{\substack{p\mid s\\p>2}}c_p
+       \prod_{p\mid Q(s)}\chi_p(-s/p).
+\]
+Here $j\ge4$ and $s\equiv2\bmod j!$. For the constant label,
+$e(2\eta_*(u))=e(2\eta_*(1))e(-4n\eta_*(1/s))$ by additivity.
+This is exactly a permitted twist in Lemma~\ref{lem:pcquad}.
+The finite restriction $\tau(m)=\tau(n)$ is a sum of finitely
+many products of separate weights.
+
+
+\subsection*{When the quadratic primes are sparse}
+
+In this case we may omit them in successive mean by the
+single-prime divisibility bounds. Let $h$ be completely
+multiplicative with $h(p)=c_p$ for odd $p$ and $h(2)=1$.
+The remaining expression is $h(s/2)e(2\eta_*(u))$ up to
+vanishing successive error, since a prime $p>j$ with
+$p^2\mid s$ has total probability $O(1/j)$ in the inner
+limit. When $\eta_*\notin E_1$, Corollary 3.3 of \hs\
+allows arbitrary weights in $m,n,m+n$, giving cancellation.
+
+Suppose $\eta_*\in E_1$, so we may remove the phase. If $h$
+agrees with a Dirichlet character off a sparse set of primes,
+then $h(s/2)=1$ in successive probability. Indeed $s/2$ is
+one modulo its conductor for large $j$, and the primes of
+disagreement are absent with probability tending to one.
+
+In the remaining case
+\begin{equation}\label{eq:pcu2}
+       \sup_{\theta\in\mathbb T}
+       \left|\E_{d\le N}h(d)e(\theta d)\right|\to0 .
+\end{equation}
+For completeness, if this fails along $\theta_N$, the
+prime-dilate test gives two fixed distinct primes $p,q$ with
+$\|(p-q)\theta_N\|_{\mathbb T}=O(1/N)$ on a subsequence.
+Indeed weight the sum by $\sum_{p\in P}\one_{p\mid d}$ for
+a sufficiently large fixed finite prime set $P$ with
+$W=\sum_{p\in P}1/p$ large. The mean squared deviation from
+$W$ is at most $W+o(1)$ by residue counting. If the original
+mean is bounded below in modulus by $\epsilon$, the weighted
+sum has modulus at least $\epsilon WN/2$. Regroup as
+\[
+    \sum_{b\le N} h(b)
+        \sum_{p\in P,\ pb\le N} h(p)e(p\theta_N b).
+\]
+Cauchy--Schwarz in $b$ gives a lower bound
+$\epsilon^2W^2 N/4$ for the sum of squares of the inner sums.
+The diagonal contributes at most $WN$, so some fixed pair
+gives an exponential sum of order $N$ as asserted. Hence
+$\theta_N$ is within $O(1/N)$ of a fixed rational after
+passing to a subsequence. On each fixed progression $h$
+has mean zero by the finite-order Hal\'asz argument in
+Section 2, removing the common divisor of the residue and
+modulus before expanding in Dirichlet characters. Partial
+summation is a contradiction. This proves \eqref{eq:pcu2}.
+Fourier inversion on a cyclic group of size $>4N$ and
+$O(N)$ applied to $\one_{2\mid s}h(s/2)$ on $1\le s\le4N$
+now gives cancellation against arbitrary separate weights
+in $m,n\le2N$ by Parseval and Cauchy--Schwarz.
+
+
+\subsection*{Combining all tests}
+
+\begin{theorem}\label{thm:pcall}
+Theorem~\ref{thm:pcmain} holds with \emph{arbitrary} finite
+abelian acting groups on the coordinates. It holds also for
+their profinite inverse limits as in Section 4.
+\end{theorem}
+\begin{proof}
+Reduce to finite $\mathcal I_p$ and exact labels first, as
+in Section 1. Use the Fourier truncation of Section 4.
+For the tests with divergent $\sum_p a_p^*/p$ we shall
+use Proposition~\ref{prop:pcanti}. For each remaining test
+apply Theorem~\ref{thm:pcsign}. Combine all the finite
+quotients in its second case in a product $\tau_0$ of order
+$J$, using one if empty. On the grid impose the weight
+\[
+                W_{m,n}=\one_{\{\tau_0(m)=\tau_0(n)\}} .
+\]
+In the graph selection of Section 4 take
+$(2\delta)^{1/4}<\kappa\mu(C)^2/(4J)$.
+On the resulting restriction $A$ the bound \eqref{eq:pccut}
+still holds after insertion of $W$, since this weight is
+an average of products of two one-bounded character weights.
+
+On the support of $W$ the estimates in
+Section~\ref{sec:pcsign} and the present section apply. Thus
+each other Fourier term contributes either zero or
+$\E_A\int W_{m,n} B_{m,n}\,d\mu$ up to vanishing successive
+error, before including its nonnegative coefficient. The
+latter case occurs in the Dirichlet alternative above with
+$\eta_*\in E_1$. Error terms controlled only in successive
+mean may all be bounded before restriction and divided by
+the square of the uniform proportion. By Cauchy--Schwarz
+over classes and then Jensen,
+\[
+   \E_A\int W_{m,n} B_{m,n}\,d\mu
+        \ge \frac1J\int\big(\E_{m\mid A}\one_C(S_m x)\big)^2d\mu
+        \ge \mu(C)^2/J .
+\]
+The argument of Section 4 now gives a restricted lower bound
+of $\kappa\mu(C)^2/(2J)$ after the truncation error. Remove
+$W$ and the restriction by positivity. The final approximations
+in Sections 1 and 4 require no parity condition.
+
+\end{proof}
+
+The assumption on overlaps in \eqref{eq:pcgraph} still enters
+twice, in isolating local factors of a rectangular product
+and in adding variances of the small errors. The theorem
+leaves open the case in which arbitrarily many primes can
+depend on the same information in a general dilation system.

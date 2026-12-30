@@ -1,0 +1,117 @@
+% Simplification worker, 2026-12-30 13:25 UTC.
+\section{A conditional collision criterion allowing noncompact fibres}
+\label{sec:dicollision}
+
+Use the setup of Theorem~\ref{thm:distat}. For a positive
+rational $l$ write
+\[
+ E_{b,l}=\{(x,x'):J_b(S_{1/l}x,S_{1/l}x')>0\}.
+\]
+Choose distinct rationals $a_1<\cdots<a_L$ and put
+\[
+       A_i=\bigcap_{j>i}E_{+,a_j-a_i}
+                   \ \cap\!\!\bigcap_{j<i} E_{-,a_i-a_j}.
+\]
+
+\begin{corollary}\label{cor:dicollision}
+If
+\begin{equation}\label{eq:dicollision}
+                  \sum_{i=1}^L\lambda_{\mathcal R}(A_i)>1,
+\end{equation}
+then the lower limit in \eqref{eq:distatfail} is positive.
+In particular, for either choice of vectors coming from $F$,
+this implies \eqref{eq:diret}.
+\end{corollary}
+\begin{proof}
+In the contrary case, the $L$ events
+$(x_{a_i},x'_{a_i})\in A_i$ of Theorem~\ref{thm:distat}
+must be pairwise disjoint modulo null sets,
+by \eqref{eq:distatzero}. Their probabilities are
+$\lambda_{\mathcal R}(A_i)$.
+\end{proof}
+
+For a simpler sufficient condition, choose measurably a colour
+$c_b(x)$ with $g_{b,c_b(x)}(x)>0$ and form the finite word
+\[
+  W(x)=\big(c_b(S_{1/l}x)\big)_{b=\pm,\ l\in\Delta},\qquad
+                 \Delta=\{a_j-a_i:i<j\}.
+\]
+If the conditional collision probability
+\[
+         \int \sum_w \Pr\{W=w\mid\mathcal R\}^2\,d\mu
+                                      >1/L ,
+\]
+then \eqref{eq:dicollision} holds, since equality of these
+words implies every $A_i$. In particular, failure requires
+conditional Shannon entropy $H(W\mid\mathcal R)\ge\log L$,
+by Jensen's inequality applied to minus the logarithm of the
+conditional mass at the actual word. One can also use
+different subwords at different vertices, taking only the
+entries in the definition of each $A_i$.
+
+If one of the two chosen colours is $\mathcal R$-measurable
+then two vertices suffice, because $\mathcal R$ is dilation
+invariant and the other colour has positive collision probability.
+More generally suppose for some prime $p$ that for $l$ a
+positive integer the two colours at $S_{1/l}x$ are determined
+by the $\mathcal R$ point and a letter $B_{v_p(l)}(x)$
+of conditional entropy at most $h<\log p$ at each level.
+Using $1,\ldots,p^s$ as positions gives at most $s$ levels,
+so $H(W\mid\mathcal R)\le sh<s\log p$. No independence of the
+letters is required. One may replace $sh$ by any joint
+conditional entropy bound strictly below $s\log p$.
+
+For example take independent fair signs $Y_{q,i}$,
+$q\in\Q$, $i\in\mathbb Z$, and an independent sequence of
+uniform random dilation characters $\chi_i$, meaning
+independent fair signs on all primes. Let $T_t$ act by
+$(T_tY)_{q,i}=Y_{q+t,i}$ and fix the character sequence.
+Let $S_d$ shift the sequence to $(\chi_{i+v})_i$,
+$v=v_p(d)$, and put
+\[
+       (S_d Y)_{q,i}=\chi_{i+v}(d)Y_{q/d,i+v}.
+\]
+These maps preserve the law and satisfy the affine identities.
+Take the character sequence as $Z$, and the four-colouring
+$F=(Y_{-1,0},Y_{1,0})$. This example uses the projected
+vectors. The relative mixing premise of \ff{} holds over
+$Z$, since translated finite sets of signs are disjoint
+except at finitely many slopes for pairwise nonconstant
+rational differences. The relative dilation factor at zero
+is generated over $Z$ by $(Y_{0,i})_i$. Indeed the rank-one
+kernels $Y_{0,i}\otimes Y_{0,i}$ have pretentious spectrum
+by cancellation of the multipliers and dependence only on
+the valuation shift. For the reverse inclusion any product
+of sign monomials on the two copies involving a nonzero
+$q$ has orthogonal diagonal dilates, even with bounded
+coefficients on $Z$. No nontrivial positive rational preserves
+a finite nonempty set of nonzero rational coordinates.
+The grid limit in \hs, Theorem 4.3, therefore gives zero
+pretentious projection for every such product.
+
+The vector $g_+$ fixes the first sign and is uniform in the
+second, with the reverse description for $g_-$. For either
+sign the prescribed value at $S_{1/l}x$ is
+$\chi_{-v_p(l)}(1/l)Y_{0,-v_p(l)}$. Thus the preceding
+criterion applies for $p>2$ with entropy bound $\log 2$.
+The inverse dilates are not precompact on any typical fibre
+over $Z$, since distinct valuation levels read independent
+signs. At $p=2$ the strict entropy inequality would be sharp
+if only the one-index law and stationarity were available, as
+shown by the artificial coupling in the final section of
+\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/main/conditional-overlaps.pdf}{the conditional overlap manuscript}.
+The actual example still has returns since translations fix $Z$.
+
+The stationary process also records the limiting obstruction
+when two vector entries suffice. If both $g_b$ are unit vectors
+of binary colours and \eqref{eq:distatfail} holds, each colour
+is conditionally fair given $\mathcal R$, and
+\[
+ \one_{E_{+,l}}(x_a,x'_a)
+       +\one_{E_{-,l}}(x_{a+l},x'_{a+l})=1
+                    \qquad\text{almost surely}.
+\]
+Indeed each event has probability at least $1/2$, with equality
+only for conditional fairness. Their disjointness proves both
+assertions. The same conclusion holds for a pair of binary
+tests contained in the respective positive-overlap events.

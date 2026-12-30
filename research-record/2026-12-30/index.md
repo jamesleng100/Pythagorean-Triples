@@ -1,6 +1,6 @@
 # Files saved on 2026-12-30 UTC
 
-The 519 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
+The 526 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
 Each directory identifies the research role. The two retrospective notes concern the previous day.
 
 ## 02:00 UTC
@@ -576,9 +576,16 @@ Each directory identifies the research role. The two retrospective notes concern
 | 13:10:25 | [`lead/pc-units.tex`](lead/pc-units.tex) | 3733 |
 | 13:13:24 | [`simplification/squares-array-constants.tex`](simplification/squares-array-constants.tex) | 4940 |
 | 13:13:26 | [`verification/190-antipodal.tex`](verification/190-antipodal.tex) | 6557 |
-| 13:14:31 | [`lead/pc-triangle.tex`](lead/pc-triangle.tex) | 6725 |
-| 13:15:04 | [`lead/pc-return.tex`](lead/pc-return.tex) | 8827 |
 | 13:15:05 | [`lead/pc-even.tex`](lead/pc-even.tex) | 1198 |
-| 13:15:05 | [`lead/pc-intro.tex`](lead/pc-intro.tex) | 6463 |
-| 13:15:29 | [`verification/191-sign-reduction.tex`](verification/191-sign-reduction.tex) | 4868 |
+| 13:17:41 | [`verification/191-sign-reduction.tex`](verification/191-sign-reduction.tex) | 22131 |
+| 13:25:21 | [`simplification/squares-diagonal-lift.tex`](simplification/squares-diagonal-lift.tex) | 9741 |
+| 13:26:13 | [`simplification/squares-diagonal-collision.tex`](simplification/squares-diagonal-collision.tex) | 5152 |
+| 13:26:38 | [`lead/pc-harmonic.tex`](lead/pc-harmonic.tex) | 4860 |
+| 13:26:44 | [`verification/192-legendre-products.tex`](verification/192-legendre-products.tex) | 11736 |
+| 13:28:07 | [`simplification/squares-diagonal-six.tex`](simplification/squares-diagonal-six.tex) | 4679 |
+| 13:29:13 | [`verification/193-prime-sign-audit.md`](verification/193-prime-sign-audit.md) | 4991 |
+| 13:29:22 | [`lead/pc-intro.tex`](lead/pc-intro.tex) | 6718 |
+| 13:29:22 | [`lead/pc-return.tex`](lead/pc-return.tex) | 8844 |
+| 13:29:22 | [`lead/pc-triangle.tex`](lead/pc-triangle.tex) | 6725 |
+| 13:29:41 | [`lead/pc-characters.tex`](lead/pc-characters.tex) | 8011 |
 

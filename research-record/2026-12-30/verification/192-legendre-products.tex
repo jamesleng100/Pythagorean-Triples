@@ -1,0 +1,271 @@
+% Verification worker, 2026-12-30 13:25 UTC.
+% Follows 191-sign-reduction.tex and a local constant/Legendre estimate.
+\section{Products of the local signs}
+\label{sec:pclegendre}
+
+For an odd prime $p$ put $\chi_p(a)=(\frac{a}{p})$, with
+$\chi_p(0)=0$. Suppose the signs in \eqref{eq:pcsignapprox}
+satisfy \eqref{eq:pcsignodd}, and for some set $\mathcal P$
+of odd primes and constants $s_p\in\{1,-1\}$,
+\begin{equation}\label{eq:pclocalmodel}
+ \sum_p\frac1p\Pr_{a\in\mathbb F_p^\times}
+       \{\sigma_p(a)\ne s_p\chi_p(a)^{\one_{\mathcal P}(p)}\}
+                                                  <\infty .
+\end{equation}
+We prove the resulting arithmetic dichotomy.
+
+\begin{proposition}\label{prop:pclegdich}
+Let $\gamma\in L$ and
+\[
+ V(m,n)=e(\gamma(u))\prod_{p\ {\rm hits}}
+                     \sigma_p\left(-\frac{m+n}{pn}\bmod p\right).
+\]
+In successive limits either $V\to1$ in mean or
+\[
+       \sup_{|a_m|,|b_n|\le1}
+           \left|\E_{m,n}a_m b_n V(m,n)\right|\longrightarrow0 .
+\]
+\end{proposition}
+
+We first establish the cancellation estimate for the quadratic
+symbols, allowing arbitrary linear phases on the lines of
+constant sum. This will also absorb the factor $e(\gamma(u))$.
+
+\begin{lemma}\label{lem:pclegcut}
+Suppose $\sum_{p\in\mathcal P}1/p=\infty$ and
+\begin{equation}\label{eq:pclegthin}
+             \sum_{p\in\mathcal P,\ p\le X}\frac{\log p}{p}
+                                 =o(\log X).
+\end{equation}
+For each fixed $j\ge4$, writing $S=m+n$, we have
+\[
+ \E_{m,n\in I_{N,j}}
+   a_m b_n h(S)e(\alpha_S m)
+   \prod_{p\in\mathcal P,\ p\mid S}\chi_p(n)
+                                  \longrightarrow0
+\]
+as $N\to\infty$, uniformly in all one-bounded weights
+$a_m,b_n,h(S)$ and real $\alpha_S$.
+\end{lemma}
+
+\begin{proof}
+Let $H=|I_{N,j}|$, $J=j!$, and use the affine integer
+coordinates of this grid in $[0,H-1]$. Apply Cauchy--Schwarz
+in the four directions
+\[
+       (1,0),\qquad(0,1),\qquad(1,-1),\qquad(1,-1).
+\]
+The first two steps drop $b_n,a_m$ respectively and the
+last two drop $h(S)e(\alpha_Sm)$ on the surviving boxes.
+To see this explicitly one may embed $[0,H-1]$ in
+$\Z/(20H)\Z$, extending the product of symbols by zero
+outside the grid square. At each step average over translations
+in the given direction, remove the factor constant in this
+translation by Cauchy--Schwarz, expand the square, and change
+the two translations into a common translation and their
+difference. Keep the factors on lines of constant sum for
+the first three steps. After the third step a factor belonging
+to one sum is
+$|h(S)|^2 e(-\alpha_S J r)$, with $r$ the increment of
+that step, constant in the fourth translation. In this
+description every surviving corner lies in $[0,H-1]^2$,
+so every increment has a unique lift in $[-H,H]$. Thus the
+formula for the third difference holds on the support, and
+the factor there can be extended as an invariant factor for
+the fourth step by using the sum coordinate modulo $20H$.
+The grid sum has a unique representative in $[0,2H-2]$.
+No wrap occurs on a surviving box.
+
+Consequently the sixteenth power of the absolute average is
+at most an absolute constant times the absolute value of the
+following average, with $m,n$ in the original grid and
+$v,w,r,t$ independent uniform integers in $[-H,H]$.
+For $a,b,i,k\in\{0,1\}$ set
+\[
+ \begin{split}
+  M_{aik}&=m+J(av+ir+kt),\\
+  N_{bik}&=n+J(bw-ir-kt),\\
+  S_{ab}&=m+n+J(av+bw).
+ \end{split}
+\]
+The integrand is
+\begin{equation}\label{eq:pclegcube}
+ \one_{\{\text{all corners in the grid}\}}
+ \prod_{a,b,i,k\in\{0,1\}}
+          \prod_{p\in\mathcal P,\ p\mid S_{ab}}\chi_p(N_{bik}).
+\end{equation}
+The constant accounts for the fixed ratios of the ambient
+volumes. Conjugation has no effect on the real symbols.
+
+Fix $m,n,v,w$. We need only consider the case with the
+$i=k=0$ corners in the grid, so all four sums lie in $[2N,4N]$.
+Let $P$ be the product of the distinct primes in $\mathcal P$
+dividing any of these sums. They are all greater than $j$.
+The expectation of $\log P$ on this event, taken as zero
+elsewhere, is at most
+\[
+      O_j\left(\sum_{p\in\mathcal P,\ p\le4N}\frac{\log p}p\right)
+                                                   =o_j(\log N).
+\]
+Indeed a divisibility test at one sum, given the other
+three variables and varying $m$, costs $O_j(1/p)$ for
+$p>j$ up to $4N$. Hence we may assume $P\le\sqrt N$ at
+a cost $o_j(1)$.
+
+The restriction on $(r,t)$ in \eqref{eq:pclegcube} defines
+a convex polygon in $[-H,H]^2$ with a bounded number of sides.
+Tile by squares of side $P$ with integer endpoints, using
+half-open squares. Boundary squares cost $O(P/H)=o_j(1)$
+in normalized mean. On each complete square the symbol product
+has mean equal to a product of local means over uniform
+$(r,t)$ modulo $p$ by the Chinese remainder theorem. At a
+prime dividing exactly one of $S_{ab}$ the local mean has
+modulus at most $1/p$. In fact with $x=n+Jbw\bmod p$ it is
+\[
+   \E_{y,z\in\mathbb F_p}
+       \chi_p(x)\chi_p(x+y)\chi_p(x+z)\chi_p(x+y+z).
+\]
+It vanishes at $x=0$ and equals $1/p$ otherwise. For fixed
+$y$ the mean of the last two factors over $z$ equals
+$(p-1)/p$ at $y=0$ and $-1/p$ otherwise, by the bijection
+$u\mapsto 1+y/u$ from $\mathbb F_p^\times$ to
+$\mathbb F_p\setminus\{1\}$ for $y\ne0$.
+
+For every fixed $B>j$, the probability that no prime
+$p\in\mathcal P$ above $B$ divides exactly one sum tends
+to zero. Indeed first test any finite list. The limiting
+residues of $(m,n,v,w)$ are independent and uniform at
+these primes. At each one the probability of $p\mid S_{00}$
+and $p\nmid S_{10}S_{01}S_{11}$ is at least
+$(1-3/p)/p$. Independence and divergence of the reciprocal
+sum prove the claim by increasing the list. Thus the
+normalized average in \eqref{eq:pclegcube} has limiting
+absolute value $O(1/B)$. Letting $B$ grow proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:pclegdich}]
+For each fixed odd prime $\ell$, the set of
+$p\in\mathcal P$ with $\chi_p(\ell)=-1$ has finite reciprocal
+sum. Indeed at such a prime the proposed local sign changes
+under multiplication by $\ell$ everywhere on $\mathbb F_p^\times$.
+Apply \eqref{eq:pcsignodd} and \eqref{eq:pclocalmodel} at
+$a,\ell a$. Choose any $d$ distinct odd primes $\ell$.
+Outside a sparse set, all primes in $\mathcal P$ therefore
+belong to the residue classes with $\chi_p(\ell)=1$ for
+all $d$ primes. By quadratic reciprocity these are a fraction
+$2^{-d}$ of the reduced classes modulo $4\prod\ell$.
+Indeed after conditioning on $p\bmod4$, each condition is a
+prescribed quadratic character value of $p\bmod\ell$.
+The prime number theorem in these fixed progressions and
+partial summation give
+\[
+   \limsup_{X\to\infty}\frac1{\log X}
+         \sum_{p\in\mathcal P,\ p\le X}\frac{\log p}p
+                                      \le 2^{-d}.
+\]
+A sparse exceptional set contributes zero to this upper
+limit by dominated convergence. Letting $d$ grow proves
+\eqref{eq:pclegthin}.
+
+The signs can be replaced by the model of
+\eqref{eq:pclocalmodel} in successive mean by the single-digit
+count at the end of Section~\ref{sec:pcsign}. As there, we
+may discard samples with a common prime factor of $m,n$ or
+a prime $p>j$ whose square divides $S=m+n$. All odd prime
+divisors of $S$ exceed $j$, and $S/2$ is odd for $j\ge4$.
+
+When $\sum_{p\in\mathcal P}1/p$ diverges, absorb the
+$s_p$ and the factors $\chi_p(-S/p)$ into the weight
+$h(S)$ of Lemma~\ref{lem:pclegcut}, using arbitrary
+one-bounded values on exceptional sums. The other factors
+are $\chi_p(n)$ since the symbols are quadratic. Finally
+$e(\gamma(u))=e(-\gamma(1))e(m\gamma(2/S))$ is an allowed
+phase on each sum. The lemma gives the cancellation conclusion.
+
+If the reciprocal sum converges, the probability that any
+$p\in\mathcal P$ divides $S$ tends to zero successively by
+the single-prime bound. We are left with
+\[
+                 e(\gamma(u))\,\Theta(S/2),
+\]
+where $\Theta$ is the completely multiplicative sign with
+$\Theta(p)=s_p$ for odd $p$ and $\Theta(2)=1$. For
+$\gamma\notin E_1$ use \hs, Corollary 3.3, with weights on
+$m,n,m+n$, since the coefficient at the pole $-1$ is
+$-2\gamma\notin E_1$. Otherwise discard $e(\gamma(u))$ in
+successive mean.
+
+If $\Theta$ agrees with a fixed Dirichlet character at all
+primes outside a sparse set, then $\Theta(S/2)\to1$ in
+successive mean. Indeed $S/2\equiv1\bmod j!/2$ and the
+sparse exceptional primes have vanishing hit probability.
+In the remaining case the exponential sums
+\[
+       \sup_{\alpha\in\mathbb T}
+       \left|\sum_{l\le2N}\Theta(l)e(\alpha l)\right|=o(N)
+\]
+follow by a short argument. Along any subsequence pass to
+one on which either $\alpha$ is within $O(1/N)$ of a fixed
+rational, or $N\|d\alpha\|_{\mathbb T}\to\infty$ for every
+fixed positive integer $d$. In the first case use partial
+summation and cancellation on fixed progressions by the
+finite-order Hal\'asz argument of Lemma~\ref{lem:pcunits}.
+For a non-coprime residue first divide out its common divisor
+with the modulus. In the second case take a finite set of
+primes $\mathcal L$ of large reciprocal sum $L_0$. Insert
+the weight $L_0^{-1}\sum_{p\in\mathcal L}\one_{\{p\mid l\}}$
+at a cost $O(N/\sqrt{L_0})+o(N)$ by its second moment.
+Write $l=pv$ and apply Cauchy--Schwarz in $v$, after factoring
+out $\Theta(v)$. In the expanded square the diagonal terms
+total at most $2NL_0$, and the off-diagonal sums have
+frequencies $(p-p')\alpha$ so give $o(N)$ for this fixed
+list. After dividing by $L_0$ the bound is again
+$O(N/\sqrt{L_0})+o(N)$. Let $L_0$ grow. This proves the
+claim uniformly by the subsequence argument. Now impose
+$m+n=2l$ by integration over $\mathbb T$, taking the supremum
+for the $l$ sum and applying Parseval to the two remaining
+sums. This gives cancellation at every fixed $j$, as required.
+\end{proof}
+
+\subsection*{Simultaneous return on one finite quotient}
+
+Suppose \eqref{eq:pclocalmodel} holds for the signs in the
+second alternative of Theorem~\ref{thm:pcsign}. Then
+Theorem~\ref{thm:pcmain} holds for arbitrary finite abelian
+groups under the same overlap bound. Indeed take the bump
+$\rho$ with mean $\kappa$ and its finite truncation as in
+Section 4. For the terms with $\sum_p a_p^*/p<\infty$
+take one finite quotient $\tau:D\to Q$ refining all the
+quotients from that alternative, and use the extra sample weight
+\[
+               W_{mn}=\one_{\{\tau(m)=\tau(n)\}} .
+\]
+The first alternative allows this weight. For the second,
+Proposition~\ref{prop:pclegdich} and \eqref{eq:pcsignapprox}
+show that the term with this weight either vanishes against
+all one-bounded arrays $a_m(x)b_n(x)$ in successive limits
+or equals $W_{mn}$ up to a vanishing mean error. This uses
+\[
+   W_{mn}=\frac1{|Q|}\sum_{\chi\in\widehat Q}
+                    \chi(\tau(m))\overline{\chi(\tau(n))}
+\]
+in the cancellation case.
+
+Now choose $\delta$ with
+$(2\delta)^{1/4}<\kappa\mu(C)^2/(4|Q|)$ and restrict both
+integers to one cylinder $A$ by Section 4 and
+Proposition~\ref{prop:pcanti} for all terms with divergent
+anti-symmetry sum. These terms have total limiting cost at
+most $(2\delta)^{1/4}$ on the restricted grids, since
+\eqref{eq:pccut} allows the extra weight by the same finite
+character expansion. All previous estimates still apply,
+by incorporating the two cylinder restrictions as separate
+weights and using the uniform lower bound on the retained
+proportions. The mean of $W_{mn}B_{m,n}$ on the restricted
+grids is at least $\mu(C)^2/|Q|$. Indeed integrate the sum
+over cosets of the squared restricted means of
+$\one_{\{\tau(m)=q\}}\one_C(S_m x)$ and apply
+Cauchy--Schwarz. The truncation costs at most $\kappa/4$
+times this weighted mean. Thus the proof of Section 4 gives
+a positive lower bound, first on the restricted grids and
+then without restriction by nonnegativity.

@@ -34,7 +34,7 @@
 \maketitle
 \begin{abstract}
 Let the positive rationals act on a product of probability
-spaces through finite abelian groups of odd order on the
+spaces through arbitrary finite abelian groups on the
 individual coordinates. Consider an additive character of
 the rationals whose first residue at each prime depends
 measurably on a prescribed set of coordinates. These sets
@@ -44,9 +44,12 @@ identity makes the pairs on which cancellation can fail into
 a triangle-free graph. The local shifts can depend on the same
 integers at all primes. We account for this dependence using
 conditional distributions of unit residues. The proof places
-no degree bound on the coordinate functions. We also treat
-some even-order groups and identify the problem with signs
-that remains for the others.
+no degree bound on the coordinate functions. For even-order
+groups a residual product of signs requires a second argument.
+Harmonic quadruples and expansion on $\mathrm{SL}_2$ force
+the signs to be constants or quadratic characters up to a
+summable error. A rectangular average then controls the
+quadratic terms.
 \end{abstract}
 
 \section{The phase return}
@@ -125,7 +128,9 @@ colour matches at one additive extension over a base fixed by
 translations, whenever the fibre spectra are supported on
 countably many classes as in \eqref{eq:pclabel} on the same
 product. Indeed a finite list of these labels forms one vector.
-This includes the examples in [D], Section 5, with all
+Theorem~\ref{thm:pcall} in Section~\ref{sec:pccharacters}
+removes the odd-order assumption. This includes the
+examples in [D], Section 5, with all
 polynomials replaced by arbitrary functions. Rational multiples
 of labels and their translates by fixed dilations still have
 this form modulo $E_1$. For rational multiplication, the
@@ -252,7 +257,7 @@ The variables $D_p$ are measurable.
 Define the Borel graph
 \[
         E=\{(\omega,\omega'):\ \textstyle\sum_{p>j_0}
-                       D_p(\omega,\omega')<\infty\},
+                       D_p(\omega,\omega')<\infty\}.
 \]
 
 \begin{proposition}\label{prop:pctriangle}
@@ -549,9 +554,9 @@ The odd order hypothesis was used to lift $-1$ without
 changing the $p$-th group value. If the lift acts by an
 involution on $Z_p$ reversing the signs of $f_p$, the
 triangle of Section 3 can have zero deficits even when $f_p$
-is far from constant. Our proof does not cover arbitrary
-even-order actions or an arbitrary common source of the
-coordinates.
+is far from constant. Sections 5--8 treat this situation. The assumption on
+overlaps of the input coordinates is still needed in the
+argument.
 % Verification worker, 2026-12-30 13:13 UTC.
 % Supplement to pc-units and pc-triangle.
 \section{Translations with an even-order component}
@@ -741,4 +746,800 @@ actions is the opposite relation, when that action reverses
 a centred observable. Lemma~\ref{lem:pcreal} shows why taking
 absolute values alone is insufficient in that case.
 
+% Verification worker, 2026-12-30 13:15 UTC.
+% Follows 190-antipodal.tex. Allows the overlap condition eq:pcgraph.
+\section{Reduction of the remaining modes to signs}
+\label{sec:pcsign}
+
+Keep one integral Fourier test, with the centering of
+Section~\ref{sec:pcanti}, and assume $\sum_p a_p^*/p<\infty$.
+Write $\eta_*$ for the adjusted scalar character. The test
+phase on the product space is denoted by $R_{m,n}(z)$.
+The following reduction allows arbitrary finite abelian
+groups and the overlaps \eqref{eq:pcgraph}.
+
+\begin{theorem}\label{thm:pcsign}
+At least one of the following conclusions holds.
+\begin{enumerate}
+\item For each fixed $j$, the test has mean tending to zero
+against arbitrary one-bounded arrays $a_m(x)b_n(x)$ on any
+extension, also allowing an arbitrary one-bounded weight
+depending on $(m,n)$ alone.
+\item There is a fixed finite abelian quotient $\tau:D\to Q$
+and a family $\sigma_p:\mathbb F_p^\times\to\{-1,1\}$ such that
+\begin{equation}\label{eq:pcsignapprox}
+ \E_{m,n}\one_{\{\tau(m)=\tau(n)\}}\!
+ \int\left|R_{m,n}(z)-e(2\eta_*(u))
+           \prod_{p\ {\rm hits}}\sigma_p((d_p-1)/p\bmod p)
+         \right|^2d\nu(z)\longrightarrow0
+\end{equation}
+in successive limits. Here $d_p=-m/n$ at the hit, so the
+argument can also be written as $-(m+n)/(pn)\bmod p$. The
+signs can be taken even and for each fixed positive odd $k$,
+\begin{equation}\label{eq:pcsignodd}
+ \sum_{p\nmid 2k}\frac1p
+       \Pr_{a\in\mathbb F_p^\times}\{\sigma_p(ka)\ne\sigma_p(a)\}
+                  <\infty .
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+This statement concerns the exact labels in \eqref{eq:pclabel}.
+A subsequent $E_1$ modification costs vanishing successive
+mean error. The theorem leaves an arithmetic question about
+the product of signs.
+
+\subsection*{The unconditional vertex law}
+
+Use the full group $\mathcal G_*$ of Section~\ref{sec:pcanti},
+including every prime in the unit coordinates. Write $U(d)$
+for the vector of unit parts of $d$ at all primes and
+$g(d)=(\Gamma_p(d))_p$. In this proof a sparse set has finite
+reciprocal sum. There is a decomposition on the integer
+generators
+\begin{equation}\label{eq:pcsplit}
+       (U(\ell),g(\ell))=k(\ell)+(1,b_\ell),\qquad
+              k(\ell)\in K_*,\quad b_\ell\in\prod_p G_p ,
+\end{equation}
+with $(b_\ell)_p=0$ outside a sparse set of $\ell$ for each
+fixed $p$. We write the unit identity as $1$ even in additive
+group notation. To see existence, the quotient
+$\mathcal G_*/K_*$ is the image of $\prod G_p$ since $K_*$
+projects onto all unit coordinates. The image of the open
+subgroup fixing any finite number of initial group coordinates
+is open. The prime generators project into that image outside
+a sparse set, since only finitely many quotient characters
+need be tested and each belongs to the defining annihilator
+of $K_*$. Choose the representative fixing as many initial
+coordinates as possible, using zero when the quotient image
+is zero. Extend $k$ and $b$ by additivity on $D$.
+
+For uniform integers on $[N]$, the joint law of
+$(v_\ell(m))_\ell,k(m)$ tends to independent geometric
+valuations $V_\ell$ and an independent Haar element $k$ of
+$K_*$. Indeed extend a nontrivial character of $K_*$ to
+$\mathcal G_*$. Its evaluation on $k(\ell)$ differs from the
+original evaluation on prime generators only on a sparse
+set. Thus it is nontrivial on a nonsparse set, giving
+vanishing even after finitely many valuations are fixed by
+the same Hal\'asz argument as in Lemma~\ref{lem:pcunits}.
+The geometric laws themselves follow by residue counting.
+Consequently the law of the full vertex data, including
+$g(m)$, is given in the limit by
+\[
+           g=k_G+\sum_\ell V_\ell b_\ell ,
+\]
+where $k_G$ denotes the group coordinates of $k$. The sum
+is almost surely locally finite in each finite projection.
+To justify passage from the integers, the probability of
+using an omitted prime in such a projection is bounded by the
+tail of a convergent prime reciprocal sum. This also proves
+the asserted weak limit on all finite cylinder tests.
+
+For two independent limiting vertices consider the event
+\begin{equation}\label{eq:pcfiniteprod}
+         \sum_{p\ {\rm isolated\ hits}}
+           R_p(c(d_p),g_p-g'_p)<\infty .
+\end{equation}
+Here we omit a hit if some neighbour has zero sum of the two
+integer residues at that neighbour, as in \eqref{eq:pcisolated},
+now using all primes. If this event has measure zero, the
+first conclusion of the theorem follows by the rectangle
+argument of Section 4. Indeed every fixed grid is dominated
+by the full box. The bound there uses only isolated hits
+whose coordinates are unused by the other edges, and the
+additional exclusions are dealt with by the same argument.
+Only the modulus bound of the local factors is used, so one
+may use $R_p$ itself and allow sample weights. We therefore
+assume positive probability in \eqref{eq:pcfiniteprod}.
+
+\subsection*{Separating the units and valuations}
+
+Choose once and for all homomorphic lifts
+$\widetilde\kappa_p:1+p\Z_p\to K_*$ as in
+Lemma~\ref{lem:pcreal}, with all other unit coordinates one.
+Their images tend uniformly to the identity in the product
+topology since they are pro-$p$ and the group coordinates are
+finite. Write $\kappa_p$ for their $G_p$ components. Denote the
+local quantities of that lemma by $D_p(d,b)$ and $\Delta_p(b)$
+in this section, and put
+\[
+        \epsilon_p(d)=1-|\Re D_p(d,0)|,\qquad
+        \alpha_p=\E_d\epsilon_p(d)
+\]
+on the shell $v_p(d-1)=1$. The function $\Delta_p$ is symmetric,
+vanishes at zero and satisfies the triangle inequality by
+invariance of the law.
+
+The following are consequences of \eqref{eq:pcfiniteprod} having
+positive probability:
+\begin{enumerate}
+\item $\sum_p \alpha_p/p<\infty$.
+\item There is an open subgroup $K'\le K_*$ with
+\begin{equation}\label{eq:pckernel}
+  \sum_p \frac{q_p}{p}<\infty,\qquad
+  q_p=\sup\{\Delta_p(k_{G,p}): k\in K',\ U_p(k)=1\}.
+\end{equation}
+\item There is a fixed $b\in\prod_pG_p$ such that for
+independent valuation vectors $V,V'$,
+\begin{equation}\label{eq:pcvalpos}
+      \Pr\left\{\sum_p\frac1p
+           \Delta_p\left(\left[b+\sum_\ell
+                         (V_\ell-V'_\ell)b_\ell\right]_p\right)
+                                           <\infty\right\}>0 .
+\end{equation}
+Here square brackets with subscript $p$ mean projection to
+$G_p$.
+\end{enumerate}
+
+To prove these claims, condition on all valuations of both
+vertices. Use a pair of valuation sequences for which
+\eqref{eq:pcfiniteprod} has positive conditional probability.
+We can omit a sparse set of $p$ where either valuation at $p$
+is positive, by finite expectation. Also only finitely many
+primes have positive valuations at both vertices almost surely.
+Let $B_1$ be a bound on the series in \eqref{eq:pcfiniteprod}
+on a set of positive conditional probability. By differentiation
+along finite quotients choose two cosets of the same open
+subgroup $K'$ in $K_*$ on whose product the event of this bound
+has conditional probability at least $1-\delta$, with
+$\delta>0$ arbitrarily small in terms of $M$ only. This uses
+martingale convergence of conditional expectations on an
+increasing sequence of finite quotient algebras.
+
+The projection of $K'$ to the units contains the product of
+all unit factors past a fixed threshold. Choose representatives
+of its cosets with unit one at all such places. Denote their
+group-coordinate difference by $b$. Enlarge the threshold to
+include $10$, all primes with both valuations positive and all
+places before which the chosen lifts may fail to belong to
+$K'$. Drop also the neighbours of the finitely many primes
+through this threshold, a sparse set. The remaining unit
+coordinates are independent Haar before requiring isolation.
+
+For a remaining $p$ the hit probability is exactly $1/p$.
+Given the hit and $d$, the group difference at $p$ has law
+$t_p+\kappa_p(d)+B$ where $B$ is uniform on the coset
+\[
+  B_p^0+J_p',\qquad
+  B_p^0=\left[b+\sum_\ell(V_\ell-V'_\ell)b_\ell\right]_p,\quad
+  J_p'=\{k_{G,p}:k\in K',\ U_p(k)=1\}.
+\]
+Indeed the difference of independent Haar elements of $K'$
+is Haar. Subtracting the chosen lifts of $-1$ and $d$
+leaves Haar measure on the kernel at $p$. Put
+$s_p=\sup_{B\in B_p^0+J_p'}\Delta_p(B)$.
+
+We check the effect of also requiring isolation. Its conditional
+probability is bounded below in terms of $M$ by the independent
+unit tests at the neighbours. Only a neighbour $q$ with both
+valuations zero imposes any condition, excluding unit ratio
+$-1\bmod q$. Supported on the admissible ratios, the residual
+kernel law is independent of $d$. The mean of $\Delta_p(B)$
+in this restricted law still dominates $s_p$ up to an absolute
+factor. Indeed the difference of two independent copies of the
+restricted kernel element has law dominating a fixed multiple
+of Haar on the kernel. At one restricted coordinate the density
+of the difference with respect to Haar is at least
+\[
+          \frac{1-2/(q-1)}{(1-1/(q-1))^2}
+                           =1-\frac1{(q-2)^2}.
+\]
+This follows by intersecting two translates of the allowed
+set. The bounds multiply by independence of the unit quotients,
+and the remaining kernel is Haar. For infinitely many restrictions
+use finite intersections and convergence in measure, since the
+intersection has positive probability. Their product lower bound
+is absolute. By the triangle inequality the mean restricted
+$\Delta_p(B)$ therefore dominates the Haar mean of
+$\Delta_p$ on $J_p'$. The latter controls its supremum there
+up to a factor two by translation invariance. A final triangle
+inequality gives the claim for the coset.
+
+Lemma~\ref{lem:pcreal} now implies for the summand $R_p^*$
+in \eqref{eq:pcfiniteprod}, including the hit and isolation
+indicators,
+\[
+ \E R_p^*\ \gg_M\ \frac{s_p+\alpha_p}{p}-O_M(a_p^*/p).
+\]
+In the other direction,
+\[
+ R_p^*\le\one_{\{p\ {\rm hits}\}}
+                  \big(\epsilon_p(d_p)+2s_p+2a_p^*\big).
+\]
+The upper bounds are independent across the remaining primes
+since they only use the individual unit ratios, and they have
+means $(\alpha_p+2s_p+2a_p^*)/p$. If
+$\sum_p(s_p+\alpha_p)/p$ diverged, the second moment argument
+of Section 3 would give, for some fixed positive proportion
+depending only on $M$, sums larger than $B_1$ on these two
+cosets. Namely for a large partial sum of the means of the
+upper bounds, the expectation of the actual sum dominates
+that partial sum up to an $M$-dependent factor and a bounded
+error, and the second moment is at most a constant times the
+square of the partial sum. This contradicts the choice of
+$\delta$. Thus the series converges, and since $q_p\le2s_p$
+and $\Delta_p(B_p^0)\le s_p$, all three desired conclusions
+follow. For \eqref{eq:pcvalpos} use countably many choices
+of $K'$ and its two cosets with fixed representatives, so
+one choice works for a set of valuation pairs of positive
+measure.
+
+\subsection*{A summability test on the valuation coordinates}
+
+Write $D(b)^2=\sum_p\Delta_p(b_p)/p$ for vectors in the
+product of the groups. Here and in this subsection $b_p$
+in that expression denotes a coordinate of the argument,
+whereas $b_\ell$ in \eqref{eq:pcsplit} denotes a whole vector
+assigned to the prime generator $\ell$. We have a representation
+\begin{equation}\label{eq:pchilm}
+     D(b)^2=\sum_{p,\chi} w_{p,\chi}
+              |1-\chi([b]_p)|^2,\qquad
+                  \chi\in\widehat G_p,\quad w_{p,\chi}\ge0 .
+\end{equation}
+Indeed sum the squared $L^2$ differences of the indicators
+$\one_{\{f_p=s\}}$ over $s$, and use the spectral decomposition
+of the finite group, dividing by $2p$. In particular $D$
+satisfies the triangle inequality, with infinite values allowed.
+
+We show that \eqref{eq:pcvalpos} implies, after setting
+$b_\ell=0$ at some sparse set of prime generators,
+\begin{equation}\label{eq:pcvalbudget}
+  \sum_{p,\chi} w_{p,\chi}\min\left\{1,
+       \sum_\ell \frac{|1-\chi([b_\ell]_p)|^2}{\ell}
+                                          \right\}<\infty .
+\end{equation}
+In the argument write $\chi(b_\ell)$ for
+$\chi([b_\ell]_p)$ when $p$ is understood. Choose $B_2>1$
+and a positive cylinder of the two valuation sequences, fixing
+initial coordinates only, on which the event $D\le B_2$ in
+\eqref{eq:pcvalpos} has probability $1-\eta$ or more for
+sufficiently small absolute $\eta>0$. Resample any finite list
+$I$ of remaining coordinates of the first valuation sequence
+independently. The triangle inequality gives
+\begin{equation}\label{eq:pcvaltight}
+ \Pr\left\{D\left(\sum_{\ell\in I} X_\ell b_\ell\right)
+                           \le 2B_2\right\}\ge 1-2\eta
+\end{equation}
+for independent differences $X_\ell$ of two geometric variables.
+They are symmetric with second and fourth moments
+$O(1/\ell)$, and $\Pr(|X_\ell|=1)\gg1/\ell$.
+
+The set with $D(b_\ell)>2B_2$ must be sparse. Otherwise choose
+a finite list of such large primes with reciprocal sum between
+$1/10$ and $1/5$. With absolute positive probability exactly
+one $X_\ell$ has modulus one and all others vanish, contradicting
+\eqref{eq:pcvaltight}. Delete this set and the finitely many
+initial coordinates. For any remaining finite list $I$ write
+\[
+    L_{p,\chi}=\sum_{\ell\in I}|1-\chi(b_\ell)|^2/\ell,\qquad
+    W_I=\sum_{p,\chi} w_{p,\chi}\min(1,L_{p,\chi}),\qquad
+    Z_I=D\left(\sum_{\ell\in I} X_\ell b_\ell\right)^2 .
+\]
+The quantity $W_I$ is finite by \eqref{eq:pchilm} and deletion
+of the large increments. We have
+\[
+          \E Z_I\gg W_I,\qquad
+          \E Z_I^2\ll W_I^2+B_2^2 W_I .
+\]
+For the first inequality, the mean character on the random
+sum is
+\[
+   \prod_{\ell\in I}
+     \frac{(1-1/\ell)^2}{|1-\chi(b_\ell)/\ell|^2}
+                  \le \exp(-cL_{p,\chi})
+\]
+with an absolute $c>0$. Apply \eqref{eq:pchilm}. For the
+second inequality the summands with $L_{p,\chi}\ge1$ cost
+at most $4W_I$ in $Z_I$ deterministically. For the remaining
+characters take vectors
+\[
+        v_\ell=\big(\sqrt{w_{p,\chi}}\arg\chi(b_\ell)
+                             \big)_{L_{p,\chi}<1}
+\]
+in a real Hilbert space, with arguments in $[-\pi,\pi]$.
+Their squared norms are $O(B_2^2)$ and
+$\sum_{\ell\in I}\|v_\ell\|^2/\ell\ll W_I$. The remaining
+part of $Z_I$ is bounded by $\|\sum X_\ell v_\ell\|^2$.
+Expansion of the fourth moment leaves only paired indices,
+with bound
+\[
+     O\left(\left(\sum_{\ell\in I}\|v_\ell\|^2/\ell\right)^2
+                +\sum_{\ell\in I}\|v_\ell\|^4/\ell\right).
+\]
+This proves the estimates. If $W_I$ were arbitrarily large
+they would contradict \eqref{eq:pcvaltight} by Cauchy--Schwarz.
+Taking increasing lists gives \eqref{eq:pcvalbudget}.
+
+\subsection*{Returning to moving prime factors}
+
+Write $b^*(m)=\sum_\ell v_\ell(m)b_\ell$ using the deleted
+columns from \eqref{eq:pcvalbudget}, so $b^*(m)=b(m)$ with
+probability tending to one on the grids. We shall use
+\begin{equation}\label{eq:pcvalsample}
+ \E_{m,n}\sum_{p>j,\ p\mid m+n}
+        \Delta_p([b^*(m)-b^*(n)]_p)\longrightarrow0
+\end{equation}
+in successive limits. To see this, for fixed $p,\chi$ let
+$L_{p,\chi}$ denote the full sum in \eqref{eq:pcvalbudget}.
+The contribution before weighting of that character in
+\eqref{eq:pchilm} is
+\[
+    p\,\E_{m,n}\one_{\{p\mid m+n\}}\,
+             |1-\chi(b^*(m)-b^*(n))|^2 .
+\]
+It is $O_j(\min(1,L_{p,\chi}))$ uniformly in $N$. In fact
+given $m$ the divisibility costs $O_j(1/p)$ for $p\le4N$.
+Use the same assertion with the variables interchanged and
+compare each character with a common constant of modulus one.
+On the full box the real additive function
+$\sum_\ell v_\ell(m)\arg\chi(b_\ell)$ has mean squared
+deviation $O(L_{p,\chi})$ about an appropriate constant.
+Here is the elementary variance estimate. For the prime
+powers $h=\ell^a\le\sqrt{4N}$ centre each divisibility
+indicator by $1/h$. Cross terms between distinct primes
+cost $O(1/N)$ each before weighting. The total weighted
+cost is $O(L_{p,\chi})$ by Cauchy--Schwarz since
+$\sum_{h\le\sqrt{4N}}h=O(N)$ and
+$\sum_a\ell^{-a}\ll1/\ell$. The terms from powers of the
+same prime use $\sum_a a^2/\ell^a\ll1/\ell$. For the larger
+powers use no centering. Two such powers at distinct primes
+cannot divide the same integer up to $4N$, and the same
+one-prime estimate applies. Exponentiate and dominate the
+fixed grid by the full box.
+
+For fixed $p>j,\chi$ the limiting upper bound is
+$O(\min(1,L_{p,\chi}))$ with absolute constant. Indeed the
+sparse prime support of $\chi(b_\ell)$ permits truncation to
+finitely many $\ell$ in this limit at fixed $p,j$. The
+remaining valuations for $\ell>j$ are independent geometric
+variables, and those for $\ell\le j$ vanish. Given both lists
+of valuations, the event $p\mid m+n$ has probability at most
+$1/(p-1)$ except when both $p$-valuations are positive. In
+the latter case its unconditional probability contribution is
+$1/p^2$. To cover this case without losing the factor
+$L_{p,\chi}$, separate the $p$-term from the other terms of
+the real additive difference. The variance for the other
+terms is $O(L_{p,\chi})$ independently of the $p$-event.
+The $p$-term vanishes unless both valuations are positive
+on this event, and conditional on that condition their
+difference is again a difference of independent geometric
+variables, by memorylessness. Its second moment is $O(1/p)$.
+This proves the absolute bound, including the trivial bound
+when $L_{p,\chi}\ge1$. Dominated convergence at each fixed
+$j$ and the summable tails in \eqref{eq:pcvalbudget} prove
+\eqref{eq:pcvalsample}.
+
+\subsection*{Only one digit is needed}
+
+For $a\in\mathbb F_p^\times$ put $d(a)=1+pa$ modulo $p^2$,
+so $c(d(a))=2/a$. Use the subgroup
+$V=\kappa_p(1+p^2\Z_p)$, of odd order. For
+$F_c(z)=e_p(c f_p(z))$ let $m_c$ be the squared norm of
+its orthogonal projection onto the $V$-invariant space.
+Conditional on $a$, the shift $\kappa_p(d)$ is uniform on
+a coset of $V$. Thus
+\[
+           \E_{d\mid a}(\Re D_p(d,0))^2\le (1+m_c)/2 .
+\]
+Indeed expand the correlation of $F_c$ with its translate
+into characters on $G_p$ with nonnegative weights summing to
+one. Use convexity of the square on the real parts. The
+average squared real part of a character nontrivial on $V$
+is exactly $1/2$ because its square remains nontrivial there.
+Consequently $\E_c(1-m_c)\ll\alpha_p$. For any $v\in V$,
+\[
+        \Delta_p(v)\ll\E_c\|F_c\circ v-F_c\|_2^2
+                           \ll\E_c(1-m_c)\ll\alpha_p ,
+\]
+using orthogonality for uniform nonzero $c$. The values of
+$D_p(d,0)$ at a fixed $a$ therefore differ by $O(\alpha_p)$
+uniformly in higher digits. Take $\sigma_p(a)$ to be the
+closer of $1,-1$ to their mean real part, using one at a tie.
+It is even by the change $d\mapsto d^{-1}$, using the sign
+change in $c$ as well. Uniformly in $d$ over $a$ we have
+\[
+       |D_p(d,0)-\sigma_p(a)|
+           \ll \alpha_p+a_p^*+\beta_p(a),\qquad
+       \beta_p(a)=\E_{d\mid a}\epsilon_p(d),\quad
+                    \E_a\beta_p(a)=\alpha_p .
+\]
+This uses the imaginary part bound of
+Lemma~\ref{lem:pcreal}.
+
+For an odd positive integer $k$ with $p\nmid k$, the change
+$d\mapsto d^k$ preserves the shell and its Haar probability.
+The corresponding frequency becomes $c/k$. The product of
+the $k$ translates by $i\kappa_p(d)$, $0\le i<k$, of the
+integrand in $D_p(d,0)$ equals the $k$-th power of the
+integrand in $D_p(d^k,0)$ by telescoping. Replacing each
+integrand by the chosen sign costs $O_k(\alpha_p+a_p^*)$
+in mean square after averaging in $d,z$, by the preceding
+bound. Hence
+$\E_a|\sigma_p(a)^k-\sigma_p(ka)^k|^2
+ \ll_k \alpha_p+a_p^*$, proving \eqref{eq:pcsignodd}.
+
+\subsection*{Proof of the reduction}
+
+Take $\tau$ to be the quotient of $k:D\to K_*$ by $K'$ as
+in \eqref{eq:pckernel}. On the indicated sample restriction,
+at every large hit prime the element
+\[
+       k(m)-k(n)-\widetilde t_p-\widetilde\kappa_p(d_p)
+\]
+belongs to $K'$ and has unit one at $p$. Hence replacing the
+actual group difference at $p$ by $t_p+\kappa_p(d_p)$ changes
+the local value of $f_p$ at a random state with probability
+at most
+\[
+           q_p+\Delta_p([b^*(m)-b^*(n)]_p),
+\]
+when the deleted primes are absent from both inputs. The
+probability of any change tends to zero by
+\eqref{eq:pckernel}, \eqref{eq:pcvalsample} and the usual
+single divisibility estimates. This uses a union bound, so
+overlaps do not affect the estimate. Remove the exceptional
+samples where a large prime divides both $m,n$ or its square
+divides $m+n$, of vanishing successive probability.
+Only hits above $j$ can now contribute to the local terms
+in \eqref{eq:pclabel}.
+
+Divide each resulting local phase by its sign and write it as
+$\exp(i\theta_p(z))$ with $-\pi<\theta_p\le\pi$. The expectation
+of the divided phase is within
+\[
+                 O(E_p(a)),\qquad
+          E_p(a)=a_p^*+\alpha_p+\beta_p(a)
+\]
+of one for the observed $a=(d_p-1)/p\bmod p$, by the digit
+bound, the centred relation under $t_p$ and translation of
+the state by $\Gamma_p(n)$. In particular
+$\E_z\theta_p^2+|\E_z\theta_p|\ll E_p(a)$ by the elementary
+bounds for $1-\cos\theta$ and $\theta-\sin\theta$.
+At each fixed sample the arguments at non-neighbours are
+independent. The variance of their sum is therefore at most
+a constant times
+\[
+        B(m,n)=\sum_{p\ {\rm hits}} E_p(a_p(m,n))
+                      \left(1+\#\{q\in N_p:q\ {\rm hits}\}\right)
+\]
+by Cauchy--Schwarz on the remaining covariances. Here
+$a_p(m,n)=-(m+n)/(pn)\bmod p$. The absolute mean of the sum
+is at most a constant times the same bound. Thus the mean
+squared distance of the product from one is $O(B(m,n))$,
+using the trivial bound four when $B(m,n)>1$.
+
+For clarity, $\E_{m,n} B(m,n)\to0$ in successive limits.
+For fixed $p,q>j$ distinct, a prescribed hit digit at $p$
+and divisibility of $m+n$ at $q$ have limiting probability
+at most $1/(p(p-1)q)$ by counting residues. Uniformly in $N$
+the cost is $O_j(1/(p^2 q))$. Indeed enumerate the sum
+$m+n$ divisible by $pq$ and then the residue of $n$ modulo
+$p$ fixed by that sum and the prescribed digit. The count
+is $O((N/(pq))(1+N/p))$ since $pq\le4N$ when the event is
+possible. For the one-prime bound omit $q$ throughout.
+Dominated convergence first at fixed $j$, then the tails of
+$\sum_p(a_p^*+\alpha_p)/p$ and \eqref{eq:pcgraph}, give
+the claim. This proves \eqref{eq:pcsignapprox}.
+\hfill$\square$
+% 2026-12-30. Harmonic quadruples.
+\section{Rigidity of the prime signs}\label{sec:pchar}
+Write $\chi_p$ for the quadratic character modulo $p$.
+We prove that, up to summable errors, the only possibilities
+are a constant and a constant times $\chi_p$.
+
+\begin{lemma}\label{lem:pchar}
+Suppose $\sigma:\mathbb F_p^\times\to\{-1,1\}$ is even,
+$p>3$. Put $a(d)=(d-1)/p\bmod p$ and let
+\[
+ H=\E_{d,z}\left|
+      e_p\left(\frac{2(f_p(z)-f_p(\kappa_p(d)z))}{a(d)}\right)
+                                -\sigma(a(d))\right|^2
+\]
+with $d,z$ as in Lemma~\ref{lem:pcreal}. There exist
+$c_p\in\{-1,1\}$ and $i_p\in\{0,1\}$, with $i_p=0$ when
+$p\equiv3\bmod4$, for which
+\[
+       \Pr_{a\in\mathbb F_p^\times}
+       \{\sigma(a)\ne c_p\chi_p(a)^{i_p}\}\ll H+1/p
+\]
+with an absolute implied constant.
+\end{lemma}
+\begin{proof}
+For a uniform $A\in\mathrm{PGL}_2(\mathbb F_p)$ let
+$(x_a,x_b,x_c,x_d)$ be the images of $(0,1,-1,\infty)$.
+Omit configurations containing infinity, of probability at
+most $4/(p+1)$. On the six unordered pairs take weights
+\[
+    w_{ab}=w_{ac}=w_{db}=w_{dc}=1,\qquad
+                         w_{ad}=w_{bc}=-2.
+\]
+At every vertex $i$ one has
+$\sum_{j\ne i}w_{ij}/(x_i-x_j)=0$.
+Indeed
+$(x_a-x_b)(x_d-x_c)=-(x_a-x_c)(x_d-x_b)$ by the cross ratio.
+Rearrangement gives the assertion at $a$ and the relation
+is symmetric under swapping either opposite pair and under
+interchanging the two pairs.
+
+Lift the $x_i$ independently to Haar elements $d_i$ of
+$1+p\Z_p$ with $a(d_i)=x_i$, and put $z_i=\kappa_p(d_i)z$
+for a common independent $z$. For each ordered edge $ij$,
+$d_i/d_j$ has the shell law and $z_j$ has law $\nu_p$
+independent of this ratio. Indeed the difference $x_i-x_j$
+is uniform nonzero by affine invariance, and higher digits
+are Haar. Thus
+\[
+    e_p\left(\frac{2(f_p(z_j)-f_p(z_i))}{x_i-x_j}\right)
+\]
+is within squared mean error $H$ of $\sigma(x_i-x_j)$.
+Raise the phases to the respective integer weights and
+multiply. The product is identically one by the vertex
+identities. By the triangle inequality in $L^2$ the product
+of the four signs on edges of weight one differs from one
+with probability $O(H)$. The two other signs disappear.
+
+Now define $T(A)$ to be the product of the three signs on
+the images of the edges of $(0,1,\infty)$, assigning one if
+an image vertex is infinite. Swapping the vertex $1$ with
+$-1$ changes $T$ with probability $O(H+1/p)$ by the last
+calculation. Permuting the original triple gives the same
+estimate for replacing either other vertex by its harmonic
+conjugate with respect to the two fixed vertices. Thus
+\[
+ \E_A |T(Ar)-T(A)|^2\ll H+1/p,\qquad
+      r(t)\in\{-t,\,2-t,\,t/(2t-1)\}.
+\]
+In particular this holds for $t\mapsto t+2$ and
+$t\mapsto t/(2t+1)$, by composition. Their matrices generate
+a non-elementary subgroup of $\mathrm{SL}_2(\Z)$, for instance
+by ping-pong with the disjoint regions $|t|>1$ and $|t|<1$
+on the real projective line. The uniform expansion theorem of
+\href{https://annals.math.princeton.edu/2008/167-2/p07}{Bourgain
+and Gamburd} gives variance $O(H+1/p)$ on each of the two
+cosets of $\mathrm{PSL}_2(\mathbb F_p)$, by pulling back to
+$\mathrm{SL}_2(\mathbb F_p)$ and using the spectral gap inequality.
+Finitely many small primes cause no issue.
+
+Round to the majority sign on each coset. For $p\equiv3\bmod4$
+the map $t\mapsto-t$ exchanges the cosets, so the two signs
+can be chosen equal with the same error bound. For finite
+images $x,y,z'$ of the ordered triple, the coset is determined
+by $\chi_p((x-y)(y-z')(z'-x))$. Indeed expressing the
+differences by determinants of pairs of homogeneous coordinates
+gives $\chi_p(\det A)$ times a fixed sign, since each
+denominator appears twice. The images are uniform among
+ordered distinct triples. We deduce that for some $c_p,i_p$
+as stated, the even function $b(a)=c_p\sigma(a)\chi_p(a)^{i_p}$,
+extended by $b(0)=1$, satisfies
+\[
+   1-O(H+1/p)\le \E_{x,y\in\mathbb F_p} b(x)b(y)b(x+y)
+                    =\sum_\lambda\widehat b(\lambda)^3 .
+\]
+The real Fourier coefficients have sum of squares one.
+Thus one coefficient is at least $1-O(H+1/p)$.
+The nonzero frequencies come in equal pairs, each coefficient
+of modulus at most $1/\sqrt2$. For sufficiently small $H+1/p$
+the large coefficient must be the mean, proving the claim.
+Otherwise enlarge the absolute constant.
+\end{proof}
+
+Apply the lemma to the second case of Theorem~\ref{thm:pcsign}.
+The digit argument there gives $H\ll a_p^*+\alpha_p$, so
+$\sum_p H/p<\infty$. The one-prime digit counts at the end
+of that proof allow replacement of every sign in
+\eqref{eq:pcsignapprox} by $c_p\chi_p(a)^{i_p}$ with vanishing
+successive error. By \eqref{eq:pcsignodd} the set
+$\mathcal L=\{p:i_p=1\}$ satisfies
+\begin{equation}\label{eq:pcsplitpr}
+     \sum_{p\in\mathcal L,\ \chi_p(k)=-1}1/p<\infty
+               \qquad(k\ge1\text{ fixed and odd}).
+\end{equation}
+
+% 2026-12-30. Character products.
+\section{Cancellation and return for the classified signs}
+\label{sec:pccharacters}
+Write $s=m+n$, $Q(s)=\prod_{p\mid s,\ p\in\mathcal L}p$ and
+$\chi_{Q(s)}=\prod_{p\mid Q(s)}\chi_p$, using the constant
+one for an empty product. Give every $\chi_p$ value zero at
+zero. The constraint \eqref{eq:pcsplitpr} makes $Q(s)$
+sufficiently small to complete sums on intervals even after
+taking four copies.
+
+\begin{lemma}\label{lem:pcquad}
+If $\sum_{p\in\mathcal L}1/p=\infty$, then
+\[
+  \E_{m,n\le N} a_m b_n h(s)e(\theta_s n)
+                             \chi_{Q(s)}(n)\longrightarrow0
+\]
+uniformly for one-bounded weights $a,b,h$ and arbitrary
+$\theta_s\in\mathbb T$.
+\end{lemma}
+\begin{proof}
+First
+\[
+     \sum_{p\le X,\ p\in\mathcal L}\frac{\log p}p=o(\log X).
+\]
+Indeed fix $r$ distinct odd primes as tests $k$ in
+\eqref{eq:pcsplitpr}. Off a sparse set the primes in question
+are $1\bmod 4$ and split for all $r$ tests. By quadratic
+reciprocity and the prime number theorem on the resulting
+fixed progressions their contribution divided by $\log X$
+has upper limit at most $2^{-r}$. A sparse set contributes
+zero in the limit by splitting off its initial segment.
+Let $r$ tend to infinity. Since
+$\Pr(p\mid s)\ll1/p$ for $p\le2N$, we have
+$\E\log Q(s)=o(\log N)$.
+
+By Cauchy--Schwarz twice, the fourth power of the target
+modulus is bounded by the mean of the rectangular product
+of $h(s)e(\theta_s n)\chi_{Q(s)}(n)$ with conjugates on
+opposite corners. Use independent $m,n,m',n'$ and hold fixed
+$s=m+n$, $v=m'-m$, $w=n'-n$. The four sums are
+$s,s+v,s+w,s+v+w$. The product $R$ of their four moduli is at
+most $N^{1/2}$ except with probability $o(1)$ by the first
+paragraph. For any fixed $B$ we may also require that some
+$p\in\mathcal L$, $p>B$, divides the first sum alone.
+Indeed for a fixed finite list the limiting residue law is
+independent over primes and the event at each prime has
+probability at least $(1-3/p)/p$. Let the list increase
+using divergence. Both exclusions depend only on $s,v,w$.
+
+For each remaining triple the permitted $n$ form an interval
+of length at most $N$. The phase is linear in $n$ times a
+constant. The character product is periodic of squarefree
+period dividing $R$, and every normalized Fourier coefficient
+has modulus at most $p^{-1/2}$. This follows by the Chinese
+remainder theorem applied to the least common multiple $q$
+of the four moduli. At the isolated prime the factor is a
+single quadratic character, with this bound by the Gauss sum
+identity, and all other local Fourier coefficients are bounded
+by one. Thus the interval sum with the linear phase is
+\[
+                     O(N B^{-1/2}+q\log(2q)).
+\]
+Indeed bound the term of nearest frequency trivially in the
+exponential sum, and sum the inverse frequency distances for
+the rest. Sum over $O(N^3)$ triples, divide by $N^4$, and
+let $N$ and then $B$ tend to infinity.
+\end{proof}
+
+At fixed $j$ this estimate applies on the grid by zero
+extension. Outside the exceptional samples already deleted
+in Section~\ref{sec:pcsign}, the product of the classified
+signs is
+\[
+  \chi_{Q(s)}(n)
+       \prod_{\substack{p\mid s\\p>2}}c_p
+       \prod_{p\mid Q(s)}\chi_p(-s/p).
+\]
+Here $j\ge4$ and $s\equiv2\bmod j!$. For the constant label,
+$e(2\eta_*(u))=e(2\eta_*(1))e(-4n\eta_*(1/s))$ by additivity.
+This is exactly a permitted twist in Lemma~\ref{lem:pcquad}.
+The finite restriction $\tau(m)=\tau(n)$ is a sum of finitely
+many products of separate weights.
+
+
+\subsection*{When the quadratic primes are sparse}
+
+In this case we may omit them in successive mean by the
+single-prime divisibility bounds. Let $h$ be completely
+multiplicative with $h(p)=c_p$ for odd $p$ and $h(2)=1$.
+The remaining expression is $h(s/2)e(2\eta_*(u))$ up to
+vanishing successive error, since a prime $p>j$ with
+$p^2\mid s$ has total probability $O(1/j)$ in the inner
+limit. When $\eta_*\notin E_1$, Corollary 3.3 of \hs\
+allows arbitrary weights in $m,n,m+n$, giving cancellation.
+
+Suppose $\eta_*\in E_1$, so we may remove the phase. If $h$
+agrees with a Dirichlet character off a sparse set of primes,
+then $h(s/2)=1$ in successive probability. Indeed $s/2$ is
+one modulo its conductor for large $j$, and the primes of
+disagreement are absent with probability tending to one.
+
+In the remaining case
+\begin{equation}\label{eq:pcu2}
+       \sup_{\theta\in\mathbb T}
+       \left|\E_{d\le N}h(d)e(\theta d)\right|\to0 .
+\end{equation}
+For completeness, if this fails along $\theta_N$, the
+prime-dilate test gives two fixed distinct primes $p,q$ with
+$\|(p-q)\theta_N\|_{\mathbb T}=O(1/N)$ on a subsequence.
+Indeed weight the sum by $\sum_{p\in P}\one_{p\mid d}$ for
+a sufficiently large fixed finite prime set $P$ with
+$W=\sum_{p\in P}1/p$ large. The mean squared deviation from
+$W$ is at most $W+o(1)$ by residue counting. If the original
+mean is bounded below in modulus by $\epsilon$, the weighted
+sum has modulus at least $\epsilon WN/2$. Regroup as
+\[
+    \sum_{b\le N} h(b)
+        \sum_{p\in P,\ pb\le N} h(p)e(p\theta_N b).
+\]
+Cauchy--Schwarz in $b$ gives a lower bound
+$\epsilon^2W^2 N/4$ for the sum of squares of the inner sums.
+The diagonal contributes at most $WN$, so some fixed pair
+gives an exponential sum of order $N$ as asserted. Hence
+$\theta_N$ is within $O(1/N)$ of a fixed rational after
+passing to a subsequence. On each fixed progression $h$
+has mean zero by the finite-order Hal\'asz argument in
+Section 2, removing the common divisor of the residue and
+modulus before expanding in Dirichlet characters. Partial
+summation is a contradiction. This proves \eqref{eq:pcu2}.
+Fourier inversion on a cyclic group of size $>4N$ and
+$O(N)$ applied to $\one_{2\mid s}h(s/2)$ on $1\le s\le4N$
+now gives cancellation against arbitrary separate weights
+in $m,n\le2N$ by Parseval and Cauchy--Schwarz.
+
+
+\subsection*{Combining all tests}
+
+\begin{theorem}\label{thm:pcall}
+Theorem~\ref{thm:pcmain} holds with \emph{arbitrary} finite
+abelian acting groups on the coordinates. It holds also for
+their profinite inverse limits as in Section 4.
+\end{theorem}
+\begin{proof}
+Reduce to finite $\mathcal I_p$ and exact labels first, as
+in Section 1. Use the Fourier truncation of Section 4.
+For the tests with divergent $\sum_p a_p^*/p$ we shall
+use Proposition~\ref{prop:pcanti}. For each remaining test
+apply Theorem~\ref{thm:pcsign}. Combine all the finite
+quotients in its second case in a product $\tau_0$ of order
+$J$, using one if empty. On the grid impose the weight
+\[
+                W_{m,n}=\one_{\{\tau_0(m)=\tau_0(n)\}} .
+\]
+In the graph selection of Section 4 take
+$(2\delta)^{1/4}<\kappa\mu(C)^2/(4J)$.
+On the resulting restriction $A$ the bound \eqref{eq:pccut}
+still holds after insertion of $W$, since this weight is
+an average of products of two one-bounded character weights.
+
+On the support of $W$ the estimates in
+Section~\ref{sec:pcsign} and the present section apply. Thus
+each other Fourier term contributes either zero or
+$\E_A\int W_{m,n} B_{m,n}\,d\mu$ up to vanishing successive
+error, before including its nonnegative coefficient. The
+latter case occurs in the Dirichlet alternative above with
+$\eta_*\in E_1$. Error terms controlled only in successive
+mean may all be bounded before restriction and divided by
+the square of the uniform proportion. By Cauchy--Schwarz
+over classes and then Jensen,
+\[
+   \E_A\int W_{m,n} B_{m,n}\,d\mu
+        \ge \frac1J\int\big(\E_{m\mid A}\one_C(S_m x)\big)^2d\mu
+        \ge \mu(C)^2/J .
+\]
+The argument of Section 4 now gives a restricted lower bound
+of $\kappa\mu(C)^2/(2J)$ after the truncation error. Remove
+$W$ and the restriction by positivity. The final approximations
+in Sections 1 and 4 require no parity condition.
+
+\end{proof}
+
+The assumption on overlaps in \eqref{eq:pcgraph} still enters
+twice, in isolating local factors of a rectangular product
+and in adding variances of the small errors. The theorem
+leaves open the case in which arbitrarily many primes can
+depend on the same information in a general dilation system.
 \end{document}

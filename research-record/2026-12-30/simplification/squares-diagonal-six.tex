@@ -1,0 +1,111 @@
+% Simplification worker, 2026-12-30 13:27 UTC.
+% Follows squares-diagonal-lift.tex and squares-diagonal-collision.tex.
+\section{Eliminating the binary obstruction at three slopes}
+\label{sec:disix}
+
+Suppose the factor $Z$ above also satisfies the additive
+relative mixing hypothesis of \ff, (1). We only require it for
+six rational functions with simple rational poles, and any
+two of the functions differing by a nonconstant function.
+The conclusion here concerns the ordinary mean on the whole
+box. The use of fixed rescalings of its rows is important.
+
+\begin{theorem}\label{thm:disix}
+Let $U,V:X\to\{-1,1\}$ be any measurable functions. With
+$m,n$ uniform on $[N]$, the lower limit of the probability of
+\begin{equation}\label{eq:disixmatch}
+ U(S_mx)=U(S_nx),\qquad
+ V(S_mT_{D_{m,n}}x)=V(S_nT_{D_{m,n}}x)
+\end{equation}
+is positive.
+\end{theorem}
+
+The result applies directly to a binary colouring in
+\eqref{eq:diret} with ordinary box averages. It also applies
+to any number of colours if equality of two binary tests
+suffices for positivity of the respective projected overlaps.
+Specifically require that $U(x)=U(x')$ implies $J_+(x,x')>0$
+and $V(x)=V(x')$ implies $J_-(x,x')>0$ outside a fixed null
+set of individual points. The implication for the means
+follows by discarding individual vectors with some entry
+strictly between zero and $\epsilon$. The probability discarded
+tends to zero with $\epsilon$, uniformly in $m,n$, since all
+individual maps preserve the law. On the remaining event the
+product of the overlaps is at least $\epsilon^4$. Thus this
+criterion covers in particular a four-colouring where one
+overlap fixes the first bit and the other fixes the second.
+
+\begin{proof}
+Assume failure along a sequence of box sizes. Restricting
+to any fixed grid of positive density preserves failure, so
+\eqref{eq:distatfail} holds with the two binary tests. The
+binary conclusion of Section~\ref{sec:dicollision} gives
+$\E(U\mid\mathcal P_X)=\E(V\mid\mathcal P_X)=0$.
+
+Fix any three distinct positive integers $c_1,c_2,c_3$ and use
+the common grid $I_{N',j}$ for $m,n$, with
+$N'=\lfloor N/(2\max_i c_i)\rfloor$.
+For each $i$ the pairs $(c_i m,n)$
+still belong to $[N]^2$, and the average probability of
+\eqref{eq:disixmatch} for these pairs tends to zero for each
+fixed $j$, by domination. Put
+\[
+ h_i=\frac4{c_i m+n},\qquad
+ U_i=U\circ S_{c_i},\qquad V_i=V\circ S_{c_i}.
+\]
+The two sign products
+\[
+ U_i(S_mx)U(S_nx),\qquad
+             V_i(S_mT_{h_i}x)V(S_nT_{h_i}x)
+\]
+each have expectation tending to zero in successive limits.
+Indeed translate $x$ by $h_i$ in the second integral and use
+the dilation pair theorem of \hs{} on both products.
+As the probability of two positive signs tends to zero,
+the probability of two negative signs also tends to zero.
+
+Use the same letters temporarily for the exponents in
+$\mathbb F_2$, let $R_i$ mean translation of the input $x$
+by $h_i$, and write $U_i^m=U_i\circ S_m$,
+$U^n=U\circ S_n$, with corresponding notation for $V$.
+Outside a set of vanishing successive probability we have
+\[
+           U_i^m+U^n+R_i V_i^m+R_i V^n=1
+                                      \qquad(i=1,2,3).
+\]
+Apply $R_j+R_k$ to equation $i$ for
+$\{i,j,k\}=\{1,2,3\}$, and sum. These translations preserve
+the probability for each sample. Both common unknowns
+$U^n,V^n$ cancel, as do the constants. We obtain
+\[
+  \sum_{i=1}^3
+       \left(R_i(U_j^m+U_k^m)+R_jR_k(V_j^m+V_k^m)\right)=0
+\]
+with the same convention on $j,k$ and a vanishing exceptional
+probability.
+
+Return to signs, and change variables to $S_m x$. The last
+identity says that the product of six functions tends to one
+in mean. The factors are $U_j U_k$ at the shifts $H_i(r)$
+and $V_j V_k$ at the shifts $H_j(r)+H_k(r)$, where
+\[
+          r=m/n,\qquad H_i(r)=4r/(c_i r+1).
+\]
+Any two of the six shifts have nonconstant difference by
+their distinct pole sets. Apply additive relative mixing over
+$Z$, first on each fixed grid by domination. Thus the product
+of the six conditional expectations, translated by the same
+amounts, has integral tending to one in successive limits.
+Its absolute integral is at most the $L^1$ norm of each
+individual conditional expectation. Each such norm must be
+one, so all $U_j U_k,V_j V_k$ are $Z$-measurable.
+
+The integers $c_i$ were arbitrary. By dilation invariance
+of $Z$, it follows that $U\circ S_d$ agrees with $U$ up to
+a $Z$-measurable sign for every $d\in D$, and likewise for $V$.
+Hence for any list of distances the word of Section
+\ref{sec:dicollision} is determined by the $\mathcal R$ point
+and $(U,V)$. Its conditional collision probability is at least
+$1/4$. Taking $L=5$ contradicts
+Corollary~\ref{cor:dicollision}.
+\end{proof}

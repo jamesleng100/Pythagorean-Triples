@@ -1,0 +1,214 @@
+% Simplification worker, 2026-12-30 13:24 UTC.
+% Follows the first three sections of diagonal-returns.tex.
+\section{A stationary pair process over a larger base}
+\label{sec:distationary}
+
+Let $X$ now be an arbitrary affine system and let $Z$ be an
+affine factor satisfying the hypotheses of Theorem~\ref{thm:dimain},
+with its translation-fixed factor $Y$ and label group $\mathcal L$.
+This includes the choice of the additive $E_1$ factor of any $X$,
+using zero labels only. Denote the absolute pretentious factor of
+the dilation action on $X$ by $\mathcal P_X$, and similarly on $Z$.
+Use
+\[
+                \mathcal R=\mathcal P_X\vee Z,\qquad
+                \lambda_{\mathcal R}=\mu\times_{\mathcal R}\mu .
+\]
+We will use the statement below also for projected probability
+vectors $g_+,g_-$ on $X$. Each vector has a fixed finite length,
+and the two lengths need not be equal. Set
+\[
+ J_b(x,x')=\langle g_b(x),g_b(x')\rangle,\qquad
+ D_{m,n}=4/(m+n),\qquad b\in\{+,-\}.
+\]
+Suppose that
+\begin{equation}\label{eq:distatfail}
+ \liminf_j\liminf_N\E_{m,n}\int
+ J_+(S_mx,S_nx)
+ J_-(S_m T_{D_{m,n}}x,S_n T_{D_{m,n}}x)\,d\mu(x)=0 .
+\end{equation}
+In particular failure of \eqref{eq:diret} gives
+\eqref{eq:distatfail} for $g_b(x)$ the unit vector of colour
+$F(T_bx)$, identifying the signs with $\pm1$. This follows by
+starting the original configuration at
+$S_{(m+n)/2}T_{2/(m+n)}x$.
+If the projection theorem of \ff, Theorem 1.1, holds over a
+chosen mixing base, one may also use
+\[
+ g_{b,c}=\E(\one_{\{F=c\}}\mid\KK_b)\circ T_b
+\]
+for its relative dilation factors. The latter assertion follows
+by expanding the two matches and using the projection theorem
+on each fixed grid. The mixing base need not be $Z$.
+
+\begin{theorem}\label{thm:distat}
+Under \eqref{eq:distatfail} there exists a stationary process
+$(x_a,x'_a)_{a\in\Q}$ with one-index law exactly
+$\lambda_{\mathcal R}$ such that almost surely, for every
+$a\in\Q$ and $l\in D$,
+\begin{equation}\label{eq:distatzero}
+ J_+(S_{1/l}x_a,S_{1/l}x'_a)
+ J_-(S_{1/l}x_{a+l},S_{1/l}x'_{a+l})=0 .
+\end{equation}
+\end{theorem}
+
+\subsection*{The angular action and the pretentious factor}
+
+We may close $\mathcal L$ under rational multiples, as clearing
+denominators preserves the premise for every combination by
+rational linearity of $E_1$ and of the operations on the labels.
+Let $G$ be the compact dual of $\mathcal L$ modulo its trivial
+labels, using circle-valued characters. There is a continuous
+action $U_\omega$ of $G$ on a compact metric model of $Z$
+which multiplies each bounded homogeneous function of class
+$V_\xi$ by $\omega(\xi)$ in the sense
+$f\circ U_\omega=\omega(\xi)f$. It preserves the law and
+commutes with all translations. Indeed take a countable
+dense generating list of bounded homogeneous functions closed
+under the translations, products and conjugation, and use the
+support of their joint law in the product of closed discs.
+Translations permute these coordinates. The proposed
+multipliers preserve all monomial moments, by orthogonality
+of nontrivial classes to constants, hence preserve the law
+and its support. For arbitrary bounded homogeneous functions
+the rule follows by $L^2$ approximation in a single class.
+
+Write $\mathcal B$ for the additive $E_1$ factor on $Z$.
+We claim
+\[
+                  \mathcal P_Z\subseteq\mathcal B .
+\]
+For $f\in V_\xi$ bounded, with $\xi$ nontrivial, the conditional
+expectation of $f(S_m z)\overline{f(S_n z)}$ on $\mathcal B$
+is supported where
+$m\xi(S_m y)-n\xi(S_n y)\in E_1$, by the class property
+on the translation fibres. This event has vanishing probability
+by \eqref{eq:dicoll}. By \hs, Theorem 4.3, the successive
+limit of the correlation is the squared norm of the projection
+of $f$ onto $\mathcal P_Z$. This proves the claim by the
+orthogonal decomposition. Thus $G$ fixes $\mathcal P_Z$
+pointwise as a factor.
+
+\subsection*{A stationary law before identifying the two base points}
+
+Take successive samples witnessing \eqref{eq:distatfail} and
+consider the process
+\[
+             (S_m T_{a D_{m,n}}x,\ S_n T_{a D_{m,n}}x)_{a\in\Q}.
+\]
+It is stationary, and the mean of the product on the left of
+\eqref{eq:distatzero} is independent of $a,l$ by changing
+$x$ to $S_{1/l} T_{aD_{m,n}}x$. The unweighted law of its
+initial pair converges on bounded product tests to
+\[
+                     \lambda=\mu\times_{\mathcal P_X}\mu
+\]
+by \hs, Theorem 4.3. Its projection to $Z^2$ is the relative
+square over $\mathcal P_Z$, since dilation spectral projections
+restrict to factors.
+
+We impose one more condition without changing the limiting
+one-index law. Retain for all $\xi\in\mathcal L$ the phases
+$\alpha_\xi=\xi(S_m y)(u)$ and $\alpha'_\xi=\xi(S_n y)(u)$
+in $\mathbb T$. They are fixed under each shift of the process
+because $Y$ is fixed by translations. For a finite list, weight
+by a nonnegative continuous bump on the vector of sums
+$\alpha_\xi+\alpha'_\xi$, supported in a neighbourhood of zero
+and normalized to have Haar integral one on the subgroup in
+Corollary~\ref{lem:diphas}. This costs nothing in the limit
+on unshifted product tests, using that corollary on the
+extension $X$. The weight is bounded at each stage, so the
+mean in \eqref{eq:distatzero} still tends to zero for fixed
+$a,l$. First take the sample limits, then exhaust the countable
+list and shrink the neighbourhoods to zero, taking subsequences.
+In the resulting law $\alpha'_\xi=-\alpha_\xi$ for every label.
+The two phase lists are additive in $\xi$, vanishing on
+trivial labels by \eqref{eq:digood}.
+
+Write $(z_a,z'_a)$ for the pair projected to $Z$. With
+$\omega_a(\xi)=e(\alpha_{2a\xi})$ one has almost surely
+\begin{equation}\label{eq:distatmotion}
+       (z_a,z'_a)
+       =\big(U_{\omega_a}T_{2a}z_0,\ U_{\omega_a}T_{2a}z'_0\big).
+\end{equation}
+Indeed $mD_{m,n}=2(1+u)$ and $nD_{m,n}=2(1-u)$.
+Apply \eqref{eq:diclass} to each homogeneous coordinate
+translated by $2a$, for the time $2au$ or $-2au$ respectively.
+The scaled version of the class test follows by conjugation
+by a fixed positive dilation and reversing the sign if needed.
+All these errors vanish before varying the bounded weights.
+The two multipliers agree by the imposed sum condition.
+
+For precision, all passages to limits may be made on compact
+models by adjoining countably many bounded coordinates, in
+particular those of the model of $Z$, the tests in
+\eqref{eq:distatzero} and their fixed translates. Include
+rational level sets to obtain generating models.
+At fixed weights each point marginal is dominated by a fixed
+multiple of $\mu$, and after the sample limits all the point
+marginals equal $\mu$ by stationarity and the product tests.
+Thus $L^1$ approximation permits testing by arbitrary fixed
+bounded measurable functions of the individual points at
+each passage. We use this convention also below.
+
+The projection $\lambda_Z$ of $\lambda$ to $Z^2$ is invariant
+under the simultaneous $G$ action and also under simultaneous
+translations. For the first assertion use the relative square
+description and $\mathcal P_Z\subseteq\mathcal B$. For the
+second, simultaneous translation by $2a$ does not change
+integrals of continuous diagonally $G$-invariant tests, by
+\eqref{eq:distatmotion} and stationarity. Average any continuous
+test over $G$ and use commutation to get the assertion for
+all tests. This reasoning needs no independence of
+$\omega_a$ from the pair.
+
+\subsection*{Identifying the two base points}
+
+Choose a finite list $A\subset\Q$ and $\eta>0$. We construct
+a bounded nonnegative weight $W$ on $Z^2$ with
+$W\lambda_Z$ of mass at least $1-\eta$, both marginals
+dominated by the original law, and supported within distance
+$\eta$ of the diagonal in the sense $d(z,z')<\eta$. Require
+exact invariance under diagonal $G$ and
+\[
+   \|W\circ(T_{2a}\times T_{2a})-W\|_{L^1(\lambda_Z)}
+       \le\eta\qquad(a\in A).
+\]
+Take a finite F{\o}lner set $J$ in the additive rationals with
+relative symmetric differences at most $\eta$ for $A$.
+Take a finite Borel partition $\mathcal H$ into sets of
+sufficiently small diameter. Start with
+\[
+ W_0(z,z')=\sum_{C\in\mathcal H}
+      \frac{\one_C(z)\one_C(z')}
+      {\sqrt{\max(p_C(z),\tau)\max(p_C(z'),\tau)}},\qquad
+         p_C=\E(\one_C\mid\mathcal P_Z).
+\]
+By the relative square description the marginals are dominated
+and the mass loss is at most $\tau|\mathcal H|$. Take $\tau$
+small, then average $W_0$ after a common translation by $2j$
+for $j\in J$ and a common Haar rotation by $G$. This gives $W$
+with all the requirements by the two invariances of $\lambda_Z$.
+For the support use uniform continuity of the inverse maps on
+the compact family of transformations so obtained.
+
+Weight the process by $W(z_0,z'_0)$. Its change under a shift
+by $a\in A$ is at most $\eta$ in variation norm by
+\eqref{eq:distatmotion}. The initial pair law is
+$W(z_0,z'_0)\lambda$ with marginals dominated by $\mu$, since
+$\E(\one_C\mid\mathcal P_X)=p_C$ for every $Z$-event $C$.
+This last identity allows integration of the second argument
+of any nonnegative weight on $Z^2$ conditionally on the first.
+
+Exhaust $\Q$ with $A$ and send $\eta$ to zero. The limiting
+process is stationary and still obeys \eqref{eq:distatzero}.
+Both points at zero have the same $Z$ value in the limit, and
+their $\mathcal P_X$ values already agree before weighting.
+Their law is exactly $\lambda_{\mathcal R}$. Indeed in testing
+the initial weighted pair against any bounded product $f\otimes g$
+one can first project $f,g$ separately to $\mathcal R$ by
+the relative product over $\mathcal P_X$ and measurability
+of $W$ on $Z^2$. The two projected variables in the limit
+are evaluated at a common $\mathcal R$ point with the original
+law. This gives the stated relative product and proves
+Theorem~\ref{thm:distat}.\hfill$\square$

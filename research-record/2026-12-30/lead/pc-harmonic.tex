@@ -1,0 +1,114 @@
+% 2026-12-30. Harmonic quadruples.
+\section{Rigidity of the prime signs}\label{sec:pchar}
+Write $\chi_p$ for the quadratic character modulo $p$.
+We prove that, up to summable errors, the only possibilities
+are a constant and a constant times $\chi_p$.
+
+\begin{lemma}\label{lem:pchar}
+Suppose $\sigma:\mathbb F_p^\times\to\{-1,1\}$ is even,
+$p>3$. Put $a(d)=(d-1)/p\bmod p$ and let
+\[
+ H=\E_{d,z}\left|
+      e_p\left(\frac{2(f_p(z)-f_p(\kappa_p(d)z))}{a(d)}\right)
+                                -\sigma(a(d))\right|^2
+\]
+with $d,z$ as in Lemma~\ref{lem:pcreal}. There exist
+$c_p\in\{-1,1\}$ and $i_p\in\{0,1\}$, with $i_p=0$ when
+$p\equiv3\bmod4$, for which
+\[
+       \Pr_{a\in\mathbb F_p^\times}
+       \{\sigma(a)\ne c_p\chi_p(a)^{i_p}\}\ll H+1/p
+\]
+with an absolute implied constant.
+\end{lemma}
+\begin{proof}
+For a uniform $A\in\mathrm{PGL}_2(\mathbb F_p)$ let
+$(x_a,x_b,x_c,x_d)$ be the images of $(0,1,-1,\infty)$.
+Omit configurations containing infinity, of probability at
+most $4/(p+1)$. On the six unordered pairs take weights
+\[
+    w_{ab}=w_{ac}=w_{db}=w_{dc}=1,\qquad
+                         w_{ad}=w_{bc}=-2.
+\]
+At every vertex $i$ one has
+$\sum_{j\ne i}w_{ij}/(x_i-x_j)=0$.
+Indeed
+$(x_a-x_b)(x_d-x_c)=-(x_a-x_c)(x_d-x_b)$ by the cross ratio.
+Rearrangement gives the assertion at $a$ and the relation
+is symmetric under swapping either opposite pair and under
+interchanging the two pairs.
+
+Lift the $x_i$ independently to Haar elements $d_i$ of
+$1+p\Z_p$ with $a(d_i)=x_i$, and put $z_i=\kappa_p(d_i)z$
+for a common independent $z$. For each ordered edge $ij$,
+$d_i/d_j$ has the shell law and $z_j$ has law $\nu_p$
+independent of this ratio. Indeed the difference $x_i-x_j$
+is uniform nonzero by affine invariance, and higher digits
+are Haar. Thus
+\[
+    e_p\left(\frac{2(f_p(z_j)-f_p(z_i))}{x_i-x_j}\right)
+\]
+is within squared mean error $H$ of $\sigma(x_i-x_j)$.
+Raise the phases to the respective integer weights and
+multiply. The product is identically one by the vertex
+identities. By the triangle inequality in $L^2$ the product
+of the four signs on edges of weight one differs from one
+with probability $O(H)$. The two other signs disappear.
+
+Now define $T(A)$ to be the product of the three signs on
+the images of the edges of $(0,1,\infty)$, assigning one if
+an image vertex is infinite. Swapping the vertex $1$ with
+$-1$ changes $T$ with probability $O(H+1/p)$ by the last
+calculation. Permuting the original triple gives the same
+estimate for replacing either other vertex by its harmonic
+conjugate with respect to the two fixed vertices. Thus
+\[
+ \E_A |T(Ar)-T(A)|^2\ll H+1/p,\qquad
+      r(t)\in\{-t,\,2-t,\,t/(2t-1)\}.
+\]
+In particular this holds for $t\mapsto t+2$ and
+$t\mapsto t/(2t+1)$, by composition. Their matrices generate
+a non-elementary subgroup of $\mathrm{SL}_2(\Z)$, for instance
+by ping-pong with the disjoint regions $|t|>1$ and $|t|<1$
+on the real projective line. The uniform expansion theorem of
+\href{https://annals.math.princeton.edu/2008/167-2/p07}{Bourgain
+and Gamburd} gives variance $O(H+1/p)$ on each of the two
+cosets of $\mathrm{PSL}_2(\mathbb F_p)$, by pulling back to
+$\mathrm{SL}_2(\mathbb F_p)$ and using the spectral gap inequality.
+Finitely many small primes cause no issue.
+
+Round to the majority sign on each coset. For $p\equiv3\bmod4$
+the map $t\mapsto-t$ exchanges the cosets, so the two signs
+can be chosen equal with the same error bound. For finite
+images $x,y,z'$ of the ordered triple, the coset is determined
+by $\chi_p((x-y)(y-z')(z'-x))$. Indeed expressing the
+differences by determinants of pairs of homogeneous coordinates
+gives $\chi_p(\det A)$ times a fixed sign, since each
+denominator appears twice. The images are uniform among
+ordered distinct triples. We deduce that for some $c_p,i_p$
+as stated, the even function $b(a)=c_p\sigma(a)\chi_p(a)^{i_p}$,
+extended by $b(0)=1$, satisfies
+\[
+   1-O(H+1/p)\le \E_{x,y\in\mathbb F_p} b(x)b(y)b(x+y)
+                    =\sum_\lambda\widehat b(\lambda)^3 .
+\]
+The real Fourier coefficients have sum of squares one.
+Thus one coefficient is at least $1-O(H+1/p)$.
+The nonzero frequencies come in equal pairs, each coefficient
+of modulus at most $1/\sqrt2$. For sufficiently small $H+1/p$
+the large coefficient must be the mean, proving the claim.
+Otherwise enlarge the absolute constant.
+\end{proof}
+
+Apply the lemma to the second case of Theorem~\ref{thm:pcsign}.
+The digit argument there gives $H\ll a_p^*+\alpha_p$, so
+$\sum_p H/p<\infty$. The one-prime digit counts at the end
+of that proof allow replacement of every sign in
+\eqref{eq:pcsignapprox} by $c_p\chi_p(a)^{i_p}$ with vanishing
+successive error. By \eqref{eq:pcsignodd} the set
+$\mathcal L=\{p:i_p=1\}$ satisfies
+\begin{equation}\label{eq:pcsplitpr}
+     \sum_{p\in\mathcal L,\ \chi_p(k)=-1}1/p<\infty
+               \qquad(k\ge1\text{ fixed and odd}).
+\end{equation}
+

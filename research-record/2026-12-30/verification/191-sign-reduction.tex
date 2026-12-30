@@ -104,3 +104,393 @@ additional exclusions are dealt with by the same argument.
 Only the modulus bound of the local factors is used, so one
 may use $R_p$ itself and allow sample weights. We therefore
 assume positive probability in \eqref{eq:pcfiniteprod}.
+
+\subsection*{Separating the units and valuations}
+
+Choose once and for all homomorphic lifts
+$\widetilde\kappa_p:1+p\Z_p\to K_*$ as in
+Lemma~\ref{lem:pcreal}, with all other unit coordinates one.
+Their images tend uniformly to the identity in the product
+topology since they are pro-$p$ and the group coordinates are
+finite. Write $\kappa_p$ for their $G_p$ components. Denote the
+local quantities of that lemma by $D_p(d,b)$ and $\Delta_p(b)$
+in this section, and put
+\[
+        \epsilon_p(d)=1-|\Re D_p(d,0)|,\qquad
+        \alpha_p=\E_d\epsilon_p(d)
+\]
+on the shell $v_p(d-1)=1$. The function $\Delta_p$ is symmetric,
+vanishes at zero and satisfies the triangle inequality by
+invariance of the law.
+
+The following are consequences of \eqref{eq:pcfiniteprod} having
+positive probability:
+\begin{enumerate}
+\item $\sum_p \alpha_p/p<\infty$.
+\item There is an open subgroup $K'\le K_*$ with
+\begin{equation}\label{eq:pckernel}
+  \sum_p \frac{q_p}{p}<\infty,\qquad
+  q_p=\sup\{\Delta_p(k_{G,p}): k\in K',\ U_p(k)=1\}.
+\end{equation}
+\item There is a fixed $b\in\prod_pG_p$ such that for
+independent valuation vectors $V,V'$,
+\begin{equation}\label{eq:pcvalpos}
+      \Pr\left\{\sum_p\frac1p
+           \Delta_p\left(\left[b+\sum_\ell
+                         (V_\ell-V'_\ell)b_\ell\right]_p\right)
+                                           <\infty\right\}>0 .
+\end{equation}
+Here square brackets with subscript $p$ mean projection to
+$G_p$.
+\end{enumerate}
+
+To prove these claims, condition on all valuations of both
+vertices. Use a pair of valuation sequences for which
+\eqref{eq:pcfiniteprod} has positive conditional probability.
+We can omit a sparse set of $p$ where either valuation at $p$
+is positive, by finite expectation. Also only finitely many
+primes have positive valuations at both vertices almost surely.
+Let $B_1$ be a bound on the series in \eqref{eq:pcfiniteprod}
+on a set of positive conditional probability. By differentiation
+along finite quotients choose two cosets of the same open
+subgroup $K'$ in $K_*$ on whose product the event of this bound
+has conditional probability at least $1-\delta$, with
+$\delta>0$ arbitrarily small in terms of $M$ only. This uses
+martingale convergence of conditional expectations on an
+increasing sequence of finite quotient algebras.
+
+The projection of $K'$ to the units contains the product of
+all unit factors past a fixed threshold. Choose representatives
+of its cosets with unit one at all such places. Denote their
+group-coordinate difference by $b$. Enlarge the threshold to
+include $10$, all primes with both valuations positive and all
+places before which the chosen lifts may fail to belong to
+$K'$. Drop also the neighbours of the finitely many primes
+through this threshold, a sparse set. The remaining unit
+coordinates are independent Haar before requiring isolation.
+
+For a remaining $p$ the hit probability is exactly $1/p$.
+Given the hit and $d$, the group difference at $p$ has law
+$t_p+\kappa_p(d)+B$ where $B$ is uniform on the coset
+\[
+  B_p^0+J_p',\qquad
+  B_p^0=\left[b+\sum_\ell(V_\ell-V'_\ell)b_\ell\right]_p,\quad
+  J_p'=\{k_{G,p}:k\in K',\ U_p(k)=1\}.
+\]
+Indeed the difference of independent Haar elements of $K'$
+is Haar. Subtracting the chosen lifts of $-1$ and $d$
+leaves Haar measure on the kernel at $p$. Put
+$s_p=\sup_{B\in B_p^0+J_p'}\Delta_p(B)$.
+
+We check the effect of also requiring isolation. Its conditional
+probability is bounded below in terms of $M$ by the independent
+unit tests at the neighbours. Only a neighbour $q$ with both
+valuations zero imposes any condition, excluding unit ratio
+$-1\bmod q$. Supported on the admissible ratios, the residual
+kernel law is independent of $d$. The mean of $\Delta_p(B)$
+in this restricted law still dominates $s_p$ up to an absolute
+factor. Indeed the difference of two independent copies of the
+restricted kernel element has law dominating a fixed multiple
+of Haar on the kernel. At one restricted coordinate the density
+of the difference with respect to Haar is at least
+\[
+          \frac{1-2/(q-1)}{(1-1/(q-1))^2}
+                           =1-\frac1{(q-2)^2}.
+\]
+This follows by intersecting two translates of the allowed
+set. The bounds multiply by independence of the unit quotients,
+and the remaining kernel is Haar. For infinitely many restrictions
+use finite intersections and convergence in measure, since the
+intersection has positive probability. Their product lower bound
+is absolute. By the triangle inequality the mean restricted
+$\Delta_p(B)$ therefore dominates the Haar mean of
+$\Delta_p$ on $J_p'$. The latter controls its supremum there
+up to a factor two by translation invariance. A final triangle
+inequality gives the claim for the coset.
+
+Lemma~\ref{lem:pcreal} now implies for the summand $R_p^*$
+in \eqref{eq:pcfiniteprod}, including the hit and isolation
+indicators,
+\[
+ \E R_p^*\ \gg_M\ \frac{s_p+\alpha_p}{p}-O_M(a_p^*/p).
+\]
+In the other direction,
+\[
+ R_p^*\le\one_{\{p\ {\rm hits}\}}
+                  \big(\epsilon_p(d_p)+2s_p+2a_p^*\big).
+\]
+The upper bounds are independent across the remaining primes
+since they only use the individual unit ratios, and they have
+means $(\alpha_p+2s_p+2a_p^*)/p$. If
+$\sum_p(s_p+\alpha_p)/p$ diverged, the second moment argument
+of Section 3 would give, for some fixed positive proportion
+depending only on $M$, sums larger than $B_1$ on these two
+cosets. Namely for a large partial sum of the means of the
+upper bounds, the expectation of the actual sum dominates
+that partial sum up to an $M$-dependent factor and a bounded
+error, and the second moment is at most a constant times the
+square of the partial sum. This contradicts the choice of
+$\delta$. Thus the series converges, and since $q_p\le2s_p$
+and $\Delta_p(B_p^0)\le s_p$, all three desired conclusions
+follow. For \eqref{eq:pcvalpos} use countably many choices
+of $K'$ and its two cosets with fixed representatives, so
+one choice works for a set of valuation pairs of positive
+measure.
+
+\subsection*{A summability test on the valuation coordinates}
+
+Write $D(b)^2=\sum_p\Delta_p(b_p)/p$ for vectors in the
+product of the groups. Here and in this subsection $b_p$
+in that expression denotes a coordinate of the argument,
+whereas $b_\ell$ in \eqref{eq:pcsplit} denotes a whole vector
+assigned to the prime generator $\ell$. We have a representation
+\begin{equation}\label{eq:pchilm}
+     D(b)^2=\sum_{p,\chi} w_{p,\chi}
+              |1-\chi([b]_p)|^2,\qquad
+                  \chi\in\widehat G_p,\quad w_{p,\chi}\ge0 .
+\end{equation}
+Indeed sum the squared $L^2$ differences of the indicators
+$\one_{\{f_p=s\}}$ over $s$, and use the spectral decomposition
+of the finite group, dividing by $2p$. In particular $D$
+satisfies the triangle inequality, with infinite values allowed.
+
+We show that \eqref{eq:pcvalpos} implies, after setting
+$b_\ell=0$ at some sparse set of prime generators,
+\begin{equation}\label{eq:pcvalbudget}
+  \sum_{p,\chi} w_{p,\chi}\min\left\{1,
+       \sum_\ell \frac{|1-\chi([b_\ell]_p)|^2}{\ell}
+                                          \right\}<\infty .
+\end{equation}
+In the argument write $\chi(b_\ell)$ for
+$\chi([b_\ell]_p)$ when $p$ is understood. Choose $B_2>1$
+and a positive cylinder of the two valuation sequences, fixing
+initial coordinates only, on which the event $D\le B_2$ in
+\eqref{eq:pcvalpos} has probability $1-\eta$ or more for
+sufficiently small absolute $\eta>0$. Resample any finite list
+$I$ of remaining coordinates of the first valuation sequence
+independently. The triangle inequality gives
+\begin{equation}\label{eq:pcvaltight}
+ \Pr\left\{D\left(\sum_{\ell\in I} X_\ell b_\ell\right)
+                           \le 2B_2\right\}\ge 1-2\eta
+\end{equation}
+for independent differences $X_\ell$ of two geometric variables.
+They are symmetric with second and fourth moments
+$O(1/\ell)$, and $\Pr(|X_\ell|=1)\gg1/\ell$.
+
+The set with $D(b_\ell)>2B_2$ must be sparse. Otherwise choose
+a finite list of such large primes with reciprocal sum between
+$1/10$ and $1/5$. With absolute positive probability exactly
+one $X_\ell$ has modulus one and all others vanish, contradicting
+\eqref{eq:pcvaltight}. Delete this set and the finitely many
+initial coordinates. For any remaining finite list $I$ write
+\[
+    L_{p,\chi}=\sum_{\ell\in I}|1-\chi(b_\ell)|^2/\ell,\qquad
+    W_I=\sum_{p,\chi} w_{p,\chi}\min(1,L_{p,\chi}),\qquad
+    Z_I=D\left(\sum_{\ell\in I} X_\ell b_\ell\right)^2 .
+\]
+The quantity $W_I$ is finite by \eqref{eq:pchilm} and deletion
+of the large increments. We have
+\[
+          \E Z_I\gg W_I,\qquad
+          \E Z_I^2\ll W_I^2+B_2^2 W_I .
+\]
+For the first inequality, the mean character on the random
+sum is
+\[
+   \prod_{\ell\in I}
+     \frac{(1-1/\ell)^2}{|1-\chi(b_\ell)/\ell|^2}
+                  \le \exp(-cL_{p,\chi})
+\]
+with an absolute $c>0$. Apply \eqref{eq:pchilm}. For the
+second inequality the summands with $L_{p,\chi}\ge1$ cost
+at most $4W_I$ in $Z_I$ deterministically. For the remaining
+characters take vectors
+\[
+        v_\ell=\big(\sqrt{w_{p,\chi}}\arg\chi(b_\ell)
+                             \big)_{L_{p,\chi}<1}
+\]
+in a real Hilbert space, with arguments in $[-\pi,\pi]$.
+Their squared norms are $O(B_2^2)$ and
+$\sum_{\ell\in I}\|v_\ell\|^2/\ell\ll W_I$. The remaining
+part of $Z_I$ is bounded by $\|\sum X_\ell v_\ell\|^2$.
+Expansion of the fourth moment leaves only paired indices,
+with bound
+\[
+     O\left(\left(\sum_{\ell\in I}\|v_\ell\|^2/\ell\right)^2
+                +\sum_{\ell\in I}\|v_\ell\|^4/\ell\right).
+\]
+This proves the estimates. If $W_I$ were arbitrarily large
+they would contradict \eqref{eq:pcvaltight} by Cauchy--Schwarz.
+Taking increasing lists gives \eqref{eq:pcvalbudget}.
+
+\subsection*{Returning to moving prime factors}
+
+Write $b^*(m)=\sum_\ell v_\ell(m)b_\ell$ using the deleted
+columns from \eqref{eq:pcvalbudget}, so $b^*(m)=b(m)$ with
+probability tending to one on the grids. We shall use
+\begin{equation}\label{eq:pcvalsample}
+ \E_{m,n}\sum_{p>j,\ p\mid m+n}
+        \Delta_p([b^*(m)-b^*(n)]_p)\longrightarrow0
+\end{equation}
+in successive limits. To see this, for fixed $p,\chi$ let
+$L_{p,\chi}$ denote the full sum in \eqref{eq:pcvalbudget}.
+The contribution before weighting of that character in
+\eqref{eq:pchilm} is
+\[
+    p\,\E_{m,n}\one_{\{p\mid m+n\}}\,
+             |1-\chi(b^*(m)-b^*(n))|^2 .
+\]
+It is $O_j(\min(1,L_{p,\chi}))$ uniformly in $N$. In fact
+given $m$ the divisibility costs $O_j(1/p)$ for $p\le4N$.
+Use the same assertion with the variables interchanged and
+compare each character with a common constant of modulus one.
+On the full box the real additive function
+$\sum_\ell v_\ell(m)\arg\chi(b_\ell)$ has mean squared
+deviation $O(L_{p,\chi})$ about an appropriate constant.
+Here is the elementary variance estimate. For the prime
+powers $h=\ell^a\le\sqrt{4N}$ centre each divisibility
+indicator by $1/h$. Cross terms between distinct primes
+cost $O(1/N)$ each before weighting. The total weighted
+cost is $O(L_{p,\chi})$ by Cauchy--Schwarz since
+$\sum_{h\le\sqrt{4N}}h=O(N)$ and
+$\sum_a\ell^{-a}\ll1/\ell$. The terms from powers of the
+same prime use $\sum_a a^2/\ell^a\ll1/\ell$. For the larger
+powers use no centering. Two such powers at distinct primes
+cannot divide the same integer up to $4N$, and the same
+one-prime estimate applies. Exponentiate and dominate the
+fixed grid by the full box.
+
+For fixed $p>j,\chi$ the limiting upper bound is
+$O(\min(1,L_{p,\chi}))$ with absolute constant. Indeed the
+sparse prime support of $\chi(b_\ell)$ permits truncation to
+finitely many $\ell$ in this limit at fixed $p,j$. The
+remaining valuations for $\ell>j$ are independent geometric
+variables, and those for $\ell\le j$ vanish. Given both lists
+of valuations, the event $p\mid m+n$ has probability at most
+$1/(p-1)$ except when both $p$-valuations are positive. In
+the latter case its unconditional probability contribution is
+$1/p^2$. To cover this case without losing the factor
+$L_{p,\chi}$, separate the $p$-term from the other terms of
+the real additive difference. The variance for the other
+terms is $O(L_{p,\chi})$ independently of the $p$-event.
+The $p$-term vanishes unless both valuations are positive
+on this event, and conditional on that condition their
+difference is again a difference of independent geometric
+variables, by memorylessness. Its second moment is $O(1/p)$.
+This proves the absolute bound, including the trivial bound
+when $L_{p,\chi}\ge1$. Dominated convergence at each fixed
+$j$ and the summable tails in \eqref{eq:pcvalbudget} prove
+\eqref{eq:pcvalsample}.
+
+\subsection*{Only one digit is needed}
+
+For $a\in\mathbb F_p^\times$ put $d(a)=1+pa$ modulo $p^2$,
+so $c(d(a))=2/a$. Use the subgroup
+$V=\kappa_p(1+p^2\Z_p)$, of odd order. For
+$F_c(z)=e_p(c f_p(z))$ let $m_c$ be the squared norm of
+its orthogonal projection onto the $V$-invariant space.
+Conditional on $a$, the shift $\kappa_p(d)$ is uniform on
+a coset of $V$. Thus
+\[
+           \E_{d\mid a}(\Re D_p(d,0))^2\le (1+m_c)/2 .
+\]
+Indeed expand the correlation of $F_c$ with its translate
+into characters on $G_p$ with nonnegative weights summing to
+one. Use convexity of the square on the real parts. The
+average squared real part of a character nontrivial on $V$
+is exactly $1/2$ because its square remains nontrivial there.
+Consequently $\E_c(1-m_c)\ll\alpha_p$. For any $v\in V$,
+\[
+        \Delta_p(v)\ll\E_c\|F_c\circ v-F_c\|_2^2
+                           \ll\E_c(1-m_c)\ll\alpha_p ,
+\]
+using orthogonality for uniform nonzero $c$. The values of
+$D_p(d,0)$ at a fixed $a$ therefore differ by $O(\alpha_p)$
+uniformly in higher digits. Take $\sigma_p(a)$ to be the
+closer of $1,-1$ to their mean real part, using one at a tie.
+It is even by the change $d\mapsto d^{-1}$, using the sign
+change in $c$ as well. Uniformly in $d$ over $a$ we have
+\[
+       |D_p(d,0)-\sigma_p(a)|
+           \ll \alpha_p+a_p^*+\beta_p(a),\qquad
+       \beta_p(a)=\E_{d\mid a}\epsilon_p(d),\quad
+                    \E_a\beta_p(a)=\alpha_p .
+\]
+This uses the imaginary part bound of
+Lemma~\ref{lem:pcreal}.
+
+For an odd positive integer $k$ with $p\nmid k$, the change
+$d\mapsto d^k$ preserves the shell and its Haar probability.
+The corresponding frequency becomes $c/k$. The product of
+the $k$ translates by $i\kappa_p(d)$, $0\le i<k$, of the
+integrand in $D_p(d,0)$ equals the $k$-th power of the
+integrand in $D_p(d^k,0)$ by telescoping. Replacing each
+integrand by the chosen sign costs $O_k(\alpha_p+a_p^*)$
+in mean square after averaging in $d,z$, by the preceding
+bound. Hence
+$\E_a|\sigma_p(a)^k-\sigma_p(ka)^k|^2
+ \ll_k \alpha_p+a_p^*$, proving \eqref{eq:pcsignodd}.
+
+\subsection*{Proof of the reduction}
+
+Take $\tau$ to be the quotient of $k:D\to K_*$ by $K'$ as
+in \eqref{eq:pckernel}. On the indicated sample restriction,
+at every large hit prime the element
+\[
+       k(m)-k(n)-\widetilde t_p-\widetilde\kappa_p(d_p)
+\]
+belongs to $K'$ and has unit one at $p$. Hence replacing the
+actual group difference at $p$ by $t_p+\kappa_p(d_p)$ changes
+the local value of $f_p$ at a random state with probability
+at most
+\[
+           q_p+\Delta_p([b^*(m)-b^*(n)]_p),
+\]
+when the deleted primes are absent from both inputs. The
+probability of any change tends to zero by
+\eqref{eq:pckernel}, \eqref{eq:pcvalsample} and the usual
+single divisibility estimates. This uses a union bound, so
+overlaps do not affect the estimate. Remove the exceptional
+samples where a large prime divides both $m,n$ or its square
+divides $m+n$, of vanishing successive probability.
+Only hits above $j$ can now contribute to the local terms
+in \eqref{eq:pclabel}.
+
+Divide each resulting local phase by its sign and write it as
+$\exp(i\theta_p(z))$ with $-\pi<\theta_p\le\pi$. The expectation
+of the divided phase is within
+\[
+                 O(E_p(a)),\qquad
+          E_p(a)=a_p^*+\alpha_p+\beta_p(a)
+\]
+of one for the observed $a=(d_p-1)/p\bmod p$, by the digit
+bound, the centred relation under $t_p$ and translation of
+the state by $\Gamma_p(n)$. In particular
+$\E_z\theta_p^2+|\E_z\theta_p|\ll E_p(a)$ by the elementary
+bounds for $1-\cos\theta$ and $\theta-\sin\theta$.
+At each fixed sample the arguments at non-neighbours are
+independent. The variance of their sum is therefore at most
+a constant times
+\[
+        B(m,n)=\sum_{p\ {\rm hits}} E_p(a_p(m,n))
+                      \left(1+\#\{q\in N_p:q\ {\rm hits}\}\right)
+\]
+by Cauchy--Schwarz on the remaining covariances. Here
+$a_p(m,n)=-(m+n)/(pn)\bmod p$. The absolute mean of the sum
+is at most a constant times the same bound. Thus the mean
+squared distance of the product from one is $O(B(m,n))$,
+using the trivial bound four when $B(m,n)>1$.
+
+For clarity, $\E_{m,n} B(m,n)\to0$ in successive limits.
+For fixed $p,q>j$ distinct, a prescribed hit digit at $p$
+and divisibility of $m+n$ at $q$ have limiting probability
+at most $1/(p(p-1)q)$ by counting residues. Uniformly in $N$
+the cost is $O_j(1/(p^2 q))$. Indeed enumerate the sum
+$m+n$ divisible by $pq$ and then the residue of $n$ modulo
+$p$ fixed by that sum and the prescribed digit. The count
+is $O((N/(pq))(1+N/p))$ since $pq\le4N$ when the event is
+possible. For the one-prime bound omit $q$ throughout.
+Dominated convergence first at fixed $j$, then the tails of
+$\sum_p(a_p^*+\alpha_p)/p$ and \eqref{eq:pcgraph}, give
+the claim. This proves \eqref{eq:pcsignapprox}.
+\hfill$\square$
