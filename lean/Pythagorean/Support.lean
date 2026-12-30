@@ -38,7 +38,7 @@ theorem Joining.Supported.closed_relation (h : J.Supported S)
   have hb : IsTopologicalBasis {U : Set G | IsOpen U} := isTopologicalBasis_opens
   obtain ⟨s,hs,hc,he⟩ := (hb.prod (hb.prod hb)).exists_countable_biUnion_of_isOpen hR.isOpen_compl
   have hn (U : Set (Three G)) (hu : U ∈ s) : J.law (tripleMap z ⁻¹' U) = 0 := by
-    have hd : U ⊆ Rᶜ := by rw [he]; exact subset_biUnion_of_mem hu
+    have hd : U ⊆ Rᶜ := by rw [he]; exact fun _ hx => mem_iUnion₂.mpr ⟨U,hu,hx⟩
     obtain ⟨A, ha, _, ⟨B, hb', C, hc', rfl⟩, rfl⟩ := hs hu
     by_contra hne
     change J.law ((z ⁻¹' A) ×ˢ ((z ⁻¹' B) ×ˢ (z ⁻¹' C))) ≠ 0 at hne
@@ -49,7 +49,13 @@ theorem Joining.Supported.closed_relation (h : J.Supported S)
   rw [ae_iff]
   change J.law (tripleMap z ⁻¹' Rᶜ) = 0
   rw [he, preimage_iUnion₂]
-  exact measure_biUnion_null hc hn
+  let _ : Countable s := hc.to_subtype
+  have h0 : J.law (⋃ U : s, tripleMap z ⁻¹' U.val) = 0 :=
+    measure_iUnion_null fun U => hn U.val U.property
+  apply measure_mono_null _ h0
+  intro t ht
+  obtain ⟨U,hU,ht'⟩ := mem_iUnion₂.mp ht
+  exact mem_iUnion.mpr ⟨⟨U,hU⟩,ht'⟩
 
 /-- The square power law on the extension implies the multiplicative
     relation almost surely in the joining. -/
@@ -62,7 +68,7 @@ theorem Joining.Supported.phase [CommGroup G] [IsTopologicalGroup G] [T2Space G]
   intro p
   filter_upwards [hpow _ p.first_pos, hpow _ p.second_pos, hpow _ p.third_pos]
     with x ha hb hc
-  simp only [tripleMap, Action.sample, left, mid, right, mem_ofPred_eq, ha, hb, hc,
+  simp only [tripleMap, Action.sample, left, mid, right, ha, hb, hc,
     Reference.phase_sample]
 
 end Pythagorean

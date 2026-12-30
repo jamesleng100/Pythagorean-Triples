@@ -47,3 +47,8 @@ import Pythagorean
 #print axioms Pythagorean.Reference.positive_diagonal
 #print axioms Pythagorean.HasModels.recurrence
 #print axioms Pythagorean.partitionRegular_of_models
+#print axioms Pythagorean.Joining.tendsto_boxes
+#print axioms Pythagorean.Joining.exists_limit
+#print axioms Pythagorean.Weights.supported
+#print axioms Pythagorean.WeightedLimit.supported
+#print axioms Pythagorean.exists_weighted_joining

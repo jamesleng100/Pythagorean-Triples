@@ -28,14 +28,14 @@ theorem small_cell {D : Set V} (hm : MeasurableSet D)
     apply measure_mono_null _ (nonpos_iff_eq_zero.mp hz)
     intro v hv
     change ¬ (v ∈ D → ε ≤ e v) at hv
-    rw [not_imp, not_le] at hv
+    rw [_root_.not_imp, not_le] at hv
     exact ⟨hv.1, hv.2.le⟩
   have hl := setIntegral_mono_on_ae (integrable_const ε) he.integrableOn hm h0
   rw [setIntegral_const, smul_eq_mul, mul_comm] at hl
   exact h.not_ge (hl.trans (setIntegral_le_integral he hn))
 
 theorem conditional_cell (hW : W ≤ m) {D : Set V} (hm : MeasurableSet[W] D)
-    {R : V → ℝ} (hr : Integrable R ν) (hn : 0 ≤ᵐ[ν] R)
+    {R : V → ℝ} (_hr : Integrable R ν) (hn : 0 ≤ᵐ[ν] R)
     (h : (∫ v, R v ∂ν) < ε * ν.real D) :
     ∃ H : Set V, MeasurableSet[W] H ∧ 0 < ν H ∧ H ⊆ D ∧
       ∀ v ∈ H, (ν[R | W]) v ≤ ε := by
@@ -45,6 +45,7 @@ theorem conditional_cell (hW : W ≤ m) {D : Set V} (hm : MeasurableSet[W] D)
     small_cell (hW D hm) integrable_condExp (condExp_nonneg hn) h',
     inter_subset_left, fun _ hv => hv.2⟩
 
+omit [IsFiniteMeasure ν] in
 /-- A pointwise bound on the base controls the integral over a rectangle. -/
 theorem block_upper {A B : Set V} (hm : MeasurableSet (block A B))
     {i : Three V → V} (hi : MeasurePreserving i J.law ν)

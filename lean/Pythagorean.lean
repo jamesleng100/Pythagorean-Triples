@@ -17,3 +17,5 @@ import Pythagorean.BlockEnergy
 import Pythagorean.Diagonal
 import Pythagorean.Reference
 import Pythagorean.Models
+import Pythagorean.Weak
+import Pythagorean.Weights
