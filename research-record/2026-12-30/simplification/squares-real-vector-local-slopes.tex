@@ -1,0 +1,105 @@
+% Simplification worker, 2026-12-30 07:58 UTC.
+\section{Changing the logarithmic slopes on each interval}
+\label{sec:sqrealvectorlocalslopes}
+
+The following strengthens
+Theorem~\ref{thm:sqrealvectorslopes} without changing
+its conclusion.
+
+\begin{theorem}\label{thm:sqrealvectorlocalslopes}
+In \eqref{eq:sqslopes} the lists of logarithmic
+slopes and intercepts can be chosen separately on
+each interval $[e^l,e^{l+1})$ of prime sizes. More
+precisely, for each $j$ and fixed small $\alpha>0$
+it suffices to have a finite $L$ and lists
+$\mathcal L_{j,X,l}\subset\mathbb R^2$ with
+$\sup_{X,l}|\mathcal L_{j,X,l}|<\infty$ such that
+\begin{equation}\label{eq:sqslopeslocal}
+   \sum_{\substack{p\in S_*,\ X^\alpha<p\le X\\
+         \min_{(c,b)\in\mathcal L_{j,X,\lfloor\log p\rfloor}}
+                              |h_j(p)-c\log p-b|>L}}\frac1p\to0 .
+\end{equation}
+Again a common unbounded sequence at fixed $\alpha$
+suffices. There is no condition relating the lists
+at different $l$.
+\end{theorem}
+
+This includes arbitrary bounded errors about any
+finitely many functions of $\log p$ with bounded
+second derivatives on the separate unit intervals,
+by first-order expansion. Even the values and first
+derivatives can jump arbitrarily at the integers.
+For instance $h_j(p)=a_{j,l}\log p+b_{j,l}$ on each
+such interval works with completely arbitrary
+sequences $a_{j,l},b_{j,l}$. No bound on the size
+of the coefficients or their changes is needed.
+
+\begin{proof}
+We will prove \eqref{eq:sqslopesdiscard} in this
+setting. It suffices to consider $h$ failing the
+square condition on $S_*$. There is some slot $i$
+on which $h$ fails the square condition on $S_i$,
+since the possible slopes would agree on the common
+primes $1\bmod8$. Use the notation of
+Section~\ref{sec:sqrealvectorslopes} and start with
+primitive inputs. As before discard exceptional
+primes at cost $o(1)$.
+
+For each triple $d_i$ the possible $\log p_i$ lie
+in intervals of bounded length, since
+\[
+           \log p_i=\log X-\log(e_i d_i)+\log Q_i(y),
+                       \qquad y=z/N ,
+\]
+and $\log Q_i(y)$ is bounded on the fixed annular
+sector. Moreover if the cofactor $d_i$ is allowed
+to run through one interval $[e^k,e^{k+1})$ this
+is still true, with just one more unit of length.
+Thus on each such interval take the union of the
+lists for all possible $l$ in that slot. Its size
+is uniformly bounded at the fixed $\alpha$.
+The comparison \eqref{eq:sqslopescompare} applies
+to the union of the regions \eqref{eq:sqslopesregion}
+over the resulting lists. At each triple of cofactors
+the number of regions is bounded and the boundary
+estimate was uniform in all coefficients.
+
+Take the regions empty for any $d_i>X$.
+For the independent model fix $y$ and condition on
+the two cofactors outside the chosen slot $i$.
+On each interval $[e^k,e^{k+1})$ for $\mathbf d_i$
+there are boundedly many choices of the three pairs
+$(c_j,b_j)$ in \eqref{eq:sqslopesregion}.
+For each such choice the condition restricts
+\[
+                          h(\mathbf d_i)-c_i\log\mathbf d_i
+\]
+to a fixed-length interval, since $|a_i(y)|$ is
+bounded below. Its centre can depend on all the
+choices, including $k$, but is fixed throughout
+this cofactor interval. For $n\le X$ the probability
+at $\mathbf d_i=n$ is bounded by
+\[
+     \prod_{\substack{p\in S_i\setminus P\\p\le X}}
+                \frac{p-1}{p+1}\,\frac{r_i(n)}n
+                                  \ll_P\frac{r_i(n)}{n\log X},
+\]
+using the reciprocal prime estimate and the bound
+on $2^{\omega(n)}$ from the previous section.
+Theorem~\ref{thm:sqcofactorconcentration} therefore
+gives an upper bound $\epsilon_k/\log X$ for the
+total probability at this interval, with
+$\epsilon_k\to0$ and uniform in all other parameters
+at fixed class and list bounds. Take a bounded
+constant for the finitely many small $k$ using the
+summatory bound on $r_i$. Summing for
+$0\le k\le\log X$ gives $o(1)$.
+
+This proves \eqref{eq:sqslopesdiscard} by the same
+cofactor comparison. Passage to nonprimitive inputs
+by each fixed common divisor works as before, since
+the replacement of $W(y)$ by $W(k y)$ for fixed
+$k$ changes the ranges of logarithms only by fixed
+amounts. The final selection of positive mass in
+Section~\ref{sec:sqrealvectorslopes} is unchanged.
+\end{proof}

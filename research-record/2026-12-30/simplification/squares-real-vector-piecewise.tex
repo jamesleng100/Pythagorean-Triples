@@ -1,0 +1,155 @@
+% Simplification worker, 2026-12-30 08:00 UTC.
+\section{Piecewise polynomial dependence on prime size}
+\label{sec:sqrealvectorpiecewise}
+
+We give a strengthening in which the local logarithmic
+slopes are replaced by polynomials of any bounded degree.
+The key cofactor estimate actually applies to arbitrary
+monotone functions, by using just the ordering of their
+values.
+
+\begin{lemma}\label{lem:sqcofactormonotone}
+If $h$ fails the square condition on $S_i$, then for
+each fixed $B<\infty$
+\[
+  \sup_{\Phi}\frac1x\sum_{x\le n\le ex}
+       r_i(n)\mathbf1_{\{|h(n)-\Phi(\log n)|\le B\}}
+                                                  \longrightarrow0 ,
+\]
+where $\Phi$ runs over all monotone real functions
+on the indicated logarithmic interval. The conclusion
+also holds for functions having a bounded number of
+monotonicity intervals.
+\end{lemma}
+
+\begin{proof}
+It suffices to treat one monotone function, since
+one can extend each monotone piece by constants
+or keep the restriction to that piece.
+Write $r=r_i$. Suppose the set $E$ of successful
+integers in $[x,ex]$ has $x^{-1}\sum_{n\in E}r(n)
+\ge\delta>0$ along a sequence, allowing $\Phi$ to
+vary with $x$. Use $K_p$ from
+Section~\ref{sec:sqcofactorconcentration}. For any
+fixed finite $F\subset S_i$ the same Bessel argument
+at cutoff $ex$, now testing $\mathbf1_E$, gives
+\[
+    \sum_{p\in F}\frac1p
+       \left|\frac p x\sum_{m:\,pm\in E}r(m)
+                         -\frac1x\sum_{n\in E}r(n)\right|^2
+                                                    \ll 1+o_F(1).
+\]
+Consequently outside a subset of $F$ with reciprocal
+sum bounded in terms of $\delta$,
+\[
+                  \sum_{m:\,pm\in E}r(m)
+                                      \ge \delta x/(2p).
+\]
+
+Fix a large integer $J$ depending on $\delta$.
+Take $F$ so large that even after the deletion there
+are $J$ distinct remaining primes in one interval
+$[e^k,e^{k+1})$. Indeed keeping at most $J$ primes
+per interval gives bounded reciprocal sum. For this
+cluster the $J$ sets of $m$ are contained in
+$[x/e^{k+1},ex/e^k]$, each having $r$-mass at least
+$\delta x/(2e^{k+1})$. The total mass there is
+$O(x/e^k)$ by the summatory estimate. Taking $J$
+sufficiently large and counting pairwise intersections,
+some pair has common mass $\gg_{\delta}x/e^k$.
+Passing to a subsequence take the same pair $p<q$
+since $F$ is fixed.
+
+For each common $m$ the two quantities
+$\Phi(\log(pm))$ and $\Phi(\log(qm))$ differ by at
+most $2B+|h(p)-h(q)|$, by additivity. The interval
+between the arguments has fixed length $\log(q/p)$
+inside $[\log x,\log x+1]$. A fixed finite grid
+translated by $\log x$ hits every such interval.
+By monotonicity $\Phi$ at a grid point there is
+between the two values. Thus $h(pm)$ lies within
+$3B+|h(p)-h(q)|$ of one of a bounded number of
+centres, the values of $\Phi$ on the grid.
+But $r(pm)\ge r(m)$ since $p\in S_i$. This contradicts
+Theorem~\ref{thm:sqcofactorconcentration} at slope zero
+on $[x,ex]$, and proves the lemma.
+\end{proof}
+
+\begin{theorem}\label{thm:sqrealvectorpiecewise}
+The conclusion of Theorem~\ref{thm:sqrealvectorslopes}
+holds if in \eqref{eq:sqslopeslocal} the approximating
+functions $c\log p+b$ are replaced by arbitrary
+polynomials in $\log p$ of bounded degree. The degree
+and list bounds may depend on the fixed $\alpha,j$
+as before.
+\end{theorem}
+
+We record a uniform geometric observation. The estimate
+\eqref{eq:sqprimelattice} applies to a smooth compactly
+supported weight restricted to a region meeting
+every straight line in a bounded number of intervals,
+allowing points. Indeed sum on the parallel lines
+along a shortest vector of the lattice and then
+replace the sum of the resulting line integrals by
+an integral. The first comparison uses bounded variation
+along each line and costs $O(1+R\lambda/D)$ in the
+notation of \eqref{eq:sqprimelattice}. The variation
+of the line integral as a function of transverse offset
+is $O(R)$, by integrating the variation bound on the
+perpendicular lines in the rescaled region. Thus the
+second comparison costs $O(R/\lambda)$ after accounting
+for the step along the lines. Use $\lambda\ll\sqrt D$.
+Consequently \eqref{eq:sqslopescompare} also holds
+with this criterion on the regions, with no dependence
+on the orientation of the lattices.
+
+On a real interval where three polynomials $q_i(t)$
+of degree at most two are positive, a function
+\begin{equation}\label{eq:sqcofactorzeros}
+                  \sum_{i=1}^3\sum_{l=0}^d
+                       A_{il}(t)(\log q_i(t))^l
+\end{equation}
+with polynomial coefficients of degree at most $a$
+has a bounded number of zeros in terms of $a,d$
+unless identically zero. To prove this use induction
+on $d$, the polynomial case being immediate.
+Differentiate $a+1$ times. Every nonzero term has
+used at least one differentiation on a logarithm,
+so the degree in the logarithms decreases. Multiplying
+by $\prod_i q_i^{a+1}$ clears all denominators and
+leaves polynomial coefficients of bounded degree.
+Use the induction hypothesis and Rolle's theorem.
+If the derivative vanishes identically, the original
+function is a polynomial of degree at most $a$.
+This proves the assertion.
+
+\begin{proof}[Proof of Theorem~\ref{thm:sqrealvectorpiecewise}]
+Follow the proof of Theorem~\ref{thm:sqrealvectorlocalslopes}.
+For the choices of approximating polynomials $P_i$
+in one triple of logarithmic cofactor intervals, use
+the condition
+\[
+      \left|\sum_i a_i(y)\left(h(e_i d_i)+
+                 P_i\big(\log(X Q_i(y)/(e_i d_i))\big)\right)\right|
+                                                       \le B+4L .
+\]
+Multiplying the two threshold comparisons by
+$Q_3(y)^2$, each restriction to a line has form
+\eqref{eq:sqcofactorzeros} with $a=4$, for the
+polynomials obtained by restricting $Q_i$ to the
+line. Work inside the same fixed annular sector as
+before, itself meeting each line in boundedly many
+intervals with the forms positive. The preceding
+observations therefore justify the cofactor
+comparison uniformly in all the polynomials.
+
+In the model, for fixed $y$ and the two other
+cofactors, the unknown $h(\mathbf d_i)$ must now be
+within a fixed distance of one of boundedly many
+polynomials in $\log\mathbf d_i$ on each unit interval.
+Each has boundedly many monotonicity pieces.
+Use Lemma~\ref{lem:sqcofactormonotone}
+in place of Theorem~\ref{thm:sqcofactorconcentration}
+and sum over intervals exactly as before.
+This proves \eqref{eq:sqslopesdiscard} and the theorem.
+\end{proof}

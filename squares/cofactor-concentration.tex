@@ -1,0 +1,191 @@
+\section{Concentration on a single interval of cofactor sizes}
+\label{sec:sqcofactorconcentration}
+
+There is a useful strengthening of
+Theorem~\ref{thm:sqrealvectorslopes}: the choices
+of affine functions can be made independently on
+each interval $[e^l,e^{l+1})$ of prime sizes. We
+first prove the required uniform concentration result
+for the cofactor model. The slope of the logarithm
+is allowed to vary without a bound.
+
+For $i=1,2,3$ put
+\[
+               r_i(n)=\sum_{d\mid n}\chi_i(d)
+\]
+where $\chi_1=\chi_2$ is the real character modulo
+8 taking value one at 1 and 7 and minus one at 3
+and 5, and $\chi_3$ is the nonprincipal character
+modulo 4. Thus for odd primes $\chi_i(p)=1$ exactly
+on $S_i$. The functions $r_i$ are nonnegative by
+multiplicativity and satisfy
+\[
+         \sum_{n\le x}r_i(n)=c_i x+O(\sqrt x),\qquad
+                         c_i=\sum_{d\ge1}\chi_i(d)/d>0 .
+\]
+Indeed split the divisor sum at $d=\sqrt x$ and
+use boundedness of the partial character sums for
+each complementary divisor in the remaining part.
+The convergence with tail $O(1/\sqrt x)$ follows
+by partial summation, and positivity follows on
+grouping in full periods, by strict convexity of
+$1/x$ in the case of modulus 8. On integers supported
+on $S_i$ we have $r_i(n)\ge2^{\omega(n)}$.
+
+\begin{theorem}\label{thm:sqcofactorconcentration}
+Suppose $h:D\to\mathbb R$ fails the square condition
+on $S_i$. For each $B<\infty$,
+\begin{equation}\label{eq:sqcofactorconcentration}
+      \sup_{d,b\in\mathbb R}\,
+       \frac1x\sum_{x\le n\le ex}
+         r_i(n)\mathbf1_{\{|h(n)-d\log n-b|\le B\}}
+                                          \longrightarrow0 .
+\end{equation}
+\end{theorem}
+
+\subsection{Fixed frequencies}
+
+Write $r=r_i$ and for any additive homomorphism $f$
+and $u,t\in\mathbb R$ put
+\[
+       D_{f,u}(t)=\frac1{c_i e^t}
+                        \sum_{n\le e^t}r(n)e(uf(n)).
+\]
+These functions are bounded and for $|a|\le1$,
+$t\ge1$ they have increments in $t$ bounded by
+$C(|a|+e^{-t/2})$ over a distance $|a|$, uniformly
+in $u,f$, by the summatory estimate.
+
+For any fixed finite set $F\subset S_i$ we have
+\begin{equation}\label{eq:sqcofactorbessel}
+       \sum_{p\in F}
+        \frac{|e(uf(p))D_{f,u}(t-\log p)-D_{f,u}(t)|^2}{p}
+                                      \le 1+o_F(1)
+\end{equation}
+as $t\to\infty$, uniformly in $f,u$. To see this
+use the functions $K_p(n)=r(n/p)/r(n)$ when $p\mid n$
+and $r(n)>0$, and zero otherwise. They take values in
+$[0,1]$. For distinct $p,q\in F$, $r(n)K_p(n)K_q(n)$
+equals $r(n/(pq))$ for multiples of $pq$ and zero
+otherwise. Thus with mass $r(n)/(c_i e^t)$ through
+$e^t$, the functions $\sqrt p(K_p-1/p)$ are
+asymptotically orthogonal with limiting upper squared
+norm at most one. Their inner products with
+$e(uf(n))$ give the differences in
+\eqref{eq:sqcofactorbessel} divided by $\sqrt p$.
+This proves the estimate by the finite Gram matrix
+bound.
+
+Take $f=h$. As in Lemma~\ref{lem:sqdensitymiddle},
+for fixed $u$ extract a locally uniform limit $G(t)$
+of $D_{h,u}(T+t)$ along a sequence $T\to\infty$.
+Then for each $t$
+\begin{equation}\label{eq:sqcofactorlimit}
+        \sum_{p\in S_i}
+          \frac{|e(uh(p))G(t-\log p)-G(t)|^2}{p}
+                                                       \le1 .
+\end{equation}
+First $|G|$ is constant by the prime-matching argument
+of that lemma applied to the absolute values. Namely
+for any $t,t'$ and small $\delta>0$ choose logarithms
+of primes of $S_i$ in $[k+t,k+t+\delta]$ and
+$[k+t',k+t'+\delta]$ respectively with errors below
+$\delta$ in the numerators before squaring.
+This is possible for arbitrarily large $k$ since
+the failures in either interval have finite harmonic
+sum in $k$, by the prime number theorem in progressions
+and \eqref{eq:sqcofactorlimit}.
+The shifted arguments are within $\delta$ of each
+other, so uniform continuity gives the assertion.
+
+If $G$ is nonzero, fix any real $a$. Use the same
+matching, now requiring small errors for both $t,t+a$
+at the first prime and both $t',t'+a$ at the second.
+Taking ratios cancels the prime phase and uniform
+continuity shows that $G(t+a)/G(t)$ is constant in
+$t$. Hence $G(t)=G(0)e(\lambda t)$ for a real
+$\lambda$. By \eqref{eq:sqcofactorlimit} this forces
+\begin{equation}\label{eq:sqcofactorpret}
+          \sum_{p\in S_i}
+             \frac{|1-e(uh(p)-\lambda\log p)|^2}p<\infty .
+\end{equation}
+
+The pairs $(u,\lambda)$ satisfying this last condition
+form a Borel subgroup of $\mathbb R^2$. The projection
+to $u$ is injective. Indeed for nonzero $\lambda$ the
+sum with $u=0$ diverges by taking intervals in
+$\log p$ of fixed positive length, spaced by
+$1/|\lambda|$, on which the phases stay away from
+one. Use the prime number theorem in progressions.
+Thus the projected subgroup is Borel by Borel
+inversion. Positive measure would make it all
+of $\mathbb R$ and the measurable additive parameter
+would be $\lambda=c u$ for a real $c$.
+Integrating \eqref{eq:sqcofactorpret} on a bounded
+positive-measure set where the sums are bounded,
+as in \eqref{eq:sqdensitymiddlediv}, gives the square
+condition on $S_i$. This is excluded. Consequently
+$D_{h,u}(T)\to0$ for almost all $u$.
+The Gaussian majorant argument of
+Lemma~\ref{lem:sqdensitymiddle} proves
+\eqref{eq:sqcofactorconcentration} for $d=0$.
+This also handles bounded $d$, by absorbing $d\log x$
+into the centre and enlarging the interval by the
+bound for $|d|$.
+
+\subsection{Unbounded slopes}
+
+It remains to exclude failure of
+\eqref{eq:sqcofactorconcentration} along $x\to\infty$
+with $|d|\to\infty$. Put $f=h-d\log$, now depending
+on $x$, and $T=\log(ex)$. A positive lower bound in
+the problem, the Gaussian majorant and Fourier inversion
+would imply
+\[
+       \int_I |D_{f,u}(T)|^2\,du\ge c_0>0
+\]
+on a fixed bounded interval $I$. Indeed majorize the
+nonnegative sum by using all $n\le ex$, truncate the
+Gaussian tail and use Cauchy--Schwarz on $I$. Write
+$D(u)=D_{f,u}(T)$ and $D_p(u)=D_{f,u}(T-\log p)$.
+Since $D$ is uniformly bounded, for every real $v$
+with $|v|\ge1$ we have
+\begin{equation}\label{eq:sqcofactorseparate}
+                   \|(1-e(uv))D(u)\|_{L^2(I)}\ge c_1>0 .
+\end{equation}
+In fact the part of $I$ where $uv$ is within
+$\delta$ of an integer has measure $O_I(\delta)$,
+so can carry at most half the indicated squared mass
+for sufficiently small $\delta$.
+
+Choose a fixed small $\tau>0$ so that the increment
+bound for logarithmic distances at most $\tau$ gives
+$\|D_p-D_q\|_{L^2(I)}<c_1/4$ for large $T$ and fixed
+$p,q$ with $|\log p-\log q|\le\tau$.
+By integrating \eqref{eq:sqcofactorbessel}, in any
+fixed finite prime list the primes with
+\[
+             \|e(uf(p))D_p-D\|_{L^2(I)}>c_1/4
+\]
+have reciprocal sum at most $C_I/c_1^2$ for all
+sufficiently large $T$. Take a fixed finite list
+in $S_i$ so large that after such a deletion there
+remain two distinct primes $p,q$ with logarithms
+within $\tau$. For example sum the reciprocal
+prime masses on successive logarithmic intervals
+of length $\tau$. The full sum diverges, whereas
+keeping at most one prime per interval gives a
+convergent sum. For the remaining pair we then have
+\[
+        \|(1-e(u(f(p)-f(q))))D(u)\|_{L^2(I)}
+                                               \le3c_1/4 .
+\]
+But $|f(p)-f(q)|\to\infty$ uniformly on distinct
+pairs in the fixed list, by $|d|\to\infty$.
+This contradicts \eqref{eq:sqcofactorseparate} and
+proves Theorem~\ref{thm:sqcofactorconcentration}.
+
+Notice that the unbounded-slope argument did not use
+failure of the square condition. For any fixed $h$,
+a sequence of slopes giving concentration on such
+intervals must be bounded.

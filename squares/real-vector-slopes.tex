@@ -1,0 +1,264 @@
+\section{Simultaneous escape for finitely many logarithmic slopes}
+\label{sec:sqrealvectorslopes}
+
+The large-prime theorem gives simultaneous escape under
+a condition on each tested homomorphism separately.
+It allows any fixed finite number of logarithmic
+coefficients on arbitrary sets of primes, without
+requiring a common partition for the different tests.
+
+\begin{theorem}\label{thm:sqrealvectorslopes}
+Let $h_j$ be a finite nonempty list of real additive
+homomorphisms, none logarithmic on $S_*\setminus P_0$,
+and fix a sector and a permitted class supported on
+$P_0$ as in Theorem~\ref{thm:sqrealvectormiddle}.
+Suppose for each $j$ and every small fixed $\alpha>0$
+that there are $L<\infty$ and lists
+$\mathcal L_{j,X}\subset\mathbb R^2$ of bounded
+cardinality such that
+\begin{equation}\label{eq:sqslopes}
+       \sum_{\substack{p\in S_*,\ X^\alpha<p\le X\\
+          \min_{(c,b)\in\mathcal L_{j,X}}
+                         |h_j(p)-c\log p-b|>L}}\frac1p\to0 .
+\end{equation}
+The bound $L$ and the cardinality bound may depend
+on $j,\alpha$. The limits may be taken along a common
+unbounded sequence of $X$ at fixed $\alpha$.
+Then for each fixed $B$ the condition
+$\min_j|\Delta_{h_j}|>B$ holds on a set of positive
+upper lattice density in the sector and class.
+\end{theorem}
+
+The lists and coefficients in \eqref{eq:sqslopes}
+may vary with $X$ and there is no growth bound on
+$c,b$. For example the condition holds when
+$h_j(p)/\log p$ takes finitely many values for
+$p\in S_*$, even allowing arbitrary bounded additive
+errors in $h_j(p)$ and an exceptional set of finite
+reciprocal sum. The proof below permits additional
+homomorphisms for which \eqref{eq:sqdensitydiscard}
+is known on every fixed class.
+
+\subsection{A comparison for the cofactors}
+
+Work with the setup of Theorem~\ref{thm:sqthreelarge}
+and fix $0<\delta<1$. Denote the event in
+\eqref{eq:sqthreelarge} by $\mathcal B_\delta$.
+First restrict to primitive $z$ in the fixed class
+of modulus $m$, with prime support $P$. Write
+\[
+    Q_i(z)=e_i d_i p_i,\qquad
+    e_i=\prod_{p\in P} p^{v_p(Q_i(z))},\qquad
+    p_i=P^+(Q_i(z)).
+\]
+The $e_i$ are fixed on the class. On $\mathcal B_\delta$
+we have $p_i>X^\delta$ for all $i$, since each
+$Q_i\le X$, and
+\[
+                            D=d_1d_2d_3\le X^{1-\delta}.
+\]
+The $d_i$ are supported on $S_i\setminus P$ and pairwise
+coprime by primitivity.
+
+Use the following independent model. For every slot
+$i$ and prime $p\in S_i\setminus P$ up to $X$ let
+$V_{ip}$ take values $0,1,2,\ldots$ with probabilities
+proportional to
+$1,2/p,2/p^2,\ldots$, independently over all pairs.
+Let $\mathbf d_i=\prod_p p^{V_{ip}}$.
+Let $\mathcal R(d_1,d_2,d_3)$ be any family of regions
+in a fixed compact set, with boundaries covered by
+a bounded number of rectifiable curves of bounded
+length, uniformly in the triple and $X$. We claim
+\begin{equation}\label{eq:sqslopescompare}
+\begin{aligned}
+ &\mathbb E_m\mathbf1_{\mathcal B_\delta}
+    \mathbf1_{z\ {\rm primitive}}
+    \mathbf1_{z/N\in\mathcal R(d_1,d_2,d_3)}\\
+ &\hspace{12mm}\ll
+   \left(\mathbb E\int W(y)
+           \mathbf1_{y\in\mathcal R(\mathbf d_1,\mathbf d_2,\mathbf d_3)}
+                                                   \,dy\right)^{1/2}
+        +o(1).
+\end{aligned}
+\end{equation}
+Only the implication that a vanishing model bound
+gives a vanishing actual bound will be used.
+
+To prove this, fix the triple $d_i$ and majorize the
+divisibility conditions on primitive inputs by
+$2^{\omega(D)}$ lattices of index $D$. Indeed each
+assigned prime power gives two root lines modulo
+that power by simple lifting, and we combine them by
+the Chinese remainder theorem. For all primes
+$\ell\le X^\rho$ in $S_*$ outside $P$ and prime to
+$D$, require none of the three forms to vanish
+modulo $\ell$. This is necessary since $\rho$ can
+be taken smaller than $\delta$. With
+$k_\ell=\#\{i:\ell\in S_i\}$ the bad proportion is
+\[
+        \gamma_\ell=\frac{2k_\ell}\ell
+                                -\frac{2k_\ell-1}{\ell^2},
+\]
+by the distinct root lines. The bounds of
+\eqref{eq:sqprimeselberg} hold including at 5 and 7.
+
+Use that sieve on each lattice with $R=N$ and
+$F=W\mathbf1_{\mathcal R(d_1,d_2,d_3)}$.
+Take $0<\sigma<\delta/20$ and $\rho$ sufficiently
+small. The total normalized remainder is at most
+\[
+      m^2 X^{-1+6\sigma+o(1)}
+                      \big(X^{1-\delta}+N X^{(1-\delta)/2}\big)=o(1)
+\]
+by \eqref{eq:sqprimelambda}. Indeed membership of
+$v\ne0$ forces $D\mid Q_1(v)Q_2(v)Q_3(v)$, a
+nonzero integer of polynomial size, with at most
+$6^{\omega(D)}$ assignments and root choices.
+
+The product of sieve factors satisfies
+\[
+     \prod_\ell(1-\gamma_\ell)
+       \ll_\rho
+       \prod_{i=1}^3\ \prod_{\substack{p\le X\\p\in S_i\setminus P}}
+               \frac{p-1}{p+1}
+                  \ \exp\!\left(C\sum_{p\mid D}1/p\right).
+\]
+For primes included on both sides the factors agree
+up to relative $O(1/p^2)$, and those above $X^\rho$
+have bounded reciprocal sum. Thus after multiplying
+by $2^{\omega(D)}/D$ from the lattices we obtain
+the model probability of this triple, up to the
+constant and exponential above. Drop the restrictions
+on the triples in the model upper bound. The exponential
+has bounded second moment there, since the probability
+that $p$ occurs in any of the three products is
+$O(1/p)$ and the primes are independent. Cauchy--Schwarz
+proves \eqref{eq:sqslopescompare}.
+
+\subsection{Bounded displacement on the large-prime event}
+
+Let $h$ satisfy \eqref{eq:sqslopes} and fail the
+square condition on $S_*$. We prove on every fixed
+permitted class that
+\begin{equation}\label{eq:sqslopesdiscard}
+             \mathbb E_m\mathbf1_{\mathcal B_\delta}
+                       \mathbf1_{|\Delta_h|\le B}=o(1)
+\end{equation}
+along the sequence in \eqref{eq:sqslopes} at any
+fixed $\alpha<\delta$. Again first restrict to primitive
+inputs. The exceptional primes of \eqref{eq:sqslopes}
+occur with mass $o(1)$ by quadratic lattice packing,
+since each costs $O_m(1/p)$ up to $X$. For the three
+$p_i$ choose $(c_i,b_i)$ on the lists with error
+at most $L$. There are boundedly many triples of
+choices. For each choice the event implies
+\begin{equation}\label{eq:sqslopesregion}
+ \left|\sum_i a_i(y)\big(
+     h(e_i d_i)-c_i\log(e_i d_i)
+                 +c_i\log(X Q_i(y))+b_i\big)\right|
+                                          \le B+4L ,
+                 \qquad y=z/N .
+\end{equation}
+Here $a_1=s^2$, $a_2=t^2$ are functions of the
+slope of $y$ and $a_3=-2$.
+
+These are admissible regions in
+\eqref{eq:sqslopescompare}. Work on a fixed closed
+annular sector containing the support of $W$ and
+inside the open sector where all forms are positive.
+In polar coordinates $(r,\theta)$ the two threshold
+equations have the form
+\[
+                  A(\theta)\log r+B'(\theta)=0.
+\]
+Here $A,B'$ belong to fixed finite-dimensional spaces
+of real analytic functions on the closed angular
+interval, since $Q_i(r,\theta)=r^2 Q_i(1,\theta)$
+in these coordinates. Nonzero members of such
+spaces have uniformly bounded numbers of zeros,
+by compactness of normalized coefficient vectors,
+passing to a limit in a basis and using Rolle's
+theorem near its finitely many zeros. If $A$ vanishes
+identically only angular tests are needed. Otherwise
+split at its zeros and at the zeros of the numerator
+of the derivative of $-B'/A$, unless that derivative
+vanishes identically. The numerators also lie in a
+fixed finite-dimensional analytic space. The radial
+boundary curves are therefore monotone on boundedly
+many intervals, hence have bounded length after
+restriction to the annulus. This argument is uniform
+even for unbounded slopes and intercepts.
+
+For the model probability at fixed $y$, the random
+terms in the sum are
+\[
+               \sum_i a_i(y)
+                    \sum_{p\in S_i\setminus P,\ p\le X}
+                        V_{ip}\big(h(p)-c_i\log p\big).
+\]
+Uniformly over all three slopes,
+\begin{equation}\label{eq:sqslopesvariance}
+         \sum_i\sum_{p\in S_i\setminus P,\ p\le X}
+             \frac{\min(1,|h(p)-c_i\log p|^2)}p\to\infty .
+\end{equation}
+Indeed boundedness on a subsequence bounds each
+$c_i$ by testing on a sufficiently large fixed
+prime set, as in Section~\ref{sec:sqrealvectorendpoint}.
+Pass to limits and use Fatou's lemma. The limiting
+slopes agree by the common primes $1\bmod8$, since
+the reciprocal sum diverges and the truncated distance
+obeys the triangle inequality. This would give the
+square condition on $S_*$.
+
+All $|a_i(y)|$ are bounded below. The concentration
+estimate at the start of
+Section~\ref{sec:sqrealvectorendpoint} now gives
+probability $o(1)$ for \eqref{eq:sqslopesregion}
+uniformly in the centre and $y$. Indeed its proof
+needs only the exponential characteristic function
+bound used there. This holds for each $V_{ip}$ by
+squaring the modulus of its characteristic function
+and keeping the contribution of the two atoms 0 and
+1, whose probability product is $\gg1/p$. Use
+\eqref{eq:sqslopesvariance} for the scaled coefficients.
+Thus \eqref{eq:sqslopescompare} proves
+\eqref{eq:sqslopesdiscard} on primitive points.
+
+For arbitrary inputs discard a common coordinate
+factor greater than a fixed large number at a cost
+tending to zero with this number, by the lattice
+bound on common divisors. For each fixed greatest
+common divisor $k$ write $z=k z'$ with $z'$ primitive.
+It is prime to $m$ in the sense that $(k,m)=1$,
+so $z'$ is in the class multiplied by $k^{-1}$
+modulo $m$, still with fixed valuations at $P$.
+The displacement is unchanged, as are the largest
+primes on $\mathcal B_\delta$ for large $X$.
+Apply the primitive argument with $W(y)$ replaced
+by $W(ky)$ at the same $X$. Its fixed smaller annulus
+is harmless. This proves \eqref{eq:sqslopesdiscard}.
+
+\subsection{Conclusion}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sqrealvectorslopes}]
+Use \eqref{eq:sqdensityforce} on the indices satisfying
+the square condition on $S_*$. This fixes the sector,
+smooth weight $W$ and set $P$ of prescribed primes,
+independently of the tolerance. Use $W$ inside the
+disk of radius $1/2$ as above. Obtain $\delta,c$
+from Theorem~\ref{thm:sqthreelarge} for this $W,P$.
+Choose tolerance less than $c/3$ and the resulting
+finite list of permitted classes. For large $X$ on
+the common sequence with fixed $\alpha<\delta$,
+choose a class enforcing \eqref{eq:sqdensityforce}.
+There is mass at least $c$ on $\mathcal B_\delta$.
+The other indices satisfying \eqref{eq:sqslopes}
+remove only $o(1)$ mass there by
+\eqref{eq:sqslopesdiscard}. Any further indices
+satisfying \eqref{eq:sqdensitydiscard} on all fixed
+classes likewise remove only $o(1)$. Thus a positive
+mass survives at arbitrarily large scales in one
+of finitely many fixed classes. Domination by ordinary
+disk counting proves the theorem.
+\end{proof}
