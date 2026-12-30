@@ -1,6 +1,6 @@
 # Files saved on 2026-12-30 UTC
 
-The 57 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
+The 69 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
 Each directory identifies the research role. The two retrospective notes concern the previous day.
 
 ## 02:00 UTC
@@ -36,10 +36,8 @@ Each directory identifies the research role. The two retrospective notes concern
 | 02:52:16 | [`simplification/relative-pair.tex`](simplification/relative-pair.tex) | 8345 |
 | 02:54:07 | [`simplification/quasi-pair.tex`](simplification/quasi-pair.tex) | 12380 |
 | 02:57:41 | [`lead/order_inputs.py`](lead/order_inputs.py) | 2142 |
-| 02:57:41 | [`lead/order_search.cpp`](lead/order_search.cpp) | 3489 |
 | 02:57:41 | [`lead/order_weights.py`](lead/order_weights.py) | 2126 |
 | 02:57:52 | [`verification/14-prime-exponent.tex`](verification/14-prime-exponent.tex) | 21169 |
-| 02:58:15 | [`lead/finite-orders.md`](lead/finite-orders.md) | 3494 |
 | 02:58:41 | [`simplification/matrix-gap.tex`](simplification/matrix-gap.tex) | 20959 |
 
 ## 03:00 UTC
@@ -58,7 +56,6 @@ Each directory identifies the research role. The two retrospective notes concern
 | 03:19:20 | [`verification/18-label-locations.tex`](verification/18-label-locations.tex) | 13744 |
 | 03:20:02 | [`simplification/central-marks.tex`](simplification/central-marks.tex) | 12743 |
 | 03:21:24 | [`simplification/matrix-arbitrary.tex`](simplification/matrix-arbitrary.tex) | 14151 |
-| 03:22:07 | [`simplification/README.md`](simplification/README.md) | 3801 |
 | 03:23:52 | [`lead/pair-test.tex`](lead/pair-test.tex) | 19736 |
 | 03:23:59 | [`verification/19-pair-test.md`](verification/19-pair-test.md) | 12835 |
 | 03:25:27 | [`verification/20-drift-test.md`](verification/20-drift-test.md) | 9966 |
@@ -67,6 +64,21 @@ Each directory identifies the research role. The two retrospective notes concern
 | 03:31:12 | [`simplification/ordinary-types.tex`](simplification/ordinary-types.tex) | 13432 |
 | 03:32:57 | [`lead/drift-test.tex`](lead/drift-test.tex) | 13868 |
 | 03:32:57 | [`lead/local-finite.tex`](lead/local-finite.tex) | 1151 |
-| 03:33:28 | [`simplification/ordinary-type-operators.tex`](simplification/ordinary-type-operators.tex) | 5647 |
-| 03:33:34 | [`verification/22-partial-kernels.tex`](verification/22-partial-kernels.tex) | 8810 |
+| 03:35:40 | [`verification/22-partial-kernels.tex`](verification/22-partial-kernels.tex) | 22989 |
+| 03:36:02 | [`simplification/ordinary-type-operators.tex`](simplification/ordinary-type-operators.tex) | 18218 |
+| 03:36:31 | [`simplification/ordinary-type-return.tex`](simplification/ordinary-type-return.tex) | 4432 |
+| 03:39:38 | [`lead/gaussian_rows.cpp`](lead/gaussian_rows.cpp) | 2186 |
+| 03:40:05 | [`simplification/ordinary-commutation.tex`](simplification/ordinary-commutation.tex) | 6488 |
+| 03:41:59 | [`simplification/ordinary-vertical-spectrum.tex`](simplification/ordinary-vertical-spectrum.tex) | 5855 |
+| 03:42:25 | [`simplification/README.md`](simplification/README.md) | 6256 |
+| 03:44:41 | [`verification/23-invariant-transfer.tex`](verification/23-invariant-transfer.tex) | 18548 |
+| 03:45:02 | [`lead/c5.py`](lead/c5.py) | 668 |
+| 03:45:02 | [`lead/fit5.py`](lead/fit5.py) | 1095 |
+| 03:45:02 | [`lead/order_search.cpp`](lead/order_search.cpp) | 3738 |
+| 03:45:02 | [`lead/score5.py`](lead/score5.py) | 1574 |
+| 03:45:02 | [`lead/torus.cpp`](lead/torus.cpp) | 1577 |
+| 03:45:02 | [`lead/torus.py`](lead/torus.py) | 938 |
+| 03:45:02 | [`lead/tsingle.cpp`](lead/tsingle.cpp) | 1620 |
+| 03:45:46 | [`lead/finite-orders.md`](lead/finite-orders.md) | 6061 |
+| 03:45:51 | [`verification/24-fc-lift.tex`](verification/24-fc-lift.tex) | 5336 |
 

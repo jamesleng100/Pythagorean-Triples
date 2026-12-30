@@ -79,6 +79,7 @@ build/square-energy: checks/square_energy.cpp
 	mkdir -p build
 	$(CXX) $(THIRDS_FLAGS) $< -o $@
 
-check-energy: build/square-energy checks/square_cube_energy.txt checks/square_fourth_energy.txt
+check-energy: build/square-energy checks/square_cube_energy.txt checks/square_fourth_energy.txt checks/square_fifth_energy.txt
 	./build/square-energy < checks/square_cube_energy.txt
 	./build/square-energy < checks/square_fourth_energy.txt
+	./build/square-energy < checks/square_fifth_energy.txt

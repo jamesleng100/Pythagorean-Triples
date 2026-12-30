@@ -1,4 +1,4 @@
-// Experimental solver for characters of orders 3,4,6. Input format as fourth_search.
+// Experimental solver for characters of orders 3,4,5,6. Input format as fourth_search.
 #include <bits/stdc++.h>
 using namespace std;
 template<int K> struct Solver {
@@ -11,6 +11,11 @@ template<int K> struct Solver {
  int cost(int a,int b){
   if(K==3)return (!a&&!b)?9:(!a||!b||a==b)?4:0;
   if(K==4)return a==2||b==2||(a+2)%4==b?0:1+(!a&&!b);
+  if(K==5){
+    int x=min(a,K-a),y=min(b,K-b),z=min(abs(a-b),K-abs(a-b));
+    if (getenv("COARSE5")) return (x+y+z==0)?139:(x+y+z==2)?94:(x+y+z==5)?0:(!x||!y||!z)?22:36;
+    return (x+y+z==0)?1394:(x+y+z==2)?947:(x+y+z==5)?0:(!x||!y||!z)?223:361;
+  }
   if(K==6){
     static const int c[]={2,1,-1,-2,-1,1};
     return 3+c[a]+c[b]+c[(a+K-b)%K];
@@ -44,7 +49,6 @@ template<int K> struct Solver {
      }
      base+=M[0][0][0];
      for(int i=0;i<n;i++)if(A[i]||B[i]){
-       int offset=rules[i].size();
        for(int x=0;x<K;x++)for(int y=0;y<K;y++){
          Rule r{};
          r.a=j;
@@ -109,5 +113,6 @@ int main(int argc,char**argv){
  int k=atoi(argv[1]),t=atoi(argv[2]),l=argc>3?atoi(argv[3]):1;
  if(k==3)Solver<3>().run(t,l);
  if(k==4)Solver<4>().run(t,l);
+ if(k==5)Solver<5>().run(t,l);
  if(k==6)Solver<6>().run(t,l);
 }

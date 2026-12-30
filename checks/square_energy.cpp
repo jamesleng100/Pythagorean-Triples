@@ -1,4 +1,4 @@
-// Certificate for progressions of three squares in actions of exponent 3 or 4.
+// Certificate for progressions of three squares in actions of exponent 3, 4 or 5.
 // Input lines are the exponent, prime count, row count and (integer) target,
 // the ordered primes, and rows x y z weight.  No floating point is used.
 #include <algorithm>
@@ -17,16 +17,26 @@ void check(bool ok) {
 
 template<int k>
 struct Word {
-    Bits lo = 0, hi = 0;
+    Bits lo = 0, hi = 0, top = 0;
     void put(int i, int e) {
         if (e & 1) lo |= Bits(1) << i;
         if (e & 2) hi |= Bits(1) << i;
+        if (e & 4) top |= Bits(1) << i;
+    }
+    int get(int i) const {
+        return ((lo >> i)&1) + 2*((hi >> i)&1) + 4*((top >> i)&1);
     }
     // Scalar product of two residue vectors, modulo k.
     int dot(Word v) const {
         int t = __builtin_popcount(lo & v.lo)
               + 2 * (__builtin_popcount(lo & v.hi) + __builtin_popcount(hi & v.lo));
         if (k == 3) t += __builtin_popcount(hi & v.hi);
+        if (k == 5) {
+            t += 4*(__builtin_popcount(hi & v.hi) + __builtin_popcount(lo & v.top)
+                   + __builtin_popcount(top & v.lo));
+            t += 3*(__builtin_popcount(hi & v.top) + __builtin_popcount(top & v.hi));
+            t += __builtin_popcount(top & v.top);
+        }
         return t % k;
     }
 };
@@ -47,8 +57,7 @@ template<int k> struct Certificate {
         next.fill(cost);
         for (const auto &e : at[i]) {
             const int x = e.a.dot(values), y = e.b.dot(values);
-            const int a = ((e.a.lo >> i) & 1) + 2*((e.a.hi >> i) & 1);
-            const int b = ((e.b.lo >> i) & 1) + 2*((e.b.hi >> i) & 1);
+            const int a = e.a.get(i), b = e.b.get(i);
             for (int j=0; j<k; ++j) {
                 int u=(x+a*j)%k, v=(y+b*j)%k;
                 if (k==3) {
@@ -59,6 +68,21 @@ template<int k> struct Certificate {
                         if (u==v) next[j] += 4*e.weight;
                     } else if (u==0 && v==0) next[j] += 5*e.weight;
                     else if (u==0 || v==0) next[j] += 4*e.weight;
+                } else if (k==5) {
+                    // Three cyclic distances, one for each unordered pair.
+                    // Charge 223 early when the first two values coincide.
+                    if (e.early) {
+                        if (u==v) next[j] += 223*e.weight;
+                    } else {
+                        auto near=[](int a,int b){
+                            return (a+1)%5==b || (b+1)%5==a;
+                        };
+                        int same=(u==0)+(v==0)+(u==v);
+                        int step=near(u,0)+near(v,0)+near(u,v);
+                        int full=same==3 ? 1394 : same==1 ? (step==2 ? 947 : 223)
+                                                        : (step==2 ? 361 : 0);
+                        next[j] += (full-223*(u==v))*e.weight;
+                    }
                 } else {
                     // One unit unless there is an antipodal pair, two if all equal.
                     if (u!=2 && v!=2 && (u+2)%4!=v)
@@ -79,7 +103,8 @@ template<int k> struct Certificate {
         int n,m;
         std::cin>>n>>m>>target;
         if (k==3) check(n==25 && m==80 && target==160080);
-        else check(n==27 && m==98 && target==8);
+        else if (k==4) check(n==27 && m==98 && target==8);
+        else check(n==22 && m==57 && target==5757000);
         at.resize(n);
         std::vector<int> primes(n);
         for (auto &p : primes) {
@@ -123,10 +148,10 @@ template<int k> struct Certificate {
                 test.a.put(i,(a+k-c)%k);
                 test.b.put(i,(b+k-c)%k);
             }
-            if (k==3) at[last[second]].push_back(pair);
+            if (k==3 || k==5) at[last[second]].push_back(pair);
             at[last[third]].push_back(test);
         }
-        check(total==(k==3 ? 80000 : 98));
+        check(total==(k==3 ? 80000 : k==4 ? 98 : 57000));
         search(0,{},0,true);
         std::cout<<"Exponent "<<k<<", "<<n<<" primes, "<<m<<" rows, score at least "
                  <<target<<"/"<<total<<", "<<nodes<<" nodes.\n";
@@ -136,7 +161,8 @@ template<int k> struct Certificate {
 int main() {
     int k;
     std::cin>>k;
-    check(k==3 || k==4);
+    check(k==3 || k==4 || k==5);
     if (k==3) Certificate<3>().run();
     if (k==4) Certificate<4>().run();
+    if (k==5) Certificate<5>().run();
 }

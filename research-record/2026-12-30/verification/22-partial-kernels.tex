@@ -3,7 +3,7 @@
 \documentclass[11pt]{article}
 \usepackage[T1]{fontenc}
 \usepackage[a4paper,margin=27mm]{geometry}
-\usepackage{amsmath,amssymb,amsthm,hyperref}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,hyperref}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
@@ -185,3 +185,319 @@ Each class has positive measure, possibly infinite, and
 $K_\star$ is positive almost everywhere on each class square.
 The equivariance of $\mathcal R$ induces measurable bijections
 $U_q^Z:Z(u)\to Z(T_q u)$ and these preserve $\kappa$.
+
+\begin{lemma}\label{lem:partial}
+Every kernel $K$ over $S$ is supported on $Y_\star$ on both
+sides. It induces a measurable partial bijection $s_K$ from
+$Z(u)$ to $Z(Su)$ by taking exactly those pairs of classes with
+positive $K$-integral between them. This rule commutes with $D$,
+and preserves the restricted counting measures after integration
+over the base. The following identities hold modulo null sets.
+\begin{enumerate}
+\item For two kernels over the same $S$, their partial bijections
+agree on the intersection of the domains and their inverses agree
+on the intersection of the ranges.
+\item One has $s_{K^*}=s_K^{-1}$ and
+$s_{L K_\star K}=s_L\circ s_K$ with precisely the domain of the
+partial composition.
+\item Each $U_q^Z$ is induced by a kernel over $T_q$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+If the column integral for $y$ is positive, then
+\[
+      \int (K^*K)(d,y)\,d\mu_u(d)
+       =\int K(x,y)\left(\int K(x,d)\,d\mu_u(d)\right)d\mu_{Su}(x)
+       >0
+\]
+for almost every such $y$ by Fubini. Hence $y\in Y_\star$ by
+maximality, and the same applies to the rows by transposition.
+Define a relation on the classes by the specified positive
+integrals, which are measurable in the enumerations. The bounds
+\[
+    \supp(K K_\star K^*)\subseteq\mathcal R,\qquad
+    \supp(K^* K_\star K)\subseteq\mathcal R
+\]
+make it a partial bijection. For example, if two targets
+receive positive mass from the same source class, the first
+product has positive integral between those targets, since
+$K_\star$ is positive almost everywhere on the source class
+square. Thus the two targets agree. The transpose gives the
+other direction. Invariance gives commutation with $D$, and
+the counting measure assertion follows from the fibre rule.
+Taking the average of two kernels over the same $S$ gives
+the first assertion, since the resulting graph contains both
+partial graphs. The transpose formula is immediate. In the
+composition formula, positivity of $K_\star$ on each intermediate
+class square makes the composite mass positive whenever both
+edges occur, even if their supports inside that class are
+disjoint. Its vanishing on distinct class pairs gives the
+reverse implication. Finally $K_\star(U_q^{-1}x,y)$ induces
+$U_q^Z$.
+\end{proof}
+
+\section{Applying the Euler variables to partial maps}
+
+We use three inputs from the companion section \emph{Unitary lifts
+of the Euler variables} (the graph, convolution and eigenfunction
+lemmas of \texttt{euler-lifts.tex}). We record the exact inputs.
+On
+\[
+  \mathcal C=\R\times\prod_p\Z_p^\times\times\prod_p\Z,\qquad
+  j(q)=(\log q,(q p^{-v_p(q)})_p,(v_p(q))_p)
+\]
+use additive notation, retaining multiplication in the unit
+coordinate. Let $\nu$ have real coordinate
+$\log(2x/(1-x^2))$ with uniform $0<x<1$, and independent local
+coordinates given by unit and valuation of the leg ratio with
+Haar $\Z_p$ parameters.
+\begin{enumerate}
+\item The limiting leg pair is the mixture over $c\sim\nu$ of
+$\int\beta_{S_cu}\otimes\beta_u\,d\alpha(u)$, where $S_c$
+are measurable automorphisms of $A$ commuting with $D$.
+The automorphisms respect finite sums of independent signed
+variables and translation by $j(q)$, the latter acting by $T_q$,
+with the identities valid almost surely for these laws.
+\item For independent $c_1,c_2,c_3\sim\nu$, the law $\omega$
+of $a=c_3-c_2+c_1$ is absolutely continuous with respect to
+a sigma-finite measure $m$ nonsingular for translations by
+$j(D)$. One takes Lebesgue measure times unit Haar probability
+times the product of the one-prime valuation marginals of
+$\omega$.
+\item Any nonzero bounded measurable eigenfunction of this
+translation action with eigencharacter $\chi$ requires
+$\chi\in\mathscr P$.
+\end{enumerate}
+
+A useful consequence of the third input is the following version
+for partial isometries.
+
+\begin{lemma}\label{lem:field}
+Suppose $W$ is a unitary representation of $D$ on a separable
+Hilbert space $\mathcal H$ and $V_a$ is a strongly measurable
+field of contractions on that space for $m$-almost every $a$
+satisfying
+\[
+                    V_{a+j(q)}=W_q V_a
+\]
+almost everywhere for each $q$. Then $\ran V_a$ is contained
+in the pretentious spectral subspace of $W$ for almost every $a$.
+\end{lemma}
+\begin{proof}
+Apply the orthogonal projection to the complementary spectral
+subspace to $V_a f$ for a fixed vector $f$. Use the spectral
+representation of this complement as a countable sum of
+$L^2$ spaces over characters and jointly measurable representatives.
+If the projected vector is nonzero on a positive-measure set,
+Fubini gives a character outside $\mathscr P$ with a nonzero
+scalar eigenfunction for the translation action. Dividing the
+function by one plus its modulus makes it bounded, a contradiction.
+Use a countable dense family of $f$.
+\end{proof}
+
+\begin{proof}[Proof of the spectral assertion in Theorem~\ref{thm:class}]
+Let $\rho=d\lambda/d\xi$, and for $x\in Y_b$, $y\in Y_{b'}$ let
+$K(b,b';x,y)$ be the conditional probability of $(x,y)\in R$
+given $(b,b')$, multiplied by $\rho/(1+\rho)$ and set to zero
+where $\rho=0$. This factor is bounded by one and positive on
+the support of the density. For $\nu$-almost every $c$, using
+these entries over $p(b)=S_c u$ and $p(b')=u$ gives a kernel
+$K_c$ in the preceding sense. Indeed the density and the
+conditional matching law are equivariant, so their identities
+hold for the graph laws by Fubini. Each matrix on a fixed pair
+has both row and column sums at most one by the partial matching
+condition, and averaging the opposite base point preserves the
+bounds. We use these kernels measurably in $c$.
+
+For $\mu$-almost every participating label on the right, the set
+of $c$ with positive corresponding column integral of $K_c$ has
+positive $\nu$-measure. This follows by the graph disintegration
+with the right base point fixed, since replacing $\rho$ by
+$\rho/(1+\rho)$ does not change the positive set. On the left
+one has the analogous assertion for row integrals using the
+inverse graph. Thus $Y_{\rm act}\subseteq Y_\star$ by
+Lemma~\ref{lem:partial}, and on putting $s_c=s_{K_c}$ and
+\[
+             d(z)=\nu\{c:z\in\dom s_c\},\qquad
+             e(z)=\nu\{c:z\in\ran s_c\}
+\]
+we have
+\[
+                   Z_{\rm act}\subseteq\{d>0\}\cup\{e>0\}
+\]
+modulo $\kappa$-null sets. Here a positive integral of a
+nonnegative kernel on a positive set of points of a class gives
+an incidence with some other class by countability.
+
+\smallskip
+\emph{Three samples.}
+For independent $c_i\sim\nu$ the partial map
+\[
+              s_{c_3}\,s_{c_2}^{-1}\,s_{c_1}
+\]
+is induced by
+$K_{c_3}K_\star K_{c_2}^* K_\star K_{c_1}$
+over $S_a$, $a=c_3-c_2+c_1$. Its domain has positive inclusion
+probability at almost every $z$ with $d(z)>0$, and its range has
+positive inclusion probability at almost every $z$ with $e(z)>0$.
+
+To see this, almost every point in the range of almost every $s_c$
+has $e>0$, by integrating the exceptional set in $c$ and $\kappa$.
+Likewise almost every point of each sampled domain has $d>0$.
+As every partial map preserves the restricted measures, these
+null exceptions may be pulled back or pushed forward through
+earlier samples. Thus from a typical $z$ with $d(z)>0$, the first
+step succeeds with positive probability and reaches a point with
+$e>0$. The independent inverse step then succeeds with positive
+conditional probability and reaches a point with $d>0$, so the
+last independent step can succeed. Reverse this argument for the
+range. This use of a shared intermediate class avoids assuming
+that any matching is defined everywhere.
+
+Disintegrate the three sampled kernels over the sum $a$ and
+average their composite conditionally on $a$. This gives a
+measurable kernel $L_a$ over $S_a$ for $\omega$-almost every $a$.
+All conditional composites are integrated on the same graph
+fibres for almost every sum, so the bounds and invariance follow
+from Fubini. The class incidences of the average include those
+of almost every conditional sample, modulo null sets.
+Indeed the integral on any class pair is a conditional mean of
+nonnegative integrals, and there are countably many class pairs
+over each $u$. Consequently with $s_a'=s_{L_a}$ we have
+\begin{align*}
+  \omega\{a:z\in\dom s_a'\}>0 &\quad\text{for almost every }z
+                                          \text{ with }d(z)>0,\\
+  \omega\{a:z\in\ran s_a'\}>0 &\quad\text{for almost every }z
+                                          \text{ with }e(z)>0 .
+\end{align*}
+
+\smallskip
+\emph{Saturating the partial maps.}
+Use $s_a'$ on the positive-density set of $\omega$ with respect
+to $m$, taking it to be empty elsewhere. For almost every $a$
+and all $q,t\in D$ the maps
+\[
+                (U_q^Z)^{-1}s_{a+j(q)}',
+                \qquad (U_t^Z)^{-1}s_{a+j(t)}'
+\]
+agree wherever both are defined, and their inverses agree
+wherever both are defined. In fact if both indicated parameters
+lie in the positive-density set then
+$S_{a+j(t)}=T_{t/q}S_{a+j(q)}$ there almost surely. The Euler
+identity holds on this intersection by equivalence to $\omega$
+on its positive-density set and nonsingularity of translations.
+The maps are therefore induced by kernels over the same base
+automorphism, using Lemma~\ref{lem:partial} for the composition
+with the shift. Apply uniqueness in that lemma.
+
+Taking their union over $q$ thus gives a measurable partial
+bijection $s_a^\sharp$ preserving the restricted $\kappa$ measures
+and satisfying
+\[
+          s_{a+j(t)}^\sharp=U_t^Z s_a^\sharp,\qquad
+          s_a^\sharp U_t^Z=U_t^Z s_a^\sharp
+\]
+as partial maps. The first identity is reindexing of the union.
+The second follows by equivariance, including invariance of the
+domains and ranges. For clarity, countable unions here can be
+defined on the first available domain in an enumeration, and
+disjointizing the domains disjointizes the corresponding ranges
+by inverse compatibility. This also proves the preservation of
+the restricted measures.
+
+On $L^2(Z,\kappa)$ use the representation
+$W_q f=f\circ(U_q^Z)^{-1}$. Let $V_a$ be pushforward by
+$s_a^\sharp$, zero off its range and ignoring the input off
+its domain. These contractions are strongly measurable by
+measurability of the partial maps and separability. We have
+$V_{a+j(q)}=W_q V_a$, so
+\[
+                   L^2(\ran s_a^\sharp,\kappa)
+                 \subseteq L^2_{\mathscr P}(W)
+\]
+for almost every $a$ by Lemma~\ref{lem:field}. To see the same for
+the domains, use $V_a^*$, which commutes with $W_q$ and satisfies
+$V_{a+j(q)}^*=W_q^{-1}V_a^*$. The inverse representation has the
+same pretentious subspace since $\mathscr P$ is closed under
+inversion. A vector orthogonal to this subspace therefore
+vanishes on the domain and range of $s_a'$ for $\omega$-almost
+every $a$. The positive inclusion probabilities and Fubini
+show it vanishes on $\{d>0\}\cup\{e>0\}$. This proves the
+spectral assertion.
+\end{proof}
+
+\section{Tightness and infinite classes}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:class}]
+We recall the level-set consequence of the ordinary leg
+concentration estimate, which works on any counting bundle.
+For a representation obtained by transport of such a bundle,
+let $F$ have spectrum supported on $\mathscr P$. The translates
+of $F$ at $r$ are uniformly approximable in mean square by
+vectors in a fixed compact set. For example, use the uniform
+small-phase criterion for the ordinary leg laws in the companion
+section \emph{Uniform transfer from the leg operator}. In the
+pseudometric
+\[
+    \sup_{N\ge2}\left(\E_N|\chi(r)-\lambda(r)|^2\right)^{1/2}
+\]
+the group $\mathscr P$ is separable. Indeed one approximates the
+real parameter and the weighted square-summable prime errors by
+countably many choices with the same finite local unit characters.
+The criterion gives convergence in the displayed pseudometric.
+Partition the spectral measure up to arbitrarily small mass into
+finitely many small-diameter Borel pieces. Multiplying the
+corresponding spectral projections of $F$ by the representative
+phases at $r$ gives the required approximation by the spectral
+theorem. The inverse ratio obeys the same estimate.
+
+Let $H_j$ be the first $j$ labels in every fibre of the counting
+bundle using an enumeration. The preceding approximation implies
+\[
+       \lim_{j\to\infty}\ \sup_N
+       \E_N \|1_{H_j^c} W_r F\|_2^2=0
+\]
+with $W_r$ the transported action. Indeed multiplication by
+$1_{H_j^c}$ converges strongly to zero, uniformly on compact sets.
+This applied to a section indicator on the active classes proves
+the tightness assertion.
+
+On the original label bundle, \eqref{eq:escape} excludes any
+nonzero vector with pretentious spectrum. Otherwise for some
+$\delta>0$ its level set $\{|F|>\delta\}$ contains a graph of a
+partial section of positive measure. The same estimate bounds
+the mean measure of the transported graph outside $H_j$ by the
+displayed mean square divided by $\delta^2$. For a fixed large
+$j$, this contradicts escape against the first $j$ sections.
+
+For the invariant set $E$ in the statement fix an integer $l\ge1$.
+Take $E_l\subset E$ to consist of labels in active classes with
+at most $l$ members of $E$ in that class over the same $b$. This
+is invariant. If it has positive measure then for a positive
+$\kappa$-measure set of active classes $z$ over $u$ one has
+\[
+    0<m_l(z):=\mu_u\{y\in E_l:z(y)=z\}\le l .
+\]
+The function $m_l$ is invariant by disintegration. Thus
+\[
+       f\longmapsto
+           1_{E_l}(y)\,m_l(z(y))^{-1/2} f(z(y))
+\]
+with zero on zero masses is an equivariant isometry from the
+$L^2$ space of these classes with counting over $\alpha$ into
+$L^2(Y,\mu)$. Its nonzero image would have pretentious spectrum,
+which was just excluded. Hence $E_l$ is null. Take the countable
+union over $l$ to conclude.
+\end{proof}
+
+\begin{remark}
+All class constructions use arbitrary invariant kernels with
+bounded row and column integrals over the identity on $A$.
+The resulting classes on a bundle of groups need not be
+subgroups. The result supplies a quotient for partial matchings
+over arbitrary bases and a restriction on their possible
+multiplicities. It does not by itself extend the finite-dimensional
+alignment theorem to arbitrary countable rank.
+\end{remark}
+\end{document}

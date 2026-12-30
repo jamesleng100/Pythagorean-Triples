@@ -28,3 +28,18 @@ A local three-pass build at 03:21 UTC gave 297 pages without warnings when addin
 These five files follow the section on abelian quotients over arbitrary bases. The argument needs the earlier statements on the leg multiplier, the uniform time distributions, the local correction, and the moving hypotenuse. The compact and spectral-gap cases give shorter alternative proofs under extra assumptions. Any use of the last theorem also requires checking the no-atom hypothesis for the original, unnormalized labels.
 
 In general the group of invertible maps of a countably infinite-dimensional space over a countable field is uncountable. The argument with countable frame codes in these notes therefore requires further work in infinite dimension. The finite-rank corollary identifies precisely one place where countability of the projected subspaces still helps.
+
+## Arbitrary-rank follow-up
+
+The next four additions study the ordinary sated joining without any rank restriction.
+
+| UTC | File | Result |
+| --- | --- | --- |
+| 03:26–03:31 | `ordinary-types.tex` | Conditional independence of two columns over the pretentious factor of the full joining gives indicator-valued occurrence types. Their list is countable over the one-state pretentious factor and the resulting counting bundle itself has pretentious spectrum. |
+| 03:31–03:36 | `ordinary-type-operators.tex` | Established the square identity after conditioning on these factors. Constructed Hilbert-space coordinates with discrete fibres, proved local compactness on each component, and obtained countably many conditional isometry classes of configurations with their full additive relation tables. |
+| 03:36 | `ordinary-type-return.tex` | For a weighted event converging to matched types, the two leg types pull back to the very same type at the actual base point, up to vanishing weighted mass. |
+| 03:38–03:40 | `ordinary-commutation.tex` | The leg operators indexed by Euler shifts commute with each other, their adjoints and the original time action. On the countable component bundle they act by commuting partial permutations with positive weights. |
+
+A local three-pass build with these four files in the order shown after the matrix theorem gave 317 pages at 03:40 UTC, with no warnings. The last four files address the matching on the sated extension. The main remaining issue here is to control the original action on the full additive groups of labels inside those components. Commutation of the averaged operators alone does not imply that the individual isometries used in those averages commute.
+
+At 03:42 UTC I added `ordinary-vertical-spectrum.tex` after the commutation section. The transition ranges disintegrate over an abelian von Neumann algebra consisting of operators that act fibrewise over the one-state pretentious factor. Almost every resulting representation has spectrum in a single coset of the pretentious characters. The argument compares polar lifts of the same Euler sum, which agree up to a scalar after this disintegration. The scalar drops out on tensoring with the conjugate representation. The three-pass build with this fifth section gave 319 pages without warnings. This is a statement about Hilbert spaces of operators and vectors. It still leaves the additive relations among phase lines to be addressed.

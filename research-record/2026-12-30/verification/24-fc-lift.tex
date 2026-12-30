@@ -1,0 +1,127 @@
+% 2026-12-30 03:45 UTC. Continuation of 23-invariant-transfer.tex.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\setlength{\emergencystretch}{2em}
+\title{Straightening a marked cocycle with finite conjugacy classes}
+\author{Research note}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a cocycle with a group-valued invariant mark over the limiting
+leg pair, assume the group is countable with all conjugacy classes
+finite. We obtain a map of finite defect into an abelian subgroup
+of a finite-kernel quotient, controlling the cocycle on ordinary
+leg samples and same-scale differences after recording an
+automorphism coordinate. A tensor recentering estimate requires
+only agreement in mean of the two tensor actions on the leg laws.
+The resulting ordinary alignment criterion applies to a countable
+abelian group of labels of arbitrary rank with this marked action.
+\end{abstract}
+
+Write $D=\Q_{>0}^\times$ and
+\[
+ P_1=2mn,\quad P_2=m^2-n^2,\quad P_3=m^2+n^2,\quad
+ r=P_1/P_2,\quad s=P_1/P_3,\quad t=P_2/P_3
+\]
+on the uniform triangle $1\le n<m\le N$. Use the notation
+$\ell,\mathscr P,\nu,d_0$ of the companion Euler estimates.
+Here $\ell(\chi)=\lim_N\E_N\chi(r)$ and $\mathscr P$ denotes
+the pretentious characters. We use the fixed family $\mathcal D$
+consisting of the leg laws of $r$, and the laws of
+$s/s_0,t/s_0$ where $s_0$ is an independent copy of $s$ at
+the same scale. It is admissible, meaning
+\begin{equation}\label{eq:admissible}
+       \lim_{|\ell(\chi)|\to1}
+          \sup_{\pi\in\mathcal D}\int|1-\chi(q)|^2\,d\pi(q)=0,
+\end{equation}
+including zero at $|\ell(\chi)|=1$, by the uniform arithmetic
+estimates of the manuscript. All arguments before the application
+to alignment work also for any one admissible family containing
+the leg laws.
+
+\section{A recentering estimate with an asymptotic hypothesis}
+
+\begin{lemma}\label{lem:tensor}
+Suppose the unitary representations $R_n$ of $D$ on one
+separable Hilbert space converge strongly at each fixed time
+to $R_0$. Let $v$ be a unit vector with $R_0$-spectral law
+supported on $\mathscr P$. Write $L_n=R_n\otimes\overline{R_n}$
+and $w=v\otimes\overline v$. Assume
+\[
+              \sup_N\E_N\|(L_n(r)-L_0(r))w\|^2\to0 .
+\]
+On a subsequence there are characters $\gamma_n\in\widehat D$
+such that
+\[
+   \sup_{\pi\in\mathcal D}\int
+          \|R_n(q)v-\gamma_n(q)R_0(q)v\|^2\,d\pi(q)\to0 .
+\]
+\end{lemma}
+
+\begin{proof}
+Write $\sigma_n$ for the spectral law of $v$ and $\tau_n$ for
+that of $w$ in the indicated representations. Thus $\tau_n$
+is the law of $\chi\overline\lambda$ for independent samples
+from $\sigma_n$. In particular $\tau_0$ is supported on
+$\mathscr P$. The compact dual laws converge weakly by the
+fixed-time convergence. Moreover for each trigonometric
+polynomial $P$ on $\widehat D$ and $\psi\in\mathscr P$ we have
+\begin{equation}\label{eq:elltransfer}
+ \int |P(\chi)|^2(1-\Re\ell(\chi\overline\psi))\,d\tau_n(\chi)
+ \longrightarrow
+ \int |P(\chi)|^2(1-\Re\ell(\chi\overline\psi))\,d\tau_0(\chi).
+\end{equation}
+Indeed expand $|P|^2$ into finitely many evaluations. For the
+term at $d\in D$, the leg multiplier integral is the limit
+of the means of
+\[
+       \overline{\psi(r)}\langle L_n(r)w,L_n(d)^{-1}w\rangle,
+\]
+using the convention linear in the first variable. The
+difference from the $n=0$ version tends uniformly in $N$ to
+zero by the hypothesis and fixed-time convergence.
+
+We claim
+\begin{equation}\label{eq:tight}
+ \tau_n(\mathscr P^c)\to0,\qquad
+    \{\tau_n|_{\mathscr P}:n\ge1\}
+        \text{ is tight in }(\mathscr P,d_0).
+\end{equation}
+For every $\delta>0$ there is $\eta>0$ such that
+$1-\Re\ell(\chi\overline\psi)<\eta$ implies
+$\chi\in\mathscr P$ and $d_0(\chi,\psi)<\delta$.
+Indeed $\ell$ vanishes off $\mathscr P$ and the Euler metric
+comparison gives exactly this implication near the identity.
+Fix $\epsilon>0$. Partition a compact set of sufficiently
+large $\tau_0$-mass into finitely many pieces $E_i$ of small
+$d_0$-diameter, with representatives $\psi_i$. By continuity
+at the identity and by approximating $1_{E_i}$ in $L^2(\tau_0)$
+by trigonometric polynomials $P_i$, we can ensure
+\[
+ \int\left|1-\sum_i|P_i|^2\right|\,d\tau_0<\epsilon,\qquad
+ \sum_i\int|P_i(\chi)|^2(1-\Re\ell(\chi\overline{\psi_i}))
+                        \,d\tau_0(\chi)<\epsilon\eta .
+\]
+Here $d_0$ has the original Borel sets on $\mathscr P$.
+By weak convergence on $\widehat D$ and
+\eqref{eq:elltransfer}, both inequalities hold with twice
+the errors for all sufficiently large $n$. Hence $\tau_n$
+gives mass at most $4\epsilon$ to the complement in
+$\widehat D$ of the finitely many $d_0$-balls of radius
+$\delta$ at these $\psi_i$. This proves the first assertion
+of \eqref{eq:tight}. For the second, enlarge the collection
+of balls to cover the restrictions of the finitely many
+earlier laws up to the same error. Use closed balls for
+$\delta=2^{-j}$ with summable error bounds, then intersect
+the resulting finite unions. This gives a compact set by
+completeness and total boundedness.

@@ -1,0 +1,413 @@
+% 2026-12-30 03:41 UTC. Standalone note using Euler and uniform lemmas.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\setlength{\emergencystretch}{2em}
+\title{Transfer of almost invariant fields from marked pairs to time laws}
+\author{Research note}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+An almost invariant sequence of bounded Hilbert fields that agrees
+asymptotically over an invariant pair absolutely continuous with
+respect to the limiting leg pair agrees also at the leg samples,
+uniformly over all time laws obeying the small-phase criterion.
+This yields concentration of the sampled group elements of every
+marked cocycle in a countable group with finite conjugacy classes.
+\end{abstract}
+
+\section{The transfer principle}
+
+Use $D=\Q_{>0}^\times$, the ordinary triangle $1\le n<m\le N$
+and $r=2mn/(m^2-n^2)$. Let $B$ be a standard ergodic probability
+$D$-system with measure $\beta$. Put $A=\mathcal P(B)$, its
+pretentious factor, with law $\alpha$, and let $\beta_u$ denote
+the conditional measures over the factor map $p:B\to A$.
+Write $\xi$ for the limiting law of $(T_r b,b)$ with $b\sim\beta$
+independent of the triangle. As in the manuscript let
+$\ell(\chi)=\lim_N\E_N\chi(r)$ for $\chi\in\widehat D$.
+We call a family $\mathcal D$ of probability laws on $D$
+admissible if
+\begin{equation}\label{eq:admissible}
+ \lim_{|\ell(\chi)|\to1}
+       \sup_{\pi\in\mathcal D}\int|1-\chi(q)|^2\,d\pi(q)=0,
+\end{equation}
+including zero at $|\ell(\chi)|=1$. The companion uniform
+small-phase criterion proves this for all ordinary leg-ratio laws,
+as well as the same-scale laws of differences of two norm ratios.
+
+\begin{theorem}\label{thm:transfer}
+Let $F_n:B\to\mathcal H$ be measurable fields in a separable
+Hilbert space with $\|F_n(b)\|\le1$. Assume
+\[
+              \|F_n\circ T_d-F_n\|_{L^2(\beta)}\to0
+                               \qquad(d\in D).
+\]
+Suppose there is an invariant probability $\lambda\ll\xi$ with
+\[
+            \int\|F_n(b)-F_n(b')\|^2\,d\lambda(b,b')\to0.
+\]
+Then for every admissible $\mathcal D$,
+\begin{equation}\label{eq:transfer}
+      \sup_{\pi\in\mathcal D}\int
+            \|F_n\circ T_q-F_n\|_{L^2(\beta)}^2\,d\pi(q)
+                         \longrightarrow0 .
+\end{equation}
+\end{theorem}
+
+We use the graph and convolution lemmas, ergodicity of the
+reference action, the unitary criterion, and the metric
+comparison in the companion sections
+\emph{Unitary lifts of the Euler variables} and
+\emph{Uniformity in the unitary criterion}.
+Here is the notation. Write $\mathcal C$ for the product of
+the real, local unit and valuation spaces used there,
+$j(q)=(\log q,(q p^{-v_p(q)})_p,(v_p(q))_p)$ for the
+diagonal map and $\nu$ for the Euler-variable law of the leg
+ratio. For a commuting measure-preserving automorphism $S$
+of $A$ set
+\[
+                  m_S=\int\beta_{S u}\otimes\beta_u\,
+                                     d\alpha(u).
+\]
+The graph lemma gives $\xi=\int m_{S_c}\,d\nu(c)$.
+For the triple sum law $\omega=\nu^{*3}$ we have $\omega\ll m$
+where $m$ is the product reference of the convolution lemma,
+equivalent to a probability $m_0$ with Gaussian real coordinate.
+The nonsingular translations by $j(D)$ act ergodically on
+$(\mathcal C,m)$. The characters on the pretentious spectrum
+$\mathscr P$ have Euler realizations $\Phi_\chi(c)$, and
+\[
+             \|\Phi_\chi-1\|_{L^2(m_0)}\to0
+                  \quad\Longrightarrow\quad |\ell(\chi)|\to1 .
+\]
+
+\begin{proof}
+It suffices to work along any subsequence on which the left
+side of \eqref{eq:transfer} is bounded below and to derive a
+contradiction. Pass further so the integrals against $\lambda$
+are summable. Say $S$ admits a coupling if there is an invariant
+probability $\lambda_S\ll m_S$ for which
+\[
+                  \int\|F_n(b)-F_n(b')\|^2\,d\lambda_S\to0
+\]
+along this subsequence. Both marginals equal $\beta$ by
+absolute continuity and ergodicity. The automorphisms admitting
+couplings are closed under inversion by swapping endpoints,
+and under composition by conditionally independent sampling
+over the shared point. For the latter the squared error is
+at most twice the sum of the two squared errors, and absolute
+continuity follows by integrating the densities over the
+middle fibre. Countable convex mixtures over a common $S$
+are allowed by the uniform bound. Each $T_dS$ admits a coupling
+if $S$ does, by translating the first coordinate and using
+almost invariance at the fixed time $d$.
+
+For a set of positive $\nu$-measure, $S_c$ admits a measurably
+chosen coupling obtained by restricting $d\lambda/d\xi$ to
+$m_{S_c}$ and normalizing. Indeed the density is invariant
+there almost surely and has positive finite mass for a
+positive fraction of parameters. Summability and Fubini give
+the limiting error condition for almost every such parameter.
+
+\smallskip
+\emph{The identity couplings.}
+The identity admits a coupling by inversion and composition.
+Choose an identity coupling of maximal support by taking a
+countable convex combination realizing the essential union of
+all such supports relative to $m_1$. Write $E(b,b')$ for
+the indicator of its positive density. The proof of the
+vertical quotient construction applies with the trivial group
+and the present family of couplings. We give the details to
+account for the asymptotic restriction on this family.
+
+Symmetry and transitivity of $E$ under conditional products
+follow by taking inverses and composing the maximal coupling
+with itself. Its section mass given $b$ over the fibre at
+$p(b)$ is positive by the first marginal, and constant by
+ergodicity. The sections are equal on related pairs and
+disjoint otherwise modulo null sets by symmetry and
+transitivity on triples. Code the sections by integrals against
+a countable generating algebra together with $p(b)$. Then
+equality of codes is $E$ on the conditional product.
+Each observed code is a conditional atom of the same positive
+mass, so the codes give a factor $C$ of $B$ finite over $A$.
+
+Every admitting $S$ has a unique induced automorphism of $C$
+through the coupling. In fact, for two independent realizations
+of possibly different couplings over the same $u$, say
+$(b,b')$ and $(d,d')$, one has
+\[
+             E(b',d')=1\quad\Longrightarrow\quad E(b,d)=1 .
+\]
+This follows by composing the first coupling, the maximal
+identity coupling and the inverse of the second, using
+positivity of the densities and Fubini. Every source atom
+has positive probability. Thus the target code is determined
+by the source code independently of the coupling. Inversion
+gives the inverse map, and composition through a shared middle
+point proves compatibility with products. The given $T_d$
+on $C$ is induced, by translating an identity coupling at
+one endpoint. These maps commute with $D$ and are measurable
+for measurable families of couplings by conditioning on
+the source code with the parameter retained.
+
+Compose the induced maps for three independent parameters
+from the positive subset above. Their product depends only on
+the sum almost surely, by uniqueness and the Euler composition
+identities. Indeed disintegrate the triples over their sum,
+then compare two conditionally independent realizations using
+the same base automorphism. The resulting operators on $L^2(C)$
+are a measurable family of unitaries, and composition with
+the lift of $T_d$ gives the compatibility under translation
+by $j(d)$ on every overlap of the sum law and its translates.
+The sum law is absolutely continuous with respect to $m$.
+On its positive-density set the unitary criterion now gives
+entirely pretentious spectrum on $C$. Since $C$ is a factor
+of $B$ containing $A=\mathcal P(B)$, this proves $C=A$.
+
+In particular the maximal identity coupling has positive density
+almost everywhere for $m_1$. Its squared errors tend to zero
+also for $m_1$, by the uniform bound and absolute continuity.
+The conditional variance identity gives
+\[
+        \|F_n-\E(F_n\mid A)\|_{L^2(\beta)}^2
+                  =\tfrac12\int\|F_n(b)-F_n(b')\|^2\,dm_1\to0 .
+\]
+Replace $F_n$ by its conditional expectation on $A$, which
+preserves the claimed estimates by the fixed marginals.
+For each admitting $S$ its coupling now implies precisely
+$\|F_n\circ S-F_n\|_{L^2(\alpha)}\to0$.
+
+\smallskip
+\emph{Uniformity on the time laws.}
+Let $\sigma_n$ be the spectral measure of the new $F_n$ as a
+vector in $L^2(A;\mathcal H)$. It is supported on $\mathscr P$
+and has total mass at most one. For $m$-almost every $c$ in
+the positive-density set of the preceding triple sum law,
+composition and the Euler formula give
+\[
+       \int|\Phi_\chi(c)-1|^2\,d\sigma_n(\chi)
+                    =\|F_n\circ S_c-F_n\|_2^2\longrightarrow0 .
+\]
+Use Fubini with the countably many measures $\sigma_n$ for the
+choice of phases. The same limit holds on every translate by
+$j(d)$ by almost invariance at $d$, the identity
+$\Phi_\chi(c+j(d))=\chi(d)\Phi_\chi(c)$ and nonsingularity.
+The union of these translates has full measure by ergodicity
+of the reference action. Dominated convergence for $m_0$ yields
+\[
+                  \int\|\Phi_\chi-1\|_{L^2(m_0)}^2\,
+                                       d\sigma_n(\chi)\to0 .
+\]
+By the metric comparison and \eqref{eq:admissible} this
+implies \eqref{eq:transfer} by the spectral theorem, a
+contradiction.
+\end{proof}
+
+\begin{remark}
+The same proof works if the couplings with vanishing error
+are supplied over a positive-measure set for any fixed signed
+sum of independent Euler variables, with measurable choices.
+Use the reference measure for the corresponding triple sum.
+The convergence over the original coupling in the statement
+is needed only to obtain these choices along a subsequence.
+\end{remark}
+
+\section{Concentration after recording the inner automorphism}
+
+Let $G$ be a countable discrete group and $h(q,b)$ a measurable
+$G$-valued pullback cocycle, so
+$h(qt,b)=h(q,b)h(t,T_q b)$. Suppose that for each fixed $x\in G$
+the laws of $h(s,b)x h(s,b)^{-1}$ are tight uniformly over
+$s\in D$. The inverse conjugations have the same property by
+invariance of $\beta$. Assume an invariant probability on
+$(b,b',z)$ with $z\in G$, pair law absolutely continuous with
+respect to $\xi$ and action
+\[
+ (b,b',z)\longmapsto
+ (T_q b,T_q b',h(q,b)^{-1}z h(q,b')) .
+\]
+The proof also applies if measurable invariant marks are supplied
+over a positive fraction of any fixed signed sum of Euler variables,
+as in the remark above.
+
+\begin{theorem}\label{thm:concentration}
+For every admissible family $\mathcal D$ the laws of
+\begin{equation}\label{eq:variation}
+                 h(s,b)^{-1}h(s,T_q b)
+\end{equation}
+are tight for $(q,b)\sim\pi\otimes\beta$, uniformly in
+$\pi\in\mathcal D$ and $s\in D$.
+
+There is an ergodic probability extension $X$ of $B$ on which one
+has a coordinate $c\in\overline{\operatorname{Inn}(G)}$
+with action
+\[
+             (b,c)\longmapsto
+       (T_q b,\operatorname{Ad}_{h(q,b)^{-1}} c),
+\]
+using the pointwise topology on $\operatorname{Aut}(G)$ and
+$\operatorname{Ad}_g(x)=gxg^{-1}$. On this extension the
+pullback cocycle $u(q,b,c)=c^{-1}(h(q,b)^{-1})$ has a
+deterministic center $g(q)\in G$ such that $g(q)^{-1}u(q,b,c)$
+is tight uniformly over every admissible family of time laws.
+The same assertion holds for the other order of taking the
+quotient. No finite-defect assertion is made for $g$ in this
+theorem.
+\end{theorem}
+
+\begin{lemma}\label{lem:fields}
+Suppose $C\subseteq G$ is a set whose conjugations and inverse
+conjugations take each fixed element into a finite set.
+For any finite $F\subset G$ and $\epsilon>0$, there is a map
+$v:C\to\ell^2(G)$ of unit vectors and a finite $L\subset G$
+such that for $x,y\in C$,
+\[
+  x^{-1}y\in F\ \Longrightarrow\ \|v(x)-v(y)\|<\epsilon,
+  \qquad x^{-1}y\notin L\ \Longrightarrow\ v(x)\perp v(y).
+\]
+\end{lemma}
+\begin{proof}
+Put $H=\langle F\rangle$. The elements of $C^{-1}C\cap H$
+act on the finite generating list of $H$ by only finitely
+many possibilities. Thus they belong to $R Z(H)$ for a fixed
+finite set $R\subset H$ of distinct coset representatives,
+where $Z(H)$ is the center. Choose an anchor $x_0\in C$ in
+each left $H$-coset meeting $C$. Every $x$ in that part of
+$C$ has a unique expression $x=x_0 r_x z_x$ with $r_x\in R$
+and $z_x\in Z(H)$. Choose a finite nonempty subset $P$ of the
+abelian group $Z(H)$ which is sufficiently F{\o}lner for
+the finite list $(R^{-1}R)^{-1}F\cap Z(H)$. Such sets can
+be taken as boxes times the finite torsion group in the
+subgroup generated by that list. Use
+$v(x)=|P|^{-1/2}1_{x_0 z_x P}$. A tested difference in $F$
+has the same anchor and $z_x^{-1}z_y$ in the indicated list.
+Positive overlap of two supports requires the same anchor
+and $x^{-1}y\in R^{-1}R P P^{-1}$. This proves the result.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:concentration}]
+The hypothesis on conjugations allows a choice $C_n\subset G$
+such that $h(s,b)\in C_n$ with probability at least $1-1/n$
+uniformly in $s$, with the property of Lemma~\ref{lem:fields}.
+Indeed truncate both conjugation images of every element of
+a countable enumeration with summable error bounds. This is
+also tightness of $\operatorname{Ad}_{h(s,b)}$ as automorphisms.
+A family with all the indicated finite bounds has compact closure
+by diagonal extraction in both directions.
+
+For the marked law, $h(s,b)^{-1}h(s,b')$ is tight uniformly in
+$s$. In fact the variables $z$ and $z'=h(s,b)^{-1}zh(s,b')$
+have the same law and
+\[
+        h(s,b)^{-1}h(s,b')
+         =\operatorname{Ad}_{h(s,b)^{-1}}(z^{-1}) z'.
+\]
+Use tightness of the conjugations and of the two group variables.
+The same tightness holds if $b'=T_d b$ for a fixed $d\in D$,
+using instead
+\[
+    h(s,b)^{-1}h(s,T_d b)=
+        \operatorname{Ad}_{h(s,b)^{-1}}(h(d,b)^{-1})h(d,T_s b).
+\]
+Both statements are unconditional bounds, so no independence
+between the factors is required. If using a marked family of
+Euler shifts, apply the first argument to its normalized mixture.
+
+Choose $F_n$ finite so that the above two differences belong
+to $F_n$ with probability at least $1-1/n$ uniformly in $s$,
+taking the first $n$ times $d$ in the second assertion.
+Use Lemma~\ref{lem:fields} on $C_n,F_n$ with error $1/n$ to get
+$v_n,L_n$, extending $v_n$ by zero outside $C_n$. If the laws
+in \eqref{eq:variation} were not tight, choose $s_n,\pi_n$
+for which the difference misses $L_n$ with probability bounded
+below. Then $b\mapsto v_n(h(s_n,b))$ satisfies
+Theorem~\ref{thm:transfer}, by the preceding two bounds and
+truncation to $C_n$ in both marginals. In the version with the
+normalized mixture, first pass to a summable-error subsequence
+to obtain the error condition almost everywhere in the Euler
+parameters. But the two translated vectors are orthogonal unit
+vectors whenever both group entries lie in $C_n$ and their
+difference misses $L_n$. This contradicts \eqref{eq:transfer}.
+
+Equip $\operatorname{Aut}(G)$ with the pointwise topology,
+a Polish group by the simultaneous graph of a permutation and
+its inverse in a countable product of countable discrete spaces.
+For the displayed skew action on $B\times\overline{\operatorname{Inn}(G)}$
+start with $\beta$ times the identity mass. Its translates are
+uniformly tight by the preceding conjugation observation. In a
+Polish probability model of $B$, take a weak subsequential
+limit of averages over a F{\o}lner sequence in $D$. It has
+marginal $\beta$ and is invariant. For this last assertion one
+may restrict to a compact subset of the base of arbitrarily
+large measure where a given $T_q$ and $h(q,\cdot)$ are continuous
+by Lusin's theorem. The translated bounded continuous tests
+there extend continuously with the same bound, so the fixed
+marginal controls the error in passing to the limit.
+An ergodic component still has marginal $\beta$ almost surely,
+by ergodicity. Use any such component, with law $\lambda_X$.
+
+Write $x=(b,c)$, $g_s=h(s,b)$ and put
+$a(q,x)=c^{-1}(h(q,b))$. A direct computation gives
+\[
+     a(qs,x)=a(q,T_s x)\,a(s,x),\qquad
+     a(q,x)^{-1}a(q,T_s x)
+                   =c^{-1}\big(h(s,T_q b)g_s^{-1}\big).
+\]
+Indeed $g_s h(q,T_s b)=h(q,b)h(s,T_q b)$. The second
+displayed difference is tight uniformly in $s$ and the
+specified time laws of $q$, by \eqref{eq:variation}, tight
+conjugations by $g_s$ and the fixed marginal of $c$.
+The inverse $u=a^{-1}$ is a pullback cocycle. Its corresponding
+differences $u(q,x)^{-1}u(q,T_s x)$ are tight as well, since
+the conjugations by $a(q,x)$ are tight uniformly in all $q$
+by the original hypothesis and the fixed automorphism marginal.
+
+Average these difference bounds over $s$ along a F{\o}lner
+sequence. Ergodicity and the mean ergodic theorem give tightness
+of
+\[
+                    u(q,x)^{-1}u(q,x')
+\]
+for independent $x,x'\sim\lambda_X$, uniformly over the
+specified time laws of $q$. For each fixed $q$ this passage
+uses tests on the countable values of $u(q,\cdot)$ and
+truncation in its two fixed marginals. Then integrate by
+dominated convergence for each time law, retaining the same
+finite bounds for every law.
+
+Fix increasing finite sets $E_j$ exhausting $G$. Choose $g(q)$
+to be the first group element in an enumeration for which
+$g(q)E_j$ carries more than half the law of $u(q,x)$, taking
+the least possible $j$ first. For any $\delta<1/2$, except
+on a set of times of arbitrarily small probability uniformly
+over the prescribed family, some $dE_J$ carries at least
+$1-\delta$ of the law for a common $J$. This follows by
+conditioning on $q$ in the independent difference bound, then
+averaging over the first sample. The selected $g(q)E_j$ must
+intersect this set and $j\le J$, so $g(q)^{-1}dE_J$ is
+contained in $E_J E_J^{-1}E_J$. This yields the desired
+tightness, and works with the same selection for all families.
+One may reverse the order using the tight conjugations by
+$u(q,x)$. This proves the theorem.
+\end{proof}
+
+In a group with finite conjugacy classes the conjugation
+hypothesis holds for every cocycle and the automorphism closure
+used above is compact. In general the extension in the theorem
+is useful because the formula for $a(q,T_s x)$ compares the
+two sampled group elements in a common frame. Omitting this
+coordinate would leave a conjugation by $h(s,b)$ on a moving
+element.
+\end{document}
