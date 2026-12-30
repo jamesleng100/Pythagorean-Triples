@@ -1,0 +1,122 @@
+% Verification worker, 30 December 2026, 16:17 UTC.
+\section{Cubes and comparison of the two widths}
+
+Write $\Omega=\{0,1\}^r$, $\sigma_\omega=(-1)^{|\omega|}$
+and $x_\omega=x+\omega\cdot h$.
+We will use the following consequence of a cut bound.
+If the kernel in Theorem~\ref{thm:vpinv} has cut norm
+at least $\gamma$, and $0<\Delta\le1$ with
+$N\Delta\to\infty$, a proportion at least
+$c=c(r,\gamma)>0$ of the choices
+\[
+       x\in\mathcal I_N,\qquad h_i\in[-\Delta,\Delta]\cap N^{-1}\Z
+\]
+satisfy $x_\omega\in A$ for every $\omega$ and
+\begin{equation}\label{eq:vpcube}
+      \left|\E_{y\in\mathcal I_N} w(y)
+        e\!\left(\sum_{\omega\in\Omega}
+                     \sigma_\omega\frac{U_{x_\omega}-V_y}{x_\omega+y}
+                                            \right)\right|\ge c .
+\end{equation}
+Here one may use $w=\one_B$, or $w=1$ if $V$ is
+extended arbitrarily outside $B$.
+
+To see this, put the first index on a cyclic grid of
+length $(4r+4)N$ with zero extension, and use the
+second-row measure $w(y)$ of mass at most one. Absorb
+the second row weight, including any extra indicator,
+by Cauchy--Schwarz. Apply the usual repeated
+Cauchy--Schwarz estimate, at each step averaging the
+current first variable over translations by the grid
+in $[0,\Delta]$ before squaring and expanding.
+Translation invariance makes each new increment
+the difference of two independent such shifts. Their
+laws are bounded by three times the uniform laws above.
+The cyclic enlargement prevents wrap-around on
+contributing cubes. The polynomial in the exponent
+disappears by the $r$th difference in $x$. Bound each
+product of first row weights by one after taking the
+absolute value of the inner average. The original cut
+bound to the power $2^r$, times a positive constant
+depending only on $r$, is at most the mean with the
+cube restrictions of this absolute value. This proves
+\eqref{eq:vpcube}.
+
+\begin{lemma}\label{lem:vpspread}
+Suppose $1\le H=o(N^r)$ and $|V_y|\le H$ on $B$.
+Under the cut hypothesis of Theorem~\ref{thm:vpinv},
+at least one $x\in A$ satisfies $|U_x|\le C_{r,\gamma}H$
+for all sufficiently large $N$.
+\end{lemma}
+
+\begin{proof}
+Take $w=1$, extending $V$ by zero, and use
+$\Delta=\epsilon H^{-1/r}$ in \eqref{eq:vpcube}.
+The part of the phase involving $V_y$ is bounded by
+$O_r(H\Delta^r)=O_r(\epsilon^r)$ by the difference
+formula for a smooth function. Choose $\epsilon$
+small enough to retain an absolute average at least
+$c/2$ after removing this part.
+
+By \eqref{eq:vposc} the numerator coefficients of
+\[
+                  \sum_{\omega}\sigma_\omega
+                               \frac{U_{x_\omega}}{x_\omega+y}
+\]
+over the product denominator are bounded by a fixed
+constant on all these cubes. Indeed an unbounded sequence
+could be made to diverge while remaining $o(N^r)$.
+All Laurent coefficients at infinity through any fixed
+order are therefore bounded as well. In particular
+expanding about $y+x_{\mathbf1}=\infty$ gives
+\[
+      \left|\sum_\omega \sigma_\omega U_{x_\omega}
+                        (x_{\mathbf1}-x_\omega)^r\right|\ll 1.
+\]
+For at least one fixed participating $x$, on a set
+of increment tuples of density bounded below,
+\begin{equation}\label{eq:vpinterp}
+     \left|\sum_\omega \sigma_\omega\frac{U_{x_\omega}}H
+           \left(\sum_{i:\omega_i=0} t_i\right)^r\right|\ll 1,
+                 \qquad t_i=H^{1/r}h_i .
+\end{equation}
+
+We give the interpolation detail that permits arbitrary
+dependence of $U$ on its input. The dense set of tuples
+contains a complete product of $r+1$ choices per
+coordinate with the $t_i$ in each coordinate separated
+by a fixed positive constant. Indeed draw $r+1$ choices
+independently in each direction. Successive Jensen
+inequalities bound the probability that every resulting
+tuple belongs to the set below by its density to the
+power $(r+1)^r$. Tuples with two choices in one
+coordinate closer than $\eta$ have probability
+$O_{r,\epsilon}(\eta)+o(1)$, so choose $\eta$ small.
+
+On this product apply in each coordinate the linear
+functional extracting the linear coefficient from
+polynomials of degree at most $r$ by interpolation.
+The norms are bounded in terms of the separation and
+$r$. For $\omega\ne0$ the factor $U_{x_\omega}$ only
+uses coordinates where $\omega_i=1$. The degree $r$
+polynomial multiplying it uses strictly fewer than $r$
+other coordinates. Every monomial has exponent at
+least two in some such coordinate, so the corresponding
+functional kills it. The term for the all-ones corner
+is already zero. At $\omega=0$ the extracted coefficient
+is $r! U_x/H$. The boundedness of \eqref{eq:vpinterp}
+on the whole product proves the claim.
+\end{proof}
+
+It follows in particular that for every $\delta,\eta>0$
+and every one-bounded $b$, the proportion of rows with
+\[
+   |U_x|>D H,\qquad
+   \left|\E_y \one_B(y)b(y)
+        e\!\left(Q(x,y)+\frac{U_x-V_y}{x+y}\right)\right|\ge\eta
+\]
+is below $\delta$ for sufficiently large fixed $D$ and
+all late $N$. Otherwise use exactly these rows as $A$ and
+align their phases to obtain cut norm at least $\delta\eta$,
+contradicting Lemma~\ref{lem:vpspread}. We will also
+use this consequence in the opposite direction.

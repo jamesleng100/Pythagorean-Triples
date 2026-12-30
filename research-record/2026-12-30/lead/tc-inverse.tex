@@ -1,0 +1,128 @@
+% 2026-12-30. Conditional four-cycle argument on the dual fibres.
+\section{A conditional inverse and a choice of section}
+
+Fix one scalar combination $\eta$. In this section no
+period hypothesis is needed. In the fibre $K_z$ write
+$\ell_d(x)=x_d$ and $X_d=d\ell_d$, with $X_d$ now a
+linear map, not the value of the random label. The shift
+$R_d x=(x_{ad})_{a\in D}$ identifies $K_z$ with
+$K_{S_dz}$, by equivariance of the conditional laws.
+The linear maps used below are finite rational combinations
+of coordinates. Equality on $K_z$ is measurable, for instance
+by testing vanishing almost surely on differences of two
+independent conditional draws. All arguments with these
+fibres can be read in the countable list of such expressions
+modulo equality.
+
+Take the counting extension of $Z$ by the polynomials
+$P(t)=at^2+bt+c$ interpolating any three of
+\[
+                          (\pm d,X_d),\qquad d\in D
+\]
+with distinct abscissae. Identify identical polynomials.
+Its measure-preserving maps are
+\begin{equation}\label{eq:tctrans}
+        V_d(z,P)=(S_dz,P^{(d)}),\qquad
+        P^{(d)}(t)=d^{-1}P(dt)\circ R_d^{-1}.
+\end{equation}
+These maps transport the lists of polynomials bijectively.
+Use $\Pi$ for the projection onto the pretentious spectrum
+on this space. We recall from \af, Section 2, that, writing
+$M_J f=\E_{d\in J}f\circ V_d$,
+\[
+ \|M_{[N]}(1-\Pi)f\|_2\to0,\qquad
+ \|M_I f\|_2^2\to\|\Pi f\|_2^2
+\]
+for all $L^2$ functions, with the second limit in
+successive limits. Here pretentious means
+$\sum_p|\chi(p)-\psi(p)p^{it}|^2/p<\infty$ for some
+Dirichlet character $\psi$ and $t\in\R$. In particular
+$\Pi$ is positivity preserving by the polarized grid
+identity. Its range is characterized by
+\begin{equation}\label{eq:tcdist}
+            \E_{m,n\in I}\|f\circ V_m-f\circ V_n\|_2^2\to0 .
+\end{equation}
+
+Enumerate the sections $A_i$ requiring $P(1)=X_1$ and
+$P(p)=X_p$ for three specified distinct positive rational
+multipliers $p$, taking every such triple. Put
+\[
+ F(z,P)=\sum_i 2^{-i}\Pi\one_{A_i}(z,P),\qquad
+ G=\{z:\exists P,\ P(1)=X_1,\ F(z,P)>0\}.
+\]
+Here and later enumerations start at one. The sum converges
+in $L^2$ and $F\ge0$.
+
+\begin{proposition}\label{prop:tcinverse}
+Consider the integrated cut norm on $[N]^2$ of
+\begin{equation}\label{eq:tccut}
+                   w_{mn}(z)e(W_{mn}(\eta)).
+\end{equation}
+This is the integral over $y$ of the supremum of the
+absolute row average against all products $f_m g_n$
+with $|f|,|g|\le1$. The weights $w$ are arbitrary
+one-bounded functions of $z$ for each pair.
+\begin{enumerate}[label=(\roman*)]
+\item If both indices are restricted to visits to
+$Z\setminus G$, the norm tends to zero uniformly in $w$.
+\item Suppose at each site one selects at most one
+polynomial with $P(1)=X_1$ and $b\ne0$.
+Keep only pairs where both selections, transported back
+by \eqref{eq:tctrans}, are identical. Then the norm
+again tends to zero.
+\end{enumerate}
+These conclusions hold on each fixed grid and are
+preserved by further endpoint restrictions on extensions.
+\end{proposition}
+
+\begin{proof}
+Call a polynomial large if it has at least $\alpha N$
+hits on each side of the array, for some fixed $\alpha>0$.
+A row hit means $P(m)=X_m$, a column hit $P(-n)=X_n$.
+Delete all rectangles of hits of large polynomials.
+The cut norm of the remaining matrix in \eqref{eq:tccut}
+is at most $(2\alpha+6/N)^{1/4}$ after integration.
+Indeed expand the four-cycle upper bound as in \af,
+Lemma 1.2. Conditional integration on the coset gives
+zero unless the linear part of the alternating sum
+vanishes on $K_z$. A nonzero rational linear map to
+$L$ cannot vanish at evaluation at $1$ on the whole
+subgroup, since all rational multiples of its arguments
+are available. Hence for four distinct indices the
+linear ordinates must lie on a single quadratic at
+$m,m',-n,-n'$. The coset displacement can only add
+a scalar of modulus one. Fixing three indices leaves
+at most $\alpha N$ choices for a fourth on the side
+with few hits, giving the stated estimate.
+
+There are at most $8\alpha^{-3}$ large polynomials by
+counting triples of row hits. In case (ii) equality of
+selections is an average of row products, using independent
+fair signs as in \af, Section 6. Thus this mask contracts
+the cut norm of the remaining matrix. On any deleted
+rectangle with polynomial $Q$, indices selecting a common
+starting $P$ occur at most twice as rows if $P\ne Q$,
+and at most twice as columns if $P=Q$ since $P$ is
+not even. Their total contribution over all selections
+is at most $2N$ entries per rectangle. Now let $\alpha$
+tend to zero.
+
+In case (i), if the norm does not vanish, fix $\alpha$
+small enough. For a positive proportion of $z$ along
+a subsequence some deleted rectangle has $\gg N$ row
+hits in $Z\setminus G$. The finite divisor argument
+in \af, Theorem 2.1, then gives a fixed $i$ with
+$\|M_{[N]}\one_{A_i'}\|_2$ bounded away from zero, where
+$A_i'=A_i\cap\{z\notin G\}$. Indeed, a dense set of
+row hits contains $\gg N$ indices admitting three hits
+at multipliers from one fixed finite list of triples.
+At the witnessing polynomial the section mean counts all
+those indices. But
+\[
+       0=\langle\one_{A_i'},F\rangle
+                     \ge 2^{-i}\|\Pi\one_{A_i'}\|_2^2
+\]
+contradicts the ordinary spectral estimate. The fixed
+grid conclusion follows by domination in $[2N]$.
+\end{proof}
+

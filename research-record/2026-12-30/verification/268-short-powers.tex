@@ -1,0 +1,187 @@
+% Verification worker, 30 December 2026, 16:27 UTC.
+\section{Two polynomial tests}
+
+On a single grid write $y_i$ for its $i$th point, with
+$y_i=i/M+O(1/M)$. Let $|v_i|\le1$ on a set $E$ of
+indices. Consider tests of the form
+\begin{equation}\label{eq:sptests}
+       \left|\E_{i\in I_0}\one_E(i)w_i
+         e\!\left(P_s(y_i)+s T\,g(y_i)v_i\right)\right|\gg1 ,
+\end{equation}
+where $I_0$ is the whole grid, $|w_i|\le1$ independent
+of $s$, and $P_s$ are arbitrary real polynomials of
+bounded degree. These inequalities are required on a
+measurable set of $s$ of measure bounded below inside
+a fixed bounded interval. All bounds are uniform in
+the sequence under consideration.
+
+\begin{lemma}\label{lem:sptests}
+The test with $g=1$ gives a subset $E_1\subset E$ of
+density bounded below with the following property, after
+passing to a subsequence. If the test with $g(y)=y$
+holds there, with new weights and polynomials allowed,
+then
+\[
+                  v_i=P(y_i)+O(1/T)\qquad(i\in E_1)
+\]
+for an ordinary real polynomial of bounded degree and
+bounded coefficients, allowed to depend on the grid.
+\end{lemma}
+
+\begin{proof}
+Put $f_i=\lfloor T v_i\rfloor$. In either test replace
+$T v_i$ by $f_i$ after restricting $s$ to a sufficiently
+short fixed interval retaining a fixed positive measure.
+Indeed absorb the fractional-part phase at the centre
+into $w_i$ with arbitrarily small error.
+
+Let $d$ exceed the degree in the first test by one.
+By $d$ applications of Cauchy--Schwarz the $2^d$th
+power of the modulus is bounded up to a fixed constant
+by the $2^d$th power of the $U^d$ norm of
+$\one_E(i)w_i e(s f_i)$, on a cyclic group of prime order
+between $8d|I_0|$ and $16d|I_0|$ with zero extension.
+Indeed every supported cube lifts to an integer cube,
+where the polynomial phase disappears. Integrate
+over a bounded interval with integral endpoints
+containing the parameter set. By orthogonality a
+positive proportion of all cubes have all vertices
+in $E$ and alternating sum of the $f_i$ equal to zero.
+
+Use \Mn, Theorem 1.3.3, and the univariate version of
+\PR, Sections 2--3. On a subset $E_1$ of density
+bounded below, after passing to a subsequence, this gives
+\begin{equation}\label{eq:spchart}
+       f_i=F_M(t_i,X_i),\qquad t_i=i/|I_0|,\qquad
+       X_i=\log\sigma(k_i\Lambda)
+\end{equation}
+where $F_M$ is an ordinary real polynomial of bounded
+degree, $\sigma$ a fixed local section on a compact
+part of a chart of a nilmanifold $K/\Lambda$, and
+$k_i=\delta_i k_M$ a homogeneous polynomial orbit.
+Here $K$ is connected simply connected nilpotent with
+a positive rational grading and $\delta_i$ multiplies
+degree $a$ by $i^a$. The points $k_i\Lambda$ on the
+\emph{whole} grid equidistribute with Haar law
+independently of $t_i$ and any fixed residues of $i$.
+
+We detail the factorization used here and below.
+A nil-polynomial on the agreement set is a bounded-degree
+polynomial of a bounded lift of a polynomial orbit
+in a fixed presentation, by \PR, Section 2.
+Use the group of polynomial maps in one variable
+from that proof, with its lattice of maps taking
+lattice values at integers. The orbit modulo the
+lattice is evaluation at one of a bounded element
+dilated by $i$, preceded by a bounded constant.
+The descent of \PR, Section 3, factors the bounded
+element as
+\[
+                   (\delta_{1/|I_0|}c_M)\, k_M\,b
+\]
+with $c_M$ bounded, $b$ fixed rational and $k_M$ in
+a fixed graded rational subgroup $K$, with every
+nonzero rational homogeneous horizontal functional
+of degree $a$ on $\log k_M$ escaping modulo one at
+scale $|I_0|^{-a}$. Hence $\delta_i k_M$ equidistributes
+on $K$ modulo a sufficiently divisible fixed lattice
+$\Lambda$, also on intervals of fixed relative lengths
+and fixed congruence classes, by \GT, Theorem 2.9.
+Indeed a horizontal obstruction on such a progression
+would violate escape in the highest nonzero degree.
+The right rational factor is periodic modulo the
+original lattice and can be fixed by a residue class,
+with $\Lambda$ chosen to allow its conjugation.
+On that class take a compact section chart and fix
+the bounded lattice correction of the original lift
+by further restriction. There are boundedly many
+choices by compactness. The product of the smooth
+factor $\delta_{t_i}c_M$, the section, the fixed
+rational factor and lattice correction has polynomial
+coordinates, giving \eqref{eq:spchart}. Take a
+continuous cutoff $\chi$ in the chart, equal to one
+on the retained compact set and between zero and one.
+
+Subtract from $F_M$ the part independent of $X$,
+absorbing it in the second test polynomial. Let $D_M$
+be the maximum coefficient norm of the remaining part
+$F_M^\circ$. We claim $D_M$ stays bounded. Otherwise
+pass to $D_M\to\infty$ with $F_M^\circ/D_M$ tending
+coefficientwise to $F^\circ$ depending on $X$.
+Fix any sufficiently large $J$. In the second test
+take an interval of length $J/D_M$ on which the
+parameter set has relative measure bounded below.
+Rotate the sums to have positive real part and apply
+Cauchy--Schwarz in $i$ to their average, removing the
+weight and the set restriction but retaining $\chi$.
+A fixed positive fraction of pairs give difference
+sums of absolute value bounded below. Thus for some
+real $D$ with $cJ\le |D|\le J$ we have
+\begin{equation}\label{eq:sptestnil}
+       \left|\E_i\chi(k_i\Lambda)
+          e\big(P_M(i)+D t_i F^\circ(t_i,X_i)\big)\right|\gg1
+\end{equation}
+for a polynomial $P_M$ of bounded degree. Here
+$D=(s-s')D_M$, and one uses $y_i=t_i+O(1/M)$ only
+in the bounded phase, with $J$ fixed. The lower
+bound is independent of $J$. The cutoff defines the
+summand as zero wherever the section is unavailable.
+
+Apply the same homogeneous descent to the orbit
+$(k_i,(a_j i^j)_{j=1}^{d'})$ in $K\times\R^{d'}$ modulo
+$\Lambda\times\Z^{d'}$, where
+$P_M(i)=a_0+\sum_{j=1}^{d'}a_j i^j$. On a further
+subsequence its limit given $t$ and a fixed residue
+is the law of
+\[
+                    u(t)\,h\,b'
+\]
+modulo the lattice. Here $h$ is Haar on a connected
+rational subgroup $H$ modulo a sufficiently divisible
+lattice, $b'$ is fixed rational and $u(t)$ is smooth.
+The projection $H\to K$ is onto since the first
+coordinate has independent Haar law. Indeed a proper
+connected rational subgroup gives a lower-dimensional
+closed orbit of Haar measure zero.
+
+The conditional expectation of the torus character
+$e(\sum_j z_j)$ given the first coordinate $k\Lambda$
+in this law is zero or a multiple of a horizontal
+character of $K/\Lambda$. The multiplier has modulus at
+most one and the character is independent of $t$.
+To verify this, left translations by $H$ force vanishing
+unless the character kills the kernel of $H\to K$.
+Otherwise its restriction factors through a character
+$\xi$ of $K$. Left translation by any $k_0$ of the
+first coordinate multiplies the conditional expectation
+by $\xi(k_0)$, since conjugation by $u(t)$ does not
+change a character. Thus on lifting to $K$ and
+dividing by $\xi$ one gets an almost everywhere constant
+function by translation invariance. A nonzero multiple
+requires $\xi$ trivial on $\Lambda$.
+
+Passing to a limit of $D$ in \eqref{eq:sptestnil}, we
+therefore obtain a bound below independent of $J$ for
+\[
+   \int_0^1 \left|\int \chi(\exp(X)\Lambda)
+               e\big(D t F^\circ(t,X)+\ell(X)\big)\,dX\right|dt ,
+\]
+on the fixed section domain, for some linear form $\ell$.
+Here Haar measure in logarithmic coordinates is a fixed
+multiple of Lebesgue measure. This integral tends to zero
+uniformly in $\ell$ as $|D|\to\infty$. Indeed along any
+sequence normalize the phase by $\max(|D|,\|\ell\|)$
+and pass to limits of the coefficients. The limiting
+polynomial depends on $X$ for almost every $t$, since
+$t F^\circ(t,X)$ has a nonzero mixed term. For each
+such $t$ the inner integral tends to zero by polynomial
+oscillation, by approximation with smooth weights and
+integration by parts off the critical set. This
+contradicts arbitrarily large $J$.
+
+Thus $F_M$ differs on the chart by $O(1)$ from a
+polynomial in $t$ alone. Dividing by $T$ gives the
+required approximation. The degree is bounded and
+the coefficients in $y$ are bounded by interpolation
+on a fixed number of separated points in $E_1$.
+\end{proof}

@@ -1,0 +1,176 @@
+% Simplification worker, 2026-12-30 16:17 UTC.
+% Follows squares-narrow-minimum.tex.
+\section{Short progressions and simultaneous return}
+
+Let $j\to\infty$, and take the progression
+\[
+ I=[N,(1+1/j)N]\cap(m_0+L\Z),\qquad
+              M=\frac{N}{jLq},\qquad j^{20}=o(M)
+\]
+with positive integers $L,q$. Label a row $m$ by
+$(m-m_0)/L\bmod q$. Say a kernel separates by classes
+if on each label pair it is a product of two one-bounded
+row functions, with the functions allowed to depend on
+both labels. Use uniform averages on $I$ and write
+$\|K\|_{\rm cut}=\sup_{|f|,|g|\le1}|\E_{m,n} f(m)g(n)K(m,n)|$.
+
+\begin{corollary}\label{cor:narrowgrid}
+Suppose real arrays $Y_m,Z_n$ satisfy
+\[
+             \max|Y_m|+\max|Z_n|=o(N^2/(Lq))
+\]
+and $W$ separates by classes. If
+\[
+   \left\|\one_A(m)\one_B(n) W(m,n)
+                  e\!\left(\frac{Y_m-Z_n}{m+n}\right)
+                                \right\|_{\rm cut}\ge\gamma>0 ,
+\]
+then a polynomial $P$ of degree at most two satisfies
+\[
+    |Y_m-P(m)|\ll_\gamma N j^{21},\qquad
+    |Z_n-P(-n)|\ll_\gamma N j^{21}
+\]
+on subsets of $A,B$ respectively of densities
+$\gg_\gamma1$ in $I$.
+\end{corollary}
+
+\begin{proof}
+Let $x=j(m-N)/(m+N)$ and $y=j(n-N)/(n+N)$. Put
+$T=j^2$,
+\[
+      U_m=-\frac{(1-x/j)^2 Y_m}{2Nj},\qquad
+      V_n=-\frac{(1-y/j)^2 Z_n}{2Nj}.
+\]
+Up to separate row terms the real phase is
+$(U_m y-V_n x)/(1-xy/T)$, by the identity
+\[
+   \frac{2N}{m+n}
+    =1-\frac{x}{j}
+       -\frac{(1-x/j)^2 y/j}{1-xy/T}
+\]
+and its transpose. We have $\max|U_m|+\max|V_n|=o(M)$.
+
+In each class replace the $x$ points by disjoint
+intervals $[x,x+c_0/M)$ for a small absolute $c_0>0$,
+and likewise for $y$. This is possible in $[0,1]$ since
+the spacing in a class is comparable to $1/M$. Give the
+labels uniform law, retaining the row functions and
+weights constant on their intervals and using indicators
+of the initial sets. The error in the phase is $o(1)$
+uniformly. Thus the integral hypothesis of
+Theorem~\ref{thm:narrowinv} holds with lower bound
+$\gg\gamma$, because $|I|\sim q M$.
+
+Use that theorem on the intervals. The coefficients of
+each fitted polynomial in $x$ or $y$ are $o(M)$, by
+interpolation on three separated arguments from its
+approximation set and $T^{10}=o(M)$. We can therefore
+evaluate back at the original grid points with error
+$o(1)$. A set of large measure meets a positive fraction
+of the intervals. Undoing the normalization gives the
+assertion with
+\[
+   P(m)=-\frac{j}{2N}
+     \big(a j(m^2-N^2)+b(m+N)^2+c(m-N)^2\big).
+\]
+Indeed replacing $m$ by $-n$ interchanges $b,c$ in this
+formula.
+\end{proof}
+
+\begin{theorem}\label{thm:narrowreturn}
+Let $P_m$ be arbitrary real row polynomials of bounded
+degree for which $W(m,n)=e(P_m(n)-P_n(m))$ separates
+by classes. Let $\max |Y_m|=o(N^2/(Lq))$ and put
+\[
+               R(m,n)=W(m,n)
+                         e\!\left(\frac{Y_m-Y_n}{m+n}\right).
+\]
+For every $\epsilon>0$ and every set $A\subset I$ of
+density bounded below, there is, on a subsequence, a
+set $A'\subset A$ still of density bounded below such that
+\[
+       \|\one_{A'}R\one_{A'}\|_{\rm cut}=o(1)
+        \qquad\text{or}\qquad
+       \sup_{m,n\in A'}|R(m,n)-1|<\epsilon .
+\]
+For a fixed finite list of such phases, with common
+progression and labels, the lower limit of the probability
+of $m,n\in A$ and all the exponentials within $\epsilon$
+of one is positive.
+\end{theorem}
+
+\begin{proof}
+Suppose the restricted cut norm stays bounded below on
+a subsequence. Apply the preceding proof with $Z=Y$.
+Using only the first-row approximation we get a subset
+$A_0\subset A$ of large density on which
+\[
+         U_m=a x+b+c x^2/T+u_m,\qquad |u_m|\ll T^{10}.
+\]
+Use this same approximation on both rows. Removing
+separate phases, including $b(y-x)$, leaves $W$ times
+the exponential of
+\begin{equation}\label{eq:narrowrem}
+          \Delta\,\frac{xy(x-y)}{1-xy/T}
+                    +\frac{u_m y-u_n x}{1-xy/T},
+                     \qquad \Delta=(c-b)/T .
+\end{equation}
+By the coefficient bounds above $|\Delta|=o(M)$.
+
+If $|\Delta|\ge T^{100}$ we have cut convergence to zero
+on $A_0$. To verify it, pass to intervals as before,
+with uniform phase error $o(1)$, and fix the pair of
+labels. The function $\psi(x,y)=xy(x-y)/(1-xy/T)$
+has $\partial_x\partial_y^2\psi=-2+O(1/T)$ on the unit
+square. Cauchy--Schwarz and the one-dimensional
+second derivative estimate therefore bound the cut
+norm of $e(\Delta\psi)$ there by $O(|\Delta|^{-1/4})$.
+Indeed the inner correlation for $x,x'$ is
+$O((|\Delta||x-x'|)^{-1/2})$, and the singularity is
+integrable. For the second term in \eqref{eq:narrowrem}
+divide each row interval $[0,1]$ into $O(T^{11})$ pieces
+of length at most $T^{-11}$. On each rectangle freeze
+the two arguments of the smooth multipliers, retaining
+$u_m,u_n$ as arbitrary row functions. This costs $O(1/T)$
+uniformly and leaves separate phases. Summing the cut
+bounds gives $O(T^{22}|\Delta|^{-1/4})=o(1)$, uniformly
+in the labels. This proves the claim.
+
+Otherwise $|\Delta|<T^{100}$ on a subsequence. Write
+$t_m=j(m/N-1)$, so $x=t_m/(2+t_m/j)$ with $0\le t_m\le1$.
+Geometric expansion of the reciprocals in this identity
+and \eqref{eq:narrowrem}, for instance through order
+$220$ in each, gives $o(1)$ uniform phase error and an
+alternating polynomial of bounded degree in $t_m,t_n$
+with row coefficients. More explicitly expand the
+reciprocal of $1-xy/T$ through order $220$ first, then
+replace $x,y$ by their respective polynomial expansions.
+The first error before multiplying the coefficients is
+$O(T^{-221})$ and the second is $O(j^{-221})$.
+The separate phases in the reduction are row differences
+and are constants in the opposite argument. Thus the
+whole exponent is $Q_m(n)-Q_n(m)$ up to $o(1)$ for
+polynomials of a fixed degree bound, including the
+given $P_m$. Reindex $I$ by consecutive integers.
+Apply Theorem 1.1 of
+\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/bf5eb6f263cfd9c894b2b91c7d955847f6b8b5ee/polynomial-rows.pdf}{\emph{An inverse theorem
+for an alternating array of row polynomials}} on $A_0$,
+with tolerance $\epsilon/2$. This proves the dichotomy.
+
+For the last assertion, a sequence with return tending to
+zero would permit the following contradiction. Use a
+continuous nonnegative bump on the phase torus bounded by
+one, supported in the prescribed neighbourhood, with
+nonnegative Fourier coefficients summing to one and
+constant coefficient $c_*>0$. Such a bump is given by a
+normalized autocorrelation of a small ball. Retain
+finitely many frequencies omitting mass below $c_*/2$.
+Each retained integer linear combination meets the same
+hypotheses. Apply the dichotomy successively with
+tolerance $1/2$, retaining all earlier conclusions since
+the cut normalization is fixed. The mean of the bump
+with indicators of the final cell is at least $c_*/2$
+times the squared cell density minus $o(1)$, as required.
+\end{proof}
+
+\end{document}

@@ -1,0 +1,159 @@
+% Verification worker, 30 December 2026, 16:26 UTC.
+% Follow by 268--271. Uses the shrinking interval idea of the simplification worker.
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype}
+\usepackage{enumitem,xcolor,hyperref}
+\definecolor{deepblue}{HTML}{184975}
+\hypersetup{colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+ pdftitle={Polynomial growth on short reciprocal grids}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf1}
+\newcommand{\PR}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/bf5eb6f263cfd9c894b2b91c7d955847f6b8b5ee/polynomial-rows.pdf}{[P]}}
+\newcommand{\Mn}{\href{https://arxiv.org/pdf/1811.00718}{Manners}}
+\newcommand{\GT}{\href{https://arxiv.org/pdf/0709.3562}{Green--Tao}}
+\title{Polynomial growth on short reciprocal grids}
+\author{Research draft prepared with OpenAI Codex}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+On a short progression, positive cut norm for
+$e((Y_m-Z_n)/(m+n))$ forces an approximation by a
+polynomial and its reflection. The allowed ordinates
+grow as any fixed power of the grid length. We combine
+small cubes, two translation scales and a test that
+removes the dependence of a nil-polynomial on its
+nilmanifold coordinate. A final unweighted cube test
+bounds the polynomial degree independently of the
+number of approximation steps.
+\end{abstract}
+
+\section{The estimate}
+
+Write $e(t)=\exp(2\pi i t)$ and
+$\|K\|_{\rm cut}=\sup_{|a|,|b|\le1}|\E a(m)b(n)K(m,n)|$
+with the two rows independent and uniform. Put
+\[
+ I=[N,(1+1/T)N]\cap(m_0+L\Z),\qquad M=N/(TLq)
+\]
+for positive integers $L,q$, with $M,T\to\infty$ and
+$T=M^{o(1)}$. The label of $m$ is its index modulo $q$
+in the progression. A weight separates by labels if
+on each pair of labels it is a product of one-bounded
+row functions, allowed to depend on both labels.
+
+\begin{theorem}\label{thm:spinv}
+Fix $r\ge3$ integral. Suppose that
+$\max |Y|+\max |Z|\le NM^{r-2}$ and $W$ separates
+by labels. Let $Q$ be any real polynomial of degree
+at most $r-1$ in each variable. If
+\[
+   \left\|\one_A(m)\one_B(n) W(m,n)
+   e\!\left(Q(m,n)+\frac{Y_m-Z_n}{m+n}\right)\right\|_{\rm cut}
+                                               \ge\gamma>0 ,
+\]
+then for some real polynomial $P$ of degree at most
+$r+1$,
+\[
+    |Y_m-P(m)|\le NT^{C_r},\qquad |Z_n-P(-n)|\le NT^{C_r}
+\]
+on subsets of $A,B$ respectively of densities
+$\gg_{r,\gamma}1$ in $I$, for all sufficiently late grids.
+\end{theorem}
+
+\begin{corollary}\label{cor:spret}
+Suppose $\max |Y|\le NM^D$ for fixed $D$.
+Let $W=e(P_m(n)-P_n(m))$ separate by labels for real
+row polynomials of bounded degree and let $Q$ be
+alternating of bounded degree. For
+\[
+            K=W e\!\left(Q(m,n)+\frac{Y_m-Y_n}{m+n}\right)
+\]
+and every positive-density cell $A$ and $\epsilon>0$,
+there is, on a subsequence, a subcell $A'$ of density
+bounded below with either
+$\|\one_{A'}K\one_{A'}\|_{\rm cut}=o(1)$ or
+$\sup_{A'\times A'}|K-1|<\epsilon$.
+For every fixed finite list of such kernels there is
+a positive lower limit for the probability that both
+rows lie in $A$ and all values are within $\epsilon$ of one.
+\end{corollary}
+
+Use $x=T(m/N-1)$ and $y=T(n/N-1)$, on grids of mesh
+$1/M$ in $[0,1]$ for each pair of labels. Put
+$U=Y/N$, $V=Z/N$, and
+\[
+                    B(x,y)=2+(x+y)/T .
+\]
+Subtracting any polynomial $P(x)$ of degree at most $r+1$
+from $U$, and $P(-2T-y)$ from $V$, changes
+$(U-V)/B(x,y)$ by a polynomial of total degree at most
+$r$. Absorb pure terms into the row weights and the others
+into $Q$. Thus all weighted entries may be kept unchanged.
+All powers of $T$ below have exponents depending only on
+$r$, and a fixed multiplicative constant can always be
+absorbed by increasing the exponent by one.
+
+\subsection*{An oscillation bound}
+
+For a fixed number $d$ of factors take a proper fraction
+\[
+              R(y)=P(y)/\prod_{i=1}^d B(x_i,y),\qquad
+              x_i\in[0,1],\quad \deg P<d .
+\]
+Suppose the maximum coefficient of $P$ in absolute value
+is $O(M^{r-1})$. There is $a=a(d,r)$ such that if this
+maximum exceeds $T^a$, the grid mean of $e(R)$ tends
+to zero. The same holds on adding a polynomial of any
+fixed degree, with $a$ now depending on that degree.
+Indeed take a derivative of fixed order $k>r$ above
+the added degree. Its numerator has coefficient norm at
+least $T^{-O(1)}$ times the original norm. To see this
+use the coordinate $s=y/T$, in which differentiation of
+proper fractions is injective with a uniform lower bound
+in coefficient norms by compactness of the monic
+denominators. Changing variables and differentiating
+cost only fixed powers of $T$. Thus for large enough $a$
+the derivative numerator norm $D$ tends to infinity
+and is $o(M^k)$. After dividing by $D$, the derivative
+converges along subsequences to a nonzero polynomial.
+Away from short intervals about its zeros the
+$k$th derivative has fixed sign and magnitude comparable
+to $D$, so the discrete derivative test applies.
+
+For completeness this last test follows by induction.
+At order one use the geometric summation bound for
+monotone increments of fixed sign and size comparable to
+$D/M=o(1)$, dividing into boundedly many monotonicity
+intervals since all functions are rational of bounded
+degree. For $k\ge2$ choose $H$ with
+$\max(1,M/D)\ll H\ll\min(M,M^k/D)$, with both ratios
+tending to infinity. Apply Cauchy--Schwarz to averages
+of translates by $[H]$, with endpoint cost $O(H/M)$.
+For differences with $\delta H\le |h|\le H$ the derivative
+of order $k-1$ has size comparable to $DH/M$ and fixed
+sign by integration. Apply induction and then send
+$\delta$ to zero.
+
+We also use that if the numerator of a possibly improper
+fraction with this denominator has size $T^{O(1)}$ and
+the exponential has absolute grid mean bounded below,
+subtracting the value at zero leaves a numerator with
+bounded coefficients. Otherwise divide the resulting
+phase by its diverging coefficient norm to obtain a
+nonconstant polynomial limit in $C^2$. The mesh error
+is $o(1)$, and integration by parts off small intervals
+about the derivative zeros gives a contradiction.

@@ -1,0 +1,156 @@
+% Verification worker, 30 December 2026, 16:17 UTC.
+% Follow by 263, 264, 265. Builds on the first reciprocal draft of the simplification worker.
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype}
+\usepackage{enumitem,xcolor,hyperref}
+\definecolor{deepblue}{HTML}{184975}
+\hypersetup{colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+ pdftitle={Reciprocal kernels with arbitrary polynomial growth}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf1}
+\newcommand{\Conj}{\mathcal C}
+\newcommand{\PR}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/bf5eb6f263cfd9c894b2b91c7d955847f6b8b5ee/polynomial-rows.pdf}{[P]}}
+\title{Reciprocal kernels with arbitrary polynomial growth}
+\author{Research draft prepared with OpenAI Codex}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We extend the reciprocal kernel argument for moving real
+ordinates to any fixed polynomial bound in the mesh
+denominator. A dense correlation forces one side of
+the array to concentrate on a bounded-width polynomial
+graph. We use small cubes in the other variable to
+accommodate scales beyond the mesh, then pass to a
+real additive equation. The simultaneous return on a
+fixed interval follows from a polynomial phase test.
+\end{abstract}
+
+\section{A one-sided estimate}
+
+Write $\mathcal I_N=[1,2]\cap N^{-1}\Z$ with the
+uniform probability measure, $e(t)=\exp(2\pi i t)$
+and $\Conj$ for complex conjugation. Use the norm
+\[
+   \|K\|_{\rm cut}=\sup_{|a|,|b|\le1}
+                    |\E_{x,y}a(x)b(y)K(x,y)|.
+\]
+This norm keeps the full normalization when the kernel
+is restricted to a subset. The interval is fixed.
+
+\begin{theorem}\label{thm:vpinv}
+Fix an integer $r\ge1$ and $\gamma>0$. On $\mathcal I_N$
+let $U_x,V_y$ be arbitrary real numbers with
+\[
+                       \max|U|+\max|V|=o(N^r)
+\]
+as $N\to\infty$. Let $Q(x,y)$ be any real polynomial
+with degree at most $r-1$ in each variable, with no
+coefficient bound. Suppose
+\[
+   \left\|\one_A(x)\one_B(y)
+      e\!\left(Q(x,y)+\frac{U_x-V_y}{x+y}\right)
+                                  \right\|_{\rm cut}\ge\gamma .
+\]
+For all late $N$ there is a real polynomial $P_N$ of
+degree at most $r+1$ such that
+\[
+            \Pr_x\{x\in A,\ |U_x-P_N(x)|\le C\}\ge 1/C,
+                                      \qquad C=C(r,\gamma).
+\]
+The corresponding statement for $V$ holds with its own
+polynomial. In fact one may choose $P_N$ so that
+$P_N(-y)$ works for $V_y$.
+\end{theorem}
+
+\begin{corollary}\label{cor:vpret}
+Let $Y_i\in\R^k$ for $i\in[N,2N]\cap\Z$ be arbitrary
+with $\max_i|Y_i|\le N^D$ for some fixed $D$. For a
+cell $A$ of density bounded below and a neighbourhood
+$O$ of zero in $\T^k$,
+\[
+  \liminf_{N\to\infty}
+      \Pr_{i,j}\{i,j\in A,\ (Y_i-Y_j)/(i+j)\bmod 1\in O\}>0 .
+\]
+One may include any fixed finite list of alternating
+bivariate polynomial phases simultaneously, or add such
+phases to the tested coordinates.
+\end{corollary}
+
+Here an alternating polynomial is a polynomial $Q$ with
+$Q(x,y)=-Q(y,x)$ and with degree bounded independently
+of $N$. In the corollary one may also take any fixed
+closed positive interval with distinct endpoints after
+rescaling the grid. The argument extends the quadratic
+graph method in the reciprocal rows draft. We include
+the details because at polynomial growth the natural
+one-step translation can be smaller than the mesh.
+
+\subsection*{Two preliminary estimates}
+
+We first record an elementary discrete oscillation
+bound. Fix an upper bound on all degrees and on the
+number of denominator factors. For any $d\ge1$ use
+\[
+       R_N(y)=\frac{P(y)}{\prod_{i=1}^{d}(x_i+y)},
+       \qquad 1\le x_i\le2,\quad \deg P<d .
+\]
+Let $M$ be the maximum absolute coefficient of $P$.
+Uniformly if $M\to\infty$ and $M=O(N^r)$,
+\begin{equation}\label{eq:vposc}
+                  \E_{y\in\mathcal I_N}e(R_N(y))=o(1).
+\end{equation}
+Indeed after division by $M$ and passing to a subsequence,
+the functions converge in every fixed $C^k$ norm to a
+nonzero proper rational function with no pole on the
+interval. Its $k$th derivative has finitely many zeros.
+Away from arbitrarily short neighbourhoods of them,
+the $k$th derivative of $R_N$ has absolute value
+comparable to $M$. With $k>r$ and $k\ge2$, the
+van der Corput derivative test gives the claim.
+For clarity the qualitative version needed here follows
+directly by induction. At order one on monotonicity
+intervals the bound is $O(1/M)$ for the normalized
+sum if $M=o(N)$, by summation of a phase whose successive
+increments are monotone, of fixed sign and of size
+comparable to $M/N$. For rational functions of the
+bounded degrees used here the number of intervals
+is uniformly bounded. At order $k\ge2$ with $1\ll M=o(N^k)$
+tending to infinity choose integers $H$ such that
+\[
+        1\ll H=o(N),\qquad 1\ll MH/N=o(N^{k-1})
+\]
+with both lower ratios tending to infinity. Such a choice
+follows from $M=o(N^k)$ by taking
+$\max(1,N/M)\ll H\ll\min(N,N^k/M)$ with both
+inequalities strict in ratio. Apply Cauchy--Schwarz to
+the average of the translates by $[H]$. Boundary errors
+are $O(H/N)$. For differences $h$ with
+$\epsilon H\le |h|\le H$ the derivative of order $k-1$
+of the differenced phase has fixed sign and size
+comparable to $M H/N$ with constants depending on
+$\epsilon$. The induction applies since differences
+are still rational of bounded degrees. The smaller
+differences cost $O(\epsilon)$ in the square. Send
+$\epsilon$ to zero. This proves \eqref{eq:vposc}.
+
+We also use the following Hilbert space observation.
+A unit vector has inner products of modulus at least
+$\delta$ with at most $2/\delta^2$ vectors of norm at
+most one if all their pairwise inner products have
+modulus at most $\delta^2/2$. Rotate the vectors to
+make the first inner products positive and apply
+Cauchy--Schwarz to their sum.

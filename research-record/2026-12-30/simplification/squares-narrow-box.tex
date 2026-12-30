@@ -1,0 +1,130 @@
+% Simplification worker, 2026-12-30 16:16 UTC.
+% Follows squares-narrow-shift.tex.
+\section{A progression and its quadratic tests}
+
+Put $M=\lceil T^2\rceil$, $L=\lceil T\rceil$ and round the
+second row to
+\[
+                  X=\lfloor M y\rfloor,\qquad
+                  Y=\lfloor L v(y)\rfloor .
+\]
+Each $X$ has mass at most $1/M$. In
+\eqref{eq:narrowfourier} the corrections from the two
+fractional parts are a compact family because
+$|\xi|/M, |h|/L=O(1)$. Absorb them as before into a fixed
+weight and sum that weight in each bin. We obtain complex
+masses $\nu(X,Y)$ bounded in modulus by the bin masses
+$\mu(X,Y)$, with
+\[
+   \left|\sum_{X,Y}\nu(X,Y)e\big((\xi/M)X-(h/L)Y\big)\right|
+                                                         \gg1
+\]
+for a set of $h$ of measure $\gg L$, with $\xi$ allowed to
+depend on $h$. Round the frequencies modulo one to grids of
+denominators $C_2 M,C_2 L$ for a large fixed integer $C_2$.
+The total error is $O_C(1/C_2)$. At least $\gg L$ distinct
+frequency pairs remain, since a single second frequency can
+account for only $O(1)$ measure in $h$.
+Orthogonality for the fourth power gives
+\[
+   L\ll M L\sum_{z_1+z_2=z_3+z_4}
+                        \prod_{\ell=1}^4\mu(z_\ell),
+                        \qquad z=(X,Y)\in\Z^2 .
+\]
+The denominators preclude any wrap in the sum identities.
+Terms with one mass below $c/M$ contribute at most $4c/M$
+in the sum, by summing out that index. For sufficiently
+small fixed $c>0$ the bins with mass at least $c/M$ thus
+form a set of size $\asymp M$ with $\gg M^3$ additive
+quadruples.
+
+By Balog--Szemer\'edi--Gowers and Freiman's theorem in
+torsion-free groups (see
+\href{https://arxiv.org/pdf/1308.2247}{Shao, Theorems 1.4
+and 1.2}), $\gg M$ of these bins belong to a proper
+progression of bounded rank and size $O(M)$. Keep their
+original rows in $B$. After a subsequence fix the rank,
+and fix by a further restriction all coordinates whose
+lengths remain bounded. The remaining lengths $L_i$ tend
+to infinity. The retained bins are a positive fraction
+of the box $\mathcal B=\prod_i\{0,\ldots,L_i-1\}$, with
+$|\mathcal B|\asymp M$. Write the progression in normalized
+coordinates as
+\begin{equation}\label{eq:narrowgap}
+   X/M=z(n)=z_0+\sum_i a_i n_i,\qquad
+   Y/L=w(n)=w_0+\sum_i b_i n_i,\qquad n\in\mathcal B .
+\end{equation}
+For the retained bins each $X$ occurs $O(1)$ times,
+since each bin has mass at least $c/M$. Also
+\begin{equation}\label{eq:narrowcoeff}
+   |z_0|+|w_0|+\max_i L_i (|a_i|+|b_i|)\ll1,\qquad
+                         \max_i L_i |a_i|\gg1 .
+\end{equation}
+Indeed each coordinate line direction has some parallel
+line containing a positive fraction of retained points,
+which gives the upper bounds by taking differences.
+The lower bound follows since $\gg M$ distinct $X$ occur.
+
+Apply the second scale to this restricted $B$, which has
+large measure and retains the individual column bounds.
+We show that in \eqref{eq:narrowpoly}, up to changing
+the common weight and keeping $\gg T$ measure of $s$,
+all nonconstant coefficients of $P_s$ may be taken to be
+$O(M)$. First replace $s y v(y)$ by $s (X/M)(Y/L)$.
+The correction from $y-X/M$ with $Y/L$ fixed is $o(1)$.
+For the correction $s y(v(y)-Y/L)$ use a finite net on
+$(y,\{L v(y)\})$ as before.
+
+Use as a Hilbert space the square-integrable functions on
+one separate full interval $[X/M,(X+1)/M)$ for each retained
+bin $(X,Y)$, with Lebesgue measure on each copy. Its total
+measure is $O(1)$. Extend the fixed weight by zero outside
+the rows of each bin in its own copy. For two parameter
+values let $P$ be the difference of the two polynomials
+and $R$ the maximum absolute nonconstant coefficient.
+If $R/M\to\infty$, the two exponential vectors have
+inner product tending to zero. Indeed on each interval
+the other terms are constant. After subtracting its
+constant term, $P/R$ tends on a subsequence in $C^2$
+to a nonconstant polynomial. Omit intervals meeting small
+neighbourhoods of the zeros of its derivative. Their
+total measure is small since each $X$ occurs $O(1)$
+times. On the others integration by parts bounds each
+integral by $O(1/R)$, giving a total $O(M/R)$ for the
+fixed neighbourhoods. The same separated-vector argument
+as for \eqref{eq:narrowosc} now gives boundedly many
+clusters of diameter $O(M)$ in coefficient space.
+Keep one of large relative measure, subtract its centre
+from all polynomials and absorb it into the fixed weight.
+
+We may therefore replace $P_s(y)$ by $P_s(X/M)$ after
+one more bounded correction. Indeed the linear Taylor
+correction is $(P'_s(X/M)/M)\{M y\}$, from a compact
+family on the two row coordinates, and the higher terms
+are $O(1/M)$. Summing the final weight over the original
+rows in each bin and extending by zero gives a bounded
+weight $c_n$ on $\mathcal B$ with
+\begin{equation}\label{eq:narrowboxtest}
+  \left|\E_{n\in\mathcal B} c_n
+       e\big(P_s(z(n))+s z(n)w(n)\big)\right|\gg1
+                         \qquad(s\in\mathcal S'),
+\end{equation}
+where $|\mathcal S'|\gg T$. Here the weights are bounded
+since each mass is at most $1/M$ and $|\mathcal B|\asymp M$.
+Constants of the polynomials can be discarded.
+
+For every $1\le H_0\le T$ we can obtain a real $D$ with
+$|D|\asymp H_0$ and a degree at most three polynomial $P$
+with coefficients $O(M)$ such that
+\begin{equation}\label{eq:narrowunweight}
+  \left|\E_{n\in\mathcal B}
+       e\big(P(z(n))+D z(n)w(n)\big)\right|\gg1 .
+\end{equation}
+Indeed take an interval of length $H_0$ in which
+$\mathcal S'$ occupies a positive fraction. Rotate the
+sums in \eqref{eq:narrowboxtest} to have positive real
+part and average over those $s$. Apply Cauchy--Schwarz
+in $n$ and expand. A positive fraction of pairs $s,s'$
+give an unweighted difference sum of large modulus.
+We can take $|s-s'|\gg H_0$, proving the assertion.
+All constants here are independent of $H_0$.

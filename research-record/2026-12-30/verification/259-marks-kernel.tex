@@ -1,0 +1,148 @@
+% Verification worker, 2026-12-30 16:10 UTC.
+\section{Restriction of the new multiplier}
+\label{sec:vmkernel}
+
+The following argument uses the full-grid product law
+and then transfers estimates to the independent low
+list. In particular the subcell will be chosen without
+knowing which low primes are hit.
+
+\begin{lemma}\label{lem:vmkernel}
+Given finitely many kernels $D_h$ as above, every
+cell of grid density bounded below has a subcell $C'$
+of density bounded below, on a subsequence, with
+\[
+   \E_{\rm ind}\one_{C'}(m)\one_{C'}(n)
+            \big(-\Re\exp(-D_h(m,n))\big)_+=o(1)
+\]
+for all of them. Further, if $R$ is a one-bounded
+kernel whose expected cut norm on the paired low
+progressions tends to zero, the same conclusion about
+expected cut norm holds for $R\exp(-D_h)$.
+\end{lemma}
+
+\begin{proof}
+Each $D_h$ factors as an inner product of two bounded
+Hilbert space vectors depending separately on the rows.
+For the linear terms this follows from
+\eqref{eq:vmb}. For the bilinear term take the space
+with measure $l\nu_p$ in $p$ and conditional uniform
+measure in $(z,h_p)$. Use the vectors
+\[
+          \zeta\chi(p) H_{p,h_p}(z)b_{p,m}(z),
+                \qquad b_{p,n}(ph_p-z).
+\]
+Each squared norm is at most $2R_0$, since the two
+residue marginals are uniform. Direct sums give the
+factorization, with bounds depending only on $R_0$.
+The same holds for $\exp(-D_h)$ by tensor powers and
+the exponential series, inserting $1/\sqrt{d!}$ in
+both vectors at degree $d$. Sums and products of a fixed
+number of such kernels and their conjugates also have
+this property.
+
+For any of these factorizations the independent-list
+mean differs from the grid product mean by $o(1)$, also
+after inserting arbitrary bounded row indicators. In
+fact the conditional mean of either vector on its
+random low progression differs in expected squared
+norm by $o(1)$ from its grid mean, by
+\eqref{eq:thinreveal} with $\theta=1/j$. As in
+Lemma~\ref{lem:dgllists}, one may replace the uniform
+marginal residues by those of a uniform grid row,
+with negligible error. Given both low residues the
+two rows are independent. This gives the claim by
+Cauchy--Schwarz. It extends to continuous functions
+of finitely many bounded kernels by uniform polynomial
+approximation in their real and imaginary parts.
+
+We recall a compactness argument for a Hermitian
+kernel $K(m,n)=\langle a_m,b_n\rangle$ with both
+vector norms at most $C$. View it as an operator on the
+grid with the probability normalization. Write
+$\lambda_i,\varphi_i$ for its real eigenvalues and
+orthonormal eigenfunctions, ordered by decreasing
+$|\lambda_i|$. One has
+\[
+      \sum_i|\lambda_i|\le C^2,\qquad
+      \|\varphi_i\|_\infty\le C^2/|\lambda_i|
+                  \quad(\lambda_i\ne0).
+\]
+Indeed the operator is a product of two Hilbert--Schmidt
+operators of norms at most $C$, and the second inequality
+follows from the eigenfunction equation. In particular
+the squared product $L^2$ error after $d$ terms is at
+most $C^4/(d+1)$.
+
+Apply this first to the finitely many $D_h$. Pass to
+a subsequence with limits of every eigenvalue, taking
+zeros for missing indices. At indices with nonzero
+limits the eigenfunctions are uniformly bounded for
+each fixed index. Pass to a further subsequence so that
+the joint law of these coordinates and the given cell
+indicator converges weakly on their countable product
+of compact spaces. Denote the limiting law by $\mu$,
+the limits of the eigenvalues by $\lambda_{h,i}^\infty$
+and the corresponding coordinates by $\varphi_{h,i}^\infty$.
+At $\mu$-almost every $x$ the vector
+\[
+        v_h(x)=\big(\sqrt{|\lambda_{h,i}^\infty|}
+                         \,\varphi_{h,i}^\infty(x)\big)_i
+\]
+belongs to $\ell^2$, since its expected squared norm
+is at most $C^2$. Define
+\[
+       D_h^\infty(x,y)=
+       \sum_i \operatorname{sgn}(\lambda_{h,i}^\infty)
+                       v_{h,i}(x)\overline{v_{h,i}(y)}
+\]
+on this conull set. This is real on the diagonal.
+Truncating to the first $d$ indices costs $o_{d\to\infty}(1)$
+in product $L^1$ by the same mean square bound on the
+vectors and their vanishing tails. On the grids the
+corresponding cost in product $L^1$ is $O(C^2/\sqrt d)+o(1)$,
+since any of the first $d$ eigenvalues with zero limit
+can be omitted at vanishing cost.
+
+Inside the limiting cell choose a subset of positive
+measure on which the finitely many $v_h$ have bounded
+norm and sufficiently small diameter. Such a set
+exists by separability. On its square
+$|\Im D_h^\infty(x,y)|<\pi/4$ for every $h$, by
+comparison with $D_h^\infty(x,x)$. Approximate this
+subset in measure within the cell by finite-coordinate
+continuity sets and pull them back to the grids,
+increasing the approximation accuracy sufficiently
+slowly. More explicitly one may use sets of symmetric
+difference less than $1/b$ and pass sufficiently far
+for convergence of the first $b$ continuous cylinder
+tests from a countable dense family. This gives subcells
+$C'$ whose restricted coordinate laws converge weakly
+to the restriction of $\mu$ to the chosen subset.
+Their densities have positive limit.
+
+The product-law integral of the negative part in
+the lemma on these subcells now tends to zero.
+Indeed first truncate the kernel as above and test
+against the function $z\mapsto(-\Re\exp(-z))_+$ with
+the real part of its argument clipped to $[-4R_0,4R_0]$.
+This is bounded and Lipschitz, agrees with the desired
+function on the grids by \eqref{eq:vmnorm}, and vanishes
+on the limiting subset for the untruncated kernel.
+The truncation error tends to zero in the stated order.
+The transfer of continuous functions to the independent
+law proves the first assertion.
+
+For the cut assertion apply the spectral argument directly
+to the Hermitian kernel $\exp(-D_h)$. On every subsequence
+pass to limits of its eigenvalues. For fixed $d$ keep
+the first $d$ terms with nonzero limiting eigenvalues.
+The approximation consists of a fixed number of
+uniformly bounded row products. The mean square error
+under the independent law agrees up to $o(1)$ with the
+product-law error, by the same factorization transfer
+applied to the squared difference. Consequently the
+expected cut norm of the product with $R$ tends to zero,
+by first using the hypothesis for the retained row
+products and then sending $d$ to infinity.
+\end{proof}

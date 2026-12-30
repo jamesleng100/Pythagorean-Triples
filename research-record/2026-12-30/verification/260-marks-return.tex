@@ -1,0 +1,127 @@
+% Verification worker, 2026-12-30 16:11 UTC.
+\section{Simultaneous return in the presence of errors}
+\label{sec:vmreturn}
+
+\begin{proof}[Proof of Theorem~\ref{thm:vmreturn}]
+Suppose there are failures for arbitrarily large even
+$l$. Use the same diagonal as in the proof of
+Theorem~\ref{thm:dglifts}. Fix the nonnegative bump
+$\phi$ supported in $U$ with nonnegative Fourier
+coefficients of sum one and constant coefficient
+$c_0>0$. Take a finite set $\mathcal H$ of nonzero
+frequencies with omitted mass at most $c_0/4$ after
+also including zero.
+
+At step $i$ take a failing $l$ so large that
+Proposition~\ref{prop:vmprojection} holds with accuracy
+$1/i$ for thresholds $1/d$ with $2\le d\le i$, and
+also for the zero frequency. At this $l$ take the
+counterexample sufficiently late that $s\ge i$,
+$(j!)^j\le L$, and
+\[
+   \frac{3^l l!}{\kappa''_N}
+     \Pr(m,n\in C,\ V\in U)\le 1/i,\qquad
+   \kappa''_N=\frac{2l c_l^*}{L}
+                         \prod_{p\le z}(1-1/p)^{-1}.
+\]
+Here $V$ is the complete phase for the original arrays.
+The slow choice of $s$ permits this since
+$\kappa''_N\asymp_l 1/s$. All normalized $o_N(1)$
+errors at this fixed $l$ can be required to be at most
+$1/i$ after absorbing any fixed losses. Use the positive
+weight $\Omega$ of Section~\ref{sec:dglifts} on the
+common good lists with $r=1\bmod4$. We use $\Omega D$
+in its place, setting it to zero off the squarefree band
+support. As there, we may discard hits with $p\mid mn$
+at negligible normalized cost. On the retained support
+in $C\times C$ both rows have the prescribed values
+at every hit in the band.
+
+Pass to limits of all localized strengths in
+$\mathcal H$ for the tests including $D$. For positive
+limits choose fixed thresholds below those limits. This
+gives slopes $u_h$ in \eqref{eq:vmrange} and coefficients
+$A_h,\chi_h,D_h$ in \eqref{eq:vmfinal}. Put $u_h=0$
+for zero limits. Define $Z_m=h\cdot Y_m$ at each test,
+and let $V'_{z,h}$ be the low-prime phase for the arrays
+\[
+            h\cdot F_p(m)-Z_m/(2mb)-u_h,\qquad j<p\le z,
+\]
+with arbitrary values at nonunits. By the Chinese
+remainder calculation in the proof of
+Theorem~\ref{thm:dglifts}, combining the original
+low-prime exponential, the band lift and the slope
+phase gives $e(V'_{z,h})R_{h,u_h}(m,n)$. Before
+insertion of the slope their multiplier separates into
+a row product up to $o(1)$ on each localized rectangle.
+
+Choose $\epsilon>0$ with
+$2\epsilon e^{8R_0}<c_0/4$. Apply
+Lemma~\ref{lem:dglkernel} to the positive-limit kernels
+$R_{h,u_h}$ in succession with this tolerance and
+degree bound $E+1$. By \eqref{eq:vmrange} the proof
+of that lemma and its table approximation apply with
+this degree. Next apply Lemma~\ref{lem:vmkernel} to the
+resulting subcell for all positive-limit tests. Write
+$C'$ for the final subcell of density bounded below.
+Each restricted $R_{h,u_h}$ is within $\epsilon$ of
+one on the subcell or has small cut norm with full-grid
+normalization. In the latter case
+Lemmas~\ref{lem:dgllists} and~\ref{lem:vmkernel} show
+that
+\[
+       \one_{C'}(m)\one_{C'}(n)R_{h,u_h}(m,n)
+                                  \exp(-D_h(m,n))
+\]
+has vanishing expected cut norm on the paired low
+progressions.
+
+As in Section~\ref{sec:dglifts} take
+$G=\one_{C'}(m)\one_{C'}(n)\rho$ for the low-prime
+coordinates $V'_{z,h}$ of all positive-limit tests
+and auxiliary coordinates encoding $\chi_h(r)$ and
+$\chi_4(r)$. The bump $\rho$ is supported where
+$|e(V'_{z,h})-1|<\epsilon$ for each such $h$.
+Thus $M_G=\E_{\rm ind}G$ has positive lower limit by
+the small-prime theorem. The $G$-weighted independent
+mass where $r\ne1\bmod4$ or some $\chi_h(r)\ne1$
+is $o(1)$. At fixed list and paired residues the
+row product expansion has sum of coefficient bounds at
+most one.
+
+Apply Proposition~\ref{prop:vmprojection} with these
+weights, averaging over the localized rectangles.
+The transfer normalization is exactly that of
+\eqref{eq:bandstransfer}, with $2\Lambda_Q$ on
+$r=1\bmod4$. At the zero frequency we obtain
+\[
+   M_0:=\frac{\E\Omega D G}{\kappa''_N}
+       =\E_{\rm ind}G\exp(-D_0)+o(1)
+       \ge e^{-4R_0}M_G-o(1).
+\]
+The normalized means with additional $e(h\cdot V)$
+are $o(1)$ at zero limiting strength. For each
+positive-limit test the result is
+\[
+  \frac{\E\Omega D G e(h\cdot V)}{\kappa''_N}
+   =A_h\E_{\rm ind}\big[
+           G e(V'_{z,h})R_{h,u_h}\exp(-D_h)\big]+o(1).
+\]
+Indeed the indicators and characters may be removed
+because the multiplier is bounded by $e^{4R_0}$.
+This expression is $o(1)$ in the small cut case by the
+row expansions. In the other case its real part is
+at least $-2\epsilon e^{4R_0}M_G-o(1)$ by the first
+assertion of Lemma~\ref{lem:vmkernel} and $0\le A_h\le1$.
+
+The omitted Fourier mass costs at most $(c_0/4)M_0$.
+Summing the remaining estimates with their nonnegative
+coefficients gives
+\[
+   \frac{\E\Omega D G\phi(V)}{\kappa''_N}
+     \ge \frac{3c_0}4 M_0-2\epsilon e^{4R_0}M_G-o(1)
+     \ge \frac{c_0}2 e^{-4R_0}M_G-o(1).
+\]
+This contradicts the diagonal choice since
+$0\le\Omega D G\le3^l l!$ and $\phi$ is supported in $U$.
+\end{proof}

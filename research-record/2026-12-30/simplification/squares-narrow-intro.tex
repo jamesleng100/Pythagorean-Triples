@@ -1,0 +1,137 @@
+% Simplification worker, 2026-12-30 16:14 UTC.
+% Standalone. Follow by squares-narrow-{shift,box,weyl,minimum,return}.tex.
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype}
+\usepackage{enumitem,xcolor,hyperref}
+\definecolor{deepblue}{HTML}{184975}
+\hypersetup{colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+ pdftitle={A two-scale inverse theorem for reciprocal phases on short intervals}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf1}
+\title{A two-scale inverse theorem for reciprocal phases on short intervals}
+\author{Research draft prepared with OpenAI Codex}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the phase $(Y_m-Z_n)/(m+n)$ on $[N,(1+1/j)N]$,
+a positive cut norm forces a reflected quadratic
+approximation at precision $Nj^{O(1)}$ under a mesh
+condition on the maximum ordinate. The result allows
+additional row products chosen separately for each pair
+of congruence classes. We prove a continuous estimate
+without any upper bound on the ordinates. Translations
+at two scales first produce a proper progression and
+then constrain its directions by a family of quadratic
+coefficient estimates. An application gives simultaneous
+return in the presence of additional alternating
+polynomial phases of bounded degree that separate by
+congruence classes.
+\end{abstract}
+
+\section{The continuous inverse theorem}
+
+Write $e(u)=\exp(2\pi i u)$. Use the product of a finite
+probability space of labels and the uniform measure on
+$[0,1]$ for each row, allowing different label laws in the
+two rows. Write $(i,x)$ and $(k,y)$ for the rows.
+Let $U_i(x),V_k(y)$ be measurable real functions and put
+\[
+   K_{ik}(x,y)=a_{ik}(x)b_{ik}(y)
+         e\!\left(\frac{U_i(x)y-V_k(y)x}{1-xy/T}\right),
+\]
+where $a_{ik},b_{ik}$ are arbitrary measurable one-bounded
+functions for each pair of labels. All densities and
+integrals include the label laws. We retain the same
+normalization on restricting either row by an indicator.
+
+\begin{theorem}\label{thm:narrowinv}
+Suppose $T\to\infty$ and for measurable sets $A,B$,
+\[
+  \left|\int_{A\times B} K\right|\ge\gamma>0 .
+\]
+For all sufficiently large $T$ there exist $a,b,c\in\R$
+such that the sets
+\begin{align*}
+  &\{(i,x)\in A: |U_i(x)-a x-b-c x^2/T|\le C T^{10}\},\\
+  &\{(k,y)\in B: |V_k(y)-a y-c-b y^2/T|\le C T^{10}\}
+\end{align*}
+each have measure at least $1/C$, where $C=C(\gamma)$.
+\end{theorem}
+
+An extra product of functions of the two rows is already
+allowed. The theorem is thus a cut norm inverse theorem.
+Its polynomial pair can be subtracted at no cost by
+adjusting the weights, since
+\begin{equation}\label{eq:narrownull}
+ \frac{(a x+b+c x^2/T)y-(a y+c+b y^2/T)x}{1-xy/T}
+                       =b y-c x .
+\end{equation}
+
+We give a preliminary estimate. In this paper, a set of
+large measure has measure bounded below by a fixed positive
+constant along the sequence under discussion. Constants
+may depend on such bounds. If $r$ is a rational function
+of $y$ with denominator a product of a bounded number of
+$1-ty/T$, $t\in[0,1]$, and numerator of bounded degree
+with zero constant term, then
+\begin{equation}\label{eq:narrowosc}
+                  \int_0^1 e(r(y))\,dy=o(1)
+\end{equation}
+as the maximum absolute numerator coefficient goes to
+infinity. Divide by that maximum and take a subsequential
+$C^2$ limit, a nonconstant polynomial. Omit small intervals
+about the finitely many zeros of its derivative and
+integrate by parts elsewhere. For differences of such
+phases with a common one-bounded weight giving correlation
+at least $\delta$ in modulus with each exponential, this
+implies a covering by $O_\delta(1)$ clusters in which any
+fixed initial list of Taylor coefficients at zero varies
+by $O_\delta(1)$. Indeed, unbounded variation of a coefficient
+in the list would require an unbounded numerator coefficient
+after taking the common denominator. Thus at sufficiently
+large fixed separation distinct inner products have modulus
+less than $\delta^2/2$. Rotating the vectors to give
+positive correlation and applying Cauchy--Schwarz to their
+sum bounds the number of separated vectors by
+$2/\delta^2$. All degrees and list lengths are fixed here.
+
+\begin{lemma}\label{lem:narrowspread}
+Suppose $|V_k|\le R$ on $B$ with $R\ge1$. For fixed
+$\delta>0$ the measure of rows with
+\[
+     |U_i(x)|>D T R,\qquad
+     \left|\int_B K_{ik}(x,y)\,d(k,y)\right|\ge\delta
+\]
+is $O_\delta(1/D)$ for large $D,T$. This also holds with
+the rows reversed.
+\end{lemma}
+
+\begin{proof}
+First fix both labels, dropping the outside factor
+$a_{ik}(x)$. Divide $[0,1]$ for $x$ into $O_\delta(R)$
+intervals of length at most $\delta/(100R)$. In each
+freeze $x$ in the $V_k$ term at the centre. This costs
+less than $\delta/2$ in the integrals. The remaining
+phases are $U_i(x)y/(1-xy/T)$, with first coefficients
+$U_i(x),x U_i(x)/T$. The preceding covering shows that
+the indicated $x$ in each cluster are contained in an
+interval of length $O_\delta(1/(D R))$. Sum the lengths.
+For a full response at least $\delta$, a fraction at
+least $\delta/2$ of the opposite labels give a response
+of modulus at least $\delta/2$ separately. Averaging the
+fixed-label estimate proves the lemma.
+\end{proof}

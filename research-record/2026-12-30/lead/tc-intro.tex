@@ -1,0 +1,124 @@
+% 2026-12-30. Moving labels with conditional Haar laws on cosets.
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype}
+\usepackage{enumitem,xcolor,hyperref}
+\definecolor{deepblue}{HTML}{184975}
+\hypersetup{colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+ pdftitle={Moving labels with conditional Haar laws on cosets}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\one}{\mathbf1}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\PP}{\mathscr P}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\hs}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/e931a29c5871e5674fba208b291543d3196561d8/hyperbola.pdf}{[H]}}
+\newcommand{\af}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/bf5eb6f263cfd9c894b2b91c7d955847f6b8b5ee/averaged-frequencies.pdf}{[A]}}
+\newcommand{\spred}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/27fd927087f048cbef72415a6c57d1388d2618ea/sparse-prediction.pdf}{[S]}}
+\title{Moving labels with conditional Haar laws on cosets}
+\author{Research draft prepared with OpenAI Codex}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a relative inverse theorem for a moving sum of
+characters. The process conditional on a base can have
+Haar law on a translated rational subgroup. No compatible
+choice of origins is assumed. If only $o(N)$ different
+dilations act on the base up to $N$, a surviving term on
+a suitable subcell is a difference of endpoint functions
+plus the same test on a base label. A second difference at
+one fixed period gives that label. We deduce simultaneous
+returns from the return property on the base. We also
+describe the residual cocycles when the base has no periods.
+For profinite labels we give a separate projection
+estimate using coprimality in a four-cycle.
+\end{abstract}
+
+\section{The reduction}
+
+Let $S_d$ be a probability-preserving action of
+$D=\Q_{>0}^{\times}$ on a standard space $Y$ with factor
+$Z$. Denote the measures by $\mu,\beta$ and points by
+$y,z$. We use the same letters for the maps on either
+space. Put $L=\operatorname{Hom}(\Q,\mathbb T)$,
+$\mathbb T=\R/\Z$, and $(a\theta)(q)=\theta(aq)$.
+Given a measurable $\xi:Y\to L^k$, use
+\[
+ \xi_d(y)=\xi(S_d y),\qquad
+ W_{mn}(\xi)=(\xi_m+\xi_n)(u),\qquad
+ u=\frac{m-n}{m+n},\qquad e(t)=\exp(2\pi i t).
+\]
+The return property of a list of labels means that on
+every probability-preserving dilation extension, for every
+event $C$ of positive probability and every neighbourhood
+$O$ of zero, one has
+\begin{equation}\label{eq:tcret}
+ \liminf_{j\to\infty}\liminf_{N\to\infty}
+       \Pr\{S_m y,S_n y\in C,\ W_{mn}(\xi)\in O\}>0 .
+\end{equation}
+Here $m,n$ are uniform and independent on
+$I=I_{N,j}=[N,(1+1/j)N]\cap(1+j!\Z)$, and $\xi$
+denotes the list. For errors use the two upper limits
+in this same order.
+
+Let $H\le D$ act trivially on $Z$. For a scalar label
+$\eta$ and $h\in H\setminus\{1\}$ write
+\begin{equation}\label{eq:tcperiod}
+       L_h\eta=\frac{\eta_{h^2}-(h+h^{-1})\eta_h+\eta}
+                         {(1-h)(1-h^{-1})}.
+\end{equation}
+On the measurable part of $Z$ where this has a point
+mass of probability one conditionally, let $\lambda_{h,\eta}$
+be that value, extended by zero elsewhere.
+
+\begin{theorem}\label{thm:tcmain}
+Assume
+\begin{equation}\label{eq:tckernel}
+                    |\{nH:1\le n\le N\}|=o(N).
+\end{equation}
+For each nonzero integral combination $\eta$ of the
+coordinates of $\xi$, assume the conditional law over
+$z$ of $(\eta_d)_{d\in D}$ is Haar on a coset of a
+closed rational vector subgroup $K_z\le L^D$. The subgroup
+and coset can vary measurably with $z$ and $\eta$.
+If every finite list of the base labels $\lambda_{h,\eta}$
+has the return property on $Z$, then $\xi$ has the return
+property on $Y$.
+\end{theorem}
+
+The hypothesis on conditional laws holds, for example,
+for affine isomorphisms of a measurable family of compact
+rational vector groups with Haar fibres and labels affine
+on each fibre with rational linear part. Condition
+\eqref{eq:tckernel} holds if $H$ contains all ratios
+of primes in some set of divergent reciprocal sum.
+Indeed, representatives in $[N]$ of distinct cosets can
+contain at most one number $pa$ per cofactor $a$ using
+primes $p$ from this set. A positive density of
+representatives would contradict the divisor count in
+\spred, Lemma 1.2. Also \eqref{eq:tckernel} holds when
+the base action factors through the total number of
+prime factors counted with multiplicity, extended
+additively to $D$.
+
+One can use \af, Theorem 6.1, or \spred, Sections 3--6,
+to check the base hypothesis. In particular a countable
+range for each base label suffices. A conditional Haar
+law centred at zero is covered by \af\ without the period
+assumption. In the present setting the displacement of
+the coset may be a genuine affine cocycle. Subtracting the
+origin in each fibre need not give a process with the
+symmetry used in that argument.

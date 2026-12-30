@@ -1,0 +1,152 @@
+% Simplification worker, 2026-12-30 16:15 UTC.
+% Follows squares-narrow-intro.tex.
+\section{Two translation scales}
+
+For a single pair of labels we use the following step.
+The extra $dxy$ term allows the two affine slopes found
+in successive applications to differ.
+
+\begin{proposition}\label{prop:narrowstep}
+Suppose $S\ge T^8$, $|d|\le C T^3$,
+$|u(x)|,|v(y)|\le C$ on $A,B\subset[0,1]$ respectively,
+and for one-bounded weights $f,g$
+\begin{equation}\label{eq:narrowphase}
+ \Re\int_{A\times B} f(x)g(y)
+    e\!\left(S\frac{u(x)y-v(y)x+dxy}{1-xy/T}\right)
+                                    dx\,dy\ge\gamma>0.
+\end{equation}
+After taking a subsequence there are subsets $A',B'$,
+with the restricted real integral still bounded below by
+a positive constant, and bounded coefficients
+$a_1,b_1,a_2,b_2$ such that
+\[
+    u(x)=a_1 x+b_1+O(1/T)\quad(x\in A'),\qquad
+    v(y)=a_2 y+b_2+O(1/T)\quad(y\in B').
+\]
+\end{proposition}
+
+We first show that the second row has such an affine
+approximation on a set of large measure. We may restrict
+$B$ at the outset to those $y$ giving real column integral
+at least $\gamma/2$ against $A$. The resulting integral
+is at least $\gamma/2$. Every further restriction of this
+$B$ to a set of large measure still gives a positive lower
+bound with the original weights. This lets us run the
+second scale on the set obtained at the first scale.
+
+Let $H=T$ or $T^2$. Divide $[0,1]$ for $x$ into intervals
+of length $H/S$, omitting a possible last shorter interval.
+Its loss is $o(1)$. Apply Cauchy--Schwarz over the intervals
+and in $y$, removing $g$, and expand the square of the
+$x$ integral on each interval. Take absolute values after
+integrating over $B$. We obtain pairs
+$x=t,\ x'=t+h/S$ in $A$, $|h|\le H$, of
+$(t,h)$-measure $\gg H$ for which
+\begin{equation}\label{eq:narrowshift}
+ \left|\int_B e\!\left(
+   \lambda s_t(y)+\tau s_t(y)^2+
+                h\frac{d y-v(y)}{(1-ty/T)^2}\right)dy\right|\gg1,
+ \quad s_t(y)=\frac{y}{1-ty/T},
+\end{equation}
+where
+\[
+  \lambda=S(u(x')-u(x)),\qquad \tau=h u(x')/T .
+\]
+Indeed the square estimate gives measure $\gg H/S$
+in $(x,x')$, since each interval has the same length.
+The displayed phase is the difference of the original
+phases up to $O_C((1+|d|)H^2/S)=o(1)$, by expanding in
+$x$ with the value $u(x')$ fixed. We can always keep
+$|h|\gg H$ by discarding a sufficiently small middle
+interval.
+
+We will absorb bounded smooth factors into the common
+weight several times. More precisely, factors from a compact
+family in the uniform norm on bounded row parameters can
+be rounded to a finite net with error smaller than half
+the fixed correlation threshold. Some net point retains a
+positive fraction of the good parameters. This remains
+valid for bounded measurable row coordinates evaluated
+inside those factors, since the approximation is uniform.
+
+\subsection*{First scale}
+
+Take $H=T$. At fixed $h$ the term $-h v(y)$ is common,
+and the residual term
+$-h v(y)((1-ty/T)^{-2}-1)$ and $\tau s_t(y)^2$
+give such bounded factors on $(y,v(y))$. For a set of
+$h$ of measure $\gg T$, we retain a set of $t$ of large
+measure at one net point for each $h$. Apply the
+coefficient covering of \eqref{eq:narrowosc} to
+\[
+              \lambda s_t(y)+d h y/(1-ty/T)^2 .
+\]
+The first three coefficients are
+\[
+    \lambda+dh,\qquad
+    (t/T)(\lambda+2dh),\qquad
+    (t/T)^2(\lambda+3dh).
+\]
+There is a cluster of $t$ of large measure on which all
+three vary by $O(1)$. The first coefficient gives
+$\lambda=\lambda_0+O(1)$ there. Taking separated $t$
+in the next two gives
+\[
+        |\lambda_0+2dh|\ll T,\qquad
+        |\lambda_0+3dh|\ll T^2.
+\]
+In particular $|d|\ll T$ since $|h|\gg T$.
+For these pairs all terms beyond the first in the last
+rational phase form a uniformly bounded equicontinuous
+family. Indeed the quadratic coefficient is bounded and
+$\lambda,dh=O(T^2)$. Absorb these terms and the earlier
+bounded factors by one fixed finite net now over all $h$.
+Thus for a measurable set of $h$ of measure $\gg T$ there
+are $|\xi|\ll T^2$ with
+\begin{equation}\label{eq:narrowfourier}
+       \left|\int_B w(y)e\big(\xi y-hv(y)\big)\,dy\right|\gg1
+\end{equation}
+for one fixed one-bounded $w$. To see measurability one may
+retain every good $(t,h)$ satisfying the resulting numerical
+bounds and use Fubini on the fibres of large measure.
+
+\subsection*{Second scale}
+
+After the restriction obtained below using
+\eqref{eq:narrowfourier}, take $H=T^2$.
+We may use $|d|\ll T$ from the first scale.
+Choose one $|h|\asymp T^2$ giving a set of $t$ of large
+measure in \eqref{eq:narrowshift}. Divide the $t$ interval
+into $O(T)$ intervals of length at most $c/T$, where $c$
+is a sufficiently small fixed positive constant. Freeze
+$t$ in the term involving $v$ separately on each interval,
+at cost $O_C(c)$. The remaining rational phases have
+initial coefficients
+\[
+         \lambda+dh,\qquad (t/T)(\lambda+2dh)+\tau .
+\]
+On all except a small part of the good set we can use
+clusters of measure $\gg1/T$ within these intervals.
+Indeed there are $O(T)$ clusters. Within each, the first
+coefficient bounds the variation of $\lambda$ by $O(1)$.
+Use two $t$ at distance $\gg1/T$ in the second coefficient,
+where $|\tau|\ll T$. This gives
+$|\lambda+2dh|\ll T^3$, so $|\lambda|\ll T^3$.
+
+Expand the rational phase excluding the $v$ term through
+degree three in $y$. The remainder is uniformly bounded
+and equicontinuous, since $\lambda,dh=O(T^3)$ and
+$\tau=O(T)$. In the $v$ term keep
+$-h v(y)-2hty v(y)/T$, with an equally controlled remainder
+on $(y,v(y))$. Use the finite net observation and absorb
+$-hv(y)$ into the common weight. Writing $s=-2ht/T$,
+we get a measurable set $\mathcal S\subset[-C_1 T,C_1 T]$
+of measure $\gg T$, a fixed one-bounded $W$, and real
+polynomials $P_s$ of degree at most three such that
+\begin{equation}\label{eq:narrowpoly}
+    \left|\int_B W(y)
+         e\big(P_s(y)+s y v(y)\big)\,dy\right|\gg1
+                     \qquad(s\in\mathcal S).
+\end{equation}
+The polynomials can be taken measurable in $s$, as
+$t$ is determined by $s$ and $h$ is fixed.

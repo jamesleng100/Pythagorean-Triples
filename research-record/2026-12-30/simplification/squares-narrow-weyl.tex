@@ -1,0 +1,97 @@
+% Simplification worker, 2026-12-30 16:16 UTC.
+% Follows squares-narrow-box.tex.
+\section{Collapse to an affine graph}
+
+Put $A_i=L_i a_i$, $B_i=L_i b_i$ in
+\eqref{eq:narrowgap}, fixing an index $i_0$ with
+$|A_{i_0}|\gg1$. Set
+\[
+  c=B_{i_0}/A_{i_0},\qquad C_i=B_i-c A_i,\qquad
+                          \omega=\max_i|C_i|.
+\]
+We claim $\omega=O(1/T)$. Suppose instead that
+$T\omega\to\infty$ on a subsequence. Choose a sufficiently
+large fixed $K$ and use \eqref{eq:narrowunweight} with
+$H_0=K/\omega$. Thus $|D|\omega\asymp K$, with constants
+independent of $K$.
+
+By the polynomial Weyl estimate on boxes, there exists
+an integer $1\le q\ll1$ such that for every $i,j$
+\begin{equation}\label{eq:narrowweyl}
+ \left\|q\left(
+    p a_i a_j+\frac{D}{2 L_i L_j}
+                 (A_i C_j+A_j C_i)\right)\right\|_{\T}
+                             \ll\frac1{L_i L_j},
+ \qquad p=P''(z_0)/2+cD .
+\end{equation}
+Indeed substitute $w=c z+(w_0-c z_0)+\sum_i C_i n_i/L_i$
+and take quadratic coefficients in $n$, multiplying the
+common denominator by two to allow for off-diagonal
+coefficients. For the estimate see
+\href{https://arxiv.org/pdf/1311.6170\#page=4}{Green--Tao,
+erratum, Proposition 2.2}, or the torus case of the
+corrected Theorem 8.6 there. All side lengths tend to
+infinity. Passing from binomial to ordinary coefficients,
+and shifting the box origin by one, only requires
+multiplication of the common denominator by a bounded
+integer. Each contributing coefficient comes from a
+multi-index at least as large in every coordinate.
+The constants in \eqref{eq:narrowweyl} are independent
+of $K$.
+
+We have $|p|\ll M$ by \eqref{eq:narrowcoeff} and the
+polynomial coefficient bound. We next show $|p|\ll_K1$.
+By \eqref{eq:narrowweyl},
+\[
+                   \|q p a_i a_j\|_{\T}
+                             \ll_K1/(L_i L_j).
+\]
+Partition the parameter box into subboxes of side lengths
+at most $\delta L_i$ with fixed sufficiently small
+$\delta=\delta(K)>0$. Some subbox contains $\gg_K M$
+retained points. For all $n,m$ there and a fixed point
+$n_*$ in it we have
+\[
+     \big\| q p (z(n)-z(n_*))(z(m)-z(n_*))\big\|_{\T}
+                \ll_K\delta^2 <1/100 .
+\]
+This gives a cut norm bounded away from zero for
+$e(q p x y)$ on the full grid
+$\{0,1/M,\ldots,(M-1)/M\}$, since the retained points
+in the subbox occupy $\gg_K M$ distinct first coordinates
+and the centre terms are separate row phases.
+
+If $|p|\to\infty$ this cut norm tends to zero. Indeed
+Cauchy--Schwarz removing the first weight leaves the
+average modulus of a geometric sum over $x$ with
+frequency $q p(y-y')$. For any fixed $J>1$ this
+normalized sum has modulus at most $1/J$ unless
+$\|q p(y-y')/M\|_{\T}\le J/M$. There are $O(1)$ possible
+nearest integers since $|q p|\ll M$. At each, the fraction
+of pairs is $O(J/|p|+1/M)$. Let $|p|\to\infty$ and then
+$J\to\infty$. This proves the asserted bound on $p$.
+
+For fixed $K$ the expression inside the circle norm in
+\eqref{eq:narrowweyl} is now $O_K(1/(L_i L_j))=o(1)$.
+The circle norm is therefore absolute value. We obtain
+\[
+     \left|p A_i A_j+\frac D2(A_i C_j+A_j C_i)\right|\ll1
+\]
+with the original constants independent of $K$. At
+$i=j=i_0$ this gives $|p|\ll1$. At $i=i_0$ and arbitrary
+$j$ it gives $|D|\omega\ll1$, contradicting the choice
+of $K$. This proves the claim.
+
+The retained points thus satisfy
+$w(n)=c z(n)+(w_0-cz_0)+O(1/T)$, also true with $z,w$
+replaced by $y,v(y)$ by the rounding precision. Both
+coefficients are bounded. We have obtained the desired
+second-row approximation on a subset $B'$ of large
+measure. All these columns still have real integral
+at least $\gamma/2$ against the original first row.
+Interchange the two rows, conjugating the integrand
+and replacing $d$ by $-d$. Apply this second-row
+conclusion to $A\times B'$ in reversed order. The
+resulting $A'$ retains a positive real integral against
+$B'$, and the affine bounds on $B'$ are unchanged.
+This proves Proposition~\ref{prop:narrowstep}.

@@ -1,0 +1,359 @@
+% Simplification worker, 2026-12-30 16:25 UTC.
+% Follows squares-narrow-transfer.tex.
+\section{An additional positive power in the height}
+
+The short-interval prime number theorem permits a further
+extension. A useful point is that the real oscillation
+inside a box of primes can be averaged separately for
+each character. This gives a large sieve for the Fourier
+suprema without a loss proportional to the number of
+boxes.
+
+\begin{theorem}\label{thm:narrowpower}
+For the fixed data of Theorem~\ref{thm:dglifts} and
+every sufficiently large even $l$ there exists $\beta>0$
+such that its conclusion holds with
+\[
+                  |Y_m/b|_\infty\le K N^{1+\beta}.
+\]
+The exponent can depend on $l$ and the fixed data. The
+denominator condition is unchanged.
+\end{theorem}
+
+Suppose for arbitrarily large even $l$ that no positive
+exponent works. For each such fixed $l$ we can form a
+counterexample sequence with $j\to\infty$,
+$(j!)^j\le L=\log N$, return probability tending to zero,
+and
+\begin{equation}\label{eq:narrowpowseq}
+            |Y_m/b|_\infty\le N D,\qquad
+             D\ge1\ \text{an integer},\qquad D=N^{o(1)}.
+\end{equation}
+Indeed take successively the failing exponents $1/i$,
+and for each choose $j\ge i$ and then arbitrarily large
+$N$ with return probability below $1/i$. We need only
+prove the comparison estimates on these separate
+sequences before diagonalizing in $l$.
+
+Use the localization above with this $D$, and choose
+\[
+                     L_1=(L j D)^{10}=N^{o(1)}.
+\]
+All the previously used widths and auxiliary cutoffs are
+still $N^{o(1)}$. The dichotomy on the paired progressions
+holds also when the real bound $N L^{C_3}$ there is
+$N^{1+o(1)}$. Indeed the mesh inequality still has a
+power saving and the large separate real phases require
+only the same bounded-precision recording modulo one.
+Thus the new issue is the arithmetic comparison on the
+shorter intervals. We prove it for the band of primes
+$3\bmod 4$ used in Theorem~\ref{thm:dghreturn}.
+
+\subsection*{A density on fine prime intervals}
+
+Use $x_p=l\log p/L-1\in I_*=[-1/2,1/2]$,
+$w_p=2l\log p/L$ on the restricted class. Partition
+$I_*$ into equal boxes $J$ of length comparable to
+$L_1^{-60}/L$, so their prime ranges have relative
+length comparable, at fixed $l$, to $L_1^{-60}$.
+For real coefficients $|a_p|\le1$ and each Dirichlet
+character $\chi$ put
+\begin{equation}\label{eq:narrowbox}
+        g_\chi(x)=\frac1{|J|}
+            \sum_{x_p\in J}\frac{w_p a_p\chi(p)}p
+                     \quad(x\in J),
+\end{equation}
+extending by zero outside $I_*$. The sum always uses the
+restricted primes. We give the two prime estimates used
+with this normalization.
+
+For each fixed $A,B>0$, uniformly for moduli at most
+$L^A$, the mass of $w_p/p$ on each such box is relatively
+equidistributed among the permitted unit classes with
+error $O_{l,A,B}(L^{-B})$ and total mass
+$|J|(1+O_{l,A,B}(L^{-B}))$. For moduli $M=N^{o(1)}$
+divisible by four the mass on each unit class is
+$O(|J|/\varphi(M))$, with an absolute leading constant
+for all sufficiently large $N$ at fixed $l$.
+Indeed apply
+\href{https://arxiv.org/pdf/2108.10878\#page=2}{Thorner--Zaman,
+Theorem 1.1 and (1.6)--(1.8)} to a prime interval
+$(X_0-h,X_0]$ of the stated length, adjoining the modulus
+four when necessary. We have $h=X_0^{1-o(1)}$ and
+$M=X_0^{o(1)}$, so their size condition holds even in
+the exceptional-zero case. The main coefficient is at
+most two, and for the polylogarithmic moduli it is one
+up to errors smaller than any fixed inverse power of $L$.
+The relative error in their theorem is likewise smaller
+than every such power for these latter moduli. Multiply
+the logarithmic prime weights by $2l/(Lp)$, which varies
+relatively by $O_l(L_1^{-60})$ on a box. Equivalently,
+for an arbitrarily high inverse power in this last step
+partition each box into $O(L^{B+1})$ equal subintervals
+and use the same estimate on each. Integrating $dp/p$
+gives the normalization in \eqref{eq:narrowbox}.
+Endpoint conventions cost negligible errors.
+
+Consequently, for all $M=N^{o(1)}$ divisible by four,
+\begin{equation}\label{eq:narrowbessel}
+      |g_\chi(x)|\le (1+o_N(1))\one_{I_*}(x),\qquad
+      \sum_{\chi\bmod M}|g_\chi(x)|^2\ll1 ,
+\end{equation}
+by character orthogonality and the per-class upper bound.
+In particular for any fixed $h\ge2$ the sum over these
+characters of the $L^1$ norms of $\widehat g_\chi^h$
+is bounded by an absolute constant for large $N$ at
+fixed $l,h$, by Plancherel. Here the Fourier transform
+is in the real variable $x$.
+
+\subsection*{Large conductors on the random moduli}
+
+Let $\widehat Q$ denote any one of the localized moduli
+in Theorem~\ref{thm:dglifts}, equal to $Q$ times a
+deterministic divisor of a fixed power of $j!$.
+For $d\le L^{200}$ and $M=\widehat Q^2 d$, outside a
+set of lists of probability $o_N(1)$ we have
+\begin{equation}\label{eq:narrowlarge}
+       \sup_{\substack{\chi\bmod M\\
+                 \operatorname{cond}(\chi)>L^{C_0}}}
+           \|\widehat g_\chi\|_\infty\le L^{-40}
+\end{equation}
+simultaneously for all these $d$, with a sufficiently
+large fixed $C_0$. As before the lists can depend on
+the coefficients. We prove this without a union bound
+over the prime boxes.
+
+Let $F=N^{o(1)}$ bound the possible conductors on
+$r\le R$ for these moduli. We claim
+\begin{equation}\label{eq:narrowhybrid}
+     \sum_{f\le F}\sum_{\chi\bmod f}^{*}
+                 \|\widehat g_\chi\|_\infty^2\ll_l L^2 .
+\end{equation}
+Choose any one frequency $\tau_\chi$ per primitive
+character. In the prime sum for its transform the extra
+factor at $p$ is the average of $e(-\tau_\chi x)$ on
+the box at $x_p$. On each dyadic interval $P\le p<2P$,
+extend this factor to all integers in the same way,
+using zero outside the band. The vectors formed by
+multiplying these step functions by their respective
+characters on the integers in this interval have
+normalized squared norms at most one. Distinct primitive
+characters have quotient of mean zero on a full common
+period of length at most $F^2$. Their weighted scalar
+product is therefore
+$O_l(F^2 L L_1^{60}/P)$ by splitting into boxes.
+There are $O(F^2)$ vectors, so the normalized Gram matrix
+has operator norm at most $1+o_N(1)$, since
+$P\gg N^{1/(2l)}$ for the contributing intervals.
+Apply Bessel to the coefficients $w_p a_p/p$ on the
+restricted primes and zero elsewhere. Their unnormalized
+sum of squares on the interval is $O(1/P)$, giving
+$O(1)$ for the sum of squared dyadic subsums over the
+characters. The triangle inequality in Euclidean norm
+over $O(L)$ dyadic intervals proves
+\eqref{eq:narrowhybrid} since the choices of frequencies
+were arbitrary.
+
+Every prime here exceeds the possible $M$, so induction
+of characters leaves the functions unchanged. Use the
+divisibility probability after \eqref{eq:bandsglobal},
+at most $L\sqrt{d/f}$ since the deterministic factor
+in $\widehat Q$ including $J_0$ is at most $L$.
+The expected sum of squared Fourier suprema from
+$f>L^{C_0}$ at a fixed $d$ is then at most
+$O_l(L^{103-C_0/2})$. Taking, for instance, $C_0=1000$,
+Markov's inequality and the union bound over
+$d\le L^{200}$ prove \eqref{eq:narrowlarge}.
+
+For $d\le L^{200}$ the sum of the absolute convolutions
+$|g_\chi^{*h}|$ from the large conductors is therefore
+$O_l(L^{-40})$ uniformly for each fixed $h\ge3$,
+using \eqref{eq:narrowbessel} on two factors and
+\eqref{eq:narrowlarge} on one. For the positive weights
+the small conductors give the principal and $\chi_4$
+terms, up to the same error. Indeed all other individual
+$g_\chi$ have supremum $O_l(L^{-50})$ by the
+polylogarithmic modulus estimate, and the two exceptional
+ones are $\one_{I_*}$ and $-\one_{I_*}$ respectively
+to that accuracy. Thus on any unit class the character
+density for $h$ factors is
+\begin{equation}\label{eq:narrowdensity}
+ \sum_{\chi\bmod M}\overline{\chi(b')}\,g_\chi^{*h}(y)
+      =\big(1+(-1)^h\chi_4(b')\big)c_h(y)+O_l(L^{-40}).
+\end{equation}
+
+For real weights the exceptional character argument of
+\eqref{eq:dgbsreal} applies with the same threshold.
+Indeed in each fine box two primitive characters of
+conductor at most $L^{C_0}$ inequivalent under the
+$\chi_4$ twist are asymptotically orthogonal under the
+prime probability proportional to $w_p/p$ by the same
+polylogarithmic modulus estimate. The box masses divided
+by $|J|$ are $1+o_N(1)$. Bessel on two vectors and
+integration therefore give the uniqueness of the
+exceptional pair. Conjugation again implies reality.
+For the other characters use \eqref{eq:narrowbessel}
+instead of \eqref{eq:bsl2}, losing at most an absolute
+factor in the exponentially decreasing error. For the
+exceptional convolution divide $g_\chi$ by $1+o_N(1)$
+to apply \eqref{eq:bspositive}, which costs $o_N(1)$
+for fixed $l$. All conclusions about $\chi_*,A_*$,
+including independence of the list, follow as before.
+
+\subsection*{Returning from real densities to products}
+
+For $M=\widehat Q^2 d$, now throughout $d\le L_1^{24}$,
+we have the class formula \eqref{eq:bsclass} with the
+functions \eqref{eq:narrowbox}. For any fixed $h\ge3$
+prime positions, product scale $X_0$, unit $b'\bmod M$
+and interval $\mathcal T'\subset[X_0,2X_0]$, it reads
+\begin{align}
+ &\sum_{\substack{t\in\mathcal T'\\t=b'\bmod M}} W_{h,a}(t)
+     \nonumber\\
+ &\qquad=\frac{l}{\varphi(M)L}
+   \left(\int_{\mathcal T'}
+      \sum_{\chi\bmod M}\overline{\chi(b')}\,
+            g_\chi^{*h}(l\log x/L-h)\,dx
+                          +O_l(X_0 L_1^{-50})\right).
+                                              \label{eq:narrowclass}
+\end{align}
+Indeed spread each prime mass $w_p a_p/p$ uniformly
+in its box, keeping its residue unchanged. The density of
+the sum of the box coordinates in the prescribed product
+class is exactly the displayed character convolution
+divided by $\varphi(M)$. Multiplying by
+$x=\exp((L/l)(h+\sum_i x_i))$ in the spread variables
+and changing variables gives the indicated integral.
+The true product of primes differs from this $x$ by
+relative $O_l(L_1^{-60})$. For positive weights, the
+spread density is uniformly $O(1/\varphi(M))$ by
+\eqref{eq:narrowbessel}. This bounds the total cost of
+boundary boxes by enlarging the endpoints by relative
+$O_l(L_1^{-60})$, and bounds the replacement cost inside.
+Absolute values of the original signed coefficients
+are dominated by the positive ones. This proves
+\eqref{eq:narrowclass} without any power precision in
+the individual prime number theorem.
+
+In the major arc calculations with $d\le L_1^{24}$
+insert \eqref{eq:narrowclass} before partial summation,
+so the factor $O(1+L_1^{24})$ is incurred only on the
+displayed error. For $d\le L^{200}$ use
+\eqref{eq:narrowdensity} or the signed estimate inside
+the resulting integral, with no loss of precision from
+either the oscillation or the shortening of the interval.
+For larger $d$, apply the character mean bound of
+\eqref{eq:cbmajor} and \eqref{eq:narrowbessel}.
+The bound relative to the natural integral length, apart
+from the class prefactor, is
+\[
+             O_l\big((4^{\omega(d)}/d)^{1/2}\big)
+                                           \ll_l L^{-60}.
+\]
+The corresponding constant-weight sum is negligible by
+the geometric estimate. Thus the minor and major arc
+arguments with scale $L_1$ in the previous section give
+the required positive and signed estimates. In
+\eqref{eq:dgu3three} the error threshold is now
+$O_l(M_1 L^{-8})$ at interval length $M_1$ in progression
+indices, sufficient by the same Parseval bound. The
+nonzero positive main terms have exactly the earlier
+Ramanujan factors, so the summable major arc bound and
+the leading absolute constants are preserved.
+
+\subsection*{The moduli containing prescribed band primes}
+
+In \eqref{eq:dgu3co} with the higher-digit modification,
+and in \eqref{eq:dghmodelcut}, the auxiliary modulus
+also contains powers of band primes. We specify the
+changes in the grouped large sieve to account for these
+moduli. In a box $J$ the probability proportional to
+$w_p/p$ has largest atom $N^{o(1)}/P_1$, where $P_1$
+is the upper endpoint of its prime interval, by the
+box mass estimate above. There are $N^{o(1)}$ boxes.
+A normalized group of boxes whose endpoints have
+product $T_0$ therefore has maximal product coefficient
+$N^{o(1)}/T_0$ at fixed $l$, by the bounded number of
+orderings. The same estimates hold with signed coefficients
+of no larger modulus. These are all the single-box inputs
+to the grouped large sieve apart from the induced
+character terms discussed below.
+
+More explicitly, the two groups still satisfy
+$T_0\ge N^{1/5}$, and the fourth power of each conductor
+cutoff is $o(T_0)$, since the added factors $L_1^{24}$
+and the deterministic modulus changes are $N^{o(1)}$.
+Thus the sums of squared character coefficients for
+each group are $N^{o(1)}$. Removing products divisible by
+a specified band prime from the box law costs mass
+$N^{-1/(2l)+o(1)}$. For these removed coefficients
+the squared character sum is $N^{-1/(2l)+o(1)}$
+by multiplying the removed mass by the maximum
+coefficient before applying the same large sieve.
+For conductors forcing one of their band primes into
+the distinguished product, the latter has weight
+$O_l(N^{-1/(2l)})$ in its reciprocal product law for
+each such fixed prime. Therefore the same averaged
+Cauchy--Schwarz bound $N^{-1/(2l)+o(1)}$ applies to
+the absolute products of the new character coefficients.
+The union bounds over all tuples of boxes and
+$d\le L_1^{24}$ cost $N^{o(1)}$. This proves the same
+exceptional-mass bounds as in the two original arguments.
+
+For the cofactor upper estimate \eqref{eq:dgu3co}, the
+remaining characters are induced from $\widehat Q$.
+On two positions use the square-sum estimate
+\eqref{eq:narrowbessel}, after dividing each density by
+the positive mass divided by box length, which is
+$1+o_N(1)$. Bound the other normalized prime averages
+by one. This yields a constant upper bound on the
+character sum, sufficient in place of the previous
+constant $3$. On restoring the box masses and product
+weights the unrestricted positive density has the same
+asymptotic upper bound as before, by the positive box
+estimate and arbitrary fixed $l$. The enlargement by
+relative $O_l(L_1^{-60})$ is negligible on the shortened
+intervals. Thus the leading bound is still absolute.
+
+For \eqref{eq:dghmodelcut} the remaining characters are
+induced from $\widehat Q^2 d$, as in its original proof.
+The functions of these characters are exactly
+\eqref{eq:narrowbox} after restoring the omitted primes
+at cost $N^{-1/(2l)+o(1)}$ in total, since there are
+$N^{o(1)}$ such characters. Consequently the spread
+argument for \eqref{eq:narrowclass} applies to the
+enlarged modulus on the good distinguished products,
+with the same $O_l(X_0 L_1^{-50})$ error, including
+the new conductor errors. Indeed the density error
+from those conductors on each tuple of normalized boxes
+is $O_l(N^{-1/(5l)})$ inside the class prefactor, and
+the sum of the positive box convolutions has uniformly
+bounded density. Apply \eqref{eq:narrowbessel} to the
+induced terms to obtain the analogue of \eqref{eq:cbfour}.
+This suffices for the smoothing comparison of
+Lemma~\ref{lem:dghfew} with cutoffs $L_1^6,L_1^4$
+and the last partition into $L_1^{10}$ intervals.
+The Lipschitz estimate and the geometric bounds are
+exactly those verified in the previous section.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:narrowpower}]
+All remaining estimates of the preceding localization
+use either these comparisons, the geometric freezing of
+the real phases, or strict power savings in $N$ at
+fixed $J,l$ and the fixed accuracies. The factors from
+the width parameter $jD$ and the subsequent subdivisions
+are $N^{o(1)}$ by \eqref{eq:narrowpowseq}. Thus the same
+argument proves the slope bound \eqref{eq:narrowrange}
+and the projection on each separate sequence. The
+deterministic congruence moduli in these applications
+are fixed before drawing the list. In particular the
+selected rational uses only the individual band arrays.
+The resulting real multiplier has height $N^{1+o(1)}$
+and the same denominator bound, so the dichotomy on
+paired progressions applies. Choose the diagonal in $l$
+as in Theorem~\ref{thm:dglifts}, requiring also that
+the logarithm of each real height divided by $\log N$
+be at most $1+o(1)$ there. This is possible by the
+separate sequences. The same positive lower bound after
+normalization contradicts the chosen return probabilities.
+\end{proof}

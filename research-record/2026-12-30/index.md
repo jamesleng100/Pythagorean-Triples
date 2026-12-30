@@ -1,6 +1,6 @@
 # Files saved on 2026-12-30 UTC
 
-The 689 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
+The 717 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
 Each directory identifies the research role. The two retrospective notes concern the previous day.
 
 ## 02:00 UTC
@@ -730,7 +730,6 @@ Each directory identifies the research role. The two retrospective notes concern
 | 15:49:03 | [`simplification/squares-digits-lift-return.tex`](simplification/squares-digits-lift-return.tex) | 6224 |
 | 15:49:03 | [`simplification/squares-polynomial-descent.tex`](simplification/squares-polynomial-descent.tex) | 7130 |
 | 15:49:03 | [`simplification/squares-polynomial-rows.tex`](simplification/squares-polynomial-rows.tex) | 8213 |
-| 15:49:32 | [`simplification/README.md`](simplification/README.md) | 59490 |
 | 15:49:32 | [`simplification/squares-polynomial-lifts.tex`](simplification/squares-polynomial-lifts.tex) | 1958 |
 | 15:50:33 | [`verification/246-averaged-frequencies-review.md`](verification/246-averaged-frequencies-review.md) | 4309 |
 | 15:52:06 | [`verification/247-polynomial-rows-review.md`](verification/247-polynomial-rows-review.md) | 5695 |
@@ -762,8 +761,37 @@ Each directory identifies the research role. The two retrospective notes concern
 | 16:05:43 | [`lead/cp-233-rows-energy.tex`](lead/cp-233-rows-energy.tex) | 3461 |
 | 16:05:43 | [`lead/cp-240-rows-budget.tex`](lead/cp-240-rows-budget.tex) | 4878 |
 | 16:06:09 | [`verification/255-marks-project.tex`](verification/255-marks-project.tex) | 11794 |
-| 16:06:36 | [`verification/258-marks-coefficient.tex`](verification/258-marks-coefficient.tex) | 1282 |
-| 16:06:40 | [`lead/rs-smooth.tex`](lead/rs-smooth.tex) | 6157 |
 | 16:06:43 | [`simplification/squares-reciprocal-rows.tex`](simplification/squares-reciprocal-rows.tex) | 5129 |
-| 16:07:19 | [`simplification/squares-reciprocal-micro.tex`](simplification/squares-reciprocal-micro.tex) | 4607 |
+| 16:07:39 | [`simplification/squares-reciprocal-micro.tex`](simplification/squares-reciprocal-micro.tex) | 4971 |
+| 16:08:09 | [`simplification/squares-reciprocal-limit.tex`](simplification/squares-reciprocal-limit.tex) | 3460 |
+| 16:08:48 | [`simplification/squares-reciprocal-return.tex`](simplification/squares-reciprocal-return.tex) | 5405 |
+| 16:09:19 | [`verification/258-marks-coefficient.tex`](verification/258-marks-coefficient.tex) | 4617 |
+| 16:10:00 | [`verification/259-marks-kernel.tex`](verification/259-marks-kernel.tex) | 6301 |
+| 16:10:39 | [`verification/260-marks-return.tex`](verification/260-marks-return.tex) | 5056 |
+| 16:13:16 | [`verification/261-marks-assembly.md`](verification/261-marks-assembly.md) | 1709 |
+| 16:14:50 | [`simplification/squares-narrow-intro.tex`](simplification/squares-narrow-intro.tex) | 5673 |
+| 16:15:32 | [`simplification/squares-narrow-shift.tex`](simplification/squares-narrow-shift.tex) | 6049 |
+| 16:16:17 | [`simplification/squares-narrow-box.tex`](simplification/squares-narrow-box.tex) | 5838 |
+| 16:16:50 | [`simplification/squares-narrow-weyl.tex`](simplification/squares-narrow-weyl.tex) | 3955 |
+| 16:17:13 | [`verification/262-resolvent-intro.tex`](verification/262-resolvent-intro.tex) | 6282 |
+| 16:17:21 | [`simplification/squares-narrow-minimum.tex`](simplification/squares-narrow-minimum.tex) | 4128 |
+| 16:17:52 | [`verification/263-resolvent-spread.tex`](verification/263-resolvent-spread.tex) | 5152 |
+| 16:18:17 | [`simplification/squares-narrow-return.tex`](simplification/squares-narrow-return.tex) | 6886 |
+| 16:19:49 | [`verification/264-resolvent-limit.tex`](verification/264-resolvent-limit.tex) | 8924 |
+| 16:20:25 | [`verification/265-resolvent-return.tex`](verification/265-resolvent-return.tex) | 5504 |
+| 16:20:28 | [`lead/tc-inverse.tex`](lead/tc-inverse.tex) | 5340 |
+| 16:21:26 | [`simplification/squares-narrow-transfer.tex`](simplification/squares-narrow-transfer.tex) | 10664 |
+| 16:21:31 | [`lead/tc-periods.tex`](lead/tc-periods.tex) | 2662 |
+| 16:22:05 | [`lead/tc-return.tex`](lead/tc-return.tex) | 5229 |
+| 16:22:36 | [`lead/rs-smooth.tex`](lead/rs-smooth.tex) | 6836 |
+| 16:22:51 | [`simplification/resolvent-audit.md`](simplification/resolvent-audit.md) | 3533 |
+| 16:24:01 | [`verification/266-affine-reciprocal-review.md`](verification/266-affine-reciprocal-review.md) | 3911 |
+| 16:26:40 | [`verification/267-short-powers.tex`](verification/267-short-powers.tex) | 6564 |
+| 16:26:58 | [`simplification/squares-narrow-sieve.tex`](simplification/squares-narrow-sieve.tex) | 16393 |
+| 16:27:34 | [`verification/268-short-powers.tex`](verification/268-short-powers.tex) | 8170 |
+| 16:27:49 | [`simplification/README.md`](simplification/README.md) | 62535 |
+| 16:28:21 | [`lead/tc-profinite.tex`](lead/tc-profinite.tex) | 4815 |
+| 16:28:29 | [`verification/269-short-powers.tex`](verification/269-short-powers.tex) | 3922 |
+| 16:28:40 | [`lead/quadratic-splitting.md`](lead/quadratic-splitting.md) | 1546 |
+| 16:28:48 | [`lead/tc-intro.tex`](lead/tc-intro.tex) | 5364 |
 

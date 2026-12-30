@@ -1,0 +1,98 @@
+% Simplification worker, 2026-12-30 16:17 UTC.
+% Follows squares-narrow-weyl.tex.
+\section{The minimal width}
+
+\begin{proof}[Proof of Theorem~\ref{thm:narrowinv}]
+After a rotation assume the original real integral is
+at least $\gamma$. Put $\eta=\gamma/4$. Repeatedly
+remove from each side the rows whose real integral
+against the current opposite set is less than $\eta$,
+alternating sides. The total possible loss in the double
+integral is at most $2\eta$. At the decreasing limits
+$A_*,B_*$ the real integral is still at least $\gamma/2$,
+and every retained row has real integral at least $\eta$
+against the opposite set, by dominated convergence and
+up to null sets.
+
+Let $R\ge1$ be the minimum width admitting a polynomial
+$P$ of degree at most two with
+\[
+                 A_0=\{(i,x)\in A_*:
+                         |U_i(x)-P(x)|\le R\}
+\]
+of measure at least $\eta/8$. This minimum exists.
+The zero polynomial gives a finite candidate by truncation.
+For bounded candidate widths we can discard the part with
+$|U_i|$ above a sufficiently large finite threshold for
+this instance, losing measure below $\eta/16$. There are
+then three $x$ separated by a constant depending only on
+$\eta$ where the polynomial is bounded, giving a bound
+on all its coefficients. Use compactness and upper
+semicontinuity of the mass of the closed tube. Write
+$P(x)=a x+b+c x^2/T$ and subtract the pair of polynomials
+in \eqref{eq:narrownull}, calling the residuals $U',V'$,
+while adjusting the weights to keep each entry unchanged.
+
+The real integral over $A_0\times B_*$ is at least
+$\eta\Pr(A_0)$. Restricting to
+\[
+               B_0=\{(k,y)\in B_*: |V'_k(y)|\le D T R\}
+\]
+leaves a real integral bounded below by a positive
+constant for a sufficiently large fixed $D$. Indeed
+columns with absolute integral against $A_0$ below
+$\eta\Pr(A_0)/4$ cost at most this amount in total,
+and the remaining large columns outside $B_0$ have
+arbitrarily small measure by Lemma~\ref{lem:narrowspread}.
+
+Suppose $R\ge T^9$ on a subsequence. Choose one pair of
+labels $i,k$ with a positive constant lower bound for
+the real integral on the corresponding sections of
+$A_0\times B_0$, using ordinary $dx\,dy$ on that pair.
+Apply Proposition~\ref{prop:narrowstep} three times to
+these sections, keeping the same pair of labels.
+Initially $S=T R$, $d=0$, $u=U'_i/S$, $v=V'_k/S$.
+After each step retain its subsets and replace
+\begin{align*}
+  S&\longmapsto S/T,\qquad
+  d\longmapsto T(d+a_1-a_2),\\
+  u(x)&\longmapsto T(u(x)-a_1 x-b_1)-b_2 x^2,\qquad
+  v(y)\longmapsto T(v(y)-a_2 y-b_2)-b_1 y^2 .
+\end{align*}
+The difference in phase is $S(b_1 y-b_2 x)$ by
+\eqref{eq:narrownull}, absorbed into the weights.
+Thus the positive lower bound persists at each step,
+the functions remain bounded, and the three input
+scales are at least $R/T\ge T^8$ with $d=O(T^3)$.
+
+After the third step we have a subset $B_1$ of large
+Lebesgue measure in the single section at $k$ and a
+polynomial $Q$ of degree at most two such that
+\[
+                   |V'_k(y)-Q(y)|\ll R/T^2
+                                 \qquad (y\in B_1).
+\]
+Subtract $Q$ and its partner $Q^*$ from the two residual
+arrays by \eqref{eq:narrownull}, on \emph{all} labels.
+Use the one-label probability law at $k$ for the second
+row only. The original core condition on the columns
+gives an integral over $A_*\times B_1$ of real part at
+least $\eta|B_1|$. Therefore a set of first rows in
+$A_*$ of measure at least $\eta/2$ has absolute integral
+against $B_1$ at least $\eta|B_1|/2$. By
+Lemma~\ref{lem:narrowspread} all except a set of measure
+at most $\eta/4$ among them satisfy
+\[
+                 |U'_i(x)-Q^*(x)|\ll R/T .
+\]
+For large $T$ this contradicts minimality of $R$, with
+the new polynomial $P+Q^*$. The return to the full first
+label law ensures a fixed lower bound on this measure
+even if the chosen second label had very small probability.
+
+Thus $R<T^9$ eventually. The sets $A_0,B_0$ now give the
+assertion with constants depending only on $\gamma$.
+All the subsequence arguments are uniform in the
+stated sense, since a failure could itself be used as
+the initial sequence.
+\end{proof}

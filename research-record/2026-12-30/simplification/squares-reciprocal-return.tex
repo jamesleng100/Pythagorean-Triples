@@ -1,0 +1,130 @@
+% Simplification worker, 2026-12-30 16:08 UTC.
+% Follows squares-reciprocal-limit.tex.
+\section{The minimal width and the return}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rrinv}]
+Choose row weights attaining a real part of at least
+$\gamma$. Put $\eta=\gamma/4$. Delete from either side
+any vertex whose real weighted sum against the current
+opposite side, divided by the \emph{whole} grid size, is
+less than $\eta$. The total loss in the normalized
+bilinear form is at most $2\eta$. Thus we obtain
+$A_*,B_*$ each of density at least $\gamma/2$, with
+every remaining row and column having real weighted
+average at least $\eta$ against the opposite set.
+
+Let $H\ge1$ be the smallest width such that
+\[
+        A_0=\{x\in A_*:|U_x-P_N(x)|\le H\}
+\]
+has density at least $\eta/8$ for some polynomial
+$P_N$ of degree at most two. This minimum exists and
+$H=o(N)$ by using the zero polynomial. Indeed on any
+such admissible set there are three inputs separated by
+a constant depending only on $\eta$. Thus by interpolation
+all polynomial coefficients are $O_\eta(H+\max |U_x|)$,
+giving compactness for the minimum and $o(N)$ coefficients
+there. Subtract this polynomial and its reflection as
+above, keeping the same weighted entries with adjusted
+weights. Denote the residual arrays by $U',V'$.
+
+The restricted average over $A_0\times B_*$ has real
+part at least $\eta\Pr(A_0)$ with the original
+normalization. In particular the contribution from columns
+with absolute first-row average below
+$\eta\Pr(A_0)/4$ is at most $\eta\Pr(A_0)/4$.
+By Lemma~\ref{lem:rrspread}, in the reversed direction,
+the contribution from the other columns with
+$|V'_y|>D H$ is less than $\eta\Pr(A_0)/4$ for a
+sufficiently large fixed $D$ and late $N$.
+Thus for $B_0=\{y\in B_*: |V'_y|\le D H\}$ the average
+on $A_0\times B_0$ is still bounded below in real part
+by a constant depending only on $\gamma$.
+
+Suppose $H\to\infty$ on a subsequence. By
+Lemma~\ref{lem:rrmicro} we have a fixed quadratic or
+lower-degree polynomial $P$ and a subset
+$B_1\subset B_0$ of density bounded below with
+$|V'_y-H P(y)|\le h_N$ there, where
+$1\le h_N=o(H)$. Subtract $H P(y)$ from $V'$ and
+$H P(-x)$ from $U'$, again adjusting the weights.
+Every column in $B_1$ has real weighted average at least
+$\eta$ against $A_*$. Consequently the set of first
+indices in $A_*$ having absolute weighted average
+against $B_1$ at least $\eta\Pr(B_1)/2$ has density at
+least $\eta/2$. Indeed the full normalized average
+is at least $\eta\Pr(B_1)$ and each first index
+contributes at most $\Pr(B_1)$.
+By Lemma~\ref{lem:rrspread} all except a set of density
+at most $\eta/4$ among these indices satisfy
+\[
+                    |U'_x-H P(-x)|\le D' h_N
+\]
+for some fixed $D'$. Since $D'h_N<H$ eventually, this
+contradicts minimality. The lower bound $\eta/2$ in the
+last step was independent of the density of $B_1$.
+
+It follows that $H$ is bounded, and the sets $A_0,B_0$
+prove the theorem. To see uniformity in $\gamma$, a
+failure of a uniform bound could be diagonalized to
+examples with maximum ordinate divided by $N$ tending
+to zero and $H$ unbounded, already excluded.
+\end{proof}
+
+\begin{corollary}\label{cor:rrret}
+Let $Y_i\in\R^k$ be arbitrary with
+$\max_{N\le i\le 2N}|Y_i|=o(N^2)$.
+Let $A\subset[N,2N]\cap\Z$ have density bounded below
+by a positive constant. Then for every neighbourhood
+$O$ of zero in $\T^k$,
+\[
+       \liminf_{N\to\infty}
+         \Pr_{i,j}\{ i,j\in A,\
+            (Y_i-Y_j)/(i+j)\bmod 1\in O\}>0
+\]
+for independent uniform indices.
+\end{corollary}
+
+\begin{proof}
+Consider any fixed scalar frequency $h\in\Z^k$.
+Use $U_{i/N}=V_{i/N}=h\cdot Y_i/N$. If the restricted
+cut norm is bounded away from zero on a subsequence,
+Theorem~\ref{thm:rrinv} gives a subcell of density
+bounded below where $U_x=a x^2+b x+c+u_x$ with $u_x$
+uniformly bounded. Here $a,b,c=o(N)$ by interpolation.
+On the subcell the kernel is
+\[
+       e(a(x-y))\, e\!\left(b\frac{x-y}{x+y}\right)
+                        e\!\left(\frac{u_x-u_y}{x+y}\right).
+\]
+If $b$ is bounded along a subsequence, a finite partition
+of the bounded real row coordinates and of $a x\bmod1$
+gives uniform closeness to one on a smaller subcell.
+If $|b|\to\infty$, the middle kernel has cut norm
+tending to zero. Indeed apply Cauchy--Schwarz to remove
+one row weight. Two remaining indices $x,x'$ separated
+by any fixed positive distance give vanishing inner
+product in the opposite variable, by
+\eqref{eq:rrorth} with coefficients $2b x,2b x'$.
+The close pairs are negligible as the distance cutoff
+decreases. The first factor splits and the last is
+uniformly approximable at fixed accuracy by boundedly
+many row products, by compactness. Thus the cut norm
+on the subcell tends to zero as well.
+
+To conclude, suppose the return probability tends to
+zero on some sequence. Use a nonnegative continuous
+bump supported in $O$, bounded by one and with nonnegative
+Fourier coefficients summing to one and positive constant
+coefficient $c_0$. Take finitely many nonconstant
+frequencies omitting mass below $c_0/2$. For each in
+turn, pass to a subsequence and a subcell where the
+cut norm tends to zero or the exponential is uniformly
+within $1/2$ of one. Both conclusions persist on further
+subcells with the same full-grid normalization. The
+weighted bump on the final cell has mean at least
+$c_0/2$ times the squared cell density minus $o(1)$,
+a contradiction.
+\end{proof}
+
+\end{document}

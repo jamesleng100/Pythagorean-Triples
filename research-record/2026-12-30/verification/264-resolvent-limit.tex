@@ -1,0 +1,210 @@
+% Verification worker, 30 December 2026, 16:19 UTC.
+\section{Concentration at a diverging width}
+
+We use an additive observation on a real interval.
+Let $d\ge1$ and take bounded measurable functions
+$F_\omega$, $\omega\in\{0,1\}^d$, each on its own bounded
+measurable set. Suppose
+\begin{equation}\label{eq:vpreal}
+           \sum_\omega (-1)^{|\omega|}
+                      F_\omega(z+\omega\cdot t)=0
+\end{equation}
+on a set of positive Lebesgue measure in $(z,t)\in\R^{d+1}$,
+with all arguments in their domains. Then $F_0$ agrees
+on a positive-measure subset of its domain with a
+polynomial of degree at most $d-1$.
+
+Take a density box and use translations and common
+scaling to work in $[0,1]^{d+1}$ where participation and
+\eqref{eq:vpreal} hold except for a fraction below
+$\delta$, taken as small as needed in terms of $d$.
+Extend all functions by zero. For arbitrary
+$|s_i|\le\tau=1/(100d)$ apply the differences with
+translation vectors $s_i(1,-e_i)$, where $e_i$ is the
+$i$th coordinate vector of the $t$ variables.
+Every term except $F_0$ is killed by one difference.
+Thus
+\[
+          \Delta_{s_1}\cdots\Delta_{s_d}F_0(z)=0
+\]
+except on a set of $z$ of length $O_d(\delta)$ in
+$[1/4,3/4]$, allowed to depend on the increments.
+Indeed the $2^d$ shifted identities hold except on
+volume at most $2^d\delta$ in the central box, and
+the displayed difference is independent of $t$.
+We use $\Delta_s f(z)=f(z+s)-f(z)$.
+
+Suppose the analogous conclusion holds for a bounded
+function $F$ with $k$ differences, $1\le k\le d$.
+For fixed $k-1$ increments their difference function
+is constant off a set of length $O_d(\delta)$ on the
+central interval. Indeed integrate in the last increment
+in $[-\tau,\tau]$. The measure of pairs in this interval
+of inputs at distance at most $\tau$ where the two
+values differ is $O_d(\delta)$. Cover $[1/4,3/4]$ by
+a bounded chain of intervals of length $\tau$ with
+adjacent overlaps at least $\tau/3$. On each fix one
+input giving agreement with all except $O_d(\delta)$
+of the other inputs. These constants agree by overlap.
+
+For $k=1$ this finishes the descent. For $k>1$ the
+dominant value $c(s_1,\ldots,s_{k-1})$ is bounded and
+additive in each argument so long as both summands
+and their sum lie in $[-\tau,\tau]$. Indeed telescope
+at a common interior $z$ avoiding the three exceptional
+sets, allowing one translate of $z$. Bounded local
+additivity implies linearity by repeated addition and
+rational subdivision, so $c=a\prod_{i=1}^{k-1}s_i$.
+Subtract $a z^{k-1}/(k-1)!$ from $F$ and descend to
+$k-1$. This leaves $F_0$ equal to a polynomial of
+degree at most $d-1$ off a set of length $O_d(\delta)$
+on the central interval. The original domain misses
+at most $\delta$ in the first-coordinate interval by
+participation. This proves the observation.
+
+\begin{lemma}\label{lem:vpgraph}
+Let $\mu$ be a finite positive measure of compact support
+in $\R^2$ with first marginal bounded by a constant times
+Lebesgue measure. Suppose $\mu$ charges no polynomial
+graph of degree at most $d-1$. Then
+\[
+   \frac1{2L}\int_{-L}^L
+       \sup_{\deg P\le d-1}
+         \left|\int e(P(z)+t w)\,d\mu(z,w)\right|\,dt\to0 .
+\]
+\end{lemma}
+
+\begin{proof}
+Write $\mu(dz,dw)=dz\,\mu_z(dw)$ with conditional
+measures of uniformly bounded mass. Put
+$f_t(z)=\int e(tw)\,d\mu_z(w)$ and extend by zero.
+Put its support interval inside a circle of length
+greater than $(2d+4)$ times the interval length.
+The $2^d$th power of the inner supremum is bounded
+up to a fixed constant by
+\[
+     \int_{\R^{d+1}}\prod_{\omega\in\{0,1\}^d}
+                 \Conj^{|\omega|} f_t(z+\omega\cdot s)
+                                              \,dz\,ds .
+\]
+Indeed apply the repeated Cauchy--Schwarz bound on the
+circle to the integral against $e(P)$, extending the
+phase arbitrarily outside the interval. Every supported
+cube lifts uniquely with base in that interval and
+increments of absolute value at most its length. By
+the circle size the lifted vertices remain in the
+interval and the polynomial difference is zero.
+
+If the conclusion fails, expand the product and integrate
+in $t$ first. Bounded convergence implies that
+$\sum_\omega(-1)^{|\omega|}w_\omega=0$ has positive
+measure using Lebesgue measure in $(z,s)$ and independent
+ordinate measures $\mu_{z+\omega\cdot s}$.
+Each ordinate in the equality lies at an atom up to
+null sets, by conditioning on all other ordinates.
+Enumerate the atoms measurably by quantiles at rational
+levels of the normalized measures, retaining only
+positive masses. Some fixed choices give bounded
+measurable ordinate functions satisfying
+\eqref{eq:vpreal} on a positive-measure set with all
+chosen atoms present. The preceding observation gives
+a graph of degree at most $d-1$ charged by $\mu$,
+a contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:vpmicro}
+Suppose $H\to\infty$, $H=o(N^r)$ and $|U_x|,|V_y|\le C H$
+on $A,B$ respectively. Under the cut bound in
+Theorem~\ref{thm:vpinv}, along a subsequence there is a
+fixed real polynomial $P$ of degree at most $r+1$ with
+\[
+                 |V_y-H P(y)|=o(H)
+\]
+uniformly on a subset of $B$ of density bounded below.
+\end{lemma}
+
+\begin{proof}
+Pass to a weak limit $\nu$ of the measures
+$\nu_N=\E_y\one_B(y)\delta_{(y,V_y/H)}$. We show that
+$\nu$ charges a polynomial graph of degree at most $r+1$.
+The result follows by taking successively smaller open
+tubes and a diagonal subsequence.
+
+For fixed $L\ge1$ use $\Delta=L H^{-1/r}$ and $w=\one_B$
+in \eqref{eq:vpcube}. Put $t_i=H^{1/r}h_i$,
+$z=1/(x+y)$ and $v=V_y/H$. The phase equals, up to
+$o(1)$ uniformly at fixed $L$,
+\[
+      R(y) - r!\left(\prod_i t_i\right)v z^{r+1},
+      \qquad R(y)=\sum_\omega\sigma_\omega
+                                 \frac{U_{x_\omega}}{x_\omega+y}.
+\]
+Indeed expand the $r$th difference of the reciprocal
+to order $r$, with remainder $O_{r,L,C}(H^{-1/r})$.
+
+On a positive proportion of the cubes in
+\eqref{eq:vpcube}, with proportion bounded below
+independently of $L$, the numerator coefficients of
+$R$ over its product denominator are bounded in terms
+of $r,L,C,\gamma$. To see this, the second exponential
+in the last formula ranges over a compact family of
+functions of $(y,v)$. Take a finite uniform net to
+accuracy $c/4$. At one of the net points the vector
+$e(R(y))$ has absolute correlation at least $c/2$
+with the corresponding fixed vector on the second
+grid, including the indicator of $B$. For any
+$\eta>0$ and all sufficiently large fixed thresholds,
+the set of first coordinates $x$ at one net point
+with a witnessing cube of numerator norm above the
+threshold is covered by $O_{c}(1)$ intervals of length
+$2\eta$. Indeed for distinct $x,x'$ separated by at
+least $\eta$, the rational phases of two such witnesses
+are almost orthogonal by \eqref{eq:vposc}. Otherwise
+pass to thresholds tending to infinity and normalize
+by the larger numerator norm. The two denominators
+limit to powers of $x+y$ and $x'+y$ at distinct limiting
+poles, and at least one normalized proper fraction is
+nonzero. Their difference cannot vanish identically,
+so its unnormalized numerator norm tends to infinity.
+Apply the Hilbert space observation to a maximal
+separated set. Choose $\eta$ small after fixing the
+net. The covered coordinates have total density below
+$c/2$, proving the assertion.
+
+On the retained cubes $R(y)$ equals a polynomial in
+$z$ of degree at most $r+1$ with bounded coefficients
+up to $o(1)$ uniform error. Indeed expand each term
+through degree $r$ in $\omega\cdot h$, with total
+error $O_{r,L,C}(H^{-1/r})$. The coefficients are
+bounded because $R$ itself is bounded and $z$ ranges
+over an interval of length bounded below. Thus all
+phase parameters lie in a compact set at fixed $L$.
+Pass uniformly from $\nu_N$ to $\nu$ and enlarge the
+polynomial coefficients to the whole bounded box.
+After that enlargement the supremum is continuous
+in $x,t_1,\ldots,t_r$. The mesh in each $t_i$ tends
+to zero. Passing to the integral and finally allowing
+arbitrary polynomial coefficients gives
+\[
+   \int_1^2 \E_{t_i\in[-L,L]}
+      \sup_{\deg P\le r+1}
+         \left|\int e\!\left(P(z)-r!v z^{r+1}\prod_i t_i\right)
+                                         d\nu(y,v)\right|dx
+          \gg_{r,\gamma}1 .
+\]
+Here the $t_i$ are independent uniform real variables.
+
+For each fixed $x$ push $\nu$ forward under
+$(y,v)\mapsto(z,v z^{r+1})$. Its first marginal has
+bounded density. A polynomial graph of degree at most
+$r+1$ for the image gives the same degree bound for
+a graph charged by $\nu$, by multiplying through by
+$(x+y)^{r+1}$. In the absence of such a graph the
+inner mean tends to zero by Lemma~\ref{lem:vpgraph}
+with $d=r+2$. Indeed write $t_i=L s_i$, fix all but
+one $s_i$ and integrate in the last one on $[-1,1]$.
+Almost every fixed product of the other factors is
+nonzero. The suprema are measurable by taking countable
+dense coefficient sets. Bounded convergence gives a
+contradiction as $L\to\infty$.
+\end{proof}

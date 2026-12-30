@@ -1,0 +1,563 @@
+% 2026-12-30. Moving labels with conditional Haar laws on cosets.
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype}
+\usepackage{enumitem,xcolor,hyperref}
+\definecolor{deepblue}{HTML}{184975}
+\hypersetup{colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+ pdftitle={Moving labels with conditional Haar laws on cosets}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\one}{\mathbf1}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\PP}{\mathscr P}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\hs}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/e931a29c5871e5674fba208b291543d3196561d8/hyperbola.pdf}{[H]}}
+\newcommand{\af}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/bf5eb6f263cfd9c894b2b91c7d955847f6b8b5ee/averaged-frequencies.pdf}{[A]}}
+\newcommand{\spred}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/27fd927087f048cbef72415a6c57d1388d2618ea/sparse-prediction.pdf}{[S]}}
+\title{Moving labels with conditional Haar laws on cosets}
+\author{Research draft prepared with OpenAI Codex}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a relative inverse theorem for a moving sum of
+characters. The process conditional on a base can have
+Haar law on a translated rational subgroup. No compatible
+choice of origins is assumed. If only $o(N)$ different
+dilations act on the base up to $N$, a surviving term on
+a suitable subcell is a difference of endpoint functions
+plus the same test on a base label. A second difference at
+one fixed period gives that label. We deduce simultaneous
+returns from the return property on the base. We also
+describe the residual cocycles when the base has no periods.
+For profinite labels we give a separate projection
+estimate using coprimality in a four-cycle.
+\end{abstract}
+
+\section{The reduction}
+
+Let $S_d$ be a probability-preserving action of
+$D=\Q_{>0}^{\times}$ on a standard space $Y$ with factor
+$Z$. Denote the measures by $\mu,\beta$ and points by
+$y,z$. We use the same letters for the maps on either
+space. Put $L=\operatorname{Hom}(\Q,\mathbb T)$,
+$\mathbb T=\R/\Z$, and $(a\theta)(q)=\theta(aq)$.
+Given a measurable $\xi:Y\to L^k$, use
+\[
+ \xi_d(y)=\xi(S_d y),\qquad
+ W_{mn}(\xi)=(\xi_m+\xi_n)(u),\qquad
+ u=\frac{m-n}{m+n},\qquad e(t)=\exp(2\pi i t).
+\]
+The return property of a list of labels means that on
+every probability-preserving dilation extension, for every
+event $C$ of positive probability and every neighbourhood
+$O$ of zero, one has
+\begin{equation}\label{eq:tcret}
+ \liminf_{j\to\infty}\liminf_{N\to\infty}
+       \Pr\{S_m y,S_n y\in C,\ W_{mn}(\xi)\in O\}>0 .
+\end{equation}
+Here $m,n$ are uniform and independent on
+$I=I_{N,j}=[N,(1+1/j)N]\cap(1+j!\Z)$, and $\xi$
+denotes the list. For errors use the two upper limits
+in this same order.
+
+Let $H\le D$ act trivially on $Z$. For a scalar label
+$\eta$ and $h\in H\setminus\{1\}$ write
+\begin{equation}\label{eq:tcperiod}
+       L_h\eta=\frac{\eta_{h^2}-(h+h^{-1})\eta_h+\eta}
+                         {(1-h)(1-h^{-1})}.
+\end{equation}
+On the measurable part of $Z$ where this has a point
+mass of probability one conditionally, let $\lambda_{h,\eta}$
+be that value, extended by zero elsewhere.
+
+\begin{theorem}\label{thm:tcmain}
+Assume
+\begin{equation}\label{eq:tckernel}
+                    |\{nH:1\le n\le N\}|=o(N).
+\end{equation}
+For each nonzero integral combination $\eta$ of the
+coordinates of $\xi$, assume the conditional law over
+$z$ of $(\eta_d)_{d\in D}$ is Haar on a coset of a
+closed rational vector subgroup $K_z\le L^D$. The subgroup
+and coset can vary measurably with $z$ and $\eta$.
+If every finite list of the base labels $\lambda_{h,\eta}$
+has the return property on $Z$, then $\xi$ has the return
+property on $Y$.
+\end{theorem}
+
+The hypothesis on conditional laws holds, for example,
+for affine isomorphisms of a measurable family of compact
+rational vector groups with Haar fibres and labels affine
+on each fibre with rational linear part. Condition
+\eqref{eq:tckernel} holds if $H$ contains all ratios
+of primes in some set of divergent reciprocal sum.
+Indeed, representatives in $[N]$ of distinct cosets can
+contain at most one number $pa$ per cofactor $a$ using
+primes $p$ from this set. A positive density of
+representatives would contradict the divisor count in
+\spred, Lemma 1.2. Also \eqref{eq:tckernel} holds when
+the base action factors through the total number of
+prime factors counted with multiplicity, extended
+additively to $D$.
+
+One can use \af, Theorem 6.1, or \spred, Sections 3--6,
+to check the base hypothesis. In particular a countable
+range for each base label suffices. A conditional Haar
+law centred at zero is covered by \af\ without the period
+assumption. In the present setting the displacement of
+the coset may be a genuine affine cocycle. Subtracting the
+origin in each fibre need not give a process with the
+symmetry used in that argument.
+% 2026-12-30. Conditional four-cycle argument on the dual fibres.
+\section{A conditional inverse and a choice of section}
+
+Fix one scalar combination $\eta$. In this section no
+period hypothesis is needed. In the fibre $K_z$ write
+$\ell_d(x)=x_d$ and $X_d=d\ell_d$, with $X_d$ now a
+linear map, not the value of the random label. The shift
+$R_d x=(x_{ad})_{a\in D}$ identifies $K_z$ with
+$K_{S_dz}$, by equivariance of the conditional laws.
+The linear maps used below are finite rational combinations
+of coordinates. Equality on $K_z$ is measurable, for instance
+by testing vanishing almost surely on differences of two
+independent conditional draws. All arguments with these
+fibres can be read in the countable list of such expressions
+modulo equality.
+
+Take the counting extension of $Z$ by the polynomials
+$P(t)=at^2+bt+c$ interpolating any three of
+\[
+                          (\pm d,X_d),\qquad d\in D
+\]
+with distinct abscissae. Identify identical polynomials.
+Its measure-preserving maps are
+\begin{equation}\label{eq:tctrans}
+        V_d(z,P)=(S_dz,P^{(d)}),\qquad
+        P^{(d)}(t)=d^{-1}P(dt)\circ R_d^{-1}.
+\end{equation}
+These maps transport the lists of polynomials bijectively.
+Use $\Pi$ for the projection onto the pretentious spectrum
+on this space. We recall from \af, Section 2, that, writing
+$M_J f=\E_{d\in J}f\circ V_d$,
+\[
+ \|M_{[N]}(1-\Pi)f\|_2\to0,\qquad
+ \|M_I f\|_2^2\to\|\Pi f\|_2^2
+\]
+for all $L^2$ functions, with the second limit in
+successive limits. Here pretentious means
+$\sum_p|\chi(p)-\psi(p)p^{it}|^2/p<\infty$ for some
+Dirichlet character $\psi$ and $t\in\R$. In particular
+$\Pi$ is positivity preserving by the polarized grid
+identity. Its range is characterized by
+\begin{equation}\label{eq:tcdist}
+            \E_{m,n\in I}\|f\circ V_m-f\circ V_n\|_2^2\to0 .
+\end{equation}
+
+Enumerate the sections $A_i$ requiring $P(1)=X_1$ and
+$P(p)=X_p$ for three specified distinct positive rational
+multipliers $p$, taking every such triple. Put
+\[
+ F(z,P)=\sum_i 2^{-i}\Pi\one_{A_i}(z,P),\qquad
+ G=\{z:\exists P,\ P(1)=X_1,\ F(z,P)>0\}.
+\]
+Here and later enumerations start at one. The sum converges
+in $L^2$ and $F\ge0$.
+
+\begin{proposition}\label{prop:tcinverse}
+Consider the integrated cut norm on $[N]^2$ of
+\begin{equation}\label{eq:tccut}
+                   w_{mn}(z)e(W_{mn}(\eta)).
+\end{equation}
+This is the integral over $y$ of the supremum of the
+absolute row average against all products $f_m g_n$
+with $|f|,|g|\le1$. The weights $w$ are arbitrary
+one-bounded functions of $z$ for each pair.
+\begin{enumerate}[label=(\roman*)]
+\item If both indices are restricted to visits to
+$Z\setminus G$, the norm tends to zero uniformly in $w$.
+\item Suppose at each site one selects at most one
+polynomial with $P(1)=X_1$ and $b\ne0$.
+Keep only pairs where both selections, transported back
+by \eqref{eq:tctrans}, are identical. Then the norm
+again tends to zero.
+\end{enumerate}
+These conclusions hold on each fixed grid and are
+preserved by further endpoint restrictions on extensions.
+\end{proposition}
+
+\begin{proof}
+Call a polynomial large if it has at least $\alpha N$
+hits on each side of the array, for some fixed $\alpha>0$.
+A row hit means $P(m)=X_m$, a column hit $P(-n)=X_n$.
+Delete all rectangles of hits of large polynomials.
+The cut norm of the remaining matrix in \eqref{eq:tccut}
+is at most $(2\alpha+6/N)^{1/4}$ after integration.
+Indeed expand the four-cycle upper bound as in \af,
+Lemma 1.2. Conditional integration on the coset gives
+zero unless the linear part of the alternating sum
+vanishes on $K_z$. A nonzero rational linear map to
+$L$ cannot vanish at evaluation at $1$ on the whole
+subgroup, since all rational multiples of its arguments
+are available. Hence for four distinct indices the
+linear ordinates must lie on a single quadratic at
+$m,m',-n,-n'$. The coset displacement can only add
+a scalar of modulus one. Fixing three indices leaves
+at most $\alpha N$ choices for a fourth on the side
+with few hits, giving the stated estimate.
+
+There are at most $8\alpha^{-3}$ large polynomials by
+counting triples of row hits. In case (ii) equality of
+selections is an average of row products, using independent
+fair signs as in \af, Section 6. Thus this mask contracts
+the cut norm of the remaining matrix. On any deleted
+rectangle with polynomial $Q$, indices selecting a common
+starting $P$ occur at most twice as rows if $P\ne Q$,
+and at most twice as columns if $P=Q$ since $P$ is
+not even. Their total contribution over all selections
+is at most $2N$ entries per rectangle. Now let $\alpha$
+tend to zero.
+
+In case (i), if the norm does not vanish, fix $\alpha$
+small enough. For a positive proportion of $z$ along
+a subsequence some deleted rectangle has $\gg N$ row
+hits in $Z\setminus G$. The finite divisor argument
+in \af, Theorem 2.1, then gives a fixed $i$ with
+$\|M_{[N]}\one_{A_i'}\|_2$ bounded away from zero, where
+$A_i'=A_i\cap\{z\notin G\}$. Indeed, a dense set of
+row hits contains $\gg N$ indices admitting three hits
+at multipliers from one fixed finite list of triples.
+At the witnessing polynomial the section mean counts all
+those indices. But
+\[
+       0=\langle\one_{A_i'},F\rangle
+                     \ge 2^{-i}\|\Pi\one_{A_i'}\|_2^2
+\]
+contradicts the ordinary spectral estimate. The fixed
+grid conclusion follows by domination in $[2N]$.
+\end{proof}
+
+% 2026-12-30. A period of the polynomial untwists both affine coordinates.
+\section{A period of the polynomial}
+
+Assume \eqref{eq:tckernel}. On the part of the counting
+extension where $H$ acts freely, $\Pi$ vanishes.
+Indeed this part is invariant under $D$ by commutativity.
+Let $A$ be any measurable section on it of measure at most
+one, so above each point of $Z$ it has at most one member.
+For $m,n$ distinct in the same coset of $H$, the two sets
+$V_m^{-1}A,V_n^{-1}A$ are disjoint because $H$ fixes
+the base and acts freely in these fibres. By grouping
+indices into cosets and using Cauchy--Schwarz,
+\[
+      \|M_I\one_A\|_2^2
+        \le \frac{|\{mH:m\in I\}|}{|I|}\,\|\one_A\|_2^2
+                     \longrightarrow0
+\]
+at every fixed $j$. Apply the grid identity and density
+of the span of such indicators. It follows that almost
+every $(z,P)$ with $F(z,P)>0$ has a nonidentity period
+$h\in H$ with $V_h(z,P)=(z,P)$.
+
+\begin{lemma}\label{lem:tceven}
+At sites where the selected $P$ is even, has
+$P(1)=X_1$ and has the same fixed period $h$, there
+is a measurable endpoint function $J:Y\to\mathbb T$
+such that on matching selections
+\begin{equation}\label{eq:tceven}
+        W_{mn}(\eta)=J(S_m y)-J(S_n y)
+                       +W_{mn}(\lambda_{h,\eta})(z).
+\end{equation}
+In particular $L_h\eta$ is conditionally constant at
+all the selected sites, up to null sets.
+\end{lemma}
+
+\begin{proof}
+On this part put $P(t)=at^2+c$. Thus
+$a+c=\ell_1$, and by \eqref{eq:tctrans}
+\[
+           a R_h=h a,\qquad c R_h=h^{-1}c.
+\]
+On the conditional process coset define two affine
+functions of the labels by
+\[
+    F_+=\frac{\eta_h-h^{-1}\eta}{h-h^{-1}},\qquad
+    F_-=\eta-F_+.
+\]
+Their linear parts are $a,c$. For $\epsilon=\pm1$ put
+\[
+     b_\epsilon=\frac{F_\epsilon\circ S_h-h^\epsilon F_\epsilon}
+                         {1-h^\epsilon},\qquad
+     A_\epsilon=F_\epsilon-b_\epsilon .
+\]
+Each $b_\epsilon$ is constant on the coset and therefore
+a base function. Direct expansion gives
+$b_++b_-=L_h\eta$. Also $A_\epsilon\circ S_h=h^\epsilon A_\epsilon$
+there.
+
+If selection at $S_d z$ agrees with the transport of
+selection at $z$, the difference
+$A_\epsilon(S_d y)-d^\epsilon A_\epsilon(y)$ is constant
+on the coset by equality of the linear parts. Under
+$S_h$ it is multiplied by $h^\epsilon$ and also unchanged.
+Since $h^\epsilon\ne1$ it is zero. Apply this to
+$d=m/n$ at the site $S_n y$. In $W_{mn}$ the terms in
+$A_+$ now contribute the endpoint difference of $A_+(1)$,
+and the terms in $A_-$ the negative endpoint difference
+of $A_-(1)$. This proves \eqref{eq:tceven} with
+$J=(A_+-A_-)(1)$, extended arbitrarily off the selected
+part.
+\end{proof}
+
+% 2026-12-30. Marking high-weight polynomials for a return on a probability extension.
+\section{Keeping the same polynomial at both sites}
+
+\begin{proof}[Proof of Theorem~\ref{thm:tcmain}]
+Take a nonnegative continuous function $\rho\le1$ on
+$\mathbb T^k$ supported in $O$, with nonnegative summable
+Fourier coefficients and $\widehat\rho(0)=\kappa>0$.
+For instance convolve a small ball indicator with its
+reflection and normalize. Fix a truncation with uniform
+error below $\kappa/2$. Start with any positive-measure
+cell $C$ on any dilation extension of $Y$.
+
+For each nonconstant term, with its own $\eta$, restrict
+to fix membership in $G$. If in $G$, select one witnessing
+polynomial measurably over $Z$. Restrict to fix whether
+it is even and, when even, to fix a nonidentity period as
+in Section 3. There are countably many choices. For each
+even selection take the corresponding function $J$ in
+Lemma~\ref{lem:tceven}, and restrict the cell so that each
+of these finitely many functions has oscillation below
+$1/16$. All restrictions can retain positive measure.
+
+Normalize each $F$ by dividing by $1+\|F(z,\cdot)\|_{\ell^2}$.
+The normalized function, say $F_0$, still satisfies
+\eqref{eq:tcdist} since this operation commutes with
+transport and is $2$-Lipschitz in the fibre norm.
+On a further positive-measure cell $C'$ require that
+all selected polynomials have $F_0$ value at least
+$\gamma>0$ for some common $\gamma$.
+
+For $m,n$ form the zero-one weight $B_{mn}$ requiring
+both visits to $C'$, equality of the transported selections
+for every selected polynomial and
+\[
+               \|W_{mn}(\lambda_{h,\eta})(z)\|_{\mathbb T}<1/16
+\]
+for every even selection. We claim
+\begin{equation}\label{eq:tcmass}
+             \liminf_j\liminf_N \E_{m,n\in I}\int B_{mn}>0 .
+\end{equation}
+On a further probability extension mark each polynomial
+at $z$ independently with a fair bit, independently
+across the finitely many lists. Transport these marks
+by \eqref{eq:tctrans}. This is a measurable extension,
+using first occurrences in the interpolation lists.
+In each list require bit one on the chosen polynomial
+and zero at every other polynomial with $F_0\ge\gamma/2$.
+There are at most $4/\gamma^2$ such large entries per
+list, so the marked cell has positive measure.
+By the hypothesis on the finitely many base labels, both
+visits to this marked cell and all displayed inequalities
+have positive successive lower probability. For the empty
+list of base labels use Cauchy--Schwarz on the grid mean
+of the indicator.
+
+Except on a set of vanishing mean probability, at both
+visits an entry of value at least $\gamma$ on the first
+list has transported value at least $\gamma/2$ at the
+other visit. Indeed the probability of a failure is bounded
+for each list by
+\[
+       4\gamma^{-2}\E_{m,n\in I}
+                  \|F_0\circ V_m-F_0\circ V_n\|_2^2=o(1).
+\]
+Its transported bit is one, so the entry must be the
+selected one on the other visit. This proves
+\eqref{eq:tcmass} by forgetting the marks.
+
+Use $B_{mn}$ in the mean of $\rho(W_{mn}(\xi))$.
+On its support every even selection contributes a phase
+of circle norm below $1/8$ by \eqref{eq:tceven}, hence
+has nonnegative real part. Every other nonconstant term
+has weighted mean tending to zero at fixed $j$ by
+Proposition~\ref{prop:tcinverse}. Indeed the constraints
+on $W_{mn}(\lambda_{h,\eta})$ are base weights. Each
+additional equality of selections can be incorporated by
+averaging products of endpoint signs. The two cell indicators
+are endpoint restrictions even on the extension.
+The constant coefficient less the truncation error
+therefore contributes at least $\kappa/2$ times the mass
+in \eqref{eq:tcmass}. This proves \eqref{eq:tcret}.
+\end{proof}
+
+\subsection*{What survives without a period}
+
+On the even polynomial extension the pair of linear maps
+$a,c$ is always transported with weights $d,d^{-1}$.
+Choose measurable affine lifts $A_+,A_-$ of them to the
+cosets. For example use their finite rational expressions
+in the coordinates, then add a base function to $A_+$
+so $A_++A_-=\eta$ whenever $P(1)=X_1$. This adjustment
+is possible since the difference is constant on the
+coset there. Write $\widetilde V_d$ for transport of
+both a polynomial and a point of the process coset.
+Then
+\[
+ Z_d^\epsilon=A_\epsilon\circ\widetilde V_d-d^\epsilon A_\epsilon,
+ \qquad
+ Z_{de}^\epsilon=Z_d^\epsilon\circ V_e+d^\epsilon Z_e^\epsilon
+ \quad(\epsilon=\pm1).
+\]
+The first difference has zero linear part and hence lives
+on the polynomial extension of the base. On a matched pair,
+put $r=m/n$ and evaluate the cocycles at the site $n$ with
+its selected polynomial. After subtracting the endpoint
+difference of $(A_+-A_-)(1)$, direct substitution leaves
+\[
+              Z_r^+\left(\frac{-2}{1+r}\right)
+                 +Z_r^-\left(\frac{2r}{1+r}\right).
+\]
+Thus the period in Lemma~\ref{lem:tceven} addresses a
+specific cohomology problem. These two terms cannot simply
+be dropped in the general reduction. In fact even the first
+term contains the original question up to endpoint
+differences. On a base with an arbitrary label $\lambda$
+take $Z_r^+=\lambda\circ S_r-r\lambda$. The first term
+at the site $n$ is
+$W_{mn}(\lambda)-\lambda_m(1)+\lambda_n(1)$.
+
+% 2026-12-30. Prime support in a four-cycle.
+\section{Profinite fibres without a period}
+
+On a different class of extensions there is no restriction
+on the action on $Z$. Identify $\widehat{\Z}$ with
+$\{\theta\in L:\theta(1)=0\}$. Fix a scalar label
+$\eta$ whose process conditional on $Z$ is Haar on
+an arbitrary coset of a closed subgroup $K_z\le L^D$.
+It need not be closed under rational multiplication.
+Suppose that on $K_z$ the character $x\mapsto x_1(1)$
+has finite order almost surely. There is no uniform
+bound on that order.
+
+Let $b_{mn}(z)=\E(e(W_{mn}(\eta))\mid Z)(z)$. This is
+zero unless
+\begin{equation}\label{eq:tczero}
+       (x_m+x_n)(u)=0\qquad(x\in K_z),
+\end{equation}
+and is the value of the phase on the entire coset otherwise.
+
+\begin{theorem}\label{thm:tcprof}
+In successive upper limits on $I_{N,j}^2$ the integrated
+cut norm of
+\[
+             w_{mn}(z)\big(e(W_{mn}(\eta))-b_{mn}(z)\big)
+\]
+is zero, uniformly for all one-bounded base weights.
+In particular the conclusion holds on any extension.
+\end{theorem}
+
+\begin{proof}
+First keep only visits at both sites where the order
+is at most a fixed $B$. The cost in cut norm tends to
+zero as $B$ increases by invariance of the base measure.
+Write $u=a/b$ in lowest terms. For $j$ sufficiently
+large in terms of $B$, $a$ is a multiple of $B!$ and
+$b$ has only prime divisors greater than $j$. Indeed
+$m-n$ is a multiple of $j!$, and $m+n$ is congruent to
+$2$ modulo $j!$. Consequently the linear part in
+\eqref{eq:tczero} has order dividing $b$, by transport
+of the two endpoint order bounds.
+
+The difference in the theorem is precisely the phase
+restricted to the edges with nonzero linear part. In
+the integrated four-cycle bound, the character on the
+first edge has order greater than one. For the alternating
+sum to vanish, some prime $p>j$ dividing $m+n$ must
+divide at least one of $m'+n,m+n',m'+n'$. For a specified
+second edge the probability at this prime is at most
+$(1/p+1/|I|)^2$, by conditioning on the common variable
+if there is one. The sum of these bounds over
+$j<p\le4N$ has upper limit $O(1/j)$ at fixed $j$.
+Thus the fourth power of the norm for the restricted
+kernel tends to zero in successive limits. Now let
+$B$ increase.
+\end{proof}
+
+\begin{corollary}\label{cor:tccent}
+Suppose $\xi=\lambda+\theta$, where $\lambda$ is a
+base label with the return property and each integral
+combination of $\theta$ satisfies the hypotheses of
+Theorem~\ref{thm:tcprof} with a centred conditional law.
+Then $\xi$ has the return property.
+\end{corollary}
+
+\begin{proof}
+Use the bump and finite truncation from Section 4.
+In addition to both visits require that every retained
+frequency of $W_{mn}(\lambda)$ have circle norm below
+$1/8$. This is a base weight and the restricted pair
+mass has positive successive lower limit by assumption.
+Replace each phase of $\theta$ by its conditional
+expectation at vanishing cost. Since this expectation
+is now zero or one, the real parts of all retained terms
+are nonnegative. The constant term less the truncation
+error gives a positive lower bound.
+\end{proof}
+
+The theorem also applies to translated subgroups without
+an equivariant choice of origins. In that case the exact
+quantity left on the base is the phase on the edges
+satisfying \eqref{eq:tczero}. The annihilation condition
+alone does not prescribe its argument.
+
+\begin{proposition}\label{prop:tcind}
+The conclusion of Theorem~\ref{thm:tcprof} also holds
+if $\eta$ is $\widehat{\Z}$-valued and, given $Z$,
+the first residue processes
+\[
+                (\eta_d\bmod p)_{d\in D}\qquad(p\text{ prime})
+\]
+are independent. Each individual law can be arbitrary.
+For the return of Corollary~\ref{cor:tccent} it suffices
+that these laws for the scalar combinations are conditional
+laws of differences of two identically distributed,
+conditionally independent processes.
+\end{proposition}
+
+\begin{proof}
+Remove edges for which $p^2\mid m+n$ for some $p>j$.
+The cost is $O(\sum_{p>j}p^{-2}+\sqrt{N}/|I|)$.
+On the remaining edges the phase uses only the first
+residues at primes dividing the reduced denominator.
+Unless two of the four sums share a prime above $j$,
+the four phases are conditionally independent and their
+centred product integrates to zero. The same collision
+bound applies. For a difference of independent copies
+the conditional mean on each retained edge is a product
+of squared moduli. The proof of the corollary therefore
+applies unchanged.
+\end{proof}
+
+For a general $\eta$ one can subtract the real character
+$q\mapsto t q$ where $t\in[0,1)$ represents $\eta(1)$.
+The resulting label is $\widehat{\Z}$-valued and the phase
+changes uniformly by $O(1/j)$. Thus it is the dependence
+between the first residue processes and the possible
+arguments of their conditional means that must be
+addressed for a general return.
+\end{document}

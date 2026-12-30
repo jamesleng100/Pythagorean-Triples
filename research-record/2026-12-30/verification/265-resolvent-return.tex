@@ -1,0 +1,127 @@
+% Verification worker, 30 December 2026, 16:20 UTC.
+\section{Descent and simultaneous returns}
+
+\begin{proof}[Proof of Theorem~\ref{thm:vpinv}]
+We use the minimum-width argument with two changes
+of polynomial. Subtracting $P(x)$ and $P(-y)$ from
+$U_x$ and $V_y$ for the same polynomial of degree at
+most $r+1$ preserves the form of the hypothesis.
+Indeed $(P(x)-P(-y))/(x+y)$ is a polynomial of total
+degree at most $r$. Its pure terms can be absorbed in
+the row weights and each remaining term has degree at
+most $r-1$ in each variable. Thus the weighted entries
+are unchanged after adjusting $Q$ and the weights.
+
+Choose weights attaining real part at least $\gamma$
+and put $\eta=\gamma/4$. Delete successively any vertex
+having weighted real average below $\eta$ against the
+current opposite side with full normalization. The
+total loss is at most $2\eta$. We obtain sets $A_*,B_*$
+of densities at least $\gamma/2$ with weighted real
+average at least $\eta$ at each vertex.
+
+Let $H\ge1$ be minimal so that for some real polynomial
+$P_N$ of degree at most $r+1$ the set
+\[
+       A_0=\{x\in A_*:|U_x-P_N(x)|\le H\}
+\]
+has density at least $\eta/8$. Interpolation at $r+2$
+separated points in such a set bounds all coefficients
+by $O_{r,\eta}(\max|U|+H)$. Thus the minimum exists and
+$H=o(N^r)$ by using zero as a competitor. Subtract this
+polynomial and its reflection as above, denoting the
+residual ordinates by $U',V'$. Both are still $o(N^r)$.
+
+The weighted mean on $A_0\times B_*$ has real part
+at least $\eta\Pr(A_0)$. Columns with absolute average
+over $A_0$ below $\eta\Pr(A_0)/4$ cost at most that
+amount. By the consequence of Lemma~\ref{lem:vpspread}
+applied in reverse, the remaining columns with
+$|V'_y|>D H$ also cost less than $\eta\Pr(A_0)/4$
+for sufficiently large fixed $D=D(r,\gamma)$.
+Thus on $A_0\times B_0$ with
+$B_0=\{y\in B_*: |V'_y|\le D H\}$ the weighted mean
+is bounded below in real part by a positive constant.
+
+If $H\to\infty$ on a subsequence, Lemma~\ref{lem:vpmicro}
+gives on a further subsequence a set $B_1\subset B_0$
+of density bounded below and a fixed polynomial $P$
+of degree at most $r+1$ with
+$|V'_y-H P(y)|\le h_N=o(H)$ there, with $h_N\ge1$.
+Subtract $H P(y)$ and its reflection from the two
+residual ordinates. Every column of $B_1$ retains
+weighted real average at least $\eta$ against $A_*$.
+Hence the rows in $A_*$ with absolute average against
+$B_1$ at least $\eta\Pr(B_1)/2$ have density at least
+$\eta/2$, since each contributes at most $\Pr(B_1)$.
+By Lemma~\ref{lem:vpspread} and its consequence, at
+least $\eta/4$ of the full grid consists of such rows
+with $|U'_x-H P(-x)|\le D' h_N$ for some fixed $D'$.
+This contradicts minimality since $D'h_N<H$ eventually.
+
+Consequently $H$ stays bounded. Its bound is uniform
+in $r,\gamma$ with the usual late-grid convention.
+Indeed a failure would give a diagonal with $H\to\infty$
+and both maxima divided by $N^r$ tending to zero.
+The sets $A_0,B_0$ now prove the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:vpret}]
+We prove the cut-or-return alternative of \PR,
+Theorem 1.1, for the scalar kernel
+\[
+       e\!\left(Q(x,y)+\frac{U_x-U_y}{x+y}\right)
+\]
+where $Q$ is an alternating real polynomial of fixed
+degree and $\max|U|\le N^D$. Such a kernel includes
+each fixed Fourier test in the statement with
+$x=i/N$, $U_x=h\cdot Y_i/N$. Choose $r$ larger than
+$D$ and the degree of $Q$.
+
+If the restricted cut norm does not tend to zero,
+Theorem~\ref{thm:vpinv} gives, on a subsequence, a
+positive-density subcell with $U_x=P_N(x)+u_x$,
+$|u_x|\le C$. All polynomial coefficients are $o(N^r)$
+by interpolation. Write $P_N=E_N+O_N$ for the even
+and odd parts. The even part gives an alternating
+polynomial after division. If the coefficients of
+$O_N$ stay bounded, the remaining exponent is
+\[
+            \frac{O_N(x)-O_N(y)+u_x-u_y}{x+y}.
+\]
+The exponential is uniformly close to one on a further
+subcell by partitioning the bounded row data $(x,u_x)$.
+For the alternating polynomial factor use \PR,
+Theorem 1.1. In the small cut case multiplication by
+the remaining exponential preserves small cut norm,
+since that factor is uniformly approximable to any
+fixed accuracy by boundedly many row products, by
+partitioning the same data. In the uniform case take
+the two tolerances below half the target tolerance.
+
+Finally suppose the coefficient norm of $O_N$ tends
+to infinity along a subsequence. Then the restricted
+cut norm on the subcell tends to zero. Otherwise apply
+Theorem~\ref{thm:vpinv} a second time there. Some
+polynomial $P'_N$ gives bounded-width fits to $U_x$
+and to $U_y$ via $P'_N(x)$ and $P'_N(-y)$ respectively
+on positive-density sets in this subcell. Interpolation
+shows that both $P_N-P'_N$ and $P_N-P'_N(-\cdot)$
+have bounded coefficients. This contradicts the
+assumption on the odd part.
+
+For a simultaneous return use a continuous nonnegative
+bump supported in $O$ with nonnegative Fourier
+coefficients summing to one and positive constant
+coefficient $c_0$, for example the normalized
+autocorrelation of a small box. Take a finite set
+of tests with omitted Fourier mass below $c_0/2$.
+Successively pass to the subcells and subsequences
+just obtained, with uniform tolerance $1/2$. Both
+alternatives persist under further restriction with
+the full-grid normalization. The average of the bump
+with both rows in the final subcell is at least
+$c_0/2$ times its squared density minus $o(1)$.
+A sequence with vanishing return is impossible.
+\end{proof}
+\end{document}

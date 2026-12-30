@@ -1,0 +1,119 @@
+% 2026-12-30. Marking high-weight polynomials for a return on a probability extension.
+\section{Keeping the same polynomial at both sites}
+
+\begin{proof}[Proof of Theorem~\ref{thm:tcmain}]
+Take a nonnegative continuous function $\rho\le1$ on
+$\mathbb T^k$ supported in $O$, with nonnegative summable
+Fourier coefficients and $\widehat\rho(0)=\kappa>0$.
+For instance convolve a small ball indicator with its
+reflection and normalize. Fix a truncation with uniform
+error below $\kappa/2$. Start with any positive-measure
+cell $C$ on any dilation extension of $Y$.
+
+For each nonconstant term, with its own $\eta$, restrict
+to fix membership in $G$. If in $G$, select one witnessing
+polynomial measurably over $Z$. Restrict to fix whether
+it is even and, when even, to fix a nonidentity period as
+in Section 3. There are countably many choices. For each
+even selection take the corresponding function $J$ in
+Lemma~\ref{lem:tceven}, and restrict the cell so that each
+of these finitely many functions has oscillation below
+$1/16$. All restrictions can retain positive measure.
+
+Normalize each $F$ by dividing by $1+\|F(z,\cdot)\|_{\ell^2}$.
+The normalized function, say $F_0$, still satisfies
+\eqref{eq:tcdist} since this operation commutes with
+transport and is $2$-Lipschitz in the fibre norm.
+On a further positive-measure cell $C'$ require that
+all selected polynomials have $F_0$ value at least
+$\gamma>0$ for some common $\gamma$.
+
+For $m,n$ form the zero-one weight $B_{mn}$ requiring
+both visits to $C'$, equality of the transported selections
+for every selected polynomial and
+\[
+               \|W_{mn}(\lambda_{h,\eta})(z)\|_{\mathbb T}<1/16
+\]
+for every even selection. We claim
+\begin{equation}\label{eq:tcmass}
+             \liminf_j\liminf_N \E_{m,n\in I}\int B_{mn}>0 .
+\end{equation}
+On a further probability extension mark each polynomial
+at $z$ independently with a fair bit, independently
+across the finitely many lists. Transport these marks
+by \eqref{eq:tctrans}. This is a measurable extension,
+using first occurrences in the interpolation lists.
+In each list require bit one on the chosen polynomial
+and zero at every other polynomial with $F_0\ge\gamma/2$.
+There are at most $4/\gamma^2$ such large entries per
+list, so the marked cell has positive measure.
+By the hypothesis on the finitely many base labels, both
+visits to this marked cell and all displayed inequalities
+have positive successive lower probability. For the empty
+list of base labels use Cauchy--Schwarz on the grid mean
+of the indicator.
+
+Except on a set of vanishing mean probability, at both
+visits an entry of value at least $\gamma$ on the first
+list has transported value at least $\gamma/2$ at the
+other visit. Indeed the probability of a failure is bounded
+for each list by
+\[
+       4\gamma^{-2}\E_{m,n\in I}
+                  \|F_0\circ V_m-F_0\circ V_n\|_2^2=o(1).
+\]
+Its transported bit is one, so the entry must be the
+selected one on the other visit. This proves
+\eqref{eq:tcmass} by forgetting the marks.
+
+Use $B_{mn}$ in the mean of $\rho(W_{mn}(\xi))$.
+On its support every even selection contributes a phase
+of circle norm below $1/8$ by \eqref{eq:tceven}, hence
+has nonnegative real part. Every other nonconstant term
+has weighted mean tending to zero at fixed $j$ by
+Proposition~\ref{prop:tcinverse}. Indeed the constraints
+on $W_{mn}(\lambda_{h,\eta})$ are base weights. Each
+additional equality of selections can be incorporated by
+averaging products of endpoint signs. The two cell indicators
+are endpoint restrictions even on the extension.
+The constant coefficient less the truncation error
+therefore contributes at least $\kappa/2$ times the mass
+in \eqref{eq:tcmass}. This proves \eqref{eq:tcret}.
+\end{proof}
+
+\subsection*{What survives without a period}
+
+On the even polynomial extension the pair of linear maps
+$a,c$ is always transported with weights $d,d^{-1}$.
+Choose measurable affine lifts $A_+,A_-$ of them to the
+cosets. For example use their finite rational expressions
+in the coordinates, then add a base function to $A_+$
+so $A_++A_-=\eta$ whenever $P(1)=X_1$. This adjustment
+is possible since the difference is constant on the
+coset there. Write $\widetilde V_d$ for transport of
+both a polynomial and a point of the process coset.
+Then
+\[
+ Z_d^\epsilon=A_\epsilon\circ\widetilde V_d-d^\epsilon A_\epsilon,
+ \qquad
+ Z_{de}^\epsilon=Z_d^\epsilon\circ V_e+d^\epsilon Z_e^\epsilon
+ \quad(\epsilon=\pm1).
+\]
+The first difference has zero linear part and hence lives
+on the polynomial extension of the base. On a matched pair,
+put $r=m/n$ and evaluate the cocycles at the site $n$ with
+its selected polynomial. After subtracting the endpoint
+difference of $(A_+-A_-)(1)$, direct substitution leaves
+\[
+              Z_r^+\left(\frac{-2}{1+r}\right)
+                 +Z_r^-\left(\frac{2r}{1+r}\right).
+\]
+Thus the period in Lemma~\ref{lem:tceven} addresses a
+specific cohomology problem. These two terms cannot simply
+be dropped in the general reduction. In fact even the first
+term contains the original question up to endpoint
+differences. On a base with an arbitrary label $\lambda$
+take $Z_r^+=\lambda\circ S_r-r\lambda$. The first term
+at the site $n$ is
+$W_{mn}(\lambda)-\lambda_m(1)+\lambda_n(1)$.
+

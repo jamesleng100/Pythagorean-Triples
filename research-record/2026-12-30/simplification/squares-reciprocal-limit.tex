@@ -1,0 +1,86 @@
+% Simplification worker, 2026-12-30 16:08 UTC.
+% Follows squares-reciprocal-micro.tex.
+\section{A Fourier test for a quadratic graph}
+
+\begin{lemma}\label{lem:rrgraph}
+Let $\mu$ be a finite positive measure of compact support
+on $\R^2$ with first marginal bounded by a constant times
+Lebesgue measure. If $\mu$ charges no graph of a real
+polynomial of degree at most two, then for every $C<\infty$
+\[
+ \sup_{|u|\le C}\frac1{2L}\int_{-L}^L
+       \sup_{\alpha\in\R}\left|
+          \int e(\alpha z+h(w-u z^2))\,d\mu(z,w)
+                          \right|\,dh\longrightarrow0 .
+\]
+\end{lemma}
+
+\begin{proof}
+Disintegrate $\mu(dz,dw)=dz\,\mu_z(dw)$ with $\mu_z$
+of bounded mass, incorporating the first marginal density.
+If the assertion fails, take witnessing $u_L$ tending
+to $u$ on a subsequence. Write
+$f_h(z)=\int e(h(w-u_L z^2))\,d\mu_z(w)$.
+The fourth power of the Fourier supremum is bounded by
+a constant times $\|f_h*f_h\|_2^2$, by Cauchy--Schwarz
+on the fixed compact interval containing the convolution
+support. Expand this squared norm, using $z_1,z_2,z_3$
+as free variables and $z_4=z_1+z_2-z_3$. Integrate in
+$h$ first. The normalized exponential integral tends
+to zero whenever
+\[
+    w_1-u z_1^2+w_2-u z_2^2
+                   \ne w_3-u z_3^2+w_4-u z_4^2.
+\]
+It is bounded by one everywhere. Thus the equality has
+positive measure using Lebesgue measure in the three
+free variables and the four conditionally independent
+measures $\mu_{z_i}$.
+
+Each $w_i$ in this equality can be restricted to the
+atoms of $\mu_{z_i}$ up to null sets, by fixing the
+other three ordinates. These atoms have a countable
+measurable enumeration, for example by quantiles of
+the normalized measures at rational levels. Fix one
+choice per variable with the equality on a set of
+positive measure. This gives bounded measurable
+functions $F_i(z_i)=w_i(z_i)-u z_i^2$ satisfying
+\[
+        F_1(z_1)+F_2(z_2)
+              =F_3(z_3)+F_4(z_1+z_2-z_3)
+\]
+on a set of positive Lebesgue measure. We use only
+inputs where each selected atom has positive mass.
+
+Fix a good $z_3$ by Fubini. We have an equation
+$F(x)+G(y)=J(x+y)$ on a positive-area set of pairs.
+We include the restricted additive argument to justify
+that $F$ agrees with an affine function at a
+positive-measure set of participating inputs.
+By the density theorem, after translations and a common
+rescaling we may take a unit square where the equation
+and participation hold except on a set of area below
+$10^{-4}$. For every $|t|\le1/10$ compare $(x,y)$ and
+$(x+t,y-t)$ on their common domain in this square. We get
+\[
+            F(x+t)-F(x)=G(y)-G(y-t)
+\]
+off a set of area at most $2\cdot10^{-4}$. Since the two
+sides use separate variables, there is a value $c(t)$
+taken by the first difference except on a set of length
+below $10^{-3}$ in its domain. This follows by fixing
+one good $y$.
+
+For $s,t,s+t$ in this range the three first differences
+at $x$, $x+s$ and $x$ can be required simultaneously at
+some $x\in[1/4,3/4]$. Telescoping gives
+$c(s+t)=c(s)+c(t)$. The function is bounded, so it is
+linear there, say $c(t)=a t$. Indeed repeated addition
+gives continuity at zero and rational subdivision then
+gives linearity. Consequently $F(x')-a x'=F(x)-a x$
+for a positive area of pairs of participating inputs
+by integrating the first difference over $t$. Fixing
+one $x'$ gives the desired affine patch. Undoing the
+rescaling shows that $\mu$ charges a graph
+$w=u z^2+a' z+b'$, a contradiction.
+\end{proof}

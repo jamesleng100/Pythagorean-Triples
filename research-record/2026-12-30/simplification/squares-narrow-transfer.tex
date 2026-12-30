@@ -1,0 +1,237 @@
+% Simplification worker, 2026-12-30 16:20 UTC.
+% Follows squares-polynomial-transfer.tex.
+\section{Real heights up to fixed powers of the logarithm}
+
+The transfer to random progressions permits much larger
+real lifts using a geometric estimate. We keep the
+denominator condition from Theorem~\ref{thm:dglifts}.
+
+\begin{theorem}\label{thm:narrowlifts}
+Fix also $A_0\ge1$. The conclusion of
+Theorem~\ref{thm:dglifts} continues to hold with
+\[
+                |Y_m/b|_\infty\le K N (\log N)^{A_0}.
+\]
+The even integer $l$ is taken sufficiently large in
+terms of the fixed data.
+\end{theorem}
+
+\subsection*{Detecting a quadratic on a random progression}
+
+Let $\nu$ denote the random uniform law on just the first
+of the paired progressions of Lemma~\ref{lem:thinmodel},
+and let $\mu$ denote uniform law on the original grid.
+For arbitrary deterministic real ordinates $D_m$, a
+deterministic cell $C$, and $H_0>0$, consider all sets
+\[
+       E_P=C\cap\{m: |D_m-P(m)|\le H_0\},
+                      \qquad \deg P\le2 .
+\]
+Then, uniformly in the data,
+\begin{equation}\label{eq:narrowbracket}
+        \E\sup_P|\nu(E_P)-\mu(E_P)|=o(1) .
+\end{equation}
+We may bound the three coefficients by any sufficiently
+large finite number, since the grid is finite and every
+realizable set has a representative.
+
+Here is a proof. In the resulting bounded cube of
+parameters, membership of a row is tested by two affine
+inequalities. For each fixed $\delta>0$ we will bracket
+all the sets between boundedly many pairs of sets whose
+mass differences are at most $\delta$. Sample $J$ independent
+rows and cut the cube by their boundary planes. Decompose
+the resulting cells and their faces into relatively open
+simplices with vertices among the vertices of this
+arrangement. This can be done on each face separately by
+coning triangulated facets from a vertex and using the
+resulting lower dimensional faces as well. On each such
+relative interior every tested membership is constant.
+Each simplex has at most four vertices, each specified by
+at most three planes, including possibly the cube facets.
+Thus there are $O((1+J)^{12})$ specifications using the
+sample indices. For each specification, condition on the
+selected rows, at most twelve. If membership varies over
+that simplex on a set of rows of mass above $\delta$,
+the probability that all the other sampled rows have
+constant membership there is at most
+$(1-\delta)^{J-12}$. A union bound gives a choice of
+$J=O_\delta(1)$ and an arrangement where every simplex
+has variation on mass at most $\delta$. The intersection
+and union of the sets on a simplex give the brackets.
+
+For each of these boundedly many sets use
+\eqref{eq:thinreveal} with $\theta=1/j$ and
+\eqref{eq:thinmod}. The expected discrepancy between
+$\nu$ and $\mu$ tends to zero, since the revealed residues
+of the first progression are uniform. The bracket bounds
+give \eqref{eq:narrowbracket} on letting $\delta$ decrease.
+
+\subsection*{A dichotomy on the paired progressions}
+
+In \eqref{eq:dglkernel} assume now just
+\[
+        |Z_m/b|+N|u|\ll N L^{C_3},\qquad
+        2bB\mid K'' J_0^{C_4},\qquad L=\log N ,
+\]
+with fixed $C_3,C_4,K''$. Use $(j!)^j\le L$.
+For every deterministic cell $C$ of density bounded below
+and every $\epsilon>0$, there is, on a subsequence, a
+deterministic subcell $C'$ of density bounded below with
+one of the two conclusions
+\begin{enumerate}[label=(\roman*)]
+ \item the expected cut norm of $\one_{C'}R_{h,u}\one_{C'}$
+       on the paired progressions is $o(1)$,
+ \item $|R_{h,u}(m,n)-1|<\epsilon$ on $C'\times C'$.
+\end{enumerate}
+The cut norm here has the normalization of
+Lemma~\ref{lem:dgllists}.
+
+Indeed if the expected restricted cut norm stays positive,
+a positive proportion of progression pairs have cut norm
+bounded below. We may impose $Q_I\le N^{1/10}$.
+Apply Corollary 6.1 of the accompanying draft
+\emph{A two-scale inverse theorem for reciprocal phases on
+short intervals} with step $j!Q_I$, $q=2bB$, and ordinates
+\[
+                       D_m=Z_m/b+2um .
+\]
+The proof applies unchanged to two progressions with
+different starting residues, since each row separately
+uses a class and an interval in the continuous theorem.
+The modulus $q$ is coprime to $Q_I$ for large $j$.
+Both congruence factors in \eqref{eq:dglkernel} separate
+on every pair of classes modulo $q$ in progression indices,
+because $s_m,s_n$ are fixed there modulo $q$.
+The mesh condition holds with a power saving. Consequently
+for a positive proportion of first progressions some
+$E_P$ with $H_0=C_5 N j^{21}$, $C_5$ fixed, has positive
+relative density bounded below. By \eqref{eq:narrowbracket}
+one such tube on the original grid has density bounded
+below. Keep this as a deterministic subcell.
+
+Apply the analysis of Theorem 6.2 in that draft to this
+tube. In its notation $T=j^2$ and
+\[
+    U_m=a x+b_0+c x^2/T+u_m,\qquad |u_m|\ll T^{10},
+      \qquad x=j(m-N)/(m+N).
+\]
+This follows by the displayed linear change of quadratic
+coefficients in the proof of its Corollary 6.1, which
+is invertible. Interpolation bounds the coefficients by
+$O(L^{C_3}+T^{10})$. Thus in the case $|\Delta|\ge T^{100}$
+of that proof we have uniform cut convergence to zero on
+all the paired progressions with $Q_I\le N^{1/10}$. The
+interval replacements are valid there even if the tube
+is very small on an individual progression. The weights
+include its indicator throughout.
+
+In the remaining case the real reciprocal, up to separate
+row phases, is uniformly approximated by an alternating
+row polynomial of bounded degree on this subcell.
+Both modular factors are also exponentials of such
+polynomials by the geometric expansion in the proof of
+Lemma~\ref{lem:dglkernel}. Use the alternating polynomial
+theorem as there to obtain the usual cut or near-one
+conclusion. To transfer the small cut conclusion use
+Lemma~\ref{lem:dgllists}. Indeed the restricted kernel
+admits a table approximation with $(j!)^{O(1)}$ labels.
+Record the subcell indicator, the modular data
+$s_m,Z_m\bmod 2bB$, and the separate real row phase to
+accuracy $1/j$ modulo one. In the residual real phase
+of Theorem 6.2 record $x$ and $u_m$ to absolute accuracy
+$T^{-102}$, which suffices by the bounds on $\Delta,u_m$.
+This proves the dichotomy.
+
+\subsection*{Shorter intervals for the band estimates}
+
+\begin{proof}[Proof of Theorem~\ref{thm:narrowlifts}]
+We give the changes in the localization of
+Theorem~\ref{thm:dglifts}. Write
+$D=\lceil L^{A_0}\rceil$ and divide each $x_m$ interval
+into $D$ equal parts, keeping the same residue refinement.
+Thus the width parameter replacing $j$ is $jD$, with
+further subdivision to width parameter $(jD)^5$ for
+recovering the full independent coefficient. The initial
+real multiplier separates up to $O(1/j)$ by the same
+freezing of the denominator. The slope bound becomes
+\begin{equation}\label{eq:narrowrange}
+        |u_*|\ll_{\gamma,J,a,A_0}(jD)^3,\qquad
+                 B\mid K'J_0^{3(a+1)} ,
+\end{equation}
+since the spacing bound for the nonzero product of the
+sum and two differences now uses $D_1^3/(jD)^2$ at product
+scale $D_1=X/v$, and the congruence moduli are unchanged.
+In the preliminary version the implicit constants may
+again depend on $l$. On the further subdivisions the
+real factor of $\mathcal C_{u_*}$ has oscillation $o_N(1)$.
+
+Here is a verification that the logarithmic savings used
+in the proof permit both subdivisions. Fix
+$L_1=L^{10(A_0+1)}$, so that all the width parameters are
+at most $L_1$. Use this as the auxiliary scale for the
+logarithmic cutoffs and errors only. In particular
+$L=\log N$ is unchanged in $w_p,\Lambda_Q$, the band,
+the prime density factors and the real convolution
+variables.
+\begin{itemize}
+\item Use \eqref{eq:bandsclasses} for $d\le L_1^{24}$,
+with error at most $O(X L_1^{-50})$ inside the prefactor.
+One may use prime boxes of relative length comparable to
+$L_1^{-60}$. The argument of \eqref{eq:bandssieve} and
+the corresponding large-conductor estimate for the signed
+weights work with this choice. All the box counts, the
+range of $d$ and the required inverse errors are fixed
+powers of $L$. Increase the conductor exponent accordingly
+in the large sieve and Siegel--Walfisz steps. This gives
+\eqref{eq:bsclass} with $L_1^{-40}$ error throughout,
+also in the version for $3\bmod4$. The real coefficient
+argument has only changed the partition of the prime
+intervals and preserves its estimates.
+\item In the Dirichlet approximations use $L_1^{24}$ in
+both places. The major arc partial summation loses at
+most $O(1+L_1^{24})$ on the preceding error term.
+The normalized squared minor arc bound before summing
+over dyadic pairs in \eqref{eq:bandscut} is
+$O_l(L_1^{-23})$, since $\log(2d)\ll L\le L_1$.
+Summing gives $O_l(X/(Q L_1^{10}))$. In particular the
+error at \eqref{eq:dgu3three} is $O_l(M L_1^{-8})$ at
+the shortened lengths. The major arc integrals use the
+new lengths in their numerators and decay scales. The
+bounds for the main integrands are pointwise and the
+variation estimate on the real convolution factor
+is independent of the interval length.
+\item For \eqref{eq:dgu3co} and Lemma~\ref{lem:dghfew}
+the finer boxes and conductor cutoffs introduce only
+fixed powers of $L$ at fixed $l$, and the endpoint
+enlargement of the product interval by relative
+$O_l(L_1^{-60})$ is negligible even at the shortest
+length. In the smoothing argument use cutoff $L_1^6$
+and split at $L_1^4$. The normalized high-frequency
+bound after \eqref{eq:cbmajor} is at most
+$O_l(L_1\sqrt{L/L_1^4})=o_N(1)$. The periodic model on
+the minor arcs again has negligible geometric sum,
+since the resulting bound $O_l(P_0 d L_1^6)$ uses
+$P_0=Q D_0$, $D_0\le L$, and
+$d\le X/(Q^2 L_1^{24})$, with the analogous bounds at
+$Q',X'$ for the few-position model. In the last
+partition of that model use $L_1^{10}$ intervals,
+rounded as needed. The progression lengths and strict
+power savings in $N$ are preserved.
+\end{itemize}
+These observations justify the localized projection and
+signed comparison with \eqref{eq:narrowrange}, using
+the same argument for all the remaining estimates.
+
+In the final proof of Theorem~\ref{thm:dglifts} replace
+the applications of Lemmas~\ref{lem:dglkernel}
+and~\ref{lem:dgllists} together by the dichotomy on the
+paired progressions just proved. Its hypotheses follow
+from \eqref{eq:narrowrange}. Successive restrictions
+preserve the expected cut bound since the progressions
+retain their normalization. The conditional row weights
+at each fixed list and residues are allowed in that
+cut norm. Hence the small cut cases again contribute
+$o(1)$ after normalization. The near-one cases and the
+positive comparison use exactly the original argument.
+\end{proof}

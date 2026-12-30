@@ -1,0 +1,88 @@
+% Verification worker, 30 December 2026, 16:28 UTC.
+\section{The small cubes and the width bound}
+
+First fix a pair of labels. Use $A,B_0$ for the
+subsets of the two grids and the normalized grid
+averages. Write $x_\omega=x+\omega\cdot h$ and
+$\sigma_\omega=(-1)^{|\omega|}$, $\omega\in\{0,1\}^r$.
+Whenever the cut norm on this pair is bounded below
+and $0<\Delta\le1$ with $M\Delta\to\infty$, a positive
+proportion of choices of $x$ and increments
+$h_i\in[-\Delta,\Delta]\cap M^{-1}\Z$ have every
+$x_\omega\in A$ and
+\begin{equation}\label{eq:spcube}
+ \left|\E_y w(y)e\!\left(\sum_\omega\sigma_\omega
+             \frac{U(x_\omega)-V(y)}{B(x_\omega,y)}\right)\right|
+                                                    \gg1.
+\end{equation}
+Here use $w=\one_{B_0}$ or $w=1$ with $V$ extended
+arbitrarily off $B_0$. All lower bounds are independent
+of $\Delta$. Indeed extend the first index by zero on a
+cyclic grid enlarged by a factor $4r+4$. Before each
+of $r$ applications of Cauchy--Schwarz average that
+index over translations by the grid in $[0,\Delta]$.
+Use the second measure $w(y)$ and remove the second
+weight on squaring the first time. Each increment thus
+has the law of two such translations differenced,
+bounded by three times the displayed uniform law.
+Contributing cubes lift to the interval without wrap,
+so $Q$ disappears by differencing. The remaining first
+weights can be bounded by one after taking the absolute
+value in \eqref{eq:spcube}. This proves the assertion.
+
+\begin{lemma}\label{lem:spspread}
+Assume $\max |U|+\max |V|\le M^{r-1}$ and $|V|\le H$
+on $B_0$, $1\le H\le M^{r-1}$. For every $\delta>0$
+the proportion of first rows with $|U|>T^a H$ whose
+absolute response against any given second weight
+on $B_0$ is at least $\delta$ tends to zero. Here
+$a$ depends only on $r$. This holds also after averaging
+over labels, with label-dependent weights as in the theorem.
+\end{lemma}
+
+\begin{proof}
+If a positive proportion of such rows exists on a
+single label pair, take them as $A$ and align their
+individual responses. In \eqref{eq:spcube} use $w=1$,
+extending $V$ by zero, and $\Delta=H^{-1/r}$. The
+$V$ term is $O_r(H(\Delta/T)^r)=o(1)$ by differences
+of the smooth denominator. Hence the numerator of
+\[
+        R(y)=\sum_\omega\sigma_\omega U(x_\omega)/B(x_\omega,y)
+\]
+over its product denominator has coefficient norm
+$T^{O_r(1)}$ by Section 1. Expanding at
+$2T+x_{\mathbf1}+y=\infty$, every fixed Laurent
+coefficient is bounded by a power of $T$. In particular,
+with $s_i=h_i/\Delta$, the following holds for some
+fixed participating $x$ on a positive density of tuples
+\[
+   \left|\sum_\omega\sigma_\omega\frac{U(x_\omega)}H
+           \left(\sum_{i:\omega_i=0}s_i\right)^r\right|
+                                                 \le T^{O_r(1)}.
+\]
+Indeed this is the Laurent coefficient of order $r+1$
+divided by $T$, using $\Delta^r=1/H$.
+
+The tuples contain a full product of $r+1$ choices per
+coordinate separated in each coordinate by a fixed
+positive distance. Draw the choices independently.
+Successive Jensen inequalities give probability at
+least the density to power $(r+1)^r$ that all tuples
+belong. Near coincidences can be discarded. On this
+product apply interpolation extracting the linear
+coefficient separately in each variable. Each term
+$\omega\ne0$ vanishes. The ordinate there uses only
+the coordinates with $\omega_i=1$, while the degree $r$
+polynomial uses fewer than $r$ other coordinates,
+so each monomial has exponent at least two somewhere
+among the latter. The all-ones term is zero already.
+We obtain $r!U(x)/H$ bounded by a power of $T$,
+contradicting the assumption for $a$ sufficiently large.
+
+With labels, a positive fraction of large responses
+gives such responses above half the threshold on a
+positive fraction of triples consisting of a first
+label, a first row and a second label. Fixing the
+label pair gives the same contradiction.
+\end{proof}
