@@ -3,6 +3,8 @@
 **Research draft for independent checking.** Start with [Partition regularity of Pythagorean triples](finite-colours.pdf). Theorem 1.1 proposes a proof for every finite number of colours and a strengthening for probability-preserving actions of the positive rationals. The argument is provisional and needs independent mathematical review.
 See the [work log](work-log.md) for progress and the [review record](research-record/reviews.md) for the internal checks, corrections and precise manuscript versions.
 
+**Revision of [Hexagon v2](https://hexagonmath.org/2612.11841v2).** The [57-page PDF](Pythagorean.pdf) and [single-file source](Pythagorean.tex) preserve the numbering of James Leng's preprint. Section 11 makes the finite set depend on the tolerance. Section 18 defines field independence on finite tuples. See the [two mathematical edits](research-record/hexagon-v2.patch) and the [source and page comparison](research-record/hexagon-v2.md). This version is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Build it with `make Pythagorean.pdf`.
+
 The [full manuscript](pythagorean-triples.pdf) also proposes a sharp density result in [Section 43](sections/density.tex). A set of upper density strictly greater than $1/3$ along any multiplicative Følner sequence must contain a Pythagorean triple. The threshold is attained by triple-free sets.
 
 - [Standalone finite-colour proof](finite-colours.pdf) and [single-file LaTeX source](finite-colours.tex)

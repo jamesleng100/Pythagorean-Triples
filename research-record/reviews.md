@@ -2,9 +2,11 @@
 
 **Status on 30 December 2026.** Several internal reviews by AI agents examined the mathematical arguments. They identified corrections and exposition issues. They did not find a fatal error in the main deduction. These reviews share a project context and may share blind spots. There is no independent human referee report or full formal proof in this record. In particular, “independent” in some file titles refers to a separate pass within this project.
 
+The [comparison with Hexagon v2](hexagon-v2.md) locates the two clarifications in the posted 57-page version and maps its sections to those of the standalone draft.
+
 ## Which review to read
 
-The [66-page manuscript](../finite-colours.pdf) is the shortest complete version of the claim for arbitrary finite colourings. The [three-colour paper](../three-colours.pdf) has a separate ending. The [full manuscript](../pythagorean-triples.pdf) includes many further claims. Checking the standalone proof does not check all those applications.
+The [66-page manuscript](../finite-colours.pdf) uses the numbering of the reviews below. The [57-page revision of Hexagon v2](../Pythagorean.pdf) has an extra section on provenance, so the numbers shift by one from §3 onwards. The [three-colour paper](../three-colours.pdf) has a separate ending. The [full manuscript](../pythagorean-triples.pdf) includes many further claims. Checking the standalone proof does not check all those applications.
 
 | Scope | Internal reports | Main issue to check |
 | --- | --- | --- |
