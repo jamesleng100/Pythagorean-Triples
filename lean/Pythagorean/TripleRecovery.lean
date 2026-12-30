@@ -1,4 +1,4 @@
-import Pythagorean.SmallRank
+import Pythagorean.Matching
 
 /-!
 # Three translates on a finite abelian group
@@ -15,6 +15,10 @@ open Set Module Submodule
 
 variable {L J K V : Type} [CommGroup L] [Field K] [AddCommGroup V] [Module K V]
   {a b : J → L}
+
+variable {I : Type} in
+def Recovers (K : Type) [Field K] [Module K V] (v : I → V) (a b : I → J → I) : Prop :=
+  ∀ i j, ∀ W : Submodule K V, v (a i j) ∈ W → v (b i j) ∈ W → v i ∈ W
 
 abbrev Index (L : Type) := L ⊕ L ⊕ L
 
@@ -82,14 +86,5 @@ theorem recovers_three {u v w : L → V}
     rw [div_mul_cancel] at he
     exact he
   · exact (h i x W).2.2
-
-theorem Separated.rank [Fintype L] [Fintype J] (hs : Separated a b) {u v w : L → V}
-    (h : ∀ i x, ThreeWay K (u (x * a i)) (v (x * b i)) (w x))
-    {t : ℝ} (ht : 0 < t) (ht' : t < 1) :
-    (finrank K (span K (range (value u v w))) : ℝ) ≤
-      3 * (Fintype.card L : ℝ) * (t + (1-t^2)^(Fintype.card J)) := by
-  apply ((recovers_three h).small_rank hs.matching ht ht').trans_eq
-  simp only [Index,Fintype.card_sum,Nat.cast_add]
-  ring
 
 end Pythagorean.Recovery

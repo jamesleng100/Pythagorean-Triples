@@ -1,3 +1,4 @@
+import Pythagorean.SmallRank
 import Pythagorean.Separated
 
 /-!

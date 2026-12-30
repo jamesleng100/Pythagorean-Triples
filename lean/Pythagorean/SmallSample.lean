@@ -26,7 +26,8 @@ theorem sample_bound (h : ∀ i, Matching (a i) (b i)) (ht : 0 < t) (ht' : t < 1
     exact (add_mul _ _ M).symm
   have he : mean t (fun ω => ∑ i, f i ω) = mean t (fun _ : Sample I => (Fintype.card I : ℝ) * c) := by
     rw [mean_sum univ t f]
-    simp only [hmean,sum_const,card_univ,nsmul_eq_mul,M,mean,mul_one]
+    simp only [hmean,sum_const,card_univ,nsmul_eq_mul]
+    simp only [M,mean,mul_one]
     rw [← sum_mul]
     ring
   by_contra! hn

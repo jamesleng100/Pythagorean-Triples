@@ -1,4 +1,5 @@
 import Pythagorean.SmallSample
+import Pythagorean.TripleRecovery
 
 /-!
 # Rank upper bound for a family with many disjoint recovery pairs
@@ -12,9 +13,6 @@ open Set Module Submodule
 
 variable {I J K V : Type} [Fintype I] [Fintype J] [Field K] [AddCommGroup V] [Module K V]
   {v : I → V} {a b : I → J → I}
-
-def Recovers (K : Type) [Field K] [Module K V] (v : I → V) (a b : I → J → I) : Prop :=
-  ∀ i j, ∀ W : Submodule K V, v (a i j) ∈ W → v (b i j) ∈ W → v i ∈ W
 
 omit [Fintype I] [Fintype J] in
 theorem Recovers.spans (h : Recovers K v a b) (S : Finset I)
@@ -59,5 +57,18 @@ theorem choose_rate {ε : ℝ} (hε : 0 < ε) :
   have h₀ : 0 < ε-t := by linarith [show t ≤ ε/2 from min_le_left _ _]
   obtain ⟨n,hn⟩ := (h.eventually (gt_mem_nhds h₀)).exists
   exact ⟨t,n,ht,ht',by linarith⟩
+
+section
+
+theorem Separated.rank {L : Type} [CommGroup L] [Fintype L] {a b : J → L} (hs : Separated a b) {u v w : L → V}
+    (h : ∀ i x, ThreeWay K (u (x * a i)) (v (x * b i)) (w x))
+    {t : ℝ} (ht : 0 < t) (ht' : t < 1) :
+    (finrank K (span K (range (value u v w))) : ℝ) ≤
+      3 * (Fintype.card L : ℝ) * (t + (1-t^2)^(Fintype.card J)) := by
+  apply ((recovers_three h).small_rank hs.matching ht ht').trans_eq
+  simp only [Index,Fintype.card_sum,Nat.cast_add]
+  ring
+
+end
 
 end Pythagorean.Recovery

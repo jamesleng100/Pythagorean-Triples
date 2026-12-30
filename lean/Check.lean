@@ -357,3 +357,10 @@ run_cmd do
 #print axioms Pythagorean.Recovery.ProjectiveAction.line_isotropic
 #print axioms Pythagorean.Recovery.ProjectiveAction.line_infinite
 #print axioms Pythagorean.Recovery.ProjectiveAction.line_coset
+#print axioms Pythagorean.Recovery.ProjectiveAction.rare_zero
+#print axioms Pythagorean.Recovery.ProjectiveAction.exclusion
+#print axioms Pythagorean.Labels.CentralKernel.exponent
+#print axioms Pythagorean.Labels.CentralKernel.powers
+#print axioms Pythagorean.ratio_exists
+#print axioms Pythagorean.extend_multiplicative
+#print axioms Pythagorean.lift_rationals

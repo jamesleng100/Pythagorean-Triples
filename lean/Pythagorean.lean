@@ -149,3 +149,6 @@ import Pythagorean.CharacterCount
 import Pythagorean.DimensionComparison
 import Pythagorean.Isotropic
 import Pythagorean.LineOrbit
+import Pythagorean.ProjectiveExclusion
+import Pythagorean.CentralPowers
+import Pythagorean.RationalLift
