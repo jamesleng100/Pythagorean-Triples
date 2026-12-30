@@ -192,3 +192,16 @@ run_cmd do
 #print axioms Pythagorean.Labels.Family.index
 #print axioms Pythagorean.Labels.Indexed.one
 #print axioms Pythagorean.Labels.Indexed.mul
+#print axioms Pythagorean.Labels.Family.extract
+#print axioms Pythagorean.Labels.FiniteOrbit.family
+#print axioms Pythagorean.Labels.FiniteOrbit.extract
+#print axioms Pythagorean.Labels.forward_mul
+#print axioms Pythagorean.Labels.forward_transport
+#print axioms Pythagorean.Labels.forward_integral
+#print axioms Pythagorean.PhaseList.generates
+#print axioms Pythagorean.Visible.measurable
+#print axioms Pythagorean.phaseFactor_le
+#print axioms Pythagorean.SquareExtension.of_visible
+#print axioms Pythagorean.Centered.annihilates
+#print axioms Pythagorean.Visible.one
+#print axioms Pythagorean.Detects.cancels

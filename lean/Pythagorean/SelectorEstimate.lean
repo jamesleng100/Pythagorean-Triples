@@ -65,7 +65,13 @@ theorem integral_select [Fintype I] (hp : Measurable π)
   have he : (π ⁻¹' select E b).indicator g = fun x => ∑ i, a i x := by
     funext x
     rw [Finset.sum_eq_single (b (π x))]
-    · simp [a,select]
+    · unfold a
+      by_cases hx : π x ∈ E (b (π x))
+      · rw [indicator_of_mem (show x ∈ π ⁻¹' select E b from hx),
+          indicator_of_mem (show x ∈ π ⁻¹' E (b (π x)) from hx),
+          indicator_of_mem (show x ∈ π ⁻¹' {t | b t = b (π x)} from rfl)]
+      · rw [indicator_of_notMem (show x ∉ π ⁻¹' select E b from hx),
+          indicator_of_notMem (show x ∉ π ⁻¹' E (b (π x)) from hx)]
     · intro i _ hi
       by_cases hx : π x ∈ E i <;> simp [a,Ne.symm hi,hx]
     · simp

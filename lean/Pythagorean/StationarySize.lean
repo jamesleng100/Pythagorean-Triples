@@ -39,7 +39,7 @@ theorem Action.static_size (hf : Measurable f) {q : D}
     exact hy.trans hy'
   filter_upwards [h,ae_all_iff.mpr he] with y hy hz
   have hmem : T.T q y ∈ A (f y) ↔ y ∈ A (f y) := iff_of_eq (hz _)
-  exact le_antisymm (hmem.mpr le_rfl) hy
+  exact le_antisymm (hmem.mpr (show f y ≤ f y from le_rfl)) hy
 
 theorem Action.rational_size (hf : Measurable f)
     (h : ∀ n : ℕ, 0 < n → ∀ᵐ y ∂μ, f y ≤ f (T.T (posNat n) y)) (q : D) :

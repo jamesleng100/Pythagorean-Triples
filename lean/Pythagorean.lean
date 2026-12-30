@@ -72,3 +72,9 @@ import Pythagorean.StationarySize
 import Pythagorean.FiniteFamily
 import Pythagorean.Enumerate
 import Pythagorean.Induced
+import Pythagorean.ExtractList
+import Pythagorean.IntegralOrbit
+import Pythagorean.Normalized
+import Pythagorean.Visible
+import Pythagorean.Visibility
+import Pythagorean.Detection
