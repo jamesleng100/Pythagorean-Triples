@@ -48,3 +48,20 @@ The ordinary inverse theorems are separate results, with their own internal repo
 | Algebraic relations at rational slopes | [Review of §§1–4 and the module reduction](2026-12-30/verification/164-rational-fields-review.md). Section 6 treats compact ambiguity and moving targets. |
 | Rational slopes and higher relative mixing | [Review of the tower, crossings, transfer and application](2026-12-30/verification/166-rational-mixing-review.md) including the new preservation argument for products of generators. |
 | Single reference, individual inputs and pairs | [Review of §§1–4 and the new §5](2026-12-30/verification/152-individual-review.md). The invariant domain of a normalized character is distinguished from the varying congruence restriction in Lemma 2.1. |
+
+## The density argument for square coefficients
+
+The [standalone source](../square-density.tex) and [PDF](../square-density.pdf) contain the proof. These are internal checks of individual arguments during assembly. They do not constitute independent peer review.
+
+| Part of the argument | Checks from 30 December 2026 |
+| --- | --- |
+| Local slope law, the stationary projection, components and groups | [Report 353](2026-12-30/verification/353-local-slopes-audit.md) |
+| Orders, homogeneous kernels and finite records | [Report 354](2026-12-30/verification/354-orders-records-energy.md) with the [stabilizer correction in 358](2026-12-30/verification/358-potential-audit.md) |
+| Finite defects, commuting operators and alignment | [Report 355](2026-12-30/verification/355-local-arithmetic-audit.md) |
+| Torsion estimate with polynomial coefficients | [Proof in note 356](2026-12-30/verification/356-weighted-torsion.tex) |
+| Descent and local cohomology | [Report 357](2026-12-30/verification/357-local-descent-audit.md) |
+| The energy increment with a fixed linear bound | [Report 358](2026-12-30/verification/358-potential-audit.md) |
+| The affine inverse statement and the limiting progression | [Report 359](2026-12-30/verification/359-affine-inverse-and-density.md) |
+
+The first isolated build used only the 78-page source with SHA-256 `ce7c6137cd99ba250e4e742e00fd55c2222fa269027e6153a6b407b313967ef0` and a standard TeX installation.
+

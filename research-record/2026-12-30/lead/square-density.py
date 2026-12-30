@@ -323,7 +323,58 @@ if __name__=="__main__" and 'middle' in sys.argv:
 
 
 def structural():
-    return middle()+rr('homogeneous')+rr('record')+ac('potential')+''.join(rr(n) for n in ('sections','rows','compare','local','lifting','derivative'))
+    return middle()+rr('homogeneous')+rr('record')+ac('inverse')+ac('potential')+''.join(rr(n) for n in ('sections','rows','compare','local','lifting','derivative'))
 if __name__=="__main__" and 'structure' in sys.argv:
     write('build/structure',common("Multiplicative recurrence and affine phases")+structural())
+
+
+def full():
+    s=common("Multiplicative density regularity for square coefficients")+ac('intro')+structural()+rr("escape")+rr("fixed")+rr("positive")+ac("close")
+    s=s.replace(r'Lemma~\ref{lem:acprimary}',r'Corollary~\ref{lem:acprimary}').replace(r'Lemma~\ref{lem:sstypes}',r'Theorem~\ref{lem:sstypes}')
+    return polish(s)
+
+def polish(s):
+    s=repl(s,r'At $p>j$ use $a=1$ locally.',r'At $j<p\le B$ use $a=1$ locally.')
+    s=repl(s,'Independently at each remaining prime prescribe',r'''Throughout this construction $a,b$ denote residues. Combine them by
+the Chinese remainder theorem, using representatives in $[0,Q)$.
+Independently at each remaining prime up to $B$ prescribe''')
+    s=repl(s,'Every fixed grid and sector has bounded cost in the original triangular\nmeasure, allowing a fixed change of scale. Equivalently one can impose\nthe residue conditions in the original triangle, with the same limits.',r'''Give the allowed residue data the probabilities just described
+and use the uniform law on each resulting grid in the original
+triangle cut by the sector. In the last block one may take any
+one allowed choice at each prime. For each fixed choice the
+restriction has bounded cost. The difference from complete
+grid boxes of side $\lfloor N/Q\rfloor$ affects only $O_Q(N)$
+boundary points.''')
+    s=repl(s,r'criterion is monotone in the base.',r'''criterion is monotone in the base. We call $\DD(X\mid{\bf0})$
+the \emph{stationary base} and a system equal to its stationary
+base \emph{stationary}. In particular this base, as a system
+itself, is stationary. Indeed the starting pretentious tests
+remain pretentious there. At every later step take conditional
+expectations of the approximants \eqref{eq:module} onto the
+stationary base. Their coefficients are measurable over the
+earlier step, so the same tower is generated within the base.
+A finite extension of a stationary system is stationary by the
+same criterion, using a measurable finite frame over the base.''')
+    s=repl(s,'This map automatically has finite defect by the cocycle rule.',r'''This map has \emph{finite defect}, meaning that
+$\gamma(qt)\gamma(q)^{-1}\gamma(t)^{-1}$ ranges in a fixed
+finite set, by the cocycle rule.''')
+    s=repl(s,r'Denote $\iota(E)$ by $E_0$.',r'''Denote $\iota(E)$ by $E_0$. This Borel subgroup has Haar
+measure zero. Otherwise it is open by the positive-measure
+difference-set theorem and hence compact. The Borel inverse
+to $\iota$ would then be a continuous homomorphism onto the
+noncompact group $E$, which is impossible.''')
+    s=s.replace('use the following variables:',r'write')
+    s=s.replace('Use the following Polish groups and algebraic quotient:',r'Define the Polish groups $\mathcal U,\mathcal Z$ and their algebraic quotient $\mathcal M$ by')
+    s=s.replace('everywhere. We need three facts:',r'everywhere. We will use the identities and torsion assertion')
+    s=s.replace('into a Polish group admits the continuous correction used here:\nthe set of','into a Polish group admits the continuous correction used here.\nIndeed the set of')
+    s=s.replace(r'coefficient at $a\in R$:'+'\n'+'multiplication',r'coefficient at $a\in R$ since'+'\n'+'multiplication')
+    s=s.replace('unchanged. Null sets in this pullback remain null almost surely:\naveraging','unchanged. To see that null sets pull back to null sets almost surely,\nobserve that averaging')
+    s=s.replace(r'strongly to identity on $\F(U)$ uniformly over the boxes:'+'\n'+'the first',r'strongly to the identity on $\F(U)$ uniformly over the boxes,'+'\n'+'since the first')
+    s=s.replace(r'\begin{thebibliography}',r'\begin{thebibliography}')
+    return s
+if __name__=="__main__" and 'test' in sys.argv:
+    write('build/density',full())
+if __name__=="__main__" and 'density' in sys.argv:
+    write('square-density',full())
+
 

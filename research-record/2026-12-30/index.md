@@ -1,6 +1,6 @@
 # Files saved on 2026-12-30 UTC
 
-The 1023 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
+The 1030 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
 Each directory identifies the research role. The two retrospective notes concern the previous day.
 
 ## 02:00 UTC
@@ -1085,7 +1085,6 @@ Each directory identifies the research role. The two retrospective notes concern
 | 19:53:37 | [`simplification/rr-short-lift.tex`](simplification/rr-short-lift.tex) | 7797 |
 | 19:53:37 | [`simplification/rr-short-two.tex`](simplification/rr-short-two.tex) | 9462 |
 | 19:56:14 | [`lead/nr-intro.tex`](lead/nr-intro.tex) | 5594 |
-| 19:56:58 | [`simplification/rr-short-record.tex`](simplification/rr-short-record.tex) | 5037 |
 | 19:58:42 | [`lead/ac-atom.tex`](lead/ac-atom.tex) | 5830 |
 | 19:59:02 | [`simplification/rr-short-homogeneous.tex`](simplification/rr-short-homogeneous.tex) | 5422 |
 | 19:59:02 | [`simplification/rr-short-intro.tex`](simplification/rr-short-intro.tex) | 7008 |
@@ -1104,7 +1103,6 @@ Each directory identifies the research role. The two retrospective notes concern
 | 20:01:59 | [`verification/354-orders-records-energy.md`](verification/354-orders-records-energy.md) | 7794 |
 | 20:03:10 | [`lead/ac-defect.tex`](lead/ac-defect.tex) | 5123 |
 | 20:03:37 | [`lead/ac-projective.tex`](lead/ac-projective.tex) | 7045 |
-| 20:04:15 | [`simplification/README.md`](simplification/README.md) | 85973 |
 | 20:05:08 | [`lead/ac-kernel.tex`](lead/ac-kernel.tex) | 10518 |
 | 20:06:11 | [`lead/ac-factor.tex`](lead/ac-factor.tex) | 716 |
 | 20:06:32 | [`verification/355-local-arithmetic-audit.md`](verification/355-local-arithmetic-audit.md) | 13109 |
@@ -1117,7 +1115,16 @@ Each directory identifies the research role. The two retrospective notes concern
 | 20:13:28 | [`simplification/rr-short-derivative.tex`](simplification/rr-short-derivative.tex) | 4361 |
 | 20:15:46 | [`simplification/rr-short-escape.tex`](simplification/rr-short-escape.tex) | 5469 |
 | 20:15:46 | [`simplification/rr-short-lifting.tex`](simplification/rr-short-lifting.tex) | 5456 |
-| 20:16:06 | [`lead/square-density.py`](lead/square-density.py) | 16795 |
 | 20:16:18 | [`verification/357-local-descent-audit.md`](verification/357-local-descent-audit.md) | 8501 |
 | 20:16:20 | [`lead/ac-potential.tex`](lead/ac-potential.tex) | 11253 |
+| 20:16:59 | [`simplification/rr-short-record.tex`](simplification/rr-short-record.tex) | 5129 |
+| 20:18:19 | [`lead/ac-inverse.tex`](lead/ac-inverse.tex) | 2932 |
+| 20:18:29 | [`simplification/rr-short-fixed.tex`](simplification/rr-short-fixed.tex) | 9986 |
+| 20:18:50 | [`verification/358-potential-audit.md`](verification/358-potential-audit.md) | 3592 |
+| 20:19:23 | [`simplification/rr-short-positive.tex`](simplification/rr-short-positive.tex) | 6453 |
+| 20:19:24 | [`lead/ac-intro.tex`](lead/ac-intro.tex) | 5113 |
+| 20:19:47 | [`simplification/README.md`](simplification/README.md) | 87868 |
+| 20:19:49 | [`lead/ac-close.tex`](lead/ac-close.tex) | 1347 |
+| 20:21:29 | [`verification/359-affine-inverse-and-density.md`](verification/359-affine-inverse-and-density.md) | 9643 |
+| 20:21:37 | [`lead/square-density.py`](lead/square-density.py) | 20633 |
 
