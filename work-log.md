@@ -5,7 +5,7 @@ All times are UTC. Entries summarize work as it became available. The [research 
 ## Status
 
 * The [finite-colour manuscript](finite-colours.pdf) proposes a proof of partition regularity for Pythagorean triples. Its [three-colour counterpart](three-colours.pdf) uses the equality case of the pair estimates. Both await independent mathematical review.
-* For ordinary Pythagorean correlations, [Theorem 101.1 and Corollary 101.2](sections/ordinary-characteristic.tex) propose a quadratic characteristic factor for arbitrary multiplicative actions. The last step uses [Theorem 100.1](sections/type-alignment.tex) to exclude the correlation with all three inputs perpendicular to the factor. This proof is under review.
+* For ordinary Pythagorean correlations, [Theorem 101.1 and Corollary 101.2](sections/ordinary-characteristic.tex) propose a quadratic characteristic factor for arbitrary multiplicative actions. [Theorems 103.2 and 104.1](ordinary-inverse.md) give a proposed necessary and sufficient test on one input for vanishing against every pair of partners in conditional mean square. These proofs are under review.
 * The [three-squares paper](squares.pdf) has partial results. The question for arbitrary positive multiplicative density and **distinct** $x,y,z$ with $x^2+y^2=2z^2$ is open here.
 
 ## 30 December 2026
@@ -60,6 +60,8 @@ All times are UTC. Entries summarize work as it became available. The [research 
 | 05:03–05:10 | **Lead** developed a test on the relative square using a distribution of solenoid points with a return after square dilation. Return of the countable graph makes the normalized translates tight. On lifting, an inactive coefficient would contradict escape along the ratio of the first leg to the hypotenuse. **Verification** gave a [two-copy argument](research-record/2026-12-30/verification/52-exact-seminorm.tex) computing the exact optimum. |
 | 05:04–05:11 | **Simplification** studied [moving normalized labels](research-record/2026-12-30/simplification/squares-normalized.tex), [affine translations](research-record/2026-12-30/simplification/squares-normalized-affine.tex) and [the possible role of real and prime valuations](research-record/2026-12-30/simplification/squares-affine-obstruction.tex) in the three-squares problem. Verification is examining the arguments. |
 | 05:10–05:14 | **Lead** deduced [the single-point test](sections/ordinary-one.tex), integrated [the quantitative proof](sections/ordinary-large-phase.tex) by the verification worker, and wrote a [short guide](ordinary-inverse.md). The proposed bounds concern conditional mean square. The signed scalar limit can fail to exist. |
+| 05:12–05:15 | **Verification** reviewed [the return test on the original space](research-record/2026-12-30/verification/54-ordinary-one.md) and [the affine arguments for three squares](research-record/2026-12-30/verification/53-squares-review.md). **Lead** checked the [new inverse theorem commit](https://github.com/jamesleng100/Pythagorean-Triples/commit/3cea4702a7a0dcf5f07298ce712dea917e915980) on GitHub. |
+| 05:14–05:19 | **Simplification** constructed affine actions with a prime valuation and an equivalent congruence question. A [rational triangle](squares/prime-height.tex) handles one sign. **Lead** integrated §§13–16 of the 85-page [three-squares draft](squares.pdf), clarified the coefficient bound in [§104](sections/ordinary-one.tex), updated the [literature discussion](sections/literature.tex) and rebuilt all three affected PDFs without LaTeX warnings. |
 
 ## 29 December 2026
 

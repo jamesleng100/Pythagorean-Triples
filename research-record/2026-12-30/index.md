@@ -1,6 +1,6 @@
 # Files saved on 2026-12-30 UTC
 
-The 140 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
+The 142 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
 Each directory identifies the research role. The two retrospective notes concern the previous day.
 
 ## 02:00 UTC
@@ -161,5 +161,7 @@ Each directory identifies the research role. The two retrospective notes concern
 | 05:11:40 | [`verification/51-ordinary-square.md`](verification/51-ordinary-square.md) | 5679 |
 | 05:11:55 | [`lead/ordinary-square.tex`](lead/ordinary-square.tex) | 18217 |
 | 05:12:32 | [`verification/49-Euler-review.md`](verification/49-Euler-review.md) | 6769 |
-| 05:13:57 | [`verification/53-squares-review.md`](verification/53-squares-review.md) | 8197 |
+| 05:14:10 | [`verification/53-squares-review.md`](verification/53-squares-review.md) | 10734 |
+| 05:14:38 | [`verification/54-ordinary-one.md`](verification/54-ordinary-one.md) | 3098 |
+| 05:16:59 | [`simplification/squares-prime-height.tex`](simplification/squares-prime-height.tex) | 9308 |
 

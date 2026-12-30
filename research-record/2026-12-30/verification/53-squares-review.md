@@ -27,3 +27,20 @@ For the elementary polynomial inverse estimate the induction gives many good shi
 The integer correction on adding representatives in $[0,1)$ gives additivity of $\lambda=c+r$ on the exceptional subgroup. Division by a fixed integer discards only its finitely many prime factors and preserves the defining congruences with the appropriate rational correction. On the kernel, the first nontrivial rational-angle evaluation has some prime divisor of its order, ensuring finiteness of at least one threshold $h_p$. Multiplication by squares gives the claimed sign and factor of two in that threshold. 
 
 The quartic estimate for equal boxes gives a fixed finite set of possible rational witnesses. For any one witness the forbidden split primes have divergent reciprocal sum if the given point lies outside the exceptional group. Avoiding all of a finite selection of them costs a product of $(1-1/p)^2$ in the limit. A finite union of such costs is arbitrarily small. This proves pointwise cancellation. Applying it to each nonzero rational multiple, using the $L^1$ rigidity of the two-box laws and bounded convergence against a fixed integrable test, gives conditional Haar measure on the complementary part. Lower medians on invariant domains of the two other parts yield the stated real or prime heights.
+
+On the equality bundle each label determines all others by injectivity of evaluation at almost every individual Haar point of the countable dual. Thus projection to a single vertex with its label is dominated by the single counting-bundle measure. This justifies both pushing a positive restricted homogeneous law to a single vertex and pulling the edge atoms to labelled triangles. The finite-joining spectral claim follows from the factor lemma as stated. A shorter variant appears below. For the spectral exclusion, conjugating by multiplication by $\exp(itH)$ shows equivalence of the maximal spectral type to every twist. For a fixed submeasure the set where the orbit-average of a test set vanishes is invariant under all twists by equivalence of translated Gaussian laws. Intersecting the test set with this invariant set therefore proves $\eta\ll\eta*\omega_\ell$ for every $\eta$ dominated by that type. The partial graph spectral measure is a submeasure of the original graph measure because the restriction is an invariant projection. This gives exactly the contradiction used in the theorem.
+
+## Optional shorter dependency
+
+In the homogeneous-law lemma it suffices to assume the successive $L^1$ rigidity estimate (sqnormalizedrigid). Its proof uses the spectral support assumption solely for that estimate. On the enlarged probability joining in the equality-bundle argument, each normalized coordinate has mean-square rigidity along the same two-box laws. Bounded product tests inherit it by telescoping, and hence all $L^2$ tests do by density and unitarity. The Fourier embedding passes it to the counting bundle and its invariant restrictions. Finite-measure indicators convert mean-square rigidity there to the $L^1$ estimate by approximation. This gives a version of the obstruction proof independent of the later spectral-factor lemma.
+
+## Source digests at review
+
+```text
+60e553074bb2f5b203285492de3801d6a1b8cebaf2e876225cfa931181d7f4fb  exploration/simplification-dec30/squares-normalized.tex
+59975bec41dee7e8d8a6fd1bc93eb1450c33c0401f1fd12cc9929d315ac3b3ef  exploration/simplification-dec30/squares-normalized-affine.tex
+90797022a5401c8168b6018eecf166020b50bb4221d031a208ce3540ad0a4a1c  exploration/simplification-dec30/squares-affine-obstruction.tex
+ea04778238caa2e41051467de904a96a0924aab1348ed15efa805f524372d99e  squares/analytic.tex
+1e9f073f8bcde507a647fcf3fd0ff68d5e23b0197350bb83cd2f6c2e81e8a120  squares/affine.tex
+4c1f2c56a0f1810e4ca18b5f5e81f1a64f60dea92a6f79b297763810b07218da  squares/sieve.tex
+```
