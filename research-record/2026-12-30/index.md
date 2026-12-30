@@ -1,6 +1,6 @@
 # Files saved on 2026-12-30 UTC
 
-The 466 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
+The 467 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
 Each directory identifies the research role. The two retrospective notes concern the previous day.
 
 ## 02:00 UTC
@@ -516,6 +516,7 @@ Each directory identifies the research role. The two retrospective notes concern
 | 11:52:23 | [`simplification/squares-horizontal-drift.tex`](simplification/squares-horizontal-drift.tex) | 6320 |
 | 11:52:41 | [`verification/175-horizontal-drift.tex`](verification/175-horizontal-drift.tex) | 5778 |
 | 11:55:07 | [`lead/hm-first.tex`](lead/hm-first.tex) | 4086 |
-| 11:55:07 | [`lead/hm-intro.tex`](lead/hm-intro.tex) | 6760 |
-| 11:55:38 | [`simplification/squares-horizontal-scales.tex`](simplification/squares-horizontal-scales.tex) | 2598 |
+| 11:56:18 | [`simplification/squares-horizontal-scales.tex`](simplification/squares-horizontal-scales.tex) | 5714 |
+| 11:57:11 | [`simplification/squares-horizontal-eigen.tex`](simplification/squares-horizontal-eigen.tex) | 6898 |
+| 11:59:11 | [`lead/hm-intro.tex`](lead/hm-intro.tex) | 6932 |
 
