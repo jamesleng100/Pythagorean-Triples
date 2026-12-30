@@ -4,7 +4,7 @@ THIRDS_FLAGS ?= -O3 -std=c++17
 SOURCES := main.tex $(wildcard sections/*.tex)
 
 .PHONY: all check check-thirds check-two-maps check-cover check-frequency check-energy
-all: pythagorean-triples.pdf three-colours.pdf finite-colours.pdf Pythagorean.pdf squares.pdf layouts.pdf moving-labels.pdf adelic-lift.pdf stationary-descent.pdf procyclic.pdf concentration.pdf signed-profiles.pdf individual-inputs.pdf hyperbola.pdf rational-fields.pdf rational-mixing.pdf affine-four.pdf relative-poles.pdf conditional-overlaps.pdf matching-translates.pdf cocycle-rigidity.pdf commuting-sequences.pdf no-exact-factor.pdf entropy-returns.pdf diagonal-returns.pdf prime-coordinates.pdf thin-primes.pdf carry-returns.pdf sieved-cubes.pdf
+all: pythagorean-triples.pdf three-colours.pdf finite-colours.pdf Pythagorean.pdf squares.pdf layouts.pdf moving-labels.pdf adelic-lift.pdf stationary-descent.pdf procyclic.pdf concentration.pdf signed-profiles.pdf individual-inputs.pdf hyperbola.pdf rational-fields.pdf rational-mixing.pdf affine-four.pdf relative-poles.pdf conditional-overlaps.pdf matching-translates.pdf cocycle-rigidity.pdf commuting-sequences.pdf no-exact-factor.pdf entropy-returns.pdf diagonal-returns.pdf prime-coordinates.pdf thin-primes.pdf carry-returns.pdf sieved-cubes.pdf fixed-area.pdf
 
 Pythagorean.pdf: Pythagorean.tex
 	$(MAKE) --no-print-directory build/Pythagorean.pdf
@@ -33,6 +33,10 @@ carry-returns.pdf: carry-returns.tex
 sieved-cubes.pdf: sieved-cubes.tex
 	$(MAKE) --no-print-directory build/sieved-cubes.pdf
 	cp build/sieved-cubes.pdf $@
+
+fixed-area.pdf: fixed-area.tex
+	$(MAKE) --no-print-directory build/fixed-area.pdf
+	cp build/fixed-area.pdf $@
 
 no-exact-factor.pdf: no-exact-factor.tex
 	$(MAKE) --no-print-directory build/no-exact-factor.pdf

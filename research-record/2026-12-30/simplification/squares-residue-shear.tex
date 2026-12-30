@@ -1,0 +1,358 @@
+% Simplification worker, 2026-12-30 14:26 UTC.
+% Uses the preamble of thin-primes.tex.
+\section{Prime terms depending on the first residue}
+\label{sec:residueshear}
+
+We allow contributions from every odd prime dividing
+$m+n$. The condition here is on the form of the local
+term. It can be an arbitrary odd function of $m\bmod p$
+on the hit. In particular, it need not have small range.
+We first prove a cancellation criterion in a slightly
+more general setting.
+
+For each prime $p$ fix $f_p:\mathbb F_p\to\mathbb C$
+with $|f_p|\le1$. Put
+\[
+     k_p=\E_{t\in\mathbb F_p} f_p(t),\qquad
+     K(m,n)=\prod_{p\mid m+n} f_p(m\bmod p).
+\]
+All prime products are over distinct primes.
+\begin{theorem}\label{thm:resshear}
+If $\sum_p(1-|k_p|)/p=\infty$ then
+\[
+       \sup_{|a|,|b|\le1}\left|\E_{m,n\le N}
+                               a(m)b(n)K(m,n)\right|\to0 .
+\]
+\end{theorem}
+
+The key is to write $m+n=dv$ with $d$ the part supported
+on small primes. At a fixed $m,v$, all the terms from $v$
+are independent of $d$ and those from $d$ can be moved to
+the second row. After Cauchy--Schwarz the two new rows are
+coupled by a modulus involving the difference of two
+small-prime parts. We estimate this coupling using finite
+Fourier analysis.
+
+\subsection*{The small-prime split}
+
+Fix $L\ge1$ and $T\ge3$ before passing to the limit in $N$.
+Put $P_T=\prod_{p\le T}p$ and $\delta_T=\prod_{p\le T}(1-1/p)$.
+Write $m+n=dv$ as above with $(v,P_T)=1$ and all prime
+factors of $d$ at most $T$. The mean of $\log d$ is at most
+\[
+       \sum_{p\le T}\frac{\log p}{p-1}+o_N(1)\ll\log T
+\]
+by testing divisibility by each prime power and counting the
+second row. Thus discarding $d>T^L$ costs $O(1/L)+o_N(1)$.
+
+Consider a dyadic range $D\le d<2D$, retaining the
+restrictions on $d$. Extend $b$ by zero outside $[N]$ and put
+\[
+          b_d(n)=b(n)\prod_{p\mid d} f_p(-n\bmod p).
+\]
+At $n=dv-m$ the product is precisely the contribution
+from $d$. Apply Cauchy--Schwarz in $m,v$ to remove
+$a(m)\prod_{p\mid v} f_p(m)$, then extend the resulting sum of
+squares to all $m\in\Z$. The contribution of the block in
+absolute value is bounded by $O(\delta_T E_D^{1/2})$, where
+\[
+ E_D=\frac1{D^2}\sum_{d,e}
+   \frac1{N V_D\delta_T}
+       \sum_{\substack{v\le V_D\\(v,P_T)=1}}\sum_{n\in\Z}
+              b_d(n)\overline{b_e(n+(e-d)v)},\qquad
+                   V_D=\lfloor 2N/D\rfloor.
+\]
+Indeed the first Cauchy--Schwarz factor squared is at
+most $(1+o_N(1))N V_D\delta_T$. In particular $E_D\ll1$
+for sufficiently large $N$ depending on $T,L$.
+
+
+\subsection*{A bound off the diagonal}
+
+Fix $0<\eta<1$, an integer $R\ge2$, and $3\le B<T$.
+Pairs with $|e-d|<\eta D$ cost $O(\eta+1/D)$ in $E_D$.
+For the other pairs write $H=|e-d|$. Change variables to
+$n,n'=n+(e-d)v$. The two restrictions are
+\[
+      1\le\frac{n'-n}{e-d}\le V_D,\qquad
+       n'-n\in H\{l\in\Z:(l,P_T)=1\}.
+\]
+Partition each $[N]$ into $R$ consecutive intervals of
+nearly equal lengths. Keep the rectangles inside the first
+region. The boundary rectangles cost $O(1/(\eta R))+o_N(1)$
+per normalized pair. Indeed there are $O(R)$ such rectangles
+and the second restriction has density
+$\delta_T/H+o_N(1)$ on every rectangle by residue counting.
+Here and below $N$ tends to infinity with every other
+parameter fixed.
+
+Take a common modulus
+\[
+        Q=P_T\operatorname{lcm}(1,2,\ldots,\lceil2T^L\rceil).
+\]
+For an interval $I$ of the partition define on $\Z/Q\Z$
+\[
+       b_I(x)=\frac Q{|I|}\sum_{\substack{n\in I\\n=x\bmod Q}}
+                           b(n),\qquad
+       g_{d,I}(x)=b_I(x)\prod_{p\mid d} f_p(-x).
+\]
+The functions have modulus at most $1+o_N(1)$.
+Use normalized counting and let $U_H$ be the averaging
+operator for uniform translations by $Hl$ with $l\bmod Q/H$
+coprime to $P_T$. Since $HP_T\mid Q$, the unnormalized
+sum on an interior rectangle $I\times J$ equals exactly
+\[
+              |I||J|\,\frac{\delta_T}{H}
+                  \langle g_{d,I},U_H g_{e,J}\rangle
+\]
+with inner product linear in the first slot.
+
+For a divisor $A$ of $Q$ let $\Pi_A$ keep frequencies with
+reduced denominator dividing $A$. By the Chinese remainder
+theorem the multiplier of $U_H$ at denominator $l$ vanishes
+unless $l\mid HP_T$. In that case it equals the product
+of $-1/(p-1)$ over $p\mid l/\gcd(l,H)$. Thus off the
+range of $\Pi_{HP_B}$ it has modulus at most $1/(B-1)$.
+In particular
+\begin{equation}\label{eq:resoff}
+ |\langle g_{d,I},U_H g_{e,J}\rangle|
+          \ll B^{-1}+\|\Pi_{HP_B} g_{d,I}\|_2.
+\end{equation}
+
+Let $Q_0$ be the full part of $Q$ supported on primes up
+to $B$. Average the last norm over $e$ with $d$ fixed.
+A frequency retained by $\Pi_{HP_B}$ and absent from
+$\Pi_{Q_0}$ has a denominator prime $p>B$, so it can be
+retained only if $p\mid e-d$. For a fixed such frequency
+this happens for at most $D/B+1$ choices of $e$.
+Orthogonality and Cauchy--Schwarz therefore give
+\[
+   \frac1D\sum_{e:\ |e-d|\ge\eta D}\|\Pi_{HP_B}g_{d,I}\|_2
+       \le \|\Pi_{Q_0}g_{d,I}\|_2+
+                                      O(B^{-1/2}+D^{-1/2}).
+\]
+
+For $R_d=\prod_{p>B,\ p\mid d}p$ we have
+\[
+  \Pi_{Q_0}g_{d,I}
+    =\Pi_{Q_0}\left((\Pi_{Q_0 R_d}b_I)
+                                    \prod_{p\mid d} f_p(-x)\right).
+\]
+Indeed $\Pi_A$ is conditional expectation on the residue
+modulo $A$. Replacing the inner projection by $\Pi_{Q_0}$
+costs $O(B^{-1/2}+D^{-1/2})$ in mean norm over $d$.
+The same orthogonality proof applies to $b_I$, since
+each additional frequency requires $p\mid d$ for some
+specified denominator prime $p>B$. After this replacement,
+the outer projection integrates the factors above $B$
+independently, giving norm at most
+$(1+o_N(1))\prod_{p\mid R_d}|k_p|$.
+
+
+Summing \eqref{eq:resoff} using
+$\sum_{I,J}|I||J|=N^2$ and $N/(H V_D)\ll 1/\eta$,
+and extending the nonnegative bound on the products to
+every integer in the dyadic interval, we conclude
+\[
+ \limsup_N E_D\ll \eta+\frac1D+\frac1\eta
+ \left(\frac1R+\frac1{\sqrt B}+\frac1{\sqrt D}+
+       \frac1D\sum_{D\le d<2D}\prod_{p\mid R_d}|k_p|\right).
+\]
+For fixed $B$ the last average tends to zero as $D\to\infty$.
+Indeed keep only the prime factors through a fixed $A>B$.
+The resulting upper bound has limit
+$\prod_{B<p\le A}(1-(1-|k_p|)/p)$ by residue counting.
+Now increase $A$.
+
+Given $L$, we may make the upper bound for $\limsup_N E_D$
+arbitrarily small for all sufficiently large blocks, by
+choosing $\eta$ small, $R,B$ large and then the starting
+block large, independently of $T>B$. Since
+$\delta_T\ll1/\log T$, the total contribution of these
+blocks is bounded by $O(L)$ times the square root of this
+small quantity. The finitely many earlier blocks cost
+$o_{T\to\infty}(1)$ after the $N$ limit. Finally increase
+$L$. This proves Theorem~\ref{thm:resshear}.
+\hfill$\square$
+
+\section{A simultaneous return for all-prime residue phases}
+\label{sec:resreturn}
+
+Let $\theta_p:\mathbb F_p\to\mathbb T^l$ be any fixed odd
+function at each odd prime, meaning
+$\theta_p(-x)=-\theta_p(x)$. Use independent uniform $m,n$ in
+\[
+            I_{N,j}=[N,(1+1/j)N]\cap(1+j!\Z).
+\]
+Define
+\[
+            V(m,n)=\sum_{p>2,\ p\mid m+n}\theta_p(m\bmod p).
+\]
+Take the limits first in $N$ and then in $j$.
+
+\begin{theorem}\label{thm:resreturn}
+For every neighbourhood $U$ of zero in $\mathbb T^l$ and
+every $\alpha>0$,
+\[
+   \liminf_j\liminf_N
+      \inf_{\substack{C\subseteq I_{N,j}\\|C|\ge\alpha |I_{N,j}|}}
+           \Pr\{m,n\in C,\ V(m,n)\in U\}>0 .
+\]
+\end{theorem}
+
+\begin{proof}
+Write $e(x)=\exp(2\pi i x)$. For each fixed $h\in\Z^l$ take
+$f_2=1$ and $f_p(t)=e(h\cdot\theta_p(t))$ otherwise.
+All $k_p$ are real by oddness. If the series of
+Theorem~\ref{thm:resshear} diverges then
+\[
+   \sup_{|a|,|b|\le1}
+       |\E_{m,n\in I_{N,j}}a(m)b(n)e(h\cdot V(m,n))|\to0
+\]
+at each fixed $j$ by zero extension. Otherwise put
+$\sigma(p)=\operatorname{sgn} k_p$ with zero assigned sign
+one, extending $\sigma$ completely multiplicatively.
+We claim
+\begin{equation}\label{eq:ressigns}
+         \E_{m,n\in I_{N,j}} |e(h\cdot V(m,n))-\sigma(m+n)|
+                                            \longrightarrow0
+\end{equation}
+in successive limits.
+
+Indeed for $p>j$ and $t\ne0$ write
+$f_p(t)/\sigma(p)=e(\psi_p(t))$ with $|\psi_p(t)|\le1/2$
+and $\psi_p$ odd as a real function. At the value $-1$
+choose opposite signs on each pair. Set $\psi_p(0)=0$.
+Then $\E_t\psi_p(t)^2\ll1-|k_p|$. Primes through $j$
+other than two cannot divide $m+n$. Hits with $p>j$
+dividing both rows, or with $p^2\mid m+n$, have vanishing
+successive probability. To see this, for common divisibility
+sum $(1/p+1/|I_{N,j}|)^2$ to $4N$ and for squares sum
+$1/p^2+1/|I_{N,j}|$ to $2\sqrt N$.
+
+On $j<p\le N^{1/10}$ the sum of
+$\one_{p\mid m+n}\psi_p(m)$ has second moment at most
+\[
+           O\left(\sum_{p>j}(1-|k_p|)/p\right)+o_N(1).
+\]
+For a single or double test the residues of both rows
+are uniform up to total variation error $O_j(N^{-4/5})$,
+which is summable over these tests with total $o_N(1)$.
+Under uniform residues distinct tests have zero mixed
+moment. At larger primes through $4N$ only boundedly many
+hits are possible in each sample. The probability of each
+pair of prescribed residues modulo $p$ is $O_j(1/p^2)$.
+Cauchy--Schwarz therefore bounds this second moment by
+$O_j(\sum_{p>N^{1/10}}(1-|k_p|)/p)=o_N(1)$.
+This proves \eqref{eq:ressigns}.
+
+
+If $\sigma$ agrees with a Dirichlet character $\chi$ at all
+primes off a set of finite reciprocal sum, then the right
+comparison term in \eqref{eq:ressigns} tends to one in
+successive mean. Indeed $s=(m+n)/2$ is prime to every
+prime through $j$ and is $1$ modulo the conductor for
+large $j$. The cost of any exceptional prime above $j$
+dividing $s$ is at most the tail reciprocal sum plus
+$O(\pi(4N)/|I_{N,j}|)$, which vanishes in successive limits.
+Also $\sigma(2)=1$.
+
+In the other case
+\begin{equation}\label{eq:resadd}
+     \sup_{\gamma\in\mathbb T}
+            |\E_{n\le M}\sigma(n)e(\gamma n)|\to0 .
+\end{equation}
+Here are details. The
+\href{https://encyclopediaofmath.org/wiki/Hal\%C3\%A1sz_mean_value_theorem}{Hal\'asz
+mean value theorem}
+gives zero mean for $\sigma$ times every Dirichlet character.
+Indeed an approximation of $\sigma(p)$ by $\chi(p)p^{it}$
+with summable squared errors weighted by $1/p$ would force
+$t=0$ on raising to an even power divisible by the order of
+$\chi$. For nonzero $t'$ the sum of $|1-p^{it'}|^2/p$
+diverges, for example by the prime number theorem on
+geometrically spaced intervals where this distance is
+bounded below. With $t=0$ the finite range gives precisely
+the excluded agreement. By splitting according to the gcd
+with a fixed modulus and expanding on its unit groups, the
+mean against any periodic sequence is therefore zero.
+
+Pass to a subsequence with $\gamma=\gamma_M\to\gamma_0$.
+For rational $\gamma_0$ and bounded $M\|\gamma_M-\gamma_0\|$
+use partial summation and the periodic case. Otherwise
+pass if necessary to a further subsequence with
+$M\|\gamma_M-\gamma_0\|\to\infty$ in the rational case.
+For any distinct fixed primes $p,q$, geometric summation
+gives $\sum_{v\le M/\max(p,q)} e(\gamma_M(p-q)v)=o(M)$.
+To conclude, multiply the original summands by the count
+of prime divisors from a fixed list with reciprocal sum
+$A$ and divide by $A$. This changes the mean by
+$O(A^{-1/2})+o_M(1)$ by the variance of the count.
+The new mean is
+\[
+        \frac1{AM}\sum_{v\le M}\sigma(v)
+                \sum_{p\ {\rm listed},\ pv\le M}
+                                  \sigma(p)e(\gamma_M pv).
+\]
+Cauchy--Schwarz in $v$ bounds its squared modulus by
+$1/A+o_M(1)$ using the geometric sums on expanding.
+Increase $A$ to prove \eqref{eq:resadd}. Fourier inversion
+and Cauchy--Schwarz now give vanishing against arbitrary
+row weights for $\sigma(m+n)$ at each fixed $j$, by
+applying \eqref{eq:resadd} to $[4N]$ and extending the
+two row weights by zero.
+
+Thus, for every $h$, on pairs in $C\times C$ the real part
+of the weighted Fourier mean has nonnegative successive
+lower limit, uniformly over the cell. Take a nonnegative
+continuous function supported in $U$ with nonnegative
+absolutely summable Fourier coefficients and strictly
+positive constant coefficient. One may take the convolution
+of the indicator of a small ball with its reflection.
+After a fixed finite truncation with sufficiently small
+uniform tail, the constant term times $\alpha^2$ gives
+the assertion.
+\end{proof}
+
+
+\subsection*{Application to the second digit of a row}
+
+For each odd prime use the representatives
+$-(p-1)/2\le t\le(p-1)/2$ and write $m=t+p x_m$.
+Suppose the arrays in the finite prime test have the form
+\[
+ F_p(m)=A_p(t)x_m+B_p(t)\in\mathbb F_p^l\quad(t\ne0),
+ \qquad A_p(-t)=A_p(t),\qquad B_p(-t)=-B_p(t)
+\]
+for some fixed functions $A_p,B_p$. Values at $t=0$ can
+be arbitrary. When $p\mid m+n$ and $p\nmid mn$ we have
+$n=-t+p x_n$. If also $p^2\nmid m+n$, then
+\[
+     \frac{m-n}{(m+n)/p}\big(F_p(m)+F_p(n)\big)
+                            =2t A_p(t)\quad\text{in }\mathbb F_p^l.
+\]
+Consequently Theorem~\ref{thm:resreturn} gives the return
+for the full sum of these phases divided by $p$, using
+$\theta_p(t)=2t A_p(t)/p$ modulo one. The omitted exceptional
+hits have vanishing successive probability as proved above.
+No restriction is imposed on the set of active primes.
+The functions defining the arrays are fixed as $N,j$ vary.
+
+The same conclusion holds for any probability-preserving
+dilation system on which the row values at the point $S_m x$
+obey these formulas for almost every initial $x$ and every
+positive integer $m$ prime to $p$, with $A_p,B_p$ permitted
+to depend measurably on $x$. Indeed for a set $C$ of positive
+measure, a set of initial points of measure at least
+$\mu(C)/2$ has a visit set of relative grid size at least
+$\mu(C)/2$. The Fourier cutoff proof above gives a common
+strict lower bound depending only on the target and this
+relative size, with errors tending to zero for each $x$.
+More explicitly the negative part of the difference between
+the minimum return probability over the eligible cells
+and half the constant Fourier contribution tends to zero
+in successive upper mean, by boundedness and the reverse
+Fatou inequality for each upper limit. Thus the restriction
+to the possibly varying set of initial points preserves
+a positive lower bound.
+

@@ -45,7 +45,10 @@ modulo $p^2$ on a positive fraction of the integers, with
 bounded total error in the weights $1/p$. The proof uses
 random congruences, a large sieve estimate and a restriction
 excluding the prediction errors. Section 6 allows each
-integer to use its own set of primes.
+integer to use its own set of primes. Sections 7 and 8 give
+two ways to allow large prime factors. In particular it
+suffices that the arrays vanish in a single interval of
+prime exponents containing $1/l$ for a fixed $l\ge2$.
 \end{abstract}
 
 For the motivation see
@@ -54,7 +57,6 @@ Theorem 7.1. The finite result does not require any
 measure-preserving action. Its proof through Section 5
 does not use the arithmetic of additive characters of
 the rationals until the application at the end.
-
 % Verification worker, 2026-12-30 13:40 UTC.
 % Uses \E, \one, \Z, \Q, \R and \newtheorem{...} as in prime-coordinates.tex.
 \section{A return theorem on a restricted set of primes}
@@ -1009,5 +1011,778 @@ The sequence argument of Corollary~\ref{cor:thnadaptive}
 is a contradiction. Thus a fixed sufficiently small positive
 logarithmic weight suffices for each fixed neighbourhood.
 This argument does not yield an explicit value of $\delta$.
+
+% Verification worker, 2026-12-30 14:16 UTC.
+% Can follow thin-primes.tex Section 6.
+\section{Allowing arbitrary arrays at the large primes}
+\label{sec:largedivisors}
+
+We allow a bounded total reciprocal weight of active primes
+above the subpower range. In particular all primes above any
+fixed power of $N$ may carry arbitrary arrays. The active
+primes can vary with the endpoint. We use a bounded sampling
+weight which requires $m+n$ to have several prime factors
+in a chosen interval. The remaining factor is then small.
+At each step a one-sided error test can be handled by a large
+sieve on the opposite endpoint.
+
+For the notation of Theorem~\ref{thm:thinarray} set
+\[
+   b_p(m)=\one_{\{m\in C,\ F_p(m)\ne0\}},\qquad
+   \beta_p=\E_m b_p(m).
+\]
+A return in this section always tests all odd primes.
+\begin{theorem}\label{thm:largedivisors}
+Fix $\alpha,k,U$ as in Theorem~\ref{thm:thinarray} and
+$B<\infty$. There are $\delta>0$, $j_0$ and $N_0(j)$ such
+that if $j\ge j_0$, $N\ge N_0(j)$ and
+\begin{equation}\label{eq:largecondition}
+               \sum_{N^\delta<p\le4N}\frac{\beta_p}{p}\le B ,
+\end{equation}
+then the return probability is at least $\delta$ for any arrays
+and cell of relative size at least $\alpha$.
+\end{theorem}
+
+Thus one may have arbitrary arrays on the two ranges
+$p\le N^{o(1)}$ and $p\ge N^c$ simultaneously, for any
+fixed $c>0$, as well as a bounded sum of $\beta_p/p$
+between them. The bound in the theorem need not be effective.
+
+\subsection*{A one-sided estimate}
+
+Work along a sequence with $j\to\infty$ and $j\,j!=o(\log N)$.
+Take $s\to\infty$ with $s\le j$, and put
+\[
+   z=N^{1/s},\quad \tau=1/\sqrt s,\quad S=m+n,\quad
+   V_z=\sum_{\substack{j<p\le z\\p\mid S}}
+        \iota_p\big(c_p(m,n)(F_p(m)+F_p(n))\big).
+\]
+For $D$ coprime to $j!$ denote the following normalized average
+by $\mathcal L_D$.
+\[
+           \mathcal L_D(f)=D\,\E_{m,n}\one_{\{D\mid S\}}f(m,n).
+\]
+When $D\le N^{1-\gamma}$ for a fixed $\gamma>0$, its mass
+is $1+o(1)$ by counting a single progression.
+
+\begin{lemma}\label{lem:largeoneside}
+Let $D\le N^{1-\gamma}$ have all prime factors greater than $z$.
+Let $\mathscr Q$ be any set of primes
+\[
+                 z<q\le N^{1-\tau}/D,\qquad q\nmid D .
+\]
+At these primes take arbitrary one-bounded $a_q(m)$ with
+$\sum_{q\in\mathscr Q}|a_q(m)|/q\le C_0$ for every $m$.
+For fixed continuous $\rho$ on $\mathbb T^k$, and
+$f=A(m)B'(n)\rho(V_z)$ with arbitrary one-bounded row
+functions, one has
+\begin{equation}\label{eq:largeoneside}
+ \sum_{q\in\mathscr Q}\frac1q\mathcal L_{Dq}(f a_q(m))
+       =\mathcal L_D\left(f\sum_{q\in\mathscr Q}\frac{a_q(m)}q\right)
+               +o(1)
+\end{equation}
+uniformly for fixed $\gamma,C_0,\rho$. The analogous assertion
+holds with the prime-dependent functions on the other endpoint.
+\end{lemma}
+
+\begin{proof}
+It suffices to consider a single Fourier character $\rho$.
+Indeed the left side with $f$ replaced by one and $a_q$ by
+$|a_q|$ is at most
+\[
+    \E_m\sum_q |a_q(m)|\left(\frac1q+\frac{D}{H}\right)
+      \le C_0+o(1),\qquad H=|I_{N,j}|,
+\]
+by counting $n$ and using $D\#\mathscr Q/H=o(1)$. The right
+side satisfies the same bound up to $o(1)$. Consequently a
+fixed uniform trigonometric approximation has controlled error.
+
+Use the comparison in Lemma~\ref{lem:thinmodel} for the
+primes $j<p\le z$. In this comparison choose $I$ by independent
+probabilities $1/p$, write $Q_I=\prod_{p\in I}p^2$ and restrict
+the average to
+\begin{equation}\label{eq:largeI}
+                         Q_I\le N^{\tau/8}.
+\end{equation}
+Take independent pairs of residues $(x_p,y_p)$ modulo $p^2$
+conditional on $x_p+y_p=0\bmod p$ at the chosen primes.
+Independently take $r$ uniform modulo $D$. For the expectation
+$\E_*$ at fixed $I,x_I,y_I,r$, take $m,n$ independently on
+the progressions given by
+\[
+  m=r\bmod D,\quad n=-r\bmod D,\qquad
+  m=x_I\bmod Q_I,\quad n=y_I\bmod Q_I
+\]
+in the original grid. On the exact hit data the function $f$
+is a product $A_*(m)B_*(n)$ since all $c_p$ at the hits
+are fixed by the two residues. The functions $A_*,B_*$ are
+one-bounded and independent of $q$.
+
+We claim that up to $o(1)$ the two sides of
+\eqref{eq:largeoneside} are the averages on these data of
+\[
+ \sum_{q\in\mathscr Q}\E_*
+      \one_{\{q\mid S\}}A_*(m)a_q(m)B_*(n)
+ \qquad\text{and}\qquad
+ \sum_{q\in\mathscr Q}\frac1q\E_* A_*(m)a_q(m)B_*(n),
+\]
+respectively. We give error details because $\sum_q1/q$ need
+not be bounded. It is $O(1+\log s)$ by the prime reciprocal
+sum estimate.
+
+Apply the comparison first with $D'=Dq$ and then with $D'=D$.
+In either case $\mathcal L_{D'}$ can be computed by averaging
+uniformly over the admissible paired residues modulo $D'$
+and using independent progressions in those residues, with
+relative counting error $O(D'/H)$. Their lengths are at least
+$N^{(1-o(1))\tau}$. The expectation of $\log Q_I$ is
+$O(\log z)$ for the independent choice and also for the actual
+hit list on each pair of progressions, by the upper bound
+$1/p+O(D'/H)$ for a hit. Hence \eqref{eq:largeI} fails with
+probability $O(s^{-1/2})$ in either model. At each prescribed
+pair of residues modulo $Q_I$ that we keep, both progression
+lengths exceed $N^{3\tau/4}$.
+
+The normalized avoidance estimate \eqref{eq:thinbox} for the
+unchosen primes has error $o(1/\log s)$ here. To check the
+rate, in its rectangular inclusion-exclusion proof take the
+block truncation parameter $L=\lfloor s^{1/4}\rfloor$.
+All indices are at most $z^{O(L+1)}=N^{O(s^{-3/4})}$.
+After summing all counting errors and multiplying by the
+sieve normalizers, bounded by a fixed power of $\log N$,
+the total is at most $N^{-\tau/2}$ for large $N$. The
+relative independent errors are bounded by the sum over
+$h\ge0$ of $O(C^{2(L+h)+1}/(2(L+h)+1)!)$, which decays
+faster than any fixed power of $1/s$. The normalized local
+products differ from one by $O(\sum_{p>j}p^{-2})=O(1/j)$.
+Taking fourth roots still gives the claimed rate since $s\le j$.
+The remaining residue counting errors are $O(D'Q_I/H)$,
+uniformly negligible. With $D'=Dq$, split the uniform
+residue modulo $Dq$ into the residues modulo $D$ and $q$.
+On the progressions defining $\E_*$ the normalized restriction
+$q\one_{\{q\mid S\}}$ realizes exactly this last averaging up
+to $O(DqQ_I/H)$ in absolute error on bounded tests.
+This proves the claim after summing with weights $1/q$.
+
+It remains to compare the two displays for each fixed datum.
+Let $T$ be the shorter of the two progression lengths, comparable
+to $H/(D Q_I)$. Then $\max\mathscr Q/T\ll N^{-3\tau/4}$,
+omitting the empty case. By orthogonality modulo $q$, the
+difference is
+\[
+ \sum_{q\in\mathscr Q}\frac1q\sum_{h=1}^{q-1}
+    \left(\E_{*,m}A_*(m)a_q(m)e(hm/q)\right)
+    \left(\E_{*,n}B_*(n)e(hn/q)\right).
+\]
+For each $q$ the sum over $h$ of the squares of the first
+absolute values is at most $1+q/T$ by Parseval and counting.
+For $P\le q<2P$ the sum of squares of the second absolute
+values over all $q,h$ is $O(1+P^2\log(2P)/T)$. Indeed in
+progression coordinates the frequencies are distinct and
+separated by at least $(2P)^{-2}$, since the step is coprime
+to these primes. In their normalized Gram matrix each row
+has off-diagonal absolute sum $O(P^2\log(2P)/T)$ by the
+geometric sum bound and the harmonic sum. Duality gives the
+stated inequality. By Cauchy--Schwarz the cost in this block is
+\[
+                  O\left(P^{-1/2}
+                       +\sqrt{P\log(2P)/T}\right).
+\]
+Summing over dyadic $P$ gives $o(1)$, uniformly. This proves
+\eqref{eq:largeoneside}.
+\end{proof}
+
+% Verification worker, 2026-12-30 14:17 UTC. Follows 205.
+\subsection*{Choosing the prime interval}
+
+\begin{proof}[Proof of Theorem~\ref{thm:largedivisors}]
+Suppose the result fails. Taking $\delta=1/i$, pass to grids
+with $j\to\infty$, $j\,j!=o(\log N)$, return probability
+tending to zero, and
+\[
+                      \sum_{N^{1/i}<p\le4N}\frac{\beta_p}{p}\le B .
+\]
+By a diagonal subsequence we can assume that for every fixed
+integer $t\ge1$ the sum from $N^{1/t}<p\le4N$ has a limit
+$L_t$. These limits increase to $L_\infty\le B$. Choose
+$s\to\infty$ sufficiently slowly with $s\le\min(i,j)$ so that
+the sum from $z=N^{1/s}<p\le4N$ tends to $L_\infty$.
+Consequently
+\begin{equation}\label{eq:largehead}
+ \lim_{t\to\infty}\lim_N
+        \sum_{z<p\le N^{1/t}}\frac{\beta_p}p=0
+\end{equation}
+on this subsequence.
+
+For integers $l\ge3$ consider the disjoint bands
+\[
+ \mathscr B_l=\{p:N^{1/l-1/(2l^2)}<p\le N^{1/l-1/(4l^2)}\},
+          \qquad K_{l,N}=\sum_{p\in\mathscr B_l}\frac1p .
+\]
+For each fixed $l$ the limit of $K_{l,N}$ is
+$\log((1-1/(4l))/(1-1/(2l)))\asymp 1/l$. Pass to a further
+subsequence with limits also for
+$\sum_{p\in\mathscr B_l}\beta_p/p$ for every fixed $l$.
+Their sum over $l$ is at most $B$, by first taking any
+finite collection of bands. Since $\sum_l1/l$ diverges,
+we may fix $l$ arbitrarily large for which the ratio of
+the two limits is arbitrarily small. In combination with
+\eqref{eq:largehead} this allows the following restrictions
+on a subset $C'\subset C$ of relative grid size at least
+$\alpha/2$, for all sufficiently large $N$.
+\begin{equation}\label{eq:largebudgets}
+   \sum_{p\in\mathscr B}\frac{b_p(m)}p\le K/8,
+   \qquad
+   \sum_{z<p\le N^{1/(2l)}}\frac{b_p(m)}p\le 1/8
+                  \quad(m\in C').
+\end{equation}
+Here $\mathscr B=\mathscr B_l$ and $K=K_{l,N}$.
+Indeed take the two means smaller than $\alpha K/64$ and
+$\alpha/64$ respectively and use Markov's inequality.
+The chosen $l$ is fixed for the rest of the proof. We can set
+$b_p=0$ off $C'$ when using the one-sided estimate.
+
+Choose a fixed continuous $0\le\rho\le1$ supported in $U$
+and equal to one on a smaller neighbourhood of zero, and set
+\[
+          f=\one_{C'}(m)\one_{C'}(n)\rho(V_z).
+\]
+Then $\liminf_N\mathcal L_1(f)>0$. This follows from the
+sequence proof of Corollary~\ref{cor:thnadaptive} applied
+to the arrays cut off at $z$, since
+$\sum_{p\le z}(\log p)/p=O(\log z)=o(\log N)$.
+
+
+\subsection*{Divisibility and the remaining primes}
+
+For $0\le h\le l$ let $\mathscr D_h$ denote the ordered tuples
+of $h$ distinct primes of $\mathscr B$. Write $D$ for the
+product of a tuple, including $D=1$ at $h=0$, and put
+\[
+ f_D=f\prod_{p\mid D}(1-b_p(m))(1-b_p(n)),\qquad
+ Z_h=\sum_{\mathscr D_h}\frac1D\,\mathcal L_D(f_D).
+\]
+The total of $1/D$ over this list is at most $K^h=O_l(1)$.
+For $h<l$ apply Lemma~\ref{lem:largeoneside} to $f_D$ and
+the primes $q\in\mathscr B$ outside the tuple. Indeed
+$Dq\le N^{1-1/(4l)}$. By nonnegativity, first use the
+pointwise lower bound
+$(1-b_q(m))(1-b_q(n))\ge1-b_q(m)-b_q(n)$.
+Applying the lemma to these three terms separately gives
+\begin{align*}
+  \sum_{\substack{q\in\mathscr B\\q\nmid D}}\frac1q
+          \mathcal L_{Dq}(f_{Dq})
+  &\ge\mathcal L_D\left(
+      f_D\sum_{\substack{q\in\mathscr B\\q\nmid D}}
+                   \frac{1-b_q(m)-b_q(n)}q\right)-o(1)\\
+  &\ge (K/2)\mathcal L_D(f_D)-o(1).
+\end{align*}
+Here \eqref{eq:largebudgets} applies on the support of $f_D$,
+and at most $l$ primes of diverging size were excluded.
+The uniform error gives
+$Z_{h+1}\ge(K/2)Z_h-o(1)$. In particular $\liminf_N Z_l>0$.
+The multiplicative lower bound is important when $l$ is large.
+
+For $D$ from $\mathscr D_l$ the cofactor scale $T_0=N/D$
+satisfies
+\[
+                 N^{1/(4l)}\le T_0<N^{1/(2l)} .
+\]
+When $D\mid S$, any prime factor of $S$ outside the tuple
+divides $S/D\le4T_0$. Apply the lemma with $a_q(m)=b_q(m)$
+for $z<q\le T_0 N^{-\tau}$, and also with $b_q(n)$.
+No prime of the tuple is in this range. By
+\eqref{eq:largebudgets}, the $\mathcal L_D$ integral
+of $f_D$ lost to hits at any such prime active in either
+row is at most
+\[
+                         \tfrac14\mathcal L_D(f_D)+o(1).
+\]
+For $T_0N^{-\tau}<q\le 4T_0$ use direct counting.
+The total $\mathcal L_D$ mass lost here is at most
+\[
+           \sum_{T_0N^{-\tau}<q\le4T_0}
+                        \left(\frac1q+\frac D H\right)=o(1).
+\]
+Indeed the reciprocal sum is $O_l(\tau)+o(1)$ uniformly by
+the prime reciprocal sum estimate. The endpoint cost is
+$O_l(j\,j!/\log N)=o(1)$ by the prime number bound.
+
+After these restrictions every surviving term is supported
+on a true return. Their total with the weights $1/D$ is at
+least $\tfrac34 Z_l-o(1)$. In the original average each
+sample is counted at most $O_l(1)$ times, since $S\le4N$
+can have only a bounded number of prime factors in
+$\mathscr B$, and $1/D$ cancels the normalizing factor of
+$\mathcal L_D$. This contradicts the chosen sequence.
+\end{proof}
+
+% Verification worker, 2026-12-30 14:18 UTC. Follows 205--206.
+\subsection*{A dynamical consequence}
+
+Use the dilation system, labels and return set $C$ from
+Section~\ref{sec:thinreturn}, allowing all odd primes.
+\begin{corollary}\label{cor:largedynamics}
+The same positive simultaneous return holds if
+\begin{equation}\label{eq:largedynamics}
+ \sup_{t\ge1}\ \limsup_{X\to\infty}
+       \sum_{X^{1/t}<p\le X}
+             \frac{\mu\{x\in C:F_p(x)\ne0\}}p <\infty .
+\end{equation}
+One can add arbitrary measurable $E_1$ errors.
+\end{corollary}
+\begin{proof}
+Shrink the return neighbourhood to allow for the $E_1$ errors
+and exceptional hits as in Section~\ref{sec:thinreturn}.
+Take $\alpha=\mu(C)/2$ and a number $B_0>0$ strictly larger
+than the left side of \eqref{eq:largedynamics}. Use
+Theorem~\ref{thm:largedivisors} with $B=4B_0/\mu(C)$,
+obtaining $\delta$. Apply \eqref{eq:largedynamics} for one
+fixed $t>1/\delta$ and $X=4N$. By invariance the expectation
+over the initial state of the sum in \eqref{eq:largecondition}
+for the arrays at $S_m x$ is at most $B_0$ for large $N$.
+The probability that it exceeds $B$ is at most $\mu(C)/4$.
+On a set of initial states of probability at least $\mu(C)/2$
+the proportion of visits to $C$ is at least $\alpha$.
+The array theorem therefore applies on probability at least
+$\mu(C)/4$, proving the assertion.
+\end{proof}
+
+As an example choose $X_i\to\infty$ such that
+$\log X_{i+1}/\log X_i\to\infty$ and allow arbitrary labels
+at all primes in
+\[
+                    \bigcup_i [\sqrt{X_i},X_i],
+\]
+with zero labels elsewhere. For each fixed $t$ the interval
+$(X^{1/t},X]$ intersects at most one such band for all
+sufficiently large $X$. Its active reciprocal sum is at most
+$\log 2+o(1)$ by Mertens' theorem, independently of $t$ in
+the limit. With full activity on these bands the logarithmic
+weight divided by $\log X$ is at least $1/2+o(1)$ along
+$X=X_i$. Thus the new hypothesis permits arbitrarily large
+individual bands of positive logarithmic weight.
+
+% Verification worker, 2026-12-30 14:22 UTC.
+% Can follow thin-primes.tex Section 6, independently of 205--207.
+\section{Restricting the large factors to fixed prime intervals}
+\label{sec:primebands}
+
+We give a different sufficient condition. A single interval
+of exponents containing $1/l$ for some fixed $l\ge2$ can
+suffice. The arrays may be unrestricted at \emph{all} primes
+outside this interval, however large their total weight there.
+
+Fix $l\ge2$ and open intervals $J_1,\ldots,J_l$ with closures
+in $(0,1)$. They may coincide. Suppose
+\[
+        1\in J_1+\cdots+J_l .
+\]
+Write $L=\log N$, $\mathscr B_i=\{p:(\log p)/L\in J_i\}$,
+$\mathscr B=\bigcup_i\mathscr B_i$. Set
+$\beta_p=\Pr_m\{m\in C,\ F_p(m)\ne0\}$.
+\begin{theorem}\label{thm:primebands}
+For fixed $\alpha,k,U$ as in Theorem~\ref{thm:thinarray} and
+the fixed intervals above, there exist $\delta>0$, $j_0$ and
+$N_0(j)$ such that for $j\ge j_0$, $N\ge N_0(j)$, one has
+return probability at least $\delta$ with all odd primes if
+\begin{equation}\label{eq:primebands}
+                       \sum_{p\in\mathscr B}\frac{\beta_p}p\le\delta.
+\end{equation}
+This holds for arbitrary arrays and any cell of relative
+grid size at least $\alpha$.
+\end{theorem}
+
+We work by contradiction. Along the counterexamples we may take
+$j\to\infty$, $j\,j!=o(L)$, with the sum in
+\eqref{eq:primebands} and the actual probability of return both
+tending to zero. Choose $s\to\infty$ so slowly that $s\le j$
+and the return probability is $o(1/s)$. Put
+\[
+ z=N^{1/s},\quad R=N^{1/\sqrt{s}},\qquad J_0=j!/2,\qquad
+ W(t)=\#\{(p_1,\ldots,p_l)\in\prod_i\mathscr B_i:
+                                           p_1\cdots p_l=t\}.
+\]
+Thus $0\le W\le l!$. The weights to be used will require
+\[
+                m+n=2rt,\quad r\le R,\quad W(t)>0,
+\]
+where $r$ is squarefree with prime factors in $(j,z]$.
+All the larger prime factors then lie in $\mathscr B$.
+We will prove that this law has size comparable to $1/s$
+and has the required sampling comparison for the smaller
+primes. Allowing the law to have this vanishing size explains
+the order of the choices of $s$ and the counterexamples.
+
+Use the independent list $I$ on $j<p\le z$ with probabilities
+$1/p$. Put $r=\prod_{p\in I}p$ and $Q=J_0 r$. By the first
+moment of $\log r$, one has $r\le R$ with probability $1-o(1)$.
+
+\subsection*{Multiplicative distribution on the random moduli}
+
+Define the continuous function
+\[
+        c(y)=
+        \left(\frac{\one_{J_1}(x)}x*\cdots*
+              \frac{\one_{J_l}(x)}x\right)(y)
+\]
+using real convolution. It is bounded and $c(1)>0$.
+For fixed $A,B>0$, with independent-list probability $1-o(1)$
+we have $r\le R$ and the following estimate simultaneously
+for $d\le L^A$, $M=Q^2d$, unit classes $b\bmod M$, and
+all intervals $\mathcal T\subset[X,2X]$ with $X=N/r$.
+\begin{equation}\label{eq:bandsclasses}
+ \sum_{\substack{t\in\mathcal T\\t=b\bmod M}} W(t)
+       =\frac1{\varphi(M)L}
+          \left(\int_{\mathcal T} c(\log x/L)\,dx
+                                      +O(X L^{-B})\right).
+\end{equation}
+We prove this using the
+\href{https://warwick.ac.uk/fac/sci/maths/people/staff/harper/elementarymethodsnotes2.pdf\#page=11}{Siegel--Walfisz theorem}
+for small conductors and a large sieve for the others.
+
+Partition each prime interval into boxes $(P,P']$ of relative
+length comparable to $L^{-B-3}$, using equal lengths in the
+logarithmic variable and adjusting endpoints. The inclusion
+or exclusion of individual endpoints has no effect on the
+estimates below. There are $O(L^{B+4})$ boxes per interval.
+If $n_P$ counts the primes in a box, then
+$n_P\asymp P L^{-B-4}$ by the prime number theorem with
+logarithmic error. For a Dirichlet character $\chi$ put
+\[
+                      S_P(\chi)=n_P^{-1}\sum_{P<p\le P'}\chi(p),
+\]
+with the prescribed endpoint convention. We claim that
+except on a set of lists of probability $o(1)$, for every box
+and every $M$ above one has
+\begin{equation}\label{eq:bandssieve}
+                 \sum_{\substack{\chi\bmod M\\\chi\ne\chi_0}}
+                         |S_P(\chi)|^2\le L^{-B-3}.
+\end{equation}
+
+All primes in the boxes exceed every possible $M$ for $r\le R$.
+Only the primitive character inducing $\chi$ matters. With
+$F=(J_0 R)^2 L^A=N^{o(1)}$, we have
+\begin{equation}\label{eq:bandsglobal}
+         \sum_{f\le F}\sum_{\chi\bmod f}^{*}
+                      |S_P(\chi)|^2\ll P/n_P\ll L^{B+4}
+\end{equation}
+where the star restricts to primitive characters. Here is a
+direct verification. The finite additive Fourier expansion of
+a primitive character is supported on the reduced fractions
+with denominator $f$. Indeed at a frequency of smaller
+denominator $f'$, multiplication by a unit equal to one modulo
+$f'$ with nontrivial character value forces the coefficient
+to vanish. Such a unit exists by primitivity. For fixed $f$
+the primitive characters are orthogonal in normalized $L^2$
+modulo $f$, with squared norms $\varphi(f)/f\le1$.
+Thus Bessel in these Fourier coordinates bounds the left
+side by the sum of squared normalized prime sums at distinct
+reduced frequencies of denominators at most $F$. The latter
+frequencies are separated by at least $F^{-2}$ and number
+$O(F^2)$. On $[1,2P]$ their normalized Gram matrix has row
+sums of absolute values at most $1+O(F^4/P)=1+o(1)$.
+Duality, applied to the prime indicator of the box,
+gives \eqref{eq:bandsglobal}.
+
+For fixed $d$ any conductor $f$ dividing $Q^2d$ has
+$f/\gcd(f,J_0^2d)$ dividing $r^2$. Unless the former
+integer has all valuations at most two, this is impossible.
+Otherwise every prime in its radical is required in the
+independent list. The probability is at most
+\[
+                          J_0\sqrt{d/f}.
+\]
+Each primitive character induces at most one character for
+each modulus. Hence for $f>L^C$ the expectation of the
+corresponding contribution to \eqref{eq:bandssieve} on
+$r\le R$ is $O(L^{B+5+A/2-C/2})$ by \eqref{eq:bandsglobal}.
+Taking $C$ sufficiently large in terms of $A,B$, Markov's
+inequality and a union bound over $d$ and the boxes give
+the assertion for these conductors, with half the displayed
+bound. For $1<f\le L^C$, Siegel--Walfisz makes every such
+$S_P(\chi)$ smaller than any fixed negative power of $L$,
+uniformly for fixed $C,B$. This proves \eqref{eq:bandssieve}.
+
+For each product of $l$ prime boxes, character orthogonality
+and \eqref{eq:bandssieve} show that the number in any unit
+class modulo $M$ is
+\[
+           \frac{\prod_i n_{P_i}}{\varphi(M)}
+                              (1+O(L^{-B-3})).
+\]
+Indeed apply Cauchy--Schwarz to the first two prime sums and
+bound the others by one. We may replace the box counts by
+the integrals of $dx/\log x$ to the same relative precision
+by the prime number theorem. The pushforward of the product
+of these measures under multiplication has density
+$c(\log x/L)/L$, by the logarithmic change of variables in
+the prime intervals. The boxes meeting an endpoint of
+$\mathcal T$ in their product range have combined mass
+$O(XL^{-B-3}/L)$ since the product varies by a relative
+$O_l(L^{-B-3})$ on each box. Summing proves
+\eqref{eq:bandsclasses}. This argument also covers intervals
+$\mathcal T$ shorter than a single product box.
+
+% Verification worker, 2026-12-30 14:23 UTC. Follows 208.
+\subsection*{Additive distribution on the same progressions}
+
+Use the good lists in \eqref{eq:bandsclasses} with
+$A=24$, $B=40$. Put $\mathcal T=[X,(1+1/j)X]$.
+We claim that uniformly for unit $b\bmod Q$ and real $\theta$,
+\begin{equation}\label{eq:bandscut}
+ \left|\sum_{v:\ b+Qv\in\mathcal T}
+     \left(W(b+Qv)-\frac{c(1)Q}{\varphi(Q)L}\right)e(\theta v)\right|
+                            =o\left(\frac{X}{j\varphi(Q)L}\right).
+\end{equation}
+This will permit arbitrary bounded row weights.
+
+By Dirichlet approximation choose a reduced fraction $a/d$ with
+\[
+          d\le X/(Q^2 L^{24}),\qquad
+          |Q\theta-a/d|\le 2 Q^2 L^{24}/(dX).
+\]
+If $d\le L^{24}$, write
+$\theta_0=a/(Qd)$ and $\theta=\theta_0+\lambda$.
+In particular $|\lambda|\le 2 Q L^{24}/X$. Split the
+$v$ sum into residue classes modulo $Qd$. For the term
+containing $W$, use \eqref{eq:bandsclasses} at $M=Q^2d$
+on each class for which $b+Qv$ is a unit modulo $M$.
+Only these classes occur since all prime factors exceed $M$.
+There are $\varphi(M)/\varphi(Q)$ such classes. Partial
+summation to include $e(\lambda v)$ costs $O(1+L^{24})$
+in the error. The sum containing $W$ becomes
+\[
+   \frac{\mathcal R}{\varphi(Q)L}
+           \int_{\mathcal T} c(\log x/L)e(\lambda(x-b)/Q)\,dx
+      + O\left(\frac{X L^{-16}}{\varphi(Q)L}\right),
+\]
+where $\mathcal R$ is the mean of $e(\theta_0 v)$ over
+the allowed classes. For primes dividing $Q$ there are
+no restrictions on $v$. At a prime of $d$ outside $Q$
+one residue modulo that prime is excluded. By the Chinese
+remainder theorem the mean vanishes for any nontrivial
+frequency on the first group of primes, or any frequency
+of conductor divisible by a prime square. In the other
+nontrivial cases at least one factor has modulus $1/(p-1)$
+at a prime $p>j$. Thus $\mathcal R$ is $o(1)$ unless
+$\theta_0$ is an integer, when it is one.
+
+For nonintegral $\theta_0$ the unweighted sum is
+$O(Qd)$ by the geometric bound since
+$|\lambda|=o(1/(Qd))$. If $\theta_0$ is integral, replacing
+that sum by
+$Q^{-1}\int_{\mathcal T} e(\lambda(x-b)/Q)\,dx$ costs
+$O(1+L^{24})$. As $c(\log x/L)=c(1)+o(1)$ uniformly on
+$\mathcal T$, these estimates prove \eqref{eq:bandscut}
+when $d\le L^{24}$.
+
+Now suppose $d>L^{24}$. Since
+$\|\theta\|_{\mathbb T}\ge 1/(2Qd)$, the constant weight
+in \eqref{eq:bandscut} costs at most
+$O(Q^2d/(\varphi(Q)L))$, which suffices. For the other term
+write $t=u w$, with $u=p_1$ and $w=p_2\cdots p_l$.
+There are bounded coefficients on each variable, namely
+the prime indicator and the remaining representation count.
+Split into dyadic intervals $u\asymp U$, $w\asymp V$.
+There are $O(L)$ contributing pairs of intervals, with
+$UV\asymp X$ and each of $U,V$ at least a fixed positive
+power of $N$.
+
+Fix a unit residue for $u\bmod Q$, which determines that of
+$w\bmod Q$. Write $u=u_0+Qh$, $w=w_0+Qk$, and put
+$H_1=U/Q$, $H_2=V/Q$. After absorbing separate linear phases
+into the coefficients, the sum has phase $e(Q\theta h k)$
+and restriction $u w\in\mathcal T$. By Cauchy--Schwarz in
+$h$ and expansion over $k,k'$ its squared modulus is
+\[
+  \ll_l H_1H_2\left(H_1+
+          \sum_{1\le n\ll H_2}
+            \min(H_1,\|Q\theta n\|_{\mathbb T}^{-1})\right).
+\]
+Indeed the common $h$ range for fixed $k,k'$ is an interval.
+On any block of $d$ consecutive $n$ the phases $Q\theta n$
+are within $2/d$ of a translate of the uniform $d$-grid,
+since $|Q\theta-a/d|\le2/d^2$. The sum of the minima on
+that block is therefore $O(H_1+d\log(2d))$. Dividing the
+squared estimate by $(H_1H_2)^2$ gives at most
+\[
+  O_l\left(\frac1d+\frac1{H_2}+\frac{\log(2d)}{H_1}
+                          +\frac{d\log(2d)}{H_1H_2}\right)
+                        \ll_l L^{-23}.
+\]
+Summing the square roots over the at most $Q$ residue
+classes and $O(L)$ dyadic pairs costs
+$O_l(X/(Q L^{10}))$. This proves \eqref{eq:bandscut}
+also in this case.
+
+For clarity, if $m,n$ range independently over two
+progressions of step $j!r^2$ in the grid such that
+$S=m+n$ is divisible by $2r$ and $S/(2r)=b\bmod Q$
+with $b$ a unit, the resulting $v$ coordinate of $S/(2r)$
+is a fixed shift of the sum of their two progression
+indices. Both progression lengths are comparable to
+$X/(jQ)$. Thus \eqref{eq:bandscut} yields
+\begin{equation}\label{eq:bandspair}
+ \E_{m,n} a(m)b'(n)\left(
+       W(S/(2r))-\frac{c(1)Q}{\varphi(Q)L}\right)
+                                      =o\left(\frac{Q}{\varphi(Q)L}\right)
+\end{equation}
+uniformly over one-bounded row functions on those
+progressions. To see this, use Fourier inversion of the
+finite coefficient sequence in \eqref{eq:bandscut} and
+Cauchy--Schwarz on the two row Fourier transforms. By
+Parseval the cost before normalization is the geometric
+mean of the two lengths times the bound in
+\eqref{eq:bandscut}.
+
+% Verification worker, 2026-12-30 14:24 UTC. Follows 208--209.
+\subsection*{Comparison with the independent hit law}
+
+Write $V_z$ for the part of the array phase contributed
+by $j<p\le z$, and put
+\[
+  \kappa_N=\frac{c(1)}{L}\prod_{p\le z}(1-1/p)^{-1}
+                                        \asymp 1/s
+\]
+by Mertens' theorem. Use the nonnegative weight
+\[
+    \Omega(m,n)=
+       \sum_{\substack{r\le R\ \text{from a good list}\\2r\mid S}}
+                                     W(S/(2r)).
+\]
+Here a good list is one retained in \eqref{eq:bandsclasses}.
+For any nonzero summand, $r$ is the exact product of the
+prime divisors of $S$ in $(j,z]$, all occurring just once.
+In fact $W$ uses only primes greater than $z$. In particular
+$\Omega\le l!$. For fixed continuous $\rho$ on $\mathbb T^k$
+and arbitrary one-bounded row functions we claim
+\begin{equation}\label{eq:bandstransfer}
+ \E_{m,n}\Omega(m,n)a(m)b'(n)\rho(V_z)
+    =\kappa_N\left(\E_{m,n}a(m)b'(n)\rho(V_z)+o(1)\right).
+\end{equation}
+
+First take a Fourier character for $\rho$. At the exact list
+$I$ and paired residues $x_I,y_I$ modulo $r^2$ as in
+Lemma~\ref{lem:thinmodel}, the test is a product of two row
+functions. Extend that product to the full pair of progressions
+using only the prescribed hits. This agrees with the test wherever
+the corresponding weight $W$ is nonzero. Keep good lists and only those pairs for which
+$p^2\nmid x_p+y_p$ for every $p\in I$. In the independent
+experiment the discarded mass is $o(1)$, by the good-list
+probability and the bound $\sum_{p>j}p^{-2}$ on the second
+discard. In the weighted actual law only retained pairs can
+occur. Each retained pair gives the two progressions of
+\eqref{eq:bandspair}. Indeed $S=2\bmod j!$ and $r$ is
+coprime to $j!$, so $S/(2r)$ is a unit modulo $J_0$.
+The additional restrictions make it a unit modulo $r$.
+
+For each such pair the two residue conditions before inserting
+$W$ cost $(1+o(1))r^{-4}$ in the actual grids. In the
+independent experiment their joint probability together with
+the list is
+\[
+                 r^{-4}d_I,\qquad
+                d_I=\prod_{\substack{j<p\le z\\p\notin I}}(1-1/p).
+\]
+The ratio of the mean weight from \eqref{eq:bandspair} to
+$d_I$ is exactly $\kappa_N$, since $J_0=j!/2$ has all primes
+through $j$ as factors. Thus \eqref{eq:bandspair} gives
+\eqref{eq:bandstransfer} with the independent average on the
+right. To recover the ordinary average apply
+Lemma~\ref{lem:thinmodel}, valid on this list since
+$\sum_{p\le z}(\log p)/p=o(\log N)$. This proves the claim
+for characters. Its case of constant functions gives
+$\E\Omega=(1+o(1))\kappa_N$, so uniform trigonometric
+approximation proves the continuous case.
+
+\subsection*{Allowing an error on the chosen primes}
+
+For any single coordinate $p_i$ of the prime tuple we
+bound the weighted cost if $b_{p_i}(m)=1$, where
+$b_p(m)=\one_{\{m\in C,\ F_p(m)\ne0\}}$. For fixed $m$,
+$r$ and $p=p_i$, the remaining $l-1$ primes have product
+in an interval of length $N/(2jr p)$ at scale $N/(rp)$,
+in the class $(r p)^{-1}\bmod J_0$. Their number is
+\[
+                     \ll \frac{N}{jr p\,\varphi(J_0)L}.
+\]
+Indeed fix all but the last of those primes. If their
+product is $u$, the last lies in an interval of length
+$N/(2jrpu)$ at scale $N/(rpu)$ in a prescribed unit class
+modulo $J_0$. When there is any choice this scale is a
+fixed positive power of $N$ or larger, by the exponent
+interval of the last prime. The bound follows by
+Siegel--Walfisz since $j,J_0\le L$, and summing $1/u$
+costs $O(1)$ by the bounded reciprocal sums in the fixed
+bands. This argument includes $l=2$ with $u=1$.
+
+
+Divide by $H=|I_{N,j}|\asymp N/(j\,j!)$ and use
+\[
+       \sum_r\frac1r\le\prod_{j<p\le z}(1+1/p)
+                              \le\prod_{j<p\le z}(1-1/p)^{-1}
+\]
+over the possible lists. Averaging in $m$ and summing over
+the prime coordinates, the loss in the $\Omega$-weighted
+law from any active larger prime in either row is at most
+\[
+                     O\left(\kappa_N
+                          \sum_{p\in\mathscr B}\beta_p/p\right)
+                                     =o(\kappa_N).
+\]
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:primebands}]
+Use a fixed continuous function $0\le\rho\le1$ supported
+in $U$ and equal to one on a smaller neighbourhood of zero.
+For $a=b'=\one_C$ the ordinary mean on the right in
+\eqref{eq:bandstransfer} is bounded below, by the sequence
+proof of Corollary~\ref{cor:thnadaptive} applied to the
+arrays cut off at $z$. Therefore the weighted mean on
+the left is $\gg 1/s$. The last estimate permits requiring
+all larger primes in $S$ to be inactive on both rows.
+There are no odd prime divisors through $j$, so all remaining
+samples contributing positively to the mean are actual
+returns. As $\Omega\le l!$ this contradicts the prescribed
+return probability $o(1/s)$.
+\end{proof}
+
+The dynamical version follows as in Section~\ref{sec:thnadapt}.
+For example, for each fixed list of intervals as above one
+may allow arbitrary measurable arrays on all odd primes, provided
+\[
+         \sum_{p\in\mathscr B}
+                    \frac{\mu\{x\in C:F_p(x)\ne0\}}p\to0 .
+\]
+Apply the theorem at initial points with visit proportion at
+least $\mu(C)/2$ and small sum in \eqref{eq:primebands}, using
+invariance and Markov's inequality. A sufficiently small fixed
+upper bound on the limsup also suffices, depending on the
+intervals, return set and target. The same exceptional-sample
+estimate and $E_1$ perturbation argument as in
+Section~\ref{sec:thinreturn} apply.
+
+
+The list of intervals can itself be chosen anew at each $N$
+from a fixed finite collection, by taking the minimum of the
+resulting thresholds. This yields examples on fixed supports
+with no bounded reciprocal mass condition. For instance, allow
+arbitrary labels on all primes in
+\[
+        \bigcup_{h\ge1}
+           [\exp(4^h),\,\exp(1.1\cdot4^h)]
+\]
+and set all other labels equal to zero. Use the two candidate
+lists consisting of two copies of $(0.49,0.51)$ or three
+copies of $(0.32,0.34)$. At least one list misses the support
+entirely for every $N$. If both met it, two logarithms of
+supported primes would have ratio strictly between $1.4$
+and $1.6$, impossible in the same band and also impossible
+in different bands. On the other hand, for $X=\exp(1.1\cdot4^h)$
+the interval $(X^{1/t},X]$ contains arbitrarily many full
+bands as $t$ grows and then $h$ is taken sufficiently large.
+Each large full band contributes $\log(1.1)+o(1)$ to the
+reciprocal prime sum. Thus even with every allowed prime
+active, the return conclusion holds.
 
 \end{document}

@@ -1,0 +1,125 @@
+% Verification worker, 2026-12-30 14:17 UTC. Follows 205.
+\subsection*{Choosing the prime interval}
+
+\begin{proof}[Proof of Theorem~\ref{thm:largedivisors}]
+Suppose the result fails. Taking $\delta=1/i$, pass to grids
+with $j\to\infty$, $j\,j!=o(\log N)$, return probability
+tending to zero, and
+\[
+                      \sum_{N^{1/i}<p\le4N}\frac{\beta_p}{p}\le B .
+\]
+By a diagonal subsequence we can assume that for every fixed
+integer $t\ge1$ the sum from $N^{1/t}<p\le4N$ has a limit
+$L_t$. These limits increase to $L_\infty\le B$. Choose
+$s\to\infty$ sufficiently slowly with $s\le\min(i,j)$ so that
+the sum from $z=N^{1/s}<p\le4N$ tends to $L_\infty$.
+Consequently
+\begin{equation}\label{eq:largehead}
+ \lim_{t\to\infty}\lim_N
+        \sum_{z<p\le N^{1/t}}\frac{\beta_p}p=0
+\end{equation}
+on this subsequence.
+
+For integers $l\ge3$ consider the disjoint bands
+\[
+ \mathscr B_l=\{p:N^{1/l-1/(2l^2)}<p\le N^{1/l-1/(4l^2)}\},
+          \qquad K_{l,N}=\sum_{p\in\mathscr B_l}\frac1p .
+\]
+For each fixed $l$ the limit of $K_{l,N}$ is
+$\log((1-1/(4l))/(1-1/(2l)))\asymp 1/l$. Pass to a further
+subsequence with limits also for
+$\sum_{p\in\mathscr B_l}\beta_p/p$ for every fixed $l$.
+Their sum over $l$ is at most $B$, by first taking any
+finite collection of bands. Since $\sum_l1/l$ diverges,
+we may fix $l$ arbitrarily large for which the ratio of
+the two limits is arbitrarily small. In combination with
+\eqref{eq:largehead} this allows the following restrictions
+on a subset $C'\subset C$ of relative grid size at least
+$\alpha/2$, for all sufficiently large $N$.
+\begin{equation}\label{eq:largebudgets}
+   \sum_{p\in\mathscr B}\frac{b_p(m)}p\le K/8,
+   \qquad
+   \sum_{z<p\le N^{1/(2l)}}\frac{b_p(m)}p\le 1/8
+                  \quad(m\in C').
+\end{equation}
+Here $\mathscr B=\mathscr B_l$ and $K=K_{l,N}$.
+Indeed take the two means smaller than $\alpha K/64$ and
+$\alpha/64$ respectively and use Markov's inequality.
+The chosen $l$ is fixed for the rest of the proof. We can set
+$b_p=0$ off $C'$ when using the one-sided estimate.
+
+Choose a fixed continuous $0\le\rho\le1$ supported in $U$
+and equal to one on a smaller neighbourhood of zero, and set
+\[
+          f=\one_{C'}(m)\one_{C'}(n)\rho(V_z).
+\]
+Then $\liminf_N\mathcal L_1(f)>0$. This follows from the
+sequence proof of Corollary~\ref{cor:thnadaptive} applied
+to the arrays cut off at $z$, since
+$\sum_{p\le z}(\log p)/p=O(\log z)=o(\log N)$.
+
+
+\subsection*{Divisibility and the remaining primes}
+
+For $0\le h\le l$ let $\mathscr D_h$ denote the ordered tuples
+of $h$ distinct primes of $\mathscr B$. Write $D$ for the
+product of a tuple, including $D=1$ at $h=0$, and put
+\[
+ f_D=f\prod_{p\mid D}(1-b_p(m))(1-b_p(n)),\qquad
+ Z_h=\sum_{\mathscr D_h}\frac1D\,\mathcal L_D(f_D).
+\]
+The total of $1/D$ over this list is at most $K^h=O_l(1)$.
+For $h<l$ apply Lemma~\ref{lem:largeoneside} to $f_D$ and
+the primes $q\in\mathscr B$ outside the tuple. Indeed
+$Dq\le N^{1-1/(4l)}$. By nonnegativity, first use the
+pointwise lower bound
+$(1-b_q(m))(1-b_q(n))\ge1-b_q(m)-b_q(n)$.
+Applying the lemma to these three terms separately gives
+\begin{align*}
+  \sum_{\substack{q\in\mathscr B\\q\nmid D}}\frac1q
+          \mathcal L_{Dq}(f_{Dq})
+  &\ge\mathcal L_D\left(
+      f_D\sum_{\substack{q\in\mathscr B\\q\nmid D}}
+                   \frac{1-b_q(m)-b_q(n)}q\right)-o(1)\\
+  &\ge (K/2)\mathcal L_D(f_D)-o(1).
+\end{align*}
+Here \eqref{eq:largebudgets} applies on the support of $f_D$,
+and at most $l$ primes of diverging size were excluded.
+The uniform error gives
+$Z_{h+1}\ge(K/2)Z_h-o(1)$. In particular $\liminf_N Z_l>0$.
+The multiplicative lower bound is important when $l$ is large.
+
+For $D$ from $\mathscr D_l$ the cofactor scale $T_0=N/D$
+satisfies
+\[
+                 N^{1/(4l)}\le T_0<N^{1/(2l)} .
+\]
+When $D\mid S$, any prime factor of $S$ outside the tuple
+divides $S/D\le4T_0$. Apply the lemma with $a_q(m)=b_q(m)$
+for $z<q\le T_0 N^{-\tau}$, and also with $b_q(n)$.
+No prime of the tuple is in this range. By
+\eqref{eq:largebudgets}, the $\mathcal L_D$ integral
+of $f_D$ lost to hits at any such prime active in either
+row is at most
+\[
+                         \tfrac14\mathcal L_D(f_D)+o(1).
+\]
+For $T_0N^{-\tau}<q\le 4T_0$ use direct counting.
+The total $\mathcal L_D$ mass lost here is at most
+\[
+           \sum_{T_0N^{-\tau}<q\le4T_0}
+                        \left(\frac1q+\frac D H\right)=o(1).
+\]
+Indeed the reciprocal sum is $O_l(\tau)+o(1)$ uniformly by
+the prime reciprocal sum estimate. The endpoint cost is
+$O_l(j\,j!/\log N)=o(1)$ by the prime number bound.
+
+After these restrictions every surviving term is supported
+on a true return. Their total with the weights $1/D$ is at
+least $\tfrac34 Z_l-o(1)$. In the original average each
+sample is counted at most $O_l(1)$ times, since $S\le4N$
+can have only a bounded number of prime factors in
+$\mathscr B$, and $1/D$ cancels the normalizing factor of
+$\mathcal L_D$. This contradicts the chosen sequence.
+\end{proof}
+

@@ -1,0 +1,602 @@
+% 2026-12-30. Mixing on rational rectangles of fixed area.
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype}
+\usepackage{enumitem,xcolor,hyperref}
+\definecolor{deepblue}{HTML}{184975}
+\hypersetup{colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+ pdftitle={Mixing on rational rectangles of fixed area}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\one}{\mathbf1}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\PP}{\mathscr P}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\hs}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/e931a29c5871e5674fba208b291543d3196561d8/hyperbola.pdf}{[H]}}
+\newcommand{\mx}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/f8e0eabbcb809694cc5ad85e413e6ba87ebb6194/rational-mixing.pdf}{[M]}}
+\newcommand{\ff}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/5566715c72c76ea2b8f3b352e8149f54c7c5efaf/affine-four.pdf}{[A]}}
+\newcommand{\pp}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/d9cbd5af592c399781aa554046a8a640662b1352/relative-poles.pdf}{[P]}}
+\title{Mixing on rational rectangles of fixed area}
+\author{Research draft prepared with OpenAI Codex}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For two commuting actions of the additive rationals, consider
+a finite configuration of points $(a_i r,b_i/r)$, with
+$r=m/n$. We prove that two tests for pairs imply mixing of
+all orders on these configurations. No joint test on the two
+directions is needed. The input from the multiple-mixing
+argument is a group of labels with a compact ambiguity.
+At a minimal relation one can remove this ambiguity on a
+subgroup of the times, by comparing the stabilizers of the
+individual labels. We also obtain a stationary rectangle of
+area four from an affine pattern related to three squares in
+arithmetic progression. Its two axial pair laws and all
+off-axis pair laws can be specified simultaneously.
+\end{abstract}
+
+\section{The two tests}
+
+Let $U,V$ be commuting measure-preserving actions of $(\Q,+)$
+on a standard probability space. Write $W_{(s,t)}=U_s V_t$,
+using the same symbols for composition with these maps. Sample
+$r=m/n$ with $m,n$ independent uniform in $[N]$ and write
+$\E_N$ for averaging over this law.
+\begin{theorem}\label{thm:axmain}
+Suppose for every bounded $f$ of mean zero and bounded $g$ that
+\begin{equation}\label{eq:axpair}
+  \E_N|\langle U_r f,g\rangle|+
+  \E_N|\langle V_r f,g\rangle|\longrightarrow0 .
+\end{equation}
+For any distinct points $(a_i,b_i)\in\Q^2$, $1\le i\le l$, and
+bounded $f_i$ one has
+\[
+ \E_N\left|\int\prod_{i=1}^l W_{(a_i r,b_i/r)}f_i
+                      -\prod_{i=1}^l\int f_i\right|\longrightarrow0.
+\]
+More generally, take the inputs on any measure-preserving
+extension, one of them from the original system and of mean
+zero. The mean absolute integral still tends to zero.
+\end{theorem}
+One may use \eqref{eq:axpair} separately on invariant components.
+For example the theorem applies if both actions are mixing off
+finite subsets of $\Q$. Rectangles in the assertion can have
+any fixed nonzero signed area.
+
+We rely on the first-failure inverse theorem of \mx, Theorem 2.1,
+and on the field estimates of
+\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/main/rational-fields.pdf}{[F]}.
+Here and below a sparse set of primes means one of finite
+reciprocal sum. For $L=\widehat{(\Q,+)}$ write $E_1$ for the
+subgroup from \hs. We use two results for simple poles from
+\hs{} and \pp. For $\alpha,\beta\in L$ one has
+\begin{equation}\label{eq:axscalar}
+  \E_N e\big(\alpha(r)+\beta(1/r)\big)\longrightarrow0
+                 \quad\text{if }\alpha\notin E_1
+                               \text{ or }\beta\notin E_1,
+\end{equation}
+by \hs, Theorem 1.1, where $e(t)=\exp(2\pi i t)$.
+For a vector with spectrum on $E_1$, its translates at
+$r$ are tight in Hilbert norm by the finite approximation
+in \pp, Section 4. The subgroup $E_1$ is closed under rational
+scalar multiplication and division by nonzero rationals.
+
+Consequently \eqref{eq:axpair} gives the pair test on all
+differences in our family. Indeed $f\otimes\bar f$ for a
+centred $f$ has no spectral mass on $E_1$ for either diagonal
+axis action on the product space. Its correlations at $r$
+with any vector tend to zero in mean absolute value by
+\eqref{eq:axpair} and tensor approximation. A nonzero projection
+would contradict this by tightness, testing against a finite
+net for its translates and taking tests in the range of the
+projection. Now use \eqref{eq:axscalar} and the joint spectral
+theorem for the two commuting actions on this product.
+The averaged translates at $(a r,b/r)$ of $f\otimes\bar f$
+tend to zero in norm for $(a,b)\ne(0,0)$. Pairing with
+$g\otimes\bar g$ proves the required mean-square estimate.
+
+% 2026-12-30. A common kernel for a minimal relation.
+\section{Removing the compact ambiguity}
+
+Suppose a first failure occurs in the stronger class of tests
+of \mx, Section 2, over the one-point base. Take all the lists
+in Theorem~\ref{thm:axmain}, a countable family closed under
+sublists. The pair estimate just proved suffices at length two
+by \mx. Its Theorem 2.1 gives a countable discrete abelian group
+$M$, a compact group $K$ of automorphisms and automorphisms $L_q$
+normalizing $K$, for $q\in\Q^2$, with
+$L_q L_{q'}\in K L_{q+q'}$. We have both of the following.
+\begin{enumerate}[nosep]
+\item For all $w\ne0,z$ in $M$ and $(a,b)\ne(0,0)$,
+\begin{equation}\label{eq:axescape}
+      \Pr_N\{L_{(ar,b/r)}w\in Kz\}\longrightarrow0 .
+\end{equation}
+\item For some distinct points $(a_i,b_i)$ and nonzero $v_i\in M$,
+the relation
+\begin{equation}\label{eq:axrelation}
+       \sum_i L_{q_i}v_i=0,\qquad q_i=(a_i r,b_i/r),
+\end{equation}
+holds on a dense family, meaning positive lower probability
+along a subsequence. Indeed every $K$-orbit in $M$ is finite,
+so one can fix the choices in the inverse theorem by pigeonholing.
+\end{enumerate}
+
+Choose such a relation with the fewest terms, always allowing
+arbitrary nonzero inputs. It has at least three terms by
+\eqref{eq:axescape}. We can multiply all terms by a common
+time to take one $q_i$ to be zero, absorbing finitely many
+$K$ choices in the inputs. We can also take $a_i,b_i$ integral
+by rescaling the two time coordinates separately, since the
+family is invariant under such changes.
+
+\subsection*{Stabilizers}
+
+Outside a set of probability tending to zero within the good
+samples, the point stabilizers of \emph{all} the $L_{q_i}v_i$
+in $K$ are identical. Otherwise on a dense family there
+is $k\in K$ fixing one term and moving another. Apply $k-1$
+to the equation. At position $i$ the new input is in the
+fixed finite set $Kv_i-v_i$, by normalization of $K$. A
+shorter relation follows by pigeonholing, even though $k$
+could vary with the sample.
+
+Take the cores in $K$ of the stabilizers, equivalently the
+kernels of the actions on their finite orbits. These are
+open normal subgroups of $K$. Conjugation by the $L_q$
+induces a genuine action of $\Q^2$ on such subgroups.
+The common output kernel $J$ is fixed by the term at time zero.
+Fix a good sample $r_0$ where the kernels agree, and let $H$
+be the stabilizer of $J$ in $\Q^2$. Then
+\begin{equation}\label{eq:axsubgroup}
+        (a_i(r-r_0),b_i(1/r-1/r_0))\in H
+\end{equation}
+on the retained family for every $i$.
+
+For each used axis the intersection of $H$ with that axis,
+written $H_j\le\Q$, contains a nonzero integer $d_j$ and
+$d_j/p$ off a sparse set. Here is a proof covering even
+lists with no nontrivial horizontal or vertical pair.
+By [F], Lemma 2.2, on a dense set of $(v,n)$ the three
+samples $(m,n)=(d v,n)$ for distinct fixed positive integers
+$d=d_1',d_2',d_3'$ belong to the family. Subtract
+\eqref{eq:axsubgroup} at these samples. The two difference
+vectors of $(d,1/d)$ are linearly independent since a line
+meets this hyperbola at most twice. Integer combinations
+therefore isolate each used axis. Its subgroup contains
+$A v/n$ or $A n/v$ on a dense set for some nonzero integer
+$A$. It contains some positive integer $d_j$ by taking
+integer multiples. If $d_j/p$ is missing, no member has
+denominator divisible by $p$, by B\'ezout. The displayed
+fractions preclude a divergent reciprocal sum of such primes,
+by sieving with any finite list of them outside the divisors
+of $A$. For a uniform box the exclusions have independent
+limiting probabilities at least $(1-1/p)/p$ by the Chinese
+remainder theorem.
+
+\subsection*{A genuine commuting action}
+
+Use $H_1\oplus H_2\le H$, setting any unused subgroup to zero.
+The group of pairs $(q,kL_q)$ over this direct sum, with
+$k\in K$, acts on $M^J$, the elements fixed by $J$.
+Quotienting the group by $J$ gives an extension by the
+finite group $F=K/J$. It acts on $M^J$. The centralizer of
+$F$ has finite index, since conjugation acts on a finite
+group. Its image contains $h(H_1\oplus H_2)$ for a positive
+integer $h$. For each $q$ in that image choose a lift $l_q$
+in the centralizer. For $e=2|F|$ the formula
+\[
+                        T_{eq}=l_q^e
+\]
+is independent of the choices and multiplicative in $q$.
+Indeed the defects and commutators are in $F$ and central
+in the centralizer, and both $e$ and $\binom e2$ are
+multiples of $|F|$.
+
+Thus we have a genuine action $T$ on $M^J$ of
+$\Delta=\Delta_1\oplus\Delta_2$ with $\Delta_j=eh H_j$.
+On a used axis $\Delta_j$ contains $eh d_j$ and $eh d_j/p$
+off a sparse set. Consequently $r$ and $1/r$ are tight
+modulo $\Delta_j$. Indeed in their primary decomposition
+modulo $eh d_j\Z$ all large-prime components disappear
+except at a large prime square or a sparse prime dividing the
+denominator. Such events have summable tails, and valuations
+at fixed primes are tight. This gives joint tightness of all
+differences in \eqref{eq:axsubgroup} modulo $\Delta$.
+Thin the dense family to a fixed list of cosets and reset
+$r_0$ to one of the new samples. We
+have obtained on a dense family
+\begin{equation}\label{eq:axgenuine}
+ \sum_i T_{(a_i(r-r_0),b_i(1/r-1/r_0))}w_i=0
+\end{equation}
+for fixed nonzero $w_i\in M^J$. Indeed apply the new lift to
+the terms at $r_0$. The discrepancy from the old lift acts
+by $K$ and can be put on the inputs, giving just finite choices.
+
+On either used axis no nonzero $w\in M^J$ satisfies
+\begin{equation}\label{eq:axexception}
+         T_{d/p}w=w\quad\text{for all but a sparse set of }p
+\end{equation}
+for any positive integer $d$, with the subscripts in that
+axis subgroup. Otherwise the stabilizer of $Kw$ under the
+original action on orbits contains $d$ and all these $d/p$.
+The law of $r$ modulo this stabilizer is tight. In fact modulo
+$d\Z$, outside a fixed finite prime list the only possible
+contributions require a large prime square or a prime from
+the sparse list dividing the denominator. Their probabilities
+have summable tails, and valuations at fixed primes are tight.
+This contradicts \eqref{eq:axescape} for that axis.
+% 2026-12-30. Two independent poles.
+\section{The two pole calculation}
+
+We rule out \eqref{eq:axgenuine}. This extends the module
+proof of [F], Theorem 5.1, to two possibly different actions
+and subgroups of times.
+
+\subsection*{Specializing the two directions}
+
+Write $R=\Z[\Delta]$. We may replace the tuple $w$ in
+\eqref{eq:axgenuine} by any nonzero tuple in its cyclic
+$R$-module by applying the same multiplier to all terms.
+Process each used axis in turn. If some nonzero tuple in
+the current cyclic module is fixed by a positive integer
+time in that axis, replace by such a tuple and call the
+axis periodic. Otherwise call it free. The conclusions
+persist under further replacements. For a periodic axis take
+a positive integer $D_j$ fixing the entries and with
+$D_j/p\in\Delta_j$ off a sparse set. This is possible by
+the subgroup property proved above and taking multiples.
+
+If the resulting cyclic module contains integer torsion,
+replace by a tuple of prime order $\ell$. Otherwise tensor
+with $\Q$ and use $\ell=0$. From now on use the corresponding
+prime field. Let $W$ be generated by the individual entries.
+Invert all $T_d-1$ for positive integer times $d$ in each
+free axis subgroup. These localizations are injective on the
+cyclic module of the tuple, since each inverted operator
+is injective there. Denote the resulting ring by $R'$ and
+the module by $W'$.
+
+In the periodic axes the action factors through
+$\Delta_j/D_j\Z$. Let $B$ be the group algebra over our
+prime field of the sum of the prime-to-$\ell$ parts of these
+torsion groups, using the whole groups if $\ell=0$. It acts
+on $W'$ through the image of $R'$. Consider
+\[
+            C=B/\operatorname{Ann}_B(w),\qquad
+                           X=\operatorname{Spec} C .
+\]
+This is the image on $W'$ since the entries generate.
+The ring is a directed union of finite products of fields
+or their images, by separability of the finite group
+algebras. It is reduced and von Neumann regular. Its
+spectrum is compact with a basis given by idempotents, and
+localizing at a prime gives a field, as in [F], Section 5.
+
+For $x\in X$ localize at $x$. The tuple survives since
+otherwise a common element of $C$ outside $x$ kills it.
+Take a maximal ideal in the localized operator algebra
+containing the annihilator of the module and reduce the
+module at that ideal. Finite generation and Nakayama's
+lemma give a nonzero vector space in which some entry
+survives. The field obtained from $C$ at $x$ embeds in the
+residue field. Taking a linear functional on the vector
+space gives a scalar relation in that field. In the
+periodic axes any remaining $\ell$-primary part acts
+trivially in the residue field in characteristic $\ell$.
+Extend the resulting two group characters to characters
+$\chi_j$ of $\Q$ in an algebraic closure, by divisibility.
+Use the trivial character on an unused axis. Absorbing the
+fixed shifts at $r_0$ in the coefficients, the relation reads
+\begin{equation}\label{eq:axfield}
+      \sum_i c_i\chi_1(a_i r)\chi_2(b_i/r)=0 ,
+\end{equation}
+where not all $c_i$ are zero. Every sample solving
+\eqref{eq:axgenuine} solves this equation, for every
+specialization just described.
+
+For a periodic axis and $p\ne\ell$ with $D_j/p\in\Delta_j$,
+put $U_{j,p}=\{x:\chi_j(D_j/p)\ne1\}$.
+These are clopen sets, determined already on $C$.
+For every nonempty basic clopen $U$ we have
+\begin{equation}\label{eq:axfresh}
+                  \sum_{p:U\cap U_{j,p}\ne\varnothing}1/p=\infty.
+\end{equation}
+Otherwise on its idempotent $e_U$ the operators at $D_j/p$
+are the identity off a sparse set, by reducedness.
+The nonzero tuple $e_U w$ then contradicts
+\eqref{eq:axexception} on some nonzero component, clearing
+denominators and using injectivity on the cyclic module.
+
+
+\subsection*{Separating terms}
+
+Fix a specialization. Call a used axis active if it is free
+or if the primes with $\chi_j(D_j/p)\ne1$ have divergent
+reciprocal sum. A free character has infinite order at one
+by the inverses in $R'$. The values in any inactive axis
+are approximable in probability by fixed residue data in
+$(m,n)$, by the same primary decomposition used after
+\eqref{eq:axexception}, now for the character. Outside a
+set of density zero the solutions of \eqref{eq:axfield}
+must solve the separate equations obtained by grouping
+terms with equal coefficients on every active axis and
+dropping their common active factors.
+
+Here are details for this last assertion. Freeze the inactive
+values from finite lists outside arbitrarily small probability.
+A relation with nonzero coefficients on distinct active
+patterns has density zero by the proof of [F], Theorem 1.1.
+We specify the extension to two characters. Choose a minimal
+subrelation on a dense family and an active axis at which
+its coefficients differ. Write its variable as $X/Y$
+with $(X,Y)=(m,n)$ or $(n,m)$. The other variable is $Y/X$.
+Use the argument of Section 4 of [F] with order one,
+$Y=w_1+w_2+w_3$ and $X=w_3$. Shift $X$ keeping $Y$ fixed
+along the vector $(-1,0,1)$. At each shift the other character
+at $Y/X$ is a product of face functions missing either $w_1$
+or $w_2$, by additivity in $Y$. The shift argument therefore
+places the first character at $h/Y$ algebraically over the
+field of face functions, with $h$ the shift parameter.
+Indeed different coefficients give disjoint exponent ranges
+in the shift index if this character is transcendental, exactly
+as in [F]. The diffuseness calculation there uses only the
+active first character, and the inverse power identity uses
+that same character. Hence [F], Theorem 2.1, gives the
+contradiction. If there are no active axes the grouping
+statement is tautological.
+
+\subsection*{A finite choice of specializations}
+
+Take a large cutoff $P$ and $\epsilon>0$. Choose one prime
+successively for each periodic axis using \eqref{eq:axfresh},
+starting at $U=X$. At a stage choose a finite ordered block
+of fresh primes $p>P$ having $U\cap U_{j,p}\ne\emptyset$.
+For the first axis a success means $v_p(n)=1$, $p\nmid m$,
+and for the second interchange $m,n$. By the Chinese
+remainder theorem and the success probability $(1-1/p)^2/p$,
+choose the block so that the limiting probability of no
+success is below $\epsilon$. Branch on the first success
+and replace $U$ by $U\cap U_{j,p}$. Continue with disjoint
+blocks, obtaining a finite tree. Exclude also divisors of
+the $D_j$. At each leaf choose one specialization in the
+remaining clopen and one group of equal active coefficients
+containing a nonzero $c_i$.
+
+Except on a null proportion we need only test the sum in
+that group. Its factors involve only inactive axes, so we
+can compute the limiting probability in independent Haar
+residues of $(m,n)$ at the primes, using the finite residue
+approximations. At the selected prime of an inactive first
+axis, condition on all other primes. The quantity
+$m/(n/p)$ is uniform in the nonzero residues modulo $p$,
+since the branch has imposed just the success condition.
+The first character contributes at $p$ a power of the
+primitive $p$th root $\chi_1(D_1/p)$, with exponent
+$a_i m/(D_1(n/p))$ modulo $p$. The other inactive character
+contributes nothing there, since $n/m$ is integral and $p$
+is outside the fixed exclusions. The same statement with
+$m,n$ reversed holds for the second axis. Thus the sum is a
+nonzero Laurent polynomial of bounded width in independent
+uniform nonidentity roots of the selected prime orders.
+Its monomials are distinct because the active coefficients
+already agree. Its probability of zero is $O(1/P)$ by the
+root bound in each variable. With no inactive axis the sum
+is a single nonzero coefficient. This bound is uniform
+over the leaves, giving upper density at most
+$2\epsilon+O(1/P)$. This contradicts \eqref{eq:axgenuine}
+and proves Theorem~\ref{thm:axmain} by the first-failure
+theorem and telescoping.
+\hfill$\square$
+
+% 2026-12-30. A rational array.
+\section{A stationary array for the affine problem}
+
+Let $T_c,S_d$ be measure-preserving point maps on $(X,\mu)$
+forming an action of the rational affine group,
+$S_dT_c=T_{dc}S_d$, $d\in\Q^\times$. Write $I$ for projection
+onto the translation invariants and $P$ for projection onto
+the pretentious spectrum of the positive dilations, as in
+\hs, Theorem 4.3. These are conditional expectations. They
+commute since the translation invariants are preserved by
+dilations.
+
+\begin{theorem}\label{thm:axlaw}
+There is a stationary array $(Z_{a,b})_{a,b\in\Q}$ of
+$X$-valued variables with common law $\mu$, invariant in law
+also under $(a,b)\mapsto(da,b/d)$ for $d\in\Q_{>0}$.
+Its finite-dimensional distributions on product tests are
+given by averaging
+\begin{equation}\label{eq:axarray}
+                       Z_{a,b}=S_{x+a}T_b z ,
+\end{equation}
+with $z$ of law $\mu$ and an affine-invariant mean in $x$
+for positive dilations, concentrated on $x$ arbitrarily large
+and positive. Its pair laws satisfy
+\[
+ \E f(Z_{s,t})\overline{g(Z_{0,0})}
+        =\langle f,Q_{s,t}g\rangle,\qquad
+ \begin{array}{c|c}
+        (s,t)&Q_{s,t}\\\hline
+    s\ne0,\ t=0&P\\
+    s=0,\ t\ne0&I\\
+    st\ne0&PI .
+ \end{array}
+\]
+\end{theorem}
+
+\begin{proof}
+Here is a choice of mean ensuring the stated horizontal law.
+Start with $x=m/n$, where $m,n$ are independent uniform on
+\[
+ [N,N+N/j]\cap(1+j!\Z),\qquad
+ [N/j^3,2N/j^3]\cap((j!)^2\Z)
+\]
+respectively. Take limit means first in $N$ and then $j$.
+They are invariant under each fixed additive shift of $x$.
+Indeed $m$ changes by a fixed rational multiple of $n$,
+preserving the congruence eventually and losing an
+$O(j^{-2})$ fraction with a constant depending on the shift.
+
+For distinct rationals $a,a'$, the dilations by
+$(x+a)/(x+a')$ converge weakly on average to $P$. For
+a pretentious character the values of the ratio tend to one
+in successive mean, as in \hs, Theorem 4.3. To check the
+sampling, each of $m+a n$ and $m+a'n$ lies, for large $j$,
+in the progression $1\bmod j!$ on $[N-N/j, N+2N/j]$ with
+law dominated by a fixed multiple of the uniform law there.
+The same concentration estimate applies on this slightly
+larger interval, by using its left endpoint as scale and
+the same congruence. For a nonpretentious character use the
+two new variables $m+a n,m+a'n$. At fixed sufficiently large
+$j$ they range over a fixed lattice coset in a parallelogram
+at scale $N$, of positive density. Approximate its normalized
+region by rectangles and the coset by a finite union of joint
+residue classes. The character has mean zero on each fixed
+progression by the same Hal\'asz argument as in \hs{},
+removing the fixed common divisor first. Spectral integration
+proves the assertion. It persists for the mean of $d x$
+at any fixed positive rational $d$, by replacing $a,a'$ by
+$a/d,a'/d$. Average these means in $d$ by a multiplicative
+invariant mean. This gives the required invariances while
+preserving the horizontal law.
+
+Realize \eqref{eq:axarray} as an ordinary process by taking
+a compact metric model of the standard probability space,
+representing the positive functional on continuous cylinder
+functions, then using the common marginal to extend the
+formula to bounded measurable product tests by $L^1$
+approximation. Values at $x+a=0$ can be set arbitrarily.
+Stationarity follows by translating $x$ and translating $z$
+by $T_c$. The further symmetry follows by replacing $x$ by
+$d x$ and $z$ by $S_{1/d}z$. At $s=0$ the relative map is
+translation by $xt$ and the ordinary mean ergodic projection
+for this invariant mean is $I$. This proves both axial laws.
+
+Here is a useful fact giving the remaining law. In any
+stationary array with the displayed symmetry, let $U,V$
+be horizontal and vertical shifts. Functions of the origin
+are fixed by the symmetry. Denote the two invariant projections
+on the array by $P_U,P_V$. They commute with each other and
+with the symmetry. For symmetry-fixed $F,G$ and $st\ne0$,
+\begin{equation}\label{eq:axoff}
+       \langle U_sV_t F,G\rangle=\langle P_U P_V F,G\rangle .
+\end{equation}
+For a function invariant in one direction this follows by
+constancy of the other correlation on each half-line and
+averaging there, using the mean ergodic theorem along integer
+multiples of successively more divisible rational steps
+(or a positive additive F{\o}lner sequence). We may therefore
+assume $P_U F=P_V F=0$. In particular the $V_t F$ for distinct
+$t$ are orthogonal by the same constancy. Thus
+$\langle U_{\pm1} V_t F,F\rangle$ is square summable in $t$
+by Bessel's inequality. Consider $U_{i s}V_{t/i} F$ for
+$i=1,\ldots,L$. Each has the same pairing with $G$ as in
+\eqref{eq:axoff}. For fixed $i$ the inner products with
+the other translates have bounded sum of squares, uniformly
+in $i$. Indeed rescale each horizontal difference to
+$\pm1$. The other argument up to sign becomes
+$st(2-i/j-j/i)$, of multiplicity at most two in $j$ for
+each sign. The mean of the $L$ translates consequently
+converges to zero in norm. This proves \eqref{eq:axoff}.
+
+Finally the two axial laws imply
+$P_U(f(Z_{0,0}))=(Pf)(Z_{0,0})$ and
+$P_V(f(Z_{0,0}))=(If)(Z_{0,0})$.
+For instance the first has the prescribed pairing against
+every origin function and its squared norm is $\|Pf\|_2^2$,
+by averaging on that axis. Apply \eqref{eq:axoff} to finish.
+\end{proof}
+
+% 2026-12-30. A conditional recurrence and a genuine four-point obstruction.
+\section{The rectangle of area four}
+
+Let $F:X\to[k]$ be a measurable colouring with
+$F\circ S_{-1}=F$. Put $F_\pm(z)=F(T_{\pm1}z)$.
+In the array of Theorem~\ref{thm:axlaw} the value of the
+factor $J$ associated to $PI$ is the same at every site.
+Write $\mathcal W$ for the factor generated by that value
+and the countable array of pairs $(F_+(Z_{a,b}),F_-(Z_{a,b}))$.
+
+\begin{corollary}\label{cor:axreturn}
+Suppose the two tests \eqref{eq:axpair} hold on almost every
+fibre of $\mathcal W$ over $J$. Then for arbitrarily large
+positive rational $u$, with
+$X_{\sigma,\tau}=T_{\tau u}S_{1+\sigma u}y$, one has
+\[
+ \mu\{y:\text{all four } F(X_{\sigma,\tau})\text{ agree}\}
+                                           \ \ge\ \tfrac12 k^{-3}.
+\]
+\end{corollary}
+\begin{proof}
+The joint law of the array at $(0,0),(1,0),(0,-4),(1,-4)$
+is unchanged upon replacing the sides by $r,-4/r$, for
+$r>0$. Apply Theorem~\ref{thm:axmain} on the conditional
+spaces and then integrate over $J$. The mean of the joint
+test for the four colours
+\begin{equation}\label{eq:axchecker}
+  F_+(Z_{0,0}),\quad F_-(Z_{1,0}),\quad
+  F_-(Z_{0,-4}),\quad F_+(Z_{1,-4})
+\end{equation}
+to agree equals $\int\sum_i p_i^4\ge k^{-3}$, where $p_i$
+are the conditional probabilities of the colours of $F$
+over $J$. Indeed both signs have these probabilities since
+$J$ is translation invariant pointwise.
+
+Set $u=2x+1$, $y=S_{1/2}T_{-2}z$. The four colours in
+\eqref{eq:axchecker} equal those at
+$X_{-,-},X_{+,+},X_{-,+},X_{+,-}$ respectively by the affine
+law and evenness. At each fixed $x$ the change from $z$ to
+$y$ preserves measure. The mean in $x$ is concentrated on
+arbitrarily large positive values, giving the conclusion.
+\end{proof}
+
+In particular the corollary applies conditionally to the
+affine system of the even colouring approximating
+$g(|x^2-2|)$ in \ff, Section 5, using a mean invariant also
+under reflection and the system of the finite colouring itself.
+There an arbitrarily accurate match controls the endpoint quotient $g(s/t)$ with
+$s^2+t^2=2$, $s,t\to1$ at prescribed places, by choosing
+the original affine variable outside fixed bounded sets.
+For a group of exponent two this also controls $g(st)$.
+
+The condition on the array involves pairs of \emph{finite
+patterns}. If the conclusion fails, at least one axis and
+one centred cylinder test on $\mathcal W$ fail the corresponding
+test against some other cylinder on a positive set of fibres.
+Here centring means subtracting the conditional mean, and
+one can use a countable list by density on the fibres. In
+particular, if both single-site projections of the colour
+indicators equal their projection onto $J$, there is still
+a potential obstruction involving more than one site.
+
+To see the distinction abstractly, take independent Haar
+$A,B,C$ in $L$, a fixed $\eta\in L$, and the stationary array
+\[
+                  Y_{a,b}= A+aB+bC+ab\eta .
+\]
+It has the same reciprocal scaling symmetry, by Haar
+invariance. Every pair of distinct sites is independent
+and every noncollinear triple is independent, by linear
+algebra over $\Q$. Yet the alternating sum on a rectangle
+of sides $r,-4/r$ is $-4\eta$. If $\eta(1)=1/8$, colouring
+by sufficiently short intervals of the evaluation at one
+prevents complete agreement on every such rectangle.
+For example the horizontal difference $Y_{1,0}-Y_{0,0}=B$
+is invariant under horizontal shifts. Thus the first
+pair test fails on the full array. This example concerns
+stationary arrays with the scaling symmetry alone. It does
+not furnish an affine counterexample or decide the density
+problem for three squares.
+\end{document}

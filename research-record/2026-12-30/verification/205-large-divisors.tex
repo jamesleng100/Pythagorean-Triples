@@ -1,0 +1,180 @@
+% Verification worker, 2026-12-30 14:16 UTC.
+% Can follow thin-primes.tex Section 6.
+\section{Allowing arbitrary arrays at the large primes}
+\label{sec:largedivisors}
+
+We allow a bounded total reciprocal weight of active primes
+above the subpower range. In particular all primes above any
+fixed power of $N$ may carry arbitrary arrays. The active
+primes can vary with the endpoint. We use a bounded sampling
+weight which requires $m+n$ to have several prime factors
+in a chosen interval. The remaining factor is then small.
+At each step a one-sided error test can be handled by a large
+sieve on the opposite endpoint.
+
+For the notation of Theorem~\ref{thm:thinarray} set
+\[
+   b_p(m)=\one_{\{m\in C,\ F_p(m)\ne0\}},\qquad
+   \beta_p=\E_m b_p(m).
+\]
+A return in this section always tests all odd primes.
+\begin{theorem}\label{thm:largedivisors}
+Fix $\alpha,k,U$ as in Theorem~\ref{thm:thinarray} and
+$B<\infty$. There are $\delta>0$, $j_0$ and $N_0(j)$ such
+that if $j\ge j_0$, $N\ge N_0(j)$ and
+\begin{equation}\label{eq:largecondition}
+               \sum_{N^\delta<p\le4N}\frac{\beta_p}{p}\le B ,
+\end{equation}
+then the return probability is at least $\delta$ for any arrays
+and cell of relative size at least $\alpha$.
+\end{theorem}
+
+Thus one may have arbitrary arrays on the two ranges
+$p\le N^{o(1)}$ and $p\ge N^c$ simultaneously, for any
+fixed $c>0$, as well as a bounded sum of $\beta_p/p$
+between them. The bound in the theorem need not be effective.
+
+\subsection*{A one-sided estimate}
+
+Work along a sequence with $j\to\infty$ and $j\,j!=o(\log N)$.
+Take $s\to\infty$ with $s\le j$, and put
+\[
+   z=N^{1/s},\quad \tau=1/\sqrt s,\quad S=m+n,\quad
+   V_z=\sum_{\substack{j<p\le z\\p\mid S}}
+        \iota_p\big(c_p(m,n)(F_p(m)+F_p(n))\big).
+\]
+For $D$ coprime to $j!$ denote the following normalized average
+by $\mathcal L_D$.
+\[
+           \mathcal L_D(f)=D\,\E_{m,n}\one_{\{D\mid S\}}f(m,n).
+\]
+When $D\le N^{1-\gamma}$ for a fixed $\gamma>0$, its mass
+is $1+o(1)$ by counting a single progression.
+
+\begin{lemma}\label{lem:largeoneside}
+Let $D\le N^{1-\gamma}$ have all prime factors greater than $z$.
+Let $\mathscr Q$ be any set of primes
+\[
+                 z<q\le N^{1-\tau}/D,\qquad q\nmid D .
+\]
+At these primes take arbitrary one-bounded $a_q(m)$ with
+$\sum_{q\in\mathscr Q}|a_q(m)|/q\le C_0$ for every $m$.
+For fixed continuous $\rho$ on $\mathbb T^k$, and
+$f=A(m)B'(n)\rho(V_z)$ with arbitrary one-bounded row
+functions, one has
+\begin{equation}\label{eq:largeoneside}
+ \sum_{q\in\mathscr Q}\frac1q\mathcal L_{Dq}(f a_q(m))
+       =\mathcal L_D\left(f\sum_{q\in\mathscr Q}\frac{a_q(m)}q\right)
+               +o(1)
+\end{equation}
+uniformly for fixed $\gamma,C_0,\rho$. The analogous assertion
+holds with the prime-dependent functions on the other endpoint.
+\end{lemma}
+
+\begin{proof}
+It suffices to consider a single Fourier character $\rho$.
+Indeed the left side with $f$ replaced by one and $a_q$ by
+$|a_q|$ is at most
+\[
+    \E_m\sum_q |a_q(m)|\left(\frac1q+\frac{D}{H}\right)
+      \le C_0+o(1),\qquad H=|I_{N,j}|,
+\]
+by counting $n$ and using $D\#\mathscr Q/H=o(1)$. The right
+side satisfies the same bound up to $o(1)$. Consequently a
+fixed uniform trigonometric approximation has controlled error.
+
+Use the comparison in Lemma~\ref{lem:thinmodel} for the
+primes $j<p\le z$. In this comparison choose $I$ by independent
+probabilities $1/p$, write $Q_I=\prod_{p\in I}p^2$ and restrict
+the average to
+\begin{equation}\label{eq:largeI}
+                         Q_I\le N^{\tau/8}.
+\end{equation}
+Take independent pairs of residues $(x_p,y_p)$ modulo $p^2$
+conditional on $x_p+y_p=0\bmod p$ at the chosen primes.
+Independently take $r$ uniform modulo $D$. For the expectation
+$\E_*$ at fixed $I,x_I,y_I,r$, take $m,n$ independently on
+the progressions given by
+\[
+  m=r\bmod D,\quad n=-r\bmod D,\qquad
+  m=x_I\bmod Q_I,\quad n=y_I\bmod Q_I
+\]
+in the original grid. On the exact hit data the function $f$
+is a product $A_*(m)B_*(n)$ since all $c_p$ at the hits
+are fixed by the two residues. The functions $A_*,B_*$ are
+one-bounded and independent of $q$.
+
+We claim that up to $o(1)$ the two sides of
+\eqref{eq:largeoneside} are the averages on these data of
+\[
+ \sum_{q\in\mathscr Q}\E_*
+      \one_{\{q\mid S\}}A_*(m)a_q(m)B_*(n)
+ \qquad\text{and}\qquad
+ \sum_{q\in\mathscr Q}\frac1q\E_* A_*(m)a_q(m)B_*(n),
+\]
+respectively. We give error details because $\sum_q1/q$ need
+not be bounded. It is $O(1+\log s)$ by the prime reciprocal
+sum estimate.
+
+Apply the comparison first with $D'=Dq$ and then with $D'=D$.
+In either case $\mathcal L_{D'}$ can be computed by averaging
+uniformly over the admissible paired residues modulo $D'$
+and using independent progressions in those residues, with
+relative counting error $O(D'/H)$. Their lengths are at least
+$N^{(1-o(1))\tau}$. The expectation of $\log Q_I$ is
+$O(\log z)$ for the independent choice and also for the actual
+hit list on each pair of progressions, by the upper bound
+$1/p+O(D'/H)$ for a hit. Hence \eqref{eq:largeI} fails with
+probability $O(s^{-1/2})$ in either model. At each prescribed
+pair of residues modulo $Q_I$ that we keep, both progression
+lengths exceed $N^{3\tau/4}$.
+
+The normalized avoidance estimate \eqref{eq:thinbox} for the
+unchosen primes has error $o(1/\log s)$ here. To check the
+rate, in its rectangular inclusion-exclusion proof take the
+block truncation parameter $L=\lfloor s^{1/4}\rfloor$.
+All indices are at most $z^{O(L+1)}=N^{O(s^{-3/4})}$.
+After summing all counting errors and multiplying by the
+sieve normalizers, bounded by a fixed power of $\log N$,
+the total is at most $N^{-\tau/2}$ for large $N$. The
+relative independent errors are bounded by the sum over
+$h\ge0$ of $O(C^{2(L+h)+1}/(2(L+h)+1)!)$, which decays
+faster than any fixed power of $1/s$. The normalized local
+products differ from one by $O(\sum_{p>j}p^{-2})=O(1/j)$.
+Taking fourth roots still gives the claimed rate since $s\le j$.
+The remaining residue counting errors are $O(D'Q_I/H)$,
+uniformly negligible. With $D'=Dq$, split the uniform
+residue modulo $Dq$ into the residues modulo $D$ and $q$.
+On the progressions defining $\E_*$ the normalized restriction
+$q\one_{\{q\mid S\}}$ realizes exactly this last averaging up
+to $O(DqQ_I/H)$ in absolute error on bounded tests.
+This proves the claim after summing with weights $1/q$.
+
+It remains to compare the two displays for each fixed datum.
+Let $T$ be the shorter of the two progression lengths, comparable
+to $H/(D Q_I)$. Then $\max\mathscr Q/T\ll N^{-3\tau/4}$,
+omitting the empty case. By orthogonality modulo $q$, the
+difference is
+\[
+ \sum_{q\in\mathscr Q}\frac1q\sum_{h=1}^{q-1}
+    \left(\E_{*,m}A_*(m)a_q(m)e(hm/q)\right)
+    \left(\E_{*,n}B_*(n)e(hn/q)\right).
+\]
+For each $q$ the sum over $h$ of the squares of the first
+absolute values is at most $1+q/T$ by Parseval and counting.
+For $P\le q<2P$ the sum of squares of the second absolute
+values over all $q,h$ is $O(1+P^2\log(2P)/T)$. Indeed in
+progression coordinates the frequencies are distinct and
+separated by at least $(2P)^{-2}$, since the step is coprime
+to these primes. In their normalized Gram matrix each row
+has off-diagonal absolute sum $O(P^2\log(2P)/T)$ by the
+geometric sum bound and the harmonic sum. Duality gives the
+stated inequality. By Cauchy--Schwarz the cost in this block is
+\[
+                  O\left(P^{-1/2}
+                       +\sqrt{P\log(2P)/T}\right).
+\]
+Summing over dyadic $P$ gives $o(1)$, uniformly. This proves
+\eqref{eq:largeoneside}.
+\end{proof}
+

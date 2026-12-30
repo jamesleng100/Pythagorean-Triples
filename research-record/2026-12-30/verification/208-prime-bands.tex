@@ -1,0 +1,161 @@
+% Verification worker, 2026-12-30 14:22 UTC.
+% Can follow thin-primes.tex Section 6, independently of 205--207.
+\section{Restricting the large factors to fixed prime intervals}
+\label{sec:primebands}
+
+We give a different sufficient condition. A single interval
+of exponents containing $1/l$ for some fixed $l\ge2$ can
+suffice. The arrays may be unrestricted at \emph{all} primes
+outside this interval, however large their total weight there.
+
+Fix $l\ge2$ and open intervals $J_1,\ldots,J_l$ with closures
+in $(0,1)$. They may coincide. Suppose
+\[
+        1\in J_1+\cdots+J_l .
+\]
+Write $L=\log N$, $\mathscr B_i=\{p:(\log p)/L\in J_i\}$,
+$\mathscr B=\bigcup_i\mathscr B_i$. Set
+$\beta_p=\Pr_m\{m\in C,\ F_p(m)\ne0\}$.
+\begin{theorem}\label{thm:primebands}
+For fixed $\alpha,k,U$ as in Theorem~\ref{thm:thinarray} and
+the fixed intervals above, there exist $\delta>0$, $j_0$ and
+$N_0(j)$ such that for $j\ge j_0$, $N\ge N_0(j)$, one has
+return probability at least $\delta$ with all odd primes if
+\begin{equation}\label{eq:primebands}
+                       \sum_{p\in\mathscr B}\frac{\beta_p}p\le\delta.
+\end{equation}
+This holds for arbitrary arrays and any cell of relative
+grid size at least $\alpha$.
+\end{theorem}
+
+We work by contradiction. Along the counterexamples we may take
+$j\to\infty$, $j\,j!=o(L)$, with the sum in
+\eqref{eq:primebands} and the actual probability of return both
+tending to zero. Choose $s\to\infty$ so slowly that $s\le j$
+and the return probability is $o(1/s)$. Put
+\[
+ z=N^{1/s},\quad R=N^{1/\sqrt{s}},\qquad J_0=j!/2,\qquad
+ W(t)=\#\{(p_1,\ldots,p_l)\in\prod_i\mathscr B_i:
+                                           p_1\cdots p_l=t\}.
+\]
+Thus $0\le W\le l!$. The weights to be used will require
+\[
+                m+n=2rt,\quad r\le R,\quad W(t)>0,
+\]
+where $r$ is squarefree with prime factors in $(j,z]$.
+All the larger prime factors then lie in $\mathscr B$.
+We will prove that this law has size comparable to $1/s$
+and has the required sampling comparison for the smaller
+primes. Allowing the law to have this vanishing size explains
+the order of the choices of $s$ and the counterexamples.
+
+Use the independent list $I$ on $j<p\le z$ with probabilities
+$1/p$. Put $r=\prod_{p\in I}p$ and $Q=J_0 r$. By the first
+moment of $\log r$, one has $r\le R$ with probability $1-o(1)$.
+
+\subsection*{Multiplicative distribution on the random moduli}
+
+Define the continuous function
+\[
+        c(y)=
+        \left(\frac{\one_{J_1}(x)}x*\cdots*
+              \frac{\one_{J_l}(x)}x\right)(y)
+\]
+using real convolution. It is bounded and $c(1)>0$.
+For fixed $A,B>0$, with independent-list probability $1-o(1)$
+we have $r\le R$ and the following estimate simultaneously
+for $d\le L^A$, $M=Q^2d$, unit classes $b\bmod M$, and
+all intervals $\mathcal T\subset[X,2X]$ with $X=N/r$.
+\begin{equation}\label{eq:bandsclasses}
+ \sum_{\substack{t\in\mathcal T\\t=b\bmod M}} W(t)
+       =\frac1{\varphi(M)L}
+          \left(\int_{\mathcal T} c(\log x/L)\,dx
+                                      +O(X L^{-B})\right).
+\end{equation}
+We prove this using the
+\href{https://warwick.ac.uk/fac/sci/maths/people/staff/harper/elementarymethodsnotes2.pdf\#page=11}{Siegel--Walfisz theorem}
+for small conductors and a large sieve for the others.
+
+Partition each prime interval into boxes $(P,P']$ of relative
+length comparable to $L^{-B-3}$, using equal lengths in the
+logarithmic variable and adjusting endpoints. The inclusion
+or exclusion of individual endpoints has no effect on the
+estimates below. There are $O(L^{B+4})$ boxes per interval.
+If $n_P$ counts the primes in a box, then
+$n_P\asymp P L^{-B-4}$ by the prime number theorem with
+logarithmic error. For a Dirichlet character $\chi$ put
+\[
+                      S_P(\chi)=n_P^{-1}\sum_{P<p\le P'}\chi(p),
+\]
+with the prescribed endpoint convention. We claim that
+except on a set of lists of probability $o(1)$, for every box
+and every $M$ above one has
+\begin{equation}\label{eq:bandssieve}
+                 \sum_{\substack{\chi\bmod M\\\chi\ne\chi_0}}
+                         |S_P(\chi)|^2\le L^{-B-3}.
+\end{equation}
+
+All primes in the boxes exceed every possible $M$ for $r\le R$.
+Only the primitive character inducing $\chi$ matters. With
+$F=(J_0 R)^2 L^A=N^{o(1)}$, we have
+\begin{equation}\label{eq:bandsglobal}
+         \sum_{f\le F}\sum_{\chi\bmod f}^{*}
+                      |S_P(\chi)|^2\ll P/n_P\ll L^{B+4}
+\end{equation}
+where the star restricts to primitive characters. Here is a
+direct verification. The finite additive Fourier expansion of
+a primitive character is supported on the reduced fractions
+with denominator $f$. Indeed at a frequency of smaller
+denominator $f'$, multiplication by a unit equal to one modulo
+$f'$ with nontrivial character value forces the coefficient
+to vanish. Such a unit exists by primitivity. For fixed $f$
+the primitive characters are orthogonal in normalized $L^2$
+modulo $f$, with squared norms $\varphi(f)/f\le1$.
+Thus Bessel in these Fourier coordinates bounds the left
+side by the sum of squared normalized prime sums at distinct
+reduced frequencies of denominators at most $F$. The latter
+frequencies are separated by at least $F^{-2}$ and number
+$O(F^2)$. On $[1,2P]$ their normalized Gram matrix has row
+sums of absolute values at most $1+O(F^4/P)=1+o(1)$.
+Duality, applied to the prime indicator of the box,
+gives \eqref{eq:bandsglobal}.
+
+For fixed $d$ any conductor $f$ dividing $Q^2d$ has
+$f/\gcd(f,J_0^2d)$ dividing $r^2$. Unless the former
+integer has all valuations at most two, this is impossible.
+Otherwise every prime in its radical is required in the
+independent list. The probability is at most
+\[
+                          J_0\sqrt{d/f}.
+\]
+Each primitive character induces at most one character for
+each modulus. Hence for $f>L^C$ the expectation of the
+corresponding contribution to \eqref{eq:bandssieve} on
+$r\le R$ is $O(L^{B+5+A/2-C/2})$ by \eqref{eq:bandsglobal}.
+Taking $C$ sufficiently large in terms of $A,B$, Markov's
+inequality and a union bound over $d$ and the boxes give
+the assertion for these conductors, with half the displayed
+bound. For $1<f\le L^C$, Siegel--Walfisz makes every such
+$S_P(\chi)$ smaller than any fixed negative power of $L$,
+uniformly for fixed $C,B$. This proves \eqref{eq:bandssieve}.
+
+For each product of $l$ prime boxes, character orthogonality
+and \eqref{eq:bandssieve} show that the number in any unit
+class modulo $M$ is
+\[
+           \frac{\prod_i n_{P_i}}{\varphi(M)}
+                              (1+O(L^{-B-3})).
+\]
+Indeed apply Cauchy--Schwarz to the first two prime sums and
+bound the others by one. We may replace the box counts by
+the integrals of $dx/\log x$ to the same relative precision
+by the prime number theorem. The pushforward of the product
+of these measures under multiplication has density
+$c(\log x/L)/L$, by the logarithmic change of variables in
+the prime intervals. The boxes meeting an endpoint of
+$\mathcal T$ in their product range have combined mass
+$O(XL^{-B-3}/L)$ since the product varies by a relative
+$O_l(L^{-B-3})$ on each box. Summing proves
+\eqref{eq:bandsclasses}. This argument also covers intervals
+$\mathcal T$ shorter than a single product box.
+

@@ -1,0 +1,149 @@
+% Verification worker, 2026-12-30 14:24 UTC. Follows 208--209.
+\subsection*{Comparison with the independent hit law}
+
+Write $V_z$ for the part of the array phase contributed
+by $j<p\le z$, and put
+\[
+  \kappa_N=\frac{c(1)}{L}\prod_{p\le z}(1-1/p)^{-1}
+                                        \asymp 1/s
+\]
+by Mertens' theorem. Use the nonnegative weight
+\[
+    \Omega(m,n)=
+       \sum_{\substack{r\le R\ \text{from a good list}\\2r\mid S}}
+                                     W(S/(2r)).
+\]
+Here a good list is one retained in \eqref{eq:bandsclasses}.
+For any nonzero summand, $r$ is the exact product of the
+prime divisors of $S$ in $(j,z]$, all occurring just once.
+In fact $W$ uses only primes greater than $z$. In particular
+$\Omega\le l!$. For fixed continuous $\rho$ on $\mathbb T^k$
+and arbitrary one-bounded row functions we claim
+\begin{equation}\label{eq:bandstransfer}
+ \E_{m,n}\Omega(m,n)a(m)b'(n)\rho(V_z)
+    =\kappa_N\left(\E_{m,n}a(m)b'(n)\rho(V_z)+o(1)\right).
+\end{equation}
+
+First take a Fourier character for $\rho$. At the exact list
+$I$ and paired residues $x_I,y_I$ modulo $r^2$ as in
+Lemma~\ref{lem:thinmodel}, the test is a product of two row
+functions. Extend that product to the full pair of progressions
+using only the prescribed hits. This agrees with the test wherever
+the corresponding weight $W$ is nonzero. Keep good lists and only those pairs for which
+$p^2\nmid x_p+y_p$ for every $p\in I$. In the independent
+experiment the discarded mass is $o(1)$, by the good-list
+probability and the bound $\sum_{p>j}p^{-2}$ on the second
+discard. In the weighted actual law only retained pairs can
+occur. Each retained pair gives the two progressions of
+\eqref{eq:bandspair}. Indeed $S=2\bmod j!$ and $r$ is
+coprime to $j!$, so $S/(2r)$ is a unit modulo $J_0$.
+The additional restrictions make it a unit modulo $r$.
+
+For each such pair the two residue conditions before inserting
+$W$ cost $(1+o(1))r^{-4}$ in the actual grids. In the
+independent experiment their joint probability together with
+the list is
+\[
+                 r^{-4}d_I,\qquad
+                d_I=\prod_{\substack{j<p\le z\\p\notin I}}(1-1/p).
+\]
+The ratio of the mean weight from \eqref{eq:bandspair} to
+$d_I$ is exactly $\kappa_N$, since $J_0=j!/2$ has all primes
+through $j$ as factors. Thus \eqref{eq:bandspair} gives
+\eqref{eq:bandstransfer} with the independent average on the
+right. To recover the ordinary average apply
+Lemma~\ref{lem:thinmodel}, valid on this list since
+$\sum_{p\le z}(\log p)/p=o(\log N)$. This proves the claim
+for characters. Its case of constant functions gives
+$\E\Omega=(1+o(1))\kappa_N$, so uniform trigonometric
+approximation proves the continuous case.
+
+\subsection*{Allowing an error on the chosen primes}
+
+For any single coordinate $p_i$ of the prime tuple we
+bound the weighted cost if $b_{p_i}(m)=1$, where
+$b_p(m)=\one_{\{m\in C,\ F_p(m)\ne0\}}$. For fixed $m$,
+$r$ and $p=p_i$, the remaining $l-1$ primes have product
+in an interval of length $N/(2jr p)$ at scale $N/(rp)$,
+in the class $(r p)^{-1}\bmod J_0$. Their number is
+\[
+                     \ll \frac{N}{jr p\,\varphi(J_0)L}.
+\]
+Indeed fix all but the last of those primes. If their
+product is $u$, the last lies in an interval of length
+$N/(2jrpu)$ at scale $N/(rpu)$ in a prescribed unit class
+modulo $J_0$. When there is any choice this scale is a
+fixed positive power of $N$ or larger, by the exponent
+interval of the last prime. The bound follows by
+Siegel--Walfisz since $j,J_0\le L$, and summing $1/u$
+costs $O(1)$ by the bounded reciprocal sums in the fixed
+bands. This argument includes $l=2$ with $u=1$.
+
+
+Divide by $H=|I_{N,j}|\asymp N/(j\,j!)$ and use
+\[
+       \sum_r\frac1r\le\prod_{j<p\le z}(1+1/p)
+                              \le\prod_{j<p\le z}(1-1/p)^{-1}
+\]
+over the possible lists. Averaging in $m$ and summing over
+the prime coordinates, the loss in the $\Omega$-weighted
+law from any active larger prime in either row is at most
+\[
+                     O\left(\kappa_N
+                          \sum_{p\in\mathscr B}\beta_p/p\right)
+                                     =o(\kappa_N).
+\]
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:primebands}]
+Use a fixed continuous function $0\le\rho\le1$ supported
+in $U$ and equal to one on a smaller neighbourhood of zero.
+For $a=b'=\one_C$ the ordinary mean on the right in
+\eqref{eq:bandstransfer} is bounded below, by the sequence
+proof of Corollary~\ref{cor:thnadaptive} applied to the
+arrays cut off at $z$. Therefore the weighted mean on
+the left is $\gg 1/s$. The last estimate permits requiring
+all larger primes in $S$ to be inactive on both rows.
+There are no odd prime divisors through $j$, so all remaining
+samples contributing positively to the mean are actual
+returns. As $\Omega\le l!$ this contradicts the prescribed
+return probability $o(1/s)$.
+\end{proof}
+
+The dynamical version follows as in Section~\ref{sec:thnadapt}.
+For example, for each fixed list of intervals as above one
+may allow arbitrary measurable arrays on all odd primes, provided
+\[
+         \sum_{p\in\mathscr B}
+                    \frac{\mu\{x\in C:F_p(x)\ne0\}}p\to0 .
+\]
+Apply the theorem at initial points with visit proportion at
+least $\mu(C)/2$ and small sum in \eqref{eq:primebands}, using
+invariance and Markov's inequality. A sufficiently small fixed
+upper bound on the limsup also suffices, depending on the
+intervals, return set and target. The same exceptional-sample
+estimate and $E_1$ perturbation argument as in
+Section~\ref{sec:thinreturn} apply.
+
+
+The list of intervals can itself be chosen anew at each $N$
+from a fixed finite collection, by taking the minimum of the
+resulting thresholds. This yields examples on fixed supports
+with no bounded reciprocal mass condition. For instance, allow
+arbitrary labels on all primes in
+\[
+        \bigcup_{h\ge1}
+           [\exp(4^h),\,\exp(1.1\cdot4^h)]
+\]
+and set all other labels equal to zero. Use the two candidate
+lists consisting of two copies of $(0.49,0.51)$ or three
+copies of $(0.32,0.34)$. At least one list misses the support
+entirely for every $N$. If both met it, two logarithms of
+supported primes would have ratio strictly between $1.4$
+and $1.6$, impossible in the same band and also impossible
+in different bands. On the other hand, for $X=\exp(1.1\cdot4^h)$
+the interval $(X^{1/t},X]$ contains arbitrarily many full
+bands as $t$ grows and then $h$ is taken sufficiently large.
+Each large full band contributes $\log(1.1)+o(1)$ to the
+reciprocal prime sum. Thus even with every allowed prime
+active, the return conclusion holds.
+

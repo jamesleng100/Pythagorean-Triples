@@ -1,6 +1,6 @@
 # Files saved on 2026-12-30 UTC
 
-The 558 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
+The 575 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
 Each directory identifies the research role. The two retrospective notes concern the previous day.
 
 ## 02:00 UTC
@@ -587,7 +587,6 @@ Each directory identifies the research role. The two retrospective notes concern
 | 13:29:22 | [`lead/pc-triangle.tex`](lead/pc-triangle.tex) | 6725 |
 | 13:29:41 | [`lead/pc-characters.tex`](lead/pc-characters.tex) | 8011 |
 | 13:30:34 | [`simplification/squares-affine-parallelogram.tex`](simplification/squares-affine-parallelogram.tex) | 1539 |
-| 13:30:55 | [`simplification/README.md`](simplification/README.md) | 49596 |
 | 13:33:46 | [`verification/194-copy-agreement.tex`](verification/194-copy-agreement.tex) | 9108 |
 | 13:34:32 | [`verification/195-independent-prime-return.tex`](verification/195-independent-prime-return.tex) | 5866 |
 | 13:39:12 | [`simplification/squares-diagonal-compact.tex`](simplification/squares-diagonal-compact.tex) | 12117 |
@@ -599,7 +598,6 @@ Each directory identifies the research role. The two retrospective notes concern
 | 13:43:49 | [`verification/198-thin-masks.tex`](verification/198-thin-masks.tex) | 5817 |
 | 13:44:37 | [`verification/199-thin-positive.tex`](verification/199-thin-positive.tex) | 4839 |
 | 13:45:15 | [`verification/200-thin-return.tex`](verification/200-thin-return.tex) | 5900 |
-| 13:46:19 | [`lead/thn-intro.tex`](lead/thn-intro.tex) | 2875 |
 | 13:47:50 | [`lead/thn-adaptive.tex`](lead/thn-adaptive.tex) | 4579 |
 | 13:47:55 | [`simplification/squares-diagonal-carries.tex`](simplification/squares-diagonal-carries.tex) | 7516 |
 | 13:49:32 | [`simplification/squares-diagonal-monomial.tex`](simplification/squares-diagonal-monomial.tex) | 7250 |
@@ -622,7 +620,26 @@ Each directory identifies the research role. The two retrospective notes concern
 | 14:04:33 | [`lead/sv-application.tex`](lead/sv-application.tex) | 7557 |
 | 14:05:16 | [`lead/sv-intro.tex`](lead/sv-intro.tex) | 4805 |
 | 14:05:16 | [`lead/sv-scalar.tex`](lead/sv-scalar.tex) | 7440 |
-| 14:05:44 | [`simplification/squares-elementary-cubes.tex`](simplification/squares-elementary-cubes.tex) | 2785 |
 | 14:05:57 | [`lead/cy-intro.tex`](lead/cy-intro.tex) | 4131 |
 | 14:05:57 | [`lead/cy-return.tex`](lead/cy-return.tex) | 3254 |
+| 14:07:23 | [`simplification/squares-elementary-cubes.tex`](simplification/squares-elementary-cubes.tex) | 7441 |
+| 14:07:32 | [`verification/204-sieve-audit.md`](verification/204-sieve-audit.md) | 6706 |
+| 14:14:46 | [`simplification/README.md`](simplification/README.md) | 52637 |
+| 14:18:39 | [`verification/207-large-dynamics.tex`](verification/207-large-dynamics.tex) | 2004 |
+| 14:18:40 | [`verification/205-large-divisors.tex`](verification/205-large-divisors.tex) | 7485 |
+| 14:18:40 | [`verification/206-large-return.tex`](verification/206-large-return.tex) | 4946 |
+| 14:20:14 | [`simplification/squares-elementary-sieve.tex`](simplification/squares-elementary-sieve.tex) | 24842 |
+| 14:24:02 | [`verification/209-prime-band-progressions.tex`](verification/209-prime-band-progressions.tex) | 4808 |
+| 14:25:23 | [`verification/208-prime-bands.tex`](verification/208-prime-bands.tex) | 7168 |
+| 14:25:23 | [`verification/210-prime-band-return.tex`](verification/210-prime-band-return.tex) | 6564 |
+| 14:27:33 | [`lead/ax-intro.tex`](lead/ax-intro.tex) | 5245 |
+| 14:28:25 | [`verification/211-large-primes-audit.md`](verification/211-large-primes-audit.md) | 5950 |
+| 14:28:54 | [`simplification/squares-residue-shear.tex`](simplification/squares-residue-shear.tex) | 14188 |
+| 14:30:12 | [`lead/ax-module.tex`](lead/ax-module.tex) | 7835 |
+| 14:30:52 | [`lead/ax-law.tex`](lead/ax-law.tex) | 5353 |
+| 14:31:47 | [`lead/ax-compact.tex`](lead/ax-compact.tex) | 6105 |
+| 14:31:47 | [`lead/ax-consequence.tex`](lead/ax-consequence.tex) | 3671 |
+| 14:32:13 | [`verification/212-axis-audit.md`](verification/212-axis-audit.md) | 4133 |
+| 14:33:14 | [`lead/thn-intro.tex`](lead/thn-intro.tex) | 3062 |
+| 14:35:11 | [`simplification/squares-shear-band.tex`](simplification/squares-shear-band.tex) | 6686 |
 

@@ -1,0 +1,112 @@
+% Verification worker, 2026-12-30 14:23 UTC. Follows 208.
+\subsection*{Additive distribution on the same progressions}
+
+Use the good lists in \eqref{eq:bandsclasses} with
+$A=24$, $B=40$. Put $\mathcal T=[X,(1+1/j)X]$.
+We claim that uniformly for unit $b\bmod Q$ and real $\theta$,
+\begin{equation}\label{eq:bandscut}
+ \left|\sum_{v:\ b+Qv\in\mathcal T}
+     \left(W(b+Qv)-\frac{c(1)Q}{\varphi(Q)L}\right)e(\theta v)\right|
+                            =o\left(\frac{X}{j\varphi(Q)L}\right).
+\end{equation}
+This will permit arbitrary bounded row weights.
+
+By Dirichlet approximation choose a reduced fraction $a/d$ with
+\[
+          d\le X/(Q^2 L^{24}),\qquad
+          |Q\theta-a/d|\le 2 Q^2 L^{24}/(dX).
+\]
+If $d\le L^{24}$, write
+$\theta_0=a/(Qd)$ and $\theta=\theta_0+\lambda$.
+In particular $|\lambda|\le 2 Q L^{24}/X$. Split the
+$v$ sum into residue classes modulo $Qd$. For the term
+containing $W$, use \eqref{eq:bandsclasses} at $M=Q^2d$
+on each class for which $b+Qv$ is a unit modulo $M$.
+Only these classes occur since all prime factors exceed $M$.
+There are $\varphi(M)/\varphi(Q)$ such classes. Partial
+summation to include $e(\lambda v)$ costs $O(1+L^{24})$
+in the error. The sum containing $W$ becomes
+\[
+   \frac{\mathcal R}{\varphi(Q)L}
+           \int_{\mathcal T} c(\log x/L)e(\lambda(x-b)/Q)\,dx
+      + O\left(\frac{X L^{-16}}{\varphi(Q)L}\right),
+\]
+where $\mathcal R$ is the mean of $e(\theta_0 v)$ over
+the allowed classes. For primes dividing $Q$ there are
+no restrictions on $v$. At a prime of $d$ outside $Q$
+one residue modulo that prime is excluded. By the Chinese
+remainder theorem the mean vanishes for any nontrivial
+frequency on the first group of primes, or any frequency
+of conductor divisible by a prime square. In the other
+nontrivial cases at least one factor has modulus $1/(p-1)$
+at a prime $p>j$. Thus $\mathcal R$ is $o(1)$ unless
+$\theta_0$ is an integer, when it is one.
+
+For nonintegral $\theta_0$ the unweighted sum is
+$O(Qd)$ by the geometric bound since
+$|\lambda|=o(1/(Qd))$. If $\theta_0$ is integral, replacing
+that sum by
+$Q^{-1}\int_{\mathcal T} e(\lambda(x-b)/Q)\,dx$ costs
+$O(1+L^{24})$. As $c(\log x/L)=c(1)+o(1)$ uniformly on
+$\mathcal T$, these estimates prove \eqref{eq:bandscut}
+when $d\le L^{24}$.
+
+Now suppose $d>L^{24}$. Since
+$\|\theta\|_{\mathbb T}\ge 1/(2Qd)$, the constant weight
+in \eqref{eq:bandscut} costs at most
+$O(Q^2d/(\varphi(Q)L))$, which suffices. For the other term
+write $t=u w$, with $u=p_1$ and $w=p_2\cdots p_l$.
+There are bounded coefficients on each variable, namely
+the prime indicator and the remaining representation count.
+Split into dyadic intervals $u\asymp U$, $w\asymp V$.
+There are $O(L)$ contributing pairs of intervals, with
+$UV\asymp X$ and each of $U,V$ at least a fixed positive
+power of $N$.
+
+Fix a unit residue for $u\bmod Q$, which determines that of
+$w\bmod Q$. Write $u=u_0+Qh$, $w=w_0+Qk$, and put
+$H_1=U/Q$, $H_2=V/Q$. After absorbing separate linear phases
+into the coefficients, the sum has phase $e(Q\theta h k)$
+and restriction $u w\in\mathcal T$. By Cauchy--Schwarz in
+$h$ and expansion over $k,k'$ its squared modulus is
+\[
+  \ll_l H_1H_2\left(H_1+
+          \sum_{1\le n\ll H_2}
+            \min(H_1,\|Q\theta n\|_{\mathbb T}^{-1})\right).
+\]
+Indeed the common $h$ range for fixed $k,k'$ is an interval.
+On any block of $d$ consecutive $n$ the phases $Q\theta n$
+are within $2/d$ of a translate of the uniform $d$-grid,
+since $|Q\theta-a/d|\le2/d^2$. The sum of the minima on
+that block is therefore $O(H_1+d\log(2d))$. Dividing the
+squared estimate by $(H_1H_2)^2$ gives at most
+\[
+  O_l\left(\frac1d+\frac1{H_2}+\frac{\log(2d)}{H_1}
+                          +\frac{d\log(2d)}{H_1H_2}\right)
+                        \ll_l L^{-23}.
+\]
+Summing the square roots over the at most $Q$ residue
+classes and $O(L)$ dyadic pairs costs
+$O_l(X/(Q L^{10}))$. This proves \eqref{eq:bandscut}
+also in this case.
+
+For clarity, if $m,n$ range independently over two
+progressions of step $j!r^2$ in the grid such that
+$S=m+n$ is divisible by $2r$ and $S/(2r)=b\bmod Q$
+with $b$ a unit, the resulting $v$ coordinate of $S/(2r)$
+is a fixed shift of the sum of their two progression
+indices. Both progression lengths are comparable to
+$X/(jQ)$. Thus \eqref{eq:bandscut} yields
+\begin{equation}\label{eq:bandspair}
+ \E_{m,n} a(m)b'(n)\left(
+       W(S/(2r))-\frac{c(1)Q}{\varphi(Q)L}\right)
+                                      =o\left(\frac{Q}{\varphi(Q)L}\right)
+\end{equation}
+uniformly over one-bounded row functions on those
+progressions. To see this, use Fourier inversion of the
+finite coefficient sequence in \eqref{eq:bandscut} and
+Cauchy--Schwarz on the two row Fourier transforms. By
+Parseval the cost before normalization is the geometric
+mean of the two lengths times the bound in
+\eqref{eq:bandscut}.
+

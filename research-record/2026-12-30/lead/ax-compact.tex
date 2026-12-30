@@ -1,0 +1,130 @@
+% 2026-12-30. A common kernel for a minimal relation.
+\section{Removing the compact ambiguity}
+
+Suppose a first failure occurs in the stronger class of tests
+of \mx, Section 2, over the one-point base. Take all the lists
+in Theorem~\ref{thm:axmain}, a countable family closed under
+sublists. The pair estimate just proved suffices at length two
+by \mx. Its Theorem 2.1 gives a countable discrete abelian group
+$M$, a compact group $K$ of automorphisms and automorphisms $L_q$
+normalizing $K$, for $q\in\Q^2$, with
+$L_q L_{q'}\in K L_{q+q'}$. We have both of the following.
+\begin{enumerate}[nosep]
+\item For all $w\ne0,z$ in $M$ and $(a,b)\ne(0,0)$,
+\begin{equation}\label{eq:axescape}
+      \Pr_N\{L_{(ar,b/r)}w\in Kz\}\longrightarrow0 .
+\end{equation}
+\item For some distinct points $(a_i,b_i)$ and nonzero $v_i\in M$,
+the relation
+\begin{equation}\label{eq:axrelation}
+       \sum_i L_{q_i}v_i=0,\qquad q_i=(a_i r,b_i/r),
+\end{equation}
+holds on a dense family, meaning positive lower probability
+along a subsequence. Indeed every $K$-orbit in $M$ is finite,
+so one can fix the choices in the inverse theorem by pigeonholing.
+\end{enumerate}
+
+Choose such a relation with the fewest terms, always allowing
+arbitrary nonzero inputs. It has at least three terms by
+\eqref{eq:axescape}. We can multiply all terms by a common
+time to take one $q_i$ to be zero, absorbing finitely many
+$K$ choices in the inputs. We can also take $a_i,b_i$ integral
+by rescaling the two time coordinates separately, since the
+family is invariant under such changes.
+
+\subsection*{Stabilizers}
+
+Outside a set of probability tending to zero within the good
+samples, the point stabilizers of \emph{all} the $L_{q_i}v_i$
+in $K$ are identical. Otherwise on a dense family there
+is $k\in K$ fixing one term and moving another. Apply $k-1$
+to the equation. At position $i$ the new input is in the
+fixed finite set $Kv_i-v_i$, by normalization of $K$. A
+shorter relation follows by pigeonholing, even though $k$
+could vary with the sample.
+
+Take the cores in $K$ of the stabilizers, equivalently the
+kernels of the actions on their finite orbits. These are
+open normal subgroups of $K$. Conjugation by the $L_q$
+induces a genuine action of $\Q^2$ on such subgroups.
+The common output kernel $J$ is fixed by the term at time zero.
+Fix a good sample $r_0$ where the kernels agree, and let $H$
+be the stabilizer of $J$ in $\Q^2$. Then
+\begin{equation}\label{eq:axsubgroup}
+        (a_i(r-r_0),b_i(1/r-1/r_0))\in H
+\end{equation}
+on the retained family for every $i$.
+
+For each used axis the intersection of $H$ with that axis,
+written $H_j\le\Q$, contains a nonzero integer $d_j$ and
+$d_j/p$ off a sparse set. Here is a proof covering even
+lists with no nontrivial horizontal or vertical pair.
+By [F], Lemma 2.2, on a dense set of $(v,n)$ the three
+samples $(m,n)=(d v,n)$ for distinct fixed positive integers
+$d=d_1',d_2',d_3'$ belong to the family. Subtract
+\eqref{eq:axsubgroup} at these samples. The two difference
+vectors of $(d,1/d)$ are linearly independent since a line
+meets this hyperbola at most twice. Integer combinations
+therefore isolate each used axis. Its subgroup contains
+$A v/n$ or $A n/v$ on a dense set for some nonzero integer
+$A$. It contains some positive integer $d_j$ by taking
+integer multiples. If $d_j/p$ is missing, no member has
+denominator divisible by $p$, by B\'ezout. The displayed
+fractions preclude a divergent reciprocal sum of such primes,
+by sieving with any finite list of them outside the divisors
+of $A$. For a uniform box the exclusions have independent
+limiting probabilities at least $(1-1/p)/p$ by the Chinese
+remainder theorem.
+
+\subsection*{A genuine commuting action}
+
+Use $H_1\oplus H_2\le H$, setting any unused subgroup to zero.
+The group of pairs $(q,kL_q)$ over this direct sum, with
+$k\in K$, acts on $M^J$, the elements fixed by $J$.
+Quotienting the group by $J$ gives an extension by the
+finite group $F=K/J$. It acts on $M^J$. The centralizer of
+$F$ has finite index, since conjugation acts on a finite
+group. Its image contains $h(H_1\oplus H_2)$ for a positive
+integer $h$. For each $q$ in that image choose a lift $l_q$
+in the centralizer. For $e=2|F|$ the formula
+\[
+                        T_{eq}=l_q^e
+\]
+is independent of the choices and multiplicative in $q$.
+Indeed the defects and commutators are in $F$ and central
+in the centralizer, and both $e$ and $\binom e2$ are
+multiples of $|F|$.
+
+Thus we have a genuine action $T$ on $M^J$ of
+$\Delta=\Delta_1\oplus\Delta_2$ with $\Delta_j=eh H_j$.
+On a used axis $\Delta_j$ contains $eh d_j$ and $eh d_j/p$
+off a sparse set. Consequently $r$ and $1/r$ are tight
+modulo $\Delta_j$. Indeed in their primary decomposition
+modulo $eh d_j\Z$ all large-prime components disappear
+except at a large prime square or a sparse prime dividing the
+denominator. Such events have summable tails, and valuations
+at fixed primes are tight. This gives joint tightness of all
+differences in \eqref{eq:axsubgroup} modulo $\Delta$.
+Thin the dense family to a fixed list of cosets and reset
+$r_0$ to one of the new samples. We
+have obtained on a dense family
+\begin{equation}\label{eq:axgenuine}
+ \sum_i T_{(a_i(r-r_0),b_i(1/r-1/r_0))}w_i=0
+\end{equation}
+for fixed nonzero $w_i\in M^J$. Indeed apply the new lift to
+the terms at $r_0$. The discrepancy from the old lift acts
+by $K$ and can be put on the inputs, giving just finite choices.
+
+On either used axis no nonzero $w\in M^J$ satisfies
+\begin{equation}\label{eq:axexception}
+         T_{d/p}w=w\quad\text{for all but a sparse set of }p
+\end{equation}
+for any positive integer $d$, with the subscripts in that
+axis subgroup. Otherwise the stabilizer of $Kw$ under the
+original action on orbits contains $d$ and all these $d/p$.
+The law of $r$ modulo this stabilizer is tight. In fact modulo
+$d\Z$, outside a fixed finite prime list the only possible
+contributions require a large prime square or a prime from
+the sparse list dividing the denominator. Their probabilities
+have summable tails, and valuations at fixed primes are tight.
+This contradicts \eqref{eq:axescape} for that axis.

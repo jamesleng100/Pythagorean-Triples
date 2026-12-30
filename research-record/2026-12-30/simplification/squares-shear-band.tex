@@ -1,0 +1,160 @@
+% Simplification worker, 2026-12-30 14:34 UTC.
+% Follows verification notes 208--210 after thin-primes.tex.
+\section{Odd residue terms on a single band}
+\label{sec:shearband}
+
+In the preceding prime band argument we can replace
+inactivity on a band by a condition on the form of the local
+phase. The functions on that band may vary with the grid.
+
+\begin{theorem}\label{thm:shearband}
+Fix $\alpha,k,U$ as in Theorem~\ref{thm:thinarray}.
+For every sufficiently large fixed even $l$, take
+\[
+          \mathscr B=\{p:\ 1/(2l)<(\log p)/(\log N)<3/(2l)\}.
+\]
+On a hit at $p\in\mathscr B$ take as the local contribution
+an arbitrary odd function $\theta_p(m\bmod p)\in\mathbb T^k$.
+At all other odd primes use the unrestricted arrays of
+Theorem~\ref{thm:thinarray}. For any set $C$ of relative grid
+size at least $\alpha$, there is a strictly positive successive
+lower bound for simultaneous return of both rows to $C$ and
+of the summed phase to $U$, uniformly in these choices.
+\end{theorem}
+
+For example, at the primes of $\mathscr B$ this allows all
+functions of the second digit of the following form.
+Write $m=t+p x$ with $|t|\le(p-1)/2$, and take
+$F_p(m)=A_p(t)x+B_p(t)$, with $A_p$ even and $B_p$ odd.
+When $p\mid m+n$, $p^2\nmid m+n$ and $p\nmid m n$ the
+contribution of the original array is that of
+$\theta_p(t)=2t A_p(t)/p\bmod1$. Exceptional hits have
+vanishing probability by counting squares and simultaneous
+divisors. As throughout, the formula need only hold on $C$.
+
+Use the contradiction sequence and notation of
+Section~\ref{sec:primebands}, with all $J_i$ equal to this
+one interval. We assume $l\ge12$. For $L=\log N$ put
+\[
+   x_p=l\log p/L-1,\qquad w_p=1+x_p,\qquad
+   W_a(t)=\sum_{\substack{p_1\cdots p_l=t\\p_i\in\mathscr B}}
+                              \prod_{i=1}^l w_{p_i}a_{p_i}.
+\]
+Here $|a_p|\le1$ are scalar weights and $W_1$ denotes
+the positive case $a_p=1$. The weight $w_p$ makes
+the limiting logarithmic interval uniform and symmetric.
+Repeated prime factors in this sum only matter when
+$p^2\mid m+n$ for some $p\in\mathscr B$, of probability
+$O_l(N^{-1/(2l)}+N^{3/(2l)}/|I_{N,j}|)=o(1/s)$.
+The weights are bounded by $l!(3/2)^l$.
+
+\subsection*{Removing the residue dependence at a single large prime}
+
+Take paired progressions as in \eqref{eq:bandspair}, of
+step $j!r^2$, with $S=m+n$, $t=S/(2r)=b\bmod Q$ and
+$b$ a unit. Write
+\[
+ X=N/r,\qquad Q=(j!/2)r,\qquad H=X/(jQ)
+\]
+so that both progression lengths are comparable to $H$.
+Here $r\le N^{1/\sqrt s}$, hence $H=N^{1-o(1)}$.
+For arbitrary $|f_p|\le1$ on $\mathbb F_p$, put
+$a_p=\E_{z\in\mathbb F_p} f_p(z)$. We claim
+\begin{equation}\label{eq:bsremove}
+  \left|\E_{m,n} A(m)B(n)
+     \big(W_{f(m)}(t)-W_a(t)\big)\right|\ll_l N^{-c_l}
+\end{equation}
+for some $c_l>0$, uniformly in the progressions and one-bounded
+rows, where the first product uses $f_p(m\bmod p)$.
+
+Telescope one prime position at a time. Write $d$ for that
+prime, $v$ for the product in the other positions, and use
+integer indices $i,h$ for $m,n$, starting at zero on their
+respective progressions. Thus $t=t_0+Q(i+h)$.
+Group $d$ into dyadic intervals $[D,2D)$, so
+$N^{1/(2l)}/2\le D\le N^{3/(2l)}$.
+When $dv=t$ we have $m=-n\bmod d$, so the factor removed
+at this step can be written
+\[
+        G_d(h)=B(n)\,w_d\big(f_d(-n)-a_d\big).
+\]
+Extend it by zero outside its index interval. All other
+factors, summed over representations of $v$, are bounded
+in terms of $l$ and depend only on $v,i$. Put $V=X/D$.
+Up to the normalization by the two lengths the block sum is
+\[
+  Z_D=\sum_{i,\ V/2\le v\le 2V}
+           A_*(i,v)\sum_{\substack{d\in[D,2D)\cap\mathscr B\\
+                                      dv=b\bmod Q}}
+                       G_d\big((dv-t_0)/Q-i\big)
+\]
+with $|A_*|\ll_l1$. Cauchy--Schwarz over $i,v$ removes
+$A_*$, including the support restriction on $v$. Extend the
+resulting sum of squares to all $i\in\Z$ and expand. Then
+\[
+ |Z_D|^2\ll_l HV
+    \sum_{\substack{d,e\in[D,2D)\cap\mathscr B\\d=e\bmod Q}}
+ \left|\sum_{\substack{V/2\le v\le2V\\v=b/d\bmod Q}}\sum_h
+          G_d(h)\overline{G_e\big(h+(e-d)v/Q\big)}\right|.
+\]
+
+
+Take $\eta=N^{-1/(100l)}$ and $R_*=\lceil\eta^{-2}\rceil$.
+The contribution to $|Z_D|^2/H^4$ of pairs with
+$|e-d|<\eta D$ is $O_l(j^2(\eta+Q/D))$, by the count
+$O(D(\eta D/Q+1))$ of pairs and the trivial inner bound
+$O_l(HV/Q)$. For the other pairs let $g=|e-d|$. In the
+two indices $h,h'=h+(e-d)v/Q$ the inner sum is over a
+strip and one class of $h'-h$ modulo $g$. Partition the
+index interval of $n$ into $R_*$ nearly equal parts. The
+$O(R_*)$ rectangles meeting the boundaries of the strip
+cost $O_l(H^2/(gR_*))$ per pair by residue counting, since
+$g=o(H/R_*)$.
+
+On an interior rectangle $I\times I'$ the sum is bounded by
+\[
+       \frac{|I||I'|}{g}
+        \left(\sum_{\lambda:\ g\lambda=0}
+                     |\widehat G_{d,I}(\lambda)|^2\right)^{1/2}
+        \left(\sum_{\lambda:\ g\lambda=0}
+                     |\widehat G_{e,I'}(\lambda)|^2\right)^{1/2},
+       \qquad
+       \widehat G_{d,I}(\lambda)=\E_{h\in I}G_d(h)e(-\lambda h).
+\]
+Here $e(x)=\exp(2\pi i x)$ and the frequencies lie in
+$\mathbb T$. The second norm is $O(1)$ by Parseval on
+residue classes. For fixed $I$ we have
+\begin{equation}\label{eq:bspack}
+   \sum_{d\in[D,2D)\cap\mathscr B}
+        \sup_{e\in[D,2D)\cap\mathscr B,\ e\ne d}
+             \sum_{\lambda:\ g\lambda=0}
+                       |\widehat G_{d,I}(\lambda)|^2\ll1 .
+\end{equation}
+Indeed $G_d$ is $B(n)$ times a bounded periodic function
+of $h$ of period $d$ and mean zero, since $d$ is prime to
+the step. Expand that function and use Cauchy--Schwarz
+on its Fourier coefficients. For each fixed $d,e$ we need
+only the sum of squares of the Fourier transform of $B(n)$
+on $I$ at $\lambda+a/d$ for $g\lambda=0$ and $0<a<d$.
+These frequencies are distinct, of denominator at most
+$4D^2$ divisible by $d$, since $(d,g)=1$. Extend the
+bound to all such denominators before taking the supremum
+over $e$. Each frequency occurs for boundedly many primes
+$d\ge D$. Distinct frequencies have separation
+$\gg D^{-4}$, and the Gram matrix of their exponentials
+on $I$ has off-diagonal absolute row sums
+$O(D^4\log(2D)/|I|)=o(1)$ by geometric summation and
+the harmonic sum. Bessel's inequality by duality proves
+\eqref{eq:bspack}, since $|I|\gg H/R_*$ and $l\ge12$.
+
+For each $d$ there are $O(D/Q)$ choices of $e$. Thus
+\eqref{eq:bspack}, Cauchy--Schwarz in $d$ and the sum
+over rectangles bound the contribution of these pairs to
+$|Z_D|^2/H^4$ by
+\[
+       O_l\left(\frac{j}{\eta}
+                          \left(D^{-1/2}+R_*^{-1}\right)\right).
+\]
+Together these power savings prove \eqref{eq:bsremove}
+after summing the $O(\log N)$ blocks.
+

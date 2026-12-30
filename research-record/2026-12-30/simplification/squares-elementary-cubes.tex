@@ -4,10 +4,9 @@
 Suppose a positive proportion of cubes have the indicated
 property along a subsequence. We first pass to cubes all
 of whose vertices are multiples of a large common integer.
-The loss in this step is an increase in the dimension of
-the cube.
+The dimension of the cube stays unchanged.
 
-Put $r=2^k-1$, $J=j(2^r-1)$, and choose $\tau>0$ with
+Put $J=j(2^k-1)$, and choose $\tau>0$ with
 $\tau(2J+j)<j$. Write $h=(h_1,\ldots,h_k)$ and
 $h_I=\sum_{i\in I}h_i$ for $I\subseteq[k]$. For
 $U=\lfloor c_1N^j\rfloor$ with $c_1>0$ sufficiently
@@ -56,14 +55,121 @@ where we may drop smoothness since $R\ge0$.
 \smallskip\noindent
 \emph{Differencing along the other vertices.}
 Expand $K$ in \eqref{eq:hydivisor} as the expectation in
-$t$. There are $r$ factors of modulus at most one at the
+$t$. There are $2^k-1$ factors of modulus at most one at the
 nonempty $I$, each depending only on $t$ and $dv+h_I$,
 and the remaining factor $e(t\alpha_{dv})$.
-For each nonempty $I$ choose $i\in I$ and take a difference
+For each $i\in[k]$ take a difference
 with shift
 \[
-                   d\mapsto d+a_I,\qquad h_i\mapsto h_i-va_I.
+                   d\mapsto d+a_i,\qquad h_i\mapsto h_i-va_i.
 \]
-This removes the corresponding factor, including its copies
-from earlier differences.
+This removes all remaining factors with $i\in I$,
+including their copies from earlier differences.
+
+More precisely, with normalization $1/(D^{s+1}N^k)$
+after $s$ differences, apply Cauchy--Schwarz over $t$ with
+its given probability law and over the earlier increments
+and the lines parallel to $(1,-v e_i)$ in $(d,h)$.
+There are $O(D^s N^k)$ choices of increments and lines,
+since $h_i+vd$ and each other $h$ coordinate are $O(N)$.
+After removing the factors constant on each line, expanding
+the squared line sum gives the new difference, with
+$|a_i|\le D$. Keep all original domain restrictions at every
+corner. The normalization shows that a positive lower bound
+persists. The expectation over $t$ stays inside
+the expression, and the restrictions are independent of $t$.
+
+After all differences, let $a=(a_1,\ldots,a_k)$ denote
+the new increments in any fixed order, and put
+$d_\omega=d+\omega\cdot a$ for $\omega\in\{0,1\}^k$.
+The expectation over $t$ gives $K$ of the alternating
+sum at $vd_\omega$. There are $O(N^k)$ possibilities
+for the old increments $h$, so for $\gg D^{k+1}$ choices
+of $d,a$ we have
+\begin{equation}\label{eq:hydivcube}
+  D\le d_\omega<2D,\qquad vd_\omega\le N,\qquad
+  \Big\|\sum_\omega(-1)^{|\omega|}\alpha_{vd_\omega}
+             \Big\|_{\R/\Z}\ll N^{-j}.
+\end{equation}
+Here we used the upper bound on $K$. Discarding a
+sufficiently small proportion, we have $|a_i|\gg D$
+for every $i$.
+
+\smallskip\noindent
+\emph{A common rational approximation.}
+Write $\beta=\alpha_v$. Since $d_\omega^j\alpha_{vd_\omega}
+=\beta$ modulo one, clearing denominators gives
+\[
+ \|P(d,a)\beta\|_{\R/\Z}\ll D^{J+j}N^{-j},\qquad
+ P(d,a)=\sum_{\omega}(-1)^{|\omega|}
+                         \prod_{\omega'\ne\omega}d_{\omega'}^j .
+\]
+This is a fixed nonzero integral polynomial of degree $J$
+and $|P|\asymp D^J$ on the retained cubes. Indeed divide
+by the product of all $d_\omega^j$ and use the iterated
+fundamental theorem of calculus on $x^{-j}$. Its $k$th
+derivative has constant sign and magnitude comparable to
+$D^{-j-k}$ throughout the interval, and $\prod_i |a_i|
+\asymp D^k$.
+
+Thus $\beta$ is within $O(D^j N^{-j})$ of a rational with
+denominator dividing $|P|$. This rational is common to all
+retained cubes since distinct possibilities have separation
+$\gg D^{-2J}$ and $D^{2J+j}N^{-j}=o(1)$. Write it as
+$A_0/B_0$ in lowest terms.
+
+The denominator $B_0$ is bounded. Indeed $B_0$ divides
+$P(d,a)$ on $\gg D^{k+1}$ integer tuples in a box of side
+$O(D)$. For any sufficiently large prime $p$ the polynomial
+is nonzero modulo $p$. In the box the fraction of zeros
+modulo $p$ is $O_P(1/p+1/D)$, by induction on the number
+of variables. Outside the zero set of a nonzero leading
+coefficient there are at most $\deg P$ roots in the last
+coordinate modulo $p$. This bounds all primes dividing
+$B_0$. For each fixed prime $p$ the fraction of tuples
+with $p^l\mid P(d,a)$ has upper limit tending to zero as
+$l\to\infty$. Indeed at fixed $l$ count residue classes,
+then use the fact that the zero set of a nonzero polynomial
+in $\Z_p^{k+1}$ has Haar measure zero, by the same induction
+and Fubini. Hence all the valuations are bounded too.
+
+\smallskip\noindent
+\emph{Returning to the initial character.}
+For a sufficiently large fixed integer $B$ we retain
+$\gg D^{k+1}$ cubes after requiring
+$\gcd(d,d_\omega)\le B$ for every $\omega\ne0$.
+For divisibility of both entries by $b\le 2D$, two
+variables are determined modulo $b$ given the rest,
+so the lost fraction is $O_k(\sum_{b>B} b^{-2})$.
+For every corner choose
+\[
+     R_\omega=\frac{A_0+B_0 l_\omega}{B_0 d_\omega^j},
+      \qquad l_\omega\in\Z,\qquad
+     \|\alpha_{vd_\omega}-R_\omega\|_{\R/\Z}\ll N^{-j}.
+\]
+This is possible by the approximation to $\beta$.
+The alternating sum of the $R_\omega$ vanishes modulo
+one by \eqref{eq:hydivcube}, since its denominator divides
+$B_0\prod_\omega d_\omega^j\ll D^{J+j}=o(N^j)$.
+Clearing denominators modulo $d^j$ gives
+\[
+          d^j\mid (A_0+B_0 l_0)\prod_{\omega\ne0}d_\omega^j .
+\]
+Consequently the reduced denominator of $R_0$ divides
+$B_0 (B!)^J$. For $\gg D$ distinct $d$ we have therefore
+$\|l\alpha_{vd}\|_{\R/\Z}\ll N^{-j}$ for some bounded
+positive integer $l$. As $vd\le N$, this yields
+\[
+                  l b_{(vd)^j}\equiv t_0\pmod{(vd)^j}
+\]
+with $t_0$ a bounded integer. One of the finitely many
+candidates $t_0/l$ works for $\gg D$ of these $d$.
+Every prime divisor $p$ of such a $d$ not dividing $l$
+satisfies $b_{p^j}\equiv t_0/l\bmod p^j$. If $\xi\notin E_j$
+then for each candidate the excluded primes have divergent
+reciprocal sum. The proportion of $d\in[D,2D)$ avoiding
+all such primes tends to zero, by first keeping an arbitrary
+finite list and using the Chinese remainder theorem.
+This contradicts the positive proportion just obtained.
+\end{proof}
 

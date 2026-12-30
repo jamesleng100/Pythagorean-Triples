@@ -1,0 +1,595 @@
+% Simplification worker, 2026-12-30 14:08 UTC.
+% Standalone elementary alternative to the reciprocal-power and
+% scalar applications of the weighted inverse theorem.
+% Uses only amsmath, amssymb, amsthm and the sv-intro macros.
+\section{An elementary inverse estimate on progressions}
+\label{sec:elrecip}
+
+Write $\mathbb T=\R/\Z$, $e(x)=\exp(2\pi i x)$.
+For $\xi\in\widehat{(\Q,+)}$ written additively,
+choose $c\in[0,1)$ and $a\in\widehat\Z$ such that
+\[
+       \xi(1/t)=(c+a_t)/t\bmod1,\qquad a_t=a\bmod t.
+\]
+For this fixed $\xi$, choosing $c=\xi(1)$ modulo one
+in the indicated range fixes the compatible residues. For a set of primes $\mathcal P$ and
+$b\ge1$, put $\xi\in E_b(\mathcal P)$ when for some
+rational $r$ the congruence $a_{p^b}=r\bmod p^b$ holds
+outside $\mathcal P$ and a set of finite reciprocal sum.
+Omit denominator primes in all such tests. Write
+$\alpha(t)=\xi(1/t^b)$.
+
+Fix $k,b,J\ge1$ and $C>0$. Let $z=M^{o(1)}$,
+$\mathscr P=\mathcal P\cap(J,z]$, and let
+$q=M^{o(1)}$ be a positive integer supported on
+$\mathscr P$, allowing $q=1$. For a unit class $\rho\bmod q$
+put $Y=M/q$ and
+\[
+ \nu(n)=\prod_{\substack{p\in\mathscr P\\p\nmid q}}
+                  \frac{\one_{p\nmid n}}{1-1/p},\qquad
+ S(M,q,\rho)=\frac1{Y^{k+1}}\sum_{n,h}
+       \prod_{I\subseteq[k]}\nu(n_I)\,
+       \one_{\{\|\sum_I(-1)^{|I|}\alpha(n_I)\|_{\mathbb T}
+                                                   \le CM^{-b}\}}.
+\]
+Here $n\equiv\rho\bmod q$, $h\in\Z^k$, $h_I=\sum_{i\in I}h_i$
+and all $n_I=n+qh_I$ belong to $[M]$. The unique class
+for $q=1$ is allowed.
+
+\begin{theorem}\label{thm:elrecip}
+If $S(M,q,\rho)\ge\delta>0$, then for all sufficiently
+large $M$ there is a rational $r$ with $|r|\le B$ and
+reduced denominator dividing $B!\,q^k$ such that
+\begin{equation}\label{eq:elagreement}
+   \sum_{\substack{p\le M^\gamma,\ p\notin\mathcal P\\
+               p>B,\ a_{p^b}\ne r\bmod p^b}}\frac1p\le B .
+\end{equation}
+Here the integer $B$ and $\gamma>0$ depend only on the
+fixed parameters and $\delta$. In particular, when
+$q=1$ and $\xi\notin E_b(\mathcal P)$ we have
+$S(M,1,0)\to0$.
+\end{theorem}
+
+\subsection*{Sieve bounds}
+
+We use the elementary block sieve. In a box of fixed
+dimension and side lengths at least $M^\lambda$ for fixed
+$\lambda>0$, a product of a fixed number $l$ of weights
+$\nu$ at integral affine forms has bounded mean provided
+their gradients are nonzero and pairwise nonproportional
+modulo every sieved prime. The coefficients may vary.
+For one form the mean is $1+o(1)$. If the condition holds
+except at primes dividing an integer $A\ge1$ we have the
+upper bound
+\begin{equation}\label{eq:elcost}
+                 O_l\left(\prod_{p\mid A}(1-1/p)^{-l}\right)
+                                 \ll_l A^{1/2}.
+\end{equation}
+
+For completeness, omit any exceptional primes from the
+numerators. Their normalizers give \eqref{eq:elcost} since
+$(1-1/p)^{-l}\le\sqrt p$ for large $p$. At each remaining
+prime the forbidden union has probability $l/p+O_l(1/p^2)$
+under uniform residues, by pairwise independence.
+Handle the finitely many primes up to $2l$ separately.
+On each block $(z^{2^{-i-1}},z^{2^{-i}}]$ the reciprocal
+sum is bounded, so the independent survival probability
+is bounded below. Truncate inclusion-exclusion above at
+degree $2(L+i)$, bounding the error by the next term.
+The product of these nonnegative upper bounds differs
+from the desired product by at most the sum of the
+individual errors times the other upper bounds.
+Under independent residues the relative errors are
+$O_l(C_l^{2(L+i)+1}/(2(L+i)+1)!)$ per block.
+At fixed $L$ all terms involve squarefree moduli
+$\le z^{O(L+1)}=M^{o(1)}$, with at most one term per
+modulus in each expansion. Thus counting residues in the
+box gives total error $M^{-\lambda+o(1)}$, even after
+normalization by a power of $\log(3M)$. Increase $L$
+after taking the limit. The normalized local factors
+away from the omitted primes are $1+O_l(1/p^2)$, equal
+to one for a single form. This proves the bounds.
+
+\subsection*{Concentrating one vertex at multiples of $v$}
+
+Assume the hypothesis of Theorem~\ref{thm:elrecip}. Put
+$R=b(2^k-1)$ and fix $0<\tau<1/10$ with $\tau(2R+b)<b$.
+Let $s$ be the difference of two independent uniform
+elements of $[U]$ for $U=\lfloor c_1 M^b\rfloor$, with
+$c_1>0$ sufficiently small in terms of $C$. Then
+\[
+  0\le K(x)=\E_s e(sx)\le
+          \min(1,(2U\|x\|_{\mathbb T})^{-2}),\qquad
+  K(x)\gg1\quad\text{for }\|x\|_{\mathbb T}\le CM^{-b}.
+\]
+Define
+\[
+ F(n)=Y^{-k}\sum_h\prod_{\emptyset\ne I\subseteq[k]}\nu(n_I)
+                   K\Big(\sum_I(-1)^{|I|}\alpha(n_I)\Big)
+\]
+using the same corner restrictions. For each $n$ the
+nonempty subsets have pairwise nonproportional gradients
+in $h$ at every sieved prime. Hence $0\le F(n)\ll1$,
+and $\sum_{n\equiv\rho\bmod q,\ n\in[M]}\nu(n)F(n)\gg Y$.
+
+
+Choose small fixed $\epsilon>0$ and split $n=dv$ with $d$
+its full part on primes up to $y=M^\epsilon$.
+For some fixed $\sigma>0$ we may restrict to
+\[
+                     M^{2\sigma}\le d\le M^\tau
+\]
+while retaining a positive lower bound. Indeed under the
+normalized weighted law of $n$ in the progression the mean
+of $\log d$ is $O(\epsilon\log M+1)$. For primes $p\le y$
+outside $\mathscr P$ the probability of $p^l\mid n$
+for $p^l\le M^{1/3}$ is $(1+o(1))/p^l$ by the single-form
+estimate. Larger powers up to $M$ contribute negligibly
+by the trivial bound $O((1/p^l+1/Y)\log(3M))$ per test.
+Primes in $\mathscr P$ cannot occur. This proves the mean
+estimate, so take $\epsilon$ sufficiently small. For the
+lower cut count the divisors $p\in[M^{2\sigma},M^\epsilon]$,
+all above $z$ for large $M$. The reciprocal sum is
+$L=\log(\epsilon/(2\sigma))+o(1)$. One and two divisibility
+tests give mean $(1+o(1))L$ and variance $O(L)+o(L^2)$.
+Choose $\sigma$ sufficiently small.
+
+In each dyadic range $D\le d<2D$ there are
+$O_\epsilon(M/(D\log M))$ possibilities for $v\le M/D$.
+Indeed $v>1$ has boundedly many prime factors all exceeding
+$y$. Count choices for the last using $\pi(X)\ll X/\log y$
+for $X\ge y$, sum over the others with reciprocal weights
+using $\sum_{y<p\le M}1/p=O_\epsilon(1)$, and include $v=1$
+separately. Every $v$ here is coprime to all primes through
+$z$, so $\nu(vd)=\nu(d)$. Summing the count bound times
+$D/q$ over $O(\log M)$ ranges gives $O(Y)$.
+Consequently for some $v,D$ with $M^\sigma\le D\le M^\tau$,
+$vD\le M$, and $d_0=\rho/v\bmod q$ we have
+\begin{equation}\label{eq:elv}
+       \frac1X\sum_{\substack{D\le d<2D,\ dv\le M\\
+                          d\equiv d_0\bmod q}}
+          \nu(d)F(vd)\gg1,\qquad X=D/q.
+\end{equation}
+The smoothness restriction on $d$ could be dropped by
+nonnegativity.
+
+\subsection*{Weighted differencing}
+
+In \eqref{eq:elv} expand $K$ as an expectation over $s$.
+Take $k$ differences, one for each $i=1,\ldots,k$,
+shifting
+\[
+            d\mapsto d+q u_i,\qquad h_i\mapsto h_i-vu_i .
+\]
+At step $i$ this removes all remaining phases at vertices
+$I$ containing $i$. We give the weight details since
+$\nu$ need not be bounded.
+
+Write $d=d_0+qt$ with $0\le d_0<q$. After $l$ differences
+the normalization is $X^{-l-1}Y^{-k}$ with the probability
+average over $s$. There is one weight at each of
+\begin{equation}\label{eq:elforms}
+       vd+q(h_I+v u_A),\qquad I\subseteq[k],\quad
+             A\subseteq[l]\setminus I,\qquad
+             u_A=\sum_{j\in A}u_j .
+\end{equation}
+All the earlier domain restrictions are kept at each copy,
+and only the $I$ disjoint from $[l]$ have phases left,
+with alternating signs across their copies.
+For $i=l+1$ apply Cauchy--Schwarz over $s$, earlier
+increments, and lines of fixed $h_i+vt$ and fixed other
+$h$ coordinates. The weights at $i\in I$ are constant
+along each line. Use their product as the measure in
+Cauchy--Schwarz and discard the corresponding unit phases.
+The total mass over lines and earlier increments is
+$O(X^lY^k)$. Indeed $|u_j|\le X$, $|h_j|\le Y$ and
+$h_i+vt=O(Y)$ since $vX\le Y$. In these variables the
+forms in the product have common coefficient $q$ on
+$h_i+vt$, and distinct remaining coefficient vectors
+modulo each sieved prime, as $q,v$ are units there.
+The box sieve applies. Expanding the squared line sum
+now gives exactly the next shift. A weight constant
+along the line occurs once, and the others twice, giving
+\eqref{eq:elforms} at the next step. Since
+\[
+  (X^{-l-1}Y^{-k})^2 X^lY^k=X^{-l-2}Y^{-k},
+\]
+the positive lower bound persists.
+
+At the end only the phases at the copies of the empty
+set remain. Put $d_A=d+q u_A$ for $A\subseteq[k]$,
+$W_0=\prod_A \nu(d_A)$, and let $W_1$ be the product
+of \eqref{eq:elforms} for $I\ne\emptyset$ at $l=k$.
+The average over $s$ gives
+\[
+          K_0=K\Big(\sum_A(-1)^{|A|}\alpha(vd_A)\Big).
+\]
+By Cauchy--Schwarz in $(t,u)$ against $W_0$ we can remove
+$W_1$. In detail, extend the $h$ ranges to $|h_i|\le Y$
+using positivity and the definition of $\nu$ on all
+integers. The mean of
+\[
+          W_0\left(Y^{-k}\sum_{|h_i|\le Y}W_1\right)^2
+\]
+is bounded over the full box $D\le d<2D$, $|u_i|\le X$.
+Indeed duplicate $h$ independently. Every form has
+a common nonzero $t$-coefficient modulo each sieved
+prime after replacing $\nu(d_A)$ by $\nu(vd_A)$,
+and all remaining coefficient vectors are distinct.
+Thus $K_0^2\le K_0$ and the lower bound give
+\[
+    X^{-k-1}\sum_{t,u} W_0 K_0\gg1
+\]
+keeping $D\le d_A<2D$, $vd_A\le M$ for all $A$.
+The total normalized weight of $W_0$ is bounded by
+the box sieve. The part with $|u_i|<c_2X$ for some $i$
+costs $O_k(c_2)$ for any fixed small $c_2>0$ by the
+same argument. Hence the following conditions hold on
+normalized weight $\gg1$:
+\begin{equation}\label{eq:elnewcube}
+ |u_i|\gg X,\qquad D\le d_A<2D,\quad vd_A\le M,\qquad
+   \Big\|\sum_A(-1)^{|A|}\alpha(vd_A)\Big\|_{\mathbb T}
+                                                   \ll M^{-b}.
+\end{equation}
+
+
+\subsection*{A denominator bound independent of the progression}
+
+Write $\beta=\alpha(v)$. Multiplying the alternating sum
+by $\prod_A d_A^b$ gives $P(d,qu)\beta$ modulo one, where
+\[
+      P(x,w)=\sum_{A\subseteq[k]}(-1)^{|A|}
+                           \prod_{A'\ne A}(x+w_{A'})^b .
+\]
+This is homogeneous of degree $R$, with $|P(d,qu)|\asymp D^R$
+on \eqref{eq:elnewcube}. Indeed after dividing by the full
+product the expression is a mixed difference of $x^{-b}$.
+Its $k$th derivative has constant sign and magnitude
+comparable to $D^{-b-k}$ between the extreme corners,
+and $\prod_i |q u_i|\asymp D^k$. Thus
+\[
+              \|P(d,qu)\beta\|_{\mathbb T}
+                                   \ll D^{R+b} M^{-b}.
+\]
+All cubes in \eqref{eq:elnewcube} consequently give the
+same rational approximation $\beta_0=A_0/B_0$ to $\beta$
+in lowest terms on the circle. Its error is $O(D^b M^{-b})$,
+and its denominator divides $|P(d,qu)|$ for each cube.
+Indeed two distinct such rationals have separation
+$\gg D^{-2R}$ and $D^{2R+b}M^{-b}=o(1)$.
+
+We claim $B_0\mid B_1 q^k$ for a bounded positive integer
+$B_1$. The polynomial $P$ is divisible by $\prod_i w_i$,
+since setting any $w_i=0$ gives zero. The coefficient of
+$\prod_i w_i$ is $b(b+1)\cdots(b+k-1)x^{R-k}$, as seen
+by the same mixed derivative. Therefore
+\[
+               Q(t,u)=q^{-k}P(d_0+qt,qu)
+\]
+is an integral polynomial of bounded degree with integral
+polynomial dependence on $d_0,q$. It is nonzero modulo
+every sufficiently large prime $p$. For $p\nmid q$
+use the invertible change of variables. For $p\mid q$
+one has
+\[
+       Q(t,u)\equiv b(b+1)\cdots(b+k-1)d_0^{R-k}\prod_i u_i
+                                                        \pmod p
+\]
+and $d_0$ is a unit there.
+
+The integer $B_0/\gcd(B_0,q^k)$ divides $Q(t,u)$ on
+normalized weight $\gg1$. A sufficiently large prime
+$p\le M^{\sigma/4}$ divides $Q$ on weight $O(1/p)$.
+Indeed by induction on the number of variables the
+proportion of zero residues is $O_R(1/p)$, using the
+one-variable root bound outside the zero set of a
+nonzero leading coefficient. Split the box into residue
+classes and apply the sieve to $W_0$ off $p$, losing
+at most $(1-1/p)^{-2^k}$. The side lengths in each
+class are at least $M^{\sigma/2}$.
+For $p>M^{\sigma/4}$ the same root argument directly
+in the box gives unweighted fraction $O_R(1/p+1/X)$,
+hence weighted mass $o(1)$ as $\nu\ll\log(3M)$.
+This bounds the prime divisors of the indicated integer.
+
+For each fixed prime $p$ the valuations are also bounded.
+Otherwise take a subsequence on which they tend to infinity
+and $(q,d_0)$ converges in $\Z_p^2$ to a pair with at
+least one unit. The limiting polynomial is nonzero over
+$\Q_p$, by the invertible substitution if the limiting $q$
+is nonzero, and by the displayed lowest term if it is zero.
+For each fixed $l$ the congruence $p^l\mid Q(t,u)$ agrees
+eventually with that for the limiting polynomial. The weight
+of this event has upper limit bounded by a constant independent
+of $l$ times its Haar probability in $\Z_p^{k+1}$, by
+the same sieve on residue classes modulo $p^l$, omitting
+only $p$. These probabilities tend to zero as $l$ increases
+since a nonzero polynomial has null zero set by induction
+and Fubini. This proves the claim.
+
+\subsection*{Recovering the prime congruences}
+
+Fix a sufficiently large integer $B_2$. We still have
+normalized weight $\gg1$ after imposing
+$\gcd(d,d_A)\le B_2$ for all nonempty $A$.
+Indeed divisibility of both entries by $l$ forces
+$(l,q)=1$, and then determines two variables modulo $l$
+given the rest. For $l\le M^{\sigma/4}$ split the full
+box into residue classes and apply \eqref{eq:elcost},
+giving $O_k(l^{-3/2})$. For $M^{\sigma/4}<l\le 2D$
+use the trivial bound
+\[
+             O_k\big((\log(3M))^{2^k}(1/l+1/X)^2\big).
+\]
+Its sum is $o(1)$ since $D/X^2=q^2/D$. This proves
+the assertion by summing over $l>B_2$. For each fixed
+$d$, the sum of $\prod_{A\ne\emptyset}\nu(d_A)$ over
+the $u$ box is $O(X^k)$ by the nonempty subset gradients.
+Thus the surviving $d$ have total $\nu$-weight $\gg X$.
+
+For each such cube choose rationals
+\[
+      R_A=\frac{A_0+B_0 l_A}{B_0 d_A^b},\qquad l_A\in\Z,
+          \qquad \|\alpha(vd_A)-R_A\|_{\mathbb T}\ll M^{-b}.
+\]
+This uses $d_A^b\alpha(vd_A)=\beta$ and the approximation
+to $\beta$. Their alternating sum vanishes modulo one,
+since its denominator divides $B_0\prod_A d_A^b
+\ll q^kD^{R+b}=o(M^b)$. Clearing denominators modulo
+$d^b$ yields
+\[
+           d^b\mid (A_0+B_0l_{\emptyset})
+                                      \prod_{A\ne\emptyset}d_A^b .
+\]
+The reduced denominator of $R_{\emptyset}$ therefore
+divides $B_0(B_2!)^R$ and hence divides $L=B_3 q^k$
+for a bounded integer $B_3$ independent of the cubes.
+
+
+There are $L/q$ classes of $d\bmod L$ compatible with
+$d\equiv d_0\bmod q$. On each, the equation
+$d^b R_{\emptyset}=\beta_0\bmod1$ leaves at most
+$\gcd(d^b,L)\le B_3$ choices for $R_{\emptyset}$ on
+the circle. Hence one class and one $A_1/L$ give
+\[
+        \|\alpha(vd)-A_1/L\|_{\mathbb T}\ll M^{-b}
+\]
+for a set of $d$ of total $\nu$-weight $\gg D/L$.
+At these hits
+\[
+  L a_{(vd)^b}=A_1(vd)^b+h_0+L(vd)^b j_0,\qquad
+                h_0,j_0\in\Z,\quad |h_0|\ll L
+\]
+since $vd\le M$. The residue of $h_0$ modulo $L$ is
+fixed, so a single $h_0$ retains weight $\gg D/L$.
+
+This is a positive fraction of the weight on the class of
+$d$ modulo $L$ in $[D,2D)$, by the single-form sieve.
+Indeed any sieved prime dividing $L$ divides $B_3$, and
+none can obstruct the entire class. For $r=h_0/L$ these
+hits avoid divisibility of $d$ by any prime $p$ outside
+$\mathcal P$ and not dividing $B_3$ for which
+$a_{p^b}\ne r\bmod p^b$. Up to $M^{\sigma/10}$,
+one and two such divisibility tests under the normalized
+weighted law on the class have probabilities
+$(1+o(1))/p$ and $(1+o(1))/(pp')$, since
+$D/(Lpp')\ge M^{\sigma/2}$. For reciprocal sum $T$
+of the failed tests the mean count is therefore
+$(1+o(1))T$ and the variance is $O(T)+o(T^2)$.
+The positive fraction of hits forces $T=O(1)$.
+Enlarging the constants gives \eqref{eq:elagreement}.
+
+For $q=1$, infinitely many violations of cancellation
+would give one fixed rational on a subsequence, since
+both numerator and denominator are bounded. Then
+\eqref{eq:elagreement} implies $\xi\in E_b(\mathcal P)$,
+as claimed.
+\hfill$\square$
+
+\section{Revealing the divisors from a thin set}
+
+Now assume
+\begin{equation}\label{eq:elthin}
+                \sum_{p\le X,\ p\in\mathcal P}\frac{\log p}p
+                                                  =o(\log X).
+\end{equation}
+Let $z=N^{o(1)}$ and take a random subset of
+$\mathscr P=\mathcal P\cap(J,z]$ with independent inclusions
+of probabilities $1/p$. Let $g$ be the product of the chosen
+primes and $q=g^H$ for a fixed positive integer $H$.
+Fix any $G=N^{o(1)}$.
+
+\begin{corollary}\label{cor:elrandom}
+For $\xi\notin E_b(\mathcal P)$ and fixed $k,b,J,C$,
+\[
+       \E_q\one_{\{q\le G\}}
+         \sup_{\substack{N/G\le M\le 4N\\ \rho\ {\rm unit}\bmod q}}
+                                    S(M,q,\rho)\longrightarrow0 .
+\]
+\end{corollary}
+\begin{proof}
+The supremum is bounded for $q\le G$ by the box sieve.
+Suppose along a subsequence a fixed positive proportion
+of lists with $q\le G$ admit a choice of $M,\rho$ with
+$S(M,q,\rho)$ bounded below. By Theorem~\ref{thm:elrecip}
+each such list gives a bounded rational with denominator
+dividing $B!q^k$ and \eqref{eq:elagreement} valid up to
+$N^{\gamma/2}$, uniformly.
+
+These rationals coincide for all good lists at a fixed
+large $N$. Indeed by \eqref{eq:elthin} the reciprocal sum
+outside $\mathcal P$ on $[N^\kappa,N^{\gamma/2}]$ exceeds
+$2B$ for sufficiently small fixed $\kappa>0$. Thus any two
+lists have a common agreement prime there. The integer
+cross difference is $O_B(G^{2k})=N^{o(1)}$, so it vanishes.
+Two independent good lists can be chosen with no common
+prime above a fixed threshold $B_4$, since the probability
+of such an overlap is at most $\sum_{p>B_4}1/p^2$.
+Consequently the reduced denominator of the common rational
+is bounded. Pass to a subsequence with one fixed rational.
+Then \eqref{eq:elagreement} yields the desired contradiction.
+\end{proof}
+
+
+\subsection*{Line weights and dependent prime corrections}
+
+We give a version with arbitrary rational power and polynomial
+weights on lines. The scalar case is $b=H=1$ and the two
+line forms $m,n$.
+
+\begin{theorem}\label{thm:ellines}
+Assume \eqref{eq:elthin}, let $\xi\notin E_b(\mathcal P)$,
+and put $u=(m-n)/(m+n)$. Take finitely many integral linear
+forms $L_i$ in $m,n$ not proportional to $m+n$. Uniformly
+in the one-bounded weights, real polynomials $P_l$ of
+degree $<b$, real polynomials $Q_{i,l}$ of bounded degree
+and arbitrary $p$-adic integers $A_{p,m,r}, B_{p,n,r}$,
+we have
+\begin{align*}
+ \E_{m,n\le N} & w_0(m+n)e\big(\xi(u^b)+P_{m+n}(m)\big)
+      \prod_i w_i(L_i)e\big(Q_{i,L_i}(m,n)\big)\\
+ &{}\times e\left(\sum_{p\in\mathcal P}
+  \sum_{r=1}^H\big(\{u^r A_{p,m,r}\}_p+\{u^r B_{p,n,r}\}_p\big)
+                                                      \right)
+                         \longrightarrow0 .
+\end{align*}
+Here $\{\cdot\}_p$ is the $p$-adic fractional part.
+The weights, polynomials and arrays may depend on $N$.
+\end{theorem}
+\begin{proof}
+Choose $z=N^{o(1)}$ tending to infinity with
+$\sum_{p\in\mathcal P,\ z<p\le 2N}1/p=o(1)$ by
+\eqref{eq:elthin}. Larger primes can be dropped at
+vanishing cost by counting divisors of $m+n$.
+Fix $J$. Discard the event that $p^2\mid m+n$ for
+some $p\in\mathscr P$, at cost $O(\sum_{p>J}p^{-2})$.
+For the finitely many $p\in\mathcal P$ through $J$ discard
+$v_p(m+n)>E$ at cost tending to zero as $E\to\infty$.
+On fixed residue classes of both rows modulo
+$\prod_{p\le J}p^{(H+1)(E+1)}$ the terms at these primes
+are now products of row weights. Indeed $u$ is fixed modulo
+$p^{HE}$ on multiplying by $p^{v_p(m+n)}$.
+Keep the residue restrictions by zero extension on the
+rows, adding $m,n$ as line forms if necessary.
+
+Record the exact list of $p\in\mathscr P$ dividing $m+n$
+and put $g$ equal to its product, $q=g^H$.
+For suitable $G=N^{o(1)}$, we may retain only $q\le G$
+at cost $o(1)$, by the first moment of $\log q$ using
+\eqref{eq:elthin} and the bound $O(1/p)$ for divisibility.
+Write
+\[
+    m=m_0+gx,\qquad n=-m_0+g(w-x),\qquad
+    0\le m_0<g,\qquad w\equiv\rho\bmod q ,
+\]
+where $\rho$ is a unit class since all hits have valuation
+one. On each such class at $p\mid g$ the residue of $pu$
+modulo $p^H$ is a function of $m$ alone, and also of $n$
+alone, by
+\[
+           pu=\frac{2m-gw}{(g/p)w}
+              =\frac{gw-2n}{(g/p)w}.
+\]
+Thus all prime corrections are absorbed in the two row
+weights. The exact list is enforced by
+$\delta_0\nu(w)$, where
+$\delta_0=\prod_{p\in\mathscr P,\ p\nmid q}(1-1/p)$.
+Use $M=\lfloor 4N/g\rfloor$, $Y=M/q$.
+In the new variables all weights on lines are functions
+of fixed integral linear forms in $x,w$, with nonzero
+$x$-coefficients, since $g$ and $m_0$ only rescale and
+translate their values. The corresponding polynomial phases
+still have bounded degree. As a polynomial in $x$,
+$\xi(u^b)$ modulo one has leading term
+\[
+                    x^b\,\eta(1/w^b),\qquad \eta=2^b\xi ,
+\]
+by expanding $u=2x/w+2m_0/(gw)-1$.
+The remaining coefficients depend only on $w$.
+The coefficient $\eta$ is outside $E_b(\mathcal P)$.
+Indeed multiplication by an integer multiplies the
+residue parameter $a$ by that integer up to a fixed
+integer carry, so membership is unchanged.
+
+It suffices to show that the absolute sums on these
+classes with weight $\nu(w)$ normalized by $1/(MY)$
+tend to zero on average over the independent list law
+of Corollary~\ref{cor:elrandom}, uniformly in the classes
+and data. Indeed there are at most $gq$ classes for
+each list, and
+\[
+          gq\,\delta_0 MY/N^2\ll\delta_0/g ,
+\]
+where $\delta_0/g$ is exactly its independent list
+probability.
+
+
+These normalized sums are bounded by the one-form sieve.
+Suppose on a positive proportion of lists with $q\le G$
+there are choices giving sums bounded away from zero.
+Fix one such list and choice. The domain may be taken as
+$|x|\le M$, $1\le w\le M$ on the progression, since
+all original row restrictions were inserted as weights.
+
+For a line form $c_i x+d_i w$ with $c_i\ne0$ take
+$B+1$ differences with shifts
+\[
+             (x,w)\mapsto(x-d_iq l,w+c_iq l),\qquad l\in\Z,
+\]
+where $B$ is an integer bound for the degrees on lines.
+Use the same procedure for all line forms. With earlier
+increments fixed there are $O(M)$ lines, since one can
+specify the value of the form and the residue of
+$(w-\rho)/q$ modulo $|c_i|$. Cauchy--Schwarz over these
+lines and the earlier increments followed by expansion
+gives the new difference. Each increment has size $O(Y)$.
+With normalization $1/(MY^{s+1})$ after $s$ differences,
+a positive lower bound persists. Keep the original
+restrictions at each shifted argument. Every copy of the
+$i$th weight is constant on these lines and can be
+discarded at the first step for this form. Each copy of
+the corresponding phase is polynomial along the line
+since its subscript is constant there, so after $B$
+differences it too is constant along the line and can
+be discarded at the last step.
+
+After $k$ differences the remaining sum over $x$ is a
+polynomial phase on an interval. Its degree is at most
+$b$ and the coefficient at degree $b$ is up to sign the
+alternating sum of $\eta(1/w_I^b)$ on the cube with
+increments $q c_i l$, repeating the indices as needed.
+The weights now have modulus bounded by
+$\prod_I\nu(w_I)$. The map from the increments $l$
+to the corresponding $h$ with $h_j=c_i l$ is injective.
+The total weight of all these cubes divided by $Y^{k+1}$
+is bounded by the box sieve. Hence on normalized weight
+bounded below the polynomial sums have modulus $\gg M$.
+
+We recall the elementary leading coefficient test. For a
+polynomial of degree at most $b$ with coefficient $\theta$
+at degree $b$, a sum of modulus $\gg M$ on an interval of
+length $O(M)$ implies $\|l_0\theta\|_{\mathbb T}\ll M^{-b}$
+for some bounded positive integer $l_0$. For $b=1$ use a
+geometric sum. For $b>1$, square and group by differences.
+On $\gg M$ positive shifts $a$ the resulting sums have
+modulus $\gg M$. Induction and pigeonholing give
+$\|a l_1\theta\|_{\mathbb T}\ll M^{1-b}$ for a common
+bounded $l_1>0$, absorbing the factor $b$ into $l_1$.
+Two good shifts differ by bounded $d>0$, giving
+$\Delta=\|d l_1\theta\|_{\mathbb T}\ll M^{1-b}$.
+If $\Delta>0$ the phases in each residue modulo $d$
+progress by steps of size $\Delta$ through boundedly
+many turns. Hence only $O(1+M^{1-b}/\Delta)$ shifts in
+each class can be good, forcing $\Delta\ll M^{-b}$.
+This proves the test also when the leading coefficient
+vanishes.
+
+Applying this test gives a positive lower bound for the
+sum of $S(M,q,\rho)$ over a fixed finite list of characters
+$l_0\eta$ and a fixed sufficiently large $C$.
+All these characters are outside $E_b(\mathcal P)$.
+Corollary~\ref{cor:elrandom} gives a contradiction.
+This proves the cancellation for fixed $J,E$ after the
+initial discards. Let $E$ and then $J$ increase.
+\end{proof}
+
