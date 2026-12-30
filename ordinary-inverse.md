@@ -92,12 +92,12 @@ The claimed criterion pertains to conditional mean square. It does not assert th
 
 ## What survives integration over the base?
 
-There is a separate result in [Theorem 111.1 and Corollary 111.2](sections/scalar-distal.tex). Suppose **at least one** bounded input belongs to the tower obtained from the pretentious factor $\mathcal P$ by successively adjoining finite-rank invariant modules and taking increasing joins. This includes every input of a distal system. The other two inputs can be arbitrary.
+Use the stationary factor $B$ from Step 1. [Theorem 115.1](sections/scalar-tower.tex) applies when **at least one** bounded input belongs to $B$. The other two inputs can be arbitrary. The special case of the tower of relatively compact extensions of the pretentious factor $\mathcal P$ is proved first in [Theorem 111.1 and Corollary 111.2](sections/scalar-distal.tex). This covers every input on a distal system.
 
 - The signed average changes by $o(1)$ upon projecting all three tests onto $\mathcal P$.
 - The mean square of the error **after integration over the state space** tends to zero upon projecting all three tests onto $\mathcal H$. This factor permits spectrum carried by countably many cosets of the pretentious characters.
 
-For a bounded $f$ in this tower, vanishing in scalar mean square against all pairs of partners is equivalent to
+For a bounded $f$ in $B$, vanishing in scalar mean square against all pairs of partners is equivalent to
 
 $$
    \mathbb E_{m,n}\big|\langle T_{\rho_i}f,g\rangle\big|^2
@@ -105,7 +105,23 @@ $$
    \qquad (\rho_1,\rho_2,\rho_3)=(P_1/P_2,P_2/P_1,P_3/P_1).
 $$
 
-For either leg this says exactly that $f$ is orthogonal to $\mathcal H$. For the hypotenuse the last display in [Section 111](sections/scalar-distal.tex) gives a spectral test for the remaining drift. This result uses actual finite-rank invariant modules. The approximations in Step 1 allow the approximating functions to vary with the scale.
+For either leg this says exactly that $f$ is orthogonal to $\mathcal H$. For the hypotenuse the last display in [Section 111](sections/scalar-distal.tex) gives a spectral test for the remaining drift. The full result allows the approximating functions in Step 1 to vary with the scale.
 
-Here is the main idea of the proof. At a first failing stage of the tower, a conditional expectation defines a tensor of bounded Hilbert–Schmidt norm. Tracing out two entries gives compact operators on the opposite spaces. Their spectral projections reduce all the inputs to finite-dimensional modules over $\mathcal P$. A surviving tensor would give nonzero contractions on a [bipartite graph](sections/scalar-graphs.tex) with one edge cut open. [Sections 107](sections/scalar-local.tex) and [108](sections/scalar-coupling.tex) put local Pythagorean triples at the vertices, with every slope inside a prescribed positive-measure set. The ratio at the two free ends then varies sufficiently to invoke the spectral criterion of [Section 109](sections/scalar-shifts.tex). The [tensor argument](sections/scalar-tensors.tex) explains how the two extra unitary matrices can be moved to the free end. This forces the first leg into a single coset, contradicting the initial reduction.
+Here is the argument for relatively compact extensions. At a first failing stage of the tower, a conditional expectation defines a tensor of bounded Hilbert–Schmidt norm. Tracing out two entries gives compact operators on the opposite spaces. Their spectral projections reduce all the inputs to finite-dimensional modules over $\mathcal P$. A surviving tensor would give nonzero contractions on a [bipartite graph](sections/scalar-graphs.tex) with one edge cut open. [Sections 107](sections/scalar-local.tex) and [108](sections/scalar-coupling.tex) put local Pythagorean triples at the vertices, with every slope inside a prescribed positive-measure set. The ratio at the two free ends then varies sufficiently to invoke the spectral criterion of [Section 109](sections/scalar-shifts.tex). The [tensor argument](sections/scalar-tensors.tex) explains how the two extra unitary matrices can be moved to the free end. This forces the first leg into a single coset, contradicting the initial reduction.
 
+For the general step in the tower, [Section 112](sections/scalar-kernels.tex) identifies the closed span of the relevant functions with the ranges of pretentious Hilbert–Schmidt kernels on a relative square. Over $\mathcal P$ the kernels give a decomposition into finite-dimensional spaces which can be permuted by the action. The key bound is elementary. For each family of equivalent orthogonal minimal projections of rank $m$, the diagonals of the matrix units give mutually orthogonal nonzero vectors in $\mathbb C^m$. There are at most $m$ such projections. The labels of the resulting blocks carry a pretentious action with counting measure. [Section 113](sections/scalar-labels.tex) handles the possibility that a spectral coset varies with the ergodic component, and [Section 114](sections/scalar-infinite.tex) extends the tensor argument to these labels.
+
+### When all three inputs are arbitrary
+
+Write $D_B f=\mathbb E(f\mid Z_{\rm ret})-\mathbb E(f\mid B)$ with $Z_{\rm ret}$ the least sufficient factor from Step 2. Use $I_{m,n}(f)$ for the scalar integral, $\Lambda_N(f)$ for its average, and apply projections to all three inputs. [Corollary 115.2](sections/scalar-tower.tex) gives
+
+$$
+   \Lambda_N(f)=\Lambda_N(f_{\mathcal P})+\Lambda_N(D_B f)+o(1),
+$$
+
+$$
+   \mathbb E_{m,n}|I_{m,n}(f)-I_{m,n}(f_{\mathcal H})-I_{m,n}(D_B f)|^2
+        \longrightarrow0 .
+$$
+
+For $|f_i|\le1$ the upper absolute signed error after removing the $\mathcal P$ term, and the upper root mean square after removing the $\mathcal H$ term, are each bounded by $\min_i\|f_i-\mathbb E(f_i\mid B)\|_{\rm ret}$. The remaining issue for a scalar inverse criterion is to decide when the matched phases in the second term cancel upon integration over $B$.

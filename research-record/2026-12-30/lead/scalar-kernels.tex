@@ -1,0 +1,241 @@
+% 2026-12-30 05:51 UTC. Spectral kernels for the first step of the tower.
+\section{The finite-dimensional pieces of a moving module}
+\label{sec:scalarkernels}
+
+We now treat the tower $\mathsf C(X\mid\mathbf0)$ itself.
+Two changes from Section~\ref{sec:scalardistal} are needed.
+The finite-dimensional spaces may be permuted in a countably
+infinite family. With counting measure on this family the
+ergodic components of the resulting action may also distinguish
+different cosets of $\mathscr P$. We first give the
+decomposition into finite pieces.
+
+Keep $A=\mathcal P(X)$, and let $V$ be a factor containing
+$A$, with fibre spaces $\mathcal K_v=L^2(\mu_v)$ over $V$.
+Identify $L^2(X\times_V X)$ with the square-integrable
+fields of Hilbert--Schmidt operators on $\mathcal K_v$,
+using the kernel convention
+\[
+                   K f(x)=\int K(x,x')f(x')\,d\mu_v(x').
+\]
+Call such a field pretentious if it belongs to
+$L^2(\mathcal P(X\times_V X))$. Time acts by transport of
+operators, or equivalently simultaneous pullback on kernels.
+We use finite-rank fields with a fixed finite bound on
+their ranks, unless stated otherwise. A field of projections
+will always mean orthogonal projections.
+
+\subsection{Calculus of the kernels}
+
+\begin{lemma}\label{lem:kernelcalculus}
+The following assertions hold.
+\begin{enumerate}
+\item Pretentious fields with bounded fibre Hilbert--Schmidt
+norms are closed under adjoints and composition. They may
+be multiplied on either side by any equivariant essentially
+bounded field of operators. The fibre Hilbert--Schmidt norm
+of a pretentious field is $A$-measurable.
+\item The closed span of the ranges of all pretentious
+finite-rank projection fields equals $L^2(S(X\mid V))$,
+with $S$ as in Section~\ref{sec:tower}. By the range here
+we mean the space of all square-integrable sections in
+the indicated ranges.
+\item If $K$ is pretentious of finite rank, its diagonal
+in the finite-rank sense belongs to $L^1(A)$. In particular
+a pretentious projection of rank at most $m$ admits a
+measurable fibre orthonormal frame bounded by $\sqrt m$,
+with missing entries set equal to zero.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Recall the cell criterion from the start of
+Section~\ref{sec:eulermarks}. For a pretentious vector
+the mean squared difference of two translates at the
+leg ratio, sampled independently within the same cell,
+tends to zero as the partitions are refined after the
+upper limit in $N$. The cell is sampled by its probability.
+This is twice the averaged conditional variance. Conversely
+this property implies pretentious spectrum, by scalar
+cancellation on every fixed cell on the orthogonal complement.
+The same proof works for an arbitrary unitary representation.
+
+For adjoints, products and norms use this criterion, with
+the Hilbert--Schmidt product inequality on bounded balls.
+The norm gives a pretentious function of $V$, hence is
+$A$-measurable. The assertion for equivariant multipliers
+follows by intertwining. We may therefore truncate on
+sets of bounded Hilbert--Schmidt norm, by multiplication
+by an $A$-indicator. For a truncated field $K$ the spectral
+projections of $KK^*$ for eigenvalues greater than any
+fixed $\delta>0$ are pretentious of bounded rank. Indeed
+first approximate continuous functions vanishing near zero
+on a fixed spectral interval by polynomials with zero
+constant term, approximating the quotient by the argument
+uniformly. This controls the error in Hilbert--Schmidt norm.
+Then use bounded convergence for functions supported away
+from zero to obtain the cutoff.
+
+For item 2 each of the asserted ranges is contained in
+$L^2(S(X\mid V))$ by the kernel approximation in the proof
+of Lemma~\ref{lem:stationary}. To apply it to an unbounded
+kernel, first truncate its values in $L^2$ inside the
+pretentious factor, testing the operator against bounded
+functions, then use density on the range of the projection.
+
+Conversely suppose $f$ is orthogonal to all these ranges.
+First take $f$ of bounded conditional $L^2$ norm, as can
+always be achieved by restricting on $V$, since every range
+is a $V$-module. The field $f\otimes_V\bar f$ is orthogonal
+to every pretentious kernel. Indeed the range of each
+truncated $K$ is pointwise contained in the closed span
+of the ranges of the above spectral projections. Testing
+against all their sections gives pointwise orthogonality,
+and the truncations exhaust $K$. Thus
+\[
+ \Big\|\mathbb E_N T_r(f\otimes_V\bar f)\Big\|_2\to0
+\]
+by \eqref{eq:sepscalar}. As in the proof of
+Lemma~\ref{lem:preserve}, this makes $f$ orthogonal to all
+bounded tests with \eqref{eq:module}. Specifically, the
+averaged squared conditional inner products with each
+approximating $F_{N,a}$ are given by pairing this vector
+with $F_{N,a}\otimes_V\overline{F_{N,a}}$.
+Cauchy--Schwarz controls the approximation error with
+$\|f\|_2$. Removing the truncation proves item 2.
+
+For item 3 the diagonal $k$ of a finite-rank field
+$\sum_j F_j\otimes_V\overline{G_j}$ means
+$\sum_j F_j(x)\overline{G_j(x)}$. Intrinsically the
+integral against a bounded multiplier is the integrated
+trace after multiplying by it. In particular this is well
+defined in $L^1$, equivariant, and
+\[
+        \|k-k'\|_1\le\sqrt{2m}\,\|K-K'\|_2
+\]
+for fields of rank at most $m$, by the trace-norm bound
+on each fibre. Apply this to pairs of translates in
+the same cell. Every bounded Lipschitz truncation of
+$k$ has the cell property in $L^2$, by boundedness and
+the $L^1$ estimate. Thus $k$ is $A$-measurable.
+In the projection case $k$ is the sum of the squared
+absolute values in a measurable orthonormal frame. Its
+conditional mean over $V$ is the rank, so $k$ equals
+the rank since $A\subset V$. This gives the bound.
+\end{proof}
+
+\subsection{Minimal projections over the pretentious factor}
+
+We now take $V=A$. Let $\mathcal W$ be an invariant closed
+$A$-module contained in $L^2(S(X\mid A))$. Its orthogonal
+projection acts fibrewise. Indeed it commutes with base
+multiplications, so the assertion follows by taking conditional
+inner products on a countable dense family. We can work
+throughout with pretentious fields compressed on both sides
+to $\mathcal W$, by item 1. Their finite-rank projections
+still have ranges spanning $\mathcal W$ by the spectral
+cutoff argument.
+
+\begin{theorem}\label{thm:kernelblocks}
+There is an equivariant measurable orthogonal decomposition
+of $\mathcal W$ over $A$ into at most countably many
+finite-dimensional blocks on each fibre. The action permutes
+the blocks between fibres, preserving dimensions. The
+corresponding bundle of block labels with counting measure
+over $A$ has pretentious spectrum.
+\end{theorem}
+
+\begin{proof}
+Write $a$ for the base point and $\alpha$ for its law.
+By separability the compressed pretentious Hilbert--Schmidt
+fields form all the square-integrable sections of a closed
+field $\mathcal B_a$ of Hilbert--Schmidt spaces. To see this,
+take the closed pointwise span of a countable dense list
+and use multiplication by bounded base functions to identify
+its orthogonal complement. Such multiplication preserves
+pretentious spectrum here since the base is $A$.
+
+Almost every $\mathcal B_a$ is closed under composition
+and adjoints, by working with a dense sequence of sections
+of bounded Hilbert--Schmidt norms and using continuity.
+The field transforms equivariantly. It acts nondegenerately
+on $\mathcal W_a$ by the spanning assertion above.
+
+Here are details of the elementary fibre algebra argument.
+Take the spectral cutoff projections of the positive squares
+of the dense list, at positive rational cutoffs. These belong
+to the fibre algebra, have finite rank and their ranges span
+densely. Each can be split as an orthogonal sum of minimal
+projections, where minimal means
+\[
+                        E\mathcal B_a E=\mathbb C E.
+\]
+Indeed, until this condition holds, compress a self-adjoint
+member of the dense list (taking real and imaginary parts)
+with nonscalar compression. Split at a rational separating
+two eigenvalues. This process terminates by finite rank.
+List the resulting minimal projections. To make them
+orthogonal successively, if $P$ is the sum of the finitely
+many already retained, replace the next $E$ by the range
+projection of $(1-P)E$ if nonzero. Since $E(1-P)E$ is
+scalar on $E$, the nonzero map is a scalar multiple of a
+partial isometry in the algebra. Thus the new projection
+is again minimal. The retained projections have dense
+total span of their ranges.
+
+Two retained projections $E,F$ are equivalent when
+$E\mathcal B_a F\ne0$. Every nonzero member of this corner
+is proportional to a unitary from the range of $F$ onto
+that of $E$, extended by zero. This follows by taking its
+two positive squares. Composition gives transitivity, and
+the corner is one-dimensional by minimality. The groupings
+into equivalence classes give intrinsic blocks. Indeed the
+closed span of the ranges in one class is invariant under
+the algebra, with no entries to another class. Every other
+minimal projection has a nonzero corner with some retained
+one by density, and its whole range therefore belongs to
+that class. This also proves equivariance under the time
+maps. All these procedures are measurable. The projection
+cuts use finite-rank spectral calculus, the splittings and
+nonzero corners are tested on countable lists, and one may
+choose the first nonzero corner and normalize it for each
+partial isometry.
+
+
+Fix a class of minimal rank $m$, meaning the common rank
+of its equivalent projections. Use one as a reference with
+an orthonormal frame and transport this frame to each
+projection in the class, writing $f_{ij}$, $1\le j\le m$,
+for the frame at the $i$th projection. Then
+\[
+              K_{ik}=\sum_{j=1}^m f_{ij}\otimes_A\bar f_{kj}
+\]
+is the corresponding matrix unit in $\mathcal B_a$. Take
+these choices by measurable enumeration, restricting to
+each fixed rank and extending by zero where necessary.
+They are pretentious finite-rank fields. By item 3 of
+Lemma~\ref{lem:kernelcalculus} their diagonals are functions
+of $a$, hence equal to their conditional means. Therefore
+on this class
+\[
+              \sum_{j=1}^m f_{ij}(x)\overline{f_{kj}(x)}
+                                    =m\,\mathbf1_{i=k}
+\]
+almost everywhere, simultaneously in the countable lists.
+At a typical $x$ these are nonzero orthogonal vectors of
+$\mathbb C^m$. The class has at most $m$ projections and
+the block has dimension at most $m^2$.
+
+Finally let $E_l(a)$ denote the full projection of the
+block labelled $l$. Its normalization by the square root
+of its rank belongs to $\mathcal B_a$. The map
+\[
+           H(a,l)\longmapsto
+            \sum_l H(a,l)\frac{E_l(a)}
+                                  {\sqrt{\operatorname{rank}E_l(a)}}
+\]
+is an equivariant isometry of the counting space into the
+pretentious Hilbert--Schmidt fields. This proves the
+spectrum assertion.
+\end{proof}
+

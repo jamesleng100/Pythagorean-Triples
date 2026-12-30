@@ -40,3 +40,47 @@ for $q\in D_S$. The first identity uses commutation of the two transports by $n$
 \]
 Thus $a_n/n^2$ extends uniquely to an additive homomorphism on positive rationals and vanishes on $D_S$. The sign of the correction $Z'_q=48MZ_q+\iota_\infty(a_qe^{2u})$ is positive. This restores the projected transfer at all integer times.
 
+For the actual lift, write $v=u-\log n$. Replacing $(b,n)$ by $(bm^2,nm)$ in the stated character prescription multiplies the first factor by $e_{-b}(\rho Z'_m(v-\log m))$, using the projected transfer at $m$. It multiplies the second factor by its inverse, by the cocycle at $nm$. Thus the prescription is independent of denominator and additive at a common denominator. Every rational is available since integer $n$ can be taken arbitrarily divisible. Evaluating the covariance at $b/n^2$ then uses the projected transfer at $q$ and the commutation identity in the text. On $D_S$ the correction vanishes. Division in $\widehat{\mathbb Q}$ is unambiguous, so the transfer for $Z$ follows.
+
+There is a minor strengthening. The final covariance of $\widetilde Y$ for $Z'$ is valid also for every positive integer $q$, since $q^2 b\in R$ for all such $q$ and the projected transfer at every positive integer has already been proved. By inversion in $L$ this gives covariance on all of $D$. Thus any full-time cocycle with the indicated nonzero coefficient differs from a global coboundary by an embedded real cocycle $q^2 e^{2u}c(q)$, where $c:D\to\mathbb R$ is additive and vanishes on $D_S$. The same global decomposition follows for a cocycle that is a coboundary on $D_S$ by starting with the projection of a transfer on that subgroup.
+
+## Mean cancellation and the squared modulus
+
+For the normalized cocycle $W_d=d^{-2}Z_d$ one has
+\[
+  W_{qd}(u)=W_q(u)+q^{-2}W_d(u+\log q).
+\]
+Consequently a weak limit kernel of $-\rho W_d$ satisfies the positive affine kernel identity after multiplying by $q^2$ and moving the other term to the opposite side. The space $L^1(\mathbb R;C(L_S))$ is separable and the kernels are uniformly bounded in its dual. Testing the constant function on $L_S$ fixes total mass at one almost everywhere. Measurable translations of the compact coordinate define valid bounded operations on this test space. The first Fourier coefficient of any limit must vanish by the centre lemma in the noncoboundary case. This proves cancellation for every $L^1$ test.
+
+For the squared modulus, the exceptional set $A$ of translations is a subgroup even when the transfer at each translation is chosen separately. A measurable subset of positive measure would imply $A=\mathbb R$ by Steinhaus. At $\log 7$ the identity
+\[
+  Z_q(u+\log7)-Z_q(u)
+  =48 Z_q(u)+Z_7(u+\log q)-q^2Z_7(u)
+\]
+would make $48Z$ a coboundary on $D_S$. In the full solenoid this implies the same for $Z$, excluded by hypothesis. The proof never needs a measurable choice of transfers as a function of the translation parameter. Indeed the set of failure of convergence of the complex integrals is measurable, and away from the null set where the product of the two $L^1$ tests is not integrable in $u$, it is contained in $A$. The dominating function of the shift has integral $\|f\|_1^2$ by Tonelli. This verifies the mean-square argument.
+
+## Application to the suspension
+
+In the suspension, $u-j$ encodes the initial base and label. A general translation at time $q$ in the output slot $j$ has initial height $u-j-b_q(u)$, which advances by $\log q$ under time $q$. Thus the stated cocycle and the suspension rule have the same composition law. The finite rational combination $Z^v_q$ is again a full-time cocycle. The set of labels for which the restriction is a coboundary is a subgroup. At such a label, $s^2+t^2=2$ cancels the fixed value of the transfer in the phase, leaving two small translations, which tend to zero locally in measure.
+
+For a word $r=r_1 p r_2$ the contribution after multiplication by $b^2$ is $(br_1)^2 Z_p(h+\log r_2)$. For $r=r_1 p^{-1}r_2$ the term is
+\[
+ -(br_1/p)^2 Z_p(h+\log r_2-\log p).
+\]
+In each case the indicated compactness constraint is exactly $|\log(br)|\le1$. The fixed translated arguments $-j$ of the finitely many labels can be imposed after applying compactness. The total number of letters is bounded by $B_0$ because the sieve bounds all three auxiliary factors jointly.
+
+Consequently the residual phases on $[0,1]$ admit fixed finite $L^1$ nets before the prescription integer $a$ is chosen. The reciprocal boxes with exponents in $[-k,0]$ on the first $k$ primes of $S$ are Følner, so the mean-square theorem and a union bound choose one $a$ handling all finitely many listed tests and residual net points. For this fixed $a$ one can pass arbitrarily far out in the prescribed block subsequence. Then $r_1\to1/a$ gives the first term $Z^v_a(u-\log a)=-W^v_{1/a}(u)$ up to vanishing local error. All net estimates are uniform before this last choice. The diagonal selection and the limiting Haar law therefore follow exactly as in the real case.
+
+**Conclusion.** The unrestricted inverse statement for mean cancellation holds under the full-time cocycle hypothesis by the argument given. The suspension recurrence application separately uses the specified compactness for the sparse blocks. I find no logical gap in these three chapters.
+
+
+## Sources at 05:48 UTC
+
+```text
+699c157d61fade1ca5bd651890bfebef4b8bad58a91a01028e176fed0f39d895  exploration/simplification-dec30/squares-real-height.tex
+713cc20b26f71e1820577148133258f0a5a2f654bb27db9f7dc28110fefede04  exploration/simplification-dec30/squares-height-cocycle.tex
+f179fdee7769ab8c54080d5baf0b7bb5a304f307d2e5ff86a68082ed1eb551e0  exploration/simplification-dec30/squares-height-application.tex
+ad84d7b1b036876797f3eb00733ccfefc1e6b0d03dfa2f4185ec1e0e47db9d2e  squares/affine-obstruction.tex
+95e1ecba00abc4e7fce57cd28d81f9162f84bcb166d1e1386559930ce2dcfbb5  squares/normalized-affine.tex
+d33db686de78e61e38de3d8d49bc4bdf60ebb46b2b990b0557fdc2624458235e  squares/brun.tex
+```

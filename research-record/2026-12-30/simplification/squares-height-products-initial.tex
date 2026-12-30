@@ -1,0 +1,215 @@
+% Simplification worker, 2026-12-30 05:49 UTC.
+\section{An inverse statement with additional base transformations}
+\label{sec:sqheightproducts}
+
+Here is a relative form of Theorem~\ref{thm:sqheightmean}.
+It allows a compact rotation and a probability action with
+both mixing and rigidity sequences at small shifts. The
+compact rotation can be disconnected. First we retain only
+a transfer to $L_S$, which avoids any uniform bound on
+torsion orders. In the next section the hypotheses of the
+recurrence application will restore the transfer to $L$.
+
+Keep $S,D_S,L,L_S,\rho$ from Section~\ref{sec:sqheightcocycle}.
+Let $J$ be a compact metrizable abelian group with Haar
+probability, and $\gamma:D\to J$ a homomorphism with
+\[
+          \alpha(q)=(\log q,\gamma(q)),\qquad
+          \overline{\alpha(D_S)}=H=\mathbb R\times J .
+\]
+Take a standard probability action $(Y,\nu,R_q)$ of $D$.
+Suppose that for $r_i,w_i\in D_S$, with $w_i$ distinct,
+\begin{equation}\label{eq:sqheightmixrigid}
+ \begin{gathered}
+       \alpha(r_i),\alpha(w_i)\to0,\qquad
+       R_{r_i}\longrightarrow\mathbb E(\,\cdot\,)
+           \text{ weakly on }L^2(Y),\\
+       R_{w_i}\longrightarrow I
+           \text{ strongly on }L^2(Y).
+ \end{gathered}
+\end{equation}
+The transformations on functions in this display are
+Koopman operators. We allow $Y$ to be a point.
+
+Write $B=J\times Y$ with its product law, $P_q(j,y)=
+(j+\gamma(q),R_q y)$, and use
+\[
+   X=\mathbb R\times B,\qquad
+   A_q(u,b)=(u+\log q,P_q b)
+\]
+with Lebesgue measure times the indicated probability law.
+The same notation applies with $Y^l$ in place of $Y$.
+A cocycle $Z_q:X\to L$ now obeys
+\[
+           Z_{qt}(x)=q^2 Z_t(x)+Z_q(A_t x)
+                            \qquad(q,t\in D).
+\]
+A coboundary on $D_S$ in $L_S$ means
+$\rho Z_q=F\circ A_q-q^2F$ for all $q\in D_S$ and some
+measurable $F:X\to L_S$. A coboundary in $L$ is defined
+without the restriction map.
+
+\begin{theorem}\label{thm:sqheightweighted}
+Suppose that $\rho Z$ is not a coboundary in $L_S$ on $D_S$.
+Then for every F\o lner sequence $\Phi_i$ of $D_S$,
+$f\in L^1(X)$ and $g\in L^\infty(B)$,
+\[
+ \lim_{i\to\infty}\mathbb E_{d\in\Phi_i}
+  \left|\int_X f(u,b)g(P_db)e_1(d^{-2}Z_d(u,b))\,d(u,b)\right|^2=0.
+\]
+Moreover, if $\rho Z$ is such a coboundary, then so is
+$\rho(a Z)$ for every rational $a$.
+\end{theorem}
+
+\subsection{Homogeneous and affine laws over products}
+
+In \eqref{eq:sqheightmixrigid} both convergences persist
+on every finite power $Y^l$ by tensor testing. In particular
+$A$ is ergodic on $\mathbb R\times J\times Y^l$ under
+$D_S$. Indeed, testing a bounded invariant function against
+a product supported in a bounded height interval and
+applying the weak limit at $r_i$ shows that the function is
+independent of $Y^l$. Here translation by $\alpha(r_i)$
+on $H$ tends strongly to the identity on $L^2(H)$, and
+one can truncate the invariant function to a slightly
+larger interval. Density of $\alpha(D_S)$ gives constancy.
+
+\begin{lemma}\label{lem:sqheightproductlaw}
+On $\mathbb R\times J\times Y^l$ a homogeneous probability
+kernel on $L_S$ for $D_S$ is a multiple of Haar measure
+off the subgroup $G$ of Lemma~\ref{lem:sqheightrestricted}.
+A deterministic homogeneous function is independent of
+$Y^l$ and has real component $a e^{2u}$ with constant $a$.
+Its torsion component has constant order.
+\end{lemma}
+\begin{proof}
+Average over $J\times Y^l$ at each $u$ and use
+Lemma~\ref{lem:sqheightrestricted}. This proves the assertion
+about the restriction $\eta_x$ to $L_S\setminus G$ after
+this averaging. For any nonzero frequency $a$ put
+$f_a(x)=\int e_a\,d\eta_x$. On each bounded height interval
+\[
+                  f_{a w_i^2}=f_a\circ A_{w_i}\to f_a
+                                              \quad\text{in } L^2
+\]
+by rigidity. But the characters $e_{a w_i^2}(z)$ are
+orthogonal on the finite measure $d\eta_x(z)\,dx$ there,
+by the already proved averaged assertion. Thus $f_{a w_i^2}$
+converges weakly to zero there by testing against functions
+of $x$, giving $f_a=0$. Fourier uniqueness proves the first
+claim.
+
+For a deterministic function, ergodicity makes the real
+component divided by $e^{2u}$ and the order of the torsion
+component constant. The latter component ranges in a fixed
+finite group. Along a subsequence multiplication by $r_i^2$
+is a fixed permutation on that group. The indicators of
+its values therefore transform by a fixed permutation along
+this subsequence. The weak limit at $r_i$ as in the
+ergodicity proof makes each of the indicators independent
+of $Y^l$.
+\end{proof}
+
+\begin{lemma}\label{lem:sqheightprojected}
+On any of these products a measurable probability kernel
+on $L_S$ transforming by $y\mapsto q^2 y+\rho Z_q(x)$ at
+times $q\in D_S$, with nonzero first Fourier coefficient
+on a set of positive measure, implies that $\rho Z$ is a
+coboundary in $L_S$ on $D_S$.
+\end{lemma}
+\begin{proof}
+The real coset and median argument of
+Lemma~\ref{lem:sqheightcentre} applies with
+Lemma~\ref{lem:sqheightproductlaw} and the ergodicity
+just proved, up to \eqref{eq:sqheightrestrictedcentre}.
+Thus $F(A_qx)-q^2F(x)=M\rho Z_q(x)$ for some positive
+integer $M$ and measurable $F:X\to L_S$.
+
+There is a direct way of removing the multiplier when only
+a transfer in the smaller group is needed. For a positive
+integer $n$ put $k=Mn$ and define
+\[
+ F_n(x)=k F(A_{1/k}x)+\rho\big(n^{-1}Z_k(A_{1/k}x)\big).
+\]
+The division is made in $L$ before restriction.
+By commutation and the cocycle rule, with $z=A_{1/k}x$,
+\[
+ \begin{aligned}
+ F_n(A_q x)-q^2F_n(x)
+  &= kM\rho Z_q(z)
+       +\rho\big(n^{-1}(Z_q(x)-k^2Z_q(z))\big)\\
+  &=\rho(n^{-1}Z_q(x)) \qquad(q\in D_S).
+ \end{aligned}
+\]
+Taking $n=1$ gives the assertion. The other choices, and
+integer multiples, prove the last assertion of
+Theorem~\ref{thm:sqheightweighted} whenever a transfer
+for $\rho Z$ is given.
+\end{proof}
+
+\subsection{The mean with a moving test}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sqheightweighted}]
+First take the mean of the integral without the squared
+modulus. It suffices to take $0\le g\le1$. In the proof of
+Theorem~\ref{thm:sqheightmean} use the kernels
+\[
+    \mathbb E_{d\in\Phi_i}
+        g(P_db)\delta_{-\rho(d^{-2}Z_d(u,b))}.
+\]
+Every subsequential limit satisfies the affine covariance,
+since replacing $d$ by $qd$ shifts the input of the weight
+to $P_q b$. Its total mass is invariant and hence constant
+almost everywhere. If positive, normalize it and apply
+Lemma~\ref{lem:sqheightprojected}. This proves the mean
+assertion for every bounded $g$, by linearity. The same
+proof works with $Y^l$ in place of $Y$.
+
+To prove the squared assertion, use coordinates
+$(h,y_1),(h+a,y_2)$ on two copies of $X$, where $h,a\in H$
+and $y_1,y_2$ are independent with law $\nu$. For each fixed
+$a$ the difference
+\[
+           Z_q(h+a,y_2)-Z_q(h,y_1)
+\]
+is a cocycle on $H\times Y^2$. The product of the moving
+tests, one conjugated, has the required form with a bounded
+function on $J\times Y^2$, since the two $J$ coordinates
+differ by the fixed $J$ component of $a$. The product of
+the fixed tests is integrable for almost every $a$, with
+integrable $L^1$ norm in $a$. Thus the first part proves
+the result by dominated convergence unless there is a
+measurable positive-measure set of $a$ for which the
+restricted difference cocycle is a coboundary in $L_S$.
+Indeed one may use the measurable set of offsets where
+the inner averages fail to converge to zero.
+
+If such a set exists, choose two of its elements $a$ and
+$a+\alpha(p)$ for some $p\in D_S$ with $p\ne1$, using
+the difference-set theorem and density. In the identity
+at the second offset replace $y_2$ by $R_p y_2$ and
+subtract the first. This gives a transfer for
+\[
+       \rho\big(Z_q(A_p z)-Z_q(z)\big),\qquad z=(h+a,y_2),
+\]
+on the enlarged space including $y_1$. The expression
+inside $\rho$ is
+\[
+       (p^2-1)Z_q(z)+Z_p(A_q z)-q^2 Z_p(z).
+\]
+The final assertion of Theorem~\ref{thm:sqheightweighted},
+already proved in Lemma~\ref{lem:sqheightprojected}, allows
+division by the nonzero rational $p^2-1$ in this assertion
+about transfers. Thus $\rho Z_q(z)$ has a transfer with the
+extra $y_1$ coordinate present.
+
+Compare this transfer at two independent choices $y_1,y'_1$.
+Their difference is a deterministic homogeneous function
+on $H\times Y^3$. It is independent of all three probability
+coordinates by Lemma~\ref{lem:sqheightproductlaw}, so it
+vanishes. Indeed a difference of two conditionally
+independent, identically distributed variables that is
+constant under the conditioning must be zero, by comparing
+three such copies. Hence the transfer descends to $z$
+alone, contrary to the hypothesis. This finishes the proof.
+\end{proof}
