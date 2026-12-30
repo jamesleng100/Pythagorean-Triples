@@ -1,0 +1,505 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype}
+\usepackage{enumitem,xcolor,hyperref}
+\definecolor{deepblue}{HTML}{184975}
+\hypersetup{colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+ pdftitle={A conditional Haar law for the sum phase on connected compact groups}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf1}
+\title{A conditional Haar law for the sum phase on connected compact groups}
+\author{Research draft prepared with OpenAI Codex}
+\date{30 December 2026}
+\begin{document}
+% Simplification worker, 2026-12-30 18:51 UTC.
+\maketitle
+
+\section{The two outcomes}
+
+Let $D=\Q_{>0}^{\times}$ act on a compact connected
+metrizable abelian group $Y$ by continuous automorphisms
+$S_d$ preserving Haar probability. Let
+$L=\operatorname{Hom}(\Q,\T)$ with the compact topology
+of pointwise convergence, $(d x)(q)=x(dq)$, and write
+$e(t)=\exp(2\pi i t)$. First take continuous homomorphisms
+$\xi,\eta:Y\to L$. Draw $m,n$ independently uniformly
+in $[N]$, independently of $y$ with Haar law. Define
+\[
+       W_{m,n}(y)=\frac{m-n}{m+n}
+                       \big(\xi(S_m y)+\eta(S_n y)\big)\in L .
+\]
+Write $U_d\xi=\xi\circ S_d$. Call $H\le D$ large if
+$\limsup_{N\to\infty}\Pr(m/n\in H)>0$.
+
+A decomposition in the following theorem means
+continuous homomorphisms
+\[
+   \xi=\xi_-+\xi_0+\xi_+,\qquad
+   \eta=\eta_-+\eta_0+\eta_+,
+\]
+such that for every $h$ in one common large subgroup
+\[
+     U_h\xi_\sigma=h^\sigma\xi_\sigma,\qquad
+     U_h\eta_\sigma=h^\sigma\eta_\sigma
+                              \quad(\sigma=-1,0,1).
+\]
+When the decomposition exists put
+\[
+  B=\{d\in D:\ U_d\xi_0=-\eta_0,\quad
+                U_d\xi_+=d\eta_+,\quad
+                U_d\xi_-=d^{-1}\eta_-\}.
+\]
+When no decomposition exists put $B=\varnothing$.
+
+\begin{theorem}\label{thm:haarmain}
+The decomposition, whenever it exists, is unique.
+If $B$ is nonempty it is one coset of a large
+subgroup. For $m/n\in B$ one has the exact identity
+\begin{equation}\label{eq:haarbalance}
+ W_{m,n}=(\xi_+-\xi_-)\circ S_m
+                            -(\eta_+-\eta_-)\circ S_n .
+\end{equation}
+Off $B$ one has conditional Haar measure. More
+precisely, for any $q\in\Q\setminus\{0\}$ one has
+\begin{equation}\label{eq:haarconditional}
+ \sup_{F_m,G_n}
+ \E_{m,n}\one_{\{m/n\notin B\}}
+ \left|\int_Y F_m(y)G_n(y)
+                         e\big(W_{m,n}(y)(q)\big)\,dy\right|
+                                                      \longrightarrow0.
+\end{equation}
+The supremum is over arbitrary one-bounded measurable
+functions, allowed to vary also with $N$. The same
+statement holds on any probability extension of $Y$,
+allowing both tests to depend on the entire extension.
+In particular the conditioning can include the two
+endpoint states, arbitrary observations of $m,n$
+and any compact-valued observation of the initial
+state allowed to vary with $N$.
+\end{theorem}
+
+The theorem identifies an obstruction even with
+empirically diffuse endpoints. For example take
+$Y=L$, $S_m y=m^{-1}y$ and $\xi=\eta$ the identity.
+Then $W_{m,n}=\eta(S_n y)-\xi(S_m y)$ identically.
+Nevertheless the empirical endpoint distribution
+converges in probability to Haar on $L$, by
+orthogonality of the distinct frequencies $q/m$
+for every fixed nonzero $q$. The action $S_m y=my$
+gives the opposite sign. Both obstructions are
+captured by \eqref{eq:haarbalance}.
+% Simplification worker, 2026-12-30 18:52 UTC.
+\section{Large subgroups and repeated ratios}
+
+\begin{lemma}\label{lem:haarprime}
+For every $\delta>0$ there exist a finite set
+$\mathcal P$ of primes and $\epsilon>0$ with the
+following property for all sufficiently large $N$.
+If $A\subseteq[N]$ has at least $\delta N$ elements,
+there are two distinct $p,p'\in\mathcal P$ for which
+\[
+             |\{a\ge1:\ pa,p'a\in A\}|\ge\epsilon N .
+\]
+One may start with any finite set of primes with
+$\sum_{p\in\mathcal P}1/p$ sufficiently large
+in terms of $\delta$.
+\end{lemma}
+
+\begin{proof}
+Write $K=\sum_{p\in\mathcal P}1/p$. The function
+$\sum_{p\in\mathcal P}\one_{p\mid m}$ on $[N]$
+has mean $K+o(1)$ and variance at most $K+o(1)$
+by counting modulo the finitely many products.
+Thus
+\[
+       \sum_{a\le N}\sum_{p\in\mathcal P}\one_A(pa)
+             \ge N(\delta K-\sqrt K-o(1)).
+\]
+If $\delta K-\sqrt K>2$, summing the number of
+ordered distinct pairs at each $a$ gives at least
+$N$ for large $N$. Pigeonhole the pair.
+\end{proof}
+
+\begin{lemma}\label{lem:haarforest}
+Two large subgroups of $D$ have a common element
+different from one.
+\end{lemma}
+
+\begin{proof}
+For each large $H$, any prime set meeting each
+coset of $H$ at most once has finite reciprocal
+sum. Indeed for arbitrarily large $N$ some coset
+of $H$ contains at least $\delta N$ integers of
+$[N]$ for a fixed $\delta>0$, since maximal coset
+mass bounds the collision probability from above.
+A finite subset of primes with sufficiently large
+reciprocal sum therefore gives a contradiction by
+Lemma~\ref{lem:haarprime}.
+
+For subgroups $H,H'$ make a bipartite graph joining
+$pH$ to $pH'$ for every prime $p$. A cycle, including
+two parallel edges, yields a nontrivial element
+of $H\cap H'$ by taking the quotient of alternate
+products of primes. Nontriviality follows from
+unique factorization. Otherwise each component is
+a tree. Root each component and assign each edge
+to its endpoint further from the root. This partitions
+the primes into two sets, the first meeting each
+$H$ coset at most once and the second meeting each
+$H'$ coset at most once. This contradicts divergence
+of the sum of reciprocal primes.
+\end{proof}
+
+For a representation $U$ on a rational vector
+space, the decomposition into the three weights
+$-1,0,1$ over a large subgroup is therefore unique,
+even among decompositions using different large
+subgroups. Indeed the two subgroups have a common
+$d\ne1$ and the three eigenvalues of $U_d$ in
+question are distinct.
+
+% Simplification worker, 2026-12-30 18:52 UTC.
+\section{A uniform algebraic inverse}
+
+Let $U$ be any representation of $D$ by rational
+linear automorphisms of a rational vector space $V$.
+For $x,y\in V$ use the definition of $B$ from
+Section 1 with these vectors in place of $\xi,\eta$.
+
+\begin{proposition}\label{prop:haarrectangle}
+For arbitrary lists $a_m,b_n\in V$, even varying with $N$,
+and fixed $x,y$ one has
+\[
+ \Pr\left\{
+ \begin{array}{l}
+       m/n\notin B,\\
+       a_m+b_n+
+              \dfrac{m-n}{m+n}(U_m x+U_n y)=0
+ \end{array}\right\}=o(1).
+\]
+\end{proposition}
+
+\begin{proof}
+Suppose a sequence of sets of successful pairs
+$\mathcal G\subseteq[N]^2$ has density bounded below.
+Choose two distinct references $n_0,n_1$ and two
+distinct references $m_0,m_1$ such that the common
+neighbours $M$ of the former and $N'$ of the latter
+retain $\gg N^2$ successful pairs in $M\times N'$.
+Indeed retain edges both of whose endpoints have
+degree at least $\delta N$ for a sufficiently small
+fixed $\delta>0$. Choosing the references independently
+uniform keeps each such edge with probability at
+least $\delta^4$, and repetitions cost $o(1)$ in
+density.
+
+Multiply the equation of the proposition by $m+n$,
+obtaining
+\[
+ m(a_m+U_m x)+n(a_m-U_m x)+
+ m(b_n+U_n y)+n(b_n-U_n y)=0.
+\]
+Subtracting at $n_0,n_1$ then using either one
+of the equations shows that for every $m\in M$
+\[
+        a_m-U_m x=m d+e_0,\qquad a_m+U_m x=f+g/m
+\]
+for some fixed vectors at this scale. In the same
+way for all $n\in N'$,
+\[
+        b_n+U_n y=n h+j,\qquad b_n-U_n y=k+l/n .
+\]
+Substitution on retained edges gives
+\[
+    mn(d+h)+m(f+j)+n(e_0+k)+g+l=0 .
+\]
+All four coefficients vanish since a nonzero
+bilinear polynomial of this form has at most $2N$
+zeros. Consequently, with common vectors
+$X_0=(f-e_0)/2$, $X_+=-d/2$, $X_-=g/2$,
+\begin{equation}\label{eq:haarcommon}
+ \begin{aligned}
+       U_m x &= X_0+m X_++m^{-1}X_-
+                                            &&(m\in M),\\
+       U_n y &=-X_0+n X_++n^{-1}X_-
+                                            &&(n\in N').
+ \end{aligned}
+\end{equation}
+
+The proof of Lemma~\ref{lem:haarprime}, with the
+mean count larger than three and ordered triples
+in place of pairs, gives three distinct primes
+$p_1,p_2,p_3$ and a set $A\subseteq[N]$ of density
+bounded below with $p_i A\subseteq M$ for all
+three primes. For $u,v\in A$ put $r=u/v$.
+Apply $U_r$ to \eqref{eq:haarcommon} at $m=p_i v$
+and compare with $m=p_i u$. The resulting system is
+\[
+       \sum_{\sigma=-1}^1 (p_i v)^\sigma
+                    (U_r X_\sigma-r^\sigma X_\sigma)=0
+                                      \qquad(i=1,2,3).
+\]
+Its matrix is invertible by the Vandermonde
+determinant. Thus
+\[
+                   U_r X_\sigma=r^\sigma X_\sigma
+                                        \qquad(r\in A/A).
+\]
+A second use of Lemma~\ref{lem:haarprime} on $A$
+shows that $A/A$ contains some fixed $r_0\ne1$
+along a subsequence.
+
+For every $m\in M$ the three vectors
+$m^\sigma U_m^{-1} X_\sigma$ sum to $x$ and
+belong to the respective $r_0^\sigma$ eigenspaces
+of $U_{r_0}$. Hence they are independent of $m$
+and of the scale along the subsequence. Denote
+them by $x_\sigma$. Similarly the decomposition
+of $y$ in \eqref{eq:haarcommon} gives fixed
+$y_\sigma$, with the minus sign at weight zero.
+All these vectors transform with their respective
+weights for every $r\in A/A$ at every scale of
+the subsequence, since the operators commute.
+Their common subgroup of such transformations
+is large by the lower bound on $|A|/N$.
+The two identities in \eqref{eq:haarcommon} now
+put $m/n$ in $B$ for every $m\in M,n\in N'$.
+This contradicts the retained successful edges.
+\end{proof}
+
+% Simplification worker, 2026-12-30 18:52 UTC.
+\section{Proof and extensions}
+
+\begin{proof}[Proof of Theorem~\ref{thm:haarmain}]
+The space of continuous homomorphisms $Y\to L$
+is a rational vector space, using the rational
+action on $L$. Uniqueness follows from
+Lemma~\ref{lem:haarforest}. The defining conditions
+for $B$ make it, whenever nonempty, a coset of
+the group acting on the three components of $\xi$
+by the prescribed weights. This group is large.
+The zero components in the sum cancel on $B$ and
+the other two give \eqref{eq:haarbalance} by
+substitution.
+
+The dual group $\widehat Y$ of continuous circle
+characters is torsion-free by connectedness.
+View it in $V=\widehat Y\otimes_{\Z}\Q$, with
+$U_d$ acting by composition with $S_d$. Evaluating
+a homomorphism $\xi:Y\to L$ at any fixed
+$q\ne0$ embeds the space of such homomorphisms
+rationally linearly and equivariantly into $V$.
+Indeed all other evaluations are forced by
+rational multiples of this one, by torsion-freeness.
+Any decomposition in $V$ of an evaluated
+homomorphism comes from one among homomorphisms.
+Each component is obtained by the rational
+polynomial spectral projection using the three
+distinct eigenvalues of $U_d$ for some $d\ne1$
+in the large subgroup.
+
+Put $x=\xi(\cdot)(q)$, $y'=\eta(\cdot)(q)$
+in $V$ and let
+\[
+          Z_{mn}=\frac{m-n}{m+n}(U_m x+U_n y')
+                                      \in\widehat Y .
+\]
+To prove \eqref{eq:haarconditional}, choose a
+scalar mask $c_{mn}$ of modulus at most one,
+supported on $m/n\notin B$, to realize the
+absolute values. At each state of the extension
+apply the box inequality in $m,n$ to remove both
+endpoint factors. Indeed for one-bounded $F_m,G_n$
+and any matrix $K$,
+\[
+      |\E_{m,n}F_m G_n K_{mn}|^4
+         \le \E_{m,m',n,n'}K_{mn}
+                   \overline{K_{m'n}K_{mn'}} K_{m'n'}
+\]
+by two applications of Cauchy--Schwarz. Integrate
+this bound with $K_{mn}=c_{mn} e(Z_{mn}(y))$,
+using Jensen's inequality. Orthogonality on $Y$
+bounds the fourth power in question by
+\[
+     \Pr\{m/n\notin B,\
+          Z_{mn}-Z_{m'n}-Z_{mn'}+Z_{m'n'}=0\}.
+\]
+For each fixed $m',n'$ this probability is $o(1)$
+uniformly by Proposition~\ref{prop:haarrectangle},
+since the last three terms are the sum of a
+row function and a column function. This proves
+\eqref{eq:haarconditional}. The assertion on
+conditional laws follows by testing continuous
+products of all observations against every
+nontrivial character of $L$ and using Fourier
+uniqueness.
+\end{proof}
+
+Conversely a coset of a large subgroup is sampled
+with positive upper probability. Indeed to sample
+the coset $(a/b)H$ use $m=a u,n=bv$ whenever
+$u/v\in H$ and enlarge the ambient bound by
+$\max(a,b)$. Thus \eqref{eq:haarbalance} gives
+a genuine obstruction to \eqref{eq:haarconditional}
+without the restriction off $B$, by testing with
+the corresponding inverse characters at the endpoints.
+
+\subsection*{Empirical distributions}
+
+Whenever at least one of $\xi_+,\xi_-$ is nonzero,
+the empirical distributions
+$\E_{m\le N}\delta_{\xi(S_m y)}$ converge in
+probability to Haar on $L$. Indeed the stabilizer
+of $\xi$ fixes each component by the polynomial
+spectral projections. It cannot be large by
+Lemma~\ref{lem:haarforest}, since any nontrivial
+element of its intersection with the weight
+subgroup would force both nonzero-weight components
+to vanish. For each nonzero $q$ the expected
+squared empirical Fourier coefficient is precisely
+the probability of $m/n$ in this stabilizer,
+by orthogonality and injectivity of evaluation.
+This tends to zero and proves the assertion.
+
+In particular the examples in Section 1 are diffuse
+even modulo the local subgroup
+\[
+ E_1=\left\{q\mapsto q z_\infty+\sum_p\{q z_p\}_p\bmod1:
+                   z\in\mathbb A,\quad
+              \sum_{p:\ z_p\notin p\Z_p}1/p<\infty\right\}.
+\]
+Indeed Haar on $L$ is obtained by $z_\infty$
+uniform in $[0,1)$ and independently $z_p$ Haar
+on $\Z_p$, by testing nonzero rational frequencies.
+Representatives in the adeles differ by a signed
+diagonal rational. For each fixed rational the
+primes with $z_p$ agreeing with it modulo $p$
+have almost surely finite reciprocal sum, by the
+expectation bound $\sum_p p^{-2}$, ignoring the
+finitely many primes of its denominator. Thus
+$E_1$ and every one of its translates are Haar
+null.
+
+% Simplification worker, 2026-12-30 18:53 UTC.
+\subsection*{Local perturbations}
+
+One may add arbitrary measurable $E_1$-valued
+terms to either homomorphism without altering
+\eqref{eq:haarconditional}. On $B$ one adds to
+\eqref{eq:haarbalance} the original sum phase of
+the two perturbations. To justify the first statement,
+write $z(y)$ for the unique lift of one perturbation
+having summable exceptional reciprocals. This lift
+is Borel by injectivity of the adelic parametrization
+on that Borel domain and the Borel inverse theorem.
+For $q$ fixed and $p$ sufficiently large, the
+$p$-part of
+\[
+           q\,\frac{m-n}{m+n}\,z(S_m y)
+\]
+is integral unless $p^2\mid m+n$ or both $p\mid m+n$
+and $z_p(S_m y)\notin p\Z_p$. The lift at $S_m y$
+has its original law independently of the integer
+pair. The tails of these exceptions have probability
+tending to zero uniformly in $N$, since
+$\Pr(p^j\mid m+n)\le 2/p^j$ and we can integrate
+the minimum of the tail bound and one. The other
+endpoint is identical. At the remaining finitely
+many primes truncate the valuations of $m+n$ and
+the lifts on compact sets, at arbitrarily small
+probability cost. The real ratio is bounded. By
+uniform continuity of the local pairings, for each
+accuracy the perturbing exponentials are therefore
+approximated in mean by finite sums of products
+\[
+           A(m,n)\,F(S_m y)\,G(S_n y)
+\]
+with bounded factors and $F,G$ fixed. This proves
+the assertion by \eqref{eq:haarconditional}. The
+same argument works on each pair of cells of
+countably valued choices of homomorphisms, up to
+local perturbations, inserting their cell indicators
+in the two endpoint tests.
+
+% Simplification worker, 2026-12-30 18:58 UTC.
+\section{A different obstruction on disconnected compact groups}
+
+The following example was suggested by the verification
+worker. It illustrates why connectedness is material
+even with homomorphic labels. Take the additive group
+$Y=\prod_{p>2}\Z_p$ with Haar probability and
+\[
+          (S_d z)_p=[d]_p^3 z_p,\qquad
+           [d]_p=d p^{-v_p(d)}\in\Z_p^\times .
+\]
+These are continuous group automorphisms.
+Put $\xi=\eta=\pi(0,(z_p)_p)$ using the adelic map
+in the definition of $E_1$, with $z_2=0$.
+This is a continuous homomorphism.
+For each $d\in D$ the difference
+$\xi\circ S_d-d^3\xi$ is local since all coordinates
+at primes avoiding $d$ agree. Thus the weight in
+the quotient by $E_1$ is three.
+
+No decomposition of Section 1 exists. Indeed at
+any fixed $d\ne1$ the identity required for such
+a decomposition would imply
+\[
+        (U_d-d^{-1})(U_d-1)(U_d-d)\xi=0 .
+\]
+At an odd prime avoiding $d$ the input coordinate
+$z_p$ then has coefficient
+$(d^3-d^{-1})(d^3-1)(d^3-d)$, a nonzero rational.
+Taking $z$ supported at this prime and testing at
+a large enough power of $1/p$ contradicts the
+identity.
+
+For every fixed $z$ the empirical distribution of
+$\xi(S_m z)$ converges to that of
+$\pi(0,(u_p^3 z_p)_p)$ with independent Haar
+units $u_p$. Indeed the unit parts $[m]_p$ become
+independent Haar units at any finite set of primes,
+by truncating valuations and counting classes.
+For almost every $z$ the primes with $z_p$ not a
+unit have finite reciprocal sum by the expectation
+bound $\sum_p p^{-2}$. For such $z$ two independent
+draws from the limiting distribution have difference
+in $E_1$ with probability zero. At primes with
+$z_p$ a unit, the probability that the difference
+of the two coordinates agrees modulo $p$ with any
+fixed rational avoiding $p$ in its denominator
+is at most $3/(p-1)$. The same summable expectation
+argument as before applies. Thus the endpoint laws
+are empirically diffuse modulo $E_1$.
+
+Nevertheless $W$ is determined in the limit by
+the two endpoint states and $(m,n)$ in the profinite
+integers. In fact at any odd prime with $p\Vert m+n$
+and $p\nmid mn$, the two input unit residues
+are negatives, and their cubes sum to zero modulo
+$p$. If $p$ divides both integers and $p\Vert m+n$,
+the ratio itself is integral at $p$.
+Consequently for each fixed $q$ the large-prime
+terms in $W(q)$ vanish outside a set of probability
+at most $2\sum_{p>K}p^{-2}$ for sufficiently large
+$K$. The remaining terms, after cutting off high
+valuations of $m+n$, are functions of fixed finite
+residues of $m,n$ and of the two endpoint states.
+This proves the graph assertion in any limiting
+law, by first fixing the cutoffs and then removing
+them. Any odd integer exponent at least three gives
+the analogous example with the obvious adjustment
+of the root bound.
+\end{document}

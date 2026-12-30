@@ -1888,4 +1888,292 @@ the tolerance can be sent to zero. Bounded sample
 weights preserve the stated graph and support
 claims by domination.
 \end{proof}
+% Verification worker, 2026-12-30 18:53 UTC.
+% Append to linear-labels.tex after thm:llempiric.
+\section{Cosets with a moving target at each endpoint}
+\label{sec:llshifted}
+
+Let $x=S_m z,\ y=S_n z$ with $m,n$ independent uniform on $[N]$.
+For four arbitrary measurable labels $\xi,\eta,F,G$ in $L$ set
+\[
+ \begin{gathered}
+   A=\xi+F,\qquad B=\eta-G,\qquad C=\xi-F,\qquad D'=\eta+G,\\
+   Z=W-F(x)-G(y)
+     =\frac{m(C(x)+B(y))-n(A(x)+D'(y))}{m+n}.
+ \end{gathered}
+\]
+Here $G$ denotes a label. All brackets in this section reduce
+modulo $E_1$. A fixed additional target can be included in $F$.
+We study the portion $E=\{Z\in E_1\}$ of any full-square limiting
+law. As before the endpoint marginal laws are fixed, so that
+countably many further measurable observations there can be
+retained.
+
+For a weight $s$ say a class belongs to $U_s$ when its graph point
+is in the support of Section 6, using the rational span of its
+translates. Joint spans of countably many labels are also allowed.
+In particular one can test whether a class is a sum of two
+classes of different weights in a larger bundle.
+
+\begin{theorem}\label{thm:llshifted}
+There are measurable labels $a,c$ on the first endpoint and $b,d$
+on the second such that on $E$ almost surely
+\begin{align*}
+ [a(x)],[b(y)]&\in U_1, & [c(x)],[d(y)]&\in U_{-1},\\
+ [A(x)-a(x)]&=-[D'(y)-d(y)],&
+ [C(x)-c(x)]&=-[B(y)-b(y)] .
+\end{align*}
+All four remainders in the last line belong to $U_0$ individually
+on their respective endpoints. The classes of these decompositions
+are unique on the part of each endpoint seen by $E$.
+Moreover, retain the limits of
+\[
+       Z_+=\frac{m b(y)-n a(x)}{m+n},\qquad
+       Z_-=\frac{m c(x)-n d(y)}{m+n}.
+\]
+Both are local on $E$. Conversely the two remainder equalities
+together with locality of $Z_+,Z_-$ imply $E$.
+These implications persist on subsamples of bounded density.
+\end{theorem}
+
+For instance, a local limit of $(m\eta(y)-n\xi(x))/(m+n)$
+requires $[\xi(x)],[\eta(y)]\in U_1$ at the two endpoints,
+without taking the quotient by $U_0$. This follows by taking
+$F=\xi,\ G=-\eta$, so that $C=D'=0$. Similarly the reversed
+weight requires $U_{-1}$. The theorem separates the two
+surviving scalar tests. It does not assert their locality from
+membership in the supports alone.
+
+\subsection*{Two elementary support properties}
+
+First, passing to a larger invariant counting bundle preserves
+the supports on the original subbundle. Restriction and extension
+by zero commute with the action. Likewise on pulling a bundle back
+to a probability-preserving extension, each support pulls back
+exactly. One inclusion follows by lifting the functions. For the
+other use the nonnegative vectors covering the support in
+Lemma~\ref{lem:llsupport}. Conditional expectation back to the
+original bundle sends these to nonnegative pretentious vectors
+since it intertwines the representations. They vanish on the
+complement of the original support, so the original vectors on
+the extension vanish on its inverse image. Also, under a quotient
+map of bundles the image of each $U_s$ lies in the new $U_s$,
+by taking the fibre $\ell^2$ norm on each inverse image as in
+Lemma~\ref{lem:llsupport}.
+
+Second, on a probability-preserving system with action $T$ let
+$E$ be an event and $w_i$ a finite list of class sections in
+possibly different bundles, with $w_i\in U_{s_i}$ on $E$.
+For $r\in D$ write
+\[
+    E_r=E\cap T_r^{-1}E
+          \cap\bigcap_i\{w_i\circ T_r=r^{s_i}w_i\}.
+\]
+Then $\bigcup_{r\ne1} E_r$ covers $E$ up to null sets.
+Furthermore, if $v\circ T_r=r^s v$ on every $E_r$ for
+one more class section $v$, then $v\in U_s$ on $E$.
+
+Indeed over every positive-measure subset $E'\subset E$ the
+joint graph indicator of the $w_i$ has nonzero pretentious
+projection. It pairs positively with one product of the
+nonnegative covering vectors, which has pretentious spectrum by
+the product argument of Lemma~\ref{lem:llsupport}. Thus the
+upper limit of the squared norm of its ordinary interval means is
+positive, by the grid test of Section 5. This counts pairs of
+visits to $E'$ with matching classes at their specified weights.
+The equal-index pairs contribute $o(1)$, proving coverage. Every
+counted pair also matches $v$ at weight $s$ under the additional
+hypothesis. Taking $E'$ where $v$ is off $U_s$ would contradict
+the vanishing squared norm of the corresponding interval means
+for the graph of $v$ alone.
+% Verification worker, 2026-12-30 18:52 UTC.
+\subsection*{The first quotient and the weight-zero case}
+
+Use endpoint bundles $V$ containing all four label classes and
+their translates. Write $\bar V=V/U_0(V)$ and use overbars for
+images there. On $E$ we have almost surely
+\begin{equation}\label{eq:llshiftedfirst}
+   \bar A(x),\bar B(y)\in U_1(\bar V),\qquad
+   \bar C(x),\overline{D'}(y)\in U_{-1}(\bar V).
+\end{equation}
+In addition, on the portion of $E$ where all four original
+classes are in $U_0$,
+\begin{equation}\label{eq:llshiftedzero}
+            [A(x)+D'(y)]=[C(x)+B(y)]=0 .
+\end{equation}
+Conversely \eqref{eq:llshiftedzero} implies $E$ without any
+support hypothesis.
+
+To see the first assertion, repeat the two-row, three-column
+argument of Section~\ref{sec:linslope}. In \eqref{eq:linslope}
+keep the original $Y_i,Y_j$ and replace the right side by
+\[
+           (j-i)[A(x_j)-B(y_i)]
+\]
+on the edges, where $x_j,y_i$ are the corresponding endpoints.
+Indeed $W=F(x_j)+G(y_i)$ modulo $E_1$ there.
+Thus three columns obey the affine relation for $[A]$ in place
+of $[\xi]$. Marking the first endpoint as in the proof of
+Theorem~\ref{thm:llboth} and using Theorem~\ref{thm:llflag}
+gives the assertion for $A$. The use of a larger $V$ does not
+change the test, since the original quotient embeds in the
+larger quotient by the first support property. Interchanging the
+endpoints and negating $Z$ gives the assertion for $B$.
+Passing to the inverse action with the change of sample variables
+in Theorem~\ref{thm:llboth} negates $W$, and thus interchanges
+$A,C$ and $B,D'$ upon also negating the targets. This proves
+\eqref{eq:llshiftedfirst}.
+
+When $[A(x)]\in U_0$, the very same three-column relation gives
+the conclusion of Lemma~\ref{lem:llanchor} for $A$ on $E$.
+Indeed the contradiction in that proof uses only the marked
+three-column relation and membership in $U_0$, via
+Theorem~\ref{thm:llcompact}. The case $[A]=0$ uses the direct
+compact restriction there. This works at each of the other
+three positions too. For $C,D'$ the anchor cells obtained with
+the inverse action also have the ordinary forward conclusion
+about the independent reference index. The Gram fields are
+identified by $v'_d\mapsto v_{1/d}$, which fixes $v_1$ and
+intertwines the two representations after inversion. Inversion
+preserves the pretentious projection, hence also all the
+functions $a_\phi$ defining the cells in that lemma.
+
+Retain limits of the empirical joint laws of $(A,C)$ at the
+first endpoint and $(B,D')$ at the second. As in the last
+paragraph of Theorem~\ref{thm:llempiric}, on the indicated
+portion of $E$ each sampled class has positive mass for its
+own empirical marginal. The sampled pair of classes at either
+endpoint then has positive mass for its joint empirical law
+almost surely. In fact condition on the empirical laws before
+restricting to $E$. The sampled pair has the indicated law, and
+there are only countably many positive-mass classes in each
+marginal. Their products of joint mass zero have null union.
+Consequently $(A+C)/2=\xi$ and $(B+D')/2=\eta$ have positive
+empirical class mass at the two endpoints. All these assertions
+are measurable by the Borel class relation.
+
+Now apply Theorem~\ref{thm:llempiric}. On this empirical event,
+unless $\xi(x)+\eta(y)$ is local, $W$ is Haar conditional on
+the endpoints and both empirical laws. It then gives no mass
+to $F(x)+G(y)+E_1$. Indeed $E_1$ is Haar null. In the real
+and integral finite representation of Haar measure the finite
+coordinates are independent Haar, and for each fixed rational
+adjustment the reciprocal sum over primes hitting $p\Z_p$
+is finite almost surely by summability of $p^{-2}$. Take a
+countable union over the adjustments. Thus on our portion of
+$E$, both $\xi(x)+\eta(y)$ and $W$ are local, so $F(x)+G(y)$
+is local as well. This gives \eqref{eq:llshiftedzero}.
+Conversely that identity gives locality of both endpoint sums
+by adding and subtracting, and Theorem~\ref{thm:llempiric}
+again gives locality of $W$.
+% Verification worker, 2026-12-30 18:53 UTC.
+\subsection*{Separating the weights by two differences}
+
+Extend the limiting law to a probability system $\Omega$ by
+keeping all $Z_r$, obtained by replacing $z$ by $S_r z$,
+$r\in D$. The action $T_t$ sends $x,y$ to $S_t x,S_t y$ and
+$Z_r$ to $Z_{rt}$. This preserves the law by invariance at every
+finite size. One can realize the action by recording the full
+countable orbit names of the two endpoints in compact models.
+Their fixed marginal laws identify the resulting names with
+actual orbits almost surely. Work on the counting bundle
+$V$ of the joint span at $x,y$ over $\Omega$. By the first
+support property both endpoint bundles embed, also after
+quotienting by $U_0$. Put
+\[
+        X=[A(x)+D'(y)],\qquad Y=[C(x)+B(y)] .
+\]
+Use $E_r$ from the second support property for $E=\{Z_1\in E_1\}$
+and the four sections in \eqref{eq:llshiftedfirst}, with the
+specified weights on the quotient.
+
+Fix $r,t\in D$. On $E_r\cap T_t^{-1} E_r$ where the four
+sections also match at $t$, we have
+\begin{equation}\label{eq:llshiftedmixed}
+ (T_r-r)(T_t-t^{-1})X=(T_r-r^{-1})(T_t-t)X=0
+\end{equation}
+and likewise for $Y$, with pullbacks on functions.
+Indeed all four corners are in $E$ and the quotient classes
+match at $r,t,rt$. Apply either mixed difference to all four
+labels using their endpoint actions. Each resulting class
+lies in $U_0$ on its own endpoint, since one factor kills
+the corresponding weight on this rectangle modulo $U_0$.
+The new $Z$ is the very same difference on the $Z_d$ by
+linearity at finite sizes, so is local on this event.
+Equation~\eqref{eq:llshiftedzero} applied to the new labels
+gives the desired two equalities. Here any four labels are
+allowed, since $\xi,\eta,F,G$ are recovered by half-sums
+and half-differences. All extra endpoint tests in these
+applications can be retained, since only countably many
+$r,t$ are involved.
+
+For fixed $r\ne1$ use the second support property on $E_r$
+with the same four quotient sections and varying $t$.
+By \eqref{eq:llshiftedmixed} this gives
+\[
+         (T_r-r)X\in U_{-1}(V),\qquad
+         (T_r-r^{-1})X\in U_1(V)
+                      \quad\text{on }E_r .
+\]
+Their difference is $(r-r^{-1})X$. Since these $E_r$ cover
+$E$, we conclude on $E$ that
+\[
+       X=X_++X_-,\qquad Y=Y_++Y_-,
+      \qquad X_\pm,Y_\pm\in U_{\pm1}(V).
+\]
+The sums are unique by Lemma~\ref{lem:llsupport} and measurable
+by enumeration. Their images in $\bar V$ are again of the
+indicated weights. Uniqueness in that quotient gives
+\[
+ \overline{X_+}=\bar A(x),\quad
+ \overline{X_-}=\overline{D'}(y),\quad
+ \overline{Y_+}=\bar B(y),\quad
+ \overline{Y_-}=\bar C(x).
+\]
+In particular $[A(x)]$ is a sum of $X_+$ and a class in $U_0(V)$,
+and similarly for the three other labels.
+% Verification worker, 2026-12-30 18:53 UTC.
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:llshifted}]
+Take two conditionally independent copies of $\Omega$ over $x$,
+with their joint class span. On the event where both copies
+are in $E$, the two decompositions of $[A(x)]$ into weights
+$1,0$ agree by the support properties and
+Lemma~\ref{lem:llsupport}. Hence the class $X_+$ on $E$ has
+a representative $a(x)$ depending only on $x$. Explicitly,
+realize the conditional law on $E$ over $x$ using one
+independent uniform variable, wherever the conditional
+probability of $E$ is positive. Take an $L$-valued representative
+of $X_+$ by enumeration. For almost every fixed choice of the
+uniform variable its resulting value at $x$ represents $X_+$
+almost surely on $E$, by Fubini and the Borel class relation.
+Use zero on the rest of the endpoint. We may adjoin this label
+and its translates to the bundles. Restricting back to the
+endpoint by the first support property shows that $[a(x)]\in U_1$
+and $[A(x)-a(x)]\in U_0$ on the required portion of the endpoint.
+
+Do the same for $Y_-$ over $x$, and for $Y_+,X_-$ over $y$,
+obtaining $c,b,d$ respectively. The two remainder equalities
+follow from $X=X_++X_-$ and $Y=Y_++Y_-$. Each decomposition
+is unique by the disjoint supports for distinct weights,
+even on adjoining any other proposed representatives.
+
+Finally retain the limits of $Z_+,Z_-$ and all their translates,
+using the same construction of a probability system as above.
+Write $Z_0=Z-Z_+-Z_-$, the expression with the four remainders.
+The converse in \eqref{eq:llshiftedzero} makes $Z_0$ local on
+$E$, so $Z_++Z_-$ is local there. Use now the second support
+property on $E$ for the four actual classes of $a,b,c,d$ at
+the two endpoints. On a return with $r\ne1$,
+\[
+      T_r Z_+-rZ_+\in E_1,\qquad
+      T_r Z_--r^{-1}Z_-\in E_1 .
+\]
+Indeed each involves only local endpoint differences, and the
+converse in \eqref{eq:llshiftedzero} applies. Thus $rZ_++r^{-1}Z_-$
+is also local on that return. Inverting the two equations over
+$\Q$ proves locality of both parts there, hence on $E$ by
+coverage. The converse follows by adding the three local terms.
+All statements hold under bounded subsampling by domination,
+passing first to a joint full-square limit if necessary.
+\end{proof}
 \end{document}

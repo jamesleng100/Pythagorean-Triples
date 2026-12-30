@@ -1,0 +1,98 @@
+% Simplification worker, 2026-12-30 19:06 UTC.
+% Optional argument following rr-semigroup, independent of the slope-change step.
+\subsection{Clearing the denominators on a fixed head}
+\label{sec:rrnormalize}
+
+Here is an evaluation which uses rigidity on only the
+two legs. Take bounded $L^2$ vectors $f_i$ on the corrected
+pretentious factor and set $(h_1,h_2,h_3)=(A r,B r,-C r)$
+with $r\in\Q^\times$. Assume $f_i\in\rig_{h_i}$ for
+$i=1,2$. For $L$ exceeding all primes of the fixed
+coefficients take a positive cylinder event $E_L$ in the
+real slope and its coordinates through $L$, with boundary
+of measure zero, requiring
+\[
+     |d_i-1|_\infty\le1/L,\qquad
+     |d_i-1|_p\le p^{-L}\quad (p\le L,\ i=1,2).
+\]
+Such cylinders exist by taking small neighbourhoods of
+the common rational slope $\alpha/(1+\beta)$. Use the
+same cylinder to condition the actual samples.
+
+\begin{lemma}\label{lem:rrnormalize}
+For these conditional samples,
+\[
+ \lim_{L\to\infty}\limsup_{N\to\infty}
+ \E_N\left(
+       \left|\int\prod_{i=1}^3 V_{d_i}^{h_i}f_i
+                          -\int f_1f_2f_3\right|
+                                         \ \middle|\ E_L\right)=0 .
+\]
+\end{lemma}
+
+\begin{proof}
+Put $x_\infty=1$ and
+\[
+               x_p=p^{-\min_{i=1,2,3}v_p(d_i)} .
+\]
+This is a positive pure valuation id\`ele since $d_3=1$.
+It is trivial through $L$. Each $x d_i$ has the form
+$z_i u_i$ with $z_i$ a positive pure valuation supported
+above $L$ and $u_i\in\mathbb H$ tending uniformly to one
+as $L$ grows. The square identity
+$\sum_i h_i d_i^2=0$ and \eqref{eq:rrlift} give the exact
+identity
+\[
+         \int\prod_i V_{d_i}^{h_i}f_i
+                   =\int\prod_i V_{x d_i}^{h_i}f_i ,
+\]
+by composing the entire first integrand with $S_x$.
+
+Draw $I=I(\theta)$ independently of the actual samples.
+The conditional probability that any $z_i$ meets $I$
+has upper limit $O(1/L)$ as $N\to\infty$.
+Indeed for $p>L$ a nonzero valuation requires a zero
+modulo $p$ of one of $m,n,m-n,m+n,m^2+n^2$.
+Its unconditional probability is $O(1/p)$ uniformly in
+$N$ by the counts in \signed, Section 8. For each fixed
+$p>L$ its limiting conditional probability has the same
+bound with the original constant, by independence of
+the limiting prime coordinate from the cylinder data.
+For the norm one can take the event of a nonzero
+valuation of a leg itself, since common factors of $m,n$
+cancel and the remaining valuations are functions of
+the projective slope. The same applies to the two linear
+numerators. To pass through the infinite sum, for fixed
+$L$ use the summable majorant
+$O(1/(\nu(E_L)p^2))$ for the intersection probabilities,
+where the second power uses the independent $I$.
+Only after taking the $N$ limit do we send $L$ to infinity.
+
+Thus \eqref{eq:rrrig} and bounded convergence over $I$
+give, in the indicated successive conditional means,
+\[
+      \|V_{z_i}^{h_i}f_i-f_i\|_2\to0\quad(i=1,2),
+             \qquad
+      \|V_x^{-h_3}(f_1 f_2)-f_1 f_2\|_2\to0 .
+\]
+For the last assertion use Lemma~\ref{lem:rrproducts}
+and $x=z_3$. To include the units and real part in the
+first two assertions, the order of multiplication is
+\[
+           V_{zu}^h=\expo_h((z^2-1)C_u)\,V_u^h V_z^h .
+\]
+As $u\to1$ in $\mathbb H$, the multiplier tends strongly
+to one uniformly over all positive pure valuations $z$,
+because $z^2-1$ has zero real coordinate and integral
+finite coordinates and $C_u\to0$ locally in adelic measure.
+Also $V_u^h\to\id$ strongly. Apply these to the fixed vector,
+using unitarity to bound the error of replacing $V_z^h f$
+by $f$. This proves the first two assertions with $x d_i$
+in place of $z_i$.
+
+Finally replace the two translated legs by $f_1,f_2$,
+then their product by $V_x^{-h_3}(f_1 f_2)$.
+The errors tend to zero by Cauchy--Schwarz and the
+uniform supremum bounds. The last expression integrates
+against $V_x^{h_3}f_3$ to exactly $\int f_1f_2f_3$.
+\end{proof}

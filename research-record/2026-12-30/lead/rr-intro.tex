@@ -1,0 +1,165 @@
+% 2026-12-30. Recurrence on rational right triangles.
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype}
+\usepackage{enumitem,xcolor,hyperref}
+\definecolor{deepblue}{HTML}{184975}
+\hypersetup{colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+ pdftitle={Multiplicative recurrence for square coefficients}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\moving}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/12e66783745fd26f8592c0b4d6cc90e75db5cd8a/moving-labels.pdf}{[M]}}
+\newcommand{\adelic}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/12e66783745fd26f8592c0b4d6cc90e75db5cd8a/adelic-lift.pdf}{[A]}}
+\newcommand{\notebook}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/12e66783745fd26f8592c0b4d6cc90e75db5cd8a/pythagorean-triples.pdf}{[N]}}
+\newcommand{\station}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/12e66783745fd26f8592c0b4d6cc90e75db5cd8a/stationary-descent.pdf}{[S]}}
+\newcommand{\HH}{\mathscr H}
+\newcommand{\PP}{\mathscr P}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\procyc}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/12e66783745fd26f8592c0b4d6cc90e75db5cd8a/procyclic.pdf}{[P]}}
+\newcommand{\concen}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/12e66783745fd26f8592c0b4d6cc90e75db5cd8a/concentration.pdf}{[C]}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\A}{\mathbb A}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\U}{\mathbb U}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\signed}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/12e66783745fd26f8592c0b4d6cc90e75db5cd8a/signed-profiles.pdf}{[D]}}
+\newcommand{\HHc}{\mathscr H_c}
+\newcommand{\WW}{\mathcal W}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\expo}{\mathrm e}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\kk}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/12e66783745fd26f8592c0b4d6cc90e75db5cd8a/inverse-colours.pdf}{[K]}}
+\newcommand{\inp}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/12e66783745fd26f8592c0b4d6cc90e75db5cd8a/individual-inputs.pdf}{[I]}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Idel}{\mathbb I}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Tri}{\mathcal T}
+\newcommand{\rig}{\mathscr R}
+\newcommand{\Val}{\mathscr V}
+\newcommand{\ang}{\mathscr A}
+\newcommand{\prf}{\mathsf P}
+\title{Multiplicative recurrence for square coefficients}
+\author{Research draft prepared with OpenAI Codex}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $a,b,c$ be positive integers with $a^2+b^2=c^2$.
+We propose a proof that in every probability-preserving
+multiplicative action every set of positive measure has a
+multiple return at distinct times satisfying
+$a^2x^2+b^2y^2=c^2z^2$. The key step uses changes of the
+slope at finitely many large primes to project the two leg
+coefficients separately. The resulting joining is described
+by linear progressions on compact connected abelian groups.
+This draft depends on the proposed ordinary inverse theorem
+and its companion papers. These inputs and the present proof
+await independent verification.
+\end{abstract}
+
+\section{A family of density questions}
+
+Let $D=\Q_{>0}^{\times}$ act by probability-preserving
+transformations $T_q$. Use the same symbol for pullback.
+Fix relatively prime positive integers $a,b,c$ satisfying
+\[
+       A+B=C,\qquad A=a^2,\quad B=b^2,\quad C=c^2 .
+\]
+In particular the vector $(A,B,-C)$ is primitive.
+Write $\alpha=a/c$, $\beta=b/c$. We use the triangle
+$1\le n<m\le N$ with its uniform probability $\E_N$, and put
+\[
+ s=\frac{2mn}{m^2+n^2},\qquad
+ t=\frac{m^2-n^2}{m^2+n^2},\qquad
+ d_1=s/\alpha,\quad d_2=t/\beta,\quad d_3=1 .
+\]
+Thus $A d_1^2+B d_2^2=C$. The letter $B$ will also be
+used for the stationary base in the construction of a lift,
+where no confusion with the integer is possible.
+Use $\mathsf C$ for the least factor giving relative mixing
+as defined in \kk, Section 4. We write $\PP$ for the
+pretentious characters, $\mathcal P$ for their spectral
+factor, and $\chi_v$ for the character at frequency $v$
+on a compact abelian group. The spectral definitions are
+recalled in Section~\ref{sec:rrsetup}.
+
+\begin{theorem}\label{thm:rrdensity}
+If $E$ has measure $\delta>0$, then
+\begin{equation}\label{eq:rrordinary}
+ \liminf_N\E_N\mu(T_{d_1}^{-1}E\cap T_{d_2}^{-1}E\cap E)>0 .
+\end{equation}
+For pairwise distinct positive integers $x,y,z$ with
+$Ax^2+By^2=Cz^2$, the supremum of
+$\mu(T_x^{-1}E\cap T_y^{-1}E\cap T_z^{-1}E)$ is at least
+$\delta/(2L^2)$, where $L$ is any length forcing a nonconstant
+progression of length $C+1$ in every subset of $[L]$ of
+density at least $\delta/2$.
+\end{theorem}
+
+Such lengths exist by
+\href{https://www.cs.umd.edu/users/gasarch/TOPICS/vdw/tauexpsz.pdf}
+{Szemer\'edi's theorem}. For example, the equation with
+$(A,B,C)=(9,16,25)$ is included. The theorem implies a
+distinct solution in every set of positive upper multiplicative
+density. Indeed, for a set $H\subset\mathbb N$ take a weak
+limit of the empirical laws of the points
+$(\one_H(qk))_{q\in D}$ for $k$ in a multiplicative
+F\o lner sequence realizing a positive upper density, setting
+the indicator to zero outside $\mathbb N$. The limit is
+invariant under the coordinate shifts by $D$. Apply the
+theorem to the event at $1$ and use the resulting positive
+cylinder probability.
+
+For related results see
+\href{https://arxiv.org/pdf/2508.09778}{Frantzikinakis and
+Mountakis, Theorem 1.1}, on pretentious systems, and
+\href{https://arxiv.org/pdf/2607.04903}{Azevedo and Moreira,
+Theorem 1.4}, on level sets of multiplicative functions.
+Together with \kk, Theorem 22.1, the partition consequence
+would cover the Rado triples whose coefficients are squares.
+The square assumption allows the usual Pythagorean
+parametrization throughout the inverse argument.
+The density problem for $x^2+y^2=2z^2$ remains open here.
+Proposition~\ref{prop:rrbehrend} at the end shows that
+for this equation too, a power lower bound on the supremum
+would be false.
+
+\paragraph{Inputs.}
+We use the research drafts
+\notebook\ (the long notebook, especially Theorems 84.1
+and 101.1), \station\ (stationary descent),
+\signed\ (signed profiles), and \inp\ (individual inputs),
+with their notation. All bracketed references link to fixed
+versions. The goal of the present argument is a particular
+joining for a density problem. It does not require convergence
+of the original averages.
+
+\paragraph{Plan.}
+First we make the affine action on the labelled compact groups
+unambiguous and separate those labels on which the normalized
+times can return. For the resulting Fourier coefficients we
+use the signed formula of \inp. An operator at an integral
+id\`ele modifies one coefficient. These operators need not
+multiply as a representation. Their weak limits as the
+support primes go to infinity form a semigroup. The
+projection associated with this semigroup can be inserted
+at one leg by changing only finitely many prime coordinates
+of the slope, and then at the other leg. After these projections
+the times can be evaluated directly by clearing denominators
+locally. The resulting characteristic functions satisfy an
+exact identity on the joining, from which we obtain the
+progression formula.

@@ -1,0 +1,1471 @@
+% 2026-12-30. Recurrence on rational right triangles.
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype}
+\usepackage{enumitem,xcolor,hyperref}
+\definecolor{deepblue}{HTML}{184975}
+\hypersetup{colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+ pdftitle={Multiplicative recurrence for square coefficients}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\moving}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/12e66783745fd26f8592c0b4d6cc90e75db5cd8a/moving-labels.pdf}{[M]}}
+\newcommand{\adelic}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/12e66783745fd26f8592c0b4d6cc90e75db5cd8a/adelic-lift.pdf}{[A]}}
+\newcommand{\notebook}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/12e66783745fd26f8592c0b4d6cc90e75db5cd8a/pythagorean-triples.pdf}{[N]}}
+\newcommand{\station}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/12e66783745fd26f8592c0b4d6cc90e75db5cd8a/stationary-descent.pdf}{[S]}}
+\newcommand{\HH}{\mathscr H}
+\newcommand{\PP}{\mathscr P}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\procyc}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/12e66783745fd26f8592c0b4d6cc90e75db5cd8a/procyclic.pdf}{[P]}}
+\newcommand{\concen}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/12e66783745fd26f8592c0b4d6cc90e75db5cd8a/concentration.pdf}{[C]}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\A}{\mathbb A}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\U}{\mathbb U}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\signed}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/12e66783745fd26f8592c0b4d6cc90e75db5cd8a/signed-profiles.pdf}{[D]}}
+\newcommand{\HHc}{\mathscr H_c}
+\newcommand{\WW}{\mathcal W}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\expo}{\mathrm e}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\kk}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/12e66783745fd26f8592c0b4d6cc90e75db5cd8a/inverse-colours.pdf}{[K]}}
+\newcommand{\inp}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/12e66783745fd26f8592c0b4d6cc90e75db5cd8a/individual-inputs.pdf}{[I]}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Idel}{\mathbb I}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Tri}{\mathcal T}
+\newcommand{\rig}{\mathscr R}
+\newcommand{\Val}{\mathscr V}
+\newcommand{\ang}{\mathscr A}
+\newcommand{\prf}{\mathsf P}
+\title{Multiplicative recurrence for square coefficients}
+\author{Research draft prepared with OpenAI Codex}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $a,b,c$ be positive integers with $a^2+b^2=c^2$.
+We propose a proof that in every probability-preserving
+multiplicative action every set of positive measure has a
+multiple return at distinct times satisfying
+$a^2x^2+b^2y^2=c^2z^2$. The key step uses changes of the
+slope at finitely many large primes to project the two leg
+coefficients separately. The resulting joining is described
+by linear progressions on compact connected abelian groups.
+This draft depends on the proposed ordinary inverse theorem
+and its companion papers. These inputs and the present proof
+await independent verification.
+\end{abstract}
+
+\section{A family of density questions}
+
+Let $D=\Q_{>0}^{\times}$ act by probability-preserving
+transformations $T_q$. Use the same symbol for pullback.
+Fix relatively prime positive integers $a,b,c$ satisfying
+\[
+       A+B=C,\qquad A=a^2,\quad B=b^2,\quad C=c^2 .
+\]
+In particular the vector $(A,B,-C)$ is primitive.
+Write $\alpha=a/c$, $\beta=b/c$. We use the triangle
+$1\le n<m\le N$ with its uniform probability $\E_N$, and put
+\[
+ s=\frac{2mn}{m^2+n^2},\qquad
+ t=\frac{m^2-n^2}{m^2+n^2},\qquad
+ d_1=s/\alpha,\quad d_2=t/\beta,\quad d_3=1 .
+\]
+Thus $A d_1^2+B d_2^2=C$. The letter $B$ will also be
+used for the stationary base in the construction of a lift,
+where no confusion with the integer is possible.
+Use $\mathsf C$ for the least factor giving relative mixing
+as defined in \kk, Section 4. We write $\PP$ for the
+pretentious characters, $\mathcal P$ for their spectral
+factor, and $\chi_v$ for the character at frequency $v$
+on a compact abelian group. The spectral definitions are
+recalled in Section~\ref{sec:rrsetup}.
+
+\begin{theorem}\label{thm:rrdensity}
+If $E$ has measure $\delta>0$, then
+\begin{equation}\label{eq:rrordinary}
+ \liminf_N\E_N\mu(T_{d_1}^{-1}E\cap T_{d_2}^{-1}E\cap E)>0 .
+\end{equation}
+For pairwise distinct positive integers $x,y,z$ with
+$Ax^2+By^2=Cz^2$, the supremum of
+$\mu(T_x^{-1}E\cap T_y^{-1}E\cap T_z^{-1}E)$ is at least
+$\delta/(2L^2)$, where $L$ is any length forcing a nonconstant
+progression of length $C+1$ in every subset of $[L]$ of
+density at least $\delta/2$.
+\end{theorem}
+
+Such lengths exist by
+\href{https://www.cs.umd.edu/users/gasarch/TOPICS/vdw/tauexpsz.pdf}
+{Szemer\'edi's theorem}. For example, the equation with
+$(A,B,C)=(9,16,25)$ is included. The theorem implies a
+distinct solution in every set of positive upper multiplicative
+density. Indeed, for a set $H\subset\mathbb N$ take a weak
+limit of the empirical laws of the points
+$(\one_H(qk))_{q\in D}$ for $k$ in a multiplicative
+F\o lner sequence realizing a positive upper density, setting
+the indicator to zero outside $\mathbb N$. The limit is
+invariant under the coordinate shifts by $D$. Apply the
+theorem to the event at $1$ and use the resulting positive
+cylinder probability.
+
+For related results see
+\href{https://arxiv.org/pdf/2508.09778}{Frantzikinakis and
+Mountakis, Theorem 1.1}, on pretentious systems, and
+\href{https://arxiv.org/pdf/2607.04903}{Azevedo and Moreira,
+Theorem 1.4}, on level sets of multiplicative functions.
+Together with \kk, Theorem 22.1, the partition consequence
+would cover the Rado triples whose coefficients are squares.
+The square assumption allows the usual Pythagorean
+parametrization throughout the inverse argument.
+The density problem for $x^2+y^2=2z^2$ remains open here.
+Proposition~\ref{prop:rrbehrend} at the end shows that
+for this equation too, a power lower bound on the supremum
+would be false.
+
+\paragraph{Inputs.}
+We use the research drafts
+\notebook\ (the long notebook, especially Theorems 84.1
+and 101.1), \station\ (stationary descent),
+\signed\ (signed profiles), and \inp\ (individual inputs),
+with their notation. All bracketed references link to fixed
+versions. The goal of the present argument is a particular
+joining for a density problem. It does not require convergence
+of the original averages.
+
+\paragraph{Plan.}
+First we make the affine action on the labelled compact groups
+unambiguous and separate those labels on which the normalized
+times can return. For the resulting Fourier coefficients we
+use the signed formula of \inp. An operator at an integral
+id\`ele modifies one coefficient. These operators need not
+multiply as a representation. Their weak limits as the
+support primes go to infinity form a semigroup. The
+projection associated with this semigroup can be inserted
+at one leg by changing only finitely many prime coordinates
+of the slope, and then at the other leg. After these projections
+the times can be evaluated directly by clearing denominators
+locally. The resulting characteristic functions satisfy an
+exact identity on the joining, from which we obtain the
+progression formula.
+% Verification worker, 30 December 2026, 19:02 UTC.
+\section{A genuine affine extension}\label{sec:affinemarks}
+
+Use $B=\mathsf C(X\mid{\bf0})$ and $Z=Z_2(X\mid B)$ as in
+\notebook, Theorems 84.1 and 101.1. In scalar mean square on the
+ordinary triangle one can project all three inputs to $Z$.
+This includes any fixed rational translates of the inputs. The
+same error vanishes for every fixed sampling dominated by the
+ordinary law up to a constant and enlargement of the triangle.
+
+\begin{proposition}\label{prop:affinemarks}
+There is an extension $X'$ of $Z$ with stationary probability
+base $R$ extending $B$, and Haar fibres $\widehat{M_b}$ for
+countable torsion-free groups $M_b$. The maps of fibres are
+genuine affine maps. Write $h(q,r)$ for their linear pullbacks,
+$V_b=M_b\otimes\Q$, and put
+\[
+  L(q,r)=q^{-2}h(q,r),\quad
+  Y=\{(r,v):r\in R,\ v\in V_b\},\quad
+  T_q(r,v)=(T_qr,L(q,r)^{-1}v)
+\]
+with counting over $R$. On $Y$ the pretentious spectral subspace
+has full support. For fixed measurable sections $v_i$ of $M$
+over $R$, a nonzero fibre integral of
+$T_s\chi_{v_1}\,T_t\chi_{v_2}\,\overline{\chi_{v_3}}$ requires
+\begin{equation}\label{eq:markaligned}
+ L(s,r)v_1(T_sr)=L(t,r)v_2(T_tr)=v_3(r)
+\end{equation}
+outside a set of vanishing ordinary averaged measure. These
+conclusions persist on adjoining independent uniform marks
+indexed by $V_b$ to $R$, transported by $L$.
+\end{proposition}
+
+\begin{proof}
+Recall the canonical data of \station, Section 7. The ambiguity
+group $K_b$ on $\widehat{M_b}$ is compact, acting affinely with
+finite orbits on monomials. The affine maps for $q$ conjugate
+these groups and compose up to them. Their linear pullbacks
+divided by $q^2$ are tight up to ambiguity at $\ell=s/t$
+by \notebook, Theorem 84.1. The permutation action on $V_b$
+is faithful. Indeed the group $M_b$ is generated by visible
+characters, and an element fixing all labels fixes each such
+character since its orbit average is nonzero. Equivalently one
+can first quotient the compact fibre by the kernel of the
+permutation action, which consists of translations. This replaces
+$M_b$ by their annihilator with unchanged rationalization, since
+each character has finite orbit. It preserves $Z$ and all the
+stated transport properties.
+
+Give each $v\in V_b$ an independent uniform mark $\omega_v$
+in $[0,1]$, independently of the Haar point. Transport marks
+by $\omega'_{v'}=\omega_{L(q,b)v'}$, using any representative
+of the affine map. For ambiguity maps use their linear pullbacks
+without scaling. Take the diagonal quotient by $K_b$ on marks
+and Haar point, and take the quotient on marks alone as base.
+The transports are well defined and compose exactly on both
+quotients. Almost surely the marks are distinct, so their
+stabilizer is trivial. Choosing one representative per mark
+orbit identifies the conditional fibre with the full Haar
+group, with genuine affine transports. Such choices are
+measurable by successively minimizing mark coordinates on
+the compact orbit in a measurable enumeration. Equivalently
+at each finite stage one minimizes over a finite permutation
+image. Forgetting the marks and taking the old quotient maps
+this system to $Z$.
+
+To check stationarity lift base tests to the raw marks and
+approximate there in $L^2$ by sums of products of bounded
+base coefficients and cylinders on finitely many label
+sections. Under $\ell$ the cylinder indices pull back into
+fixed finite lists over $B$ except for arbitrarily small
+averaged probability. Indeed use tightness, include all
+ambiguity translates and truncate the finite target orbits
+in the fixed marginal. Consequently each translated cylinder
+admits the bounded list approximation over $B$ of
+\kk, Section 4, by selecting from these cylinders
+using coefficients on $B$. Project the approximating
+cylinders to the mark quotient. The projection commutes
+with the chosen lifts of each translation since they
+preserve the laws and descend to the quotient. This proves
+stationarity by the least-factor criterion there. In these
+coordinates the linear maps still have the indicated tightness
+for all sections over the new base, by truncating source
+sections to finite choices over $B$ and including the finite
+target orbits. The same argument now applies to another
+layer of independent marks without quotienting.
+
+For any positive partial graph in $Y$, its translates by
+$\ell$ thus hit a fixed finite list with positive averaged
+measure. The scalar cancellation off $\PP$ of \kk\ implies
+a nonzero pretentious projection. This yields full support.
+To see \eqref{eq:markaligned}, enclose each input graph up
+to arbitrarily small error in a finite-measure set with
+pretentious indicator, using the spectral factor construction
+of \notebook, Lemma 116.1. Its translates by $s$ or $t$ have
+bounded list approximations in mean squared $L^2$ by actual
+translates depending on $N$, by the spectral cell estimate
+of \kk. Their union has bounded measure, so truncating its
+fibre counts supplies bounded lists over $R$ with arbitrarily
+small averaged failure probability. For any listed pair $u,v$,
+the Haar condition $s^2u+(1-s^2)v=v_3(r)$ determines at most
+one $s^2$ unless $u=v=v_3(r)$. Each value has probability
+$O(1/N)$, proving the assertion.
+\end{proof}
+% Verification worker, 30 December 2026, 19:03 UTC.
+\section{Separating the finite-exception labels}\label{sec:countingmarks}
+
+For a counting bundle write $\FF$ for the spectral subspace
+of characters equal to $\chi(p)p^{it}$ outside finitely many
+primes, with $\chi$ Dirichlet. Its support means the essential
+union of supports of its vectors. There is a common test on
+all the spaces used below. By \kk, Section 3, there are
+probabilities on $D$ such that
+\begin{equation}\label{eq:marktest}
+               \E_q\|T_q f-f\|_2^2\longrightarrow
+                       2\|f-P_{\FF}f\|_2^2 .
+\end{equation}
+Indeed take the second ratio there, in the stated order of
+limits. The scalar proof and spectral theorem work for every
+unitary representation, including on infinite measure spaces.
+
+\begin{lemma}\label{lem:countingmarks}
+After the additional marks in Proposition~\ref{prop:affinemarks},
+the support of $\FF(Y)$ is a field of rational subspaces
+$V_r^0\subset V_b$. Over almost every $a\in\FF(R)$ there is a
+countable rational vector space $W_a$ and for almost every
+$r$ above $a$ a linear bijection
+\[
+           \iota_r:W_a\longrightarrow V_r^0.
+\]
+These maps intertwine the normalized actions, with the action
+on $W$ preserving counting over $\FF(R)$. The factor $\FF(Y)$
+on its support is precisely $(a,w)$ in these coordinates.
+In particular a graph of an $\FF$-measurable partial section
+of $W$ lifts to a single graph with $\FF$ indicator, and all
+rational combinations of such sections have the same property
+on their common domain. Actuality $\iota_r(w)\in M_b$ is
+also measurable on $W$.
+\end{lemma}
+
+\begin{proof}
+First work before the additional marks. On its support the
+spectral space is a $\sigma$-finite factor, as in \notebook,
+Lemma 116.1. Here are the details for $\FF$. By
+\eqref{eq:marktest}, bounded Lipschitz operations vanishing
+at zero preserve the space, as do products of bounded vectors.
+Taking level cuts away from zero of a countable dense list
+gives a finite-measure exhaustion, and monotone classes give
+the factor. Invariant multipliers preserve it by intertwining,
+and bounded $\FF(R)$ multipliers do too. For the latter,
+when multiplying a finite-measure indicator by a translated
+base test, bound the resulting error by truncating the
+integrable fibre count of the indicator and applying
+\eqref{eq:marktest} on the base.
+
+For each finite-measure factor set the fibre count is
+$\FF(R)$-measurable. Its $L^1$ translation error is bounded
+by the squared $L^2$ error of the indicator, so use bounded
+Lipschitz truncations in \eqref{eq:marktest}. On a countable
+determining ring including the exhaustion, this says precisely
+that the pushforward of counting measure to the factor is
+the same at almost every $r$ above a given $a$. Thus over $a$
+the factor is countable with finite positive integer
+multiplicities, by taking this pushforward at a typical $r$.
+The atoms can be enumerated measurably on successive finite
+pieces.
+
+Now adjoin independent uniform marks to the probability base
+as in Proposition~\ref{prop:affinemarks}. The new counting
+bundle maps to the old with probability fibres. Its $\FF$
+support is exactly the inverse image of the old one.
+Pullback gives one inclusion. For the other, conditional
+expectation of the absolute value of an $\FF$ vector is
+still in the old spectral space by intertwining. For each
+old atom order its finitely many preimages at $r$ by their
+marks. Rank is invariant since both atoms and marks are
+transported. Hence each old atom section of rank $i$, where
+defined, has graph with $\FF$ indicator upstairs. These
+countably many graphs cover the support. Applying the preceding
+counting argument anew, each new atom thus has multiplicity
+one. This gives the asserted bijections, with their
+equivariance, so far as maps of sets.
+
+For a graph with $\FF$ indicator, the averaged measure of
+failure of transport of the section, including unmatched
+domains, tends to zero by \eqref{eq:marktest}. Transport
+is rational linear, so the same holds for any fixed rational
+combination on the common domain. Its graph indicator therefore
+belongs to $\FF$ by the same test. The zero section is
+invariant. Applying this to enumerated atom sections shows
+that all operations descend to $W$ and give the claimed
+linear structure. Finally put
+$I_y=\{u\in\Q:uv\in M_b\}$ at $y=(r,v)$ and
+$j_p(y)=\sup_{0\ne u\in I_y}(-v_p(u))$. Then
+$I_{T_qy}=q^{-2}I_y$ and
+$j_p(T_qy)=j_p(y)+2v_p(q)$. For every fixed prime $p$
+the times in \eqref{eq:marktest} are eventually $p$-units.
+Thus cutting a graph by any condition on one $j_p$ preserves
+its $\FF$ indicator. This suffices since $1\in I_y$ exactly
+when all $j_p(y)\ge0$, by B\'ezout applied to the nonzero
+additive subgroup $I_y\le\Q$.
+\end{proof}
+% 2026-12-30. Normalizations, counting and the signed input.
+\section{The coefficients at the three normalized times}
+\label{sec:rrsetup}
+
+We spell out the precise use of the other drafts.
+The pretentious characters are the multiplicative phases
+$\xi$ with
+$\sum_{p\nmid d}|\xi(p)-\chi(p)p^{it_0}|^2/p<\infty$
+for a Dirichlet character of modulus $d$ and a real $t_0$.
+Write $\PP$ for this subgroup, $\mathcal P$ for the associated
+spectral factor and $\FF$ for the finite-exception factor
+as above. Write $L_0=\widehat{(\Q,+)}$, with evaluation at
+$h$ denoted by $\expo_h$. On the adeles $\A$ use the same
+notation for evaluation after the quotient
+$\pi:\A\to L_0$ by diagonal rationals, with the sign at
+infinity opposite to the sign at the primes.
+
+Use the final marked system $X'$ and base $R$.
+On $Y$ we distinguish the state $y=(r,v)$,
+with $r$ over the original base point $b$, from the
+fibre variable in $\widehat {M_b}$. Write $\chi_v$ for its
+character at an actual frequency $v\in M_b$.
+The label $0$ is included throughout. For $h\in\Q^\times$
+put
+\[
+   D_h=\{(r,v):hv\in M_b\},\qquad
+   F_h f(y)=\one_{D_h}\int f(r,x)\overline{\chi_{hv}(x)}\,dx .
+\]
+These contractions in $L^2$ and $L^\infty$ use counting
+measure over $R$. At time $q$ the scalar phases in the
+affine transports satisfy
+\begin{equation}\label{eq:rrcocycle}
+       T_q\chi_{h v'}=\expo_h(U_q(y))\,\chi_{q^2h v},
+                \qquad (T_qr,v')=T_qy,\quad T_qy\in D_h .
+\end{equation}
+As in \station, Section 7, extend the phases to characters
+of $\Q$ in $h$, giving $U_q(y)\in L_0$ well defined modulo
+the annihilator of $I_{T_qy}$. In this formula $T_q$ on
+a character means pullback of the indicated arrival
+character on that fibre. This gives the square cocycle
+law modulo that group.
+
+\paragraph{Applicability of descent.}
+Here all orbit sizes in \station, Section 7, equal one.
+The tower hypothesis there holds on $Y$ by Section 6 of
+that paper, since $R$ is stationary and $\mathcal P(Y)$
+has full support. The depths $j_p$ of Section~\ref{sec:countingmarks}
+are admissible. For detail, apart from finitely many primes
+$hv$ is divisible by $p^2$ in $M_b$ outside a set of primes
+of finite reciprocal sum for almost every actual $hv$,
+by \notebook, (248). One can also see this directly by
+transport to a random leg ratio $\ell=s/t$. The normalized
+image of the label lies in a fixed finite list up to
+arbitrarily small probability. After clearing bounded
+denominators on this list, the formula
+$h(\ell,r)=\ell^2 L(\ell,r)$ forces divisibility at each
+sufficiently large prime dividing the numerator to order
+one or more and not the denominator. The probability of
+avoiding all such primes in any prescribed finite list is
+given in the limit by the Chinese remainder theorem.
+A prime $p>2$ has qualifying probability $\gg1/p$. Thus
+a divergent exceptional sum on a set of positive measure
+contradicts tightness by taking these lists to exhaustion.
+One uses the inverse ratio for the opposite direction
+of transport. As every rational label has a nonzero
+actual multiple this gives the depth assertion.
+
+Use \station, Sections 6--8, now on this counting bundle.
+The only use there of the canonical model in the approximation
+of Theorem 7.1 is the fibre expansion, admissibility and
+alignment. Here one uses \eqref{eq:markaligned} directly.
+Indeed for the unnormalized times $(s,t,1)$ it leaves exactly
+the three labels indexed by $T_sy,T_ty,y$ at frequencies
+$h,h,-h$. The Haar integral then contributes the phase
+$\expo_h(U_s+U_t)$ by \eqref{eq:rrcocycle}.
+First take finite fibre sums, then approximate one bounded
+input at a time, using two $L^2$ norms and one supremum norm.
+The part of $Y$ where the representation and joint return of
+\station\ fail may be discarded in scalar mean square.
+We use the same invariant retained domain at every $h$.
+Indeed the representation and joint return in that theorem
+are independent of the frequency. No assertion that all
+graphs on the present bundle return at the hypotenuse
+ratio is needed.
+
+\paragraph{Corrected coefficients.}
+Use the system of \inp, Section 2, on that domain, with
+lower pretentious system $\widehat W$, stationary tower
+$\widehat Y$ and adelic cocycle $\VV'$. All added coordinates
+are probability extensions of the corresponding systems.
+Denote by $\mathcal B(y)$ the transfer called $B(y)$ there
+and by $\zeta$ the compact coordinate called $b$ there.
+Write $W=\mathcal P(Y)$ in this construction, distinct
+from the countable spaces $W_a$ in Lemma~\ref{lem:countingmarks}.
+Let $J_h$ be multiplication by $\expo_h(\zeta)$ after
+pullback of a coefficient supported in $D_h$, and put
+\begin{equation}\label{eq:rrprofile}
+           G_h f=P_{\PP}J_h(\expo_h(\mathcal B)\,F_h f).
+\end{equation}
+Here $P_{\PP}$ projects to the pretentious subspace on
+$\widehat Y$. The map $J_h$ is isometric on its domain
+and its range is preserved by $P_{\PP}$ by \inp,
+Lemma 2.1. Use the same corrected system at every
+$h\ne0$. In particular before projection, powers of a
+pure character and its scalar multiplier correspond to
+powers of its corrected coefficient on the same graph
+when the frequency parameter is multiplied accordingly.
+
+Let $H_1=A,H_2=B,H_3=-C$. For any fixed rational $h\ne0$
+define a trilinear form on bounded square-integrable
+pretentious functions by
+\begin{equation}\label{eq:rrsample}
+  \Tri_{d,h}(g_1,g_2,g_3)
+      =\int_{\widehat Y}\prod_{i=1}^3
+                  \left[\expo_{hH_i}(\VV'_{d_i})\,T_{d_i}g_i\right].
+\end{equation}
+At $d_3=1$ the phase is trivial.
+With any continuous test of the real and projective local
+slopes $\theta_N=n/m$, the ordinary signed mean of
+\begin{equation}\label{eq:rrcomparison}
+ \int_{X'}\prod_i T_{d_i} f_i
+             -\Tri_{d,h}(G_{hA} f_1,G_{hB} f_2,G_{-hC} f_3)
+\end{equation}
+tends to zero. The assertion holds also on every fixed
+continuity set of the limiting slope law $\nu$, the product
+of uniform real slope and the projective laws from
+independent pairs of Haar $p$-adic integers.
+
+To check this apply the unnormalized formula at frequency
+$Ch$ to inputs $T_{1/\alpha}f_1,T_{1/\beta}f_2,f_3$.
+In the first coefficient the new frequency at $T_{1/\alpha}y$
+is $\alpha^2 Ch=Ah$. The transfer and the compact correction
+in \inp, Section 2, give
+\[
+ G_{Ch}(T_{1/\alpha}f_1)=
+ \expo_{Ah}(\VV'_{1/\alpha})T_{1/\alpha}G_{Ah} f_1
+\]
+by \eqref{eq:rrcocycle}, first before $P_{\PP}$ and then
+after projection, since the additional multiplier is
+pretentious. Likewise for the second coefficient. The
+square law gives \eqref{eq:rrsample}. The scalar
+mean-square errors persist on every fixed bounded slope
+weight. For the signed projection use \inp, Section 4,
+the formula for single coset terms and the cancellation
+against continuous slope tests. This leaves just the
+pretentious term. The final extension to continuity sets
+follows by the uniform bound on the integrals and weak
+convergence of the slope law.
+% Simplification worker, 2026-12-30 19:03 UTC.
+\section{Exact translations on the corrected system}
+\label{sec:rrlift}
+
+Use the notation of \inp, Sections 2--3, on the retained
+part of the orbit bundle. In particular $\VV'$ is the corrected
+adelic square cocycle on $\widehat W$, and $\mathcal P(\widehat Y)$
+denotes the pretentious factor of the corrected system.
+All transformation identities are in the measure algebra.
+An equality of functions for given parameters is modulo a null
+set in the state, with no quotient by a lattice unless indicated.
+The id\`eles $\mathbb I$ have positive real coordinate, and
+$\mathbb H=\R_{>0}\times\prod_p\Z_p^\times$.
+
+\begin{lemma}\label{lem:rrlift}
+The spectral shifts $S_a$ of \adelic, Section 2, on the
+pretentious factor admit measurable translations $C_a$ on
+$\widehat W$ with the following properties.
+\begin{enumerate}[nosep]
+\item For every $a\in\mathbb I$, $C_a$ takes values almost
+surely in $\A$. The map into functions with values in $\A$
+is continuous for local convergence in measure. In particular
+$C_a\to0$ as $a\to1$, and the laws on every fixed finite-measure
+window are uniformly tight for $a$ in any compact set of id\`eles.
+\item The identities
+\begin{equation}\label{eq:rrlift}
+      C_q=\VV'_q\quad(q\in D),\qquad
+      C_{ab}=C_a\circ S_b+a^2 C_b
+\end{equation}
+hold exactly. Coordinatewise, the construction and the second
+identity extend to finite products of id\`eles and ratios of
+limiting legs in the spectral coupling, using slopes in a
+common conull set. In particular they hold for changes of
+finitely many local slopes within that set, also when the
+resulting id\`ele multiplier depends on the slopes.
+\item Each such shift can be approximated by a single sequence
+of rational shifts, strongly with inverses on the pretentious
+factor, with simultaneous convergence of the local multiplicative
+parameters and of all translation coordinates in local measure.
+The translation convergence here is coordinatewise.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Use all the local systems in the local convergence assertion
+of \inp, Section 3, simultaneously. For clarity, at a place
+$v$ use the lower system $\widehat W$, adjoining the
+auxiliary height and units of \signed, Section 9, wherever
+there is no genuine height. Denote this system by $L_v$.
+There is a nonzero $\lambda_v$ with
+$\lambda_v\circ T_q=q^2\lambda_v$ and a translation system
+\[
+ (w,z)\longmapsto
+      \left(T_qw,z+\frac{\VV'_{q,v}(w)}{q^2\lambda_v(w)}\right)
+       \qquad(z\in\Q_v,\ \Q_\infty=\R)
+\]
+with additive Haar measure in $z$. Both systems have
+pretentious spectrum by \inp, Section 3. The correction of
+\signed, Proposition 11.1, is important here since it gives
+the full local additive group also at a genuine prime height.
+
+Use one finite spectral measure dominating all these spectral
+types, those of $\widehat W$ and $\mathcal P(\widehat Y)$,
+and the lower systems before correction. For each prime height
+include also the translation system modulo the original good
+lattice in \signed, Section 4. Apply the coupling and generation
+argument of \adelic, Section 2. On a common conull set of slopes
+both centred leg products converge almost everywhere for this
+spectral measure. Each ratio of two legs at any of these slopes
+is obtained as a strong limit with inverses of rational shifts
+on all the indicated systems, simultaneously with convergence
+of the local parameters, by taking the corresponding two
+realizations of the coupling. Equivalently, one may take as
+the good set the slopes admitting such realizations with
+the stated spectral convergence. Products give every id\`ele
+by the generation lemma there.
+
+For any finite list of the good slopes use common prime
+truncations in the spectral multipliers. The deterministic
+centring cancels in every ratio. This proves that any two
+finite words giving the same tuple of local parameters have
+the same shifts, including words with id\`ele factors.
+For a fixed word use a common sequence index in the rational
+approximations of its factors. These statements hold for
+every finite choice from the good set, since an intersection
+of finitely many conull spectral sets is conull.
+
+
+The limiting action on each translation system has the form
+$(w,z)\mapsto(S_aw,z+D'_{a,v}(w))$. Indeed it covers the
+base limit and commutes with fibre translations. Subtract
+the fibre coordinate and use a countable dense subgroup of
+translations and continuity in local measure. The translation
+coordinates converge locally in measure by testing indicators
+of products of finite base windows and compact balls or
+intervals of positive Haar measure, exactly as in \inp,
+Section 3. In particular the same assertion gives continuity
+of $D'_{a,v}$ as a function of the id\`ele $a$, by strong
+continuity of all these spectral shifts. Also
+$\lambda_v\circ S_a=a_v^2\lambda_v$ by the simultaneous
+rational approximation. Set
+\[
+                  C_{a,v}=a_v^2\lambda_v D'_{a,v}.
+\]
+This is a local limit of $\VV'_{q,v}$ and hence descends
+from any auxiliary variables to $\widehat W$, by restriction
+of those variables to a window of mass one. The exact
+composition of the translations gives
+\eqref{eq:rrlift} coordinatewise. Measurability follows
+from the spectral formulas and recovery of translation
+coordinates in the separable space of functions modulo
+local convergence in measure. In particular measurable
+parameter families can be evaluated using joint measurable
+representatives. One may shrink the good slope set to a
+Borel conull subset throughout.
+
+For the adelic assertion compare with the transfers on
+$W_0$ from \signed, Section 7, pulled back to $\widehat W$.
+At the places lacking a height the two agree. Indeed the
+commutation of $a$ with each rational in \eqref{eq:rrlift}
+gives the defining transfer equation in Section 6 there,
+and its solution is unique. A nonzero homogeneous difference
+on the extension would give a height there, hence on the
+original system by probability disintegration and conditional
+medians. At a prime height the difference belongs to the
+arrival lattice $K^d_{S_a w,p}$. This follows first for
+rationals by construction, then for any id\`ele by the
+simultaneous approximation, taking limits also in the
+translation system modulo the good lattice. In normalized
+coordinates this simply uses the closed subgroup
+$p^{d_p}\Z_p$, with $d_p$ invariant. If the comparison
+transfer used a greater depth, pass to the coarser quotient
+first. Infinite depths cause no change in the argument.
+
+Thus the transfers of \signed, Section 7, give adelicity
+and tightness on compact sets of id\`eles, since the arrival
+lattices are uniformly tight there on every finite window.
+Indeed the arrival shifts form a strongly compact family,
+so after enlarging the window their images miss it by
+uniformly small mass. On the enlarged window use admissibility
+for the tail and the pointwise bounds at finitely many primes.
+The genuine real height, when present, is already controlled
+by coordinatewise continuity. These arguments also apply
+over the component decomposition by integrating the window
+bounds. More explicitly one can first obtain adelicity for
+each id\`ele by disintegration, then apply the Haar averaging
+argument of Section 7 there directly on the full space to
+obtain compact uniformity.
+
+Finally a compact subset of $\A$ has integral coordinates
+at all sufficiently large primes uniformly over its elements.
+Thus uniform tightness gives a uniformly negligible
+nonintegral tail. Together with the coordinatewise
+continuity already proved this gives continuity in local
+measure for $\A$ itself, and $C_1=0$ by the rational
+identity.
+\end{proof}
+% Simplification worker, 2026-12-30 19:03 UTC.
+\begin{lemma}\label{lem:rrtail}
+For the Euler leg ratio $x=t(\theta)/s(\theta)$, or its
+inverse, one has on every finite-measure window of
+$\widehat W$, with the product of slope and state measures,
+\begin{equation}\label{eq:rrtail}
+ \lim_{L\to\infty}\Prb\left\{\exists p>L:\
+       v_p(C_{x,p})<-2\max(0,-v_p(x_p))\right\}=0 .
+\end{equation}
+Here the window measure can be normalized. In particular
+the coordinates are simultaneously integral at all sufficiently
+late primes where both legs are units, almost surely.
+\end{lemma}
+
+\begin{proof}
+First take $x=s/t$. For the actual rational ratios $x_N$
+the conclusion with successive upper limits in $N$ and $L$
+holds for $\VV_{x_N}$ by \signed, Proposition 8.1.
+It persists for $\VV'_{x_N}$, since the difference is in
+the arrival $K^d$. The shifts of the window are tight in
+the strong topology by the coupling, and on an enlarged
+window the arrival lattice is integral beyond $L$ except
+on a set of measure tending to zero. One can first work
+on windows pulled back from $W$, which exhaust the extension
+since all fibres have probability measure. This also justifies
+integrating the componentwise estimates by domination.
+
+For each fixed finite range $L<p\le P$ the event in
+\eqref{eq:rrtail} passes to the limit in the coupling by
+local convergence in measure of the translations and
+convergence of the multiplicative coordinates. Indeed the
+valuation cut is clopen at every nonzero multiplicative
+coordinate. Let $P\to\infty$ and then $L\to\infty$.
+For the inverse use
+$C_{x^{-1}}=-x^{-2}C_x\circ S_{x^{-1}}$ coordinatewise.
+The valuation bound transforms exactly into the one for
+the inverse, and the random shifts of the window may be
+covered up to arbitrarily small mass by another finite
+window, since their law in the strong topology is tight.
+\end{proof}
+
+In particular \eqref{eq:rrlift} can be used in comparing two
+Euler shifts on a coupling with the indicated marginal slope
+laws. One first takes the coordinatewise identity, without
+any adelic assertion for an unweighted Euler ratio, then
+uses \eqref{eq:rrtail} at the unchanged unit places.
+
+% Simplification worker, 2026-12-30 19:04 UTC.
+\subsection{Positive valuations outside a finite set}
+
+Write $J_h f=\expo_h(\zeta)f(y)$ for the isometry from
+$L^2(D_h)$ in \inp, Section 2, extended by zero outside
+$D_h$. The domain here is on $Y$ over $D_h\subset W$.
+On $L^2(\mathcal P(\widehat Y))$ put
+\[
+              V_u^h F=\expo_h(C_u)\,S_u F
+                                      \qquad(u\in\mathbb I).
+\]
+These are unitaries since $\widehat W$ is pretentious.
+No representation law for the fixed frequency $h$ is needed.
+
+\begin{lemma}\label{lem:rrrange}
+Let $u$ range over pure valuation id\`eles with
+$u_\infty=1$, $u_p=p^{n_p}$, $n_p\ge0$, of finite support.
+Every weak operator cluster point of $V_u^h$ along such
+id\`eles with support escaping every finite set preserves
+\[
+             J_h L^2(D_h)\cap L^2(\mathcal P(\widehat Y)).
+\]
+In fact, for
+\[
+       W_L=\{w\in W:hK^d_{w,p}\subseteq\Z_p
+                                           \text{ for every }p>L\}
+\]
+and any $u$ as above with $n_p=0$ through $L$,
+\begin{equation}\label{eq:rrrange}
+      \one_{W_L} V_u^h J_h f\in J_h L^2(D_h)
+                    \qquad\text{if }J_h f\in L^2(\mathcal P(\widehat Y)).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use the same letters for sets and their preimages.
+The lattices covary coordinatewise by
+$K^d_{S_u w,p}=u_p^2 K^d_{w,p}$, and similarly at depth
+$a_p$ of the original ambiguity lattice $K^a$. This is the
+height transformation from Lemma~\ref{lem:rrlift}, with
+invariant depths. Thus $S_u$ carries $W_L$ into itself,
+and on $W_L$ membership in $D_h$ is unchanged because it
+is tested at the primes through $L$. Here positivity of
+the valuations is used only to keep the arrival lattice
+integral at the other primes.
+
+Fix such an id\`ele $u$ and a finite-measure window
+$B_0\subset W_L$ pulled back from $W$. Let $q_j$ be the
+simultaneous rational approximants of
+Lemma~\ref{lem:rrlift}. On $B_0$ the event
+$T_{q_j}w\notin W_L$ has measure tending to zero. Indeed
+the shifts converge strongly on $W$ with inverses, hence
+the indicators of the images of $B_0$ converge in $L^2$
+to that of $S_u B_0\subseteq W_L$. At the finitely many
+primes through $L$, $q_j$ eventually has zero valuation,
+so membership in $D_h$ is again unchanged on the good
+event. The rational approximants need not be integral
+at all the later primes.
+
+For a finite $P\ge L$ let $\expo_{h,\le P}$ denote the
+product of the local factors of $\expo_h$ at infinity
+and the primes through $P$. On $B_0$ we have $L^2$ convergence
+\begin{equation}\label{eq:rrfinite}
+ \expo_{h,\le P}(\VV'_{q_j})\,T_{q_j}J_h f
+          \ \longrightarrow\
+           \expo_{h,\le P}(C_u)\,S_u J_h f .
+\end{equation}
+Indeed the multiplier converges locally in measure and
+the translated vector converges in $L^2$. In particular
+the bad event just discarded has vanishing $L^2$ cost,
+even for unbounded $f$.
+
+On the good event use the transport of $\zeta$ in \inp,
+Section 2. At the primes through $L$, $q_j^2 \zeta_p$
+may be replaced by $\zeta_p$ in the exponential at vanishing
+cost. To see this take any fixed measurable lift, use
+$q_j\to1$ at those primes, and use that the exponentials
+are independent of lifts on the indicated support. At
+primes beyond $L$ both the original and arrival $\zeta$ terms
+are invisible. For $L<p\le P$ the difference
+$\VV'_{q_j,p}-\VV_{q_j,p}$ is also invisible because
+the arrival lies in $W_L$. At infinity the correction
+is zero. Cancelling the remaining $\VV'$ terms against
+the transport of $\zeta$, the left side of \eqref{eq:rrfinite}
+therefore agrees, up to a vanishing $L^2(B_0)$ error, with
+\begin{equation}\label{eq:rrcancel}
+  \expo_h(\zeta)\,\expo_{h,\le P}(\VV_{q_j})
+                \expo_{h,\le L}(R_{q_j})\, T_{q_j} f .
+\end{equation}
+Here $R_{q_j}$ is the original residual cocycle on $Y$,
+zero at infinity and evaluated only where the arrival
+is in $D_h$, which removes its ambiguity. Assign zero to
+\eqref{eq:rrcancel} off the good event or outside $D_h$.
+
+After the initial restriction to $B_0$, the expression
+\eqref{eq:rrcancel} belongs to $J_h L^2(D_h)$, since
+all factors after $\expo_h(\zeta)$ and all restrictions
+are independent of the auxiliary units, circles and
+compact coordinate. This range is closed. Pass first
+to the limit in \eqref{eq:rrfinite}, then let $P$ tend
+to infinity using adelicity of $C_u$ and dominated
+convergence. Exhaust $W_L$ by such windows $B_0$ to obtain
+\eqref{eq:rrrange}.
+
+For each fixed $L$ the inclusion persists under taking
+the indicated weak limits since the range is weakly
+closed. Finally $W_L$ exhausts $W$ by admissibility.
+This proves the lemma.
+\end{proof}
+
+% 2026-12-30. Only valuations at new primes are used.
+\section{A projection from changes at large primes}
+\label{sec:rrsemigroup}
+
+For $h\in\Q^\times$ work on the pretentious subspace
+$\mathcal H=L^2(\mathcal P(\widehat Y))$ of the corrected system.
+Recall $V^h_z f=\expo_h(C_z)\, S_z f$ for an id\`ele $z$.
+Call $z$ a positive pure valuation if $z_\infty=1$ and
+$z_p=p^{m_p}$ with $m_p$ nonnegative integers, almost all zero.
+Write $\supp z=\{p:m_p>0\}$, allowing the empty support.
+For a set of primes $I$, let $\Val_j(I)$ consist of these
+id\`eles with support in $\{p>j:p\notin I\}$.
+
+\begin{lemma}\label{lem:rrsemigroup}
+The intersection of the weak operator closures
+\[
+       \mathcal S_h(I)=
+       \bigcap_{j\ge1}\overline{\{V^h_z:z\in\Val_j(I)\}}^{\,\rm wo}
+\]
+is a semigroup of contractions. Its common fixed space
+$\rig_h(I)$ consists exactly of the vectors satisfying
+\begin{equation}\label{eq:rrrig}
+            \lim_{j\to\infty}\sup_{z\in\Val_j(I)}
+                             \|V^h_z f-f\|_2=0 .
+\end{equation}
+The orthogonal projection $P_h(I)$ onto that space is
+in the strong closure of the convex hull of the semigroup.
+It preserves the supremum norm unit ball.
+\end{lemma}
+
+\begin{proof}
+Suppress $h$. For fixed $w$, as $z$ runs through
+$\Val_j(I)$ with $j\to\infty$, $V_w V_z-V_{zw}\to0$
+weakly. Indeed the phases differ by a character of
+$(z^2-1)C_w$, equal to one eventually at almost every
+initial point, uniformly in $z$, by adelic integrality.
+Test against an $L^2$ vector and use dominated convergence
+on this vector and Cauchy--Schwarz on the translated input.
+If $U$ belongs to the intersection then $V_w U$ lies in
+the $j$th closure for each $w\in\Val_j(I)$. Passing to
+weak limits in $w$ proves the semigroup assertion.
+Compactness of the metrizable weak operator ball and
+unitarity give \eqref{eq:rrrig} by testing against $f$ itself.
+
+For any finite list take the minimum norm element in
+the closed convex hull of its simultaneous orbit under
+the semigroup on the direct sum. Every contraction in
+the semigroup fixes this element by minimality and
+uniqueness. The adjoint of each fixes the common fixed
+space pointwise by equality of norms. Thus the minimum
+norm element is the list of projections. This gives the
+strong closure assertion. The supremum norm bound persists
+by weak closedness of the bounded ball in $L^2$.
+\end{proof}
+
+Take a slope $\theta$ with the product law $\nu$ and put
+\[
+ I(\theta)=\{p:\text{at least one of $s_p,t_p$ is
+                                    not a $p$-adic unit}\}.
+\]
+These are independent prime decisions with probabilities
+$O(1/p)$ by the finitely many zeros and poles.
+For each $h$, $P_h(I(\theta))$ is almost surely constant.
+Indeed \eqref{eq:rrrig} is Borel in the prime set and
+the vector by countability of the suprema. The distance
+of a vector to this closed subspace is universally
+measurable by projection of Borel sets. The distance
+is unchanged by modifying finitely many decisions. It
+is almost surely constant by the zero-one law, also
+for the completed law by independence of each finite
+initial segment. Use a countable dense family and
+polarization. Write $P_h$ for the deterministic projection
+and $\rig_h$ for its range. We can impose the conclusions
+at all rational $h\ne0$. For any finite list of frequencies
+one can apply the lemma to the direct sum with the
+\emph{same} id\`ele throughout. Its fixed space is
+the direct sum by \eqref{eq:rrrig}.
+
+\begin{lemma}\label{lem:rrproducts}
+For bounded $f\in\rig_h$, $g\in\rig_k$ we have
+$fg\in\rig_{h+k}$ if $h+k\ne0$, and
+$\overline f\in\rig_{-h}$. If $k=-h$, $fg$ has
+$\FF$ spectrum. The modulus of $f$ has $\FF$ spectrum
+as well. Multiplication by bounded $\FF$ functions on the
+support of the $\FF$ subspace preserves $\rig_h$.
+\end{lemma}
+\begin{proof}
+Products and conjugation follow from \eqref{eq:rrrig}.
+At frequency zero the test is rigidity under $S_z$.
+On the pretentious spectrum the multiplier for a pure
+valuation at $p$ outside the conductor is the corresponding
+power of the discrepancy from $\chi(p)p^{it}$ in
+\kk, Section 2. Thus on $\FF$ the test follows by
+dominated convergence, even with $I$ empty.
+
+Conversely a pretentious character outside $\FF$ has
+infinitely many discrepant primes. Almost surely infinitely
+many of them lie outside $I(\theta)$. By Fubini this
+holds for almost every such character in the spectral
+measure for almost every $\theta$. At fixed $j$ average
+the multipliers over $0\le m_p\le H$ independently at
+all eligible primes up to $H$. The result tends to zero
+at each character with an eligible discrepancy above
+$j$, by geometric summation. Consequently the rigidity
+test at zero frequency for almost every $I(\theta)$ forces
+the spectrum to lie in $\FF$. This applies to $fg$ when
+$k=-h$, and to $|f|$ by the Lipschitz inequality for
+the modulus. Its positive level sets provide finite-measure
+$\FF$ cutoffs for the multiplier assertion.
+\end{proof}
+
+By Lemma~\ref{lem:rrrange}, $P_h$ sends the pretentious
+part of the range of $J_h$ into that range. Indeed all
+weak limits in the semigroup preserve that closed subspace,
+and therefore so does the projection.
+% 2026-12-30. One change in the slope.
+\section{The conditional trilinear forms}
+\label{sec:rrangular}
+
+Take an arbitrary subsequence of triangle sizes. Use the
+reference samples $(q_N,t_N^0)$ with $q_N=s_N^0$ of
+\inp, Section 3. In the coupling there the sample slope
+converges almost surely to $\theta$ with law $\nu$.
+At the reference slope $\theta^0$ write $q^0=s(\theta^0)$,
+$t^0=t(\theta^0)$ as tuples of local coordinates. Write
+\[
+               X_1=d_1(\theta)/q^0,\qquad
+               X_2=d_2(\theta)/q^0 .
+\]
+Expressions in these tuples will use the shifts and
+coordinatewise translations of Lemma~\ref{lem:rrlift}.
+We can take the reference from the good set in that lemma
+by the choice in \inp, since the chosen limiting data are
+drawn from their actual law on a set of full measure.
+In particular define
+\begin{equation}\label{eq:rrdelta}
+           Z_\theta=A C_{X_1}+B C_{X_2}-C C_{t^0/q^0}.
+\end{equation}
+The combination is adelic almost surely. Indeed it equals
+$C$ times the limit $\Gamma$ of \inp, Section 3, plus
+\[
+           A C_{1/\alpha}\circ S_{s(\theta)/q^0}
+           + B C_{1/\beta}\circ S_{t(\theta)/q^0}.
+\]
+This identity follows coordinatewise from
+\eqref{eq:rrlift}. In the coupling the corresponding
+sample difference
+\[
+ \left(A\VV'_{d_1}+B\VV'_{d_2}-
+           C(\VV'_{q_N}+\VV'_{t_N^0})\right)\circ T_{1/q_N}
+\]
+converges to $Z_\theta$ in measure on finite windows,
+jointly with the slope. This follows from the adelic
+convergence of $\Gamma_N$ there and strong convergence
+with inverses for the shifts of the two fixed additional
+terms.
+
+Pass to a subsequence with weak operator limits $M_h$ on
+$\mathcal H$ for all $h\in\Q^\times$ of
+\[
+       F\longmapsto
+       \expo_{Ch}(\VV'_{q_N}+\VV'_{t_N^0})\,T_{q_N}F.
+\]
+Define, on the good set of slopes,
+\begin{equation}\label{eq:rrK}
+ K_h(\theta;g_1,g_2,g_3)
+       =\int M_h\big[\expo_h(Z_\theta)
+                   (S_{X_1}g_1)(S_{X_2}g_2)\big]\, g_3 .
+\end{equation}
+At each such slope the form is bounded by the product
+of any two $L^2$ norms and the remaining supremum norm.
+For the bound with a supremum norm in the third slot
+use the $L^1$ contraction of the operators before taking
+the weak limit. Thus each slot with the other two fixed
+gives a weakly continuous linear functional on $\mathcal H$.
+
+Under the coupling,
+\begin{equation}\label{eq:rrconv}
+        \Tri_{d,h}(g_1,g_2,g_3)-
+                   K_h(\theta;g_1,g_2,g_3)\longrightarrow0
+                                      \quad\text{in mean}.
+\end{equation}
+In fact pull $T_{q_N}$ out of the two moving inputs
+and use the preceding difference. In the product inside
+$M_h$ the translated inputs converge in $L^2$ by the
+strong coupling, and the bounded multipliers converge
+locally in measure. Use the fixed limiting product to
+truncate to finite windows, then weak operator convergence
+at each limiting slope and bounded convergence, as in
+\inp, Section 4. In particular $K_h$ is measurable, and
+\eqref{eq:rrconv} applies with any fixed slope continuity
+set. The same coupling works for every finite list of
+bounded $L^2$ tests.
+% 2026-12-30. Changing finitely many local parameters.
+\section{Projecting the two legs separately}\label{sec:rrinsertion}
+
+We will keep the values of a finite list of bounded
+expressions in one closed convex set of possible limits.
+All changes below send $\nu$ to measures absolutely
+continuous with respect to $\nu$ on their domains.
+
+Fix $\theta$ and take $z\in\Val_j(I(\theta))$ with $j$
+larger than $2abc$. For the first leg, replace $s_p$ at
+each prime of the support by $s_p'=p^{m_p}s_p$. Take $t_p'$
+to be the root of $1-(s_p')^2$ which is one modulo $p$,
+and take $\theta_p'=s_p'/(1+t_p')$. Keep all other slopes.
+Thus the new local leg pair is
+\[
+                 (s',t')=(zs,ut),
+\]
+where $u$ is a pure unit supported on $\supp z$.
+For the second leg use $t_p'=p^{m_p}t_p$ and the root
+$s_p'$ equal to one modulo $p$. Both operations are
+nonsingular. At the changed places the pairs of old units
+are in a finite chart with $1+\theta_p^2$ a unit.
+The derivative of $s(x)$, respectively $t(x)$, is
+nonzero there, and the new chart is analytic with
+nonzero derivative as a function of the chosen new
+leg. Apply change of variables on small balls and
+countable coverings. There are only countably many
+changes, so we may work on a single conull set of
+initial slopes where all allowed images are good.
+
+For the first operation, \eqref{eq:rrlift} and
+\eqref{eq:rrdelta} give, coordinatewise,
+\begin{equation}\label{eq:rrchange}
+ \begin{split}
+ Z_{\theta'}-Z_\theta
+    ={}& A C_z\circ S_{X_1}+B C_u\circ S_{X_2}\\
+       &+B(u^2-1) C_{X_2/X_1}\circ S_{X_1}.
+ \end{split}
+\end{equation}
+Indeed $A(z^2-1)X_1^2+B(u^2-1)X_2^2=0$ at every place.
+For almost every $\theta$ the character at $h$ of the
+last term is eventually one at almost every state,
+uniformly over the choices of $z$. By
+Lemma~\ref{lem:rrtail}, $C_{t/s}$ is integral at all
+sufficiently large primes where $s_p,t_p$ are both units.
+The same holds for $C_{X_2/X_1}$ by \eqref{eq:rrlift}
+and the fixed rational multiplier $\alpha/\beta$.
+The term is supported only on the changed primes.
+
+Consequently, for almost every $\theta$,
+\begin{equation}\label{eq:rrinsert}
+ \sup_{z\in\Val_j(I(\theta))}
+ \left|K_h(\theta';g_1,g_2,g_3)-
+       K_h(\theta;V_z^{hA}g_1,g_2,g_3)\right|
+                                      \longrightarrow0 .
+\end{equation}
+In detail, in \eqref{eq:rrK} the second input becomes
+$V_u^{hB}g_2$. This tends to $g_2$ in $L^2$ uniformly
+since the unit id\`eles tend to one and
+Lemma~\ref{lem:rrlift} gives convergence in local measure.
+The first input remains uniformly bounded in supremum
+norm. After replacing the second input, the last
+multiplier in \eqref{eq:rrchange} may be dropped by
+dominated convergence against $|S_{X_2}g_2|^2$. This
+step requires no uniform tightness of the first input.
+Exchanging the two slots gives the second-leg version
+of \eqref{eq:rrinsert}.
+
+\begin{proposition}\label{prop:rrinsert}
+Consider any finite list of the forms \eqref{eq:rrK},
+with frequencies and tests allowed to vary. Let
+$\Omega$ be a slope cylinder of positive probability
+depending only on the real place and finitely many prime
+coordinates. The average on $\Omega$ of the list
+\begin{equation}\label{eq:rrprojected}
+       K_h(\theta;P_{hA}g_1,P_{hB}g_2,g_3)
+\end{equation}
+belongs to the closed convex hull of the essential range
+on $\Omega$ of the original list.
+\end{proposition}
+
+\begin{proof}
+Call this closed convex set $D_0$. Almost everywhere
+on $\Omega$, all sufficiently late first-leg changes
+give a list in $D_0$, simultaneously, by nonsingularity.
+Equation~\eqref{eq:rrinsert} and separate weak continuity
+allow replacing the first inputs by any common weak limit
+of the operators on the direct sum for $I=I(\theta)$.
+By convexity, Lemma~\ref{lem:rrsemigroup} and the
+zero-one assertion, the list with the first inputs
+projected belongs to $D_0$ almost everywhere on $\Omega$.
+These are now fixed tests, independent of $\theta$.
+Repeat the same argument with the second slot and
+integrate. The use of a common id\`ele on the entire
+list is essential for convexity here.
+\end{proof}
+% 2026-12-30. Removing the remaining displacements.
+\section{The limiting joining}\label{sec:rrevaluation}
+
+Let $\theta_*=\alpha/(1+\beta)$ and let $\Omega_j$ require
+the real slope to be within $1/j$ of $\theta_*$ and, at
+each $p\le j$, the local slope to belong to a sufficiently
+small ball about $\theta_*$ so that $d_1,d_2\in1+p^j\Z_p$.
+Here and below take $j>2abc$. These are positive-measure
+continuity sets. On this event divide by the common
+denominator locally. For an actual sample put
+\[
+       k_\infty=1,\qquad k_p=p^{-\min_i v_p(d_i)},\qquad
+                       d_i k=z_i u_i ,
+\]
+where $z_i$ are positive pure valuations and $u_i\in\mathbb H$.
+The supports avoid all primes through $j$, and $u_i\to1$
+uniformly in the id\`ele topology as $j$ grows.
+
+For a fixed $f\in\rig_l$, $l\ne0$, the following also holds
+with any of these three id\`eles:
+\begin{equation}\label{eq:rrremoval}
+  \lim_{j\to\infty}\limsup_N
+         \E_N\left(\|V_{d_i k}^l f-f\|_2
+                        \,\middle|\,\theta_N\in\Omega_j\right)=0 .
+\end{equation}
+First take $z_i$ alone. Draw an independent set $I$
+with the law of $I(\theta)$. The conditional probability
+of meeting $I$ in any support is $O(1/j)$ in the upper
+limit in $N$. For each fixed $p>j$ the limiting probability
+of belonging to a support is $O(1/p)$ with absolute constant
+by prime independence. To sum these estimates at fixed
+$j$, the finite-sample probability before conditioning
+is $\ll 1/p$ uniformly. Indeed for the four linear factors
+this follows by counting multiples, including $m+n\le 2N$.
+For $m^2+n^2$ the zeros modulo $p$ lie on at most two
+lines or at the origin. Each inverse image lattice of a
+line has minimum nonzero vector length at least $\sqrt p$
+since the norm is a nonzero multiple of $p$. Thus a
+packing argument gives $O(N^2/p)$ points for $p\le 2N^2$.
+The origin case has the same bound and larger primes do
+not occur. Conditioning costs a fixed factor for each $j$,
+so the intersection probabilities with the independent $I$
+are dominated by a summable sequence $O_j(1/p^2)$.
+Passing to the limit first gives the asserted absolute
+bound. Off these intersections use \eqref{eq:rrrig} and
+bounded convergence over $I$.
+
+For the unit part use the exact identity
+\[
+          V_{zu}^l=\expo_l((z^2-1)C_u)\,V_u^l V_z^l .
+\]
+The additional multiplier tends to one locally in measure
+as $u\to1$, uniformly in the positive pure valuations $z$.
+Indeed $z^2-1$ is integral at every prime and zero at
+infinity, and $C_u\to0$ in local adelic measure. Use this
+on $f$ itself and use $V_u^l f\to f$ in norm. This proves
+\eqref{eq:rrremoval}.
+
+For each sample we have exactly
+\begin{equation}\label{eq:rrclear}
+             \Tri_{d,h}(g_1,g_2,g_3)
+                 =\int\prod_i V_{d_i k}^{hH_i}g_i .
+\end{equation}
+This follows by the square cocycle law, since
+$\sum H_i d_i^2=0$ at every place and $S_k$ preserves
+the measure. In particular we did not multiply the
+three times by unrelated denominators.
+For rigid first and second inputs replace the first
+two factors by $g_1,g_2$ by \eqref{eq:rrremoval}.
+Then $g_1 g_2\in\rig_{hC}$ by Lemma~\ref{lem:rrproducts}.
+We can replace this product by $V_k^{hC}(g_1 g_2)$ by
+the same estimate. The two phases at $k$ cancel.
+Consequently the successive conditional mean of
+\eqref{eq:rrclear} equals $\int g_1g_2g_3$, which is
+unchanged when $g_3$ is replaced by $P_{-hC}g_3$
+by orthogonality. The bounds use Cauchy--Schwarz and
+a fixed supremum bound on one other input at each step.
+
+\begin{theorem}\label{thm:rrjoining}
+There is a probability joining $\lambda$ on $(X')^3$ such
+that for every $h\in\Q^\times$ and bounded inputs
+\begin{equation}\label{eq:rrformula}
+             \int\prod_i f_i(x_i')\,d\lambda
+                         =\int_{\widehat Y}
+                                  \prod_i P_{hH_i} G_{hH_i} f_i .
+\end{equation}
+It has a common $\FF(R)$ point and any pair of $X'$ points
+has the relatively independent law over $\FF(R)$.
+For any initial sequence of triangle sizes it can be
+obtained in the closed convex hull of limits of averages
+conditioned on fixed positive slope continuity sets.
+\end{theorem}
+\begin{proof}
+Extract as in Section~\ref{sec:rrangular}. Take a finite list
+of correlation tests with any prescribed frequency parameters.
+By \eqref{eq:rrcomparison} and \eqref{eq:rrconv}, the average
+of their list of $K_h$ on any fixed positive slope continuity
+set is a limit of the corresponding list of actual
+correlations conditioned there. The closed convex hull of
+these lists contains the essential range of their joint
+$K_h$. Indeed sets of positive measure can be approximated
+in measure by continuity sets, and the entries are bounded.
+Proposition~\ref{prop:rrinsert} therefore places the average
+of the projected list on $\Omega_j$ in this hull. Apply
+\eqref{eq:rrconv} again to the projected tests at fixed $j$.
+The calculation after \eqref{eq:rrclear} gives precisely
+the right side of \eqref{eq:rrformula} as $j\to\infty$.
+
+Take a countable determining family dense in bounded $L^2$
+balls with fixed supremum bounds. Compactness of joinings
+with fixed marginals, or weak compactness on a compact
+metric model and approximation in the fixed marginals,
+gives a simultaneous joining. Both sides extend by the
+two $L^2$ and one supremum norm bounds. We can take
+trivial corrections on the zero label, where the system
+is $R$. There $P_hG_h$ is projection to $\FF(R)$ by
+the zero-frequency test in Lemma~\ref{lem:rrproducts}.
+Indeed all nonzero twists are absent there. A constant
+in any slot uses only this label, proving the pair
+statements.
+\end{proof}
+% 2026-12-30. The angular factor on the actual state space.
+\section{Linear progressions on the fibres}\label{sec:rrreturn}
+
+Write $U=\FF(R)$ and $\omega$ for its point. In
+Lemma~\ref{lem:countingmarks} denote the countable
+space over it by $W_\omega$.
+All three $R$-points under $\lambda$ are independent
+given $\omega$, by the zero-label case of
+\eqref{eq:rrformula} applied to three base functions.
+The conditionally independent assertions here and
+below are assertions about $\lambda$, not about
+individual samples.
+
+For each $l\in\Q^\times$ set $Q_l f=P_l G_l f$.
+The map before the two projections in this definition,
+\[
+                f\longmapsto J_l(\expo_l(\mathcal B)F_l f),
+\]
+is a partial isometry onto $J_l L^2(D_l)$ on the
+retained domain. Indeed fibre Fourier transform is unitary,
+$v\mapsto lv$ is bijective in the rationalized fibres,
+and only a restriction to a set of labels is made.
+Both projections preserve the indicated range in succession.
+Consequently $Q_l$ is isometric on the orthogonal complement
+of its kernel and that complement is obtained by pulling
+back the rigid vectors in this range under the partial
+isometry.
+
+We describe a spanning family of that complement. The
+modulus of such a rigid vector is a function of $Y$ by
+the formula for $J_l$, and has $\FF$ spectrum there by
+Lemma~\ref{lem:rrproducts} and the isometric intertwining
+of the pullback. It suffices first to use bounded vectors,
+by cutting at levels of the modulus. Indeed rigid vectors
+admit such cuts directly by \eqref{eq:rrrig} and radial
+Lipschitz approximation. On the counting bundle these
+moduli are functions of $(\omega,w)$ by
+Lemma~\ref{lem:countingmarks}. Split them onto single
+graphs $w=w(\omega)$ and cut to levels bounded away from
+zero. These operations and division by the modulus
+preserve rigidity by Lemma~\ref{lem:rrproducts}.
+The retained domain is invariant and the actuality tests
+are available on these graphs. Thus it suffices to take
+the following partial unit tests, with all indicated
+restrictions included in their domains:
+\begin{equation}\label{eq:rrunit}
+ \psi(r,x)=\one_D(\omega)\,u(r)\,
+       \chi_{l\,\iota_r(w(\omega))}(x),\qquad |u|=1 .
+\end{equation}
+Here $D$ is a measurable subset of the probability base
+$U$, and the unprojected corrected coefficient is rigid.
+The preceding splitting and approximation by simple
+functions of the modulus prove the spanning assertion.
+A countable family over all $l$ suffices by separability.
+
+\begin{lemma}\label{lem:rrunit}
+Each selected test satisfies, on the event $\omega\in D$,
+\begin{equation}\label{eq:rrexact}
+              \psi(x_1')^A\,\psi(x_2')^B\,
+                          \psi(x_3')^{-C}=1
+                 \qquad\lambda\text{-almost surely}.
+\end{equation}
+The factor generated by $U$ and these tests is characteristic
+for the trilinear integral under $\lambda$.
+\end{lemma}
+\begin{proof}
+Take powers on the domain and use zero elsewhere, including
+for negative powers. At parameter $nl$, the corrected
+coefficient before projection for $\psi^n$ is exactly
+the $n$th power on the same graph of the coefficient
+for $\psi$, for every nonzero integer $n$. It is
+pretentious and rigid by products and conjugation.
+Apply \eqref{eq:rrformula} with $h=l$ and these powers
+at $n=A,B,-C$. The product of the three coefficients is
+the graph indicator, since $A+B=C$. Its integral is
+the probability of $D$. The integrand on the left has
+modulus one on this event and zero outside, proving
+\eqref{eq:rrexact}. For the factor assertion every
+bounded function orthogonal to this factor is in the
+kernel of every $Q_l$ by the spanning assertion.
+Use \eqref{eq:rrformula} in each slot in turn.
+\end{proof}
+
+\begin{theorem}\label{thm:rrprogression}
+On almost every fibre above $U$, the single-state law
+of this factor is Haar on a coset $p+K$ of a compact
+connected metrizable abelian group. Its triple law
+given $U$ is
+\begin{equation}\label{eq:rrprogression}
+           (p+x+Bt,\ p+x-At,\ p+x)
+\end{equation}
+for independent Haar $x,t$ on $K$.
+\end{theorem}
+\begin{proof}
+Set every test equal to one outside its domain, so that
+the tests give circle coordinates. Take all finite products
+of their integer powers. These products still satisfy
+\eqref{eq:rrexact} and at each $\omega$ have labels in
+the additive subgroup of $W_\omega$ generated by the
+actual labels of the tests. We use additive notation
+on the product of circles. Everything can be checked
+simultaneously for this countable list of products and
+their triples, by disintegrating identities tested also
+against bounded functions of $\omega$.
+
+A product with zero label is a function $v$ of $R$ there.
+Its powers $v^A,v^B,v^{-C}$ have product one on three
+independent copies over $\omega$. They must each be
+constant on the conditional fibre. Thus $v$ is constant
+there since $\gcd(A,B,C)=1$. Every product with nonzero
+label has integral zero by fibre Haar measure. It follows
+by Fourier uniqueness that the one-point law is Haar
+on a coset of the annihilator $K$ of the zero-label
+relations. Its dual is the group generated by the labels,
+which is torsion-free, so $K$ is connected.
+
+For three products with labels $v_1,v_2,v_3$, their
+conditional triple integral vanishes unless
+\begin{equation}\label{eq:rrmatch}
+            (v_1,v_2,v_3)=(A w,B w,-C w)
+                       \quad\text{for some }w\in W_\omega .
+\end{equation}
+Indeed the three coefficient supports in \eqref{eq:rrformula}
+at $h=1$ are contained in the respective graphs of
+$v_i/H_i$. By Lemma~\ref{lem:countingmarks} these graph
+indicators have $\FF$ spectrum on the counting bundle,
+as do their restrictions by sets in $U$. Both projections
+commute with multiplication by these indicators on their
+support, by the spectral factor property and
+Lemma~\ref{lem:rrproducts}. For the latter projection one
+uses that its range is stable under both the indicator
+and its adjoint. This proves the vanishing by restricting
+to the set of $\omega$ where the graphs do not coincide.
+
+When \eqref{eq:rrmatch} holds, $w$ lies in the generated
+group by B\'ezout. More precisely, a fixed integer
+combination of the three products in multiplicative
+notation gives a product with label $w$. Divide each
+of the original products by its corresponding power.
+The three new products have zero label and are constant
+on the coset. Their product is the triple integral by
+\eqref{eq:rrexact}. These are exactly the Fourier
+coefficients of \eqref{eq:rrprogression}. Indeed the
+two Haar integrations require
+$v_1+v_2+v_3=0$ and $Bv_1-Av_2=0$, equivalent to
+\eqref{eq:rrmatch} over the rationalized group.
+The surviving constant is obtained by evaluating at
+the coset origin $p$. This proves the assertion.
+\end{proof}
+% 2026-12-30. Uniform lower bound and obstruction to a power.
+\section{The density estimate}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rrdensity}]
+We can use the standard factor generated by the countably
+many translates of $E$, and an invertible extension for
+an action initially indexed by the positive integers.
+Project $\one_E$ onto $Z$, lift to $X'$ and project further
+as in Lemma~\ref{lem:rrunit}. The resulting function $f$
+lies between zero and one and has mean $\delta$.
+
+On each conditional coset choose independent Haar $x,t$
+as in Theorem~\ref{thm:rrprogression} and use independent
+Bernoulli trials at $i\in[L]$ with success probabilities
+$f(p+x+it)$. The expected proportion of successes,
+integrated over all fibres, is $\delta$. The probability
+of a proportion at least $\delta/2$ is at least
+$\delta/2$. On that event there are indices
+$j-Ad,j,j+Bd$ all successful with $d>0$, by choosing
+three positions in a progression of length $C+1$.
+For any such prescribed pair $j,d$ the probability of
+success at these positions is the integral of the three
+functions in \eqref{eq:rrprogression}. In fact
+$(x,t)\mapsto(x+jt,dt)$ preserves product Haar law
+since multiplication by $d$ is surjective on $K$.
+The union bound over at most $L^2$ pairs proves
+\[
+              \int\prod_i f(x'_i)\,d\lambda
+                                \ge \frac{\delta}{2L^2}.
+\]
+This argument can be applied fibre by fibre and integrated
+as an inequality of conditional expectations. The
+probabilities involved are measurable, for example the
+direction group has Haar law given by the difference of
+two independent conditional draws. No measurable choice
+of coset origin is required.
+
+For every fixed conditioning cylinder, the projection to
+$Z$ changes the original mean by a vanishing error.
+Theorem~\ref{thm:rrjoining} and the last bound therefore
+give the claimed bound on the supremum. Each common
+denominator may be cleared without changing the probability,
+and coincidences are confined to finitely many slopes
+of vanishing probability on each fixed cylinder.
+If \eqref{eq:rrordinary} failed, use a subsequence on
+which that mean tends to zero. By nonnegativity the limit
+would be zero on every fixed positive conditioning
+cylinder, contrary to the same argument on that
+subsequence. This proves both assertions.
+\end{proof}
+
+\begin{proposition}\label{prop:rrbehrend}
+For \emph{any} positive integers $A+B=C$, no fixed
+positive power of $\delta$, even with a constant depending
+on $A,B$, is a universal lower bound for the supremum over
+distinct solutions. This applies also to $A=B=1$.
+\end{proposition}
+\begin{proof}
+Use the square action $T_q w=q^2w$ on $L_0$ with Haar
+probability. The following version of Behrend's construction
+will suffice. For a large integer $d$ put $m=2^d$,
+$D=(2Cm)^d$. Among the $d$-tuples in $\{0,\ldots,m-1\}^d$
+at least $m^d/(dm^2+1)$ have the same squared norm.
+Encode such a family as integers $S\subset[0,D)$ with
+these digits in base $2Cm$. The only solutions to
+$Ai+Bj=Ck$ in $S$ are constant. Indeed there are no carries,
+and a strict convex combination of distinct points of
+one sphere lies inside it.
+
+Put $M=4CD$ and take $E$ to require $w(1)$ in an interval
+$[i/M,(i+1/(4C))/M)$ for some $i\in S$. Its measure
+$\delta=|S|/(4CM)$ is at least $\exp(-O_C(d))$.
+If all three times $x,y,z$ return for $Ax^2+By^2=Cz^2$,
+the evaluations satisfy the linear relation modulo one.
+Multiplying by $M$, the three interval indices must
+satisfy $Ai+Bj=Ck$ exactly, by the widths and the
+range of indices. Hence all indices coincide. For $x\ne y$
+this forces $\|(x^2-y^2)w(1)\|_{\R/\Z}\le 1/(4CM)$.
+The latter event has probability $1/(2CM)$ since
+multiplication by the nonzero integer preserves Haar
+measure on the circle. This is $\exp(-\Omega(d^2))$.
+\end{proof}
+\end{document}

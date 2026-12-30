@@ -1,0 +1,149 @@
+% Simplification worker, 2026-12-30 18:56 UTC.
+\begin{proof}
+At each $p$ use the coordinate-vector label
+for the selected index $j$. Discard, by setting
+the vector to zero, selections of conditional
+probability less than $\epsilon$ given $m\bmod p$.
+Their total row probability at any one prime is
+at most $K\epsilon$, so the hypothesis survives
+for small fixed $\epsilon$.
+
+Apply Theorem~\ref{thm:gridcriticalnormal} to these
+vectors with multiplier $f$. At each residue project
+the approximants onto the same allowed coordinate
+sets, which only decreases the error. The test vector
+at the selected primes, consisting of all the
+corresponding residue phases, has norm at most
+$K^{\ell/2}$, so the mean error in the test can be
+made arbitrarily small. Here $A_{p,j}$ is evaluated
+at the given residue. The residue law can be changed
+to uniform at cost $o(1)$ before replacement.
+Expanding the bounded approximation, fix one term
+and one choice of its $\ell$ coordinates retaining
+a positive mean. For a positive mass of tuples its
+product of local averages is bounded below in
+modulus. Thus at each position $i$ on that set,
+writing $p=p_i$, we have
+\begin{equation}\label{eq:gridsumlocal}
+    \left|\E_{a\bmod p} V_{i,p}(a)
+             e_p\left(\frac{F_{i,p}(a)+\lambda_{\mathbf p}a}
+                                    {R T_i}\right)\right|\gg1 ,
+        \qquad \lambda_{\mathbf p}=\frac{E_{\mathbf p}}{D R^2}.
+\end{equation}
+Here $F_{i,p}$ is the fixed list entry and $V_{i,p}$
+is bounded by one after normalization and vanishes
+outside the allowed selection set.
+
+Fix $p$ at one position. With tuple weights as in
+Section 32, each residue of $T_i\bmod p$ now has mass
+$O(1/p^2)$, including the weight of $p$ itself.
+Indeed $T_i\asymp X/p$ has a prescribed class modulo
+$R$ and all prime factors at least $N^\alpha$.
+By \eqref{eq:gridcofactorroom}, sieving its class
+modulo $Rp$ for these restrictions gives the bound
+\[
+             \ll\frac{X/p}{\varphi(R)\,p\,\log N}
+\]
+on the number of choices, by a one-forbidden-residue
+sieve as in Lemma~\ref{lem:gridrough}. There are at
+most $(\ell-1)!$ orderings. Also $(T_i,p)=1$,
+so the same weight bound holds for each frequency
+$1/(R T_i)\bmod p$.
+
+At this prime the set $\Lambda$ of possible rational
+slopes in \eqref{eq:gridsumlocal} has size $N^{o(1)}$
+and consists of distinct residues modulo $p$ for
+large $N$. Consider the points
+$(a,F_{i,p}(a))$ with $a$ in the allowed set.
+For $\lambda\in\Lambda$ let $m_{\lambda,b}$ be the
+number of those on the line $F_{i,p}(a)+\lambda a=b$,
+divided by $p$. Then for any collection of slopes
+not supporting a line of mass at least $\rho$,
+\begin{equation}\label{eq:gridsumcollision}
+          \sum_{\lambda}\sum_b m_{\lambda,b}^2
+                                                \le2\rho+o(1).
+\end{equation}
+Indeed lines of mass below $\rho/|\Lambda|$
+contribute at most $\rho$. There are at most
+$|\Lambda|^2/\rho$ of the others, so their total
+mass is at most $1+o(1)$ by pairwise intersections,
+using $p\ge N^\alpha$.
+
+
+By Parseval in the frequency $1/(R T_i)$, for fixed
+$\lambda$ the sum over all frequencies of the squared
+absolute value in \eqref{eq:gridsumlocal} is at most
+$p\sum_b m_{\lambda,b}^2$. The bound on frequency
+weights and \eqref{eq:gridsumcollision} thus show
+that the mass of tuples at this prime giving a large
+coefficient without a line of mass $\rho$ for their
+slope is $O(\rho/p)+o(1/p)$. Sum over primes and
+positions, using the bounded sum of harmonic weights.
+Fix $\rho$ sufficiently small. This leaves positive
+mass with the desired line at every position.
+
+There are boundedly many slopes supporting such
+lines at each prime. Indeed any fixed number of
+distinct lines has total mass at most $1+o(1)$
+by the intersection bound. Moreover the marginal
+weight at any two given primes at distinct positions
+is $O(1/(p p'))$ by reserving one other prime for
+last and using the prescribed class bound as in
+Section 13. Let $w_i(\lambda)$ sum $1/p$ over
+primes allowing $\lambda$ at position $i$.
+Then $\sum_\lambda w_i(\lambda)=O(1)$, so as in
+Section 36 the total mass with
+$w_1(\lambda)<\delta$ is $O(\delta)$ by using the
+second position. One may therefore retain a single
+common rational slope on a positive mass. For
+each prime use a line of mass at least $\rho$
+at that slope. Each of its residues has conditional
+probability at least $\epsilon$ of the actual
+selection of the corresponding entry. Since
+$m\bmod p$ is asymptotically uniform, this gives
+\eqref{eq:gridsumlaw}.
+\end{proof}
+
+In particular the proposition applies to the exact
+phase \eqref{eq:gridsuminterface} if $\eta_n=0$
+and $2m b_m\bmod p$ takes values in such lists.
+One may include an arbitrary bounded first-row
+multiplier. The factor at $R$ is part of that
+multiplier and the real factor is uniformly
+approximable by bounded sums of products of functions
+of $m$ and of $t$, by polynomial approximation on
+the bounded ranges of $m u_m/M$ and $M/(Rt)$.
+Thus a nonvanishing test forces prediction on a
+positive proportion of rows at each prime of a
+positive mass of tuples in the form
+\[
+                  b_m=-\frac{\lambda}{2}
+                          +\frac{a_{i,p}}{2m}\pmod p ,
+\]
+omitting $p\mid m$ of negligible row probability.
+The same conclusion holds after translating
+$\xi_m$ by a constant second label, with the
+lifts taken after translation.
+
+There are two limitations for the general sum phase.
+An arbitrary prime label may need an alphabet of
+size $p$, and the norm $K^{\ell/2}$ in the proof
+cannot then be treated as fixed. Moreover knowing
+$m\bmod t$ does not remove the dependence of the
+second endpoint at $n=Rt-m$ on the position in
+that residue progression. The one-row conditional
+expectation cannot in general be substituted inside
+such a paired test.
+
+For the latter issue take $f(m)=e_{R^2}(m)$,
+$g(n)=e_{R^2}(n)$. Then $f(m)g(Rt-m)=e_R(c)$
+identically. Yet $\E(f\mid m\bmod t)$ tends to
+zero in mean square over the tuple law. Indeed the
+geometric sum is small when $R\|t/R^2\|_{\T}$ is
+large. Each class of $t\bmod R^2$ has weight
+$O(1/R)$ by the same rough-number sieve, and
+only boundedly many permitted classes have
+$R\|t/R^2\|_{\T}$ bounded. This explains why
+even a sharp one-row result leaves a separate
+two-row problem.
+\end{document}

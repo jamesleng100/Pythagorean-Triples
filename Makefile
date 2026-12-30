@@ -4,7 +4,7 @@ THIRDS_FLAGS ?= -O3 -std=c++17
 SOURCES := main.tex $(wildcard sections/*.tex)
 
 .PHONY: all check check-thirds check-two-maps check-cover check-frequency check-energy
-all: pythagorean-triples.pdf three-colours.pdf finite-colours.pdf Pythagorean.pdf squares.pdf layouts.pdf moving-labels.pdf adelic-lift.pdf stationary-descent.pdf procyclic.pdf concentration.pdf signed-profiles.pdf individual-inputs.pdf hyperbola.pdf rational-fields.pdf rational-mixing.pdf affine-four.pdf relative-poles.pdf conditional-overlaps.pdf matching-translates.pdf cocycle-rigidity.pdf commuting-sequences.pdf no-exact-factor.pdf entropy-returns.pdf diagonal-returns.pdf prime-coordinates.pdf thin-primes.pdf carry-returns.pdf sieved-cubes.pdf fixed-area.pdf equivariant-sums.pdf rectangle-columns.pdf opposite-intervals.pdf perfect-sums.pdf averaged-frequencies.pdf polynomial-rows.pdf sparse-prediction.pdf conditional-rows.pdf affine-displacements.pdf prime-actions.pdf short-reciprocals.pdf two-scalings.pdf translated-observations.pdf local-slope-laws.pdf weighted-displacements.pdf local-dilation.pdf linear-labels.pdf reference-points.pdf inverse-colours.pdf cover-bounds.pdf
+all: pythagorean-triples.pdf three-colours.pdf finite-colours.pdf Pythagorean.pdf squares.pdf layouts.pdf moving-labels.pdf adelic-lift.pdf stationary-descent.pdf procyclic.pdf concentration.pdf signed-profiles.pdf individual-inputs.pdf hyperbola.pdf rational-fields.pdf rational-mixing.pdf affine-four.pdf relative-poles.pdf conditional-overlaps.pdf matching-translates.pdf cocycle-rigidity.pdf commuting-sequences.pdf no-exact-factor.pdf entropy-returns.pdf diagonal-returns.pdf prime-coordinates.pdf thin-primes.pdf carry-returns.pdf sieved-cubes.pdf fixed-area.pdf equivariant-sums.pdf rectangle-columns.pdf opposite-intervals.pdf perfect-sums.pdf averaged-frequencies.pdf polynomial-rows.pdf sparse-prediction.pdf conditional-rows.pdf affine-displacements.pdf prime-actions.pdf short-reciprocals.pdf two-scalings.pdf translated-observations.pdf local-slope-laws.pdf weighted-displacements.pdf local-dilation.pdf linear-labels.pdf reference-points.pdf inverse-colours.pdf cover-bounds.pdf square-coefficients.pdf haar-labels.pdf
 
 Pythagorean.pdf: Pythagorean.tex
 	$(MAKE) --no-print-directory build/Pythagorean.pdf
@@ -117,6 +117,14 @@ inverse-colours.pdf: inverse-colours.tex
 cover-bounds.pdf: cover-bounds.tex
 	$(MAKE) --no-print-directory build/cover-bounds.pdf
 	cp build/cover-bounds.pdf $@
+
+square-coefficients.pdf: square-coefficients.tex
+	$(MAKE) --no-print-directory build/square-coefficients.pdf
+	cp build/square-coefficients.pdf $@
+
+haar-labels.pdf: haar-labels.tex
+	$(MAKE) --no-print-directory build/haar-labels.pdf
+	cp build/haar-labels.pdf $@
 
 no-exact-factor.pdf: no-exact-factor.tex
 	$(MAKE) --no-print-directory build/no-exact-factor.pdf

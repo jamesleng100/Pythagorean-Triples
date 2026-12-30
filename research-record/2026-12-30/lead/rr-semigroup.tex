@@ -1,0 +1,115 @@
+% 2026-12-30. Only valuations at new primes are used.
+\section{A projection from changes at large primes}
+\label{sec:rrsemigroup}
+
+For $h\in\Q^\times$ work on the pretentious subspace
+$\mathcal H=L^2(\mathcal P(\widehat Y))$ of the corrected system.
+Recall $V^h_z f=\expo_h(C_z)\, S_z f$ for an id\`ele $z$.
+Call $z$ a positive pure valuation if $z_\infty=1$ and
+$z_p=p^{m_p}$ with $m_p$ nonnegative integers, almost all zero.
+Write $\supp z=\{p:m_p>0\}$, allowing the empty support.
+For a set of primes $I$, let $\Val_j(I)$ consist of these
+id\`eles with support in $\{p>j:p\notin I\}$.
+
+\begin{lemma}\label{lem:rrsemigroup}
+The intersection of the weak operator closures
+\[
+       \mathcal S_h(I)=
+       \bigcap_{j\ge1}\overline{\{V^h_z:z\in\Val_j(I)\}}^{\,\rm wo}
+\]
+is a semigroup of contractions. Its common fixed space
+$\rig_h(I)$ consists exactly of the vectors satisfying
+\begin{equation}\label{eq:rrrig}
+            \lim_{j\to\infty}\sup_{z\in\Val_j(I)}
+                             \|V^h_z f-f\|_2=0 .
+\end{equation}
+The orthogonal projection $P_h(I)$ onto that space is
+in the strong closure of the convex hull of the semigroup.
+It preserves the supremum norm unit ball.
+\end{lemma}
+
+\begin{proof}
+Suppress $h$. For fixed $w$, as $z$ runs through
+$\Val_j(I)$ with $j\to\infty$, $V_w V_z-V_{zw}\to0$
+weakly. Indeed the phases differ by a character of
+$(z^2-1)C_w$, equal to one eventually at almost every
+initial point, uniformly in $z$, by adelic integrality.
+Test against an $L^2$ vector and use dominated convergence
+on this vector and Cauchy--Schwarz on the translated input.
+If $U$ belongs to the intersection then $V_w U$ lies in
+the $j$th closure for each $w\in\Val_j(I)$. Passing to
+weak limits in $w$ proves the semigroup assertion.
+Compactness of the metrizable weak operator ball and
+unitarity give \eqref{eq:rrrig} by testing against $f$ itself.
+
+For any finite list take the minimum norm element in
+the closed convex hull of its simultaneous orbit under
+the semigroup on the direct sum. Every contraction in
+the semigroup fixes this element by minimality and
+uniqueness. The adjoint of each fixes the common fixed
+space pointwise by equality of norms. Thus the minimum
+norm element is the list of projections. This gives the
+strong closure assertion. The supremum norm bound persists
+by weak closedness of the bounded ball in $L^2$.
+\end{proof}
+
+Take a slope $\theta$ with the product law $\nu$ and put
+\[
+ I(\theta)=\{p:\text{at least one of $s_p,t_p$ is
+                                    not a $p$-adic unit}\}.
+\]
+These are independent prime decisions with probabilities
+$O(1/p)$ by the finitely many zeros and poles.
+For each $h$, $P_h(I(\theta))$ is almost surely constant.
+Indeed \eqref{eq:rrrig} is Borel in the prime set and
+the vector by countability of the suprema. The distance
+of a vector to this closed subspace is universally
+measurable by projection of Borel sets. The distance
+is unchanged by modifying finitely many decisions. It
+is almost surely constant by the zero-one law, also
+for the completed law by independence of each finite
+initial segment. Use a countable dense family and
+polarization. Write $P_h$ for the deterministic projection
+and $\rig_h$ for its range. We can impose the conclusions
+at all rational $h\ne0$. For any finite list of frequencies
+one can apply the lemma to the direct sum with the
+\emph{same} id\`ele throughout. Its fixed space is
+the direct sum by \eqref{eq:rrrig}.
+
+\begin{lemma}\label{lem:rrproducts}
+For bounded $f\in\rig_h$, $g\in\rig_k$ we have
+$fg\in\rig_{h+k}$ if $h+k\ne0$, and
+$\overline f\in\rig_{-h}$. If $k=-h$, $fg$ has
+$\FF$ spectrum. The modulus of $f$ has $\FF$ spectrum
+as well. Multiplication by bounded $\FF$ functions on the
+support of the $\FF$ subspace preserves $\rig_h$.
+\end{lemma}
+\begin{proof}
+Products and conjugation follow from \eqref{eq:rrrig}.
+At frequency zero the test is rigidity under $S_z$.
+On the pretentious spectrum the multiplier for a pure
+valuation at $p$ outside the conductor is the corresponding
+power of the discrepancy from $\chi(p)p^{it}$ in
+\kk, Section 2. Thus on $\FF$ the test follows by
+dominated convergence, even with $I$ empty.
+
+Conversely a pretentious character outside $\FF$ has
+infinitely many discrepant primes. Almost surely infinitely
+many of them lie outside $I(\theta)$. By Fubini this
+holds for almost every such character in the spectral
+measure for almost every $\theta$. At fixed $j$ average
+the multipliers over $0\le m_p\le H$ independently at
+all eligible primes up to $H$. The result tends to zero
+at each character with an eligible discrepancy above
+$j$, by geometric summation. Consequently the rigidity
+test at zero frequency for almost every $I(\theta)$ forces
+the spectrum to lie in $\FF$. This applies to $fg$ when
+$k=-h$, and to $|f|$ by the Lipschitz inequality for
+the modulus. Its positive level sets provide finite-measure
+$\FF$ cutoffs for the multiplier assertion.
+\end{proof}
+
+By Lemma~\ref{lem:rrrange}, $P_h$ sends the pretentious
+part of the range of $J_h$ into that range. Indeed all
+weak limits in the semigroup preserve that closed subspace,
+and therefore so does the projection.

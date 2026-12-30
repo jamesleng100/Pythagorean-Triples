@@ -1,0 +1,109 @@
+% Simplification worker, 2026-12-30 18:52 UTC.
+\section{A uniform algebraic inverse}
+
+Let $U$ be any representation of $D$ by rational
+linear automorphisms of a rational vector space $V$.
+For $x,y\in V$ use the definition of $B$ from
+Section 1 with these vectors in place of $\xi,\eta$.
+
+\begin{proposition}\label{prop:haarrectangle}
+For arbitrary lists $a_m,b_n\in V$, even varying with $N$,
+and fixed $x,y$ one has
+\[
+ \Pr\left\{
+ \begin{array}{l}
+       m/n\notin B,\\
+       a_m+b_n+
+              \dfrac{m-n}{m+n}(U_m x+U_n y)=0
+ \end{array}\right\}=o(1).
+\]
+\end{proposition}
+
+\begin{proof}
+Suppose a sequence of sets of successful pairs
+$\mathcal G\subseteq[N]^2$ has density bounded below.
+Choose two distinct references $n_0,n_1$ and two
+distinct references $m_0,m_1$ such that the common
+neighbours $M$ of the former and $N'$ of the latter
+retain $\gg N^2$ successful pairs in $M\times N'$.
+Indeed retain edges both of whose endpoints have
+degree at least $\delta N$ for a sufficiently small
+fixed $\delta>0$. Choosing the references independently
+uniform keeps each such edge with probability at
+least $\delta^4$, and repetitions cost $o(1)$ in
+density.
+
+Multiply the equation of the proposition by $m+n$,
+obtaining
+\[
+ m(a_m+U_m x)+n(a_m-U_m x)+
+ m(b_n+U_n y)+n(b_n-U_n y)=0.
+\]
+Subtracting at $n_0,n_1$ then using either one
+of the equations shows that for every $m\in M$
+\[
+        a_m-U_m x=m d+e_0,\qquad a_m+U_m x=f+g/m
+\]
+for some fixed vectors at this scale. In the same
+way for all $n\in N'$,
+\[
+        b_n+U_n y=n h+j,\qquad b_n-U_n y=k+l/n .
+\]
+Substitution on retained edges gives
+\[
+    mn(d+h)+m(f+j)+n(e_0+k)+g+l=0 .
+\]
+All four coefficients vanish since a nonzero
+bilinear polynomial of this form has at most $2N$
+zeros. Consequently, with common vectors
+$X_0=(f-e_0)/2$, $X_+=-d/2$, $X_-=g/2$,
+\begin{equation}\label{eq:haarcommon}
+ \begin{aligned}
+       U_m x &= X_0+m X_++m^{-1}X_-
+                                            &&(m\in M),\\
+       U_n y &=-X_0+n X_++n^{-1}X_-
+                                            &&(n\in N').
+ \end{aligned}
+\end{equation}
+
+The proof of Lemma~\ref{lem:haarprime}, with the
+mean count larger than three and ordered triples
+in place of pairs, gives three distinct primes
+$p_1,p_2,p_3$ and a set $A\subseteq[N]$ of density
+bounded below with $p_i A\subseteq M$ for all
+three primes. For $u,v\in A$ put $r=u/v$.
+Apply $U_r$ to \eqref{eq:haarcommon} at $m=p_i v$
+and compare with $m=p_i u$. The resulting system is
+\[
+       \sum_{\sigma=-1}^1 (p_i v)^\sigma
+                    (U_r X_\sigma-r^\sigma X_\sigma)=0
+                                      \qquad(i=1,2,3).
+\]
+Its matrix is invertible by the Vandermonde
+determinant. Thus
+\[
+                   U_r X_\sigma=r^\sigma X_\sigma
+                                        \qquad(r\in A/A).
+\]
+A second use of Lemma~\ref{lem:haarprime} on $A$
+shows that $A/A$ contains some fixed $r_0\ne1$
+along a subsequence.
+
+For every $m\in M$ the three vectors
+$m^\sigma U_m^{-1} X_\sigma$ sum to $x$ and
+belong to the respective $r_0^\sigma$ eigenspaces
+of $U_{r_0}$. Hence they are independent of $m$
+and of the scale along the subsequence. Denote
+them by $x_\sigma$. Similarly the decomposition
+of $y$ in \eqref{eq:haarcommon} gives fixed
+$y_\sigma$, with the minus sign at weight zero.
+All these vectors transform with their respective
+weights for every $r\in A/A$ at every scale of
+the subsequence, since the operators commute.
+Their common subgroup of such transformations
+is large by the lower bound on $|A|/N$.
+The two identities in \eqref{eq:haarcommon} now
+put $m/n$ in $B$ for every $m\in M,n\in N'$.
+This contradicts the retained successful edges.
+\end{proof}
+

@@ -1,6 +1,6 @@
 # Files saved on 2026-12-30 UTC
 
-The 934 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
+The 964 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
 Each directory identifies the research role. The two retrospective notes concern the previous day.
 
 ## 02:00 UTC
@@ -1020,5 +1020,40 @@ Each directory identifies the research role. The two retrospective notes concern
 | 18:48:22 | [`verification/332-grid-critical.md`](verification/332-grid-critical.md) | 3056 |
 | 18:48:35 | [`lead/ic-scaled.tex`](lead/ic-scaled.tex) | 4161 |
 | 18:48:36 | [`lead/inverse-colours.py`](lead/inverse-colours.py) | 3381 |
-| 18:51:47 | [`simplification/squares-haar-intro.tex`](simplification/squares-haar-intro.tex) | 3701 |
+| 18:52:29 | [`verification/333-shifted-sums.tex`](verification/333-shifted-sums.tex) | 4390 |
+| 18:52:55 | [`verification/334-shifted-base.tex`](verification/334-shifted-base.tex) | 4012 |
+| 18:53:15 | [`verification/335-shifted-split.tex`](verification/335-shifted-split.tex) | 2763 |
+| 18:53:35 | [`verification/336-shifted-descent.tex`](verification/336-shifted-descent.tex) | 2304 |
+| 18:56:00 | [`simplification/squares-grid-sum-interface.tex`](simplification/squares-grid-sum-interface.tex) | 2764 |
+| 18:56:49 | [`simplification/squares-grid-sum-detection.tex`](simplification/squares-grid-sum-detection.tex) | 6267 |
+| 18:57:56 | [`simplification/squares-haar-intro.tex`](simplification/squares-haar-intro.tex) | 3817 |
+| 18:57:56 | [`simplification/squares-haar-large.tex`](simplification/squares-haar-large.tex) | 2502 |
+| 18:57:56 | [`simplification/squares-haar-rectangle.tex`](simplification/squares-haar-rectangle.tex) | 3682 |
+| 18:58:13 | [`simplification/squares-haar-law.tex`](simplification/squares-haar-law.tex) | 4303 |
+| 18:58:36 | [`simplification/squares-haar-local.tex`](simplification/squares-haar-local.tex) | 1645 |
+| 18:58:37 | [`simplification/squares-haar-disconnected.tex`](simplification/squares-haar-disconnected.tex) | 2851 |
+
+## 19:00 UTC
+
+| Last save | File | Bytes |
+| --- | --- | ---: |
+| 19:00:55 | [`simplification/squares-haar-torsion-intro.tex`](simplification/squares-haar-torsion-intro.tex) | 2971 |
+| 19:03:13 | [`simplification/rr-lift.tex`](simplification/rr-lift.tex) | 7661 |
+| 19:03:29 | [`simplification/rr-tail.tex`](simplification/rr-tail.tex) | 2155 |
+| 19:03:40 | [`verification/340-affine-marks.tex`](verification/340-affine-marks.tex) | 5250 |
+| 19:03:53 | [`verification/341-counting-marks.tex`](verification/341-counting-marks.tex) | 4755 |
+| 19:06:35 | [`simplification/rr-normalize.tex`](simplification/rr-normalize.tex) | 3877 |
+| 19:07:07 | [`lead/rr-angular.tex`](lead/rr-angular.tex) | 3088 |
+| 19:07:28 | [`simplification/rr-range.tex`](simplification/rr-range.tex) | 4629 |
+| 19:07:44 | [`lead/rr-insertion.tex`](lead/rr-insertion.tex) | 4083 |
+| 19:07:48 | [`verification/342-rr-audit.md`](verification/342-rr-audit.md) | 8407 |
+| 19:07:52 | [`simplification/rr-transport.tex`](simplification/rr-transport.tex) | 2255 |
+| 19:08:30 | [`lead/rr-evaluation.tex`](lead/rr-evaluation.tex) | 5608 |
+| 19:09:28 | [`lead/rr-return.tex`](lead/rr-return.tex) | 6709 |
+| 19:10:06 | [`lead/rr-density.tex`](lead/rr-density.tex) | 3788 |
+| 19:10:36 | [`verification/343-rr-analytic.md`](verification/343-rr-analytic.md) | 6665 |
+| 19:11:33 | [`lead/rr-intro.tex`](lead/rr-intro.tex) | 7786 |
+| 19:11:34 | [`lead/rr-semigroup.tex`](lead/rr-semigroup.tex) | 5151 |
+| 19:11:34 | [`lead/rr-setup.tex`](lead/rr-setup.tex) | 6906 |
+| 19:12:01 | [`simplification/rr-audit.md`](simplification/rr-audit.md) | 5621 |
 
