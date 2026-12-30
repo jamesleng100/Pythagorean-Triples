@@ -1,0 +1,588 @@
+% 2026-12-30. Diagonal recurrence from relative squares.
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype}
+\usepackage{enumitem,xcolor,hyperref}
+\definecolor{deepblue}{HTML}{184975}
+\hypersetup{colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+ pdftitle={Diagonal recurrence from relative squares}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\one}{\mathbf1}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\PP}{\mathscr P}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\hs}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/e931a29c5871e5674fba208b291543d3196561d8/hyperbola.pdf}{[H]}}
+\newcommand{\mx}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/f8e0eabbcb809694cc5ad85e413e6ba87ebb6194/rational-mixing.pdf}{[M]}}
+\newcommand{\ff}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/5566715c72c76ea2b8f3b352e8149f54c7c5efaf/affine-four.pdf}{[A]}}
+\newcommand{\pp}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/d9cbd5af592c399781aa554046a8a640662b1352/relative-poles.pdf}{[P]}}
+\title{Diagonal recurrence from relative squares}
+\author{Research draft prepared with OpenAI Codex}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For two simultaneous colour matches in an affine system,
+changing the pairing replaces a difference of two moving
+phases by their sum. This gives a recurrence theorem for
+arbitrary compact rotation parameters, with no restriction
+on the prime values of the rotation. We first project each
+row of two functions onto an additive spectral factor.
+An estimate on relative squares then makes the sum of the phases small
+while two prescribed points return to the same measurable set.
+Both steps allow countably many possible spectral classes
+in each fibre. The result is a special case of an affine
+recurrence problem associated with three squares in arithmetic
+progression. For polynomial labels there is no uniform bound on the number of squares needed by the test.
+\end{abstract}
+
+\section{Statement}
+
+Use $D=\Q_{>0}^\times$, $L=\operatorname{Hom}(\Q,\mathbb T)$,
+$\mathbb T=\R/\Z$, and $e(t)=\exp(2\pi i t)$. Let $T_b,S_d$
+be point maps in an affine action on a standard probability
+space $(X,\mu)$, preserving $\mu$, with $S_dT_b=T_{db}S_d$.
+Use independent uniform $m,n$ in
+\[
+ I_{N,j}=[N,(1+1/j)N]\cap(1+j!\Z),\qquad
+ r=m/n,\qquad u=(m-n)/(m+n).
+\]
+Successive limits take $N\to\infty$ first, then $j\to\infty$,
+using upper limits for nonnegative errors. Put
+$X_{\sigma,\tau}=T_{\tau u} S_{1+\sigma u}x$ for
+$\sigma,\tau\in\{-1,1\}$.
+
+Recall the Borel rational vector subspace $E_1$ of \hs.
+Write $\xi(1/s)=(c+b_s)/s\bmod1$ with $0\le c<1$ and
+$b_s=b\bmod s$ for $b\in\widehat\Z$. The criterion is that
+$b_p$ agree with one rational modulo $p$ off a set of primes
+of finite reciprocal sum. We use two assertions of \hs,
+Corollary 3.3 and Theorem 4.3:
+\begin{align}
+ \xi\in E_1 &\ \Longrightarrow\
+       \E_{m,n}|e(\xi(u))-1|^2\longrightarrow0
+                   \quad\text{in successive limits},\label{eq:digood}\\
+ \xi\notin E_1 &\ \Longrightarrow\
+       \sup_{|a|,|b|\le1}
+       \left|\E_{m,n} a_m b_n e(\xi(u))\right|
+           \longrightarrow0\quad\text{at each fixed }j .
+                                                  \label{eq:dibad}
+\end{align}
+For the second assertion use the pole at $-1$ of $(r-1)/(r+1)$.
+Here and below the grid is implicit in $\E_{m,n}$.
+
+Suppose $X$ has an affine factor $Y$ fixed pointwise by $T$.
+Its probability fibres $X_y$ carry the translation action.
+We use the following test on measurable labels $\xi:Y\to L$,
+using only the dilation action on $Y$.
+
+\begin{enumerate}[leftmargin=*,label=\arabic*.]
+\item At any step one may change the label by a measurable
+$E_1$-valued function.
+\item Choose a dilation factor $B$ of the current space $W$
+and pass to its relatively independent square $W\times_B W$
+with diagonal dilation action. Replace the label by
+$\xi(w)-\xi(w')$. The two copies have the same factor point and
+are independent conditional on it.
+\item After finitely many squares, possibly none, the label
+must have a dilation-invariant representative taking values
+outside $E_1$ almost surely.
+\end{enumerate}
+
+This includes the Host--Kra cubes obtained by always using the
+invariant factor. We allow different factors and depths for
+different labels. A label is called trivial if it belongs to
+$E_1$ almost surely. A label passing the test is nontrivial
+almost everywhere. Indeed a positive mass in $E_1$ stays
+positive on squaring by conditional independence.
+
+\begin{theorem}\label{thm:dimain}
+Suppose that on almost every $X_y$ the translation spectrum
+is carried by
+\begin{equation}\label{eq:diclasses}
+        \bigcup_{\xi\in\mathcal L} \big(\xi(y)+E_1\big),
+\end{equation}
+for a countable additive group $\mathcal L$ of measurable
+labels on $Y$. Suppose every label is trivial or passes the
+test above. Then every finite measurable colouring $F$ of
+$X$ satisfies
+\begin{equation}\label{eq:diret}
+ \liminf_j\liminf_N \E_{m,n}\Pr_x
+   \{F(X_{+,+})=F(X_{-,-}),\
+     F(X_{+,-})=F(X_{-,+})\}>0 .
+\end{equation}
+\end{theorem}
+
+The spectral assumption is one of full measure. The classes
+need not all occur. No ergodicity is assumed. In particular
+one can take the group generated by countably many
+$\phi_i(z(y))+\eta_i$, where $\eta_i\in L$, the $\phi_i$ are
+continuous homomorphisms $Z\to L$, and $z$ is a factor on a
+compact metrizable abelian group $Z$ with Haar law and
+$z(S_d y)=z(y)+\Gamma(d)$ for any homomorphism $\Gamma:D\to Z$.
+We verify this in Section~\ref{sec:diex}.
+
+For example take $Z=L^k$, $Y=Z$ and
+$X=Z\times(\mathbb T^k)^D$ with product Haar measure. Set
+\[
+ S_d(z,\theta)=(z+\Gamma(d),(\theta_{ad})_a),\qquad
+ T_q(z,\theta)=(z,(\theta_a+(z+\Gamma(a))(a q))_a).
+\]
+The affine law follows from the homomorphism identity. The
+coordinate characters and their finite products give
+\eqref{eq:diclasses} for every $\Gamma$. In the
+\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/238852d528f03aa233550078f9c898609de0e4bb/matching-translates.pdf}{within-row problem}
+a drift in $\Gamma$ can make the corresponding successive
+lower mean zero, even in this system. The diagonal pairing
+in \eqref{eq:diret} suffices for the endpoint quotient. We
+give the exact arithmetic implication at the end.
+% 2026-12-30. Upper bounds by relative squares.
+\section{Two estimates from the same squares}
+
+For a label $\xi$ on a dilation system $W$ write
+\[
+       V_{m,n}(\xi)=\xi(S_m w)(u)+\xi(S_n w)(u).
+\]
+For this section write $\Pr$ and $\int$ using the probability
+law of $W$. For any experiment with $h$ relative squares as in
+Section 1, suppose the final label $\theta$ has a dilation-invariant
+representative modulo $E_1$, now allowing it to take values
+in $E_1$. Put $b=\Pr\{\theta\in E_1\}$ on the final space.
+
+\begin{theorem}\label{thm:diinverse}
+For arbitrary measurable $f_m,g_n$ bounded in modulus by one,
+possibly depending on the grid, one has
+\begin{equation}\label{eq:diphas}
+ \limsup_j\limsup_N\left|\E_{m,n}
+      \int f_m(w)g_n(w)e(V_{m,n}(\xi))\right|
+                            \le b^{1/2^h}.
+\end{equation}
+For any other fixed measurable label $\zeta$ one also has
+\begin{equation}\label{eq:dicoll}
+ \limsup_j\limsup_N \E_{m,n}
+    \Pr\{m\,\xi(S_m w)+n\,\zeta(S_n w)\in E_1\}
+                            \le b^{1/2^h}.
+\end{equation}
+Both conclusions hold on any extension, pulling back $\xi$
+and allowing the tests or $\zeta$ to live on the extension.
+\end{theorem}
+
+\begin{proof}
+An $E_1$ modification of $\xi$ has no effect on the event in
+\eqref{eq:dicoll}. It costs vanishing mean absolute error
+in \eqref{eq:diphas}. Indeed each of $S_m w,S_n w$ has the
+original law at each sample. Integrate \eqref{eq:digood}
+over the fixed distribution of the modification, using the
+bounded reverse Fatou inequality at the inner upper limit.
+
+At a square over $B$, apply Cauchy--Schwarz in $m,n$ and
+the factor variable to bound the square of the expression
+in \eqref{eq:diphas} before limits by
+\[
+   \E_{m,n}\int
+     \left|\E\big(f_m g_n e(V_{m,n}(\xi))\mid B\big)\right|^2 .
+\]
+This is precisely the expression on the next space with
+labels differenced and functions replaced by
+$f_m\otimes\overline{f_m},g_n\otimes\overline{g_n}$.
+Likewise squaring the probability average in \eqref{eq:dicoll}
+is bounded by the average probability that both copies
+satisfy the condition. Subtraction then gives the event
+with both labels differenced.
+
+At the last step use the invariant representative. For
+\eqref{eq:diphas} the phase becomes $e(2\theta(w)(u))$.
+On $\theta\notin E_1$ apply \eqref{eq:dibad} pointwise and
+integrate by bounded convergence. For \eqref{eq:dicoll} use
+$S_n w$ as variable. Off the exceptional set the event
+\[
+                       r\theta(w)+\zeta(w)\in E_1
+\]
+holds for at most one ratio $r$ at each point, since $E_1$
+is a rational space. The maximum probability of one ratio
+is at most $1/|I_{N,j}|$. On the exceptional set use the
+bound one in both estimates. Iterating proves the result.
+
+For an extension, lift the chosen factor at every step.
+The relative square above maps to the prescribed relative
+square below with its prescribed law by conditional
+independence. In particular the final value of $b$ is unchanged.
+\end{proof}
+
+When all the squares use the full invariant factors and
+no modifications are made, the last mass is the probability
+that the alternating sum of the labels on a Host--Kra cube
+belongs to $E_1$. The terminal invariance hypothesis is a
+separate condition. The bounds do not show that an arbitrary
+label eventually satisfies it.
+
+\begin{corollary}\label{lem:diphas}
+Take a finite list $\xi_1,\ldots,\xi_l$ from the group in
+Theorem~\ref{thm:dimain}. Let $V_{m,n}$ denote the vector of
+their sums and let $H\le\mathbb T^l$ be the closed subgroup
+whose annihilator consists of the integer combinations producing
+trivial labels. Then for continuous $\rho$ on the torus and
+arbitrary measurable functions $f_m,g_n$ on $X$ bounded in
+modulus by one,
+\[
+ \E_{m,n}\int f_m(x)g_n(x)
+     \left(\rho(V_{m,n})-\int_H\rho\,dm_H\right)d\mu(x)
+                         \longrightarrow0
+\]
+in successive limits, where $m_H$ is Haar probability.
+\end{corollary}
+\begin{proof}
+For each Fourier test either the label is trivial and we can
+remove the phase in mean absolute error, or \eqref{eq:diphas}
+applies with $b=0$. Now approximate uniformly.
+\end{proof}
+
+In particular, for any fixed measurable $C\subseteq X$ of
+positive measure and any neighbourhood $U$ of zero,
+\begin{equation}\label{eq:dicell}
+ \liminf_j\liminf_N\Pr_{m,n,x}
+    \{S_m x,S_n x\in C,\ V_{m,n}\in U\}>0 .
+\end{equation}
+Use a continuous function between zero and one supported in $U$
+and positive at zero. Its Haar integral on $H$ is positive.
+The mean without the phase restriction is the integral of the
+square of $\E_m\one_C(S_m x)$, at least $\mu(C)^2$.
+
+% 2026-12-30. Row projection.
+\section{Projecting a pair of functions together}
+
+Write $P$ for the spectral projection on $E_1$ for translations.
+Its range is the $L^2$ space of an affine factor containing
+$Y$. We recall the details to cover moving classes.
+For $\xi\in\mathcal L$ write $V_\xi$ for the space of functions
+with fibre spectrum in $\xi(y)+E_1$ almost everywhere.
+Its orthogonal projection is the spectral projection on $E_1$
+in the representation
+\[
+             f\longmapsto e(-\xi(y)(q))\, f\circ T_q .
+\]
+Indeed translations fix $Y$ and the representation disintegrates
+over it. This follows also by integrating the fibre
+spectral measures and using uniqueness of Fourier coefficients.
+
+By \eqref{eq:digood}--\eqref{eq:dibad} the projection is a
+successive weak limit of the averages of these operators at
+$q=u$, hence preserves a uniform supremum bound. Expanding the
+square gives the test
+\begin{equation}\label{eq:diclass}
+ h\in V_\xi\ \Longleftrightarrow\
+     \E_{m,n}\|h\circ T_u-e(\xi(y)(u))h\|_2^2
+                       \longrightarrow0 .
+\end{equation}
+The same holds with $-u$. Bounded members multiply into the
+space for the sum of the labels, and conjugation negates
+a label. At $\xi=0$, bounded truncations preserve membership
+too, so the space is the $L^2$ space of a factor and $P$ is its
+conditional expectation. Rational scaling preserves $E_1$,
+giving affine invariance.
+
+Distinct labels after identification modulo trivial labels
+give orthogonal spaces since their difference is almost surely
+outside $E_1$. The closed sum of
+the spaces in \eqref{eq:diclasses} is $L^2(X)$ by the
+spectral support hypothesis. Thus finite sums of bounded
+members suffice for approximation. A trivial label gives
+the range of $P$, and a nontrivial label gives a space
+orthogonal to that range.
+
+\begin{proposition}\label{prop:dirow}
+For bounded $a_1,a_2,b_1,b_2$ set
+\[
+ A_u=(a_1\circ T_u)(a_2\circ T_{-u}),\qquad
+ B_u=(b_1\circ T_u)(b_2\circ T_{-u}).
+\]
+In successive mean the following conditional norm tends to zero:
+\[
+ \left\|\E\left[(A_u\circ S_m)(B_u\circ S_n)
+        -((P A_u)\circ S_m)((P B_u)\circ S_n)
+                         \ \middle|\ Y\right]\right\|_1 .
+\]
+\end{proposition}
+\begin{proof}
+First use bounded members of individual classes for the four
+functions. For every $u$ each of the two products belongs to
+the class of the corresponding sum of labels, say $\xi,\xi'$,
+since translations preserve all the spaces. If both labels are
+trivial there is nothing to prove.
+
+On the fibre at $y$ the product after dilation belongs to
+the class
+\[
+               m\,\xi(S_m y)+n\,\xi'(S_n y).
+\]
+This follows by the affine law and transporting the two
+fibre spectra separately before multiplying. All these claims
+hold simultaneously for the countably many maps used here.
+The conditional expectation of the product is zero unless this
+class is $E_1$.
+
+If one label is nontrivial, use \eqref{eq:dicoll} with
+$b=0$, interchanging $m,n$ if necessary. The conditional
+expectation has vanishing mean norm by the uniform function
+bounds, and one projected product is identically zero.
+
+Expand finite sums and then approximate the four original
+functions in $L^2$. Replace one at a time, choosing its accuracy
+after fixing bounds for all previous approximants. On either
+side the error is bounded by its $L^2$ error times the product
+of the three other supremum bounds, by invariance and conditional
+expectation.
+\end{proof}
+% 2026-12-30. Matching conditional laws.
+\section{The two conditional colour distributions}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dimain}]
+For a $k$-colouring write $B_c=\one_{\{F=c\}}$ and define
+probability vectors with $k^2$ entries by
+\[
+       p_u(x)_{cd}=P\big((B_c\circ T_u)(B_d\circ T_{-u})\big)(x).
+\]
+Use $S_{2/(m+n)}x$ as the new variable of integration. The starting
+points of the rows are now $S_m x,S_n x$. By
+Proposition~\ref{prop:dirow} the probability in \eqref{eq:diret}
+equals, up to vanishing successive mean absolute error,
+\begin{equation}\label{eq:didot}
+              \int\langle p_u(S_m x),p_{-u}(S_n x)\rangle\,d\mu .
+\end{equation}
+The integrand is nonnegative, and at least $1/(2k^2)$ when
+the two vectors have $\ell^1$ distance below $1/(2k^2)$.
+
+We verify this closeness on a set of positive successive
+lower probability. Put $\epsilon=1/(16k^2)$. There are finite
+sums of the form
+\[
+          Q_u(x)=\sum_l H_l(x)e(\xi_l(y)(u))
+\]
+with bounded vector coefficients measurable on $P$, and a
+nonnegative $P$-measurable $D_0$ of integral below
+$\epsilon/2$, such that
+\begin{equation}\label{eq:dierror}
+       \|p_{\pm u}(x)-Q_{\pm u}(x)\|_1\le D_0(x)+e_{m,n}(x),
+          \qquad \E_{m,n}\int e_{m,n}\,d\mu\longrightarrow0
+\end{equation}
+for a nonnegative error. The small integral for $D_0$ is chosen
+before the set of returns, whose probability may be very small.
+
+Indeed approximate the $B_c$ by finite sums $G_c$ from
+bounded individual classes, with $\|G_c\|_\infty\le2$. This
+last bound is available by first approximating in $L^2$,
+clipping to $[0,1]$ and then uniformly approximating the
+clipping function by a polynomial on the bounded range,
+using real parts and the product rule. Write
+$D_0=4k\sum_c P|B_c-G_c|$. In the conditional products the
+$\ell^1$ error from the replacements is bounded by
+\[
+  k\sum_c\big((P|B_c-G_c|)\circ T_u
+                      +2(P|B_c-G_c|)\circ T_{-u}\big)
+\]
+and similarly for the reverse order. By \eqref{eq:diclass}
+on $P$ these translates may be removed in successive mean
+$L^1$. Use \eqref{eq:diclass} on every term of each $G_c$,
+expand and pull out the phases through $P$ since it contains
+$Y$. This gives the stated $Q$ with difference labels, and
+proves \eqref{eq:dierror} by taking the sum of the absolute
+errors for the two signs.
+
+Choose a set $C$ of positive measure inside $\{D_0<\epsilon\}$
+where the finitely many $H_l$ vary so little that whenever
+$S_m x,S_n x\in C$ and $V_{m,n}$ for the list $(\xi_l)_l$
+is sufficiently close to zero,
+\[
+               \|Q_u(S_m x)-Q_{-u}(S_n x)\|_1<\epsilon .
+\]
+Such a set is obtained by a finite partition of the bounded
+coefficient ranges, using uniform continuity of the exponential.
+The indicated event has positive successive lower probability by
+\eqref{eq:dicell}. On it, apart from an exceptional set of
+vanishing probability, \eqref{eq:dierror} costs at most
+$2\epsilon$ per vector by invariance and Markov's inequality.
+Thus the distance is at most $5\epsilon<1/(2k^2)$ there.
+Equation~\eqref{eq:didot} proves the result.
+\end{proof}
+
+
+\subsection*{The arithmetic implication}
+
+Take a homomorphism $g:D\to J$ to a compact metrizable abelian
+group. Put $Q(v)=v^2-2$, $f(v)=g(|Q(v)|)$ on $\Q$. For any
+$c,u\in\Q^\times$ put
+\[
+ w=\frac{(c^2-2)-(c^2-1)u^2}{2cu},\qquad
+ s=\frac{Q(w+1)}{w^2+1},\qquad t=\frac{Q(w-1)}{w^2+1}.
+\]
+Then $s^2+t^2=2$, and expansion for $\tau=\pm1$ gives
+\[
+ 4c^2u^2 Q(w+\tau)=\prod_{\sigma=\pm1}Q(c(1+\sigma u)+\tau u).
+\]
+Consequently if a finite colouring of $\Q$ refines $f$ into
+sets of diameter below $\delta$ in an invariant metric, the
+two diagonal matches imply $g(|s/t|)$ is within $2\delta$ of
+zero. For signs this also gives $g(|st|)$.
+
+More precisely take an affine-invariant mean on $\Q$ and the
+probability system of the translates and dilates of the
+colouring, with the colour at the origin as observable.
+If this system satisfies Theorem~\ref{thm:dimain}, some fixed
+$m\ne n$ gives the two matches for a set of $c$ of positive
+mean. Indeed cylinder probabilities are the corresponding means,
+and $m=n$ is negligible. For any finite list of places including
+infinity one may then take $|c|_v$ arbitrarily large simultaneously,
+since each bounded ball admits infinitely many disjoint translates.
+As $0<|u|<1$, this makes $|w|_v$ arbitrarily large there, so
+$s,t$ are distinct, positive and close to one at all the
+specified places. We do not establish the spectral hypothesis
+for the systems arising from arbitrary $g$.
+
+% 2026-12-30. Examples and dependence on depth.
+\section{Skew translations and polynomial examples}
+\label{sec:diex}
+
+\subsection*{A relative form of the rotation example}
+
+Suppose $Y$ has a factor $B$ and the conditional law of a
+label $\xi$ on almost every $B$-fibre gives zero mass to each
+coset of $E_1$. If for every $d\in D$ the difference
+$\xi(S_d y)-\xi(y)$ is measurable on $B$, one square over
+$B$ suffices. The difference on that square is invariant
+because the two increments agree. It falls outside $E_1$
+almost surely by the diffuse conditional law.
+
+In particular consider finitely many compact metrizable
+abelian groups $Z_i$ with successive Haar coordinates $z_i$
+over an arbitrary probability base. Suppose $S_d$ adds to
+$z_i$ a function of $d$ and the preceding coordinates and
+base, respecting the action law. Take labels
+\[
+                 \xi=\eta+\sum_i\phi_i(z_i)
+\]
+for continuous homomorphisms $\phi_i:Z_i\to L$ and $\eta\in L$.
+Terms with image contained in $E_1$ can be deleted. For the
+last remaining term, the preimage of any $E_1$-coset has
+measure zero. Otherwise $\phi_i^{-1}(E_1)$ has positive
+measure and hence is open by continuity of translations in
+$L^2$ applied to its indicator. It then has finite index.
+Since $L/E_1$ is torsion free, the image of $\phi_i$ in this
+quotient would be zero. The preceding coordinates and base
+therefore give a suitable $B$. If all terms were removed we
+have a constant label. This argument applies to every integral
+combination, and also allows a countable tower when each
+label uses finitely many coordinates.
+
+For rotations the phase difference would have eliminated
+the common random coordinate and retained the arbitrary
+drift in $\Gamma$. Adding the phases retains twice that
+coordinate, which is precisely why \eqref{eq:diphas} can apply.
+
+\subsection*{Examples requiring many squares}
+
+Use the compact additive group $Z=\prod_p\mathbb F_p$ with
+Haar probability. Let $S_d z=z+\Gamma(d)$ with dense image
+of $\Gamma:D\to Z$. For instance assign each prime generator
+the vector supported at its own prime with value one there.
+Consider $\xi(z)\in L$ specified by $c=0$ and $b\in\widehat\Z$
+with $p$-coordinate an integer lift of $P_p(z_p)$, where
+$P_p\in\mathbb F_p[X]$ have degrees bounded by a fixed $d$.
+Only the residues are relevant modulo $E_1$. The same class
+of labels modulo $E_1$ includes finite rational linear
+combinations of their shifts by fixed dilations. Indeed off the
+finitely many denominator primes the residues are the indicated
+linear combinations modulo $p$, and the finitely many other
+local contributions belong to $E_1$.
+
+\begin{proposition}\label{prop:didepth}
+Every such label is trivial or passes the test using at most
+$d$ Host--Kra squares. For $P_p(X)=X^d$, $d\ge1$, precisely
+$d$ Host--Kra squares are needed. Even with arbitrary factors
+no test of positive depth $h$ with $2^{h-1}<d$ suffices, and
+depth zero does not suffice.
+\end{proposition}
+
+
+\begin{proof}
+Call a prime set sparse if the sum of its reciprocals is
+finite. A family of nonconstant polynomials of bounded
+degree on a nonsparse set gives a label almost surely outside
+$E_1$. Indeed for each fixed rational $a$ the probability of
+agreement with $a$ modulo $p$ is at most $d/p$, ignoring
+finitely many primes. The expected reciprocal sum of the
+matching primes in this set is finite. Use countability
+of $\Q$. The same argument works for nonconstant polynomials
+of bounded total degree in several independent coordinates
+at each prime, by the polynomial zero bound over a field.
+In particular the difference of the labels at two independent
+arguments is outside $E_1$ almost surely.
+
+In the canonical cubes the vertices are
+$z+\sum_i\omega_i v_i$ for independent Haar $z,v_i$ and
+$\omega_i\in\{0,1\}$. Indeed on each such space the invariant
+factor consists of the differences $v_i$, by density of
+$\Gamma(D)$ and ergodicity of Haar translation. Taking its
+relative square adds one independent increment. The alternating
+sum at depth $h$ therefore has residues given by ordinary
+$h$-fold differences of $P_p$.
+
+Remove a sparse set so that the maximal remaining degree
+$k$ occurs on a nonsparse set. For $k=0$ the class is constant.
+For $k>0$ take $k$ differences. The result is a polynomial
+in the increments alone, equal up to sign to $k!$ times the
+leading degree-$k$ coefficient times the product of the
+increments. Thus it has an invariant representative by lifting
+these residues, and belongs outside $E_1$ almost surely by
+the preceding argument. For $X^d$ every smaller number of
+differences leaves a nonconstant polynomial in $z_p$ at all
+sufficiently large primes except a random sparse set. Indeed
+the probability that some increment vanishes modulo $p$
+is at most $h/p$. Given the increments, two independent
+choices of $z$ therefore have difference of labels outside
+$E_1$ almost surely. This precludes an invariant
+representative modulo $E_1$.
+
+Finally consider any iterated relative square of depth $h\ge1$.
+It gives an invariant joining of $2^h$ copies of the rotation.
+Condition on all offsets of the vertices from the first one.
+The remaining common variable $z$ is Haar by invariance and
+density. Every invariant representative depends only on the
+offsets. Changing any intermediate label by an $E_1$ error
+changes the final label by just such an error. At fixed offsets
+the residues of the alternating sum, up to that error, are
+\[
+        \sum_{i=1}^{l}(z_p+a_{i,p})^d
+          -\sum_{i=1}^{l}(z_p+b_{i,p})^d,\qquad l=2^{h-1}.
+\]
+If the result has an invariant representative, then for almost
+every choice of offsets this polynomial must be constant at
+all primes outside a sparse set, by the two-draw argument.
+When $l<d$ and $p>d$, comparing the coefficients of
+$z_p^{d-1},\ldots,z_p^{d-l}$ gives equality of the first $l$
+power sums for the two multisets. Newton's identities give
+equal multisets, so the constant is zero. Thus the final label
+belongs to $E_1$ almost surely, which fails the test.
+\end{proof}
+
+These examples occur in \eqref{eq:diclasses}. Take
+$X=Z\times\mathbb T^D$ with product Haar measure and the same
+dilation rule as in Section 1. Translate the coordinate
+$\theta_a$ by $\xi(S_a z)(a q)$ at time $q$. The affine law
+holds by composition. Finite Fourier products have precisely
+the required combinations of labels. The growing depth
+concerns this sufficient test for cancellation. It gives
+no lower bound on the length of a proof of recurrence by
+other methods.
+
+\end{document}

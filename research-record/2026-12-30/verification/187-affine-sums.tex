@@ -1,0 +1,296 @@
+% Verification worker, 2026-12-30 12:55 UTC.
+% Insert after di-phases. Uses notation there and eq:digood, eq:dibad.
+\section{Sum phases under arbitrary affine automorphisms}
+\label{sec:disumaff}
+
+We prove the return conclusion \eqref{eq:dicell} in a more
+general system. In this section the action of $D$ on $X$
+only needs a factor $Z$ with Haar law on a compact metrizable
+abelian group and
+\[
+                 z(S_d x)=U_d z(x)+b_d ,
+\]
+where the $U_d$ are continuous automorphisms. Take any fixed
+finite vector of labels $\xi=\phi+\eta$ as in the preceding
+section. Put
+\[
+        V_{m,n}=\xi(z(S_m x))(u)+\xi(z(S_n x))(u),
+                 \qquad u=(m-n)/(m+n).
+\]
+
+\begin{theorem}\label{thm:disumaff}
+For every measurable $C\subset X$ of positive measure and
+every neighbourhood $U$ of zero,
+\[
+ \liminf_{j\to\infty}\liminf_{N\to\infty}
+    \Pr_{m,n,x}\{S_m x,S_n x\in C,\ V_{m,n}\in U\}>0
+\]
+on the grids $I_{N,j}$.
+\end{theorem}
+
+The conclusion allows the two weights to be translates of the
+same test. A general independence assertion against arbitrary
+arrays of weights would fail. For example if $Z=L$ and
+$U_d z=d z$ with zero shift, the label $z$ gives
+$V_{m,n}=z(m)-z(n)$. The two rational dilation exponents
+$1,-1$ both give this type of obstruction. We first isolate
+them and then treat torsion, allowing arbitrary affine shifts.
+
+\subsection*{Subgroups and two tests for vanishing}
+
+Call a subgroup $H\le D$ large if
+\[
+           \limsup_{N\to\infty}\Pr_{m,n\in[N]}(m/n\in H)>0.
+\]
+Every large subgroup gives a positive successive lower bound on
+the grids, and a finite intersection of large subgroups is large.
+Here are details. On the compact dual of $D/H$ consider the
+subgroup of characters whose pullbacks are pretentious. It
+is measurable and a subgroup, and must have positive Haar
+measure if $H$ is large. Indeed the probability above equals
+the integral of the squared character mean, and nonpretentious
+characters have mean tending to zero by Hal\'asz's theorem.
+The same cancellation holds on each fixed grid, by decomposing
+the unit progression into Dirichlet characters. On pretentious
+characters the squared modulus of the grid mean tends to one
+in successive limits by \hs, Theorem 4.3. Thus for positive
+dual measure we get a lower bound on the grids, using bounded
+convergence with upper limits at the first stage. Such a bound
+implies largeness by domination at one fixed $j$.
+
+To check intersections, a positive-measure subgroup of the
+compact dual is open. Haar integration against each fixed
+character of that dual shows that the probabilities of
+individual cosets in successive limits are the masses of
+uniform measure on its finite annihilator. Hence $r=m/n$
+is concentrated in a fixed finite list of cosets in successive
+limits. This property passes to a finite intersection, by the
+injection of its quotient into the product of the quotients.
+For any subgroup each coset probability is at most the identity
+coset probability by Cauchy--Schwarz, since $m,n$ are
+independent and have the same law. This proves the claim.
+We also use that the subgroup of units at all primes in a set
+$P$ with $\sum_{\ell\in P}1/\ell<\infty$ is large. In fact
+$m,n$ avoid those primes with successive probability tending
+to one. At each fixed $j$ use the bound $O_j(1/\ell)$ for
+the probability of divisibility, the limiting value $1/\ell$
+for $\ell>j$, and dominated convergence.
+
+Let $M=\widehat Z$ with the action $R_d$ by pullback under $U_d$.
+It is useful to keep track of the constants in the group
+$B=M\oplus\mathbb T$ of continuous affine characters, in additive
+notation. On $B$ write $R_d$ also for pullback under the full
+affine action and $\pi:B\to M$ for the projection. A single
+integral combination of the labels is given by an additive
+homomorphism $\lambda:\Q\to B$, evaluated at $u$. The affine
+character of its sum phase on $Z$ is
+\[
+                 W_{m,n}=(R_m+R_n)\lambda(u).
+\]
+For the rest of the proof any extension of $X$ preserving
+probability is permitted, with $Z$ as before.
+
+We will discard some tests of the form
+\begin{equation}\label{eq:affdiscard}
+ \E_{m,n}\int a_{m,n}\, f(S_m x)g(S_n x)
+                   e(W_{m,n}(z(x)))\,d\mu(x)
+\end{equation}
+for fixed bounded $f,g$ and arbitrary sample weights
+$|a_{m,n}|\le1$ supported where $r\in H$, for a specified
+large $H$. One sufficient condition for vanishing on each
+fixed grid is as follows. For distinct fixed primes $p,p'$
+and any $w\in M$, there should be $o(N^2)$ pairs $a,n\in[N]$
+with $pa/n,p'a/n\in H$ for which, putting $t=n/a$,
+\begin{equation}\label{eq:affhit}
+ \pi\big((R_p+R_t)\lambda((p-t)/(p+t))
+       -(R_{p'}+R_t)\lambda((p'-t)/(p'+t))\big)=w.
+\end{equation}
+Indeed work first on $[N]^2$, incorporating the grid indicators
+in the weights and enlarging the box by a fixed factor as
+needed. For a finite prime set of reciprocal sum $L_0$, insert
+the number of these primes dividing $m$, divided by $L_0$.
+The error is $O(L_0^{-1/2})+o(1)$ for one-bounded inputs,
+by the mean and variance of this count. Write $m=pa$ and
+apply Cauchy--Schwarz in $a,n,x$ after removing $g$.
+The diagonal terms in the resulting square contribute
+$O(1/L_0)$. In a cross term change variables by $S_a$.
+Now the two fixed inputs are $f\circ S_p$ and
+$\overline{f\circ S_{p'}}$ and the frequency on $Z$ is
+exactly the left side of \eqref{eq:affhit}. Any constant
+phase is harmless. Approximate the conditional expectation
+of the product of the fixed inputs on $Z$ by a finite
+trigonometric polynomial in Haar $L^1$. The hit condition
+gives vanishing of each term, and we may then take $L_0$
+arbitrarily large. This proves the test.
+
+A second test permits arbitrary bounded arrays $f_m(x),g_n(x)$
+in place of the fixed translates. For a phase $W_{m,n}$, apply
+Cauchy--Schwarz first in $(m,x)$ and then in $(n,n',x)$.
+For one-bounded inputs the fourth power of the modulus is
+bounded by the probability that the four weights are supported
+and
+\begin{equation}\label{eq:affrect}
+     \pi(W_{m,n}-W_{m',n}-W_{m,n'}+W_{m',n'})=0.
+\end{equation}
+Here $m,m',n,n'$ are independent on the grid. This follows
+by Haar orthogonality on $Z$ after expanding the square.
+
+\subsection*{The rational part of a label}
+
+Work in $M_{\Q}=M\otimes_{\Z}\Q$. For $s=-1,0,1$ let
+$V_s$ consist of the vectors $v$ such that $R_h v=h^s v$
+on some large subgroup of $D$. These are invariant rational
+subspaces by commutativity and the intersection property.
+Their sum is direct, since on the intersection one may take
+a single $h\ne1$ and the three eigenvalues are distinct.
+Every large subgroup contains such an $h$, since the diagonal
+has density zero.
+
+Let $v$ be the image of $\pi\lambda(1)$. Unless
+$v\in V_1+V_{-1}$ we can discard \eqref{eq:affdiscard} on
+some large subgroup. To see this, first suppose
+$v\notin V_1+V_0+V_{-1}$. On rationalizing
+\eqref{eq:affhit} and solving for $R_t v$, every hit requires
+\begin{equation}\label{eq:affpoly}
+              R_t v=t v_1+v_0+t^{-1}v_{-1}
+\end{equation}
+for three fixed vectors. Indeed the coefficient of $R_t v$
+in the equation is $2t(p-p')/((p+t)(p'+t))$. If there
+are $\gg N^2$ hits along a subsequence, then $\gg N^2$
+ordered pairs $n,n'$ have at least three different common
+neighbours $a$, by Cauchy--Schwarz in $a$. For $d=n'/n$
+compare \eqref{eq:affpoly} at $t,dt$ for these neighbours.
+Equality at three points gives $R_d v_s=d^s v_s$ for all
+three $s$, by interpolation. The subgroup defined by these
+equalities is large. Thus $v_s\in V_s$ and one hit gives
+$v\in V_1+V_0+V_{-1}$, a contradiction.
+
+If $v$ has a nonzero component $v_0$ in $V_0$, choose a large
+$H$ acting with the indicated eigenvalues on all its components.
+For a hit with $p/t,p'/t\in H$ the $V_0$ projection of the
+rationalized left side equals
+\[
+             2\left(\frac{p-t}{p+t}
+                  -\frac{p'-t}{p'+t}\right) R_p v_0 .
+\]
+This cannot equal a fixed vector for more than two values
+of $t$. Indeed the parenthesized function is nonconstant.
+If a hit exists, the projection of the right side onto the
+direct summand is defined since it belongs to the sum.
+The first vanishing test applies in both cases.
+
+We now have $v=v_++v_-$ with $v_\pm\in V_{\pm1}$. Choose a
+large $H$ giving their eigenvalues. We may subtract a scalar
+character $\eta_0\in L$ from $\lambda$ and choose affine
+characters $a_+,a_-\in B$ such that the new $\lambda$ satisfies
+\begin{equation}\label{eq:afflift}
+   \lambda(1)=a_++a_-,\qquad
+   R_h a_\pm=h^{\pm1}a_\pm\quad\text{in }B\otimes\Q
+                                      \quad(h\in H).
+\end{equation}
+Here $\pi a_\pm$ lift $v_\pm$. To check this, choose
+$h_0\in H\setminus\{1\}$ and project $\pi\lambda(1)$ onto
+the two eigenspaces using rational linear combinations of the
+identity and $R_{h_0}$. These combinations lift to actual
+elements of $M$ using the rational arguments of $\lambda$.
+Any torsion discrepancy in their sum can be assigned to the
+first lift. Choose arbitrary constants in $B$. In $B\otimes\Q$
+adjust each lift by a scalar to make it an eigenvector of
+$R_{h_0}$. The error before adjustment is scalar and
+$1-h_0^{\pm1}$ is invertible in $\Q$. Every rationalized
+scalar lifts to a circle element by divisibility. The
+adjustment gives the eigenvalue for every $h\in H$ since
+the remaining error is a scalar eigenvector of $R_{h_0}$
+with eigenvalue different from one. Finally subtract a scalar
+character with the required value at one, giving
+\eqref{eq:afflift}. All scalar characters subtracted here
+or below will be restored in the return argument. They do
+not affect either frequency test.
+
+\subsection*{Torsion defects}
+
+For $r=M_1/N_1$ in lowest terms in $H$ put
+\begin{align*}
+  D_r^+&=(N_1 R_r-M_1)a_+,& D_r^-&=(M_1 R_r-N_1)a_-,\\
+  w_0&=a_+-a_-,&
+  L_r&=(R_r+1)\lambda((r-1)/(r+1))-(R_r-1)w_0 .
+\end{align*}
+Both $D_r^\pm$ are torsion, and the identity
+\begin{equation}\label{eq:affdef}
+       (M_1+N_1)L_r=2(-D_r^++D_r^-)
+\end{equation}
+shows that $L_r$ is torsion as well. The sum at actual
+arguments $m,n$ thus satisfies
+\begin{equation}\label{eq:affw}
+           W_{m,n}=(R_m-R_n)w_0+R_n L_r \qquad(r\in H).
+\end{equation}
+
+We claim that either the first vanishing test applies on a
+large subgroup of $H$, or, after restriction to a large
+subgroup, there is a fixed positive integer $K$ such that
+\begin{equation}\label{eq:affbounded}
+                   K D_r^+=K D_r^-=0
+\end{equation}
+there, including the scalar coordinates.
+
+First work with the projections in $M$. Denote by $P_+$ and
+$P_-$ the prime supports of the two projected families, that
+is, the sets of primes at which at least one of the projected
+defects in the respective family has a nonzero primary part.
+For $\ell\in P_+$ the $\ell$-part of $\pi D_r^+$ is nonzero
+for every $r\in H$ with $v_\ell(r)\ne0$. Indeed the two
+operators $N_1 R_r-M_1$ and $M_1 R_r-N_1$ are then invertible
+on the $\ell$-primary torsion. Up to a unit and an automorphism
+each has the form $1-\ell A$ for an endomorphism $A$, with
+inverse the geometric sum, finite on each element.
+Commuting the first operator with the corresponding operator
+of any other $s\in H$ proves the assertion. The second operator
+gives the same assertion for $P_-$.
+
+Here is a bound at a hit \eqref{eq:affhit} with
+$r=p'/t,\ h=p/p'$ and both $r,hr\in H$. From
+\eqref{eq:affw},
+\[
+             \pi R_t(L_{hr}-L_r)=w-\pi(R_p-R_{p'})w_0 .
+\]
+Consequently the orders of $\pi(L_{hr}-L_r)$ at all these
+hits divide a fixed integer, since the right side is fixed
+and torsion whenever a hit exists. Use the notation
+\[
+                  A_r=M_1 L_r+2D_r^+ .
+\]
+We show that at the hits each of
+\begin{equation}\label{eq:affhitbound}
+             \pi A_r,\qquad
+             N_1\pi D_r^+,\qquad M_1\pi D_r^-
+\end{equation}
+has order dividing a fixed positive integer, depending on
+$p,p',w$.
+
+Write $h=c/d$ in lowest terms. In \eqref{eq:affdef} for
+$hr$, use numerator and denominator $c M_1,d N_1$, which
+need not be coprime. The identity still holds with the
+corresponding unreduced defects. By commutation they are
+\[
+   c D_r^++N_1 R_r D_h^+,\qquad
+   d D_r^-+M_1 R_r D_h^- .
+\]
+Subtract $(c M_1+d N_1)L_r$ and use \eqref{eq:affdef}.
+This gives
+\[
+   (c M_1+d N_1)(L_{hr}-L_r)
+       =-(c-d)A_r
+           -2N_1 R_r D_h^+
+           +2M_1 R_r D_h^- .
+\]
+Since $c\ne d$, the first order bound follows. Next
+\[
+            (M_1+N_1)A_r=2(N_1D_r^++M_1D_r^-).
+\]
+The two summands are distinguished by the operators
+$dR_h-c$ and $cR_h-d$. Each operator applied to its own
+summand gives an element of bounded order by commutation
+with the defect operators of $r$. Applying these two operators
+to the last equality, after projection, bounds the orders of
+the two summands separately, since $c^2-d^2\ne0$.
+This proves \eqref{eq:affhitbound}.

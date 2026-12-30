@@ -1,0 +1,112 @@
+% 2026-12-30. Upper bounds by relative squares.
+\section{Two estimates from the same squares}
+
+For a label $\xi$ on a dilation system $W$ write
+\[
+       V_{m,n}(\xi)=\xi(S_m w)(u)+\xi(S_n w)(u).
+\]
+For this section write $\Pr$ and $\int$ using the probability
+law of $W$. For any experiment with $h$ relative squares as in
+Section 1, suppose the final label $\theta$ has a dilation-invariant
+representative modulo $E_1$, now allowing it to take values
+in $E_1$. Put $b=\Pr\{\theta\in E_1\}$ on the final space.
+
+\begin{theorem}\label{thm:diinverse}
+For arbitrary measurable $f_m,g_n$ bounded in modulus by one,
+possibly depending on the grid, one has
+\begin{equation}\label{eq:diphas}
+ \limsup_j\limsup_N\left|\E_{m,n}
+      \int f_m(w)g_n(w)e(V_{m,n}(\xi))\right|
+                            \le b^{1/2^h}.
+\end{equation}
+For any other fixed measurable label $\zeta$ one also has
+\begin{equation}\label{eq:dicoll}
+ \limsup_j\limsup_N \E_{m,n}
+    \Pr\{m\,\xi(S_m w)+n\,\zeta(S_n w)\in E_1\}
+                            \le b^{1/2^h}.
+\end{equation}
+Both conclusions hold on any extension, pulling back $\xi$
+and allowing the tests or $\zeta$ to live on the extension.
+\end{theorem}
+
+\begin{proof}
+An $E_1$ modification of $\xi$ has no effect on the event in
+\eqref{eq:dicoll}. It costs vanishing mean absolute error
+in \eqref{eq:diphas}. Indeed each of $S_m w,S_n w$ has the
+original law at each sample. Integrate \eqref{eq:digood}
+over the fixed distribution of the modification, using the
+bounded reverse Fatou inequality at the inner upper limit.
+
+At a square over $B$, apply Cauchy--Schwarz in $m,n$ and
+the factor variable to bound the square of the expression
+in \eqref{eq:diphas} before limits by
+\[
+   \E_{m,n}\int
+     \left|\E\big(f_m g_n e(V_{m,n}(\xi))\mid B\big)\right|^2 .
+\]
+This is precisely the expression on the next space with
+labels differenced and functions replaced by
+$f_m\otimes\overline{f_m},g_n\otimes\overline{g_n}$.
+Likewise squaring the probability average in \eqref{eq:dicoll}
+is bounded by the average probability that both copies
+satisfy the condition. Subtraction then gives the event
+with both labels differenced.
+
+At the last step use the invariant representative. For
+\eqref{eq:diphas} the phase becomes $e(2\theta(w)(u))$.
+On $\theta\notin E_1$ apply \eqref{eq:dibad} pointwise and
+integrate by bounded convergence. For \eqref{eq:dicoll} use
+$S_n w$ as variable. Off the exceptional set the event
+\[
+                       r\theta(w)+\zeta(w)\in E_1
+\]
+holds for at most one ratio $r$ at each point, since $E_1$
+is a rational space. The maximum probability of one ratio
+is at most $1/|I_{N,j}|$. On the exceptional set use the
+bound one in both estimates. Iterating proves the result.
+
+For an extension, lift the chosen factor at every step.
+The relative square above maps to the prescribed relative
+square below with its prescribed law by conditional
+independence. In particular the final value of $b$ is unchanged.
+\end{proof}
+
+When all the squares use the full invariant factors and
+no modifications are made, the last mass is the probability
+that the alternating sum of the labels on a Host--Kra cube
+belongs to $E_1$. The terminal invariance hypothesis is a
+separate condition. The bounds do not show that an arbitrary
+label eventually satisfies it.
+
+\begin{corollary}\label{lem:diphas}
+Take a finite list $\xi_1,\ldots,\xi_l$ from the group in
+Theorem~\ref{thm:dimain}. Let $V_{m,n}$ denote the vector of
+their sums and let $H\le\mathbb T^l$ be the closed subgroup
+whose annihilator consists of the integer combinations producing
+trivial labels. Then for continuous $\rho$ on the torus and
+arbitrary measurable functions $f_m,g_n$ on $X$ bounded in
+modulus by one,
+\[
+ \E_{m,n}\int f_m(x)g_n(x)
+     \left(\rho(V_{m,n})-\int_H\rho\,dm_H\right)d\mu(x)
+                         \longrightarrow0
+\]
+in successive limits, where $m_H$ is Haar probability.
+\end{corollary}
+\begin{proof}
+For each Fourier test either the label is trivial and we can
+remove the phase in mean absolute error, or \eqref{eq:diphas}
+applies with $b=0$. Now approximate uniformly.
+\end{proof}
+
+In particular, for any fixed measurable $C\subseteq X$ of
+positive measure and any neighbourhood $U$ of zero,
+\begin{equation}\label{eq:dicell}
+ \liminf_j\liminf_N\Pr_{m,n,x}
+    \{S_m x,S_n x\in C,\ V_{m,n}\in U\}>0 .
+\end{equation}
+Use a continuous function between zero and one supported in $U$
+and positive at zero. Its Haar integral on $H$ is positive.
+The mean without the phase restriction is the integral of the
+square of $\E_m\one_C(S_m x)$, at least $\mu(C)^2$.
+

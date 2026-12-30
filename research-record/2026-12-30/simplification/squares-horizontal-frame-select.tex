@@ -1,0 +1,137 @@
+% Simplification worker, 2026-12-30 12:47 UTC.
+\section{Spectral projection onto arbitrary unions of local cosets}
+\label{sec:hmtselect}
+
+The identity of Section~\ref{sec:hmtpair} has a version
+for arbitrary Borel sets invariant under addition by $L_S$.
+This includes sets with a diffuse distribution of cosets.
+The argument uses only Fourier inversion of smooth functions
+on the real line.
+
+Keep the period space with normalized measure $\lambda$ and a
+fixed nonzero $h\in H$. Write $J$ for the open period interval.
+Let $E\subset L$ be Borel with $E+L_S=E$. For a spectral
+character $\alpha$ of $H/b\Z$, choose an extension to $\Q$
+of its pullback to $H$. Write $P_{E,h}$ for the spectral
+projection of the period action onto those characters for
+which $h\alpha\in E$. This is independent of the extension
+since characters trivial on $H$ belong to $L_S$. It is a Borel
+test. Indeed the restriction map $\pi:L\to\widehat H$ is a
+continuous surjection of compact metrizable groups and admits
+a Borel section. For example successively intersect each fibre
+with the first member of a finite closed cover of mesh $1/n$
+that meets the preceding compact intersection.
+
+\begin{theorem}\label{thm:hmtselect}
+Let $f,g$ be bounded measurable functions of $X_0$, and
+$v,w\in\Q^k$. Set
+\[
+ F=f(X_0)e((v\cdot Y_0)(1)),\qquad
+ G=g(X_0)e((w\cdot Y_0)(1)),\qquad
+ Z=v\cdot Y_0+w\cdot Y_h.
+\]
+If $I$ is an interval with $I,I+h\subset J$, then
+\begin{equation}\label{eq:hmtselect}
+   \int_{\{t\in I\}} F(G\circ R_h)\one_{\{Z\in E\}}\,d\lambda
+     =\int_{\{t\in I\}} F\big((P_{E,h}G)\circ R_h\big)\,d\lambda .
+\end{equation}
+Here the notation $f(X_0),g(X_0)$ regards $f,g$ as functions
+on the label space $L^k$.
+\end{theorem}
+
+
+\begin{proof}
+A Fourier transform on $H$ will mean $\widehat\sigma(d)=
+\int e(\beta(d))\,d\sigma(\beta)$ for a finite complex measure
+on $\widehat H$. If $m$ is the Fourier transform of a finite
+measure carried by $\pi(L_S)$, multiplication by $m$ commutes
+with restricting the representing measure to $\pi(E)$.
+This follows by convolution and $\pi(E)+\pi(L_S)=\pi(E)$.
+Such multipliers include restrictions of compactly supported
+smooth functions of the real variable $d$, by ordinary Fourier
+inversion, and the function
+\[
+               c(d)=\one_{\{d-1\in p\Z_p\text{ for every }p\in S\}}
+\]
+on $H$, by finite Fourier expansion on residue classes.
+For $c(d)=1$ every positive $d\in H$ is in $D_S$.
+
+Take smooth functions $A,B$ compactly supported in $J$, with
+the support of $A$ in $J\cap(J-h)$ and $B=1$ in a neighbourhood
+of $\operatorname{supp}(A)+h$. Put
+\[
+        C(d)=\int (A(t)F)\big((B(t)G)\circ R_{dh}\big)\,d\lambda .
+\]
+This is the Fourier transform of the complex spectral measure
+for the action $d\mapsto R_{dh}$ on $H$ with these inputs.
+Restricting the measure to $\pi(E)$ amounts to applying
+$P_{E,h}$ in the second slot.
+
+Choose a smooth function $\phi$, equal to one at $1$, supported
+in a sufficiently small interval about $1$ in $(0,\infty)$.
+There is no wrap in the last display on the support of
+$A(t)\phi(d)$. For every $d\in H$, dilation covariance gives
+\begin{equation}\label{eq:hmtselfourier}
+ c(d)\phi(d) C(d)=\frac1b
+ \int c(d)\phi(d)d A(dt) B(d(t+h))\,
+          f(X_0)g(X_h)e(Z(d))\,d\mu_\infty ,
+\end{equation}
+where $\mu_\infty$ denotes the unnormalized model on the
+whole line. Indeed for $c(d)\phi(d)\ne0$ use the map $D_d$
+from separation $h$ to separation $dh$.
+
+
+Both sides are transforms of finite measures. For the right
+side restrict $t$ to the fixed compact set where the smooth
+multiplier can be nonzero. Its first two real derivatives,
+before multiplication by $c$, are bounded uniformly in $t$.
+Thus its Fourier inversion has uniformly bounded $L^1$ norm,
+by two integrations by parts, and the measures can be integrated
+using Fubini. At each point the spectral character $\pi(Z)$
+has been convolved only by a measure carried by $\pi(L_S)$.
+Uniqueness now permits restriction of the representing measures
+in \eqref{eq:hmtselfourier} to $\pi(E)$. On the left this
+inserts $P_{E,h}$ in $C$ and on the right it inserts precisely
+$\one_{\{Z\in E\}}$.
+
+Set $d=1$. The projection commutes with multiplication by $B(t)$:
+the Fourier series in the real period shifts only by characters
+represented by real parameters and hence preserves the spectral
+set and its complement. We may therefore delete $B$ on both
+sides and then approximate the indicator of $I$ by the functions
+$A$, giving \eqref{eq:hmtselect}.
+\end{proof}
+
+
+\begin{corollary}\label{cor:hmtselectspace}
+Let $C\subset L$ be any Borel rational vector subspace containing
+$L_S$. Insert the corresponding spectral projection $P_{C,h}$
+in the second slot of the two-site law for $X,Y$. The resulting
+bilinear form on the two sites is given by a probability law,
+obtained by the Haar replacement of Theorem~\ref{thm:hmtpair}
+with $C$ in place of $L_S$. Whenever this projection is conditional
+expectation the description by independent conditional draws
+also applies.
+\end{corollary}
+\begin{proof}
+Since $hC=C$, the projection is independent of $h\ne0$.
+Apply \eqref{eq:hmtselect} to every Fourier test as in
+Theorem~\ref{thm:hmtpair}. The condition that $Z\in C$
+selects exactly the characters retained by the stated Haar
+replacement. This proves the first assertion on continuous
+tests. The resulting law has the original two marginals, by
+testing each separately and using that the projection fixes
+constants and commutes with real-coordinate multipliers.
+Thus approximation also gives the bilinear identity for bounded
+measurable tests.
+
+For conditional expectation one can project the first slot
+as well, since $t$ belongs to the range. For example this
+applies to the full pure-point factor. Take $C$ generated over
+$\Q$ by $L_S$ and lifts of the countably many eigencharacters.
+The image of $C$ intersected with the period dual is countable,
+since it lies in countably many cosets of the image of $L_S$
+whose intersection with this dual is countable. Thus it retains
+all eigenfunctions and no continuous spectrum.
+\end{proof}
+

@@ -1,6 +1,6 @@
 # Files saved on 2026-12-30 UTC
 
-The 500 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
+The 508 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
 Each directory identifies the research role. The two retrospective notes concern the previous day.
 
 ## 02:00 UTC
@@ -557,4 +557,12 @@ Each directory identifies the research role. The two retrospective notes concern
 | 12:38:54 | [`verification/186-independent-events-and-entropy-review.md`](verification/186-independent-events-and-entropy-review.md) | 8985 |
 | 12:41:20 | [`lead/en-intro.tex`](lead/en-intro.tex) | 3602 |
 | 12:41:41 | [`lead/hm-intro.tex`](lead/hm-intro.tex) | 7216 |
+| 12:44:39 | [`simplification/squares-horizontal-frame-pair.tex`](simplification/squares-horizontal-frame-pair.tex) | 5561 |
+| 12:48:35 | [`simplification/squares-horizontal-frame-select.tex`](simplification/squares-horizontal-frame-select.tex) | 6045 |
+| 12:52:37 | [`lead/di-return.tex`](lead/di-return.tex) | 4498 |
+| 12:56:04 | [`lead/di-phases.tex`](lead/di-phases.tex) | 4582 |
+| 12:56:27 | [`lead/di-rows.tex`](lead/di-rows.tex) | 3450 |
+| 12:56:51 | [`lead/di-examples.tex`](lead/di-examples.tex) | 6487 |
+| 12:57:05 | [`verification/187-affine-sums.tex`](verification/187-affine-sums.tex) | 12729 |
+| 12:57:12 | [`lead/di-intro.tex`](lead/di-intro.tex) | 6770 |
 

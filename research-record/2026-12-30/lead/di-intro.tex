@@ -1,0 +1,149 @@
+% 2026-12-30. Diagonal recurrence from relative squares.
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype}
+\usepackage{enumitem,xcolor,hyperref}
+\definecolor{deepblue}{HTML}{184975}
+\hypersetup{colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+ pdftitle={Diagonal recurrence from relative squares}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\one}{\mathbf1}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\PP}{\mathscr P}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\hs}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/e931a29c5871e5674fba208b291543d3196561d8/hyperbola.pdf}{[H]}}
+\newcommand{\mx}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/f8e0eabbcb809694cc5ad85e413e6ba87ebb6194/rational-mixing.pdf}{[M]}}
+\newcommand{\ff}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/5566715c72c76ea2b8f3b352e8149f54c7c5efaf/affine-four.pdf}{[A]}}
+\newcommand{\pp}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/d9cbd5af592c399781aa554046a8a640662b1352/relative-poles.pdf}{[P]}}
+\title{Diagonal recurrence from relative squares}
+\author{Research draft prepared with OpenAI Codex}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For two simultaneous colour matches in an affine system,
+changing the pairing replaces a difference of two moving
+phases by their sum. This gives a recurrence theorem for
+arbitrary compact rotation parameters, with no restriction
+on the prime values of the rotation. We first project each
+row of two functions onto an additive spectral factor.
+An estimate on relative squares then makes the sum of the phases small
+while two prescribed points return to the same measurable set.
+Both steps allow countably many possible spectral classes
+in each fibre. The result is a special case of an affine
+recurrence problem associated with three squares in arithmetic
+progression. For polynomial labels there is no uniform bound on the number of squares needed by the test.
+\end{abstract}
+
+\section{Statement}
+
+Use $D=\Q_{>0}^\times$, $L=\operatorname{Hom}(\Q,\mathbb T)$,
+$\mathbb T=\R/\Z$, and $e(t)=\exp(2\pi i t)$. Let $T_b,S_d$
+be point maps in an affine action on a standard probability
+space $(X,\mu)$, preserving $\mu$, with $S_dT_b=T_{db}S_d$.
+Use independent uniform $m,n$ in
+\[
+ I_{N,j}=[N,(1+1/j)N]\cap(1+j!\Z),\qquad
+ r=m/n,\qquad u=(m-n)/(m+n).
+\]
+Successive limits take $N\to\infty$ first, then $j\to\infty$,
+using upper limits for nonnegative errors. Put
+$X_{\sigma,\tau}=T_{\tau u} S_{1+\sigma u}x$ for
+$\sigma,\tau\in\{-1,1\}$.
+
+Recall the Borel rational vector subspace $E_1$ of \hs.
+Write $\xi(1/s)=(c+b_s)/s\bmod1$ with $0\le c<1$ and
+$b_s=b\bmod s$ for $b\in\widehat\Z$. The criterion is that
+$b_p$ agree with one rational modulo $p$ off a set of primes
+of finite reciprocal sum. We use two assertions of \hs,
+Corollary 3.3 and Theorem 4.3:
+\begin{align}
+ \xi\in E_1 &\ \Longrightarrow\
+       \E_{m,n}|e(\xi(u))-1|^2\longrightarrow0
+                   \quad\text{in successive limits},\label{eq:digood}\\
+ \xi\notin E_1 &\ \Longrightarrow\
+       \sup_{|a|,|b|\le1}
+       \left|\E_{m,n} a_m b_n e(\xi(u))\right|
+           \longrightarrow0\quad\text{at each fixed }j .
+                                                  \label{eq:dibad}
+\end{align}
+For the second assertion use the pole at $-1$ of $(r-1)/(r+1)$.
+Here and below the grid is implicit in $\E_{m,n}$.
+
+Suppose $X$ has an affine factor $Y$ fixed pointwise by $T$.
+Its probability fibres $X_y$ carry the translation action.
+We use the following test on measurable labels $\xi:Y\to L$,
+using only the dilation action on $Y$.
+
+\begin{enumerate}[leftmargin=*,label=\arabic*.]
+\item At any step one may change the label by a measurable
+$E_1$-valued function.
+\item Choose a dilation factor $B$ of the current space $W$
+and pass to its relatively independent square $W\times_B W$
+with diagonal dilation action. Replace the label by
+$\xi(w)-\xi(w')$. The two copies have the same factor point and
+are independent conditional on it.
+\item After finitely many squares, possibly none, the label
+must have a dilation-invariant representative taking values
+outside $E_1$ almost surely.
+\end{enumerate}
+
+This includes the Host--Kra cubes obtained by always using the
+invariant factor. We allow different factors and depths for
+different labels. A label is called trivial if it belongs to
+$E_1$ almost surely. A label passing the test is nontrivial
+almost everywhere. Indeed a positive mass in $E_1$ stays
+positive on squaring by conditional independence.
+
+\begin{theorem}\label{thm:dimain}
+Suppose that on almost every $X_y$ the translation spectrum
+is carried by
+\begin{equation}\label{eq:diclasses}
+        \bigcup_{\xi\in\mathcal L} \big(\xi(y)+E_1\big),
+\end{equation}
+for a countable additive group $\mathcal L$ of measurable
+labels on $Y$. Suppose every label is trivial or passes the
+test above. Then every finite measurable colouring $F$ of
+$X$ satisfies
+\begin{equation}\label{eq:diret}
+ \liminf_j\liminf_N \E_{m,n}\Pr_x
+   \{F(X_{+,+})=F(X_{-,-}),\
+     F(X_{+,-})=F(X_{-,+})\}>0 .
+\end{equation}
+\end{theorem}
+
+The spectral assumption is one of full measure. The classes
+need not all occur. No ergodicity is assumed. In particular
+one can take the group generated by countably many
+$\phi_i(z(y))+\eta_i$, where $\eta_i\in L$, the $\phi_i$ are
+continuous homomorphisms $Z\to L$, and $z$ is a factor on a
+compact metrizable abelian group $Z$ with Haar law and
+$z(S_d y)=z(y)+\Gamma(d)$ for any homomorphism $\Gamma:D\to Z$.
+We verify this in Section~\ref{sec:diex}.
+
+For example take $Z=L^k$, $Y=Z$ and
+$X=Z\times(\mathbb T^k)^D$ with product Haar measure. Set
+\[
+ S_d(z,\theta)=(z+\Gamma(d),(\theta_{ad})_a),\qquad
+ T_q(z,\theta)=(z,(\theta_a+(z+\Gamma(a))(a q))_a).
+\]
+The affine law follows from the homomorphism identity. The
+coordinate characters and their finite products give
+\eqref{eq:diclasses} for every $\Gamma$. In the
+\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/238852d528f03aa233550078f9c898609de0e4bb/matching-translates.pdf}{within-row problem}
+a drift in $\Gamma$ can make the corresponding successive
+lower mean zero, even in this system. The diagonal pairing
+in \eqref{eq:diret} suffices for the endpoint quotient. We
+give the exact arithmetic implication at the end.

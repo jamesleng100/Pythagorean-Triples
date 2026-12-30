@@ -1,0 +1,105 @@
+% 2026-12-30. Matching conditional laws.
+\section{The two conditional colour distributions}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dimain}]
+For a $k$-colouring write $B_c=\one_{\{F=c\}}$ and define
+probability vectors with $k^2$ entries by
+\[
+       p_u(x)_{cd}=P\big((B_c\circ T_u)(B_d\circ T_{-u})\big)(x).
+\]
+Use $S_{2/(m+n)}x$ as the new variable of integration. The starting
+points of the rows are now $S_m x,S_n x$. By
+Proposition~\ref{prop:dirow} the probability in \eqref{eq:diret}
+equals, up to vanishing successive mean absolute error,
+\begin{equation}\label{eq:didot}
+              \int\langle p_u(S_m x),p_{-u}(S_n x)\rangle\,d\mu .
+\end{equation}
+The integrand is nonnegative, and at least $1/(2k^2)$ when
+the two vectors have $\ell^1$ distance below $1/(2k^2)$.
+
+We verify this closeness on a set of positive successive
+lower probability. Put $\epsilon=1/(16k^2)$. There are finite
+sums of the form
+\[
+          Q_u(x)=\sum_l H_l(x)e(\xi_l(y)(u))
+\]
+with bounded vector coefficients measurable on $P$, and a
+nonnegative $P$-measurable $D_0$ of integral below
+$\epsilon/2$, such that
+\begin{equation}\label{eq:dierror}
+       \|p_{\pm u}(x)-Q_{\pm u}(x)\|_1\le D_0(x)+e_{m,n}(x),
+          \qquad \E_{m,n}\int e_{m,n}\,d\mu\longrightarrow0
+\end{equation}
+for a nonnegative error. The small integral for $D_0$ is chosen
+before the set of returns, whose probability may be very small.
+
+Indeed approximate the $B_c$ by finite sums $G_c$ from
+bounded individual classes, with $\|G_c\|_\infty\le2$. This
+last bound is available by first approximating in $L^2$,
+clipping to $[0,1]$ and then uniformly approximating the
+clipping function by a polynomial on the bounded range,
+using real parts and the product rule. Write
+$D_0=4k\sum_c P|B_c-G_c|$. In the conditional products the
+$\ell^1$ error from the replacements is bounded by
+\[
+  k\sum_c\big((P|B_c-G_c|)\circ T_u
+                      +2(P|B_c-G_c|)\circ T_{-u}\big)
+\]
+and similarly for the reverse order. By \eqref{eq:diclass}
+on $P$ these translates may be removed in successive mean
+$L^1$. Use \eqref{eq:diclass} on every term of each $G_c$,
+expand and pull out the phases through $P$ since it contains
+$Y$. This gives the stated $Q$ with difference labels, and
+proves \eqref{eq:dierror} by taking the sum of the absolute
+errors for the two signs.
+
+Choose a set $C$ of positive measure inside $\{D_0<\epsilon\}$
+where the finitely many $H_l$ vary so little that whenever
+$S_m x,S_n x\in C$ and $V_{m,n}$ for the list $(\xi_l)_l$
+is sufficiently close to zero,
+\[
+               \|Q_u(S_m x)-Q_{-u}(S_n x)\|_1<\epsilon .
+\]
+Such a set is obtained by a finite partition of the bounded
+coefficient ranges, using uniform continuity of the exponential.
+The indicated event has positive successive lower probability by
+\eqref{eq:dicell}. On it, apart from an exceptional set of
+vanishing probability, \eqref{eq:dierror} costs at most
+$2\epsilon$ per vector by invariance and Markov's inequality.
+Thus the distance is at most $5\epsilon<1/(2k^2)$ there.
+Equation~\eqref{eq:didot} proves the result.
+\end{proof}
+
+
+\subsection*{The arithmetic implication}
+
+Take a homomorphism $g:D\to J$ to a compact metrizable abelian
+group. Put $Q(v)=v^2-2$, $f(v)=g(|Q(v)|)$ on $\Q$. For any
+$c,u\in\Q^\times$ put
+\[
+ w=\frac{(c^2-2)-(c^2-1)u^2}{2cu},\qquad
+ s=\frac{Q(w+1)}{w^2+1},\qquad t=\frac{Q(w-1)}{w^2+1}.
+\]
+Then $s^2+t^2=2$, and expansion for $\tau=\pm1$ gives
+\[
+ 4c^2u^2 Q(w+\tau)=\prod_{\sigma=\pm1}Q(c(1+\sigma u)+\tau u).
+\]
+Consequently if a finite colouring of $\Q$ refines $f$ into
+sets of diameter below $\delta$ in an invariant metric, the
+two diagonal matches imply $g(|s/t|)$ is within $2\delta$ of
+zero. For signs this also gives $g(|st|)$.
+
+More precisely take an affine-invariant mean on $\Q$ and the
+probability system of the translates and dilates of the
+colouring, with the colour at the origin as observable.
+If this system satisfies Theorem~\ref{thm:dimain}, some fixed
+$m\ne n$ gives the two matches for a set of $c$ of positive
+mean. Indeed cylinder probabilities are the corresponding means,
+and $m=n$ is negligible. For any finite list of places including
+infinity one may then take $|c|_v$ arbitrarily large simultaneously,
+since each bounded ball admits infinitely many disjoint translates.
+As $0<|u|<1$, this makes $|w|_v$ arbitrarily large there, so
+$s,t$ are distinct, positive and close to one at all the
+specified places. We do not establish the spectral hypothesis
+for the systems arising from arbitrary $g$.
+
