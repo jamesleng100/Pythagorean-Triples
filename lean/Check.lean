@@ -210,3 +210,12 @@ run_cmd do
 #print axioms Pythagorean.Rare.dominates
 #print axioms Pythagorean.Rare.finiteUnion
 #print axioms Pythagorean.Labels.Hull.visible
+#print axioms Pythagorean.Labels.LineLaw.powers
+#print axioms Pythagorean.Labels.LineLaw.normalized_law
+#print axioms Pythagorean.legOne_div_legTwo
+#print axioms Pythagorean.Labels.KernelInput.visible
+#print axioms Pythagorean.Labels.LineLaw.graph
+#print axioms Pythagorean.Labels.Orthogonal.varying
+#print axioms Pythagorean.Labels.LineLaw.support
+#print axioms Pythagorean.Labels.GraphSignal.not_rare
+#print axioms Pythagorean.Labels.GraphSignal.visible

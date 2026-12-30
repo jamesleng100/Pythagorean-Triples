@@ -28,13 +28,14 @@ theorem Joining.first_of_separated (J : Joining ν) (hw : W ≤ m) (hp : Measura
   have hf : Integrable f J.opposite := (integrable_const _).indicator (hb.prod hb)
   have he : f ∘ Prod.snd = D.indicator (fun _ => (1:ℝ)) := by
     funext t
+    change (B ×ˢ B).indicator (fun _ => (1:ℝ)) t.2 = _
     by_cases ht : t.2 ∈ B ×ˢ B
-    · exact (indicator_of_mem ht _).trans (indicator_of_mem (show t ∈ D from ht) _).symm
-    · exact (indicator_of_notMem ht _).trans (indicator_of_notMem (show t ∉ D from ht) _).symm
+    · rw [indicator_of_mem ht,indicator_of_mem (show t ∈ D from ht)]
+    · rw [indicator_of_notMem ht,indicator_of_notMem (show t ∉ D from ht)]
   have ht := hs A ha _ ⟨f,hf,rfl⟩
   have hi : Integrable (D.indicator (fun _ => (1:ℝ))) J.law := (integrable_const _).indicator hd
   rw [he] at ht
-  unfold center at ht
+  unfold Relative.center at ht
   rw [integral_sub hi.integrableOn (integrable_const _),setIntegral_const,smul_eq_mul,
     setIntegral_indicator hd,integral_indicator hd,setIntegral_const,smul_eq_mul,mul_one,
     setIntegral_const,smul_eq_mul,mul_one] at ht
@@ -55,7 +56,7 @@ def PairDecomposition (w : ℕ → Weights) (π : V → X)
     (J : Joining ν) (R : Action J.opposite) : Prop :=
   ∀ f : V × V → ℝ, Integrable f J.opposite → ∀ ε : ℝ, 0 < ε →
     ∃ g, MixingTest R w g ∧ ∀ A : Set X, MeasurableSet A →
-      |(∫ t in (π ∘ left) ⁻¹' A, center J.law (f ∘ Prod.snd) t ∂J.law) -
+      |(∫ t in (π ∘ left) ⁻¹' A, Relative.center J.law (f ∘ Prod.snd) t ∂J.law) -
         ∫ t in (π ∘ left) ⁻¹' A, g t.2 ∂J.law| < ε
 
 theorem WeightedLimit.first_of_decomposition (h : WeightedLimit T u (P : Filter ι) J)

@@ -21,7 +21,7 @@ theorem measurable_lookup [MeasurableSpace G] {l : Y → E} {f : E → Y → G}
     (hl : Measurable l) (hf : ∀ i, Measurable (f i)) :
     Measurable (fun y => f (l y) y) := by
   have hm : Measurable (fun z : E × Y => f z.1 z.2) :=
-    measurable_from_prod_countable_left hf
+    measurable_from_prod_countable_right hf
   exact hm.comp (hl.prodMk measurable_id)
 
 structure Indexed (T : Action μ) (a : D → Y → Equiv.Perm E) (I : Y → Finset E)
@@ -68,6 +68,7 @@ theorem Family.index (h : Family T a I U) (hu : U ≤ m) (hi : T.Invariant U)
     refine matchPerm_spec ((a q y).injective.comp hy.1) (fun k => ?_) i
     exact (hq.2 _).mp (hq' _ ((hy.2 _).mpr ⟨k,rfl⟩))
 
+omit [Countable E] [MeasurableSingletonClass E] [IsProbabilityMeasure μ] in
 theorem Indexed.one (h : Indexed T a I e τ U) (ht : Transport T a U) :
     ∀ᵐ y ∂μ, τ 1 y = 1 := by
   filter_upwards [h.covers,h.moves 1,ht.identity] with y hy he ha
@@ -76,6 +77,7 @@ theorem Indexed.one (h : Indexed T a I e τ U) (ht : Transport T a U) :
   apply hy.1
   simpa only [T.one,ha,Equiv.Perm.one_apply] using he j
 
+omit [Countable E] [MeasurableSingletonClass E] [IsProbabilityMeasure μ] in
 theorem Indexed.mul (h : Indexed T a I e τ U) (ht : Transport T a U) (q r : D) :
     ∀ᵐ y ∂μ, τ (q*r) y = τ q (T.T r y) * τ r y := by
   filter_upwards [h.moves (q*r),h.moves r,(T.preserves r).quasiMeasurePreserving.ae (h.moves q),

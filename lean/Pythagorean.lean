@@ -81,3 +81,8 @@ import Pythagorean.Detection
 import Pythagorean.FiniteErrors
 import Pythagorean.Rare
 import Pythagorean.Hull
+import Pythagorean.PhaseLaw
+import Pythagorean.Relations
+import Pythagorean.GraphProduct
+import Pythagorean.LabelOrthogonal
+import Pythagorean.GraphSignal

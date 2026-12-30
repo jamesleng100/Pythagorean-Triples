@@ -56,7 +56,7 @@ theorem Rare.union (ha : Rare u F A) (hb : Rare u F B) : Rare u F (A ∪ B) := b
 
 theorem Rare.empty (u : ι → Weights) (F : Filter ι) : Rare u F ∅ := by
   unfold Rare
-  simp only [indicator_empty,Pi.zero_def,Weights.mean_const]
+  simp only [indicator_empty,Weights.mean_const]
   exact tendsto_const_nhds
 
 theorem Rare.finiteUnion {s : Finset α} {E : α → Set Param} (h : ∀ i ∈ s, Rare u F (E i)) :
