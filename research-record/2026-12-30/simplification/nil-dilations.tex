@@ -1,0 +1,394 @@
+% Simplification worker. 2026-12-30 09:36 UTC.
+\section{A single nilmanifold for all integral dilations}
+\label{sec:universalnildilations}
+
+We give details of the homogeneous factorization proposed by the
+lead researcher. All applications of quantitative equidistribution
+are in one variable.
+
+Suppose $f_N:\mathbb Z/L_N\to\mathbb R$ are nil-polynomials of
+uniformly bounded degree $s$, dimension and complexity in
+\href{https://arxiv.org/pdf/1811.00718#page=5}{Manners,
+Definition 1.3.2}. Take $N\to\infty$. In particular $f_N$ may
+be supplied by Theorem~1.3.3 there for primes $L_N\asymp N$.
+We evaluate by reduction modulo $L_N$. Let $A_N\subset[N]$ be
+arbitrary agreement sets, on which $f_N(n)=x_N(n)$.
+No regularity of these sets is assumed.
+
+\begin{proposition}\label{prop:universalnildilations}
+After passing to a subsequence there exist an integer $C\ge1$, a
+connected compact nilmanifold $Y$ with Haar probability $\nu$,
+endomorphisms $S_d$ of $Y$ preserving $\nu$ for all integers $d>0$,
+and points $y_N(v)\in Y$ with the following properties.
+\begin{enumerate}
+\item $y_N(dv)=S_d y_N(v)$ and $S_d S_e=S_{de}$. For $v$ uniform
+on $[N]$ the coordinates
+\[
+                  (v/N,y_N(v),v\bmod m)
+\]
+converge in law to independent uniform, Haar and uniform coordinates
+for every fixed $m$. One may also restrict $v/N$ to any fixed
+subinterval of positive length.
+\item Use a bounded Mal'cev fundamental box for $Y$, with a choice
+of coordinates $z(y)$ there. There is a finite list of real
+polynomials $P_{N,a,l}(t,z)$ for each $a\bmod C$ of bounded
+degree, with possibly unbounded coefficients, such that
+\[
+       f_N(v)\in\{P_{N,a,l}(v/N,z(y_N(v))):l\},
+                         \qquad a=v\bmod C,\quad 1\le v\le N .
+\]
+The same lists apply to $dv\le N$ with arguments
+$(dt,z(S_d y_N(v)))$ and residue $da$.
+\item If the $x_N$ are bounded on $A_N$, there is a Borel set of
+allowed values $V(t,y,a)$ containing at most $B$ numbers, with
+$B$ depending only on the uniform nil-polynomial bounds. For every
+fixed finite list of dilations $d$, on their joint agreement set
+$d v\in A_N$, any limiting subprobability law of the coordinates
+$(v/N,y_N(v),v\bmod m,(x_N(dv))_d)$ is supported on
+\[
+                  x_d\in V(dt,S_d y,da),\qquad a=v\bmod C
+\]
+for every $m$ divisible by $C$. Here and below support statements
+mean concentration up to null sets. In particular the allowed pairs
+for two dilations number at most $B^2$ independently of $d,e$ and
+of further congruences.
+\end{enumerate}
+\end{proposition}
+
+The subprobabilities in the last assertion use $1/N$ per input,
+or any fixed bounded multiple thereof. Agreement and choice among
+branches may depend on further congruences. Independence is claimed
+for the ambient coordinates and the list of allowed values, not
+for the selection from that list.
+
+\begin{proof}
+\emph{The underlying filtered groups.}
+By \href{https://arxiv.org/pdf/1811.00718#page=117}{Manners,
+Appendix C}, specifically Definitions C.5, C.7 and Corollary C.16,
+one may pass to fixed $G_\bullet,\Gamma$ with fixed second-kind
+coordinates. Indeed the dimensions are bounded, the lattice has
+integer coordinates, and the group law in these coordinates has
+bounded integer coefficients in the binomial basis. There are
+only finitely many choices. In that presentation $G$ is connected
+and simply connected, since the coordinates give a homeomorphism
+with a real vector space. By Definition C.10, Proposition C.13
+and Corollary C.15, each $F_N:G\to\mathbb R_{(s)}$ is an ordinary
+real polynomial in these coordinates of weighted degree at most $s$.
+Continuity is part of the definition. No coefficient bound on $F_N$
+follows or is needed.
+
+By definition, $f_N=F_N\circ R_N$, with $R_N$ in a fixed compact
+set $D\subset G$. Indeed the word distance of Definition C.18
+bounds a right-invariant Riemannian distance, by taking the
+one-parameter generators of unit tangent norm. Such a Riemannian
+metric is complete, hence proper. The map $R_N\bmod\Gamma$ is
+polynomial, though $R_N$ itself need not be. Pull it back to
+$\mathbb Z$ first. By
+\href{https://arxiv.org/pdf/1811.00718#page=123}{Manners,
+Proposition C.17} there is a polynomial lift $p_N:\mathbb Z\to G$.
+After right multiplication by a constant lattice element take
+$p_N(0)=c_N$ in a fixed compact set.
+
+\emph{The based group.}
+Let $H$ be the group of polynomial maps $h:\mathbb Z\to G$
+with $h(0)=1$. By the same coordinate results, a coordinate of
+weight $i$ has the form $\sum_{r=1}^i a_r\binom br$ at argument $b$.
+This also describes the group by ordinary exponential coordinates
+as
+\[
+       h(b)=\exp_G\Big(\sum_{j=1}^s b^j X_j\Big),
+                        \qquad X_j\in\mathfrak g_j=\operatorname{Lie}G_j .
+\]
+Indeed the finite Baker--Campbell--Hausdorff formula for the change
+from second-kind coordinates to logarithms respects weights and
+so does the triangular inverse, since brackets add filtration indices.
+The Lie algebra of $H$ is graded with grade $j$ the copy
+$b^j\mathfrak g_j$ and bracket obtained by multiplying the powers
+of $b$. The group is connected and simply connected. Dilation
+$\sigma_d h(b)=h(db)$ acts by $d^j$ on grade $j$, also for real $d$
+using polynomial extension.
+
+Take the lattice $\Lambda$ of sequences with $h(b)\in\Gamma$
+for all integers $b$. It means exactly that all the indicated
+binomial coefficients $a_r$ are integers, by finite differences.
+These are second-kind coordinates on $H$, using for each generator
+$\gamma$ of weight $i$ the $i$ one-parameter groups
+$b\mapsto\gamma^{t\binom br}$, grouped in the original order.
+The lattice is uniform by triangular reduction of these coordinates
+to $[0,1)$. Each $\sigma_d$ for positive integral $d$ preserves
+$\Lambda$ in the sense of inclusion. The grading is rational, since
+its pieces are the eigenspaces of $\sigma_2$ with distinct rational
+eigenvalues. Throughout, graded subgroups are connected groups of
+graded Lie subalgebras, with filtration given by the sums of grades
+at least $j$.
+
+We now have
+\[
+             R_N(v)\Gamma=c_N\,\operatorname{ev}_1
+                              (\sigma_v h_N)\Gamma ,
+       \qquad h_N(b)=c_N^{-1}p_N(b).
+\]
+Here $\operatorname{ev}_1$ is evaluation at one. We may and do
+reduce $h_N$ into a fixed compact fundamental closure in $H$ by
+right multiplication by an element of $\Lambda$. This leaves the
+display unchanged simultaneously for every integer $v$. This
+second boundedness reduction will control rational numerators.
+
+\emph{Homogeneous descent.}
+On a further subsequence we claim a factorization
+\begin{equation}\label{eq:nilhomogeneous}
+       \sigma_v h_N=(\sigma_{v/N}u_N)(\sigma_v k_N)(\sigma_v r)
+\end{equation}
+with $u_N$ bounded in $H$, $r$ a fixed rational point in $H$,
+and $k_N$ bounded in a rational graded subgroup $K$ of $H$.
+We require $\sigma_v k_N$ to be equidistributed on every fixed
+$K/\Lambda'$ with $\Lambda'$ of finite index in $K\cap\Lambda$,
+on every fixed residue class and every fixed positive-length
+subinterval of $v/N\in[0,1]$.
+
+Start with $K=H$, $k_N=h_N$ and trivial outer factors.
+At a general step $K$ and its grading filtration are rational.
+Rational Mal'cev bases adapted to the filtration exist by
+\href{https://arxiv.org/pdf/0709.3562#page=58}{Green and Tao,
+Propositions A.9--A.10}. This applies also to the indicated covers,
+since a finite-index sublattice gives the same rational Lie structure
+and a weak rational basis. The sequence $v\mapsto\sigma_v k_N$ is
+polynomial for this filtration. For instance its logarithm in grade
+$j$ is $v^j(\log k_N)_j$, and the right difference of a curve of
+degrees at most $j-l$ in grade $j$ has degrees at most $j-l-1$.
+Indeed in the Baker--Campbell--Hausdorff formula every term surviving
+subtraction contains at least one ordinary differenced coordinate,
+and brackets add grades. Iteration gives the filtered difference
+criterion.
+
+If the desired assertion fails, it fails along a subsequence on
+one fixed cover, for a progression $v=m w+b$ with $m,b$ fixed and
+$1\le w\le M_N\asymp N$. It suffices to test prefixes by subtraction.
+On this progression apply the one-variable
+\href{https://arxiv.org/pdf/0709.3562#page=13}{Green--Tao
+quantitative Leibman theorem, Theorem 2.9}, with a sufficiently small
+fixed discrepancy parameter, also accommodating the fixed rational
+basis. We obtain a nonzero horizontal character with bounded modulus
+and bounded $C^\infty[M_N]$ norm on the sequence. Pass to a fixed
+character. It lifts to a rational real linear functional $\eta$ on
+$\operatorname{Lie}K$ killing brackets, evaluated on the logarithm.
+Write $\eta_j$ for its restriction to grade $j$, extended by zero
+elsewhere. Each $\eta_j$ separately is rational and kills brackets,
+by the grading.
+
+For $j$ maximal with $\eta_j\ne0$, the polynomial
+\[
+       \sum_{i\le j}(mw+b)^i\eta_i(\log k_N)
+\]
+has coefficient $j!\,m^j\eta_j(\log k_N)$ at $\binom wj$.
+The smoothness bound and boundedness of $k_N$ therefore give
+\[
+           \eta_j(\log k_N)=c+N^{-j}b_N,
+           \qquad c\in\mathbb Q\ \text{fixed},\quad b_N=O(1)
+\]
+on a subsequence. Choose a rational grade-$j$ vector $Z$ with
+$\eta_j(Z)=1$. Then
+\[
+        k_N=(\sigma_{1/N}\exp(b_N Z))\,k'_N\,\exp(c Z)
+\]
+with $k'_N$ bounded in the proper rational graded subgroup
+$\exp\ker\eta_j$. The equation uses addition under $\eta_j$,
+not commutation of the three factors. Applying $\sigma_v$ absorbs
+the new bounded factor to the right of $u_N$ and the rational factor
+to the left of $r$ in \eqref{eq:nilhomogeneous}. The dimension drops
+at each step. At termination the required equidistribution holds
+on every fixed cover and progression. This argument only needs the
+one-variable theorem, which is unaffected by the
+\href{https://arxiv.org/abs/1311.6170}{multiparameter erratum}.
+
+\emph{A dilation-stable cover.}
+Choose $C$ so that $\sigma_v r\in r_a\Lambda$ for $v\equiv a\bmod C$,
+where $r_a=\sigma_a r$ for $0\le a<C$. Indeed the lattice coordinates
+of $(\sigma_v r)^{-1}\sigma_{v+C}r$ are rational polynomials in
+$v,C$ vanishing at $C=0$. A multiple of all denominators suffices.
+There is a finite-index subgroup $\Lambda_0$ of $\Lambda\cap K$
+such that
+\[
+       r_a^{-1}\Lambda_0 r_a\subseteq\Lambda\quad(0\le a<C),
+       \qquad \sigma_d\Lambda_0\subseteq\Lambda_0\quad(d\in\mathbb N).
+\]
+For example take the subgroup generated by all $M$th powers in
+$\Lambda\cap K$. Coordinates of $r_a^{-1}\lambda^M r_a$ are rational
+polynomials in $M$ and the integer coordinates of $\lambda$, with
+every monomial divisible by $M$. Choose $M$ divisible by all
+denominators. The subgroup is stable under every endomorphism of
+$\Lambda\cap K$ and has finite index. Indeed the quotient is a
+finitely generated nilpotent group of bounded exponent and its
+lower central factors are finitely generated abelian groups of
+bounded exponent.
+
+Put $Y=K/\Lambda_0$, $y_N(v)=(\sigma_v k_N)\Lambda_0$ and let $S_d$
+be induced by $\sigma_d$. These are well-defined surjective maps
+and push Haar to Haar, by translation invariance and surjectivity
+of $\sigma_d$ on $K$. The first assertion follows from the descent.
+
+\emph{Branches.}
+Choose a rational Mal'cev basis for $K/\Lambda_0$ and a fundamental
+box $z\in[0,1)^{\dim K}$, writing $L(z)$ for its lift to $K$.
+Its boundary is Haar null. The choice of cover gives
+\[
+ R_N(v)\Gamma = W_{N,a}(v/N,z(y_N(v)))\Gamma,\qquad
+ W_{N,a}(t,z)=c_N\operatorname{ev}_1((\sigma_t u_N)L(z)r_a).
+\]
+In fact the element of $\Lambda_0$ on the right of $L(z)$ can
+be passed through $r_a$ into $\Lambda$, and evaluation at one
+maps $\Lambda$ into $\Gamma$. On the closed boxes the maps
+$W_{N,a}$ take values in a fixed compact set $D'$ and are polynomial
+in coordinates of bounded degree. Take $u_N,c_N$ convergent, hence
+$W_{N,a}\to W_a$ uniformly on these boxes. Then the finite lists
+in the second assertion are
+\[
+ P_{N,a,\gamma}(t,z)=F_N(W_{N,a}(t,z)\gamma),\qquad
+                         \gamma\in\Gamma\cap(D')^{-1}D .
+\]
+
+For bounded agreement values take a further subsequence for each
+polynomial in these finite lists. Either its coefficients converge,
+or its coefficient norm tends to infinity and its normalization
+converges to a nonzero polynomial. The latter branch can hold on
+only $o(N)$ agreement inputs, since the normalized values tend
+to zero there and the limiting polynomial has Lebesgue-null zero
+set. Here we use joint equidistribution in $t,z$ on each residue
+class, the Haar law in Mal'cev coordinates being Lebesgue, and
+pass first to closed small sublevel sets. For surviving branches
+let $V(t,y,a)$ consist of the limiting polynomial values for which
+$W_a(t,z(y))\gamma\in D$. This imposes a closed condition in the
+box. At each point at most $B=|\Gamma\cap D^{-1}D|$ lattice
+elements are possible, by dividing any two valid lifts. A uniform
+$B$ follows from the finite number of group presentations and the
+fixed complexity bound.
+
+For a fixed dilation $d$ the exceptional $o(N)$ values pull back to
+$o(N)$ inputs since $v\mapsto dv$ is injective. Boundary points
+still have zero mass under the limiting ambient law since $S_d$
+preserves $\nu$. Passing to weak limits with the finitely many
+branch indices marked gives the third assertion by the closed
+condition above, simultaneously for each fixed finite family.
+\end{proof}
+
+
+\subsection{Real values without a coefficient bound}
+
+\begin{corollary}\label{cor:nilrealdifferences}
+Suppose $g:\mathbb Q_{>0}\to\mathbb R$ is additive under
+multiplication and the nil-polynomials above satisfy
+\[
+             f_N(n)=n^2g(n)+o(N^2)\qquad(n\in A_N)
+\]
+uniformly. On a subsequence there exists a \emph{finite} set
+$D_g\subset\mathbb R$ such that for all fixed $d,e\in\mathbb N$,
+\[
+ \limsup_N \frac1N
+       |\{v:dv,ev\in A_N\}|>0
+                \quad\Longrightarrow\quad g(d)-g(e)\in D_g .
+\]
+There is no boundedness assumption on the $n^2g(n)$.
+\end{corollary}
+
+\begin{proof}
+Use the first two assertions of
+Proposition~\ref{prop:universalnildilations}. Replace the bounded
+box coordinates by $w=\log_K L(z)$ in a graded basis of
+$\operatorname{Lie}K$. This is an invertible polynomial coordinate
+change with polynomial inverse. Write $P_{N,\alpha}(t,w)$ for
+the resulting finite list, including all residues in $\alpha$.
+On the fundamental domain, the map $S_d$ is represented by one
+of finitely many maps for each fixed $d$,
+\[
+       W_{d,\lambda}(w)=\log_K\big(\exp_K(\sigma_d w)\lambda\big),
+                  \qquad\lambda\in\Lambda_0 .
+\]
+Indeed the domain is bounded and reduction is by right lattice
+multiplication. Grade $i$ of $W_{d,\lambda}$ is $d^i w_i$ plus a
+polynomial of weighted degree strictly below $i$, when $w_j$ has
+weight $j$. Every further term of the Lie product formula contains
+a positive-weight contribution of the fixed $\log_K\lambda$.
+
+Set
+\[
+ Q_{N,\alpha}(w)=N^{-2}[t^2]P_{N,\alpha}(t,w)
+                   =c_{N,\alpha}+R_{N,\alpha}(w),
+                       \qquad R_{N,\alpha}(0)=0 .
+\]
+Pass to a subsequence on which every pairwise difference of constants
+and every nonconstant coefficient norm $\|R_{N,\alpha}\|$ converge in
+the extended reals. For the norms with nonzero limit, also arrange
+convergence of their pairwise ratios in $[0,\infty]$ and of every
+corresponding $R_{N,\alpha}/\|R_{N,\alpha}\|$ to a nonzero
+polynomial $R_\alpha$.
+
+Fix $d,e$ with positive upper density of joint agreement. Pass to a
+subsequence of positive density with fixed branch indices
+$\alpha,\beta$ and fixed lattice elements $\lambda,\mu$. On these
+inputs
+\[
+ \frac{P_{N,\alpha}(dt,W_{d,\lambda}(w))}{d^2N^2}
+ -\frac{P_{N,\beta}(et,W_{e,\mu}(w))}{e^2N^2}
+ -t^2(g(d)-g(e))=o(1).
+\]
+All coefficients of the left hand polynomial tend to zero along this
+subsequence. Otherwise divide by its coefficient norm bounded below
+and extract a nonzero limiting polynomial. Its zero set has zero mass
+under the absolutely continuous ambient law of $(t,w)$, contradicting
+the positive density as in the proof of the proposition. Comparing
+the coefficients of $t^2$ now gives coefficientwise
+\[
+ Q_{N,\alpha}\circ W_{d,\lambda}
+       -Q_{N,\beta}\circ W_{e,\mu}\longrightarrow g(d)-g(e).
+\]
+
+If either nonconstant norm has nonzero limit, divide by the larger
+norm and compare the nonconstant parts. Composition with each fixed
+$W_{d,\lambda}$ is invertible on polynomials modulo constants.
+Hence both norms must have nonzero limit with a finite positive
+limiting ratio $\rho=\lim\|R_{N,\beta}\|/\|R_{N,\alpha}\|$ and
+$R_\alpha\circ W_{d,\lambda}-\rho R_\beta\circ W_{e,\mu}$ is
+constant. Their highest weighted degrees must agree, say $r>0$.
+The highest weighted parts then satisfy
+\[
+                 d^r R_\alpha^{[r]}=\rho e^r R_\beta^{[r]} .
+\]
+This fixes at most one positive ratio $d/e$ for the branch pair,
+regardless of $\lambda,\mu$. There are only finitely many such
+ratios and each gives one value of $g(d/e)$. Otherwise both
+nonconstant norms tend to zero and $g(d/e)$ is a finite limit
+of $c_{N,\alpha}-c_{N,\beta}$, again with only finitely many
+possibilities. This proves the corollary.
+\end{proof}
+
+\subsection{Fractional parts at one prime}
+
+Suppose instead $g:\mathbb Q_{>0}\to\mathbb Q_p$ is additive and
+$x_N(n)=\{p^k n^2g(n)\}_p$ on $A_N$. For fixed $d,e$, set
+$\theta=p^k d^2e^2(g(d)-g(e))$ and
+$j=\max(0,-v_p(\theta))$, taking $j=0$ at $\theta=0$.
+On joint agreement one has
+\[
+        e^2 x_N(dv)-d^2 x_N(ev)=\{\theta v^2\}_p\bmod 1 .
+\]
+Under the limiting ambient law, condition on $(t,y,a)$ with
+$a=v\bmod C$. The possible left sides modulo one number at most
+$B^2$ by the proposition, independently of the further residue
+modulo $p^j$. If $v$ is a unit at $p$ and $j>0$, any specified
+right side allows at most four residues modulo $p^j$ by the
+elementary square-root count on units. For odd $p$ there are at
+most two by factoring the difference of squares. For $p=2$ the
+two factors have one valuation exactly one unless the residues
+already coincide up to sign modulo $2^{j-1}$, giving at most four
+residues. Since $v\bmod p^j$ conditional on $a$ is uniform on
+$p^{\max(0,j-v_p(C))}$ possibilities in the ambient law, we get
+\[
+ \limsup_N\frac{\max(d,e)}N
+       |\{v:dv,ev\in A_N,\ p\nmid v\}|
+   \le \min(1,4B^2 p^{-\max(0,j-v_p(C))}).
+\]
+The normalization uses the restriction
+$0<t\le1/\max(d,e)$. The argument bounds the joint sublaw by the
+ambient law on the indicated incidence set. It does not require
+that the agreements be independent of any residue.
+

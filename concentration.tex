@@ -1,0 +1,844 @@
+% 2026-12-30. Local additive functions on the Pythagorean conic.
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype}
+\usepackage{enumitem,xcolor,hyperref}
+\definecolor{deepblue}{HTML}{184975}
+\hypersetup{colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+ pdftitle={Concentration on the Pythagorean conic}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Mn}{\href{https://arxiv.org/pdf/1811.00718\#page=5}{Manners}}
+\newcommand{\GT}{\href{https://arxiv.org/pdf/0709.3562\#page=13}{Green--Tao}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\title{Concentration of additive functions\\on the Pythagorean conic}
+\author{Research draft prepared with OpenAI Codex}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a completely additive function $g$ with values in the reals
+or in a $p$-adic field $\Q_p$, we propose a criterion for
+$s^2 g(s)+t^2 g(t)$ to give positive mass to translates of a fixed
+ball under ordinary sampling of the rational unit circle.
+Concentration forces both $g(s)$ and $g(t)$ to be tight after a
+common deterministic centring, zero in the $p$-adic case.
+The proof uses norm-preserving rotations, the inverse theorem for
+approximate polynomials and an equidistribution argument keeping
+all fixed integer dilations on one nilmanifold.
+We also obtain a simultaneous necessary condition at all finite
+places, allowing a loss of exactly the square multiplier in the
+additive cube problem.
+This is a standalone argument for independent checking.
+\end{abstract}
+
+\section{The criterion}
+Let $K=\R$ or $\Q_p$, and let $g:\Q_{>0}\to K$ be an arbitrary
+homomorphism from multiplication to addition. Give the pairs
+$1\le n<m\le N$ uniform probability and put
+\[
+ s=\frac{2mn}{m^2+n^2},\qquad t=\frac{m^2-n^2}{m^2+n^2},
+ \qquad Z_g=s^2g(s)+t^2g(t).
+\]
+Write $\ell$ for a varying rational prime. Use the following
+conditions, according to $K$.
+\begin{align}
+ &\exists c\in\R:\quad
+ \sum_\ell\frac{\min(1,|g(\ell)-c\log\ell|^2)}{\ell}<\infty
+                         &&(K=\R),\label{eq:crreal}\\
+ &\exists M<\infty:\quad
+ \sum_{\ell:\,|g(\ell)|_p>M}\frac1\ell<\infty
+                         &&(K=\Q_p).\label{eq:crpad}
+\end{align}
+Call a set of primes with finite reciprocal sum sparse.
+
+\begin{theorem}\label{thm:crmain}
+The following are equivalent.
+\begin{enumerate}[nosep]
+\item For some $R<\infty$,
+\[
+          \limsup_{N\to\infty}\sup_{a\in K}
+                              \Prob(|Z_g-a|_K\le R)>0 .
+\]
+\item Condition \eqref{eq:crreal} or \eqref{eq:crpad}, respectively,
+holds.
+\item There exist constants $b_N\in K$, zero for $K=\Q_p$, for
+which the joint law of
+\[
+             (s,t,g(s)-b_N,g(t)-b_N,Z_g-b_N)
+\]
+converges weakly in $K^5$.
+\end{enumerate}
+For $K=\R$ one may take
+\begin{equation}\label{eq:crcentre}
+ b_N=\sum_{2<\ell\le N^{1/10}}\frac{(2-\rho(\ell))a_\ell}{\ell},
+ \quad a_\ell=(g(\ell)-c\log\ell)\mathbf1_{|g(\ell)-c\log\ell|\le1},
+ \quad \rho(\ell)=1+\left(\frac{-1}{\ell}\right).
+\end{equation}
+\end{theorem}
+
+In particular the uncentred real expression gives positive mass to
+a fixed bounded interval along some subsequence if and only if
+\eqref{eq:crreal} holds and $b_N$ has a bounded subsequence.
+The direction from concentration to the prime conditions is the
+substantial one. We first reduce it to an additive inverse theorem.
+% 2026-12-30. Reduction to approximate polynomials.
+\section{From rotations to additive cubes}
+
+Put $\Delta_h f(x)=f(x+h)-f(x)$ and let
+\[
+        H_N(j)=\begin{cases}
+         (j/N)^2g(j)&K=\R,\\
+         j^2g(j)&K=\Q_p.
+        \end{cases}
+\]
+A $k$-cube in $[N]$ has integral base $x$ and increments
+$h_1,\ldots,h_k$ with all $2^k$ corners in $[N]$.
+
+\begin{theorem}\label{thm:crcubes}
+If for fixed $k\ge2$, $L<\infty$ and $\delta>0$, along a sequence
+$N\to\infty$ at least $\delta N^{k+1}$ such cubes satisfy
+\[
+             |\Delta_{h_k}\cdots\Delta_{h_1} H_N(x)|_K\le L ,
+\]
+then \eqref{eq:crreal} or \eqref{eq:crpad} holds, respectively.
+\end{theorem}
+
+\begin{lemma}\label{lem:crrotation}
+If $E_N$ is a positive-density subset of the sampled triangle
+along a sequence, after passing to a subsequence there is a fixed
+rational rotation $R_0$ through an angle outside
+$(\pi/4)\Z$ with
+\[
+    \#\{u\in E_N:R_0u\in E_N\}\gg N^2 .
+\]
+\end{lemma}
+\begin{proof}
+Identify integer vectors with Gaussian integers in the disk of
+radius $2N$. Choose a finite set of split odd primes $\ell$ and
+one factor $\pi_\ell$ above each. Call $\ell$ active at a nonzero
+point when its two valuations at $\pi_\ell,\overline{\pi_\ell}$
+are $(1,0)$ or $(0,1)$. The associated indicators are asymptotically
+independent with probabilities $2(1-1/\ell)^2/\ell$, by residue
+counting in the disk. By divergence of the prime reciprocal sum in
+the progression $1\bmod4$, choose the finite set so that all but
+an arbitrarily small fraction of points have at least $J$ active
+primes, for any fixed $J$.
+
+Partition the disk by freely swapping each active factor with its
+conjugate, leaving the remaining Gaussian integer fixed. These
+classes have size $2^{\#\text{ active}}$ by unique factorization.
+Choose $J$ large relative to the density and the exceptional
+fraction small. Classes with at most one point of $E_N$ then
+account for at most half its points. For each other point choose
+a different partner in its class. Only finitely many ratios are
+possible, each a nonempty product of distinct
+$\pi_\ell/\overline{\pi_\ell}$ or their inverses. None is a root
+of unity by factorization. Pigeonholing proves the lemma.
+\end{proof}
+
+\begin{proposition}\label{prop:crreduction}
+Item 1 of Theorem~\ref{thm:crmain} implies the hypothesis of
+Theorem~\ref{thm:crcubes} with $k=21$.
+\end{proposition}
+\begin{proof}
+Choose $E_N$ where $Z_g$ lies in the indicated ball and apply
+Lemma~\ref{lem:crrotation}. Write $P=2mn$, $Q=m^2-n^2$ and
+$C=m^2+n^2$. Since
+\[
+                  C^2 Z_g=P^2g(P)+Q^2g(Q)-C^2g(C),
+\]
+subtracting at $u$ and $R_0u$ eliminates both the centre and the
+term in $C$. In the real case divide by $N^4$. In the $p$-adic
+case leave the difference unchanged, since $|C|_p\le1$. The
+resulting expression has bounded norm on $\gg N^2$ integer points
+of the triangle.
+
+Expand by complete additivity. The eight linear forms $m,n,m-n,m+n$
+and their rotated copies are pairwise nonproportional. Apart from
+a polynomial of degree at most four, each term is $g(L)$ times a
+constant multiple of $L^2(L')^2$ for two of the forms. For each
+$L$ other than $m$, use a fixed nonzero integral direction in
+its kernel three times. Write these $k=21$ directions as
+$(b_i,c_i)$, where every $b_i$ is nonzero. There are $\gg N^{k+2}$
+choices of $m,n$ and integers $|h_i|\le N$ for which the whole
+cube with directions $h_i(b_i,c_i)$ stays in the good set.
+Indeed starting from a set of density bounded below in $[N]^2$,
+the number of pairs in the set differing by an integral multiple
+of a fixed direction is $\gg N^3$ by Cauchy--Schwarz on its
+$O(N)$ lines (take primitive directions). Keep the many increments
+with intersection size $\gg N^2$ and iterate.
+
+Taking the alternating sum on these cubes kills every term but
+the one involving $g(m)$. Indeed along its own kernel direction
+each discarded term is polynomial of degree at most two.
+The remaining sum, up to the factor four, is
+\[
+ \sum_{\omega\in\{0,1\}^k}(-1)^{k-|\omega|}
+ H_N\left(m+\sum_i\omega_i b_i h_i\right)
+ \left(\frac{n+\sum_i\omega_i c_i h_i}{D_N}\right)^2,
+ \qquad
+ D_N=\begin{cases}N&K=\R,\\1&K=\Q_p.\end{cases}
+\]
+For $\gg N^{k+1}$ fixed tuples $(m,\mathbf h)$ it is bounded
+for $\gg N$ values of $n$. Its leading coefficient in $n/D_N$
+is therefore bounded. Interpolate at three points with mutual
+distances bounded below in $K$ after the indicated scaling.
+In the $p$-adic case three distinct classes modulo a sufficiently
+large fixed power suffice. This gives the required cubes with
+increments $b_i h_i$, with no multiplicity since $b_i\ne0$.
+\end{proof}
+
+\subsection*{Real lifts and the inverse input}
+
+Assume the hypothesis of Theorem~\ref{thm:crcubes}.
+In the real case put $f_N(j)=\lfloor H_N(j)\rfloor$.
+In the $p$-adic case fix an integer $h$ with $p^h\ge L$
+and put $f_N(j)=\{p^h H_N(j)\}_p$, the unique representative
+in $\Z[1/p]\cap[0,1)$ modulo $\Z_p$. In both cases the alternating
+sum of $f_N$ on the given cubes is an integer of bounded size.
+In the second case use $\Z[1/p]\cap\Z_p=\Z$.
+
+There are $\gg N^{k+1}$ cubes with alternating sum exactly zero.
+In fact pair two good cubes with the same base, first $k-1$
+increments and integer sum. Cauchy--Schwarz gives $\gg N^{k+2}$
+pairs. Subtract the top faces to make a cube with last increment
+the difference of the two last increments. It has sum zero and
+there are $O(N)$ choices for the old base.
+
+Embed $[N]$ into a cyclic group of prime order between $4kN$
+and $8kN$. Apply \Mn, Theorem 1.3.3, with $s=k-1$ in that
+theorem, to the partially defined real function $f_N$. We obtain
+a set $A_N\subset [N]$, $|A_N|\ge\delta_0 N$, with
+\begin{equation}\label{eq:crmann}
+          f_N(j)=F_N(r_N(j))\quad(j\in A_N),\qquad
+          r_N(j)\Gamma=g_N(j)\Gamma,\quad r_N(j)\in K_0.
+\end{equation}
+Here $G/\Gamma$ is a fixed filtered nilmanifold after passage to a
+subsequence, $K_0\subset G$ is compact, $g_N$ is polynomial from
+$\Z$ to $G$, and $F_N$ is a real polynomial of bounded degree in
+Mal'cev coordinates. Its coefficients need not be bounded.
+We explain these details since the absence of a coefficient
+bound matters below. By \Mn, Definition 1.3.2 and
+\href{https://arxiv.org/pdf/1811.00718\#page=117}{Appendix C},
+the group has the presentation of Definition C.5. The coordinate
+homeomorphism makes it connected and simply connected, with
+lattice given by integral coordinates. Corollary C.16 gives
+bounded integer coefficients for the group law in the binomial
+basis, so only finitely many presentations occur. The metric
+bound in Definition C.18 puts the lift in a compact set, since
+the indicated word distance bounds a right-invariant Riemannian
+distance after a fixed normalization on the generators.
+Continuity in Definition C.10 and the coordinate results C.13--C.15
+make $F_N$ an ordinary polynomial of bounded weighted degree.
+Pull the quotient map back to $\Z$ and use Proposition C.17
+to choose a polynomial group lift $g_N$, taking $g_N(0)$ in a
+fixed compact set by a constant right lattice translation.
+
+% 2026-12-30. A simultaneous factorization for all fixed integer dilations.
+\section{One nilmanifold for all dilations}
+
+We record the equidistribution step in detail. Factoring separately
+at two dilations would give no uniform bound for the exceptional
+modulus as the dilations vary.
+
+Let $s_0=k-1$. Use the group $H$ of curves
+\[
+  h(b)=\exp\left(\sum_{j=1}^{s_0} b^j X_j\right),
+       \quad X_j\in\Lie(G_j),\qquad
+  (\sigma_a h)(b)=h(ab).
+\]
+The operation is pointwise multiplication. The bracket adds
+degrees, so the Baker--Campbell--Hausdorff formula gives a
+connected simply connected graded nilpotent Lie group. The maps
+$\sigma_a$ are automorphisms for $a\ne0$. Write $\ev_d h=h(d)$.
+A lattice $\Lambda$ consists of the curves taking values in
+$\Gamma$ at every integer. Indeed in the Mal'cev coordinates of
+weight $i$ these curves are polynomials in $b$ of degree at most
+$i$ with zero constant term, and the lattice condition is
+integrality of their binomial coefficients. Equivalently the
+evaluation at $1,\ldots,s_0$ embeds $H$ as a rational connected
+subgroup of $G^{s_0}$ with this induced lattice. The grading is
+rational, also seen from the eigenspaces of $\sigma_2$.
+The equivalence between the logarithm description and
+the coordinate description follows by the triangular polynomial
+change of coordinates respecting the weights.
+
+\begin{lemma}\label{lem:crdilation}
+Given $a_N$ in a fixed compact subset of $H$, after passing to a subsequence write
+\begin{equation}\label{eq:crdilation}
+        \sigma_v a_N=(\sigma_{v/N}u_N)(\sigma_v h_N)(\sigma_v r_N^*)
+                      \quad(v\in\Z)
+\end{equation}
+where $u_N$ stays in a fixed compact set and $r_N^*=r^*$ is a fixed rational element. There is a fixed
+connected rational graded subgroup $H'\le H$ containing $h_N$.
+For every finite-index subgroup $\Lambda'$ of $H'\cap\Lambda$
+and every fixed positive integer $D$, the law for $v\in[N]$ of
+\[
+                (v/N,\ \sigma_v h_N\bmod\Lambda',\ v\bmod D)
+\]
+converges to the product of Lebesgue, Haar and uniform measures.
+The assertion includes $H'=\{1\}$.
+\end{lemma}
+
+\begin{proof}
+Start with $H$ itself. If the joint convergence on all the
+indicated spaces holds there is nothing to do. Otherwise on a
+fixed finite cover, in a fixed residue class and a fixed real
+subinterval of positive length, equidistribution fails along a
+subsequence. This follows by testing products and approximating
+the real test by interval steps. The sequence $\sigma_v a_N$ is
+polynomial for the filtration by grades at least $j$. In
+logarithmic coordinates its degree-$j$ component is $v^j X_{j,N}$,
+with $X_{j,N}$ the component of $\log a_N$. The filtered
+difference criterion follows directly since a difference lowers
+the degree bound in each grade by one. In the group law every
+surviving term contains at least one differenced coordinate and
+brackets add grades. The fixed rational subgroup and cover admit
+adapted rational Mal'cev bases by
+\href{https://arxiv.org/pdf/0709.3562\#page=58}{Green--Tao,
+Appendix A}.
+
+Apply the one-parameter quantitative Leibman theorem of
+\GT, Theorem 2.9, on that progression. Passing to a subsequence
+gives a fixed nonzero horizontal character, written as a rational
+linear functional $\eta$ on the Lie algebra modulo integers.
+Write $\eta_j$ for the restriction to grade $j$ and choose the
+largest $j$ with $\eta_j\ne0$. On the progression $v=Dm+b_N'$
+of length comparable to $N$, the coefficient of $\binom mj$
+in $\eta(\log\sigma_v a_N)$ is $j!D^j\eta_j(X_{j,N})$.
+The $C^\infty$ bound puts this coefficient within $O(N^{-j})$
+of an integer. Thus
+$\eta_j(X_{j,N})\in Q^{-1}\Z+O(N^{-j})$ for $Q=j!D^j$.
+
+Extended by zero on the other grades, $\eta_j$ still kills brackets
+because the grading is direct. Take a rational vector $V$ in
+that grade with $\eta_j(V)=1$. Write
+$\eta_j(X_{j,N})=N^{-j}\alpha_N+\beta_N$ with $\alpha_N$ bounded
+and $\beta_N\in Q^{-1}\Z$. Since $a_N$ stays bounded, $\beta_N$
+can be taken constant after a subsequence. Then
+\[
+      a_N=\exp(N^{-j}\alpha_N V)\,a_N'\,\exp(\beta_N V),
+                 \qquad a_N'\in\exp(\ker\eta_j).
+\]
+This is a proper connected rational graded subgroup with its own
+induced lattice. The new $a_N'$ still stay bounded. Repeat inside that subgroup,
+including all its fixed finite
+covers in the convergence test. Each step drops dimension. The
+left factors combine into $\sigma_{1/N}u_N$, and the right factors combine into a fixed rational element. This proves the lemma.
+\end{proof}
+
+\subsection*{A common polynomial and bounded choices of lifts}
+
+Apply the lemma to $a_N(b)=g_N(0)^{-1}g_N(b)$, using the polynomial
+extension in \eqref{eq:crmann}. First reduce $a_N$ to a bounded
+set by right multiplication by an element of $\Lambda$. This
+preserves $g_N(j)\Gamma$ at all integer arguments simultaneously.
+Since $\sigma_v r_N^*$ has rational
+Mal'cev coordinates polynomial in $v$ with uniformly bounded
+denominators, we may fix a period $C_0$ and rational representatives
+$\gamma_c\in H$ such that
+\[
+          (\sigma_v r_N^*)\Lambda=\gamma_c\Lambda
+                       \quad(c=v\bmod C_0).
+\]
+Indeed reduction to a compact fundamental domain by lattice elements
+preserves bounded denominators up to a fixed enlargement, leaving
+only finitely many points. For periodicity take $C_0$ divisible by
+the bounded denominators in the polynomials for
+$(\sigma_v r_N^*)^{-1}\sigma_{v+C_0}r_N^*$ in lattice-adapted
+coordinates, viewed as polynomials in $v,C_0$. Their constant
+terms in $C_0$ vanish. Pass to a subsequence for the list of
+representatives.
+
+Take a fixed finite-index subgroup $\Lambda'$ of $H'\cap\Lambda$
+such that $\gamma_c^{-1}\Lambda'\gamma_c\subseteq\Lambda$ for
+every $c$. This is possible by commensurability under rational
+conjugation, or by clearing denominators in the conjugation
+polynomials. Take $y_v$ representing $\sigma_v h_N$ in a bounded
+Mal'cev fundamental domain for $\Lambda'$ in $H'$, with null
+boundary. Write $x=v/N$. In these coordinates $(x,y_v)$ has
+limiting measure $\mu_0$, the product of Lebesgue and normalized
+Haar on the domain, independently of every fixed congruence on
+$v$. This measure has a density in ordinary Euclidean coordinates,
+using the point convention for dimension zero.
+
+Define the real polynomial
+\[
+        P_N(t,Y)=F_N\big(g_N(0)\,\ev_1(\sigma_t u_N)\,Y\big).
+\]
+For every fixed positive integer $d$, on $dv\in A_N$,
+\begin{equation}\label{eq:crcharts}
+       f_N(dv)=P_N(dx,Y_d),\qquad
+       Y_d=\ev_d(y_v\gamma_c)\lambda_d\in K_1,\quad
+       \lambda_d\in\Gamma .
+\end{equation}
+Indeed $\sigma_{dv}=\sigma_d\sigma_v$ and $\ev_d\Lambda\subseteq
+\Gamma$. The chosen cover permits replacing $\sigma_v h_N$ by
+$y_v$ before multiplying by $\gamma_c$. The compact set $K_1$
+is independent of $N,d$, by $dx\in[0,1]$, compactness of the
+smooth factors and $r_N(dv)\in K_0$. Enlarge it to a closed
+compact neighbourhood if necessary. For each fixed $d$ there are
+only finitely many possible $\lambda_d$ by compactness of the
+closed coordinate domain. At each point of that domain there are
+at most
+\begin{equation}\label{eq:crB}
+                     B=\#(\Gamma\cap K_1^{-1}K_1)
+\end{equation}
+possibilities, uniformly in $d$. Indeed two choices differ on the
+right by an element of that finite set. Importantly, the degree
+of $P_N$ is bounded and \emph{the same} $P_N$ works at every
+dilation.
+% 2026-12-30. Overlap at two dilations and the smooth part.
+\section{Overlaps and smooth parts}
+
+Discarding at most half the set, suppose $A_N\subseteq[\tau N,N]$
+for a fixed $\tau>0$. For the real case call every prime allowed.
+For the $p$-adic case exclude just $p$. For $T\ge2$ let $P_T$ be
+the product of allowed primes at most $T$ and put
+$\kappa_T=\prod_{\ell\mid P_T}(1-1/\ell)$.
+
+\begin{lemma}\label{lem:croverlap}
+After passage to a subsequence there is a bounded nonnegative
+function $w$ on $K$, tending to zero as $|a|_K\to\infty$, such
+that for all \emph{fixed} positive integers $d,e$ supported on
+allowed primes, every fixed $T$ and interval $J\subseteq[0,1]$,
+\[
+ \limsup_N\frac1N\#\{v\in[N]:v/N\in J,\ (v,P_T)=1,\
+                  dv,ev\in A_N\}
+            \le |J|\kappa_T\, w(g(d)-g(e)).
+\]
+\end{lemma}
+
+\begin{proof}
+In the fixed finite-dimensional real space of the polynomials
+$P_N$, take a subsequence with
+\[
+ P_N=\sum_{i=1}^b A_{i,N}Q_i+Q_0+o(1),
+ \qquad |A_{i,N}|\to\infty,\qquad
+ A_{i+1,N}/A_{i,N}\to0.
+\]
+Here $o(1)$ is coefficientwise. To construct this decomposition
+take a limiting unit direction whenever the coefficient norms
+diverge, subtract the orthogonal projection onto that direction
+and repeat in its orthogonal complement. Stop at a bounded
+remainder and pass to its limit.
+
+Fix $d,e$, a residue $c\bmod C_0$ and two choices of the lattice
+elements in \eqref{eq:crcharts}. For these choices all evaluations
+of each $Q_i$ are fixed polynomials in $(x,y)$, where
+$Y_d=\ev_d(y\gamma_c)\lambda_d$ and likewise for $e$. Any such
+polynomial which is bounded after multiplication by a diverging
+scale, up to errors of lower order, must vanish identically for
+the indicated choices to occur with positive upper density.
+Indeed, after division by that scale the points lie in a shrinking
+neighbourhood of its zero set. A nonzero polynomial has null zero
+set for $\mu_0$, and equidistribution gives zero upper density.
+This argument applies successively to each divergent term.
+
+For $K=\R$ use
+\[
+  e^2 f_N(dv)-d^2 f_N(ev)
+          =d^2e^2 x^2(g(d)-g(e))+O(d^2+e^2).
+\]
+For each fixed pair this is bounded. Thus on all choices of positive
+upper density the divergent terms in the difference cancel
+identically. The remaining $Q_0$ is bounded on $[0,1]\times K_1$
+by one constant independent of $d,e$. Since $dx,ex\ge\tau$,
+division by $d^2e^2x^2$ gives $|g(d)-g(e)|\le C$ for a fixed $C$.
+The claimed bound follows with $w=\mathbf1_{[-C,C]}$ by counting
+residues.
+
+For $K=\Q_p$ each of $f_N(dv),f_N(ev)$ belongs to $[0,1)$, so
+on positive-density choices all divergent terms vanish separately.
+In $\R/\Z$ we have exactly
+\[
+ e^2 f_N(dv)-d^2 f_N(ev)=\{Rv^2\}_p,\qquad
+                  R=p^h d^2e^2(g(d)-g(e)).
+\]
+Put $p^m=\max(1,|R|_p)$. In the limit, given $(x,y)$ and
+$c=v\bmod C_0$, the left side on the selected set must be one of
+at most $B^2$ values from $Q_0$. To see this without any boundary
+regularity assumption on the selected set, take the joint limiting
+measure on the coordinate domain with the residues modulo
+$\operatorname{lcm}(C_0,p^m,P_T)$, labelling the selected points
+by the finitely many choices of lifts. The restriction to each
+choice is supported on the closed conditions $Y_d,Y_e\in K_1$ and
+the displayed identity modulo one with $Q_0$ in place of $P_N$.
+Thus \eqref{eq:crB} applies pointwise. The sum of the restricted
+measures is dominated by the full product limit of
+Lemma~\ref{lem:crdilation}.
+
+Under that full limit the condition $(v,P_T)=1$ is independent of
+the $p$-part of the residue. Even given this condition and $c$,
+any one value of $\{Rv^2\}_p$ has probability at most
+$4p^{v_p(C_0)-m/2}$. Indeed a congruence $v^2=b\bmod p^m$ has at
+most $4p^{m/2}$ solutions, by separating the valuation of $v$
+and using the bound four on the number of unit square roots.
+Conditioning on $c$ costs at most $p^{v_p(C_0)}$ on the $p$-part.
+Summing over $c$ proves the estimate with $w$ a constant times
+$\min(1,|a|_p^{-1/2})$, since $p\nmid de$ and $h$ is fixed.
+\end{proof}
+
+\begin{lemma}\label{lem:crpairs}
+For some $C<\infty$ there are arbitrarily large $U$ such that
+\[
+    \#\{d,e\le U:\ d,e\text{ supported on allowed primes},\
+                      |g(d)-g(e)|_K\le C\}\gg U^2 .
+\]
+\end{lemma}
+\begin{proof}
+Write every $j\in[N]$ uniquely as $dv$ with $d$ supported on
+the primes in $P_T$ and $(v,P_T)=1$. Its mean $\log d$ is at most
+$\sum_{\ell\le T}\log\ell/(\ell-1)\ll\log T$. Hence for a fixed
+sufficiently large $L$ there are $\gg N$ members of $A_N$ with
+$d\le T^L$. For $\tau N/T^L\le v\le N$ coprime to $P_T$ let
+$a_v$ count such $d$ with $dv\in A_N$. With $T$ fixed first,
+\[
+  \sum_v\frac1v\longrightarrow\kappa_T\log(T^L/\tau)\ll_L1
+\]
+by Mertens' theorem. Consequently
+$\liminf_N\sum_v v a_v^2/N^2\gg 1$ by Cauchy--Schwarz, uniformly
+as $T$ increases. On expanding the square apply
+Lemma~\ref{lem:croverlap} on $0<v/N\le 1/\max(d,e)$ with weight
+$v/N$, by upper step approximations. We get
+\[
+    1\ll \kappa_T
+       \sum_{\substack{d,e\le T^L\\d,e\ {\rm allowed}}}
+       \frac{w(g(d)-g(e))}{\max(d,e)^2}.
+\]
+Here $d,e$ need only be supported on allowed primes since all
+summands are nonnegative. If the conclusion failed, boundedness
+and decay of $w$ would give an average $o(1)$ over each growing
+square. By dyadic summation the sum would be $o(\log T)$, a
+contradiction. This step permits arbitrary gaps between primes
+where $g$ is large.
+\end{proof}
+
+\subsection*{The mean-value argument}
+
+We complete the proof of Theorem~\ref{thm:crcubes}. Dropping the
+support restriction, the proportion of pairs with
+$|g(d)-g(e)|_K\le C$ has positive upper limit. Let
+$\chi_z(a)=\exp(2\pi i za)$ for $K=\R$ and
+$\chi_z(a)=\exp(2\pi i\{za\}_p)$ for $K=\Q_p$. Then
+\[
+  \limsup_{U\to\infty}\int
+              \left|\E_{d\le U}\chi_z(g(d))\right|^2\,d\nu(z)>0
+\]
+for a Gaussian probability on $\R$ or Haar probability on a
+sufficiently small ball about zero in $\Q_p$, respectively.
+Indeed their transforms are nonnegative and bounded below by a
+positive constant on the ball in the pair estimate.
+
+By reverse Fatou and the
+\href{https://encyclopediaofmath.org/wiki/Hal\%C3\%A1sz_mean_value_theorem}{Hal\'asz mean value theorem}
+(the divergence criterion), on a set of positive Haar measure
+there exists $t=t(z)\in\R$ with
+\begin{equation}\label{eq:crhal}
+       \sum_\ell\frac{|\chi_z(g(\ell))-\ell^{it}|^2}{\ell}<\infty.
+\end{equation}
+The exponent is unique by the prime number theorem and partial
+summation, since for $u\ne0$ the real part of
+$\sum_{\ell\le X}\ell^{iu}/\ell$ is $o(\log\log X)$.
+Its domain is a subgroup by the triangle inequality, and $t$ is
+additive. Both are Borel by restricting $t$ to compact intervals
+and projecting closed sublevel sets. The subgroup is open and
+$t$ is continuous. Indeed a positive finite measure subset with
+bounded $t$ has difference set containing a neighbourhood of zero
+by translation continuity in $L^1$, giving local boundedness and
+then continuity by additivity.
+
+Thus on $\R$ we have $t(z)=2\pi cz$, and on a compact open ball
+in $\Q_p$ we have $t=0$. The sum in \eqref{eq:crhal} is uniformly
+bounded on some neighbourhood of zero by the same difference-set
+argument on a positive measure sublevel set. Average over a small
+symmetric interval or a compact open ball contained there.
+In the real case the average of
+$|\chi_z(g(\ell)-c\log\ell)-1|^2$ is comparable with
+$\min(1,|g(\ell)-c\log\ell|^2)$ by direct integration.
+In the local case it is twice the indicator of lying outside the
+annihilator ball. This gives the respective prime conditions.
+\hfill$\square$
+
+% 2026-12-30. Limit laws in the concentrated case.
+\section{The converse and the limiting laws}
+
+We prove item 3 of Theorem~\ref{thm:crmain} from item 2.
+Use the real slope $n/m$ and the same slope in $\mathbb P^1(\Q_\ell)$
+for each prime. Jointly these converge in law to independent
+coordinates, uniform on $(0,1)$ at infinity and distributed as
+the ratio of two independent Haar $\Z_\ell$ variables at $\ell$.
+This follows by counting residue classes in sectors and truncating
+large common valuations. The functions $s,t$ of these slopes are
+continuous and nonzero away from null sets.
+
+The estimates below also apply to the limiting slope laws.
+For $L=m,n,m+n,m-n$ we have
+$\Prob(\ell^j\mid L)\ll\ell^{-j}$ uniformly in $N$.
+For $C=m^2+n^2$ we have
+\begin{equation}\label{eq:crnorm}
+             \Prob(\ell^j\mid C)\ll (j+1)\ell^{-j}.
+\end{equation}
+At a split prime the points are in the union of $j+1$ Gaussian
+ideals of index $\ell^j$ according to the split of valuations.
+At an inert or ramified prime there is one ideal of index at least
+$\ell^j$. In each, distinct points have distance at least
+$\ell^{j/2}$. If the disk has a nonzero such point this gives
+$O(N^2/\ell^j)$ points, as required.
+Thus the contributions from all but finitely many primes of a
+sparse set can be discarded with arbitrarily small probability,
+regardless of their sizes.
+
+\subsection*{The real case}
+
+The logarithmic terms are $c\log s,c\log t$. The exceptional
+primes in \eqref{eq:crreal} are sparse. It remains to treat
+the truncated $a_\ell$ of \eqref{eq:crcentre}.
+For $l=s,t$ the random variables
+\[
+             \sum_{\ell\le N^{1/10}}a_\ell v_\ell(l)-b_N
+\]
+can be approximated in probability by cutting both sums at a fixed
+large prime, in the sense of successive upper limits. To see this,
+the total contribution from prime powers of order at least two
+in the tails has small $L^1$ norm by \eqref{eq:crnorm} and the
+linear estimates. For odd $\ell$ the first-order expression is
+the sum of two linear divisibility indicators minus
+$\mathbf1_{\ell\mid C}$. Its uniform residue mean is
+$(2-\rho(\ell))/\ell+O(1/\ell^2)$, by counting the singular origin
+and the $\rho(\ell)$ projective roots. Its variance is $O(1/\ell)$.
+The indicators for different primes are jointly independent under
+uniform residues at their product. Replacing that uniform law by
+triangle sampling costs $O(\ell\ell'/N)$ per pair, by tiling with
+squares of that side. The sum of all such errors tends to zero.
+Thus after centring the variance cost beyond $H$ is
+$O(\sum_{\ell>H}|a_\ell|^2/\ell)+o(1)$.
+
+Primes above $N^{1/10}$ contribute a quantity tending to zero in
+$L^1$ for the truncated coefficients. By the divisibility bounds
+it is enough to estimate
+\[
+ \sum_{N^{1/10}<\ell\le 2N^2}\frac{|a_\ell|}{\ell}
+ \le
+ \left(\sum_{\ell>N^{1/10}}\frac{|a_\ell|^2}{\ell}\right)^{1/2}
+ \left(\sum_{N^{1/10}<\ell\le 2N^2}\frac1\ell\right)^{1/2}=o(1).
+\]
+This proves joint convergence with the slopes by finite truncation.
+On the limiting slope space one uses the same centred sums to
+infinity, converging in probability by the estimates just proved.
+
+\subsection*{The $p$-adic case}
+
+Discard the tails of the exceptional sparse set as above. For the
+resulting homomorphism $g'$ the range is contained in a compact
+ball, so it suffices to test finite-order characters on that ball.
+Write $\xi,\chi$ for two such characters composed with $g'$. Then
+\begin{equation}\label{eq:crfkm}
+ \xi(s)\chi(t)=\xi(2)\xi(m)\xi(n)
+        \chi(m-n)\chi(m+n)\overline{(\xi\chi)(m^2+n^2)} .
+\end{equation}
+If either is aperiodic the mean tends to zero, even with continuous
+tests on the slope space. Indeed apply
+\href{https://arxiv.org/pdf/2407.08360\#page=12}{Frantzikinakis,
+Klurman and Moreira, Theorem 3.1}, to the four pairwise independent
+linear forms and the irreducible norm. The real interval tests
+are homogeneous convex sectors, and the local tests reduce to
+fixed residue grids after truncation of common valuations.
+The boundary discrepancy in replacing the original square on
+one grid by a square in its new coordinates is $O(N)$ points.
+
+Otherwise each function agrees with a Dirichlet character outside
+a sparse set of primes. Here is a direct check. For a finite-order
+completely multiplicative phase, failure of aperiodicity means a
+nonzero limiting upper magnitude of an average along a fixed
+progression. Divide out the common divisor of residue and modulus,
+expand the remaining unit residue by Dirichlet characters and apply
+Hal\'asz to one resulting twist. The comparison exponent is zero
+by taking a common power killing both phases off the conductor
+and using uniqueness in \eqref{eq:crhal}. The remaining discrepancy
+occurs on a sparse set since the phases have finite order.
+
+Allow the finite conductor primes in the exceptional set.
+Each phase applied to $s$ or $t$ can now be approximated in
+probability by a function of finitely many slope coordinates.
+Use the Dirichlet character on the unit parts at the conductor
+primes and correct the values at finitely many exceptional primes
+by their valuations. The probability of needing any further
+correction tends to zero by \eqref{eq:crnorm} and the linear
+bounds. This proves convergence in the other case of
+\eqref{eq:crfkm}. Approximation on compact balls and finally
+restoration of the sparse tails give joint weak convergence and
+tightness in $\Q_p$.
+
+In either field the last coordinate in the theorem is
+$s^2(g(s)-b_N)+t^2(g(t)-b_N)$. This proves item 3, which implies
+item 1 by tightness. Together with Sections 2--4 this proves
+Theorem~\ref{thm:crmain}.
+
+\begin{corollary}\label{cor:crratio}
+Under item 1 the values $g(s/t)$ are tight along the entire
+sequence. In the $p$-adic case the contribution of samples with
+$|g(s)|_p+|g(t)|_p>R$ has upper density tending to zero as
+$R\to\infty$.
+\end{corollary}
+
+The result is about positive concentration in the ordinary sample
+measures. It supplies no conclusion about a prescribed sparse
+family of rational points on a different conic.
+
+% 2026-12-30. All finite places in a single torsion problem.
+\section{Simultaneous control at the finite places}
+
+A version with values in $\Q/\Z$ controls the exceptional primes
+simultaneously. The square in the conclusion cannot be dropped.
+For example $g(\ell)=1/\ell^2\bmod1$ gives $n^2g(n)=0$ for
+every $n$, while the orders of the $g(\ell)$ grow at all primes.
+
+\begin{theorem}\label{thm:crtorsion}
+Let $g:\Q_{>0}\to\Q/\Z$ be completely additive. Suppose that for
+some fixed $k\ge2$ and $\delta>0$, along a sequence $N\to\infty$
+at least $\delta N^{k+1}$ cubes in $[N]$ have alternating sum zero
+for $n\mapsto n^2g(n)$. Then for some integer $M\ge1$,
+\begin{equation}\label{eq:crtorsion}
+             M\ell^2 g(\ell)=0
+                         \quad\text{outside a sparse set of primes } \ell .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Take representatives in $[0,1)$ of $n^2g(n)$. The integer-sum
+argument of Section 2 and the whole of Section 3 apply. For fixed
+$d,e$ use
+\[
+     e^2 f_N(dv)-d^2 f_N(ev)
+          \equiv v^2 d^2e^2(g(d)-g(e))\pmod1.
+\]
+Let $m$ be the order of $d^2e^2(g(d)-g(e))$ and allow all primes
+in $P_T$. The overlap bound of Lemma~\ref{lem:croverlap} now holds
+with weight $O(m^{-1/4})$. To verify the uniformity in $T$, before
+conditioning on $v\bmod C_0$, the residue of $v$ modulo $m$ under
+$(v,P_T)=1$ is uniform subject to the indicated local unit conditions.
+It has at least $\varphi(m)$ possibilities. A quadratic congruence
+$v^2=b\bmod m$ has at most $4^{\omega(m)}m^{1/2}$ roots by the local
+bound, where $\omega(m)$ counts distinct prime factors. Conditioning
+further on a possible residue modulo $C_0$ costs at most $C_0$,
+since this residue is uniform among the allowed ones. Now use
+$4^{\omega(m)}m/\varphi(m)\ll m^{1/4}$, obtained by comparing
+prime factors outside a fixed finite set. As in Section 4, there
+are at most $B^2$ limiting target values.
+
+The smooth-part argument of Lemma~\ref{lem:crpairs} therefore gives
+a fixed order bound for a positive proportion of pairs along some
+$U\to\infty$. Multiply $g$ by the factorial of this bound, keeping
+the notation $g$. For independent uniform $d,e\in[U]$ we now have
+\begin{equation}\label{eq:crpairevent}
+       \Prob\{d^2e^2(g(d)-g(e))=0\}\ge\eta>0 .
+\end{equation}
+
+Write $g_p$ for the $p$-primary component in $\Q_p/\Z_p$.
+For each $p$ the support $\{\ell:g_p(\ell)\ne0\}$ is sparse
+after multiplying by a power of $p$. Indeed lift the original
+values on the prime generators to $\Q_p$ and use
+Theorem~\ref{thm:crcubes} with bound one.
+For all sufficiently large $p$ no new multiplier is necessary.
+To see this, discard $p\mid de$ from \eqref{eq:crpairevent},
+at cost at most $2/p$. The event $g_p(d)=g_p(e)$ has probability
+\[
+          \int_{\Z_p}
+             \left|\E_{d\le U}\exp(2\pi i\{zg_p(d)\}_p)\right|^2 dz
+\]
+for probability Haar measure. If $3/p<\eta$, a positive measure
+set of unit frequencies has nonvanishing upper mean. As in the
+mean-value argument of Section 4 the frequencies satisfying
+\eqref{eq:crhal} form an open subgroup of $\Z_p$ with continuous
+exponent. Containing a unit, this subgroup is all of $\Z_p$, and
+the exponent is zero by compactness. The sum in \eqref{eq:crhal}
+is then uniformly bounded on $\Z_p$ by the neighbourhood argument
+and finite covering. Integrating proves sparsity of the support.
+Thus a single further integer multiplier makes every individual
+support sparse, preserving \eqref{eq:crpairevent}.
+
+Now let all $V_\ell,W_\ell$ be independent with
+$\Prob(V_\ell\ge j)=\Prob(W_\ell\ge j)=\ell^{-j}$ for $j\ge0$.
+The following identities hold simultaneously with probability at least $\eta$.
+\begin{equation}\label{eq:crgeom}
+   p^{2(V_p+W_p)}\sum_\ell (V_\ell-W_\ell)g_p(\ell)=0
+                                         \qquad\text{for every }p.
+\end{equation}
+Indeed for each finite list of $p$ the sums can be truncated to
+finitely many $\ell$ at arbitrarily small cost, uniformly in $U$,
+by sparsity and the bound $\Prob(\ell\mid de)\le2/\ell$.
+The finite valuation laws converge by residue counting. Pass to
+the countable intersection by continuity from above. The sums
+are almost surely finite separately for each $p$.
+
+Suppose the primes with $\ell^2g(\ell)\ne0$ are not sparse.
+Fix an initial segment of the valuation pairs, ending beyond
+$100$, and values on it for which the conditional probability of
+\eqref{eq:crgeom} is greater than $9/10$. This is possible by
+martingale convergence. Discard the supports of $g_p$ for this
+finite list of $p$, and discard the initial segment itself.
+For each remaining bad $\ell$ choose a witness $p(\ell)$ beyond
+the segment with $\ell^2g_{p(\ell)}(\ell)\ne0$.
+
+Take a finite collection of these bad primes with
+\[
+           L=\sum_{\ell\ {\rm chosen}}\Prob(V_\ell+W_\ell=1)
+\]
+arbitrarily large, possible by divergence of the reciprocal sum.
+The number with $V_\ell+W_\ell=1$ has mean $L$ and variance at
+most $L$, also under the conditioning. Among them the expected
+number with $p(\ell)\ne\ell$ and
+$V_{p(\ell)}+W_{p(\ell)}>0$ is at most $2L/100$ by independence
+at two distinct primes. Chebyshev and Markov therefore give,
+with probability at least $4/5$, a chosen $\ell$ with sum one
+whose witness is either $\ell$ or has valuation sum zero.
+
+Select the first such $\ell$ using only the sums. Conditional on
+the sums and every other ordered pair, its two orders are equally
+likely. Swapping them changes the left side at the witness in
+\eqref{eq:crgeom} by a nonzero element. In the diagonal case
+this change is $\pm2\ell^2 g_\ell(\ell)$, otherwise it is
+$\pm2g_{p(\ell)}(\ell)$, and the witness prime is odd.
+Thus the conditional success probability given the initial segment
+is at most $1-(4/5)/2$, a contradiction. This proves
+\eqref{eq:crtorsion} on restoring the fixed multipliers.
+\end{proof}
+
+\begin{corollary}\label{cor:crad}
+Let $g$ take values in the finite adeles $\mathbb A_f$. If the
+laws of $Z_g$ give positive upper mass to translates of a fixed
+compact set, then there is a compact open subgroup $U\subset
+\mathbb A_f$ such that $\ell^2 g(\ell)\in U$ outside a sparse set.
+\end{corollary}
+\begin{proof}
+After an integer multiplication, the fixed compact set lies in
+$\widehat{\Z}=\prod_p\Z_p$. Work modulo this subgroup, identifying
+$\mathbb A_f/\widehat{\Z}$ with $\Q/\Z$ by the sum of the local
+fractional parts. In Proposition~\ref{prop:crreduction}, the
+difference after clearing the norm now vanishes in this quotient.
+So do its alternating sums. For each retained $(m,\mathbf h)$,
+the resulting quadratic polynomial in $n$ vanishes for $\gg N$
+integers. A bounded positive integer kills its leading coefficient.
+Indeed, some three such integers $n_1<n_2<n_3$
+lie within a fixed distance by pigeonholing. The determinant
+$\prod_{i<j}(n_j-n_i)$ kills the leading coefficient by the
+adjugate identity. A fixed factorial clears all these determinants
+and the factor four. Thus Theorem~\ref{thm:crtorsion} applies
+to a fixed multiple of the reduced homomorphism.
+\end{proof}
+\end{document}

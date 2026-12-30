@@ -1,6 +1,16 @@
 # An inverse theorem for the ordinary Pythagorean average
 
-**Research draft, 30 December 2026.** These are proposed results from three short papers and the [full manuscript](pythagorean-triples.pdf). The [work log](work-log.md) records internal checks. Independent verification is still needed. The [short finite-colour proof](finite-colours.pdf) uses a different, weighted average and does not rely on these new claims.
+**Research draft, 30 December 2026.** These are proposed results from short papers and the [full manuscript](pythagorean-triples.pdf). The [work log](work-log.md) records internal checks. Independent verification is still needed. The [short finite-colour proof](finite-colours.pdf) uses a different, weighted average and does not rely on these new claims.
+
+## Concentration on the Pythagorean conic
+
+The [arithmetic paper](concentration.pdf) ([TeX](concentration.tex)) can be checked independently of the ergodic arguments. Write $s=2mn/(m^2+n^2)$ and $t=(m^2-n^2)/(m^2+n^2)$ with $1\le n<m\le N$. If $g$ is completely additive, when can a translate of a fixed ball catch a positive proportion of $s^2g(s)+t^2g(t)$ along a subsequence?
+
+- For real values the proposed criterion is that for some $c\in\mathbb R$, the sum of $\min(1,|g(\ell)-c\log\ell|^2)/\ell$ over primes $\ell$ converges. Both legs then have the same deterministic centring given in (3).
+- For $\mathbb Q_p$ the proposed criterion is that $g(\ell)$ stays bounded off a set of primes of finite reciprocal sum. No centring is needed.
+- In either case the single difference $g(s/t)$ is tight on the full sequence. Theorem 6.1 and Corollary 6.2 also give simultaneous control for torsion and finite adele values, with a square multiplier at the prime itself.
+
+Norm-preserving rotations remove the common denominator and the unknown centre. Directional differences give many additive cubes for $n^2g(n)$, scaled by $N^{-2}$ in the real case. The argument uses [Manners’ Theorem 1.3.3](https://arxiv.org/pdf/1811.00718#page=5) and the [one-variable Green–Tao quantitative Leibman theorem](https://arxiv.org/pdf/0709.3562#page=13). Section 3 treats all fixed integer dilations in one nilmanifold. This gives a uniform estimate for coincidences at two dilations even when the coefficients of the approximating polynomial grow with $N$.
 
 ## The procyclic factor
 

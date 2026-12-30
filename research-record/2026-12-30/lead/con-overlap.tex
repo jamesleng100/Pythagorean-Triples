@@ -1,0 +1,172 @@
+% 2026-12-30. Overlap at two dilations and the smooth part.
+\section{Overlaps and smooth parts}
+
+Discarding at most half the set, suppose $A_N\subseteq[\tau N,N]$
+for a fixed $\tau>0$. For the real case call every prime allowed.
+For the $p$-adic case exclude just $p$. For $T\ge2$ let $P_T$ be
+the product of allowed primes at most $T$ and put
+$\kappa_T=\prod_{\ell\mid P_T}(1-1/\ell)$.
+
+\begin{lemma}\label{lem:croverlap}
+After passage to a subsequence there is a bounded nonnegative
+function $w$ on $K$, tending to zero as $|a|_K\to\infty$, such
+that for all \emph{fixed} positive integers $d,e$ supported on
+allowed primes, every fixed $T$ and interval $J\subseteq[0,1]$,
+\[
+ \limsup_N\frac1N\#\{v\in[N]:v/N\in J,\ (v,P_T)=1,\
+                  dv,ev\in A_N\}
+            \le |J|\kappa_T\, w(g(d)-g(e)).
+\]
+\end{lemma}
+
+\begin{proof}
+In the fixed finite-dimensional real space of the polynomials
+$P_N$, take a subsequence with
+\[
+ P_N=\sum_{i=1}^b A_{i,N}Q_i+Q_0+o(1),
+ \qquad |A_{i,N}|\to\infty,\qquad
+ A_{i+1,N}/A_{i,N}\to0.
+\]
+Here $o(1)$ is coefficientwise. To construct this decomposition
+take a limiting unit direction whenever the coefficient norms
+diverge, subtract the orthogonal projection onto that direction
+and repeat in its orthogonal complement. Stop at a bounded
+remainder and pass to its limit.
+
+Fix $d,e$, a residue $c\bmod C_0$ and two choices of the lattice
+elements in \eqref{eq:crcharts}. For these choices all evaluations
+of each $Q_i$ are fixed polynomials in $(x,y)$, where
+$Y_d=\ev_d(y\gamma_c)\lambda_d$ and likewise for $e$. Any such
+polynomial which is bounded after multiplication by a diverging
+scale, up to errors of lower order, must vanish identically for
+the indicated choices to occur with positive upper density.
+Indeed, after division by that scale the points lie in a shrinking
+neighbourhood of its zero set. A nonzero polynomial has null zero
+set for $\mu_0$, and equidistribution gives zero upper density.
+This argument applies successively to each divergent term.
+
+For $K=\R$ use
+\[
+  e^2 f_N(dv)-d^2 f_N(ev)
+          =d^2e^2 x^2(g(d)-g(e))+O(d^2+e^2).
+\]
+For each fixed pair this is bounded. Thus on all choices of positive
+upper density the divergent terms in the difference cancel
+identically. The remaining $Q_0$ is bounded on $[0,1]\times K_1$
+by one constant independent of $d,e$. Since $dx,ex\ge\tau$,
+division by $d^2e^2x^2$ gives $|g(d)-g(e)|\le C$ for a fixed $C$.
+The claimed bound follows with $w=\mathbf1_{[-C,C]}$ by counting
+residues.
+
+For $K=\Q_p$ each of $f_N(dv),f_N(ev)$ belongs to $[0,1)$, so
+on positive-density choices all divergent terms vanish separately.
+In $\R/\Z$ we have exactly
+\[
+ e^2 f_N(dv)-d^2 f_N(ev)=\{Rv^2\}_p,\qquad
+                  R=p^h d^2e^2(g(d)-g(e)).
+\]
+Put $p^m=\max(1,|R|_p)$. In the limit, given $(x,y)$ and
+$c=v\bmod C_0$, the left side on the selected set must be one of
+at most $B^2$ values from $Q_0$. To see this without any boundary
+regularity assumption on the selected set, take the joint limiting
+measure on the coordinate domain with the residues modulo
+$\operatorname{lcm}(C_0,p^m,P_T)$, labelling the selected points
+by the finitely many choices of lifts. The restriction to each
+choice is supported on the closed conditions $Y_d,Y_e\in K_1$ and
+the displayed identity modulo one with $Q_0$ in place of $P_N$.
+Thus \eqref{eq:crB} applies pointwise. The sum of the restricted
+measures is dominated by the full product limit of
+Lemma~\ref{lem:crdilation}.
+
+Under that full limit the condition $(v,P_T)=1$ is independent of
+the $p$-part of the residue. Even given this condition and $c$,
+any one value of $\{Rv^2\}_p$ has probability at most
+$4p^{v_p(C_0)-m/2}$. Indeed a congruence $v^2=b\bmod p^m$ has at
+most $4p^{m/2}$ solutions, by separating the valuation of $v$
+and using the bound four on the number of unit square roots.
+Conditioning on $c$ costs at most $p^{v_p(C_0)}$ on the $p$-part.
+Summing over $c$ proves the estimate with $w$ a constant times
+$\min(1,|a|_p^{-1/2})$, since $p\nmid de$ and $h$ is fixed.
+\end{proof}
+
+\begin{lemma}\label{lem:crpairs}
+For some $C<\infty$ there are arbitrarily large $U$ such that
+\[
+    \#\{d,e\le U:\ d,e\text{ supported on allowed primes},\
+                      |g(d)-g(e)|_K\le C\}\gg U^2 .
+\]
+\end{lemma}
+\begin{proof}
+Write every $j\in[N]$ uniquely as $dv$ with $d$ supported on
+the primes in $P_T$ and $(v,P_T)=1$. Its mean $\log d$ is at most
+$\sum_{\ell\le T}\log\ell/(\ell-1)\ll\log T$. Hence for a fixed
+sufficiently large $L$ there are $\gg N$ members of $A_N$ with
+$d\le T^L$. For $\tau N/T^L\le v\le N$ coprime to $P_T$ let
+$a_v$ count such $d$ with $dv\in A_N$. With $T$ fixed first,
+\[
+  \sum_v\frac1v\longrightarrow\kappa_T\log(T^L/\tau)\ll_L1
+\]
+by Mertens' theorem. Consequently
+$\liminf_N\sum_v v a_v^2/N^2\gg 1$ by Cauchy--Schwarz, uniformly
+as $T$ increases. On expanding the square apply
+Lemma~\ref{lem:croverlap} on $0<v/N\le 1/\max(d,e)$ with weight
+$v/N$, by upper step approximations. We get
+\[
+    1\ll \kappa_T
+       \sum_{\substack{d,e\le T^L\\d,e\ {\rm allowed}}}
+       \frac{w(g(d)-g(e))}{\max(d,e)^2}.
+\]
+Here $d,e$ need only be supported on allowed primes since all
+summands are nonnegative. If the conclusion failed, boundedness
+and decay of $w$ would give an average $o(1)$ over each growing
+square. By dyadic summation the sum would be $o(\log T)$, a
+contradiction. This step permits arbitrary gaps between primes
+where $g$ is large.
+\end{proof}
+
+\subsection*{The mean-value argument}
+
+We complete the proof of Theorem~\ref{thm:crcubes}. Dropping the
+support restriction, the proportion of pairs with
+$|g(d)-g(e)|_K\le C$ has positive upper limit. Let
+$\chi_z(a)=\exp(2\pi i za)$ for $K=\R$ and
+$\chi_z(a)=\exp(2\pi i\{za\}_p)$ for $K=\Q_p$. Then
+\[
+  \limsup_{U\to\infty}\int
+              \left|\E_{d\le U}\chi_z(g(d))\right|^2\,d\nu(z)>0
+\]
+for a Gaussian probability on $\R$ or Haar probability on a
+sufficiently small ball about zero in $\Q_p$, respectively.
+Indeed their transforms are nonnegative and bounded below by a
+positive constant on the ball in the pair estimate.
+
+By reverse Fatou and the
+\href{https://encyclopediaofmath.org/wiki/Hal\%C3\%A1sz_mean_value_theorem}{Hal\'asz mean value theorem}
+(the divergence criterion), on a set of positive Haar measure
+there exists $t=t(z)\in\R$ with
+\begin{equation}\label{eq:crhal}
+       \sum_\ell\frac{|\chi_z(g(\ell))-\ell^{it}|^2}{\ell}<\infty.
+\end{equation}
+The exponent is unique by the prime number theorem and partial
+summation, since for $u\ne0$ the real part of
+$\sum_{\ell\le X}\ell^{iu}/\ell$ is $o(\log\log X)$.
+Its domain is a subgroup by the triangle inequality, and $t$ is
+additive. Both are Borel by restricting $t$ to compact intervals
+and projecting closed sublevel sets. The subgroup is open and
+$t$ is continuous. Indeed a positive finite measure subset with
+bounded $t$ has difference set containing a neighbourhood of zero
+by translation continuity in $L^1$, giving local boundedness and
+then continuity by additivity.
+
+Thus on $\R$ we have $t(z)=2\pi cz$, and on a compact open ball
+in $\Q_p$ we have $t=0$. The sum in \eqref{eq:crhal} is uniformly
+bounded on some neighbourhood of zero by the same difference-set
+argument on a positive measure sublevel set. Average over a small
+symmetric interval or a compact open ball contained there.
+In the real case the average of
+$|\chi_z(g(\ell)-c\log\ell)-1|^2$ is comparable with
+$\min(1,|g(\ell)-c\log\ell|^2)$ by direct integration.
+In the local case it is twice the indicator of lying outside the
+annihilator ball. This gives the respective prime conditions.
+\hfill$\square$
+

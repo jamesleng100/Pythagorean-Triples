@@ -1,0 +1,153 @@
+% 2026-12-30. Reduction to approximate polynomials.
+\section{From rotations to additive cubes}
+
+Put $\Delta_h f(x)=f(x+h)-f(x)$ and let
+\[
+        H_N(j)=\begin{cases}
+         (j/N)^2g(j)&K=\R,\\
+         j^2g(j)&K=\Q_p.
+        \end{cases}
+\]
+A $k$-cube in $[N]$ has integral base $x$ and increments
+$h_1,\ldots,h_k$ with all $2^k$ corners in $[N]$.
+
+\begin{theorem}\label{thm:crcubes}
+If for fixed $k\ge2$, $L<\infty$ and $\delta>0$, along a sequence
+$N\to\infty$ at least $\delta N^{k+1}$ such cubes satisfy
+\[
+             |\Delta_{h_k}\cdots\Delta_{h_1} H_N(x)|_K\le L ,
+\]
+then \eqref{eq:crreal} or \eqref{eq:crpad} holds, respectively.
+\end{theorem}
+
+\begin{lemma}\label{lem:crrotation}
+If $E_N$ is a positive-density subset of the sampled triangle
+along a sequence, after passing to a subsequence there is a fixed
+rational rotation $R_0$ through an angle outside
+$(\pi/4)\Z$ with
+\[
+    \#\{u\in E_N:R_0u\in E_N\}\gg N^2 .
+\]
+\end{lemma}
+\begin{proof}
+Identify integer vectors with Gaussian integers in the disk of
+radius $2N$. Choose a finite set of split odd primes $\ell$ and
+one factor $\pi_\ell$ above each. Call $\ell$ active at a nonzero
+point when its two valuations at $\pi_\ell,\overline{\pi_\ell}$
+are $(1,0)$ or $(0,1)$. The associated indicators are asymptotically
+independent with probabilities $2(1-1/\ell)^2/\ell$, by residue
+counting in the disk. By divergence of the prime reciprocal sum in
+the progression $1\bmod4$, choose the finite set so that all but
+an arbitrarily small fraction of points have at least $J$ active
+primes, for any fixed $J$.
+
+Partition the disk by freely swapping each active factor with its
+conjugate, leaving the remaining Gaussian integer fixed. These
+classes have size $2^{\#\text{ active}}$ by unique factorization.
+Choose $J$ large relative to the density and the exceptional
+fraction small. Classes with at most one point of $E_N$ then
+account for at most half its points. For each other point choose
+a different partner in its class. Only finitely many ratios are
+possible, each a nonempty product of distinct
+$\pi_\ell/\overline{\pi_\ell}$ or their inverses. None is a root
+of unity by factorization. Pigeonholing proves the lemma.
+\end{proof}
+
+\begin{proposition}\label{prop:crreduction}
+Item 1 of Theorem~\ref{thm:crmain} implies the hypothesis of
+Theorem~\ref{thm:crcubes} with $k=21$.
+\end{proposition}
+\begin{proof}
+Choose $E_N$ where $Z_g$ lies in the indicated ball and apply
+Lemma~\ref{lem:crrotation}. Write $P=2mn$, $Q=m^2-n^2$ and
+$C=m^2+n^2$. Since
+\[
+                  C^2 Z_g=P^2g(P)+Q^2g(Q)-C^2g(C),
+\]
+subtracting at $u$ and $R_0u$ eliminates both the centre and the
+term in $C$. In the real case divide by $N^4$. In the $p$-adic
+case leave the difference unchanged, since $|C|_p\le1$. The
+resulting expression has bounded norm on $\gg N^2$ integer points
+of the triangle.
+
+Expand by complete additivity. The eight linear forms $m,n,m-n,m+n$
+and their rotated copies are pairwise nonproportional. Apart from
+a polynomial of degree at most four, each term is $g(L)$ times a
+constant multiple of $L^2(L')^2$ for two of the forms. For each
+$L$ other than $m$, use a fixed nonzero integral direction in
+its kernel three times. Write these $k=21$ directions as
+$(b_i,c_i)$, where every $b_i$ is nonzero. There are $\gg N^{k+2}$
+choices of $m,n$ and integers $|h_i|\le N$ for which the whole
+cube with directions $h_i(b_i,c_i)$ stays in the good set.
+Indeed starting from a set of density bounded below in $[N]^2$,
+the number of pairs in the set differing by an integral multiple
+of a fixed direction is $\gg N^3$ by Cauchy--Schwarz on its
+$O(N)$ lines (take primitive directions). Keep the many increments
+with intersection size $\gg N^2$ and iterate.
+
+Taking the alternating sum on these cubes kills every term but
+the one involving $g(m)$. Indeed along its own kernel direction
+each discarded term is polynomial of degree at most two.
+The remaining sum, up to the factor four, is
+\[
+ \sum_{\omega\in\{0,1\}^k}(-1)^{k-|\omega|}
+ H_N\left(m+\sum_i\omega_i b_i h_i\right)
+ \left(\frac{n+\sum_i\omega_i c_i h_i}{D_N}\right)^2,
+ \qquad
+ D_N=\begin{cases}N&K=\R,\\1&K=\Q_p.\end{cases}
+\]
+For $\gg N^{k+1}$ fixed tuples $(m,\mathbf h)$ it is bounded
+for $\gg N$ values of $n$. Its leading coefficient in $n/D_N$
+is therefore bounded. Interpolate at three points with mutual
+distances bounded below in $K$ after the indicated scaling.
+In the $p$-adic case three distinct classes modulo a sufficiently
+large fixed power suffice. This gives the required cubes with
+increments $b_i h_i$, with no multiplicity since $b_i\ne0$.
+\end{proof}
+
+\subsection*{Real lifts and the inverse input}
+
+Assume the hypothesis of Theorem~\ref{thm:crcubes}.
+In the real case put $f_N(j)=\lfloor H_N(j)\rfloor$.
+In the $p$-adic case fix an integer $h$ with $p^h\ge L$
+and put $f_N(j)=\{p^h H_N(j)\}_p$, the unique representative
+in $\Z[1/p]\cap[0,1)$ modulo $\Z_p$. In both cases the alternating
+sum of $f_N$ on the given cubes is an integer of bounded size.
+In the second case use $\Z[1/p]\cap\Z_p=\Z$.
+
+There are $\gg N^{k+1}$ cubes with alternating sum exactly zero.
+In fact pair two good cubes with the same base, first $k-1$
+increments and integer sum. Cauchy--Schwarz gives $\gg N^{k+2}$
+pairs. Subtract the top faces to make a cube with last increment
+the difference of the two last increments. It has sum zero and
+there are $O(N)$ choices for the old base.
+
+Embed $[N]$ into a cyclic group of prime order between $4kN$
+and $8kN$. Apply \Mn, Theorem 1.3.3, with $s=k-1$ in that
+theorem, to the partially defined real function $f_N$. We obtain
+a set $A_N\subset [N]$, $|A_N|\ge\delta_0 N$, with
+\begin{equation}\label{eq:crmann}
+          f_N(j)=F_N(r_N(j))\quad(j\in A_N),\qquad
+          r_N(j)\Gamma=g_N(j)\Gamma,\quad r_N(j)\in K_0.
+\end{equation}
+Here $G/\Gamma$ is a fixed filtered nilmanifold after passage to a
+subsequence, $K_0\subset G$ is compact, $g_N$ is polynomial from
+$\Z$ to $G$, and $F_N$ is a real polynomial of bounded degree in
+Mal'cev coordinates. Its coefficients need not be bounded.
+We explain these details since the absence of a coefficient
+bound matters below. By \Mn, Definition 1.3.2 and
+\href{https://arxiv.org/pdf/1811.00718\#page=117}{Appendix C},
+the group has the presentation of Definition C.5. The coordinate
+homeomorphism makes it connected and simply connected, with
+lattice given by integral coordinates. Corollary C.16 gives
+bounded integer coefficients for the group law in the binomial
+basis, so only finitely many presentations occur. The metric
+bound in Definition C.18 puts the lift in a compact set, since
+the indicated word distance bounds a right-invariant Riemannian
+distance after a fixed normalization on the generators.
+Continuity in Definition C.10 and the coordinate results C.13--C.15
+make $F_N$ an ordinary polynomial of bounded weighted degree.
+Pull the quotient map back to $\Z$ and use Proposition C.17
+to choose a polynomial group lift $g_N$, taking $g_N(0)$ in a
+fixed compact set by a constant right lattice translation.
+

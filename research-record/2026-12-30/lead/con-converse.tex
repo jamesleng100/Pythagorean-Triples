@@ -1,0 +1,126 @@
+% 2026-12-30. Limit laws in the concentrated case.
+\section{The converse and the limiting laws}
+
+We prove item 3 of Theorem~\ref{thm:crmain} from item 2.
+Use the real slope $n/m$ and the same slope in $\mathbb P^1(\Q_\ell)$
+for each prime. Jointly these converge in law to independent
+coordinates, uniform on $(0,1)$ at infinity and distributed as
+the ratio of two independent Haar $\Z_\ell$ variables at $\ell$.
+This follows by counting residue classes in sectors and truncating
+large common valuations. The functions $s,t$ of these slopes are
+continuous and nonzero away from null sets.
+
+The estimates below also apply to the limiting slope laws.
+For $L=m,n,m+n,m-n$ we have
+$\Prob(\ell^j\mid L)\ll\ell^{-j}$ uniformly in $N$.
+For $C=m^2+n^2$ we have
+\begin{equation}\label{eq:crnorm}
+             \Prob(\ell^j\mid C)\ll (j+1)\ell^{-j}.
+\end{equation}
+At a split prime the points are in the union of $j+1$ Gaussian
+ideals of index $\ell^j$ according to the split of valuations.
+At an inert or ramified prime there is one ideal of index at least
+$\ell^j$. In each, distinct points have distance at least
+$\ell^{j/2}$. If the disk has a nonzero such point this gives
+$O(N^2/\ell^j)$ points, as required.
+Thus the contributions from all but finitely many primes of a
+sparse set can be discarded with arbitrarily small probability,
+regardless of their sizes.
+
+\subsection*{The real case}
+
+The logarithmic terms are $c\log s,c\log t$. The exceptional
+primes in \eqref{eq:crreal} are sparse. It remains to treat
+the truncated $a_\ell$ of \eqref{eq:crcentre}.
+For $l=s,t$ the random variables
+\[
+             \sum_{\ell\le N^{1/10}}a_\ell v_\ell(l)-b_N
+\]
+can be approximated in probability by cutting both sums at a fixed
+large prime, in the sense of successive upper limits. To see this,
+the total contribution from prime powers of order at least two
+in the tails has small $L^1$ norm by \eqref{eq:crnorm} and the
+linear estimates. For odd $\ell$ the first-order expression is
+the sum of two linear divisibility indicators minus
+$\mathbf1_{\ell\mid C}$. Its uniform residue mean is
+$(2-\rho(\ell))/\ell+O(1/\ell^2)$, by counting the singular origin
+and the $\rho(\ell)$ projective roots. Its variance is $O(1/\ell)$.
+The indicators for different primes are jointly independent under
+uniform residues at their product. Replacing that uniform law by
+triangle sampling costs $O(\ell\ell'/N)$ per pair, by tiling with
+squares of that side. The sum of all such errors tends to zero.
+Thus after centring the variance cost beyond $H$ is
+$O(\sum_{\ell>H}|a_\ell|^2/\ell)+o(1)$.
+
+Primes above $N^{1/10}$ contribute a quantity tending to zero in
+$L^1$ for the truncated coefficients. By the divisibility bounds
+it is enough to estimate
+\[
+ \sum_{N^{1/10}<\ell\le 2N^2}\frac{|a_\ell|}{\ell}
+ \le
+ \left(\sum_{\ell>N^{1/10}}\frac{|a_\ell|^2}{\ell}\right)^{1/2}
+ \left(\sum_{N^{1/10}<\ell\le 2N^2}\frac1\ell\right)^{1/2}=o(1).
+\]
+This proves joint convergence with the slopes by finite truncation.
+On the limiting slope space one uses the same centred sums to
+infinity, converging in probability by the estimates just proved.
+
+\subsection*{The $p$-adic case}
+
+Discard the tails of the exceptional sparse set as above. For the
+resulting homomorphism $g'$ the range is contained in a compact
+ball, so it suffices to test finite-order characters on that ball.
+Write $\xi,\chi$ for two such characters composed with $g'$. Then
+\begin{equation}\label{eq:crfkm}
+ \xi(s)\chi(t)=\xi(2)\xi(m)\xi(n)
+        \chi(m-n)\chi(m+n)\overline{(\xi\chi)(m^2+n^2)} .
+\end{equation}
+If either is aperiodic the mean tends to zero, even with continuous
+tests on the slope space. Indeed apply
+\href{https://arxiv.org/pdf/2407.08360\#page=12}{Frantzikinakis,
+Klurman and Moreira, Theorem 3.1}, to the four pairwise independent
+linear forms and the irreducible norm. The real interval tests
+are homogeneous convex sectors, and the local tests reduce to
+fixed residue grids after truncation of common valuations.
+The boundary discrepancy in replacing the original square on
+one grid by a square in its new coordinates is $O(N)$ points.
+
+Otherwise each function agrees with a Dirichlet character outside
+a sparse set of primes. Here is a direct check. For a finite-order
+completely multiplicative phase, failure of aperiodicity means a
+nonzero limiting upper magnitude of an average along a fixed
+progression. Divide out the common divisor of residue and modulus,
+expand the remaining unit residue by Dirichlet characters and apply
+Hal\'asz to one resulting twist. The comparison exponent is zero
+by taking a common power killing both phases off the conductor
+and using uniqueness in \eqref{eq:crhal}. The remaining discrepancy
+occurs on a sparse set since the phases have finite order.
+
+Allow the finite conductor primes in the exceptional set.
+Each phase applied to $s$ or $t$ can now be approximated in
+probability by a function of finitely many slope coordinates.
+Use the Dirichlet character on the unit parts at the conductor
+primes and correct the values at finitely many exceptional primes
+by their valuations. The probability of needing any further
+correction tends to zero by \eqref{eq:crnorm} and the linear
+bounds. This proves convergence in the other case of
+\eqref{eq:crfkm}. Approximation on compact balls and finally
+restoration of the sparse tails give joint weak convergence and
+tightness in $\Q_p$.
+
+In either field the last coordinate in the theorem is
+$s^2(g(s)-b_N)+t^2(g(t)-b_N)$. This proves item 3, which implies
+item 1 by tightness. Together with Sections 2--4 this proves
+Theorem~\ref{thm:crmain}.
+
+\begin{corollary}\label{cor:crratio}
+Under item 1 the values $g(s/t)$ are tight along the entire
+sequence. In the $p$-adic case the contribution of samples with
+$|g(s)|_p+|g(t)|_p>R$ has upper density tending to zero as
+$R\to\infty$.
+\end{corollary}
+
+The result is about positive concentration in the ordinary sample
+measures. It supplies no conclusion about a prescribed sparse
+family of rational points on a different conic.
+

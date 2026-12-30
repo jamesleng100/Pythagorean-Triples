@@ -1,0 +1,97 @@
+% 2026-12-30. Local additive functions on the Pythagorean conic.
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype}
+\usepackage{enumitem,xcolor,hyperref}
+\definecolor{deepblue}{HTML}{184975}
+\hypersetup{colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+ pdftitle={Concentration on the Pythagorean conic}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Mn}{\href{https://arxiv.org/pdf/1811.00718\#page=5}{Manners}}
+\newcommand{\GT}{\href{https://arxiv.org/pdf/0709.3562\#page=13}{Green--Tao}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\title{Concentration of additive functions\\on the Pythagorean conic}
+\author{Research draft prepared with OpenAI Codex}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a completely additive function $g$ with values in the reals
+or in a $p$-adic field $\Q_p$, we propose a criterion for
+$s^2 g(s)+t^2 g(t)$ to give positive mass to translates of a fixed
+ball under ordinary sampling of the rational unit circle.
+Concentration forces both $g(s)$ and $g(t)$ to be tight after a
+common deterministic centring, zero in the $p$-adic case.
+The proof uses norm-preserving rotations, the inverse theorem for
+approximate polynomials and an equidistribution argument keeping
+all fixed integer dilations on one nilmanifold.
+We also obtain a simultaneous necessary condition at all finite
+places, allowing a loss of exactly the square multiplier in the
+additive cube problem.
+This is a standalone argument for independent checking.
+\end{abstract}
+
+\section{The criterion}
+Let $K=\R$ or $\Q_p$, and let $g:\Q_{>0}\to K$ be an arbitrary
+homomorphism from multiplication to addition. Give the pairs
+$1\le n<m\le N$ uniform probability and put
+\[
+ s=\frac{2mn}{m^2+n^2},\qquad t=\frac{m^2-n^2}{m^2+n^2},
+ \qquad Z_g=s^2g(s)+t^2g(t).
+\]
+Write $\ell$ for a varying rational prime. Use the following
+conditions, according to $K$.
+\begin{align}
+ &\exists c\in\R:\quad
+ \sum_\ell\frac{\min(1,|g(\ell)-c\log\ell|^2)}{\ell}<\infty
+                         &&(K=\R),\label{eq:crreal}\\
+ &\exists M<\infty:\quad
+ \sum_{\ell:\,|g(\ell)|_p>M}\frac1\ell<\infty
+                         &&(K=\Q_p).\label{eq:crpad}
+\end{align}
+Call a set of primes with finite reciprocal sum sparse.
+
+\begin{theorem}\label{thm:crmain}
+The following are equivalent.
+\begin{enumerate}[nosep]
+\item For some $R<\infty$,
+\[
+          \limsup_{N\to\infty}\sup_{a\in K}
+                              \Prob(|Z_g-a|_K\le R)>0 .
+\]
+\item Condition \eqref{eq:crreal} or \eqref{eq:crpad}, respectively,
+holds.
+\item There exist constants $b_N\in K$, zero for $K=\Q_p$, for
+which the joint law of
+\[
+             (s,t,g(s)-b_N,g(t)-b_N,Z_g-b_N)
+\]
+converges weakly in $K^5$.
+\end{enumerate}
+For $K=\R$ one may take
+\begin{equation}\label{eq:crcentre}
+ b_N=\sum_{2<\ell\le N^{1/10}}\frac{(2-\rho(\ell))a_\ell}{\ell},
+ \quad a_\ell=(g(\ell)-c\log\ell)\mathbf1_{|g(\ell)-c\log\ell|\le1},
+ \quad \rho(\ell)=1+\left(\frac{-1}{\ell}\right).
+\end{equation}
+\end{theorem}
+
+In particular the uncentred real expression gives positive mass to
+a fixed bounded interval along some subsequence if and only if
+\eqref{eq:crreal} holds and $b_N$ has a bounded subsequence.
+The direction from concentration to the prime conditions is the
+substantial one. We first reduce it to an additive inverse theorem.

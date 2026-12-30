@@ -1,0 +1,133 @@
+% Simplification worker, 2026-12-30 09:33 UTC.
+\section{A bounded cycle in an affine incidence graph}
+\label{sec:sqmetacycle}
+
+Write $\mathcal G$ for the positive affine group over $\mathbb Q$,
+with $(x,r)(y,s)=(x+ry,rs)$. The following argument applies in any
+group with abelian commutator subgroup. Take $n$ generators $r_j$.
+An edge of label $j$ from $g$ in a first copy of the group goes
+to $g r_j$ in a second copy. Write $E(g,j)$ for a zero-one mark.
+Use uniform averages in the labels $i,j,k\in[n]$. Integrate $g$
+against a right-invariant mean for now.
+
+\begin{lemma}\label{lem:sqmetacycle}
+If the mean edge mark is at least $\delta>0$ and $n$ is sufficiently
+large in terms of $\delta$, there exist distinct labels
+$i,k,j_1,j_2,j_3,j_4$ and $y$ with all of the following edges marked.
+Put
+\[
+ v_j=r_j r_i^{-1}r_k r_j^{-1},\qquad a_j=v_j v_1^{-1}.
+\]
+For every adjacent pair $j,l$ in the cyclic list $(j_1,\ldots,j_4)$
+include the two four-edge paths
+\[
+     y a_j\ \xrightarrow{\ l,i^{-1},k,l^{-1}\ }\ y a_j v_l,
+ \qquad
+     y a_l\ \xrightarrow{\ j,i^{-1},k,j^{-1}\ }\ y a_l v_j.
+\]
+The notation indicates successive labels with an inverse for a
+backwards traversal. The targets agree. The same conclusion holds
+using a finitely supported probability on words of length bounded
+only in terms of $n,\delta$, chosen before the specialization of
+the generators. Then $y$ is in this support.
+\end{lemma}
+
+\begin{proof}
+Let $P_j(g)$ mark all four edges in the path from $g$ to $g v_j$,
+for fixed $i,k$. Changing variables to $h=g r_j r_i^{-1}$ gives
+\[
+ \mathbb E_{i,j,k}\int P_j(g)
+ =\mathbb E_j\int
+    \big(\mathbb E_i E(h,i)E(h r_i r_j^{-1},j)\big)^2
+ \ \ge\ \delta^4.
+\]
+Indeed the unsquared average equals the integral of the squared
+incoming degree fraction by substitution of $h r_i$.
+Choose $i\ne k$ for which $\mathbb E_j\int P_j\ge\delta^4-1/n$,
+and delete labels $i,k$ from $P$. The elements $a_j$ lie in the
+commutator subgroup, so commute. Hence $a_j v_l=a_l v_j$ and
+\[
+ \mathbb E_{j,l}\int P_l(y a_j)P_j(y a_l)
+        =\int\big(\mathbb E_j P_j(z a_j^{-1})\big)^2
+        \ge (\delta^4-3/n)^2
+\]
+by $z=y a_j a_l$. For some $y$ this gives a symmetric graph on $n$
+vertices of positive density. Two applications of Cauchy--Schwarz
+bound its four-cycle homomorphism density below by the fourth power
+of its edge density. Repeated labels cost $O(1/n)$.
+
+For the finite formulation take an approximately right-invariant
+probability of finite support on the free metabelian group on $n$
+generators. It exists by amenability of solvable groups. Require total
+variation errors below $\epsilon$ under right words of length at most
+$32$, and push the probability through the homomorphism to the
+given group. Every change of variables above then costs at most
+$\epsilon$ on bounded tests, so choosing $\epsilon$ small enough in
+terms of $\delta$ suffices.
+\end{proof}
+
+The application uses
+\[
+  C_{(x,r)}=\frac{(n-xm)^2+r^2m^2}{r},\qquad
+  A_{(x,r)}=\frac{2r^2m^2-(n-xm)^2}{r}.
+\]
+Here the integer variable $n$ is unrelated to the label count.
+Choose $t_j,s_j>0$ rational with $t_j^2+1=2s_j^2$ close to $(1,1)$
+at infinity and at any finitely many prescribed primes. Set
+\[
+ u_j=(t_j,s_j),\quad u'_j=(-1/t_j,s_j/t_j),\quad
+ u_0=(1,1),\quad r_j=u_j u_0^{-1}.
+\]
+Then $A_{g u_j}^2+A_{g u'_j}^2=2C_g^2$ identically. The ordered frame
+at $(g,j)$ is an invertible rational linear transformation of the
+original frame up to a common rational factor. In fact at the identity
+use $w=n/m$ and the rational rotation on the parameter pair for which
+the complex number
+\[
+              \frac{1+i w}{1-i w}
+\]
+is multiplied by a Gaussian norm-one element. The induced action on
+the pair $(A/C,B/C)$ is a rotation. For the new first entry the
+coefficients of $(1-w^2,2w)/(1+w^2)$ are $(1,t_j)/s_j$,
+and for the second they are $(t_j,-1)/s_j$. The rotation tends to
+the identity, and multiplication of the parameter pair by one plus
+this Gaussian unit, divided by two, realizes it near the identity.
+Then apply the substitution $(m,n)\mapsto(rm,n-xm)$ before this
+rotation. Consequently every frame used in the finite version can
+be kept arbitrarily near the original one in all the prescribed
+topologies.
+
+For generic parameters the $32$ forms $A_{g u'_j}$ contributed by
+the traversed edges $(g,j)$ are pairwise nonproportional. Indeed
+the four heights on a path of label $j$ divided by its initial
+height are
+\[
+       s_j/t_j,\qquad s_j/t_i,\qquad
+       s_j s_k/(s_i t_k),\qquad s_j s_k/(t_j s_i).
+\]
+For $j$ among the four cyclic labels these $16$ expressions are
+distinct off finitely many proper algebraic conditions. To see this,
+fix generic $i,k$, then each of the four expressions is nonconstant
+in $t_j$ and no two coincide identically. Also the translations $a_j$
+for the four cyclic labels are distinct. Conjugation of a fixed
+$(b,\lambda)=u_i^{-1}u_k$ by $u_j$ gives translation coordinate
+$(1-\lambda)t_j+s_j b$, nonconstant for $\lambda\ne1$. Thus the
+two paths of label $j$ start at distinct translations of the same
+height and their corresponding forms have distinct centres.
+The genericity requirements work simultaneously for every choice of
+distinct indices. They are attainable by weak approximation in the
+rational parametrization of the conic.
+
+For an additive homomorphism $h$ put $F(H)=H^2h(|H|)$ at the
+sampled argument. If the normalized displacement for this $h$ is
+bounded by $M$ on every marked edge, summing with alternating signs
+round the closed walk gives
+\[
+             \left|\sum_{\rm edges}\pm F(A_{g u'_j})\right|
+                   \le M\sum_{\rm edges} C_g^2.
+\]
+Indeed each individual discrepancy is
+$F(A_{g u_j})+F(A_{g u'_j})-2F(C_g)$, with the first and third
+terms cancelling at the two vertex types. Thus two of the three
+forms can be eliminated while retaining a fixed number of distinct
+copies of the third.

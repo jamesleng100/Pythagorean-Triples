@@ -1,6 +1,6 @@
 # Files saved on 2026-12-30 UTC
 
-The 342 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
+The 353 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
 Each directory identifies the research role. The two retrospective notes concern the previous day.
 
 ## 02:00 UTC
@@ -383,5 +383,16 @@ Each directory identifies the research role. The two retrospective notes concern
 | 09:27:34 | [`simplification/procyclic-sharp.tex`](simplification/procyclic-sharp.tex) | 6646 |
 | 09:28:00 | [`simplification/README.md`](simplification/README.md) | 33095 |
 | 09:28:04 | [`lead/pro-sharp.tex`](lead/pro-sharp.tex) | 6655 |
-| 09:28:33 | [`verification/138-normalized-spectral.tex`](verification/138-normalized-spectral.tex) | 16440 |
+| 09:29:17 | [`verification/138-normalized-spectral.tex`](verification/138-normalized-spectral.tex) | 14433 |
+| 09:32:52 | [`verification/139-signed-lines.tex`](verification/139-signed-lines.tex) | 10513 |
+| 09:33:47 | [`simplification/squares-metabelian-cycles.tex`](simplification/squares-metabelian-cycles.tex) | 5854 |
+| 09:38:24 | [`simplification/nil-dilations.tex`](simplification/nil-dilations.tex) | 18358 |
+| 09:40:06 | [`lead/con-overlap.tex`](lead/con-overlap.tex) | 7592 |
+| 09:40:56 | [`lead/con-converse.tex`](lead/con-converse.tex) | 6010 |
+| 09:41:52 | [`lead/con-cubes.tex`](lead/con-cubes.tex) | 7032 |
+| 09:43:01 | [`simplification/squares-metabelian-profiles.tex`](simplification/squares-metabelian-profiles.tex) | 13889 |
+| 09:45:04 | [`lead/con-intro.tex`](lead/con-intro.tex) | 3854 |
+| 09:45:04 | [`lead/con-torsion.tex`](lead/con-torsion.tex) | 6999 |
+| 09:45:05 | [`lead/con-dilations.tex`](lead/con-dilations.tex) | 7360 |
+| 09:45:31 | [`verification/140-signed-tail.tex`](verification/140-signed-tail.tex) | 8254 |
 

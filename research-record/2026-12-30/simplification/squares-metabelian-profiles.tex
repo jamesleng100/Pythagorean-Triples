@@ -1,0 +1,261 @@
+% Simplification worker, 2026-12-30 09:41 UTC.
+\section{Profiles on only a positive reciprocal mass of primes}
+\label{sec:sqmetaprofiles}
+
+\begin{theorem}\label{thm:sqmetaprofiles}
+In Theorem~\ref{thm:sqrealvectorprofiles} it suffices that, for some
+$0<\beta<1/32$, at arbitrarily large $X$ there be sets
+\[
+      \mathcal A_X\subset S\cap (X^{1-\beta},X],\qquad
+                       \sum_{p\in\mathcal A_X}1/p\ge c>0,
+\]
+on which the stated profiles hold simultaneously for all required
+indices. As before, indices satisfying the square condition on $S$
+or \eqref{eq:sqdensitydiscard} on every fixed class are exempt.
+Values at all other primes are unrestricted.
+\end{theorem}
+
+For instance one may now make the profile assumption just at
+$1\bmod8$, leaving both $5$ and $7\bmod8$ completely free.
+A common subset of positive reciprocal mass in either one of
+the two endpoint progressions suffices.
+
+\subsection*{The comparison for a fixed list of forms}
+
+We first give the variant of Section~\ref{sec:sqrealvectorprofiles}
+used here. Write $T=\log X$, $Y=e^\lambda$ and use
+$(1-\epsilon)T\le\lambda\le T$ for sufficiently small fixed
+$\epsilon>0$. Let $Q_i$ for $1\le i\le k=32$ be fixed pairwise
+nonproportional integer multiples of rational affine translates
+$A_g$ as in Section~\ref{sec:sqmetacycle}, made integral by clearing
+denominators. Use a nonnegative smooth compactly supported weight
+$W$ on a sector where they are positive and bounded away from zero.
+Write $a_i(y)=c_i Q_i(y)^2$ for nonzero real constants $c_i$.
+Use any fixed primitive congruence class, meaning primitive at
+each prime of its modulus. Suppose $h$ fails the square condition
+on $S$ and satisfies either profile hypothesis on $\mathcal A_X$.
+Then for any fixed $M$ the simultaneous conditions
+\begin{equation}\label{eq:sqmetatest}
+   P^+(Q_i(z))\in\mathcal A_X\ \text{for every }i,\qquad
+   \left|\sum_i a_i(z/\sqrt Y) h(Q_i(z))\right|\le M
+\end{equation}
+have mass $o(1)$ for the normalized lattice weight $W(z/\sqrt Y)$
+on that class integrated against $d\lambda/T$.
+
+Here are details of the extension. As for \eqref{eq:sqprofilediscard},
+one may separate bounded common divisors and reduce to primitive
+pairs. Enlarge the fixed set of primes to include all primes
+through $2k+1$, the content and discriminant primes, all pairwise
+resultant primes and the original modulus primes. Outside it every
+form has two distinct simple roots at $p\in S$ and none otherwise,
+and the roots of different forms are disjoint. Fix valuations at
+the enlarged primes and separate fixed classes, discarding a tail of
+arbitrarily small mass. In $Q_i=e_i d_i p_i$ the $e_i$ are now fixed,
+$p_i\in\mathcal A_X$, and
+\[
+                D=\prod_i d_i\ll Y^{k\beta}\le Y^{1-2\delta}
+\]
+for some fixed $\delta>0$. Here $Q_i(z)\ll Y$ and
+$p_i>X^{1-\beta}\ge Y^{1-\beta}$. Apply the same comparison using
+\eqref{eq:sqprofilearguments} with $k$ independent cofactor measures.
+It gives the same square root domination for regions of the same
+line complexity. Indeed the root lattice count still has
+$2^{\omega(D)}$ choices, and a fixed short vector incurs at most
+$(2k)^{\omega(D)}$ assignments for $D\mid\prod_iQ_i(v)$.
+The local sieve uses exactly the displayed $\gamma_\ell$ there with
+$k_\ell\in\{0,k\}$, and the saving $O(T^{-k})$ supplies one factor of
+$1/T$ per slot. The local unit laws and bounded marginal densities
+are unchanged.
+
+In the model impose only the profile test
+\eqref{eq:sqprofiletest} and the logarithmic ranges, dropping the
+set membership of the $p_i$. For bounded-variation profiles the
+proof of \eqref{eq:sqprofilerecover} and the ensuing translated
+product estimate apply unchanged. Indeed the nonzero weights $a_i$
+are fixed and bounded away from zero at each $y$, and in restoring
+the local factors we still have probability $\gg 1/\ell$ of just
+one valuation one in any specified slot for large split $\ell$.
+The product proof there uses only finitely many slots.
+
+For polynomial profiles the same line estimate applies, since
+the $a_i$ are polynomials. For deletion of pieces of large
+derivative, the kernel of the analytic family
+\[
+       \sum_i a_i(y) P_i(\log Q_i(y))
+\]
+now consists of constant tuples in
+$\mathcal R=\{u:\sum_i a_i u_i=0\text{ identically}\}$.
+Indeed put $y=\rho(1,w)$ in the sector, divide by $\rho^4$
+and use powers of $\log\rho^2$. If the top polynomial degree
+is $l>0$ with coefficients $b_i$, the next coefficient implies
+that $\sum_i c_i b_i Q_i(1,w)^2\log|Q_i(1,w)|$ is a polynomial
+on an open interval. At the nearest real root of any remaining
+form, only its term can have an unbounded second derivative.
+The forms have simple disjoint real roots and each has nonzero
+leading coefficient. The coefficient of this term vanishes.
+Remove it and continue analytically across the root, repeating
+to show all $b_i=0$. This proves the kernel assertion.
+Project the constant coefficients off $\mathcal R$ before
+normalizing the family. The compact sublevel estimate of
+Section~\ref{sec:sqrealvectorprofiles} now applies verbatim since
+a large derivative still gives a large nonconstant coefficient.
+
+For monotone profiles the same intermediate-value argument uses
+$r=\dim\mathcal R^\perp$ points in a patch in place of three.
+Indeed the evaluations $(a_i(y))_i$ span $\mathcal R^\perp$
+on every open patch, so the determinant in an orthonormal basis
+of that space is nonzero almost everywhere for $r$ points.
+Jensen gives common success probability at least the $r$th
+power of the lower bound. The ordered-box argument with $k$
+slots costs a factor $2^{k-1}$ times the largest conditional
+atom, still arbitrarily small. With the same notation $z^\pm_l$
+for the vectors of slot values at the $r$ points and $z^0$
+for the common intermediate vector, use
+\[
+      D_0=\max_{l,\pm}\operatorname{dist}(z^\pm_l,\mathcal R)
+\]
+in the grid error, since every evaluation annihilates
+$\mathcal R$. Subtraction with the signs fixed still gives
+$\|z^\pm_l-z^0\|\ll1+\epsilon' D_0$ for grid diameter $\epsilon'$.
+The determinant bound then gives
+$\operatorname{dist}(z^0,\mathcal R)\ll_\tau1+\epsilon'D_0$.
+Choosing the grid sufficiently fine after the determinant
+threshold $\tau$ bounds both distances. Consequently for any
+fixed interior $y_0$ one has
+$|\sum_i a_i(y_0)z_i^0|\ll1$. Fixing all but one cofactor leaves
+precisely the concentration excluded by \eqref{eq:sqprofilesingle},
+because that coefficient is nonzero. This proves the assertion
+about \eqref{eq:sqmetatest}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:sqmetaprofiles}]
+Shrink $\epsilon$ so that after deleting
+$p>X^{1-2\epsilon}$ the set $\mathcal A_X$ still has reciprocal
+sum at least $c/2$, by the prime number theorem. Assume a
+contradiction to positive upper density at threshold $M$. Then
+for each fixed invertible rational change of variables taking
+the support into the given sector and class, the event that all
+tests exceed $M$ has mass $o(1)$. Indeed clear denominators by
+a fixed scalar unit at the class primes and congruent to one
+modulo that class, and compare lattice counts by injectivity.
+Such a scalar exists for changes integral at those primes by
+the Chinese remainder theorem.
+
+At each edge of Section~\ref{sec:sqmetacycle} require a prime of
+$\mathcal A_X$ on the remaining form $A_{g u'_j}$, interpreted
+after clearing a fixed denominator. For each fixed edge and fixed
+congruence class the probability of this requirement is at least
+$c_0>0$ uniformly over our $\lambda$ range for all large $X$,
+with $c_0$ depending only on $c$. In fact each prime gives two
+lines of index $p$, with shortest vectors $\gg\sqrt p$ by
+nonvanishing of the integral form on nonzero vectors and the
+divisibility. The grid estimate on each line gives $1/p$ with
+error $O(1/\sqrt{Yp}+1/Y)$ in normalized mass on the class.
+Constants in the error may depend on the fixed data. The common
+zero of the lines cannot occur on the support since $p\gg\sqrt Y$,
+and distinct primes cannot both divide the form. Summing gives
+the claim since $p/Y\le X^{-\epsilon}$. Use $0<c_0<c/2$.
+
+We detail how to exclude the indices satisfying the square
+condition on $S_*$ at many edges without requiring uniform
+bounds on the denominators of the eventual changes of variables.
+Use the primes $F$, residuals $f_j$, positive numbers $u_p$ and
+smaller sector in the proof of \eqref{eq:sqdensityforce}.
+Choose a smooth probability weight $W$ supported in a compact
+annular subset of this smaller sector. For an integer $L$ with
+$r_0/L<c_0/8$, where $r_0$ is the number of all tests, use
+$b=1,\ldots,L$ and impose the valuations
+$\lfloor K b u_p\rfloor$ at $p\in F$ in the assigned slots
+and zero elsewhere there, retaining the original class.
+The integer $K$ will be large and fixed. Our transformations
+will be sufficiently close to the identity at $P=P_0\cup F$
+to preserve every class and prescribed valuation, and at infinity
+to keep $|L_j(a)|$ uniformly bounded below for these indices.
+
+At one such edge let $M_0$ denote an integral matrix representing
+the change of variables, cleared by a scalar unit on $P$ congruent
+to one on all our classes. Enlarge the prime set by a finite set
+$P'$ outside $P$ containing all prime factors of $\det M_0$
+outside $P$, simultaneously for the finitely many edges. At those
+primes further restrict to a common fixed primitive class, the
+same for every $b$, fixing finite valuations of all the transformed
+forms there. This is possible since the finitely many nonzero
+polynomials have zero sets of local measure zero. For each
+square-condition index the displacement on the transformed pair
+$M_0 z$ has the form
+\begin{equation}\label{eq:sqmetaforce}
+          K b L_j(a)+D_j(Y,a)+O_{\rm prob}(1).
+\end{equation}
+Here $a$ is the transformed first weight, and the deterministic
+quantity $D_j$ may depend on the edge and the extra class but
+is independent of $b$. The error is tight with an asymptotic
+bound independent of all these choices and $K$.
+
+Indeed absorb the contributions at $P'$ into $D_j$, and those at
+$P$ are as in \eqref{eq:sqdensityforce}. For the primes outside
+these sets use the individual centres in \eqref{eq:sqdensitytight}
+with cutoff $Y^\xi$ for a fixed small $\xi>0$. Modulo such prime
+powers the change of variables is invertible. For powers up to
+$Y^{2\xi}$ the grid computation with one and two moduli therefore
+gives the same bounded second moment for centred terms with
+$|f_j(p)|\le1$, uniformly in the fixed changes and classes in
+the upper limit. Explicitly the grid error for the product of
+two valuation sums truncated at these powers is bounded by
+$O_{m}(Y^{8\xi-1/2}\log^2 Y)$ after summing over prime pairs,
+and the independent local variance is
+$O(\sum_{|f_j(p)|\le1}|f_j(p)|^2/p)$ by the split line or inert
+valuation laws. Higher powers at $p\le Y^\xi$ are negligible
+in probability by the same grid bound and
+$\sum_{p\le Y^\xi} O((\log Y)Y^{-2\xi})=o(1)$, using the first
+power above the cutoff, at most $Y^{3\xi}$.
+The local expectation tails are negligible
+as well. At $p>Y^\xi$ there are at most $2/\xi$ factors with
+multiplicity for any fixed transform and large enough $Y$.
+For $|f_j(p)|>1$ the reciprocal sum converges. Up to $Y^\xi$
+use the same grid estimate and tightness of the finitely many
+initial valuations. Above that cutoff the cost of seeing any
+such prime is $o(1)$ by the $O(1/p)$ lattice bound for each
+fixed transform and class. This last constant may depend on
+them since the reciprocal tail tends to zero. These bounds
+give precisely the indicated uniform tightness.
+
+Take the label count and the finite averaging probability of
+Lemma~\ref{lem:sqmetacycle} with $\delta=c_0/(4r_0)$.
+Choose $K$ so large that the error in \eqref{eq:sqmetaforce},
+including the threshold $M$, costs probability below
+$c_0/(8r_0)$ at a tolerance of one third of
+$K\inf_{a,j}|L_j(a)|$. Only now specialize the affine generators
+generically, as close to the identity as required, then fix
+$P'$ and its class. If there are no square-condition indices
+omit these extra prescriptions. Use as input law the uniform
+mixture over the $L$ classes with the same weight $W$. At each
+fixed edge and fixed scaled real point at most one $b$ for
+each such $j$ can make the main term in \eqref{eq:sqmetaforce}
+within this enlarged threshold. The comparison to the same real
+point across classes is legitimate even with arbitrarily large
+coefficients. The main terms are affine in $a$ and $a$ is a
+rational function of the slope of bounded degree, so the grid
+error for these interval tests is $o(1)$ on each fixed class,
+uniformly in the coefficients. Thus the cost of all these indices
+is at most $c_0/4+o(1)$ at each edge. The other exempt indices
+cost $o(1)$ after every fixed transformation by the fixed-class
+hypothesis and domination by ordinary disk counting.
+
+For each lattice input mark an edge of the support for index $j$
+if the prime requirement holds there and $|\Delta_{h_j}|\le M$
+on its transformed pair. Take zero marks elsewhere. Integrate the
+input law also over $\lambda$ with normalized uniform measure.
+By assumption and the lower bound just proved, the sum of the
+mean marks over the nonexempt indices is at least $c_0/2$ for
+large $X$. Hence with probability bounded below some such index
+has mean mark at least $\delta$. The finite graph lemma gives a
+marked closed walk for this single index. Its $32$ remaining forms
+are pairwise nonproportional. Clear their denominators separately.
+The constant changes to their homomorphism values are bounded,
+and their coefficients in the alternating sum after division
+by $Y^2$ are nonzero constant multiples of the squares of the
+cleared forms on $z/\sqrt Y$. The alternating bound therefore
+gives \eqref{eq:sqmetatest}, possibly with a larger fixed
+threshold. There are only finitely many walks and indices.
+The $o(1)$ bound for each contradicts the positive probability,
+proving the theorem.
+\end{proof}

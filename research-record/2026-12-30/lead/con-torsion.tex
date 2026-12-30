@@ -1,0 +1,141 @@
+% 2026-12-30. All finite places in a single torsion problem.
+\section{Simultaneous control at the finite places}
+
+A version with values in $\Q/\Z$ controls the exceptional primes
+simultaneously. The square in the conclusion cannot be dropped.
+For example $g(\ell)=1/\ell^2\bmod1$ gives $n^2g(n)=0$ for
+every $n$, while the orders of the $g(\ell)$ grow at all primes.
+
+\begin{theorem}\label{thm:crtorsion}
+Let $g:\Q_{>0}\to\Q/\Z$ be completely additive. Suppose that for
+some fixed $k\ge2$ and $\delta>0$, along a sequence $N\to\infty$
+at least $\delta N^{k+1}$ cubes in $[N]$ have alternating sum zero
+for $n\mapsto n^2g(n)$. Then for some integer $M\ge1$,
+\begin{equation}\label{eq:crtorsion}
+             M\ell^2 g(\ell)=0
+                         \quad\text{outside a sparse set of primes } \ell .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Take representatives in $[0,1)$ of $n^2g(n)$. The integer-sum
+argument of Section 2 and the whole of Section 3 apply. For fixed
+$d,e$ use
+\[
+     e^2 f_N(dv)-d^2 f_N(ev)
+          \equiv v^2 d^2e^2(g(d)-g(e))\pmod1.
+\]
+Let $m$ be the order of $d^2e^2(g(d)-g(e))$ and allow all primes
+in $P_T$. The overlap bound of Lemma~\ref{lem:croverlap} now holds
+with weight $O(m^{-1/4})$. To verify the uniformity in $T$, before
+conditioning on $v\bmod C_0$, the residue of $v$ modulo $m$ under
+$(v,P_T)=1$ is uniform subject to the indicated local unit conditions.
+It has at least $\varphi(m)$ possibilities. A quadratic congruence
+$v^2=b\bmod m$ has at most $4^{\omega(m)}m^{1/2}$ roots by the local
+bound, where $\omega(m)$ counts distinct prime factors. Conditioning
+further on a possible residue modulo $C_0$ costs at most $C_0$,
+since this residue is uniform among the allowed ones. Now use
+$4^{\omega(m)}m/\varphi(m)\ll m^{1/4}$, obtained by comparing
+prime factors outside a fixed finite set. As in Section 4, there
+are at most $B^2$ limiting target values.
+
+The smooth-part argument of Lemma~\ref{lem:crpairs} therefore gives
+a fixed order bound for a positive proportion of pairs along some
+$U\to\infty$. Multiply $g$ by the factorial of this bound, keeping
+the notation $g$. For independent uniform $d,e\in[U]$ we now have
+\begin{equation}\label{eq:crpairevent}
+       \Prob\{d^2e^2(g(d)-g(e))=0\}\ge\eta>0 .
+\end{equation}
+
+Write $g_p$ for the $p$-primary component in $\Q_p/\Z_p$.
+For each $p$ the support $\{\ell:g_p(\ell)\ne0\}$ is sparse
+after multiplying by a power of $p$. Indeed lift the original
+values on the prime generators to $\Q_p$ and use
+Theorem~\ref{thm:crcubes} with bound one.
+For all sufficiently large $p$ no new multiplier is necessary.
+To see this, discard $p\mid de$ from \eqref{eq:crpairevent},
+at cost at most $2/p$. The event $g_p(d)=g_p(e)$ has probability
+\[
+          \int_{\Z_p}
+             \left|\E_{d\le U}\exp(2\pi i\{zg_p(d)\}_p)\right|^2 dz
+\]
+for probability Haar measure. If $3/p<\eta$, a positive measure
+set of unit frequencies has nonvanishing upper mean. As in the
+mean-value argument of Section 4 the frequencies satisfying
+\eqref{eq:crhal} form an open subgroup of $\Z_p$ with continuous
+exponent. Containing a unit, this subgroup is all of $\Z_p$, and
+the exponent is zero by compactness. The sum in \eqref{eq:crhal}
+is then uniformly bounded on $\Z_p$ by the neighbourhood argument
+and finite covering. Integrating proves sparsity of the support.
+Thus a single further integer multiplier makes every individual
+support sparse, preserving \eqref{eq:crpairevent}.
+
+Now let all $V_\ell,W_\ell$ be independent with
+$\Prob(V_\ell\ge j)=\Prob(W_\ell\ge j)=\ell^{-j}$ for $j\ge0$.
+The following identities hold simultaneously with probability at least $\eta$.
+\begin{equation}\label{eq:crgeom}
+   p^{2(V_p+W_p)}\sum_\ell (V_\ell-W_\ell)g_p(\ell)=0
+                                         \qquad\text{for every }p.
+\end{equation}
+Indeed for each finite list of $p$ the sums can be truncated to
+finitely many $\ell$ at arbitrarily small cost, uniformly in $U$,
+by sparsity and the bound $\Prob(\ell\mid de)\le2/\ell$.
+The finite valuation laws converge by residue counting. Pass to
+the countable intersection by continuity from above. The sums
+are almost surely finite separately for each $p$.
+
+Suppose the primes with $\ell^2g(\ell)\ne0$ are not sparse.
+Fix an initial segment of the valuation pairs, ending beyond
+$100$, and values on it for which the conditional probability of
+\eqref{eq:crgeom} is greater than $9/10$. This is possible by
+martingale convergence. Discard the supports of $g_p$ for this
+finite list of $p$, and discard the initial segment itself.
+For each remaining bad $\ell$ choose a witness $p(\ell)$ beyond
+the segment with $\ell^2g_{p(\ell)}(\ell)\ne0$.
+
+Take a finite collection of these bad primes with
+\[
+           L=\sum_{\ell\ {\rm chosen}}\Prob(V_\ell+W_\ell=1)
+\]
+arbitrarily large, possible by divergence of the reciprocal sum.
+The number with $V_\ell+W_\ell=1$ has mean $L$ and variance at
+most $L$, also under the conditioning. Among them the expected
+number with $p(\ell)\ne\ell$ and
+$V_{p(\ell)}+W_{p(\ell)}>0$ is at most $2L/100$ by independence
+at two distinct primes. Chebyshev and Markov therefore give,
+with probability at least $4/5$, a chosen $\ell$ with sum one
+whose witness is either $\ell$ or has valuation sum zero.
+
+Select the first such $\ell$ using only the sums. Conditional on
+the sums and every other ordered pair, its two orders are equally
+likely. Swapping them changes the left side at the witness in
+\eqref{eq:crgeom} by a nonzero element. In the diagonal case
+this change is $\pm2\ell^2 g_\ell(\ell)$, otherwise it is
+$\pm2g_{p(\ell)}(\ell)$, and the witness prime is odd.
+Thus the conditional success probability given the initial segment
+is at most $1-(4/5)/2$, a contradiction. This proves
+\eqref{eq:crtorsion} on restoring the fixed multipliers.
+\end{proof}
+
+\begin{corollary}\label{cor:crad}
+Let $g$ take values in the finite adeles $\mathbb A_f$. If the
+laws of $Z_g$ give positive upper mass to translates of a fixed
+compact set, then there is a compact open subgroup $U\subset
+\mathbb A_f$ such that $\ell^2 g(\ell)\in U$ outside a sparse set.
+\end{corollary}
+\begin{proof}
+After an integer multiplication, the fixed compact set lies in
+$\widehat{\Z}=\prod_p\Z_p$. Work modulo this subgroup, identifying
+$\mathbb A_f/\widehat{\Z}$ with $\Q/\Z$ by the sum of the local
+fractional parts. In Proposition~\ref{prop:crreduction}, the
+difference after clearing the norm now vanishes in this quotient.
+So do its alternating sums. For each retained $(m,\mathbf h)$,
+the resulting quadratic polynomial in $n$ vanishes for $\gg N$
+integers. A bounded positive integer kills its leading coefficient.
+Indeed, some three such integers $n_1<n_2<n_3$
+lie within a fixed distance by pigeonholing. The determinant
+$\prod_{i<j}(n_j-n_i)$ kills the leading coefficient by the
+adjugate identity. A fixed factorial clears all these determinants
+and the factor four. Thus Theorem~\ref{thm:crtorsion} applies
+to a fixed multiple of the reduced homomorphism.
+\end{proof}

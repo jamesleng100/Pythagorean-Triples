@@ -1,0 +1,154 @@
+% 2026-12-30. A simultaneous factorization for all fixed integer dilations.
+\section{One nilmanifold for all dilations}
+
+We record the equidistribution step in detail. Factoring separately
+at two dilations would give no uniform bound for the exceptional
+modulus as the dilations vary.
+
+Let $s_0=k-1$. Use the group $H$ of curves
+\[
+  h(b)=\exp\left(\sum_{j=1}^{s_0} b^j X_j\right),
+       \quad X_j\in\Lie(G_j),\qquad
+  (\sigma_a h)(b)=h(ab).
+\]
+The operation is pointwise multiplication. The bracket adds
+degrees, so the Baker--Campbell--Hausdorff formula gives a
+connected simply connected graded nilpotent Lie group. The maps
+$\sigma_a$ are automorphisms for $a\ne0$. Write $\ev_d h=h(d)$.
+A lattice $\Lambda$ consists of the curves taking values in
+$\Gamma$ at every integer. Indeed in the Mal'cev coordinates of
+weight $i$ these curves are polynomials in $b$ of degree at most
+$i$ with zero constant term, and the lattice condition is
+integrality of their binomial coefficients. Equivalently the
+evaluation at $1,\ldots,s_0$ embeds $H$ as a rational connected
+subgroup of $G^{s_0}$ with this induced lattice. The grading is
+rational, also seen from the eigenspaces of $\sigma_2$.
+The equivalence between the logarithm description and
+the coordinate description follows by the triangular polynomial
+change of coordinates respecting the weights.
+
+\begin{lemma}\label{lem:crdilation}
+Given $a_N$ in a fixed compact subset of $H$, after passing to a subsequence write
+\begin{equation}\label{eq:crdilation}
+        \sigma_v a_N=(\sigma_{v/N}u_N)(\sigma_v h_N)(\sigma_v r_N^*)
+                      \quad(v\in\Z)
+\end{equation}
+where $u_N$ stays in a fixed compact set and $r_N^*=r^*$ is a fixed rational element. There is a fixed
+connected rational graded subgroup $H'\le H$ containing $h_N$.
+For every finite-index subgroup $\Lambda'$ of $H'\cap\Lambda$
+and every fixed positive integer $D$, the law for $v\in[N]$ of
+\[
+                (v/N,\ \sigma_v h_N\bmod\Lambda',\ v\bmod D)
+\]
+converges to the product of Lebesgue, Haar and uniform measures.
+The assertion includes $H'=\{1\}$.
+\end{lemma}
+
+\begin{proof}
+Start with $H$ itself. If the joint convergence on all the
+indicated spaces holds there is nothing to do. Otherwise on a
+fixed finite cover, in a fixed residue class and a fixed real
+subinterval of positive length, equidistribution fails along a
+subsequence. This follows by testing products and approximating
+the real test by interval steps. The sequence $\sigma_v a_N$ is
+polynomial for the filtration by grades at least $j$. In
+logarithmic coordinates its degree-$j$ component is $v^j X_{j,N}$,
+with $X_{j,N}$ the component of $\log a_N$. The filtered
+difference criterion follows directly since a difference lowers
+the degree bound in each grade by one. In the group law every
+surviving term contains at least one differenced coordinate and
+brackets add grades. The fixed rational subgroup and cover admit
+adapted rational Mal'cev bases by
+\href{https://arxiv.org/pdf/0709.3562\#page=58}{Green--Tao,
+Appendix A}.
+
+Apply the one-parameter quantitative Leibman theorem of
+\GT, Theorem 2.9, on that progression. Passing to a subsequence
+gives a fixed nonzero horizontal character, written as a rational
+linear functional $\eta$ on the Lie algebra modulo integers.
+Write $\eta_j$ for the restriction to grade $j$ and choose the
+largest $j$ with $\eta_j\ne0$. On the progression $v=Dm+b_N'$
+of length comparable to $N$, the coefficient of $\binom mj$
+in $\eta(\log\sigma_v a_N)$ is $j!D^j\eta_j(X_{j,N})$.
+The $C^\infty$ bound puts this coefficient within $O(N^{-j})$
+of an integer. Thus
+$\eta_j(X_{j,N})\in Q^{-1}\Z+O(N^{-j})$ for $Q=j!D^j$.
+
+Extended by zero on the other grades, $\eta_j$ still kills brackets
+because the grading is direct. Take a rational vector $V$ in
+that grade with $\eta_j(V)=1$. Write
+$\eta_j(X_{j,N})=N^{-j}\alpha_N+\beta_N$ with $\alpha_N$ bounded
+and $\beta_N\in Q^{-1}\Z$. Since $a_N$ stays bounded, $\beta_N$
+can be taken constant after a subsequence. Then
+\[
+      a_N=\exp(N^{-j}\alpha_N V)\,a_N'\,\exp(\beta_N V),
+                 \qquad a_N'\in\exp(\ker\eta_j).
+\]
+This is a proper connected rational graded subgroup with its own
+induced lattice. The new $a_N'$ still stay bounded. Repeat inside that subgroup,
+including all its fixed finite
+covers in the convergence test. Each step drops dimension. The
+left factors combine into $\sigma_{1/N}u_N$, and the right factors combine into a fixed rational element. This proves the lemma.
+\end{proof}
+
+\subsection*{A common polynomial and bounded choices of lifts}
+
+Apply the lemma to $a_N(b)=g_N(0)^{-1}g_N(b)$, using the polynomial
+extension in \eqref{eq:crmann}. First reduce $a_N$ to a bounded
+set by right multiplication by an element of $\Lambda$. This
+preserves $g_N(j)\Gamma$ at all integer arguments simultaneously.
+Since $\sigma_v r_N^*$ has rational
+Mal'cev coordinates polynomial in $v$ with uniformly bounded
+denominators, we may fix a period $C_0$ and rational representatives
+$\gamma_c\in H$ such that
+\[
+          (\sigma_v r_N^*)\Lambda=\gamma_c\Lambda
+                       \quad(c=v\bmod C_0).
+\]
+Indeed reduction to a compact fundamental domain by lattice elements
+preserves bounded denominators up to a fixed enlargement, leaving
+only finitely many points. For periodicity take $C_0$ divisible by
+the bounded denominators in the polynomials for
+$(\sigma_v r_N^*)^{-1}\sigma_{v+C_0}r_N^*$ in lattice-adapted
+coordinates, viewed as polynomials in $v,C_0$. Their constant
+terms in $C_0$ vanish. Pass to a subsequence for the list of
+representatives.
+
+Take a fixed finite-index subgroup $\Lambda'$ of $H'\cap\Lambda$
+such that $\gamma_c^{-1}\Lambda'\gamma_c\subseteq\Lambda$ for
+every $c$. This is possible by commensurability under rational
+conjugation, or by clearing denominators in the conjugation
+polynomials. Take $y_v$ representing $\sigma_v h_N$ in a bounded
+Mal'cev fundamental domain for $\Lambda'$ in $H'$, with null
+boundary. Write $x=v/N$. In these coordinates $(x,y_v)$ has
+limiting measure $\mu_0$, the product of Lebesgue and normalized
+Haar on the domain, independently of every fixed congruence on
+$v$. This measure has a density in ordinary Euclidean coordinates,
+using the point convention for dimension zero.
+
+Define the real polynomial
+\[
+        P_N(t,Y)=F_N\big(g_N(0)\,\ev_1(\sigma_t u_N)\,Y\big).
+\]
+For every fixed positive integer $d$, on $dv\in A_N$,
+\begin{equation}\label{eq:crcharts}
+       f_N(dv)=P_N(dx,Y_d),\qquad
+       Y_d=\ev_d(y_v\gamma_c)\lambda_d\in K_1,\quad
+       \lambda_d\in\Gamma .
+\end{equation}
+Indeed $\sigma_{dv}=\sigma_d\sigma_v$ and $\ev_d\Lambda\subseteq
+\Gamma$. The chosen cover permits replacing $\sigma_v h_N$ by
+$y_v$ before multiplying by $\gamma_c$. The compact set $K_1$
+is independent of $N,d$, by $dx\in[0,1]$, compactness of the
+smooth factors and $r_N(dv)\in K_0$. Enlarge it to a closed
+compact neighbourhood if necessary. For each fixed $d$ there are
+only finitely many possible $\lambda_d$ by compactness of the
+closed coordinate domain. At each point of that domain there are
+at most
+\begin{equation}\label{eq:crB}
+                     B=\#(\Gamma\cap K_1^{-1}K_1)
+\end{equation}
+possibilities, uniformly in $d$. Indeed two choices differ on the
+right by an element of that finite set. Importantly, the degree
+of $P_N$ is bounded and \emph{the same} $P_N$ works at every
+dilation.
