@@ -7,3 +7,5 @@ import Pythagorean
 #print axioms Pythagorean.Shift.no_return
 #print axioms Pythagorean.finite_obstruction_iff
 #print axioms Pythagorean.Triple.parametrize
+#print axioms Pythagorean.Invariant.invariant_cluster
+#print axioms Pythagorean.Invariant.exists_common_invariant
