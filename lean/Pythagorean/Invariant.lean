@@ -74,7 +74,7 @@ theorem test_push {f : X → X} (hf : Continuous f) (g : X →ᵇ ℝ) (μ : Pro
     g.continuous.aestronglyMeasurable]
   rfl
 
-variable [T2Space X] [HasOuterApproxClosed X] [CompactSpace X]
+variable [T2Space X] [CompactSpace X]
 
 /-- The discrepancy at the two ends of the average tends to zero. -/
 theorem drift {f : X → X} (hf : Continuous f) (μ : ProbabilityMeasure X)
@@ -101,6 +101,8 @@ theorem drift {f : X → X} (hf : Continuous f) (μ : ProbabilityMeasure X)
     test g (average (fun k => F^[k] μ) n)) atTop (𝓝 0)
   simp only [heq, test_average]
   exact h
+
+variable [HasOuterApproxClosed X]
 
 /-- A weak cluster point of the averages is invariant. -/
 theorem invariant_cluster {f : X → X} (hf : Continuous f) (μ ν : ProbabilityMeasure X)

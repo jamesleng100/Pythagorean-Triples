@@ -49,7 +49,7 @@ end Shift
 theorem colouring_of_recurrence {r : ℕ} (h : Recurrence r) (c : ℕ → Fin r) :
     HasTriple c := by
   by_contra hc
-  letI : Nonempty (avoiding r) := (avoiding_nonempty hc).to_subtype
+  let : Nonempty (avoiding r) := (avoiding_nonempty hc).to_subtype
   obtain ⟨μ,hμ⟩ := Invariant.exists_common_invariant (Shift.shift (r := r))
     Shift.continuous_shift Shift.shift_commute
   obtain ⟨p, hp⟩ := h (μ : Measure (avoiding r)) (Shift.action hμ) Shift.colour

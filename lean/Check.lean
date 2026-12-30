@@ -15,3 +15,9 @@ import Pythagorean
 #print axioms Pythagorean.colouring_of_recurrence
 #print axioms Pythagorean.uniformShapes_iff
 #print axioms Pythagorean.partitionRegular_iff_recurrence
+#print axioms Pythagorean.Invariant.split_coordinates
+#print axioms Pythagorean.Invariant.exists_ergodic_invariant
+#print axioms Pythagorean.colouring_of_ergodic
+#print axioms Pythagorean.partitionRegular_iff_ergodic
+#print axioms Pythagorean.Reference.second_moment
+#print axioms Pythagorean.Reference.projected_bound

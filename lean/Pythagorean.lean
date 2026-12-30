@@ -3,3 +3,6 @@ import Pythagorean.Compactness
 import Pythagorean.Invariant
 import Pythagorean.Action
 import Pythagorean.Correspondence
+import Pythagorean.Ergodic
+import Pythagorean.ErgodicCorrespondence
+import Pythagorean.Energy
