@@ -1,0 +1,744 @@
+% 2026-12-30. Recurrence for nonlinear functions of prime coordinates.
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype}
+\usepackage{enumitem,xcolor,hyperref}
+\definecolor{deepblue}{HTML}{184975}
+\hypersetup{colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+ pdftitle={Recurrence for nonlinear functions of prime coordinates}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\one}{\mathbf1}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\PP}{\mathscr P}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\hs}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/e931a29c5871e5674fba208b291543d3196561d8/hyperbola.pdf}{[H]}}
+\newcommand{\mx}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/f8e0eabbcb809694cc5ad85e413e6ba87ebb6194/rational-mixing.pdf}{[M]}}
+\newcommand{\ff}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/5566715c72c76ea2b8f3b352e8149f54c7c5efaf/affine-four.pdf}{[A]}}
+\newcommand{\pp}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/d9cbd5af592c399781aa554046a8a640662b1352/relative-poles.pdf}{[P]}}
+\title{Recurrence for nonlinear functions of prime coordinates}
+\author{Research draft prepared with OpenAI Codex}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let the positive rationals act on a product of probability
+spaces through finite abelian groups of odd order on the
+individual coordinates. Consider an additive character of
+the rationals whose first residue at each prime depends
+measurably on a prescribed set of coordinates. These sets
+may overlap subject to a bound on a sum over primes. We prove a simultaneous return for sums
+of these characters evaluated at $(m-n)/(m+n)$. A triangle
+identity makes the pairs on which cancellation can fail into
+a triangle-free graph. The local shifts can depend on the same
+integers at all primes. We account for this dependence using
+conditional distributions of unit residues. The proof places
+no degree bound on the coordinate functions. We also treat
+some even-order groups and identify the problem with signs
+that remains for the others.
+\end{abstract}
+
+\section{The phase return}
+
+Write $D=\Q_{>0}^\times$, $L=\operatorname{Hom}(\Q,\mathbb T)$,
+$\mathbb T=\R/\Z$ and $e(t)=\exp(2\pi i t)$. The subgroup
+$E_1$ consists of the characters representable by real and
+finite adelic coordinates whose finite coordinates are in
+$p\Z_p$ outside a sparse set, meaning a set of primes of finite
+reciprocal sum. We use the independent uniform grid
+\[
+ m,n\in I_{N,j}=[N,(1+1/j)N]\cap(1+j!\Z),\qquad
+      u=\frac{m-n}{m+n}.
+\]
+Successive limits take $N\to\infty$ then $j\to\infty$,
+with upper limits for nonnegative errors.
+Our other ingredients are the two estimates for $e(\xi(u))$
+at the beginning of
+\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/b7dfeade46c7e760ce09ed94cecfd10eaa58ef95/diagonal-returns.pdf}{[D]},
+proved in \hs, Corollary 3.3 and Theorem 4.3. For fixed
+$\xi\in E_1$ the phase tends to one in successive mean.
+For $\xi\notin E_1$ it has mean tending to zero at each
+fixed $j$, uniformly with arbitrary one-bounded weights in $m$
+and $n$ separately.
+
+Let $(Z,\nu)$ be a countable product of standard probability
+spaces on each of which $D$ acts by measure-preserving maps
+through a finite abelian group of odd order. For each odd prime
+$p$ choose a set of indices $\mathcal I_p$. Write $(Z_p,\nu_p)$ for the
+subproduct on $\mathcal I_p$ and $z_p$ for the corresponding projection.
+We allow overlaps, assuming only
+\begin{equation}\label{eq:pcgraph}
+   N_p=\{q>2\text{ prime}:q\ne p,\ \mathcal I_p\cap \mathcal I_q\ne\varnothing\},
+                \qquad \sup_p\sum_{q\in N_p}1/q=M<\infty .
+\end{equation}
+For example every prime in $(2^{2^i},2^{2^{i+1}}]$ can use
+one common coordinate, with distinct coordinates for distinct
+intervals. The bound follows by partial summation for primes.
+
+It suffices to work with finite $\mathcal I_p$. Indeed each finite-valued
+function below can be approximated by one on finitely many of
+its coordinates with error probability below $1/p^2$. The total
+change to the character is $E_1$-valued almost surely and
+\eqref{eq:pcgraph} is preserved. Write $G_p$ for the product
+of the acting groups in $\mathcal I_p$ and $\Gamma_p:D\to G_p$ for the
+combined homomorphism. Use addition in $G_p$ and write $g z_p$
+for its action. Fix $k\ge1$. Take measurable functions
+$F_p:Z_p\to\mathbb F_p^k$ and an arbitrary constant vector
+$\eta\in L^k$. For $z\in Z$ use the vector of labels
+\begin{equation}\label{eq:pclabel}
+    \xi(z)(q)=\eta(q)+\sum_{p>2}
+                   \{q\,\widetilde F_p(z_p)\}_p
+                               \quad(q\in\Q),
+\end{equation}
+with any measurable integral $p$-adic lifts of the residues.
+The braces denote the $p$-adic fractional part modulo one,
+taken coordinatewise. Only primes dividing the denominator
+can contribute. Here the summation is in $\mathbb T^k$.
+
+\begin{theorem}\label{thm:pcmain}
+Let $(X,\mu,S)$ be any probability-preserving dilation system
+having $Z$ as a factor. For every measurable $C\subset X$ with
+$\mu(C)>0$ and every neighbourhood $U$ of zero in $\mathbb T^k$,
+\[
+ \liminf_j\liminf_N\Pr_{m,n,x}
+  \{S_m x,S_n x\in C,\quad
+    \xi(S_m z)(u)+\xi(S_n z)(u)\in U\}>0.
+\]
+Here $z$ is the image of $x$ in $Z$. One can change $\xi$
+by an arbitrary measurable vector of $E_1$-valued functions
+on the extension.
+\end{theorem}
+
+Combined with [D], Theorem 7.1, this gives the two diagonal
+colour matches at one additive extension over a base fixed by
+translations, whenever the fibre spectra are supported on
+countably many classes as in \eqref{eq:pclabel} on the same
+product. Indeed a finite list of these labels forms one vector.
+This includes the examples in [D], Section 5, with all
+polynomials replaced by arbitrary functions. Rational multiples
+of labels and their translates by fixed dilations still have
+this form modulo $E_1$. For rational multiplication, the
+finitely many denominator primes can be absorbed into $E_1$.
+% 2026-12-30. Conditional symmetry in the limiting integer law.
+\section{The unit residue at one prime}
+
+Fix $j\ge2$. Record at $m\in I_{N,j}$ the data
+\[
+   v_p=v_p(m),\qquad U_p=p^{-v_p}m\in\Z_p^\times,\qquad
+                       g_p=\Gamma_p(m)\in G_p\qquad(p>j).
+\]
+Use addition in $G_p$. Take any subsequential limiting law
+$\lambda$ of this countable array on the compact space
+\[
+       \Omega=\prod_{p>j}(\{0,1,\ldots\}\cup\{\infty\})
+                       \ \times\ \mathcal G,\qquad
+       \mathcal G=\prod_{p>j}\Z_p^\times\times\prod_{p>j}G_p .
+\]
+Use one-point compactifications on the valuation coordinates.
+Under $\lambda$ the valuations have their geometric laws and
+the units by themselves are independent Haar, by counting
+residues. In particular all valuations are finite almost surely.
+The group coordinates may have extensive dependencies.
+We need a symmetry that survives conditioning on finite data.
+
+\begin{lemma}\label{lem:pcunits}
+The law $\lambda$ is invariant, with all valuations held fixed,
+under translation by a closed subgroup $K\le\mathcal G$ projecting
+onto the full product of the unit groups. Fix any finite set of
+the coordinates $g_\ell$. For every sufficiently large $p$ there
+is a closed subgroup $K(p)\le K$ fixing these coordinates and
+all units except $U_p$, and projecting onto $\Z_p^\times$ at $p$.
+There is an element of $K(p)$ with unit $-1$ at $p$ and zero
+$G_p$ component.
+\end{lemma}
+
+
+\begin{proof}
+We use the
+\href{https://encyclopediaofmath.org/wiki/Hal\%C3\%A1sz_mean_value_theorem}{Hal\'asz mean value theorem}
+in its finite-order case. A finite-order completely
+multiplicative phase, also allowed to vanish on finitely many
+prime generators, has mean tending to zero unless it equals
+one at all primes outside a sparse set. Indeed if it has
+finite pretentious distance to $n^{it}$, raising to a fixed
+power removes its values at all but finitely many primes.
+The prime number theorem excludes $t\ne0$ by partial
+summation. Finite range then gives the assertion. The vanishing
+also holds on intervals between fixed positive multiples of $N$
+by subtraction.
+
+Every continuous character $\chi$ of $\mathcal G$ has finite
+order and depends on finitely many coordinates. Its evaluation
+on the unit and group data of $m$ is completely multiplicative.
+Let $A$ be the subgroup of characters whose evaluations agree
+with some Dirichlet character modulo $j!$ at all primes outside
+a sparse set. If $\chi\notin A$, its integral is zero even
+after fixing any finite list of valuations. Indeed strip off
+the prescribed prime powers, imposing coprimality at those
+primes on the remaining variable. Expand the resulting
+progression condition modulo $j!$ in Dirichlet characters.
+The preceding mean value theorem gives zero for every term.
+
+Hence translations by the annihilator $K=A^\perp$ preserve
+$\lambda$, by Fourier uniqueness and approximation on the
+valuation coordinates. There is no nontrivial member of $A$
+depending just on the units. Such a character would give a
+Dirichlet character of conductor prime to $j!$ agreeing off
+a sparse set with one modulo $j!$. This forces equality on
+all units by the divergence of the prime reciprocal sum on
+each reduced progression. Duality gives surjectivity of the
+unit projection of $K$.
+
+The subgroup fixing finitely many of the $g_\ell$ has finite
+index in $K$. Its projection to the unit product is closed
+of finite index and therefore open. It contains the full
+individual unit groups at all sufficiently large primes.
+Take the preimage in this subgroup of the unit group supported
+at $p$ alone. Finally lift $-1$ there and raise this lift to
+the odd order of $G_p$. The result has the required unit and
+group components.
+\end{proof}
+
+% 2026-12-30. A triangle argument in the infinite product.
+\section{A triangle of three local tests}
+
+Fix an integral Fourier test $l\in\Z^k$ and use
+$f_p=l\cdot F_p$ with values in $\mathbb F_p$. Put
+\[
+       a_p=1-\max_{s\in\mathbb F_p}\nu_p\{f_p=s\}.
+\]
+The case $\sum a_p/p<\infty$ will reduce to a fixed character.
+Here assume $\sum a_p/p=\infty$.
+
+For two points $\omega_i,\omega_j$ of $\Omega$ use a prime
+$p$ only if the valuations at both are zero and
+$v_p(U_{p,i}+U_{p,j})=1$. Call this a hit and then write
+\[
+       d=-U_{p,i}/U_{p,j},\qquad
+       c(d)=p(d+1)/(d-1)\bmod p\ \in\mathbb F_p^\times .
+\]
+This is $pu\bmod p$ when the two points come from $m,n$ in
+that order. Write $e_p(s)=e(s/p)$ using integral representatives.
+For a hit let
+\begin{align*}
+   R_p(c,g)&=1-\left|\int e_p\big(c(f_p(g z)+f_p(z))\big)
+                                              \,d\nu_p(z)\right|,\\
+   D_p(\omega_i,\omega_j)
+     &=\min\{a_p,R_p(c(d),g_{p,i}-g_{p,j})\}.
+\end{align*}
+Set $D_p=0$ on a miss. We make one further deletion. Write
+$M_{q,i}$ for the residue of the integer at vertex $i$ modulo
+$q$ (zero when the valuation is positive, the unit residue
+otherwise). Set $D_p=0$ also if
+\begin{equation}\label{eq:pcisolated}
+          M_{q,i}+M_{q,j}=0\bmod q
+                       \quad\text{for some }q\in N_p,\ q>j_0,
+\end{equation}
+where $j_0$ is the grid index, to distinguish it from a vertex
+index. The test is symmetric on exchanging
+the vertices, by invariance of $\nu_p$ and conjugation.
+The variables $D_p$ are measurable.
+Define the Borel graph
+\[
+        E=\{(\omega,\omega'):\ \textstyle\sum_{p>j_0}
+                       D_p(\omega,\omega')<\infty\},
+\]
+
+\begin{proposition}\label{prop:pctriangle}
+For three independent vertices of law $\lambda$, the
+probability that all three pairs belong to $E$ is zero.
+\end{proposition}
+
+\begin{proof}
+Fix any product of three cylinder sets of positive probability.
+The following estimates under conditioning on that product
+hold outside a sparse set of $p$, with constants depending
+only on $M$. First we show
+\begin{equation}\label{eq:pcfirst}
+       \E\sum_{i<j}D_p(\omega_i,\omega_j)\gg a_p/p .
+\end{equation}
+Take a threshold $Q_0$ large enough that $K(q)$ of
+Lemma~\ref{lem:pcunits} fixes all cylinder data for $q>Q_0$.
+Under the cylinder condition, even given the valuations,
+the units above $Q_0$ are jointly independent Haar. Indeed
+the symmetries at any finite list of these primes allow
+independent rotations there. Enlarge $Q_0$ so that the chance
+of any prime $q>Q_0$ having positive valuation at two vertices
+is below $1/4$. This is possible since before conditioning
+the union bound costs at most $3\sum_{q>Q_0}1/q^2$.
+Require $Q_0>10$.
+
+Omit the primes at most $Q_0$ and their neighbours, a sparse
+set by \eqref{eq:pcgraph} and symmetry. For all sufficiently
+large remaining $p$ we have probability at least $1/2$ of
+the valuation requirement just given and zero valuation at
+$p$ on all three vertices, by the unconditional bound $3/p$
+on the latter failure. With such valuations, for each
+$q\in N_p$ the conditional probability of any of the three
+deletions in \eqref{eq:pcisolated} is at most $3/(q-1)$.
+These events are independent across $q$. Thus avoiding all
+of them still leaves probability bounded below in terms
+of $M$ alone. Work on this event, which is preserved by
+the three $K(p)$ actions.
+
+Randomize each vertex by an independent Haar element of
+$K(p)$. This preserves the conditional law. For any fixed
+initial triple of valuation zero, we can first translate the
+three unit coordinates to one using elements of $K(p)$ without
+changing these randomized laws. Denote the resulting group
+values at $p$ by $b_1,b_2,b_3$. For any one pair the hit has
+probability $1/p$ under randomization. Given this hit its
+ratio is $-d$, with $d$ uniform on
+$\{d\in1+p\Z_p:v_p(d-1)=1\}$. Its group difference has law
+$b_i-b_j$ plus the $G_p$ component of a Haar lift of $-d$.
+A Haar lift means uniform probability on the coset of the
+kernel above the specified unit. This follows since the
+difference of two independent Haar elements is Haar.
+
+
+We couple the three separate conditional expectations given
+the respective hits. There is no demand that all three hits
+occur together. Use one $d$ as above, take two independent
+Haar lifts of $d$ over it, and for the third lift take their
+product. This is a Haar lift of $d^2$. Squaring preserves the
+law of $d$ on the specified set, and $c(d^2)=c(d)/2$.
+Multiply each lift by the element over $-1$ with zero $G_p$
+component. The group differences on edges $12,23,13$ thus have
+the form $g,h,g+h$ with frequencies $c,c,c/2$ respectively.
+Each edge has exactly its required marginal.
+
+For these data put $f=f_p$ and form three phases at $z$:
+\[
+   A=e_p(c(f(z)+f(g z))),\quad
+   B=e_p(c(f(g z)+f((g+h)z))),\quad
+   C=e_p\big((c/2)(f(z)+f((g+h)z))\big).
+\]
+Then $AB\overline C^{\,2}=e_p(2c f(g z))$. The mean square
+distance of a phase from its nearest constant of modulus one
+is twice its deficit $1-|\int A|$, and likewise for $B,C$.
+Approximating the product by the corresponding constant gives
+\[
+       1-\left|\int e_p(2c f)\right|^2
+           \ll R_p(c,g)+R_p(c,h)+R_p(c/2,g+h).
+\]
+The left side is also at most $4a_p$, by comparison with
+the phase at a most frequent value. Thus the bound persists
+up to an absolute factor if every term on the right is
+truncated at $a_p$. As $c$ is uniform on $\mathbb F_p^\times$,
+the mean on the left equals
+\[
+          \frac p{p-1}\left(1-\sum_s\nu_p\{f=s\}^2\right)
+                       \ \ge\ a_p
+\]
+by orthogonality. Restoring the hit probability proves
+\eqref{eq:pcfirst}.
+
+For two distinct sufficiently large primes $p,q$ the joint
+hit probability for any prescribed edges is at most
+$1/(pq)$ under the cylinder condition. Indeed randomize
+independently at both primes as above. Each group $K(p)$
+leaves every other unit fixed, and no valuation changes.
+Thus for any finite set $P$ of sufficiently large primes outside
+the excluded sparse set,
+writing $W=\sum_{p\in P}a_p/p$ and
+$D=\sum_{p\in P}\sum_{i<j} D_p(\omega_i,\omega_j)$, we have
+\[
+                \E D\gg W,\qquad \E D^2\ll W+W^2 .
+\]
+The second inequality uses the truncation by $a_p$.
+If $W\ge1$, Cauchy--Schwarz gives a positive lower bound,
+depending only on $M$, on the probability of $D$ exceeding
+a fixed positive multiple of $W$.
+
+If the proposition fails, the full sum of the three series
+is below some finite bound on a set of positive measure.
+By martingale convergence there is a product of cylinder
+sets on which that event has conditional probability as
+close to one as desired. Taking $W$ arbitrarily large in its
+tail contradicts the preceding uniform lower bound.
+\end{proof}
+% 2026-12-30. Selection and cancellation.
+\section{Restricting the integers and returning to the cell}
+
+For any finite family of $t$ measurable symmetric graphs on a
+probability space having zero triangle probability, and any
+$0<\delta<1/2$, there is a measurable set of mass at least
+$\delta^t$ on which each graph has conditional edge probability
+at most $\delta$. Indeed if any graph has greater density,
+choose a vertex with neighbourhood of relative mass at least
+$\delta$ spanning zero density of that graph, by Fubini.
+Restrict to its neighbourhood and repeat. Previously removed
+graphs stay null, so there are at most $t$ restrictions.
+On $\Omega$ we can replace the set by a clopen cylinder $A$
+at the cost of lowering the mass to at least $\delta^t/2$
+and allowing conditional edge probabilities at most $2\delta$.
+This follows by approximation in measure by the clopen algebra.
+
+\subsection*{Cancellation for one of the restricted tests}
+
+Work along the subsequence at fixed grid index that gave
+$\lambda$. Restrict the integers independently to those whose
+data belong to $A$. Denote the resulting averages by $\E_A$.
+The retained proportion tends to $\lambda(A)$. Consider a
+test $l$ with divergent sum as in Section 3 whose graph has
+conditional edge probability at most $2\delta$ on $A$.
+For any one-bounded measurable arrays $a_m(x),b_n(x)$ on $X$,
+\begin{equation}\label{eq:pccut}
+ \limsup_N \left|\E_A\int a_m(x)b_n(x)
+ e\big(l\cdot(\xi(S_m z)(u)+\xi(S_n z)(u))\big)d\mu\right|
+                    \le (2\delta)^{1/4}.
+\end{equation}
+For now use the exact form \eqref{eq:pclabel}.
+
+Indeed write $R_{mn}(z)$ for the phase. By two applications
+of Cauchy--Schwarz the fourth power before limits is at most
+\[
+   \E_A\left|\int R_{mn}\overline{R_{m'n}}
+                     \overline{R_{mn'}}R_{m'n'}\,d\nu(z)\right|,
+\]
+with the four integers independent. To see this, first
+square at each $x$, applying Cauchy--Schwarz in $m$ to remove
+$a_m$, then square using Cauchy--Schwarz in $n,n'$ to remove
+the two $b$ factors. Integrate using Jensen's inequality and
+take absolute values after integration.
+
+Use a hit $p$ with $D_p>0$ at $m,n$ only if no
+$q\in\{p\}\cup N_p$ above the grid index divides any of the
+three other sums. Say it is retained in this case.
+By \eqref{eq:pcisolated} the coordinates $\mathcal I_p$ of each
+retained prime are disjoint from those of every other prime
+contributing to any of the four phases. Here we omit primes
+at most the grid index, since $u$ is integral there for
+$j\ge4$, also at two. The hit prime itself occurs only once.
+Thus the integral factors over the retained primes and the
+remaining coordinates. The factor at $p$ has modulus
+$1-R_p(c(d),g_{p,m}-g_{p,n})$, by changing the $p$-th state
+by $g_{p,n}$. The whole bound is consequently at most
+\[
+                  \E_A \exp\Big(-\sum_{p\ {\rm retained}}
+                                          D_p\Big).
+\]
+
+First use only retained primes in a fixed finite list.
+The bound for this list passes to the limit on four
+independent vertices of law $\lambda(\cdot\mid A)$.
+Indeed the divisibility checks at any finite set of primes
+are clopen. For each of our finitely many $p$, deleting tests
+at neighbours $q>Q$ changes the expectation by at most
+\[
+                 O_{j,A}\Big(\sum_{q\in N_p,\ q>Q}1/q\Big).
+\]
+This follows by counting on the original grid, since each
+sum is at most $4N$ and a single residue at $q$ costs at
+most $O_j(1/q)$ for $q\le4N$. Apply the same bound in the
+limiting law. The error tends to zero by \eqref{eq:pcgraph}.
+
+We check that on almost every quadruple with first pair
+outside $E$, the retained sum diverges. We may use the
+unrestricted law since the restriction is absolutely continuous.
+Fix the first pair. Each fixed prime $q$ is a neighbour of
+only finitely many hits almost surely, by the finite expectation
+bound $\sum_{p\in N_q}1/p$. In particular the hits having
+a neighbour at most $10$ may be dropped. For each remaining
+hit with $D_p>0$, conditional on the first pair, the probability
+of retention is bounded below by a constant depending only
+on $M$. Indeed the two fresh vertices have independent uniform
+integer residues at every prime above $j$. At each relevant
+$q$ the three other sums cost at most $3/q$ in probability,
+independently across $q$. The required product is bounded
+below since the sum of reciprocals is at most $1+M$.
+
+If the unthinned sum diverges, the retained sum thus has
+positive conditional probability of diverging. For finite
+partial sums the expectation is at least a constant times
+the available sum, which also bounds the random sum from
+above. This gives a fixed positive probability of exceeding
+any prescribed threshold. But divergence is a tail event
+of the independent residues of the two fresh vertices.
+Changing finitely many of them affects only finitely many
+hits by the neighbour observation. Hence the conditional
+probability is one by the zero-one law.
+
+Now let the finite prime list increase to all primes in
+the limiting bound. Only the event $E$ for the first two
+vertices can contribute, and it has probability at most
+$2\delta$ after restriction. This proves \eqref{eq:pccut}.
+
+\subsection*{Proof of Theorem~\ref{thm:pcmain}}
+
+Write $B_{m,n}=\one_C(S_m x)\one_C(S_n x)$.
+Take a continuous function $0\le\rho\le1$ on $\mathbb T^k$
+supported in $U$ with constant Fourier coefficient
+$\kappa>0$ and nonnegative summable Fourier coefficients.
+Use the convolution of a continuous bump near zero with its
+reflection, suitably normalized. Take a finite Fourier
+truncation of uniform error below $\kappa/4$.
+Choose $\delta>0$ so small that
+$(2\delta)^{1/4}<\kappa\mu(C)^2/4$.
+
+At fixed $j$ take a subsequence along which the lower limit of
+the unrestricted mean of $B_{m,n}\rho(\xi(S_m z)(u)+\xi(S_n z)(u))$
+is attained, then pass further to get $\lambda$.
+Use Section 3 and the selection above for all terms of the
+truncation with divergent sum. Thus $t$ is fixed independently
+of $j$ and the lower bound $\delta^t/2$ on $\lambda(A)$ is
+uniform. The total absolute contribution from these terms on
+the restricted grid is at most $(2\delta)^{1/4}$ in the limit,
+since the sum of Fourier coefficients is $\rho(0)\le1$.
+
+For each remaining term the character $l\cdot\xi(z)$ differs
+almost surely from one fixed character by an element of $E_1$.
+Indeed take a most frequent residue at each prime. The expected
+reciprocal sum of primes of disagreement is $\sum a_p/p<\infty$.
+Use these fixed residues with the constant $l\cdot\eta$.
+By the first estimate in Section 1 the random $E_1$ error
+may be removed in successive mean. The same holds for the
+extra errors allowed in the theorem. To justify this before
+restriction, the point $S_m x$ has the same law for each $m$,
+so integrate the fixed-character estimate by bounded
+convergence, with reverse Fatou at the inner upper limit.
+After restriction the cost increases by at most a fixed
+factor because the retained proportions are bounded below.
+The same proof applies to $S_n x$.
+
+
+With fixed character $\alpha$ the phase becomes
+$e(2\alpha(u))$. If $\alpha\notin E_1$, use the second
+estimate of Section 1, including the cylinder indicators in
+the two separate weights at each $x$, then normalize. If
+$\alpha\in E_1$ the term gives the mean of $B_{m,n}$ up to
+vanishing successive error. All its multipliers are
+nonnegative. In particular the constant term contributes
+at least $\kappa\mu(C)^2$ by integrating the square of the
+restricted mean of $\one_C(S_m x)$.
+
+After the truncation error, which costs at most $\kappa/4$
+times the restricted mean of $B_{m,n}$, we retain a
+successive lower bound of at least $\kappa\mu(C)^2/2$ on
+the restricted grids. Since the original integrand is
+nonnegative, restoring the two proportions gives a strictly
+positive lower bound on the full grids. This proves the
+theorem.
+\hfill$\square$
+
+\subsection*{Scope}
+
+One may also use compact inverse limits of finite abelian
+groups of odd order acting continuously on compact metric
+probability spaces. Indeed approximate each finite-valued
+$F_p$ in probability, with error at most $1/p^2$, by a
+function invariant under an open subgroup. Average continuous
+approximants to its level indicators over a sufficiently small
+open subgroup and choose the largest average. This gives
+the approximation by uniform continuity and density in $L^1$.
+Use the quotient of the coordinate space by that subgroup.
+The errors give only an $E_1$ change almost surely.
+
+The odd order hypothesis was used to lift $-1$ without
+changing the $p$-th group value. If the lift acts by an
+involution on $Z_p$ reversing the signs of $f_p$, the
+triangle of Section 3 can have zero deficits even when $f_p$
+is far from constant. Our proof does not cover arbitrary
+even-order actions or an arbitrary common source of the
+coordinates.
+% Verification worker, 2026-12-30 13:13 UTC.
+% Supplement to pc-units and pc-triangle.
+\section{Translations with an even-order component}
+\label{sec:pcanti}
+
+Allow arbitrary finite abelian $G_p$. We keep the notation of
+Sections 1--3, using addition in the groups acting on $Z_p$.
+The conclusions of Lemma~\ref{lem:pcunits} through the
+surjectivity of $K(p)$ still hold. We replace the last assertion
+by a choice of a lift of $-1$ with potentially nonzero $G_p$
+component.
+
+Fix $j$ for the moment. For all sufficiently large $p$ choose
+$\widetilde t_p\in K$ with unit $-1$ at $p$, other units one,
+and fixing the $G_\ell$ coordinates for $\ell$ up to a threshold
+tending to infinity. Indeed by openness in the proof of the
+lemma this is possible by diagonal selection. Denote its
+$G_p$ component by $t_p$. No order assumption on the lift
+is used.
+
+The choices may be made independently of $j$. To see this
+include the unit coordinates at \emph{all} primes in a compact
+group $\mathcal G_*$ and use the annihilator $K_*$ of all
+characters evaluating at the prime generators to one outside
+a sparse set. It projects onto the full product of the unit
+groups as in Lemma~\ref{lem:pcunits}, by divergence in reduced
+progressions. Apply the same openness assertion to $K_*$ and
+make the choices there. For $p>j$ the lift obtained in this
+way projects into $K$. Indeed a character defining $K$ may
+be corrected by a character of the omitted units through $j$
+so that it defines $K_*$, and the correction is trivial on
+this lift. The finitely many undefined $t_p$ can be set to
+zero.
+
+For a fixed integral test use $f_p=l\cdot F_p$ as before,
+and put
+\[
+     J_p(z)=f_p(t_p z)+f_p(z),\qquad
+     a_p^*=1-\max_{w\in\mathbb F_p}\nu_p\{J_p=w\}.
+\]
+When $G_p$ is of odd order we can take $t_p=0$, in which
+case $a_p^*=a_p$. For example take the $2$-primary component
+of a lift of $-1$, which still projects to $-1$ and has zero
+component in every odd-order group.
+
+\begin{proposition}\label{prop:pcanti}
+If $\sum_p a_p^*/p=\infty$, the zero triangle assertion of
+Proposition~\ref{prop:pctriangle} holds with $a_p^*$ in place
+of $a_p$ in the truncation. The resulting restricted
+cancellation estimate \eqref{eq:pccut} is unchanged.
+\end{proposition}
+\begin{proof}
+For any fixed cylinders the selected lifts belong, for every
+large enough $p$, to the subgroup used for randomization.
+Multiply each of the three coupled lifts of $d,d,d^2$ by
+$\widetilde t_p$. The three group differences then have
+the form $g,h,g+h-t_p$ at frequencies $c,c,c/2$.
+Suppress $p$ on $f$ and form the three phases
+\[
+ \begin{aligned}
+ A&=e_p(c(f(z)+f(g z))),\\
+ B&=e_p(c(f((g-t_p)z)+f((g+h-t_p)z))),\\
+ C&=e_p((c/2)(f(z)+f((g+h-t_p)z))).
+ \end{aligned}
+\]
+Their means have exactly the required moduli, by invariance.
+The product $AB\overline C^{\,2}$ equals
+$e_p(c J_p((g-t_p)z))$. Thus
+\[
+   1-\left|\int e_p(cJ_p)\right|^2
+        \ll R_p(c,g)+R_p(c,h)+R_p(c/2,g+h-t_p).
+\]
+The left side is at most $4a_p^*$ and has mean at least
+$a_p^*$ for uniform $c\in\mathbb F_p^\times$. The very same
+truncation, second moment and cylinder argument proves the
+claim, and the cancellation proof only uses the truncated
+deficits.
+\end{proof}
+
+This covers some cases with even-order groups without any
+additional assumption on their homomorphisms. For the remaining
+tests suppose $\sum_p a_p^*/p<\infty$, choose $w_p$ realizing
+the maximum in the definition and replace $f_p$ by
+$f_p-w_p/2$, adding the corresponding constant character to
+the scalar term. Then
+\[
+          f_p(t_p z)=-f_p(z)
+               \quad\text{outside a set of measure }a_p^* .
+\]
+A discrepancy in lifting the halves at higher powers is
+irrelevant on the grids because of the vanishing successive
+probability of a repeated large prime factor. The remaining
+local integrals can be real and negative. Here is the extra
+information from a two-point test.
+
+\begin{lemma}\label{lem:pcreal}
+Let $P$ be the pro-$p$ group $1+p\Z_p$ and let $\kappa:P\to G_p$
+be a continuous homomorphism. For $d\in P$ with $v_p(d-1)=1$
+put $c=c(d)$ as in Section 3 and
+\[
+ D(d,b)=\int e_p\big(c(f_p(z)-f_p((b+\kappa(d))z))\big)\,d\nu_p(z),
+ \qquad
+ \Delta(b)=\Pr_z\{f_p(bz)\ne f_p(z)\}.
+\]
+The averages below use normalized Haar measure on this shell.
+For all $b\in G_p$,
+\begin{align*}
+ |\Im D(d,b)|&\le 2a_p^*,\\
+ \Delta(b)&\ll a_p^*+
+     \E_d R_p(c(d),t_p+b+\kappa(d)),\\
+ \E_d(1-|\Re D(d,0)|)&\ll a_p^*+
+     \E_d R_p(c(d),t_p+b+\kappa(d)).
+\end{align*}
+The constants are absolute.
+\end{lemma}
+\begin{proof}
+Translation by $t_p$ gives complex conjugation of the integrand
+except on a set of measure at most $2a_p^*$. Thus the first
+bound holds. The mean inside $R_p$ differs from $D(d,b)$ by
+at most $2a_p^*$, so $1-|\Re D(d,b)|\le R_p+4a_p^*$.
+Write $A(d,b;z)$ for the integrand in $D$. Its mean squared
+distance from the closer of the two constants $1,-1$ is
+$2(1-|\Re D(d,b)|)$.
+
+Set $g=b+\kappa(d)$ and $h=b+2\kappa(d)$. Then $2g-h=b$
+and $c(d^2)=c/2$. We have the exact identity
+\[
+ A(d,b;z)\,A(d,b;g z)\,
+      \overline{A(d^2,b;b z)}^{\,2}
+         =e_p\big(c(f_p(z)-f_p(b z))\big).
+\]
+On replacing both factors at $d$ by their common sign and
+the factor at $d^2$ by its sign the product is one. Thus the
+mean squared distance on the right from one is bounded by
+an absolute constant times the two mean squared sign errors.
+Averaging over $d$ gives the second inequality by uniformity
+of $c$, since squaring preserves the shell and the averaged
+left-hand error is $2p\Delta(b)/(p-1)$. Finally
+$|D(d,b)-D(d,0)|\le2\Delta(b)$ proves the last assertion.
+\end{proof}
+
+For the use of $\kappa$ in this lemma one can lift the
+pro-$p$ part of the local unit coordinate homomorphically
+through $K(p)$. Take the pro-$p$ part of a lift of a
+topological generator of $1+p\Z_p$ and use its $\Z_p$
+powers, then project to $G_p$.
+
+\subsection*{An example with surviving signs}
+
+Take $p\equiv3\bmod4$ and $G_p=\Z/2\times\mathbb F_p$ acting
+on itself with uniform measure. For the two coordinates of
+$\Gamma_p$ take the Legendre symbol of the unit part in
+additive notation and the Fermat quotient of that unit part.
+Here $t_p=(1,0)$. For
+$f_p(\epsilon,x)=(-1)^\epsilon \alpha_p x$ the centred
+relation under $t_p$ is exact. At a hit the two arguments
+differ by $(1,\psi_p(d))$, with
+$c(d)\psi_p(d)=-2\bmod p$. Consequently the local integral
+is $\cos(4\pi\alpha_p/p)$. Choosing $\alpha_p$ nearest to
+$p/4$ gives $-1+O(p^{-2})$. Thus an argument using only
+the moduli of these integrals leaves a possible sign, even
+when the error in the modulus is summable.
+% 2026-12-30. Condition for the other Fourier tests.
+\begin{corollary}\label{cor:pceven}
+Allow arbitrary finite abelian acting groups in the hypotheses
+of Theorem~\ref{thm:pcmain}, with finite $\mathcal I_p$.
+Use one choice of the lifts above. Suppose that for every
+integral test $l$ for which $\sum a_p/p$ diverges, the series
+$\sum a_p^*/p$ also diverges. Then the same return conclusion
+holds.
+\end{corollary}
+
+\begin{proof}
+Use Proposition~\ref{prop:pcanti} for all the terms of the
+Fourier truncation with $\sum a_p/p=\infty$. For those with
+finite sum the fixed-character argument of Section 4 is
+unchanged. The extra deletions \eqref{eq:pcisolated} in the
+presence of overlapping coordinates are legitimate for the
+same reason as in Section 3. The coupled lifts change none
+of the units away from the prime being tested.
+\end{proof}
+
+For example it suffices that beyond a sparse set the finite
+groups factor through quotients in which the selected $t_p$
+act trivially on $f_p$ for every test. The issue for general
+actions is the opposite relation, when that action reverses
+a centred observable. Lemma~\ref{lem:pcreal} shows why taking
+absolute values alone is insufficient in that case.
+
+\end{document}

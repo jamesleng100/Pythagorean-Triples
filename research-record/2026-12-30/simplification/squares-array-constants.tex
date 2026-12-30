@@ -1,0 +1,116 @@
+% Simplification worker, 2026-12-30 13:13 UTC.
+% Can follow squares-affine-four.tex.
+\section{Reciprocal displacements with constant discrepancies}
+\label{sec:sqarrconst}
+
+Write $H_p$ for the rationals integral at a prime $p$.
+Consider two arrays $C_i,D_i$ of functions of a rational variable
+$z$, indexed by positive rows $m_i$. For $i<j$ put
+\[
+ q_{ij}=\frac4{m_i+m_j},\qquad
+ E_{ij}(z)=C_j(z)-C_i(z)+D_j(z+q_{ij})-D_i(z+q_{ij}).
+\]
+The next statement uses constancy of the discrepancies, which is
+automatic if a single binary test fails at every point.
+
+\begin{proposition}\label{prop:sqarrconst}
+Fix an integer $k\ge1$ and let $1=m_0<m_1<\cdots$ be the
+progression $m_i=1+4pi$. Suppose the entries take values in
+$\mathbb F_p^k$ and each $E_{ij}$ is constant on $\mathbb Q$.
+Then some $E_{ij}$ vanishes. It suffices to use finitely many
+rows depending only on $p,k$. The assertion still holds if
+the equalities with constants need hold only for $z$ sufficiently
+large in absolute value simultaneously at a fixed finite set
+of places, with the thresholds allowed to depend on the edge.
+\end{proposition}
+
+\begin{proof}
+Let $R$ be the group algebra $\mathbb F_p[H_p]$ localized at
+the kernel of augmentation. Write $t^a$ for its monomials
+and $\pi=t-1$. Every nonzero element of $R$ is a unit times
+a power of $\pi$. Indeed each finite computation lies in a ring
+of Laurent polynomials in $t^{1/b}$ for some positive $b$ prime
+to $p$, localized at $t^{1/b}-1$, and this generator differs
+from $\pi$ by a unit. In particular $t^a-t^{a'}$ for distinct
+exponents has order $p^{v_p(a-a')}$.
+
+Take functions modulo those vanishing for sufficiently large
+$z$ at the prescribed places, or take all functions in the
+unrestricted case. Translation by $a$ realizes $t^a$ on this
+module. Localize the module as above. Constants inject into it
+since every element inverted acts on them by a nonzero scalar,
+and rationals arbitrarily large at all the given places exist
+by weak approximation. All $q_{ij}$ lie in $H_p$.
+
+Subtracting the same two functions from all rows lets us take
+$C_0=D_0=0$. Put $T_{ij}=t^{q_{ij}}$. The edges from rows
+zero and one give for $i\ge2$
+\[
+ C_i=E_{0i}-T_{0i}D_i,\qquad
+ (T_{1i}-T_{0i})D_i=(T_{1i}-T_{01})D_1+
+                   E_{1i}-E_{0i}+E_{01}.
+\]
+The order $a$ of $T_{1i}-T_{0i}$ is independent of $i$, as
+$q_{1i}-q_{0i}=4(m_0-m_1)/((m_1+m_i)(m_0+m_i))$ and all
+denominators $m_l+m_i$ have valuation $v_p(2)$. The order
+of $T_{1i}-T_{01}$ is at least $a$. Therefore
+\[
+ r_i=\frac{T_{1i}-T_{01}}{T_{1i}-T_{0i}}\in R,\qquad
+             \pi^{a+1}(D_i-r_iD_1)=0.
+\]
+For $2\le i<j$ the edge $ij$ now gives
+\[
+ \pi^{a+1} B_{ij}D_1=0,\qquad
+ B_{ij}=(T_{ij}-T_{0j})r_j-(T_{ij}-T_{0i})r_i.
+\]
+In fact $B_{23}\ne0$. To see this, compare lowest exponents
+at $t=0$ in the field of rational functions in a common
+$t^{1/b}$. For $i=2,3$ the function $r_i$ has leading term
+one, and $r_i-1$ has lowest exponent
+$\lambda_i=q_{0i}-q_{1i}>0$. Since $\lambda_3<\lambda_2$,
+the term $T_{23}(r_3-r_2)$ has lowest exponent
+$q_{23}+\lambda_3<q_{03}<q_{02}$, giving the claim.
+Consequently a fixed $\pi^A$ kills all $D_i$, with
+$A=a+1+\operatorname{ord}_\pi B_{23}$.
+
+Choose $p^k+1$ further indices in one residue class modulo
+$p^L$ for $L$ so large that all pairwise differences between
+the $q_{ij}$ on this list have valuation at least $L$ and
+$p^L>A$. The valuation bound follows directly by subtraction.
+All the $T_{ij}$ therefore act identically on every $D_i$.
+On this list the $E_{ij}$ are differences of a single list
+of module elements, so $E_{ij}+E_{jl}=E_{il}$ for $i<j<l$.
+These are genuine identities of constants by injectivity.
+There are only $p^k$ possible differences from the first vertex,
+including zero for that vertex, so some edge vanishes.
+\end{proof}
+
+\begin{corollary}
+Let $\chi:\mathbb Q_{>0}^\times\to\{1,-1\}$ be a homomorphism.
+There are distinct positive $s,t$ with $s^2+t^2=2$ and
+$\chi(s)=\chi(t)$ arbitrarily close to $1$ at any prescribed
+finite set of places, in the sense that $s,t$ both approach
+$1$ there.
+\end{corollary}
+
+\begin{proof}
+Include the real place and write $f(x)\in\mathbb F_2$ for the
+exponent of $\chi(|x^2-2|)$. Use
+\[
+        C_i(z)=f(1+m_i z),\qquad D_i(z)=-f(-1+m_i z).
+\]
+For $i<j$ take $u=(m_i-m_j)/(m_i+m_j)$ and
+$c=1+(m_i+m_j)z/2$ in \eqref{eq:sqaffinequotient}.
+The discrepancy $E_{ij}$ is exactly the exponent of
+$\chi(|s/t|)$. For fixed rows, $|c|$ and hence the absolute
+value of the parameter $w$ tend to infinity at each place
+in question. Thus $s,t$ approach $1$, are eventually both
+positive and are distinct. If the assertion failed, all
+discrepancies would be eventually constant one, contradicting
+Proposition~\ref{prop:sqarrconst}.
+\end{proof}
+
+The argument applies to any number of binary tests when the
+vector of discrepancies is eventually constant on each edge.
+For arbitrary arrays with two or more tests, avoidance of zero
+does not imply this hypothesis.

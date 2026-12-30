@@ -1,0 +1,162 @@
+% Verification worker, 2026-12-30 13:13 UTC.
+% Supplement to pc-units and pc-triangle.
+\section{Translations with an even-order component}
+\label{sec:pcanti}
+
+Allow arbitrary finite abelian $G_p$. We keep the notation of
+Sections 1--3, using addition in the groups acting on $Z_p$.
+The conclusions of Lemma~\ref{lem:pcunits} through the
+surjectivity of $K(p)$ still hold. We replace the last assertion
+by a choice of a lift of $-1$ with potentially nonzero $G_p$
+component.
+
+Fix $j$ for the moment. For all sufficiently large $p$ choose
+$\widetilde t_p\in K$ with unit $-1$ at $p$, other units one,
+and fixing the $G_\ell$ coordinates for $\ell$ up to a threshold
+tending to infinity. Indeed by openness in the proof of the
+lemma this is possible by diagonal selection. Denote its
+$G_p$ component by $t_p$. No order assumption on the lift
+is used.
+
+The choices may be made independently of $j$. To see this
+include the unit coordinates at \emph{all} primes in a compact
+group $\mathcal G_*$ and use the annihilator $K_*$ of all
+characters evaluating at the prime generators to one outside
+a sparse set. It projects onto the full product of the unit
+groups as in Lemma~\ref{lem:pcunits}, by divergence in reduced
+progressions. Apply the same openness assertion to $K_*$ and
+make the choices there. For $p>j$ the lift obtained in this
+way projects into $K$. Indeed a character defining $K$ may
+be corrected by a character of the omitted units through $j$
+so that it defines $K_*$, and the correction is trivial on
+this lift. The finitely many undefined $t_p$ can be set to
+zero.
+
+For a fixed integral test use $f_p=l\cdot F_p$ as before,
+and put
+\[
+     J_p(z)=f_p(t_p z)+f_p(z),\qquad
+     a_p^*=1-\max_{w\in\mathbb F_p}\nu_p\{J_p=w\}.
+\]
+When $G_p$ is of odd order we can take $t_p=0$, in which
+case $a_p^*=a_p$. For example take the $2$-primary component
+of a lift of $-1$, which still projects to $-1$ and has zero
+component in every odd-order group.
+
+\begin{proposition}\label{prop:pcanti}
+If $\sum_p a_p^*/p=\infty$, the zero triangle assertion of
+Proposition~\ref{prop:pctriangle} holds with $a_p^*$ in place
+of $a_p$ in the truncation. The resulting restricted
+cancellation estimate \eqref{eq:pccut} is unchanged.
+\end{proposition}
+\begin{proof}
+For any fixed cylinders the selected lifts belong, for every
+large enough $p$, to the subgroup used for randomization.
+Multiply each of the three coupled lifts of $d,d,d^2$ by
+$\widetilde t_p$. The three group differences then have
+the form $g,h,g+h-t_p$ at frequencies $c,c,c/2$.
+Suppress $p$ on $f$ and form the three phases
+\[
+ \begin{aligned}
+ A&=e_p(c(f(z)+f(g z))),\\
+ B&=e_p(c(f((g-t_p)z)+f((g+h-t_p)z))),\\
+ C&=e_p((c/2)(f(z)+f((g+h-t_p)z))).
+ \end{aligned}
+\]
+Their means have exactly the required moduli, by invariance.
+The product $AB\overline C^{\,2}$ equals
+$e_p(c J_p((g-t_p)z))$. Thus
+\[
+   1-\left|\int e_p(cJ_p)\right|^2
+        \ll R_p(c,g)+R_p(c,h)+R_p(c/2,g+h-t_p).
+\]
+The left side is at most $4a_p^*$ and has mean at least
+$a_p^*$ for uniform $c\in\mathbb F_p^\times$. The very same
+truncation, second moment and cylinder argument proves the
+claim, and the cancellation proof only uses the truncated
+deficits.
+\end{proof}
+
+This covers some cases with even-order groups without any
+additional assumption on their homomorphisms. For the remaining
+tests suppose $\sum_p a_p^*/p<\infty$, choose $w_p$ realizing
+the maximum in the definition and replace $f_p$ by
+$f_p-w_p/2$, adding the corresponding constant character to
+the scalar term. Then
+\[
+          f_p(t_p z)=-f_p(z)
+               \quad\text{outside a set of measure }a_p^* .
+\]
+A discrepancy in lifting the halves at higher powers is
+irrelevant on the grids because of the vanishing successive
+probability of a repeated large prime factor. The remaining
+local integrals can be real and negative. Here is the extra
+information from a two-point test.
+
+\begin{lemma}\label{lem:pcreal}
+Let $P$ be the pro-$p$ group $1+p\Z_p$ and let $\kappa:P\to G_p$
+be a continuous homomorphism. For $d\in P$ with $v_p(d-1)=1$
+put $c=c(d)$ as in Section 3 and
+\[
+ D(d,b)=\int e_p\big(c(f_p(z)-f_p((b+\kappa(d))z))\big)\,d\nu_p(z),
+ \qquad
+ \Delta(b)=\Pr_z\{f_p(bz)\ne f_p(z)\}.
+\]
+The averages below use normalized Haar measure on this shell.
+For all $b\in G_p$,
+\begin{align*}
+ |\Im D(d,b)|&\le 2a_p^*,\\
+ \Delta(b)&\ll a_p^*+
+     \E_d R_p(c(d),t_p+b+\kappa(d)),\\
+ \E_d(1-|\Re D(d,0)|)&\ll a_p^*+
+     \E_d R_p(c(d),t_p+b+\kappa(d)).
+\end{align*}
+The constants are absolute.
+\end{lemma}
+\begin{proof}
+Translation by $t_p$ gives complex conjugation of the integrand
+except on a set of measure at most $2a_p^*$. Thus the first
+bound holds. The mean inside $R_p$ differs from $D(d,b)$ by
+at most $2a_p^*$, so $1-|\Re D(d,b)|\le R_p+4a_p^*$.
+Write $A(d,b;z)$ for the integrand in $D$. Its mean squared
+distance from the closer of the two constants $1,-1$ is
+$2(1-|\Re D(d,b)|)$.
+
+Set $g=b+\kappa(d)$ and $h=b+2\kappa(d)$. Then $2g-h=b$
+and $c(d^2)=c/2$. We have the exact identity
+\[
+ A(d,b;z)\,A(d,b;g z)\,
+      \overline{A(d^2,b;b z)}^{\,2}
+         =e_p\big(c(f_p(z)-f_p(b z))\big).
+\]
+On replacing both factors at $d$ by their common sign and
+the factor at $d^2$ by its sign the product is one. Thus the
+mean squared distance on the right from one is bounded by
+an absolute constant times the two mean squared sign errors.
+Averaging over $d$ gives the second inequality by uniformity
+of $c$, since squaring preserves the shell and the averaged
+left-hand error is $2p\Delta(b)/(p-1)$. Finally
+$|D(d,b)-D(d,0)|\le2\Delta(b)$ proves the last assertion.
+\end{proof}
+
+For the use of $\kappa$ in this lemma one can lift the
+pro-$p$ part of the local unit coordinate homomorphically
+through $K(p)$. Take the pro-$p$ part of a lift of a
+topological generator of $1+p\Z_p$ and use its $\Z_p$
+powers, then project to $G_p$.
+
+\subsection*{An example with surviving signs}
+
+Take $p\equiv3\bmod4$ and $G_p=\Z/2\times\mathbb F_p$ acting
+on itself with uniform measure. For the two coordinates of
+$\Gamma_p$ take the Legendre symbol of the unit part in
+additive notation and the Fermat quotient of that unit part.
+Here $t_p=(1,0)$. For
+$f_p(\epsilon,x)=(-1)^\epsilon \alpha_p x$ the centred
+relation under $t_p$ is exact. At a hit the two arguments
+differ by $(1,\psi_p(d))$, with
+$c(d)\psi_p(d)=-2\bmod p$. Consequently the local integral
+is $\cos(4\pi\alpha_p/p)$. Choosing $\alpha_p$ nearest to
+$p/4$ gives $-1+O(p^{-2})$. Thus an argument using only
+the moduli of these integrals leaves a possible sign, even
+when the error in the modulus is summable.

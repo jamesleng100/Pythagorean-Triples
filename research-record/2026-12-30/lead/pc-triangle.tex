@@ -1,0 +1,158 @@
+% 2026-12-30. A triangle argument in the infinite product.
+\section{A triangle of three local tests}
+
+Fix an integral Fourier test $l\in\Z^k$ and use
+$f_p=l\cdot F_p$ with values in $\mathbb F_p$. Put
+\[
+       a_p=1-\max_{s\in\mathbb F_p}\nu_p\{f_p=s\}.
+\]
+The case $\sum a_p/p<\infty$ will reduce to a fixed character.
+Here assume $\sum a_p/p=\infty$.
+
+For two points $\omega_i,\omega_j$ of $\Omega$ use a prime
+$p$ only if the valuations at both are zero and
+$v_p(U_{p,i}+U_{p,j})=1$. Call this a hit and then write
+\[
+       d=-U_{p,i}/U_{p,j},\qquad
+       c(d)=p(d+1)/(d-1)\bmod p\ \in\mathbb F_p^\times .
+\]
+This is $pu\bmod p$ when the two points come from $m,n$ in
+that order. Write $e_p(s)=e(s/p)$ using integral representatives.
+For a hit let
+\begin{align*}
+   R_p(c,g)&=1-\left|\int e_p\big(c(f_p(g z)+f_p(z))\big)
+                                              \,d\nu_p(z)\right|,\\
+   D_p(\omega_i,\omega_j)
+     &=\min\{a_p,R_p(c(d),g_{p,i}-g_{p,j})\}.
+\end{align*}
+Set $D_p=0$ on a miss. We make one further deletion. Write
+$M_{q,i}$ for the residue of the integer at vertex $i$ modulo
+$q$ (zero when the valuation is positive, the unit residue
+otherwise). Set $D_p=0$ also if
+\begin{equation}\label{eq:pcisolated}
+          M_{q,i}+M_{q,j}=0\bmod q
+                       \quad\text{for some }q\in N_p,\ q>j_0,
+\end{equation}
+where $j_0$ is the grid index, to distinguish it from a vertex
+index. The test is symmetric on exchanging
+the vertices, by invariance of $\nu_p$ and conjugation.
+The variables $D_p$ are measurable.
+Define the Borel graph
+\[
+        E=\{(\omega,\omega'):\ \textstyle\sum_{p>j_0}
+                       D_p(\omega,\omega')<\infty\},
+\]
+
+\begin{proposition}\label{prop:pctriangle}
+For three independent vertices of law $\lambda$, the
+probability that all three pairs belong to $E$ is zero.
+\end{proposition}
+
+\begin{proof}
+Fix any product of three cylinder sets of positive probability.
+The following estimates under conditioning on that product
+hold outside a sparse set of $p$, with constants depending
+only on $M$. First we show
+\begin{equation}\label{eq:pcfirst}
+       \E\sum_{i<j}D_p(\omega_i,\omega_j)\gg a_p/p .
+\end{equation}
+Take a threshold $Q_0$ large enough that $K(q)$ of
+Lemma~\ref{lem:pcunits} fixes all cylinder data for $q>Q_0$.
+Under the cylinder condition, even given the valuations,
+the units above $Q_0$ are jointly independent Haar. Indeed
+the symmetries at any finite list of these primes allow
+independent rotations there. Enlarge $Q_0$ so that the chance
+of any prime $q>Q_0$ having positive valuation at two vertices
+is below $1/4$. This is possible since before conditioning
+the union bound costs at most $3\sum_{q>Q_0}1/q^2$.
+Require $Q_0>10$.
+
+Omit the primes at most $Q_0$ and their neighbours, a sparse
+set by \eqref{eq:pcgraph} and symmetry. For all sufficiently
+large remaining $p$ we have probability at least $1/2$ of
+the valuation requirement just given and zero valuation at
+$p$ on all three vertices, by the unconditional bound $3/p$
+on the latter failure. With such valuations, for each
+$q\in N_p$ the conditional probability of any of the three
+deletions in \eqref{eq:pcisolated} is at most $3/(q-1)$.
+These events are independent across $q$. Thus avoiding all
+of them still leaves probability bounded below in terms
+of $M$ alone. Work on this event, which is preserved by
+the three $K(p)$ actions.
+
+Randomize each vertex by an independent Haar element of
+$K(p)$. This preserves the conditional law. For any fixed
+initial triple of valuation zero, we can first translate the
+three unit coordinates to one using elements of $K(p)$ without
+changing these randomized laws. Denote the resulting group
+values at $p$ by $b_1,b_2,b_3$. For any one pair the hit has
+probability $1/p$ under randomization. Given this hit its
+ratio is $-d$, with $d$ uniform on
+$\{d\in1+p\Z_p:v_p(d-1)=1\}$. Its group difference has law
+$b_i-b_j$ plus the $G_p$ component of a Haar lift of $-d$.
+A Haar lift means uniform probability on the coset of the
+kernel above the specified unit. This follows since the
+difference of two independent Haar elements is Haar.
+
+
+We couple the three separate conditional expectations given
+the respective hits. There is no demand that all three hits
+occur together. Use one $d$ as above, take two independent
+Haar lifts of $d$ over it, and for the third lift take their
+product. This is a Haar lift of $d^2$. Squaring preserves the
+law of $d$ on the specified set, and $c(d^2)=c(d)/2$.
+Multiply each lift by the element over $-1$ with zero $G_p$
+component. The group differences on edges $12,23,13$ thus have
+the form $g,h,g+h$ with frequencies $c,c,c/2$ respectively.
+Each edge has exactly its required marginal.
+
+For these data put $f=f_p$ and form three phases at $z$:
+\[
+   A=e_p(c(f(z)+f(g z))),\quad
+   B=e_p(c(f(g z)+f((g+h)z))),\quad
+   C=e_p\big((c/2)(f(z)+f((g+h)z))\big).
+\]
+Then $AB\overline C^{\,2}=e_p(2c f(g z))$. The mean square
+distance of a phase from its nearest constant of modulus one
+is twice its deficit $1-|\int A|$, and likewise for $B,C$.
+Approximating the product by the corresponding constant gives
+\[
+       1-\left|\int e_p(2c f)\right|^2
+           \ll R_p(c,g)+R_p(c,h)+R_p(c/2,g+h).
+\]
+The left side is also at most $4a_p$, by comparison with
+the phase at a most frequent value. Thus the bound persists
+up to an absolute factor if every term on the right is
+truncated at $a_p$. As $c$ is uniform on $\mathbb F_p^\times$,
+the mean on the left equals
+\[
+          \frac p{p-1}\left(1-\sum_s\nu_p\{f=s\}^2\right)
+                       \ \ge\ a_p
+\]
+by orthogonality. Restoring the hit probability proves
+\eqref{eq:pcfirst}.
+
+For two distinct sufficiently large primes $p,q$ the joint
+hit probability for any prescribed edges is at most
+$1/(pq)$ under the cylinder condition. Indeed randomize
+independently at both primes as above. Each group $K(p)$
+leaves every other unit fixed, and no valuation changes.
+Thus for any finite set $P$ of sufficiently large primes outside
+the excluded sparse set,
+writing $W=\sum_{p\in P}a_p/p$ and
+$D=\sum_{p\in P}\sum_{i<j} D_p(\omega_i,\omega_j)$, we have
+\[
+                \E D\gg W,\qquad \E D^2\ll W+W^2 .
+\]
+The second inequality uses the truncation by $a_p$.
+If $W\ge1$, Cauchy--Schwarz gives a positive lower bound,
+depending only on $M$, on the probability of $D$ exceeding
+a fixed positive multiple of $W$.
+
+If the proposition fails, the full sum of the three series
+is below some finite bound on a set of positive measure.
+By martingale convergence there is a product of cylinder
+sets on which that event has conditional probability as
+close to one as desired. Taking $W$ arbitrarily large in its
+tail contradicts the preceding uniform lower bound.
+\end{proof}

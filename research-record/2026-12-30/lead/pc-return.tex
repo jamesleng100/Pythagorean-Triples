@@ -1,0 +1,184 @@
+% 2026-12-30. Selection and cancellation.
+\section{Restricting the integers and returning to the cell}
+
+For any finite family of $t$ measurable symmetric graphs on a
+probability space having zero triangle probability, and any
+$0<\delta<1/2$, there is a measurable set of mass at least
+$\delta^t$ on which each graph has conditional edge probability
+at most $\delta$. Indeed if any graph has greater density,
+choose a vertex with neighbourhood of relative mass at least
+$\delta$ spanning zero density of that graph, by Fubini.
+Restrict to its neighbourhood and repeat. Previously removed
+graphs stay null, so there are at most $t$ restrictions.
+On $\Omega$ we can replace the set by a clopen cylinder $A$
+at the cost of lowering the mass to at least $\delta^t/2$
+and allowing conditional edge probabilities at most $2\delta$.
+This follows by approximation in measure by the clopen algebra.
+
+\subsection*{Cancellation for one of the restricted tests}
+
+Work along the subsequence at fixed grid index that gave
+$\lambda$. Restrict the integers independently to those whose
+data belong to $A$. Denote the resulting averages by $\E_A$.
+The retained proportion tends to $\lambda(A)$. Consider a
+test $l$ with divergent sum as in Section 3 whose graph has
+conditional edge probability at most $2\delta$ on $A$.
+For any one-bounded measurable arrays $a_m(x),b_n(x)$ on $X$,
+\begin{equation}\label{eq:pccut}
+ \limsup_N \left|\E_A\int a_m(x)b_n(x)
+ e\big(l\cdot(\xi(S_m z)(u)+\xi(S_n z)(u))\big)d\mu\right|
+                    \le (2\delta)^{1/4}.
+\end{equation}
+For now use the exact form \eqref{eq:pclabel}.
+
+Indeed write $R_{mn}(z)$ for the phase. By two applications
+of Cauchy--Schwarz the fourth power before limits is at most
+\[
+   \E_A\left|\int R_{mn}\overline{R_{m'n}}
+                     \overline{R_{mn'}}R_{m'n'}\,d\nu(z)\right|,
+\]
+with the four integers independent. To see this, first
+square at each $x$, applying Cauchy--Schwarz in $m$ to remove
+$a_m$, then square using Cauchy--Schwarz in $n,n'$ to remove
+the two $b$ factors. Integrate using Jensen's inequality and
+take absolute values after integration.
+
+Use a hit $p$ with $D_p>0$ at $m,n$ only if no
+$q\in\{p\}\cup N_p$ above the grid index divides any of the
+three other sums. Say it is retained in this case.
+By \eqref{eq:pcisolated} the coordinates $\mathcal I_p$ of each
+retained prime are disjoint from those of every other prime
+contributing to any of the four phases. Here we omit primes
+at most the grid index, since $u$ is integral there for
+$j\ge4$, also at two. The hit prime itself occurs only once.
+Thus the integral factors over the retained primes and the
+remaining coordinates. The factor at $p$ has modulus
+$1-R_p(c(d),g_{p,m}-g_{p,n})$, by changing the $p$-th state
+by $g_{p,n}$. The whole bound is consequently at most
+\[
+                  \E_A \exp\Big(-\sum_{p\ {\rm retained}}
+                                          D_p\Big).
+\]
+
+First use only retained primes in a fixed finite list.
+The bound for this list passes to the limit on four
+independent vertices of law $\lambda(\cdot\mid A)$.
+Indeed the divisibility checks at any finite set of primes
+are clopen. For each of our finitely many $p$, deleting tests
+at neighbours $q>Q$ changes the expectation by at most
+\[
+                 O_{j,A}\Big(\sum_{q\in N_p,\ q>Q}1/q\Big).
+\]
+This follows by counting on the original grid, since each
+sum is at most $4N$ and a single residue at $q$ costs at
+most $O_j(1/q)$ for $q\le4N$. Apply the same bound in the
+limiting law. The error tends to zero by \eqref{eq:pcgraph}.
+
+We check that on almost every quadruple with first pair
+outside $E$, the retained sum diverges. We may use the
+unrestricted law since the restriction is absolutely continuous.
+Fix the first pair. Each fixed prime $q$ is a neighbour of
+only finitely many hits almost surely, by the finite expectation
+bound $\sum_{p\in N_q}1/p$. In particular the hits having
+a neighbour at most $10$ may be dropped. For each remaining
+hit with $D_p>0$, conditional on the first pair, the probability
+of retention is bounded below by a constant depending only
+on $M$. Indeed the two fresh vertices have independent uniform
+integer residues at every prime above $j$. At each relevant
+$q$ the three other sums cost at most $3/q$ in probability,
+independently across $q$. The required product is bounded
+below since the sum of reciprocals is at most $1+M$.
+
+If the unthinned sum diverges, the retained sum thus has
+positive conditional probability of diverging. For finite
+partial sums the expectation is at least a constant times
+the available sum, which also bounds the random sum from
+above. This gives a fixed positive probability of exceeding
+any prescribed threshold. But divergence is a tail event
+of the independent residues of the two fresh vertices.
+Changing finitely many of them affects only finitely many
+hits by the neighbour observation. Hence the conditional
+probability is one by the zero-one law.
+
+Now let the finite prime list increase to all primes in
+the limiting bound. Only the event $E$ for the first two
+vertices can contribute, and it has probability at most
+$2\delta$ after restriction. This proves \eqref{eq:pccut}.
+
+\subsection*{Proof of Theorem~\ref{thm:pcmain}}
+
+Write $B_{m,n}=\one_C(S_m x)\one_C(S_n x)$.
+Take a continuous function $0\le\rho\le1$ on $\mathbb T^k$
+supported in $U$ with constant Fourier coefficient
+$\kappa>0$ and nonnegative summable Fourier coefficients.
+Use the convolution of a continuous bump near zero with its
+reflection, suitably normalized. Take a finite Fourier
+truncation of uniform error below $\kappa/4$.
+Choose $\delta>0$ so small that
+$(2\delta)^{1/4}<\kappa\mu(C)^2/4$.
+
+At fixed $j$ take a subsequence along which the lower limit of
+the unrestricted mean of $B_{m,n}\rho(\xi(S_m z)(u)+\xi(S_n z)(u))$
+is attained, then pass further to get $\lambda$.
+Use Section 3 and the selection above for all terms of the
+truncation with divergent sum. Thus $t$ is fixed independently
+of $j$ and the lower bound $\delta^t/2$ on $\lambda(A)$ is
+uniform. The total absolute contribution from these terms on
+the restricted grid is at most $(2\delta)^{1/4}$ in the limit,
+since the sum of Fourier coefficients is $\rho(0)\le1$.
+
+For each remaining term the character $l\cdot\xi(z)$ differs
+almost surely from one fixed character by an element of $E_1$.
+Indeed take a most frequent residue at each prime. The expected
+reciprocal sum of primes of disagreement is $\sum a_p/p<\infty$.
+Use these fixed residues with the constant $l\cdot\eta$.
+By the first estimate in Section 1 the random $E_1$ error
+may be removed in successive mean. The same holds for the
+extra errors allowed in the theorem. To justify this before
+restriction, the point $S_m x$ has the same law for each $m$,
+so integrate the fixed-character estimate by bounded
+convergence, with reverse Fatou at the inner upper limit.
+After restriction the cost increases by at most a fixed
+factor because the retained proportions are bounded below.
+The same proof applies to $S_n x$.
+
+
+With fixed character $\alpha$ the phase becomes
+$e(2\alpha(u))$. If $\alpha\notin E_1$, use the second
+estimate of Section 1, including the cylinder indicators in
+the two separate weights at each $x$, then normalize. If
+$\alpha\in E_1$ the term gives the mean of $B_{m,n}$ up to
+vanishing successive error. All its multipliers are
+nonnegative. In particular the constant term contributes
+at least $\kappa\mu(C)^2$ by integrating the square of the
+restricted mean of $\one_C(S_m x)$.
+
+After the truncation error, which costs at most $\kappa/4$
+times the restricted mean of $B_{m,n}$, we retain a
+successive lower bound of at least $\kappa\mu(C)^2/2$ on
+the restricted grids. Since the original integrand is
+nonnegative, restoring the two proportions gives a strictly
+positive lower bound on the full grids. This proves the
+theorem.
+\hfill$\square$
+
+\subsection*{Scope}
+
+One may also use compact inverse limits of finite abelian
+groups of odd order acting continuously on compact metric
+probability spaces. Indeed approximate each finite-valued
+$F_p$ in probability, with error at most $1/p^2$, by a
+function invariant under an open subgroup. Average continuous
+approximants to its level indicators over a sufficiently small
+open subgroup and choose the largest average. This gives
+the approximation by uniform continuity and density in $L^1$.
+Use the quotient of the coordinate space by that subgroup.
+The errors give only an $E_1$ change almost surely.
+
+The odd order hypothesis was used to lift $-1$ without
+changing the $p$-th group value. If the lift acts by an
+involution on $Z_p$ reversing the signs of $f_p$, the
+triangle of Section 3 can have zero deficits even when $f_p$
+is far from constant. Our proof does not cover arbitrary
+even-order actions or an arbitrary common source of the
+coordinates.

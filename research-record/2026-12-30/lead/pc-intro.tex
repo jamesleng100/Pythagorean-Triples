@@ -1,0 +1,132 @@
+% 2026-12-30. Recurrence for nonlinear functions of prime coordinates.
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype}
+\usepackage{enumitem,xcolor,hyperref}
+\definecolor{deepblue}{HTML}{184975}
+\hypersetup{colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+ pdftitle={Recurrence for nonlinear functions of prime coordinates}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\one}{\mathbf1}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\PP}{\mathscr P}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\hs}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/e931a29c5871e5674fba208b291543d3196561d8/hyperbola.pdf}{[H]}}
+\newcommand{\mx}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/f8e0eabbcb809694cc5ad85e413e6ba87ebb6194/rational-mixing.pdf}{[M]}}
+\newcommand{\ff}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/5566715c72c76ea2b8f3b352e8149f54c7c5efaf/affine-four.pdf}{[A]}}
+\newcommand{\pp}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/d9cbd5af592c399781aa554046a8a640662b1352/relative-poles.pdf}{[P]}}
+\title{Recurrence for nonlinear functions of prime coordinates}
+\author{Research draft prepared with OpenAI Codex}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let the positive rationals act on a product of probability
+spaces through finite abelian groups of odd order on the
+individual coordinates. Consider an additive character of
+the rationals whose first residue at each prime depends
+measurably on a prescribed set of coordinates. These sets
+may overlap subject to a bound on a sum over primes. We prove a simultaneous return for sums
+of these characters evaluated at $(m-n)/(m+n)$. A triangle
+identity makes the pairs on which cancellation can fail into
+a triangle-free graph. The local shifts can depend on the same
+integers at all primes. We account for this dependence using
+conditional distributions of unit residues. The proof places
+no degree bound on the coordinate functions. We also treat
+some even-order groups and identify the problem with signs
+that remains for the others.
+\end{abstract}
+
+\section{The phase return}
+
+Write $D=\Q_{>0}^\times$, $L=\operatorname{Hom}(\Q,\mathbb T)$,
+$\mathbb T=\R/\Z$ and $e(t)=\exp(2\pi i t)$. The subgroup
+$E_1$ consists of the characters representable by real and
+finite adelic coordinates whose finite coordinates are in
+$p\Z_p$ outside a sparse set, meaning a set of primes of finite
+reciprocal sum. We use the independent uniform grid
+\[
+ m,n\in I_{N,j}=[N,(1+1/j)N]\cap(1+j!\Z),\qquad
+      u=\frac{m-n}{m+n}.
+\]
+Successive limits take $N\to\infty$ then $j\to\infty$,
+with upper limits for nonnegative errors.
+Our other ingredients are the two estimates for $e(\xi(u))$
+at the beginning of
+\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/b7dfeade46c7e760ce09ed94cecfd10eaa58ef95/diagonal-returns.pdf}{[D]},
+proved in \hs, Corollary 3.3 and Theorem 4.3. For fixed
+$\xi\in E_1$ the phase tends to one in successive mean.
+For $\xi\notin E_1$ it has mean tending to zero at each
+fixed $j$, uniformly with arbitrary one-bounded weights in $m$
+and $n$ separately.
+
+Let $(Z,\nu)$ be a countable product of standard probability
+spaces on each of which $D$ acts by measure-preserving maps
+through a finite abelian group of odd order. For each odd prime
+$p$ choose a set of indices $\mathcal I_p$. Write $(Z_p,\nu_p)$ for the
+subproduct on $\mathcal I_p$ and $z_p$ for the corresponding projection.
+We allow overlaps, assuming only
+\begin{equation}\label{eq:pcgraph}
+   N_p=\{q>2\text{ prime}:q\ne p,\ \mathcal I_p\cap \mathcal I_q\ne\varnothing\},
+                \qquad \sup_p\sum_{q\in N_p}1/q=M<\infty .
+\end{equation}
+For example every prime in $(2^{2^i},2^{2^{i+1}}]$ can use
+one common coordinate, with distinct coordinates for distinct
+intervals. The bound follows by partial summation for primes.
+
+It suffices to work with finite $\mathcal I_p$. Indeed each finite-valued
+function below can be approximated by one on finitely many of
+its coordinates with error probability below $1/p^2$. The total
+change to the character is $E_1$-valued almost surely and
+\eqref{eq:pcgraph} is preserved. Write $G_p$ for the product
+of the acting groups in $\mathcal I_p$ and $\Gamma_p:D\to G_p$ for the
+combined homomorphism. Use addition in $G_p$ and write $g z_p$
+for its action. Fix $k\ge1$. Take measurable functions
+$F_p:Z_p\to\mathbb F_p^k$ and an arbitrary constant vector
+$\eta\in L^k$. For $z\in Z$ use the vector of labels
+\begin{equation}\label{eq:pclabel}
+    \xi(z)(q)=\eta(q)+\sum_{p>2}
+                   \{q\,\widetilde F_p(z_p)\}_p
+                               \quad(q\in\Q),
+\end{equation}
+with any measurable integral $p$-adic lifts of the residues.
+The braces denote the $p$-adic fractional part modulo one,
+taken coordinatewise. Only primes dividing the denominator
+can contribute. Here the summation is in $\mathbb T^k$.
+
+\begin{theorem}\label{thm:pcmain}
+Let $(X,\mu,S)$ be any probability-preserving dilation system
+having $Z$ as a factor. For every measurable $C\subset X$ with
+$\mu(C)>0$ and every neighbourhood $U$ of zero in $\mathbb T^k$,
+\[
+ \liminf_j\liminf_N\Pr_{m,n,x}
+  \{S_m x,S_n x\in C,\quad
+    \xi(S_m z)(u)+\xi(S_n z)(u)\in U\}>0.
+\]
+Here $z$ is the image of $x$ in $Z$. One can change $\xi$
+by an arbitrary measurable vector of $E_1$-valued functions
+on the extension.
+\end{theorem}
+
+Combined with [D], Theorem 7.1, this gives the two diagonal
+colour matches at one additive extension over a base fixed by
+translations, whenever the fibre spectra are supported on
+countably many classes as in \eqref{eq:pclabel} on the same
+product. Indeed a finite list of these labels forms one vector.
+This includes the examples in [D], Section 5, with all
+polynomials replaced by arbitrary functions. Rational multiples
+of labels and their translates by fixed dilations still have
+this form modulo $E_1$. For rational multiplication, the
+finitely many denominator primes can be absorbed into $E_1$.

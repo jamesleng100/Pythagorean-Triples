@@ -1,6 +1,6 @@
 # Files saved on 2026-12-30 UTC
 
-The 511 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
+The 519 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
 Each directory identifies the research role. The two retrospective notes concern the previous day.
 
 ## 02:00 UTC
@@ -573,4 +573,12 @@ Each directory identifies the research role. The two retrospective notes concern
 | 13:02:17 | [`verification/187-affine-sums.tex`](verification/187-affine-sums.tex) | 24082 |
 | 13:04:35 | [`verification/189-local-diagonal.tex`](verification/189-local-diagonal.tex) | 10518 |
 | 13:06:56 | [`lead/di-intro.tex`](lead/di-intro.tex) | 7302 |
+| 13:10:25 | [`lead/pc-units.tex`](lead/pc-units.tex) | 3733 |
+| 13:13:24 | [`simplification/squares-array-constants.tex`](simplification/squares-array-constants.tex) | 4940 |
+| 13:13:26 | [`verification/190-antipodal.tex`](verification/190-antipodal.tex) | 6557 |
+| 13:14:31 | [`lead/pc-triangle.tex`](lead/pc-triangle.tex) | 6725 |
+| 13:15:04 | [`lead/pc-return.tex`](lead/pc-return.tex) | 8827 |
+| 13:15:05 | [`lead/pc-even.tex`](lead/pc-even.tex) | 1198 |
+| 13:15:05 | [`lead/pc-intro.tex`](lead/pc-intro.tex) | 6463 |
+| 13:15:29 | [`verification/191-sign-reduction.tex`](verification/191-sign-reduction.tex) | 4868 |
 
