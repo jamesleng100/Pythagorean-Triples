@@ -33,7 +33,9 @@ are needed only on fixed classes.
 \begin{lemma}\label{lem:sqdensitymiddle}
 Let $f$ be a real additive homomorphism supported
 on $S_5$, with
-$\sum_{p\in S_5}\min(1,|f(p)|^2)/p=\infty$.
+\[
+               \sum_{p\in S_5}\min(1,|f(p)|^2)/p=\infty .
+\]
 Then for every fixed $B<\infty$,
 \[
       \sup_{d\in\mathbb R} X^{-1}
@@ -80,3 +82,183 @@ then enlarging it gives, for each real $t$,
            \sum_{p\in S_3}
              \frac{|e(uf(p))G(t-\log p)-G(t)|^2}{p-1}\le1 .
 \end{equation}
+
+On primes $1\bmod8$ we have $f(p)=0$. For any two
+real $t,t'$ and $0<\delta<1$ there are arbitrarily
+large integers $k$ such that both intervals
+$[k+t,k+t+\delta]$ and $[k+t',k+t'+\delta]$
+contain logarithms of primes $p,p'$ respectively,
+both $1\bmod8$, with
+\[
+    |G(t-\log p)-G(t)|<\delta,\qquad
+    |G(t'-\log p')-G(t')|<\delta .
+\]
+Indeed by the prime number theorem in progressions
+each interval has reciprocal prime mass $\gg_\delta1/k$.
+For each of the two tests the exceptional primes have
+finite reciprocal sum by \eqref{eq:sqdensitymiddlebessel}.
+Thus the failed $k$ have finite harmonic sum.
+The two shifted arguments are within $\delta$ of
+each other, so uniform continuity and passage to
+$\delta\to0$ give $G(t)=G(t')$. Now
+\eqref{eq:sqdensitymiddlediv} and
+\eqref{eq:sqdensitymiddlebessel} force this constant
+to be zero. This proves the claim for $D$.
+
+Majorize $\mathbf1_{[-B,B]}$ by a constant times
+$\exp(-x^2)$ and use Fourier inversion on its
+translate by $d$. Taking absolute values inside
+the Fourier integral removes $d$. The claim for
+almost every $u$ and dominated convergence give the
+lemma.
+\end{proof}
+
+\subsection{Tight errors on prescribed classes}
+
+Let $f$ vanish outside $S_*$ and suppose
+\[
+                      \sum_p\min(1,|f(p)|^2)/p<\infty.
+\]
+Fix a prime set $P$ containing 2 as in
+Section~\ref{sec:sqdensityinverse}. On any fixed
+permitted class with modulus $m$, put
+\[
+       d_i(X)=\sum_{\substack{p\notin P,\ p\le X^\xi\\
+                                      |f(p)|\le1}}
+                         f(p)\int_{\mathbb Z_p^2}v_p(Q_i)
+\]
+for a fixed $0<\xi\le10^{-3}$. Then the random variables
+\begin{equation}\label{eq:sqdensitytight}
+             f(Q_i(z))-\sum_{p\in P}f(p)v_p(Q_i(z))-d_i(X)
+\end{equation}
+are tight under $\mathbb E_m$, with a common asymptotic
+bound on tails for all such classes. This means that
+for every positive tolerance the bound on the values
+can be chosen independent of the modulus and class,
+then $X$ sufficiently large depending on the class.
+
+Indeed remove all nonprescribed prime factors above
+$X^{1-\beta}$ at cost $O(\beta)+o(1)$ as in
+\eqref{eq:sqvupper}. For $|f(p)|\le1$ the assertion
+now follows from \eqref{eq:sqvsecond} with its bounded
+quadratic norm. The primes with $|f(p)|>1$ have finite
+reciprocal sum, so all sufficiently large ones can
+be discarded with arbitrarily small cost by
+\eqref{eq:sqvgrid} below the cutoff. The finitely
+many left outside $P$ have tight valuations by the
+same estimate. The constants are independent of
+the class in the stated order. Also $d_1=d_2$, since
+the endpoint forms interchange under $n\mapsto-n$.
+
+It follows that for any $h$ satisfying the square
+condition on $S$ but failing it on $S_*$,
+\begin{equation}\label{eq:sqdensitydiscard}
+             \mathbb E_m{\bf1}_{|\Delta_h|\le B}\to0
+                                  \qquad(B<\infty)
+\end{equation}
+on every fixed class. Indeed subtract the multiple
+of the logarithm on $S$ given by the condition, at
+bounded displacement cost, and split the residual
+on $S_*$ into $f$ supported on $S$ and $f'$ supported
+on $S_5$. For the first part the displacement differs
+from the deterministic $2d_1(X)-2d_3(X)$ by a tight
+error on this fixed class, by \eqref{eq:sqdensitytight}
+and $a_1+a_2=2$. In the second part the displacement
+is $-2f'(Q_3(z))$ up to the contributions at common
+coordinate factors. More precisely at a prime in
+$S_5$ both endpoint valuations equal
+$2v_p(\gcd(m_1,n_1))$ for $z=(m_1,n_1)$, since $2$
+is a nonsquare. These corrections are tight for
+each fixed class. The unrestricted lattice has
+$\Pr(\gcd(m_1,n_1)>L)\ll1/L$ on this sector by
+summing over common divisors, hence so does the
+fixed class up to a fixed factor. The claim follows
+from Lemma~\ref{lem:sqdensitymiddle} on the disk,
+which dominates the smooth weight on a fixed class
+up to a fixed factor. No independence from the tight
+errors is needed.
+
+\subsection{Forcing the remaining directions}
+
+Suppose given a finite sublist of homomorphisms $h_j$
+satisfying the square condition on $S_*$. Subtract
+the corresponding multiple of the logarithm from
+each and denote the residuals on $S_*$ by $f_j$,
+set to zero elsewhere. Each has a nonzero value
+at some prime of $S_*\setminus P_0$. Take a finite
+set $F$ outside $P_0$ containing one such witness
+for each $j$, and assign each prime $p\in F$ once
+to any slot $i(p)$ with $p\in S_{i(p)}$.
+
+We claim that there is a smaller open sector such
+that, for any $B<\infty$ and $\epsilon>0$, a finite
+list of classes extending the prescribed one and
+supported on $P=P_0\cup F$ has the following property.
+At every large $X$ some class satisfies
+\begin{equation}\label{eq:sqdensityforce}
+          \mathbb E_m{\bf1}_{\min_j|\Delta_{h_j}|\le B}
+                                                        <\epsilon
+\end{equation}
+for the smooth weight on this smaller sector. The
+claim for an empty list of homomorphisms is interpreted
+without any tests and needs no additional primes.
+
+Choose positive real numbers $u_p$ so that on a fixed
+smaller sector each
+\[
+                    L_j(a)=\sum_{p\in F}a_{i(p)}u_p f_j(p)
+\]
+is bounded away from zero. Indeed avoid finitely
+many hyperplanes at an interior slope and shrink by
+continuity. If there are $d$ indices take $d+1$
+distinct positive integers $b$, and shrink further
+so that for each $j$ the ranges of $b L_j(a)$ are
+separated by some fixed margin $\delta>0$ for
+different $b$. For large fixed $K$ use a class for
+each $b$ with exact valuations $\lfloor K b u_p\rfloor$
+in the assigned slots at $p\in F$ and all other
+slots units there. These classes exist by simple
+root lifting. On any such class the proposed
+displacement is
+\[
+                K b L_j(a)+D_j(X)
+                       \quad\text{up to a tight error},
+\]
+where $D_j(X)$ is the deterministic
+$2d_1(X)-2d_3(X)$ calculated for $f_j$. The common
+tightness bound is independent of $K,b$, by
+\eqref{eq:sqdensitytight}, the bounded logarithmic
+cost, rounding and fixed valuations on $P_0$.
+For each $j$ at most one $b$ can make the display
+before errors smaller in modulus than $K\delta/3$
+somewhere on the sector. Thus one $b$ avoids all
+these tests. Choose $K$ sufficiently large in terms
+of $B,\epsilon$ and use tightness on this finite
+list of classes to get \eqref{eq:sqdensityforce}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:sqrealvectormiddle}]
+Suppose the conclusion fails with bound $B$. Apply
+\eqref{eq:sqdensityforce} to all indices satisfying
+the square condition on $S_*$. On each class of the
+resulting list \eqref{eq:sqdensitydiscard} holds for
+all indices satisfying it on $S$ alone. Hence if there
+is no other index we obtain a contradiction by taking
+$\epsilon$ small. If one index remains, its homomorphism
+$h$ fails the square condition on $S$. For each
+$\epsilon>0$ the finite list just constructed therefore
+gives \eqref{eq:sqdensitygood} for this $h$ with
+tolerance $2\epsilon$ for all sufficiently large $X$.
+The prime support $P$ and weight $W$ are fixed throughout.
+Theorem~\ref{thm:sqdensityinverse} gives the square
+condition even on $S_*$, a contradiction.
+\end{proof}
+
+The same proof allows all but one of the indices to
+satisfy either the square condition on $S_*$ or the
+conclusion \eqref{eq:sqdensitydiscard} on every fixed
+class. For the recurrence applications to the height,
+the list refers to the selected homomorphisms in the
+simultaneous escape step. In particular one may use
+the theorem when every selected homomorphism satisfies
+the square condition on $S$ and has completely
+arbitrary values on $S_5$.
