@@ -230,3 +230,227 @@ to one with $\ell^\circ$ tending to one. Their normalized
 eigenfunctions would contradict Lemma~\ref{lem:dec30fibre-gap}.
 This proves the result.
 \end{proof}
+
+\subsection{A replacement for compact smoothing}
+
+\begin{lemma}\label{lem:dec30gapsmooth}
+In Lemma~\ref{lem:dec30smooth}, replace $D$ by any countable
+abelian acting group. In place of compactness of the pair
+operator assume the following. Each marginal maps to a common
+compact metrizable abelian group $Z$ with Haar measure,
+and the pair law is dominated by a constant times the law
+obtained by taking $z+t,z$ as above and then sampling the
+two fibres independently. Assume the distribution $\nu$ of
+$t$ satisfies the conclusion of Lemma~\ref{lem:dec30high}.
+Then the same conclusion as in Lemma~\ref{lem:dec30smooth}
+holds.
+\end{lemma}
+
+\begin{proof}
+Use the lifted operator $M$ of Lemma~\ref{lem:dec30smooth}.
+We must obtain an invariant nonzero square-integrable kernel
+$k(b,b',g(g')^{-1})$ for the first system. The case of the
+second is identical, using the reflected law of $t$.
+
+\smallskip
+\emph{Averaging an almost maximizing pair.}
+Suppose no such kernel exists. For the skew action $U_q$
+on the first system including the frame, any fixed vector
+$F$ there and any finite-dimensional subspace $V$ of the
+base $L^2$ space, we have, along a F\o lner sequence $E_j$,
+\[
+       \mathbb E_{q\in E_j}\|(P_V\otimes1)U_q F\|_2^2\to0 .
+\]
+Indeed the kernel of $P_V\otimes1$ has finite squared integral
+with respect to two independent base points and counting
+in the relative frame $g(g')^{-1}$. Conjugation by the skew
+action is unitary on this kernel space. Its F\o lner averages
+converge to zero by the mean ergodic theorem and the assumption
+of no invariant vector. Test with $F$ of finite frame support
+using Cauchy--Schwarz on each of finitely many pairs of
+coordinates. For general $F$ use the operator norm bound one.
+
+Choose unit vectors $F,G_0$ on the two systems with
+\[
+                  |\langle M G_0,F\rangle|>\rho\|M\| .
+\]
+Form the direct sums of their respective skew translates for
+$q\in E_j$, divided by $\sqrt{|E_j|}$, denoted $F_j,G_j$.
+Use $M$ on each summand. The pairing is unchanged by intertwining.
+Their pointwise squared norms in the frame and sum coordinates
+tend to one in $L^1$ of each base, by the ergodic theorem on
+the base applied to the original squared norms. Here mean
+convergence in $L^1$ follows by truncation from the $L^2$
+mean ergodic theorem. Truncate radially at one, changing
+the pairing by $o(1)$. We still have
+\begin{equation}\label{eq:dec30horiz}
+                 \|(P_V\otimes1) F_j\|_2\to0
+\end{equation}
+for every fixed finite-dimensional base subspace $V$.
+
+\smallskip
+\emph{Finite Fourier approximations.}
+By disintegration we may represent each base as a factor of
+$Z\times[0,1]$ with product measure, preserving the $Z$-coordinate.
+For instance sample its conditional probability by a uniform
+variable using a Borel embedding into the interval.
+Lift the functions and the marked kernel to these products.
+The lifted operator has the same norm, since it first projects
+onto functions of the original system. Assertion
+\eqref{eq:dec30horiz} persists by projecting each of the finitely
+many tests back to that system.
+
+Write the nonnegative marked density as
+$k_a(z,t,x,y)$ relative to $dz\,d\nu(t)\,dx\,dy$ and counting
+on the mark $a\in G$. It is bounded, with integral one.
+The mark acts by a fixed permutation of the frame indices.
+Approximate this density to arbitrary $L^1$ accuracy by
+the following operations.
+\begin{enumerate}
+\item Remove all but finitely many marks.
+\item Take conditional expectations in $x,y$ onto finite
+partitions of the two intervals.
+\item Convolve in $z$ with a nonnegative trigonometric polynomial
+of integral one from an approximate identity on $Z$.
+\end{enumerate}
+The last operation is available by taking squared moduli of
+trigonometric polynomials approximating a square root of a
+continuous approximate identity, then normalizing.
+Each operation preserves nonnegativity and does not increase
+operator norm. Indeed the first uses pointwise domination,
+the second composes with two orthogonal projections, and the
+third averages simultaneous translations of the input and
+output base points. The $L^1$ error controls the pairing
+error against $F_j,G_j$ by their pointwise unit bounds,
+including their frame and direct sum coordinates.
+
+Denote the resulting operator by $M_0$. Use the Fourier basis
+of $Z$, indexed by $\Lambda=\widehat Z$. The operator has
+only finitely many diagonals in these indices, since $z$
+appears with a fixed finite list of frequencies.
+Each matrix block is a finite sum of fixed frame permutations
+and maps between the finite partition spaces, with scalar
+coefficients obtained by integrating fixed functions of $t$
+against a character times $\nu$. On translating both indices
+of a block by $\alpha\in\Lambda$, the change is exactly the
+insertion of $\overline{\alpha(t)}$ in the integrand. Here
+the output point is $z+t$, the input point $z$.
+
+For any fixed finite set $Q\subset\Lambda$ and any $\epsilon>0$,
+the compression of $M_0$ to the Fourier indices $\alpha Q$
+in both domain and range has norm at most
+$\rho\|M_0\|+\epsilon$ for all but finitely many $\alpha$.
+Otherwise take escaping $\alpha$ and a weak star limit of
+$\overline{\alpha(t)}$ in $L^\infty(\nu)$.
+On translating back to $Q$, the compressed operators converge
+in norm by the finite description of the blocks.
+The limiting operator is the compression of $M_0$ with this
+weak star limit inserted into its kernel. Its norm is at
+most $\rho\|M_0\|$ by pointwise domination and the bound in
+the hypothesis. This is a contradiction.
+
+\smallskip
+\emph{Summing the compressions.}
+If $\Lambda$ is finite, the finite partition spaces and
+\eqref{eq:dec30horiz} immediately give vanishing of the
+pairing with $M_0$. Otherwise choose $Q$ a sufficiently
+invariant finite F\o lner set for all the diagonals of $M_0$.
+Write $P_{\alpha Q}$ for Fourier restriction, also restricting
+to the relevant finite partition space on each side. Then
+\[
+ \frac1{|Q|}\sum_{\alpha\in\Lambda}
+       \langle M_0P_{\alpha Q}G_j,P_{\alpha Q}F_j\rangle
+\]
+differs from $\langle M_0G_j,F_j\rangle$ by at most $\epsilon$.
+Indeed each diagonal at displacement $\lambda$ occurs with
+weight $|Q\cap\lambda Q|/|Q|$. Each diagonal has norm at most
+$\|M_0\|$ by orthogonality in the Fourier indices.
+The finitely many exceptional compressions contribute $o(1)$
+by \eqref{eq:dec30horiz}. On the others use the compression
+bound and Cauchy--Schwarz, observing that each frequency
+occurs $|Q|$ times. We conclude that
+\[
+       \limsup_j|\langle M_0G_j,F_j\rangle|
+                     \le \rho\|M_0\| .
+\]
+Letting the approximation error tend to zero contradicts
+the initial choice of $F,G_0$. An invariant nonzero kernel
+therefore exists. As in Lemma~\ref{lem:dec30smooth}, truncate
+its squared absolute value at one and normalize to obtain
+the required marked law.
+\end{proof}
+
+\subsection{Completion of the matrix argument}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dec30gap}]
+It remains to establish the matrix assertion. Take the same
+limiting relation table as in Theorem~\ref{thm:dec30matrix}.
+Its first two bases have law $\xi$. Since $[r]$ is tight,
+their $Y$-coordinates satisfy $y_1=T_{s(u)}y_2$ for a unique
+$u\in A$ almost surely, by freeness. The restriction to this
+graph, on disintegrating over $y_2=y$, has mass $p_u$ and,
+after moving the first point back by $T_{1/s(u)}$, has pair
+operator $L_{u,y}$. This follows exactly by testing the
+coset-restricted averages as in Lemma~\ref{lem:dec30fibercompact}.
+In particular we discard $p_u=0$.
+
+Restrict again to fixed positive rank and finite families of
+subspaces at each of the first two slots, using the invariant
+conditional mass cutoffs of Theorem~\ref{thm:dec30matrix}.
+Do this separately on each graph. These events are invariant
+under $D$ before disintegration, so their conditional masses
+given $y_2$ are constant almost surely. On disintegrating,
+take the $H$-ergodic components of the two finite extensions,
+as in that proof. After moving the first point back, transport
+its subspace back by $h(s(u),\cdot)$ as well. This change of
+coordinates intertwines the $H$-actions by the cocycle identity.
+The pair of finite extensions with the marked isomorphism now
+satisfies Lemma~\ref{lem:dec30gapsmooth}. Indeed its projection
+to $B_y^2$ is dominated by a constant times the pair with
+operator $L_{u,y}/p_u$. This pair is relatively independent
+over the rotation points. On the finite extensions the same
+domination, with a larger constant, follows using the uniform
+positive conditional masses of the finitely many points of
+each extension over its base.
+
+We explain why the subspaces spanned on a fibre are the
+ones needed for actual equations. Before disintegrating define
+$L_b$ as the sum of all the subspaces of positive conditional
+probability at the two legs given their respective base
+points. This field is $D$-invariant. In the preceding construction
+at $y$, the images of the second slot clearly exhaust the
+corresponding subspaces for almost every $b$ over $y$ upon
+taking the countable union of graphs and cutoffs.
+For the first slot the same holds after moving it back.
+Indeed the joint law of its point and subspace on each
+restricted graph is unchanged under $T_{1/s(u)}$ and the
+corresponding linear transport, by $D$-invariance of the
+restriction. Disintegrate this equality over its own base point.
+Thus for almost every $y$, the sum of all the resulting
+subspaces at $b$ is exactly $L_b$ on that fibre.
+The spanning and frame construction of
+Theorem~\ref{thm:dec30matrix} now gives the gauge of
+Lemma~\ref{lem:dec30gauge} on $L_b$ for $q\in H$ on almost
+every $B_y$.
+
+As in that theorem, in the original sequence of actual equations
+we can discard a negligible set so that both legs and hence
+all three inputs belong to $L$.
+Restrict the gauge on each $B_y$ to $J$ and use the induced
+system \eqref{eq:dec30induced}. Its no-atom assertion is
+Lemma~\ref{lem:dec30fiberatom}, inherited on the subbundle
+by measurable truncation. In the gauge just obtained, used
+on every copy of $B_y$, the induced cocycle at time $q$
+belongs to $\sigma(j(q))$ times a fixed finite set on the
+right. Indeed $\theta(q,u)/j(q)$ has only finitely many
+values, and $\sigma$ has finite right defects. The image
+of $q\mapsto\sigma(j(q))$ modulo the finite commutator
+subgroup has finite defect. Thus the same ordinary arithmetic
+used at the end of Theorem~\ref{thm:dec30matrix} applies to
+the induced system. Transfer the conclusion back to the
+original times by prescribing the three cosets modulo $J$
+as in Theorem~\ref{thm:dec30relative}. Integrating the result
+contradicts a positive fraction of counterexamples.
+The nonergodic case is as before.
+\end{proof}
+

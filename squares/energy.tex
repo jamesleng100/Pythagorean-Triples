@@ -31,12 +31,12 @@ then
 \begin{align}
  (9-\gamma)a^2+\gamma\|h_3\|_2^2 &\le 6a,
                      &\gamma&=2001/1000, \label{eq:cubeavoid}\\
- a&\le \tfrac9{16}+\tfrac32\|1_E-h_4\|_2^2 .
+ a&\le \tfrac12+\tfrac12 d(13^4)\le \tfrac12+\|1_E-h_4\|_2^2 .
                     &&\label{eq:fourthavoid}
 \end{align}
 Thus for sets of integers unchanged by multiplication by cubes
 a sufficient density is $4/7$. For sets unchanged by multiplication
-by fourth powers any density strictly above $9/16$ suffices.
+by $13^4$ alone any density strictly above $1/2$ suffices.
 All upper densities here may be taken along any one multiplicative
 F\o lner sequence.
 \end{theorem}
@@ -145,37 +145,28 @@ $9$ in place of $\gamma$. This gives \eqref{eq:cubeavoid}.
 If $h=1_E$ and $a>0$, then
 $a\le (6-\gamma)/(9-\gamma)<4/7$.
 
-\paragraph{An inequality on sixteen entries.}
-Take $h=h_4$ and form the analogous array with indices modulo
-four. Again every triangle sum is at most two. With binary
-entries there can be at most nine ones. In fact, a row with
-four ones forces the next to be empty and the previous to have
-at most two ones. The fourth row then has at most three ones
-unless the previous row is empty too. If every row has at most
-three ones, two successive rows cannot both have three.
-Ten ones would require row sizes $3,2,3,2$ in cyclic order.
-If a row of size three misses column $c$, its successor of
-size two must occupy $c-1,c$. So the next row of size three
-must miss $c-1$. Repeating gives a contradiction modulo four.
-
-For general entries, independently round each to one with
-probability equal to its value, and to zero otherwise.
-Remove one point from every full triangle in the rounded
-array, taking the union of the removals. The bound just proved
-therefore gives
+\paragraph{A single fourth power.}
+The fourth-power estimate uses just the row
+$(1,239,169)$, with $1+239^2=2\cdot 169^2$ and $169=13^2$.
+In particular we can take $u=169$ and $v=239$ here, using $1$
+as the anchor. More generally for any $u,v\in D$, put
+$\eta=\mu(E\cap E_u\cap E_v)$. Then
+\begin{equation}\label{eq:twostep}
+             2a-1\le 2\eta+d(u^2).
+\end{equation}
+Indeed $M=E\cap E_u$ meets $E_v$ in measure $\eta$.
+It meets $E_{uv}$ in measure at most $\eta+d(u^2)$, since
+replacing $E$ by $E_{u^2}$ gives a translate of the original
+intersection. Consequently
 \[
-       \sum h_{ij}\le 9+\sum h_{ij}h_{i+1,j}h_{i,j+1}.
+  \mu(M)\le 2\eta+d(u^2)+\mu(E_v^c\cap E_{uv}^c)
+          =2\eta+d(u^2)+1-2a+\mu(M).
 \]
-For $x,y,z\in[0,1]$ with $x+y+z\le2$ one has
-\[
-     2xyz\le x(1-x)+y(1-y)+z(1-z).
-\]
-Indeed with $s=x+y+z$ the difference is
-$(1-s)(s-2)+2(1-x)(1-y)(1-z)$, nonnegative for $1\le s\le2$.
-For $s\le1$ use $(1-x)(1-y)(1-z)\ge1-s$.
-Every point occurs in three triangles, so integration gives
-\eqref{eq:fourthavoid} since $\int h(1-h)=\|1_E-h\|_2^2$.
-This part already works for any single nonconstant progression.
+This proves \eqref{eq:twostep}. Finally
+$2d(13^4)=\|(I-T_{13^4})(1_E-h_4)\|_2^2
+\le4\|1_E-h_4\|_2^2$. Under the single invariance, the upper
+density of successful multipliers for this particular row is
+at least $a-1/2$ by correspondence.
 
 \paragraph{Checking the two bounds.}
 In the directory \texttt{checks} the files \path{square_cube_energy.txt} and
@@ -209,4 +200,5 @@ accumulated cost reaches the target leaves no complete branch.
 For the cubes the target is $160080$ at total weight $80000$.
 For fourth powers it is $8$ at total weight $98$.
 Run \texttt{make check-energy} for both checks.
+
 

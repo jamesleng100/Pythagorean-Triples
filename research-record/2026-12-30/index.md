@@ -35,10 +35,10 @@ Each directory identifies the research role. The two retrospective notes concern
 | 02:50:42 | [`verification/13-matrix-audit.md`](verification/13-matrix-audit.md) | 12580 |
 | 02:52:16 | [`simplification/relative-pair.tex`](simplification/relative-pair.tex) | 8345 |
 | 02:54:07 | [`simplification/quasi-pair.tex`](simplification/quasi-pair.tex) | 12380 |
-| 02:57:40 | [`simplification/matrix-gap.tex`](simplification/matrix-gap.tex) | 10278 |
 | 02:57:41 | [`lead/order_inputs.py`](lead/order_inputs.py) | 2142 |
 | 02:57:41 | [`lead/order_search.cpp`](lead/order_search.cpp) | 3489 |
 | 02:57:41 | [`lead/order_weights.py`](lead/order_weights.py) | 2126 |
 | 02:57:52 | [`verification/14-prime-exponent.tex`](verification/14-prime-exponent.tex) | 21169 |
 | 02:58:15 | [`lead/finite-orders.md`](lead/finite-orders.md) | 3494 |
+| 02:58:41 | [`simplification/matrix-gap.tex`](simplification/matrix-gap.tex) | 20959 |
 
