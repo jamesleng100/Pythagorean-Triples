@@ -1,6 +1,6 @@
 # Files saved on 2026-12-30 UTC
 
-The 292 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
+The 293 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
 Each directory identifies the research role. The two retrospective notes concern the previous day.
 
 ## 02:00 UTC
@@ -327,6 +327,7 @@ Each directory identifies the research role. The two retrospective notes concern
 | 08:29:14 | [`lead/sparse-weyl.tex`](lead/sparse-weyl.tex) | 9173 |
 | 08:29:27 | [`lead/sparse-hom.tex`](lead/sparse-hom.tex) | 7737 |
 | 08:29:42 | [`verification/122-sparse-lift-audit.md`](verification/122-sparse-lift-audit.md) | 8613 |
-| 08:30:22 | [`lead/sparse-factor.tex`](lead/sparse-factor.tex) | 14104 |
 | 08:30:22 | [`lead/sparse-lists.tex`](lead/sparse-lists.tex) | 9905 |
+| 08:32:29 | [`lead/sparse-factor.tex`](lead/sparse-factor.tex) | 17536 |
+| 08:32:31 | [`simplification/squares-real-vector-endpoint-profiles.tex`](simplification/squares-real-vector-endpoint-profiles.tex) | 37763 |
 
