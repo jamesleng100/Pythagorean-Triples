@@ -54,9 +54,10 @@ theorem difference_nilpotent (hp : p.Prime) (f : AddAut A) {e : ℕ} (hf : f^(p^
     (fun a => f a - a)^[p^e] x = 0 := by
   let v : killed p A := ⟨x,hx⟩
   have hv : v ≠ 0 := fun h => hn (congrArg Subtype.val h)
-  letI : Nontrivial (killed p A) := ⟨v,0,hv⟩
-  letI : Fact p.Prime := ⟨hp⟩
-  letI : CharP (AddMonoid.End (killed p A)) p := by
+  haveI : Nontrivial (AddMonoid.End (killed p A)) :=
+    ⟨1,0,fun he => hv (congrArg (fun j : AddMonoid.End (killed p A) => j v) he)⟩
+  haveI : Fact p.Prime := ⟨hp⟩
+  haveI : CharP (AddMonoid.End (killed p A)) p := by
     apply (CharP.charP_iff_prime_eq_zero hp).mpr
     rw [← nsmul_one]
     apply AddMonoidHom.ext
@@ -67,8 +68,9 @@ theorem difference_nilpotent (hp : p.Prime) (f : AddAut A) {e : ℕ} (hf : f^(p^
     apply AddMonoidHom.ext
     intro w
     apply Subtype.ext
-    rw [restrictKilled_pow,hf]
-    rfl
+    have hw := restrictKilled_pow f w (p^e)
+    rw [hf] at hw
+    exact hw
   have h₀ : (restrictKilled p f - 1) ^ (p^e) = 0 := by
     rw [sub_pow_char_pow_of_commute p e (Commute.one_right _),he,one_pow,sub_self]
   change (fun a => f a - a)^[p^e] v.val = 0

@@ -123,3 +123,10 @@ import Pythagorean.OperatorProblem
 import Pythagorean.OperatorEscape
 import Pythagorean.CentralDifference
 import Pythagorean.Primary
+import Pythagorean.PrimeActive
+import Pythagorean.PrimaryReduction
+import Pythagorean.ProjectiveProblem
+import Pythagorean.Intertwiner
+import Pythagorean.PairModule
+import Pythagorean.DefectRange
+import Pythagorean.OperatorRestriction

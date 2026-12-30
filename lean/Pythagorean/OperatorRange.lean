@@ -34,7 +34,6 @@ theorem CentralKernel.right_div (hk : CentralKernel σ R) (ha : Adjusts l m) (b 
   refine ⟨C,fun q => hC _ ?_⟩
   obtain ⟨d,hd,h⟩ := hB q
   refine Finset.mem_image.mpr ⟨d,hd,?_⟩
-  change σ d * (σ b)⁻¹ = _
   rw [h,map_mul,map_inv,map_mul,map_mul,mul_inv_rev]
   calc
     _ = σ d * (σ b)⁻¹ * (σ (m q) * (σ (m q))⁻¹) := by rw [mul_inv_cancel,mul_one]
