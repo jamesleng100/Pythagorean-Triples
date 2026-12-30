@@ -1,0 +1,121 @@
+\begin{lemma}\label{lem:ldreplace}
+Write $z$ for the lattice point and $x=z/N$. Let $f_i$ be
+completely multiplicative phases, allowed to vary with $N$.
+We permit a fixed congruence restriction on $z$, meaning any
+nonempty union of residue classes, and a fixed bounded Riemann
+integrable weight in $x$.
+\begin{enumerate}
+\item If one $f_i$ has sums $o(N)$ on every fixed residue class
+intersected with any interval in $[\lfloor CN\rfloor]$, the
+weighted average of $\prod_i f_i(L_i(z))$ is $o(1)$. This
+includes a fixed aperiodic phase.
+\item Suppose for each phase and each fixed modulus, on each
+residue class the sums on all subintervals agree with the sums
+of its own residue average up to $o(N)$. Here the residue average
+is taken on that class in $[\lfloor CN\rfloor]$. Then the
+product average is $o(1)$ for weights of integral zero.
+If moreover for each phase the residue averages at every
+fixed modulus agree with its full interval mean up to $o(1)$,
+the unweighted average is the product of the means up to $o(1)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Designate a slot satisfying the residue-average condition.
+We can replace its phase in the product by its residue averages
+at some fixed modulus to arbitrarily small error.
+Indeed approximate the weight by polygonal steps. Replace
+the other phases by interval and residue tests as in
+Lemma~\ref{lem:atomic}. For fixed residue restrictions use
+additive characters and approximate the residue phases on the
+input box in normalized $L^1$ by boundedly many Fourier modes
+on the ambient prime group, by rounding the frequencies and
+approximating the bounded remaining frequencies on that box.
+Earlier periodic replacements can simply be left among the
+tests, by expanding them into congruence restrictions.
+Take a common modulus for the cells and restrictions. Fix one
+input variable so that the other has nonzero coefficient on
+the designated form. On each cell and residue class this form
+runs through boundedly many arithmetic progressions of step the
+modulus times the absolute coefficient. Use residue averages at
+this enlarged modulus and undo the other approximations. This
+is allowed since all their bounds were uniform in the bounded
+designated test.
+
+If the residue averages are $o(1)$ this proves the first
+assertion. For the second replace all slots in turn with each
+modulus chosen after the earlier ones. Only periodic tests
+remain, so the result follows by Riemann sums.
+\end{proof}
+
+\begin{lemma}[Logarithmic drift]\label{lem:torusdrift}
+For a compact metrizable abelian group $G$ let $v_N:D\to G$
+be arbitrary homomorphisms. On a subsequence there is one
+continuous homomorphism $\alpha:\mathbb R\to G$ such that
+\begin{equation}\label{eq:jointperiod}
+ \big(v_N(L_i(z))-\alpha(\log L_i(x))\big)_{i\le d}
+\end{equation}
+is asymptotically independent of $x$, also under any fixed
+congruence restriction on $z$. Precisely, any continuous
+test of this tuple has average $o(1)$ against any fixed bounded
+Riemann integrable weight in $x$ of area mean zero.
+\end{lemma}
+\begin{proof}
+For each $\xi\in\widehat G$ and Dirichlet character $\chi$,
+form $f_N(n)=\xi(v_N(n))\chi(n)$. By diagonal extraction
+assume pointwise limits $f$ and limits
+\[
+ B(s)=\lim_N\frac1{e^sN}\sum_{n\le e^sN} f_N(n)
+\]
+for all real $s$. The dual is countable and rational $s$
+suffice, since the limits are Lipschitz with constant two.
+For each $s$ orthogonality of the centered divisibility
+indicators gives
+\begin{equation}\label{eq:driftbessel}
+ \sum_p\frac{|B(s)-f(p)B(s-\log p)|^2}{p}\le1 .
+\end{equation}
+Indeed on $[\lfloor e^sN\rfloor]$ these indicators at finitely
+many primes have limiting squared norms $(1-1/p)/p$ and
+cross terms zero. Take limits in Bessel's inequality, using
+multiplicativity for the sum on multiples of $p$.
+
+Suppose $B(s_0)\ne0$. For any fixed $s,h$ there are arbitrarily
+large primes $p,q$ with $\log(q/p)$ as close as desired to $h$
+and arbitrarily small errors in \eqref{eq:driftbessel} at $p$
+for $s,s_0$ and at $q$ for $s+h,s_0+h$. Indeed the bad sets
+have finite reciprocal sum. Successive windows of any fixed
+small log-width near integers $j$ and $j+h$ each have reciprocal
+mass $\gg 1/j$ by the prime number theorem. Thus there are
+arbitrarily large $j$ with good primes in both windows.
+By uniform continuity the vectors
+$(B(s),B(s_0))$ and $(B(s+h),B(s_0+h))$ therefore agree
+up to a common unit phase, on taking a limit of
+$f(q)/f(p)$. Hence
+\[
+ B(s+h)=B(s_0+h)B(s)/B(s_0),\qquad |B(s_0+h)|=|B(s_0)|.
+\]
+It follows that $B(s)=B(0)e^{its}$ for some real $t$, and
+\eqref{eq:driftbessel} gives $\sum_p |f(p)-p^{it}|^2/p<\infty$.
+
+For the $\xi$ giving some nonzero $B$, the exponents are
+independent of the Dirichlet twist and satisfy every integral
+relation among these $\xi$. Indeed multiply the corresponding
+prime approximations, then raise to a common power killing the
+Dirichlet characters. The prime estimate after
+\eqref{eq:halaszbound} forces the resulting exponent to vanish.
+Extend the exponents additively to $\widehat G$ by divisibility
+of $\mathbb R$. By duality $\xi(\alpha(s))=e^{it(\xi)s}$
+defines a continuous homomorphism $\alpha$.
+
+By partial summation, $\xi(v_N(n))n^{-it(\xi)}$ satisfies
+the residue-average condition of Lemma~\ref{lem:ldreplace}.
+Indeed for every Dirichlet twist the limiting complex measure
+of $n/N$ on bounded intervals before removing the power has
+density a constant times $x^{it(\xi)}$, possibly zero.
+Removing the power leaves a constant density up to an overall
+phase depending on $N$. These estimates are uniform over
+subintervals by boundedness. Divide out common divisors and
+expand in Dirichlet characters to treat any residue class.
+Apply Lemma~\ref{lem:ldreplace}(2) to each character of the
+tuple in \eqref{eq:jointperiod}, absorbing constant factors
+from $N^{it(\xi)}$. Continuous approximation gives the result.
+\end{proof}

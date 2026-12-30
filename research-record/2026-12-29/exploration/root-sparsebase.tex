@@ -1,0 +1,425 @@
+\section{Bases with finite orbits away from summable prime sets}
+\label{sec:sparsebase}
+
+There is a relative extension in which two different factors
+appear. Let $M(X|B)$ hold. Write $\beta$ for the law of $B$.
+Suppose for almost every $b$ that
+\begin{equation}\label{eq:sparsebase}
+          D\longrightarrow D/\operatorname{Stab}(b)
+                 \quad\text{has the finite-value property}.
+\end{equation}
+This includes arbitrary invariant bases, actions on $B$ with
+almost surely finite orbits, and bases on which only primes in
+a fixed summable set act nontrivially. In the last example
+orbits can be infinite. No ergodicity of $X$ is required.
+
+Choose a measurable invariant summable set of primes $S_0(b)$
+so that the $D(S_0(b)^c)$-orbit of $b$ is finite. Indeed test
+finite lists in $D$ in a fixed enumeration until the subgroup
+they generate modulo $\operatorname{Stab}(b)$ is finite and
+contains the images of all primes outside a summable set.
+Take the primes missed by this subgroup for $S_0$. All tests
+are measurable and invariant since $D$ is countable abelian.
+Write $c$ for the finite orbit so obtained, $C$ for this
+factor, and $\gamma$ for its law. Finite sets can be enumerated
+in a fixed Borel order. The conditional probability of $b$
+over $c$ is uniform. Indeed for each $q\in D$ use invariance
+on the families where $q$ is supported off $S_0$. These times
+act transitively on each indicated orbit. Put
+\[
+   A_c=D(S_0(c)^c),\qquad
+   H_c=\{q\in A_c:T_q b=b\text{ for all }b\in c\}.
+\]
+All stabilizers in $A_c$ of members of $c$ equal $H_c$, of
+finite index there. The component $X_c$ with measure
+$\mu_c=|c|^{-1}\sum_{b\in c}\mu_b$ is an $A_c$-system.
+
+For each fixed finite homomorphism $\pi$ on $D$, use on $X_c$
+the field $\mathcal Z_{\pi,c}$ of Section~\ref{sec:localtests}
+with $S\supseteq S_0(c)$. Thus the test lists transform by
+pure square powers under the integers in $J(\pi,S,d)$.
+Allow repetitions, empty lists and bounded variable length.
+Use the further field
+\[
+              \mathcal Z_{\mathrm{all},c}
+                  =\bigvee_{\pi}\mathcal Z_{\pi,c}.
+\]
+This last join is taken separately on each $X_c$.
+
+\begin{theorem}\label{thm:sparsebase}
+Under \eqref{eq:sparsebase} and $M(X|B)$ the following hold.
+\begin{enumerate}
+\item The finite quotient approximation and joint convergence
+of Theorem~\ref{thm:ordinaryconv} hold for the ordinary scalar
+integrals on $X$.
+\item For a bounded $f$ in any one position, ordinary scalar
+mean square vanishes against all bounded partners if and only if
+\begin{equation}\label{eq:sparseweak}
+  \text{for each fixed }\pi,\quad
+       f|_{X_c}\perp L^2(\mathcal Z_{\pi,c})
+                     \quad\text{for almost every }c.
+\end{equation}
+\item For the ordinary mean of the squared $L^2(B)$ norm of
+the conditional correlation the corresponding criterion is
+\begin{equation}\label{eq:sparsestrong}
+       f|_{X_c}\perp L^2(\mathcal Z_{\mathrm{all},c})
+                     \quad\text{for almost every }c.
+\end{equation}
+The same criterion holds with conditioning on $C$.
+\end{enumerate}
+Each criterion is orthogonality to a factor, the least sufficient
+one for that error. In \eqref{eq:sparseweak} the exceptional null
+set is allowed to depend on $\pi$. There can be uncountably many
+homomorphisms to a single finite group.
+\end{theorem}
+
+We give the proof in steps. For a slot $i$ we divide all
+arguments by $P_i$ and use $r'_j=P_j/P_i$, so $r'_i=1$.
+The anchored integrals are
+\[
+      C_b(m,n)=\int \prod_j T_{r'_j} f_j\,d\mu_b,\qquad
+      C_c(m,n)=|c|^{-1}\sum_{b\in c} C_b(m,n) .
+\]
+Their integrals over the base give the original scalar integral.
+Their mean squares over the base give the corresponding conditional
+mean squares since the change of anchor just translates the base
+point by $P_i$.
+
+\subsection{Coinduction on one fibre}
+
+For almost every $b\in c$ the $H_c$-action on the fibre
+$(X_b,\mu_b)$ coinduces a $D$-system with
+$M(\cdot|\mathbf0)$. Here are details including the use of the
+moving stabilizers. Put $H=H_c$. On independent copies of
+$X_b$ indexed by $D/H$ take representatives $s_u$ for the
+cosets, $s_1=1$, and define
+\[
+       (R_q x)_u=T_{q s_u/s_{qu}}x_{qu}.
+\]
+The times on the right belong to $H$ and the rule gives a
+measure-preserving action by cancellation. On restriction to
+$H$ this is the diagonal action.
+
+Take $r,r'$ as in \eqref{eq:M2}. For any fixed $t\in D$ and
+bounded $f,g$ with $\mathbb E(f\mid B)=0$, the same estimate
+gives
+\[
+   \int \mathbb E_{r,r'}
+       \left|\int T_{tr/r'} f\cdot g\,d\mu_b\right|^2
+                  d\beta(b)\longrightarrow0 .
+\]
+Indeed use $T_t f$ and translate the conditional integral by
+$1/r'$. Pass to a common subsequence giving convergence for
+almost every $b$ on a countable generating algebra, centred
+over $B$ in the first slot, and all $t\in D$.
+
+On any such fibre this yields \eqref{eq:M2} along the
+subsequence for the coinduced system with trivial base.
+For products on finitely many coordinates, take a centred
+factor in the first product at coordinate $u$. A nonzero
+integral after translating this product by $r/r'$ requires
+that coordinate to meet one of finitely many coordinates $v$
+of the second product. Its contribution is then bounded by a
+constant times the displayed inner integral with $t=s_u/s_v$.
+Use independence and sum the finitely many squared bounds.
+The countable algebra suffices by bounded approximation on
+the individual fibre.
+
+This subsequential estimate forces the spectral measure of
+every centred test on the coinduced system to give zero mass
+to every coset of $\mathscr P$. Otherwise project to one such
+coset by Lemma~\ref{lem:Hfactor} to get a nonzero bounded
+centred $F$ there. By Lemma~\ref{lem:finitecells}, after
+phase corrections the $R_r F$ can be put into a bounded number
+of cells with arbitrarily small mean squared distance from
+representatives. Hence two independent samples have absolute
+inner product at least $\|F\|_2^2/2$ with probability bounded
+below, by restricting to good points of the same cell.
+This contradicts the subsequential estimate. It follows that
+$M(\cdot|\mathbf0)$ holds in full. Also every subgroup of $H$
+admissible in $D$ acts ergodically on $X_b$, by applying the
+ergodicity assertion of Proposition~\ref{prop:ordchart} to the
+identity coordinate.
+
+\smallskip
+\noindent\emph{Projection to the identity coordinate.}
+On $X_b$ let $\mathcal Z_b^*$ be generated by the same lists
+as in $\mathcal Z_{\mathrm{all},c}$, requiring the acting
+subgroup to be contained in $H$. The projection onto $X_b$
+of the ordinary factor of the coinduced system belongs to
+$L^2(\mathcal Z_b^*)$. To check this it suffices to test a
+generator, rephased and lifted to a finite set in $L_S$ by
+Section~\ref{sec:ordinaryconv}, enlarging $S$ to contain $S_0(c)$
+and restricting the subgroup $J$ to lie inside $H$. We may
+always use finite-index subgroups of $D(S^c)$ here since any
+finite quotient there extends to $D$. The conditional law
+$\kappa_x$ of a uniform choice from the set given the identity
+coordinate is an equivariant kernel under $J$.
+
+As in Lemma~\ref{lem:atomdilation}, the atoms of $\kappa_x$
+of mass at least any positive rational threshold give finite
+sets in the definition of $\mathcal Z_b^*$ by evaluation at
+one. They recover the atomic contribution. For the remaining
+diffuse part $\nu_x$, integrate the difference law of two
+independent draws to give a measure $\sigma$ on $L_S$.
+It is invariant under square dilations by $J$ and gives no
+mass to zero. If $t(1)$ has finite order dividing $d$, then
+almost surely $dt=0$. Indeed the event
+$\{dt(1/n^2)=0\}$ is contained in $\{dt(1)=0\}$ with equal
+measure for each $n\in J_+$, and these denominators suffice
+for $R_S$. The group of points killed by $d$ is finite since
+$R_S/dR_S$ is finite. The difference measure has no atoms,
+so $t(1)$ is irrational almost surely. The argument for
+\eqref{eq:ordfreq} gives
+\[
+    \int\left|\int e_1\,d\nu_x\right|^2d\mu_b(x)
+                   =\int e_1\,d\sigma=0 .
+\]
+This proves the projection assertion.
+
+\subsection{Convergence at fixed base points and after integration}
+
+For each typical $b$ the two numerator ratios have tight
+cosets modulo $H$. Restrict to prescribed cosets
+$r'_j\in t_j H$ with $t_i=1$. On this event the anchored
+integral $C_b(m,n)$ is a scalar integral of the coinduced
+system. In fact use $f_i$ on the identity coordinate. At
+position $j\ne i$ put a test on coordinate $u=t_j^{-1}H$,
+namely $T_{1/s_u} f_j$ restricted to $X_b$. The coinduced
+formula gives exactly $T_{r'_j} f_j$ on the identity coordinate
+after translation. These prescriptions do not require different
+partner coordinates. The coset indicators are approximable by
+finite quotient tests by the argument in
+Theorem~\ref{thm:ordinaryconv}. Truncating to finitely many
+cosets and applying that theorem proves the finite quotient
+approximation for $C_b$ itself. In particular the approximation
+holds jointly at any finite list of typical base points.
+If $f_i|_{X_b}\perp L^2(\mathcal Z_b^*)$, the mean square of
+$C_b$ tends to zero by the projection assertion and
+Theorem~\ref{thm:ordminimal}.
+
+For clarity, integration over $b$ preserves finite quotient
+approximation even though the possible quotients are uncountable.
+Normalize the tests to be bounded by one. Approximate
+$\int C_b\,d\beta(b)$ by the empirical mean of $L$ independent
+samples of $b$. At every $N$ the expected triangular mean
+squared error is at most $1/L$. This error converges for
+almost every list of samples. Indeed expand the square, use
+joint convergence at pairs of typical points, and use bounded
+convergence on terms still integrated over $\beta$. Hence
+some fixed finite sample has limiting error at most $2/L$.
+Approximate those finitely many arrays by finite quotient
+tests. This proves item 1, including joint convergence and
+independence of fixed slope intervals as before.
+
+
+\subsection{The signed limits on a finite orbit}
+
+Fix a typical $c$. First observe the equality
+\begin{equation}\label{eq:sparsefull}
+         L^2(\mathcal Z_{\mathrm{all},c})
+                      =\bigoplus_{b\in c}L^2(\mathcal Z_b^*),
+\end{equation}
+with the uniform weights. For one direction restrict a list to
+each fibre after intersecting the subgroup with $H_c$. For
+the other direction extend a list to the remaining fibres by
+the empty list. In either case the further finite quotient
+of the group supported off $S$ can be included in the choice
+of $\pi$. In particular \eqref{eq:sparsestrong} implies the
+vanishing in item 3, by the coinduced calculation at each $b$,
+bounded convergence and Jensen's inequality.
+
+For $t_i=1$ and $t_j\in D$ fixed, write
+\[
+  E_t=\{r'_j\in t_j A_c\text{ for all }j\},\qquad
+                   u_j=r'_j/t_j .
+\]
+On $E_t$ we can evaluate the following expressions entirely
+on $X_c$. We claim that the limits
+\begin{equation}\label{eq:sparsepart}
+  \lim_N\mathbb E_N 1_{E_t}\,W
+       \int_{X_c}\prod_j T_{u_j}g_j\,d\mu_c
+\end{equation}
+exist for all bounded tests on $X_c$ and all local $W$ with
+$\pi$, with the integrand set to zero off $E_t$. Moreover
+these limits vanish for all $t,W$ and all partners of $g_i$
+if and only if $g_i\perp L^2(\mathcal Z_{\pi,c})$.
+
+First split each $u_j$ into cosets of $H_c$ and use
+coinduction on each of the finitely many fibres. Explicitly
+for $u_j\in a_j H_c$ take coordinate $v=(t_j a_j)^{-1}H_c$
+and the test $T_{1/(t_j s_v)}g_j$ restricted to $X_b$.
+The time $1/(t_j s_v)$ belongs to $A_c$. As before,
+Theorem~\ref{thm:ordinaryconv} proves existence. By the
+projection to the identity coordinate, also valid at any
+coordinate by translation, one may project each $g_j$ onto
+$\mathcal Z_{\mathrm{all},c}$. Here we used
+\eqref{eq:sparsefull} and the fact that translations in $A_c$
+carry the fibre fields $\mathcal Z_b^*$ into one another.
+
+The span argument of Section~\ref{sec:localtests} and
+\eqref{eq:localsym} apply on $X_c$. We specify the details
+affected by the finite orbit. Each group $J=J(\pi,S,d)$
+acts ergodically on each of its orbits of fibres with the
+normalized measure, since $J\cap H_c$ acts ergodically on
+each fibre. In the shape argument the least common multiple
+of the orders can therefore take only finitely many values.
+Use a common multiple and split again into invariant pieces
+for the smaller group to arrange fixed counts, using the
+empty list off the piece in question. In lifting and
+symmetrizing lists take $S\supseteq S_0(c)$ throughout.
+In products of lists use the joint counting measures,
+integrated over $X_c$, in place of the probability laws
+times the fixed sizes. These finite measures are invariant
+under the same common powers, which is all the argument for
+\eqref{eq:localsym} needs. This gives that formula for the
+projection from the full list span onto $\mathcal Z_{\pi,c}$.
+
+We verify that this symmetrization in position $i$ leaves
+\eqref{eq:sparsepart} unchanged. Use three lists on a common
+$L_S$ with common finite quotient $\eta$ of $D(S^c)$ as in
+Section~\ref{sec:localtests}. Write $u_j=l_j v_j$ with
+$l_j$ the $S$-part, so $l_j\in A_c$ on $E_t$, and
+$v_j\in D(S^c)$. Choose $k\ne i$. By invariance under
+$T_{1/v_k}$ the three times can be taken as
+\[
+                        l_j(v_j/v_k).
+\]
+For fixed $l_j$ the frequency calculation now uses the
+labels $\eta(v_j/v_k)$ and the exponents $(v_j/v_k)^2$.
+The latter vector has entries proportional to
+$P_j^2/(t_j l_j)^2$. Thus the same rational subspace test
+holds identically or at only finitely many slopes, and the
+remaining residue tests depend on local data. The $l_j$
+can be truncated as before. The event $E_t$ itself is a
+limit of local conditions. Given the local data, the
+$\pi$-labels and the cosets modulo $A_0$, the two labels
+with $j\ne k$ are independent uniform in those cosets.
+Indeed they are the labels of $P_j/P_k$ multiplied by
+known factors, with $\eta$ extended by one on $S$.
+Translating just the label at $i$ by an element of $A_0$
+does not change the limit. Formula~\eqref{eq:localsym}
+and bounded approximation in one slot at a time now give
+the claimed sufficiency.
+
+For necessity take any generating list for $\mathcal Z_{\pi,c}$
+with \eqref{eq:ordirr} on its invariant support, of fixed
+length there, extended by the empty list. As in
+\eqref{eq:ordchoose} take integers $t_j$ such that
+$r'_j\in t_j J$ simultaneously on a set of positive upper
+density. The indicator of this event is approximable by
+local tests with $\pi$ and the event is contained in $E_t$.
+Use the two partners $g_j=G_{\epsilon_i\epsilon_j t_j^2}$.
+On this event we have $u_j=q_j/q_i$ with $q_j\in J_+$.
+Multiplying all times by $q_i$ is allowed on $X_c$.
+The diagonal is exactly $\langle g_i,G_1\rangle$ and the
+off-diagonal terms have vanishing mean absolute value, by
+the ordered pair proof in Theorem~\ref{thm:ordminimal}
+on the normalized support. This proves the claim about
+\eqref{eq:sparsepart}.
+
+
+\subsection{Localizing the tests on the base}
+
+Fix $\pi$. Suppose the global scalar signed averages vanish
+against every local test with $\pi$ and all bounded partners.
+For a fixed choice of $t$ and bounded global tests $g_j$,
+put $g_i=f$. We show that \eqref{eq:sparsepart}, evaluated
+on their restrictions, vanishes for almost every $c$.
+
+In each partner position use $T_{1/t_j}g_j$ as global test.
+In one such position include inside $T_{1/t_j}$ a further
+bounded multiplier $a(c)$ on the base. On $E_t$ this
+multiplies the integrand by $a(c)$ since $u_j$ fixes $c$.
+To impose $E_t$, first impose $v_p(r'_j/t_j)=0$ just for
+$p\in S_0(c)$ up to a fixed cutoff, for both partners.
+This is a finite sum of local conditions after splitting
+according to the subset of primes in question, a splitting
+which can be inserted in a partner since $S_0$ is $D$-invariant.
+For fixed $c$ the upper limiting probability of an omitted
+condition failing tends to zero with the cutoff by
+Lemma~\ref{lem:conc}, once past the primes of the fixed $t_j$.
+Reverse Fatou gives the same assertion after integration.
+Consequently the integral of \eqref{eq:sparsepart} against
+every $a(c)$ is zero, by bounded convergence. This proves
+the desired vanishing almost everywhere.
+
+Take countably many choices of $t$, local indicators, and
+partners from a bounded generating algebra on $X$ with
+rational complex coefficients. The restrictions are dense
+for the individual conditional laws by the monotone class
+theorem. By the $L^2$ bound for changing a single test in
+\eqref{eq:sparsepart} and truncation of valuations, the
+vanishing holds simultaneously for all the tests there
+outside a single null set for this $\pi$. The component
+criterion gives \eqref{eq:sparseweak} for this $\pi$.
+
+Conversely assume that condition for the fixed $\pi$. At
+each typical $c$ split both ratios $r'_j$ into cosets of
+$A_c$. Apply the component criterion on each pair of cosets
+with partners $(T_{t_j} f_j)|_{X_c}$. The cosets are tight,
+so this proves vanishing against the local test after
+averaging on $X_c$, and integration over $c$ proves the
+global assertion. Finally, vanishing against all finite
+quotient tests is equivalent to vanishing in scalar mean
+square by item 1, since one can approximate the conjugate
+of the scalar array by such tests. This proves item 2.
+
+If the conditional mean square given $C$ vanishes for all
+partners, then for almost every $c$ the mean square of
+$C_c$ vanishes for all partners in the countable family,
+by convergence at the fixed component and bounded convergence.
+For each such $c$ impose any $E_t$ and any bounded weight.
+Cauchy--Schwarz gives simultaneous vanishing, without a
+choice of null sets depending on the weight. The countable
+family after the fixed shifts by $t_j$ still restricts to
+a dense family on $X_c$, simultaneously for all rational
+$t_j$. Applying \eqref{eq:sparsepart} for every $\pi$
+gives \eqref{eq:sparsestrong}, since the spaces in the join
+are directed by finite products of the homomorphisms.
+Vanishing given $B$ implies vanishing given $C$ by Jensen.
+This finishes item 3.
+
+\subsection{The least factors}
+
+We justify explicitly that the component descriptions yield
+global orthogonal projections. For fixed $\pi$, the field of
+closed subspaces $L^2(\mathcal Z_{\pi,c})$ is measurable.
+Indeed take the Riesz vectors of \eqref{eq:sparsepart} in
+slot $i$ for the countable tests above. They are measurable
+by testing on the same countable generating algebra and using
+the limit formula. Their closed span is exactly the indicated
+space by the component criterion, which also holds for $L^2$
+tests by continuity and the same detection proof. In that
+proof the off-diagonal Bessel estimate needs only $L^2$ in
+the slot being tested.
+
+For $L^2(\mathcal Z_{\mathrm{all},c})$ one can avoid taking
+an uncountable pointwise join of measurable fields. For
+each pair of global partners in the countable list use the
+nonnegative quadratic form in the test at $i$ given by the
+limiting mean square of $C_c$. It exists for all $L^2(X_c)$
+tests by continuity, with norm bounded by the squared product
+of the partner bounds. Polarization on the countable algebra
+gives measurable positive operators. Their common kernel
+is exactly $L^2(\mathcal Z_{\mathrm{all},c})^\perp$, by
+the conditional argument just given on each component.
+Thus the desired space is the closed span of the images
+of the countable algebra under those operators. In both
+constructions measurable orthogonal projections follow by
+Gram--Schmidt with zero remainders discarded.
+
+The global spaces obtained by requiring membership almost
+everywhere in either field are $L^2$ spaces of factors.
+They are closed, contain constants and are stable under
+bounded Borel operations on bounded members and under
+truncation. Invariance follows by transport under $D$,
+which preserves $S_0$ and commutes with the defining actions
+on lists. For item 2 take the join of the global factors for
+fixed $\pi$. Again they are directed by finite products.
+For either error the corresponding orthogonal complement
+has just been identified. Telescoping gives sufficiency,
+and any sufficient factor must contain the indicated one
+by testing bounded functions perpendicular to it.
+This completes the proof of Theorem~\ref{thm:sparsebase}.
+

@@ -1,0 +1,148 @@
+\subsection{A polynomial with random coefficients}
+
+At a lattice sample $z$ freeze the values $u(L_i(z))$. The
+resulting polynomial in a separate argument will be evaluated at
+$x=z/N$. We allow all coefficient sizes.
+
+\begin{lemma}\label{lem:logcoefficient}
+Let $H_i$ be nonzero fixed homogeneous integral polynomials in
+two variables, all of degree $d_0$, and $B_N$ any real homogeneous
+polynomial of that degree. Let $u:D\to\mathbb R$ vary with $N$
+and have defects that are uniformly bounded integers, including
+the case of a homomorphism. Write
+\[
+ Q=\sum_i H_i\,u(L_i(z))-B_N,\qquad \rho=\|Q\|,
+\]
+using the Euclidean norm of the coefficient vector. Sample $z$
+as in Lemma~\ref{lem:atomic}. For every $\epsilon_N\to0$,
+\begin{equation}\label{eq:ldclaim}
+             \mathbb P\{|Q(x)|\le\epsilon_N\rho,\ \rho>0\}=o(1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+\smallskip\noindent\emph{One scale.}
+For fixed $K>1$ and arbitrary $R=R_N>0$, we first prove
+\begin{equation}\label{eq:ldannulus}
+           \mathbb P\{|Q(x)|\le\epsilon_N\rho,\ R\le\rho\le KR\}=o(1).
+\end{equation}
+We can reduce to any fixed compact annulus $c\le\rho\le C'$
+assuming only that $\eta=u\bmod1$ is a homomorphism. Indeed
+for bounded $R$ multiply $Q,u,B_N$ by $\lceil1/R\rceil$, which
+preserves integral defects. If $R\to\infty$ first replace $u$
+by the additive homomorphism within uniformly bounded distance
+obtained by doubling as in Lemma~\ref{lem:floor}, then divide
+by $R$. This costs $o(1)$ in the normalized coefficients.
+
+Write $e(t)=e^{2\pi it}$ and
+$\mathcal L(x)=\sum_i H_i\log L_i(x)$ as a coefficient vector.
+On a subsequence there are a fixed positive integer $j$ and
+bounded real $\beta_N$ such that
+\[
+           V=jQ-\beta_N\mathcal L(x)\pmod{\mathbb Z^{d_0+1}}
+\]
+is asymptotically independent of $x$. This means the mean of
+any continuous test of $V$ times any fixed continuous test of
+$x$ of area mean zero is $o(1)$. If every fixed nonzero power
+of $e(\eta)$ has sums $o(N)$ on every fixed residue class
+intersected with any subinterval of $[CN]$, take $j=1,\beta_N=0$.
+Indeed for any torus character the test reduces to a constant
+times a product of such powers on the forms. Use
+Lemma~\ref{lem:ldreplace}(1) if any power is nonzero.
+
+Otherwise take a power with a large sum on a subsequence. Divide
+out the common divisor with the modulus, expand in Dirichlet
+characters and use a large initial sum of comparable length.
+Hal\'asz's theorem as in \eqref{eq:halaszbound}, followed by
+raising to the order of the Dirichlet character, gives
+\[
+           \sum_{p\le CN}|e(j\eta(p))-p^{2\pi i\beta_N}|^2/p=O(1)
+\]
+for some fixed $j\ge1$ and bounded $\beta_N$. Use
+Lemma~\ref{lem:ldreplace}(2) on the resulting phases and
+their fixed powers, since $\log L_i(x)=\log L_i(z)-\log N$.
+Trigonometric approximation proves the claim in either case.
+
+Restrict $x$ to a closed interior subpolygon, losing arbitrarily
+little area. On it the degree-$d_0$ monomials together with
+$F(x)=\sum_i H_i(x)\log L_i(x)$ are linearly independent real
+analytic functions. Indeed on a generic line transverse to every
+$L_i=0$ differentiate $d_0+1$ times. The logarithmic terms give
+rational functions with genuine poles at distinct points, as seen
+by expanding each polynomial at the corresponding root.
+Consequently the area where any linear combination of these
+functions of coefficient norm at least $c_1>0$ has absolute value
+at most $\tau$ is $o_{\tau\to0}(1)$ uniformly. To see this,
+evaluate the functions at as many independent random points as
+there are functions. Their evaluation matrix is invertible
+almost surely by the analytic zero-set bound. If all the points
+are in the small-value set, its least singular value is $O(\tau)$.
+
+Take a continuous partition of unity on the torus with supports
+of diameter at most $\tau$, and approximate $\beta_N$ by a fixed
+finite mesh of this precision. For each torus cell and mesh value
+$\beta$, the vector $jQ$ on the annulus is within $O(\tau)$ of
+\[
+                        A+\beta\mathcal L(x)
+\]
+for boundedly many possible $A$, the cell centre plus a bounded
+integral vector. For $\tau$ small this requires
+$\|(A,\beta)\|\gg_c1$ since $j\rho\ge c$. On the event in
+\eqref{eq:ldannulus} we also require
+$|A(x)+\beta F(x)|\ll\tau$ for large $N$. For each cell the union
+of these conditions has area $o_{\tau\to0}(1)$ uniformly by the
+preceding bound. Use continuous majorants with twice the tolerance.
+Asymptotic independence therefore bounds the probability by
+$o_{\tau\to0}(1)+o_{N\to\infty;\tau}(1)$ after summing the
+partition weights, whose sum is one. This proves \eqref{eq:ldannulus}.
+
+\smallskip\noindent\emph{All scales.}
+If \eqref{eq:ldclaim} fails, restrict its event to a set $E$
+of probability bounded below where $|H_i(x)|\ge c_0>0$ for
+every $i$, and either $\rho>1/8$ or $\rho\le1/8$ throughout.
+In the first case take $a$ to be the real homomorphism within
+bounded distance of $u$. In the second take $a=u\bmod1$.
+For each $i$ choose a nonzero coefficient $h_i$ of $H_i$.
+Call a value of $h_i a$ heavy at scale $r$ if its ball of radius
+$C_1r$ has mass at least $\eta$ under the law on $[\lfloor CN\rfloor]$.
+On $E\cap\{\rho\le r\}$ each $h_i a(L_i)$ is heavy at $r$
+outside probability tending to zero as $N\to\infty$ then
+$\eta\downarrow0$, uniformly for $r$ in the selected range.
+Indeed use \eqref{eq:ldrare} at the chosen coefficient of $Q$,
+taking $C_1$ large enough to absorb the bounded errors in the
+first case. In the second case use the coefficient modulo one
+and radius $2r$.
+
+Divide the selected range of $\rho$ into $m$ successive intervals
+$(r_{j-1},r_j]$ of conditional mass at most $1/m+o(1)$ given $E$,
+possible by \eqref{eq:ldannulus}. Start at $1/8$ in the large
+case and below the smallest positive value in the small case.
+Let $p_j$ be the sum over slots of their marginal probabilities
+on the ordinary interval of changing from light to heavy across
+interval $j$. Then $\sum p_j$ is bounded by the number of slots.
+Discard intervals with $p_j>m^{-1/2}$ at cost
+$O(m^{-1/2})+o_m(1)$. On the rest two slots change together
+at cost $O(\sum p_j^2)=O(m^{-1/2})$, since any pair of forms
+has joint law dominated by a fixed multiple of the product of
+uniform interval laws.
+
+Choose $m$ large, then $\eta$ small. At the upper endpoint
+of the interval containing $\rho$ all slots are heavy outside
+a small exception. Thus on a positive proportion we may fix an
+interval and all but one slot which are heavy already at its
+lower endpoint $r$. For each of these slots fix a centre within
+$2C_1r$ of its value, using a maximal disjoint collection of heavy
+balls and pigeonholing among at most $1/\eta$ centres.
+This specifies each corresponding $u(L_i)$ to $O(r)$, in the
+small case modulo one after fixing one of $|h_i|$ choices.
+
+Let $j$ be the remaining slot. Project $Q$ orthogonally off the
+line of $H_j$ to obtain $Q^\perp$. This is now within $O(r)$ of a
+fixed vector $W_N$ after further finite pigeonholing. Indeed in
+the small case $Q$ is bounded and the projection of the integral
+lattice has bounded denominators. Also $\|Q^\perp\|\gg\rho$ on
+$E$, since for $Q=Q^\perp+tH_j$ evaluation gives
+$|t|c_0\le\epsilon_N\rho+O(\|Q^\perp\|)$. Thus $\rho$ is
+comparable to $r+\|W_N\|$ throughout this subset, contradicting
+\eqref{eq:ldannulus}.
+\end{proof}
+

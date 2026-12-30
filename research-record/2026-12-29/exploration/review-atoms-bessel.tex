@@ -1,0 +1,134 @@
+% Optional unified replacement for Halasz in finite-colours.tex ba6b03.
+% Replace Lemma finiteatom and proof, retaining the label.
+\begin{lemma}\label{lem:finiteatom}
+Let $u:D\to H$ be a homomorphism to a discrete abelian group.
+If some value on $[N]$ has mass $\ge\delta$, there is a finite
+subgroup $F\le H$ with
+\[
+ |F|\le1/\delta,\qquad \sum_{p\le N:\,u(p)\notin F}1/p\ll_\delta1.
+\]
+Also, let $f$ be completely multiplicative, $|f|\le1$, with
+$|\mathbb E_{[N]}f|\ge\delta$. If $f(p)$ is an $m$th root
+of unity outside primes of reciprocal sum at most $C$ up to $N$,
+then $\sum_{p\le N:\,f(p)\ne1}1/p\ll_{\delta,m,C}1$.
+\end{lemma}
+\begin{proof}
+Both assertions use a second moment calculation at primes and
+products of two primes. Put $b_X=X^{-1}\sum_{n\le X}w(n)$ for
+vectors $w(n)$ of norm at most one in a Hilbert space, $b=b_N$.
+At all primes up to $N$ except a set of reciprocal sum $\le C$,
+assume $w(pn)=T_pw(n)$ for commuting unitaries $T_p$.
+Give these primes labels $a_p$ in an additive abelian group,
+and suppose for some fixed $0<\tau<1$,
+\begin{align*}
+ \|T_p^{-1}b-T_q^{-1}b\|<\tau
+     &\ \Longrightarrow\ a_p=a_q,\\
+ \|(T_pT_q)^{-1}b-T_r^{-1}b\|<\tau
+     &\ \Longrightarrow\ a_p+a_q=a_r .
+\end{align*}
+We prove $\sum_{p\le N:\,a_p\ne0}1/p\ll_{\tau,C}1$.
+
+Write $P=N^{1/10}$. For the labelled primes up to $P$, put
+\[
+ e_p=T_pb_{N/p}-b,\qquad
+ e_{pq}=T_pT_q b_{N/(pq)}-b-e_p-e_q\quad(p<q).
+\]
+Then
+\[
+ \sum_p\|e_p\|^2/p+\sum_{p<q}\|e_{pq}\|^2/(pq)\ll1.
+\]
+Indeed on $[N]$ use the functions $g_p=\sqrt p({\bf1}_{p\mid n}-1/p)$
+and $g_pg_q$ with $p<q$. In the independent model they are
+orthogonal of norms at most one. Each Gram entry changes by
+$O(P^2/N)$ on $[N]$ by counting multiples after expansion, so
+the Gram operator has norm at most $1+O(P^4/N)$. Bessel's
+inequality with this bound gives the display.
+
+Set $a=\tau/100$. Declare primes bad if unlabelled or
+$\|e_p\|>a$, and labelled pairs bad if equal or
+$\|e_{pq}\|>a$ after ordering. The bad primes and pairs have
+bounded total weights $1/p$ and $1/(pq)$, respectively.
+Partition primes into bins
+$I_j=\{p:aj\le\log p<a(j+1)\}$. Good primes in one bin have
+the same label. Also a good pair of good primes in bins $j,k$
+has label sum equal to the label of any good prime in either
+bin $j+k$ or $j+k+1$. Indeed
+$\|b_X-b_Y\|\le2|\log(X/Y)|+1/\min(X,Y)$,
+and the two products being compared have logarithms within $2a$.
+Use the hypotheses on $b$ and take $N$ sufficiently large.
+
+Consider dyadic $L$ large enough in terms of $a$, with
+$a(12L+2)\le\log P$. On bins $L\le j\le12L+1$ let
+$\rho_L$ be the total bad prime and pair weights, so
+$\sum_L\rho_L\ll_{\tau,C}1$. Each bin has reciprocal mass
+$\asymp_a1/L$ by the prime number theorem. Write $A_j$ for
+the good label, choosing zero if there is none. Then
+\[
+          A_j+A_k=A_{j+k}=A_{j+k+1}
+\]
+except on $O_a(\rho_L L^2)$ pairs $j,k\in[L,6L]$.
+Indeed only $O_a(\rho_L L)$ bins have lost more than half
+their mass. Any two remaining bins with no good pair of good
+primes cost $\gg_a1/L^2$ in bad pair mass.
+
+We can assume $\rho_L$ small enough, as otherwise the whole
+block has mass $O_a(\rho_L)$. For $1\le h\le2L$ compare
+$(j+h,k)$ and $(j,k+h)$ for $j,k\in[L,4L]$. The increments
+$A_{j+h}-A_j$ and $A_{k+h}-A_k$ agree except for
+$O_a(\rho_LL^2)$ pairs. Hence the first equals one $d_h$
+except for $O_a(\rho_LL)$ indices. We have $d_1=0$ by
+comparing $(j+1,k)$ and $(j,k)$ using the two outputs above.
+For $h+h'\le2L$, choose $j\in[L,2L]$ with the prescribed
+increments at $j,j+h$ and for the combined step at $j$.
+Then $d_{h+h'}=d_h+d_{h'}$, so every $d_h=0$. Comparing
+with $A_{j+h}=A_j+A_h$ gives $A_h=0$ except for
+$O_a(\rho_LL)$ indices $h\in[L,2L]$. The cost in reciprocal
+prime mass is $O_a(\rho_L)$. This proves the claim by summing,
+since omitted initial bins and the tail above a fixed positive
+power of $N$ cost $O_a(1)$.
+
+For the first assertion use $w(n)=\delta_{u(n)}\in\ell^2(H)$
+and translations by $u(p)$. The probability vector $b$ has an
+entry at least $\delta$. Choose a threshold strictly between
+$1/(\lfloor1/\delta\rfloor+1)$ and $\delta$, at distance
+$\gg_\delta1$ from all entries, possible since only boundedly
+many entries exceed half the lower endpoint. The superlevel
+set is nonempty and has at most $1/\delta$ elements.
+Its translation stabilizer $F$ has at most this size.
+Taking labels $u(p)\bmod F$ meets the hypotheses for small
+enough $\tau$ since sufficiently close translates of $b$ have
+identical superlevel sets. For the second assertion use scalar
+vectors $w(n)=f(n)$, $T_p=f(p)$ acting by multiplication,
+and labels $f(p)$ in the group of $m$th roots of unity,
+omitting the indicated exceptions. Here $|b|\ge\delta$ and
+separation of distinct roots supplies $\tau$.
+\end{proof}
+
+% Replace the exponents sentence after fixedatom and in torusdrift.
+% For a fixed nonzero s, no estimate uniform in s remains necessary.
+Uniqueness of the exponent follows on raising to powers killing
+the Dirichlet characters. Indeed $\sum_p(1-\Re p^{is})/p$
+diverges for fixed $s\ne0$ by the prime number theorem, taking
+disjoint log intervals of a fixed width on which the numerator
+is at least one. The same theorem in arithmetic progressions
+gives uniqueness of the character on common units.
+
+% Replace "A large initial ... structured, a contradiction" in finiteprofile.
+For a fixed Dirichlet character $\chi$ we obtain a large
+initial sum of comparable length of the phase times
+$\overline\chi$. Outside the exceptional primes the twisted
+prime values are roots of unity of bounded order. The second
+assertion of Lemma~\ref{lem:finiteatom} shows that the twisted
+prime values differ from one on primes of bounded reciprocal
+sum. Changing a comparable cutoff costs $O(1)$, so $\xi$ is
+structured, a contradiction.
+
+% Optional aperiodicity replacement if removing direct dependence on Fr.
+The complementary phases are aperiodic
+(cf.~\cite[Proposition 4.1]{Fr}). Indeed a nonvanishing normalized
+sum on a fixed residue class, after dividing out a fixed common
+divisor and expanding in Dirichlet characters, gives a Dirichlet
+twist with nonzero limiting mean on a subsequence. The
+one-variable proof of Lemma~\ref{lem:torusdrift} below up to
+the display \eqref{eq:driftbessel} and its immediate consequences
+then give \eqref{eq:pret}.

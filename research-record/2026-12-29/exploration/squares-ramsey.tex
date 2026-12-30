@@ -1,0 +1,319 @@
+\subsection{An obstruction to rational identities for Ramsey arguments}
+
+Suppose one seeks a rational family of triples depending on
+an arbitrarily large list of free parameters. A possible
+Ramsey argument for compact systems would arrange that each
+of the three entries uses exactly the same multiplicative
+factors, evaluated at different sublists of distinct parameters.
+A homogeneous parameter set would then put all three images
+arbitrarily close in every compact multiplicative rotation.
+The following obstruction rules out this approach, even
+allowing quotients of factors.
+
+\begin{proposition}
+Let $F_1,\ldots,F_k$ be nonzero rational functions of respective
+arities $d_a$ over $\mathbb R$. Form three nonzero rational
+functions $X_j$ of $t_1,\ldots,t_n$ by the rule
+\[
+       X_j=\prod_{a=1}^k\prod_I F_a(t_I)^{c_{j,a,I}},
+\]
+where $I$ ranges over ordered $d_a$-tuples of distinct indices
+and the exponents are integers. Suppose for every $a$ that
+$\sum_I c_{j,a,I}$ is independent of $j$. If the identity
+$X_1^2+X_2^2=2X_3^2$ holds, then
+$X_1^2=X_2^2=X_3^2$.
+\end{proposition}
+
+\begin{proof}
+Take independent uniform real parameters in $[0,1]$. All
+$\log|F_a(t_I)|$ are integrable. To see this for a nonzero
+polynomial use induction on the number of variables, factoring
+in the last variable. The leading coefficient is nonzero
+almost surely, and
+$\int_0^1\log^-|t-z|\,dt\le2$ for all $z\in\mathbb C$.
+This bounds the negative part by induction and the positive
+part is bounded by compactness. Use differences for quotients.
+
+Thus the three $\log|X_j|$ have the same expectation, since
+each ordered tuple of distinct parameters has the same joint
+law for its arity. Strict concavity gives
+\[
+                 \log|X_1|+\log|X_2|\le 2\log|X_3|,
+\]
+with equality precisely for equal squares. Hence equality
+holds almost surely, and therefore identically by clearing
+denominators.
+\end{proof}
+
+The same argument works for rational parametrizations on
+any product probability space in which the listed evaluations
+have the same law for each factor and their logarithms are
+integrable. For a finite pool with the identity on all
+ordered choices of distinct indices, sampling without replacement
+suffices and no integrability hypothesis is needed beyond
+nonvanishing. For increasing index lists the sublists can have different
+laws. An interpolation argument nevertheless gives a bound
+for fixed rational functions, even with vector parameters.
+
+\begin{corollary}
+Fix the rational expressions in the proposition, allowing
+vector variables of any fixed dimension. There is a finite
+bound on the length of a sequence of such vectors on which
+every increasing $n$-tuple gives defined nonzero factors and
+a nonconstant progression of squares.
+\end{corollary}
+
+\begin{proof}
+Clear denominators in the progression identity and in the
+nonvanishing assumptions, including nonconstancy. Keep the
+resulting finite list of polynomials and all permutations of
+their argument blocks. By finite Ramsey, in a sufficiently
+long sequence we can find an arbitrarily long subsequence
+homogeneous for their zero or nonzero values on increasing
+$n$-tuples.
+
+Let $d$ bound the degree in each block and replace each vector
+by its list of monomial evaluations through degree $d$. All
+our polynomials are now multilinear forms. A sequence of
+these evaluation vectors of rank $r$ and length at least
+$n^r$ has $n$ successive nonempty blocks with identical
+linear span. Indeed take shortest successive blocks spanning
+the full space. If fewer than $n$ such blocks occur, remove
+their last vectors. There remain at most $n$ intervals of
+rank at most $r-1$, one of length at least $n^{r-1}$, giving
+the claim by induction. Rank zero is impossible because the
+constant monomial was included. The ambient dimension bounds
+$r$ independently of the sequence.
+
+Take such blocks in the homogeneous subsequence and one point
+from each. Any polynomial vanishing on increasing tuples
+vanishes on the product of the $n$ blocks, hence on the
+$n$th Cartesian power of their common span by multilinearity.
+It therefore vanishes on all permutations of the selected
+$n$ points. Equally, each prescribed nonvanishing holds on
+all permutations, since a failure would by homogeneity give
+a permuted polynomial vanishing on increasing tuples, and
+then on the same full Cartesian power. Sampling the selected
+points without replacement now gives the preceding strict
+concavity contradiction.
+\end{proof}
+
+\subsection{Obstructions for recurrences based on translations}
+
+A different candidate argument would use additive progressions
+to compare the values of a multiplicative character on shifts
+of the same rational function. The following version allows
+arbitrary fixed real shifts and any number of rational functions.
+
+\begin{proposition}
+Let $F_a$ be finitely many nonzero rational functions in one
+variable over $\mathbb R$. Put
+\[
+        X_j(t)=c_j\prod_{a,l} F_a(t+h_{a,l})^{n_{j,a,l}}
+\]
+with finitely many real shifts, nonzero constants $c_j$ and
+integer exponents $n_{j,a,l}$. Assume
+$\sum_l n_{j,a,l}$ is independent of $j$ for every $a$.
+If $X_1^2+X_2^2=2X_3^2$ and $|c_1|=|c_2|=|c_3|$, then
+$X_1^2=X_2^2=X_3^2$.
+\end{proposition}
+\begin{proof}
+For every nonzero rational function $F$ and fixed real $h$,
+\[
+ \int_{-R}^R\big(\log|F(t+h)|-\log|F(t)|\big)\,dt\longrightarrow0 .
+\]
+Indeed the difference of the integrals reduces to the two
+boundary intervals of fixed length. At each end
+$\log|F(t)|=d\log R+c+o(1)$ uniformly on these intervals,
+with the same constants since absolute values were taken.
+The logarithms are locally integrable at roots and poles.
+It follows that the nonnegative function
+$2\log|X_3|-\log|X_1|-\log|X_2|$ has integral tending to zero
+on the increasing intervals. This proves the assertion.
+\end{proof}
+
+In particular the same obstruction applies if the shifts
+are functions of any other independent parameters, upon
+fixing generic values of those parameters. This matters
+for the initial variable in
+\href{https://arxiv.org/pdf/2210.12290}{Bowen and Sabok,
+Theorem 5.1}. The theorem allows coefficients depending on
+the later variables. It leaves an initial multiplicative
+variable absent from those coefficients. A comparison
+using shifts of that initial variable and balanced products
+alone cannot give a nonconstant progression of squares.
+
+There is also an obstruction to using additive finite sums
+to identify the images of $F(t_1,\ldots,t_d)$ and of
+$F$ evaluated at sums over successive blocks of variables.
+Suppose in each factor all the variables $u_1,\ldots,u_n$
+are partitioned into $d$ consecutive nonempty blocks in order
+and the arguments are their respective sums. A product
+of such factors with balanced total exponents for each
+shape $F$ again gives only constant progressions in the
+sense of equal squares. Indeed substitute $u_j=t_{j+1}-t_j$
+with the $t_j$ independent uniform variables. Each factor
+now uses the same shape
+\[
+        F(t_{i_1}-t_{i_0},\ldots,t_{i_d}-t_{i_{d-1}})
+\]
+on distinct indices, since block endpoints telescope.
+The first proposition applies and the substitution is
+surjective as a real linear map.
+
+These obstructions apply only to the indicated identities.
+They impose no finiteness or continuity restriction on a
+possible colouring, and do not by themselves exclude a proof
+using a more general family of configurations.
+
+\subsection{Arbitrary subsets and multiplicative shifts}
+
+There is a more general obstruction which covers arbitrary
+finite sums, finite products and their one-variable rational
+images. The key is to make many linear forms, including all
+nonempty subset sums, identically distributed. A distribution
+with finite variance would already fail for three variables.
+
+\begin{lemma}\label{lem:sqridge}
+Given any finite family of pairwise nonproportional nonzero
+real linear forms $L_i$ on $\mathbb R^n$, there is a random
+vector $X$ having a density on $\mathbb R^n$ such that the
+$L_iX$ all have the same distribution. This distribution has
+a bounded density and a finite positive fractional moment.
+\end{lemma}
+\begin{proof}
+We may suppose there are $m\ge2$ forms. For each $j$ choose
+$w_j\in\ker L_j$ with $L_iw_j\ne0$ whenever $i\ne j$.
+For $\alpha>0$ the matrix
+\[
+                  B_\alpha=(|L_iw_j|^\alpha)_{i,j}
+\]
+tends as $\alpha\downarrow0$ to the matrix with diagonal
+zero and all other entries one. This matrix is invertible
+and takes the vector with all entries $1/(m-1)$ to the
+all-ones vector. For sufficiently small $0<\alpha<1$
+therefore $B_\alpha c=\mathbf1$ has a strictly positive
+solution. We can append a basis of $\mathbb R^n$ to the
+list of $w_j$, giving the new columns small positive weights
+and adjusting the first $m$ weights by continuity. Thus
+\[
+                  \sum_j c_j|L_iw_j|^\alpha=1
+                   \quad\text{for every }i
+\]
+with the $w_j$ spanning the ambient space.
+
+Take independent real $Z_j$ with characteristic function
+$\exp(-|t|^\alpha)$ and put
+$X=\sum_j c_j^{1/\alpha}Z_j w_j$. Each $L_iX$ then has this
+same characteristic function. To recall existence, one has
+\[
+ |t|^\alpha=C_\alpha\int_{\mathbb R}(1-\cos(tx))
+                                      |x|^{-1-\alpha}\,dx
+\]
+by substitution with a positive finite normalization.
+Truncating the integral away from zero and infinity gives
+compound Poisson characteristic functions after negating and
+exponentiating. The continuity theorem gives the limit.
+Fourier inversion gives a bounded density. For
+$0<\beta<\alpha$, the same integral identity with exponent
+$\beta$ gives
+$\mathbb E|Z_j|^\beta=C_\beta\int_{\mathbb R}
+(1-e^{-|t|^\alpha})|t|^{-1-\beta}\,dt<\infty$.
+The basis terms give $X$ a density by independence.
+\end{proof}
+
+\begin{theorem}\label{thm:sqridge}
+Let $L_i$ be as in Lemma~\ref{lem:sqridge} and let $F_a$ be
+nonzero rational functions in one variable over $\mathbb Q$.
+With integer exponents satisfying
+$\sum_i n_{j,a,i}$ independent of $j$ for each $a$,
+put
+\[
+      X_j(x)=c_j\prod_{a,i}F_a(L_ix)^{n_{j,a,i}}
+ \qquad\text{or}\qquad
+      X_j(x)=c_j\prod_{a,i}F_a(\exp(L_ix))^{n_{j,a,i}},
+\]
+where $c_j$ are nonzero rational constants of equal absolute
+value. In either case the identity $X_1^2+X_2^2=2X_3^2$
+forces $X_1^2=X_2^2=X_3^2$.
+For the first case the coefficients and constants can even
+be real.
+\end{theorem}
+
+\begin{proof}
+For the additive case take $x$ random as in the lemma. The
+logarithms of the absolute factors are integrable, by the
+bounded density at roots and poles and the fractional moment
+at infinity. Each shape $F_a$ has a common mean logarithm.
+Consequently $\log|X_1/X_3|+\log|X_2/X_3|$ has mean zero.
+It is nonpositive by the equation and is strictly negative
+unless the three squares coincide. This proves equality
+almost surely, hence identically by clearing denominators.
+
+For the exponential case write $r=X_1/X_3$, $s=X_2/X_3$.
+The unmodified logarithms may be nonintegrable. For each $a$
+let
+\[
+ h_a(u)=
+ \begin{cases}
+   (\operatorname{ord}_0 F_a)u & u\le0,\\
+   (\deg\text{ numerator}-\deg\text{ denominator})u & u\ge0 .
+ \end{cases}
+\]
+For every $v$ off the finitely many hyperplanes $L_iv=0$,
+the leading asymptotic of $r(tv)$ as $t\to+\infty$ is
+\[
+       C(v)\exp\!\left(t\sum_{a,i}
+             (n_{1,a,i}-n_{3,a,i})h_a(L_iv)\right),
+       \qquad C(v)\in\mathbb Q^\times ,
+\]
+and similarly for $s$. Both exponents are nonpositive since
+$r^2+s^2=2$. Neither can be negative, as then the other ratio
+would tend to a rational number of square two. Thus the two
+displayed sums of slopes, for $r$ and $s$, vanish identically
+in $v$ by continuity.
+
+Now replace each $\log|F_a(e^u)|$ by
+$\log|F_a(e^u)|-h_a(u)$. This leaves the expressions for
+$\log|r|,\log|s|$ unchanged, and each replacement is bounded
+at both infinities with at worst logarithmic singularities on
+compact intervals. It is therefore integrable under the law
+from the lemma. The same balanced expectation and strict
+inequality prove equality almost surely, hence identically
+by real analyticity after clearing denominators.
+\end{proof}
+
+In particular, take the $L_i$ to be all nonempty subset sums
+of $x_1,\ldots,x_n$. This rules out balanced factors of the form
+\[
+          F_a\!\left(\sum_{i\in I}t_i\right),\qquad
+          F_a\!\left(\prod_{i\in I}t_i\right)
+\]
+respectively, with unrestricted overlaps and subset sizes.
+For the products take $x_i=\log t_i$ and extend by rational
+identity. It also rules out shapes $F_a(tu^j)$ with arbitrary
+distinct integer $j$ by taking $L_j(x,y)=x+jy$.
+More generally a multiplicative monomial can use an arbitrary
+integer exponent vector, so long as the distinct vectors are
+pairwise nonproportional.
+
+For the finite sums result the $t_i$ may themselves be
+vectors of any fixed dimension and $F_a$ multivariate.
+Use independent copies of the construction in each coordinate.
+For integrability of a polynomial logarithm the positive
+part follows from fractional moments. Bound the negative
+part by induction on dimension using the leading coefficient
+and the roots in the last variable, since the conditional
+density in that variable is bounded. For the product result
+use componentwise products and substitute $t_{i,j}=t_i^{M^j}$
+for the $j$th coordinate, with $M$ a sufficiently large
+integer. This reduces to the one-variable result. If the
+claimed conclusion failed, one could choose $M$ large enough
+that distinct monomials in the cleared numerators and
+denominators remain distinct by base $M$ expansion,
+preserving nonvanishing under the substitution.
+
+These results still assume one aggregated argument for each
+shape. They do not cover a shape with several arguments formed
+by \emph{different} subset sums or products, or with
+proportional but unequal linear forms.

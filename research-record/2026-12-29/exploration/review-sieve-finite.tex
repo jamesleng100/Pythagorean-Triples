@@ -1,0 +1,563 @@
+% Proposed strengthening of Theorem~\ref{thm:apexc}.
+% Uses §§5–7 and definitions at the beginning of §8 only.
+% This version is independent of review-sieve-universal.tex.
+\subsection{A finite list from prescribed partitions of prime intervals}
+
+Let $P=\mathscr P_S$, $G=\widehat D/P$ written additively,
+and put $G_+=\mathscr G/P$. For each $l\ge1$ prescribe a
+partition $c_{l,X}:(X,X^2]\cap S\to[K_l]$ for each $X\ge2$.
+Fix numbers $\epsilon_l>0$ decreasing to zero.
+Call a bounded test $F$ admissible if for every $l$ and every
+sufficiently large $X$ there are vectors $b_j$ of pointwise
+modulus at most one in $L^2(\sigma_F)$ with
+\[
+ \sum_{\substack{p\in S,\ X<p\le X^2\\
+     \|\xi(p)-b_{c_{l,X}(p)}(\xi)\|_{L^2(\sigma_F)}>\epsilon_l}}
+       \frac1p\le\epsilon_l.
+\]
+These vectors and thresholds may depend on the system and test.
+The same argument would allow replacing $\xi(p)$ by
+$z_p(\xi)$ as in \textup{(b)}, as discussed at the end.
+
+\begin{theorem}
+For every $0<\alpha,\delta<1$ there is a finite list of
+$P$-cosets outside $\mathscr G$, independent of the system,
+such that every avoiding event $E$ of measure $a\ge\alpha$
+with $F=1_E$ admissible gives the list spectral mass at least
+$(1/2-\delta)a^2$.
+\end{theorem}
+
+In particular this strengthens Theorem~\ref{thm:apexc}.
+For its grouping take at tolerance $\epsilon_l$ one symbol
+per covering class in the interval, and assign the remaining
+primes to any symbol. All bounded tests then meet the condition.
+The union over rational $\alpha,\delta$ gives a countable list
+carrying mass at least $a^2/2$.
+
+\begin{proof}
+Take a nonprincipal ultrafilter $\mathcal U$ and write
+$\mathbb L$ for the successive limits in $R=2^n$ and then
+$Y=2^m$ using the same ultrafilter. Put
+\[
+   J(F_1,F_2,F_3)=
+   \mathbb L\mathbb E_{Y,R}\int T_AF_1\,T_BF_2\,T_CF_3\,d\mu .
+\]
+For every event $E'$ in $\mathcal G$ we have
+\begin{equation}\label{eq:finitegood}
+   J(1_{E'},1_{E'},1_{E'})\ge\mu(E')^3 .
+\end{equation}
+Indeed apply Theorem~\ref{thm:apflat} and its proof, using
+the same Cauchy--Schwarz estimate there. The model pair
+average $\int Z_R\overline{Z_Y}\,d\sigma_f$ in that proof
+now has successive limit $\|Z_*\|_{L^2(\sigma_f)}^2$, where
+$Z_*$ is the weak $\mathcal U$-limit of $Z_{2^n}$.
+This is at least $\mu(E')^2$ by the atom at the trivial phase.
+All errors vanish by the order of limits.
+
+We prove a uniform estimate for $J$. Given $\eta>0$,
+there are a finite $b$ and nonnegative weights $w_\gamma$
+on $G$ with $\sum_\gamma w_\gamma\le1$, independent of the
+system, such that
+\begin{equation}\label{eq:finitebound}
+   |J(F_1,F_2,F_3)|^2\le
+       \eta+\left(b\sum_\gamma w_\gamma
+                                  \sigma_{F_1}(\gamma)\right)^{1/2}.
+\end{equation}
+Here $\sigma_{F_1}(\gamma)$ denotes mass on the coset.
+An analogous estimate holds at the second slot with possibly
+different weights. All tests are bounded by one, and both
+endpoint tests are admissible. The third test is arbitrary.
+
+\paragraph{Weighted Gaussian comparison.}
+Keep the notation of the proof of Theorem~\ref{thm:apflat}.
+Let $D_Y(z)$ indicate only the sector and grid in
+\eqref{sqan:grid}, without the radial cutoff.
+Use on Gaussian integers the measure
+\[
+       \nu_R(z)=\frac{{\bf1}_{0<|z|\le R}}{2\pi(\log R)Nz},
+       \qquad c_Y=\lim_{R\to\infty}\nu_R(D_Y)>0.
+\]
+For each $Y$ take finitely many Gaussian primes $\pi$ of
+distinct rational prime norms larger than $Y$, with
+$H=\sum_\pi1/N\pi$ so large that $Hc_Y\ge Y$. Put
+$a_\pi=1/(H N\pi)$. Conditional on $D_Y$, divisibility by
+these primes has the independent limiting residue law, by
+coprimality and fixed-sector lattice counting. Hence the
+insertion of $\omega/H$ costs $O(1/\sqrt H)+o_Y(1)$.
+After $z=\pi w$ the average becomes, up to this error,
+\[
+  \frac1{c_Y}\int\!\!\int T_{Nw}F_3
+       \sum_\pi a_\pi D_Y(\pi w)
+         T_{1/N\pi}\big((T_{A(\pi w)}F_1)(T_{B(\pi w)}F_2)\big)
+        \,d\mu\,d\nu_R(w).
+\]
+For each fixed $Y$ and prime the change of radial cutoff costs
+$o_Y(1)$. The forms here only occur on their positive sectors.
+
+Set $D(w)=\sum_\pi a_\pi D_Y(\pi w)$. Apply Cauchy--Schwarz
+with weight $D(w)$ in the first factor. Its integral tends to
+$c_Y$, since $\pi$ is a unit on the grid. Thus the squared
+modulus is bounded, up to vanishing errors, by the expanded
+four-form correlations with weights
+\[
+     \frac{a_\pi a_{\pi'}D_Y(\pi w)D_Y(\pi'w)}
+                         {c_Y D(w)}\,d\nu_R(w)
+\]
+set to zero for $D(w)=0$. Their total mass tends to one for fixed $Y$.
+Diagonal terms have total mass at most
+$(\max a_\pi)\nu_R(1)/c_Y\le (1+o_Y(1))/Y$.
+This normalization avoids any need for a prime distribution
+theorem in Gaussian sectors.
+
+The off-diagonal weights are constant multiples of the
+logarithmic measure on finitely many fixed angular sectors
+and residue classes for each $Y$. Split into dyadic annuli
+$N/2<|w|\le N$ with $N=2^r$. After normalizing the annulus
+measure, all relevant averages are convex combinations,
+up to total mass at most $1+o_Y(1)$, of the four-form
+averages in Lemma~\ref{lem:apmany} on such regions with the
+additional smooth positive density proportional to
+$|w/N|^{-2}$. Use absolute values before combining. There is
+no loss from any fixed finite number of initial annuli
+for each $Y$. The residue estimates and the small-prime
+total variation lemma hold unchanged by partial summation
+on the annulus.
+
+\paragraph{Uniform costs of exceptional primes.}
+A useful refinement for any fixed one of the four quadratic
+forms $Q$ is the following estimate on the normalized annulus.
+For fixed $0<\theta<1$ and arbitrary sets
+$E_N\subset (N^\theta,N^3]$ of primes we have
+\[
+ \limsup_{N\to\infty}\mathbb P\{\exists p\in E_N:p\mid Q(w)\}
+            \le 3\limsup_{N\to\infty}\sum_{p\in E_N}\frac1p .
+\]
+Indeed up to $N^{2-\kappa}$, for fixed $\kappa>0$, each
+projective root lattice has determinant $p$ and a basis
+of length $O_Q(\sqrt p)$ by the shortest vector bound and
+two-dimensional reduction. Explicitly take its shortest
+vector of length $l\asymp_Q\sqrt p$ and a second basis
+vector of perpendicular component $p/l$, reducing its
+parallel component modulo $l$. Intersecting with any fixed
+grid coprime to $p$ gives a translate of that lattice scaled
+by the grid modulus. Tiling and partial summation therefore
+give probability $(1+o(1))/p$ per root lattice uniformly in
+this range. The common-divisor case costs $o(1)$ in total.
+Above $N^{2-\kappa}$ the original packing bound up to
+$O_Q(N^2)$ costs $O_{Q,\text{grid,sector}}(\kappa)+o(1)$,
+by the reciprocal prime estimate. Send $\kappa\downarrow0$
+for the fixed form and fixed region, before increasing $Y$.
+The main constant is thus independent of all those choices.
+
+\paragraph{Independent marks.}
+Apply the approximations of Lemma~\ref{lem:apmany}
+at tolerance $\eta'$ small compared with $\eta$.
+Choose $M\ge Y$ sufficiently large for each fixed
+comparison, and then $\theta>0$ as in
+Lemma~\ref{lem:apsmall}, depending only on $\eta'$ and the
+number of forms, hence independent of $Y$. The small-prime
+marks may be taken independent with probabilities $2/p$ on
+$S$, zero off $S$. As in that proof subdivide into fixed
+cells to determine the contributions up to $M$ to the required
+accuracy. These use only the prime valuations, so all cells
+can be chosen independently of the tests. In detail choose
+the valuation cutoffs to ensure discarded input probability
+at most $\eta'$, using the local zero-set estimate there.
+
+All large prime factors lie between $N^\theta$ and $N^3$ for
+all sufficiently large $N$, so at most $3/\theta$ occur per
+form with multiplicity. Cover this range by the disjoint
+successive squaring intervals starting at $N^\theta$.
+Record the array $e$ of counts of the large primes by form,
+interval and partition symbol at one fixed $l$.
+Take $l$ large enough, depending only on $\eta',\theta$,
+so that encountering any exceptional prime as in the
+admissibility definition costs at most $\eta'$ in limiting
+probability, by the preceding uniform estimate and the union
+bound. Also require $3\epsilon_l/\theta\le\eta'$. Use a
+default array when a large divisor occurs outside $S$, already
+covered by the common-input exception. If $L=\lceil\log_2(3/\theta)\rceil$, then
+$b=\binom{\lfloor12/\theta\rfloor+4LK_l}{4LK_l}$ bounds
+the number of arrays. Replace the large-prime multipliers by the
+products of the specified centres, using conjugate choices
+at conjugated tests. The array depends only on arithmetic.
+
+On each cell take the joint law of the small marks and the
+array, replacing just the marginal law of the marks by the
+independent model and keeping the conditional probabilities
+of $e$ given the marks (with default values at null patterns).
+The total variation cost is unchanged by this common probability
+kernel. Use the model multipliers as in Lemma~\ref{lem:apmany},
+clipping the last three test functions to the closed unit disk
+and leaving the first one linear. Thus the integral is bounded
+by one and all the total variation, approximation, and
+discarded-input errors together cost at most $O(\eta')+o(1)$
+with an absolute implied constant in the main term.
+This can be made at most $\eta$ in limsup.
+
+Write $X$ for the independent marks of the first form and
+$V$ for all remaining independent marks. Put
+$d(X)=\prod_p p^{X_p}$. For each cell let $h_e(X,V)$ denote
+the above conditional probabilities, and put
+\[
+ W(\lambda)=\sum_e\mathbb E_V
+            \left|\mathbb E_X h_e(X,V)\lambda(d(X))\right|^2.
+\]
+The functions $h_e$ may depend on $Y,r$, the prime pair and
+the cell, but are independent of the system and tests.
+In the first slot the model multiplier on the original
+$F_1$ has the form $b_e(\xi)\xi(d(X))$ with $|b_e|\le1$,
+absorbing the fixed extra translation as well. All other
+functions are fixed given $e,V$. Integrating first over $X$
+and applying Cauchy--Schwarz in $V$ and then over arrays
+bounds the model contribution in modulus by
+\[
+                    \left(b\int W\,d\sigma_{F_1}\right)^{1/2}.
+\]
+
+Average the functions $W$ with the nonnegative weights of
+the comparisons, annuli and cells, normalizing by the larger
+of one and their total mass, obtaining $W_{m,n}$.
+They take values in $[0,1]$ by $\sum_e h_e^2\le1$.
+Cauchy--Schwarz over the weights now gives
+\[
+     |J(F_1,F_2,F_3)|^2\le
+          \eta+\left(b\,\mathbb L\int W_{m,n}\,d\sigma_{F_1}
+                                                        \right)^{1/2}.
+\]
+
+\paragraph{Universal weights.}
+Put $P_0=\{\lambda:\sum_{p\in S}|\lambda(p)-1|^2/p<\infty\}$,
+a Borel subgroup contained in $P$. For any finite number of
+phases $\lambda$ in distinct $P_0$-cosets, the Gram matrix of
+$\lambda(d(X))$ tends to the identity as $r\to\infty$ at fixed
+$Y$, by the product calculation in Lemma~\ref{lem:apmany}.
+Thus the sum of $W(\lambda)$ over these phases is at most
+$1+o(1)$, by Bessel using $\sum_e h_e^2\le1$. The same holds
+for $W_{m,n}$ as $n\to\infty$ at fixed $m$. There are only
+finitely many grids and comparisons at each such $m$.
+
+For phases $\lambda,\lambda'$ in the same $P_0$-coset
+the corresponding vectors, up to unit scalar, have squared
+distance bounded by
+\[
+  2\left(1-|\mathbb E_X(\lambda\bar\lambda')(d(X))|^2\right)
+      \le 4\sum_{\substack{p>Y\\p\in S}}
+                    |\lambda(p)-\lambda'(p)|^2/p .
+\]
+
+Consequently the values of $W_{m,n}$ at these phases
+differ by $o_{m\to\infty}(1)$ uniformly in $n$, by
+Cauchy--Schwarz and $\sum_e h_e^2\le1$.
+The weights $v_\lambda=\mathbb L W_{m,n}(\lambda)$ are
+therefore well defined on $P_0$-cosets, with sum at most one.
+
+For any finite spectral measure $\sigma$,
+\[
+       \mathbb L\int W_{m,n}\,d\sigma
+             =\sum_{\lambda\in\widehat D/P_0}
+                              v_\lambda \sigma(\lambda P_0).
+\]
+Indeed on a single coset the uniform oscillation bound just
+proved gives this by bounded convergence of the error.
+Handle the countably many positive-mass cosets by summation.
+Normalize the remaining diffuse part to a probability if
+nonzero, and sample $k$ independent phases. Almost surely these
+belong to distinct $P_0$-cosets, by Fubini. The Bessel bound
+for $W_{m,n}$ applies to their sum, so reverse Fatou bounds
+the limsup of the integral at each fixed $m$ by $1/k$ for
+every $k$. This proves the formula without interchanging an
+ultralimit and an integral. Combining the weights of $P_0$-cosets
+inside each $P$-coset proves \eqref{eq:finitebound}.
+
+\paragraph{Positive approximation on finitely many cosets.}
+Take $f=F_{\mathcal H_S}$. By \eqref{eq:aphred} and the factor
+property, $J(f,f,f)=J(F,F,F)=0$. Let $\tau>0$ and let
+$\Lambda\subset G$ consist of the cosets whose weights are
+at least $\tau$ for at least one of the two endpoint estimates.
+There are at most $2/\tau$ of them. Let $G'$ be the countable
+subgroup generated by $\Lambda$ and the cosets charged by $f$.
+Write $f_\gamma$ for the coset projections.
+
+For $t\in\widehat{G'}$, put
+$U_t f=\sum_{\gamma\in G'} t(\gamma)f_\gamma$ in $L^2$.
+We verify that $0\le U_t f\le1$. For any probability $u$
+of finite support on $G'$, replace the coefficients by
+\[
+     \theta_\gamma t(\gamma),\qquad
+     \theta_\gamma=\sum_{\lambda}
+                       \sqrt{u(\lambda)u(\lambda+\gamma)} .
+\]
+Use the positive probability averages of Lemma~\ref{lem:apfactor},
+weighting the term $T_q f$ by
+\[
+           \left|\sum_{\lambda}\sqrt{u(\lambda)}\,
+                    t(\lambda)\overline{\lambda(q)}\right|^2
+\]
+using fixed representatives. The weight has limiting mean one,
+since ratios of distinct representatives are outside $P$.
+By the multiplier formula the resulting $L^2$ limit is exactly
+the finite sum with these modified coefficients, which is
+therefore in $[0,1]$. One can choose $u$ with
+$\theta_\gamma$ arbitrarily close to one for any finite list by the following construction.
+Use the distribution of sums of independent uniform multiples
+of its members by integers from $0$ to $N-1$. The overlap
+under shifting by one member is at least $1-1/N$, and the
+same lower bound holds for $\theta_\gamma$ there.
+Exhausting $G'$ gives the claimed positivity and bound.
+The same approximations show
+\[
+ J(U_r f,U_s f,U_t f)
+       =J(U_{r/t} f,U_{s/t} f,f).
+\]
+Indeed for finite sums only coset triples adding to zero can
+contribute by the product property. The integral identity
+passes to the limit by the uniform bounds.
+
+Now choose $u$ from this construction for $\Lambda$ with
+a large integer $N$. Draw $r,s,t$ independently on
+$\widehat{G'}$ with Haar density
+$\left|\sum_\lambda\sqrt{u(\lambda)}\,t(\lambda)\right|^2$,
+using the analogous formula for each variable. Their common
+law has Fourier coefficients $\theta_\gamma$. Put
+$h=\mathbb E_t U_t f=\sum_\gamma\theta_\gamma f_\gamma$.
+Then $0\le h\le1$, $\int h=a$, and $h$ is supported on the
+at most $(2N-1)^{|\Lambda|}$ cosets in the difference set of
+the support of $u$. This set depends only on $\Lambda,N$,
+not on $G'$.
+
+Averaging the preceding identity and telescoping around
+$J(f,f,f)=0$, apply \eqref{eq:finitebound} to the differences
+$(U_{r/t}f-f)/2$ and $(U_{s/t}f-f)/2$ at the corresponding
+endpoints. These and the other endpoint tests have spectral
+measures dominated by $\sigma_F$, hence are admissible.
+For either difference the expected spectral mass on coset
+$\gamma$ is
+\[
+       \tfrac12(1-\theta_\gamma^2)\sigma_f(\gamma),
+\]
+so its expected weighted sum in \eqref{eq:finitebound} is
+at most $1/N+\tau$, by separating $\Lambda$ and its complement.
+By Cauchy--Schwarz,
+\[
+       J(h,h,h)\le
+               4\left(\eta+\sqrt{b(1/N+\tau)}\right)^{1/2}.
+\]
+The averaging is legitimate since $t\mapsto U_t f$ is
+continuous in $L^2$ and all functions are bounded by one.
+For any prescribed $\kappa>0$ we can thus obtain
+$J(h,h,h)<\kappa$, first fixing $\eta$, then $b$ by the
+comparison, then $N,\tau$. All choices are uniform in the
+system.
+
+\paragraph{Mass outside the good subgroup.}
+Put $g=\mathbb E(h\mid\mathcal G)$, $\rho=\delta/12$,
+$t_0=\rho\alpha$ and
+\[
+       E'=\{\mathbb P(h>t_0\mid\mathcal G)>2/3+\rho\}.
+\]
+The conditional union bound before taking $J$, followed by
+\eqref{eq:finitegood}, gives
+\[
+      J(h,h,h)\ge
+         3\rho t_0^3 J(1_{E'},1_{E'},1_{E'})
+         \ge 3\rho t_0^3\mu(E')^3 .
+\]
+Choose $\kappa=3\rho t_0^3(\rho\alpha^2)^3$. Then
+$\mu(E')\le\rho\alpha^2$. Off $E'$ conditional
+Cauchy--Schwarz gives
+\[
+       g^2-2t_0g\le (g-t_0)_+^2
+               \le (2/3+\rho)\mathbb E(h^2\mid\mathcal G).
+\]
+Integration gives
+$(2/3+\rho)\|h\|_2^2\ge\|g\|_2^2-3\rho a^2$, since
+$0\le g\le1$. Thus
+$\|h-g\|_2^2\ge(1/2-\delta)a^2$ by $\|g\|_2^2\ge a^2$.
+The spectral mass of $F$ on the displayed finite difference
+set outside $G_+$ is at least $\|h-g\|_2^2$ since all the
+multipliers $\theta_\gamma$ lie in $[0,1]$. This proves the theorem.
+\end{proof}
+
+\paragraph{Allowing twists.}
+The proof also permits replacing the prime value $\xi(p)$ in
+admissibility by $z_p(\xi)$ as in \textup{(b)} on the entire
+spectrum, using fixed Borel witnesses independent of the scale
+and partition index. In the comparison discard spectral mass
+where conductor or absolute exponent exceeds $Y$, of size
+$o_{Y\to\infty}(1)$ for each fixed test. Use the annular
+subdivisions in Lemma~\ref{lem:apmany} to approximate the
+small-prime, residue and Archimedean factors uniformly for
+all conductors and absolute exponents up to $Y$. These cells
+can be prescribed independently of the system, since $M\ge Y$.
+Use conjugate witnesses at conjugated tests. The first-slot
+multiplier now has the form $b_e(\xi)z_\xi(d(X))$.
+Consequently the integrated estimate for $W_{m,n}$ uses the
+pushforward of the spectral measure by $\xi\mapsto z_\xi$.
+The combined weights on $G$ are unchanged since
+$\xi/z_\xi\in P$. Thus \eqref{eq:finitebound} and all
+subsequent deductions hold verbatim.
+
+For trivial witnesses alone one may sharpen the list further
+to a finite list of $P_0$-cosets outside $\mathscr G$.
+Indeed \eqref{eq:finitebound} was proved even with $P_0$.
+The positive multiplier averages needed for $P_0$ are given
+by the law of $d(X)/d(X')$ for independent copies, first
+sending the upper prime cutoff to infinity and then the lower
+cutoff to infinity. For this variant $f$ can remain the
+$\mathcal H_S$-projection if it has a countable $P_0$-coset
+decomposition. In general project $F$ onto the factor given
+by the closed sum of all $P_0$-cosets.
+
+This factor and the coset product property follow by the
+circle argument in Lemma~\ref{lem:apfactor}.
+The endpoint differences $F-f$ have no positive $P_0$-cosets,
+so applying \eqref{eq:finitebound} with arbitrarily small
+$\eta$ shows $J(f,f,f)=0$, using the factor property for the
+middle slot. Use the same smoothing proof in $\widehat D/P_0$.
+Every $P_0$-coset is contained in one $P$-coset, so projecting
+the finite sum $h$ onto $\mathcal G$ still retains precisely
+the good terms. This gives the sharper list.
+
+\paragraph{A single tolerance suffices.}
+In fact, given $\alpha,\delta$, there is an $\epsilon>0$ such that
+only one prescribed family $c_X:(X,X^2]\cap S\to[K]$, with the
+admissibility condition at tolerance $\epsilon$, is needed. The
+threshold $\epsilon$ is independent of $K$. The number of
+exceptional cosets then has a bound depending only on
+$\alpha,\delta,K$. Indeed \eqref{eq:finitebound} for any one
+$\eta$ needs only one sufficiently small tolerance, chosen
+independently of $K$, and gives $b$ bounded in terms of
+$\theta,K$. In the smoothing step we no longer invoke
+\eqref{eq:aphred}. Apply \eqref{eq:finitebound} to $F-f$ in
+the two endpoint slots separately. This costs at most
+$2\sqrt\eta$ in total, since $F-f$ gives no mass to any
+coset. The middle slot is then projected exactly by the
+factor property. Thus $J(f,f,f)\le2\sqrt\eta$.
+The same proof gives $J(h,h,h)<\kappa$ after choosing $\eta$
+small enough in terms of $\kappa$, then $N,\tau$ in terms
+of $b,\kappa$. The same applies to the variant with $P_0$.
+
+In particular under the finite grouping hypothesis of
+Corollary~\ref{cor:apfreq}, the finite list with trivial
+witnesses gives a finite list of nonzero joint eigenvalues
+at each prescribed $\alpha,\delta$, carrying mass at least
+$(1/2-\delta)a^2$ for any avoiding event of measure $a\ge\alpha$.
+Indeed a $P_0$-coset determines at most one value on each
+class of divergent reciprocal sum for phases constant on that
+class. The trivial joint eigenvalue would belong to
+$\mathscr G$ by the negligible reciprocal sum of $S_0$
+on large intervals.
+
+\paragraph{Finite groupings on the thinner supports.}
+The same finite joint eigenvalue conclusion holds for the
+following two generalizations.
+\begin{enumerate}
+\item In Section~\ref{sec:apspowers} group $S^{(k)}\setminus W$
+into finitely many classes of divergent reciprocal sum,
+where $W$ satisfies \eqref{eq:apcard}.
+\item In Section~\ref{sec:apliftsieve} group
+$(S_1\cup S_3)\setminus W$ into finitely many classes whose
+intersections with \emph{each} of $S_1,S_3$ have divergent
+reciprocal sum, using \eqref{eq:apcard} at the degree of the forms.
+\end{enumerate}
+Require equality of prime maps within classes, with arbitrary
+commuting maps elsewhere. Avoidance here means vanishing
+intersections on all triples of the indicated family.
+In the second case this applies in particular to the arbitrarily
+thin simultaneous supports in Corollary~\ref{cor:apthin}.
+For example, the intersection of the three supports contains
+all sufficiently large primes splitting completely in the
+compositum, so can itself be partitioned among the classes
+to ensure the divergence requirement.
+
+Here are the modifications. Use the corresponding logarithmic
+averages on their grids for $J$. Use the factor invariant under
+the finitely many class maps as the good factor in
+\eqref{eq:finitegood}. Every test on it has prime phases one
+on the grouped primes and the errors on $W$ have vanishing
+window cost. Thus \eqref{eq:finitegood} follows from the same
+successive weak limit of the model drifts in the proofs of
+Theorems~\ref{thm:appowers} and~\ref{thm:apliftsieve}. In
+the second case the drift argument uses the intersection
+of the two support factors. The grouped invariant tests
+satisfy the required full-spectrum window conditions with
+trivial witnesses, since the omitted set has finite reciprocal
+sum for $d>2$, and negligible mass on each $(X,X^2]$ for $d=2$.
+
+In the latter case any pretentious witness must have exponent
+zero and character trivial on all but finitely many allowed
+primes. Indeed restrict first to completely split primes in
+the compositum with the conductor field, and then to each
+allowed residue progression, as in Section~\ref{sec:apliftsieve}.
+
+For \eqref{eq:finitebound} take weights directly on the joint
+spectrum of the class maps. Use the weighted Gaussian comparison
+with $T_{1/(N\pi)^k}$ for Gaussian powers, and use the three
+original forms without any Gaussian comparison in the second
+case, bounding the absolute value of $J$ directly (which also
+bounds its square). The independent marks have probabilities
+$\rho_Q(p)/p$ for the form in their slot. The large-prime
+array uses the prescribed classes, with at most $(d+1)/\theta$
+factors per form for large $N$. No approximation is needed
+there except for the set $W$. By \eqref{eq:appackingpower}
+and \eqref{eq:apcard} the probability of encountering $W$
+above $N^\theta$ is $o(1)$ on each fixed grid. This error
+vanishes before varying $Y$.
+
+Since $W$ may have divergent reciprocal sum in degree two,
+it is important to include its small primes in the marks.
+For distinct joint values, the Gram estimate holds for
+\emph{all} extensions of those values to the other primes,
+since the discrepancy on one grouped class already diverges.
+For completeness the weights on joint values can be defined
+as follows. In $W(\lambda)$ replace the squared inner product for
+each $e,V$ by the squared norm of the projection of $h_e$
+onto the subspace
+\[
+    \{\,\overline{\lambda(d_{\rm gr}(X))}\,g(X_{\rm rest})
+                         :g\in L^2(X_{\rm rest})\,\},
+\]
+where $d_{\rm gr}$ uses the grouped prime marks and
+$X_{\rm rest}$ contains all other marks of that form.
+
+This dominates the previous squared inner product for every
+extension by Cauchy--Schwarz. By independence the projections
+obey the same Bessel bound on distinct joint values, by
+conditioning on $X_{\rm rest}$ before using the Gram matrix.
+The integral identity for $W_{m,n}$ now uses countably many
+atoms of the joint spectrum and the independent sampling
+argument for the nonatomic remainder.
+
+Finally use the factor spanned by joint eigenfunctions in
+place of $\mathcal H_S$. For the smoothing calculation replace
+the averages of Lemma~\ref{lem:apfactor} by ordinary F\o lner
+averages over the class maps, so twisted averages project onto
+the respective joint eigenvalues. The good projection selects
+the trivial joint eigenvalue. All other steps are unchanged.
+
+\paragraph{A common countable factor.}
+In the main theorem, using all tolerances $\epsilon_l$,
+let $\Gamma/P$ be the subgroup generated by the supports
+of the weights in \eqref{eq:finitebound} at both slots
+for $\eta=1/j$, $j\ge1$. It is countable and defines a
+factor $\mathcal C$ by the coset product rule. If $F_1,F_2$
+are admissible and $F_3$ bounded, then
+\[
+            J(F_1,F_2,F_3)
+               =J((F_1)_{\mathcal C},(F_2)_{\mathcal C},
+                                      (F_3)_{\mathcal C}).
+\]
+Indeed the differences from the projections are bounded,
+with restricted spectral measures. Apply
+\eqref{eq:finitebound} to the differences in the two
+endpoint slots, rescaling downward to norm at most one
+as necessary, then project the third test exactly.
+In particular all systems use the same averaging procedure
+and the same spectral list for the reduction.
+For trivial witnesses the same holds with $P_0$ in place
+of $P$. For any countable collection of standard systems
+one can replace the successive ultralimits by an ordinary
+sequence, by diagonal selection on a countable determining
+family of bounded tests using the fixed one-coordinate marginals.
+

@@ -1,0 +1,72 @@
+% In checks/square_fifths.py stability loop after assert total >= 8*624
+% add:   if ((bits >> 5) & 31) == 31: assert total >= 5472
+% In checks/square_cover.cpp after computing windows add count by height
+% or independently tabulate 95+11+1=107 as in the text below.
+% Replacement for the final part of Theorem sqstrict, beginning with
+% "For each base consider the bits". Retain the earlier lines about
+% the finite SAT certificate. The stronger conclusion is
+% 5a-3+1/40000 <= (39/4)e, thus a>3/5-1/200000 suffices.
+
+Set
+\[
+       D=3-5a+\frac{90055}{9256}e,\qquad
+       C_j=\sum_{i=0}^4 Z_{r^{j+i}},\qquad W_j=T_{r^j}W .
+\]
+The exact error coefficient before rounding in the proof of
+Lemma~\ref{lem:sqfivevisits} is
+$(8\cdot781308+4\cdot598704)/(8\cdot111072)=90055/9256$.
+Thus $0\le\mathbb E W_j\le178D$. For $C_j=5$ the same
+$2^{15}$-input check gives the stronger minimum $5472$ instead of
+$4992$, so $W_j+W_{j+1}+W_{j+2}\ge57/52$ in this case.
+It follows pointwise that
+\[
+   \frac{161}{104}\mathbf1_{C_0<3}
+        \le W_0+W_1+W_2+\frac{57}{104}(3-C_0).
+\]
+Indeed for $C_0<3$ use \eqref{eq:visitblock}, and for
+$C_0=4,5$ the negative term is absorbed by the corresponding
+score bound. Since $\mathbb E(3-C_0)=3-5a\le D$, this gives
+\[
+    p=\mu(C_0<3)\le \frac{55593}{161}D.
+\]
+Write $q=\mu(C_0<3\text{ or }C_1<3)$. The event $C_0>3$
+is disjoint from this union since $|C_1-C_0|\le1$. Hence
+\[
+ q+\mu(C_0>3)\le\mathbb E(W_0+W_1+W_2+W_3)\le712D.
+\]
+Also $q\le2p$ and $D\ge p-2\mu(C_0>3)$, giving $q\le570D$.
+
+For each base $b$ form
+\[
+  P'_b=\{-j\bmod5:0\le j\le h_b+4,\ Z_{br^j}=0\}.
+\]
+Call a point good if every $P'_b$ has at most two elements.
+The table contains $95,11,1$ bases of heights $0,1,2$,
+respectively. By invariance the failure probability per base
+of height zero is $p$. For height one it is $q$, since the two
+five-bit windows have four common entries and the one replaced
+entry has the same residue. Thus their sets of missing residues
+are nested. For height two, all three windows having sum three
+would suffice, by subtraction of adjacent sums. Hence the old
+bound $5\cdot178D$ applies there. In total
+\[
+ \mu(\text{not good})\le
+ \left(95\frac{55593}{161}+11\cdot570+890\right)D<40000D
+\]
+when $D>0$, and it is zero when $D=0$.
+
+At a good point extend each $P'_b$ arbitrarily to a two-element
+set $P_b$. For $n=b(n)r^{t(n)}$ the missing positions of
+$Z_{nr^j}$, indexed by $-j$ for $0\le j<5$, are contained in
+$P_{b(n)}+t(n)$. The finite fact gives a row and a shift $j$
+with all three bits equal to one. The probability of being good
+is at most $5\cdot141e$ by the union bound and invariance.
+We have proved
+\[
+   1\le40000D+705e,\qquad
+   5a-3+\frac1{40000}
+     \le\left(\frac{90055}{9256}+\frac{705}{40000}\right)e
+     \le\frac{39}4e .
+\]
+This gives the stated density threshold by
+Proposition~\ref{prop:sqcorrespond}.

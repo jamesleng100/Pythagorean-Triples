@@ -1,0 +1,173 @@
+\subsection{Two facts about fields indexed by integer vectors}
+
+Let $k$ be algebraically closed of characteristic $\ell>0$, and
+write $\operatorname{acl}$ and $\operatorname{sc}$ for algebraic
+and separable algebraic closures in a common algebraically closed
+overfield, always including $k$. For nonzero vectors $u$ of the
+lattice $\Lambda=\mathbb Z^3$
+suppose we have tuples $Z_u$ of transcendence degree $r$,
+with $A_u=\operatorname{acl}(Z_u)$. Assume that
+\begin{itemize}
+\item independent vectors over $\mathbb Q$ give independent fields,
+\item $Z_u,Z_{-u}$ generate the same field and $Z_{u+v}$ has
+degree at most $D$ over $k(Z_u,Z_v)$ whenever the indices are nonzero.
+\end{itemize}
+Every list has rank $r$ times the rational rank of its indices,
+by addition and clearing denominators.
+
+\begin{lemma}\label{lem:frobslopes}
+Put $C=\lceil\log_\ell D\rceil$. For $\ell\nmid n$ and
+$\ell^M\mid m\ne0$, with $M>2C$,
+\[
+ [k(Z_{nu},Z_{mu}):k(Z_{mu})]\ge \ell^{r(M-2C)}.
+\]
+\end{lemma}
+\begin{proof}
+Write $B_u=\operatorname{sc}(Z_u)$ and $F^{[j]}=F^{\ell^j}$,
+allowing negative $j$. We first construct separably closed fields
+\begin{equation}\label{eq:adjustfrob}
+ B_u^{[C]}\subset P_u=P_{-u}\subset B_u^{[-C]},\qquad
+ P_{u+w}\subset\operatorname{sc}(P_uP_w)\quad(u,w\text{ independent}).
+\end{equation}
+
+We give the elementary field details. For independent algebraically
+closed fields $A,H$ and a tuple $z$ algebraic over $AH$, there
+is a finite list $L\subset A$ detecting separability as follows.
+For any algebraically closed $A'\supset A$ independent of $H$
+and any separably closed $P\subset A'$ with $A'/P$ algebraic,
+\[
+ z\in\operatorname{sc}(PH)\quad\Longleftrightarrow\quad L\subset P.
+\]
+Indeed the minimal polynomials of the entries over $AH$ remain
+irreducible over $A'H$ by independence over $A$. Their coefficients
+must and need only lie in $PH$, since $A'H$ is perfect and purely
+inseparable over $PH$. Write each coefficient as a quotient of
+$A$-linear combinations of a finite $k$-independent list in $H$.
+Take for $L$ the entries of the reduced row echelon matrices of
+the linear relations over $A$ among that list and its multiples
+by the coefficient. Any nonzero relation recovers the quotient.
+The matrices are unchanged over $A'$ and, for coefficients in
+$PH$, are computed already over $P$ by linear disjointness.
+
+We also use that for independent separably closed fields $P,Q$
+of the kind in \eqref{eq:adjustfrob} and algebraically closed $H$
+independent of both jointly,
+\[
+ \operatorname{sc}(P\overline Q H)
+ \cap\operatorname{sc}(\overline P Q H)=\operatorname{sc}(PQH),
+ \qquad \overline P\cap\operatorname{sc}(PH)=P ,
+\]
+where bars mean algebraic closure. Indeed $P,Q$ are separable
+closures of finitely generated fields, since the two bounds in
+\eqref{eq:adjustfrob} differ by finite degree. Separating
+transcendence bases give disjoint $\ell$-bases, whose union
+remains an $\ell$-basis after taking the compositum with $H$
+and separable closure. Perfecting either field just adjoins
+all $\ell$-power roots of its own basis, proving the formulas.
+
+For any finite union $W$ of rational affine planes covering $\mathbb Q u$,
+take the lists $L$ just constructed for $A=A_u$, $H=A_v$,
+$z=Z_{u+v}$ for every $v\notin W$. Their separable closure
+has rank $r$ by independence of $Z_{u+v}$ from $A_v$, since
+the coefficients of the minimal polynomials use only the lists
+and $A_v$. It is contained in $B_u^{[-C]}$ by the degree bound.
+Conversely it contains $B_u^{[C]}$, since $Z_u$ has degree at
+most $D$ over $k(Z_{u+v},Z_v)$ and we can intersect with $A_u$
+by the second formula above. Here that formula applies also
+before the lower bound, since even one finite list has full rank.
+As $W$ increases these fields decrease, hence stabilize by
+finite degree. Take the stable field as $P_u$.
+
+For independent $u,w$ choose $v$ outside a sufficiently large
+finite union of affine planes, so $u,w,v$ are independent and
+$w+v,u+v$ avoid the exceptional planes for $u,w$ respectively. Then
+\[
+ Z_{u+w+v}\in\operatorname{sc}(P_u A_{w+v})
+                 \cap\operatorname{sc}(P_w A_{u+v})
+ \subset\operatorname{sc}(P_uP_w A_v).
+\]
+Apply the list criterion for $A_{u+w},A_v$, enlarging the first
+field to $\operatorname{acl}(A_uA_w)$. This gives
+\eqref{eq:adjustfrob}, the sign equality following from symmetry.
+
+We have $P_{ju}\subset P_u$ for every nonzero integer $j$.
+Indeed $P_{ju+v}\subset\operatorname{sc}(P_uP_v)$ by repeated
+addition for an independent $v$. Subtract $v$ and intersect
+with $A_u$. For three independent $a,b,c$ put
+$S=\operatorname{sc}(P_a P_b P_c)$. For indices in their integer
+span let $V_u$ be the span of the differentials of $P_u$ in
+$\Omega_{S/k}$. Thus $V_a,V_b,V_c$ are complementary $r$-spaces.
+For independent $u,v$ any two of $V_u,V_v,V_{u+v}$ have the same
+sum by \eqref{eq:adjustfrob}. Identify the three coordinate spaces
+so $V_{a+b},V_{a+c}$ are the two diagonals, possible since each
+has dimension at most $r$ and projects onto both summands.
+Then $V_{b-c}$ is the antidiagonal by intersecting
+$V_{a+b}+V_{a+c}$ with $V_b+V_c$. Inductively
+\[
+ V_{ja+b}=\{(jt,t,0)\},\qquad V_{ja+b-c}=\{(jt,t,-t)\}.
+\]
+Indeed intersect $V_{ja+b}+V_c$ with $V_a+V_{b-c}$ for the
+second equality, then $V_{ja+b-c}+V_{a+c}$ with $V_a+V_b$
+for the first at $j+1$. Each space projects onto $V_b$.
+
+It follows that $V_{ja}=V_a$ if $\ell\nmid j$ and $V_{ja}=0$
+otherwise, since $V_{ja}\subset V_a$ and
+$V_{ja}+V_b=V_{ja+b}+V_b$. Thus $P_{ja}=P_a$ in the first
+case, since a common $\ell$-basis prevents any nontrivial
+purely inseparable extension. In the second case
+$P_{ja}\subset P_a^{[1]}$ by the kernel of the differential.
+Iterating with arbitrary $a$
+gives $P_{mu}\subset P_u^{[M]}=P_{nu}^{[M]}$.
+By \eqref{eq:adjustfrob}, $B_{mu}\subset B_{nu}^{[M-2C]}$.
+The latter field has index $\ell^{r(M-2C)}$ in $B_{nu}$,
+which remains purely inseparable over it and is generated over
+it by $Z_{nu}$ by separability. This gives the bound.
+\end{proof}
+
+\begin{lemma}\label{lem:transferaxes}
+Suppose we have a two-axis array $Z_{u,v}$ as above separately
+on each axis. Suppose also that a $3$ by $3$ grid of independent
+choices on each axis has joint rank $9r$. For $n>0$ and any
+$u,v$, there is a tuple $Y$ independent of $Z_{u,v}$ such that,
+over $k(Y)$, $Z_{nu,v}$ and $Z_{u,nv}$ are connected by four
+successive additions of entries of $Y$ on single axes.
+\end{lemma}
+\begin{proof}
+Extend $u,v$ to respective rational bases of three-spaces,
+with integral second basis vectors $s,t$. Rational directions
+are allowed when discussing algebraic closure by clearing
+denominators. Pair the spaces by a nonsingular bilinear form
+with matrix
+\[
+ \begin{pmatrix}1&n\\n&-n\end{pmatrix}\oplus(1).
+\]
+Take as $Y$ the entries at
+\[
+ (nu-s,v),\quad(s,v+t),\quad(u+s,t),\quad(u,nv-t).
+\]
+These are orthogonal pairs. Up to signs the successive additions
+go through $(s,v),(s,t),(u,t)$, as required.
+
+Indeed all entries on orthogonal pairs together are independent
+of $Z_{u,v}$. Choose dual bases $a_i,b_i$ starting with $u,v$.
+The orthogonal entries are algebraic over just eight of them,
+at $(a_i,b_j)$ for $i\ne j$ and
+$(a_1+a_i,b_1-b_i)$ for $i=2,3$. To see this view the two
+projective planes as points and lines, with orthogonality
+meaning incidence. If two flags at a point or on a line are
+known, all there are known by rational linear combinations
+on one axis. The eight flags give all flags at the three
+coordinate points and on the three coordinate lines, hence
+also at the two extra points $a_1+a_i$. Points and lines
+thus obtained are closed under joins and meets. In the chart
+$[1:x:y]$ we have the origin, both unit steps and the two
+directions at infinity. Horizontal and vertical lines and
+the diagonals of the unit square give the integer grid by
+translation. Intersecting lines from the origin through
+integer points with $x=1$ gives all rational heights,
+hence all rational points and lines.
+Adding $(a_1,b_1)$ now recovers both other diagonal entries,
+by using the two extra flags and off-diagonal entries.
+The full grid has rank $9r$, proving the independence.
+\end{proof}
+

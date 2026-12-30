@@ -1,0 +1,170 @@
+% Optional. Uses sections/density.tex and the notation of its proof.
+\section{Changing one coefficient}
+\label{sec:reviewdensityscalings}
+
+For $d\in D$ replace the first time by $dP_1$ and write
+\[
+ J_d(E)=\lim_*\mathbb E_*
+           \int T_{dP_1}1_E\,T_{P_2}1_E\,T_{P_3}1_E\,d\mu .
+\]
+This is an ordinary instance of the scalar convergence theorem,
+with first test $T_d1_E$. The resulting equation is
+\begin{equation}\label{eq:reviewscaled}
+                  (x/d)^2+y^2=z^2 .
+\end{equation}
+After clearing the constant denominator, the three times are
+positive integers. The following bounds hold uniformly over the
+rational parameter.
+
+\begin{theorem}\label{thm:reviewscalings}
+For any probability-preserving $D$-system and any event $E$
+of measure $a>0$ the following assertions hold.
+\begin{enumerate}
+\item In the ergodic case there is a number $M_E\ge a^3$ such that
+\[
+               \sum_{d\in D}|J_d(E)-M_E|^2
+                           \le \tfrac12 a^3(1-a)^3 .
+\]
+For all systems at most $\tfrac12((1-a)/a)^3$ values of $d$
+give zero.
+\item For every $d$, $J_d(E)\ge F(a)$. There is an absolute
+$\epsilon>0$ such that whenever $a\ge1/3-\epsilon$ and
+$d\ne1$, one has $J_d(E)\ge\epsilon$.
+\item For every $\eta>0$ there is $\epsilon_\eta>0$ such that
+if $1/3+\eta\le a\le1-\eta$ and $d\ne1$, then
+$J_d(E)\ge F(a)+\epsilon_\eta$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Assume first that the system is ergodic and standard. Use the
+notation of \eqref{eq:sharpformula} and put
+\[
+             W=\int_U g_u*\check g_u\,d\nu(u).
+\]
+The same projection calculation, with the first coordinate
+dilated by $d^2$ and the first base point still independent,
+gives
+\begin{equation}\label{eq:reviewscaledformula}
+                    J_d(E)=\int_K f(d^2s)\,W(s)\,ds .
+\end{equation}
+Indeed the first profile can be replaced by the conditional
+probability given the Haar coordinate alone. Its translation
+by $d$ has conditional probability $f(d^2s)$ by equivariance.
+This argument uses the same cover simultaneously for every $d$.
+
+Write $w_v=\widehat W(v)=\int|\widehat g_u(v)|^2\,d\nu(u)$
+for $v\in\widehat K$. By Jensen and Parseval
+\[
+       w_0\ge a^2,\qquad \sum_v w_v\le a,\qquad
+                 \sum_{v\ne0}|\widehat f(v)|^2\le a(1-a).
+\]
+For $v\ne0$, the frequencies $d^{-2}v$ are distinct as $d$
+varies in $D$, and no one is the negative of another.
+Since $f$ is real,
+$\sum_d|\widehat f(d^{-2}v)|^2\le a(1-a)/2$.
+Thus, by the triangle inequality in $\ell^2(D)$,
+\[
+ \left(\sum_{d\in D}|J_d(E)-aw_0|^2\right)^{1/2}
+       \le (a-w_0)\sqrt{a(1-a)/2}.
+\]
+This proves the first assertion with $M_E=aw_0$. Moreover the
+proof of \eqref{eq:arclower} is unchanged with $f(d^2s)$ in
+place of $f(s)$ since multiplication by $d^2$ preserves Haar.
+This proves $J_d(E)\ge F(a)$.
+
+
+We prove the two improvements by contradiction. Consider
+a sequence, allowing $d\ne1$ and the system to vary, with
+$a\to a_0\in[1/3,1)$ and $J_d(E)-F(a)\to0$. For a typical
+choice of $u$ the proof of Theorem~\ref{thm:sharpstability}
+gives a nonzero character $\phi$ of $K$ such that
+\begin{equation}\label{eq:reviewscaledarcs}
+ g_u\ \text{is within }o(1)\text{ in }L^1
+             \text{ of }1_A\circ\phi,\qquad
+ f(d^2\cdot)\ \text{is within }o(1)\text{ of }1_{I_{a_0}}\circ\phi
+\end{equation}
+for some arc $A$ of length $a_0$. Here typical means that
+these conclusions hold outside sets of $u$ of measure tending
+to zero, with the arc and character allowed to depend on $u$.
+Indeed for $a_0>1/3$ the tangent remainder and the convolution
+deficit both tend to zero in probability. Apply the same
+strict-admissibility argument to any choice for which they
+tend to zero. For $a_0=1/3$ use instead that $b(u)\to1/3$
+and the inner integral tends to zero in probability, followed
+by the same endpoint argument. Both proofs use only the integral
+and the range of the function in the first slot. The auxiliary
+circles used at the endpoint may be kept unchanged.
+
+In particular $f$ is within $o(1)$ in $L^1$ of an indicator,
+since this holds for its composition with the automorphism
+$d^2$. For any indicator $1_H$,
+\[
+         \int_U\|g_u-1_H\|_1\,d\nu(u)=\|f-1_H\|_1 ,
+\]
+so $\|g_u-f\|_1\to0$ in probability. Now choose $u$ satisfying
+\eqref{eq:reviewscaledarcs} and $\|g_u-f\|_1=o(1)$ simultaneously.
+Consequently the two arc indicators
+$1_A\circ\phi$ and $1_{I_{a_0}}\circ(d^{-2}\phi)$ have
+$L^1$ distance $o(1)$. Their Fourier coefficients at $\phi$
+differ in modulus by at least
+\[
+       \frac{\sin(\pi a_0)}{\pi}
+             -\sup_{k\ge2}\frac{|\sin(k\pi a_0)|}{k\pi}>0 .
+\]
+Indeed the second coefficient can only be nonzero if $d^2$
+is an integer, then necessarily at least two. This contradiction
+proves the uniform improvements for ergodic systems.
+
+
+Finally pass to the standard factor of translates of $E$ and
+decompose into ergodic components. If a countable collection
+of values $d$ gives zero, almost every component has all these
+zeros by simultaneous disintegration. Some such component has
+measure of $E$ at least $a$, proving the cardinality bound.
+The pointwise bound $J_d(E)\ge F(a)$ follows by Jensen. For
+the uniform improvement near $1/3$, let $\epsilon_1>0$ be
+the ergodic constant in part 2. If $a\ge1/3-\epsilon_1/2$
+a proportion at least $\epsilon_1/2$ of components have
+measure at least $1/3-\epsilon_1$, proving the assertion with
+a decreased constant. In part 3 a vanishing gap along
+$a\to a_0\in(1/3,1)$ forces the component measures to converge
+in probability to $a_0$ by strict separation from the tangent
+to $F$ at $a_0$. This contradicts the ergodic assertion on
+a compact interval about $a_0$.
+\end{proof}
+
+\begin{corollary}
+Let $A$ have upper density $a>0$ along any multiplicative
+F\o lner sequence. With at most $\tfrac12((1-a)/a)^3$ exceptions
+among positive rational $d$, there is a solution of
+\eqref{eq:reviewscaled} with $x,y,z$ distinct in $A$.
+For $a\ge1/3-\epsilon$ the only possible exception is $d=1$.
+For every finite colouring and each prescribed $d$, there
+is a monochromatic solution with distinct entries.
+\end{corollary}
+\begin{proof}
+Use a correspondence system at a subsequence attaining $a$.
+Whenever $J_d(E)>0$ for its coordinate event there is a
+triple of positive measure, with distinct entries since
+each equality occurs on only finitely many slopes. For
+$d=p/q$ in lowest terms use the integer triple
+$(pP_1,qP_2,qP_3)$ by a common translation. Positive measure
+then gives positive upper density of common multipliers, as
+in Corollary~\ref{cor:sharpinteger}.
+
+
+For a fixed $d$ and a finite colouring, consider any ergodic
+component of a correspondence system of the colouring. If
+all colours give zero then \eqref{eq:reviewscaledformula}
+and positivity of each nonzero autocorrelation near zero
+show that each nonnull colour misses the pullback of a
+neighbourhood of zero on the same cover. Indeed the function
+$W$ is continuous, by absolute summability of its coefficients,
+and $W(0)>0$ for a nonnull colour. Multiplication by $d^2$
+is an automorphism. Intersecting the finitely many
+neighbourhoods contradicts the colouring. Integrating over
+components gives a colour with positive weighted probability,
+which suffices by the preceding argument.
+\end{proof}
+

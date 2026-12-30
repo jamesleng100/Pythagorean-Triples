@@ -1,0 +1,62 @@
+\begin{lemma}\label{lem:sqfivevisits}
+Keep the notation of Theorem~\ref{thm:sqfifths}. Then
+\begin{equation}\label{eq:visitcost}
+ \mu\left\{\sum_{j=0}^4 Z_{r^j}<3\right\}
+      \le144\left(3-5a+\frac{22379}{2304}\eta\right).
+\end{equation}
+In particular if $a=3/5$ and $\eta=0$, almost surely every
+string of five consecutive visits has sum three, and
+$E_{r^5}=E$ modulo null sets. This holds for $s$ as well.
+\end{lemma}
+
+\begin{proof}
+Use \texttt{checks/square\_fifths\_stability.txt} for a second
+certificate in the format of Theorem~\ref{thm:sqfifths}.
+This time $D_0=18432$. There are 62 identities
+and 12 predicates, with $\sum w|L|=127688$. On array 1
+the scores satisfy $B_1+102688N\ge0$. Hence
+\[
+ \mathbb E B_0\le
+ 8D_0(3-5a)+(8\cdot127688+4\cdot102688)\eta
+ =8D_0\left(3-5a+\frac{22379}{2304}\eta\right).
+\]
+This holds on array 0 with the fixed orientation $(r,s)$ at
+any common translate. Indeed changing orientation just
+permutes the square by a symmetry and applies a common dilation.
+The score itself is symmetrized.
+
+The score $B_0$ can have either sign. To bound its mean from
+below use the following array, putting the bit $Z_{r^i s^j}$
+in column $i=0,\ldots,4$ and row $j=-1,0,1$ at the indicated
+positions.
+\[
+\begin{array}{ccccc}
+ & * & * & * &\\
+ * & * & * & * & *\\
+ & * & * & * &
+\end{array}
+\]
+Evaluate $B_0$ on the central square of side three. Write $C$
+for the middle row sum. Let $u$ record columns $0$ to $3$
+of the middle row and columns $1,2$ of both outer rows.
+Let $v$ record those same eight positions shifted one column
+to the right. There is an integer function $\phi$ on these
+$2^8$ states with
+\[
+                B_0+\phi(u)-\phi(v)\ge1024\,{\bf1}_{\{C<3\}}
+\]
+for every input to the array. This is verified directly by
+\texttt{checks/square\_fifths.py}. For reproducibility, draw
+one directed edge $u\to v$ of cost
+$c=B_0-1024\,{\bf1}_{\{C<3\}}$ per input. Start with $\phi=0$
+and for 256 passes through the edges replace $\phi(v)$ by
+$\min(\phi(v),\phi(u)+c)$, stopping early if unchanged.
+The verification checks the resulting inequality separately on
+all $2^{11}$ inputs. Since $u,v$ have the same law, the two
+terms involving $\phi$ cancel in expectation. Dividing by
+$1024$ gives \eqref{eq:visitcost} since $8D_0=144\cdot1024$.
+
+When $a=3/5$ and $\eta=0$, we have $C\ge3$ almost surely
+and its mean is three. Compare adjacent strings to get the period.
+Interchanging the axes gives the last claim.
+\end{proof}

@@ -1,0 +1,49 @@
+
+\subsection{Two arbitrary prime transformations}
+
+For two labels on the primes we can require equality of the
+whole multisets of labels in the three factorizations. In
+particular we can handle the exceptional eigenvalues for two
+groups of primes when the grouping also covers the middle term.
+
+\begin{proposition}\label{prop:apbruntwo}
+Assign either of two labels to each prime $p\le1600$ with
+$p\equiv1,5,7\bmod8$. There exist $0<y<z<x\le5\,000\,000$
+with $x^2+y^2=2z^2$, each a product of at most four of the
+specified primes, such that the multisets of labels with
+multiplicity of $x,y,z$ are identical.
+
+Consequently, if the transformations $T_p$ at these primes
+take at most two values, then for every event $E$ there is
+a nonconstant triple with triple intersection measure
+$\mu(E)$. All other prime transformations are unrestricted.
+\end{proposition}
+
+\begin{proof}
+This is a finite exhaustive verification, implemented in
+\texttt{checks/square\_two\_maps.cpp} using only the C++17
+standard library. Generate
+\[
+     x=m^2+2mn-n^2,\quad y=|m^2-2mn-n^2|,\quad z=m^2+n^2
+\]
+for $m>n>0$ coprime of opposite parity with $x\le5\,000\,000$.
+Keep the triples with factors as specified and
+$\Omega(x)=\Omega(y)=\Omega(z)\le4$. The program checks the
+equation and strict inequalities as well. The resulting
+$1250$ triples involve $186$ primes.
+
+Label the primes by zero and one. Equality of the three
+multisets is now equivalent to equality of the three counts
+of factors labelled one. In a search for an avoiding assignment,
+whenever only one distinct unlabelled prime remains in a
+triple, each choice for it specifies all three counts. If one
+choice gives equality, force the other. A completed triple
+with three equal counts closes its branch. The code propagates
+these implications on every assignment and branches on both
+values of the first unassigned prime, ordered by decreasing
+number of incident triples, breaking ties by increasing prime.
+It closes all branches in $37\,783$ calls of the search
+function. This proves the first assertion. For the second,
+label by the values of $T_p$ and use commutativity to obtain
+$T_x=T_y=T_z$.
+\end{proof}

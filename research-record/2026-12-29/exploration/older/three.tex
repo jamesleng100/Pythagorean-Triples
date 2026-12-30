@@ -1,0 +1,197 @@
+\section{What three colours would force}\label{sec:three}
+
+Call a colouring proper if it has no monochromatic Pythagorean triple.
+Existence of a proper colouring on $\mathbb N$ implies existence on $D$,
+by clearing denominators on any finite set and using compactness.
+The set of proper colourings is closed in the product topology, invariant
+under $(T_qx)(s)=x(qs)$, and hence, if nonempty, supports an invariant
+probability measure by amenability. We can choose an ergodic measure,
+or work with an arbitrary one. More generally we allow a colour observable
+on any $D$-system such that its orbit colouring is almost surely proper.
+In particular all conclusions about the observable remain valid in every
+extension.
+
+Identify the three colours with $\mathbb F_3$. Say a triple has type $D_2$
+if exactly two entries are equal. This is equivalent to a nonzero sum in
+$\mathbb F_3$. Write $C$ for the colouring observable, $f_j={\bf1}_{C=j}-1/3$,
+and, for any test $U$, write $U^{(i)}=T_{P_i}U$. Denote by $\mathcal R$
+the event of three distinct colours at the three positions, depending on
+the parameters. For a proper colouring we have the identity
+\begin{equation}\label{eq:equal}
+ \sum_{1\le i<k\le3}\sum_{j=0}^2 f_j^{(i)}f_j^{(k)}
+ =-{\bf1}_{\mathcal R}.
+\end{equation}
+Indeed the sum counts equal pairs minus one.
+
+\begin{theorem}[Necessary spectral condition for three colours]
+\label{thm:three}
+In any such system,
+\begin{equation}\label{eq:uniform}
+ \mathbb E({\bf1}_{C=j}\mid\mathcal H)=1/3
+ \quad(j=0,1,2).
+\end{equation}
+In particular each centered indicator satisfies \eqref{eq:diffuse}.
+On every fixed grid and sector the three pairs of colours become
+independent and uniform in mean absolute error over the parameters, and
+the probability of type $D_2$ tends to one on average.
+\end{theorem}
+
+\begin{proof}
+Average \eqref{eq:equal} by $\mathbb E_*\int$ and apply
+Theorem~\ref{thm:weighted} with the third test in each pair equal to 1.
+The left side tends to
+\[
+ \sum_j\left(2\|(f_j)_{\mathcal I}\|_2^2+\|(f_j)_{\mathcal F}\|_2^2\right).
+\]
+Nonpositivity forces every term to vanish. It also gives
+$\mathbb E_*\mu(\mathcal R)\to0$.
+
+Now multiply \eqref{eq:equal} by
+$W^{(2)}\overline{W^{(3)}}$ for an arbitrary bounded
+$\mathcal H$-measurable $W$. The averaged right side still tends to zero.
+For the pairs $1,2$ and $1,3$ there is a test from $L^2(\mathcal H)$
+in the unused position, and $(f_j)_{\mathcal I}=0$ in the first.
+Hence both contributions vanish by \eqref{eq:weighted}. For the
+pair $2,3$ the first test is 1, giving
+\[
+ \sum_j\|\mathbb E(f_j W\mid\mathcal F)\|_2^2=0.
+\]
+Integration and duality give \eqref{eq:uniform}. This use of the
+unused position is what allows one to go beyond the finite-deviation
+factor detected by the pair averages.
+
+On any fixed grid and sector use \eqref{eq:pairabsolute} with the
+centered indicators to obtain the pair assertion. Equation
+\eqref{eq:equal} then gives the last claim.
+\end{proof}
+
+More explicitly, put $\omega=\exp(2\pi i/3)$, $f=\omega^C$.
+The theorem gives
+\begin{equation}\label{eq:minus}
+ \mathbb E_N\left|\Re\int f^{(1)}f^{(2)}f^{(3)}\,d\mu+1/2\right|
+ \longrightarrow0,\qquad f\perp\mathcal H .
+\end{equation}
+Indeed the real part of the pointwise product is $-1/2$ on $D_2$
+and 1 otherwise. The same statements hold for every fixed rational
+dilation and for every labelling of the colours.
+
+For a more detailed description let $\nu_\pm$ be uniform on the nine
+triples with sum $\pm1$ in $\mathbb F_3$. The mean total variation
+distance of the colour law at each parameter pair to the segment
+$[\,\nu_-,\nu_+\,]$ tends to zero. To see this, a probability law
+with uniform independent pairs supported on $D_2$, conditional on the
+first colour $x$, gives a doubly stochastic transition matrix between
+the other two colours. The entries $z=-x-y$ are excluded, so the remaining
+six entries lie on a cycle, forcing the probabilities of the two choices
+$z=-x-y\pm1$ to be independent of $y$. Conditioning instead on $y$
+shows independence of $x$ as well. This proves the exact assertion,
+and compactness of the finite probability simplex gives the averaged one.
+The mixing weight may depend on the parameters.
+
+\subsection{A support constraint}
+There is also a restriction on entire colouring patterns.
+\begin{proposition}\label{prop:support}
+Let $X$ be the support of an ergodic shift-invariant probability measure
+on proper three-colourings of $D$. For every $x,y\in X$ there is
+$z\in X$ such that
+\[
+ x(q)+y(q)+z(q)\ne0\quad\text{in }\mathbb F_3\quad(q\in D).
+\]
+In particular $X$ cannot contain two patterns on the same dilate
+of $[7825]$ related by a single transposition of the colours.
+\end{proposition}
+\begin{proof}
+Use the weighted law of the three translated colourings and take a
+subsequential limit on $X^3$, choosing the parameters by diagonalization
+for countably many cylinder tests. The first two coordinates in the
+limit have product law by \eqref{eq:weighted}. Almost surely all sites
+are of type $D_2$, by the first part of the proof of
+Theorem~\ref{thm:three}, shift invariance and countability.
+This last condition is closed. The projection of the support onto
+the first two coordinates is compact and has full product measure, so
+is $X^2$. This proves the first assertion. If on the indicated block
+$y(q)=b-x(q)$, then $z(q)$ avoids $-b$ throughout the block, contradicting
+the two-colour theorem on $[7825]$~\cite{HKM}.
+\end{proof}
+
+For $x=y$ the conclusion gives a colouring in the same support differing
+from $x$ everywhere. For two disjoint colourings, care is needed in
+trying to deduce the existence of a third disjoint from both. The
+following conditional observation illustrates the constraint.
+
+\begin{proposition}\label{prop:disjoint}
+Suppose $C_1,C_2,C_3$ are proper three-colour observables on the same
+ergodic system and are almost surely all distinct at each site.
+Then $C_2=C_1+b,\ C_3=C_1-b$ for a fixed $b\in\{1,-1\}$ almost surely.
+\end{proposition}
+\begin{proof}
+Write $E=C_2-C_1$, so $C_3=C_1-E$. In the weighted average, each
+of the three rows has type $D_2$ with probability tending to one.
+The three row sums in $\mathbb F_3$ are
+$S,S+\sum_i E^{(i)},S-\sum_i E^{(i)}$ for $S=\sum_i C_1^{(i)}$.
+If they are all nonzero, $\sum_i E^{(i)}=0$, forcing the three
+signs to agree. The first two signs are independent in the weighted
+limit by Theorem~\ref{thm:weighted}, so $E$ is constant.
+\end{proof}
+
+
+\subsection{A uniform gap from deterministic sums}
+The inverse theorem also has a consequence for the mixing weights
+of the two nine-point laws. They cannot typically be point masses.
+
+\begin{proposition}\label{prop:gap}
+There is an absolute $\delta>0$ such that in any putative proper
+three-colour system, with $f=\omega^C$ as above, one has
+\begin{equation}\label{eq:gap}
+ \limsup_N\mathbb E_N
+ \left|\int f^{(1)}f^{(2)}f^{(3)}\,d\mu\right|^2\le1-\delta .
+\end{equation}
+In particular if $p_\pm(m,n)$ are the probabilities that the sum of
+the three colours is $\pm1$, then
+$\liminf_N\mathbb E_N p_+(m,n)p_-(m,n)\ge\delta/3$.
+\end{proposition}
+\begin{proof}
+Use two independent copies of the system with diagonal action. Let
+$U(x,x')=C(x)-C(x')$ in $\mathbb F_3$. For each parameter pair
+the probability that $U^{(1)}+U^{(2)}+U^{(3)}\ne0$ is
+\[
+ \tfrac23\left(1-\left|\int f^{(1)}f^{(2)}f^{(3)}\,d\mu\right|^2\right).
+\]
+Denote the average of this probability by $\epsilon_N$.
+
+We use only a fixed finite consequence of the cycle lemma.
+Reduce $\mathcal V$ modulo 3. Since $R$ in \eqref{eq:unirec} has
+unit constant term, $w$ is a unit in the finite ring
+$\mathbb F_3[w]/(R)$. Let $b\ge1$ be its multiplicative order.
+Applying \eqref{eq:unirec} with $z=1/b$ gives $S_1X_F=X_F$.
+Taking $A=u,B=v,t=0$ and cancelling $[uv]$ gives the identity
+\begin{equation}\label{eq:uniformfinite}
+ ([(u+v)/u]-1)F=0\qquad\text{in }\mathcal V/3\mathcal V.
+\end{equation}
+In particular this follows by a fixed finite combination of
+\eqref{eq:formal} and its dilates, independent of the system.
+
+Test this combination with $F=G=U,H=-U$ at $u=m,v=n$.
+As in the transfer proof there are absolute constants $\kappa>0$
+and $C_0<\infty$ such that
+\[
+ \mathbb E_{m,n\le\lfloor\kappa N\rfloor}
+ \Pr\big(T_{(m+n)/m}U\ne U\big)\le C_0\epsilon_N+o(1).
+\]
+Indeed the probability that the conclusion fails is at most the
+sum of the failure probabilities of the finitely many premises.
+The only discarded pairs are zeros or poles, and the substitutions
+of the independent linear forms have bounded multiplicity.
+
+The left side tends to $2/3$. To see this, the phase $\omega^U$
+has spectral measure giving zero mass to $\mathscr P$ by
+Theorem~\ref{thm:three} and the product argument of \eqref{eq:pairabsolute}.
+The ratio average of its translates by $(m+n)/m$ tends to zero
+in $L^2$ by the spectral theorem and the same scalar cancellation
+theorem, now with the two independent lines $m+n,m$ and a constant
+function on the norm. This proves \eqref{eq:gap}.
+Lastly the three colour-sum probabilities $p_0,p_+,p_-$ satisfy
+$1-|\int f^{(1)} f^{(2)} f^{(3)}|^2
+=3(p_+p_-+p_0(p_++p_-))$, and $\mathbb E_N p_0\to0$.
+\end{proof}
+

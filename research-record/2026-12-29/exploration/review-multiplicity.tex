@@ -1,0 +1,281 @@
+\section{The range of weighted monochromatic densities}
+\label{sec:reviewmultiplicity}
+
+This note derives two consequences of Corollary~\ref{cor:ramseyquant}
+and its proof. They concern the successive weighted limit. For three
+colours it exceeds the extremal graph bound $1/25$ by an absolute
+positive constant. The proof uses the strict positivity in a
+published flag-algebra certificate for coloured graphs. The exact
+infimum in any number of colours also has a formulation on a single
+circle with an auxiliary probability coordinate.
+
+For a probability space $(U,\nu)$, a compact metrizable abelian group
+$K$ with Haar probability, and a measurable probability vector
+$p=(p_1,\ldots,p_r)$ on $U\times K$, set
+\[
+ T(p)=\mathbb E\sum_{a=1}^r p_a(v,s)p_a(u,t)p_a(u,s+t),
+\]
+with $u,v$ independent $\nu$ and $s,t$ independent Haar, all
+independent. The proof of Corollary~\ref{cor:ramseyquant} shows
+that every weighted limit for a finite colouring of a standard
+ergodic system has this form with $K=\widehat V$ for a countable
+rational vector space $V$. In particular the image under every
+nontrivial character of $K$ is the whole circle.
+
+\begin{proposition}\label{prop:reviewrange}
+Conversely all such $T(p)$ for standard $U$ and $K=\widehat V$
+are weighted limits of measurable colourings of ergodic systems.
+Their infimum is unchanged on restricting to $U=[0,1]$ with
+Lebesgue probability and replacing $K$ by the single circle
+$\mathbb T=\mathbb R/\mathbb Z$.
+\end{proposition}
+\begin{proof}
+Realize $u$ with law $\nu$ as a function of a uniform circle
+point $y$. Give this circle the action by translations
+$y\mapsto y+\alpha v_2(q)$ with $\alpha$ irrational.
+Give $K$ the action $x\mapsto q^2 x$ and adjoin an independent
+Bernoulli shift with a uniform $[0,1]$ variable at each index
+of $D$. The product is ergodic. Indeed the Bernoulli shift is
+mixing, and on $K$ every nonconstant character has an infinite
+orthonormal orbit. The latter property also excludes any
+nonconstant eigenfunction, by Parseval. The circle is ergodic
+by irrationality.
+
+Colour according to $p(u(y),x)$, using the uniform variable at
+the identity to make the choice. The three indices $P_i$ are
+distinct, so the Bernoulli variables at these indices are independent.
+The circle has weighted triple law $(v,u,u)$ after passing to
+$U$. Indeed $v_2(P_2)=v_2(P_3)=0$, while $v_2(P_1)$ is a uniform
+integer on an interval of length tending to infinity, so the
+corresponding shifts by multiples of $\alpha$ become equidistributed.
+The initial circle point is independent of the shifts.
+On $K$ the triple law tends to that of $(s,t,s+t)$ independently
+of the circle. Indeed at every fixed Fourier triple the initial
+Haar integral is exactly one for frequencies $(w,w,-w)$, and
+is zero outside finitely many slopes in all other cases. This
+holds also with bounded tests of the circle coordinates. Fixed
+marginals justify $L^1$ approximation of any bounded tests by
+bounded finite sums of products. This gives $T(p)$.
+
+A single circle is a quotient of $\widehat{\mathbb Q}$ by
+evaluation at $1$, so all the indicated circle expressions occur.
+Conversely, after replacing $U$ by $[0,1]$, convolve the probability
+vector in $K$ with a nonnegative trigonometric polynomial of integral
+one to get a new probability vector, with finite Fourier support and
+arbitrarily small $L^1$ error. For example use the squared modulus
+of the character sum over a finite F\o lner set in $V$ divided by
+the set's size. Such errors give arbitrarily small errors in $T$
+by the one-point marginals. The finitely generated subgroup of $V$
+spanned over $\mathbb Z$ by the support is free abelian, so this
+new vector factors through a finite-dimensional torus. Its
+trigonometric polynomials take values in the simplex for almost
+every $u$ and every torus point by continuity. Substitute
+$(x,Mx,\ldots,M^{d-1}x)$ for a $d$-dimensional torus point, with
+$x$ on the circle. For sufficiently large integer $M$ this gives
+the same value of $T$ exactly. Indeed the only tests for vanishing
+frequencies in the expansion of $T$ involve a finite set of
+integer vectors, and no nonzero one of them vanishes under this
+substitution. Constant polynomials require no torus at all.
+\end{proof}
+
+
+\begin{theorem}\label{thm:reviewgap}
+The weighted monochromatic probability for two colours is at
+least $1/4$, with equality attainable. For three colours it is
+at least $1/25+\eta$ for an absolute $\eta>0$. Both lower bounds
+hold on all standard systems.
+\end{theorem}
+\begin{proof}
+We prove the estimates for $T(p)$ and then integrate over
+ergodic components by Proposition~\ref{prop:sqdconvergence}.
+Generate the ordered random coloured graph of the proof of
+Corollary~\ref{cor:ramseyquant}. Its vertices $(u_i,t_i)$ are
+independent with law $\nu$ times Haar, and conditional on the
+vertices its edges $i<j$ are independent with probabilities
+$p_a(u_i,t_j-t_i)$. Put
+\[
+ h_a(u)=\int p_a(u,t)\,dt,\qquad \bar h_a=\int h_a(u)\,d\nu(u).
+\]
+Any three ordered vertices have probability $T=T(p)$ of being
+monochromatic. Two edges from the same earlier vertex agree with
+probability $\sum_a\mathbb E h_a(u)^2$. Two other edges of a
+triangle agree with probability $\sum_a\bar h_a^2$, by independence
+of the two differences and the two distinct initial base points.
+
+For two colours the sum of the three edge-pair agreement
+indicators is one plus twice the monochromatic indicator. Hence
+\[
+ T=\tfrac12\big(2\sum_a\bar h_a^2+\sum_a\mathbb E h_a^2-1\big)
+      \ge 1/4.
+\]
+The constant probability vector $(1/2,1/2)$ gives equality.
+
+For three colours call four vertices bad if they contain a
+monochromatic triangle of some colour $c$ and the three other
+edges have colour counts $(2,1,0),(1,1,1)$ or $(0,2,1)$,
+with the first count for $c$ and the others interchangeable.
+Let $B_4$ denote the probability of this event. We use the
+\href{https://arxiv.org/pdf/1206.1987#page=6}{flag inequality of
+Cummings, Kr\'al', Pfender, Sperfeld, Treglown and Young,
+proof of Proposition 5, Sections 4.2--4.3}. It gives an absolute
+$c_*>0$ such that
+\begin{equation}\label{eq:reviewflag}
+                         T\ge 1/25+c_* B_4 .
+\end{equation}
+In detail, use their equation (5) and conditions (i),(ii) at the
+end of Section 4.3. On finite graphs of order $n$ their positive
+semidefinite flag terms are nonnegative up to $O(1/n)$ by
+sampling the two extra vertices independently and discarding a
+collision. The coefficients of induced five-vertex graphs are
+nonnegative, and strictly positive whenever such a graph contains
+a bad four-set. Take $c_*$ to be the least of those strictly
+positive coefficients. Sampling five vertices and then a four-subset
+gives the required bad-set probability below the sum of the
+corresponding five-vertex probabilities. Apply the resulting
+inequality to the random graph on $n$ vertices, take expectations
+and let $n$ grow. All ordered subsamples have the same model.
+
+We show that if $T\le1/5$, $B_4$ is bounded below by an absolute
+positive constant. Fix the first two vertices and their edge
+colour $c$. The probability that a future vertex joins both by
+colour $c$ is
+\[
+ q=\int w(t)\,dt,\qquad
+ w(t)=p_c(u_1,t-t_1)p_c(u_2,t-t_2).
+\]
+Then $\mathbb E q=T\ge1/25$. Given these data, two independent
+future vertices both meet that requirement with probability $q^2$.
+If in addition the edge between them differs from $c$, we have
+a bad four-set. Let $\epsilon$ be the conditional probability of
+that discrepancy given both requirements, putting it zero for
+$q=0$. Thus $\mathbb E q^2\epsilon\le B_4$. Since
+$\mathbb E(q^2{\bf1}_{q\ge1/50})\ge (1/50)^2$, one may fix
+the initial data with
+\[
+                  q\ge1/50,\qquad \epsilon\le2500 B_4 .
+\]
+For these data a conditioned future vertex has law
+$\nu(du)\,W(t)\,dt$ with $W=w/q$, where $0\le W\le50$ and
+$\int W=1$.
+
+
+Now use one ordinary initial vertex $(u,s)$ and three later
+vertices drawn independently from this last conditioned law.
+The later three edges are all $c$ except with probability at
+most $3\epsilon$. The probability of a bad four-set is at most
+$50^3 B_4$ by the density bound. On the other hand, conditional
+on the initial vertex, the three outgoing edges have independent
+colours with probabilities
+\[
+        z_a(u,s)=\int p_a(u,t-s)W(t)\,dt.
+\]
+Write $j,k$ for the colours other than $c$. The probability of
+one of the three forbidden outgoing patterns, given the initial
+vertex, is
+\[
+ b(z)=3\big(z_c^2(1-z_c)+(1+z_c)z_jz_k\big)
+      \ \ge\ \tfrac38\big(1-\sum_a z_a^2\big)^2 .
+\]
+The inequality follows by squaring
+$1-\sum z_a^2=2(z_c(1-z_c)+z_jz_k)$.
+A forbidden outgoing pattern gives a bad set whenever the later
+three edges all have colour $c$. Consequently
+\begin{equation}\label{eq:reviewdisp}
+ \tfrac38\left(1-\sum_a\mathbb E z_a^2\right)^2
+      \le \mathbb E b(z)\le (50^3+7500) B_4 .
+\end{equation}
+
+For a nontrivial character of $K$ the modulus of the Fourier
+coefficient of $W$ is at most
+\[
+                    \rho=\frac{50}{\pi}\sin(\pi/50)<1 .
+\]
+Indeed the character sends Haar probability to uniform circle
+measure. A density bounded by 50 of integral one maximizes the
+real part of the rotated coefficient by putting density 50 on
+the central arc of length $1/50$. By Parseval applied at each
+$u$ and $\sum_a p_a^2\le1$ we have
+\[
+ 1-\sum_a\mathbb E z_a^2
+       \ \ge\ (1-\rho^2)\Big(1-\sum_a\mathbb E h_a^2\Big).
+\]
+But the first and last edges of a triangle $12,23$ agree with
+probability at least $1/3$. If the triangle is then not
+monochromatic, the edges $12,13$ disagree. Hence
+\[
+             1-\sum_a\mathbb E h_a^2\ge 1/3-T\ge 2/15 .
+\]
+Substitution in \eqref{eq:reviewdisp} gives the asserted uniform
+lower bound for $B_4$. Together with \eqref{eq:reviewflag} this
+proves the theorem, for example with
+\[
+  \eta=\min\left\{\frac4{25},\
+        \frac{3c_*(1-\rho^2)^2(2/15)^2}{8(50^3+7500)}\right\}.
+\]
+\end{proof}
+
+
+
+\begin{proposition}\label{prop:reviewupper}
+For every \(r\ge2\) an ergodic example has weighted
+monochromatic density \(2/(9\cdot4^{r-2}-1)\). In particular for
+three colours the infimum lies in \([1/25+\eta,2/35]\).
+\end{proposition}
+\begin{proof}
+By Proposition~\ref{prop:reviewrange} we can use a deterministic
+colouring on a single circle, independent of the auxiliary point.
+Set \(h=2/(9\cdot4^{r-2}-1)\), \(b_r=0\) and define
+\[
+ a_i=2b_{i+1}+2^{i-1}h,\qquad b_i=a_i+g_i,\qquad
+ g_i=
+ \begin{cases}
+  2^{i-2}h & (1\le i\le r-2),\\
+  0       & (i=r-1).
+ \end{cases}
+\]
+Then \(1-3b_1=h\). Colour the circle points at distance
+at least \(b_1\) from zero with one colour. Give each ring
+\(b_{i+1}\le\|x\|<a_i\), \(1\le i<r\), its own additional
+colour. Assign all gaps \(a_i\le\|x\|<b_i\) to the central
+colour \(\|x\|<c\), where \(c=a_{r-1}\).
+For three colours the radii in increasing order are
+\(4/35,10/35,11/35\), with the short gap in the central colour.
+
+By symmetry we count triples with \(x+y+z=0\), using Haar
+probability on \((x,y)\). The measure for the outer colour
+is \((1-3b_1)^2\), from the two corner triangles
+in \([b_1,1-b_1]^2\). For a single ring \(d\le\|x\|<e\)
+with \(2d\le e\le1/3\) the measure is \(3(e-2d)^2\).
+Indeed the signs must split two against one, giving six
+triangles of side \(e-2d\). There is no wraparound since
+\(3e\le1\). This applies also to the central interval by
+itself. Any additional triple in the central colour has two
+opposite-sign entries from the same gap. Indeed a single entry
+in the largest occupied gap cannot be balanced by any two
+smaller entries since \(a_i>2b_{i+1}\). Two entries from
+that gap must have opposite signs, with difference in absolute
+values below \(g_i\le c\). Conversely every such pair works,
+giving a further contribution \(6g_i^2\) per gap.
+The total probability is therefore
+\[
+ h^2+3h^2\sum_{i=1}^{r-1}4^{i-1}
+          +\tfrac32h^2\sum_{i=1}^{r-2}4^{i-1}=h .
+\]
+\end{proof}
+
+
+The same infimum applies to successive weighted limits on
+integer colourings where the common multiplier is first
+averaged over a fixed multiplicative F\o lner sequence, passing
+to a subsequence for all finite patterns. One direction follows
+from the correspondence system and ergodic decomposition.
+For the converse, take an ergodic system with a measurable
+colouring as in Proposition~\ref{prop:reviewrange}. By the mean
+ergodic theorem all finite patterns of translates have their
+averages converge in \(L^2\) to their probabilities. Along a
+common subsequence they converge almost surely, by countability
+and a diagonal extraction with summable squared errors.
+Coding any such point on its positive integer orbit gives the
+desired colouring. In this argument an infimum allows
+approximation by ergodic examples.
+

@@ -1,0 +1,104 @@
+\subsection{Testing the error on the base}
+
+We can control the conditional correlations before averaging
+even when the test measuring the error depends on the indices.
+Independent copies over $B$ suffice for this purpose.
+
+For $|f_i|\le1$ and $b_i=T_{P_i}b$ write $a_{i,r}(b_i)$ for
+the nonincreasing rearrangement of the following list, padded
+by zeros:
+\[
+ \frac{|c_{f_i}(b_i,l)|}{\sqrt{k(b_i,l)}}\quad
+ \text{repeated $k(b_i,l)$ times},\qquad l\ne0.
+\]
+Here and below the repeated list is indexed by $r\ge1$ after
+sorting. We shall prove the stronger assertion
+\begin{equation}\label{eq:originalpointwise}
+ \lim_{N\to\infty}\mathbb E_N\int
+   \Big(|C_{m,n}(b)-C^0_{m,n}(b)|
+               -\sum_{r\ge1}\prod_{i=1}^3 a_{i,r}(b_i)\Big)_+
+                        \,d\beta(b)=0 .
+\end{equation}
+Indeed, Bessel gives
+$\sum_r a_{i,r}(b_i)^2\le
+   \mathbb E(|f_i|^2\mid B)(b_i)-|\mathbb E(f_i\mid B)(b_i)|^2
+   \le1$.
+The rearrangements are measurable by counting entries above
+each positive rational threshold. Write $R(b_1,b_2,b_3)$ for
+the sum in \eqref{eq:originalpointwise}; Cauchy--Schwarz bounds
+it by $a_{i,1}(b_i)$ for any $i$.
+
+Here is the countable list of procedures used to build the system
+and the families in the preceding subsection. For each $M\ge1$ take
+$X^{[M]}$, comprising $M$ independent samples over $B$. Take a
+countable dense set in the compact set of subsequential limits of
+the ordinary triple laws on $X^{[M]}$, for weak convergence on a
+compact metric model. Include a procedure attaining each selected
+limit. This gives just countably many procedures in all.
+
+
+For $M$ fixed, use on the array of states the function
+\[
+ D_M=\frac1M\sum_{a=1}^M\prod_i f_i(x_i^{(a)})
+                 -\prod_i \mathbb E(f_i\mid B)(b_i),
+\]
+with $b_i$ the base coordinate at slot $i$. On actual translates
+at any $(m,n)$, the product samples are independent conditional
+on $b$, each of mean $C_{m,n}(b)$ and variance at most one.
+Thus $D_M$ differs from $C_{m,n}(b)-C^0_{m,n}(b)$ by at most
+$M^{-1/2}$ in $L^2$.
+
+Fix a selected procedure $\tau$. Extend $Y|U$ by adjoining
+$X^{[M]}$ independently over $B$ and include \emph{all} the
+new states in the enlarged base. This is admissible since the
+law of the original $x$ given $U$ is $\mu_b$. In the joining
+of this extension the new parameter contains $D_M$, $R$ and
+the original parameter $p$. By satedness at $\mathcal Q_\tau$
+the conditional mean of
+\[
+ D=\prod_i f_i(x_i)-\prod_i\mathbb E(f_i\mid B)(b_i)
+\]
+given that parameter is its mean given $p$ in the old joining.
+Its modulus is at most $R$. Indeed apply \eqref{eq:inverse}.
+The constant contribution cancels. Each nonzero coefficient
+in position $i$ has modulus
+$|c_{f_i}(b_i,l)|/\sqrt{k(b_i,l)}$ for one of that block's
+$k(b_i,l)$ lines. Every line occurs in at most one matching.
+The sum of the absolute products is thus bounded by $R$ by
+rearrangement. For instance use layer cake in all three
+variables. Above any three thresholds the number of surviving
+matches is at most the minimum of the three counts, attained
+by the decreasing rearrangements.
+
+
+In this joining let $\mathcal A$ be the field of the added
+array of states. We have $|\mathbb E(D\mid\mathcal A)|\le R$ by
+the preceding bound. Also
+\[
+     \|\mathbb E(D\mid\mathcal A)-D_M\|_2\le M^{-1/2}.
+\]
+Indeed on actual translates the old triple is conditionally
+independent of the new triples over $b$, so in pairing
+$D-D_M$ against any test $H$ of the new array we may replace
+$D$ by $C_{m,n}-C^0_{m,n}$. By Cauchy--Schwarz the integral
+in absolute value is thus at most $M^{-1/2}\|H\|_2$.
+This bound remains true in the average and passes to the
+joining for finite sums of bounded product tests by the
+fixed marginals. These tests are dense, proving the estimate.
+
+Consequently on the projected joining of $X^{[M]}$,
+$\int(|D_M|-R)_+\le M^{-1/2}$. This bound extends from the
+chosen dense set to every subsequential limit. In fact the
+integral on the left is continuous for weak convergence with
+these fixed marginals. Approximate the tests at each slot and
+their conditional means by bounded continuous functions in
+$L^1$ on that slot's marginal. For $R$ use first the uniform
+tail bound $1/\sqrt{J+1}$ after $J$ terms by Bessel and
+monotonicity, then approximate the finitely many one-slot
+functions in exactly the same way.
+
+Returning to the actual translates costs at most another
+$M^{-1/2}$ in the desired bound by the estimate for $D_M$.
+Letting $M\to\infty$ proves \eqref{eq:originalpointwise}.
+Now \eqref{eq:originalbound} follows by $R\le a_{i,1}(b_i)$
+and invariance of $\beta$.

@@ -1,0 +1,249 @@
+
+\section{A sparse set of auxiliary primes}
+\label{sec:apbrun}
+
+Here is a different consequence of sieving. It uses only boundedly
+many auxiliary prime factors, in addition to any prescribed prime
+powers at the three entries. The auxiliary primes can all be taken
+from one fixed, arbitrarily sparse set. This gives a short argument
+for systems having two suitable weakly mixing subactions. In
+particular the set on which we need compactness of the prime
+translations can have convergent reciprocal sum.
+
+Use the three binary forms $Q_i$ from family \textup{(II)} of
+\eqref{sqan:lift}. For $i=1,2,3$ let $L_i$ be the primes $p>7$
+where $Q_i(X,1)$ has a simple root modulo $p$ which is a root
+of neither of the other two forms. Then $L_1=L_2$ and all
+these primes are $1\bmod8$. Each $L_i$ is infinite. Indeed the
+forms are squarefree with pairwise disjoint roots by
+Lemma~\ref{sqan:prime} and its proof. Discard the finitely many
+prime divisors of the discriminants and pairwise resultants.
+A nonconstant integral polynomial has infinitely many prime
+divisors of its values. To see this, translate the argument
+so that the constant term $c$ is nonzero. At multiples of
+$cM$, where $M$ is a product of any putative finite list,
+the value divided by $c$ is one modulo $M$ and can have
+absolute value larger than one.
+
+\begin{proposition}\label{prop:apbrun}
+There is an absolute integer $B$ with the following property.
+Given any nondecreasing function $g(x)\to\infty$ with $g\ge0$,
+there is an infinite set $S$ of primes $1\bmod8$, with
+$\#(S\cap[1,x])\le g(x)$ for all $x$, such that the following
+holds simultaneously for all pairwise coprime positive integers
+$d_1,d_2,d_3$ supported respectively on $L_1,L_2,L_3$.
+There exist positive integers $u_1,u_2,u_3$ supported on $S$,
+coprime to $d_1d_2d_3$, with
+\[
+             \Omega(u_1u_2u_3)\le B ,
+\]
+for which $(d_1u_1,d_2u_2,d_3u_3)$ is a nonconstant solution
+obtained in family \textup{(II)}. The three $u_i$ can be chosen
+with all prime factors arbitrarily large, and with the slope
+$n/m$ arbitrarily small.
+\end{proposition}
+
+Here $\Omega$ counts prime factors with multiplicity. There is
+no bound on the exponents in the prescribed $d_i$.
+
+\begin{proof}
+Fix the $d_i$ and a threshold $H>100$ larger than every prime
+dividing $d_1d_2d_3$. Take $t$ to be the product of primes up
+to $H$ that do not divide $d_1d_2d_3$. Require $s\equiv1\bmod t$.
+Since $Q_i(1,0)=1$, no prime dividing $t$ divides any value.
+For each $p^e\Vert d_i$ require a residue of $s$ modulo $p^{e+1}$
+for which $p^e\Vert Q_i(s,t)$, by lifting a simple root in
+the variable $s/t$ and then choosing a nonroot lift at the
+last step. The other forms are units at $p$. These conditions
+give one fixed arithmetic progression for $s$, by the Chinese
+remainder theorem.
+
+Put $P(X)=\prod_i Q_i(X,t)$ of degree $D=24$. We show that
+for some fixed $\theta>0$, independent of all the preceding
+choices, there are arbitrarily large $N$ and integers
+$N<s\le2N$ on that progression with
+\[
+                p\nmid P(s)\qquad(H<p\le N^\theta).
+\]
+Here are details of the elementary lower-bound sieve. In the
+uniform residue model mark a prime $p$ in the displayed range
+if it divides $P$, with probability $w_p\le D/p$, independently
+across primes. For a squarefree product $q$ of such primes the
+true probability of marking all of them differs from that in
+the model by $O(q/N)$, since $q$ is coprime to the progression
+modulus. The implied constant may depend on the fixed progression.
+
+Use blocks $(N^{\theta/2^{j+1}},N^{\theta/2^j}]$ intersected
+with the prime range above. In each block $\sum w_p\le C$
+for an absolute $C$ by the reciprocal prime bound. If $M_j$
+is the number marked, take even $r_j=2(r+j)$ and put
+\[
+ U_j=\sum_{v=0}^{r_j}(-1)^v\binom{M_j}{v},\qquad
+ V_j=\binom{M_j}{r_j+1}.
+\]
+By the alternating binomial identities,
+$0\le U_j-1_{M_j=0}\le V_j$. Thus a lower bound for the
+indicator that all marks vanish is
+\[
+            \prod_j U_j-\sum_j V_j\prod_{h\ne j} U_h .
+\]
+In the independent model $\mathbb E U_j\ge\prod(1-w_p)
+\ge e^{-2C}$ within each block, while
+$\mathbb E V_j\le C^{r_j+1}/(r_j+1)!$. Choose $r$ so that
+$\sum_j\mathbb E V_j/\mathbb E U_j\le1/2$. By independence
+the expectation of the lower bound is then at least
+\[
+       \tfrac12\prod_{H<p\le N^\theta}(1-w_p)
+                       \gg (\log N)^{-2D}.
+\]
+Choose $\theta>0$ so small that
+$\theta\sum_{j\ge0}(r_j+1)2^{-j}<1/4$. Expanding the lower
+bound tests only products $q\le N^{1/4}$. Each subset of
+primes occurs at most once, since it has either no block
+above the upper truncation or exactly one such block. Thus
+the total comparison error is $O(N^{-1/2})$. This proves
+the assertion.
+
+The remaining factors $u_i=Q_i(s,t)/d_i$ thus have all prime
+divisors above $N^\theta$, all $1\bmod8$ by
+Lemma~\ref{sqan:prime} since the inputs are primitive. Their
+product is at most $N^{D+1}$ for large $N$, so
+$B=\lceil(D+1)/\theta\rceil$ suffices. The ratio $t/s$ tends
+to zero and $0<n/m\to0$.
+
+Finally enumerate the countably many triples of prescriptions,
+each infinitely often. At step $j$ take $H$ also above all
+earlier auxiliary primes, large enough that $g(H)\ge Bj$.
+Insert the prime divisors of $u_1u_2u_3$ into $S$. These
+choices can also ensure $n/m<1/j$ and $u_i>1$ for every $i$.
+The resulting set has all the required properties.
+\end{proof}
+
+\subsection{Recurrence with compactness only on the auxiliary primes}
+
+For a set $J$ of primes write $D_J$ for the subgroup of $D$
+they generate. Say that a centred test is weakly mixing under
+$D_J$ when its spectral measure for that subgroup has no atoms.
+This is a condition on the test and allows invariant sets in
+other parts of the system.
+
+\begin{theorem}\label{thm:apbrun}
+Take $S$ from Proposition~\ref{prop:apbrun}. Let $F=1_E$,
+$a=\mu(E)>0$. Suppose
+\begin{enumerate}
+\item $\{T_p F:p\in S\}$ has compact closure in $L^2(\mu)$,
+\item for two different slots $i,j$ there are disjoint prime
+sets $J_i\subseteq L_i$ and $J_j\subseteq L_j$ such that
+$F-a$ is weakly mixing under both $D_{J_i}$ and $D_{J_j}$.
+\end{enumerate}
+Then the supremum of the triple intersections over nonconstant
+solutions supported on $S\cup J_i\cup J_j$ is at least $a^3$.
+
+In particular one may take $J_i=\{p\},J_j=\{q\}$ for any
+two distinct eligible primes acting by weakly mixing
+transformations. The transformations at the auxiliary primes
+need only satisfy the compactness condition, with arbitrary
+commuting choices elsewhere.
+\end{theorem}
+
+\begin{proof}
+Relabel the two slots as the first and second for this proof.
+Consider $d_1,d_2$ drawn independently from increasing
+multiplicative F\o lner boxes on their respective sets of
+primes, using only nonnegative exponents, and set $d_3=1$.
+For instance include the first $l$ primes of each set or all
+of them when there are fewer, and take exponents independently
+uniform on $[0,l]\cap\mathbb Z$.
+
+For any fixed three translates $G_i$ of $F$ one has
+\begin{equation}\label{eq:apbrunmix}
+     \mathbb E_{d_1,d_2}\left|
+      \int T_{d_1}G_1\,T_{d_2}G_2\,G_3\,d\mu-a^3
+                                \right|^2\longrightarrow0 .
+\end{equation}
+Indeed the averages of the first and second tests separately
+tend in $L^2$ to $a$ by the spectral theorem. The same holds
+on the square system for $G_i\otimes\overline{G_i}$ with
+limit $a^2$, since the spectral mass at the trivial character
+there comes only from the atom at one in the original
+spectrum. Explicitly, the squared norm of the invariant
+projection on the square system is the sum of squares of
+the original atomic masses, which is $a^4$. Commutativity
+preserves the spectral measures on translation. Independence
+of $d_1,d_2$ now gives convergence of the first and second
+moments in \eqref{eq:apbrunmix} to $a^3$ and $a^6$.
+
+All possible translates $G_i=T_{u_i}F$ with $\Omega(u_i)\le B$
+and prime factors in $S$ form a totally bounded set in $L^2$.
+Indeed replace each prime translation by a representative
+from a finite net on $F$, at most $B$ times. Commutativity
+and unitarity give the telescoping error bound. Consequently
+\eqref{eq:apbrunmix} holds even with the supremum over all
+three such choices inside the expectation. Use a finite net
+of translates and the bound by the sum of the three $L^2$
+errors in the integral. Apply Proposition~\ref{prop:apbrun}
+at each $(d_1,d_2,1)$. The actual $u_i$ may depend on both
+draws, but the supremum already handles that dependence.
+The desired lower bound follows.
+\end{proof}
+
+For a single weakly mixing transformation on all of $S$ we can
+use two primes of $S$ in $L_1=L_2$. There are infinitely many,
+since in the construction $u_1>1$ and all but finitely many
+projective divisors for the first form are eligible. Hence even
+this arbitrarily sparse $S$ by itself suffices in that example.
+
+Here is a useful alternative to the second condition. On
+$\widehat{D_{L_1}}$ identify phases if they agree outside
+finitely many primes. If every class has measure zero for
+the spectral measure of $F-a$, the second condition holds.
+Indeed almost every pair of phases differs at infinitely many
+primes. Split $L_1$ independently and fairly between two sets.
+Almost surely almost every pair will differ on both sets, by
+Fubini. This is precisely atomlessness of each restriction.
+
+\subsection{Affine extensions}
+
+Suppose the base is standard, the compactness condition of
+Theorem~\ref{thm:apbrun} holds for every bounded test, and
+both subactions there are weakly mixing on the whole base.
+Then any affine extension of the form in
+Theorem~\ref{thm:sqaffine} has recurrence for every
+nonnegative bounded test of positive integral, still using
+only primes in $S\cup J_i\cup J_j$.
+
+Indeed the proof of \eqref{eq:apbrunmix} applies to distinct
+bounded tests in the three slots, with the product of their
+integrals in place of $a^3$. Choose the prescriptions at each
+pair of draws to have slope $n/m$ tending to zero. Thus the
+resulting laws on the base converge to the product of three
+independent copies of the base, and no fixed slope retains
+positive mass. Moreover the compactness condition on $S$ gives
+rigidity by choosing distinct large primes with close translates
+on a growing finite list of tests and taking their ratios.
+Take a limiting law on the extension above the product law.
+
+For clarity, the cancellation argument from
+Corollary~\ref{cor:aploglower} now needs just independent base
+samples. In the event of zero integral of the extension test on
+this limiting law, take the positive-measure base set and the
+finite witness colours from \eqref{eq:sqdprofiles}--\eqref{eq:sqdnegative}.
+Sample many independent base points and retain those in this set.
+For each $c<a<b$ use the witness from the triple in the order
+$(a,b,c)$, recording the frequency and an arc of diameter below
+$1/6$ containing the phase of the atom in the negative half-circle.
+Almost surely the identities for the finitely many triples hold
+simultaneously on their respective domains. By expectation we can
+retain arbitrarily many vertices. Ramsey's theorem gives
+$c<a_1<a_2<a_3<b_1<b_2$ with all triples of the same colour.
+Denoting the atom by $\phi(a,b;c)$, take
+\[
+ \begin{split}
+ &\phi(a_1,a_2;c)+\phi(a_1,a_3;c)-\phi(a_2,a_3;c)\\
+ &\qquad+\phi(b_1,b_2;a_1)-\phi(b_1,b_2;c).
+ \end{split}
+\]
+All translation terms cancel, so rigidity makes this expression
+zero on the simultaneous invariant domain for the atoms at that
+frequency. Its coefficients sum to one, contradicting the choice
+of arc as in Corollary~\ref{cor:aploglower}.

@@ -1,0 +1,260 @@
+% Optional following sections/density.tex.
+\subsection{The sharp bound inside a central arc}
+\label{sec:reviewcentral}
+Use the common cover and coordinates of \eqref{eq:sharpformula}.
+Write $C(\phi,c)=\{s:\|\phi(s)\|_{\mathbb T}<c\}$ for a
+nonzero character $\phi$ of $K$. All set identities and
+containments below are modulo null sets on the cover.
+
+\begin{theorem}\label{thm:reviewcentral}
+Suppose $0<c\le1/3$, $E\subseteq C(\phi,c)$, and $a=\mu(E)$.
+Then
+\begin{equation}\label{eq:reviewcentral}
+                      J(E)\ge3(a-c)_+^2 .
+\end{equation}
+The ring
+\begin{equation}\label{eq:reviewring}
+           c-a/2<\|\phi(s)\|_{\mathbb T}<c
+\end{equation}
+attains equality. For $c<a\le2c$ this is the unique equality
+case. For $a=c$ there is exactly one further possibility,
+\begin{equation}\label{eq:reviewhalf}
+                  (\phi/2)(s)\in I_c .
+\end{equation}
+The character $\phi/2$ exists uniquely since the dual is a
+rational vector space. Both possibilities occur on the Haar
+solenoid.
+\end{theorem}
+
+\begin{proof}
+We work with $p,f,g_u$ of \eqref{eq:sharpformula}. In fact
+the proof holds for any measurable $0\le p\le1$ supported
+over $C(\phi,c)$, with $J$ defined by that formula and with
+the asserted equality cases understood as assertions that
+$p$ is almost surely the corresponding indicator. For the
+conditional probability of an event this gives the same
+statement about the event itself.
+
+\smallskip\noindent
+\emph{The inequality.}
+Let $G=\ker\phi$ with normalized Haar measure. Choose a
+continuous homomorphism $\tau:\mathbb R\to K$ with
+$\phi(\tau(t))=t\bmod1$. For instance choose a rational
+linear functional $\lambda$ on $\widehat K$ with
+$\lambda(\phi)=1$ and set $\tau(t)(v)=t\lambda(v)\bmod1$.
+Thus the points $s$ of the central arc have coordinates
+$\pm(\tau(t)+h)$ with $0<t<c$, $h\in G$, off a null set.
+Haar measure on each side is $dt\,dh$ by disintegration
+over $\phi$.
+
+Use subscripts $+,-$ for the two restrictions in these
+coordinates and write
+\[
+     P=(f_++f_-)/2,\qquad U_\pm=(g_u)_\pm .
+\]
+For functions on $(0,c)\times G$ let
+\[
+ Q(A,B,H)=
+ \int_{\substack{t,r>0\\t+r<c}}\int_{G^2}
+ A(t,h)B(r,k)H(t+r,h+k)\,dh\,dk\,dt\,dr .
+\]
+Splitting by signs and, for opposite signs, by the larger
+absolute value gives
+\begin{equation}\label{eq:reviewQsplit}
+ J(E)=2\int_U\big[Q(P,U_+,U_+)+Q(P,U_-,U_-)
+                       +Q(U_+,U_-,P)\big]\,d\nu(u).
+\end{equation}
+Indeed for the same signs the sum is the largest in absolute
+value, and there is no wrap into the central arc since
+$3c\le1$. For opposite signs either the first or the second
+input is largest in absolute value, giving the other terms
+after changing variables.
+
+Write $L(x)=\int_0^x\int_G P(t,h)\,dh\,dt$, and let
+$V_\pm(x)$ be the analogous primitives for $U_\pm$. Thus
+$0\le L',V_\pm'\le1$, $L(c)=a/2$, and $L$ is the average
+of $V_\pm$ over $u$ and the two signs. At fixed output
+$(x,h)$ in the convolution of $A,B$, the input space has
+measure $x$. Using $AB\ge A+B-1$ for $[0,1]$-valued functions
+gives
+\begin{align*}
+ Q(P,U_\pm,U_\pm)&\ge \int_0^c(L+V_\pm-x)_+\,dV_\pm,\\
+ Q(U_+,U_-,P)&\ge\int_0^c(V_++V_--x)_+\,dL.
+\end{align*}
+The average of the last integral over $u$ is at least
+$\int_0^c(2L-x)_+\,dL$. For the first two, the identity
+\[
+ \int_0^c(L+V-x)_+\,dV
+  =\tfrac12(L(c)+V(c)-c)_+^2
+      +\int_0^c(1-L')(L+V-x)_+\,dx
+\]
+shows that this expression is convex in $V$. Hence its
+average over $u$ and the sign is bounded below by its
+value at $V=L$. Finally $x-L(x)\le c-a/2$ gives
+\[
+ J(E)\ge6\int_0^c(2L-x)_+\,dL
+     \ge6\int_0^{a/2}(v+a/2-c)_+\,dv=3(a-c)_+^2 .
+\]
+For the ring all profiles on the positive coordinate line
+are $1_{(c-a/2,c)}$, giving equality by direct integration
+in \eqref{eq:reviewQsplit}. The alternative
+\eqref{eq:reviewhalf} has measure $c$, lies in the central
+arc, and is sum-free since $c\le1/3$.
+
+\smallskip\noindent
+\emph{Equality at $a=c$.}
+For almost every $u$ the set $H=\{g_u>0\}$ is contained
+in $D_0=\{f>0\}$ and the convolution $1_H*1_{-H}$ vanishes
+almost everywhere on $D_0$. Thus $H$ is sum-free in the
+sense of having zero measure of Schur triples in $K^2$.
+Choose such a $u$ with $|H|\ge c$, possible by averaging.
+
+Consider the positive half $H_+$ of $H$. If nonnull it has
+essential supremum $r$ of $\phi$ in these coordinates.
+Choose $x_j\in H_+$ with $\phi(x_j)\to r$ and $H_+$ disjoint
+from $x_j-H_+$ up to null sets, by Fubini. Pass to a
+subsequence with $x_j\to x$ in $K$. Translation continuity
+gives the same disjointness for $x-H_+$. Both sets lie over
+$[0,r]$, so $|H_+|\le r/2\le c/2$. The same argument for
+the negative half shows both inequalities are equalities for
+each half.
+
+Write $H_t=\{h:\tau(t)+h\in H_+\}$ and $b(t)=|H_t|$ with
+normalized measure on $G$. The equality case of the
+reflection argument gives
+\[
+                           b(t)+b(c-t)=1
+\]
+almost everywhere. Reflection at $x_j$ similarly gives
+$b(t)+b(s_j-t)\le1$ for almost every $0<t<s_j=\phi(x_j)<c$.
+Consequently $b(t)\le b(t+c-s_j)$ there. This implies
+$b$ is nondecreasing after modification on a null set.
+Indeed iterate the inequality $\lfloor d/(c-s_j)\rfloor$
+times for $0<d<c$ and pass to the limit in $L^1(0,c-d)$
+by translation continuity. This gives $b(t)\le b(t+d)$
+almost everywhere for each $d$, hence for almost all
+ordered pairs by Fubini. The assertion follows at all
+Lebesgue points.
+
+Let $\alpha$ be the essential infimum of the support of $b$.
+Thus $\alpha\le c/2$ and $b>0$ almost everywhere on
+$(\alpha,c)$. If $\alpha=c/2$ then $H_+$ is the full
+upper half, by the reflection identity. Otherwise for almost
+all $t,s>0$ with $t+s<c$ and $t>\alpha$, sum-freeness gives
+\[
+                      b(s+t)\le1-b(s)=b(c-s).
+\]
+In fact translating $H_s$ by almost any element of $H_t$
+gives a set disjoint from $H_{s+t}$. For almost every
+$s\in(\alpha,c-\alpha)$ let $t\uparrow c-s$ to obtain
+$b(c-)\le b(c-s)$. Monotonicity forces $b$ to be constant
+on $(\alpha,c)$, with value $1/2$ by reflection. This in
+turn forces $\alpha=0$.
+
+In the latter case, for almost every $s$ choose $t$ with
+$s+t<c$ and all three slices of measure $1/2$, so that
+for almost every $k\in H_t$ one has
+\[
+                      k+H_s=G\setminus H_{s+t}
+\]
+modulo null sets. The subgroup preserving $H_s$ modulo null
+sets is closed by translation continuity and contains a
+translate of a conull subset of $H_t$. It therefore has
+measure at least $1/2$ and is proper because $H_s$ has
+measure $1/2$. It has index two, and $H_s$ is a coset
+modulo null sets by invariance and Haar averaging. This
+subgroup is unique since $\widehat G=\widehat K/\mathbb Z\phi$
+has just one element of order two, the class of $\phi/2$.
+
+Write $\ell(s)\in\mathbb Z/2$ for the coset of $H_s$, a
+measurable function by integrating over the fixed subgroup.
+Sum-freeness gives
+$\ell(s+t)=\ell(s)+\ell(t)+1$ almost everywhere on the
+triangle. Hence $w(s)=-(-1)^{\ell(s)}$ satisfies
+$w(s+t)=w(s)w(t)$. For each $0<\delta<c$ this shows
+\[
+            w(t)=\delta^{-1}\int_0^\delta w(s)w(s+t)\,ds
+                       \quad\text{for a.e. }0<t<c-\delta .
+\]
+The right hand side is continuous and equals one at zero.
+Since it takes values in $\{\pm1\}$ almost everywhere, it
+is identically one. Thus $\ell(s)=1$ almost everywhere.
+Since $(\phi/2)(\tau(t))=t/2\bmod1$, this is the positive
+half of \eqref{eq:reviewhalf}.
+
+The negative side has the same two possibilities. They
+cannot be mixed, since adding points with small absolute
+value from the coset side to points in the interior of the
+full upper half on the other side would give a positive
+measure of Schur triples. Thus $H$ is one of the two
+asserted sets. In each case $1_H*1_{-H}$ is positive
+almost everywhere on $C(\phi,c)\setminus H$. For the ring
+use the difference of its positive half with itself. For
+the other possibility use the arc in $\phi/2$, whose
+difference convolution is positive for
+$\|(\phi/2)(s)\|_{\mathbb T}<c$. Hence $f$ is supported on
+$H$ and has integral $c=|H|$, proving $p=1_H$ almost
+everywhere.
+
+\smallskip\noindent
+\emph{Equality above $c$.}
+The case $a=2c$ is immediate, so put $\rho=2c-a\in(0,c)$.
+Equality in the last lower bound forces
+$x=L(x)+\rho/2$ for $dL$-almost every $x$ with
+$L(x)>\rho/2$. Taking such points with $L(x)\downarrow\rho/2$
+gives $L(\rho)=\rho/2$. Hence $L'=1$ on $(\rho,c)$ almost
+everywhere, and all profiles there equal one.
+
+In \eqref{eq:reviewQsplit} take the contribution with
+output $x=t+r>\rho$. Since all the output profiles are
+one, the convolution inequalities, even without taking
+positive parts, give a lower bound there of
+\[
+                 6\int_\rho^c(2L(x)-x)\,dx
+                     =3(c-\rho)^2=3(a-c)^2 .
+\]
+Thus the lower part, the functional applied to the profiles
+restricted to $C(\phi,\rho)$, gives zero. Its mass is $\rho$,
+so the preceding equality analysis applies. The coset
+possibility is impossible. In that case $L'=1/2$ on
+$(0,\rho)$ almost everywhere. For $x>\rho$ the mean
+error in the bounds without positive parts for
+$Q(P,U_\pm,U_\pm)$ at that $x$, averaged over signs and
+$u$, is exactly
+\[
+              \int_0^x(1-L'(t))(1-L'(x-t))\,dt .
+\]
+This follows by integrating $(1-P)(1-U_\pm)$ in the two
+independent input coordinates on $G$. It is positive for
+$\rho<x<\min(2\rho,c)$, contradicting equality. Thus the
+lower part is the ring with inner radius $\rho/2$. Together
+with the upper part this gives \eqref{eq:reviewring}.
+\end{proof}
+
+\begin{corollary}\label{cor:reviewgreedy}
+For a standard ergodic system, the lexicographically largest
+possible sequence of measures over all systems for pairwise
+disjoint events $E_i$ with $J(E_i)=0$ is
+\[
+                    1/3,\quad1/3,\quad1/6,\quad1/12,\ \ldots.
+\]
+In every maximizing sequence the first event is the middle
+third on a signed solenoid factor and the remaining region is
+$C(\phi,1/3)$ on the cover. At each later step, starting with
+region $C(\psi,c)$, either remove the ring of inner radius
+$c/2$, leaving $C(\psi,c/2)$, or remove the arc
+$(\psi/2)(s)\in I_c$, leaving $C(\psi/2,c/2)$. All choices
+are realized on the same factor, and the resulting events
+have zero intersection for every Pythagorean triple.
+\end{corollary}
+
+\begin{proof}
+Apply Theorem~\ref{thm:sharpstability} to the first event,
+then Theorem~\ref{thm:reviewcentral} successively. The two
+descriptions of the remaining region follow by inspection.
+All evaluations at $\phi/2^j$ on the cover, modulo simultaneous
+sign, are evaluations at $1/2^j$ on the first signed solenoid
+factor, so all events descend. Every indicated set is
+sum-free in its circle coordinate. This implies avoidance for
+all Pythagorean triples by the square action.
+\end{proof}

@@ -1,0 +1,120 @@
+
+\section{Finite exceptional lists for finitely many prime maps}
+\label{sec:apfinlist}
+
+For a fixed finite grouping of the primes $1\bmod8$, we can
+improve countability to finiteness at each prescribed positive
+measure, with a bound on the size of the list. We first record
+a consequence of the independent prescriptions.
+
+Partition $L_+$, up to finitely many exceptions, into $r$
+infinite classes. For an integer $u$ supported on their union
+let $v(u)\in\mathbb Z^r$ count prime factors with multiplicity
+in the respective classes. Let $R\subset\mathbb Z^r\times
+\mathbb Z^r$ be the pairs
+\[
+        (v(A)-v(C),v(B)-v(C))
+\]
+realized using only the grouped primes, with arbitrarily
+large minimum prime and arbitrarily small $n/m>0$ simultaneously.
+Then
+\begin{equation}\label{eq:apfincover}
+ R+\mathcal D=\mathbb Z^{2r},\qquad
+ \mathcal D=\{(u,v)\in\mathbb Z^{2r}:
+                           \|u\|_1+\|v\|_1\le2B_0\}.
+\end{equation}
+Indeed write any given pair as the differences of three
+nonnegative vectors. Above each threshold use distinct primes
+in each class to prescribe those vectors in the three slots.
+Proposition~\ref{prop:apbrun} with $S\subset L_+$ gives the
+desired pair up to a correction in $\mathcal D$. A fixed
+correction recurs along an unbounded sequence of thresholds,
+proving the claim.
+
+\begin{theorem}\label{thm:apfinlist}
+Let $b=|\mathcal D|$ and $0<\alpha\le1$. There is a finite
+list $\Lambda\subset\mathbb T^r\setminus\{0\}$, depending
+only on the grouping and $\alpha$, of size at most
+$32\alpha^{-12}b^2$ with the following property. Whenever
+$T_p$ is constant in each of the indicated classes, every
+avoiding event $E$ of measure $a\ge\alpha$ gives joint spectral
+mass at least $a^5/(8b)$ to $\Lambda$ for the action of
+the $r$ commuting transformations.
+\end{theorem}
+
+\begin{proof}
+Fix a mean $M$ along a nonprincipal ultrafilter on the
+symmetric integer boxes of increasing radius in $\mathbb Z^{2r}$.
+It is translation invariant. Write
+\[
+ m(\chi,\psi)=M_{u,v}\,1_R(u,v)e(\chi\cdot u+\psi\cdot v),
+       \qquad \delta=m(0,0)\ge 1/b
+\]
+by \eqref{eq:apfincover}, where $e(x)=\exp(2\pi i x)$.
+Distinct characters are orthonormal under this mean, so
+$\sum|m|^2\le\delta$ by Bessel's inequality on every finite
+set. Take $\tau=\alpha^6\delta^{3/2}/4$ and let $\Lambda$
+consist of the nonzero coordinates in frequency pairs with
+$|m|\ge\tau$. Its size is at most $2\delta/\tau^2$.
+
+Write $U$ for the $\mathbb Z^r$-action. For $F=1_E$ the
+correlation
+\[
+          C(u,v)=\int F U_u F\,U_v F\,d\mu
+\]
+vanishes on $R$, by a common translation. Let $F_\chi$ be its
+single-character spectral projections, referring here to the
+test $F$. We claim
+\begin{equation}\label{eq:apfinexpansion}
+ 0=M(1_R C)=\sum_{\chi,\psi}m(\chi,\psi)c(\chi,\psi),\qquad
+ c(\chi,\psi)=\int F F_\chi F_\psi\,d\mu .
+\end{equation}
+Indeed in the two translated slots the component of $F$
+orthogonal to all eigenvectors gives zero in mean square,
+uniformly with the other translate fixed. This follows from
+the tensor estimate of Theorem~\ref{thm:apbruntail} since its
+spectral measure has no atoms. The fixed other test need only
+have $L^2$ norm at most one, since the untranslated $F$ is
+bounded by one. The remaining vectors can be approximated by
+finite sums of eigenvectors with uniformly small correlation
+errors by Cauchy--Schwarz. Only countably many projections
+of $F$ are nonzero.
+
+The coefficients satisfy $\|c\|_{4/3}\le1$. Indeed $F_\chi$
+is bounded by one by the twisted mean ergodic theorem.
+With $\mathcal I$ the invariant factor, pointwise almost
+everywhere
+\[
+          \sum_\chi|F_\chi|^2
+             \le\mathbb E(|F|^2\mid\mathcal I)\le1 .
+\]
+For any finite sum this follows by subtracting the projections
+and expanding the conditional squared norm. Products at
+distinct frequencies have vanishing conditional cross terms.
+Also
+$c(\chi,\psi)=\int F_{-\chi-\psi}F_\chi F_\psi\,d\mu$
+by orthogonality. For $a_\chi=|F_\chi|$, H\"older gives
+\[
+ \sum_{\chi,\psi}(a_\chi a_\psi a_{-\chi-\psi})^{4/3}
+                   \le \left(\sum_\chi a_\chi^2\right)^2
+\]
+by using the three pairs of squared factors with exponents
+$1/3$. Jensen and integration prove the claim.
+
+Consequently the sum in \eqref{eq:apfinexpansion} is absolutely
+convergent, and the part with $|m|<\tau$ is bounded by
+$(\tau^2\delta)^{1/4}=\alpha^3\delta/2$. The term at $(0,0)$
+is at least $\delta a^3$ by Jensen on $\mathcal I$.
+Hence the remaining pairs with a nonzero coordinate in
+$\Lambda$ contribute modulus at least $\delta a^3/2$. On them
+\[
+ \sum |c(\chi,\psi)|^2
+ \le 2\sum_{\chi\in\Lambda}\|F_\chi\|_2^2
+                        \sum_\psi\|F_\psi\|_2^2
+ \le 2a\,\sigma_F^U(\Lambda)
+\]
+by Cauchy--Schwarz in the defining integral for $c$.
+The contribution is at most
+$(2a\delta\,\sigma_F^U(\Lambda))^{1/2}$, which gives the
+assertion.
+\end{proof}

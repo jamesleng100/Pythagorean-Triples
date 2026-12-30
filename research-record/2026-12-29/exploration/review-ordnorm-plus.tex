@@ -1,0 +1,247 @@
+% Optional consequence of root-ordnorm.tex
+\subsection{A varying test and the covariance operator}
+
+All the assertions of Theorem~\ref{thm:ordnorm} that are
+uniform over weights continue to hold for the larger class
+$\mathbb E_t|W(t)|^2\le1$. Indeed, for any vector family
+$R(t)$ with $\|R(t)\|\le C$, duality gives
+\[
+ \sup_{\mathbb E_t|W|^2\le1}
+       \big\|\mathbb E_t W(t)R(t)\big\|^2
+    =\sup_{\|e\|\le1}\mathbb E_t|\langle R(t),e\rangle|^2
+    \le C\sup_{|W|\le1}\big\|\mathbb E_t W(t)R(t)\big\| .
+\]
+In particular the scalar mean-square inverse for fixed
+bounded partners $g,h$ is uniform in the third test,
+which may now depend on $N$ with $L^2$ norm at most one.
+
+More precisely let $\mathcal Z$ be the least scalar factor
+in that theorem. There is a common sequence of increasing
+finite partitions of the triangle variables by finite
+quotients of the ratio pair, and a compatible sequence of
+functions $V_a$ on their cells with values in $L^2(\mathcal Z)$,
+such that
+\[
+ \lim_{a\to\infty}\limsup_N\ 
+ \sup_{\|f\|_2\le1}
+     \mathbb E_t|\langle V(t)-V_a(t),f\rangle|^2=0 .
+\]
+The quotients may be taken independent of $g,h$.
+Compatibility means averaging a finer function on a coarser
+cell with respect to the limiting cell probabilities. Each
+$V_a$ has norm at most $\|g\|_\infty\|h\|_\infty$ pointwise.
+
+
+To see this, take successive products of the finite quotients
+from \eqref{eq:ordnormapprox} at accuracies tending to zero
+for a countable $L^2$-dense list of pairs in the unit ball of
+$L^\infty$. Let $V_a$ be the strong limiting conditional mean
+of $V$ on each cell of positive limiting probability by
+Theorem~\ref{thm:ordnorm}, and use zero on null cells.
+To see that these means lie in $L^2(\mathcal Z)$, test
+against a bounded function perpendicular to that field and
+use the scalar mean-square criterion at the anchor.
+Compatibility follows by summation. Conditional means on
+the actual triangle minimize the squared error of each
+scalar coefficient on these partitions. Their replacement
+by the limiting means costs $o(1)$ for each fixed partition,
+uniformly over the testing unit ball. The preceding duality
+estimate and the choice of partitions therefore prove the
+assertion for the dense list. Approximation of each bounded
+partner in $L^2$ with the other bounded and fixed, followed
+by scaling, proves it in general.
+
+On the inverse limit of the finite cell distributions with
+probability $\nu$, the functions $V_a$ form a bounded Hilbert
+space martingale. Write $V_\infty$ for the $L^2(\nu;L^2(X))$
+limit. For all $f\in L^2(X)$ the scalar mean-square limit is
+\[
+   \lim_N \mathbb E_t|\langle V(t),f\rangle|^2
+      =\int|\langle V_\infty,f\rangle|^2\,d\nu
+\]
+uniformly on the unit ball, by the preceding approximation.
+
+
+Equivalently the positive operators
+\[
+      C_N=\mathbb E_t\,V(t)\otimes V(t)^*,\qquad
+      C=\int V_\infty\otimes V_\infty^*\,d\nu
+\]
+satisfy $\|C_N-C\|_{\rm op}\to0$, where
+$(v\otimes v^*)f=\langle f,v\rangle v$. They also converge
+in every Schatten norm of order $p>1$. Indeed the traces are
+at most $\|g\|_\infty^2\|h\|_\infty^2$ and
+\[
+ \|C_N-C\|_{S_p}^p\le
+ \|C_N-C\|_{\rm op}^{p-1}(\operatorname{tr} C_N+\operatorname{tr} C).
+\]
+Trace norm convergence need not hold. In the Bernoulli shift
+over $D$ with independent uniform signs, let $g$ be the sign
+at the identity and $h=1$. Then $M(X|\mathbf0)$ follows by
+testing disjoint finite coordinate sets and the maximal atom
+bound for each ratio. The translates $V(t)$ for distinct
+ratios $s_j(t)$ are orthonormal, so $\|C_N\|_{\rm op}=O(1/N)$
+while $\operatorname{tr} C_N=1$.
+
+
+More generally consider $m$ parameter pairs $t_1,\ldots,t_m$
+sampled independently, with a possibly different anchor,
+partners and triangle size in each. Put $V^{(l)}$ for the
+associated vector family. The same partitions may be used
+simultaneously for all three choices of anchor. Then
+\[
+ \lim_{a\to\infty}\limsup_{\min N_l\to\infty}
+ \sup_{\|f\|_2\le1}
+ \mathbb E_{t_1,\ldots,t_m}
+ \left|\left\langle
+   \prod_{l=1}^m V^{(l)}(t_l)
+       -\prod_{l=1}^m V_a^{(l)}(t_l),f
+ \right\rangle\right|^2=0 .
+\]
+Indeed the cell means have the same $L^\infty$ bounds as
+the original products, by strong convergence on each cell.
+Telescope, freezing all other pairs and absorbing their
+bounded vectors into the varying test. Duality therefore
+allows weights of joint mean square at most one, without
+any factorization of the weight. For example the vector
+averages with weight one converge strongly to the product
+of their individual limits, and all joint scalar integrals
+of these products against a fixed $L^2$ test have limiting
+laws given by the independent inverse-limit parameters.
+
+
+\subsection{Norm limits on actual triples}
+
+The three conclusions of Theorem~\ref{thm:ordnorm}, with
+the unweighted limit adjusted to the new sampling law, hold
+also for the two populations of actual triples in the earlier
+subsection. In the case $M(X|\mathbf0)$ the scalar limit
+determining the vector is the equal mixture of the two
+conditional orientations, in the notation used there.
+
+In fact for the vector residual $E_a=V-V_a$ all that is needed
+is smallness of
+\[
+    \sup_{\|f\|_2\le1}\mathbb E|\langle E_a,f\rangle|^2 .
+\]
+The primitive opposite-parity sample in the circle of radius
+$\sqrt R$ has normalized counting measure bounded by a fixed
+multiple of uniform triangle measure of side $\lfloor\sqrt R\rfloor$,
+since it has positive asymptotic relative size. The estimate
+therefore persists for this sample. For the opposite order use
+the identical argument after swapping the two legs. Both
+orders use the same finite-quotient approximant as follows.
+The arrays $V$ and $V_a$ are dilation invariant and
+\emph{all} their frequency labels are assigned on oriented
+triples from the triangle. Primitive odd-odd parameters map
+onto the opposite orientation, dividing every form by two
+and swapping the two legs. Their original coordinate order
+therefore already evaluates the required opposite orientation.
+They range in a triangle of side at most $\sqrt{2R}$, again
+with positive relative size.
+
+
+For nonprimitive triples use the same estimates after summing
+over dilations and discarding the negligible contribution of
+bounded primitive cutoffs as before. This gives the required
+uniform approximation with the same sequence of finite
+quotients. The scalar distribution argument applies also to
+the finite quotient labels, giving convergence of the vector
+averages by approximation. Sufficiency of the scalar factor
+follows by the same domination for the residual of the
+projection in either input, and its minimality follows from
+the scalar vanishing criterion for the two orientations.
+
+
+\subsection{A sharp test against the two fixed partners}
+
+In the case $M(X|\mathbf0)$ the quantitative conclusion of
+Theorem~\ref{thm:ordminimal} can be made uniform in a varying
+$L^2$ anchor with no loss in the exponent. Let $g,h$ be bounded,
+write $g^\circ=g-\int g$ and $h^\circ=h-\int h$ in this
+paragraph, and put
+\[
+ d=\limsup_N\sup_{\mathbb E_t|W|^2\le1}
+     \big\|\mathbb E_tW(t)
+       \big(V(t)-\textstyle\int g\int h\big)\big\|_2 .
+\]
+If $d>0$, there is an ordinary power list with
+$\int G_1=0$ such that
+\[
+        k\le \frac{\|g^\circ\|_2^2\|h^\circ\|_2^2}{d^2},
+    \qquad
+       |\langle g,G_1\rangle|\ \ge\ \frac{kd}{\|h^\circ\|_2}.
+\]
+The same assertion holds interchanging the partners.
+
+Indeed the covariance convergence just proved allows us to
+take the supremum over fixed bounded tests $f$ of $L^2$ norm at
+most one of the limiting scalar root mean square with
+the centred array. In fact the supremum is attained, since the
+covariance of the centred array is compact and positive
+with norm $d^2$. Its unit eigenvector for $d^2$ is bounded
+in $L^\infty$ by $2\|g\|_\infty\|h\|_\infty/d$. To see this,
+apply the limiting covariance formula to the eigenvector,
+use the pointwise bound on the centred limit, and use that
+its scalar coefficient has $L^2(\nu)$ norm $d$.
+
+Approximate the three tests by the
+constant and finitely many active blocks of
+Theorem~\ref{thm:ordactive}, one position at a time.
+Use the active version of \eqref{eq:originalbound} in the
+approximated slot, homogeneous in that test, with the other
+two bounded tests fixed. The scalar error in each approximation
+is bounded pointwise by the $L^2$ norm of the change times
+the two fixed suprema. That norm stays bounded independently
+of the truncation length. Thus the error tends to zero in
+root mean square as well.
+
+After subtracting the constant term, the entries with a
+constant partner contribute zero in the limit by the pair
+bounds. On the remaining entries use
+\eqref{eq:originalrule} and Lemma~\ref{lem:ordunique}.
+For these fixed finite sums the error tends to zero also
+in mean square by boundedness. Outside a negligible set,
+each contributing block is matched at most once, and its
+table value has modulus $1/\sqrt{k}$. Cauchy--Schwarz on
+the other two positions therefore gives
+\[
+        d\le \|h^\circ\|_2\,
+         \sup_{l\in A_j}\frac{|\langle g,\phi_l\rangle|}
+                                      {\sqrt{k_l}} .
+\]
+This supremum is attained if positive by Bessel. Every
+active block for the trivial base participates by countability.
+Thus $\sqrt{k_l}\,\phi_l$ is, up to a scalar of modulus one,
+an ordinary list sum by Theorem~\ref{thm:ordminimal} and its
+proof. This gives both bounds.
+
+
+The length bound is exact for arbitrary $k$. Take the
+permutation quotient of $\widehat{\mathbb Q}^k$ with Haar
+probability and action by $q^2$, where the symmetric group
+permutes the $k$ coordinates. The action before quotient
+satisfies $M(X|\mathbf 0)$ by the free action on nonzero
+frequencies and the maximal slope bound, so the quotient does
+too. For $i=3$ take both partners equal to the centred unit
+vector $k^{-1/2}\sum_{a=1}^k e(x_a(1))$. The diagonal terms
+in $V(t)$ sum to $k^{-1}\sum_a e(x_a(1))$, while the terms
+off the diagonal vanish in the vector averages uniformly
+over mean-square bounded weights by the slope calculation.
+Hence $d=1/\sqrt{k}$.
+
+Any list with nonzero pairing with this partner must have
+at least $k$ entries. Lift the list to the product, rephase
+it to remove the multiplier after restricting the subgroup
+as in Section~\ref{sec:ordinaryconv}, and take a uniform
+entry $z$ conditionally on $x$. For some $a$, the ratio
+$z/e(x_a(1))$ has nonzero expectation. Its law is invariant
+under the indicated square powers, so the Weyl argument
+of Theorem~\ref{thm:ordminimal} gives positive mass on roots
+of unity. The event that some entry has root-of-unity ratio
+with $e(x_a(1))$ is invariant under these powers and hence
+has full measure, by ergodicity of any one integer power
+greater than one on the full product. Permutation symmetry
+gives this for every $a$. The entries so obtained are distinct
+almost surely, proving the lower bound.
+

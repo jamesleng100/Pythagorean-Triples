@@ -1,0 +1,312 @@
+% Scratch insert. This fragment is independent of the analytic construction.
+% Suggested citation BB = Bays and Breuillard, Projective geometries arising
+% from Elekes--Szabo problems, arXiv:1806.03422, Theorem 3.3.
+% That paragraph expressly allows arbitrary characteristics.
+\section{Degrees in a rational configuration}
+
+Let $B\subset K$ be algebraically closed fields of fixed positive
+characteristic $\ell$. Write $\langle a\rangle$ for the relative algebraic
+closure of $B(a)$ in $K$, for a tuple $a$ or a list of tuples. Write
+\[
+ [a:b]_B=[B(a,b):B(b)] .
+\]
+This includes inseparable degrees. Two tuples are interalgebraic if they
+have the same algebraic closure over $B$.
+
+\begin{lemma}\label{lem:geomdegree}
+Fix $r,D\ge1$. Let $V=\mathbb Q^4$ have basis $u,z,e,f$. For every
+nonzero $v\in V$ suppose that $a_v$ is an $r$-tuple from $K$, and that,
+for any finite family of such vectors,
+\[
+ \operatorname{trdeg}_B B(a_{v_1},\ldots,a_{v_k})
+       =r\dim_{\mathbb Q}\operatorname{span}(v_1,\ldots,v_k).
+ \tag{G}
+\]
+Assume also
+\[
+ [a_{v+w}:a_v,a_w]_B\le D
+ \quad\text{for linearly independent }v,w.
+ \tag{A}
+\]
+Suppose each coordinate of $a_{v+w}$ also satisfies a nonzero
+polynomial over $B(a_v,a_w)$ whose coefficients are polynomials
+of degree at most $D$ in $a_v,a_w$ over $B$ and whose degree in the
+coordinate is at most $D$.
+If $p,q$ are coprime positive integers with $p$ prime to $\ell$ and
+\[
+ [a_{qe}:a_{pe}]_B\le D,
+ \tag{S}
+\]
+then $p$ is bounded in terms only of $r,D,\ell$.
+\end{lemma}
+
+\begin{proof}
+First we keep a single configuration fixed. By the abelian group
+configuration theorem in the form of Bays--Breuillard
+\cite[Theorem~3.3]{BB}, there is a connected commutative algebraic group
+$G$ over $B$ of dimension $r$, and generic points $g,h$ with
+\[
+ \langle g\rangle=\langle a_u\rangle,\quad
+ \langle h\rangle=\langle a_z\rangle,\quad
+ \langle g+h\rangle=\langle a_{u+z}\rangle .
+\]
+In coordinates for the seven points in that theorem take the three
+directions $u,z,u+z$ and the four vertices $e,e+u,e+z,e+u+z$.
+Indeed the six collinear triples are the three directions together,
+the four sides with their directions and the diagonal from $e$ to
+$e+u+z$ with its direction. The requisite independence and
+interalgebraicity follow from (G). The theorem itself is stated for
+arbitrary algebraically closed fields. We will not invoke the
+characteristic-zero classification of embedded geometries in the
+appendix of that paper.
+
+Put $W=\operatorname{span}(e,f)$. For each $v\in W\setminus\{0\}$,
+we can find a point $x_v$ of $G$ with
+\[
+ \langle x_v\rangle=\langle a_v\rangle,\qquad
+ \langle g+x_v\rangle=\langle a_{u+v}\rangle .
+ \tag{1}
+\]
+Here are details of the specialization argument (compare
+\cite[Lemma~A.7]{BB}). The tuple $c=a_{v-z}$ is algebraically
+independent over $B(g,a_v,a_{u+v})$ by (G).
+Over $B(c)$ the point $h$ is interalgebraic with $a_v$, and
+$g+h$ with $a_{u+v}$. Record polynomial witnesses for these four
+algebraic dependencies with nonzero leading coefficients, using affine
+charts. Asking for a point in place of $h$ satisfying the same
+witnesses defines a constructible condition on $c$ over
+$B(g,a_v,a_{u+v})$. This condition contains the generic point and
+therefore a nonempty open subset. It has a solution with $c$ in $B^r$
+since $B$ is infinite. A corresponding point is $x_v$.
+
+Set $x_0=0$. For independent $v,w\in W$ the point $g+x_v+x_w$
+belongs to the intersection
+\[
+ \langle a_{u+v},a_w\rangle\cap\langle a_{u+w},a_v\rangle
+          =\langle a_{u+v+w}\rangle .
+\]
+Both fields in the intersection contain the displayed right hand side,
+and their respective transcendence degrees are $2r,2r$, with
+compositum of transcendence degree $3r$. This proves the equality by
+(G). Consequently $x_{v+w}-x_v-x_w$ belongs to the intersection
+of $\langle a_{u+v+w}\rangle$ and $\langle a_v,a_w\rangle$, which is
+$B$. Thus in $G(K)/G(B)$
+\[
+ \overline{x}_{v+w}=\overline{x}_v+\overline{x}_w .
+ \tag{2}
+\]
+For nonzero dependent $v,w$ apply the independent case to $w,t$ and
+$v,w+t$, with $t$ independent of $v$, and, if $v+w\ne0$, also to
+$v+w,t$. This proves (2) in full.
+
+For completeness the charts in (1) have bounded algebraic degrees.
+Write
+\[
+ d_v=[x_v:a_v]_B,\qquad b_v=[a_v:x_v]_B\qquad (0\ne v\in W).
+\]
+By (G), when $v,w$ are independent and $s=v+w$ the pair $x_w,a_w$
+generates a field algebraically independent over $B$ from the field of
+$x_s,a_s$. Since $B$ is algebraically closed, adjoining $x_w,a_w$
+does not change either degree at $s$. Over $B(a_s,x_w,a_w)$ one can
+further adjoin $a_{-w}$ without changing the degree $d_s$, since
+$a_{-w}\in\langle a_w\rangle$. Then adjoin $a_v$ at cost at most
+$D$ by (A) applied to $s,-w$, and $x_v$ at cost at most $d_v$,
+after which (2) yields $x_s$. Thus $d_s\le Dd_v$.
+Similarly over $B(x_s,x_w,a_w)$ the point $x_v$ is already rational,
+so adjoining $a_v$ and then $a_s$ costs at most $b_vD$. Hence
+$b_s\le Db_v$. An intermediate independent vector shows both bounds
+hold with $D^2$ in place of $D$ for all nonzero $s,v$.
+
+Multiplication by $\ell$ on $G$ is dominant, since it takes the generic
+point $x_e$ to $x_{\ell e}$ up to translation by a point of $G(B)$.
+It follows from Chevalley's structure theorem that $G$ is semiabelian.
+Indeed multiplication by $\ell$ has finite kernel, whereas a nontrivial
+connected unipotent part would be killed by a power of $\ell$.
+If the torus and abelian variety in the semiabelian extension have
+dimensions $t$ and $a$, multiplication by $p$ has degree $p^{t+2a}$ for
+$p$ prime to $\ell$, hence at least $p$. As $x_e$ is generic and
+$(p,q)=1$, (2) and B\'ezout's identity give
+\[
+ p\le [B(x_e):B(x_{pe})]
+     =[x_{qe}:x_{pe}]_B
+     \le b_{pe}\,D\,d_{qe}.
+ \tag{3}
+\]
+
+We justify the uniformity in the lemma. Suppose a sequence of examples
+has $p\to\infty$. In an ultraproduct of the pairs of fields and their
+labelled tuples, the independence of every fixed independent family in
+(G) persists by bounded-degree polynomial tests. The bounded
+polynomial witnesses ensure that $a_{v+w}\in\langle a_v,a_w\rangle$
+for each fixed independent pair. Because any two of $v,w,v+w$ are
+independent, the same algebraic dependence then holds in each of the
+other two directions by the dimension formula.
+
+Only the seven fixed directions of the group configuration together
+with $e-z$ are needed in the ultraproduct. Each of the six collinear
+triples used in the group configuration is of the form $v,w,v+w$.
+The specialization for $x_e$ additionally uses $(e-z)+z=e$ and
+$(e-z)+(u+z)=u+e$. Thus the group configuration
+theorem and (1) produce $G,g,h,x_e$. Their descriptions, including
+the finite-degree algebraic witnesses in both directions for the
+three alignments of $g,h,g+h$ and the two alignments of $x_e$, involve
+finitely many polynomials. The charts, transition maps and group law
+and their inverses descend to almost all the examples by the transfer
+principle. One may take $G$ quasi-projective, using polynomial
+equations and open conditions in a fixed projective space. Geometric
+irreducibility and dimension in such a fixed family are constructible
+conditions. Equivalently take a model of these finite data over a
+finitely generated subring of the base field and shrink the base to
+retain smooth geometrically integral fibres of dimension $r$ and the
+group identities. The polynomial witnesses give interalgebraicity
+in the examples, and $b_e,d_e$ are bounded there by their fixed
+witness degrees. Genericity follows from the rank of each $a_v$.
+Repeat (1)--(3) separately in each such example, keeping the transferred
+$x_e$, so that (3) contradicts $p\to\infty$.
+\end{proof}
+
+\begin{lemma}\label{lem:geomdegreeproduct}
+Fix $s\ge1$ and let $V_1,\ldots,V_s$ be copies of $\mathbb Q^4$.
+Suppose the $r$-tuples
+\[
+ a_{v_1,\ldots,v_s}\qquad(0\ne v_i\in V_i)
+\]
+obey (G), (A) and the same polynomial witness bounds separately in
+each coordinate, with all other indices fixed. Suppose in addition
+that for every two varying coordinates and independent pairs $e,f$
+and $b,j$ in their respective spaces, the four tuples
+$a_{e,b},a_{e,j},a_{f,b},a_{f,j}$ have joint transcendence degree $4r$.
+Here and below we suppress indices kept fixed. If $e_i\ne0$ and
+$p,q$ are as in Lemma~\ref{lem:geomdegree} with
+\[
+ [a_{q e_1,\ldots,q e_s}:a_{p e_1,\ldots,p e_s}]_B\le D ,
+\]
+then $p$ is bounded in terms only of $s,r,D,\ell$.
+\end{lemma}
+\begin{proof}
+Apply the first part of the preceding proof in coordinate 1 with the
+remaining coordinates $e_2,\ldots,e_s$ fixed and with $e=e_1$.
+It gives a semiabelian group $G$ and a generic $x=x_e$ with
+$\langle x\rangle=\langle a_{e_1,\ldots,e_s}\rangle$.
+Its two field degrees with this tuple are bounded in terms of
+$r,D,\ell$ by precisely the last ultraproduct argument above. For
+$n\ge1$ the point $n x$ is interalgebraic with
+$a_{n e_1,e_2,\ldots,e_s}$ with these bounds multiplied by at most
+$D^2$. Moreover, at $e_1'=n e_1$ there is a point $h$ and a vector
+$f$ independent of $e_1'$ such that $h$ and $n x+h$ are interalgebraic
+with the tuples indexed in the first coordinate by $f$ and $e_1'+f$,
+respectively. This follows by taking $h=x_f$ in (1)--(2).
+
+Here is the step that transfers this assertion to the next coordinate.
+Write $g$ for the current generic point, with
+\[
+ \langle g\rangle=\langle a_{e,b}\rangle,\quad
+ \langle h\rangle=\langle a_{f,b}\rangle,\quad
+ \langle g+h\rangle=\langle a_{e+f,b}\rangle
+\]
+for independent $e,f$ in the current coordinate and a nonzero index
+$b$ in the next. Write $A_j=a_{e,j}$ for the line in the next
+coordinate. We claim that for every $j$ independent of $b$ there is a
+$y_j$ with
+\[
+ \langle y_j\rangle=\langle A_j\rangle,\qquad
+ \langle g+y_j\rangle=\langle A_{b+j}\rangle .
+ \tag{4}
+\]
+Indeed take the two-tuple of tuples
+\[
+ c=(a_{e+f,j},a_{f,b+j}).
+\]
+By (G) in the two coordinates, $A_b,A_j,c$ recover all four entries of
+the rectangle on $e,f$ and $b,j$ algebraically. The rank assumption
+therefore implies that $c$ is algebraically independent over
+$B(g,A_j,A_{b+j})$. Over $B(c)$ one can pass by algebraic dependence in
+either direction along the two chains
+\[
+ a_{f,b} \longleftrightarrow a_{f,j}
+             \longleftrightarrow A_j,\qquad
+ a_{e+f,b}\longleftrightarrow a_{e+f,b+j}
+             \longleftrightarrow A_{b+j}.
+\]
+Thus specialize $c$ into $B^{2r}$ as in (1) to obtain (4).
+
+When $b,j,k$ are independent, the same argument with intersecting
+fields as in (2), using $b$ in place of $u$, gives
+\[
+ \overline y_{j+k}=\overline y_j+\overline y_k .
+\]
+Applying this twice to $b+j+k$ gives
+\[
+ \overline y_{b+j}-\overline y_j
+       =\overline y_{b+k}-\overline y_k .
+\]
+Hence $g+y_j-y_{b+j}$ is in both $\langle A_{b+j}\rangle$ and
+$\langle A_{b+k}\rangle$, by (4), so it belongs to $G(B)$.
+Iteration gives
+\[
+ \overline y_{j+n b}=\overline y_j+n\overline g
+ \qquad (n\ge1).
+\]
+Put $y_{n b}=n g$, which is generic and interalgebraic with $A_{n b}$
+since $G$ is semiabelian. The two degrees between $y_{n b}$ and
+$A_{n b}$ are at most $D^2$ times those between $g$ and $A_b$.
+Indeed first apply the argument for $d_s,b_s$ above to pass from $b$
+to $j$ using $j=b+(j-b)$, then from $j$ to $n b$ using
+$n b=j+(n b-j)$. The first equality of points modulo $G(B)$ follows
+from the iteration with $j-b$ and $n=1$. For the second, use
+$y_{n b-j}=y_{-j}+n g$ modulo $G(B)$. To see
+$\overline y_{-j}=-\overline y_j$, choose $k$ independent of $b,j$
+and apply additivity to $j,k$ and $-j,j+k$. Lastly $y_j$ supplies
+the required witness at $n b$ for the next step.
+
+Iterating through the coordinates gives
+$n^s x$ interalgebraic with $a_{n e_1,\ldots,n e_s}$ with both degrees
+bounded by a constant depending only on $s,r,D,\ell$.
+Now repeat (3) with $p^s,q^s$ in place of $p,q$.
+\end{proof}
+
+\paragraph{Shorter product argument.}
+For $B$-extensions $U,V$ inside $K$ whose compositum is finite
+over each of them, use the relative index
+\[
+ I(U,V)=\frac{[UV:U]}{[UV:V]} .
+\]
+The same quotient results on using any common finite overfield.
+This observation gives $I(U,V) I(V,W)=I(U,W)$, by taking $UVW$,
+when $UV$ and $VW$ satisfy the required finiteness.
+
+In the one-coordinate argument, set
+$U_n=B(a_{n e})$ and $X_n=B(x_{n e})$. Then for distinct primes
+$p,q\ne\ell$,
+\[
+ I(U_p,U_q)=\frac{d_{p e}}{b_{p e}}\,
+             \left(\frac{p}{q}\right)^{t+2a}
+             \frac{b_{q e}}{d_{q e}} .
+\]
+Indeed $I(X_p,X_q)$ is the middle factor by the same generic
+degree calculation as in (3), and the outer factors are
+$I(U_p,X_p)$ and $I(X_q,U_q)$. Consequently for sufficiently large
+$p$ the $p$-adic valuation of this rational number is strictly positive,
+uniformly in the data. In the product setting change the indices from
+$p e_i$ to $q e_i$ one coordinate at a time. The relative indices
+multiply, and hence the full $p$-adic valuation remains positive. But
+$\left[a_{q e_1,\ldots,q e_s}:a_{p e_1,\ldots,p e_s}\right]_B\le D$
+precludes a positive valuation when $p>D$. This variant requires no
+two-by-two rectangle hypothesis.
+
+\paragraph{Three independent directions suffice.}
+For Lemma~\ref{lem:geomdegree} and the relative index variant one
+can take $V=\mathbb Q^3$ with basis $u,e,f$, setting $z=f$ and
+$x_f=h$. Specialization in (1) still supplies $x_v$ for all $v$ in
+the span of $e,f$ independent of $f$. Independent addition in (2)
+holds whenever all three points are so defined. In particular
+\[
+ \overline{x}_{n e+f}=\overline{x}_{n e}+\overline{x}_f,\qquad
+ \overline{x}_{(n+1)e+f}=\overline{x}_{n e+f}+\overline{x}_e
+ \qquad(n\ge1).
+\]
+This gives $\overline{x}_{n e}=n\overline{x}_e$ by induction.
+Use $e,f,n e$ as the successive directions in the degree comparison.
+The relevant differences $f-e,n e-f$ are independent of $f$. One can
+even restrict to integral directions, since no rational indices are
+needed in this argument.

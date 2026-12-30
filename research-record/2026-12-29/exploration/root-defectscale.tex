@@ -1,0 +1,175 @@
+\subsection{A polynomial with random coefficients}
+
+At a lattice sample $z$ freeze the values $u(L_i(z))$. The
+resulting polynomial in a separate argument will be evaluated at
+$x=z/N$. We allow all coefficient sizes.
+
+\begin{lemma}\label{lem:logcoefficient}
+Let $H_i$ be nonzero fixed homogeneous integral polynomials in
+two variables, all of degree $d_0$, and $B_N$ any real homogeneous
+polynomial of that degree. Let $u:D\to\mathbb R$ vary with $N$
+with $\#\operatorname{ran}\partial u\le l$ for a fixed $l$.
+Write
+\[
+ Q=\sum_i H_i\,u(L_i(z))-B_N,\qquad \rho=\|Q\|,
+\]
+using the Euclidean norm of the coefficient vector. Sample $z$
+as in Lemma~\ref{lem:atomic}. For every $\epsilon_N\to0$,
+\begin{equation}\label{eq:ldclaim}
+             \mathbb P\{|Q(x)|\le\epsilon_N\rho,\ \rho>0\}=o(1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+\smallskip\noindent\emph{One scale.}
+For fixed $K>1$ and arbitrary $R=R_N>0$, we first prove
+\begin{equation}\label{eq:ldannulus}
+           \mathbb P\{|Q(x)|\le\epsilon_N\rho,\ R\le\rho\le KR\}=o(1).
+\end{equation}
+Scale $Q,u,B_N$ by $1/R$, so we can assume $R=1$.
+Use \eqref{eq:defuniform}, with dimension $t$ fixed by passing
+to a subsequence. Write $\mathbf d=m+b$ with
+$m\in\mathbb Z^t$, $b\in[0,1)^t$. The map
+\[
+        \eta=(h+m\cdot w,w)\bmod1:D\longrightarrow\mathbb T^{1+t}
+\]
+is a homomorphism. We record how its distributions on the linear
+forms can depend on $x$.
+
+Write $e(y)=e^{2\pi i y}$. On a further subsequence there are
+a fixed positive integer $j$ and bounded vectors $\kappa_N$
+such that
+\begin{equation}\label{eq:jointperiod}
+     \big(j\eta(L_i(z))-\kappa_N\log L_i(x)\bmod1\big)_{i\le d}
+\end{equation}
+is asymptotically independent of $x$. This means that any
+continuous test of this torus vector has average $o(1)$ against
+any fixed continuous test of $x$ of area mean zero.
+
+Indeed pass to a diagonal subsequence for all
+$\gamma\in\mathbb Z^{1+t}$ and fixed residue classes, along
+which the largest absolute sum of $e(\gamma\cdot\eta)$ on the
+class intersected with a subinterval of $[\lfloor CN\rfloor]$,
+divided by $N$, has a limit. Let $H$ be the subgroup of
+$\gamma$ for which
+\[
+       \sum_{p\le CN}|e(\gamma\cdot\eta(p))-p^{2\pi i s_N}|^2/p=O(1)
+       \quad\text{for some bounded real }s_N .
+\]
+It is closed under addition and negation. Any mode with a
+nonzero sum limit on some class has a positive multiple in $H$.
+In fact divide out the common divisor with the modulus, expand
+in Dirichlet characters and pass to an initial sum of size
+$\gg N$. Hal\'asz's theorem as in \eqref{eq:halaszbound},
+followed by raising to the exponent of the character group,
+gives the assertion, since changing a comparable cutoff costs
+$O(1)$.
+
+Choose $j$ sending the saturation
+$H'=(\operatorname{span}_{\mathbb Q}H)\cap\mathbb Z^{1+t}$
+into $H$. On a basis $\gamma$ of $H'$ take
+$\gamma\cdot\kappa_N$ equal to the bounded witnesses for
+$j\gamma$, extending linearly to get bounded $\kappa_N$.
+For a character test in \eqref{eq:jointperiod}, if all its
+modes belong to $H'$ the corrected phases satisfy
+\eqref{eq:ldbounded}, up to constants from
+$\log L_i(x)=\log L_i(z)-\log N$. Use
+Lemma~\ref{lem:ldreplace}(2). Otherwise one of the original
+phases at a mode $j\gamma$ has all the indicated sums $o(N)$,
+so use part 1 with the logarithmic twists in the weight.
+For this last use one can pass to a limit of $\kappa_N$ and
+discard arbitrarily small boundary strips. Trigonometric
+approximation proves the claim.
+
+Restrict $x$ to a closed interior polygon, losing arbitrarily
+little area. Write
+\[
+  \mathcal L(x)=\sum_i H_i\log L_i(x),\qquad
+  F(x)=\sum_i H_i(x)\log L_i(x),
+\]
+the first expression being a coefficient vector.
+The degree-$d_0$ monomials together with $F$ are linearly
+independent on the interior. Indeed restrict to a generic line
+transverse to every $L_i=0$ and differentiate $d_0+1$ times.
+Each logarithmic term gives a rational function with a genuine
+pole at its own root by expanding the nonzero restricted
+polynomial there, and the roots are distinct. Consequently
+for any $c_0>0$, the area where any linear combination of these
+functions of coefficient norm at least $c_0$ has absolute value
+at most $\tau$ is $o_{\tau\to0}(1)$ uniformly. Normalize the
+coefficients and use compactness and the analytic zero-set bound.
+
+Take a continuous partition of unity on the torus of
+\eqref{eq:jointperiod} with supports of diameter at most $\tau$.
+On one cell and $1\le\rho\le K$ we have at most boundedly many
+possibilities, up to $O(\tau)$ in coefficient norm, of the form
+\[
+         jQ=A+\beta_N\mathcal L(x)+O(\tau),\qquad
+         \beta_N=(1,b)\cdot\kappa_N .
+\]
+Indeed the last $t$ coordinates in each slot give the bounded
+vector $jw(L_i(z))$ up to a bounded integral shift after restoring
+the logarithm. Combine these with coefficients $b$ and the
+first torus coordinate. Since each $H_i$ is integral, the sum
+after subtracting $jB_N$ determines $jQ$ modulo the integral
+lattice of coefficients. Its bounded norm now allows only
+boundedly many lifts, using $jB_N$ modulo that lattice. The
+bound on the number of choices is independent of $\tau$.
+
+For small $\tau$ this forces $\|(A,\beta_N)\|\gg1$.
+On the event in \eqref{eq:ldannulus} we also require
+$|A(x)+\beta_N F(x)|\ll\tau$ for large $N$. For each cell
+the union of these conditions has area $o_{\tau\to0}(1)$
+uniformly by the preceding bound. Use continuous majorants with
+twice the tolerance, supported in a slightly larger interior
+region. At fixed $\tau$ the family of such tests can be taken
+uniformly bounded and equicontinuous since all parameters are
+bounded. Thus \eqref{eq:jointperiod} applies uniformly to them by
+finite approximation. Sum over cells using that the partition
+weights sum to one. The probability on the region is at most
+$o_{\tau\to0}(1)+o_{N\to\infty;\tau}(1)$, proving \eqref{eq:ldannulus}.
+
+\smallskip\noindent\emph{All scales.}
+If \eqref{eq:ldclaim} fails, restrict its event to a set $E$
+of probability bounded below where $|H_i(x)|\ge c_0>0$ for
+every $i$. For each $i$ choose a nonzero coefficient of $H_i$.
+Apply \eqref{eq:ldrare} at that coefficient of $Q$ with $R=r$.
+Call a value $y$ in slot $i$ heavy at scale $r$ if
+\[
+  \mathbb P_{n\le\lfloor CN\rfloor}\{u(n)-y\in V_i(r)\}\ge\eta .
+\]
+On $E\cap\{\rho\le r\}$ every $u(L_i(z))$ is heavy at $r$
+outside probability tending to zero as $N\to\infty$ then
+$\eta\downarrow0$, uniformly in $r$.
+
+Divide the range of $\rho$ into $m$ successive intervals
+$(r_{j-1},r_j]$ of conditional mass at most $1/m+o(1)$ given $E$.
+This is possible by \eqref{eq:ldannulus}, which bounds the
+largest atom by $o(1)$. Start with $r_0>0$ below the smallest
+positive value. Let $p_j$ be the sum over slots of their
+marginal probabilities on the ordinary interval of changing
+from light to heavy across interval $j$. Then $\sum p_j\le d$
+by nesting. Discard intervals with $p_j>m^{-1/2}$ at cost
+$O(m^{-1/2})+o_m(1)$. On the rest two slots change together
+at cost $O(\sum p_j^2)=O(m^{-1/2})$, since any pair of forms
+has joint law dominated by a fixed multiple of the product of
+uniform interval laws.
+
+Choose $m$ large, then $\eta$ small. At the upper endpoint
+of the interval containing $\rho$ all slots are heavy outside
+a small exception. Thus on a positive proportion we may fix an
+interval and all but one slot which are heavy already at its
+lower endpoint $r$. In each of these slots the translates
+$y+V_i(r)$ for heavy $y$ have a maximal disjoint subfamily of
+size at most $1/\eta$. Every heavy value lies in a translate
+of $V_i(r)-V_i(r)$ by one of the chosen centres. This is a
+bounded number of intervals of length $O(r)$, so by further
+pigeonholing each such $u(L_i(z))$ is fixed up to $O(r)$.
+
+Let $j$ be the remaining slot. Project $Q$ orthogonally off the
+line of $H_j$ to obtain $Q^\perp$. This is within $O(r)$ of a
+fixed vector $W_N$. Also $\|Q^\perp\|\gg\rho$ on $E$, since
+for $Q=Q^\perp+tH_j$ evaluation gives
+$|t|c_0\le\epsilon_N\rho+O(\|Q^\perp\|)$. Thus $\rho$ is
+comparable to $r+\|W_N\|$ throughout this subset, contradicting
+\eqref{eq:ldannulus}.
+\end{proof}

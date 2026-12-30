@@ -1,0 +1,119 @@
+\subsection{Sharp dependence on the size of the deficit}
+\label{sec:orbitsharp}
+
+The exponent two in the bound for $k_\Phi$ is optimal even for
+indicators of any fixed measure. Write $\varphi$ for the standard
+normal density and $z_a$ for its lower $a$-quantile.
+
+\begin{proposition}\label{prop:orbitsharp}
+Fix $0<a<1$. For $m$ tending to infinity through powers of two
+there are ergodic systems and events $E_m$ of measure $a$ with
+\[
+ \lim_*\mathbb E\int\prod_{i=1}^3T_{P_i}{\bf1}_{E_m}\,d\mu
+       =a^3-\frac{\varphi(z_a)^3+o(1)}{\sqrt m}.
+\]
+The same formula holds with the ordinary triangular limit.
+The smallest size of a transitive homogeneous set other than
+$\{0\}$ is exactly $m$. A set $\Phi$ of this size satisfies
+$\sqrt m\, A_\Phi({\bf1}_{E_m})\to-\varphi(z_a)$.
+\end{proposition}
+
+\begin{proof}
+Let $m=2^j\ge4$, $H=\langle\zeta_m\rangle$ the group of complex
+$m$th roots of unity, $D_m=\mathbb Q(\zeta_m)$, and
+$K_m=\widehat{D_m}$ the compact dual of its additive group.
+Use the Haar system on $K_m$ under multiplication by $q^2$,
+and let $X_m=K_m/H$ for the dual action of $H$.
+These systems are ergodic by the infinite orbits of all
+nontrivial characters. The limiting joining before quotienting
+is $(s,t,s+t)$ with independent Haar $s,t$. Indeed a character
+test with frequencies $b_i\in D_m$ requires
+\[
+               (b_1+b_3)P_1^2+(b_2+b_3)P_2^2=0.
+\]
+Unless both coefficients vanish this allows at most one slope,
+negligible on each fixed grid and on the ordinary triangle.
+For bounded $f$ on the quotient the limit with tests $f,f,\bar f$
+is thus
+\[
+   \sum_{\gamma\in D_m}
+       |\widehat f(\gamma)|^2\widehat f(\gamma),
+\]
+using Fourier coefficients upstairs. At every nonzero frequency
+these coefficients are constant on an orbit of size $m$.
+Hence the absolute contribution of all nonzero frequencies is
+at most $m^{-1/2}\|f-\int f\|_2^3$.
+
+In particular a nonzero transitive homogeneous set of size $k$
+requires $k\ge m$. Indeed its orbit sum $K_\Phi$ is centered,
+has squared norm $k$ and gives triple limit $k$ by the
+orthogonality and diagonal calculation above.
+Conversely on the class of $x\in K_m$ take
+\[
+    \Phi([x])=\{\, (r\mapsto x(\alpha r)):\alpha\in H\,\}
+                     \subseteq\widehat{\mathbb Q}.
+\]
+These points are distinct almost surely, since equality for two
+different indices at $r=1$ has probability zero. The set is
+homogeneous, and the uniform extension is ergodic as a factor
+of $K_m$ by selecting $\alpha=1$ upstairs. The normalized sum
+\[
+    S_m=m^{-1/2}K_\Phi
+        =m^{-1/2}\sum_{\alpha\in H}e^{2\pi i x(\alpha)}
+\]
+is real. For $n=m/2$, the elements $1,\zeta_m,\ldots,\zeta_m^{n-1}$
+are rationally independent by irreducibility of $t^n+1$
+(Eisenstein after translating by one). Therefore
+\[
+ S_m=n^{-1/2}\sum_{j=1}^n Z_j,\quad
+ Z_j=\sqrt2\cos(2\pi u_j),\qquad
+ u_j=x(\zeta_m^{j-1})
+\]
+with independent uniform $u_j\in\mathbb R/\mathbb Z$.
+The $Z_j$ are centered of variance one. Let $E_m$ be the
+sublevel set at the lower $a$-quantile of $S_m$. It has measure
+$a$ by continuity of the distribution, and its threshold tends
+to $z_a$ by the central limit theorem. Uniform integrability
+from the second moment gives
+\[
+ \sqrt m\,A_\Phi({\bf1}_{E_m})=\int {\bf1}_{E_m} S_m
+       \longrightarrow\int_{-\infty}^{z_a}z\varphi(z)\,dz
+       =-\varphi(z_a).
+\]
+This coefficient $A_\Phi$ is exactly the common Fourier
+coefficient on $H$.
+
+For completeness all other nonzero Fourier coefficients are
+$o(m^{-1/2})$ uniformly. Work in the torus with coordinates
+$u_j$, so frequencies are in $\mathbb Z^n$, with all other
+coefficients upstairs zero. A frequency with $s\ge2$ nonzero
+entries has at least $2^s\binom ns\gg n^2$ images under signs and
+permutations, with equal coefficients by symmetry. Thus those
+coefficients are $O(n^{-1})$ by Bessel. For frequencies supported
+on one entry, conditioning on that entry gives
+\[
+ \mathbb E({\bf1}_{E_m}\mid u_1)
+       =c_n-\frac{\varphi(z_a)}{\sqrt n}\,Z_1
+                     +o(n^{-1/2})
+\]
+uniformly, with a constant $c_n$. This follows by integrating
+the density of $(Z_2+\cdots+Z_n)/\sqrt{n-1}$ over the threshold
+shift of length $|Z_1|/\sqrt{n-1}$, since this density converges
+uniformly to $\varphi$.
+
+To verify the last fact, the characteristic function $\psi(t)$
+of $Z_1$ satisfies $|\psi(t)|=O(|t|^{-1/2})$ for $|t|\ge1$.
+In the defining circle integral discard intervals of radius
+$|t|^{-1/2}$ around the two stationary points and integrate
+by parts on the remaining arcs, splitting where the derivative
+changes monotonicity. Also $|\psi(t)|<1$ for $t\ne0$ and
+$|\psi(t)|\le e^{-ct^2}$ near zero. Thus
+$\psi(t/\sqrt N)^N\to e^{-t^2/2}$ in $L^1$. Indeed outside
+$|t|\le\epsilon\sqrt N$ the integral is bounded by
+$\sqrt N\,\|\psi\|_4^4\sup_{|u|\ge\epsilon}|\psi(u)|^{N-4}$,
+and inside use Gaussian domination for small $\epsilon$.
+Fourier inversion proves the assertion.
+
+Thus the coefficients outside $\{0\}\cup H$ contribute
+$o(m^{-1/2})$ to the triple sum by Parseval, proving the limit.
+\end{proof}

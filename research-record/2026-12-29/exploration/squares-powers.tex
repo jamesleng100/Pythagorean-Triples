@@ -1,0 +1,425 @@
+\section{Restricting the endpoint primes by Gaussian powers}
+\label{sec:apspowers}
+
+The real norms in Section~\ref{sec:apesieve} can be replaced by
+forms whose possible endpoint primes have arbitrarily small
+positive density. There is a tradeoff in the control of exceptional
+primes within that set. The middle term continues to be a power
+of one Gaussian norm, so the rotation argument still removes it.
+We can also allow arbitrary prime maps in large gaps between the
+scales used in the proof.
+
+Fix $k=2^h$, $h\ge0$, set $d=2k$, and put
+\[
+ S^{(k)}=\{p:p\equiv1\text{ or }-1\bmod 4d\},\qquad
+ \mathscr P^{(k)}=\mathscr P(S^{(k)}).
+\]
+Here $S^{(k)}$ is local notation for this section. Its density among
+the primes is $1/d$. With $z=s+it$ use
+\[
+ m+in=z^k,\qquad
+ A_k=\Re z^d+\Im z^d,\quad
+ B_k=\Re z^d-\Im z^d,\quad C_k=(s^2+t^2)^k.
+\]
+Thus $A_k,B_k,C_k$ are the original $A,B,C$ evaluated at $m,n$.
+On $0<t<s/(10k)$ we have $0<n<m/4$.
+
+\subsection{A sufficient condition}
+
+For a bounded test $F$ separate its spectral measure into the
+part $\sigma_{\rm a}$ on the countably many positive-mass cosets
+of $\mathscr P^{(k)}$ and the remaining part $\sigma_{\rm d}$.
+Choose Borel witnesses $\chi_\xi,\tau_\xi$, required to be genuine
+witnesses of \eqref{sqan:pret} on $\mathscr P^{(k)}$ and arbitrary
+elsewhere. Write $z_p(\xi)=\xi(p)\overline{w_\xi(p)}$ as in
+Section~\ref{sec:apesieve}.
+
+Here is a simple version of the condition. We can ignore all
+primes outside $S^{(k)}$, and within $S^{(k)}$ we can discard a set $W$
+of primes with
+\begin{equation}\label{eq:apcard}
+ \#\{p\le x:p\in W\}=o(x^{2/d})\quad(d>2),
+ \qquad
+ \sum_{\substack{x<p\le x^2\\p\in W}}\frac1p=o(1)\quad(d=2),
+\end{equation}
+using the applicable formula. On the remaining primes require
+\begin{enumerate}
+\item $\|z_p-1\|_{L^2(\sigma_{\rm a})}\to0$,
+\item for each $\delta>0$ the vectors $z_p$ in $L^2(\sigma_{\rm d})$
+on $(x,x^2]$ admit a $\delta$-net of size bounded independently
+of $x$. The centres may move with $x$.
+\end{enumerate}
+
+For example, suppose that the primes in $S^{(k)}\setminus W$ all
+act by one fixed weakly mixing transformation $R$. The two
+conditions hold for every bounded test with trivial witnesses
+on the supporting spectrum. Indeed the phase is constant on these
+primes almost surely, with the only possible atom at one. Distinct
+constant values lie in distinct $\mathscr P^{(k)}$-cosets, by testing
+primes congruent to one modulo a common multiple of $4d$ and the
+putative conductor as in Section~\ref{sec:apesieve}. The discarded
+primes have zero relative harmonic density since \eqref{eq:apcard}
+gives a summable reciprocal tail for $d>2$ and a sum
+$o(\log\log x)$ up to $x$ for $d=2$. For a phase in $\mathscr P^{(k)}$
+which equals one on the retained primes, the same argument forces
+exponent zero and character one on $S^{(k)}$ outside its conductor.
+Thus the trivial witnesses there are legitimate.
+
+We state a more flexible window condition. Fix any sequence
+$R_j\to\infty$. For every $0<\alpha<1$, $C>1$, $\delta>0$, require
+a constant $K$ such that for all large $j$ we can choose $K$
+centres $b_{j,l}$ in $L^2(\sigma_{\rm d})$ of pointwise modulus
+at most one. Let $E_j$ be the primes $p\in S^{(k)}$ for which
+\[
+ \|z_p-1\|_{L^2(\sigma_{\rm a})}>\delta
+ \quad\text{or}\quad
+ \min_l\|z_p-b_{j,l}\|_{L^2(\sigma_{\rm d})}>\delta .
+\]
+We require
+\begin{equation}\label{eq:apwindow}
+ \sup_{R_j^\alpha\le N\le R_j}
+ \sum_{\substack{N^\alpha<p\le C N^d\\p\in E_j}}
+       \left(\frac1p+\frac1{N p^{1/d}}\right)
+ \le\delta .
+\end{equation}
+We call this the window condition along $R_j$. We require common
+scales for all tests used at once. On $\mathscr P^{(k)}$
+we can take common Borel witnesses for all the tests. Indeed
+any two choices have equal exponents and equal values on the
+allowed prime classes outside their conductors, by the prime
+number theorem in progressions. The difference at large primes
+therefore tends to zero in each spectral norm by bounded
+convergence. Starting with a smaller tolerance shows that
+this change preserves the condition.
+
+The simple condition implies this one along all scales. Indeed the
+covered primes lie in $(R_j^{\alpha^2},C R_j^d]$, a union of
+boundedly many intervals of the form $(x,x^2]$. Take the union
+of the respective nets, clipping into the closed unit disk.
+For $d=2$ the second summand is $O_C(1/p)$ on the range.
+For $d>2$ its sum over $W$ tends to zero, since partial summation
+gives $\sum_{p\le x,\ p\in W}p^{-1/d}=o(x^{1/d})$.
+
+For $k=1$ the window condition also follows from the two
+assumptions of Theorem~\ref{thm:apflat}, using bounded convergence
+and Markov on the countable-coset part. Conversely, the window
+condition can hold on a subsequence even when neither assumption
+is available globally. For instance choose scales $R_j$ increasing
+so fast that the intervals
+$(R_j^{1/j},R_j^{2d}]$ are disjoint and their union has zero
+harmonic density among the primes. This is possible since each
+costs $O_d(\log(2j))$ in reciprocal sum, by taking
+$\log\log R_j=j^4+O_d(1)$ and starting at a large index. If the
+split primes in just these intervals act trivially, then the
+window condition holds with trivial witnesses on the supporting
+spectrum. In this example the union must still have divergent
+reciprocal sum on each allowed progression. To verify the witness
+claim, on each interval the prime number theorem in progressions
+gives reciprocal mass asymptotic to a positive multiple of
+$\log(2dj)$ in every such progression, while
+$\sum p^{-1+it}=o(1)$ there for fixed $t\ne0$. Thus a pretentious
+witness has exponent zero and character one on the split classes.
+All other prime transformations can be arbitrary.
+
+\begin{theorem}\label{thm:appowers}
+If $F={\bf1}_E$ with $\mu(E)=a>0$ satisfies the window condition
+along $R_j$, then
+\[
+ \sup_{0<t<s/(10k)}
+  \int T_{A_k}F\,T_{B_k}F\,T_{C_k}F\,d\mu \ \ge a^3 .
+\]
+Furthermore
+\begin{equation}\label{eq:apwindowlower}
+ \liminf_{j\to\infty}
+ \frac1{\log R_j}
+ \sum_{\substack{0<t<s/(10k)\\s^2+t^2\le R_j^2}}
+ \frac{\int T_{A_k}F\,T_{B_k}F\,T_{C_k}F\,d\mu}{s^2+t^2}>0.
+\end{equation}
+
+On a standard base system where the window condition holds
+along the same sequence for a countable dense list of bounded tests,
+\eqref{eq:apwindowlower} extends to every nonnegative bounded test
+of positive integral on any affine extension of the form in
+Theorem~\ref{thm:sqaffine}.
+\end{theorem}
+
+\subsection{The split primes and the lattice estimate}
+
+For odd $p$ pass to the quadratic algebra
+$\mathbb F_p[i]=\mathbb F_p[X]/(X^2+1)$ with its usual conjugation.
+A projective input with $z\bar z=0$ cannot be a root of an
+endpoint, since the coefficients of $z^d,\bar z^d$ are units
+and in the split case the two components are exchanged.
+Otherwise $x=z/\bar z$ runs bijectively through the norm-one
+group as the projective input varies. Indeed the kernel of
+$z\mapsto z/\bar z$ on the units is the nonzero scalars, and
+the norm-one group is cyclic of order $p-(-1/p)$ by the
+split or finite-field description. Here $(-1/p)$ denotes the
+Legendre symbol. The two root conditions are
+$x^d=-i$ and $x^d=i$ respectively.
+Since $d$ is a power of two, each equation has exactly $d$
+roots if $4d\mid p-(-1/p)$ and no roots otherwise. The condition
+is precisely $p\in S^{(k)}$. All roots are simple. The same argument
+over the complex and rational numbers shows that each form is
+squarefree and has no nonzero rational zero, since a root of
+unity in $\mathbb Q(i)$ has order dividing four.
+
+For the rotated endpoints at a fixed pair of Gaussian primes
+$\pi,\pi'$ over distinct odd rational primes, all the projective
+roots of the four forms are distinct over $\mathbb C$. A shared
+root would make
+\[
+ \left(\frac{\pi/\pi'}{\overline{\pi/\pi'}}\right)^d=\pm1 .
+\]
+The inner fraction would be a fourth root of unity, so
+$\pi/\pi'$ would lie on an axis or a diagonal. Its norm is
+neither a rational square nor twice one. Distinctness persists
+modulo all but finitely many primes by the resultant criterion.
+
+For any of these forms $Q$ on a fixed grid and region of scale
+$N$ as in Lemma~\ref{lem:apsmall}, for all large $p$ we have
+\begin{equation}\label{eq:appackingpower}
+ \mathbb P\{p\mid Q(s,t)\}
+ \ll_Q \frac1p+\frac1{N p^{1/d}},
+\end{equation}
+with the region and grid allowed in the constant and the origin
+excluded. Each of the at most $d$ projective root lattices has
+index $p$. Its shortest nonzero vector has length $l\gg_Q p^{1/d}$
+because $Q$ has no rational zero, and $l\ll\sqrt p$ by
+pigeonholing lattice residues. Parallel lattice lines in this
+direction are separated by $p/l$, and points along each are
+separated by $l$. Thus there are
+$O((1+Nl/p)(1+N/l))=O(1+N^2/p+N/p^{1/d})$ points per lattice.
+A nonzero input contributing to the probability has $p\ll_Q N^d$,
+which absorbs the constant term. Inputs divisible by $p$ in
+both coordinates contribute $O(1/p^2)$.
+
+\subsection{Proof of Theorem~\ref{thm:appowers}}
+
+First the spectral factors for $\mathscr P^{(k)}$ and its cosets
+exist by Lemma~\ref{lem:apfactor} with the following numerical
+changes. Use $40d/p$ for the selection probability and start
+with $Y\ge100d$. The upper bound for $L_X$ becomes
+$\exp(-20dD_X)$. The prime calculation for $D_X(1,v)$ now
+gives the lower bound
+\[
+ (2/d)\log(1+|v|\log X)-O_d(1)
+       \qquad (|v|\le 1/\log Y)
+\]
+and $(2/d)\log\log X+O_{d,Y}(1)$ in the rest of the bounded
+range away from zero. Thus the integrated concentration bound
+still follows at order $1/\log X$. Take $J$ to be the classes
+reducing to $\pm1$ modulo $4d$, a subgroup. Everything else
+in that proof is unchanged, with constants allowed to depend
+on $d$. Denote the first factor by $\mathcal P^{(k)}$.
+
+We record the cancellation at the available scales. For any fixed
+$\beta>0$ we may take disk radii $N\in[R_j^\beta,R_j]$, uniformly
+as $j\to\infty$. On any fixed grid and angular sector in
+$0<t<s/(10k)$ the analogue of \eqref{eq:apflatred} holds
+for $A_k,B_k,C_k$ and endpoint tests with the window condition.
+In fact for the four rotated real forms use the proof of
+Lemma~\ref{lem:apmany}. The proof of Lemma~\ref{lem:apsmall}
+uses the same blocks with marks of means
+$d\,{\bf1}_{p\in S^{(k)}}/p$ because the root counts are as above.
+Uniform residue errors and the total variation argument use
+only these bounded root counts, simplicity and disjointness
+outside the fixed exceptional primes. As before repeated
+factors among the small primes and the common input factors cost
+$O_d(1/M)+o(1)$.
+
+After fixing the small-prime exponent $\theta$ in that proof,
+choose $\alpha<\min(\beta,\theta)$ and $C$ larger than the
+growth constants of these four forms. By \eqref{eq:appackingpower}
+and \eqref{eq:apwindow} the chance of any bad prime above
+$N^\theta$ is $O(\delta)$, with constants depending on the
+fixed region, grid and forms. There are at most $O_d(1/\theta)$
+prime factors per form above this cutoff, counted with
+multiplicity. On the remaining inputs the large-prime
+multiplier in \eqref{eq:apmodel} is therefore within
+$O_d(\delta/\theta)$ in spectral norm of one on the
+countable-coset part, and of a product of a bounded number of
+centres or their conjugates on the other part. Choose $\delta$
+after $\theta$. The number of products stays bounded as $j$
+increases, so the same maximum over all lists and the same
+conditional second moment calculation apply. They prove the
+vanishing when one of the four tests is orthogonal to
+$\mathcal P^{(k)}$, uniformly on the indicated radii since the
+lower bound for $N$ tends to infinity. In the Gaussian prime
+comparison cancelling the middle term one simply uses
+$T_{1/(N\pi)^k}$ in place of $T_{1/N\pi}$, where $N\pi$ here
+denotes the Gaussian norm. Fixed translations and conjugation
+preserve the conditions. This proves the stated analogue of
+\eqref{eq:apflatred}. Partial summation on $[R_j^\beta,R_j]$
+and then $\beta\downarrow0$ give it on the logarithmic averages
+\eqref{sqan:grid} at $R_j$, replacing the sector width
+$\delta_Y$ by $1/(100kY)$.
+
+For the projected tests the concentration and multiplier argument
+of Section~\ref{sqan:section} works on the same logarithmic
+scales. For clarity, use endpoint drift
+\[
+ d_{A_k}(H)=d_{B_k}(H)=
+       d\sum_{p\in S^{(k)},\ p\le H}\theta(p)/p
+\]
+with the indicated pretentious witnesses, where here $\theta(p)$
+is the residual argument of the phase. The small-prime variance
+proof is unchanged. For the large primes use precisely the
+integrated bound of the preceding paragraph, on the part
+of the spectrum in $\mathscr P^{(k)}$ and with small-prime exponent
+$1/10$. The endpoint drifts over any fixed range of powers
+of $R_j$ have vanishing differences for each such phase by
+Cauchy--Schwarz and square summability. Hence the integrated
+endpoint concentration follows on first discarding the radii
+below $R_j^\beta$, then letting $\beta\downarrow0$. At the
+middle form apply the Gaussian argument to the phase
+$\xi^k$ with exponent $k\tau_\xi$. Thus in \eqref{sqan:matching}
+and the definition of $d_C$ replace $\xi,\tau$ by
+$\xi^k,k\tau_\xi$. On the complement of the new matching set
+the proof of \eqref{sqan:off} uses the same endpoint approximation
+and Lemma~\ref{sqan:gaussian} for
+$f(n)=\overline{\xi(n)^k}n^{ik\tau_\xi}$.
+In the endpoint approximation with fixed initial cutoff $H$
+the large-prime estimate just proved is integrated over the
+spectrum. One may multiply by the bounded Gaussian test first
+and then use Cauchy--Schwarz, so no pointwise convergence at
+large primes is needed. After bounding the valuations at
+$p\le H$, the tested Gaussian average tends to zero for each
+phase off the matching set by that lemma. Bounded convergence
+then handles it in spectral norm, and the remaining small-prime
+error tends to zero as $H\to\infty$. This gives
+\eqref{sqan:close} and \eqref{sqan:mult} with the modified drifts.
+
+The sum-of-squares argument and Cauchy--Schwarz from the proof of
+Theorem~\ref{thm:apflat} now give the claimed $a^3$, using only
+scales in the sequence. We can replace them by their integer
+parts since the removed annulus has negligible weight. Should
+\eqref{eq:apwindowlower} fail, choose all scales on the
+offending subsequence. Every fixed-grid logarithmic average
+then tends to zero there by positivity, a contradiction.
+
+Finally the affine argument of Corollary~\ref{cor:aploglower}
+requires only three checks. First, for any finite list of
+bounded tests in the dense family, divide the primes in
+$S^{(k)}\cap(R_j^{1/4},R_j^{1/2}]$ into classes as in its rigidity
+proof. Extend each diffuse centre by one on the
+countable-coset part. The reciprocal sum of the primes tends to $(\log 2)/d$. By
+\eqref{eq:apwindow} at $\alpha<1/4$ and sufficiently small
+$\delta$, the good classes carry a positive fraction of this sum.
+There are only $O(\log R_j)$ classes, since the numbers of centres
+are bounded. Thus distinct primes with the required proximity
+exist and the base is rigid. Second, in the selection of scales
+in the proof of that corollary, both the new projected multiplier
+law and the reduction on the dense list hold along the same
+sequence. Hence all its joint base laws are available.
+A bounded countable determining list suffices by approximation
+in $L^1$ and the fixed marginals. Finally, no fixed slope $n/m$
+has positive limiting mass, since it arises at only finitely
+many slopes $t/s$ in the chosen sector. The conditional fibre
+calculation and cancellation of the affine translation terms
+are now identical, proving \eqref{eq:apwindowlower} for the
+extension.
+
+
+\subsection{Two further relaxations}
+
+There is no need for a fixed Archimedean phase outside
+$\mathscr P^{(k)}$. The theorem is unchanged if we choose
+$w_{j,\xi}(p)=\chi_{j,\xi}(p)p^{i\tau_{j,\xi}}$ separately
+at each $j$ and use $z_{j,p}$ in the window condition.
+Assume that the modulus and the absolute value of the exponent
+are bounded uniformly in $j$ for almost every $\xi$, with
+the bound allowed to depend on $\xi$. On $\mathscr P^{(k)}$
+retain the original fixed witnesses.
+
+Indeed, outside a set of small spectral mass the bounds may be
+taken uniform, so the subdivisions in Lemma~\ref{lem:apmany}
+are still fixed, even though the constant vectors on them may
+move. For each $\xi$ outside $\mathscr P^{(k)}$ the sums in
+the signed estimate diverge uniformly on these bounded sets
+of witnesses by compactness and monotonicity in the upper
+cutoff. The same applies to almost every pair in the diffuse
+estimate, using the quotient of the two witnesses. Bounded
+convergence gives the required cancellation. The affine part
+needs only a uniform bound off small mass for the pigeonhole
+argument. This proves the assertion.
+
+For example, even the phase $p^{i/j}$ on the retained
+intervals $(R_j^{1/j},R_j^{2d}]$ above can be used in place of one.
+More precisely, prescribe the character $\xi$ on the split
+primes there to be $p^{i/j}$, arbitrarily elsewhere. On the
+rotation of a circle determined by $\xi$, each nonzero Fourier
+mode $r$ has witness exponent $r/j$ at the $j$th scale.
+No such mode belongs to $\mathscr P^{(k)}$ and no fixed exponent
+works on these windows. On the progression one modulo a multiple
+of $4d$ and the putative conductor, even on $(R_j,R_j^2]$, the
+oscillating term for a fixed exponent $v$ has reciprocal sum
+$o(1)$ by partial summation, since
+$|r/j-v|\log R_j\to\infty$. This verifies the claim and the
+window condition for every bounded test.
+
+One can also allow growing numbers of diffuse centres. Here
+is one precise form, using either fixed or moving witnesses.
+For a test and for fixed $M$, $c,\gamma>0$ let
+\[
+ B_j(M,c,\gamma)=
+ \iint\exp\left(-c\sum_{\substack{M<p\le R_j^\gamma\\
+                                  p\in S^{(k)}}}
+        \frac{|z_{j,p}(\xi)-z_{j,p}(\xi')|^2}{p}\right)
+                     d\sigma_{\rm d}(\xi)d\sigma_{\rm d}(\xi').
+\]
+Suppose that for each choice of window parameters the number
+of centres required for each of the tests in question is
+$O(K_j)$, $K_j\ge 1$, where the implied constant may depend
+on the test and parameters. Require $K_j=R_j^{o(1)}$ and
+\[
+          K_j^b B_j(M,c,\gamma)\longrightarrow0
+             \qquad(b,M,c,\gamma>0)
+\]
+for each test. Then the same conclusions hold. In fact the
+number of list choices in the maximum after
+\eqref{eq:apmodel} is now $O(K_j^{O_d(1/\theta)})$. Taking the
+maximum before applying total variation still gives the same
+bounded error. After independence, the expected absolute value
+for each fixed choice is bounded by $B_j(M,c,\beta\theta)^{1/4}$
+for a suitable $c>0$, so the union bound suffices. In the affine
+argument the number of classes for any fixed finite list of
+tests is still $R_j^{o(1)}$, hence negligible compared with
+the number of good primes.
+
+For a diffuse example take a Bernoulli shift of the free
+abelian group with one generator per pair $(l,r)$, $l\ge1$,
+$1\le r\le l$. Assign each prime of $S^{(k)}$ with
+$l\le\log\log p<l+1$ to one of the $l$ generators in this
+block, cyclically in increasing order, and let it act by the
+corresponding shift. Other primes can act arbitrarily subject
+to commutation. The cylinder tests admit trivial witnesses
+and $K_j=1+\log\log R_j$ up to constants. Indeed on the
+generators the spectrum of each centred cylinder test has a
+bounded density relative to product Haar measure, because its
+correlations vanish outside a finite set of shifts. The phase
+on each generator is thus compared with an independent uniform
+circle variable. The reciprocal mass $u$ assigned to any one
+generator is bounded, since even the whole block has bounded
+mass. For independent Haar variables $V,V'$ one has
+$\mathbb E\exp(-cu|V-V'|^2)\le\exp(-c'u)$ for $u$ in this
+bounded interval, by continuity and differentiation at zero.
+Taking a product gives $B_j\ll(\log R_j)^{-c''}$ for some
+$c''>0$. To justify diffuseness, intersect $\mathscr P^{(k)}$
+with the group of phases constant within each assignment
+class, ignoring the finitely many small primes. This gives a
+proper Borel subgroup of the product of circles. The constant
+value $-1$ at every prime is excluded by testing primes one
+modulo a suitable multiple of $4d$, as above. A positive Haar
+measure subgroup would be open by continuity of translations
+in $L^2$, and hence the whole connected group. Thus every
+coset is null. This proves the claim about witnesses. In
+particular, cylinder indicators give the claimed $a^3$ bound,
+which extends to all events by uniform $L^1$ approximation
+of the triple integrals. The affine assertion applies as well.
+No bounded number of centres suffices on
+$(X,X^2]$ for a nonconstant centred one-coordinate test
+with trivial witnesses at small fixed tolerance. The relevant
+vectors of distinct generators are orthogonal, each individual
+reciprocal mass tends to zero, and the total reciprocal mass
+there tends to $(\log2)/d$.

@@ -1,0 +1,83 @@
+% 2026-12-30 02:20 UTC. This can replace Lemma ordtightdifference
+% and its proof, immediately after the moving-mass estimate in
+% exploration/ordinary-tight.tex. The remaining text needs no change.
+\begin{lemma}[Moving difference]\label{lem:ordtightdifference}
+Assume \eqref{eq:ordtightnoatom}. Let $v$ be a fixed section
+and $e_N$ any sequence of sections with the following property.
+For independent leg ratios $r_1,r_2$ on triangles of size $L$
+and $q=r_1/r_2$, the sections $R_q e_N$ can, up to arbitrarily
+small error in probability, be covered by a bounded number of
+sections depending on $(N,L)$. Here the error is measured in
+$\limsup_{L\to\infty}\limsup_{N\to\infty}$.
+Then for arbitrary sections $z_N$,
+\[
+   \mathbb E_N\beta\{U_r(v-e_N)=z_N\ne0\}\longrightarrow0 .
+\]
+The same holds with $r^{-1}$ in place of $r$. In particular
+one can take $e_N=R_{c_N}w$ with $w$ in $W(R)$ and arbitrary
+$c_N\in D$.
+\end{lemma}
+
+\begin{proof}
+For the last assertion, first cover $R_{r_1}w$ up to small
+error by a fixed finite list. Transport that list by
+$R_{1/r_2}$ and use tightness again, since its entries can
+be taken in $W(R)$. Finally apply $R_{c_N}$ to the resulting
+list, using commutation and invariance of the base law.
+
+Enumerate the original fibres by sections $d_a$. From the
+nonzero graph of $v-e_N$ remove the first $k_N$ sections of
+this enumeration, where $k_N\to\infty$ sufficiently slowly.
+The removed graph has $U_r$-average tending to zero in norm.
+Indeed for any fixed cutoff its indicator is bounded by a
+finite sum of nonzero graph indicators, each of whose
+averages tends to zero in norm by \eqref{eq:ordtightnoatom}
+and the escape criterion. The remaining indicator $G_N$
+meets every fixed finite list of sections in measure $o(1)$,
+by truncating their enumeration indices.
+
+Pass to any weak limit $\sigma$ of the $U$-spectral measures
+of $G_N$. If $\sigma(\mathscr P)>0$, fix a finite residue and
+slope partition for which
+\[
+  \liminf_{L\to\infty}\int
+    \sum_C \mathbb P_L(C)
+         \left|\mathbb E_L(\xi(r)\mid C)\right|^2
+       \,d\sigma(\xi)>0 .
+\]
+Such a partition exists by the finite-cell approximation
+applied to $\sigma|_{\mathscr P}$. Drop cells of limiting
+mass zero. Sample a cell with its mass and draw two points
+independently conditional on that cell, writing $q=r_1/r_2$.
+By taking $N\to\infty$ along the subsequence at fixed $L$,
+the integral at scale $L$ is the limit of
+$\mathbb E_q\langle U_qG_N,G_N\rangle$.
+
+The new law of the two points has bounded density with
+respect to independent sampling, with a bound depending
+only on the fixed partition. In particular the largest atom
+of $q$ tends to zero, and outside error $\epsilon$ we have
+$R_q e_N\in\{a_{1,N,L},\ldots,a_{J,N,L}\}$ for fixed $J$.
+Each collision counted in the inner product then requires
+\[
+        U_qv(b)-v(b)=q^2a_{j,N,L}(b)-e_N(b) .
+\]
+If two distinct values $q,t$ work at the same $b$ with the
+same $j$, subtraction forces
+\[
+        v(b)-e_N(b)=
+        \frac{q^2 U_tv(b)-t^2 U_qv(b)}{q^2-t^2}.
+\]
+At fixed $L$ the right sides form a fixed finite list,
+independent of $N$. The graph of $G_N$ meets it in measure
+$o_{N\to\infty}(1)$. At every other base point at most
+$J$ values of $q$ contribute. Thus the iterated upper limit
+of the collision probability is at most $\epsilon$.
+Sending $\epsilon$ to zero gives a contradiction.
+
+Every limiting spectral measure therefore gives zero mass
+to $\mathscr P$. By \eqref{eq:ordtightmovingmass} the
+$U_r$-average of $G_N$ tends to zero in norm. The inverse
+ratio gives the same norm, and testing against the
+nonzero graph of $z_N$ proves the result.
+\end{proof}

@@ -1,0 +1,277 @@
+\subsection{The exact threshold for these four triples}
+
+\begin{theorem}\label{thm:sqfifths}
+With the four triples of Theorem~\ref{thm:sqrectangle} and
+$\eta=\max_i\eta_i$, one has
+\begin{equation}\label{eq:sqfifths}
+                         5a-3\le8\eta .
+\end{equation}
+Consequently if $\overline d_\Phi(A)=a>3/5$, one of the
+four sets of common multipliers has upper density at least
+$(5a-3)/8$ along $\Phi$. The threshold $3/5$ is best possible
+for these four families of dilates.
+\end{theorem}
+
+We give a finite certificate for the inequality. The two
+inputs are elementary. Joint probabilities of membership are
+unchanged by a common scaling of all indices. Also a pair of
+memberships forces a missing entry at its completion, up to an
+exception of probability $\eta$. An increasing predicate on
+a whole list of pairs uses this second property simultaneously.
+The certificate combines 65 instances of the first observation
+and 11 of the second. It was found by linear programming.
+Verification uses only integer and rational arithmetic.
+
+\begin{proof}
+Write $Z_v=1_{E_v}$. Suppose the unordered triple $\{1,d,t\}$
+is a multiple of one of the four rows. For $L$ a finite list
+of positive rationals and $H$ an increasing Boolean function
+on $\{0,1\}^L$, we have
+\begin{equation}\label{eq:sqpred}
+ \mathbb E\big[H((Z_v Z_{dv})_{v\in L})
+              -H((1-Z_v)_{v\in L})\big]\le |L|\eta .
+\end{equation}
+Indeed outside a set of measure at most $|L|\eta$ we have
+$Z_vZ_{dv}\le1-Z_{tv}$ for all $v\in L$, and the common
+factor $t$ can be removed after taking expectations.
+
+\smallskip\noindent
+\emph{Two finite arrays.}
+Use $r,s$ from Theorem~\ref{thm:sqrectangle}. Choose $(R,S)$
+uniformly from the eight ordered pairs formed by interchanging
+$r,s$ and independently inverting either or both. In each case
+let $T$ complete $\{1,RS\}$ by a scaled row. For the array
+on the left take all nine entries. For the second array take
+the seven indicated entries of the first and four new ones.
+The labels are letters in typewriter font.
+\[
+\begin{array}{ccc}
+ \mathtt a:1&\mathtt b:R&\mathtt c:R^2\\
+ \mathtt d:S&\mathtt e:RS&\mathtt f:R^2S\\
+ \mathtt g:S^2&\mathtt h:RS^2&\mathtt i:R^2S^2
+\end{array}
+\qquad
+\begin{array}{ccc}
+ \mathtt a&\mathtt b&\\
+ \mathtt d&\mathtt e&\mathtt f\\
+ &\mathtt h&\mathtt i
+\end{array}
+\quad
+\begin{array}{cc}
+ \mathtt j:T&\mathtt k:RT\\
+ \mathtt l:ST&\mathtt m:RST
+\end{array}
+\]
+Call the arrays 0 and 1. A label of value $v$ carries the
+bit $Z_v$. On array 0 use all eight symmetries of the square.
+On array 1 take transpose and half-turn, acting simultaneously
+on both grids about their respective centres. Use the resulting
+four symmetries twice each. In either array a word denotes the
+product of its bits, with \texttt{\_} denoting the empty word.
+A bar between words means the Boolean OR of the corresponding
+products. Write $[F]_h$ for the \emph{sum} of a function of
+the bits over the eight permutations on array $h$.
+
+\smallskip\noindent
+\emph{The certificate.}
+Its data are in \texttt{checks/square\_fifths.txt}.
+Set $D_0=306320$, the first line. Start the scores of the two
+arrays at
+\[
+        B_0=D_0[3-5\mathtt a]_0,\qquad B_1=0 .
+\]
+Apply each subsequent line with positive integer weight $w$
+as follows.
+\begin{itemize}
+\item A line \texttt{w h U - k V} adds $w[U]_h$ to $B_h$ and
+subtracts $w[V]_k$ from $B_k$. Over the $8\cdot8$ choices
+of orientation and permutation, the two multisets of words
+agree after normalizing each word's indices by its smallest
+index and sorting. Thus these changes have total expectation
+zero, where the expectation also includes the orientation.
+\item A line \texttt{w h H > L M} gives a predicate $H$
+on the letters of $L$. Match $L$ to $M$ position by position.
+Add to $B_h$ the weight $w$ times the sum over the eight
+permutations of the expression inside the expectation in
+\eqref{eq:sqpred}. Here the paired letters give the indices
+$v,dv$. For each orientation and permutation their ratios
+are equal, and the ratio has a completion. For example
+\texttt{175520 0 ab > ab bc} uses the difference
+$\mathtt a\mathtt b\mathtt c-(1-\mathtt a)(1-\mathtt b)$
+before symmetrization, by idempotence of the bits.
+\end{itemize}
+The sum of $w|L|$ over the second kind of line is $1681480$.
+Let $N$ be the sum of the four words
+$\mathtt{aej},\mathtt{bfk},\mathtt{dhl},\mathtt{eim}$ on
+array 1, each a scaled row. The finite checks give
+\[
+           B_0\ge0,\qquad B_1+1448160N\ge0
+\]
+on \emph{all} binary inputs to the respective arrays.
+These checks, the normalized word comparisons, and the ratio
+tests are reproduced by
+\texttt{python3 checks/square\_fifths.py}. The two inequalities
+require just $2^9$ and $2^{11}$ inputs. Taking expectations,
+using $\mathbb E N\le4\eta$, yields
+\[
+      8D_0(5a-3)\le(8\cdot1681480+4\cdot1448160)\eta
+                    \le 8D_0\cdot8\eta .
+\]
+Proposition~\ref{prop:sqcorrespond} gives the claim for $A$.
+
+\smallskip\noindent
+\emph{Sharpness for the four rows.}
+Let $\chi:D\to\mathbb Z/5\mathbb Z$ be the homomorphism
+\[
+    \chi(n)=3v_{17}(n)+v_{31}(n)+2v_{97}(n)+3v_{5209}(n)
+                \pmod5 .
+\]
+In row order the pairs
+$(\chi(x_i/z_i),\chi(y_i/z_i))$ are
+$(3,1),(3,2),(1,3),(2,4)$.
+None of the four corresponding three-point sets with zero
+included can be translated into $\{0,1,2\}$ modulo five.
+Thus $\{n:\chi(n)\in\{0,1,2\}\}$ avoids all four families.
+It has density $3/5$ along every multiplicative F\o lner
+sequence, since multiplication by 31 cyclically permutes
+the five classes. The same example is a rotation system
+on five points.
+\end{proof}
+
+This example already contains other progressions of squares,
+including $(1,7,5)$. The sharpness statement applies only to
+the four rows in Theorem~\ref{thm:sqrectangle}.
+
+\subsection{A strict improvement using more progressions}
+
+The four-row extremal example has exactly three visits to $E$
+on each string of five consecutive powers of $r=31/25$. We
+show that near equality forces this property with high
+probability. Other progressions then give a finite obstruction.
+
+\begin{lemma}\label{lem:sqfivevisits}
+Keep the notation of Theorem~\ref{thm:sqfifths}. There is a
+nonnegative function $W$ on $X$ such that
+\begin{align}
+ \int W\,d\mu&\le178(3-5a+39\eta/4),\label{eq:visitcost}\\
+ {\bf1}_{\{\sum_{j=0}^4 Z_{r^j}\ne3\}}
+                  &\le W+T_r W+T_{r^2}W .\label{eq:visitblock}
+\end{align}
+In particular if $a=3/5$ and $\eta=0$, almost surely every
+string of five consecutive visits has sum three, and
+$E_{r^5}=E$ modulo null sets. This holds for $s$ as well.
+\end{lemma}
+
+\begin{proof}
+Use \texttt{checks/square\_fifths\_stability.txt} for a second
+certificate in the format of Theorem~\ref{thm:sqfifths}.
+This time $D_0=111072=178\cdot624$. There are 60 identities
+and 11 predicates, with $\sum w|L|=781308$. The scores
+satisfy
+\[
+                   B_0\ge0,\qquad B_1+598704N\ge0 .
+\]
+By the expectation argument there,
+\[
+ \mathbb E B_0\le
+ 8D_0(3-5a)+(8\cdot781308+4\cdot598704)\eta
+                 \le 8D_0(3-5a+39\eta/4).
+\]
+This holds on array 0 for the fixed orientation $(r,s)$ at
+any common translate. Indeed changing orientation just
+permutes the square by a symmetry and applies a common dilation.
+The score itself is symmetrized.
+
+In a three-row array of five columns take the three scores
+$B_0$ on the three consecutive squares of side three.
+The additional certificate check is that their sum is at least
+$8\cdot624$ whenever the middle row sum differs from three.
+The same program \texttt{checks/square\_fifths.py} tests all
+$2^{15}$ inputs. Use $Z_{r^i s^j}$ in column $i=0,\ldots,4$
+and row $j=-1,0,1$. Take $W$ to be the first score divided
+by $8\cdot624$. This proves both inequalities. At equality
+compare adjacent strings to get the period. Interchanging the
+axes gives the last claim.
+\end{proof}
+
+\begin{theorem}\label{thm:sqstrict}
+In addition to the four progressions in
+Theorem~\ref{thm:sqrectangle}, use the 141 rows of
+\texttt{checks/square\_cover.txt}. Let $e$ be the largest
+intersection measure over this combined list. Then
+\begin{equation}\label{eq:sqstrict}
+                   5a-3+\frac1{59452}\ \le\ 10e .
+\end{equation}
+In particular a set $A$ of upper multiplicative density
+\[
+                          a>\frac35-\frac1{297260}
+\]
+contains a nonconstant progression of three squares. The
+common multipliers placing some row in $A$ have upper density
+at least $(5a-3+1/59452)/10$ along the same sequence.
+\end{theorem}
+
+\begin{proof}
+For each integer $n$ appearing in the 141 rows set
+\[
+       t(n)=v_{31}(n),\qquad b(n)=n(25/31)^{t(n)} ,
+                       \qquad n=b(n)r^{t(n)} .
+\]
+There are 107 distinct bases $b=b(n)$. Let $h_b$ be the
+largest $t(n)$ with base $b$. The finite combinatorial fact
+we use is the following.
+\begin{quote}
+For each base $b$ choose a two-element set
+$P_b\subset\mathbb Z/5\mathbb Z$. There is a row $(x,y,z)$
+of the 141 such that
+\[
+          \bigcup_{n\in\{x,y,z\}}(P_{b(n)}+t(n))
+                              \ne\mathbb Z/5\mathbb Z .
+\]
+\end{quote}
+The check is reproduced by \texttt{make check-cover}.
+The program \texttt{checks/square\_cover.cpp} first verifies
+the equation on the rows and computes the bases and shifts.
+For each row it lists the assignments to its three positions
+which cover all five residues and agree on repeated bases.
+There are only $10^3$ assignments to try per row. Start
+with all ten choices at each base. After fixing a choice,
+for each affected row keep only choices occurring in a listed
+assignment consistent with the current choices at all three
+positions. Iterate on each change. An empty list rules out
+that branch. Otherwise branch on all choices at one remaining
+undetermined base. This search is exhaustive since no step
+can delete a solution. At the very first branch one can take
+just $\{0,1\}$ and $\{0,2\}$ by simultaneous cyclic translation.
+All branches close, with 15304 search nodes in total.
+
+For each base consider the bits $Z_{b r^j}$ for $0\le j\le h_b+4$.
+Call a point good if for every base every five consecutive
+bits in this string have sum three. By
+\eqref{eq:visitblock}, the probability of failure for any
+given base is bounded by the expectation of
+\[
+                   \sum_{i=0}^{h_b+2} T_{b r^i} W .
+\]
+Indeed a failed string forces three consecutive terms of
+this nonnegative sum to total at least one. Since
+$\sum_b(h_b+3)=334$, the probability of not being good is at
+most $334\cdot178(3-5a+39e/4)$.
+
+At a good point every string agrees with its period-five
+extension by subtraction of adjacent sums. Take
+\[
+                 P_b=\{-j\bmod5:0\le j<5,\ Z_{b r^j}=0\}.
+\]
+The missing positions, indexed by $-j$, for the string
+$Z_{n r^j}$, $0\le j<5$, are precisely $P_{b(n)}+t(n)$.
+The finite fact gives a row and a $j$ for which all three
+bits are one. The probability of being good is therefore
+at most $5\cdot141e$ by the union bound and invariance.
+Adding both bounds gives
+\[
+          1\le59452(3-5a+39e/4)+705e ,
+\]
+which implies \eqref{eq:sqstrict}. The integer statement
+follows by the empirical limit of Proposition~\ref{prop:sqcorrespond}.
+\end{proof}

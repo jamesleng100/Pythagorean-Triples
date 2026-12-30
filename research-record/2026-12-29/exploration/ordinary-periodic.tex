@@ -1,0 +1,139 @@
+% Read after review-ordinary-finitebase.tex.
+\subsection{Finite orbits without a finite base}
+\label{sec:ordperiodic}
+
+Suppose $M(X\mid B)$ and almost every orbit on $B$ is finite.
+This includes arbitrary invariant bases. The orbits may have
+unbounded cardinalities and need not be atoms of the measure.
+Disintegrate over the orbit space, with the uniform conditional
+probability on each orbit $O$, and denote the corresponding
+system on $X$ by $X_O$.
+
+\begin{theorem}\label{thm:ordperiodic}
+For almost every orbit $O$, $M(X_O\mid O)$ holds and $X_O$
+is ergodic. Write $\mathcal Z_O$ for the factor in
+Theorem~\ref{thm:ordfinitebase}. In each position a bounded
+test $f$ has vanishing ordinary conditional mean square against
+all bounded partners if and only if
+\[
+               f|_{X_O}\perp\mathcal Z_O
+                  \qquad\text{for almost every }O.
+\]
+The measurable functions belonging to $\mathcal Z_O$ on almost
+every orbit form the least sufficient factor for this error.
+
+The conclusion of Theorem~\ref{thm:ordinaryconv} holds for
+the scalar correlations on $X$. More generally write
+\[
+     A_{m,n}(b)=\int T_{r_1} f_1\cdot T_{r_2} f_2\cdot f_3\,
+                                                d\mu_b .
+\]
+The same approximation and convergence hold for
+\[
+       \int_B w(b)\,\Psi(A_{m,n}^1(b),\ldots,A_{m,n}^t(b))\,d\beta(b)
+\]
+with any finite number of these arrays, bounded measurable
+$w$ and continuous $\Psi$.
+\end{theorem}
+
+\begin{proof}
+First, $M(X\mid B)$ passes to almost every component in
+\emph{any} disintegration over an invariant subfactor of $B$.
+Indeed Lemma~\ref{lem:preserve} implies $S(X\mid B)=B$, so
+the proof of Lemma~\ref{lem:stationary} gives \eqref{eq:relativeP}.
+The relatively independent square disintegrates over this
+invariant subfactor as the corresponding squares of the
+components. Spectral measures likewise disintegrate, by testing
+their Fourier coefficients. In particular a positive measure
+giving mass zero to the Borel set $\mathscr P$ has component
+measures giving it mass zero almost everywhere. Apply this
+to $f\otimes\bar f$ for a countable family of bounded tests
+centred over $B$ obtained from a generating algebra. This gives
+\eqref{eq:relativeP} on almost every component, by bounded
+approximation in $L^2$, and hence $M$ there. For the present
+orbit decomposition, \eqref{eq:M1} then puts all invariant
+functions on $O$, where they are constant.
+
+On almost every component the claimed convergence of the
+integrand in the last assertion holds in the following sense.
+For each $b\in O$ the array $A_{m,n}(b)$ has the approximation
+of Theorem~\ref{thm:ordinaryconv}, by
+Theorem~\ref{thm:ordfinitebase}. Thus any fixed finite sample
+of such $b$'s in this conull set gives joint convergence in
+law on the triangles. The subgroup involved in the approximation
+can vary arbitrarily from component to component, since we
+need only intersect finitely many at a time. Continuous
+functions of the arrays inherit the bounded approximation by
+uniform continuity.
+
+Now denote the integrand including the weight by $F_{m,n}(b)$,
+bounded by $C$. For almost every $b,b'$ the triangular average
+of $F_{m,n}(b)\overline{F_{m,n}(b')}$ has a limit by the joint
+convergence just proved. Take $L$ independent samples $b_1,
+\ldots,b_L$ with law $\beta$. By expanding the square and
+using dominated convergence, almost surely the expression
+\[
+       \mathbb E_N\left|
+             \frac1L\sum_{j=1}^L F_{m,n}(b_j)
+                        -\int_B F_{m,n}\,d\beta\right|^2
+\]
+has a limit. Its expectation is at most $C^2/L$, by the
+same bound at each $N$. A suitable fixed finite sample therefore
+gives arbitrarily good approximation in ordinary mean square.
+Approximate this finite sample on one finite quotient. Radial
+truncation can impose the bound $C$ and the rest follows
+exactly as in Theorem~\ref{thm:ordinaryconv}. The scalar
+correlation uses $w=1$ and $\Psi(z)=z$, by dividing all
+three times by $P_3$.
+
+To check the conditional criterion, dividing by $P_3$ preserves
+the squared $L^2(B)$ norm for each pair. For fixed bounded tests
+the corresponding squared errors on $O$ have ordinary limits,
+as just proved on each finite orbit with $\Psi(z)=|z|^2$.
+Thus their integrals vanish in the limit precisely when the
+limiting error vanishes on almost every component. Take a
+countable bounded generating algebra for the partners and use
+density on almost every component. Theorem~\ref{thm:ordfinitebase}
+gives the stated criterion.
+
+We give details to justify the measurable factor assertion,
+without having to select the subgroups or lists in the
+components measurably. Use two fixed partners $g,h$ in the
+countable algebra. On $X_O$ the limiting conditional mean
+square as a function of $f$ is a bounded positive quadratic
+form on $L^2(X_O)$, of norm at most
+$\|g\|_\infty^2\|h\|_\infty^2$. Indeed this bound holds at
+every $N$, giving extension from the bounded functions.
+Its operator is measurable in $O$ since all its matrix
+entries on the countable generating algebra are measurable
+by polarization. Form a summable weighted sum of these
+positive operators over all partner pairs with strictly
+positive weights making the sum of the norm bounds finite.
+It is a measurable positive operator $L_O$ whose kernel
+is exactly $L^2(\mathcal Z_O)^\perp$. For this last statement
+one may extend the criterion on each finite orbit to $L^2$
+by truncation and conditional centring for sufficiency. For
+necessity the proof by the detecting partners works without
+change in $L^2$, since their norms are bounded and Bessel's
+inequality applies. Approximation of the partners in this
+case uses uniformly bounded functions and a truncation of $f$.
+
+The projections onto $L^2(\mathcal Z_O)$ are measurable by
+the strong limits of $L_O(L_O+\epsilon I)^{-1}$ as $\epsilon$
+decreases to zero. Explicitly one can use a measurable
+orthonormal basis by Gram--Schmidt on the generating algebra,
+then polynomial approximation on a common spectral interval.
+Thus the operator that applies these projections component
+by component has image precisely the functions measurable
+on the indicated component factors. On bounded functions
+it applies their conditional expectations. This image is
+the $L^2$ space of a factor, by the pointwise factor
+properties, and the criterion proves both sufficiency
+and minimality.
+\end{proof}
+
+For a purely atomic base one can apply
+Theorem~\ref{thm:ordfinitebase} separately on each orbit
+also for scalar error, by supporting both partners on one
+orbit. The two least factors then agree. For a general
+invariant base this last statement can fail.

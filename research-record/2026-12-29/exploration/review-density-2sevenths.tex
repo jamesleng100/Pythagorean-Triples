@@ -1,0 +1,227 @@
+% Optional stronger replacement for exploration/review-density-chain.tex.
+\subsection{An explicit improvement for a changed coefficient}
+
+\begin{proposition}\label{prop:reviewchain}
+For every $d\ne1$ and every probability-preserving $D$-system,
+\begin{equation}\label{eq:reviewchain}
+             J_d(E)\ge a^2\big(a-\beta(1-a)\big)_+,\qquad
+             \beta=\left(\frac{2}{9(5-2\sqrt2)}\right)^{1/3}.
+\end{equation}
+In particular the threshold for recurrence is at most
+$\beta/(1+\beta)<0.318681$ for all such $d$.
+\end{proposition}
+
+\begin{proof}
+We first give a numerical inequality. For any nonnegative
+square-summable sequence $(x_n)_{n\in\mathbb Z}$,
+\begin{equation}\label{eq:reviewchainnum}
+      \sum_n x_n^2x_{n+1}
+          \le\frac{2}{3\sqrt{5-2\sqrt2}}
+                              \Big(\sum_n x_n^2\Big)^{3/2}.
+\end{equation}
+By truncation, normalize the sum of squares to one and
+maximize the left side $R$ on a finite interval with at least
+two terms. We have $R>0$. After omitting initial zeros and
+renumbering, all $x_1,\ldots,x_m$ are positive. Indeed a zero
+after a positive entry could be increased at a linear gain
+with only quadratic cost for normalization. Lagrange
+multipliers and homogeneity now give
+\[
+         2x_i x_{i+1}+x_{i-1}^2=3R x_i
+                   \quad(1\le i\le m),\qquad x_0=x_{m+1}=0.
+\]
+Write $A=3R/2$ and $y_i=x_i/A$. Then $y_2=1$.
+If $m=2$, $y_1^2=2$ and $\sum_i y_i^2=3$. Otherwise put
+$t=y_3>0$. The equations give $y_1^2=2(1-t)$ and
+$y_4=1-1/(2t)$, including $y_4=0$ if $m=3$. Hence
+\[
+ \frac1{A^2}=\sum_i y_i^2\ge
+     2+(1-t)^2+\left(1-\frac{1}{2t}\right)^2
+     =2+\left(t+\frac{1}{2t}-1\right)^2
+     \ge5-2\sqrt2 .
+\]
+This proves \eqref{eq:reviewchainnum}.
+
+Assume now the system is standard and ergodic, and use
+\eqref{eq:reviewscaledformula}. With
+$w_v=\int|\widehat g_u(v)|^2\,d\nu(u)$ we have
+\[
+ w_{-v}=w_v\ge|\widehat f(v)|^2,\qquad
+ w_0\ge a^2,\qquad \sum_v w_v\le a .
+\]
+Consequently
+\[
+       J_d(E)\ge a w_0-\sum_{v\ne0}w_v\sqrt{w_{d^{-2}v}}.
+\]
+On nonzero frequencies modulo sign the permutation
+$v\mapsto d^{-2}v$ has only infinite orbits, since
+$\widehat K$ is a rational vector space and $d\ne1$.
+Use \eqref{eq:reviewchainnum} on each orbit with
+$x_n=\sqrt{w_{d^{-2n}v}}$. There are two signs and the sum
+of the squares over the orbits modulo sign is at most
+$(a-w_0)/2$. By superadditivity of the power $3/2$,
+\[
+       J_d(E)\ge a w_0-\beta^{3/2}(a-w_0)^{3/2}
+            \ge a^3-\big(\beta a(1-a)\big)^{3/2}.
+\]
+For $a\ge\beta(1-a)$ this last expression dominates
+$a^2(a-\beta(1-a))$, and otherwise use nonnegativity.
+The right side of \eqref{eq:reviewchain} is convex on
+$[0,1]$, by differentiating above its positive root.
+Thus the bound passes to all systems by standard coding
+and ergodic decomposition.
+\end{proof}
+
+A further numerical inequality will permit us to exploit the
+concentration of Fourier energy within an orbit. For any
+nonnegative sequence $(x_i)$ with $\sum_i x_i^2=1$, put
+$\lambda=\sum_i x_i^4$. Then
+\begin{equation}\label{eq:reviewchainpenalty}
+ \sum_i x_i^2 x_{i+1}\le0.396+\tfrac1{10}\sqrt\lambda .
+\end{equation}
+By Cauchy--Schwarz, $\sum_i x_i^3\le\sqrt\lambda$.
+As in \eqref{eq:reviewchainnum}, maximize on finite strings, now
+with objective $R'=\sum_i x_i^2x_{i+1}-\frac1{10}\sum_i x_i^3$.
+Suppose its maximum exceeds $0.396$. The support still occupies
+a final subinterval, with length at least three since for two
+entries the first sum is at most $2/(3\sqrt3)$. Set
+$y_i=2x_i/(3R')$. The same stationary equations with the new
+term give
+\[
+ y_{i+1}=1+\tfrac3{20}y_i-\frac{y_{i-1}^2}{2y_i},
+ \qquad i=1,2,3,\qquad y_0=0.
+\]
+Thus $y_1=t$, $y_2=u=1+3t/20$, $y_3=v=1+3u/20-t^2/(2u)$
+and $y_4=w=1+3v/20-u^2/(2v)$, with $w=0$ allowed. We claim
+\[
+                t^2+u^2+v^2+w^2>(500/297)^2.
+\]
+For $t\ge5/4$ the first two terms suffice. Otherwise form the
+degree-eight polynomial
+\[
+ P(t)=4u^4v^2\big(t^2+u^2+v^2+w^2-(500/297)^2\big).
+\]
+For $(l,r)=(0,3/4),(3/4,5/4)$, all nine coefficients of
+$(1+z)^8 P((l+rz)/(1+z))$ exceed $1/15$ by expansion.
+For instance one may expand, with $V=uv$,
+\[
+ P(t)=4\big(u^2V^2(t^2+u^2-(500/297)^2)+V^4
+                  +(uV+3V^2/20-u^4/2)^2\big).
+\]
+This gives
+the assertion on both intervals. But $\sum_i y_i^2=4/(9R'^2)$,
+a contradiction, proving \eqref{eq:reviewchainpenalty}.
+
+We now use the third and fourth moments of the
+Fourier projection on each individual orbit. We state the
+following explicit bound for all systems.
+\begin{theorem}\label{thm:reviewchainmoment}
+For every positive rational $d\ne1$,
+\[
+             J_d(E)\ge\frac8{245}\left(a-\frac27\right)_+^2 .
+\]
+\end{theorem}
+\begin{proof}
+Write $\alpha=d^2$ and $a_0=2/7$. First consider one
+function $0\le h\le1$ on $K$, with $a=\int h$ in this
+calculation. We will show
+\begin{equation}\label{eq:reviewchainone}
+    I(h)=\int_{K^2} h(\alpha s)h(t)h(s+t)\,ds\,dt
+        \ge \tfrac45 a^2(a-a_0)_+ .
+\end{equation}
+Set $T=a(1-a)$. Realize $H=1_{y<h(s)}-a$ on
+$K\times [0,1]$, with $y$ a uniform auxiliary coordinate.
+Then $\|H\|_2^2=T$ and $H^2=T+(1-2a)H$.
+
+For any orbit $\mathcal O=\{\pm\alpha^j v:j\in\mathbb Z\}$,
+$v\ne0$, let $P$ be the real Fourier projection of $h-a$ to
+$\mathcal O$, viewing it also as a function independent of $y$.
+Put $E_{\mathcal O}=\|P\|_2^2$, abbreviated $e$, and suppose
+$e>0$. Use $x_i=\sqrt{2/e}\,|\widehat h(\alpha^iv)|$ and
+$\lambda=\sum_i x_i^4$ as above. We have
+\[
+                   \int P^3=0,\qquad \int P^4=(3-\tfrac32\lambda)e^2 .
+\]
+Indeed no sum of at most four frequencies in $\mathcal O$ is
+zero except by pairing opposites. Otherwise cancelling all
+opposite pairs and shifting the indices gives a nonzero
+integral polynomial vanishing at $\alpha$, with coefficient
+absolute sum at most four and nonzero constant term. Its
+constant and leading coefficients are divisible by the
+numerator and denominator of $\alpha$ in lowest terms.
+These are distinct squares with sum at least five, impossible.
+The moment statements follow for finite projections by counting
+the three pairings and correcting the double-counted terms with
+two copies each of one frequency and its opposite. Pass to
+infinite projections by applying the fourth moment bound to tails.
+
+The error $H-P$ is orthogonal to constants and $P$ and has
+squared norm $T-e$. Therefore
+\[
+ (1-2a)e=\int(H-P)\big(HP+P^2\big).
+\]
+Subtract from $HP$ its constant part $e$ and its projection
+onto $P$. The squared norm remaining is at most $(1/4-e)e$.
+Indeed if $\int HP^2=be$, that norm squared is
+$(T+(1-2a)b-e-b^2)e\le(1/4-e)e$.
+Also $\|P^2-e\|_2^2=(2-3\lambda/2)e^2$. It follows that
+\[
+ |1-2a|\sqrt e\le\sqrt{T-e}
+                \big(\sqrt{1/4-e}+\sqrt{(2-3\lambda/2)e}\big)
+          \le\tfrac12\sqrt{(3-3\lambda/2)(T-e)}.
+\]
+Thus for $l\le\lambda$ we have $e\le c_l(a)T$, where
+\[
+ c_l(a)=\frac{3-3l/2}{3-3l/2+4(1-2a)^2}.
+\]
+Set $B=2/(3\sqrt{5-2\sqrt2})$. Use the four intervals
+$(l,r)=(0,0.2),(0.2,0.25),(0.25,0.3),(0.3,1)$, including
+endpoints, and put
+\[
+ A_r=\min(B,0.396+0.1\sqrt r),\qquad
+ b_{l,r}(a)=
+ \left(\frac{A_r c_l(a)^{3/2}+B(1-c_l(a))^{3/2}}{\sqrt2}\right)^{2/3}.
+\]
+Write $b(a)$ for the maximum of $0.38$ and these four functions.
+Then $I(h)\ge a^3-(b(a)T)^{3/2}$. Indeed each orbit contributes
+in absolute value at most $Be^{3/2}/\sqrt2$ by
+\eqref{eq:reviewchainnum}, with $B$ replaceable by $A_r$ when
+$\lambda\in[l,r]$ by \eqref{eq:reviewchainpenalty}.
+If every $e\le T/2$, sum using $\sum_{\mathcal O} E_{\mathcal O}
+\le T$ and $(B/2)^{2/3}<0.38$. Otherwise for the largest
+orbit choose the interval containing its $\lambda$, and bound
+the contribution of the remaining orbits by $B(T-e)^{3/2}/\sqrt2$.
+The resulting upper bound is convex in $e\in[T/2,c_l(a)T]$,
+so its two endpoint values suffice.
+
+At $a_0$ the four $b_{l,r}$ are respectively less than $0.3993$,
+$0.3984$, $0.3999$, $0.3997$, by substitution. Thus
+$a_0>b(a_0)(1-a_0)$. Moreover $|c_l'|\le1.63$ for these $l$,
+and changing $c_l$ by $\delta$ changes $b_{l,r}$ by at most
+$\beta|\delta|$ by differentiation. For $a\ge a_0$ we obtain
+\[
+        a-b(a)(1-a)\ge
+        \big(1+0.38-1.63\beta(1-a_0)\big)(a-a_0)
+                \ge \tfrac45(a-a_0).
+\]
+Thus for $a\ge a_0$ we can bound $I(h)$ from below by
+$a^2(a-b(a)(1-a))$, proving \eqref{eq:reviewchainone}.
+
+Now take a standard ergodic system and return to
+\eqref{eq:reviewscaledformula}, with $a=\mu(E)$. For
+$0<t<1$ put $h_{u,t}=g_u1_{\{f\ge t\}}$. Then
+$g_u\ge h_{u,t}$ and
+$\int_0^1h_{u,t}\,dt=g_uf\le f$. Consequently
+\[
+         J_d(E)\ge\int_0^1\int_U I(h_{u,t})\,d\nu(u)\,dt .
+\]
+The average of $\int h_{u,t}$ over $u$ is
+$\int f1_{\{f\ge t\}}\ge a-t$. By convexity and
+\eqref{eq:reviewchainone} the last display is bounded below by
+\[
+          \tfrac45 a_0^2\int_0^1(a-t-a_0)_+\,dt
+                 =\tfrac25 a_0^2(a-a_0)_+^2 .
+\]
+This implies the claimed bound and passes to all systems by
+ergodic decomposition and convexity.
+\end{proof}

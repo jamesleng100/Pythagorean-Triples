@@ -1,0 +1,171 @@
+\subsection{A least factor for relative mixing}
+
+Use $r=P_1/P_2$ on the ordinary triangle and an independent copy
+$r'$ at the same size. For a factor $U$ of $Y$ write $M(Y|U)$
+if, for all bounded $f,g$ on $Y$ with $f_U=0$,
+\begin{equation}\label{eq:M2}
+ \mathbb E_{r,r'}\big\|\mathbb E(T_r f\, T_{r'}g\mid U)\big\|_2^2
+ \longrightarrow0 .
+\end{equation}
+We give a test for this property that produces a least such factor
+directly by intersection.
+
+Say a bounded $h$ has the approximation property over $U$ if for
+every $\epsilon>0$ there are $k,L<\infty$ with approximations
+\begin{equation}\label{eq:module}
+ T_r h\simeq\sum_{a=1}^k b_{N,r,a}(u) F_{N,a}(y),\qquad
+ |b_{N,r,a}|,|F_{N,a}|\le L,
+\end{equation}
+whose mean squared $L^2$ error over $r$ has limit superior
+below $\epsilon$. This property passes to extensions with any
+enlarged base. It is closed under invariant action, conjugation,
+linear combinations, products and bounded $L^2$ limits. For
+products first approximate one factor using the bound on the
+other, then approximate the latter using the uniform bound of
+the first approximation. Hence these functions are precisely
+the bounded tests of a factor by the monotone class theorem.
+
+\begin{lemma}\label{lem:stationary}
+The following conditions are equivalent.
+\begin{enumerate}
+\item $M(Y|U)$.
+\item Every bounded $h$ satisfying \eqref{eq:module} belongs to $U$.
+\item On the relatively independent square over $U$,
+\begin{equation}\label{eq:relativeP}
+              \mathcal P(Y\times_U Y)\subseteq U .
+\end{equation}
+\end{enumerate}
+They imply for $f,g$ as above
+\begin{equation}\label{eq:M1}
+ \mathbb E_N\big\|\mathbb E(T_{P_i/P_j}f\cdot g\mid U)\big\|_2^2
+       \longrightarrow0 \quad(i\ne j).
+\end{equation}
+In particular $U$ contains the invariant factor.
+\end{lemma}
+\begin{proof}
+For the first implication, on the relative square apply
+Cauchy--Schwarz to $\mathbb E_r T_r(f\otimes\bar f)$ against
+$\bar F_N\otimes F_N$, obtaining
+\begin{equation}\label{eq:leastcauchy}
+ \mathbb E_r\|\mathbb E(T_r f\cdot\bar F_N\mid U)\|_2^2
+ \le\|F_N\|_\infty^2
+ \Big(\mathbb E_{r,r'}\|\mathbb E(T_r f\,T_{r'}\bar f\mid U)\|_2^2
+ \Big)^{1/2}.
+\end{equation}
+Thus $\langle f,h\rangle=\mathbb E_r\langle T_r f,T_r h\rangle$
+vanishes for $h$ as in \eqref{eq:module} by testing each term
+and then letting the error tend to zero.
+
+For the second implication take bounded $K$ from the left side
+of \eqref{eq:relativeP}. Every function
+\[
+ h(y)=\int K(y,z)V(z)\,d\eta_u(z)
+\]
+with $V$ bounded has property \eqref{eq:module}. Indeed by
+Lemma~\ref{lem:finitecells} with $\gamma=1$ the translates $T_rK$
+are approximable in mean squared $L^2$ norm by boundedly many
+representative translates depending on $N$. One actual translate
+on each cell suffices, since the mean squared distance of two
+draws from a cell is twice the cell variance. Approximate $K$
+once in $L^2$ by a sum of bounded product tests and translate
+this sum for the representatives. Integrating against $T_rV$
+gives \eqref{eq:module} by equivariance, at cost at most
+$\|V\|_\infty$ times the norm error. Thus $h$ belongs to $U$.
+Using countably many determining $V$ and reversing the two
+variables makes $K$ constant on almost every fibre product.
+
+Finally $f\otimes\bar f$ is orthogonal to $U$ on that square.
+Under \eqref{eq:relativeP}, the spectral theorem and
+\eqref{eq:scalar} make its averages along all $P_i/P_j$ tend
+to zero in norm. Test against $\bar g\otimes g$ or the independent
+average of its $r'$ translates. This gives \eqref{eq:M1} and
+\eqref{eq:M2}. Apply \eqref{eq:M1} to a centered invariant
+function and its conjugate for the last assertion.
+\end{proof}
+
+Given $U$, set
+\[
+ \mathsf C(Y|U)=\bigcap_{V\supseteq U:\ M(Y|V)} V .
+\]
+By condition 2 of Lemma~\ref{lem:stationary} this intersection
+itself has $M$, since an approximation over the intersection
+works over every $V$ in it. The same test proves functoriality.
+If $Y'$ extends $Y$ and $U'$ contains the pullback of $U$,
+the intersection of $\mathsf C(Y'|U')$ with $Y$ has $M$ in $Y$,
+so contains $\mathsf C(Y|U)$. Also $\mathcal H(Y)$ lies in
+$\mathsf C(Y|\mathbf0)$ for the trivial factor $\mathbf0$, by
+applying the representative argument above to bounded tests in
+single cosets in Lemma~\ref{lem:finitecells}, retaining the scalar
+phases in the coefficients. These tests span a dense subspace
+by Lemma~\ref{lem:Hfactor}.
+Thus $\mathsf C(Y|\mathcal H(Y))=\mathsf C(Y|\mathbf0)$.
+
+\begin{lemma}[Preservation of a conditional law]\label{lem:preserve}
+Let $X,Y$ be jointly distributed systems with factors $B\subset U$
+respectively and $\operatorname{Law}(x\mid U)=\mu_b$. Suppose
+$M(X|B)$. Then
+\[
+       \operatorname{Law}(x\mid\mathsf C(Y|U))=\mu_b .
+\]
+It suffices that a spanning family of bounded functions $f$ on
+$X$ centered over $B$ each satisfy either
+$\mathbb E(f\mid Y)=0$ or \eqref{eq:M2} for $f,\bar f$ over $B$.
+\end{lemma}
+\begin{proof}
+Take an inclusion-maximal extension $V$ of $U$ inside $Y$
+preserving this law. Such a factor exists by
+maximizing a positive summable weighted sum of the squared
+projection norms of a dense list of unit tests along successive
+enlargements. At step $n$ approach the supremum over
+enlargements of the current factor to within $1/n$. Any strict
+enlargement of the join would increase the sum.
+
+For $f$ satisfying the second test, the calculation
+\eqref{eq:leastcauchy} on the joint system over $V$ has right
+side tending to zero, since conditional correlations of the
+$X$-tests are the original ones over $B$. Thus $f$ is orthogonal
+to every test of \eqref{eq:module} over $V$. This is immediate
+also for the first test. The factor of these approximable
+functions therefore still preserves the law. By maximality
+it equals $V$, so $M(Y|V)$ by Lemma~\ref{lem:stationary}.
+Now $\mathsf C(Y|U)\subseteq V$ as required.
+\end{proof}
+
+\begin{lemma}\label{lem:stab}
+Suppose $M(Y|U)$.
+\begin{enumerate}
+\item In $J_*(Y)$, given all the $U$-coordinates, any distinct
+two states have product law $\eta_{u_i}\otimes\eta_{u_j}$.
+This also holds given $\mathsf C(J_*(Y)|J_*(U))$.
+\item Over any joining of copies of $U$, the conditionally
+independent copies of $Y$ have $M$ over that joining.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For the second assertion test products, centering in at least
+one coordinate. Conditional correlations factor so \eqref{eq:M2}
+on that coordinate suffices by bounded approximation. For the
+first assertion test two states times arbitrary products on the
+base coordinates, centering one state over $U$. Conditioning on
+$U$ in the original system kills the limit by \eqref{eq:M1}
+and fixed-grid comparison. This proves the claim over $J_*(U)$.
+For the larger factor apply Lemma~\ref{lem:preserve} to the
+indicated two-state marginal, which has $M$ over its own two
+base coordinates by the second assertion.
+\end{proof}
+
+\begin{proposition}\label{prop:independentB}
+In $J_*(X)$ for ergodic $X$, the factor $B=\mathsf C(X|\mathcal H)$
+in position 1 is independent of the full pair in positions $2,3$.
+\end{proposition}
+\begin{proof}
+Apply Lemma~\ref{lem:preserve} with the opposite pair system $Z$
+playing the role of $X$ there and with trivial initial factors.
+For a centered bounded $\mathcal H(Z)$ test its projection onto
+position 1 belongs to $\mathcal H(X)$ by spectral intertwining,
+and vanishes by \eqref{eq:weighted}. For bounded $f\perp\mathcal H(Z)$,
+$f\otimes\bar f\perp\mathcal P(Z\times Z)$ by convolution of
+spectral measures as in \eqref{eq:pairabsolute}. This gives the
+second test of the lemma by \eqref{eq:scalar}.
+\end{proof}
+

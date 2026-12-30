@@ -1,0 +1,85 @@
+% Optional improvement of ordinary-active.tex. Needs Lemma ordunique only.
+\subsection{One matching for all test functions}
+
+We can choose a single measurable partial matching
+$\mathcal M_{m,n}(b)$ of the three families of nonconstant
+blocks, not depending on the tests or on the averaging
+parameter $N$. Each selected triple has a common block size
+$k$ and a phase $\gamma$ equal to the constant product of
+any one of its table solutions. For every bounded triple
+$f_1,f_2,f_3$ one then has
+\begin{equation}\label{eq:greedymatch}
+       \lim_N\mathbb E_N\int
+          \left| C_{m,n}-C^0_{m,n}
+             -\sum_{(l_1,l_2,l_3)\in\mathcal M_{m,n}}
+                     \frac{\gamma}{\sqrt k}
+                         \prod_{i=1}^3 c_{f_i}(b_i,l_i)
+          \right|^2\,d\beta(b)=0 .
+\end{equation}
+Here $C,C^0$ are the conditional integrals in
+Theorem~\ref{thm:originalblocks}. Every selected block appears
+at most once in its position. In particular the series is
+absolutely convergent and bounded by
+\[
+            \prod_i\mathbb E(|f_i|^2\mid B)(b_i)^{1/2}.
+\]
+One may additionally require every selected block to lie in
+$A_i$ from Theorem~\ref{thm:ordactive}.
+
+\begin{proof}
+Enumerate the candidate triples in increasing order of the
+largest of their three ranks and three multiplicities,
+breaking ties lexicographically. Keep a triple if its table
+has a term and satisfies the first conclusion of
+Lemma~\ref{lem:ordunique}, provided none of its three blocks
+has been used already. This gives a measurable matching by
+successive countable tests. For each fixed truncation, on
+the complement of an event of probability tending to zero
+the matching contains exactly all nonempty tables in that
+truncation. Indeed the greedy rule has a finite initial
+segment covering the entire truncation, and the lemma applies
+on that segment. No later step removes an earlier match.
+The optional restriction to $A_i$ may be imposed at selection
+time, since for every fixed finite list, nonempty tables
+using some block off $A_i$ occur with probability tending
+to zero by testing the weak star limits in the definition
+against the corresponding indicators of finite measure.
+
+By Cauchy--Schwarz and the matching property the sum is bounded,
+for any $i$, by
+\[
+      \sup_{l\ne0}\frac{|c_{f_i}(b_i,l)|}{\sqrt{k(b_i,l)}}
+                \prod_{j\ne i}\mathbb E(|f_j|^2\mid B)(b_j)^{1/2}.
+\]
+This proves the absolute convergence and the claimed bound.
+Denote the sum by $D(f_1,f_2,f_3)$. For fixed finite sums
+of bounded base multiples of bounded-multiplicity
+representatives, allowing also constants on each fibre,
+\eqref{eq:originalrule} and \eqref{eq:M1} give
+\eqref{eq:greedymatch}, first in mean absolute value then
+in mean square by boundedness.
+
+For arbitrary bounded tests approximate in one position at a
+time by the first $R$ coefficients of multiplicity at most
+$R$, keeping the mean. The mean absolute error in $C-C^0$
+tends to zero by \eqref{eq:originalbound} and Bessel, with
+the other two tests kept fixed and bounded. The same holds
+in $D$ by the displayed bound, since its tail supremum has
+integral tending to zero. Thus applying the finite statement
+after three successive approximations proves vanishing of
+the mean absolute discrepancy for the original tests. The
+discrepancy is bounded for those tests, so its mean square
+vanishes too.
+\end{proof}
+
+For instance, for bounded partners of supremum norm at most
+one, this gives the squared estimate
+\[
+ \limsup_N\mathbb E_N\|C-C^0\|_{L^2(B)}^2
+    \le \int\sup_{l\in A_i(b)}
+                   \frac{|c_{f_i}(b,l)|^2}{k(b,l)}\,d\beta(b).
+\]
+The mean absolute version of \eqref{eq:greedymatch} also holds
+for $f_i\in L^{p_i}$ with $p_i\ge2$ and
+$\sum_i 1/p_i\le1$, by Hölder and truncation, using the
+pointwise product bound above.

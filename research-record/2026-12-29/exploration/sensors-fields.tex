@@ -1,0 +1,453 @@
+\section{Algebraic relations for multiplicative functions in positive characteristic}
+\label{sec:sensors}
+
+We now prove $(\mathrm S_\ell)$. We use a stronger statement
+in which the multiplicative function and the coefficients may vary.
+Fix a prime $\ell$ throughout. Let $k_N$ be algebraically closed
+fields of characteristic $\ell$ and $\lambda_N:D\to k_N^\times$
+homomorphisms. Write
+\[
+ f_N(t)=\lambda_N(|t|)\quad(t\in\mathbb Z\setminus\{0\}),\qquad
+ f_N(0)=0 .
+\]
+Call the sequence diffuse if, for every fixed $C>0$,
+\begin{equation}\label{eq:facemass}
+ \max_{a\in k_N}\#\{t\in[-CN,CN]\cap\mathbb Z:f_N(t)=a\}=o(N).
+\end{equation}
+All statements allow $N$ to run through a subsequence.
+A family of sets of integer tuples of length $m$ is called dense
+if it has size $\gg N^m$ inside $[-CN,CN]^m$ for some fixed $C$,
+along a subsequence. Constants in the definition may change
+each time we pass to a dense family.
+
+A \emph{face function} of $d$ integers is a $k_N$-valued function
+of all but one of them. It may ignore more coordinates.
+A list of such functions has bounded length, although their values
+and their definitions can depend on $N$. We say a value $y$ is
+\emph{determined algebraically} by a list $c$ on a family of sets
+if
+\begin{equation}\label{eq:algsensor}
+ P_N(y,c)=0,\qquad P_N(U,c)\ne 0\quad\text{in }k_N[U]
+\end{equation}
+there, for polynomials $P_N$ of bounded total degree. The second
+condition is pointwise. Coefficients may vary with $N$ and are
+constant across the set at each $N$.
+
+\begin{theorem}\label{thm:faces}
+For a diffuse sequence and any fixed $d\ge1$, the value
+$f_N(x_1+\cdots+x_d)$ cannot be determined algebraically by a
+list of face functions on a dense family of sets.
+\end{theorem}
+
+The idea is to minimize the number of functions on one particular
+face. Independent choices of the omitted coordinate then recover
+all the information carried by that face, up to algebraic
+extensions. We will show that, with the other coordinates shifted
+independently, the functions on this face realize a rational
+projective configuration. On each axis of shifts an algebraic
+group forces divisibility of certain field degrees by a large
+prime $p$. On the other hand, multiplicativity gives a bounded
+correspondence when we dilate all the axes simultaneously.
+We give the algebraic group argument separately.
+
+\subsection{From a scalar relation to face functions}
+
+\begin{corollary}\label{cor:scalarpositive}
+For a diffuse sequence and any nonzero $a_{1,N},a_{2,N},a_{3,N}$
+in $k_N$, the number of pairs $1\le n<m\le N$ satisfying
+\[
+ a_{1,N}\lambda_N(P_1)+a_{2,N}\lambda_N(P_2)
+                  +a_{3,N}\lambda_N(P_3)=0
+\]
+is $o(N^2)$. In particular $(\mathrm S_\ell)$ holds.
+\end{corollary}
+\begin{proof}[Deduction from Theorem~\ref{thm:faces}]
+Suppose there is a dense family of solutions. Use the two
+rotations in the proof of Theorem~\ref{thm:derivative}. For fixed
+Gaussian integers $\alpha,\beta$ of distinct odd prime norms there
+are $\gg N^2$ points $w\in[-N,N]^2\cap\mathbb Z^2$ on a subsequence
+such that both $\alpha w$ and $\beta w$ are solutions, identifying
+the plane with $\mathbb C$. At each of the two points divide the
+equation by the value of $\lambda_N$ at the corresponding prime
+norm. Subtraction cancels the common term
+$a_{3,N}\lambda_N(|w|^2)$. We obtain
+\begin{equation}\label{eq:fourprod}
+ \sum_{j=1}^4 b_{j,N} f_N(L_{2j-1}(w)) f_N(L_{2j}(w))=0,
+ \qquad b_{j,N}\ne0 ,
+\end{equation}
+with the eight pairwise nonproportional integral linear forms
+described after \eqref{eq:eightlines}. All their values are
+nonzero. This reasoning applies also when $\ell=2$, since
+$\lambda_N(2)$ is a unit.
+
+For $j=2,\ldots,8$ choose $v_j\in\mathbb Q^2$ with $L_j(v_j)=0$
+and $L_1(v_j)=1$. The map $V(t)=\sum_{j=2}^8 t_jv_j$ has rank
+two. There is a fixed integer $M>0$ such that each of the above
+points $w$ gives $\gg N^5$ integer tuples $t$ of size $O(N)$ with
+$V(t)=Mw$. Indeed, clear denominators in a rational right inverse
+and add integral combinations of five independent integral kernel
+vectors with coefficients in $[N]$. The relation \eqref{eq:fourprod}
+holds at $Mw$ by homogeneity. There $L_1(Mw)=\sum t_j$ and each
+$L_j(V(t))$ for $j\ge2$ is independent of $t_j$. Use
+$f_N(L_j(V(t)))$ as a face function, assigning arbitrary values
+where its argument is nonintegral. The coefficient of the first
+value in \eqref{eq:fourprod} is nonzero. This contradicts
+Theorem~\ref{thm:faces} with $d=7$.
+
+Finally, a fixed homomorphism into the multiplicative group of
+\emph{any} field of characteristic $\ell$ without the finite-value
+property satisfies \eqref{eq:facemass}.
+Otherwise Lemma~\ref{lem:finiteatom} gives subgroups of bounded
+order containing the prime values up to $CN$ outside sets of
+bounded reciprocal sum, along a subsequence. All these subgroups
+lie in one finite group of roots of unity, since a subgroup
+of order at most $M$ consists of roots of $X^{M!}-1$.
+Let $N$ tend to infinity to obtain the finite-value property.
+This proves $(\mathrm S_\ell)$.
+\end{proof}
+
+\subsection{Grids and generic samples}
+
+A \emph{generic sample} of integer tuples in fixed boxes of
+size $O(N)$ means an ultrafilter on those tuples together with
+their index $N$, excluding every family of relative size $o(1)$.
+We may impose any conditions whose finite subsystems each hold
+on a dense family, by the finite intersection property. Evaluate
+the functions at this sample in the ultraproduct of $k_N$.
+If a value is algebraic over the field generated by any collection
+of these evaluations, it has a single witness
+\eqref{eq:algsensor} in finitely many of the functions on a dense
+family. Indeed clear denominators and transfer the resulting
+polynomial identities and nonvanishing conditions. In particular
+we can then freeze any chosen subset of the integer variables
+by averaging, still retaining density in the remaining variables.
+
+We use one uniformity observation for fields. Suppose
+$Y,U$ have length $r$, the entries of $Y$ are algebraically
+independent over $K$, and each is determined by $U$ over $K$
+as in \eqref{eq:algsensor} with total degree at most $D$.
+Then $K(Y,U)$ has bounded degree over each of $K(Y)$ and
+$K(U)$ in terms of $D,r$. Only the first bound needs proof.
+Otherwise in an ultraproduct of counterexamples with that degree
+tending to infinity, the given witnesses persist, as does
+independence by testing one degree bound at a time. Equality of
+transcendence degrees gives algebraicity in reverse. The finite
+witnesses for it transfer back, bounding the degrees.
+
+We also use the following consequence of multidimensional
+Szemer\'edi.
+\begin{lemma}\label{lem:gridshift}
+Given a dense family $E_N$ of $m$-tuples and any finite list of
+integral linear maps $A:\mathbb Z^a\to\mathbb Z^m$, there is a
+dense family of $(w,h)$ with $w\in E_N$ and
+$w+Ah\in E_N$ simultaneously for all the maps. The components
+of $h$ may be required to be positive and at most $N$.
+\end{lemma}
+\begin{proof}
+First suppose $a=1$. Include zero among the prescribed directions.
+By the finite multidimensional Szemer\'edi theorem
+of Furstenberg and Katznelson~\cite{FK}, a sufficiently dense subset
+of $[M]^m$ contains a translate of a positive integral dilate of
+this pattern, for a sufficiently large fixed $M$. More explicitly,
+for any $1\le h_0\le N/M$ count the copies $b+h_0[M]^m$ with
+$b$ in a box of radius $(C+2)N$ where $E_N\subset[-CN,CN]^m$.
+Summing the number of hits over $b$ gives $M^m |E_N|$, so
+$\gg N^m$ choices have density bounded below independently of
+$M$. Choose $M$ for this lower bound. Each such copy gives a
+desired configuration with step $h=h_0 j$, $1\le j\le M$,
+taking $j=1$ for a trivial pattern. Each $(w,h)$ arises
+$O_M(1)$ times, by fixing $j$ and the initial point in $[M]^m$.
+This gives $\gg N^{m+1}$ configurations. For more variables
+first impose the shifts from the first column of each map,
+then apply the same argument to the resulting dense family
+of $(w,h_1)$, shifting only $w$ by the second columns. Iterating
+allows even all combinations of the columns.
+\end{proof}
+
+\input{exploration/slopes-fields}
+
+\subsection{Uniform degrees forced by integer slopes}
+
+For tuples $X,Y$ over an algebraically closed field $k$, write
+$X\sim Y$ if they have the same algebraic closure over $k$, and put
+\[
+ d_k(X\mid Y)=[k(X,Y):k(Y)],\qquad
+ R_k(X,Y)=\frac{d_k(X\mid Y)}{d_k(Y\mid X)}\quad(X\sim Y).
+\]
+We count inseparable degrees. For interalgebraic tuples,
+$R_k(X,Y)R_k(Y,Z)=R_k(X,Z)$, as one sees by computing the three
+ratios using degrees from the common overfield $k(X,Y,Z)$.
+
+\begin{lemma}\label{lem:slopedegrees}
+Let $k$ be algebraically closed of characteristic $\ell>0$ and
+$K$ an algebraically closed extension. For each nonzero
+$v\in\mathbb Z^3$ take a tuple $X_v\in K^r$, with $r\ge1$ fixed.
+Suppose the following hold.
+\begin{enumerate}
+\item Any three tuples with linearly independent index vectors
+over $\mathbb Q$ have joint transcendence degree $3r$ over $k$.
+\item For $u,v,u+v\ne0$, the field degree of $X_{u+v}$ over
+$k(X_u,X_v)$ is at most $D$.
+\end{enumerate}
+Then $X_{n e_1}\sim X_{e_1}$ for all nonzero integers $n$. There
+is a constant $C_0=C_0(\ell,r,D)$ and an integer $r\le s\le 2r$,
+the latter possibly depending on the configuration, such that
+for every pair of distinct primes $p,q\ne\ell$ one has
+\[
+ R_k(X_{q e_1},X_{p e_1})=(p/q)^s\,a/b,\qquad
+ 1\le a,b\le C_0,\qquad a,b\in\mathbb Z .
+\]
+Here $e_i$ are the three standard basis vectors.
+\end{lemma}
+\begin{proof}
+In a triple with independent $u,v$ and sum $u+v$, any two
+tuples determine the third algebraically by dimension. Thus
+$X_{-u}$ is algebraic over $X_u,X_v$ by using $u+v,-u,v$.
+Repeat with a third independent index in place of $v$ and
+intersect closures, giving $X_{-u}\sim X_u$. Repeated addition
+now gives $X_{nu}\sim X_u$ for every nonzero integer $n$.
+Clearing denominators shows that any set of indices gives
+transcendence degree $r$ times its rational rank.
+Consequently intersections of distinct rational planes are
+respected by algebraic closure. Indeed the corresponding
+algebraically closed fields have dimensions $2r$ each, their
+join has dimension $3r$, and their intersection already
+contains the tuple of the common line, of dimension $r$.
+
+Apply Lemma~\ref{lem:birplanes} to the algebraic closures of the
+tuples indexed by rational lines. The independent extension of
+constants preserves all degrees by linear disjointness. Thus for
+independent generics $A,B,C$ of a connected commutative group
+$G$ of dimension $r$, the three basis tuples are interalgebraic
+with $A,B,C$ respectively, and $X_{e_1+e_2}\sim A+B$,
+$X_{e_1+e_3}\sim A+C$.
+
+Intersections of planes now give $X_{e_2-e_3}\sim B-C$, using
+$A+B,A+C$ and $B,C$. More generally write
+$u_n=ne_1+e_2$, $v_n=u_n-e_3$. Then
+\[
+       X_{u_n}\sim nA+B,\qquad X_{v_n}\sim nA+B-C.
+\]
+From the first assertion intersect the plane of $u_n,e_3$
+with that of $e_1,e_2-e_3$ to get the second. From the second
+intersect the plane of $v_n,e_1+e_3$ with that of $e_1,e_2$
+to get the first at $n+1$. This works in either direction
+starting at zero, since each candidate has dimension $r$ by
+the independent summand $B$. Independence of $X_{u_n}$ and
+$X_{e_2}$ for $n\ne0$ forces $nA$ to have dimension $r$.
+Thus every nonzero multiplication map is an isogeny.
+
+By Chevalley's theorem and the structure of connected commutative
+affine groups over algebraically closed fields
+(\href{https://www.jmilne.org/math/Books/iAG2022.pdf#page=165}{Milne,
+Theorem 8.27} and
+\href{https://www.jmilne.org/math/Books/iAG2022.pdf#page=340}{Corollary 16.15}),
+$G$ is an extension of an abelian variety by a torus of some
+dimension $t$. Indeed any unipotent part would be killed by a
+power of $\ell$. For a prime $p\ne\ell$ multiplication by $p$
+is separable and its kernel has $p^{2r-t}$ points, by lifting
+the \href{https://www.jmilne.org/math/CourseNotes/AV.pdf#page=39}{$p^{2(r-t)}$
+points} in the quotient through the surjective torus map, each
+in $p^t$ ways. Hence $[k(A):k(pA)]=p^{2r-t}$.
+
+Finally set $Y_n=X_{ne_1}$, $Z=X_{e_2}$ and
+$L=\operatorname{acl}(k,X_{u_{-n}})$ for $n\ne0$.
+Extending constants to $L$ preserves the relative indices of
+$(Y_n,nA)$ and $(Z,B)$ by independence of each pair from $L$.
+Over $L$ the fields of $nA$ and $B$ coincide since $B-nA$
+belongs to $L$. Thus
+\[
+ R_k(Y_n,nA)=R_L(Y_n,Z)R_k(Z,B).
+\]
+The first factor on the right has numerator and denominator
+at most $D$ by the addition bounds using $\pm u_{-n}$.
+In the ratio for $q,p$ the second factor cancels, leaving
+\[
+ R_k(Y_q,Y_p)=(p/q)^{2r-t}\,
+        R_{L_q}(Y_q,Z)/R_{L_p}(Y_p,Z),
+\]
+where $L_n$ denotes the above $L$ for index $n$.
+This gives $C_0=D^2$.
+\end{proof}
+
+\subsection{One minimal face}
+
+Suppose Theorem~\ref{thm:faces} fails. For this diffuse sequence
+take the least possible $d$ along any subsequence, allowing
+arbitrary fixed bounds in the definition. We have $d\ge2$ by
+\eqref{eq:facemass}. Put $b=d-1$, $X=(x_1,\ldots,x_b)$,
+$z=x_d$, $S(X)=\sum_{i\le b}x_i$, and
+$Y(X,z)=f_N(S(X)+z)$. On a dense family $E_N$ suppose $Y$ is
+determined algebraically by lists
+\[
+ F(X),\quad G_i(X_{\widehat i},z)\quad (1\le i\le b),
+\]
+of lengths $r,s_i$, where $X_{\widehat i}$ omits $x_i$.
+Minimize only $r$. Each length is positive, since otherwise we
+could freeze the corresponding omitted variable, translating one
+remaining variable to absorb its value.
+
+We first arrange that each $G_i$ can be eliminated using finitely
+many additional evaluations. There is a dense family
+$\widetilde E_N$ of tuples $(X,z,\mathbf a)$ over $E_N$,
+where $\mathbf a=(a_{ij}:1\le i\le b,1\le j\le s_i)$, with
+the following properties. For each $i$ write $a_j=a_{ij}$,
+$a_0=x_i$ and $X_j$ for $X$ with $x_i$ replaced by $a_j$.
+Then
+\begin{equation}\label{eq:probetwo}
+ (X_j,z),\ (X,z+a_j-x_i)\in E_N\qquad (0\le j\le s_i).
+\end{equation}
+Moreover $Y(X,z)$ is determined algebraically by the original
+lists other than $G_i$ at all $(X_j,z)$, together with
+$Y(X_j,z)$ for $1\le j\le s_i$.
+
+Indeed append the parameters one axis at a time. With $s=s_i$
+use Lemma~\ref{lem:gridshift} on the current family to impose
+membership simultaneously under
+\[
+ (x_i,z)\longmapsto(x_i+u_j,z+u_k-u_j)
+              \qquad(0\le j,k\le s),
+\]
+with $u_0=0$ and $s$ new variables, fixing all earlier
+parameters. At a generic sample the $s+1$ outputs with $k=j$
+are algebraic over the same $s$ entries of $G_i$ together
+with the other lists and polynomial coefficients. Hence one
+output is algebraic over the others and these data excluding
+$G_i$. Fix that index $j$ and a witness on a dense family.
+Recenter $x_i$ at $x_i+u_j$ and take the other positions as
+the $a_{il}$, an invertible change since $u_0=0$.
+The memberships with $k=j$ and with the recentered first
+index give \eqref{eq:probetwo} and preserve the earlier
+conclusions.
+
+\subsection{An array with two dilation laws}
+
+For an arbitrarily large threshold choose distinct primes $p,q$
+above it and a dense family of $(X,T,\mathbf a)$ with
+\[
+ (X,\delta T-S(X),\mathbf a)\in\widetilde E_N
+                       \qquad(\delta=p,q).
+\]
+Indeed in the variables $(X,y=S(X)+z,\mathbf a)$ count the
+prime divisors of $y$ from a fixed finite set of such primes
+of large reciprocal sum $H$. On a surrounding box the count
+has mean $H+o(1)$ and variance at most $H+o(1)$ by the Chinese
+remainder theorem. Thus the sum of the sizes of the preimages
+under $y=\delta T$ exceeds twice the surrounding box size for
+$H$ large enough in terms of the density. Some fixed pair
+has dense overlap on a subsequence.
+
+Add variables $t_j\in[N]$ for $1\le j\le r$ and
+$h_i\in[N]^3$ for $1\le i\le b$. Write $H_i=pq h_i$,
+$z_{\delta j}=\delta(T+t_j)-S(X)$. Take a generic sample with
+\begin{equation}\label{eq:genericface}
+ (X+L(H), z_{\delta j}+L_0(H),\mathbf a)\in\widetilde E_N
+\end{equation}
+for both primes, every $j$ and all integral linear maps $L,L_0$
+to $\mathbb Z^b,\mathbb Z$ respectively.
+For any finite list use Lemma~\ref{lem:gridshift} on the
+overlap with shifts
+$\Delta X=L(H)$, $\Delta T=t_j+(L_0(H)+S(L(H)))/\delta$
+and $\Delta\mathbf a=0$, which are integral by design.
+
+In the ultraproduct let $K$ be the algebraic closure of the
+field generated by evaluations of all functions missing one
+whole vector $h_i$. For indices $v=(v_i)_{i\le b}$,
+$v_i\in\mathbb Z^3\setminus\{0\}$, put
+\[
+ W(v)=(v_i\cdot H_i)_{i\le b},\quad U_v=F(X+W(v)),\quad
+ Y_{\delta,v}=(Y(X+W(v),z_{\delta j}))_{j\le r}.
+\]
+We need the following facts over $K$. All degree bounds are
+independent of the primes and indices.
+
+\paragraph{Independence and bounded degrees.}
+Each $Y_{\delta,v}$ has transcendence degree $r$.
+Otherwise one entry is algebraic over the others and functions
+missing whole vectors $h_i$, since dependence persists on
+removing the algebraic closure in $K$. Take a witness on a
+dense family. Freeze $X,T,\mathbf a$, all $t_k$ except the
+selected $t_j$, and in each $h_i$ all but one coordinate
+with nonzero coefficient in $v_i$. Use the free coordinates
+\[
+          X'=X+W(v),\qquad z'=z_{\delta j}.
+\]
+This is an injective change into a box of size $O(N)$, as
+the primes and indices are fixed before sampling. On its
+dense image in $E_N$ the other $r-1$ outputs depend on $X'$
+alone. Every function missing $h_i$ misses $x'_i$ and can be
+assigned to list $G_i$, extending arbitrarily off the coordinate
+images. This contradicts minimality of $r$.
+The original witnesses give bounded-degree determinations of
+$Y_{\delta,v}$ by $U_v$, since each $G_i$ misses $h_i$.
+Thus the two tuples are interalgebraic with both relative
+field degrees bounded, by the uniformity observation.
+
+On any one axis three choices of $v_i$ independent over
+$\mathbb Q$, with all other indices fixed, give tuples $U_v$
+of joint transcendence degree $3r$. Otherwise one entry of
+one tuple is algebraic over the rest and the generating
+functions of $K$. Again take a witness and make the preceding
+change with the indices of that tuple and $\delta=p$, except
+that on axis $i$ we first change $h_i$ to the three values of
+$x_i+v_i\cdot H_i$ and then freeze the other two. The change
+is injective by independence. Now both other tuples miss $x'_i$,
+so the chosen entry of $F(X')$ is determined by its other
+$r-1$ entries and functions each missing one $x'_k$. Together
+with the original witness on $E_N$ this gives an algebraic
+determination of $Y(X',z')$ using just $r-1$ entries on the
+chosen face. Formally take another generic sample of this dense
+image to apply transitivity and clear denominators. This too
+contradicts minimality.
+
+\paragraph{Addition on each axis.}
+Fix all but $v_i=u$, writing $U(u)=U_v$.
+For $u,u',u+u'\ne0$, $U(u+u')$ has bounded degree over
+$K(U(u),U(u'))$. To see this let $X(t)$ be $X$ with the fixed
+shifts $v_k\cdot H_k$ for $k\ne i$ and shift $t$ on axis $i$.
+Write $t=u\cdot H_i$, $t'=u'\cdot H_i$, $z=z_{pj}$.
+For each $j$ recover
+\[
+       Y(X(t+t'),z)=Y(X(t),z+t').
+\]
+Apply the elimination of $G_i$ at $(X(t),z+t',\mathbf a)$,
+available by \eqref{eq:genericface}. Here $F(X(t))=U(u)$
+and each retained $G_k$ misses $h_k$ even at $z+t'$.
+At an additional position $a=a_{il}$ the list $F$ misses $h_i$.
+The additional output there equals
+\[
+           Y(X(t'),z+a-x_i)
+\]
+by equality of sums. This last input is in $E_N$ by
+\eqref{eq:probetwo} applied at $(X(t'),z+t',\mathbf a)$.
+Its last coordinate is independent of the $h_k$, so the
+original presentation determines the additional output over
+$U(u')$ with bounded degree. Apply the tower law to recover
+all the outputs and then $U(u+u')$ using the reverse bound.
+
+\paragraph{Simultaneous dilation.}
+The two tuples $U_{pv}$ and $U_{qv}$ have bounded field degrees
+over each other. Indeed
+\[
+ (Y_{\delta,\delta v})_j
+ =\lambda_N(\delta)f_N\big(T+t_j+S(W(v))\big)\quad(\delta=p,q),
+\]
+where the first factors lie in $K^\times$. Thus the output
+tuples determine one another linearly, and the claim follows
+from the preceding bounds.
+
+\paragraph{Contradiction.}
+Let $e=(1,0,0)$ and consider
+\[
+ Z_j=U_{(\underbrace{qe,\ldots,qe}_{j},
+            \underbrace{pe,\ldots,pe}_{b-j})}
+              \qquad(0\le j\le b).
+\]
+On the $j$th axis we have verified the hypotheses of
+Lemma~\ref{lem:slopedegrees} with a common bound $D$.
+Thus consecutive tuples are interalgebraic, and for sufficiently
+large $p,q$ one has $v_p(R_K(Z_j,Z_{j-1}))\ge r$.
+By multiplicativity $v_p(R_K(Z_b,Z_0))\ge br$, contradicting the
+bounded degrees from simultaneous dilation. All bounds were
+fixed before choosing the prime threshold, proving
+Theorem~\ref{thm:faces}.

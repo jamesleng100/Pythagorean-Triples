@@ -1,0 +1,33 @@
+\subsection{Producing a new prime on just one leg}
+\begin{lemma}\label{lem:prime}
+For every sufficiently large prime $p$ there is a positive integral
+Pythagorean triple $(x,y,z)$ with $v_p(x)=1$ and every prime factor
+of $(x/p)yz$ strictly smaller than $p$.
+\end{lemma}
+\begin{proof}
+Choose the largest odd integer $a$ with $a^2\le2p-2$, then the
+largest odd $b$ coprime to $a$ with $b^2<2p-a^2$. Then
+\[
+ R=a^2+b^2<2p,\qquad 2p-R=o(\sqrt p).
+\]
+Indeed $2p-a^2=O(\sqrt p)$, and gaps between numbers coprime to
+$2a$ are $p^{o(1)}$. For the latter elementary estimate, an
+interval of length $L$ contains $L\varphi(2a)/(2a)+O(2^s)$
+such numbers, by inclusion-exclusion, where $s$ counts the distinct
+prime factors of $2a$. Use $\varphi(2a)/(2a)\ge2^{-s}$ and
+$2a\ge s!$. Thus the error in rounding the square root to $b$
+is $p^{o(1)}$, proving the estimate for $R$.
+
+For all sufficiently large $p$ we have $p<R<2p$ and $R$ even.
+Take $m$ to be the absolute value of the least absolute residue of
+$pab^{-1}\pmod R$. This is a unit modulo $R$, so is odd and
+$1\le m\le R/2-1<p$. Also $p^2+m^2$ is divisible by $R$, and
+\[
+ \frac{p^2+m^2}{R}
+ \le p+\frac{(2p-R)^2}{4R}-1+\frac1R<p.
+\]
+Now take $x=2pm$, $y=(p-m)(p+m)$, $z=p^2+m^2$. The numbers
+$p+m$ and $R$ are even and less than $2p$, so have no prime
+factor $\ge p$. This proves the lemma.
+\end{proof}
+

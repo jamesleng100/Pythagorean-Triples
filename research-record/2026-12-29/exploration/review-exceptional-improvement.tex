@@ -1,0 +1,59 @@
+% Replacement for both estimates and the final comparison in
+% squares/exceptional.tex. The preceding argument giving the two
+% averages for g,h is unchanged.
+\begin{lemma}
+Let $X_1,X_2,X_3$ be random variables taking values in $[0,1]$,
+let $\mathcal D$ be any sub-$\sigma$-field and put
+$G_i=\mathbb E(X_i\mid\mathcal D)$. Then
+\[
+  2\mathbb E(G_1G_2G_3)
+     \le \sum_{i=1}^3\|X_i-G_i\|_2^2
+            +6\big(\mathbb E(X_1X_2X_3)\big)^{1/3}.
+\]
+\end{lemma}
+\begin{proof}
+Suppose first $X_1X_2X_3=0$ almost surely.
+Choose measurably $J$ with $X_J=0$. Put
+$q_i=\mathbb P(J=i\mid\mathcal D)$, $p_i=1-q_i$ and
+$x_i=G_i/p_i$ with $0/0=0$. We have $0\le x_i\le1$.
+By conditional Cauchy--Schwarz
+$\mathbb E(X_i^2\mid\mathcal D)\ge p_i x_i^2$.
+Consequently
+\begin{align*}
+ \sum_i\mathbb E((X_i-G_i)^2\mid\mathcal D)
+   &\ge\sum_i p_iq_i x_i^2
+    =\sum_{i<j}q_iq_j(x_i^2+x_j^2)\\
+   &\ge 2x_1x_2x_3\sum_{i<j}q_iq_j
+    \ge 2G_1G_2G_3,
+\end{align*}
+since $\sum_iq_i=1$ gives
+$\sum_{i<j}q_iq_j=p_1p_2p_3+q_1q_2q_3$.
+Now integrate.
+
+In general, replace the least of the three $X_i$ by zero,
+breaking ties measurably. The sum of the $L^1$ changes is
+$\Delta=\mathbb E\min_i X_i\le (\mathbb E X_1X_2X_3)^{1/3}$.
+The sum of the $L^1$ changes in the conditional means is at most
+$\Delta$, so their expected product changes by at most $\Delta$.
+The sum of variances changes by at most $4\Delta$, by writing
+each variance as the difference of the second moments of the
+variable and its conditional mean. This proves the claim.
+\end{proof}
+
+For Proposition~\ref{prop:apmass} take the product of the sampling
+space at scales $Y,R$ with the original system, and condition on
+the two parameters and $\mathcal G$. The three variables are
+$T_Ah,T_Bh,T_Ch$, with conditional means $T_Ag,T_Bg,T_Cg$.
+Thus
+\[
+  2\Lambda(g,g,g)\le 3\|h-g\|_2^2+6\Lambda(h,h,h)^{1/3}.
+\]
+On the preceding choices of scales this gives
+\[
+ \sigma_F\big(H(\sigma_F)\setminus\mathscr G\big)
+      =\|h-g\|_2^2\ge \frac{2a^3}{3}.
+\]
+In particular the same bound holds outside $\mathscr P_S$.
+The common exceptional list and the joint eigenvalue set in the
+finite grouping case can both be chosen with this bound, since
+only the list outside $\mathscr G$ is needed.

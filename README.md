@@ -10,6 +10,8 @@ The [full manuscript](pythagorean-triples.pdf) also proposes a sharp density res
 - [Three squares in arithmetic progression](squares.pdf) and [LaTeX source](squares.tex) address a separate multiplicative-density question.
 - [Pairwise independence and symmetries of limiting correlations](layouts.pdf) and [LaTeX source](layouts.tex) develop an application of the ordered arrays from work on Rokhlin's problem.
 
+The [research record](research-record/README.md) contains the original prompt, a [timeline by research role](research-record/timeline.md), a [mathematical guide](research-record/mathematical-guide.md), dated referee reports, alternative proofs and search programs.
+
 ## The finite-colour argument
 
 The proof uses the common weighted average from Leng's two-colour result. For arbitrary finite colourings the main task is to understand the extra correlations that survive after the pair estimates. The standalone proof combines the two characteristics in several steps and omits the separate three-colour and inverse-theorem applications. Its section numbers differ from those in the full manuscript.

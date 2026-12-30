@@ -1,0 +1,154 @@
+\section{A conditional rigidity argument for three colours}\label{sec:rigidity}
+
+We isolate a further obstruction using laws of entire colourings.
+The hypotheses in this section go beyond pair independence of the
+colours at a single site. We state them explicitly so that the point
+where a relative mixing problem enters is visible.
+
+Let $\mu$ be a probability measure on a standard Borel space $X$ and
+$C:X\to\mathbb F_3$ a colour observable. Let $\lambda$ be a law of
+$(x_1,x_2,x_3)$ with all three pair marginals $\mu\otimes\mu$ and
+\[
+ s(x_1,x_2,x_3)=C(x_1)+C(x_2)+C(x_3)\ne0
+ \quad\lambda\text{-almost surely}.
+\]
+Regard nonzero field elements as real signs whenever taking expectations.
+Let $p(x,y)$ be the conditional probability of sign $+1$ given the
+first two points $(x,y)$. All assertions about conditional probabilities
+are modulo null sets.
+
+\begin{theorem}[Conditional pair independence forces determinism]
+\label{thm:rigid}
+Draw two independent rows $\mathbf x,\mathbf y$ of law $\lambda$.
+Suppose there are three signs $e_1,e_2,e_3$, on an extension if
+necessary, such that
+\begin{enumerate}
+\item conditional on the two entire rows, the signs are pairwise
+independent and $\Pr(e_i=1\mid\mathbf x,\mathbf y)=p(x_i,y_i)$,
+\item $e_1+e_2+e_3\ne s(\mathbf x)+s(\mathbf y)$ in $\mathbb F_3$
+almost surely.
+\end{enumerate}
+Then $p\in\{0,1\}$ almost everywhere. The third colour under
+$\lambda$ is a measurable function of the first two points.
+\end{theorem}
+
+\begin{proof}
+Write $E=\{(x,y):0<p(x,y)<1\}$ and $E_i=\{(x_i,y_i)\in E\}$.
+We first record two consequences of pair independence conditional on
+the rows.
+\begin{itemize}
+\item If two of the events $E_i$ hold, so does the third. Otherwise
+the two random signs have all four possibilities with positive
+probability, covering all residues in their sum with the fixed sign.
+Moreover $s(\mathbf x)=s(\mathbf y)$ on this event. Indeed if the row
+signs are opposite then the three signs must avoid being monochromatic.
+For pairwise independent signs with probabilities $p_i$ the probability
+of being monochromatic is $\prod p_i+\prod(1-p_i)$, by the equal-pair
+identity. This is positive if all three $p_i$ are interior.
+\item When only $E_i$ holds, the other two signs have fixed values and
+\begin{equation}\label{eq:oneinterior}
+ e_j+e_k=s(\mathbf x)+s(\mathbf y),\qquad\{i,j,k\}=\{1,2,3\}.
+\end{equation}
+This holds as an equality of real numbers. Both choices for $e_i$
+are possible, so the one forbidden residue must be the sum of the
+two fixed signs. The three real sums $-2,0,2$ are distinct modulo 3.
+\end{itemize}
+
+Define the essential projections
+\[
+ A=\{x:\mu(E_x)>0\},\qquad B=\{y:\mu(E^y)>0\}
+\]
+using the horizontal and vertical sections of $E$. For almost every
+$(x_1,x_2)\in A^2$, the sign $s(\mathbf x)$ is conditionally constant
+given $x_1,x_2$. In fact the events $E_1,E_2$ can simultaneously
+occur with positive conditional probability by independence of
+$y_1,y_2$. Given the four inputs the two row signs are independent,
+and on these events must agree. Thus $E\cap A^2$ is null.
+Since $E$ is carried by $A\times B$, this gives $\mu(A\cap B)=0$.
+
+We also have, almost surely for a single row, that two points in $A$
+force the third into $A$. To see this with $x_i,x_j\in A$, the probability
+over the independent second row of $E_i,E_j$ is positive, hence so is
+the probability of $E_k$. The same argument applies to $B$.
+Consequently if $x_1\in A,x_2\in B$ then $x_3$ is outside $A\cup B$.
+
+Set $a(t)=\mathbb E_\lambda(s\mid x_1=t)$ and
+$b(t)=\mathbb E_\lambda(s\mid x_2=t)$. With $x_1\in A,x_2\in B$,
+take $y_1\in E_{x_1}$. Only $E_1$ holds. Integrate
+\eqref{eq:oneinterior} in $y_2,y_3$ conditionally on $y_1$, keeping
+the entire first row fixed. Each of $y_2,y_3$ separately has law $\mu$
+and $\int(2p(t,y)-1)\,d\mu(y)=a(t)$. This gives
+\[
+ s(\mathbf x)+a(y_1)=a(x_2)+a(x_3).
+\]
+For almost every $x_1\in A$, the function $a$ is therefore constant
+almost everywhere on $E_{x_1}$, since the right side is independent
+of $y_1$ and $\mu(B)>0$ if $E$ has positive measure. In particular
+$s(\mathbf x)=a(x_3)$ whenever $(x_1,x_2)\in E$, almost surely.
+Interchanging the two rows and using position 2 gives
+$s(\mathbf x)=b(x_3)$ on the same event. Explicitly, take the second
+row as fixed with $y_1\in A,y_2\in B$, choose $x_2\in E^{y_2}$ and
+integrate in $x_1,x_3$ to get
+$s(\mathbf y)+b(x_2)=b(y_1)+b(y_3)$.
+
+If $E$ has positive measure, each sign occurs with positive probability
+on $\{(x_1,x_2)\in E\}$ by its definition. Thus $\mu(a=1)>0$ and
+$\mu(b=-1)>0$. Independence of $x_1,x_2$ would give positive
+probability to $a(x_1)=1,b(x_2)=-1$, requiring both signs at once.
+This proves the theorem.
+\end{proof}
+
+\subsection{How the hypothesis arises from relative mixing}
+Here is a concrete dynamical application. Suppose $(X,\mu,T)$ is a
+$D$-system of proper three-colourings and along a sequence of slopes
+$(m_l,n_l)$ the laws of the three translates of a random colouring
+converge to a pairwise independent joining $\lambda$ supported on
+type $D_2$ at every site. Use convergence against products of bounded
+measurable tests. On a compact symbolic system this follows from weak
+convergence by approximation and the fixed marginals.
+Write $Y=(X^3,\lambda)$ with diagonal action. It has factor
+$B=(X^2,\mu^2)$ on the first two coordinates. Put
+\[
+ R={\bf1}_{s=1}-p(x_1,x_2).
+\]
+Suppose for every pair $i\ne j$,
+\begin{equation}\label{eq:relative}
+ \left\|\mathbb E_\lambda\big(
+       T_{P_i(m_l,n_l)}R\, T_{P_j(m_l,n_l)}R\mid B\big)\right\|_1
+ \longrightarrow0.
+\end{equation}
+Then the first two points determine the third colour.
+
+Indeed take $\lambda$ on the three columns of a matrix and let the
+three rows be obtained by applying the indicated three translations
+simultaneously to each column. The first two columns converge in law
+to independent triples of law $\lambda$. At each step, conditional on
+the entire translated first two columns, the probability of a positive
+sign in row $i$ is $p$ evaluated at the two translated points of that row.
+This follows by invertibility and equivariance of conditional expectation.
+The covariance errors are exactly \eqref{eq:relative}. Passing to a
+subsequence for the full matrix gives the first hypothesis of
+Theorem~\ref{thm:rigid}, with the columns now called the two rows of
+that theorem. For clarity, convergence against a function $p(x_i,y_i)$
+in this passage follows by $L^1(\mu^2)$ approximation by finite sums
+of tensor products. The pair $(x_i,y_i)$ has law $\mu^2$ throughout.
+Products of two such functions can be treated by bounded approximations
+one at a time. The second hypothesis holds since the third column has
+limiting law $\lambda$, so its colour sum is nonzero. This proves the
+claim. The same argument at each site gives determinism of the whole
+third colouring if the hypotheses hold for all the translated tests.
+
+One sufficient criterion for small covariance in mean over slopes is
+\begin{equation}\label{eq:relativecriterion}
+ R\otimes R\perp\mathcal P
+ \quad\text{on the relatively independent square }Y\times_B Y .
+\end{equation}
+This square consists of two conditionally independent copies over
+the same first two coordinates. The squared $L^2$ norm of the conditional
+covariance at a slope is the correlation of $R\otimes R$ with its
+$P_i/P_j$ translate on that square. Thus \eqref{eq:scalar} proves
+the criterion by the spectral theorem. Passing to an individual
+sequence also requires selecting slopes with small errors for the
+limiting joining in question. Pair information on the original
+system alone does not supply \eqref{eq:relativecriterion}.
+

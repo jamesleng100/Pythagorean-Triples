@@ -1,0 +1,224 @@
+\subsection{From rational planes to a birational law}\label{sec:birplanes}
+
+The following proof uses classical field theory and Weil's theorem
+on birational group laws. In particular it dispenses with the
+model-theoretic group configuration theorem. It is useful to
+allow fields that need not be finitely generated at the
+intermediate steps.
+
+\begin{lemma}\label{lem:birplanes}
+Let $k$ be algebraically closed of any characteristic, and let
+$A_u$ be algebraically closed subfields of a larger algebraically
+closed field, containing $k$ and indexed by nonzero
+$u\in\mathbb Q^3$. Suppose the transcendence degree of any joint
+list over $k$ is $r$ times the rational rank of its indices,
+$r\ge1$. Assume that a basis is denoted by $e_1,e_2,e_3$.
+Then, after extending the constants independently if necessary,
+there are a connected commutative algebraic group $G$ of
+dimension $r$ and three independent generics $a_1,a_2,a_3$
+in it such that
+\[
+ A_{e_i}=\operatorname{acl}(a_i),\qquad
+ A_{e_i+e_j}=\operatorname{acl}(a_i+a_j)\quad(i\ne j).
+\]
+After extending constants, the equalities refer to the algebraic
+closures with the enlarged constants.
+\end{lemma}
+
+\begin{proof}
+Fields of proportional indices coincide. Write $A_{u,v}$ for
+the algebraic closure of $A_uA_v$, which depends only on the
+plane spanned by the independent indices $u,v$. Two distinct
+planes intersect in the field of their common rational line,
+by submodularity of transcendence degree.
+
+\paragraph{A field intersection.}
+For independent algebraically closed fields $A,B,C$ over $k$
+write $L_{AB}=\operatorname{acl}(AB)$ and similarly for other
+pairs. Then
+\begin{equation}\label{eq:birfield}
+ L_{AB}\cap L_{AC}L_{BC}=AB.
+\end{equation}
+Indeed express an element on the left as a rational function of
+finite tuples in $L_{AC},L_{BC}$. Their algebraicity uses only
+a finite tuple $c$ in $C$. Specialize $c$ to $k$, fixing $L_{AB}$,
+retaining the nonvanishing denominator and nonzero leading
+coefficients of the algebraic equations. Such a specialization
+exists because the locus of $c$ is defined over $k$ by
+independence. The projection of the joint locus of the finite
+tuples over $L_{AB}$ with these open conditions contains a
+nonempty open subset of that locus, and its $k$-points are
+Zariski dense even over $L_{AB}$. The specialized tuples are
+algebraic over $A,B$ respectively, so lie there. This proves
+\eqref{eq:birfield}. Since $AB$ is perfect, the extension
+$L_{AB}/AB$ is Galois, hence $L_{AB}$ is linearly disjoint
+from $L_{AC}L_{BC}$ over $AB$.
+
+\paragraph{Removing the algebraic ambiguity.}
+For $u,v$ independent put
+\[
+                 P_u=A_u\cap (A_v A_{u-v}).
+\]
+This field is independent of $v$. Indeed for $w$ independent
+of $u,v$ use \eqref{eq:birfield} with indices
+$w,u-w,v-w$. It gives
+\[
+ P_u\ \subseteq\
+ A_{w,u-w}\cap(A_{w,v-w}A_{u-w,v-w})=A_w A_{u-w}.
+\]
+Reverse $v,w$ and use a common auxiliary index for any other
+choice. Each $P_u$ is perfect.
+
+In fact $A_u$ is algebraic over $P_u$. Any automorphism of
+$A_{u,v}$ over $A_v A_{u-v}$ can be extended to fix
+$A_{v,v+w}$ and $A_{u-v,v+w}$ pointwise, by the linear
+disjointness just proved with indices $v,u-v,v+w$.
+Extend it to the ambient algebraic closure. It fixes $A_w$
+and $A_{u+w}$ pointwise, so preserves
+$A_{u,w}$. Thus it preserves $A_{u,v}\cap A_{u,w}=A_u$.
+Every element of $A_u$ has finite orbit under these automorphisms,
+and the coefficients of its orbit polynomial belong to $P_u$.
+This proves the assertion.
+
+If $u=v+s$ with $v,s$ independent, we claim
+\begin{equation}\label{eq:birproduct}
+       P_u\subseteq P_v P_s .
+\end{equation}
+Take $z\in P_u\subseteq A_v A_s$, and choose $w$ independent
+of $v,s$. An automorphism of $A_v$ over $P_v$ extends to
+$A_{v,w}$ fixing $A_w A_{v-w}$, by the intersection property
+defining $P_v$ and Galois disjointness for $A_v/P_v$.
+Extend it further fixing $A_{v-w,s}$ pointwise by independence
+over $A_{v-w}$. It now fixes $z$ since
+$z\in A_w A_{u-w}$ and $u-w=(v-w)+s$.
+Thus $z\in P_v A_s$, by Galois theory on $A_v A_s/P_v A_s$.
+Likewise $z\in A_v P_s$, giving \eqref{eq:birproduct}.
+Here $(P_v A_s)\cap(A_v P_s)=P_v P_s$ by independence.
+In general, for independent fields $A,B$ over $k$ and subfields
+$A',B'$ over $k$, the fields $A'B,AB'$ are linearly disjoint
+over $A'B'$, by localizing the tensor product identity
+\[
+ (A'\otimes_k B)\otimes_{A'\otimes_k B'}(A\otimes_k B')
+                          = A\otimes_k B .
+\]
+Since $P_u$ also depends only on the line of $u$, any two
+of $P_u,P_v,P_s$ generate the same compositum.
+
+\paragraph{A common rational operation.}
+Write $P_I=P_{\sum_{i\in I} e_i}$ for nonempty
+$I\subseteq\{1,2,3\}$. A generic point of a field means a
+copy of all of its elements under an embedding over the constants.
+For disjoint $I,J$, independent generic points $x_I,x_J$ give
+a point $x_I*x_J$ of $P_{I\cup J}$ by the embedding
+$P_{I\cup J}\subset P_I P_J$ in \eqref{eq:birproduct}.
+Thus each coordinate is a rational function of finitely many
+input coordinates. Any two points in this triple are independent
+and recover the third rationally. The product of three independent
+points for the three singleton indices is independent of the
+bracketing, since all embeddings are the original inclusions
+into $P_1P_2P_3$.
+
+Adjoin to the constants independent generic points $c_1,c_2,c_3$
+of these three fields, independent also of the original data.
+Take algebraic closure of the new constants, again denoted by $k$.
+Write $c_I$ for their indicated products. Use the new constants
+to identify the generic parameters of each $P_I$ with those of
+$P=P_{123}$ by
+\[
+                    x_I\longmapsto x_I*c_{I^c},
+\]
+taking the identity when $I^c$ is empty. This is rationally
+invertible by the pair assertions. Formally, each field here
+is extended by the new constants and the identifications are
+isomorphisms of these extended fields. The starred products
+with constants use the original fields, where the inputs
+remain independent over the original constants.
+
+In these identifications all the products agree with a single
+commutative rational operation $+$ on generic points of $P$.
+Indeed for distinct $i,j,k'$ the operation for $(i,j)$ agrees
+with that for $(i,\{j,k'\})$, by
+\[
+             (x_i*x_j)*c_{k'}=x_i*(x_j*c_{k'}).
+\]
+Here the identified second input is unchanged since
+$(x_j*c_{k'})*c_i=x_j*c_{ik'}$. The operation agrees also
+with the reverse of that for $(j,\{i,k'\})$.
+Thus the three operations for a singleton and its complement
+are pairwise reverses, hence equal and symmetric. Associativity
+on independent generic points follows from the original triple
+identity. For independent $x,y$ we have
+$P_x P_y=P_x P_{x+y}=P_y P_{x+y}$, with subscripts now
+indicating copies.
+
+\paragraph{Passing to a variety.}
+Choose a transcendence basis $f$ of $P/k$. In
+$P_xP_y$ write each entry of $f(x+y)$ as a quotient of finite
+sums of products of $x$-functions and $y$-functions.
+Let $E\subset P$ be generated by the specializations of these
+expressions in $y$ at $k$-points of the finite coefficient
+variety, whenever the specialized denominator is nonzero as a
+function of $x$. This field is finitely generated, since it is
+a subfield of a finitely generated field over $k$.
+
+We record two details of this coefficient construction.
+First $f(x+y)\in E_x P_y$. For one entry choose a basis
+$g_j(y)$ for the finite-dimensional span of the functions in
+its numerator and denominator. For each admissible
+specialization $y_0$ impose the linear equation
+\[
+     \sum_j a_j g_j(y_0)
+       =f(x+y_0)\sum_j b_jg_j(y_0)
+\]
+on the coefficients of a new presentation of that entry.
+These equations over $E_x$ have a nontrivial solution over $P_x$,
+so have one over $E_x$. The denominator is nonzero by independence
+of the $g_j$ and density of admissible specializations.
+The same density gives the desired identity. In particular
+$E$ has transcendence degree $r$, since $f(x+y)$ does over $P_y$.
+
+Second, if a quotient in $P_x P_y$ belongs to $E_x P_y$,
+every admissible specialization of any given presentation in $y$
+belongs to $E_x$. Indeed expand numerator and denominator in
+an $E_x$-basis of the span of their $x$-coefficients. The basis
+remains independent over $E_x P_y$, so every pair of corresponding
+components has the same quotient when its denominator is nonzero.
+At least one such denominator survives specialization. This
+argument works for any field and subfield in the first variable.
+
+Now $f((x+z)+y)=f(x+(z+y))$ belongs to $E_x P_z P_y$.
+Use the second observation with first field $P_xP_z$ and
+subfield $E_xP_z$, specializing on the left in $y$ as in the
+definition of $E$. Every denominator allowed there stays
+nonzero since $x+z$ is generic. We conclude that
+$h(x+z)\in E_x P_z$ for every $h\in E$. By symmetry and the
+tensor product identity it belongs to $E_x E_z$.
+
+Thus the operation descends to a dominant rational associative
+commutative law on an irreducible variety with function field
+$E$. Its translation by a generic point has a finite degree $d$
+including inseparability, by independence of $x+y$ and $y$.
+Translating successively by two independent generics and comparing
+with translation by their sum gives $d^2=d$. Indeed the
+calculation is over $E_y E_z$ for translations by $y,z$.
+Passing from any of $E_y,E_z,E_{y+z}$ to these constants
+preserves the translation degree by linear disjointness, since
+the input point is independent of $(y,z)$. Hence generic
+translation is birational.
+By \href{https://imag.umontpellier.fr/~romagny/articles/artin_birational_law.pdf}
+{Weil's birational group law theorem, as in Edixhoven and Romagny,
+Theorem 2.11}, this law is birationally the law of a connected
+commutative algebraic group $G$. To see the strict-law hypotheses,
+restrict the graph so that its three pair projections are open
+immersions, then shrink the variety to the dense open where the
+sections of all three image opens are dense for either coordinate.
+Restrict the graph to this open in all slots. The resulting sections
+are still dense, since for a fixed allowed input the other two
+coordinates correspond birationally on their open sections.
+Associativity holds wherever both compositions are defined.
+
+The generic points for the singleton indices now give independent
+generics $a_i$ of $G$, with the pair indices giving their sums.
+The algebraic closures agree with the specified fields since all
+the fields retained at each index have transcendence degree $r$.
+\end{proof}

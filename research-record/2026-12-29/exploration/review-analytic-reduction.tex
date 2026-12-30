@@ -1,0 +1,106 @@
+% Optional replacements for both finite-colours.tex and root-merged.tex.
+% Replace "The complement consists ... criterion ..." at lines 134--5.
+The complement consists of aperiodic phases
+(cf.~\cite[Proposition 4.1]{Fr}). Indeed if a fixed residue
+class carries a nonvanishing normalized sum on a subsequence,
+divide out the common divisor of the residue and the modulus,
+and expand in Dirichlet characters on the resulting units.
+Hal\'asz's theorem~\cite[Theorem 2.1]{BGS} gives the bound
+in \eqref{eq:pret} up to the current cutoff, uniformly along a
+subsequence, with one fixed character and bounded exponents.
+Take a subsequential limit of the exponents and then let every
+fixed finite partial sum increase to the full sum.
+% Replace "For the factor assertion ... gives the factor." at lines 144--151.
+We recall the argument for this factor assertion
+(cf.~\cite[Proposition 5.4 and Corollary 5.5]{Fr}).
+Take $J=((1-\delta)N,N]\cap\mathbb N$, $0<\delta<1/2$.
+For $U\in L^2$, the spectral theorem gives
+\[
+ \tfrac12\mathbb E_{m,n\in J}
+   \|T_{M!m+1}U-T_{M!n+1}U\|_2^2
+  =\int (1-|\mathbb E_{n\in J}\xi(M!n+1)|^2)\,d\sigma_U(\xi).
+\]
+This tends to $\sigma_U(\widehat D\setminus\mathscr P)$ in
+successive $\limsup$ absolute error as $N,M\to\infty$ and
+then $\delta\downarrow0$. Indeed off $\mathscr P$ this is
+aperiodicity. On $\mathscr P$, for $M\ge d$, write
+$\xi(M!n+1)=(M!n+1)^{it}W_n$. By Lemma~\ref{lem:conc} below
+with $B=M$, $Q=M!$, $a=b=1$, $i=1$, the product $W_mW_n$
+is approximated by a constant in mean square on $[N]^2$.
+Hence $1-|\mathbb E_{[N]} W_n|^4$ tends to zero, and so does
+the variance of $W_n$ on $J$, at a cost at most $1/\delta$
+on restricting from $[N]$. The power has oscillation
+$O_t(\delta)$ on $J$. Integrate by successive reverse Fatou.
+The vanishing of the left side is preserved by Lipschitz
+truncations, conjugation and products of bounded tests.
+The bounded monotone class theorem now gives the factor.
+% Replace "Apply Frantzikinakis--Klurman--Moreira ... O(N) boundary terms." lines 322--328.
+This is Frantzikinakis--Klurman--Moreira~\cite[Theorem 3.1]{FKM2}.
+Here is a direct deduction from the linear-forms estimate
+Lemma~\ref{lem:ldreplace}(1) below. On Gaussian integers $w=u+iv$,
+extend this product by zero off the given grid, box and sector,
+optionally imposing a cell as in Lemma~\ref{lem:finitecells}.
+Call the result $A_N(w)$. Take a fixed finite set of Gaussian
+primes $\pi$ of distinct odd prime norms, with
+$S=\sum_\pi|\pi|^{-2}$ arbitrarily large, using primes
+$1\bmod4$. On an enclosing square of side $O(N)$ the count
+$\sum_\pi{\bf1}_{\pi\mid w}$ has mean $S+o(1)$ and variance
+at most $S+o(1)$ by the Chinese remainder theorem.
+Consequently
+\[
+ S\left|\sum_w A_N(w)\right|
+ \le\left|\sum_z\sum_\pi A_N(\pi z)\right|+O(\sqrt S\,N^2).
+\]
+All preimages $z$ lie in a common square of side $O(N)$.
+Apply Cauchy--Schwarz in $z$. In
+$\sum_z|\sum_\pi A_N(\pi z)|^2$ the diagonal costs $O(SN^2)$.
+In any cross term the common norm phase cancels. The remaining
+eight linear forms are pairwise nonproportional as verified
+in the proof of Theorem~\ref{thm:derivative}, and at least
+one test is aperiodic. The support is a fixed dilated polygon
+with fixed residue conditions up to $O(N)$ boundary points,
+so the cross term is $o(N^2)$ by the cited lemma. Thus the
+normalized $\limsup$ is $O(S^{-1/2})$, as desired.
+The constants here may depend on the original grid and sector,
+and the little-oh terms may also depend on the fixed primes.
+% Optional elementary replacement for every use of PNT in progressions,
+% including the reciprocal sum for the Gaussian rotations.
+Only two prime-divergence facts are needed. For any nonprincipal
+Dirichlet character $\chi$, the sum of $1/p$ over primes with
+$\chi(p)\ne1$ diverges. Otherwise the Euler product for
+$|L(\sigma,\chi)|/\zeta(\sigma)$ stays bounded away from zero
+as $\sigma\downarrow1$, contradicting bounded partial sums of
+$\chi$. Also $\sum_{p\equiv1\bmod4}1/p=\infty$. Indeed
+$L(\sigma,\chi_{-4})$ has positive limit by the alternating
+series, so the Euler product for $\zeta(\sigma)L(\sigma,\chi_{-4})$
+diverges at one, whereas its factors away from $1\bmod4$
+have bounded product.
+
+% Optional replacement in Lemma torusdrift for "Suppose B(s0) ... for some
+% real t" to avoid the prime number theorem altogether.
+Suppose $B$ is nonzero. For every $\epsilon\in(0,1)$ there
+is $\delta>0$ such that after deleting any set of primes of
+finite reciprocal sum, arbitrarily large primes $p,q$ remain
+with $\delta\le\log(q/p)\le\epsilon$. Indeed otherwise divide
+each late log interval $[j,j+1)$ into at most $2/\epsilon$
+intervals of length at most $\epsilon$. All remaining primes
+in each piece are contained in some $[X,X+2\delta X]$ for
+$\delta<1/4$. They have reciprocal mass
+$O(\delta\log(1/\delta)/j)$ by the elementary binomial bound
+on primes between $X$ and $X+2\delta X$, from
+$\binom{\lfloor X\rfloor+\lceil 2\delta X\rceil+1}
+          {\lceil 2\delta X\rceil+1}$.
+Summing up to $j=J$ contradicts the Euler product lower bound
+$\sum_{p\le e^J}1/p\ge\log J-O(1)$ if $\delta$ is small enough.
+
+Apply this observation to delete successively the primes where
+the errors in \eqref{eq:driftbessel} exceed $1/n$ at the first
+$n$ rational arguments in a fixed enumeration. Obtain pairs
+tending to infinity with errors tending to zero at every real
+argument by uniform Lipschitz continuity. On a subsequence
+$\log(q/p)\to h\in[\delta,\epsilon]$ and $f(q)/f(p)\to c$
+with $|c|=1$. Comparing the errors at $s$ and $s+h$ gives
+$B(s+h)=c B(s)$ for every real $s$. The shifts acting by unit
+scalars form a closed subgroup of $\mathbb R$ and include
+arbitrarily small positive elements, so give all shifts. Hence
+$B(s)=B(0)e^{its}$ for some real $t$.

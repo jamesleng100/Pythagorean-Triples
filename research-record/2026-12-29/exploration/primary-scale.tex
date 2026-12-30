@@ -1,0 +1,93 @@
+\subsection{The dependence of multiplicative averages on scale}
+
+Let $w_N(n)$ be vectors of norm at most one in a Hilbert
+space depending on $N$. Assume $w_N(pn)=T_{N,p}w_N(n)$
+for unitaries $T_{N,p}$ and primes outside a fixed finite set.
+Write $B_N(s)$ for the average of $w_N$ up to $e^sN$.
+These functions are uniformly Lipschitz up to $o(1)$ on fixed
+compact intervals by counting the difference of intervals.
+For fixed $P,s$,
+\begin{equation}\label{eq:scalebessel}
+  \sum_{p\le P}\frac{\|B_N(s)-T_{N,p}B_N(s-\log p)\|^2}{p}
+        \le1+o(1),
+\end{equation}
+omitting the exceptional primes. Indeed on this interval
+the centered divisibility indicators have limiting squared
+norms $(p-1)/p^2$ and zero limiting cross terms. Use Bessel
+with their Gram matrix on each coordinate and sum.
+
+For fixed $h$ and any fixed finite list of $s$ we can thus
+choose primes $p,q$ depending on $N$ with
+\begin{equation}\label{eq:scaletranslate}
+  B_N(s+h)=T_{N,q}T_{N,p}^{-1}B_N(s)+o(1)
+\end{equation}
+simultaneously for the list. Indeed for each tolerance
+$\tau>0$ the primes giving an error norm larger than $\tau$
+in \eqref{eq:scalebessel} at some $s$ or $s+h$ have bounded
+reciprocal sum up to any fixed $P$ for large $N$.
+The log windows $(j,j+\tau)$ and $(j+h,j+h+\tau)$ each
+receive reciprocal prime mass $\gg_\tau 1/j$ for large
+positive integers $j$ by the prime number theorem. Take
+$0<\tau<1$ and then $P$ sufficiently large to find $p,q$
+outside the bad set in some such pair of windows. Since
+$s-\log p$ and $s+h-\log q$ differ by at most $\tau$,
+this gives the assertion by letting $\tau$ tend to zero.
+
+\begin{lemma}\label{lem:finiteatom}
+Let $u_N:D\to H_N$ be homomorphisms to discrete abelian groups.
+If some value on $[N]$ has mass at least $\delta>0$, then
+there are subgroups $F_N\le H_N$ of order at most $1/\delta$
+with
+\[
+ \sup_{P\ge2}\limsup_N\sum_{p\le P:\,u_N(p)\notin F_N}1/p\ll_\delta1.
+\]
+\end{lemma}
+\begin{proof}
+Use $w_N(n)=\delta_{u_N(n)}$ in $\ell^2(H_N)$, with translation
+by $u_N(p)$. Choose a threshold between
+$1/(\lfloor1/\delta\rfloor+1)$ and $\delta$ at distance
+$\gg_\delta1$ from all entries of $B_N(0)$, possible since
+only boundedly many exceed half the lower endpoint. Let $F_N$
+stabilize the nonempty superlevel set under translations,
+so its order is at most $1/\delta$.
+
+By \eqref{eq:scaletranslate} with $s=0$, $B_N(h)$ is within
+$o(1)$ of a translate of $B_N(0)$, uniformly on fixed compact
+intervals of $h$ by a finite mesh. Thus the threshold remains
+separated there. On each such interval containing zero the
+superlevel set stays fixed for large $N$, since individual
+jumps are $o(1)$. Apply \eqref{eq:scalebessel} at zero.
+The numerator norms at primes outside the stabilizer are
+bounded below in terms of $\delta$ for each fixed cutoff,
+proving the claim.
+\end{proof}
+
+\begin{lemma}\label{lem:scalartwist}
+For completely multiplicative phases $f_N$ converging pointwise
+to $f$ and a fixed Dirichlet character $\chi$, take
+$w_N=f_N\overline\chi$. Along any subsequence where $B_N$
+converges on the rationals it converges to a continuous $B$
+on the line. If $B$ is nonzero then
+\[
+ B(s)=B(0)e^{its},\qquad
+ \sum_p |f(p)-\chi(p)p^{it}|^2/p<\infty
+\]
+for some real $t$.
+\end{lemma}
+\begin{proof}
+Now the operators in \eqref{eq:scaletranslate} are unit scalars,
+so for each $h$ we have $B(s+h)$ equal to one constant phase
+times $B(s)$ by including a fixed point of nonvanishing in the
+list. These phases form a continuous character. The prime
+estimate follows from \eqref{eq:scalebessel} at zero.
+\end{proof}
+
+The exponent and character are unique up to agreement off
+the moduli. Indeed raise to powers killing the characters
+and use the divergence of $\sum_p |1-p^{it}|^2/p$ for fixed
+$t\ne0$ by the prime number theorem on disjoint log windows
+of fixed width. The same theorem in progressions gives
+uniqueness of the character. In particular if $f(p)$ belongs
+to a fixed finite group off primes of finite reciprocal sum,
+the exponent is zero and $f(p)=\chi(p)$ outside another such set.
+

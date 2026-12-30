@@ -1,0 +1,79 @@
+\subsection{A uniform estimate for maps of finite defect}
+
+For a map $u:D\to\mathbb R$ let
+\[
+ \partial u(a,b)=u(ab)-u(a)-u(b).
+\]
+Suppose $\partial u$ takes at most $l$ values. We claim we can write
+\begin{equation}\label{eq:defuniform}
+ u=h+\mathbf d\cdot w,\qquad
+ h:D\to\mathbb R\text{ additive},\quad
+ w:D\to\mathbb R^t,\quad \partial w\in\mathbb Z^t,\quad
+ t\le l,\quad\|w\|_\infty\ll_l1 ,
+\end{equation}
+with no restriction on $\mathbf d\in\mathbb R^t$.
+Here and below the additive law on the domain means the
+homomorphism identity $h(ab)=h(a)+h(b)$.
+
+To see this let $e_j$ be formal generators for the actual
+values of $\partial u$, and write $v(a,b)$ for the generator
+corresponding to $\partial u(a,b)$. Quotient the free abelian
+group by the relations
+\[
+ v(a,b)+v(ab,c)=v(a,bc)+v(b,c)
+\]
+and by torsion. The resulting group is free of rank $t\le l$.
+The relations hold for the actual real values, so $\partial u$
+is obtained by applying some $\mathbf d\cdot{}$ to this quotient.
+Choose coordinates in which all $v$ have norm $O_l(1)$, possible
+since there are only finitely many different presentations.
+Using a translation-invariant mean $M$ on $D$, put
+$w(a)=-M_c v(a,c)$. The relations give $\partial w=v$.
+Thus $h=u-\mathbf d\cdot w$ proves \eqref{eq:defuniform}.
+
+Fix integers $c_1,\ldots,c_d$ with $c_i\ne0$ at a designated
+slot $i$. Suppose $u$ may vary with $N$, with $l$ fixed.
+There are sets $V_i(R)\subset\mathbb R$, nested as $R>0$
+increases and each a union of $O_l(1)$ intervals of length
+$O(R)$, such that
+\begin{equation}\label{eq:ldrare}
+ \lim_{\eta\downarrow0}\limsup_N
+ \mathbb P_z\left\{
+  \left|\sum_j c_j u(L_j(z))-s\right|\le R,\quad
+  \mathbb P_{n\le\lfloor CN\rfloor}
+  \{u(n)-u(L_i(z))\in V_i(R)\}<\eta\right\}=0
+\end{equation}
+uniformly in $s,R,u$. Constants may also depend on the fixed
+forms and integers.
+
+Indeed the map $\psi=(h,w\bmod1)$ is a homomorphism to
+$\mathbb R\times\mathbb T^t$. Choose $B\ge1$ with
+$\sum_j|c_j|\|w\|_\infty\le B$, bounded in terms of the
+fixed data. In this group let $W$ be the image of
+$[-R,R]\times[-B,B]^t$ under
+\[
+                 (y,z)\longmapsto(y-\mathbf d\cdot z,z\bmod1).
+\]
+Then $W$ is compact of positive Haar measure and
+$|2W|\le2^{t+1}|W|$ by covering the doubled box by translates.
+Here $mW$ means an $m$-fold sum. The first condition in
+\eqref{eq:ldrare} puts $\sum_j c_j\psi(L_j(z))-(s,0)$ in $W$,
+whose indicator is majorized by
+$|W|^{-1}1_{2W}*1_{2W}$. This is the Fourier transform of
+a positive measure of mass at most $2^{t+1}$ by symmetry
+and Plancherel, and it vanishes off $4W$.
+
+Apply the proof of Lemma~\ref{lem:atomic} with this measure in
+place of the annihilator integral. In the final second moment
+two inputs $n,n'$ at slot $i$ can contribute only if
+$c_i(\psi(n')-\psi(n))\in4W$. By \eqref{eq:defuniform} this
+implies
+\[
+ u(n')-u(n)\in V_i(R)=\bigcup_{\substack{m\in\mathbb Z^t\\
+                                        |m|_\infty\le 6B}}
+           \frac{\mathbf d\cdot m+[-4R,4R]}{c_i}.
+\]
+For a value satisfying the second condition in
+\eqref{eq:ldrare} this leaves fewer than $\eta CN$ choices for
+the second input. The resulting bound
+$O(\epsilon)+O_\epsilon(\sqrt\eta)$ proves the assertion.

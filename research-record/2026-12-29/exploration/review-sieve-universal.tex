@@ -1,0 +1,228 @@
+% Optional replacement for §8's compactness lemma, yielding a common factor
+% and allowing approximation with arbitrary normalized centres.
+\subsection{A common factor from prescribed partitions of prime intervals}
+
+For each integer $l\ge1$ fix a positive integer $K_l$. On every
+interval $I=(X,X^2]$ with $X\ge2$ prescribe a partition
+$c_{l,X}:I\cap S\to [K_l]$. The partitions may change with
+the interval. A bounded test $F$ is admissible if it has Borel
+witnesses $w_\xi$ as in \textup{(b)} on its entire spectrum,
+with the following property for $z_p(\xi)=\xi(p)/w_\xi(p)$.
+For every $\epsilon>0$ and all sufficiently large $l$, on each
+sufficiently large interval one can choose vectors $b_j$ in
+$L^2(\sigma_F)$ of pointwise modulus at most one such that
+\[
+   \sum_{\substack{p\in I\cap S\\
+       \|z_p-b_{c_{l,X}(p)}\|_{L^2(\sigma_F)}>\epsilon}}
+           \frac1p\le\epsilon.
+\]
+The centres may depend on the system, test and interval.
+Admissibility passes to spectral restrictions that are bounded
+tests, and to translates and conjugates.
+
+Fix a nonprincipal ultrafilter $\mathcal U$ and write
+$\mathbb L a_r=\lim_{n\to\mathcal U}n^{-1}\sum_{r=1}^n a_r$.
+Let $J$ denote the joining obtained by taking $\mathbb L$ of
+the laws of $(T_Au,T_Bu,T_Cu)$ with $(m,n)$ uniform on
+$0<n<m/4$, $m^2+n^2\le4^r$, ignoring any initial empty sets.
+One can equivalently work directly on products of bounded tests.
+
+\begin{theorem}
+There is a subgroup $\Gamma\le\widehat D$ containing
+$\mathscr P_S$ with $\Gamma/\mathscr P_S$ countable,
+independent of the system. Its spectral factor $\mathcal C$
+satisfies
+\[
+ J(F,G,H_0)=
+ J(F_{\mathcal C},G_{\mathcal C},(H_0)_{\mathcal C})
+\]
+for admissible endpoint tests $F,G$ and arbitrary bounded
+$H_0$. In particular if $F=1_E$ is admissible and avoiding,
+\[
+                \sigma_F(\Gamma\setminus\mathscr G)
+                   \ \ge\ \frac12\|F_{\mathcal C\cap\mathcal G}\|_2^2
+                   \ \ge\ \frac12\mu(E)^2 .
+\]
+\end{theorem}
+
+Theorem~\ref{thm:apexc} follows with no topological compactness
+argument. Take $\epsilon_l\downarrow0$, choose the covering
+groups in each interval for tolerance $\epsilon_l$ and label
+each by a separate symbol. Assign leftover primes an arbitrary
+symbol. All bounded tests are then admissible with trivial
+witnesses. Even a different grouping on each interval works,
+since the exceptional primes can change with the tolerance.
+
+\begin{proof}
+We first prove the following observation about independent marks.
+Take fixed $M,\theta$ with $M>10$, $\theta>0$ and $N=2^r$.
+Let $X=(X_p)$ consist of independent marks of probabilities
+$2/p$ for $p\in S$, $M<p\le N^\theta$. Write
+$d(X)=\prod p^{X_p}$. Let $Y$ be any independent random data
+and $h_r(X,Y)$ any function bounded by one. The laws and the
+functions may vary with $r$. For each phase $\lambda$ put
+\[
+ W_r(\lambda)=
+    \mathbb E_Y\left|\mathbb E_X h_r(X,Y)\lambda(d(X))\right|^2 .
+\]
+
+Let $P_0$ be the subgroup where
+$\sum_{p\in S}|\lambda(p)-1|^2/p<\infty$.
+For finitely many phases in distinct $P_0$-cosets, the
+vectors $\lambda(d(X))$ have Gram matrix tending to the
+identity, by the product calculation of
+Lemma~\ref{lem:apmany}. Hence
+\[
+ \mathbb L \sum_\lambda W_r(\lambda)\le1
+\]
+over any such finite list by Bessel, uniformly in $Y$.
+Therefore only countably many $P_0$-cosets meet
+$\{\lambda:\mathbb L W_r(\lambda)>0\}$. Let $B$ be their union.
+
+For every finite measure $\rho$ with $\rho(B)=0$ we claim
+\[
+                  \mathbb L\int W_r\,d\rho=0.
+\]
+On the union of positive-mass $P_0$-cosets, handle one coset
+at a time. On that coset the pseudometric
+\[
+      d(\lambda,\lambda')^2
+          =\sum_{p\in S}|\lambda(p)-\lambda'(p)|^2/p
+\]
+is separable, by subtraction of a fixed base phase and
+embedding in a weighted $\ell^2$ space. Its balls are Borel.
+Moreover $W_r$ is uniformly Lipschitz in this distance.
+Indeed the squared distance of the two unit vectors
+$\lambda(d(X)),\lambda'(d(X))$ up to a constant unit
+scalar is at most
+\[
+ 2\left(1-|\mathbb E_X(\lambda\bar\lambda')(d(X))|^2\right)
+        \le 4d(\lambda,\lambda')^2
+\]
+by the product formula, and the norm used to define $W_r$
+is unchanged by that scalar. Approximate the measure up to
+arbitrarily small mass by finitely many small balls with
+centres in that coset. This proves the claim on the coset,
+and hence on their countable union.
+
+For the remaining part, normalize to a probability if nonzero
+and draw $k$ independent phases from it. Almost surely they
+lie in pairwise distinct $P_0$-cosets, by Fubini. The Bessel
+bound above holds even with ordinary limsup in $r$.
+Integrating it by reverse Fatou bounds the limsup of the
+integral of $W_r$ by $1/k$ for every $k$. This proves the claim
+without interchanging an ultralimit and an integral.
+
+We next apply the observation to each collection of four rotated
+forms $Q_i$ in the Gaussian comparison of
+Theorem~\ref{thm:apflat}, on the corresponding fixed positive-area
+regions and grids at scale $N=2^r$. We seek vanishing in
+$\mathbb L$ of the average integral on every such collection
+when all tests are admissible and one, relabelled as the
+first, is orthogonal to $\mathcal C$.
+
+Repeat the fixed-cell approximations of
+Lemma~\ref{lem:apmany}, with tolerance $\delta>0$, considering
+bounded tests normalized by one. We use the large-prime lists
+for \emph{all} tests even if they charge single cosets.
+For clarity all choices of grids, cells, $M$ and $\theta$ may
+be made from countably many possibilities. Use rational
+$\delta,\theta$ and refine the normalized region using rational
+rectangles, discarding a small neighbourhood of the origin
+and zero directions. The cells then have fixed piecewise
+smooth boundaries. The large primes up to $C N^2$ with $C$
+a fixed integer can be split at successive squarings starting
+at $N^\theta$. Use the prescribed partitions with a common
+sufficiently large $l$ on these boundedly many intervals.
+Such a common choice is possible by the definition of
+admissibility, at any required accuracy after fixing
+$\theta$. Packing bounds the probability of encountering an
+exceptional prime by $O(\delta)$ on the original region, by
+choosing the accuracy sufficiently small.
+
+Record a finite array $e$ of counts of large prime factors
+with multiplicities by form, interval and symbol.
+The number of arrays is bounded independently of $r$.
+The array itself is arithmetic and independent of the tests.
+Use a default array for inputs with some large divisor outside
+$S$, already charged as exceptions. On each cell consider the
+joint distribution of this array and all the actual small
+marks. Replace the marginal law of the small marks by the
+independent model in Lemma~\ref{lem:apsmall}, preserving the
+conditional law of the array given the marks, with a default
+choice for null patterns. The total variation cost is unchanged
+by this common probability kernel. Since the formal model
+integrals are bounded by one, this costs $O(\delta)+o(1)$ in
+the correlation, independently of the number of arrays.
+
+For fixed cell and array take $X$ the small marks of the first
+form, $Y$ the remaining small marks, and $h_r(X,Y)$ the
+conditional probability of this array. These choices are
+independent of the system. The first model test has spectral
+multiplier
+\[
+         b_{1,e}(\xi)\,z_\xi(d(X)),\qquad |b_{1,e}|\le1 ,
+\]
+where $z_\xi$ is the completely multiplicative phase with
+prime values $z_p(\xi)$. The other model tests are clipped to
+the unit disk and fixed given $Y$ and $e$. Integrate first over
+$X$ with weight $h_r(X,Y)$. By Cauchy--Schwarz the squared
+absolute contribution of this array is at most
+\[
+                \int W_r(z_\xi)\,d\sigma_{F_1}(\xi).
+\]
+All discarded spectral mass, fixed-cell approximations, clipping
+and bad-input costs are as in Lemma~\ref{lem:apmany}.
+
+Take $\Gamma$ generated by $\mathscr P_S$ and all $B$ obtained
+from these countably many arithmetic choices, including all
+rotations, cells, arrays, distinguished slots, cutoffs, and
+partition indices. Then $\Gamma/\mathscr P_S$ is countable
+since $P_0\subseteq\mathscr P_S$. It defines a factor by
+Lemma~\ref{lem:apfactor} and the coset product property.
+If $F_1$ is orthogonal to it, then the image of its spectral
+measure under $\xi\mapsto z_\xi$ misses $B$, since
+$\xi/z_\xi\in\mathscr P_S$. By the observation the last
+bound averages to zero in $\mathbb L$. There are only
+finitely many arrays and cells at every fixed tolerance.
+Sending $\delta$ to zero proves the required vanishing.
+
+The Gaussian comparison now gives $J(F,G,H_0)=0$ when
+one endpoint is orthogonal to $\mathcal C$. Indeed take
+$\mathbb L$ of the squared Cauchy--Schwarz bound there.
+The off-diagonal averages vanish by the preceding argument,
+and the diagonal is $O(1/H)$ with $H$ arbitrarily large.
+Splitting each endpoint into its projection and remainder
+proves the joining formula, since the remaining slot can then
+also be projected by the factor property.
+
+Finally let $h=F_{\mathcal C}$ and
+$g=F_{\mathcal C\cap\mathcal G}$. If $F=1_E$ is avoiding then
+$J(h,h,h)=0$. Every positive-measure event $E'$ in
+$\mathcal C\cap\mathcal G$ has
+$J(1_{E'},1_{E'},1_{E'})>0$ by Corollary~\ref{cor:aploglower},
+since the logarithmic sum through $2^n$ is bounded above
+by a constant times the Ces\`aro average of the first $n$
+disk averages, by dyadic subdivision. The conditional union
+bound in Proposition~\ref{prop:apmass} thus gives
+$\mathbb P(h>0\mid\mathcal C\cap\mathcal G)\le2/3$,
+
+and $\|h-g\|_2^2\ge\|g\|_2^2/2$. The projection onto
+$\mathcal C\cap\mathcal G$ is the spectral projection onto
+$\Gamma\cap\mathscr G$, because $\Gamma$ consists of countably
+many $\mathscr P_S$-cosets. This proves the last assertion.
+\end{proof}
+
+\paragraph{Trivial witnesses.}
+In the special case where the partitions work with the trivial
+witnesses, one may replace $\mathscr P_S$ by $P_0$ in constructing
+$\Gamma$. The spectral multiplier for $P_0$ is the successive
+limit, first in $N$ and then in $M$, of
+$\left|\mathbb E\lambda(d(X))\right|^2$ for the independent
+marks above. It is the strong limit of positive unital averages
+by spectral integration and defines a factor by the Jensen and
+polarization argument of Lemma~\ref{lem:apfactor}. The circle
+argument there again gives all the coset product rules.
+Thus in this case even the exceptional list can use countably
+many $P_0$-cosets.
+

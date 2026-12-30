@@ -1,0 +1,113 @@
+\section{A direct uniform bound using finite frames}
+
+The product proof of the obstruction gives a lower bound depending
+only on the number of colours without any affine realization.
+The bound is much smaller than the Ramsey bound from that
+realization. This argument requires only the results through the
+exclusion of torsion.
+
+\begin{proposition}
+For every $r$ there is $c_r>0$ such that in every ergodic system
+and for every measurable $r$-colouring, every successive weighted
+joining assigns probability at least $c_r$ to monochromatic triples.
+\end{proposition}
+\begin{proof}
+Use the notation of Theorem~\ref{thm:obstruction}. Let
+$\delta_1=1/r$ and define
+$\delta_{j+1}=\delta_j^{2r}/(16r)$ for $j<r$.
+At each $b$ put the colour probabilities in decreasing order.
+There exists $t\in[r]$ such that the first $t$ probabilities are
+at least $\delta_t$ and the remaining sum is at most
+$\delta_t^{2r}/16$. Indeed if the remaining sum is larger, the
+next probability is at least $\delta_{t+1}$. Choose $D_0$ of measure
+at least $2^{-r}$ with a fixed such set $I$ of colours, and put
+$t=|I|$, $\delta=\delta_t$.
+
+Order the nonconstant lines by decreasing score
+$\sum_a|v_{a,k}(u)|^2$, enumerating only positive scores. Their
+sum is at most one by Bessel and the partition into colours. Use
+at most the first
+\[
+ M=\left\lceil (16r/\delta^{2r})^2\right\rceil
+\]
+lines. The residual $R_a$ in the product proof now satisfies
+$\|R_a\|_2\le 2/\sqrt M$ on a parameter with no off-diagonal
+match among these lines. Indeed the phase products for distinct
+matches are orthonormal by pair independence even as functions
+of $y_1$. For terms with a tail in one slot the coefficient in
+that slot has modulus at most $1/\sqrt M$, and summing squares
+in the other slot gives at most one. The product error in $L^1$
+is at most $2t/\sqrt M$, since both the truncated and full
+conditional probabilities have absolute value at most one.
+
+Pad the list by zeros when needed, including in the definition
+of $w$. Its norm is at most one by expanding the square norm and
+using Bessel separately for each colour. The unit ball in
+$\mathbb C^{(M+1)^t}$ has a partition into
+\[
+ L\le(1+4/\delta^t)^{2(M+1)^t}
+\]
+sets of diameter at most $\delta^t$, by a maximal
+$\delta^t/2$-separated set and the usual volume estimate.
+For $u_2,u_3$ over $D_0$ in the same part and with $b(u_1)\in D_0$,
+absence of an off-diagonal match therefore forces conditional
+monochromatic probability at least
+\[
+ \delta^{2t}/2-2t/\sqrt M-\delta^{2r}/16\ \ge\ \delta^{2t}/4 .
+\]
+Indeed the product of the $t$ conditional probabilities is bounded
+by the conditional probability for the colour at $y_1$ whenever
+it belongs to $I$. The remaining exception costs at most
+$\delta^{2r}/16$.
+
+We ensure such a region of controlled probability. Choose a
+positive-measure part over $D_0$ with measure at least $2^{-r}/L$.
+Restrict to finitely many types and finitely many families within
+each type, and then to finitely many labels within each resulting
+transport group, losing at most half the measure in total. This
+is possible by countability since each fibre list has length at
+most $M$. Here one uses Theorem~\ref{thm:connectedgroups} for
+\emph{finitely many} families of the same type simultaneously.
+Its proof is unchanged, taking the union of the finitely many
+components and their translates in $\Omega$, and choosing the
+identity neighbourhood to preserve and control all their
+representatives. Use Lemma~\ref{lem:reduceframe} separately on
+these finitely many groups before restricting the labels.
+
+Adjoin one uniform independent frame for each type on the span of
+the finite normalized orbits of all its retained labels in
+$\Sigma$. In this finite extension, label each position on the
+list by its type and its corresponding $z^{-1}v$ in the frame.
+For labels outside $\Sigma$ and for missing entries use distinct
+dummy symbols. The symbols in each list are distinct.
+By Proposition~\ref{prop:sigmamatch}, a match to a conjugate
+between two lists at slots 2 and 3 forces equality of the
+corresponding symbols, up to a null event. Here conjugation negates
+the label, cancelling the sign at slot 3.
+
+Assign independent random integers in $[M]$ to the symbols.
+At any point of the retained set the chance that each symbol on
+the list receives its own position number is $M^{-M}$. Fix an
+assignment for which the event $A'$ of this agreement within
+that set has measure at least
+$2^{-r-1}L^{-1}M^{-M}$. Two lists from $A'$ have no off-diagonal
+matches. No bound on the sizes of the frames was used.
+
+In the weighted joining of the finite extension the probability of
+$A'$ at slots 2 and 3 and $D_0$ at slot 1 is at least
+$\mu_B(D_0)\mu(A')^2$, writing $\mu$ here for the extended measure.
+Indeed apply Proposition~\ref{prop:independentB} and
+\eqref{eq:weighted} on each of its finitely many ergodic components
+as in the proof of Theorem~\ref{thm:quasirec}, and use Jensen's
+inequality. To use this estimate, project the region to the
+original parameter space. The event of having no off-diagonal
+match, together with the required cell and $D_0$ restrictions,
+is measurable there and its pullback contains this region almost
+surely. Hence its probability downstairs is at least as large.
+The asserted result follows with the minimum over $1\le t\le r$ of
+\[
+ \frac{\delta_t^{2t}}4\,2^{-r}
+       (2^{-r-1}L^{-1}M^{-M})^2 ,
+\]
+using the displayed upper bound for $L$ and the indicated $M$.
+\end{proof}

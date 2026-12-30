@@ -1,0 +1,435 @@
+\section{Three colours on compact abelian groups}\label{sec:affine}
+
+We prove a three-colour result that allows arbitrarily many distinct
+prime transformations and arbitrary translation parts. It will also
+apply to factors of such systems.
+
+\begin{theorem}[Affine actions]\label{thm:affine}
+Let $G$ be a compact metrizable abelian group with Haar probability
+$\mu$. Let $D$ act by affine automorphisms
+$T_q x=\rho_q x+c_q$ of $G$. For every measurable three-colouring
+$C$ of $G$ there exist $m>n\ge1$ such that
+\[
+ \mu\{x:C(T_{P_1}x)=C(T_{P_2}x)=C(T_{P_3}x)\}>0 .
+\]
+No ergodicity assumption is needed.
+\end{theorem}
+
+The proof uses the rigidity of cosets with pairwise independent
+projections. It is useful to distinguish ordinary characters of $G$
+from spectral phases on $D$ throughout.
+
+\subsection{Conditioning a finite family of translates}
+We first give a consequence of the analytic estimates, also valid
+outside the affine setting. A \emph{template} below is a fixed finite
+list of positive indices $Q_l=Q_l(m,n)$, up to signs and fixed positive
+rational factors, of the forms
+\[
+ AB,\qquad A^2+B^2,
+\]
+where $A,B$ are independent rational linear forms in $m,n$.
+Ignore the $O(N)$ exceptional pairs where a form vanishes. Use the
+square $m,n\le N$ or the triangle with the usual uniform measure.
+We call a pair of positions separated if the reduced ratio has
+at least one linear factor of multiplicity $1$ or $-1$, and at most
+one irreducible quadratic factor, to power $1$ or $-1$.
+
+\begin{lemma}\label{lem:template}
+For a separated pair $i,j$, bounded tests $U\perp\mathcal H$, $V$,
+and bounded $\mathcal H$-measurable $W_l$,
+\[
+ \mathbb E_{m,n}
+ \left|\int T_{Q_i} U\,T_{Q_j} V\prod_l T_{Q_l} W_l\,d\mu\right|^2
+ \longrightarrow 0 .
+\]
+\end{lemma}
+\begin{proof}
+Divide all indices by $Q_j$. Approximate the $W_l$ one at a time by
+finite sums of bounded tests on single cosets of $\mathscr P$,
+using Lemma~\ref{lem:Hfactor}. The errors are uniform in the parameters.
+For a single coset use Lemma~\ref{lem:finitecells} with $Q_l/Q_j$.
+Here are the minor changes for these templates. Clear fixed denominators
+and include all primes dividing the fixed determinants and coefficients
+in the cutoff. For primes above the cutoff the change of linear
+variables is invertible modulo $p,p^2$. The estimates for larger primes
+follow by putting the two forms in a box of side $O(N)$, counting with
+bounded multiplicity, and using the same lattice packing argument.
+The Archimedean ratios are homogeneous of degree zero and continuous
+away from finitely many rays. This proves the same cell approximation.
+The approximating vectors have the original supremum bound since they
+are averages of phase multiples of translates. One can therefore take
+a common refinement and multiply the approximations.
+
+On a cell the product of all the resulting scalar phases has modulus
+one. After discarding it the expression inside the absolute value is
+of the form $\langle T_{Q_i/Q_j} U,V_{N,C}\rangle$ with the second vector
+bounded in norm, uniformly in $N$. In fact the mean square tends to
+zero uniformly in such vectors, even without the cell indicator.
+Use the norm of
+\[
+ \mathbb E_{m,n} (T_{Q_i/Q_j}U)\otimes
+                    \overline{(T_{Q_i/Q_j}U)}
+ \quad\text{in }L^2(\mu\times\mu).
+\]
+It tends to zero by the argument of \eqref{eq:pairabsolute}.
+For clarity, \cite[Theorem 3.1]{FKM2} applies after cancelling common
+factors in the ratio. The distinguished line has aperiodic phase
+or its conjugate, the other distinct lines can carry powers of that
+phase, and any quadratic is irreducible. When there is no quadratic,
+use a constant test on the norm. This proves the lemma by summing
+over the fixed cells and sending the approximation errors to zero.
+\end{proof}
+
+Return to $G$. Its characters will be written multiplicatively as
+functions and additively when referring to the dual group.
+There is a closed subgroup $K\le G$ such that $\mathcal H$ is the
+factor $G/K$. In fact the $T_q$ translates of a character are characters
+times scalars. The spectral measure of a character is translated Haar
+measure on a closed subgroup of $\widehat D$. To see this, on the
+stabilizer of the character under the linear parts the scalar factors
+form a character, which extends to $D$, and the correlation is zero
+off the stabilizer by orthogonality. This is exactly the stated Haar
+formula. If any coset of $\mathscr P$ has positive measure for this
+spectral measure, the intersection of $\mathscr P$ with the compact
+subgroup has finite index there, since its disjoint translates have
+equal positive measure. Thus each character belongs to $\mathcal H$
+or is orthogonal to it. The former characters constitute a subgroup
+by Lemma~\ref{lem:Hfactor}. Take $K$ to be its annihilator and use
+completeness of the character basis.
+
+For each parameter pair in a template, take the law on $G^s$ of
+the $s$ translated points of a single Haar point. This is Haar measure
+on a coset of a closed subgroup. Take any weak limit of the
+\emph{distributions of these laws} as the size of the square or
+triangle tends to infinity. Such limits exist along subsequences by
+compactness. For almost every law $\lambda$ in any such limit we
+have the following facts.
+\begin{enumerate}
+\item The law is Haar on a coset, with marginals $\mu$. Indeed any
+weak limit of the individual laws has every Fourier coefficient either
+zero or of modulus one. The characters with coefficients of modulus
+one are constant almost surely and form a subgroup. Translating by
+a point of the support gives Haar measure on their annihilator.
+\item Given all $G/K$ coordinates $h_l$, the remaining law is Haar
+on a coset in the product of copies of $K$. For a separated pair
+its two coordinates are independent Haar points on their respective
+fibres. The first assertion is Haar disintegration under a group
+homomorphism. For the second use Lemma~\ref{lem:template} on the
+countable character bases of $G$ and $G/K$, taking either position
+as the one orthogonal to $\mathcal H$. This is exactly the conditional
+Fourier criterion for the product law.
+\item If $C$ is proper, every occurrence of a Pythagorean triple
+in the template obtained from independent forms $A,B$ and a common
+dilation has type $D_2$ almost surely. Indeed this follows from
+Theorem~\ref{thm:three} by the bounded multiplicity substitution used
+in the proof of Theorem~\ref{thm:asymexact}. A common dilation does
+not affect the probability.
+\end{enumerate}
+In these assertions tests which are products of fixed bounded
+measurable functions of individual coordinates pass through the weak
+limit. Approximate one test at a time in $L^1$ by bounded continuous
+functions, using the fixed marginals. This observation applies also to
+the $G/K$ coordinates.
+
+Choose a measurable section of $G\to G/K$, and write $f=\omega^C$
+on the fibre over $h$ as $f_h:K\to\{1,\omega,\omega^2\}$. These
+functions are balanced almost everywhere by Theorem~\ref{thm:three}.
+By continuous we mean having a continuous representative modulo
+Haar null sets. Such a representative has finite character support
+generating a finite subgroup of $\widehat K$. Indeed a continuous
+map to a finite set is unchanged by translations from a neighbourhood
+of zero, so factors through a finite quotient. The converse holds
+for a finite Fourier expansion taking these three values almost
+everywhere. All decisions here are measurable in $h$ by countability
+of the character basis.
+
+\subsection{A lemma on one coset}
+Let $\nu$ be Haar on a coset in $K^3$ with all three pair projections
+equal to the product of Haar measures. Suppose three measurable functions
+$f_1,f_2,f_3$ on $K$, taking cube-root values, satisfy
+\begin{equation}\label{eq:cosetD}
+ f_1(x_1) f_2(x_2) f_3(x_3)\ne1\quad \nu\text{-almost surely}.
+\end{equation}
+Write $\Gamma=\widehat K$ and let $L\le\Gamma^3$ be the triples of
+characters whose product is constant on the coset. Projection of $L$
+onto \emph{each single coordinate} is injective, since a relation
+on just two coordinates would violate pair independence. Hence each
+frequency has at most one match in the other two slots.
+
+\begin{lemma}\label{lem:coset}
+Under these assumptions:
+\begin{enumerate}
+\item Exactly two of the three functions cannot be discontinuous.
+\item If all are continuous, let $\Gamma_i\le\Gamma$ be generated
+by the Fourier support of $f_i$ and put $n_i=|\Gamma_i|$. The
+minimum of $n_1,n_2,n_3$ occurs at least twice. If all three equal
+$n$, on passing to these finite factors each pair of values in
+$\widehat{\Gamma_i},\widehat{\Gamma_j}$ determines the third
+factor value almost surely.
+\item If all are discontinuous, define
+\[
+ S_i=\{\chi:|\widehat f_i(\chi)|=\max_\psi|\widehat f_i(\psi)|\},
+ \qquad
+ U_i(x)=\prod_{\chi\in S_i}
+ \frac{\widehat f_i(\chi)}{|\widehat f_i(\chi)|}\chi(x).
+\]
+For balanced $f_i$, each $U_i$ is a nonconstant character times
+a phase. The product $U_1(x_1)U_2(x_2)U_3(x_3)$ is constant on the
+coset, and this constant is determined by \emph{any one} of the
+functions $f_i$ alone, independently of the other two and of the coset.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $g_i(x_i)=\mathbb E_\nu(f_j(x_j)f_k(x_k)\mid x_i)$.
+By the matching observation its Fourier series has terms indexed by
+$L$ with coefficients, up to phases, $\widehat f_j(\chi_j)
+\widehat f_k(\chi_k)$ at $-\chi_i$. Their absolute sum is at most 1
+by Cauchy--Schwarz. This expansion follows first for characters,
+then by $L^2$ approximation and independence of $x_j,x_k$.
+Thus $g_i$ is continuous. Almost everywhere
+\[
+ \Re(f_i g_i)=-1/2,\qquad |g_i|\le1.
+\]
+The possible $g_i$ lie on the three closed edges of the triangle
+with vertices $1,\omega,\omega^2$, each edge specifying $f_i$ except
+at a common endpoint. If $g_i$ never attains a vertex, compactness
+gives a continuous representative for $f_i$.
+Hence if $f_i$ is discontinuous, equality holds in the absolute sum
+bound. Every frequency in the supports of $f_j,f_k$ must then be
+matched, and their matched absolute coefficients must agree.
+Two discontinuous functions would therefore force the third to have
+the same infinite support size, proving part 1.
+
+For part 2 project to the three finite factors, of sizes $n_i$.
+The annihilator of the resulting coset is
+$L'=L\cap(\Gamma_1\times\Gamma_2\times\Gamma_3)$.
+Its three projections have the same size $m\le\min_i n_i$.
+Condition on the three factors generated by these projections.
+The remaining variables are conditionally independent, since the
+product of the three annihilators of the projections is contained
+in the subgroup underlying the coset. If two functions were not
+measurable on their respective smaller factors, with positive probability
+both would have at least two conditional values, by independence
+of those two smaller factors. Two subsets of $\mathbb F_3$ of size
+at least two add to the whole field, contradicting \eqref{eq:cosetD}.
+Thus at least two functions are measurable on the smaller factors.
+By the definition of $\Gamma_i$ those two $n_i$ equal $m$. If all
+three agree, the characters of any one factor are determined by
+the other two values, giving the claimed determinism.
+
+
+For part 3 equality in all three coefficient bounds matches the
+entire supports with equal magnitudes. Use the compact group
+$J=\widehat L$ and the three surjections $K\to J$ dual to the
+coordinate injections of $L$. Each $f_i$ descends to $J$, since all
+its frequencies occur in the corresponding projection of $L$.
+In these coordinates the conditional law is simply
+\[
+ y_1+y_2+y_3=t,\qquad y_1,y_2\text{ independent Haar on }J
+\]
+for some $t\in J$, by the character criterion. We keep the same
+notation for the descended functions. They remain discontinuous.
+
+For a discontinuous finite-valued function there is a point $x_0$
+in the essential closures of at least two of its colour classes.
+Here essential closure means that every neighbourhood meets the
+class in positive measure. Otherwise the finitely many closed
+essential closures partition the group into clopen sets. At such
+a point for $f_1$, continuity forces $g_1(x_0)$ to be the common
+vertex of the corresponding edges. Since the convolution defining
+$g_1$ is continuous, the product
+$f_2(y) f_3(t-x_0-y)$ is this constant almost everywhere, by equality
+in the triangle inequality. Applying the argument at each position
+and composing two of the resulting reflections shows that all three
+functions are translates of a single function $F$ times cube roots
+of unity. We may take $F$ to be any of the three.
+
+The same observation shows that a translate of $g_1$ times a cube
+root of unity is the autocorrelation of $f_3$, possibly with the
+argument negated. Consequently
+\[
+ V(x)=\int f_3(y+x)\overline{f_3(y)}\,dy
+     =\sum_\chi |\widehat f_3(\chi)|^2\chi(x)
+\]
+lies on the boundary of the same triangle everywhere. The boundary
+has the equation $1-3|V|^2+2\Re(V^3)=0$, by multiplying the three
+affine equations for the sides. The integral of $V^3$ is nonnegative
+by its absolutely convergent expansion. Therefore
+\[
+ \tfrac13\le\int |V|^2=\sum_\chi|\widehat f_3(\chi)|^4
+ < \max_\chi |\widehat f_3(\chi)|^2 .
+\]
+The strict inequality follows since the support is infinite and the
+sum of squared magnitudes is 1. Thus each $S_i$ has at most two members.
+Its character sum is nonzero. For a singleton this is balance.
+If two distinct members were negatives, their contribution to
+$\int f_i^2=\sum_\chi\widehat f_i(\chi)\widehat f_i(-\chi)=0$
+would have modulus $2\max|\widehat f_i|^2>2/3$, exceeding the total
+remaining bound $1-2\max|\widehat f_i|^2$. This proves the assertion
+about $U_i$.
+
+We spell out why the constant in part 3 is intrinsic. For a single
+discontinuous $F$ put $s=|S_F|$ and write $U_F=c_F\chi_F$.
+Consider any $b\in\{1,\omega,\omega^2\}$ and $t'\in J$ with
+\begin{equation}\label{eq:canonicalphase}
+ b F(x)F(y)F(t'-x-y)\ne1 \quad\text{for Haar-a.e. }(x,y).
+\end{equation}
+The number
+\begin{equation}\label{eq:intrinsic}
+ b^s c_F^3\chi_F(t')
+\end{equation}
+is the same for all such choices. In fact fix a point in two essential
+closures for $F$ as above. At that point $x_0$ the function
+$bF(y)F(t'-x_0-y)$ must be the unique vertex specified by those
+two colours, almost everywhere in $y$. Comparing two choices shows
+that $bF(t'+z)$ is the same function of $z$ for both. Comparing its
+top Fourier coefficients proves equality in \eqref{eq:intrinsic}.
+
+Write $f_i(y)=b_i F(y+d_i)$. Then
+$b=\prod b_i$, $t'=t+\sum d_i$ work in \eqref{eq:canonicalphase},
+and the product of the three $U_i$ on the coset is exactly
+\eqref{eq:intrinsic}. Since we can use any of the $f_i$ as $F$, the
+constant depends on each one alone. This description also works on
+the original $K$, by lifting $t'$ through the relevant surjection.
+In particular it is independent of the identification with $J$.
+\end{proof}
+
+The intrinsic constant, denoted by $\Phi(F)$, is measurable as a
+function of $F$ on its domain in $L^2(K)$. Indeed the probability
+of equality to 1 in \eqref{eq:canonicalphase} for cube-root-valued
+$F$ is jointly continuous in $F,t'$ for each $b$, by translation
+continuity and the fixed Haar marginals. The zero set in the compact
+parameter space can therefore be detected by taking infima over a
+countable dense set. Take approximate minimizers from this set with
+error tending to zero. Whenever a solution exists, compactness and
+uniqueness of the value \eqref{eq:intrinsic} give convergence to that
+value. The top coefficients themselves are measurable by countability.
+One can assign a fixed default value elsewhere.
+
+\subsection{Applying the coset lemma}
+We now prove Theorem~\ref{thm:affine} by contradiction. Suppose that
+$C$ is proper. In the basic three-position template all pairs are
+separated. Thus for almost every limiting law and almost every base
+triple $(h_1,h_2,h_3)$ the coset lemma applies to $f_{h_i}$.
+Consequences that are statements about the three individual base
+variables also hold for the weighted limiting base law
+\begin{equation}\label{eq:baselaw}
+ \int U_{\mathcal I}\,V_{\mathcal F}\,W_{\mathcal F}\,d\mu
+\end{equation}
+on tests $U(h_1)V(h_2)W(h_3)$. In particular this holds for the
+events below, which use countably many individual tests. To justify
+the transfer, a nonnegative probability with unweighted mean tending
+to zero still has weighted mean tending to zero for every fixed
+choice of the outer parameters, by domination by a fixed multiple
+of an enlarged triangular average. Then apply Theorem~\ref{thm:weighted}.
+This argument avoids any assumption of convergence for the unweighted
+triple average.
+
+If $D_0$ is the event that the fibre function is discontinuous, the
+pattern $D_0^c,D_0,D_0$ has zero probability by part 1. Under
+\eqref{eq:baselaw} its probability is at least
+\[
+ \int(1-d)d^2\,d\mu,\qquad d=\mathbb E({\bf1}_{D_0}\mid\mathcal I),
+\]
+by conditional Jensen. Hence $D_0$ is invariant modulo null sets.
+In particular in each of the limiting laws all three base points
+have the same status. On $D_0$, the three intrinsic constants are
+equal by part 3. Applying \eqref{eq:baselaw} to their squared pair
+difference, with the invariant indicator inserted, shows that
+$\Phi(f_h)$ is invariant there.
+
+On $G$ define a phase $U$ on each discontinuous fibre by $U_{f_h}$
+times a measurable cube root of $\overline{\Phi(f_h)}$, and put
+$U=1$ elsewhere. In every limiting law for the basic template the
+product of its three values is 1 almost surely. By compactness and
+the approximation observation above, this gives
+\[
+ \lim_N \mathbb E_N\int
+ |(T_{P_1}U)(T_{P_2}U)(T_{P_3}U)-1|^2\,d\mu=0 .
+\]
+Theorem~\ref{thm:asymexact} on the group of measurable phases forces
+$U$ to be invariant. Indeed use $F=G=U,H=\overline U$ in multiplicative
+notation. In additive notation comparing $H=-F$ at all rational
+dilations gives $2\ell(q^2)$ constant in $q$, so $\ell=0$ by additivity
+(or uniqueness of the polynomial expansion). Invariant functions
+belong to $\mathcal H$ and are constant on almost every $K$ fibre.
+By part 3 of the coset lemma, $D_0$ is null.
+
+Thus almost every $f_h$ is continuous. Put
+$n(h)=|\langle\operatorname{supp}\widehat f_h\rangle|$, a finite
+integer at least 3 by balance. Part 2 excludes the pattern
+$n(h_1)\le l<n(h_2),n(h_3)$ for any integer $l$. By
+\eqref{eq:baselaw}, with $d_l=\mathbb E({\bf1}_{n>l}\mid\mathcal I)$,
+we get $\int(1-d_l)d_l^2=0$ for every $l$. Thus $n$ is invariant.
+Fix one value $n_0\ge3$ occurring with positive probability.
+For each $h$ with $n(h)=n_0$ record the point of the finite factor
+of $K$ generated by the Fourier support of $f_h$, labelled by
+$[n_0]$. This can be done measurably since only countably many
+subgroups occur.
+
+
+\subsection{A finite-state version of the cycle}
+Use the four ordered triples $(a_i,a_{i+1},c_i)$ of
+Lemma~\ref{lem:cycle}, indexing $i$ modulo 4. Set
+\[
+ H_i=46800\,a_i/(a_{i+1}c_i),\qquad
+ H'_i=46800\,a_{i+1}/(a_i c_i).
+\]
+These are positive integers with $\sum_i(H'_i-H_i)=42$.
+Take integral offsets $r_i$ satisfying
+\[
+ r_{i+1}-r_i=H_i-H'_i+\delta_i,\qquad
+ (\delta_0,\delta_1,\delta_2,\delta_3)=(10,10,11,11),
+\]
+which is possible since the right sides sum to zero. With
+$A_t=u+(t/46800)v$ let the indices
+\[
+ Y_i(t)=\left|\frac{A_t^2-v^2/a_i^2}{2/a_i}\right|
+\]
+refer to the two-leg expressions in the cycle proof. All distinct
+$(i,t)$ give distinct unordered pairs of lines by their midpoint
+and separation, hence are pairwise separated in the sense of
+Lemma~\ref{lem:template}.
+
+Choose an integer $B_0$ exceeding all $2H'_i,2H_i+\delta_i$.
+Form a finite template of the $Y_i(t)$ with
+$-B_0\le t-r_i\le J$, for a large integer $J$. For each $i$ and each
+$1\le l\le J$ put $t=r_i+l-H'_i$. Include also the common hypotenuse
+index
+\[
+ Z_i(t)=\frac{A_t^2+v^2/c_i^2}{2/c_i}
+\]
+of the two triples with leg pairs
+\[
+ \big(Y_{i+1}(t+H_i),\,Y_i(t-H'_i)\big),\qquad
+ \big(Y_{i+1}(t-H_i),\,Y_i(t+H'_i)\big).
+\]
+These are the two reflected decompositions in \eqref{eq:rotation}.
+They use independent rational linear forms and all pairs within
+either triple are separated.
+
+Take a limiting law for this template and condition on the entire
+list of base points. Almost surely the invariant value $n(h)$ is
+common to all positions and equals $n_0$ on an event of positive
+probability. On this event the finite labels at all the $Y_i(t)$
+are uniform on $[n_0]$ and pairwise independent by
+Lemma~\ref{lem:template}. At each of the indicated triples any two
+labels determine the third by part 2 of the coset lemma, applied to
+the corresponding three-coordinate marginal of the conditional coset.
+The determining functions can be different at every occurrence.
+
+The label at $Y_i(r_i+l)=Y_i(t+H'_i)$ is therefore determined by
+the other three leg labels, by first finding $Z_i(t)$.
+The levels of the three inputs, measured by subtracting the offset
+of their own sequence, are
+\[
+ l-\delta_i,\qquad l-2H'_i,\qquad l-\delta_i-2H_i .
+\]
+All are strictly earlier, and none is below $-B_0$.
+Thus every label is a function of at most $4(B_0+1)$ initial
+labels. There are at most $n_0^{\,n_0^{\,4(B_0+1)}}$ such functions
+to $[n_0]$. Taking $J$ larger forces two of the pairwise independent
+uniform labels to agree almost surely under the conditional law,
+a contradiction. This finishes the proof of Theorem~\ref{thm:affine}.
+
