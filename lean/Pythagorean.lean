@@ -6,3 +6,5 @@ import Pythagorean.Correspondence
 import Pythagorean.Ergodic
 import Pythagorean.ErgodicCorrespondence
 import Pythagorean.Energy
+import Pythagorean.Palette
+import Pythagorean.Geometry

@@ -21,3 +21,9 @@ import Pythagorean
 #print axioms Pythagorean.partitionRegular_iff_ergodic
 #print axioms Pythagorean.Reference.second_moment
 #print axioms Pythagorean.Reference.projected_bound
+#print axioms Pythagorean.Reference.positive_piece
+#print axioms Pythagorean.Reference.positive_palette
+#print axioms Pythagorean.Reference.phase_sample
+#print axioms Pythagorean.Reference.twist_cancel
+#print axioms Pythagorean.Reference.phase_geometry
+#print axioms Pythagorean.Reference.positive_cell

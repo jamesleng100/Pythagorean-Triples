@@ -22,9 +22,15 @@ jobs:
         with:
           lake-package-directory: lean
           auto-config: 'false'
-          build: 'true'
-          use-mathlib-cache: 'true'
+          build: 'false'
+          use-mathlib-cache: 'false'
           use-github-cache: 'false'
+      - name: Download Mathlib cache with one retry
+        working-directory: lean
+        run: lake exe cache get || lake exe cache get
+      - name: Build the Lean library
+        working-directory: lean
+        run: lake build
       - name: Inspect theorem dependencies
         working-directory: lean
         run: lake env lean Check.lean
