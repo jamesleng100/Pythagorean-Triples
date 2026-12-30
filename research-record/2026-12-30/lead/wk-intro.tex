@@ -1,0 +1,107 @@
+% 2026-12-30. A realization theorem for weak limits.
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype}
+\usepackage{enumitem,xcolor,hyperref}
+\definecolor{deepblue}{HTML}{184975}
+\hypersetup{colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+ pdftitle={Arbitrary commuting sequences in ordinary Pythagorean averages}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\one}{\mathbf1}
+\newcommand{\N}{\mathbb N}
+\newcommand{\T}{\mathbb T}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\Etri}{\mathbb E_N}
+\newcommand{\susp}{\widetilde X}
+\title{Arbitrary commuting sequences in ordinary Pythagorean averages}
+\author{Research draft prepared with OpenAI Codex}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We embed any sequence of commuting invertible probability
+transformations into the ordinary Pythagorean correlation with
+one input constant. The compressed weak limits are exactly
+the weak limits of the given sequence multiplied by scalars
+in $[0,1]$. The multiplicative action has spectrum supported
+on characters pretending to one. For a specified hypotenuse
+input, cancellation against all partners, even in mean square,
+is equivalent to weak convergence to zero along the original
+sequence. This gives a limitation on evaluating the remaining
+weak limits in inverse theorems for the ordinary average.
+We also realize arbitrary small intervals of limiting values
+using one balanced set with pairwise independent translates.
+In that construction three translates are jointly independent
+away from the Pythagorean relation.
+\end{abstract}
+
+\section{The realization}
+
+Let $(V_j)_{j\ge1}$ be the Koopman operators of any sequence
+of commuting invertible measure-preserving transformations of
+a standard probability space $(X,\mu)$. Write $\mathcal C(V)$
+for their weak operator cluster set as $j\to\infty$. We use
+inner products linear in the first variable. For a probability
+action $T$ of $D=\Q_{>0}^\times$ let
+\[
+    C_{m,n}(F_1,F_2,F_3)=\int_\Omega
+         T_{2mn}F_1\,T_{m^2-n^2}F_2\,T_{m^2+n^2}F_3\,d\lambda
+\]
+and write $\Etri$ for the uniform average on $1\le n<m\le N$.
+By invariance the first two times can be replaced by
+\[
+              s=\frac{2mn}{m^2+n^2},\qquad
+              t=\frac{m^2-n^2}{m^2+n^2}
+\]
+with the third time replaced by one.
+
+
+\begin{theorem}\label{thm:wkmain}
+There are a standard probability space $(\Omega,\lambda)$,
+an action $T$ on it and linear maps $J,K:L^2(X)\to L^2(\Omega)$,
+bounded also on $L^\infty$, with $K$ an isometry on $L^2$,
+such that the following hold.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The spectral measures of $T$ are carried by
+$\{\chi\in\widehat D:\sum_p|\chi(p)-1|^2/p<\infty\}$.
+If the joint action of the $V_j$ is ergodic, $T$ can be
+taken ergodic.
+\item The weak operator cluster set of
+$K^*(\Etri T_s)J$ is
+\begin{equation}\label{eq:wkcluster}
+                 \{aB: 0\le a\le1,\ B\in\mathcal C(V)\}.
+\end{equation}
+The same is true for $t$. In particular for bounded $f,g$,
+\begin{equation}\label{eq:wkexact}
+   \limsup_N\big|\Etri C_{m,n}(Jf,1,\overline{Kg})\big|
+            =\limsup_j|\langle V_j f,g\rangle|.
+\end{equation}
+\item For each bounded $g$ the following are equivalent.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $V_j^*g\rightharpoonup0$.
+\item $\Etri |C_{m,n}(F_1,F_2,\overline{Kg})|^2\to0$
+for all bounded $F_1,F_2$.
+\item $\Etri C_{m,n}(F_1,F_2,\overline{Kg})\to0$
+for all bounded $F_1,F_2$.
+\end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+Thus even deciding individual hypotenuse cancellation on
+pretentious systems includes the weak convergence question
+for arbitrary subsequences of powers of a transformation.
+We use the common real displacement from
+\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/main/sections/sigma-examples.tex}{the single-flow example}
+in countably many directions. We give the proof independently.

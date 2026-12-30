@@ -2,6 +2,20 @@
 
 **Research draft, 30 December 2026.** These are proposed results from short papers and the [full manuscript](pythagorean-triples.pdf). The [work log](work-log.md) records internal checks. Independent verification is still needed. The [short finite-colour proof](finite-colours.pdf) uses a different, weighted average and does not rely on these new claims.
 
+## Arbitrary commuting sequences
+
+The [realization theorem](commuting-sequences.pdf) ([TeX](commuting-sequences.tex)) explains one difficulty in evaluating weak operator limits. Take any commuting sequence of invertible probability transformations with Koopman operators $V_j$. Theorem 1.1 constructs a multiplicative action all of whose spectrum pretends to one. It gives fixed maps $J,K$ with
+
+$$
+ \limsup_N\left|\mathbb E_{1\le n<m\le N}\int T_{2mn}Jf\cdot
+                   T_{m^2+n^2}\overline{Kg}\right|
+          =\limsup_j|\langle V_j f,g\rangle|.
+$$
+
+For the hypotenuse input $\overline{Kg}$, vanishing against all bounded partners in either scalar problem is equivalent to $V_j^*g\rightharpoonup0$. The construction uses successive small shifts on primes congruent to three modulo four, whose weighted means can be prescribed and whose fluctuations have small summable first moments. Suspension gives the desired transformations at integer displacements. Section 5 identifies connected weak cluster sets exactly.
+
+In Section 6 one event of measure $1/2$ suffices, with all three pair averages tending to $1/4$. In Section 7 a different construction makes independence exact at all distinct pairs and all non-Pythagorean triples. Corollary 7.2 gives a set of integers with these intersection densities on a single multiplicative Følner sequence. The cluster interval for the ordinary averages of triple densities can be any closed subinterval of $[0.124,0.126]$. This varies the all-in-one-set count. The sum for that set and its complement remains $1/4$.
+
 ## Individual inputs and pairs
 
 The [12-page paper](individual-inputs.pdf) ([TeX](individual-inputs.tex)) is the most direct statement of the proposed spectral tests. The proofs depend on the earlier reductions listed below. They concern the ordinary scalar correlation $C_{m,n}$ on the triangle $1\le n<m\le N$, with the legs in slots 1 and 2. The scalar mean square is the average of $|C_{m,n}|^2$.

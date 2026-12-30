@@ -161,3 +161,82 @@ only on $S$ and of modulus one can then give
 assertion. In particular the sum over $T$ in
 \eqref{eq:hmcutlarge} is always $o(1)$ for the grids in use.
 
+
+\subsection*{Removing the single sum and testing each residue}
+
+First take $x=m',y=n'$ in $[N]$ with both integers in the
+same class $a$ modulo $L$, prime to $L$, where $L$ is
+supported on the primes through $j$ and contains all of
+them, including $4$ as a divisor. Then $U_{\le j}=0$ and
+\eqref{eq:hmcutlarge} gives $\Theta_j(m'+n')=o(1)$.
+This works for any sequence of such classes and moduli.
+
+Consequently $\Theta_j(S)=o(1)$ on all the grids needed below.
+Here are precise comparisons. We take $x=A m,y=B n$ with
+$m,n$ in fixed intervals of length comparable to $N$,
+\[
+              cN\le S\le N/2
+\]
+for some $c>0$. Fix the small-prime part
+$R=\prod_{p\le j}p^{v_p(S)}$ independently of $j$, and take
+$Q$ so that $L=Q/R$ contains all small primes and $4$.
+Then $S/R$ runs in a fixed unit class $a\bmod L$.
+For each possible $S$ set $S'=2S/R\le N$.
+Its weight for the preceding pair $(m',n')$ with
+$m'+n'=S'$ is at least a constant times $L/(RN)$,
+since there are $S'/L+O(1)$ such pairs. The original weight
+of this $S$ is $O(Q/N)$ by choosing $m$, which determines $n$.
+The comparison costs a bounded factor independent of $j$,
+as $Q=RL$ and $R$ is fixed. The map $S\mapsto S'$ is injective
+and $\Theta_j(S')=\Theta_j(S)$, giving the conclusion.
+
+Fix $p,k$ and $h=A/B\equiv1\bmod p^{k+c_p}$ in lowest terms.
+Choose a $p$-adic unit $r\equiv-1\bmod p^{k+c_p}$ with
+$r,hr$ both different from $-1$. Take the ratio $m/n$ in
+a fixed small neighbourhood of $r$ at this prime with $n$
+a unit. This fixes the finite valuations of $m+n$ and
+$Am+Bn$ there. For the other primes $q\le j$ prescribe
+$m,n$ so that $m+n$ and $Am+Bn$ are both units. One can take
+both $m,n$ units and avoid the at most two forbidden ratios for
+$q\ge5$. At $q=2,3$ take $v_q(n)=0$ and $v_q(m)$ sufficiently
+large and fixed if $q\nmid B$. If $q\mid B$, take $m$ a
+unit and $v_q(n)>0$.
+In all cases the small input valuations have fixed finite
+support. Take $m,n$ in a sufficiently small fixed dilate of
+$[N/2,N]$ for the two sum bounds above.
+
+Apply \eqref{eq:hmcutlarge} and the conclusions about its
+extra terms to both $d=m/n$ and $hd$. Only the prime $p$
+remains in either small-prime sum. At each ratio the reduced
+denominator has a fixed $p$-valuation $k'\ge k$.
+The remaining term lies in a fixed finite subgroup of the
+circle and tends to zero in successive probability. Thus with
+probability tending to one it vanishes, which means
+$\chi_{p,k'}$ vanishes at the indicated ratio. By compatibility
+$\chi_{p,k}$ vanishes at both ratios for some sample, and
+therefore at $h$. This proves vanishing on the positive
+congruence class. Taking one of the good ratios congruent
+to $-1$ gives vanishing on all of $H_{p,k}$.
+\end{proof}
+
+\begin{corollary}\label{cor:hmcut}
+In Theorem~\ref{thm:hmlocal}, take two independent ergodic
+components. Subtract their constant residues of $B_{d,p}$
+on $H_{p,k}$ to obtain the maps $\chi_{p,k}$ above.
+Suppose \eqref{eq:hmcut} holds for almost every component pair,
+allowing pair-dependent choices. Then the pointwise conclusion
+\eqref{eq:hmrigid} holds on the original system.
+\end{corollary}
+
+\begin{proof}
+Take a subsequence with $\sum_N D_N(\alpha)<\infty$ along
+that subsequence. The phase of the difference between two
+independent copies at $d=m/n$ is exactly $U(d)$ for their
+component pair. Fubini and the mean squared error formula in
+Theorem~\ref{thm:hmaverage} give convergence to zero in
+probability for almost every such pair. Apply
+Theorem~\ref{thm:hmcut} to each pair. Hence the difference
+at every fixed ratio vanishes almost surely, which gives
+the required determinism.
+\end{proof}
+

@@ -1,0 +1,114 @@
+% Verification worker, 2026-12-30 12:23 UTC.
+% May follow the proof of thm:wkmain in commuting-sequences.tex.
+\section{An exact realization for connected cluster sets}
+\label{sec:wkconnected}
+
+For fixed bounded maps $J,K$ the weak operator cluster set
+of $K^*(\Etri T_s)J$ is necessarily connected. In fact adjacent
+averages differ by $O(1/N)$ in operator norm, since the new row
+has relative size $O(1/N)$. On a bounded operator ball the weak
+operator topology is compact metrizable, and any sequence there
+with distances between successive terms tending to zero has
+connected cluster set. Otherwise it eventually stays in the
+union of two separated neighbourhoods of the two parts, while
+visiting both infinitely often. The same applies to $t$.
+
+\begin{theorem}\label{thm:wkconnected}
+If $\mathcal C(V)$ is connected, one can obtain all conclusions
+of Theorem~\ref{thm:wkmain} with \eqref{eq:wkcluster} replaced
+by $\mathcal C(V)$ itself. In general one can instead obtain
+the set
+\begin{equation}\label{eq:wksegments}
+ \big\{(1-u)B+uC:0\le u\le1,\ (B,C)\text{ a joint weak operator
+ cluster point of }(V_j,V_{j+1})\big\}.
+\end{equation}
+Here $K$ may be the natural inclusion into a suspension and
+$\|J\|_{L^p\to L^p}$ may be taken arbitrarily close to one
+for $p=2,\infty$.
+\end{theorem}
+
+\begin{proof}
+First consider \eqref{eq:wksegments}. Set $V_0=1$ and suspend
+the commuting transformations with operators
+$W_j=V_{j-1}^*V_j$ for $j\ge1$. They generate the original group.
+Use $G'$ alone, the suspension action $R$ and inclusion $I$
+from Section 3, now with the increments $W_j$.
+Use the construction of Lemma~\ref{lem:wkroute} with the path
+\[
+             0,\quad e_1,\quad e_1+e_2,\quad
+                    e_1+e_2+e_3,\quad\ldots .
+\]
+The proof works without change since each axis has just one
+segment. We obtain density in $G'$, mesh tending to zero,
+and the same spectral and ergodicity conclusions by the
+argument of Section 3. Let $Z\in G'$ have the common marginal
+law from Lemma~\ref{lem:wknoise}. Put
+\[
+            B'=\E R_Z,\qquad A'=I^* B'I,\qquad
+            K=I,\quad J=I(A')^{-1}.
+\]
+As before $A'$ is arbitrarily close to the identity in
+operator norm on both indicated spaces, by the choice of
+$\sum_j\eta_j$. The limit formula \eqref{eq:wkconv} now
+uses $R_{z_N}B'$ as its main term.
+
+Write $z_N=\sum_{i\le j}e_i+u e_{j+1}$ with $0\le u\le1$.
+We claim that uniformly in $u$,
+\begin{equation}\label{eq:wkcarry}
+     \big\| I^* R_{z_N}B'I
+                 -\big((1-u)V_j+u V_{j+1}\big) A'\big\|_{2\to2}
+                          \longrightarrow0 .
+\end{equation}
+For a fixed vector $x\in G'$ having $x_{j+1}=0$, the
+compression $I^* R_{z_N+x} I$ equals
+\[
+             \big((1-u)V_j+u V_{j+1}\big) I^*R_x I .
+\]
+Indeed the first $j$ integer increments telescope to $V_j$,
+and the next carry is independent of all the other carries,
+with probability $u$ of applying $W_{j+1}$. For general $x$
+delete $x_{j+1}$ in both compressions. Under the same uniform
+coordinates the affected carry changes with probability at
+most $|x_{j+1}|$ in each, so this comparison costs at most
+$4|x_{j+1}|$ in operator norm. Take expectations at $x=Z$
+and use $\E|Z_{j+1}|\ll\eta_{j+1}\to0$.
+This proves \eqref{eq:wkcarry}.
+
+
+Consequently the compressions for either leg agree with
+$(1-u)V_j+uV_{j+1}$ up to a strongly vanishing error.
+Compactness and the vanishing mesh give precisely
+\eqref{eq:wksegments}. The supremum of any absolute matrix
+coefficient on this set equals its supremum on $\mathcal C(V)$,
+since it is convex on every segment and every original cluster
+point occurs at an endpoint. Thus \eqref{eq:wkexact} holds.
+
+For part (iii), if $V_j^*g\rightharpoonup0$ then
+$R_{z_N}^*Ig\rightharpoonup0$. In fact the latter vector
+takes the value $V_j^*g$ or $V_{j+1}^*g$ according to the
+single carry at coordinate $j+1$. On any fixed cylinder test
+that coordinate is eventually independent of the test, giving
+the claim by density. The tightness proof at the end of
+Theorem~\ref{thm:wkmain} now applies verbatim.
+
+Finally, if $\mathcal C(V)$ is connected, permute the terms
+so that successive distances tend to zero in a metric for
+the weak operator topology on the unit ball. To see that this
+is possible, each point of $\mathcal C(V)$ has infinitely many
+terms in every neighbourhood, and the distances of the original
+terms to this set tend to zero. At stage $k$ first append the
+least unused index. Then connect a nearest cluster point of
+this term to a nearest cluster point of the new least unused
+index by a finite chain in $\mathcal C(V)$ with steps below
+$1/k$. Such a chain exists since chain components at a fixed
+scale are relatively open and closed. Approximate every point
+of the chain to within $1/k$ by a fresh term, reserving the
+new least unused index for the start of the next stage.
+This exhausts all indices and the successive distances tend
+to zero, including at the joins between stages. The permutation
+preserves all weak cluster points and the weak convergence
+test in (iii). Every joint limit of consecutive terms in
+the new order is on the diagonal, which proves the connected
+case.
+\end{proof}
+

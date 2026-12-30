@@ -1,0 +1,148 @@
+% 2026-12-30. Exact pair independence and vanishing off the conic.
+\section{Exact independence away from Pythagorean triples}
+\label{sec:wkexact}
+
+A quadratic action on a compact group gives a second construction.
+Here we drop the requirement on the spectrum of the whole action
+and strengthen the independence conclusion. The system carrying
+the given coefficients still satisfies (i) of
+Theorem~\ref{thm:wkmain}.
+
+\begin{theorem}\label{thm:wkexact}
+For every sequence $(V_j)$ as above there is a probability
+action of $D$ on which, for every pair of real functions
+$|f|,|g|\le1$, there is a single event $E$ of probability
+$1/2$ with the following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item All distinct translates of $E$ are pairwise independent.
+Every three distinct translates are jointly independent unless
+their three times form a Pythagorean triple in some order.
+\item The cluster set of the ordinary triple averages
+$\Etri\int(T'_s\one_E)(T'_t\one_E)\one_E$ is
+\begin{equation}\label{eq:wkexactinterval}
+     \frac18 + \delta_0
+      \big[\liminf_j\langle V_j f,g\rangle,\
+                        \limsup_j\langle V_j f,g\rangle\big],
+        \qquad \delta_0=1/1000.
+\end{equation}
+\end{enumerate}
+The action can be taken ergodic if the original joint action is.
+\end{theorem}
+
+\begin{proof}
+Use the construction of Theorem~\ref{thm:wkconnected} with
+the given order and $\|J\|_{\infty\to\infty}\le1.001$, $K=I$.
+All maps preserve real functions. On this system put
+$F_1=Jf,\ F_2=1,\ F_3=Kg$. Adjoin four independent Haar
+coordinates $y_{ab}$ in the compact group
+$L=\widehat{(\Q,+)}$, indexed by $a,b\in\{-1,1\}$.
+At time $d$ act by $y\mapsto d^2 y$. Write $e_q(y)=y(q)$
+in multiplicative circle notation. Set $\zeta=\exp(\pi i/4)$, $H=\sqrt[3]{2000}$
+and define
+\[
+      A_{ab}=\zeta(a F_1+b F_2)+i ab F_3,\qquad
+      G=\frac{1}{H}\sum_{a,b}
+              \big(e_1(y_{ab}) A_{ab}
+                    +\overline{e_1(y_{ab}) A_{ab}}\big).
+\]
+Then $G$ is real, has mean zero and $|G|\le1$. Indeed if
+$|F_1|\le1$, convexity bounds $\sum_{a,b}|A_{ab}|$ by its
+maximum at $F_1,F_3\in\{-1,1\}$. At each such vertex this sum is
+\[
+      2+\sqrt{5+2\sqrt2}+\sqrt{5-2\sqrt2}
+                  = 2+\sqrt{10+2\sqrt{17}}<6.28.
+\]
+The extra $0.001$ allowed in $F_1$ costs at most $0.004$
+in this bound, and $2\cdot6.284<H$.
+
+
+Adjoin independent uniform $[0,1]$ variables indexed by $D$,
+with the shift action of $D$, and take $E$ to be the event
+that the variable at the identity is below $(1+G)/2$.
+Denote the total action by $T'$. Its added factors are mixing
+as $d$ escapes finite sets. For the shift this follows by
+independence of disjoint blocks, and for $L^4$ by Fourier
+approximation since $d^2 v=w$ has at most one solution for
+nonzero frequency vectors $v,w\in\Q^4$. This also gives
+the ergodicity assertion. Indeed on the part centred in the
+added factors a finite sum of tensor products has correlations
+tending to zero at infinity, and approximation excludes any
+nonzero invariant vector there.
+
+At distinct times the joint moments of $2\one_E-1$ are the
+moments of the translates of $G$, by conditional independence.
+For two times distinct positive squares do not cancel with
+signs, so every mixed pair moment of the signs vanishes.
+In a threefold product the only surviving terms use a single
+coordinate $y_{ab}$, with a signed sum of the three time
+squares equal to zero. These moment identities imply (i)
+by expanding probabilities for the binary variables.
+
+At $s,t,1$ the two signs of the first two frequencies must
+agree and the third must be opposite. In the term with first
+two frequencies positive, sum the products
+$(T_s A_{ab})(T_t A_{ab})\overline{A_{ab}}$ over $a,b$.
+The three sign factors $a,b,ab$ must occur once each to
+survive this sum. When $F_3$ is at time one the coefficient
+before summing the four choices is $\zeta^2(-i)=1$.
+When $F_1$ or $F_2$ is at time one it is $\zeta i\bar\zeta=i$,
+so the opposite frequencies cancel it. Hence the triple
+moment of the signs equals $8/H^3$ times the integral of
+$(T_s F_1+T_t F_1)F_3$. Consequently at every
+sample, before averaging,
+\[
+     \int (T'_s\one_E)(T'_t\one_E)\one_E-\frac18
+          =\frac{1}{2000}
+                    \left\langle(T_s+T_t)Jf,Kg\right\rangle .
+\]
+The interpolation in \eqref{eq:wkcarry} now gives
+\eqref{eq:wkexactinterval}.
+\end{proof}
+
+
+\begin{corollary}\label{cor:wksets}
+For every closed nonempty interval $J_0\subset
+[1/8-\delta_0,1/8+\delta_0]$, including a singleton, there
+are a set $A\subset\N$ and a multiplicative F{\o}lner
+sequence on which $A$ has density $1/2$, all
+$a^{-1}A=\{n:an\in A\}$ for distinct positive integers $a$
+are pairwise independent in density, and every three such
+sets are jointly independent in density outside the
+Pythagorean relation. All triple densities exist and
+\[
+    \Etri\, d\big((2mn)^{-1}A\cap(m^2-n^2)^{-1}A
+                                  \cap(m^2+n^2)^{-1}A\big)
+\]
+has cluster set $J_0$. Here $d$ refers to this one sequence.
+\end{corollary}
+
+\begin{proof}
+Use translations of the circle, taking $f=g$ the sign of
+a semicircle. Its correlation at translation $u\in[0,1/2]$
+is $1-4u$. Alternate translations giving the two desired
+endpoints after the affine change in \eqref{eq:wkexactinterval}.
+Prepend one irrational translation to ensure joint ergodicity.
+Apply Theorem~\ref{thm:wkexact}.
+
+For clarity, let $p_i$ be the successive primes. Average on
+the boxes $\Phi_l$ of products of $p_1,\ldots,p_l$ with each
+exponent in $[0,l]$. These are F{\o}lner even for translation
+by each fixed element of $D$, by counting boundary faces.
+The averages of a function on the ergodic system converge in
+$L^2$ to its mean, first for constants and differences
+$H-T'_qH$ by the boundary bound, then by density since the
+orthogonal complement of all differences consists of the
+invariant functions. Choose a common subsequence converging
+almost surely for the countably many products of at most
+three integer translates of $\one_E$, by making the squared
+errors summable for successively larger finite lists. At
+one such point $x$ take $A=\{n:T'_n\one_E(x)=1\}$.
+All asserted densities are the corresponding integrals, and
+dilation by $1/(m^2+n^2)$ inside each integral gives the
+claimed average.
+\end{proof}
+
+In this corollary the total density of the two monochromatic
+patterns, counting $A$ and its complement together, is
+always $1/4$ at the three distinct times by pair independence.
+The variable quantity concerns the pattern entirely in $A$.

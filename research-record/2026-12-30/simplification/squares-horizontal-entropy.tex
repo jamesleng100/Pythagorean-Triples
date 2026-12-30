@@ -1,0 +1,271 @@
+% Simplification worker, 2026-12-30 12:23 UTC.
+\section{Entropy and moving polynomial phases}
+\label{sec:hmentropy}
+
+Let $(\Omega,\mu,R)$ be any probability-preserving action of
+$(\Q,+)$ on a standard probability space. Let $\mathcal P$
+be its Pinsker factor, consisting of the events whose binary
+partitions have entropy rate zero for the whole additive group.
+Write $e(t)=\exp(2\pi i t)$ for $t\in\mathbb T$.
+
+\begin{theorem}\label{thm:hmentropy}
+For $1\le i\le k$ let $h_i(j)\in\Q$ for positive integers $j$.
+Suppose for each $i\ne i'$ the values of $h_i(j)-h_{i'}(j)$
+have bounded multiplicity. Let
+\[
+   F_{i,j}=f_i\,e\left(\sum_{a=1}^{d} j^a Z_{i,a}\right)
+\]
+with fixed bounded measurable $f_i$ and measurable circle-valued
+$Z_{i,a}$ on $\Omega$. Then
+\begin{equation}\label{eq:hmentropy}
+ \lim_{L\to\infty}\frac1L\sum_{j=1}^{L}
+ \left|\int\prod_{i=1}^k F_{i,j}\circ R_{h_i(j)}\,d\mu
+       -\int\prod_{i=1}^k
+           \E(F_{i,j}\mid\mathcal P)\circ R_{h_i(j)}\,d\mu
+ \right|=0 .
+\end{equation}
+Moreover in every projected input one can first restrict to those
+points at which $Z_i=(Z_{i,1},\ldots,Z_{i,d})$ is an atom of its
+conditional law given $\mathcal P$.
+\end{theorem}
+
+In particular this applies to $h_1=0,\ h_2=1/j$ with arbitrary
+linear phases. No mixing hypothesis on the original action is
+imposed. The projection leaves a zero-entropy system which can
+still have nontrivial correlations.
+
+\subsection*{A joining estimate}
+
+We include the entropy details. For a finite partition $\xi$ put
+$\xi_A=\bigvee_{t\in A}R_t^{-1}\xi$. For any invariant factor
+$\mathcal B$ the conditional entropy rate is
+\[
+ h(\xi\mid\mathcal B)=
+       \inf_{0<|A|<\infty}|A|^{-1}H(\xi_A\mid\mathcal B)
+   = \lim_F |F|^{-1} H(\xi_F\mid\mathcal B)
+\]
+along a Følner sequence of finite sets in $\Q$. Indeed cover $F$
+by its intersections with all translates of $A$ that meet $F$.
+Each coordinate occurs exactly $|A|$ times. By the chain rule in
+one common ordering, the sum of their conditional entropies is
+at least $|A| H(\xi_F\mid\mathcal B)$, and the number of translates
+is $|F|+o(|F|)$. Without conditioning write $h(\xi)$. We denote
+the supremum of the rates of finite partitions in $\mathcal B$
+by $h(\mathcal B)$. The zero-rate events form an invariant factor
+by subadditivity and continuity under partition approximation.
+
+We use the equality
+\begin{equation}\label{eq:hmchain}
+  h(\xi\mid\mathcal B)
+       =\inf_{\eta\subset\mathcal B}
+                  \big(h(\xi\vee\eta)-h(\eta)\big)
+       \ \ge\ h(\xi)-h(\mathcal B),
+\end{equation}
+where $\eta$ ranges over finite partitions. Each difference is
+the limit of $H(\xi_F\mid\eta_F)/|F|$, giving one inequality.
+For the other, fix $A$ and approximate $H(\xi_A\mid\mathcal B)$
+by $H(\xi_A\mid\eta)$ for one such $\eta$. Use the preceding cover,
+now conditioning on $\eta_F$. All but $o(|F|)$ of the translates
+have centres in $F$ and so cost at most $H(\xi_A\mid\eta)$.
+This proves \eqref{eq:hmchain}.
+
+Let $\mathcal C_L$ be invariant factors on arbitrary extensions
+of $\Omega$, containing $\mathcal P$, with $h(\mathcal C_L)\to0$.
+Take two conditionally independent copies of the extension over
+$\mathcal C_L$ and let $\lambda_L$ be their joining on
+$\Omega^2$. Then for all bounded measurable $f,g$,
+\begin{equation}\label{eq:hmjoin}
+ \int f\otimes g\,d\lambda_L
+    \ \longrightarrow\
+ \int \E(f\mid\mathcal P)\E(g\mid\mathcal P)\,d\mu .
+\end{equation}
+Here and below the original functions are lifted to the extensions
+when needed.
+
+
+Indeed take any subsequential limit $\lambda$ on fixed rectangle
+tests. Such limits exist by separability, taking a compact metric
+model and then approximating in the two fixed marginals. For any
+finite partitions $\xi,\eta$ in the first and second copies,
+respectively, conditional independence and \eqref{eq:hmchain} give
+\[
+ h_{\lambda_L}(\xi\vee\eta)
+    \ge h(\xi\mid\mathcal C_L)+h(\eta\mid\mathcal C_L)
+    \ge h(\xi)+h(\eta)-2h(\mathcal C_L).
+\]
+The rate on the left is upper semicontinuous on these rectangle
+tests by the finite-set infimum. Thus the two rates add under
+$\lambda$ for every pair of finite partitions. Write $\mathcal A$
+for the whole first coordinate. Applying \eqref{eq:hmchain} to
+this joining shows $h_\lambda(\eta\mid\mathcal A)=h(\eta)$.
+
+For any event $B$ in the second copy, take $s$ conditionally
+independent copies of its binary process over $\mathcal A$ under
+$\lambda$. Their joint partition $\eta^{(s)}$ has conditional
+rate $s h(\eta)$ and hence also absolute rate $s h(\eta)$ by
+subadditivity, with $\eta$ the binary partition of $B$. Consequently
+\[
+ h(\xi)\le h(\xi\vee\eta^{(s)})-h(\eta^{(s)})
+                     \le H(\xi\mid\eta^{(s)})
+\]
+for every first-coordinate partition $\xi$. The first inequality
+follows by conditioning the second term in the chain rule for
+$h(\xi\vee\eta^{(s)})$ on $\mathcal A$. Take $\xi$ to be the
+binary partition given by thresholding
+$\E_\lambda(\one_B\mid\mathcal A)$ at a non-atom of its law.
+The empirical frequency of $B$ in these copies approximates this
+conditional expectation in mean square, so the right side tends to
+zero by the binary entropy bound on prediction errors.
+It follows that $\E_\lambda(\one_B\mid\mathcal A)$ is measurable
+on the first Pinsker factor. Since the two copies agree on
+$\mathcal P$ already under $\lambda_L$, the same holds under
+$\lambda$, proving \eqref{eq:hmjoin}.
+
+\subsection*{Conditioning on a sparse sample}
+
+We work with any finite partition $W$ of $\Omega$, possibly
+depending on $L$, of entropy $H(W)=O(\log(2L))$. Write $W_t$
+for its label at $R_t x$. Choose $0<\epsilon<1/3$, then choose
+$p$ uniformly in $[\epsilon,2\epsilon]$ independently of $x$.
+Conditionally on $p$ select each site in $\Q$ independently with
+probability $p$. Extend the action by shifts on the selection
+coordinates, keeping $p$ fixed. Write $\mathcal C$ for the factor
+recording $\mathcal P$, $p$, the selected sites and their labels.
+Then
+\begin{equation}\label{eq:hmrevcost}
+     h(\mathcal C)\le H_{\rm bin}(2\epsilon)+2\epsilon H(W)
+                  \qquad(2\epsilon<1/2).
+\end{equation}
+Indeed use subadditivity for $\mathcal P$, the invariant $p$,
+and the one-site partition of selection and revealed label, then
+approximate by finite partitions in finitely many translates.
+
+For any finite set $A$ of distinct nonzero sites,
+\begin{equation}\label{eq:hmrevone}
+      \sum_{a\in A} I(W_0;W_a\mid\mathcal C)
+                            \le H(W)/\epsilon .
+\end{equation}
+For a fixed finite set of candidate sites containing $A$,
+first reveal only among these sites. At fixed $p$ the mean of the
+conditional entropy of $W_0$ given $\mathcal P$ and these reveals
+is a polynomial in $p$. Its negative derivative equals the sum,
+over candidate sites, of the expected conditional mutual information
+between $W_0$ and that site's label when revealing only the other
+candidates. This follows by differentiating the independent
+probabilities one coordinate at a time. Revealing the whole set
+instead multiplies each summand by $1-p$. Integrating gives the
+bound, and increasing the candidate sets to the group proves
+\eqref{eq:hmrevone} by martingale convergence.
+
+
+The conditional mutual information between $W_0$ and $W_a$ after
+also revealing $r$ specified extra labels is at most
+$\epsilon^{-r} I(W_0;W_a\mid\mathcal C)$. Indeed condition on
+$p$ and the selection statuses outside these extra sites. Once
+their labels are included, their selection statuses no longer
+matter, and with probability at least $\epsilon^r$ all were
+already selected.
+
+For each $j$ compare the conditional law of
+$(W_{h_i(j)})_{i=1}^k$ with the product of its conditional
+marginals given $\mathcal C$. The expected relative entropy of
+the first with respect to the second is the sum, over $i$, of
+the conditional mutual information of site $i$ with the preceding
+sites. By the chain rule this is bounded by a sum of pair terms
+conditioned on at most $k-2$ extra labels. For $k\ge2$ their
+mean over $j\le L$ is therefore
+\[
+        O_k\left(\frac{B H(W)}{L\epsilon^{k-1}}\right)
+\]
+by stationarity, \eqref{eq:hmrevone} and the multiplicity bound
+$B$, omitting $O_k(B)$ indices with a coinciding pair of sites.
+Taking $\epsilon=L^{-1/(2k)}$ makes this tend to zero and also
+makes the cost \eqref{eq:hmrevcost} tend to zero. Pinsker's
+inequality now gives convergence to zero in mean total variation.
+All these assertions are immediate when $k=1$.
+
+\subsection*{The moving inputs}
+
+Choose $W$ by quantizing the real and imaginary parts of all
+$f_i$ and the coordinates of $Z_i$ to mesh $L^{-d-2}$. It has
+the stated logarithmic entropy bound, and every $F_{i,j}$ for
+$j\le L$ is uniformly approximated up to $o(1)$ by a function of
+$W$. The total variation conclusion allows replacement of each
+input under the integral in \eqref{eq:hmentropy} by its conditional
+expectation on $\mathcal C_L=\mathcal C$ on the extension, with
+mean absolute error tending to zero. Invariance gives this statement
+for the shifted conditional expectations appearing there.
+
+We show for a single input, dropping the index $i$, that
+\begin{equation}\label{eq:hmperc}
+ \lim_{L\to\infty}\frac1L\sum_{j\le L}
+ \|\E(F_j\mid\mathcal C_L)-\E(F_j\mid\mathcal P)\|_2^2=0 .
+\end{equation}
+On the graph of a conditional atom $z$ of $Z$ over $\mathcal P$,
+the exponential is a $\mathcal P$-measurable multiplier after
+restriction of $f$ to $\{Z=z\}$. Thus \eqref{eq:hmperc} on
+this graph follows from \eqref{eq:hmjoin} applied to the restricted
+$f$ and its conjugate. Here $z$ varies measurably with the
+factor. One may enumerate the atoms in decreasing mass, breaking
+ties by a fixed Borel order. This is measurable, for instance by
+listing first those of mass at least $1/n$ using nested finite
+dyadic partitions. Truncating this countable list in $L^2$ gives
+the conclusion on the whole atomic part.
+
+Restrict $f$ now to the complement of these graphs. The mean of
+$\|\E(F_j\mid\mathcal C_L)\|_2^2$ is
+\[
+   \int f(x)\overline{f(x')}\,
+     \frac1L\sum_{j=1}^L e\left(
+       \sum_{a=1}^d j^a (Z_a(x)-Z_a(x'))\right)
+                                      \,d\lambda_L(x,x').
+\]
+We claim it tends to zero. Indeed under the limiting joining
+in \eqref{eq:hmjoin}, on the two diffuse parts the difference
+of the two $Z$ values almost surely has some irrational coordinate,
+by conditional independence and countability of the rational
+vectors. The polynomial exponential mean tends to zero even along
+any sequence of coefficient vectors tending to such a difference.
+
+
+Here are details for the last uniformity assertion. A polynomial
+mean of degree at most $d$ on $[L]$ of modulus at least $\delta$
+forces the coefficient of $j^d$ to be within $O_{d,\delta}(L^{-d})$
+of a rational of denominator $O_{d,\delta}(1)$. For $d=1$ use
+the geometric sum. For $d\ge2$ square the sum and group pairs by
+difference $h$. For $\gg_\delta L$ positive $h$, the difference
+polynomial has a mean bounded below on an interval of length
+$\gg_\delta L$. By induction and the common multiple of the
+bounded denominators, for the top coefficient $\alpha$ there is
+a bounded positive integer $c$ such that
+$\|c h\alpha\|\ll_{d,\delta}L^{1-d}$ on these shifts. Two of
+them have bounded positive difference. Multiplying $c$ by this
+difference gives $\|c\alpha\|\ll_{d,\delta} L^{1-d}$, preserving
+the previous bound on the shifts. For the signed representative
+$\beta$ of $c\alpha$ near zero, the $h\beta$ lie in a bounded
+interval. Thus $\gg_{d,\delta}L$ of them are within
+$O_{d,\delta}(L^{1-d})$ of the same integer. Subtracting the
+extreme two gives $|\beta|\ll_{d,\delta}L^{-d}$, as claimed.
+Pass to a subsequence fixing the approximating rational, split
+into progressions modulo its denominator and remove the remaining
+top monomial by summation by parts, since its total phase variation
+is bounded. A lower-degree polynomial mean remains large on a
+subinterval of length comparable to $L$ in one progression.
+One can take a prefix of that progression starting at its bounded
+least positive representative, by a second subtraction if needed.
+Induction shows that all limiting coefficients on that progression
+are rational. Inverting the fixed rational affine substitution
+shows that all the original limiting coefficients are rational.
+
+Finally \eqref{eq:hmjoin} gives weak convergence of the pairs
+of $Z$ values also under the positive weight $|f(x)f(x')|$.
+The uniformity assertion just proved implies convergence of the
+weighted integral of the absolute polynomial means to zero, by
+the coupling characterization of weak convergence on a compact
+metric space, or by finite open covers of compact subsets of
+full measure up to an arbitrary error. This proves the claim.
+Projection to $\mathcal P$ has still smaller norm, so both terms
+in \eqref{eq:hmperc} vanish in mean square on the diffuse part.
+Now telescope the bounded products to conclude the theorem.
+\hfill$\square$
+

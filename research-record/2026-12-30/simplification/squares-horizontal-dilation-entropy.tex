@@ -1,0 +1,162 @@
+% Simplification worker, 2026-12-30 12:25 UTC.
+\section{The entropy estimate for the original ratios}
+\label{sec:hmdent}
+
+Let $(\Omega,\mu,S)$ be a probability-preserving action of $D$
+on a standard probability space and $\mathcal P$ its Pinsker
+factor for the whole multiplicative group. For this section
+write additive characters as homomorphisms into $\mathbb T$,
+using $e(\xi(q))$ for their exponentials. Put
+\[
+     r=m/n,\qquad u=(m-n)/(m+n),\qquad
+     F_u(x)=f(x)e(\xi(x)(u)),\quad
+     G_u(x)=g(x)e(\eta(x)(u))
+\]
+for bounded measurable $f,g$ and measurable
+$\xi,\eta:\Omega\to\widehat\Q$. For $x$ over the Pinsker point $z$
+let $\chi_\xi(x)$ be the indicator that $\xi(x)+E_1$ has positive
+mass under the conditional law of $\xi$ given $z$, and likewise
+for $\eta$.
+
+\begin{theorem}\label{thm:hmdent}
+One has
+\[
+ \lim_{N\to\infty}\E_{m,n\le N}
+ \left|\int(F_u\circ S_r)G_u\,d\mu -
+    \int\big(\E(\chi_\xi F_u\mid\mathcal P)\circ S_r\big)
+                     \E(\chi_\eta G_u\mid\mathcal P)\,d\mu
+ \right|=0 .
+\]
+One may omit either or both of the indicators in the formula.
+The result holds on each fixed grid $I_{N,j}$ as well, by
+domination.
+\end{theorem}
+
+
+\subsection*{The complexity of all the required evaluations}
+
+The entropy and joining arguments preceding
+\eqref{eq:hmperc} apply verbatim on the countable abelian
+group $D$, using multiplication in place of addition. For
+$k=2$ a one-site partition of entropy $o(N)$ suffices to
+treat $N^2$ samples, provided the shift multiplicities are
+bounded. Indeed choose $\epsilon=1/N$ in the sparse sampling
+argument. Then the entropy cost is $o(1)$ and the error in
+mean relative entropy is $O(B H(W)/N)$ for multiplicity bound
+$B$, deleting the diagonal of vanishing density.
+Here $\gcd(m,n)>B$ has probability at most
+$\sum_{d>B}1/d^2$, and all remaining ratios have multiplicity
+at most $B$. We can thus let $B\to\infty$ at the end.
+
+Discard also the samples where $s=m+n$ has a prime power divisor
+larger than $M=N/(\log N)^3$. The discarded probability is
+\[
+ \ll \sum_{\substack{M<p^a\le2N\\ a\ge1}}\frac1{p^a}=o(1)
+\]
+by partial summation for primes and summability for higher
+powers. Indeed the number of pairs at each $s$ is at most $N$.
+Every remaining $s$ divides $Q_N=\operatorname{lcm}(1,\ldots,
+\lfloor M\rfloor)$, with $\log Q_N\le M\log M=o(N)$.
+Quantize each of $\xi(1/Q_N),\eta(1/Q_N)$ to precision
+$1/(N Q_N)$, and $f,g$ to precision $1/N$. This gives
+$H(W)=o(N)$ and approximates all the needed functions uniformly
+to $o(1)$ since $|u|\le1$. Thus in mean absolute error we may
+replace both inputs by their conditional expectations over
+$\mathcal C_N$ in the sparse sampling extension. In particular
+the joining assertion \eqref{eq:hmjoin} is available for these
+extensions.
+
+
+\subsection*{The diffuse part}
+
+For any sequence $\alpha_N\to\alpha$ of additive characters,
+\begin{equation}\label{eq:hmduniform}
+  \alpha\notin E_1
+     \quad\Longrightarrow\quad
+  \E_{m,n\le N} e(\alpha_N(u))\longrightarrow0 .
+\end{equation}
+In fact represent $2\alpha_N$ by $(c_N,b_N)$ as in \hs,
+Section 1, with $0\le c_N<1$ and $b_N\in\widehat\Z$.
+Along a subsequence one may take $c_N\to c$ and $b_N\to b$.
+This represents $2\alpha$, allowing $c=1$.
+If the mean has modulus at least $\delta>0$, sum the geometric
+progression at fixed $s=m+n$, using $u=2m/s-1$. For a positive
+proportion of $s\le2N$ one must have
+$\|(2\alpha_N)(1/s)\|\ll_\delta 1/N$. Thus $b_N\bmod s$
+has a signed representative of bounded absolute value.
+On a further subsequence one integer $a$ works for a positive
+proportion. For any fixed finite set of primes $p$ for which
+$b\not\equiv a\bmod p$, these $s$ are eventually coprime to
+their product. By residue counting the product of $1-1/p$ on
+every such finite set is bounded below uniformly. Hence the
+exceptional set is sparse. This puts $2\alpha$ and therefore
+$\alpha$ in $E_1$, proving \eqref{eq:hmduniform}.
+
+Restrict $f$ to $\{\chi_\xi=0\}$. As in the proof of
+\eqref{eq:hmperc}, the mean of the squared norm of the
+projection of $F_u$ on $\mathcal C_N$ is bounded by
+\[
+ \int |f(x) f(x')|
+   \left|\E_{m,n\le N} e\big((\xi(x)-\xi(x'))(u)\big)\right|
+                                             d\lambda_N(x,x').
+\]
+Under the limiting joining and this positive weight, differences
+in $E_1$ have measure zero by the definition of $\chi_\xi$.
+Push forward the weighted joinings by the difference map.
+They converge weakly by \eqref{eq:hmjoin} on products and
+uniform approximation of continuous tests on the compact pair
+of character spaces. Thus \eqref{eq:hmduniform} makes the
+display tend to zero. This also bounds the corresponding mean
+square with $\mathcal P$ in place of $\mathcal C_N$.
+
+
+\subsection*{Positive-mass cosets}
+
+There are countably many measurable choices $w_i(z)$ meeting
+every positive-mass coset in almost every fibre. To obtain them,
+take an independent sequence of draws from the conditional law
+using auxiliary uniform variables. Almost surely for each good
+fibre these meet all cosets of positive mass, since there are
+only countably many. Fubini fixes the auxiliary variables
+simultaneously up to a null set of fibres. For measurability,
+the missed mass on the positive-mass cosets is a measurable
+integral by the Borel condition defining $E_1$.
+
+Separate the support into the disjoint sets assigned to their
+first such representative. A finite list suffices up to any
+$L^2$ error, so consider one of these sets and write
+$\xi=w(z)+\zeta(x)$ there with $\zeta\in E_1$. The first
+summand gives a multiplier measurable over $\mathcal P$.
+For the second, the functions $f(x)e(\zeta(x)(u))$ can be
+approximated in mean square over the sample and $\mu$, uniformly
+up to a vanishing error as $N\to\infty$, by a finite sum
+\[
+                    \sum_{i=1}^J b_i(u) H_i(x)
+\]
+with fixed bounded $H_i$ and uniformly bounded coefficients.
+To see this use the adelic representative from \hs, (1),
+choosing the first admissible rational in a countable enumeration.
+Outside a sparse set depending on $x$, the finite coordinates
+are divisible by $p$. Thus for fixed $x$, deleting the terms
+above $K$ costs at most a constant times
+\[
+       \sum_{p>K}\frac1{p^2}
+          +\sum_{\substack{p>K\\p\text{ exceptional at }x}}\frac1p
+\]
+in probability, since $p^a\mid m+n$ has probability at most
+$2/p^a$. Integrate the minimum of this bound and one and use
+dominated convergence. For the first $K$ primes truncate the
+denominator valuations of $m+n$ sufficiently high. Then $u$
+belongs to a compact set at these places and at infinity.
+Truncate the representative to compact sets up to arbitrarily
+small $\mu$-error and discretize it there by uniform continuity
+of the local pairings. This gives the claimed finite sum.
+
+For each fixed $H_i$, the difference of its projections onto
+$\mathcal C_N$ and onto $\mathcal P$ tends to zero in $L^2$
+by \eqref{eq:hmjoin}. Thus the mean square analogue of
+\eqref{eq:hmperc} holds on every positive-mass coset as well.
+Combining the two parts, and treating $\eta$ in the same way,
+proves Theorem~\ref{thm:hmdent}.
+\hfill$\square$
+

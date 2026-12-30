@@ -1,6 +1,6 @@
 # Files saved on 2026-12-30 UTC
 
-The 479 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
+The 491 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
 Each directory identifies the research role. The two retrospective notes concern the previous day.
 
 ## 02:00 UTC
@@ -535,5 +535,17 @@ Each directory identifies the research role. The two retrospective notes concern
 | 12:15:14 | [`lead/ang-sharp.tex`](lead/ang-sharp.tex) | 4640 |
 | 12:15:15 | [`lead/ang-intro.tex`](lead/ang-intro.tex) | 7362 |
 | 12:18:03 | [`lead/ang-lines.tex`](lead/ang-lines.tex) | 5402 |
-| 12:18:09 | [`verification/179-cocycle-cut.tex`](verification/179-cocycle-cut.tex) | 6903 |
+| 12:18:42 | [`verification/179-cocycle-cut.tex`](verification/179-cocycle-cut.tex) | 10515 |
+| 12:19:42 | [`verification/180-lines-and-horizontal-review.md`](verification/180-lines-and-horizontal-review.md) | 7867 |
+| 12:20:20 | [`lead/wk-primes.tex`](lead/wk-primes.tex) | 5013 |
+| 12:21:18 | [`lead/wk-limit.tex`](lead/wk-limit.tex) | 3082 |
+| 12:24:00 | [`verification/181-connected-clusters.tex`](verification/181-connected-clusters.tex) | 5136 |
+| 12:24:03 | [`lead/wk-system.tex`](lead/wk-system.tex) | 3411 |
+| 12:24:49 | [`verification/182-commuting-and-local-review.md`](verification/182-commuting-and-local-review.md) | 7299 |
+| 12:24:59 | [`simplification/squares-horizontal-entropy.tex`](simplification/squares-horizontal-entropy.tex) | 12901 |
+| 12:26:48 | [`lead/wk-set.tex`](lead/wk-set.tex) | 9409 |
+| 12:27:16 | [`simplification/squares-horizontal-dilation-entropy.tex`](simplification/squares-horizontal-dilation-entropy.tex) | 7081 |
+| 12:27:53 | [`simplification/squares-horizontal-entropy-return.tex`](simplification/squares-horizontal-entropy-return.tex) | 3585 |
+| 12:28:06 | [`lead/wk-intro.tex`](lead/wk-intro.tex) | 4359 |
+| 12:30:10 | [`lead/wk-exact.tex`](lead/wk-exact.tex) | 6512 |
 

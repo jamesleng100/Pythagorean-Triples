@@ -1,0 +1,122 @@
+% 2026-12-30. A common centre in a Banach space.
+\section{A common displacement with small fluctuations}
+
+Let $G=\ell^1(\{0,1,2,\ldots\};\R)$ with basis $e_j$.
+Take vectors $a_p$ supported on primes $p\ge11$ congruent
+to three modulo four. Each has at most one nonzero coordinate.
+Suppose
+\begin{equation}\label{eq:wkenergy}
+   \|a_p\|_1\to0,\qquad
+   \sum_{j\ge0} \eta_j<\infty,\qquad
+        \eta_j=\left(\sum_p |a_{p,j}|^2/p\right)^{1/2}.
+\end{equation}
+Define a homomorphism and a sequence of centres by
+\[
+  h(q)=\sum_p v_p(q)a_p,\qquad
+  z_N=\sum_{p\le N^{1/10}}\lambda_p a_p,\qquad
+  \lambda_p=\frac{2p}{p^2-1}.
+\]
+
+\begin{lemma}\label{lem:wknoise}
+On the integer triangle
+$(h(s)-z_N,h(t)-z_N)$ converges in law in $G^2$ to a pair
+$(Z_1,Z_2)$ with equal marginal laws. For either marginal,
+the coordinates are independent and
+$\E\|Z_i\|_1\ll\sum_j\eta_j$.
+\end{lemma}
+
+\begin{proof}
+For each indicated prime let $(A_p,B_p)$ be the valuations
+of the two legs at independent Haar $p$-adic parameters,
+independent across primes. Cancel the common power of $p$
+from the parameters. Since $-1$ is a nonsquare, the reduced
+denominator is a unit. The four simple zeros of the numerators
+on the projective line are distinct. Hence the two
+valuations cannot both be positive, and
+\[
+        \Prob(A_p\ge k)=\Prob(B_p\ge k)
+              =\frac{2}{(p+1)p^{k-1}}\qquad(k\ge1).
+\]
+Indeed after cancellation the pair has the Haar law
+conditioned to be primitive. For the first leg, conditional
+on one coordinate a unit, the other must vanish modulo $p^k$,
+and either coordinate can play this role. For the second leg
+use the invertible change to sum and difference.
+Both means are $\lambda_p$ and both variances are $O(1/p)$.
+Consequently
+\[
+   (Z_1,Z_2)=\sum_p
+           \big((A_p-\lambda_p)a_p,(B_p-\lambda_p)a_p\big)
+\]
+converges in $L^1$ with the stated bound, by summing the
+coordinatewise $L^2$ estimates. Disjointness of the prime
+lists gives independence of coordinates in each marginal.
+
+
+For finitely many primes convergence follows from residue
+counting, first truncating at any fixed precision and then
+sending the precision to infinity. For $p>N^{1/10}$ at most
+forty prime factors counted with multiplicity can contribute,
+as they divide $mn(m^2-n^2)\le N^4$. Their total norm tends
+to zero uniformly. For $P<p\le N^{1/10}$ discard samples
+where $p$ divides both parameters or its square divides one
+of $m,n,m+n,m-n$. Their total probability is
+$O(\sum_{p>P}p^{-2})+o(1)$ by elementary counting. Off
+these events each valuation is the sum of the two divisibility
+indicators for the corresponding numerator. Centre each
+indicator at $1/p$. Replacing $2/p$ by $\lambda_p$ costs a
+vanishing tail because $|\lambda_p-2/p|\ll p^{-3}$.
+
+For each of the four linear forms the indicators at $p,q$
+for distinct primes have centred product mean $O(pq/N)$.
+In fact residues modulo $b\le N$ on the triangle differ
+from uniform by $O(b/N)$ in total variation, by separating
+complete squares of side $b$ from the boundary. The diagonal
+second moment is $O(1/p+p/N)$. Thus the $L^2$ bound on the
+sum in coordinate $j$, over the middle range of primes, is
+\[
+ \ll \left(\sum_{p>P}|a_{p,j}|^2/p\right)^{1/2}
+     +N^{-1/2}\sum_{p\le N^{1/10}}p|a_{p,j}|.
+\]
+Sum over $j$. The first term has vanishing tail by
+\eqref{eq:wkenergy}, and the second sum is $O(N^{-3/10})$
+since the vectors are bounded. This proves convergence in
+law by truncation and bounded Lipschitz tests.
+\end{proof}
+
+\begin{lemma}\label{lem:wkroute}
+The numbers $\eta_j$ may be required to lie below any
+prescribed positive bounds while $h(D)$ is dense in $G$
+and the centres $z_N$ traverse the polygonal path below
+in order with mesh tending to zero. The path begins with
+\[
+ 0,\ e_1,\ e_1+e_0,\ e_0,\ e_2+e_0,\ e_2,\
+ e_2+2e_0,\ 2e_0,\ e_3+2e_0,\ e_3,\ldots .
+\]
+In general connect $e_j$ to $e_{j+1}$ via
+$e_j+j e_0,\ j e_0,\ e_{j+1}+j e_0$.
+\end{lemma}
+
+
+\begin{proof}
+There is infinite total weight $\sum\lambda_p$ on our
+primes. For instance as $s\downarrow1$ compare the Euler
+products for $\zeta(s)$ and the character modulo four,
+whose alternating odd series remains bounded above and away
+from zero. The difference of logarithms is
+$2\sum_{p\equiv3\bmod4}p^{-s}+O(1)$.
+
+For each segment of displacement $L e_j$ use a fresh
+consecutive finite block of these primes of total weight $H$,
+and give each the vector $(L/H)e_j$. The contribution to
+$\eta_j^2$ is $O(L^2/H)$ and the maximum step is $O(|L|/H)$.
+Take $H$ sufficiently large for each segment, with summable
+allocations of the prescribed squared bounds on repeated
+coordinates. Require the largest vector on the $k$th segment
+to have norm below $1/k$. One may perturb two coefficients
+on each block by arbitrarily small amounts of weighted sum
+zero so their ratio is irrational, preserving signs and all
+strict bounds. This makes the generated subgroup dense in
+each coordinate axis and hence in $G$. Each endpoint occurs
+exactly, since $N^{1/10}$ passes each prime separately.
+\end{proof}

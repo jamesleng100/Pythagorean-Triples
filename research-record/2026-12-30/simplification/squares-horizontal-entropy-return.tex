@@ -1,0 +1,84 @@
+% Simplification worker, 2026-12-30 12:27 UTC.
+\section{Returns under a countability hypothesis}
+\label{sec:hmdreturn}
+
+Suppose the affine system is generated over a translation-invariant
+factor $Y$ by bounded functions $f_i$ with
+$f_i(T_q x)=e(\xi_i(y)(q)) f_i(x)$ as in Section~\ref{sec:hme}.
+Consider all finite integral combinations $\xi$ of the $\xi_i$.
+Let $\mathcal P$ denote the Pinsker factor of the action of
+the whole dilation group $D$ on $X$. Assume that for each such
+$\xi$ there is a fixed countable list of cosets of $E_1$ such
+that in almost every fibre over $\mathcal P$ every coset having
+positive conditional $\xi$-mass belongs to this list. The
+hypothesis holds, for example, if the dilation Pinsker factor
+is trivial. It allows a diffuse distribution of cosets.
+
+\begin{corollary}\label{cor:hmdreturn}
+Under this hypothesis every finite colouring $F$ of $X$ with
+$k$ colours satisfies
+\[
+       \liminf_{j\to\infty}\liminf_{N\to\infty}
+              \E_{m,n\in I_{N,j}} R_F(m,n)\ge 1/k^2 .
+\]
+\end{corollary}
+
+\begin{proof}
+For the colour indicators $B_i$ write
+\[
+       A_u(x)=\sum_{i=1}^k B_i(T_u x) B_i(T_{-u}x).
+\]
+Changing variables by the minus dilation gives
+$R_F(m,n)=\int (A_u\circ S_r)\overline{A_u}\,d\mu$.
+For every $u$, $A_u$ can be approximated in $L^2$, uniformly
+in $u$, by finite sums of $a(x)e(\xi(x)(u))$ for bounded
+coefficients and the indicated combinations of characters.
+Indeed approximate the original indicators by bounded polynomials
+in the $f_i,\bar f_i$ with bounded base coefficients, using
+density and bounded truncation followed by polynomial
+approximation of the truncation on a compact range. Translations
+preserve the errors and fix the base.
+
+
+By Theorem~\ref{thm:hmdent} and approximation we may replace
+$A_u$ by $\E(A_u\mid\mathcal P)$ in the expression for $R_F$
+at vanishing mean absolute cost on each fixed grid. In
+successive mean square this last function is approximable to
+arbitrary accuracy by
+\[
+             C_u=\sum_{\ell=0}^M c_\ell(x)e(\alpha_\ell(u))
+\]
+with fixed bounded coefficients and fixed characters from
+distinct cosets of $E_1$, including $\alpha_0=0$.
+In fact remove the diffuse parts by the proof of
+Theorem~\ref{thm:hmdent}, and truncate the fixed countable lists
+at arbitrarily small cost. On each surviving coset remove the
+residual $E_1$ phase by \hs, Theorem 4.3 and dominated
+convergence in the successive limits.
+
+For $\ell\ne l$, $\alpha_\ell-\alpha_l\notin E_1$.
+Hence the corresponding term of
+$\E_{m,n\in I_{N,j}}\int(C_u\circ S_r)\overline{C_u}\,d\mu$
+vanishes in the limit for fixed $j$. Indeed use the spectral
+measure of $c_\ell,c_l$ for the multiplicative action, and
+apply \hs, Corollary 3.3 to the additive phase with the two
+multiplicative line weights and grid restrictions. Integrate
+by bounded convergence. The diagonal terms sum to
+\[
+       \sum_{\ell=0}^M
+          \left\|\E_{m\in I_{N,j}} c_\ell\circ S_m\right\|_2^2
+                    \ge \left|\int c_0\,d\mu\right|^2 .
+\]
+By the same additive estimate $\int c_0\,d\mu$ is the limiting
+mean of $\int C_u\,d\mu$ at each fixed $j$.
+On the other hand the successive mean of $\int A_u\,d\mu$
+is $\sum_{i=1}^k\|\Pi_{E_1} B_i\|_2^2\ge1/k$ by \hs,
+Theorem 4.3 applied to $2u$. Here $\Pi_{E_1}$ is the
+additive spectral projection. Consequently $\int c_0\,d\mu$
+differs from this number by at most the chosen mean square
+approximation error in norm. The replacement in the two-slot
+average costs at most that error times two plus its square
+by Cauchy--Schwarz. Letting the error tend to zero proves
+the assertion.
+\end{proof}
+
