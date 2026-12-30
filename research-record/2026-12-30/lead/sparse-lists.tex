@@ -1,0 +1,235 @@
+% 2026-12-30. Direct spectral proof of the reduction.
+\section{Two finite approximations to the transport}
+\label{sec:sparselists}
+
+For $r=s,t,s/t,t/s$ the random translate $T_r g$ of a
+fixed vector $g\in L^2(Y)$ admits the following finite
+approximation. For each $\epsilon>0$ there are lists of
+length bounded independently of $N$ such that
+\begin{equation}\label{eq:sparselist}
+       \limsup_N\mathbb E_N
+              \min_{j\le l}\|T_r g-g_{j,N}\|_2^2<\epsilon .
+\end{equation}
+For $s/t,t/s$ we can take a single fixed list.
+
+To prove this, partition the samples into the cells
+given by the residues of $m,n$ modulo $H!$ and the
+intervals of length $1/H$ containing $m/N,n/N$ in
+the regular subdivision of $[0,1]$. We can take $H$
+through factorials so that the partitions refine in
+the scaled variables. Compare two independent samples
+in the same cell, choosing the cell with its limiting
+weights and ignoring cells with zero limiting weight.
+We claim
+\begin{equation}\label{eq:sparsecell}
+ \lim_{H\to\infty}\limsup_{N,N'\to\infty}
+                 \mathbb E|\xi(r)-\xi(r')|^2=0
+\end{equation}
+for $\xi\in\mathscr P$, using $N'=N$ for $r=s,t$.
+For the other ratios $N,N'$ can be independent sizes
+in the upper limit. For fixed $H$ the marginal sampling
+errors in total variation tend to zero.
+
+Remove the real power from $\xi$ and the completely
+multiplicative extension of $\chi$ obtained by taking
+value one at primes dividing $d$. Write the remainder
+at $p$ as $\exp(i\alpha_p)$ with $|\alpha_p|\le\pi$.
+Then $\sum\alpha_p^2/p<\infty$. The real powers in
+\eqref{eq:sparsecell} agree up to an error tending to
+zero in probability by continuity away from the boundary
+of the scaled triangle. The finite character and any
+fixed finite set of valuation terms agree with probability
+tending to one by the residue conditions. Indeed each
+nonzero form has zero set of Haar measure zero on
+$\mathbb Z_p^2$, so large valuations at each fixed prime
+can be discarded.
+
+
+For the remaining primes and any of the three forms $P_i$,
+one may replace $\sum_{p>K}\alpha_p v_p(P_i)$ in probability
+by
+\[
+             \sum_{K<p\le N^{1/10}}\alpha_p\rho_i(p)/p,
+ \quad
+       \rho_1(p)=\rho_2(p)=2,\quad
+       \rho_3(p)=1+\Big(\frac{-1}{p}\Big)
+\]
+with error tending to zero as $K\to\infty$ after the
+upper limit in $N$. Here $K\ge2$. For clarity, a fixed
+residue set modulo $k$ has probability equal to its
+uniform probability up to $O(k/N)$ for $k\le N$, by
+tiling the triangle. At odd primes the counts of zeros
+modulo $p$ give probability $\rho_i(p)/p+O(p^{-2})$,
+and modulo $p^2$ give $O(p^{-2})$ by lifting simple
+zeros and counting the common zero. Thus up to
+$N^{1/10}$ higher powers cost $O(1/K)+o(1)$ in
+probability. The variance of the weighted divisibility
+indicators is $O(\sum_{p>K}\alpha_p^2/p)+o(1)$ by the
+Chinese remainder theorem, with total counting errors
+$O(N^{4/10}/N)$. The change of means costs $O(1/K)+o(1)$.
+
+Above $N^{1/10}$ there are boundedly many prime factors
+with multiplicity. Each divisibility probability is
+$O(1/p)$ uniformly. For the linear factors this follows
+by counting multiples. For the norm the points lie in
+at most two lattices of shortest vector at least $\sqrt p$
+or have both entries divisible by $p$. Packing gives
+$O((1+N/\sqrt p)^2)$ points and $p\le 2N^2$ if any
+occur. Cauchy--Schwarz therefore bounds the mean square
+of the large-prime sum by
+$O(\sum_{p>N^{1/10}}\alpha_p^2/p)$. This proves the
+replacement. Its deterministic terms cancel for equal
+sizes, and cancel even at different sizes for the
+leg ratios since $\rho_1=\rho_2$. This proves
+\eqref{eq:sparsecell} by taking $K$ large, then $H$
+large.
+
+Suppose first that $g$ has spectrum on a single coset
+$\omega\mathscr P$. Integrate \eqref{eq:sparsecell}
+against its spectral measure translated by
+$\overline\omega$, using boundedness and reverse Fatou.
+This gives the analogous assertion for the expected
+squared $L^2$ difference of the vectors
+$\overline{\omega(r)}T_r g$. At equal sizes
+take the mean twisted vector on each cell for $g_{j,N}$.
+For the leg ratios fix once and for all a sufficiently
+large reference size $N'$ and take its cell means.
+Jensen's inequality and the marginal estimates give
+the approximation for these twisted vectors.
+Include a fixed sufficiently fine net of scalar rotations
+of each list to restore the original translates.
+Adding lists by all pairwise sums and approximating in
+$L^2$ proves \eqref{eq:sparselist} under
+\eqref{eq:sparsecosets}. If $g$ is bounded, truncation
+to the disk of that bound can only improve the errors.
+
+
+\subsection{Reduction to one transported label}
+
+\begin{lemma}\label{lem:sparsealignment}
+Use the Fourier coefficients
+\[
+    \widehat f(b,v)=\int_{\widehat V} f(b,x)
+                              \overline{e_v(x)}\,dx,\qquad
+    \widehat f^-(b,v)=\widehat f(b,-v).
+\]
+For $F_1=\widehat f_1$, $F_2=\widehat f_2$ and
+$F_3=\widehat f_3^-$ one has
+\[
+      \mathbb E_N\big|C_{m,n}-I_{s,t}(F)\big|^2\to0
+\]
+on the normalized system $J$. In testing vanishing against all partners
+in either problem, the two opposite profiles
+may range freely over $L^2\cap L^\infty$.
+\end{lemma}
+
+\begin{proof}
+For a fixed $v\in V$ apply \eqref{eq:sparselist} to
+$1_{B\times\{v\}}$ and $r=s$ or $t$. Its translates
+are graph indicators of $b\mapsto R_r(b)v$. Replace each list entry at each $b$ by the nearest
+basis vector in $\ell^2(V)$ if within distance $1/2$,
+and by the vector at zero otherwise. This is a
+measurable choice because $V$ is countable and the
+balls of this radius are disjoint. Missing the true
+label costs at least $1/4$ in squared error of the
+original entry. The probability that no entry gives
+the true label is therefore bounded by four times
+the error in \eqref{eq:sparselist}. Thus at each $b$ there
+is a list of bounded length, depending on $N,b$ alone,
+which contains the true value with arbitrarily high
+probability averaged over $b$ and the samples.
+
+Consider first three single characters with fixed labels
+$v_1,v_2,v_3$ and bounded base weights. Translating the
+integral to the third time, a nonzero term requires
+\[
+             s^2w_1+t^2w_2+v_3=0,\qquad
+             w_1=R_s(b)v_1,\quad w_2=R_t(b)v_2.
+\]
+For each pair of candidates from these lists, either
+$w_1=w_2=-v_3$ or at most one $s^2$ is possible, since
+$t^2=1-s^2$. The maximum atom of $s^2$ tends to zero
+since $n/m$ tends in law to the uniform distribution on
+$[0,1]$ and the map to $s^2$ is strictly increasing.
+At fixed $b$ the list lengths are uniformly bounded, so
+all unaligned solutions together have negligible probability
+by sending the list error to zero. Their integral therefore
+vanishes in scalar mean square by boundedness.
+
+The aligned terms give exactly \eqref{eq:sigmatest}
+by summing over the common label. This proves the claim
+for finite sums. For general bounded inputs approximate
+one function at a time in $L^2$ by such sums, keeping
+the others fixed. The two-norm estimate applies on both
+spaces, since the coefficient functions have the same
+$L^2$ norm and no larger supremum norm by Parseval and
+integration. Conversely all bounded profiles on finitely
+many labels are realized by bounded inputs, and general
+profiles are obtained by truncating the label lists.
+\end{proof}
+
+
+\subsection{Compactness and determination}
+\label{sec:sigmaadeles}
+
+For a compact metric mark space $K_0$ consider measures
+on $Y^l\times K_0$ with each $Y$ marginal bounded above
+by $\beta$, for $l\ge2$. Give them the topology of tests
+by products of bounded functions of finite-measure
+support on the separate states and continuous functions
+on $K_0$. This space is compact metrizable. To see this,
+partition $Y$ into countably many finite-measure sets
+and take compact metric models on the pieces, modulo
+null sets. Use weak compactness of the positive measures
+on each product of pieces with the mark, with mass
+bounded by any one piece measure. The marginal constraints
+are closed, since they can be tested on finite sums of
+pieces with nonnegative continuous functions on the
+specified piece. The countable product of the resulting
+compact spaces therefore gives compactness, by gluing
+the piece measures. Approximation in $L^1$ on one
+coordinate using its marginal bound shows that this
+is the stated topology. One can also use tests with
+every state function in $L^2\cap L^\infty$, by the
+Cauchy--Schwarz bound.
+
+In particular take $l=3$ and $K_0=L$. The sample laws
+of $(T_su,T_tu,u,Z_s(u)+Z_t(u))$, meaning pushforwards
+of $\beta$, are invariant under the simultaneous shifts
+$T_q$ of the three states and
+\[
+               z\mapsto q^2z+Z_q(u_1)+Z_q(u_2)-Z_q(u_3)
+\]
+on the mark, by commutation and $s^2+t^2=1$.
+The same is true of every limit. To see closure, test
+against a product times a character of $z$. Pulling
+back only changes the three state functions and the
+frequency.
+
+\begin{lemma}\label{lem:sparselistsbelow}
+Let $\mathcal Q$ be a subsequential weak limit of the
+distributions of the sample measures $\lambda_{s,t}$.
+For $d\mathcal Q(\lambda)\,d\lambda(\mathbf u,z)$,
+each leg state is determined by $\lambda$ and the
+other leg, modulo null sets.
+\end{lemma}
+
+\begin{proof}
+Exhaust $Y$ by increasing finite-measure sets $E_k$.
+For $g$ a bounded $L^2$ function and any fixed $k$,
+the expectation over $\mathcal Q$ of
+\[
+       \min_{j\le l}\int_{\mathbf u\in E_k^3}
+                       |g(u_1)-g_j(u_2)|^2\,d\lambda
+\]
+can be made arbitrarily small by a fixed finite list.
+Indeed this is a continuous bounded test for bounded
+$g_j$, and on the samples it is bounded by the test in
+\eqref{eq:sparselist} with $r=s/t$. The list there can
+be taken bounded. Choose a list with expectation below
+$2^{-k}$ and a measurable minimizing index depending on
+$\lambda$. Summability gives almost sure convergence
+of the guesses to $g(u_1)$ on the increasing domains.
+Apply this to a countable determining family and also
+use $r=t/s$.
+\end{proof}

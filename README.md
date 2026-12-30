@@ -5,7 +5,11 @@ See the [work log](work-log.md) for progress and the [review record](research-re
 
 **Revision of [Hexagon v2](https://hexagonmath.org/2612.11841v2).** The [57-page PDF](Pythagorean.pdf) and [single-file source](Pythagorean.tex) preserve the numbering of James Leng's preprint. Section 11 makes the finite set depend on the tolerance. Section 18 defines field independence on finite tuples. See the [two mathematical edits](research-record/hexagon-v2.patch) and the [source and page comparison](research-record/hexagon-v2.md). This version is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Build it with `make Pythagorean.pdf`.
 
-The [full manuscript](pythagorean-triples.pdf) also proposes a sharp density result in [Section 43](sections/density.tex). A set of upper density strictly greater than $1/3$ along any multiplicative Følner sequence must contain a Pythagorean triple. The threshold is attained by triple-free sets.
+**Ordinary correlations.** The [12-page note](moving-labels.pdf) gives an independent proof of the least characteristic factor in scalar mean square for either leg in a class of affine systems. It includes the [one-input seminorm](ordinary-inverse.md#moving-fourier-labels-and-a-conditional-square) and a common rational Fourier factor in every slot for both scalar problems. It permits infinitely many prime heights and countably many cosets of pretentious characters on the normalized label bundle. See the [single-file source](moving-labels.tex).
+
+**How to use the longer draft.** The [533-page research notebook](pythagorean-triples.pdf) retains earlier special cases and alternative proofs. The finite-colour argument concludes by page 144. Pages 144–179 cover weighted scalar averages and density. Pages 180–531 principally address inverse problems for ordinary averages. The shorter proofs linked above can be read independently.
+
+The notebook also proposes a sharp density result in [Section 43](sections/density.tex). A set of upper density strictly greater than $1/3$ along any multiplicative Følner sequence must contain a Pythagorean triple. The threshold is attained by triple-free sets.
 
 - [Standalone finite-colour proof](finite-colours.pdf) and [single-file LaTeX source](finite-colours.tex)
 - [Full manuscript with inverse theorems](pythagorean-triples.pdf) and [LaTeX source](main.tex). The finite-colour claim here is Theorem 37.9 in [Section 37](sections/sensors.tex).

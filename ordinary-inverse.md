@@ -2,6 +2,20 @@
 
 **Research draft, 30 December 2026.** These are proposed results from the [full manuscript](pythagorean-triples.pdf). The [work log](work-log.md) records internal checks. Independent verification is still needed. The [short finite-colour proof](finite-colours.pdf) uses a different, weighted average and does not rely on these new claims.
 
+## Moving Fourier labels and a conditional square
+
+The [short note](moving-labels.pdf) gives Theorem 5.1 and Corollary 5.2 for the affine actions
+
+$$
+  T_q(b,x)=(T_q b,q^2 R_q(b)^*x+\beta_q(b))
+$$
+
+on a probability base with a Haar fibre dual to a countable rational vector space $V$. It assumes the action $(b,v)\mapsto (T_q b,R_q(b)^{-1}v)$ on the label bundle with counting measure over the base has spectrum on countably many cosets of the pretentious characters. There is no restriction on the number of prime heights. The proof uses no earlier chapters.
+
+The test carries one label to both leg positions and records a translation phase $z$ on the solenoid. For each subsequential law of the sample measures, draw two phases $z,z'$ independently given the same three states and limiting sample measure. Equation (19) integrates the squared modulus of the input Fourier coefficient against $e_1(z-z')$ and takes a supremum over laws. The resulting seminorm controls scalar mean square. In either leg it vanishes precisely when every pair of partners gives cancellation. For signed averages one can condition just on the three states, obtaining an upper bound.
+
+The least rational Fourier factor in all three slots and for both averages uses the labels where the two draws agree with positive probability modulo the subgroup in equation (7), followed by rational span. For the finer individual factors the actual first Fourier coefficient matters. The result classifies contributing labels by limiting conditional laws. A structural description of which translation cocycles produce these laws is a further problem.
+
 ## Direct bounds for the scalar integral
 
 [Theorem 117.1](sections/scalar-return.tex) proposes an inverse bound with **no tower in the definition of the test**. Write $A=\mathcal P(X)$ for the factor with spectral measure supported on the pretentious characters and $H=\mathcal H(X)$ for the factor allowing countably many cosets of those characters. For $|f_i|\le1$ put
@@ -362,4 +376,3 @@ For a height $h_p$ choose an integer-valued version, so $h_p(T_qu)=h_p(u)+v_p(q)
 - In either leg the exact test for a given coefficient uses the conditional Fourier transform on the part that stays finite. Generate a group over $\mathbb Z_{(F)}$ from the surviving labels on each list $F$ and take their sum. This gives the least sufficient mean-square factor over the base. When only the rational span is needed one can replace the Fourier test by the joint compact-return test. The example at 3 explains why this last simplification can enlarge the factor.
 
 The condition concerns the height primes on the normalized counting space. It does not follow from finiteness of the probability measure on the original affine system.
-

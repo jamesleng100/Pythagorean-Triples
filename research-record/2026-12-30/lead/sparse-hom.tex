@@ -1,0 +1,179 @@
+% 2026-12-30. Homogeneous differences with no restriction on heights.
+\section{Conditional differences with infinitely many prime heights}
+\label{sec:sparsehom}
+
+We give a single description allowing an arbitrary set
+of height primes. It also gives an intrinsic factor test
+before any choice of adelic lift. Use the notation of
+Section~\ref{sec:sigmaheights}, in particular the subgroup
+$\mathcal E$ of $L=\widehat{\mathbb Q}$ defined by
+\eqref{eq:sigmaexception}. Call a prime set sparse if its
+reciprocal sum is finite. Write $v_p(0)=+\infty$. For a
+set $F$ of primes define
+\[
+ \begin{split}
+  A_F^{(2)}=\{y\in\mathbb A:\ &y_p=0\text{ for }p\notin F,\\
+               &\{p:v_p(y_p)<2\}\text{ is sparse}\},\qquad
+  \mathcal E_F=\pi(A_F^{(2)}).
+ \end{split}
+\]
+There is no condition at infinity. We write $\mathcal P$
+for the set of all primes in these subscripts.
+
+\begin{lemma}\label{lem:sparsehom}
+The map $\pi$ restricts to a Borel rational linear
+isomorphism from $A_{\mathcal P}^{(2)}$ onto $\mathcal E$.
+This is a Haar null Borel subgroup of $L$.
+
+Let the base be a standard $\sigma$-finite system
+satisfying \eqref{eq:sparsecosets}, or an invariant joining as in
+Section~\ref{sec:sigmaheights}, with dominated marginals
+and possibly extra invariant marks. For a prime $p$ take
+the largest invariant domain on one specified state
+admitting a $v_p$-height, and let $F$ list the primes for
+which this state belongs to the corresponding domain.
+Then a measurable homogeneous probability kernel for the
+square action on $L$ is a mixture, with invariant weights,
+of Haar and a probability supported on $\mathcal E_F$.
+For the square action on $\mathbb A$ every homogeneous
+probability kernel is supported on $A_F^{(2)}$.
+One may intersect the lists of the separate states.
+\end{lemma}
+
+\begin{proof}
+The kernel of $\pi$ is the diagonal $\mathbb Q$.
+A nonzero rational has valuation zero away from finitely
+many primes, giving injectivity on $A_{\mathcal P}^{(2)}$.
+For any $z\in L$ lift to $y\in\mathbb A$ and subtract a
+diagonal rational to put all finite coordinates in
+$\mathbb Z_p$ and the real coordinate at $-c(z)$.
+Indeed clearing the nonintegral finite coordinates uses
+the Chinese remainder theorem and one can then subtract
+an integer. The defining formula for $\pi$ gives
+\[
+              a_{p^2}(z)=y_p\bmod p^2 .
+\]
+Thus \eqref{eq:sigmaexception} says precisely that $y-r$
+belongs to $A_{\mathcal P}^{(2)}$ for some diagonal $r$.
+The Borel assertions follow by injective Borel inversion,
+also with $F$ as a parameter. This subgroup is proper,
+for example take finite coordinates $y_p=p$ for every
+prime. No fixed rational can be congruent to these residues
+modulo $p^2$ off a sparse set. An open subgroup of the
+connected compact group $L$ is the whole group, so by
+the positive-measure subgroup theorem $\mathcal E$ is
+Haar null.
+
+The height domains exist by countable disjoint pasting.
+On the complement of the domain for $p$ there is no
+$p$-height even on the joining. Otherwise project the
+restricted joining onto this state. The projected density
+is invariant, and the lower median of the conditional
+height distribution gives a height wherever the density
+is positive. For kernels on $L$ the restriction off
+$\mathcal E$ is a multiple of Haar by
+Lemma~\ref{lem:sigmahom}. Inside $\mathcal E$ lift
+by the inverse just proved. On the part where a given
+coordinate $y_p$ is nonzero the random variable
+$v_p(y_p)/2$ transforms by addition of $v_p(q)$.
+A conditional median on the normalized part gives the
+stated exclusion for every $p$ outside the list.
+The same coordinate argument works directly on
+$\mathbb A$.
+
+It remains to establish sparsity directly for an adelic
+kernel $\gamma_u$. Take a finite-measure part $B$ of
+the base. Put $U_m=\{y:v_p(y_p)\ge0\text{ for all }p>m\}$.
+These sets exhaust $\mathbb A$. For fixed $m$ and $y$
+failing sparsity, almost surely in the limiting sense
+of \eqref{eq:sigmarigid} there is a prime $p>m$ with
+$v_p(y_p)<2$ dividing $b$ and not $a$. Indeed for fixed
+$j$ use any finite list of such primes exceeding $j$.
+Under the independent law the limiting avoidance
+probability as $N\to\infty$ is
+\[
+                  \prod_p (1-(1-1/p)/p)
+\]
+over this list, arbitrarily small by enlarging it.
+Thus avoidance of the entire set has vanishing probability
+also under the coupled law by Section~\ref{sec:sigmaheights}.
+At such a prime $q^2y$ is nonintegral. Fatou's lemma and
+homogeneity give
+\[
+ \begin{split}
+ \int_B \gamma_u(\mathbb A\setminus A_{\mathcal P}^{(2)})
+                         \,d\beta(u)
+ &\le \liminf_{N\to\infty}
+       \mathbb E\int_B\gamma_{T_q u}(\mathbb A\setminus U_m)
+                         \,d\beta(u).
+ \end{split}
+\]
+Here $\beta$ denotes the measure of the base used, also
+on a joining. Letting $j\to\infty$ replaces $T_q u$ by
+$u$ on the right by \eqref{eq:sigmarigid} for $1_B$.
+Now let $m\to\infty$ and exhaust the base.
+\end{proof}
+
+\subsection{One coset and descent}
+
+\begin{proposition}\label{prop:sparseaffine}
+On any such base consider a probability kernel $\kappa$
+on $L$ transforming by $z\mapsto q^2 z+A_q$ for a
+measurable square cocycle $A$. It has a decomposition
+\begin{equation}\label{eq:sparseaffine}
+        \kappa=b\,\nu+(1-b)m_L,\qquad
+        b^2=(\kappa*\check\kappa)(\mathcal E),
+\end{equation}
+where $b$ is invariant, $m_L$ is Haar probability and
+on $\{b>0\}$ the equivariant probability $\nu$ is
+supported on a single coset of $\mathcal E_F$. The
+check denotes reflection. In particular on $\{b>0\}$
+the coset is unique modulo null sets.
+
+Suppose on an invariant domain the kernel is supported
+on one coset of $\mathcal E$ pointwise and the affine
+rule depends only on specified projected states and
+invariant parameters. Average this kernel over the
+conditional probabilities of the remaining states and
+parameters on the domain. The resulting kernel on the
+projection is still supported on one coset of
+$\mathcal E_F$, with $F$ taken from the retained states.
+\end{proposition}
+
+\begin{proof}
+Restrict $\kappa$ to points $z$ with
+$\kappa(z+\mathcal E)>0$ and write $b$ for its mass.
+The test is jointly measurable by integration of a
+Borel indicator. This restriction is carried by countably
+many cosets pointwise. Where nonzero, normalize it to
+$\nu$. The difference of two independent $\nu$ draws is
+a homogeneous kernel, pointwise supported on a countable
+union of Haar null sets. Lemma~\ref{lem:sparsehom} puts
+that difference in $\mathcal E_F$ almost surely. By
+Fubini this puts $\nu$ in one coset there. The normalized
+remainder, where defined, charges no coset of $\mathcal E$.
+Its homogeneous difference law therefore gives no mass
+to $\mathcal E$ and is Haar. The squared moduli of its
+nonconstant Fourier coefficients vanish, proving that the
+remainder is Haar. This also proves the formula for $b$.
+
+For the projection, form the relative square of the
+domain over the retained data. This joining still has
+dominated marginals and only invariant extra parameters.
+At a pair in this joining take independent draws from
+the two given conditional kernels. Their difference law
+is homogeneous since the translations cancel. At each
+pair this law is carried by a single, possibly translated,
+coset of $\mathcal E$, hence is singular. Apply
+Lemma~\ref{lem:sparsehom} on the relative square and
+then integrate over the projected data. The result
+says that the difference of independent draws from the
+averaged kernel lies in $\mathcal E_F$ almost surely.
+This proves the assertion.
+\end{proof}
+
+In this argument no measurable choice of coset
+representatives is required. The order is important.
+A mixture of singular laws on different cosets might
+be Haar. We test homogeneity while both original states
+are still present.

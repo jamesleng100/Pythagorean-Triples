@@ -1,0 +1,1097 @@
+% 2026-12-30. Short independent account.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype}
+\usepackage{xcolor,hyperref}
+\definecolor{deepblue}{HTML}{184975}
+\hypersetup{colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+ pdftitle={Characteristic factors for Pythagorean correlations with moving Fourier labels}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\title{Characteristic factors for Pythagorean correlations\\
+with moving Fourier labels}
+\author{Research draft prepared with OpenAI Codex}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the ordinary triangle average on an affine
+extension by a compact group with a countable rational
+dual. After removing the square dilation, we assume
+that the spectrum on the bundle of Fourier labels is
+carried by countably many cosets of the pretentious
+characters. We give the least characteristic factor
+in scalar mean square for either leg, with no restriction
+on the real or prime heights of this action. The least
+rational Fourier factor is the same for all three
+positions, both for the signed and the mean-square
+problem. It is detected by comparing two conditionally
+independent phases modulo an explicit Haar null subgroup
+of the solenoid. This is a test on subsequential laws.
+We do not assert convergence or a classification of
+arbitrary multiplicative actions. The argument is
+independent of the finite-colour proof.
+\end{abstract}
+
+\section{The system and the two problems}
+\label{sec:sparsesetup}
+
+Let $D=\mathbb Q_{>0}$ act by measure-preserving
+transformations on a standard probability space
+$(B,\mu)$. Let $V$ be a countable rational vector space,
+$X=B\times\widehat V$ with product of $\mu$ and Haar
+probability, and consider a measurable action
+\begin{equation}\label{eq:vermovaffine}
+   T_q(b,x)=(T_q b,q^2R_q(b)^*x+\beta_q(b)),
+               \qquad R_{qr}(b)=R_r(b)R_q(T_r b).
+\end{equation}
+Here $R_q$ takes values in the rational linear
+automorphisms of $V$. The translations are arbitrary
+subject to the action law. On $J=B\times V$ with
+$\tau=\mu\times\text{counting measure}$ the normalized
+action is
+\[
+                    S_q(b,v)=(T_q b,R_q(b)^{-1}v).
+\]
+Our hypothesis is that its $L^2$ spectrum is carried by
+\begin{equation}\label{eq:sparsecosets}
+                   \bigcup_{k\ge1}\omega_k\mathscr P
+                     \qquad(\omega_k\in\widehat D),
+\end{equation}
+where $\mathscr P$ is the group of characters $\xi$
+of $D$ satisfying
+\begin{equation}\label{eq:sparsepret}
+        \sum_{p\nmid d}
+           \frac{|\xi(p)-\chi(p)p^{it_0}|^2}{p}<\infty
+\end{equation}
+for a Dirichlet character $\chi\bmod d$ and real $t_0$,
+depending on $\xi$. This condition is Borel by projection
+of compact sets with bounded $t_0$ and bounded sum.
+We impose no ergodicity or finite rank assumption.
+
+Average uniformly over $1\le n<m\le N$ and write
+\[
+    P_1=2mn,\qquad P_2=m^2-n^2,\qquad P_3=m^2+n^2,\qquad
+    s=P_1/P_3,\quad t=P_2/P_3 .
+\]
+For bounded complex inputs on $X$ put
+\[
+    C_{m,n}=\int_X T_{P_1}f_1\,T_{P_2}f_2\,T_{P_3}f_3 ,
+                       \qquad T_q f=f\circ T_q.
+\]
+In the signed problem ask when $\mathbb E_N C_{m,n}\to0$,
+and in scalar mean square when $\mathbb E_N|C_{m,n}|^2\to0$.
+A factor suffices for slot $i$ if centring $f_i$ over
+it gives vanishing for all bounded partners. Factors
+are invariant and are identified modulo null sets.
+
+The answer is in Theorem~\ref{thm:sparsefactor} and
+Corollary~\ref{cor:sparsefourier}. The test first
+transports the Fourier coefficients without the square
+dilation. It keeps the three transported states and
+one additive phase. We will prove that the absolute
+value of the conditional first Fourier coefficient of
+this phase detects precisely the required labels in
+each leg. To recover their rational span it suffices
+to test whether two independent conditional draws
+agree modulo a specified subgroup. This last test can
+be applied after averaging the sample measures.
+We first supply the spectral and measure arguments.
+
+Write $e(t)=\exp(2\pi it)$ and use $e_v$ for the
+character at $v$ on a compact dual. On
+$L=\widehat{\mathbb Q}$ let $Z_q(b,v)$ be defined by
+\[
+       e_c(Z_q(b,v))=e_{cR_q(b)^{-1}v}(\beta_q(b))
+                         \qquad(c\in\mathbb Q).
+\]
+Then $Z_{qr}=q^2Z_r+Z_q\circ S_r$. On a general
+standard $\sigma$-finite system $(Y,\beta,T)$ satisfying
+\eqref{eq:sparsecosets} use any measurable $L$-valued
+cocycle with this square law and put
+\begin{equation}\label{eq:sigmatest}
+ I_{s,t}(F)=\int_Y F_1(T_su) F_2(T_tu) F_3(u)
+              e_1(Z_s(u)+Z_t(u))\,d\beta(u).
+\end{equation}
+Here $F_i\in L^2\cap L^\infty$. Any two $L^2$ norms
+and the remaining supremum norm bound this integral.
+In the application $Y=J$ we use $S$ for this action.
+
+% 2026-12-30. Direct spectral proof of the reduction.
+\section{Two finite approximations to the transport}
+\label{sec:sparselists}
+
+For $r=s,t,s/t,t/s$ the random translate $T_r g$ of a
+fixed vector $g\in L^2(Y)$ admits the following finite
+approximation. For each $\epsilon>0$ there are lists of
+length bounded independently of $N$ such that
+\begin{equation}\label{eq:sparselist}
+       \limsup_N\mathbb E_N
+              \min_{j\le l}\|T_r g-g_{j,N}\|_2^2<\epsilon .
+\end{equation}
+For $s/t,t/s$ we can take a single fixed list.
+
+To prove this, partition the samples into the cells
+given by the residues of $m,n$ modulo $H!$ and the
+intervals of length $1/H$ containing $m/N,n/N$ in
+the regular subdivision of $[0,1]$. We can take $H$
+through factorials so that the partitions refine in
+the scaled variables. Compare two independent samples
+in the same cell, choosing the cell with its limiting
+weights and ignoring cells with zero limiting weight.
+We claim
+\begin{equation}\label{eq:sparsecell}
+ \lim_{H\to\infty}\limsup_{N,N'\to\infty}
+                 \mathbb E|\xi(r)-\xi(r')|^2=0
+\end{equation}
+for $\xi\in\mathscr P$, using $N'=N$ for $r=s,t$.
+For the other ratios $N,N'$ can be independent sizes
+in the upper limit. For fixed $H$ the marginal sampling
+errors in total variation tend to zero.
+
+Remove the real power from $\xi$ and the completely
+multiplicative extension of $\chi$ obtained by taking
+value one at primes dividing $d$. Write the remainder
+at $p$ as $\exp(i\alpha_p)$ with $|\alpha_p|\le\pi$.
+Then $\sum\alpha_p^2/p<\infty$. The real powers in
+\eqref{eq:sparsecell} agree up to an error tending to
+zero in probability by continuity away from the boundary
+of the scaled triangle. The finite character and any
+fixed finite set of valuation terms agree with probability
+tending to one by the residue conditions. Indeed each
+nonzero form has zero set of Haar measure zero on
+$\mathbb Z_p^2$, so large valuations at each fixed prime
+can be discarded.
+
+
+For the remaining primes and any of the three forms $P_i$,
+one may replace $\sum_{p>K}\alpha_p v_p(P_i)$ in probability
+by
+\[
+             \sum_{K<p\le N^{1/10}}\alpha_p\rho_i(p)/p,
+ \quad
+       \rho_1(p)=\rho_2(p)=2,\quad
+       \rho_3(p)=1+\Big(\frac{-1}{p}\Big)
+\]
+with error tending to zero as $K\to\infty$ after the
+upper limit in $N$. Here $K\ge2$. For clarity, a fixed
+residue set modulo $k$ has probability equal to its
+uniform probability up to $O(k/N)$ for $k\le N$, by
+tiling the triangle. At odd primes the counts of zeros
+modulo $p$ give probability $\rho_i(p)/p+O(p^{-2})$,
+and modulo $p^2$ give $O(p^{-2})$ by lifting simple
+zeros and counting the common zero. Thus up to
+$N^{1/10}$ higher powers cost $O(1/K)+o(1)$ in
+probability. The variance of the weighted divisibility
+indicators is $O(\sum_{p>K}\alpha_p^2/p)+o(1)$ by the
+Chinese remainder theorem, with total counting errors
+$O(N^{4/10}/N)$. The change of means costs $O(1/K)+o(1)$.
+
+Above $N^{1/10}$ there are boundedly many prime factors
+with multiplicity. Each divisibility probability is
+$O(1/p)$ uniformly. For the linear factors this follows
+by counting multiples. For the norm the points lie in
+at most two lattices of shortest vector at least $\sqrt p$
+or have both entries divisible by $p$. Packing gives
+$O((1+N/\sqrt p)^2)$ points and $p\le 2N^2$ if any
+occur. Cauchy--Schwarz therefore bounds the mean square
+of the large-prime sum by
+$O(\sum_{p>N^{1/10}}\alpha_p^2/p)$. This proves the
+replacement. Its deterministic terms cancel for equal
+sizes, and cancel even at different sizes for the
+leg ratios since $\rho_1=\rho_2$. This proves
+\eqref{eq:sparsecell} by taking $K$ large, then $H$
+large.
+
+Suppose first that $g$ has spectrum on a single coset
+$\omega\mathscr P$. Integrate \eqref{eq:sparsecell}
+against its spectral measure translated by
+$\overline\omega$, using boundedness and reverse Fatou.
+This gives the analogous assertion for the expected
+squared $L^2$ difference of the vectors
+$\overline{\omega(r)}T_r g$. At equal sizes
+take the mean twisted vector on each cell for $g_{j,N}$.
+For the leg ratios fix once and for all a sufficiently
+large reference size $N'$ and take its cell means.
+Jensen's inequality and the marginal estimates give
+the approximation for these twisted vectors.
+Include a fixed sufficiently fine net of scalar rotations
+of each list to restore the original translates.
+Adding lists by all pairwise sums and approximating in
+$L^2$ proves \eqref{eq:sparselist} under
+\eqref{eq:sparsecosets}. If $g$ is bounded, truncation
+to the disk of that bound can only improve the errors.
+
+
+\subsection{Reduction to one transported label}
+
+\begin{lemma}\label{lem:sparsealignment}
+Use the Fourier coefficients
+\[
+    \widehat f(b,v)=\int_{\widehat V} f(b,x)
+                              \overline{e_v(x)}\,dx,\qquad
+    \widehat f^-(b,v)=\widehat f(b,-v).
+\]
+For $F_1=\widehat f_1$, $F_2=\widehat f_2$ and
+$F_3=\widehat f_3^-$ one has
+\[
+      \mathbb E_N\big|C_{m,n}-I_{s,t}(F)\big|^2\to0
+\]
+on the normalized system $J$. In testing vanishing against all partners
+in either problem, the two opposite profiles
+may range freely over $L^2\cap L^\infty$.
+\end{lemma}
+
+\begin{proof}
+For a fixed $v\in V$ apply \eqref{eq:sparselist} to
+$1_{B\times\{v\}}$ and $r=s$ or $t$. Its translates
+are graph indicators of $b\mapsto R_r(b)v$. Replace each list entry at each $b$ by the nearest
+basis vector in $\ell^2(V)$ if within distance $1/2$,
+and by the vector at zero otherwise. This is a
+measurable choice because $V$ is countable and the
+balls of this radius are disjoint. Missing the true
+label costs at least $1/4$ in squared error of the
+original entry. The probability that no entry gives
+the true label is therefore bounded by four times
+the error in \eqref{eq:sparselist}. Thus at each $b$ there
+is a list of bounded length, depending on $N,b$ alone,
+which contains the true value with arbitrarily high
+probability averaged over $b$ and the samples.
+
+Consider first three single characters with fixed labels
+$v_1,v_2,v_3$ and bounded base weights. Translating the
+integral to the third time, a nonzero term requires
+\[
+             s^2w_1+t^2w_2+v_3=0,\qquad
+             w_1=R_s(b)v_1,\quad w_2=R_t(b)v_2.
+\]
+For each pair of candidates from these lists, either
+$w_1=w_2=-v_3$ or at most one $s^2$ is possible, since
+$t^2=1-s^2$. The maximum atom of $s^2$ tends to zero
+since $n/m$ tends in law to the uniform distribution on
+$[0,1]$ and the map to $s^2$ is strictly increasing.
+At fixed $b$ the list lengths are uniformly bounded, so
+all unaligned solutions together have negligible probability
+by sending the list error to zero. Their integral therefore
+vanishes in scalar mean square by boundedness.
+
+The aligned terms give exactly \eqref{eq:sigmatest}
+by summing over the common label. This proves the claim
+for finite sums. For general bounded inputs approximate
+one function at a time in $L^2$ by such sums, keeping
+the others fixed. The two-norm estimate applies on both
+spaces, since the coefficient functions have the same
+$L^2$ norm and no larger supremum norm by Parseval and
+integration. Conversely all bounded profiles on finitely
+many labels are realized by bounded inputs, and general
+profiles are obtained by truncating the label lists.
+\end{proof}
+
+
+\subsection{Compactness and determination}
+\label{sec:sigmaadeles}
+
+For a compact metric mark space $K_0$ consider measures
+on $Y^l\times K_0$ with each $Y$ marginal bounded above
+by $\beta$, for $l\ge2$. Give them the topology of tests
+by products of bounded functions of finite-measure
+support on the separate states and continuous functions
+on $K_0$. This space is compact metrizable. To see this,
+partition $Y$ into countably many finite-measure sets
+and take compact metric models on the pieces, modulo
+null sets. Use weak compactness of the positive measures
+on each product of pieces with the mark, with mass
+bounded by any one piece measure. The marginal constraints
+are closed, since they can be tested on finite sums of
+pieces with nonnegative continuous functions on the
+specified piece. The countable product of the resulting
+compact spaces therefore gives compactness, by gluing
+the piece measures. Approximation in $L^1$ on one
+coordinate using its marginal bound shows that this
+is the stated topology. One can also use tests with
+every state function in $L^2\cap L^\infty$, by the
+Cauchy--Schwarz bound.
+
+In particular take $l=3$ and $K_0=L$. The sample laws
+of $(T_su,T_tu,u,Z_s(u)+Z_t(u))$, meaning pushforwards
+of $\beta$, are invariant under the simultaneous shifts
+$T_q$ of the three states and
+\[
+               z\mapsto q^2z+Z_q(u_1)+Z_q(u_2)-Z_q(u_3)
+\]
+on the mark, by commutation and $s^2+t^2=1$.
+The same is true of every limit. To see closure, test
+against a product times a character of $z$. Pulling
+back only changes the three state functions and the
+frequency.
+
+\begin{lemma}\label{lem:sparselistsbelow}
+Let $\mathcal Q$ be a subsequential weak limit of the
+distributions of the sample measures $\lambda_{s,t}$.
+For $d\mathcal Q(\lambda)\,d\lambda(\mathbf u,z)$,
+each leg state is determined by $\lambda$ and the
+other leg, modulo null sets.
+\end{lemma}
+
+\begin{proof}
+Exhaust $Y$ by increasing finite-measure sets $E_k$.
+For $g$ a bounded $L^2$ function and any fixed $k$,
+the expectation over $\mathcal Q$ of
+\[
+       \min_{j\le l}\int_{\mathbf u\in E_k^3}
+                       |g(u_1)-g_j(u_2)|^2\,d\lambda
+\]
+can be made arbitrarily small by a fixed finite list.
+Indeed this is a continuous bounded test for bounded
+$g_j$, and on the samples it is bounded by the test in
+\eqref{eq:sparselist} with $r=s/t$. The list there can
+be taken bounded. Choose a list with expectation below
+$2^{-k}$ and a measurable minimizing index depending on
+$\lambda$. Summability gives almost sure convergence
+of the guesses to $g(u_1)$ on the increasing domains.
+Apply this to a countable determining family and also
+use $r=t/s$.
+\end{proof}
+
+% 2026-12-30. Weighted homogeneous obstruction.
+\section{A weighted quadratic estimate}
+\label{sec:sigmaheights}
+
+For $z\in L$ define $0\le c(z)<1$ and residues
+$a_k(z)\bmod k$ by
+\[
+   e_1(z)=e(c(z)),\qquad e_{1/k}(z)=e((c(z)+a_k(z))/k).
+\]
+The residues are compatible under divisibility.
+A prime set is sparse if its reciprocal sum is finite.
+Let $\mathcal E$ consist of those $z$ for which there
+is a rational $r$ such that
+\begin{equation}\label{eq:sigmaexception}
+         a_{p^2}(z)\equiv r\bmod p^2
+                          \quad\text{off a sparse set of primes}.
+\end{equation}
+We can ignore denominator primes. This is a Borel
+rational subspace, as will also follow from
+Lemma~\ref{lem:sparsehom} below. That algebraic part
+of the lemma does not use the present estimate.
+
+For an integer $j\ge1$ take $a,b$ independently uniform
+in $[N,(1+1/j)N]$ subject to $a,b\equiv1\bmod j!$ and put
+$q=a/b$. Denote this expectation by $\mathbb E_{j,N}$.
+\begin{lemma}\label{lem:sparseweyl}
+For fixed $j$ and $z\notin\mathcal E$,
+\[
+        \lim_{N\to\infty}
+        \sup_{|A|,|B|\le1}
+        \left|\mathbb E_{j,N} A(a)B(b)e_{q^2}(z)\right|=0.
+\]
+Here $A,B$ are arbitrary functions of one variable.
+\end{lemma}
+
+\begin{proof}
+If a quadratic exponential
+sum on an interval of $M$ integers, with leading
+coefficient $\alpha$, has normalized modulus $\ge\delta$,
+then for some $1\le h\ll_\delta1$ one has
+$\|h\alpha\|_{\mathbb R/\mathbb Z}\ll_\delta M^{-2}$.
+Indeed square the sum and group by the difference of
+the two indices. Bounding the resulting geometric sums
+shows that $\|2d\alpha\|\le C_\delta/M$ for
+$\gg_\delta M$ positive differences $d\le M$, by taking
+$C_\delta$ large enough. Two such differences differ
+by some $1\le h_0\ll_\delta1$. Thus
+$\eta=\|2h_0\alpha\|\le 2C_\delta/M$. If $\eta>0$,
+in each class modulo $h_0$ the phases $2d\alpha$ move
+by signed step $\eta$ and traverse boundedly many turns.
+At most $O_\delta(1+1/(M\eta))$ meet the indicated
+interval about zero. Hence $\eta\ll_\delta M^{-2}$,
+as required with $h=2h_0$. Bounded $M$ are harmless.
+
+
+Suppose the assertion fails along a sequence of $N$.
+Put $\alpha_b=(c(z)+a_{b^2}(z))/b^2$ so that
+$e_{q^2}(z)=e(a^2\alpha_b)$. Cauchy--Schwarz in $a$
+and expansion give
+\[
+          \mathbb E_{b,b'}\left|
+             \mathbb E_a e(a^2(\alpha_b-\alpha_{b'}))
+                          \right|\gg 1 .
+\]
+Fix a suitable $b'$ and apply the quadratic estimate
+on the progression in $a$. Incorporating $(j!)^2$
+into the multiplier and pigeonholing gives a fixed
+positive integer $h$, numbers $\theta_N$, and sets
+$G_N$ of at least $\delta N$ integers $b\in[N,2N]$
+such that
+\begin{equation}\label{eq:sparsecluster}
+                     \|h\alpha_b-\theta_N\|
+                                   \le C/N^2 \quad (b\in G_N)
+\end{equation}
+on a subsequence, for fixed $\delta>0,C<\infty$.
+
+We show that $\theta_N$ is within $O(N^{-2})$ of a
+rational with bounded denominator on a further subsequence.
+Choose a finite set $P$ of sufficiently large primes with
+\[
+             \prod_{p\in P}(1-1/p)<\delta/4,\qquad
+                  \sum_{p\in P}1/p\le \log(4/\delta)+2 ,
+\]
+possible by taking successive primes above any prescribed
+cutoff. By counting residue classes, at least $\delta N/2$
+members of $G_N$ are divisible by some $p\in P$ for
+large $N$. Hence for some fixed such $p$ on a subsequence
+a proportion $\gg_\delta1$ of the integers
+$k\in[N/p,2N/p]$ have $pk\in G_N$. For them
+\[
+      \left\|\theta_N k^2-
+              \frac{h(c(z)+a_{p^2}(z))}{p^2}\right\|
+                                  \le 4C/p^2 .
+\]
+This follows by multiplying \eqref{eq:sparsecluster}
+by $k^2$ and reducing the residue modulo $p^2$.
+
+
+Take the initial cutoff so large that this interval
+modulo one has length less than half the guaranteed
+proportion. A continuous majorant of the interval
+with smaller integral than that proportion, approximated
+uniformly by a trigonometric polynomial, gives some
+bounded nonzero frequency $l$ with
+$|\mathbb E_k e(l\theta_N k^2)|\gg1$ on a subsequence.
+Our quadratic estimate, with $p$ fixed, proves the
+asserted rational approximation.
+
+Thus for a fixed positive integer $h'$ one has
+$\|h'\alpha_b\|\ll N^{-2}$ on $G_N$. For some integer
+$u_b$ this gives
+\[
+           h'a_{b^2}(z)-u_b b^2=L_b,\qquad |L_b|\ll1 .
+\]
+Pass to a positive-density subset and a subsequence
+on which $L_b=L_0$ is fixed. At every prime $p\mid b$
+with $p\nmid h'$ it follows that $a_{p^2}(z)$ agrees
+with $L_0/h'$ modulo $p^2$. The set of exceptions has
+divergent reciprocal sum since $z\notin\mathcal E$.
+Integers avoiding all these primes have density zero
+by the Chinese remainder theorem on arbitrarily large
+finite subsets. This contradiction proves the lemma.
+\end{proof}
+
+\subsection{Rigidity after coupling the phases}
+
+We use joinings consisting of finitely many states of
+$Y$ with an invariant measure whose marginals are
+bounded by constant multiples of $\beta$, allowing also
+extra invariant parameters. The measure may have
+infinite total mass. Use $T_q$ also for simultaneous
+pullback on this space.
+
+
+Modify the law of $a,b$ at each $j$ by partitioning
+the original progression according to which arcs of
+diameter at most $1/j$ contain $\omega_k(a)$ for $k\le j$,
+using fixed finite partitions of the circle. Sample the
+cell with its actual probability, then take $a,b$
+independently uniform in that cell. Retain $q=a/b$ and
+write $\mathbb E$ for this new law. The marginals are
+unchanged. For fixed $j$ the weights against the
+original product law are sums of a bounded number
+of products of cell indicators divided by the respective
+cell probabilities. Cells of probability less than
+$\delta$ cost $O_j(\delta)$ in total. It follows both
+that Lemma~\ref{lem:sparseweyl} still gives
+$\mathbb E e_{q^2}(z)\to0$ for $z\notin\mathcal E$,
+and that any events of vanishing product probability
+have vanishing new probability.
+
+On the given system or any indicated joining, for every
+$g\in L^1$ we have
+\begin{equation}\label{eq:sigmarigid}
+              \lim_{j\to\infty}\limsup_{N\to\infty}
+                  \mathbb E\|T_qg-g\|_1=0 .
+\end{equation}
+Indeed, on the original system consider
+$\omega_k\xi$ with $\xi\in\mathscr P$. The first factor
+at $q$ is within $1/j$ of one once $j\ge k$. In
+\eqref{eq:sparsepret} the real power tends uniformly to
+one as $j\to\infty$ and the finite character becomes
+trivial. Apply the estimate of Section~\ref{sec:sparselists}
+to the residual angles of the single linear argument
+$a$, and likewise to $b$. Primes $p\le j$ are absent.
+Up to $N^{1/10}$ the variance of the divisibility
+sum centred at $\sum_{j<p\le N^{1/10}}\alpha_p/p$ is
+bounded by $O(\sum_{p>j}\alpha_p^2/p)+o_j(1)$ by
+counting in the progression, with $o_j(1)$ vanishing
+as $N\to\infty$ at fixed $j$. Higher powers here cost
+$O(1/j)+o_j(1)$ in probability. The larger primes
+have divisibility probabilities $O_j(1/p)$, giving
+a vanishing tail for fixed $j$. The identical centring
+cancels. This argument uses just the marginals.
+
+
+Integrating the squared difference from one by the
+spectral theorem proves \eqref{eq:sigmarigid} for
+finite-measure indicators since the $L^1$ difference
+then equals the squared $L^2$ difference. Approximation
+gives the assertion for all $L^1$. On joinings first
+use products of such indicators and bounded functions
+of the invariant parameters. Telescoping and the marginal
+bounds give the assertion, and these products span a
+dense subspace by finite-measure exhaustion.
+
+\begin{lemma}\label{lem:sigmahom}
+A homogeneous probability kernel on $L$, meaning that
+$\kappa_{T_q u}=(q^2)_*\kappa_u$ for every $q\in D$,
+is a multiple of Haar off $\mathcal E$ on every such
+base.
+\end{lemma}
+
+\begin{proof}
+Let $f_d(u)=\int_{L\setminus\mathcal E}e_d(z)\,
+d\kappa_u(z)$ for $d\in\mathbb Q^\times$. For
+$g\in L^1$ the difference between $\int g f_d$ and
+$\mathbb E\int g f_{dq^2}$ tends to zero by
+\eqref{eq:sigmarigid}, since $f_{dq^2}=T_q f_d$
+and $q^{-1}$ has the same law. But the latter average
+tends to zero at fixed $j$ by the weighted estimate
+applied to $dz$ and dominated convergence. Thus
+$f_d=0$ for all $d\ne0$, proving the assertion by
+Fourier uniqueness.
+\end{proof}
+
+For the remaining arguments use the usual adeles
+$\mathbb A=\mathbb R\times\prod_p'\mathbb Q_p$ with
+respect to $\mathbb Z_p$. Define $\pi:\mathbb A\to L$ by
+\[
+             e_r(\pi(y))=e\left(-r y_\infty+
+                         \sum_p\{r y_p\}_p\right),
+\]
+where $\{\cdot\}_p$ is the rational $p$-adic fractional
+part in $[0,1)$. The diagonal $\mathbb Q$ lies in
+the kernel since for each rational the sum of the
+fractional parts agrees with it modulo every $\mathbb Z_p$.
+Reducing modulo this diagonal one can take all finite
+coordinates integral and the real coordinate in $(-1,0]$.
+In these representatives the real coordinate and the
+residues of each finite coordinate are recovered from
+$c(z)$ and $a_k(z)$, and every compatible family occurs
+by the Chinese remainder theorem. Thus $\pi$ is onto
+with precisely that kernel.
+
+A $v_p$-height on an invariant domain is a measurable
+function $h$ there with $h(T_q u)=h(u)+v_p(q)$ for
+all $q\in D$. All identities are modulo null sets.
+
+% 2026-12-30. Homogeneous differences with no restriction on heights.
+\section{Conditional differences with infinitely many prime heights}
+\label{sec:sparsehom}
+
+We give a single description allowing an arbitrary set
+of height primes. It also gives an intrinsic factor test
+before any choice of adelic lift. Use the notation of
+Section~\ref{sec:sigmaheights}, in particular the subgroup
+$\mathcal E$ of $L=\widehat{\mathbb Q}$ defined by
+\eqref{eq:sigmaexception}. Call a prime set sparse if its
+reciprocal sum is finite. Write $v_p(0)=+\infty$. For a
+set $F$ of primes define
+\[
+ \begin{split}
+  A_F^{(2)}=\{y\in\mathbb A:\ &y_p=0\text{ for }p\notin F,\\
+               &\{p:v_p(y_p)<2\}\text{ is sparse}\},\qquad
+  \mathcal E_F=\pi(A_F^{(2)}).
+ \end{split}
+\]
+There is no condition at infinity. We write $\mathcal P$
+for the set of all primes in these subscripts.
+
+\begin{lemma}\label{lem:sparsehom}
+The map $\pi$ restricts to a Borel rational linear
+isomorphism from $A_{\mathcal P}^{(2)}$ onto $\mathcal E$.
+This is a Haar null Borel subgroup of $L$.
+
+Let the base be a standard $\sigma$-finite system
+satisfying \eqref{eq:sparsecosets}, or an invariant joining as in
+Section~\ref{sec:sigmaheights}, with dominated marginals
+and possibly extra invariant marks. For a prime $p$ take
+the largest invariant domain on one specified state
+admitting a $v_p$-height, and let $F$ list the primes for
+which this state belongs to the corresponding domain.
+Then a measurable homogeneous probability kernel for the
+square action on $L$ is a mixture, with invariant weights,
+of Haar and a probability supported on $\mathcal E_F$.
+For the square action on $\mathbb A$ every homogeneous
+probability kernel is supported on $A_F^{(2)}$.
+One may intersect the lists of the separate states.
+\end{lemma}
+
+\begin{proof}
+The kernel of $\pi$ is the diagonal $\mathbb Q$.
+A nonzero rational has valuation zero away from finitely
+many primes, giving injectivity on $A_{\mathcal P}^{(2)}$.
+For any $z\in L$ lift to $y\in\mathbb A$ and subtract a
+diagonal rational to put all finite coordinates in
+$\mathbb Z_p$ and the real coordinate at $-c(z)$.
+Indeed clearing the nonintegral finite coordinates uses
+the Chinese remainder theorem and one can then subtract
+an integer. The defining formula for $\pi$ gives
+\[
+              a_{p^2}(z)=y_p\bmod p^2 .
+\]
+Thus \eqref{eq:sigmaexception} says precisely that $y-r$
+belongs to $A_{\mathcal P}^{(2)}$ for some diagonal $r$.
+The Borel assertions follow by injective Borel inversion,
+also with $F$ as a parameter. This subgroup is proper,
+for example take finite coordinates $y_p=p$ for every
+prime. No fixed rational can be congruent to these residues
+modulo $p^2$ off a sparse set. An open subgroup of the
+connected compact group $L$ is the whole group, so by
+the positive-measure subgroup theorem $\mathcal E$ is
+Haar null.
+
+The height domains exist by countable disjoint pasting.
+On the complement of the domain for $p$ there is no
+$p$-height even on the joining. Otherwise project the
+restricted joining onto this state. The projected density
+is invariant, and the lower median of the conditional
+height distribution gives a height wherever the density
+is positive. For kernels on $L$ the restriction off
+$\mathcal E$ is a multiple of Haar by
+Lemma~\ref{lem:sigmahom}. Inside $\mathcal E$ lift
+by the inverse just proved. On the part where a given
+coordinate $y_p$ is nonzero the random variable
+$v_p(y_p)/2$ transforms by addition of $v_p(q)$.
+A conditional median on the normalized part gives the
+stated exclusion for every $p$ outside the list.
+The same coordinate argument works directly on
+$\mathbb A$.
+
+It remains to establish sparsity directly for an adelic
+kernel $\gamma_u$. Take a finite-measure part $B$ of
+the base. Put $U_m=\{y:v_p(y_p)\ge0\text{ for all }p>m\}$.
+These sets exhaust $\mathbb A$. For fixed $m$ and $y$
+failing sparsity, almost surely in the limiting sense
+of \eqref{eq:sigmarigid} there is a prime $p>m$ with
+$v_p(y_p)<2$ dividing $b$ and not $a$. Indeed for fixed
+$j$ use any finite list of such primes exceeding $j$.
+Under the independent law the limiting avoidance
+probability as $N\to\infty$ is
+\[
+                  \prod_p (1-(1-1/p)/p)
+\]
+over this list, arbitrarily small by enlarging it.
+Thus avoidance of the entire set has vanishing probability
+also under the coupled law by Section~\ref{sec:sigmaheights}.
+At such a prime $q^2y$ is nonintegral. Fatou's lemma and
+homogeneity give
+\[
+ \begin{split}
+ \int_B \gamma_u(\mathbb A\setminus A_{\mathcal P}^{(2)})
+                         \,d\beta(u)
+ &\le \liminf_{N\to\infty}
+       \mathbb E\int_B\gamma_{T_q u}(\mathbb A\setminus U_m)
+                         \,d\beta(u).
+ \end{split}
+\]
+Here $\beta$ denotes the measure of the base used, also
+on a joining. Letting $j\to\infty$ replaces $T_q u$ by
+$u$ on the right by \eqref{eq:sigmarigid} for $1_B$.
+Now let $m\to\infty$ and exhaust the base.
+\end{proof}
+
+\subsection{One coset and descent}
+
+\begin{proposition}\label{prop:sparseaffine}
+On any such base consider a probability kernel $\kappa$
+on $L$ transforming by $z\mapsto q^2 z+A_q$ for a
+measurable square cocycle $A$. It has a decomposition
+\begin{equation}\label{eq:sparseaffine}
+        \kappa=b\,\nu+(1-b)m_L,\qquad
+        b^2=(\kappa*\check\kappa)(\mathcal E),
+\end{equation}
+where $b$ is invariant, $m_L$ is Haar probability and
+on $\{b>0\}$ the equivariant probability $\nu$ is
+supported on a single coset of $\mathcal E_F$. The
+check denotes reflection. In particular on $\{b>0\}$
+the coset is unique modulo null sets.
+
+Suppose on an invariant domain the kernel is supported
+on one coset of $\mathcal E$ pointwise and the affine
+rule depends only on specified projected states and
+invariant parameters. Average this kernel over the
+conditional probabilities of the remaining states and
+parameters on the domain. The resulting kernel on the
+projection is still supported on one coset of
+$\mathcal E_F$, with $F$ taken from the retained states.
+\end{proposition}
+
+\begin{proof}
+Restrict $\kappa$ to points $z$ with
+$\kappa(z+\mathcal E)>0$ and write $b$ for its mass.
+The test is jointly measurable by integration of a
+Borel indicator. This restriction is carried by countably
+many cosets pointwise. Where nonzero, normalize it to
+$\nu$. The difference of two independent $\nu$ draws is
+a homogeneous kernel, pointwise supported on a countable
+union of Haar null sets. Lemma~\ref{lem:sparsehom} puts
+that difference in $\mathcal E_F$ almost surely. By
+Fubini this puts $\nu$ in one coset there. The normalized
+remainder, where defined, charges no coset of $\mathcal E$.
+Its homogeneous difference law therefore gives no mass
+to $\mathcal E$ and is Haar. The squared moduli of its
+nonconstant Fourier coefficients vanish, proving that the
+remainder is Haar. This also proves the formula for $b$.
+
+For the projection, form the relative square of the
+domain over the retained data. This joining still has
+dominated marginals and only invariant extra parameters.
+At a pair in this joining take independent draws from
+the two given conditional kernels. Their difference law
+is homogeneous since the translations cancel. At each
+pair this law is carried by a single, possibly translated,
+coset of $\mathcal E$, hence is singular. Apply
+Lemma~\ref{lem:sparsehom} on the relative square and
+then integrate over the projected data. The result
+says that the difference of independent draws from the
+averaged kernel lies in $\mathcal E_F$ almost surely.
+This proves the assertion.
+\end{proof}
+
+In this argument no measurable choice of coset
+representatives is required. The order is important.
+A mixture of singular laws on different cosets might
+be Haar. We test homogeneity while both original states
+are still present.
+
+% 2026-12-30. Least leg factor without any height assumption.
+\section{The least leg factor with arbitrary height primes}
+\label{sec:sparsefactor}
+
+Suppose only that the normalized counting action on
+$J=B\times V$ in \eqref{eq:vermovaffine} satisfies
+\eqref{eq:sparsecosets}. No restriction is made on the height list.
+For general $Y$ as in \eqref{eq:sigmatest}, now allowing
+all heights, use the original solenoid mark
+\begin{equation}\label{eq:sparseraw}
+  \lambda_{s,t}=\operatorname{law}_\beta
+       (T_su,T_tu,u,Z_s(u)+Z_t(u))\quad\text{on }Y^3\times L .
+\end{equation}
+Use the compact topology with marginal bounds of
+Section~\ref{sec:sigmaadeles}. Let $\mathcal Q$ range over
+the subsequential limits of the sample distributions
+of $\lambda_{s,t}$ and set
+\[
+   d\Lambda=d\mathcal Q(\lambda)\,d\lambda(\mathbf u,z),
+         \qquad \bar\lambda=\int\lambda\,d\mathcal Q(\lambda).
+\]
+Use $\Lambda_0$ for the projection of $\Lambda$ forgetting
+$z$. Both measures under consideration admit conditional
+probabilities of $z$ given their other coordinates. Write
+$\kappa,\bar\kappa$ for them, and put
+\[
+   m_r=\left|\int e_r\,d\kappa\right|,\qquad
+   b=\big((\kappa*\check\kappa)(\mathcal E)\big)^{1/2},
+                           \qquad r\in\mathbb Q^\times .
+\]
+Use bars for the corresponding functions of the states
+alone. The test for $b$ compares two independent phases
+conditional on the same three states and the same
+limiting measure.
+
+All three states share their height list $F$ almost
+surely. Indeed membership in each of the countably many
+invariant height domains agrees at all three places in
+the samples, and this persists by testing on finite
+measure sets. Each conditional kernel transforms with
+square multiplier and translation
+$Z_q(u_1)+Z_q(u_2)-Z_q(u_3)$, by the exact affine
+invariance of the samples and closure. Proposition
+\ref{prop:sparseaffine} applies to both kernels. Moreover
+\begin{equation}\label{eq:sparsebary}
+                  \bar b=\mathbb E_\Lambda(b\mid\mathbf u).
+\end{equation}
+To see this, first disintegrate $\Lambda_0$ over the
+states. Average the coset probabilities with weights $b$,
+using the conditional probabilities of the measure
+parameter and renormalizing when the total weight is
+positive. This is projection on the invariant measure
+$b\,\Lambda_0$ with $\lambda$ an invariant parameter.
+The last assertion of Proposition~\ref{prop:sparseaffine}
+puts the resulting probability on one coset.
+The remaining part is Haar, proving the formula.
+
+For $Y=J$ let $D_i$ be the essential union over
+$\mathcal Q$ of the positive sets of the densities of
+\begin{equation}\label{eq:sparserawweights}
+       (u_i)_*(m_1^2\,\Lambda_0)
+                       \quad\text{relative to }\tau .
+\end{equation}
+Use instead $b^2$ for $D_*$. This latter set is
+independent of the slot. Indeed the weighted measure is
+invariant, and membership in each fixed invariant set
+agrees in the three states by the marginal bounds and
+the identical memberships in each sample. Apply this to the three
+positive density sets. Formula \eqref{eq:sparsebary}
+shows that $D_*$ can also be defined using just the
+averaged limiting measures $\bar\lambda$, with weight
+$\bar b$ on the states.
+
+\begin{theorem}\label{thm:sparsefactor}
+Use the moving-label system above. For $i=1,2$ a bounded
+input $f$ gives vanishing scalar mean square against
+all bounded partners precisely when its Fourier profile
+vanishes almost everywhere on $D_i$. The least sufficient
+factor for this slot in scalar mean square is the base
+together with the fibre characters in
+\[
+                   N_i(b_0)=
+            \langle v:(b_0,v)\in D_i\rangle_{\mathbb Z}
+                     \quad(b_0\in B).
+\]
+For almost every $(b_0,v)\in D_i$ one has
+\begin{equation}\label{eq:sparseperlabel}
+    \mathbb Z_{(F(b_0,v))}\,v\ \subset\ N_i(b_0),
+    \qquad
+    \mathbb Z_{(F)}=\{r\in\mathbb Q:v_p(r)\ge0
+                                      \text{ for every }p\in F\}.
+\end{equation}
+The rational spans of the two groups coincide and are
+given by
+\begin{equation}\label{eq:sparsespan}
+    V_*(b_0)=\operatorname{span}_{\mathbb Q}
+                        \{v:(b_0,v)\in D_*\}.
+\end{equation}
+This rational factor suffices for both scalar problems
+in all three slots. If almost surely under every
+$\Lambda_0$ on $\{b>0\}$ the third state is determined
+by the opposite states and $\lambda$, the same
+individual, least factor and span assertions hold in
+that slot with the negative Fourier profile.
+
+For all slots, without extra assumptions, take the
+profile $F_i$ equal to $\widehat f$ in a leg and to
+$\widehat f^-$ in the third position. Individual
+vanishing against all partners is equivalent to zero
+projection of
+\[
+                  F_i(u_i)e_1(z)\,d\lambda
+\]
+on the two opposite states, tested on rectangles of
+finite marginal measure. Use almost every $\lambda$ of
+each $\mathcal Q$ for scalar mean square, and each
+$\bar\lambda$ in place of $\lambda$ for signed averages.
+\end{theorem}
+
+
+There is a statement in all slots which does not require
+determination, even for the signed problem. Call a factor
+a Fourier factor if it consists of the base and the
+characters of a measurable field of subgroups of $V$,
+and call it rational if they are rational subspaces.
+Define $\bar D_i$ by \eqref{eq:sparserawweights} with
+$\bar m_1$ in place of $m_1$. For the third slot use
+the sign convention on the profile as before.
+
+\begin{corollary}\label{cor:sparsefourier}
+In any slot the least sufficient Fourier factor in scalar
+mean square uses the groups generated by $D_i$. For the
+signed problem it uses the groups generated by $\bar D_i$.
+Both groups satisfy \eqref{eq:sparseperlabel} for their
+respective generators. The least sufficient rational
+factor in each of the six problems is \eqref{eq:sparsespan}.
+\end{corollary}
+
+\begin{proof}[Proof of the theorem and corollary]
+For the original profiles write
+\[
+     I_F(\lambda)=\int e_1(z)\prod_i F_i(u_i)\,
+                                     d\lambda(\mathbf u,z).
+\]
+The Fourier reduction and the topology just described
+give all joint subsequential limits of the signed average
+and the scalar mean square as
+\[
+         I_F(\bar\lambda),\qquad
+                      \int |I_F(\lambda)|^2\,d\mathcal Q(\lambda).
+\]
+The individual projection test follows by testing the
+opposite two functions on finite-measure sets. A countable
+family of products suffices by bounded $L^2$ approximation,
+so in scalar mean square there is a common conull set
+of $\lambda$ for all partners. Whenever $u_i$ is determined
+by the two opposite states and $\lambda$ on $\{b>0\}$,
+the latter test is precisely
+\begin{equation}\label{eq:sparseconditional}
+                   |F_i(u_i)|m_1=0
+                           \qquad \Lambda_0\text{-a.e.}
+\end{equation}
+Indeed the integrand after conditioning on the three
+states is already zero where $b=0$. On the remainder
+it is determined by the projection. More precisely one
+needs the following form of determination when restricting
+to the remainder. There is a measurable function of the
+projected data agreeing with $u_i$ there, so the integrand
+on the remainder agrees with a function of the projected
+data there. Its projection is that function times the
+projected restriction. This proves the equivalence.
+For either leg determination holds everywhere by
+Lemma~\ref{lem:sparselistsbelow}. This proves the
+individual assertion.
+
+The zero section belongs to all the sets $D_i,\bar D_i$.
+Membership in the zero section agrees across states and
+the phase there is zero, with probability mass one on
+this part in each sample. If a factor suffices for an
+individual slot with determination in mean square, all
+bounded functions centred over it satisfy
+\eqref{eq:sparseconditional} for every $\mathcal Q$.
+By orthogonality the factor contains the character at
+each label in $D_i$, with arbitrary bounded weights on
+its base domain, using the negative character in the
+third position. Hence it contains the base and, by
+products and countable pasting, the indicated Fourier
+factor. The latter suffices by the individual assertion.
+It is invariant since the space of all tests giving
+vanishing against all partners is invariant, by
+translating all inputs simultaneously. Equivalently
+the factor is generated by the orthogonal complement
+of this space in $L^2$, with the same profile criterion.
+
+Now restrict attention to Fourier factors. For a field
+of subgroups $N$, an arbitrary bounded profile supported
+off $N$ on finitely many labels is a bounded input
+centred over this factor. We can test such profiles
+simultaneously with the two arbitrary opposite profiles.
+Products of three indicators detect the full measure
+with complex density $\int e_1\,d\kappa$ off $N$ at
+$u_i$, for almost every $\lambda$, by the same countable
+argument. The signed case uses $\bar\kappa$. This proves
+necessity of including the respective generating sets
+without a determination assumption. Sufficiency follows
+from the same limit formulas. To verify invariance for
+the generated fields, translate the profile test off $N$
+or, directly, observe that translating all inputs by
+$T_q$ transports the tested labels by the dual linear
+maps of the affine action, with unit phases. A label
+domain on which every supported profile vanishes against
+all partners is sent to another such domain, in both
+directions. The union of these domains is the complement
+of $D_i$ or $\bar D_i$, respectively. This proves the
+required equivariance of the generating fields.
+
+\subsection*{Rational frequencies detecting a coset}
+
+For $c\in\mathbb Q^\times$ let $cu=(b_0,cv)$ when
+$u=(b_0,v)$. Simultaneous scaling of the three labels
+and the solenoid coordinate fixes each sample measure
+and hence each limit, since the action on $J$ is linear
+in the labels and counting measure is preserved. Thus
+for each $\mathcal Q$, modulo null sets,
+\begin{equation}\label{eq:sparsescaling}
+ m_c>0\ \Longrightarrow\ cu_i\in D_i,\qquad
+ \bar m_c>0\ \Longrightarrow\ cu_i\in\bar D_i .
+\end{equation}
+This follows also by changing variables in the weighted
+projections. The height domains and $D_*$ are preserved
+by each such scaling, by commutation with the action
+and rational linearity of $\mathcal E$.
+
+Here is an approximation working with all height lists
+at once. Fix $d\ge1$ and restrict to the invariant
+domain with no prime dividing $d$ in $F$. Put
+\[
+        a_n=\prod_{\substack{p\le n\\p\nmid d}}p^n .
+\]
+For each $n$ choose a finite list $L_n$ of primes
+$\ell>\max(n a_n,d,n)$ with $\sum_{\ell\in L_n}1/\ell\ge1$.
+Use the probability proportional to $1/\ell$ on this
+list. For $z\in\mathcal E_F$ one has
+\begin{equation}\label{eq:sparseapprox}
+                   \mathbb E_{\ell\in L_n}
+             \left|e_{a_n/(d\ell)}(z)-1\right|\to0 .
+\end{equation}
+Indeed write $z=\pi(y)$ with $y\in A_F^{(2)}$.
+The real multiplier tends uniformly to zero. The
+coordinates at primes dividing $d$ are zero, and
+$a_n$ clears every fixed nonintegral coordinate for
+large $n$. Only the new prime $\ell$ can cause a
+remaining error. Its probability of lying in the sparse
+set with $v_\ell(y_\ell)<2$ tends to zero. This proves
+\eqref{eq:sparseapprox} for every such $z$, with lists
+independent of the conditional measures.
+
+For $\alpha=0,1$ apply \eqref{eq:sparseapprox} to the
+difference law of two draws from the coset probability
+in \eqref{eq:sparseaffine}. Haar has zero coefficient
+at all the frequencies used. Consequently
+\[
+ \mathbb E_{\ell\in L_n}m_{\alpha+a_n/(d\ell)}^2
+       \longrightarrow
+       \begin{cases} b^2&\alpha=0,\\ m_1^2&\alpha=1 .
+       \end{cases}
+\]
+The same holds with bars. For $\alpha=1$, on a point
+of positive weight at least one of these frequencies
+has positive weight. By \eqref{eq:sparsescaling} the
+labels $v$ and $(1+a_n/(d\ell))v$ then both occur in
+the corresponding set. They generate $v/d$ since
+$\gcd(a_n,d\ell)=1$. Taking the essential unions and
+all $d$ proves \eqref{eq:sparseperlabel}. This assertion
+is per generator, allowing two labels at the same base
+point to have different height lists.
+
+With $d=1$ and $\alpha=0$ we find that almost every
+point in $D_*$ has a nonzero rational multiple in each
+$D_i$, and likewise in $\bar D_i$ by
+\eqref{eq:sparsebary}. In the other direction $m_1\le b$
+and $\bar m_1\le\bar b$. Thus all six rational spans
+are precisely \eqref{eq:sparsespan}, proving the
+remaining assertions.
+\end{proof}
+
+\subsection*{A seminorm on one input}
+
+The criterion has a quantitative form. Take the relative
+square of $\Lambda$ over $(\lambda,\mathbf u)$, with
+phases denoted by $z,z'$, and write its measure as
+$\Lambda^{[2]}$. For an input $f$ in slot $i$ define
+\begin{equation}\label{eq:sparsenorm}
+   \|f\|_{i,\mathrm{ms}}^2
+      =\sup_{\mathcal Q}\int |F_i(u_i)|^2 e_1(z-z')
+                                                  \,d\Lambda^{[2]}.
+\end{equation}
+Use instead the square of $\bar\lambda$ over $\mathbf u$
+and take the same supremum to define
+$\|f\|_{i,\mathrm{av}}^2$. By conditional independence
+the weights in these two integrals after projection are
+$m_1^2$ and $\bar m_1^2$. Thus these really are squared
+seminorms. In particular,
+\[
+ \|f\|_{i,\mathrm{av}}\le\|f\|_{i,\mathrm{ms}}\le\|f\|_2
+\]
+by Jensen's inequality and the marginal bound.
+For opposite inputs of supremum norm at most one,
+\[
+   \limsup_N|\mathbb E_N C_{m,n}|\le\|f\|_{i,\mathrm{av}},
+     \qquad
+   \limsup_N\mathbb E_N|C_{m,n}|^2\le\|f\|_{i,\mathrm{ms}}^2 .
+\]
+Indeed condition on the states, retaining $\lambda$ in
+the second problem. Apply Cauchy--Schwarz with one factor
+$|F_i|$ times the modulus of the conditional coefficient.
+The product of the opposite profiles has $L^2$ norm at
+most one, using one marginal and one supremum norm.
+Then apply the limit formulas. In either leg
+$\|f\|_{i,\mathrm{ms}}=0$ is also necessary for
+vanishing against all partners by Theorem~\ref{thm:sparsefactor}.
+For the rational factor replace the character in
+\eqref{eq:sparsenorm} by $1_{\mathcal E}(z-z')$.
+The resulting weight is $b^2$, with the same positive
+marginal set in all three slots. These tests require no
+search over partner functions.
+\end{document}

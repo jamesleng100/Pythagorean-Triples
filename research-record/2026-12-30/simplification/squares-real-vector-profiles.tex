@@ -1,0 +1,665 @@
+% Simplification worker, 2026-12-30 08:24 UTC. Consolidated section.
+\section{Simultaneous escape with irregular prime values}
+\label{sec:sqrealvectorprofiles}
+
+\begin{theorem}\label{thm:sqrealvectorprofiles}
+Fix a sector, a permitted class on $P_0$ and a finite nonempty list of
+real additive homomorphisms $h_j$, none logarithmic on
+$S_*\setminus P_0$, as in Theorem~\ref{thm:sqrealvectormiddle}.
+For each sufficiently small fixed $\alpha>0$ suppose that at arbitrarily
+large common scales $X$ the following holds. Each $h_j$ on primes in
+$S_*\cap(X^\alpha,X]$ is within bounded distance of one of a bounded
+list of functions of $\log p$, apart from primes of total reciprocal
+sum $o(1)$. For each $j$ allow either of the following rules.
+\begin{enumerate}
+\item On each unit interval of logarithms use any list of monotone
+functions, increasing or decreasing.
+\item For some $q=X^{o(1)}$, partition the logarithmic range into
+$X^{o(1)}$ intervals separately for each residue of $p$ modulo $q$.
+On each interval in each residue use any list of polynomials of
+bounded degree.
+\end{enumerate}
+The bounds need only be uniform at fixed $j,\alpha$. The lists,
+partitions and moduli may vary with $X,j,\alpha$. No restriction
+is imposed on the magnitudes of the functions, or on assignments
+to the list at each prime. Then for each $B<\infty$ the condition
+$\min_j|\Delta_{h_j}|>B$ holds on a set of positive upper lattice
+density in the given sector and class.
+\end{theorem}
+
+Indices satisfying \eqref{eq:sqdensitysquare} or
+\eqref{eq:sqdensitydiscard} on every fixed class need no profile
+assumption. The proof uses a logarithmic average of the input scale,
+which gives room to handle both the Archimedean parameter and the
+prime factors of an arbitrary subpolynomial modulus.
+
+\subsection{The reduction to three cofactors}
+
+Use \eqref{eq:sqdensityforce} for the indices satisfying
+\eqref{eq:sqdensitysquare}. This fixes the prime support $P$ and the
+weight $W$ independently of the tolerance. Use $W$ supported inside
+the disk of radius $1/2$. Take $\delta,c$ from
+Theorem~\ref{thm:sqthreelarge} for these data and take tolerance
+less than $c/3$. Write $T=\log X$ and $Y=e^\lambda$ with
+$T/2\le\lambda\le T$. At input scale $Y$ put
+$\mathcal B=\{\prod_i P^+(Q_i)>Y^{2+\delta}\}$.
+Choose $\alpha<\delta/2$. For any tested $h$ failing
+\eqref{eq:sqdensitysquare} we shall show on every fixed class
+of the list that
+\begin{equation}\label{eq:sqprofilediscard}
+  \frac1T\int_{T/2}^T
+  \mathbb E_{m,Y}\mathbf1_{\mathcal B}\mathbf1_{|\Delta_h|\le B}
+                                                     \,d\lambda=o(1).
+\end{equation}
+Here $\mathbb E_{m,Y}$ denotes $\mathbb E_m$ at scale $Y$.
+This suffices, since at some such scales we then lose less than
+$c/3$ on every class to all these indices together, and can take the
+class enforcing \eqref{eq:sqdensityforce}. A positive proportion
+survives on one of finitely many classes at arbitrarily large scales.
+It suffices in \eqref{eq:sqprofilediscard} to use primitive points.
+The mass with common divisor larger than $K$ is $O_m(1/K)$ by
+packing. For each fixed greatest common divisor $k$ replace
+$z$ by $kz'$, the class by its multiple by $k^{-1}$ modulo $m$,
+and $W(y)$ by $W(ky)$. The displacement and largest primes on
+$\mathcal B$ are unchanged for large $X$.
+
+For primitive points write
+\[
+ Q_i(z)=e_i d_i p_i,\qquad
+ e_i=\prod_{\ell\in P}\ell^{v_\ell(Q_i(z))},\qquad
+ p_i=P^+(Q_i(z)).
+\]
+On $\mathcal B$ all $p_i>Y^\delta$, the $e_i$ are fixed, the
+$d_i$ are pairwise coprime on $S_i\setminus P$ and
+$D=d_1d_2d_3\le Y^{1-\delta}$. Refine the fixed class once so
+each $e_i\mid m$. Exceptional primes of the hypothesis cost $o(1)$
+by norm lattice packing, giving $O_m(1/p)$ per prime. Put
+$y=z/\sqrt Y$ and $(a_1,a_2,a_3)=(a,2-a,-2)$ with $a=s(y)^2$.
+Work on a compact annular sector $\mathcal Y$ containing the
+support of $W$ inside the prescribed sector. Success implies for
+some choice of profiles
+\begin{equation}\label{eq:sqprofiletest}
+ \left|\sum_i a_i(y)
+   \big(h(e_i d_i)+\Phi_i(\lambda+\log Q_i(y)-\log(e_i d_i),
+                                                p_i\bmod q)\big)\right|
+                                                         \le B_1 ,
+\end{equation}
+where $B_1$ allows for the errors and $q=1$ in the monotone case.
+
+Use the characters $\psi_i$ of moduli $8,8,4$ with
+$\psi_i(p)=1$ on $S_i$ and $-1$ at the other odd primes.
+Write $r_i=1*\psi_i$, so $r_i\ge0$ and
+$r_i(n)\ge2^{\omega(n)}$ on the relevant support. Put
+\[
+ Z_i(q)=\prod_{\ell\mid q}\sum_{j\ge0}r_i(\ell^j)/\ell^j,
+ \qquad
+ \nu_i(n)=\frac{Z_i(q)}{T}\frac{r_i(n)}n
+                         \mathbf1_{\{n\le X,\ (n,q)=1\}} .
+\]
+These measures have bounded mass. In fact by the Euler product
+upper bound and the reciprocal prime estimates the mass through
+$X^\xi$ is $O(\xi)$ for every fixed $0<\xi<1$ and large $X$,
+since then $q<X^\xi$.
+
+Use independent measures $\nu_i$ for integers $n_i$. Independently
+take a uniform primitive pair $z_\ell$ over $\mathbb Z_\ell$ at
+each $\ell\mid q$, subject to the given class when $\ell\mid m$.
+Form
+\[
+ b_i=\prod_{\ell\mid q,\,\ell\nmid m}\ell^{v_\ell(Q_i(z_\ell))},
+ \qquad
+ w_i\equiv Q_i(z_\ell)/(e_i b_i)\pmod{\ell^{v_\ell(q)}}
+                                       \quad(\ell\mid q).
+\]
+Thus $w_i$ belongs to $G=(\mathbb Z/q\mathbb Z)^\times$ and
+in the model we set
+\begin{equation}\label{eq:sqprofilearguments}
+                   d_i=b_i n_i,\qquad p_i\bmod q=w_i n_i^{-1}.
+\end{equation}
+Take $y$ independently with density $W$.
+For any regions in $y$ indexed by $d_i$ and the three prime
+residues, meeting each line in at most $X^{o(1)}$ intervals,
+the primitive mass on $\mathcal B$ in those regions is at most
+a constant times the square root of their model mass plus $o(1)$.
+The leading constant is independent of the interval count.
+The estimate holds uniformly in $\lambda$.
+
+Here are details of this comparison. The error in
+\eqref{eq:sqprimelattice} for $W$ restricted to a region with
+$J$ intervals on every line costs at most an additional factor
+$O(1+J)$. Indeed sum along parallel lines in the direction of
+a shortest lattice vector, using the one-dimensional variation
+bound on each. For shortest length $l$ and index $D$ this costs
+$O((1+J)(1+\sqrt Y l/D))$. The line integrals have variation
+$O((1+J)\sqrt Y)$ in the transverse variable by integrating
+the perpendicular variation, so their comparison to the area
+integral costs $O((1+J)\sqrt Y/l)$. Use $l\ll\sqrt D$.
+
+For each fixed triple $d_i$ majorize by the $2^{\omega(D)}$
+root lattices $\Lambda$ of index $D$, using the two lifted
+lines per prime power. Split the translate of $m\Lambda$
+in the fixed class into $q^2$ translates of $m q\Lambda$.
+The three quotients $Q_i/(e_i b_i)$ are constant modulo $q$
+on each, where $b_i$ is the part of $d_i$ on primes of $q$.
+Indeed on $\Lambda$ the form and its polarization are divisible
+by $b_i$, and $e_i\mid m$. Keep only unit values of the quotients.
+At primes $\ell\le Y^\rho$ outside $qmD$ require none of the
+forms to vanish. This is necessary for $\rho<\delta$ and the
+bad proportion is
+\[
+         \gamma_\ell=2 k_\ell/\ell-(2k_\ell-1)/\ell^2,
+                     \qquad k_\ell=\#\{i:\ell\in S_i\}
+\]
+when $k_\ell>0$, by the distinct root lines. Use just those primes
+and \eqref{eq:sqprimeselberg} with $6\sigma<\delta/2$ and $\rho$
+sufficiently small. By \eqref{eq:sqprimelambda} the total normalized
+error is at most
+\[
+          m^2 q^2 X^{o(1)}Y^{-1+6\sigma}
+                 (Y^{1-\delta}+\sqrt Y\,Y^{(1-\delta)/2})=o(1).
+\]
+Indeed a nonzero vector $v$ belongs only to lattices with
+$D\mid\prod_iQ_i(v)$, with at most $6^{\omega(D)}$ assignments
+and choices of roots.
+
+The sieve product is at most
+\[
+         O_{P,\rho}(T^{-3})\prod_i Z_i(q)
+                      \exp\!\left(C\sum_{\ell\mid n_1n_2n_3}1/\ell\right).
+\]
+Indeed at a split prime omission of its sieve factor costs at
+most $(1+O(1/\ell^2))\prod_{i:\ell\in S_i}(1-1/\ell)^{-2}$.
+Each unsieved normalized main term carries factor $1/(Dq^2)$.
+The average over translates is the product of the corresponding
+local distributions on the root lattices at $\ell\mid q$, by
+the Chinese remainder theorem in a basis of $m\Lambda$.
+At $\ell\mid q$, $\ell\nmid m$, summing the roots and assigned
+valuations with their factors $\ell^{-v_\ell(D)}$ therefore
+recovers Haar measure restricted to primitive pairs. Indeed keeping
+the unit quotients imposes the exact valuations, distinct roots
+are disjoint on primitive points, and at most one positive valuation
+is assigned, so a nonprimitive pair is excluded. Normalize this
+restriction upwards to a probability. At $\ell\mid m$ the local
+measure is simply that of the fixed class. This gives exactly
+the stated $b_i,w_i$ model on dropping the size restrictions.
+The remaining weights are bounded by the $\nu_i$ apart from
+the displayed exponential. It has bounded second moment under
+their product by the same Euler product estimate, since insertion
+of $\exp(2C/\ell)$ on positive powers costs $1+O(1/\ell^2)$
+per prime. Cauchy--Schwarz proves the comparison.
+
+We will use one marginal fact about this model. Conditional on
+$b_i$ alone, $w_i$ has density $O_m(1)$ relative to uniform on
+$G$. At $\ell\nmid m$ the unit part of $Q_i$ is uniform among
+units conditional on its valuation. For split forms this follows
+from product coordinates and for a nonsplit form from surjectivity
+of the norm on units, first modulo $\ell$ and then by nonsingular
+lifting. At $\ell\mid m$ scaling the pair by units congruent to
+1 modulo $\ell^{v_\ell(m)}$ gives invariance under their squares,
+of bounded index, also at 2. Combine by independence, since fixing
+$b_i$ fixes the corresponding valuations separately.
+
+\subsection{Logarithmic Fourier estimates}
+
+Use $\nu_i$ restricted to $n\ge X^\xi$, at fixed $\xi>0$,
+losing $O(\xi)$ in the model. Write
+\[
+       D_i(u,t,\chi)=\sum_n\nu_i(n)\chi(n)e(u h(n)-t\log n)
+                                      \qquad(\chi\in\widehat G).
+\]
+For $0<\theta<\xi/8$ and any fixed $\eta>0$,
+\begin{equation}\label{eq:sqprofilepret}
+ |D_i(u,t,\chi)|\ge\eta\ \Longrightarrow\
+ \sum_{\substack{p\in S_i,\ p\le X^\theta\\p\nmid q}}
+              \frac{|1-\chi(p)e(u h(p)-t\log p)|^2}p\ll_{\eta,\xi}1 .
+\end{equation}
+To check this, Dirichlet's hyperbola method and bounded sums of
+$\psi_i$ give $\sum_{n\le y}r_i(n)=c_i y+O(\sqrt y)$ with
+$c_i=\sum_{d\ge1}\psi_i(d)/d$. Removing the primes of $q$
+by convolving with the coefficients of
+$\prod_{p\mid q}(1-p^{-s})(1-\psi_i(p)p^{-s})$ gives
+\[
+  \sum_{n\le y,\ (n,q)=1}r_i(n)
+                      =c_i y/Z_i(q)+O(X^{o(1)}\sqrt y).
+\]
+Use $K_p(n)=r_i(n/p)/r_i(n)$ for $p\mid n$, $r_i(n)>0$,
+and zero otherwise. Under the restricted $\nu_i$ the means
+of $1,K_p,K_pK_{p'}$ for distinct primes in the sum equal
+$c_i(1-\xi)$ times $1,1/p,1/(pp')$ respectively, with
+errors bounded by these latter factors times
+$X^{-\xi/2+\theta+o(1)}$ by partial summation.
+Thus the Gram matrix of $\sqrt p(K_p-1/p)$ has bounded
+operator norm by row sums, using $K_p^2\le K_p$.
+Test against $\chi(n)e(u h(n)-t\log n)$. In the term with
+$K_p$ the resulting mean divides both cutoffs by $p$,
+changing $D_i$ by $O(\log p/T)$ by the same estimates.
+These errors have bounded squared sum with weights $1/p$.
+Bessel's inequality proves \eqref{eq:sqprofilepret}.
+
+For each fixed $A,C>0$ and $|t|\le X^A$ one has
+\begin{equation}\label{eq:sqprofilezero}
+ \sum_{\substack{p\in S_i,\ p\le X^\theta\\p\nmid q}}
+             \frac{|1-\chi(p)e(t\log p)|^2}p\le C
+ \quad\Longrightarrow\quad
+                  \chi^L=1,\qquad |t|\ll_{A,C,\theta}1/T
+\end{equation}
+for an absolute integer $L$. We include the uniformity argument.
+For fixed $0<\beta<\theta$ and $X^\beta\le R\le X^\theta/2$,
+let $J$ be a short arc about 1 of normalized length $\gamma$.
+If $|t|\ge1$ or $\operatorname{ord}(\chi)\ge1/\gamma$, at most
+\[
+                   O(\gamma R/\log R)+o(R/\log R)
+\]
+primes in $[R,2R]$ have $\chi(p)e(t\log p)\in J$, with absolute
+leading constant independent of $\beta$.
+
+Indeed sieve the integers in unit classes modulo $q$ with all
+primes through $R^\rho$ outside $q$, using
+\eqref{eq:sqprimeselberg} at scale $R$, $\sigma=1/20$ and small
+absolute $\rho$. For $|t|\le R^{1/4}$ the arc test in each unit
+class cuts out $O(1+|t|)$ real intervals. Their average total
+length over the classes is $O(\gamma R)$ by the derivative
+when $|t|\ge1$, and by uniformity on the character image for
+orders at least $1/\gamma$. Counting at sieve modulus $b$
+gives main term the sum of the lengths divided by $bq$, with
+error $O(q(1+|t|))$. The sieve product is
+$O(q/(\varphi(q)\log R))$ as needed.
+
+For $|t|>R^{1/4}$ majorize the arc by a nonnegative trigonometric
+polynomial of mean $O(\gamma)$ by uniform approximation to a
+continuous majorant. For a nonconstant mode $j$, in each unit
+class at sieve modulus $b\le R^{1/10}$ the resulting sum has
+phase $jt\log(bq(n+v))$ for a shift $0\le v<1$ on an interval
+of length comparable to $H=R/(bq)$. It is $O(H^{1-c})$ for
+some fixed $c>0$ by van der Corput's $k$th derivative test
+(\href{https://people.math.harvard.edu/~elkies/M259.02/vdc.pdf}
+{Elkies, \emph{Exponential sums III}, p.~1}).
+Indeed take $k=\max(2,\lceil\log|jt|/\log H+1/2\rceil)$, bounded
+in terms of $A,\beta$ for large $X$. With
+$\lambda_k=|jt|H^{-k}$ between $H^{-7/4}$ and $H^{-1/2}$,
+the bound is
+$O_k(H\lambda_k^{1/(2^k-2)}
+       +H^{1-2^{2-k}}\lambda_k^{-1/(2^k-2)})$.
+The errors summed over residues and sieve indices save a power
+since $H\ge R^{9/10-o(1)}$ and
+$\sum_{d,e\le R^\sigma}1/[d,e]\ll(\log R)^3$ by grouping
+the common divisor. The constant mode gives the claimed main bound.
+
+Choose $\gamma$ absolutely small. By the prime number theorem
+in progressions a fixed proportion in $S_i$ lies outside the arc
+under the stated alternative. Summing over dyadic intervals gives
+a lower bound $\gg\log(\theta/\beta)+o(1)$ in \eqref{eq:sqprofilezero},
+a contradiction for small enough fixed $\beta$. Thus $|t|<1$
+and one can take $L=\lceil1/\gamma\rceil!$.
+Raise the phases to the $L$th power at cost $L^2$ in the bound.
+The squared discrepancies at $X^\beta\le p\le X^\theta$ now sum to
+\[
+                \int_{\beta T}^{\theta T}
+                       (1-\cos(2\pi L t v))\,\frac{dv}v+o(1)
+\]
+with weights $1/p$, by partial summation and the prime number
+theorem in progressions, uniformly for $|t|\le1$. When
+$|t|\ge1/(\beta T)$ the cosine integral is $O(1)$ by integration
+by parts. Decreasing $\beta$ again proves \eqref{eq:sqprofilezero}.
+
+At each $u$, the pairs $(t,\chi)$ with $|t|\le X^A$ and
+$|D_i|\ge\eta$ therefore have $t$ in one interval of length
+$O_\eta(1/T)$ by taking ratios in \eqref{eq:sqprofilepret}.
+They use only $O_\eta(1)$ characters. Indeed replace $t$
+by a net of mesh $c\eta/T$ in this interval at cost at most
+$\eta/2$ in the mean, using $\log n\le T$. Distinct characters
+are asymptotically orthogonal under $\nu_i$ unless their quotient
+times $\psi_i$ is principal on units modulo $8q$. To see this,
+for a nonprincipal quotient $\chi'$ outside this exception,
+$\sum_{n\le y}r_i(n)\chi'(n)\ll q\sqrt y$ by the hyperbola
+method, using period sums of $\chi'$ and $\chi'\psi_i$.
+Partial summation gives $O(X^{-\xi/2+o(1)})$ in the inner
+product. Each character has at most one exceptional partner,
+so the Gram matrix is bounded by row sums since $q=X^{o(1)}$.
+Bessel at the net points proves the assertion.
+
+\subsection{Restoring the primes dividing the modulus}
+
+Fix the angle and let $a_i$ be as in \eqref{eq:sqprofiletest}.
+For every bounded interval $I$ and each fixed $A>0$ we claim
+\begin{equation}\label{eq:sqprofilerecover}
+ \int_I\sup_{\substack{|t_i|\le X^A\\\chi_i\in\widehat G}}
+ \left|\prod_i D_i(u a_i,t_i,\overline{\chi_i})\right|
+ \left|\mathbb E\prod_i
+      \chi_i(w_i)e(u a_i h(b_i)-t_i\log b_i)\right|\,du=o(1).
+\end{equation}
+The expectation uses the local pairs $z_\ell$. We will also
+use the one-slot assertion for $q=1$ if $h$ fails the square
+condition on that slot, with $a_i=1$ there.
+
+Otherwise on a sequence there is a compact set $E\subset[-R,R]$
+of measure at least $d>0$ with choices giving both factors and
+all individual means bounded below by fixed positive constants.
+Here $E$ and the choices may vary, and $R,d$ are fixed.
+At any bounded-length signed relation $\sum_j\pm u_j=0$ in $E$,
+\eqref{eq:sqprofilepret} and \eqref{eq:sqprofilezero}, applied
+to products of the corresponding phases, give for each slot
+\[
+              \left|\sum_j\pm t_i(u_j)\right|\ll1/T,\qquad
+                  \prod_j\chi_i(u_j)^{\pm L}=1 ,
+\]
+writing $\chi_i(u)$ for the chosen character at $u$.
+
+We record why these relations give
+\begin{equation}\label{eq:sqprofilelinear}
+          t_i(u)=d_i' u+O(1/T),\qquad \chi_i(u)^L=1
+                                           \quad(u\in E).
+\end{equation}
+Every $v\in[-R,R]$ is a sum of $O_{R,d}(1)$ differences in $E$.
+Indeed project $E$ to the circle of period $\max E-\min E$,
+between $d$ and $2R$. Its normalized probability density has
+bounded squared $L^2$ norm and nonconstant Fourier coefficients
+bounded away from one in modulus. The latter follows since
+after any nonzero integer multiplication a short arc still
+has uniformly small probability by the density bound. Hence
+a bounded convolution power of the difference law has positive
+density everywhere, by summing the even powers of the Fourier
+moduli. Correct representatives by boundedly many copies of
+the period, itself a difference in $E$.
+
+Extend $t_i$ and $\chi_i^L$ to this interval by such signed sums
+and products. Additivity holds up to $O(1/T)$ for the former,
+and exactly for the latter, by the bounded-length relations,
+which also give agreement on $E$ with these errors. The character
+extension is trivial since its value at $v$ is the $|G|$th
+power of its value at $v/|G|$. From the real extension subtract
+the linear function agreeing with it at $R$. On $[0,R)$ the
+remainder is additive modulo the period in the argument up to
+$O(1/T)$, by the same relations with a carry of $R$. It is bounded
+for each $X$. Applying approximate additivity to $n$ copies and
+dividing by $n\to\infty$ bounds it by the additivity error.
+The relation at $v,-v$ handles negative arguments. This proves
+\eqref{eq:sqprofilelinear}.
+
+For $\ell\mid q$ outside $m$, the local contribution to the last
+expectation in \eqref{eq:sqprofilerecover} is an $L$th root of
+unity times
+\[
+       e\left(\sum_i v_\ell(Q_i(z_\ell))
+                        (u a_i h(\ell)-t_i\log\ell)\right).
+\]
+Indeed the character factors split over primes, and the unit
+correction $\ell^{-v_\ell(Q_i)}$ in all the other components of
+$w_i$ is a function of $z_\ell$ alone. Thus the expectation
+factors in modulus over the primes. For $\ell\in S_i$ the
+probabilities of all valuations zero and of just one valuation
+one in slot $i$ are respectively $\gg1$ and $\gg1/\ell$
+for large $\ell$, by the distinct simple root lines.
+Comparing independent copies on these two events, the squared
+modulus of this local expectation is at most
+\[
+         1-\frac{c_L}\ell
+                 |1-e(L(u a_i h(\ell)-t_i\log\ell))|^2 ,
+\]
+using $|z^L-1|\le L|z-1|$ on the circle. Hence largeness of
+the product, \eqref{eq:sqprofilepret} raised to the $L$th
+power in its phases, and \eqref{eq:sqprofilelinear} give
+\[
+         \sum_{\substack{p\in S_i\\p\le X^\theta}}
+           \frac{|1-e(Lu(a_i h(p)-d_i'\log p))|^2}p\ll1
+                                                 \qquad(u\in E).
+\]
+The replacement of $t_i$ costs $O(1)$ since
+$\sum_{p\le X}(\log p)^2/p\ll T^2$.
+
+Integrating on $E$ bounds the sum with numerator
+$\min(1,|a_i h(p)-d_i'\log p|^2)$ as in
+Section~\ref{sec:sqrealvectorendpoint}. The $d_i'$ are bounded
+by testing on a fixed prime set of sufficiently large reciprocal
+mass. Passing to limits gives the square condition on each $S_i$,
+and the slopes after dividing by $a_i$ agree by the common primes
+$1\bmod8$. This contradicts failure of \eqref{eq:sqdensitysquare},
+proving \eqref{eq:sqprofilerecover}. With one slot and $q=1$ the
+same argument stops at the contradiction on that slot.
+
+\subsection{Translating the profiles}
+
+Suppose for now that the regions in \eqref{eq:sqprofiletest}
+obey the line bound of the comparison. Suppose also that the
+chosen functions $\Phi_i(v,w)$, extended by zero off their range,
+are supported on an interval of length $O(T)$ in $v$, and
+$e(u\Phi_i(v,w))$ has variation $O(X^{A_0})$ there for a fixed
+$A_0$ uniformly in $w$ and bounded $u$. We show that the model
+mass of \eqref{eq:sqprofiletest}, integrated in $\lambda$ with
+weight $1/T$, tends to zero. For this argument keep the requirement
+that the three arguments lie in the indicated ranges.
+
+Majorize the interval test by a constant times a Gaussian
+and apply Fourier inversion. The tails at large frequencies
+$u$ are uniformly small by bounded mass. For fixed $y$ and
+bounded $u$, take
+\[
+         F_i(v,w)=\mathbf1_{\{\text{indicated range}\}}(v)
+                                      e(u a_i\Phi_i(v,w)),
+\]
+and let
+\[
+         H_i(v,w)=\sum_n\nu_i(n)e(u a_i h(n))
+                                F_i(v-\log n,w n^{-1}).
+\]
+Here we use the restrictions $n\ge X^\xi$, at a total cost
+$O(\xi)$. Apart from constants of modulus one, we need the
+average over $\lambda$ and the local law of the product of
+\[
+ e(u a_i h(b_i))
+ H_i(\lambda+\log Q_i(y)-\log e_i-\log b_i,w_i)
+\]
+in the three slots. Integrate its absolute average in $u$.
+On $\mathbb R\times G$ the Fourier multiplier from $F_i$ to
+$H_i$ is $D_i(u a_i,t,\overline\chi)$ for kernel
+$e(-tv)\overline{\chi(w)}$. We have $\|F_i\|_2\ll\sqrt T$ using
+uniform probability on $G$. By the variation bound the squared
+Fourier mass at $|t|>X^A$ is $o(1)$ for fixed $A>2A_0+1$,
+by first using the $O(X^{A_0}/|t|)$ estimate pointwise in $w$.
+
+Project $H_i$ to $|t|\le X^A$ and $|D_i|\ge\eta_i$.
+The error has $L^2$ norm $O(\eta_i\sqrt T)+o(1)$ by
+Plancherel. In the translated argument its normalized
+$L^1$ error over $\lambda$ and the local law is therefore
+$O_m(\eta_i)+o(1)$ by the uniform marginal bound conditional
+on $b_i$. The retained frequency set has measure
+$O_{\eta_i}(1/T)$ for Lebesgue times counting measure by
+the estimate following \eqref{eq:sqprofilezero}. Thus the
+$L^1$ norm of $\widehat F_i$ on it is $O_{\eta_i}(1)$ by
+Cauchy--Schwarz, so the projected $H_i$ is bounded.
+Approximate the factors in order, choosing $\eta_i$ sufficiently
+small after the bounds for previous projections, since unprojected
+$H_i$ are uniformly bounded. This makes the total error arbitrarily
+small. For the projected product use Fourier inversion and average
+the local factors first. At each $u$ the result is bounded by a
+fixed multiple of the supremum in \eqref{eq:sqprofilerecover},
+using the three Fourier $L^1$ bounds. This proves the assertion
+after integration and letting $\xi\to0$. Constants are uniform
+in the angle except possibly the convergence in
+\eqref{eq:sqprofilerecover}, for which bounded convergence suffices.
+
+We record the one-slot consequence used below. If $q=1$ and $h$
+fails the square condition on $S_i$, a single $n$ with measure
+$\nu_i$ and $\lambda$ with weight $1/T$ satisfy
+\begin{equation}\label{eq:sqprofilesingle}
+       \Pr\{|h(n)+\Phi(\lambda-\log n)-b(\lambda)|\le C\}=o(1)
+\end{equation}
+for any measurable centre and any step function $\Phi$ with
+polynomially many pieces on $[-T,T]$.
+Here $\Pr$ denotes the indicated finite measure.
+Indeed after Gaussian inversion discard the phase of the centre
+by absolute values before the $\lambda$ integration. The one-slot
+version of \eqref{eq:sqprofilerecover} and Plancherel give the
+result directly by bounding the multiplier by its supremum
+on $|t|\le X^A$ and using the same tail estimate.
+
+\subsection{Polynomial lists}
+
+Pad short lists by zeros and take a union over the bounded number
+of triples of indices. Each $\Phi_i$ in a triple is now a specified
+piecewise polynomial for each residue, on $[\alpha T,T]$.
+For fixed $d_i$ and residues the regions in \eqref{eq:sqprofiletest}
+meet each line in $X^{o(1)}$ intervals. Indeed changes of pieces
+occur at levels of quadratics. Between changes, after clearing
+$Q_3^2$ from the two threshold comparisons, each boundary equation
+on a line has form
+\[
+                        \sum_{i,j} P_{ij}(v)(\log Q_i(v))^j=0
+\]
+with the restrictions to the line understood and all degrees
+bounded. The number of zeros is bounded unless the function
+vanishes identically. Differentiate once more than the largest
+degree of the polynomial coefficients $P_{ij}$ and clear
+denominators. The logarithmic degree drops and the coefficient
+degrees stay bounded, so use induction and Rolle's theorem.
+
+In the model we may replace by zero every piece with derivative
+exceeding $X$ in absolute value anywhere on that piece, losing
+$o(1)$ of the successful mass. To see this fix the cofactors
+$d_i\le Y$, residues and pieces. Translate the polynomials by
+$\lambda-\log(e_i d_i)$ and add $h(e_i d_i)$, obtaining polynomials
+$P_i$ in $\log Q_i(y)$. If a deleted piece is used, some nonconstant
+coefficient now has absolute value at least $X^{1/2}$ for large $X$
+by the polynomial derivative bound on arguments of size $O(T)$.
+The mass in $y$ where $|\sum_i a_i(y)P_i(\log Q_i(y))|\le B_1$
+is then $O(X^{-c_1})$ for a fixed $c_1>0$.
+
+Indeed the only kernel in this analytic family is the common
+constant. In coordinates $r=\log Q_3$ and $a=s^2$,
+$\log Q_i=r+l_i$ with $(l_i)=(\tfrac12\log a,\tfrac12\log(2-a),0)$.
+At highest positive degree $k$ in $r$ the leading coefficients
+would have to coincide. In the next coefficient their common
+value multiplies $k(a\log a+(2-a)\log(2-a))/2$, which cannot
+cancel with an affine function unless the common value vanishes.
+At degree zero only a common constant remains. Subtract $P_3(0)$
+from all three polynomials and divide by the largest absolute
+coefficient. This gives a compact family of nonzero analytic
+functions. Near each point of the product of family and sector
+some directional derivative, possibly of order zero, is bounded
+away from zero. Use a finite cover by such product neighbourhoods
+with small disks in the sector variable. For derivative order
+$j>0$ the set of absolute values at most $\epsilon$ on any line
+in that direction has length $O(\epsilon^{1/j})$ there, by
+applying divided differences to $j+1$ points separated by a fixed
+multiple of the length of this set. Integrate along parallel
+lines, taking $\epsilon\le B_1 X^{-1/2}$.
+
+There are $X^{o(1)}$ triples of pieces, so the loss is negligible.
+For the remaining functions the variation bound holds. The model
+estimate therefore gives \eqref{eq:sqprofilediscard} by the
+comparison and Cauchy--Schwarz in $\lambda$.
+
+\subsection{Monotone lists}
+
+Here $q=1$. Enlarge the regions of \eqref{eq:sqprofiletest}
+to unions of successful cells of a fixed square grid of diameter
+$\epsilon$, allowing a witness $y'\in\mathcal Y$ in the same cell.
+If \eqref{eq:sqprofilediscard} fails, the comparison gives model
+mass bounded below independently of each fixed $\epsilon$ along
+a sequence of scales. One can use closed cells and monotone
+functions continuous on their unit intervals by interpolation at
+the finitely many prime arguments. Extend to the closed intervals
+when testing. All events are then measurable by compactness.
+
+In each slot multiply $n_i$ independently by a prime $p$ chosen
+from a fixed finite set $F_i\subset S_i$ with probabilities
+$1/(p H_i')$, where $H_i'=\sum_{p\in F_i}1/p$ is large.
+This costs $O(1/\sqrt{H_i'})+o(1)$ in total variation. Indeed
+away from fixed multiplicative end intervals the new measure
+has density $\sum_{p\in F_i} K_p(n_i)/H_i'$ relative to $\nu_i$.
+The Gram bound in the proof of \eqref{eq:sqprofilepret} gives
+the claim by Cauchy--Schwarz, and the end intervals cost $o(1)$.
+Use here the restriction $n_i\ge X^\xi$ for sufficiently small
+fixed $\xi$. Choose the $F_i$ as unions over large unit logarithmic
+intervals of all primes of $S_i$ there. The largest conditional
+atom inside each interval can be made as small as desired while
+keeping $H_i'$ large by the prime number theorem in progressions.
+
+Write $p=(p'_1,p'_2,p'_3)$ for these auxiliary primes.
+Fix $\lambda$, the $n_i$ and the three unit logarithmic intervals
+of the auxiliary primes. In each slot the arguments
+\[
+                u_i(y',p'_i)=
+               \lambda+\log Q_i(y')-\log(e_i n_i p'_i)
+\]
+range over an interval of bounded length. By averaging, on a set
+of the fixed variables of mass bounded below one triple of monotone
+functions, each on one unit interval, has enlarged success probability
+at least $d>0$ over $y,p$, still requiring the arguments to belong
+to those intervals. This $d$ can be fixed independently of the
+finite lists and grid, so choose the maximum conditional prime
+atom less than $d^2/32$.
+
+Let $\eta$ be the smallest positive spacing between logarithms of
+primes in these lists. Partition $\mathcal Y$ into fixed small
+patches on whose $\epsilon$-neighbourhoods each $\log Q_i$
+has oscillation below $\eta/4$ for sufficiently small $\epsilon$.
+Fix one representative $y_0$ per patch. Some positive-mass patch
+has conditional success probability at least $d$.
+Cauchy--Schwarz on two independent points $y_1,y_2$ there gives
+expected common success probability at least $d^2$ in $p$. Since
+the law of $a$ on each of finitely many positive-mass patches is
+nonatomic, we can take two such points with $|a(y_1)-a(y_2)|$
+at least a fixed $\tau>0$ and common success probability at least
+$d^2/2$.
+
+Order each prime list by increasing or decreasing size so that
+$\operatorname{sgn}(a_i)\Phi_i(u_i(y,p'_i))$ is nondecreasing
+at fixed $y$. Two common successful triples $p^-,p^+$ are
+strictly ordered in every coordinate. Indeed represent the three
+ordered probability spaces by consecutive intervals in $[0,1]$.
+If there is no such pair, every section of the union of successful
+boxes parallel to $(1,1,1)$ has parameter diameter at most the
+largest atom. Integration in $(x_1,x_2-x_1,x_3-x_1)$ bounds
+its volume by four times that atom, a contradiction.
+
+For witnesses $y_r^\pm$ within $\epsilon$ of $y_r$ put
+\[
+        z_{i,r}^\pm=h(n_i)+\Phi_i(u_i(y_r^\pm,p_i^\pm)),
+                    \qquad r=1,2 .
+\]
+There is a common intermediate value $z_i^0$ at both $r$.
+Use the argument $u_i(y_0,\sqrt{p_i^+p_i^-})$ rounded to a
+fixed grid of mesh less than $\eta/8$. It lies between the
+two arguments at each $r$ by the patch oscillation and prime
+spacing. Hence $z_i^0$ lies between the two values and
+$a_i(y_r)(z_{i,r}^+-z_{i,r}^-)\ge0$.
+
+Let $D_0$ be the maximum difference in absolute value between
+slots at fixed $r,\pm$, maximized also over $r,\pm$.
+At each witness \eqref{eq:sqprofiletest} gives
+\[
+            \left|\sum_i a_i(y_r)z_{i,r}^\pm\right|
+                                                 \ll 1+\epsilon D_0 ,
+\]
+since the fixed factors and auxiliary primes cost bounded terms
+and $\sum_i a_i=0$. Subtracting the sums, all the differences
+have the same sign after weighting and $|a_i|$ are bounded below.
+Thus $|z_{i,r}^\pm-z_i^0|\ll1+\epsilon D_0$.
+Consequently $|a(y_r)(z_1^0-z_2^0)+2(z_2^0-z_3^0)|\ll1+\epsilon D_0$
+for both $r$. Separation by $\tau$ bounds all differences of
+the $z_i^0$ by $O_\tau(1+\epsilon D_0)$. The same bound follows
+for $D_0$, giving a fixed bound by choosing $\epsilon$ small
+after all the preceding choices.
+
+Choose $i$ where $h$ fails the square condition on $S_i$.
+There are finitely many choices of patch, auxiliary primes and
+list indices, using the same indices across the successive
+unit intervals and padding lists as before. After fixing these
+choices, $z_i^0=h(n_i)+\Phi(\lambda-\log n_i)$ for a step
+function with $O(T)$ pieces by the rounding. Each other
+$z_j^0$ is a function of $\lambda$ after fixing $n_j$.
+Thus bounded difference with that slot on a set of mass bounded
+below contradicts \eqref{eq:sqprofilesingle}. This proves
+\eqref{eq:sqprofilediscard} also for monotone lists, completing
+the proof of Theorem~\ref{thm:sqrealvectorprofiles}.
+
+For the second rule of the theorem one can even take $X^\kappa$
+pieces in each residue at fixed $0<\kappa<\delta/4$ after fixing
+$W,P,\delta$. In the comparison this costs $O(X^\kappa)$ in
+the error by the line count, absorbed by taking $\sigma$ smaller.
+For the deletion of pieces with large derivatives use the threshold
+$X^{A_1}$ in place of $X$ and the coefficient bound $X^{A_1/2}$
+in place of $X^{1/2}$. The power saving becomes $X^{-c_1 A_1}$
+by the same argument, so take $c_1 A_1>3\kappa$.
+The variation estimate still holds with a fixed exponent.

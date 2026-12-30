@@ -4,11 +4,15 @@ THIRDS_FLAGS ?= -O3 -std=c++17
 SOURCES := main.tex $(wildcard sections/*.tex)
 
 .PHONY: all check check-thirds check-two-maps check-cover check-frequency check-energy
-all: pythagorean-triples.pdf three-colours.pdf finite-colours.pdf Pythagorean.pdf squares.pdf layouts.pdf
+all: pythagorean-triples.pdf three-colours.pdf finite-colours.pdf Pythagorean.pdf squares.pdf layouts.pdf moving-labels.pdf
 
 Pythagorean.pdf: Pythagorean.tex
 	$(MAKE) --no-print-directory build/Pythagorean.pdf
 	cp build/Pythagorean.pdf $@
+
+moving-labels.pdf: moving-labels.tex
+	$(MAKE) --no-print-directory build/moving-labels.pdf
+	cp build/moving-labels.pdf $@
 
 layouts.pdf: layouts.tex
 	$(MAKE) --no-print-directory build/layouts.pdf

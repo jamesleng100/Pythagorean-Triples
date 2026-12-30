@@ -1,0 +1,256 @@
+% Simplification worker, 2026-12-30 08:17 UTC.
+\section{Allowing moving characters in the averaged inverse theorem}
+\label{sec:sqcofactorcharacters}
+
+For an integer $q\ge1$ write
+$G_q=(\mathbb Z/q\mathbb Z)^\times$. Characters
+$\chi$ of this group are extended by zero off the
+units. We allow a sequence of moduli satisfying
+\begin{equation}\label{eq:sqcharrough}
+                         q=x^{o(1)}
+                              \qquad(x\to\infty).
+\end{equation}
+There is no restriction on the prime factors,
+their multiplicities or their number.
+
+\begin{theorem}\label{thm:sqcofactorcharacters}
+For $h$ failing the square condition on $S_i$ put
+\[
+    M_x(u,t,\chi)=\frac1{c_i(e-1)x}
+           \sum_{x\le n<ex} r_i(n)\chi(n)e(u h(n)-t\log n).
+\]
+On any sequence satisfying \eqref{eq:sqcharrough}
+we have for every bounded interval $I$ and fixed
+$A>0$
+\begin{equation}\label{eq:sqcharmean}
+   \int_I \sup_{\substack{|t|\le x^A\\
+                             \chi\in\widehat G_q}}
+                             |M_x(u,t,\chi)|\,du\to0 .
+\end{equation}
+\end{theorem}
+
+\subsection{A relation in the character group}
+
+We first modify \eqref{eq:sqtwistprime}. Use
+$q=Y^{o(1)}$.
+For the same fixed $l,B$ and $|\tau|\le Y^B$,
+the phases
+\[
+                          \chi(p)e(\tau\log p)
+\]
+on the prime interval in \eqref{eq:sqtwistprime}
+obey the same lower bound for the mass outside
+every arc of sufficiently small absolute length
+$\gamma$. This holds provided either
+$|\tau|\ge1/l$ or the order of $\chi$ exceeds
+an absolute constant $K_1$. Arc lengths here
+are normalized to total length one.
+
+Indeed use the same sieve, omitting primes dividing
+$q$. The sieve product increases by at most
+$q/\varphi(q)$, which will cancel against the
+proportion of unit residues. For each unit residue $a\bmod q$, rotate
+the arc by $\overline{\chi(a)}$. At
+$|\tau|\le Y^{1/4}$, write $D_a$ for the length
+of the subset of the real interval where
+$e(\tau\log y)$ is in this rotated arc. For
+$|\tau|\ge1/l$ we have $D_a=O(\gamma lY)$ as
+before. For orders greater than $K_1\ge1/\gamma$,
+the average of $D_a$ over units has this same
+bound even at smaller $|\tau|$. Indeed at each
+real position the proportion of successful unit
+classes is at most $\gamma+1/K_1$, since the
+values of the character are uniform on its image.
+At sieve modulus $b$ prime to $q$ the expected
+count is therefore
+\[
+                         \frac1{b q}\sum_{a\in G_q}D_a
+\]
+with error $O(q(1+l|\tau|))$, by counting in
+progressions modulo $b q$. This error is sufficient
+with the earlier choice $\sigma=1/20$.
+
+At $|\tau|>Y^{1/4}$ use translates of the same
+trigonometric majorant on each unit residue.
+For a nonconstant mode the integer variable
+in a fixed residue and divisible by $b$ now
+has the form $b q(n+\theta)$ at some $0\le\theta<1$.
+Use \eqref{eq:sqtwistexp} with $L=Y/(b q)$ in
+place of $Y/b$, since the derivative calculation
+is unchanged by translating $n$. The total error
+per $b$ is $O(q(Y/(b q))^{1-c_B})$ and thus the
+sum over the sieve indices still has a power saving.
+The expected main term is
+$O((\varphi(q)/q)\gamma lY/b)$, as in the calculation
+with $D_a$.
+These bounds give the same conclusion by sieving
+and comparing with the prime number theorem in
+progressions at the fixed modulus 8. All constants
+in the leading bounds are absolute, so $\gamma$
+can be fixed first, then $K_1$.
+
+The Bessel estimate \eqref{eq:sqtwistbessel} holds
+with the modified means and the phase
+$\chi(p)e(u h(p)-t\log p)$. Keep the same character
+in $M_{x/p}$, even when $p\mid q$. Indeed the
+multiplicative relation is exact also in that case
+since the phase vanishes at $p$ and the test
+function vanishes on multiples of $p$.
+
+As a result, for every fixed $K,A,\eta$,
+Lemma~\ref{lem:sqtwistrelations} continues to
+hold with each mean replaced by
+$M_x(u_j,t_j,\chi_j)$, and additionally
+\begin{equation}\label{eq:sqcharorder}
+                    \operatorname{ord}\left(\prod_j\chi_j\right)
+                                                 \le K_1.
+\end{equation}
+In fact all primes of the intervals in that
+argument are prime to $q$ since their lower
+endpoints exceed $x^a$ for fixed $a>0$.
+The product of the $k$ phases is now the phase
+for $\prod_j\chi_j$ with real frequency $-\sum_j t_j$.
+Our modified prime estimate applies uniformly
+on these intervals by $q=x^{o(1)}$.
+It gives the same contradiction if either the
+real frequency is large or the order bound fails.
+
+\subsection{A common bound for character orders}
+
+Suppose \eqref{eq:sqcharmean} fails. As in the
+proof of Theorem~\ref{thm:sqcofactortwists} take
+$E\subset[-R,R]$ of measure at least $d>0$ and
+large averages of modulus at least $\eta$ at
+choices $t(u),\chi(u)$ for $u\in E$. The argument
+using the bounded sums of $t_j$ gives
+\begin{equation}\label{eq:sqcharline}
+                      |t(u)-d_x u|\le C
+                                        \qquad(u\in E)
+\end{equation}
+with fixed $C$.
+
+Put $L=K_1!$. Every relation in $u$ used in
+constructing the approximately additive $T(v)$
+in that proof is now exact for the characters
+$\chi(u)^L$. To spell this out, represent
+$v\in[-R,R]$ as a bounded sum of differences
+of points of $E$. Multiply the corresponding
+$\chi(u)^L$ with their signs as exponents to
+obtain $H(v)\in\widehat G_q$. Relations between
+two such choices, as well as additivity relations
+between three points in $[-R,R]$, have bounded
+length and so hold exactly for $H$ by
+\eqref{eq:sqcharorder}. Also $H(u)=\chi(u)^L$
+on $E$. For each fixed $x$ take the exponent $m$
+of $\widehat G_q$. Additivity on the interval gives
+$H(v)=H(v/m)^m=1$ by successive additions, using
+only the exact three-point relations. Thus
+\begin{equation}\label{eq:sqcharpower}
+                     \chi(u)^L=1\qquad(u\in E).
+\end{equation}
+The number of characters satisfying this identity
+can grow without bound. We use their common exponent
+in the two remaining steps.
+
+\subsection{Excluding unbounded slopes}
+
+We claim the $d_x$ of \eqref{eq:sqcharline} are
+bounded. Fix a sufficiently small $\epsilon>0$
+and then a sufficiently small $\delta>0$.
+The Bessel estimate implies for each $u\in E$
+that off a set of primes in $S_i$ through
+$x^{1/4}$ of reciprocal sum at most $2/\epsilon^2$,
+\[
+ \left|\chi(u)(p)e(u h(p)-t(u)\log p)
+                   M_{x/p}(u,t(u),\chi(u))-M_x(u,t(u),\chi(u))\right|
+                                                \le\epsilon .
+\]
+Call the remaining primes good. They are prime
+to $q$ if $\epsilon<\eta$. For good primes $p,p'$
+with $|\log(p/p')|\le\delta$, the same comparison
+as in Lemma~\ref{lem:sqtwistrelations} gives
+\[
+   \big|\chi(u)(p/p') e(u h(p/p')-t(u)\log(p/p'))-1\big|
+                      \ll\eta^{-1}(\epsilon+\delta+x^{-3/8}).
+\]
+Raise the phase to the $L$th power and apply
+\eqref{eq:sqcharpower} and \eqref{eq:sqcharline}.
+For any prescribed small $\epsilon_1>0$, choosing
+$\epsilon,\delta$ sufficiently small in terms of
+$\epsilon_1,\eta,L,C$ gives
+\begin{equation}\label{eq:sqcharpair}
+  \big|e(Lu(h(p/p')-d_x\log(p/p')))-1\big|
+                                             \le\epsilon_1 .
+\end{equation}
+
+Use a fixed finite list of consecutive intervals
+of length $\delta$ in prime logarithms, with
+the primes of $S_i$ in them having total
+reciprocal mass at least $20/\epsilon^2$.
+Start sufficiently far out that in any interval
+no single prime carries more than $1/10$ of
+the reciprocal mass, by the prime number theorem
+in progressions. Draw $p$ with its normalized
+reciprocal weight on the list and $p'$ independently
+inside the same interval with its normalized
+reciprocal weights there. Both marginals are
+the original prime law. For every $u\in E$ the
+probability of distinct good primes is at least
+$1/2$ for large $x$. Therefore \eqref{eq:sqcharpair}
+holds on a set of $u\in[-R,R]$ of measure at least
+$d/2$ for some distinct pair on this fixed list,
+by averaging that inequality alone.
+
+If $|d_x|\to\infty$, the absolute frequency in
+\eqref{eq:sqcharpair} tends to infinity uniformly
+over all distinct pairs in the fixed finite list.
+The measure in question is then
+$O(R\epsilon_1)+o(1)$ by periodicity.
+Take $\epsilon_1$ small in terms of $d,R$ before
+the list was chosen. This is a contradiction,
+excluding any unbounded subsequence.
+
+\subsection{Fixed frequencies and completion}
+
+There is a positive-measure set of $u$ lying in
+infinitely many of the compact sets $E$ above,
+since they all have measure at least $d$ on a
+bounded interval. Fix one such $u$ and use
+\eqref{eq:sqcharline} and the bound on $d_x$ to
+take a subsequence with $t(u)\to t_0$.
+By \eqref{eq:sqcharpower} pass further so that
+$\chi(u)(p)$ converges to $\zeta_p$ for every
+fixed prime, with $\zeta_p^L\in\{0,1\}$.
+As in Section~\ref{sec:sqcofactorconcentration},
+take a locally uniform limit $G(v)$ of
+\[
+                          M_{x e^v}(u,t(u),\chi(u))
+\]
+in $v$, using the same twists for all $v$ at
+a given $x$. The increments are bounded as there
+by the summatory estimate. Now $|G(0)|\ge\eta$
+and for every $v$
+\[
+     \sum_{p\in S_i}
+       \frac{|\zeta_p e(u h(p)-t_0\log p)G(v-\log p)-G(v)|^2}p
+                                                       \le1 .
+\]
+At $v=0$ this forces the primes with $\zeta_p=0$
+in $S_i$ to have finite reciprocal sum. Ignoring
+these primes, the matching argument for
+\eqref{eq:sqcofactorlimit} applies verbatim, as
+all remaining prime factors have modulus one.
+It gives $G(v)=G(0)e(\lambda v)$.
+Raise the resulting prime phase comparison to
+the $L$th power and restore the omitted primes
+at finite cost. This proves
+\[
+      \sum_{p\in S_i}
+          \frac{|1-e(Lu h(p)-L(t_0+\lambda)\log p)|^2}p
+                                                   <\infty .
+\]
+Thus the projected subgroup in
+\eqref{eq:sqcofactorpret} contains a set of
+positive measure. This forces the square condition
+on $S_i$ as there, a contradiction. The proof
+of Theorem~\ref{thm:sqcofactorcharacters} is complete.

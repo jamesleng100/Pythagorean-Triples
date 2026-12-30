@@ -1,6 +1,6 @@
 # Files saved on 2026-12-30 UTC
 
-The 280 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
+The 292 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
 Each directory identifies the research role. The two retrospective notes concern the previous day.
 
 ## 02:00 UTC
@@ -306,7 +306,6 @@ Each directory identifies the research role. The two retrospective notes concern
 | 08:02:29 | [`verification/113-mixed-local.tex`](verification/113-mixed-local.tex) | 11778 |
 | 08:03:52 | [`verification/114-mixed-level.tex`](verification/114-mixed-level.tex) | 8714 |
 | 08:04:14 | [`simplification/squares-real-vector-monotone.tex`](simplification/squares-real-vector-monotone.tex) | 11143 |
-| 08:06:09 | [`simplification/README.md`](simplification/README.md) | 27234 |
 | 08:07:36 | [`lead/height-lattice.tex`](lead/height-lattice.tex) | 11628 |
 | 08:07:45 | [`verification/115-mixed-moving.tex`](verification/115-mixed-moving.tex) | 11725 |
 | 08:09:23 | [`verification/116-real-adelic-audit.md`](verification/116-real-adelic-audit.md) | 6189 |
@@ -316,5 +315,18 @@ Each directory identifies the research role. The two retrospective notes concern
 | 08:13:32 | [`lead/height-factors.tex`](lead/height-factors.tex) | 8919 |
 | 08:13:53 | [`lead/height-escape.tex`](lead/height-escape.tex) | 9884 |
 | 08:15:05 | [`simplification/squares-real-vector-oscillation.tex`](simplification/squares-real-vector-oscillation.tex) | 10702 |
-| 08:16:18 | [`verification/118-height-lattice-audit.md`](verification/118-height-lattice-audit.md) | 1632 |
+| 08:16:29 | [`verification/118-height-lattice-audit.md`](verification/118-height-lattice-audit.md) | 3480 |
+| 08:18:12 | [`simplification/squares-cofactor-characters.tex`](simplification/squares-cofactor-characters.tex) | 9898 |
+| 08:20:07 | [`simplification/squares-real-vector-residues.tex`](simplification/squares-real-vector-residues.tex) | 10465 |
+| 08:25:19 | [`verification/119-lattice-smoothing.tex`](verification/119-lattice-smoothing.tex) | 11080 |
+| 08:26:50 | [`verification/120-lattice-quotients.tex`](verification/120-lattice-quotients.tex) | 12636 |
+| 08:27:08 | [`verification/121-lattice-lift.tex`](verification/121-lattice-lift.tex) | 12115 |
+| 08:27:19 | [`lead/sparse-intro.tex`](lead/sparse-intro.tex) | 5082 |
+| 08:28:09 | [`simplification/squares-real-vector-profiles.tex`](simplification/squares-real-vector-profiles.tex) | 32555 |
+| 08:28:46 | [`simplification/README.md`](simplification/README.md) | 28698 |
+| 08:29:14 | [`lead/sparse-weyl.tex`](lead/sparse-weyl.tex) | 9173 |
+| 08:29:27 | [`lead/sparse-hom.tex`](lead/sparse-hom.tex) | 7737 |
+| 08:29:42 | [`verification/122-sparse-lift-audit.md`](verification/122-sparse-lift-audit.md) | 8613 |
+| 08:30:22 | [`lead/sparse-factor.tex`](lead/sparse-factor.tex) | 14104 |
+| 08:30:22 | [`lead/sparse-lists.tex`](lead/sparse-lists.tex) | 9905 |
 

@@ -1,0 +1,283 @@
+% Verification worker, 2026-12-30 08:18 UTC.
+\section{Uniform bounds in a countable family of transported lattices}
+\label{sec:verinfsm}
+
+We give a cochain lemma for a countable set $F$ of primes.
+Its purpose is to pass from bounds depending on the
+parameters of a cocycle to a single bound, while retaining
+the arithmetic restrictions at almost all primes.
+
+Fix integer functions $h_p$ on a standard $\sigma$-finite
+space $Y$, one for each $p\in F$. A vector
+$c=(c_p)_{p\in F}$ with $c_p\in\mathbb Z\cup\{+\infty\}$
+is called admissible here if for almost every $u\in Y$,
+writing $j_p(u)=2h_p(u)+c_p$, one has
+\begin{equation}\label{eq:verinftail}
+      j_p(u)\ge0\quad\text{eventually},\qquad
+                 \sum_{p:\ j_p(u)<2}\frac1p<\infty .
+\end{equation}
+This is a Borel condition by integration against an
+equivalent probability. Taking the minimum of finitely
+many admissible vectors preserves admissibility, as does
+increasing any coordinates. We use the compact lattice
+\[
+              K^c_u=\prod_{p\in F}p^{j_p(u)}\mathbb Z_p
+\]
+in the finite adeles, extended by zero elsewhere, where
+the factor at infinite depth is zero.
+
+\begin{lemma}\label{lem:verinfquantile}
+Suppose $c(x)$ is a measurable family of admissible
+vectors over a probability space, up to a null set.
+For any fixed $0<\epsilon<1$ the vector
+\[
+      b_p=\sup\{m\in\mathbb Z:\Pr_x(c_p(x)<m)
+                                        \le\epsilon\}
+\]
+is admissible, and $\Pr_x(c_p(x)<b_p)\le\epsilon$
+for every $p$. The construction is measurable also
+for families with extra parameters.
+\end{lemma}
+
+\begin{proof}
+The set defining the supremum contains a finite integer,
+and the probability bound follows by continuity from
+below. Fix a typical $u$, so \eqref{eq:verinftail} holds
+for almost every $x$. If $2h_p(u)+b_p<0$, the event
+$2h_p(u)+c_p(x)<0$ has probability greater than
+$\epsilon$. This occurs for only finitely many primes
+since these probabilities tend to zero. For the second
+condition restrict to a set of $x$ of probability
+$>1-\epsilon/2$ on which the sum in
+\eqref{eq:verinftail} is bounded by some $M$.
+For each $p$ with $2h_p(u)+b_p<2$, the part of
+that set where $2h_p(u)+c_p(x)<2$ has probability at
+least $\epsilon/2$. Integrating the sum bounds the
+desired reciprocal sum by $2M/\epsilon$. Measurability
+follows by the countable tests.
+\end{proof}
+
+For each $p$ let $A_p$ be an abelian Polish group with
+a Borel function $\nu_p$ to
+$\mathbb Z\cup\{-\infty,+\infty\}$ such that
+$\nu_p(0)=+\infty$ and
+\[
+            \nu_p(v-w)\ge\min(\nu_p(v),\nu_p(w)).
+\]
+Call $v\in\prod_{p\in F}A_p$ bounded if $\nu(v)$ is
+an admissible vector. Thus no depth is $-\infty$.
+These vectors form a Borel subgroup. A measurable
+function into this subgroup is uniformly bounded if
+there is a single admissible $c$ with $\nu_p(v)\ge c_p$
+for all $p$ almost everywhere. In the applications the
+depth is the largest integer lattice bound, measured
+relative to the specified heights.
+
+
+Let $G$ be a compact metrizable abelian group or the
+product of such a group with the additive real line.
+Suppose $G$ acts on each $A_p$ by measurable
+automorphisms $\rho_x$ preserving $\nu_p$, jointly
+measurable in the variables. Use additive notation,
+and write $G_R$ for all of $G$ in the compact case
+and for the product with $[-R,R]$ in the other case.
+For cochains use the usual inhomogeneous differential
+\[
+ \begin{split}
+  df(x_1,\ldots,x_{n+1})
+    &=\rho_{x_1}f(x_2,\ldots,x_{n+1})\\
+    &\quad+\sum_{i=1}^n(-1)^i f(x_1,\ldots,x_i+x_{i+1},
+                                              \ldots,x_{n+1})\\
+    &\quad+(-1)^{n+1} f(x_1,\ldots,x_n) .
+ \end{split}
+\]
+All cochains take bounded values almost everywhere and
+are measurable for completed Haar measure. We can and
+do use Borel representatives, with zero on exceptional
+sets. The following is a direct small-error argument
+inspired by the dimension shifting of
+\href{https://arxiv.org/pdf/1004.4937\#page=16}{Austin
+and Moore, pp.~16--17}. No separability in a metric
+of uniform lattice depth is needed.
+
+\begin{lemma}\label{lem:verinfsm}
+Suppose $df$ is uniformly bounded on $G_8^{n+1}$.
+\begin{enumerate}[label=(\roman*)]
+\item For $n=1$, $f$ is uniformly bounded on $G_1$.
+\item For $n=2$, there is a measurable cochain $b$
+with bounded values such that $f-db$ is uniformly
+bounded on $G_1^2$.
+\item For $n=3$ and $G$ compact the same conclusion holds
+on $G^3$, with $b$ of degree two.
+\end{enumerate}
+In the first two statements one may rescale both
+interval sizes by any common positive factor.
+\end{lemma}
+
+
+\begin{proof}
+Use normalized Haar measure on each displayed domain.
+Put $\epsilon=10^{-8}$. Take an admissible $c$ bounding
+$df$ on $G_8^{n+1}$ and decrease its coordinates by taking
+the minimum with the quantile from
+Lemma~\ref{lem:verinfquantile} for $\nu(f)$ over $G_8^n$.
+At a single prime, use $\equiv$ for equality modulo the
+subgroup $\{\nu_p\ge c_p\}$, and suppress the subscript
+$p$. Thus $df\equiv0$ almost everywhere and $f\equiv0$
+with failure probability at most $\epsilon$.
+All arguments with this relation apply separately at each
+prime. We explicitly check that every assembled cochain
+takes bounded values.
+
+Here is a measurable majority rule we will use. For any
+bounded-valued family $H(x,y)$, suppose that for almost
+every $x$ and every $p$ a class modulo $\equiv$ occurs
+with probability $>0.99$ in $y$. Take one value
+$H_p(x,y)$ in that class. This is possible measurably
+by testing whether its agreement probability with a new
+draw exceeds $0.99$. A fixed countable sequence of trial
+draws suffices for almost every $x$ by Fubini, taking
+the first success for each $p$. The resulting vector is
+bounded. Indeed with $j(x)$ the $\epsilon$ quantile
+of $\nu(H(x,y))$ in $y$, its $p$-entry has depth at
+least $\min(j_p(x),c_p)$, by intersecting two sets
+of probability greater than $0.99$. This is an
+admissible bound by Lemma~\ref{lem:verinfquantile}.
+
+
+For degree one fix a typical $x\in G_1$. For random
+$y\in G_1$ both $f(y)$ and $f(x+y)$ vanish modulo
+$\equiv$ with probability at least $1-16\epsilon$.
+The identity $df(x,y)\equiv0$ gives $f(x)\equiv0$.
+
+For degree two fix a typical $x\in G_2$ and use
+independent $y,w\in G_4$. The identity at $(x,y,w-y)$
+gives
+\[
+                  f(x,y)\equiv f(x,w)
+\]
+except with probability at most $8\epsilon$, since
+$(y,w-y)$ and $(x+y,w-y)$ have densities at most four
+relative to the probability on $G_8^2$. Thus a class
+of probability $>0.99$ exists by Fubini. Let $b(x)$
+be the majority choice, extended by zero beyond $G_2$.
+For almost every $x,y\in G_1$ use $df(x,y,z)\equiv0$
+with $z\in G_1$. There is positive probability that
+$f(y,z), f(x+y,z), f(x,y+z)$ all agree with the
+corresponding majority choices, since the three
+arguments $z,z,y+z$ have density at most four relative
+to uniform probability on $G_4$. This gives
+$f(x,y)\equiv db(x,y)$, as desired.
+
+
+For degree three take $G$ compact and put
+\[
+                  H_x(r,s)=f(x,r,s-r).
+\]
+For almost every fixed $x$ and independent uniform
+$r,s,t$, the identity for $df(x,r,s-r,t-s)$ gives
+\begin{equation}\label{eq:verinftriangle}
+           H_x(r,t)\equiv H_x(r,s)+H_x(s,t)
+\end{equation}
+except with probability at most $2\epsilon$. Indeed
+the first two terms of the differential have arguments
+distributed according to Haar probability on $G^3$.
+We construct a bounded-valued $b(x,s)$ for which
+\begin{equation}\label{eq:verinfanchor}
+  \Pr_{s,t}\{H_x(s,t)\not\equiv b(x,t)-b(x,s)\}<10^{-3}
+\end{equation}
+for almost every $x$, at each prime.
+
+For this, let $j(x)$ be the $\epsilon$ quantile of the
+depths of $H_x(r,s)$ over $(r,s)$, and $l(x,s)$ that
+of $H_x(s,t)$ over $t$. At each $p$ choose an anchor
+$r$ such that \eqref{eq:verinftriangle} has failure
+probability below $10^{-5}$ in $s,t$, and
+$B(s)=H_x(r,s)$ has depth at least $j_p(x)$ except on
+a set of probability below $10^{-5}$. Markov's
+inequality gives positive probability of such anchors.
+As for the majority rule we may choose measurably in
+$x$ by a fixed sequence of trials. Thus
+\[
+                 H_x(s,t)\equiv B(t)-B(s)
+\]
+except with probability below $10^{-5}$.
+
+
+Use $b_p(x,s)=B(s)$ if its depth is at least
+$\min(c_p,j_p(x),l_p(x,s))$, and zero otherwise.
+If this test fails, then for a proportion at least
+$1-10^{-5}-\epsilon$ of $t$ the preceding congruence
+fails, by the bounds on $B(t)$ and $H_x(s,t)$.
+The change therefore affects fewer than $2\cdot10^{-5}$
+of the $s$. This proves \eqref{eq:verinfanchor}, and
+the pointwise depth bound gives bounded values of $b$
+by the quantile lemma.
+
+Put $D=f-db$. We claim that for almost every $x,y$
+the two values $D(x,y,z)$ and $D(x,y,z+t)$ agree
+modulo $\equiv$ for independent uniform $z,t$ with
+probability $>0.99$. Indeed
+\[
+ \begin{split}
+     f(x,y,z+t)-f(x,y,z)&\equiv \rho_x f(y,z,t)\\
+                    &\quad-f(x+y,z,t)+f(x,y+z,t)
+ \end{split}
+\]
+by the cocycle identity. Each term on the right, before
+the sign or action, can be replaced by the corresponding
+difference $b(v,w+t)-b(v,w)$ by
+\eqref{eq:verinfanchor}, with total failure probability
+below $3\cdot10^{-3}$. The result is the difference of
+$db$ at the same two arguments, proving the claim.
+
+Since $z,z+t$ are independent, take $m(x,y)$ to be the
+majority choice for $D(x,y,z)$ in $z$. Finally in
+$dD(x,y,z,t)\equiv0$ choose $t$ so that the first four
+terms all take their majority classes. This gives
+$D(x,y,z)\equiv-dm(x,y,z)$ almost everywhere. Thus
+$f-d(b-m)$ is uniformly bounded as claimed.
+\end{proof}
+
+
+\begin{corollary}\label{cor:verinfreal}
+For compact metrizable abelian $G$ with trivial action
+on $\mathbb R$, every measurable real $2$- or $3$-cocycle
+has a measurable primitive.
+\end{corollary}
+\begin{proof}
+The preceding proof gives a bounded representative
+also in the ordinary real metric. Here are the error
+bounds. Choose $M\ge1$ with $\Pr(|f|>M)<10^{-8}$.
+In degree two the comparison of $f(x,y)$ and $f(x,w)$
+gives absolute difference at most $2M$ with probability
+$>0.99$ in $y,w$ for almost every $x$. Choose a value
+$b(x)$ with agreement within $2M$ for more than $0.99$
+of the $y$, by the same fixed sequence of trials.
+Choosing $z$ for the three simultaneous comparisons
+in $df=0$ gives $|f-db|\le6M$ almost everywhere.
+
+In degree three the identity \eqref{eq:verinftriangle}
+holds up to $2M$ except with probability $2\cdot10^{-8}$
+in $r,s,t$. At almost every $x$ choose $r$ with error
+at most $2M$ for a proportion $>1-10^{-5}$ of $s,t$.
+Use $b(x,s)=H_x(r,s)$ directly. Thus
+$H_x(s,t)$ agrees with $b(x,t)-b(x,s)$ to within $2M$
+on that set. For $D=f-db$ the three comparisons now
+give
+\[
+             |D(x,y,z)-D(x,y,z+t)|\le6M
+\]
+with probability $>0.99$ in $z,t$ for almost every
+$x,y$. Choosing $m(x,y)$ with agreement within $6M$
+on more than $0.99$ of the $z$ gives $|D+dm|\le24M$
+by $dD=0$. Thus again the cocycle is cohomologous
+to a bounded one.
+
+
+For a bounded representative $f_0$ of degree $n$ take
+$(-1)^n$ times its integral in the last argument
+against Haar probability. Integrating $df_0=0$ in
+the last argument gives that this is a primitive.
+\end{proof}
+

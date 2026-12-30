@@ -1,0 +1,268 @@
+% Simplification worker, 2026-12-30 08:19 UTC.
+\section{Prime profiles varying over residue classes}
+\label{sec:sqrealvectorresidues}
+
+Here is a further consequence concerning arbitrary
+assignments of values to primes in independently
+chosen arithmetic progressions.
+
+\begin{theorem}\label{thm:sqrealvectorresidues}
+Theorem~\ref{thm:sqrealvectoroscillation} continues
+to hold when for each tested $h_j$, fixed $\alpha$
+and scale $X$, we choose a modulus $q$ satisfying
+\begin{equation}\label{eq:sqresiduemodulus}
+                     q=X^{o(1)},\qquad
+                        \sum_{p\mid q}1/p\ll1
+\end{equation}
+and allow the partitions and polynomial lists there
+to be chosen separately for each residue class
+of the tested prime modulo $q$. The degree, list
+and approximation bounds stay uniform in the residue.
+The total reciprocal sum of exceptional primes
+across all residues is required to be $o(1)$ as
+before. The version with up to $X^\kappa$ intervals
+at fixed $\kappa<\delta/2$ holds as well.
+\end{theorem}
+
+For instance one can take arbitrary powers of
+finitely many fixed primes under the size condition,
+or a product of a growing number of moving primes
+of bounded total reciprocal sum. There is no
+restriction on how the polynomial lists in different
+residues relate to each other.
+
+\subsection{Translation also in the residue variable}
+
+We give a variant of Lemma~\ref{lem:sqtwisttranslate}
+under the size condition $q=x^{o(1)}$ alone.
+Let $\Phi(v,w)$ on $(J+[-1,0])\times G_q$
+satisfy the hypotheses there in $v$ for each
+$w\in G_q$, uniformly. Then
+\begin{equation}\label{eq:sqresiduetranslate}
+  \mathbb E_{w\in G_q}\int_J
+       \sup_{b\in\mathbb R}\frac1x
+       \sum_{\substack{x\le n<ex\\(n,q)=1}}r_i(n)
+       \mathbf1_{\{|h(n)+\Phi(v-\log(n/x),w n^{-1})-b|\le C\}}
+                                            \,dv\to0 .
+\end{equation}
+The inverse in the expression is in $G_q$.
+The supremum is measurable, for the finite sum
+can be maximized by taking one endpoint of the
+interval to be one of the values being tested.
+
+Indeed the Gaussian upper bound and the absolute
+value before the frequency integration in
+Lemma~\ref{lem:sqtwisttranslate} are independent
+of the centre. Use
+\[
+ \begin{aligned}
+  G_u(v,w)&=\mathbf1_{J+[-1,0]}(v)e(u\Phi(v,w)),\\
+  H_u(v,w)&=\frac1x\sum_{\substack{x\le n<ex\\(n,q)=1}}
+       r_i(n)e(u h(n))G_u(v-\log(n/x),w n^{-1}).
+ \end{aligned}
+\]
+On $\mathbb R\times G_q$ the absolute value of
+the Fourier multiplier is now
+$c_i(e-1)|M_x(u,t,\overline\chi)|$, using
+$e(-tv)\overline{\chi(w)}$ as kernel. The bound
+on the Fourier tail in $t$ holds after summing
+over the characters, by Plancherel in the finite
+variable and the uniform variation estimate for
+every $w$. Apply Theorem~\ref{thm:sqcofactorcharacters}
+on the remaining frequencies as before to get
+\eqref{eq:sqresiduetranslate}.
+
+\subsection{The residue law of a cofactor lattice}
+
+To prove Theorem~\ref{thm:sqrealvectorresidues},
+take the same setup as in the proof of
+Theorem~\ref{thm:sqrealvectoroscillation}. Use
+$q$ from \eqref{eq:sqresiduemodulus} for one
+fixed $h$ failing the square condition on $S_*$.
+In the comparison \eqref{eq:sqslopescompare}
+for primitive points write
+\[
+               d_i=b_i n_i,\qquad
+         b_i=\prod_{p\mid q}p^{v_p(d_i)},\qquad(n_i,q)=1 .
+\]
+Recall that $e_i$ is the factor of $Q_i$ on the
+fixed prime set $P$, and $d_i$ is prime to the
+modulus $m$ of the fixed class. Refine this class
+if needed so each $e_i\mid m$. All the $p_i$
+on the event $\mathcal B_\delta$ exceed $X^\delta$
+and hence exceed $q$ for large $X$. Thus, modulo
+$q$, we need to know the quantities
+\begin{equation}\label{eq:sqresidueU}
+        w_i=Q_i(z)/(e_i b_i)\bmod q,\qquad
+                       p_i\equiv w_i n_i^{-1}\bmod q .
+\end{equation}
+
+As before, fix the three $d_i$ and one of the
+root lattices $\Lambda$ of index $D=d_1d_2d_3$.
+Its intersection with the fixed class is a
+translate of $m\Lambda$. Split the intersection
+into $q^2$ translates of $mq\Lambda$. On each
+of them the three $w_i$ are well defined and
+constant. Indeed $Q_i(v)$ is divisible by $b_i$
+for every $v\in\Lambda$, so the same holds for
+$Q_i(v+v')-Q_i(v)-Q_i(v')$ when $v,v'\in\Lambda$.
+Upon adding a vector in $m q\Lambda$ the change of
+$Q_i$ is divisible by $q e_i b_i$, since $e_i\mid m$.
+Here all the vectors of the intersection lie in
+$\Lambda$ itself.
+
+Give these translates equal probabilities.
+The law of $w=(w_1,w_2,w_3)$ depends only on
+the $b_i$ and the root choices at the primes
+dividing them. Indeed at a prime $\ell\mid q$
+with $\ell^a\Vert q$, use the local subgroup
+$\Lambda_\ell$ given by the root condition over
+$\mathbb Z_\ell$, or the full lattice if
+$\ell\nmid D$. The local distribution is computed
+on $\Lambda_\ell$ intersected with the fixed
+class at $\ell$ by the uniform distribution
+modulo $\ell^a m\Lambda_\ell$ there. These local
+distributions are independent by the Chinese
+remainder theorem applied in a basis of
+$m\Lambda$. Equivalently one uses normalized Haar
+measure on each local intersection, since the
+residues of \eqref{eq:sqresidueU} are constant on
+the indicated cosets. The conditions at primes
+outside $q$ have disappeared. We use this law
+also in the independent cofactor model, averaging
+the root choices at primes in $b_1 b_2 b_3$ equally
+and restricting to the $b_i$ pairwise coprime.
+
+For any $i$, set $b_*=b_1 b_2 b_3$.
+On restricting to $w_i\in G_q$ without
+renormalizing, this marginal is dominated by
+\begin{equation}\label{eq:sqresiduemarginal}
+                    C_m 2^{\omega(b_*)}
+                         \ \text{times uniform measure on }G_q .
+\end{equation}
+Here are the local bounds. At $\ell\nmid mD$
+the form $Q_i$ represents any specified unit
+modulo $\ell^a$ at most $(\ell+1)\ell^{a-1}$
+times. Indeed modulo the odd prime $\ell$ it
+is a split product or a nonsplit field norm
+up to an invertible change of coordinates and
+unit scalar, giving $\ell-1$ or $\ell+1$ points,
+and every solution is nonsingular. Thus relative
+to uniform measure on units this gives at most
+$(1+1/\ell)(1-1/\ell)\le1$.
+
+For $\ell\mid b_*$ the local lattice measure
+is invariant under multiplying both coordinates
+by any local unit. Consequently on units the
+marginal is invariant under multiplying by squares,
+a subgroup of index two for odd $\ell$. For
+$\ell\mid m$ it is invariant under squares of
+units congruent to 1 modulo $\ell^{v_\ell(m)}$,
+a subgroup of bounded index depending only on
+$m$. Indeed the group of units modulo any prime
+power has square subgroup of index at most four,
+by the bound on the number of solutions of
+$u^2=1$, and imposing the extra congruence before
+squaring costs at most $\ell^{v_\ell(m)}$ in
+the index. This proves \eqref{eq:sqresiduemarginal}.
+
+\subsection{Comparison and conclusion}
+
+Use the comparison with the additional residue
+data as follows. For fixed $d_i,w_i$ take the
+region of \eqref{eq:sqtwistmodel} with each
+$\Phi_i$ chosen for the residue $w_i n_i^{-1}$.
+It is taken empty if some $w_i$ is a nonunit
+or some $d_i>X$. The modified
+\eqref{eq:sqslopescompare} has on its right the
+same model as there followed by the local law
+of $w$ just given, using the empty region when
+the $b_i$ are not pairwise coprime.
+
+To verify this, apply the sieve separately on
+each of the $q^2$ translates above, omitting
+primes dividing $q$ from the sieve. The main
+bound increases by at most a bounded factor
+by the reciprocal sum bound of
+\eqref{eq:sqresiduemodulus}. Each translate
+has $1/q^2$ of the unsieved main mass, so their
+main terms give the local average of the regional
+integrals. Summing over all root choices gives
+$2^{\omega(D)}$ times the indicated average
+over the local roots. The total lattice error
+is bounded by
+\[
+                  O_m(q^2 X^{\kappa+6\sigma-\delta/2+o(1)}),
+\]
+since we have the same line count for each
+region and the shortest lengths have only
+increased. This is still $o(1)$ with the preceding
+choice of $\sigma$. Drop the restrictions on
+$d_i$ as before except for the restrictions
+on the $b_i$ needed to define the local law,
+and apply the same Cauchy--Schwarz bound to
+the exponential sieve factor. This proves the
+modified comparison.
+
+In the model apply \eqref{eq:sqtwistlarge}
+to discard pieces with excessively large
+derivative, exactly as in
+Section~\ref{sec:sqrealvectoroscillation}.
+The estimate is uniform in $w$ as the prime
+residues are fixed at fixed $d,w$.
+
+Take a slot $i$ where the square condition fails.
+Condition on all the $b_j$ and on $n_j$ for
+$j\ne i$. In the resulting probability space
+$w$ is independent of $n_i$, by the description
+of the local law. The measure on $n_i=n$ for
+$n\le X$ is at most
+\[
+               O_P\left(\frac{r_i(n)}{n\log X}\right)
+                            \mathbf1_{(n,q)=1}
+\]
+with the constant allowed to depend on the
+bound in \eqref{eq:sqresiduemodulus}. Indeed
+the independent prime exponents at the primes
+dividing $q$ have been omitted, increasing the
+normalizing factor by at most
+$\prod_{\ell\mid q,\,\ell>2}(\ell+1)/(\ell-1)$,
+which is bounded.
+
+In the radial integral with $x=e^k$ now restrict
+$n_i=n$ to $[x,ex)$ and use
+\[
+                  v=\log X-\log(e_i b_i x)+r+l_i(a).
+\]
+The prime argument of $\Phi_i$ is
+$(v-\log(n/x), w_i n^{-1})$ with the second
+coordinate specifying its polynomial list.
+The required centre can depend on all of $w$,
+the fixed variables, $a,v$, and all the list
+indices, but it is independent of $n$.
+Take the supremum in that centre before integrating
+in $w$, so that only the marginal at $i$ remains.
+Use \eqref{eq:sqresiduemarginal} and
+\eqref{eq:sqresiduetranslate} when $x\ge X^\xi$
+for a fixed $\xi>0$, where $q=x^{o(1)}$ uniformly.
+This gives an upper bound
+\[
+                   2^{\omega(b_*)}o(1/\log X)
+\]
+at each such $x$, uniformly in the fixed variables.
+The factor is integrable with uniformly bounded
+mean in the model, since the probability that
+any $\ell\mid q$ occurs in the $b_j$ is
+$O(1/\ell)$ and these events are independent
+over primes. The smaller intervals again cost
+$O(\xi)+o(1)$ in total by the summatory bound.
+Thus the model probability tends to zero.
+
+As before the number of list indices is bounded.
+The reduction from arbitrary points to primitive
+points uses only finitely many fixed common
+divisors at each precision, and the same modulus
+$q$ of the prime data is used after this reduction.
+We obtain \eqref{eq:sqslopesdiscard} and the
+simultaneous conclusion, proving
+Theorem~\ref{thm:sqrealvectorresidues}.

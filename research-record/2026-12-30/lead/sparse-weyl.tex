@@ -1,0 +1,229 @@
+% 2026-12-30. Weighted homogeneous obstruction.
+\section{A weighted quadratic estimate}
+\label{sec:sigmaheights}
+
+For $z\in L$ define $0\le c(z)<1$ and residues
+$a_k(z)\bmod k$ by
+\[
+   e_1(z)=e(c(z)),\qquad e_{1/k}(z)=e((c(z)+a_k(z))/k).
+\]
+The residues are compatible under divisibility.
+A prime set is sparse if its reciprocal sum is finite.
+Let $\mathcal E$ consist of those $z$ for which there
+is a rational $r$ such that
+\begin{equation}\label{eq:sigmaexception}
+         a_{p^2}(z)\equiv r\bmod p^2
+                          \quad\text{off a sparse set of primes}.
+\end{equation}
+We can ignore denominator primes. This is a Borel
+rational subspace, as will also follow from
+Lemma~\ref{lem:sparsehom} below. That algebraic part
+of the lemma does not use the present estimate.
+
+For an integer $j\ge1$ take $a,b$ independently uniform
+in $[N,(1+1/j)N]$ subject to $a,b\equiv1\bmod j!$ and put
+$q=a/b$. Denote this expectation by $\mathbb E_{j,N}$.
+\begin{lemma}\label{lem:sparseweyl}
+For fixed $j$ and $z\notin\mathcal E$,
+\[
+        \lim_{N\to\infty}
+        \sup_{|A|,|B|\le1}
+        \left|\mathbb E_{j,N} A(a)B(b)e_{q^2}(z)\right|=0.
+\]
+Here $A,B$ are arbitrary functions of one variable.
+\end{lemma}
+
+\begin{proof}
+If a quadratic exponential
+sum on an interval of $M$ integers, with leading
+coefficient $\alpha$, has normalized modulus $\ge\delta$,
+then for some $1\le h\ll_\delta1$ one has
+$\|h\alpha\|_{\mathbb R/\mathbb Z}\ll_\delta M^{-2}$.
+Indeed square the sum and group by the difference of
+the two indices. Bounding the resulting geometric sums
+shows that $\|2d\alpha\|\le C_\delta/M$ for
+$\gg_\delta M$ positive differences $d\le M$, by taking
+$C_\delta$ large enough. Two such differences differ
+by some $1\le h_0\ll_\delta1$. Thus
+$\eta=\|2h_0\alpha\|\le 2C_\delta/M$. If $\eta>0$,
+in each class modulo $h_0$ the phases $2d\alpha$ move
+by signed step $\eta$ and traverse boundedly many turns.
+At most $O_\delta(1+1/(M\eta))$ meet the indicated
+interval about zero. Hence $\eta\ll_\delta M^{-2}$,
+as required with $h=2h_0$. Bounded $M$ are harmless.
+
+
+Suppose the assertion fails along a sequence of $N$.
+Put $\alpha_b=(c(z)+a_{b^2}(z))/b^2$ so that
+$e_{q^2}(z)=e(a^2\alpha_b)$. Cauchy--Schwarz in $a$
+and expansion give
+\[
+          \mathbb E_{b,b'}\left|
+             \mathbb E_a e(a^2(\alpha_b-\alpha_{b'}))
+                          \right|\gg 1 .
+\]
+Fix a suitable $b'$ and apply the quadratic estimate
+on the progression in $a$. Incorporating $(j!)^2$
+into the multiplier and pigeonholing gives a fixed
+positive integer $h$, numbers $\theta_N$, and sets
+$G_N$ of at least $\delta N$ integers $b\in[N,2N]$
+such that
+\begin{equation}\label{eq:sparsecluster}
+                     \|h\alpha_b-\theta_N\|
+                                   \le C/N^2 \quad (b\in G_N)
+\end{equation}
+on a subsequence, for fixed $\delta>0,C<\infty$.
+
+We show that $\theta_N$ is within $O(N^{-2})$ of a
+rational with bounded denominator on a further subsequence.
+Choose a finite set $P$ of sufficiently large primes with
+\[
+             \prod_{p\in P}(1-1/p)<\delta/4,\qquad
+                  \sum_{p\in P}1/p\le \log(4/\delta)+2 ,
+\]
+possible by taking successive primes above any prescribed
+cutoff. By counting residue classes, at least $\delta N/2$
+members of $G_N$ are divisible by some $p\in P$ for
+large $N$. Hence for some fixed such $p$ on a subsequence
+a proportion $\gg_\delta1$ of the integers
+$k\in[N/p,2N/p]$ have $pk\in G_N$. For them
+\[
+      \left\|\theta_N k^2-
+              \frac{h(c(z)+a_{p^2}(z))}{p^2}\right\|
+                                  \le 4C/p^2 .
+\]
+This follows by multiplying \eqref{eq:sparsecluster}
+by $k^2$ and reducing the residue modulo $p^2$.
+
+
+Take the initial cutoff so large that this interval
+modulo one has length less than half the guaranteed
+proportion. A continuous majorant of the interval
+with smaller integral than that proportion, approximated
+uniformly by a trigonometric polynomial, gives some
+bounded nonzero frequency $l$ with
+$|\mathbb E_k e(l\theta_N k^2)|\gg1$ on a subsequence.
+Our quadratic estimate, with $p$ fixed, proves the
+asserted rational approximation.
+
+Thus for a fixed positive integer $h'$ one has
+$\|h'\alpha_b\|\ll N^{-2}$ on $G_N$. For some integer
+$u_b$ this gives
+\[
+           h'a_{b^2}(z)-u_b b^2=L_b,\qquad |L_b|\ll1 .
+\]
+Pass to a positive-density subset and a subsequence
+on which $L_b=L_0$ is fixed. At every prime $p\mid b$
+with $p\nmid h'$ it follows that $a_{p^2}(z)$ agrees
+with $L_0/h'$ modulo $p^2$. The set of exceptions has
+divergent reciprocal sum since $z\notin\mathcal E$.
+Integers avoiding all these primes have density zero
+by the Chinese remainder theorem on arbitrarily large
+finite subsets. This contradiction proves the lemma.
+\end{proof}
+
+\subsection{Rigidity after coupling the phases}
+
+We use joinings consisting of finitely many states of
+$Y$ with an invariant measure whose marginals are
+bounded by constant multiples of $\beta$, allowing also
+extra invariant parameters. The measure may have
+infinite total mass. Use $T_q$ also for simultaneous
+pullback on this space.
+
+
+Modify the law of $a,b$ at each $j$ by partitioning
+the original progression according to which arcs of
+diameter at most $1/j$ contain $\omega_k(a)$ for $k\le j$,
+using fixed finite partitions of the circle. Sample the
+cell with its actual probability, then take $a,b$
+independently uniform in that cell. Retain $q=a/b$ and
+write $\mathbb E$ for this new law. The marginals are
+unchanged. For fixed $j$ the weights against the
+original product law are sums of a bounded number
+of products of cell indicators divided by the respective
+cell probabilities. Cells of probability less than
+$\delta$ cost $O_j(\delta)$ in total. It follows both
+that Lemma~\ref{lem:sparseweyl} still gives
+$\mathbb E e_{q^2}(z)\to0$ for $z\notin\mathcal E$,
+and that any events of vanishing product probability
+have vanishing new probability.
+
+On the given system or any indicated joining, for every
+$g\in L^1$ we have
+\begin{equation}\label{eq:sigmarigid}
+              \lim_{j\to\infty}\limsup_{N\to\infty}
+                  \mathbb E\|T_qg-g\|_1=0 .
+\end{equation}
+Indeed, on the original system consider
+$\omega_k\xi$ with $\xi\in\mathscr P$. The first factor
+at $q$ is within $1/j$ of one once $j\ge k$. In
+\eqref{eq:sparsepret} the real power tends uniformly to
+one as $j\to\infty$ and the finite character becomes
+trivial. Apply the estimate of Section~\ref{sec:sparselists}
+to the residual angles of the single linear argument
+$a$, and likewise to $b$. Primes $p\le j$ are absent.
+Up to $N^{1/10}$ the variance of the divisibility
+sum centred at $\sum_{j<p\le N^{1/10}}\alpha_p/p$ is
+bounded by $O(\sum_{p>j}\alpha_p^2/p)+o_j(1)$ by
+counting in the progression, with $o_j(1)$ vanishing
+as $N\to\infty$ at fixed $j$. Higher powers here cost
+$O(1/j)+o_j(1)$ in probability. The larger primes
+have divisibility probabilities $O_j(1/p)$, giving
+a vanishing tail for fixed $j$. The identical centring
+cancels. This argument uses just the marginals.
+
+
+Integrating the squared difference from one by the
+spectral theorem proves \eqref{eq:sigmarigid} for
+finite-measure indicators since the $L^1$ difference
+then equals the squared $L^2$ difference. Approximation
+gives the assertion for all $L^1$. On joinings first
+use products of such indicators and bounded functions
+of the invariant parameters. Telescoping and the marginal
+bounds give the assertion, and these products span a
+dense subspace by finite-measure exhaustion.
+
+\begin{lemma}\label{lem:sigmahom}
+A homogeneous probability kernel on $L$, meaning that
+$\kappa_{T_q u}=(q^2)_*\kappa_u$ for every $q\in D$,
+is a multiple of Haar off $\mathcal E$ on every such
+base.
+\end{lemma}
+
+\begin{proof}
+Let $f_d(u)=\int_{L\setminus\mathcal E}e_d(z)\,
+d\kappa_u(z)$ for $d\in\mathbb Q^\times$. For
+$g\in L^1$ the difference between $\int g f_d$ and
+$\mathbb E\int g f_{dq^2}$ tends to zero by
+\eqref{eq:sigmarigid}, since $f_{dq^2}=T_q f_d$
+and $q^{-1}$ has the same law. But the latter average
+tends to zero at fixed $j$ by the weighted estimate
+applied to $dz$ and dominated convergence. Thus
+$f_d=0$ for all $d\ne0$, proving the assertion by
+Fourier uniqueness.
+\end{proof}
+
+For the remaining arguments use the usual adeles
+$\mathbb A=\mathbb R\times\prod_p'\mathbb Q_p$ with
+respect to $\mathbb Z_p$. Define $\pi:\mathbb A\to L$ by
+\[
+             e_r(\pi(y))=e\left(-r y_\infty+
+                         \sum_p\{r y_p\}_p\right),
+\]
+where $\{\cdot\}_p$ is the rational $p$-adic fractional
+part in $[0,1)$. The diagonal $\mathbb Q$ lies in
+the kernel since for each rational the sum of the
+fractional parts agrees with it modulo every $\mathbb Z_p$.
+Reducing modulo this diagonal one can take all finite
+coordinates integral and the real coordinate in $(-1,0]$.
+In these representatives the real coordinate and the
+residues of each finite coordinate are recovered from
+$c(z)$ and $a_k(z)$, and every compatible family occurs
+by the Chinese remainder theorem. Thus $\pi$ is onto
+with precisely that kernel.
+
+A $v_p$-height on an invariant domain is a measurable
+function $h$ there with $h(T_q u)=h(u)+v_p(q)$ for
+all $q\in D$. All identities are modulo null sets.
+
