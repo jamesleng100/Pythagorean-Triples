@@ -84,6 +84,21 @@ theorem hasTriple_of_param {β : Type*} {C : ℕ → β} (p : Param) (k : ℕ) (
     (h : Same C (k*p.first) (k*p.second) (k*p.third)) : HasTriple C :=
   ⟨_, _, _, p.triple.scale hk, h⟩
 
+/-- A rational rescaling is enough to parametrize every positive triple.
+    No primitivity or parity assumption is required. -/
+theorem Triple.parametrize {x y z : ℕ} (h : Triple x y z) :
+    ∃ (p : Param) (k : ℕ), 0 < k ∧
+      p.first = k*x ∧ p.second = k*y ∧ p.third = k*z := by
+  obtain ⟨hx, hy, hz, eq⟩ := h
+  have h₁ : x < z := by nlinarith
+  let p : Param := ⟨z+y, x, hx, by omega⟩
+  refine ⟨p, 2*(z+y), by positivity, rfl, ?_, ?_⟩
+  · change (z+y)^2 - x^2 = 2*(z+y)*y
+    have : (z+y)^2 = 2*(z+y)*y + x^2 := by nlinarith
+    rw [this, Nat.add_sub_cancel]
+  · change (z+y)^2 + x^2 = 2*(z+y)*z
+    nlinarith
+
 theorem one_colour (C : ℕ → Fin 1) : HasTriple C :=
   ⟨3, 4, 5, by unfold Triple; decide, Subsingleton.elim _ _, Subsingleton.elim _ _⟩
 

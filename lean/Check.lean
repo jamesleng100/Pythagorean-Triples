@@ -6,3 +6,4 @@ import Pythagorean
 #print axioms Pythagorean.avoiding_nonempty
 #print axioms Pythagorean.Shift.no_return
 #print axioms Pythagorean.finite_obstruction_iff
+#print axioms Pythagorean.Triple.parametrize

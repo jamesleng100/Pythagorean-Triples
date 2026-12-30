@@ -30,7 +30,7 @@ theorem clear_denominators {ι : Type*} (s : Finset ι) (q : ι → ℚ)
     ring
   have hp : (0 : ℚ) < ↑((u : ℤ) * (q i).num) := he ▸ mul_pos (by exact_mod_cast hd) (hq i)
   have hz : (0 : ℤ) < (u : ℤ) * (q i).num := by exact_mod_cast hp
-  refine ⟨_, Int.toNat_pos.mpr hz, ?_⟩
+  refine ⟨((u : ℤ) * (q i).num).toNat, by omega, ?_⟩
   rw [he, ← Int.cast_natCast, Int.toNat_of_nonneg hz.le]
 
 /-- A finite palette gives clopen constraints on the product space. -/
@@ -81,15 +81,18 @@ def shift (a : {q : ℚ // 0 < q}) (x : avoiding r) : avoiding r := by
   refine ⟨fun t => x.val (a.val * t), mem_iInter.mpr ?_⟩
   intro i
   have hx := mem_iInter.mp x.property (⟨a.val * i.1.val, mul_pos a.property i.1.property⟩, i.2)
-  simp only [avoidAt, Set.mem_setOf_eq, Same, mul_assoc] at hx ⊢
+  simp only [avoidAt, Set.mem_ofPred_eq, Same, mul_assoc] at hx ⊢
   exact hx
 
 @[simp] theorem shift_apply (a : {q : ℚ // 0 < q}) (x : avoiding r) (t : ℚ) :
     (shift a x).val t = x.val (a.val * t) := rfl
 
 theorem continuous_shift (a : {q : ℚ // 0 < q}) : Continuous (shift (r := r) a) :=
-  Continuous.subtype_mk (continuous_pi fun t =>
-    (continuous_apply (a.val * t)).comp continuous_subtype_val) _
+  by
+    unfold shift
+    apply Continuous.subtype_mk
+    exact continuous_pi fun t => (continuous_apply (a.val * t)).comp
+      (continuous_subtype_val : Continuous (fun x : avoiding r => x.val))
 
 theorem shift_commute (a b : {q : ℚ // 0 < q}) :
     Function.Commute (shift (r := r) a) (shift b) := by
@@ -110,7 +113,7 @@ theorem no_return (x : avoiding r) (p : Param) :
        ⟨p.second, by exact_mod_cast p.second_pos⟩
        ⟨p.third, by exact_mod_cast p.third_pos⟩ := by
   have h := mem_iInter.mp x.property (⟨1, by norm_num⟩, p)
-  simpa only [avoidAt, Set.mem_setOf_eq, Same, colour, shift_apply, one_mul, mul_one] using h
+  simpa only [avoidAt, Set.mem_ofPred_eq, Same, colour, shift_apply, one_mul, mul_one] using h
 
 end Shift
 
