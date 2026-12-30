@@ -1,0 +1,1178 @@
+% Simplification worker, 2026-12-30, begun 19:36 UTC.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{mathrsfs,amsmath,amssymb,amsthm,mathtools,hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Lo}{\mathrm l}
+\newcommand{\Hi}{\mathrm h}
+\newcommand{\KK}{\mathrm K}
+\newcommand{\DD}{\mathsf C}
+\newcommand{\Id}{\mathrm{Id}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\supp}{supp}
+\title{Keeping finitely many local slopes free in the weighted inverse argument}
+\author{Research draft}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+This is an interim simplification of the inverse argument for density
+recurrence when $a^2+b^2=c^2$ and the three coefficients are
+$a^2,b^2,c^2$. We leave a finite set of local slopes free.
+Theorem~\ref{thm:ssstationary} gives a direct projection for the
+resulting joining. Section~\ref{sec:sstwo} proves it by comparing
+two invariant tensors. Proposition~\ref{prop:ssadmissible}
+then gives finite sets of normalized labels on compact sets of
+local parameters. We still use the weighted inverse paper and
+the arithmetic theorem on finite defects. The passage from these
+labels to positive density recurrence remains to be supplied
+for this approach. The draft requires independent checking.
+\end{abstract}
+\section{The weighted law}
+
+Write [K] for \href{https://github.com/jamesleng100/Pythagorean-Triples/blob/18dda915f3e9da136c9a9b2206fb8bb0a3106fc1/inverse-colours.pdf}{the weighted inverse paper}, and use its $D=\Q_{>0}^\times$,
+$\mathscr F\subset\mathscr P$, and factors $\F\subset\PP\subset\HH$.
+The characters in $\mathscr F$ are exactly the restrictions of continuous
+characters of
+\[
+ G=H\times K,\qquad H=\R_{>0}\times\prod_{p\le j}\Q_p^\times,
+ \qquad K=\prod_{p>j}\Q_p^\times ,
+\]
+in the product topology. Indeed a continuous character involves only
+finitely many places and is locally constant on the unit group at each
+prime. Conversely one can correct the local prime values of a Dirichlet
+character times a real power by unramified characters at finitely many
+primes. Restriction is injective by weak approximation. Write $q_\Lo,q_\Hi$
+for the two projections and $S$ for the $G$ action on $\F$. Such an
+action exists in the measure algebra by the spectral theorem, since
+translates are strong limits with inverses of translates by $D$. The
+extension of a character is Borel by compact exhaustion of its finite
+supports, conductors and real exponents. The same assertions hold on
+$\sigma$-finite spaces having full $\mathscr F$ spectrum. We use measurable
+representatives of the transformations in products of parameters.
+For example these can be obtained by approximating the translated
+indicators of a countable generating ring by simple functions in the
+transformation parameter. Thus a transformation identity at every fixed
+choice of parameters can be applied at independent random states by
+Fubini. Let $W$ denote the $K$-invariant part of $\F$.
+
+Fix rational $\alpha,\beta>0$ with $\alpha^2+\beta^2=1$. Take $j\ge7$
+larger than the prime factors of their numerators and denominators.
+Use the normalized times
+\[
+ d_1=s/\alpha,\qquad d_2=t/\beta,\qquad
+ s=\frac{2mn}{m^2+n^2},\qquad t=\frac{m^2-n^2}{m^2+n^2}.
+\]
+Keep the local slope $\theta=n/m$ at the real and first $j$ places
+(here and below the latter means $p\le j$), with law equivalent to
+Haar measure on a small product box at
+$\theta_*=\alpha/(1+\beta)$. Take Lebesgue and normalized additive
+Haar measures there. Write $x(\theta)=d_1(\theta)$,
+$y(\theta)=d_2(\theta)$ in $H$. Each of $x,y,x/y$ is an analytic
+coordinate there, after shrinking the box. The additive Haar measures
+on the box and multiplicative Haar measures in these coordinates have
+bounded density ratios. Write
+\[
+ k=(1/\beta)_{p>j}\in K .
+\]
+
+Choose integers $j<R<L<B$ and use the grid $m=Qm'+a,n=Qn'+b$ of
+[K], Section 3, $Q=\prod_{p\le B}p^{4B}$. At $p>j$ use $a=1$ locally. At $p\le j$ use $a=1$ and prescribe $b$
+to approximate the selected local slope to precision $p^{4B}$, first
+choosing the box in $\Z_p$ if possible. For a slope outside $\Z_p$ one
+instead uses a fixed pair of integral residues with the denominator
+of fixed valuation and numerator a unit. In either chart the residues
+can be sampled from a finite partition at that precision. Use the
+given real sector, retaining the real slope as a parameter.
+Independently at each remaining prime prescribe the following residues.
+\begin{itemize}
+\item For $j<p\le R$, take $b=p^{e_p}u_p$ modulo $p^{4B}$,
+where $R< e_p\le2R$ is uniform and $u_p$ is a uniform unit.
+\item For $R<p\le L$, take $b=1+p^{e_p}$, with $L<e_p\le2L$
+uniform.
+\item For $L<p\le B$, avoid the zeros of $b(b^2-1)(b^2+1)$.
+\end{itemize}
+Use successive limits in the order of the square size, $B,L,R$,
+with $j$ fixed. Subsequences in the innermost size are permitted.
+Every fixed grid and sector has bounded cost in the original triangular
+measure, allowing a fixed change of scale. Equivalently one can impose
+the residue conditions in the original triangle, with the same limits.
+
+\begin{lemma}\label{lem:ssmixed}
+In a limiting joining $J$, given $\theta$, the following description
+holds if at least one of the three tests belongs to $\HH$. Draw
+$u,v$ independently over a common $W$-point, with the original $\F$
+law on both. The three $\F$-points are
+\begin{equation}\label{eq:ssbase}
+       S_{x(\theta)}u,\qquad S_{y(\theta)}S_k v,\qquad v .
+\end{equation}
+Use independent original conditional laws above these points.
+Consequently, given $\theta$ and all three $\F$-points, any two
+states are independent with their stated laws.
+\end{lemma}
+
+\begin{proof}
+By [K], Section 2, fixed-grid cancellation first reduces all three
+tests to $\PP$. Work on characters in $\mathscr P$. Outside the
+conductor and after removing the real and Dirichlet factors, the
+tail above $B$ in either leg ratio can be replaced by the common
+drift of [K], Lemma 2.3, in mean square. This drift is independent
+of the residues. Once $R$ contains the conductor, the first ratio
+therefore depends, apart from a vanishing error, only on the low
+coordinates and the first random block. The second depends only on
+the low coordinates and the second block. In the first block $t$
+is congruent to $1$ to increasing precision. In the second block
+$s$ is a unit and the exceptional part of the second leg is
+evaluated at $p^{e_p}$.
+
+For the first leg, a nontrivial unit character at a prime $p>j$
+averages to zero on its uniform unit. In the absence of one, sum
+geometrically in a single $e_p$ at a prime of discrepancy from
+the continuous character of $H$, if there is one. For each such
+fixed prime this works as $R\to\infty$. In the second leg, a
+character outside $\mathscr F$ has a discrepant prime beyond every
+$R$, so the same argument works as $L\to\infty$ with $R$ fixed
+and sufficiently large. The surviving characters have no tail
+drift. This gives the two conditional operators
+$S_{x(\theta)}P_W$ and $S_{y(\theta)}S_k P_{\F}$.
+All estimates pass by bounded spectral integration, first replacing
+the two random vectors by their conditional means over the opposite
+independent block, as in [K], Section 3. The proof works against
+bounded continuous functions of the local parameters and hence
+determines the indicated conditional law. For the last assertion
+multiply tests by the three $\F$ tests and take the missing slot to
+be an $\F$ test.
+\end{proof}
+% Simplification worker, 2026-12-30 19:45 UTC.
+\section{A local action on the pretentious factor}\label{sec:ssplaces}
+
+The finite low-place action $S:H\curvearrowright\F$ extends to $\PP$,
+and more generally to every $\sigma$-finite system with pretentious
+spectrum. We give details because the high part of a pretentious
+character need not be continuous in the product topology of $K$.
+
+Use the ratio $r=P_1/P_2$. Pair two independent ordinary samples
+in the same fixed cell of real slopes and residues of $m,n$, choosing
+the cell according to its mass. Take the size limit first, then refine
+the cells to points as in [K], Section 2, and write $\circ$ for these
+limits. For $q=r/r'$ we have $q\to1$ in $G$ and in every unitary
+representation
+\begin{equation}\label{eq:ssaux}
+ \lim_\circ\E_q T_q=P_{\mathscr P},\qquad
+ \lim_\circ\E_q\|T_q f-f\|^2=2\|f-P_{\mathscr P}f\|^2.
+\end{equation}
+Indeed the average on a character is the mean squared cell average
+of that character at $r$. Apply the concentration and cancellation
+statements in [K], Section 2, and bounded spectral integration.
+The first convergence is strong.
+
+For a fixed low shift $h\in H$ we can also choose two fixed cells
+at each refinement level so that $r/r'$ approaches $h$ at the
+low places and $1$ at the remaining fixed places. At each prime
+prescribe the two ratios sufficiently small $p$-adically with the
+required quotient. The map $t\mapsto2t/(1-t^2)$ takes a neighborhood
+of zero onto a neighborhood of zero. Choose integral pairs with the
+corresponding slopes and prescribe sufficiently small residue balls.
+At infinity the same map takes $(0,1)$ onto $(0,\infty)$.
+For this construction a shrinking real interval must not multiply
+the concentration error. At each level choose the prime cutoff
+after the two real intervals, large enough to control that error
+on the desired finite list in the representation.
+
+More explicitly, for $\xi\in\mathscr P$ remove its real power
+and Dirichlet factors as in [K], Lemma 2.3. At every finite prime
+there is then a local character giving its unit contribution from
+the corresponding Dirichlet character and its unramified contribution
+from the prescribed prime value. If $\xi$ uses exponent $\tau$ and
+$\chi=\prod_p\chi_p$, the local factor at $p$ is
+\[
+  x\longmapsto\chi_p(p^{-v_p(x)}x)
+      \left(\xi(p)p^{-i\tau}\prod_{\ell\ne p}
+                                 \overline{\chi_\ell(p)}\right)^{v_p(x)}.
+\]
+Together with $x_\infty^{i\tau}$ these multiply to $\xi$ on $D$.
+Call the product at the low places $\xi_\Lo(h)$. The formula is
+independent of the witness, since concentrating the two ratios as
+described gives this same limit for any two witnesses. Measurability
+also follows by choosing witnesses on the compact sublevels used
+in [K], Section 2. For each fixed pair of sectors let the cutoff
+increase, prescribing the two ratios to agree to increasing
+precision at every fixed high prime and to approximate the chosen
+low values. Beyond the cutoff the drift cancels since $P_1,P_2$
+have equal root counts. Thus the mean squared error of
+$\xi(r/r')$ from $\xi_\Lo(h)$ tends to zero, taking increasing
+precision also at the real place last. This applies simultaneously
+in a finite list of spectral measures by bounded integration.
+
+Consequently the operators of multiplication by $\xi_\Lo(h)$
+in spectral coordinates are strong limits with inverses of actual
+translates. They act by measure automorphisms, continuously in $h$,
+and commute with every factor projection. Write
+$S_{q_\Hi}=T_q S_{q_\Lo}^{-1}$ for the residual action, for
+$q\in D$ only. Its invariant factor is exactly $W$, since its
+invariant spectrum consists of restrictions of characters of $H$.
+The notation agrees with the old high shifts on $\F$. The auxiliary
+times in \eqref{eq:ssaux} converge strongly in mean square to the
+identity on every such lower system, including for this residual
+action.
+
+In Lemma~\ref{lem:ssmixed}, one may retain the three $\PP$ points
+as well. Their law is obtained by sampling independently over the
+three indicated $\F$ points. Given all three $\PP$ points, any
+two whole states are independent with their stated individual
+laws. Both assertions follow again by inserting the indicated
+base multipliers into the three tests.
+% Simplification worker, 2026-12-30 19:37 UTC.
+\section{The relevant tower and the first failure}\label{sec:ssblocks}
+
+Use the same least factor $\DD(X\mid U)$ as [K], Section 4.
+In the approximation criterion we can equally well take independent
+copies of the auxiliary times $q$ in \eqref{eq:ssaux}. Indeed the
+criterion of [K], Lemma 4.1, is still equivalent to
+$\PP(X\times_V X)\subset V$ by the proof there, using one fixed
+representative for each pretentious kernel by \eqref{eq:ssaux}.
+For ordinary pair estimates, including on each fixed grid, we
+retain the original criterion of [K].
+
+\begin{theorem}\label{thm:ssstationary}
+In $J$, conditional on the local slopes and the $\PP$-points
+above \eqref{eq:ssbase}, a test from $\DD(X\mid{\bf0})$ in the first leg
+and arbitrary tests in the other two positions have product
+expectation.
+\end{theorem}
+
+We prove this in the following sections. We include the finite-rank
+reduction because the weights used here avoid the ordinary
+scalar inverse theorem.
+
+\paragraph{Finite ranks.}
+Starting at $\PP$, iterate the factor of bounded tests satisfying the
+module approximation in [K], Section 4, with the auxiliary times.
+Take joins at limits. This gives $\DD(X\mid{\bf0})$ since strict
+enlargements stop at a countable step by separability, and the module
+criterion is monotone in the base.
+Over any step $V$, the next layer is spanned by ranges of finite-rank
+projection fields on $L^2(\mu_v)$ of bounded rank, having $\mathscr P$
+spectrum as kernels on $X\times_V X$. Indeed these fields remain in
+the spectral space under adjoints, multiplication with bounded
+operator norms, equivariant compression and positive spectral
+cutoffs away from zero, by the auxiliary test (use bounded
+approximation for the cutoffs). One may truncate by their
+Hilbert--Schmidt norms in the same way. If $f$ is orthogonal to
+all the ranges, first bound its conditional norm by cutting on $V$.
+Then $f\otimes_V\bar f$ is orthogonal to every such kernel, by
+cutoffs of positive squares. The auxiliary average of this tensor
+tends to zero in norm. Pairing with $F\otimes_V\bar F$ for a bounded
+module approximant shows by Cauchy--Schwarz that $f$ is perpendicular
+to the successor. Conversely a kernel range applied to any bounded
+test has the module approximation by translating the kernel and
+using a bounded product approximation to the unshifted kernel.
+
+The diagonal of each bounded-rank $\mathscr P$ field is $\PP$ measurable
+on $X$. Indeed the $L^1$ error of the diagonal is bounded by the
+integrated trace-norm error, hence by $\sqrt{2m}$ times the
+Hilbert--Schmidt error for ranks at most $m$. Apply the auxiliary
+test to bounded Lipschitz truncations. For projections the diagonal
+is therefore the rank, bounding each squared frame element.
+
+Over $V=\PP$ these ranges in any invariant closed submodule of the
+successor split into finite-dimensional blocks permuted by transport.
+Their counting bundle has $\mathscr P$ spectrum. Here are details.
+The compressed Hilbert--Schmidt fields form all square-integrable
+sections of a measurable field of closed $*$-algebras, by the
+$\PP$-module property and a countable dense list. In each fibre split
+finite-rank spectral cutoffs from this list into minimal projections
+by nonscalar self-adjoint compressions. Orthogonalize successively by
+taking the range of $(1-P)E$ for a new minimal projection $E$ and
+the sum $P$ already kept. Since $E(1-P)E$ is scalar on $E$, every
+nonzero new range projection is minimal. This gives total orthogonal
+minimal projections. Two are equivalent when their corner is nonzero.
+Such a corner consists of multiples of a unitary by minimality and
+polar decomposition. The resulting blocks are intrinsic, since every
+minimal projection has a nonzero corner with some listed one and
+belongs to that block. All choices above use finite-rank spectral
+cuts and first successes on countable lists.
+
+For equivalent projections of rank $m$ transport one frame along
+the corner unitaries. Their matrix units have $\PP$-measurable
+diagonals by the preceding argument, equal to $m$ on the diagonal
+and zero off it by conditional integration. Thus at almost every
+point the frames give nonzero orthogonal vectors in $\C^m$. There
+are at most $m$ equivalent projections. Mapping each block basis
+vector to its projection divided by the square root of the rank
+embeds the counting representation into the $\mathscr P$ fields,
+as required.
+
+\paragraph{Three blocks.}
+Take a first failing step in Theorem~\ref{thm:ssstationary}.
+It is a successor over $V$. By centering in the first leg over $V$
+and the preceding approximation, a bounded section of a projection
+field $E$ of rank at most $m$ there gives a nonzero test. Allow
+bounded continuous slope weights, and absorb the $\PP$ tests in the
+inputs. Given $p$ consisting of the local slopes, the three
+$\PP$-points and that $V$-point, the opposite states still have
+their product law by minimality. The first state has its individual
+law by Lemma~\ref{lem:ssmixed}, using the other two $\PP$ tests.
+Conditional expectation thus gives a contraction
+\[
+ L_p:L^2(\mu_{v_1})\longrightarrow
+       L^2(\mu_{f_2})\otimes L^2(\mu_{f_3})
+\]
+where $f_i$ denotes the $\PP$-point in slot $i$.
+The field $\E(\Tr_3 L_p E(v_1)L_p^*\mid f_2)$ is positive of
+trace at most $m$ and has $\mathscr P$ spectrum. Indeed transport
+commutes with this construction, and by partial trace contraction
+and conditional Jensen the Hilbert--Schmidt error is at most
+$\sqrt{2m}$ times the corresponding input error. Its quadratic
+form integrates the squared partial contractions on a frame.
+Thus the conjugate of the second test can be projected to the
+closed range, and likewise for the third test. The ranges lie
+in the first successor over $\PP$. One may therefore project the
+tests to that factor, preserving boundedness.
+
+Repeat starting at the second slot over $\PP$, using
+Lemma~\ref{lem:ssmixed}. All three tests can now be taken in
+the first successor over $\PP$, with the first orthogonal to $\PP$.
+Indeed centering in slot one over $\PP$ persists on projecting to
+the first successor. Project also
+off the closed invariant $\PP$-module $\mathcal N\subset\PP^\perp$
+of tests giving zero in the first leg against all bounded partners
+on every fixed grid and sector, also after multiplication by
+bounded $\PP$ functions. Here zero means the ordinary limit is
+zero. This projection preserves the successor by equivariant
+compression of its spanning fields, and the discarded part still
+contributes zero in $J$. Approximate in the resulting modules by
+bounded frame sections of individual blocks, one slot at a time.
+A nonzero test persists. In particular the first block module is
+contained in
+\[
+                   \PP^\perp\cap\mathcal N^\perp .
+\]
+We may restrict each counting bundle to the used block dimension.
+All integrals and projections above can equivalently be taken
+with conjugate blocks so that conditional trilinear functionals
+are represented by invariant tensors on the chosen spaces.
+% Simplification worker, 2026-12-30 19:38 UTC.
+\section{A product at the low places}\label{sec:sslift}
+
+Use counting measure on the three label bundles of Section~\ref{sec:ssblocks}.
+First take two independent $\F$ points over $W$. Over the
+second one draw independent $\PP$ points for the second and third
+legs, and over the first one a $\PP$ point for the first leg.
+Place independent counting over the three $\PP$ points. Keep
+the fixed shift $S_k=S_{(1/\beta)_\Hi}$ in the second leg as
+part of its chart. Call the result $\Omega$. The simultaneous
+low action and the independent residual actions on the first
+bundle and on the other two together preserve this measure.
+Indeed the actions covering a given shift carry counting to counting,
+by disintegration over the shifted base, first for rational elements
+and then for their strong limits. For the latter assertion an
+equivariant inclusion of the base as a multiplier algebra persists
+in strong limits and determines the covering map. All these
+low representations are strongly continuous. On products this follows by
+telescoping bounded tests of bounded fibre counts, using the two
+other fibre bounds when changing one factor. In particular $\Omega$
+has $\mathscr P$ spectrum by the auxiliary test and the same product estimate.
+
+Above $\Omega$ are three unitary bundles of fixed ranks, with action
+by $D$ on the frames. Write $A_i(q,o)$ for the matrix carrying the
+fibre at $T_qo$ to the fibre at $o$. At a slope $\theta$ read these
+three bundles at the individual shifts $x(\theta),y(\theta),1$ of
+the respective labels. By the conditional product law on pairs, the
+trilinear functional restricted to these blocks represents a measurable
+invariant tensor
+\[
+                       a_\theta(o).
+\]
+It has bounded norm by fixed ranks and bounded frames. It is nonzero
+on a set of positive product measure in $(\theta,o)$ since the
+individual shifts are bijections on counting fibres. The first
+bundle uses the first label alone, and the other two use their own
+labels alone.
+
+Adjoin to $\Omega$ an independent coordinate $h\in H$ with Haar
+measure, translated by $q_\Lo$, and call the resulting space $L$.
+It still has $\mathscr P$ spectrum. The following form of weak
+mixing will be useful.
+\begin{lemma}\label{lem:ssseq}
+There is a sequence of rationals $q_n\ne1$ tending to $1$ in $G$
+such that the unshifted first bundle on $L$ has matrix coefficients
+tending to zero along $q_n$ on almost every ergodic component of
+$L$. One may prescribe the same assertion for countably many
+translates of this bundle by fixed low shifts. In addition we may
+require strong convergence to the identity for the residual actions
+on each lower label bundle.
+\end{lemma}
+
+\begin{proof}
+Disintegrate any invariant $\sigma$-finite measure over its invariant
+field using an equivalent probability with density $w>0$, then
+divide the component probabilities by $w$. Invariance follows by
+testing against invariant multipliers. For ergodicity one can apply
+the mean ergodic theorem on the equivalent probability to the
+reversible Markov operator with jumps $q$ of probability
+$c_q\min(1,w(T_qo)/w(o))$, leaving unused mass in place, with
+positive symmetric $c_q$ of sum one. Its fixed functions are the
+invariants by the squared-difference formula. Take a subsequence of
+its Ces\`aro averages on a countable determining list. On almost
+every component they converge in $L^2$ to constants, so the component
+fixed space consists of constants. In particular the disintegration
+has the desired property. The base has $\mathscr P$ spectrum on
+almost every component by integration on countable dense lists.
+
+We claim there is no nonzero spectral space on a single coset of
+$\mathscr P$ on almost every component, even with varying cosets.
+Otherwise take a nonzero square-integrable section $D_0$ with
+spectrum on countably many cosets separately on almost every
+component. This is measurable by taking component maximal spectral
+probabilities $\sigma$ from a dense sequence and projecting onto
+$\{\xi:\int\one_{\mathscr P}(\xi\bar\eta)\,d\sigma(\eta)>0\}$
+by Borel spectral calculus. The section acts on $X$-points in the
+fibre above the first $\PP$-point $u$. Write $\lambda_u$ for the
+equivariant measures disintegrating $L$ above $u$, using the
+displayed product and counting construction. For each bounded
+$\psi$ supported on a finite-measure set $K_0\subset L$ with
+$\lambda_u(K_0)$ bounded, form
+\[
+        f_\psi(z)=\int\psi(o)D_0(o,z)\,d\lambda_u(o).
+\]
+These tests lie in the chosen first module by the fibrewise
+description and Cauchy--Schwarz.
+
+Here are the spectral details for this step. A vector has spectrum
+on $\gamma\mathscr P$ precisely when the mean squared oscillation
+of its translates at $r=P_1/P_2$, twisted by $\bar\gamma(r)$,
+within increasingly fine fixed congruence and angular cells
+tends to zero, taking the size limit first. The forward implication
+is the cell proof of [K], Section 2. The converse follows from the
+vanishing vector averages in each fixed cell off that coset, by the
+scalar cancellation there. In particular bounded radial truncation
+and multiplication by bounded base tests preserve a coset on each
+component, using finite-measure exhaustion for the base tests.
+The $\mathscr P$ projection of $D_0$ on the whole space vanishes.
+Indeed taking it in place of $D_0$ would give $f_\psi$ in $\PP$,
+since simultaneous translations in the integral have $L^1$ error
+controlled by the two $L^2$ errors times the other norms. Use
+bounded Lipschitz truncations and the cell criterion. But
+$f_\psi\perp\PP$. Testing with all $\psi$ proves the assertion.
+
+On any fixed grid and sector write the scalar test of $f_\psi$
+as the test with first input $\psi D_0$ on the product of $L$
+and $X$ over $u$, the other two tests read from $X$. A bounded
+$\PP$ multiplier is absorbed into $\psi$. Insert a cutoff on a
+finite-measure part of $L$ in the second input, at arbitrarily
+small limiting cost. Indeed the translates of $\one_{K_0}$ at
+$d_1/d_2$ have a fixed finite list approximation in mean square,
+since for this leg ratio the cell vectors in [K], Section 2,
+can be chosen independently of the size. Indeed on a fixed cell
+all pretentious character averages at $r$ converge by the same
+concentration estimate, as the two leg drifts cancel, followed
+by fixed residue counting. Thus cell averages converge strongly
+by the spectral theorem. The mean contribution outside the cutoff
+is then small by Cauchy--Schwarz. On each component use the mixed
+argument in [K], Section 2, with the first input on nontrivial
+cosets. It applies with just the first two tests in $L^2$ and
+the last bounded. Indeed approximate a single coset input at
+$d_1$ by cell vectors times its scalar twist, and use cancellation
+of the twisted $d_2$ average on each cell against the vector times
+the last test. For countably many cosets use $L^2$ approximation.
+Products of the two component norms give integrable domination.
+Thus $f_\psi\in\mathcal N$ for every $\psi$, a contradiction.
+
+For any two sections on a component, the auxiliary average of
+the squared modulus of their matrix coefficient now tends to
+zero by the spectral theorem on the tensor square. Independent
+spectral draws have quotient outside
+$\mathscr P$, almost surely. Use a countable componentwise dense
+list and integrate bounded truncations of these nonnegative
+averages, by successive reverse Fatou. Select a sequence by
+diagonalization, including the requirements $q_n\to1$ in $G$ and strong convergence on the residual actions by \eqref{eq:ssaux}.
+The exceptional probability $q=1$ tends to zero. Translating a
+bundle by a fixed low shift is just an isomorphism covering a
+measure-preserving map permuting components. This also gives the
+simultaneous countable assertion.
+\end{proof}
+% Simplification worker, 2026-12-30 19:40 UTC.
+\section{Two copies of a tensor suffice}\label{sec:sstwo}
+
+In $L$ condition on the invariant $b=S_{1/h}W(u)$, and shift all
+labels back by $1/h$. The resulting space over $b$ has the form
+\[
+                 H\times I\times J_0,\qquad (h,i,z),
+\]
+with product measure. Here $I$ is the first counted label space over
+the high state above $b$, and $J_0$ consists of the other two counted
+labels over their common high state above $b$. Use Haar measure on
+$H$ and the conditional measures just described on $I,J_0$.
+The action is
+\[
+        (h,i,z)\longmapsto(q_\Lo h,S_{q_\Hi}i,S_{q_\Hi}z).
+\]
+This disintegration follows by shifting each conditional law over
+$W$ along $H$. The high actions can be taken simultaneously for
+the countably many $q\in D$. After a subsequence the high actions
+of $q_n$ on the two spaces separately converge strongly to the
+identity for almost every $b$. Indeed they do so before conditioning,
+so apply a diagonal subsequence to squared errors of a countable
+list dense on almost every fibre. In these coordinates the first
+bundle at slope $\theta$ is read at $(x(\theta)h,i)$, the second
+at $(y(\theta)h,z)$ and the third at $(h,z)$.
+
+Fix $b$ with all these assertions and positive tensor occurrence.
+The vanishing matrix coefficients of Lemma~\ref{lem:ssseq} hold on
+almost every ergodic component here, since $b$ is invariant. Write
+$Y,X,Z$ for the first, second and third legs in this order in this
+section only, and $a_\theta(h,i,z)$ for the resulting tensor.
+All approximations of bounded fields are in local measure,
+equivalently in $L^2$ for any equivalent probability. Composition
+with transformations converging strongly to the identity on the
+underlying $L^2$ preserves convergence in local measure of bounded
+fields. Test on a fixed finite-measure set and use convergence of
+its image indicator. For a tensor $a$ let $P_U(a)$ be the reduced
+positive operator in slots $U$, tracing out the others from $aa^*$.
+
+\paragraph{An insertion in the first leg.}
+Read $P_{YZ}(a_\theta)$ as a bounded kernel on the product
+\[
+                  (h_1,i)\ ;\ (h_3,z)
+\]
+by $h_3=h$, $h_1=x(\theta)h$, extending by zero outside the chart.
+The change is nonsingular in both directions. Denote the kernel
+by $P$. Let $M_n=A_Y(q_n,h_1,i)$ and
+$N_n=A_Z(q_n,h_3,z)$ be the transport matrices in the respective
+factors. Tensor invariance and base convergence give
+\[
+              (\operatorname{Ad}M_n\otimes
+                 \operatorname{Ad}N_n)P-P\longrightarrow0 .
+\]
+Take equivalent probabilities on the two factors. The sequence
+$(\operatorname{Ad}M_n\otimes1)P$ is precompact in the resulting
+$L^2$. Indeed it is asymptotic to
+$(1\otimes\operatorname{Ad}N_n^{-1})P$. Approximating $P$ by a
+finite sum of products gives uniform finite-dimensional
+approximation in the second factor for the first expression and
+in the first factor for the second. Project onto the tensor product
+of the two finite-dimensional spaces.
+
+Take a Cauchy subsequence with all $q_n$ distinct. With
+$p_n=q_{2n}/q_{2n-1}$ in this subsequence we obtain
+\begin{equation}\label{eq:ssad}
+   (\operatorname{Ad} A_Y(p_n,h_1,i)\otimes1)P-P\longrightarrow0 .
+\end{equation}
+Indeed apply the inverse odd multiplication and then undo the odd
+base shift, by the cocycle identity. Here $p_n\ne1$, $p_n\to1$
+in $G$, and the high actions of $p_n$ converge strongly on both
+spaces.
+
+\paragraph{A local lift in the second leg.}
+Let $x(\theta')=(p_n)_\Lo x(\theta)$ when defined and put
+$R=y(\theta')/y(\theta)$. The undefined part has measure tending
+to zero. Set
+\[
+ a=a_\theta(h,i,z),\qquad
+ a'=(A_Y(p_n,x(\theta)h,i)\otimes1\otimes1)
+                 a_{\theta'}(h,S_{(p_n)_\Hi}i,z).
+\]
+At each fixed admissible $\theta$ outside null sets, $a'$ is
+invariant for the same first and third representations as $a$,
+and for the second representation shifted by $R$. The first
+assertion is the ordinary cocycle identity at $p_n$. In local
+measure including $\theta$,
+\[
+ P_{YZ}(a')-P_{YZ}(a)\to0,\qquad
+ P_X(a')-P_X(a)\to0.
+\]
+For the first use \eqref{eq:ssad} and continuity in measure of
+the underlying shifts, and for the second just the latter continuity.
+
+Choose a typical $\theta_0$ with $a^0=a_{\theta_0}$ nonzero,
+also a point of approximate continuity of the map into bounded
+fields in local measure. This uses differentiation along nested
+product partitions of shrinking diameter applied to the preimages
+of a countable base. Write $x_0=x(\theta_0)$ and $y_0=y(\theta_0)$.
+Given arbitrarily small positive tolerance, one may take $\theta$
+arbitrarily close to $\theta_0$ on a set of positive measure with
+$a_\theta$ close to $a^0$, and then $n$ large and fixed so that
+both reduced errors above are small on a positive part of this set.
+Replace $h$ by $y_0h/y(\theta)$ in $a,a'$ to put the second bundles
+at $y_0h,Ry_0h$. The estimates with reference $a^0$ persist by
+continuity of small translations and localization on finite windows.
+
+Contract $a$ with the conjugate of $a'$ on the first and third
+slots. This gives an equivariant matrix $C_R$ from the shifted
+second space at $Ry_0h$ to the space at $y_0h$. In particular
+\[
+ C_R(o)A_X(q,Ry_0h,z)= A_X(q,y_0h,z)\,C_R(T_qo),
+                    \qquad o=(h,i,z).
+\]
+Both $C_R^*C_R$ and $C_RC_R^*$ are close to $P_X(a^0)^2$.
+Indeed view the two tensors as matrices $A,A'$ with second slot
+indexing the rows. Then $C_R=AA'^*$,
+$A^*A-A'^*A'$ is small by the first reduced estimate, and
+$AA^*$ and $A'A'^*$ are close to $P_X(a^0)$ by the second.
+These are bounded matrices, so all errors can be made arbitrarily
+small.
+
+The displacements $R$ have a positive Haar measure set of choices
+arbitrarily near $1$. In fact
+\[
+              R^2=\frac{1-(p_n)_\Lo^2\,s(\theta)^2}
+                             {1-s(\theta)^2}
+\]
+has nonzero derivative in every local coordinate since the positive
+rational $p_n$ differs from $1$. The chart maps are nonsingular on
+countable local subcharts. Restricting further to a positive-measure
+set, we may require the matrices $C_R$ to be mutually close in
+local measure by separability. For every $r$ in a neighborhood of
+$1$, take $R,R'$ there with $R'/R=r$ by the positive-measure
+difference-set theorem. Then
+\[
+        D_r(o)=C_R(h/R,i,z)^* C_{R'}(h/R,i,z)
+\]
+is equivariant from the second space at $ry_0h$ to the space at
+$y_0h$ and close to $P_X(a^0)^2$. For this approximation first
+use the small diameter and then translate the squared-matrix
+estimate, with $R$ near $1$. Thus along every sequence $r\to1$
+we may choose uniformly bounded such matrices with
+\begin{equation}\label{eq:ssD}
+                        D_r\longrightarrow P_X(a^0)^2 .
+\end{equation}
+No representation law or coherent choice in $r$ is needed.
+
+\paragraph{Returning to the first leg.}
+Use the original weakly mixing sequence $q_n$ (or its chosen
+subsequence). Take $\theta_n,\theta_n'\to\theta_0$ with
+\[
+       x(\theta_n')=(q_n)_\Lo x(\theta_n),\qquad
+           a_{\theta_n},a_{\theta_n'}\longrightarrow a^0.
+\]
+To choose these, in each prescribed neighborhood take a positive
+set of slopes giving the desired approximation. Its intersection
+with its translate in the $x$ coordinate is positive for all
+large $n$, by continuity in measure. Intersect also with the
+individual conull sets and diagonalize. Let $x_n=x(\theta_n)$,
+$y_n=y(\theta_n)$, $r_n=y(\theta_n')/y_n$. Set
+\[
+                  h_n=x_0h/x_n,\qquad k_n=y_n h_n/y_0.
+\]
+Compare the two tensors
+\[
+ a_{\theta_n}(h_n,i,z),\qquad
+ (1\otimes D_{r_n}(k_n,i,z)\otimes1)
+             a_{\theta_n'}(h_n,S_{(q_n)_\Hi}i,z).
+\]
+They have identical second and third representations. Their
+first representations are at $(x_0h,i)$ and its translate by
+$q_n$. The action on the unused variable $z$ in the first bundle
+does not enter the matrix. Contracting the first tensor against
+the conjugate of the second on the common slots gives an
+equivariant map $L_n$ from the translated first space to the
+original one. By \eqref{eq:ssD} and continuity of the small base
+shifts it converges in local measure to
+\[
+               B=\Tr_{XZ}\big[(1\otimes P_X(a^0)^2\otimes1)
+                                      a^0(a^0)^*\big].
+\]
+This operator is positive and its trace is $\Tr(P_X(a^0)^3)$,
+nonzero on a positive-measure set.
+
+Write $U_n(o)=A_Y(q_n,x_0h,i)$ for the actual transport. By
+commutativity of $D$, it too intertwines the shifted and
+unshifted representations. Thus $M_n=U_nL_n^*$ is an equivariant
+endomorphism field, uniformly bounded. For every bounded
+square-integrable section $f$,
+\[
+      \|U_n(o)(Bf)(T_{q_n}o)-M_n(o)f(o)\|_2\longrightarrow0.
+\]
+Indeed the base shifts converge strongly and $L_n^*\to B$ in local
+measure with a uniform bound. Take a section with $Bf\ne0$. Along a
+subsequence this convergence holds in $L^2$ on almost every ergodic
+component. The left translated section tends weakly to zero there
+by Lemma~\ref{lem:ssseq}, since the fixed change $h\mapsto x_0h$
+preserves the measure on this $b$ fibre and permutes its components.
+The right sections form a precompact family on each such component.
+Indeed all pairwise Hilbert--Schmidt inner products of the $M_n$
+are invariant, hence constant, so their span has dimension at
+most the squared first rank. This contradicts preservation of the
+nonzero norm on a positive set of components and proves
+Theorem~\ref{thm:ssstationary}.\hfill$\square$
+% Simplification worker, 2026-12-30 19:48 UTC.
+\section{Components and exact lines with a low coordinate}
+\label{sec:sscomponent}
+
+For a probability system $V$ write $A_V=W(V)$ for its $H$-continuous
+factor, equivalently the spectral factor of characters extending
+continuously to $H$. Adjoin an independent Haar coordinate $h\in H$
+translated by $q_\Lo$. The invariant field on $V\times H$ consists
+exactly of
+\[
+                      b=S_{1/h}a,\qquad a=A_V(v).
+\]
+Indeed pair a bounded invariant function against a compactly
+supported $L^1$ test in $h$. Its translates on $V$ are continuous
+in $q_\Lo$ in the uniform norm, by translation continuity of the
+test. The representation on their closed $L^2$ span therefore
+extends to $H$, so all these functions belong to $A_V$. This
+reduces the assertion to translation on $H$ by a dense subgroup.
+In particular the ergodic measure on the component at $b$ is
+\[
+      d\widetilde\nu_b(h,v)=dh\,d\nu_{S_h b}(v)
+\]
+where $\nu_a$ is disintegration over $A_V$. Use the infinite-measure
+decomposition in Lemma~\ref{lem:ssseq}. Notice that the one-state
+space is now a product over a fixed $b$, with a Haar coordinate
+varying in a locally compact group.
+
+Use the representation construction of [K], Section 7, for our
+weighted procedure, started at an ergodic system over its stationary
+base. Record $\theta$ as an invariant coordinate in every joining,
+including in the base joining and in the fields used for sating.
+This changes no conditional estimate, since the proof of
+[K], Lemma 4.3, uses absolute pair estimates on each fixed grid
+and the weight is bounded there. The conditional-expectation
+construction, passage to ergodic components and operator square
+use only these estimates, sating, and actual sampling. In the
+passage to a single list of lines at a crossing, the single-column
+formula of [K], Section 7, is unchanged, since one additional test
+at an actual translate still projects onto the old state. The
+two-column assertion in that section requires the modification
+below.
+
+Write $Y\mid U$ for the resulting extension, with $M(Y\mid U)$,
+and $Z=J(Y)$ with its stationary parameter factor $Q$ over $J(U)$.
+Then $A_Y=A_U=:A$ and $A_Z\subset Q$ by the spectral criterion.
+Write $c$ for the invariant coordinate of $Z\times H$ constructed
+above. Denote its slot-three image in $A$ by $b$. Its slot $i$
+image is $S_{x_i(\theta)}b$ with $x_i=x,y,1$ respectively. Thus
+in the lifted joining the three states are
+\[
+          (x_i(\theta)h,y_i),\qquad i=1,2,3 ,
+\]
+each on the same component $\widetilde Y_b$. The law of $c$
+conditioned on $b$ is a probability $\rho_b$. At a fixed $c$ the
+three marginals are exactly $\widetilde\nu_b$ for $Y$. Indeed the
+law of a single state $y_i$ given $A_Z$ is its original law given
+$A_Y$ by spectral projection, and Haar measure is invariant under
+the fixed change $h\mapsto x_i(\theta)h$. We use the same notation
+for $U$ and its lifted parameter. The pair $1,2$ averaged over $c$
+has bounded density relative to $\widetilde\nu_b\otimes
+\widetilde\nu_b$. By Lemma~\ref{lem:ssmixed} the low-coordinate
+ratio $x/y$ has bounded Haar density of compact support, and the
+two states have their product law given their low coordinates.
+The same is true for $1,3$.
+
+\begin{lemma}\label{lem:sstypes}
+For almost every $b$ all conclusions of [K], Theorem 8.1, hold for
+the lifted system over $\widetilde U_b$ with component distribution
+$\rho_b$, using counting over Haar times the conditional base law
+in the Markov operators.
+\end{lemma}
+
+\begin{proof}
+In the square of [K], Section 7, write $\theta'$ for the inner
+slope and $\theta$ for the outer one. Use coordinate
+$x_i(\theta')x_j(\theta)h$ at cell $(i,j)$. The invariant $c$ on
+the three lifted columns is common, because their $A_Z$ points
+are related by $S_{x_j(\theta)}$. This follows on the original
+system and on almost every ergodic component of $Z$, since
+the spectral projections restrict to component projections.
+
+Given a lifted row parameter, the common $c$ of its columns has
+law $\rho_b$. Given also $c$, the first two column parameters
+are conditionally independent, with their respective component
+laws conditioned at their shared base point. The single-column
+law holds also at column three. To check this before conditioning
+on the row, choose $c$ with law $\rho_b$, take row $i$ Haar
+coordinate $k_0=x_i(\theta')h$ and then choose the outer slope.
+The change from $h$ to $k_0$ preserves Haar for each $c$. Given
+these data, columns one and two have independent laws given their
+specified $A_Z$ points by Lemma~\ref{lem:ssmixed} on the inner
+ergodic component. The law of their shared states in row $i$
+is product over the low points
+$S_{x_j(\theta)k_0}b$, independently of $c$. Sating for the
+two-slot field including the outer slope now permits conditioning
+on the whole row by conditioning just on these states. This is the
+two-slot argument of [K], Section 7, with the conditional product
+law just obtained. In a column, its parameter $Q$ contains $A_Z$,
+and the shared state given $Q$ has its prescribed law above $U$.
+Thus its posterior depends only on the shared base point, proving
+the assertions on conditioning down to the row parameter. The
+single-slot version gives the remaining marginal. Formally one
+works first at a fixed typical inner ergodic component and obtains
+these formulas with its conditional $c$ law. The row law is the
+original law at every such component. The ergodic component is
+independent of each shared coordinate by ergodicity of $Y$.
+Integrate only the displayed product kernels, as in [K], so no
+measurability of componentwise outer ultralimits is needed.
+
+The rest of [K], Section 8, now applies. Explicitly, equality of
+the three membership indicators by crossing makes their probabilities
+given the row and $c$ equal to zero or one by independence in the
+first two columns. The triple of component indicators on
+$(c,\rho_b)$ assigned to a row line agrees at matched positions.
+Countability follows from absolute continuity of the lifted
+pairs $1,2$ and $1,3$: in any two enumerations equality of values
+off their countable atoms has product measure zero, using
+equivalent probabilities on the infinite base. Ergodicity of the
+lifted base and the common marginal given each $c$ imply that the
+three indicators have the same support, say $A_0$, modulo null
+sets. Counting the compatible arrays gives the same operator
+identity $M=K^*MK$ and its reverse as there, for the $1,2$
+transition $M$ averaged over $A_0$ and any individual $K$ in a
+typical such component. All counts have the same $\sigma$-finite
+one-state marginal. Test first on finite-measure pieces and extend
+on $L^2$. The column independence just proved supplies the
+conditional product in this calculation.
+\end{proof}
+% Simplification worker, 2026-12-30 19:48 UTC.
+\section{The geometry over a locally compact group}\label{sec:ssgeometry}
+
+Fix a typical $b$, and write $V=\widetilde U_b$.
+Its measure is Haar on $H$ with probability fibres. We give the
+two changes needed for the geometry of [K], Section 16.
+
+\begin{lemma}\label{lem:ssKron}
+There is a second countable locally compact abelian group $Z_0$
+over $H$ with compact kernel and a factor map $V\to Z_0$ over $H$
+taking the measure to Haar. The $D$ action on $Z_0$ is by a dense
+homomorphism $\delta$. The invariant field of $V\times V$ is
+generated by the difference of the two $Z_0$ coordinates.
+\end{lemma}
+
+\begin{proof}
+Take the factor of bounded $f$ for which
+$\{T_q f:q_\Lo\in C\}$ is precompact in local $L^2$ for every compact
+$C\subset H$. This is a factor by the bounded algebra property
+and closure under bounded local $L^2$ limits. The latter follows
+by estimating on a compact window $C'$ in $h$ by the approximation
+error on $CC'$. This factor contains $h$. On its global $L^2$, every
+vector has norm-precompact translates on these sets of times, first
+using tests supported on a compact window, then approximation.
+Take the closure of $q\mapsto(q_\Lo,T_q)$ on this $L^2$, using the
+strong operator topology with inverses. It is locally compact abelian
+with proper projection onto $H$ by this precompactness and density
+of the low image. Its elements act by measure automorphisms, as
+is seen on finite-measure indicators by strong convergence with
+inverses. Call this group $Z_0$.
+
+For detail on the point realization, convolve a countable dense
+family of bounded, compactly supported tests with compactly supported
+continuous approximate identities on $Z_0$. The resulting tests have
+uniformly continuous orbits in the supremum norm and compact
+$h$ support. Take the separable invariant closed function algebra
+they and their conjugates generate together with $C_0(H)$. Its
+locally compact spectrum realizes the factor by the dense $L^2$
+family, with a continuous action and a map to $H$ since the
+$C_0(H)$ approximate identity acts on the whole algebra. Equivalently
+one may evaluate a countable dense algebra on a common conull set
+and take its image closure locally over $H$. Every orbit is closed,
+by properness over $H$. An ergodic full-support measure therefore
+lies on one orbit, since a typical orbit meets every open set of
+a countable base of the support. The stabilizer acts trivially by
+commutativity, and is trivial by the faithful definition of $Z_0$.
+The measure is invariant under the full group, so is Haar.
+
+Finally let $P$ be a bounded invariant kernel on $V^2$. On compact
+windows the translates $P(T_qv,v')=P(v,T_{1/q}v')$ for $q_\Lo\in C$
+are precompact in $L^2$. Indeed approximate $P$ on the enlarged
+windows by a finite sum of products. Each equality gives uniform
+finite-dimensional approximation in the unchanged variable.
+Project to the tensor product as in Section~\ref{sec:sstwo}.
+Contracting against bounded tests of compact support shows that
+$P$ factors in each slot through $Z_0$. Translation invariance
+by the dense subgroup now gives the difference assertion.
+\end{proof}
+
+\begin{proposition}\label{prop:sslabels}
+The lifted exact groups at a typical $b$ have the transport
+conclusion of [K], Theorem 16.1, including a globally finite defect
+for each pair of families. All phase and group data here are
+over $\widetilde Y_b\mid\widetilde U_b$ with their infinite measures.
+\end{proposition}
+
+\begin{proof}
+For a fixed type $A_0$ as in Lemma~\ref{lem:sstypes} the density
+of $M$ used in [K], Section 16, is bounded by a constant depending
+on the slope law divided by $\rho_b(A_0)$. Its row is a probability,
+hence is Hilbert--Schmidt as a vector, with the same local
+finiteness calculation as in [K]. The unrestricted pair law of
+states of $V$ has density relative to product given by a bounded
+function of the ratio of the Haar coordinates. Thus its ergodic
+decomposition consists of the components of the product at the
+corresponding $Z_0$ differences, with differences distributed
+absolutely continuously relative to Haar. This follows from
+Lemma~\ref{lem:ssKron}, or by disintegrating first over the two
+rotation points. Explicitly, the component at difference $z$ has
+a Haar first point and independent conditional measures given
+the two points. Its normalization is fixed by this first marginal.
+The pair at fixed $c$ is ergodic as a factor of the ergodic lift.
+Uniqueness of decomposition with these marginal normalizations
+identifies it with the indicated component almost everywhere.
+One can verify uniqueness using a strictly positive integrable
+weight on the first Haar coordinate to make the component measures
+probabilities. This is exactly the conditional independence needed
+to obtain the multiset and its table over $Z_0$ in [K].
+
+The argument there for the discrete quotient uses only a
+translation of $Z_0$ by a positive-Haar-measure family of
+differences, an invariant metric, and compactness on the image
+of one positive-measure compact subset. Each holds here.
+In particular the group generated by the chosen isometries
+and the central $S_q$ maps onto $Z_0$ by open-subgroup generation
+and density of $\delta(D)$. For every open subgroup $G'$ used
+there the section of its projection onto $Z_0$ can be chosen
+with relatively compact image on any prescribed compact set,
+by taking differences of a positive-measure compact image and
+finitely many translates.
+
+One must also make the global section have bounded defects in
+the discrete quotient. Choose a prime $p_0>j$ and let
+$\Lambda_0\le D$ be generated by $p_0$ and the primes $p\le j$.
+It embeds as a discrete cocompact subgroup in $H$, by reducing
+the valuations first and then the real logarithm modulo
+$\log p_0$. Thus $\delta(\Lambda_0)$ is a lattice in $Z_0$ since
+the projection has compact kernel. On a relatively compact
+Borel fundamental domain take a section $s_0$ into a compact
+subset of $G'$. Extend by
+\[
+         s(z+\delta(\lambda))=S_\lambda s_0(z),
+                                      \quad\lambda\in\Lambda_0 .
+\]
+Every lift $S_\lambda$ is central. In any product
+$s(z)s(w)s(z+w)^{-1}$ the lattice carries take only finitely
+many values, by relative compactness of the fundamental
+domain and discreteness of the lattice. Hence these products
+are in a compact subset of the kernel, as are the variants with
+the order reversed. Their images in the discrete quotient are
+finite. This gives the uniform bound in the section-lift formula
+of [K], Section 16. All table selections use only countable
+tests and Fubini with Haar measure, so the rest of that proof
+is unchanged.
+\end{proof}
+% Simplification worker, 2026-12-30 19:51 UTC.
+\section{From local shifts to finite sets of normalized labels}
+\label{sec:ssarithmetic}
+
+The arithmetic input in this section is the finite-defect theorem
+for the ordinary triangle, only with a fixed target. In terms of
+the longer draft this follows from \texttt{sections/defect-target.tex}
+and the elementary first paragraph of the proof in
+\texttt{sections/ordinary-formal-N.tex}. No inverse result about
+general actions is needed. We detail where the change of weights
+enters.
+
+\paragraph{Testing one component at a time.}
+For bounded tests $f_i$ on $\widetilde Y_b$ supported in compact
+$h$ windows, write $I_b$ for their lifted limiting integral and
+$I_{b,\mathbf d}$ for their integral on the actual graph
+\[
+          (T_{d_1}\widetilde y,T_{d_2}\widetilde y,\widetilde y)
+\]
+within $\widetilde Y_b$. For almost every $b$, simultaneously for
+all such tests,
+\begin{equation}\label{eq:ssupper}
+       |I_b|\le \limsup_* \E_{\mathbf d}|I_{b,\mathbf d}|.
+\end{equation}
+Here $\limsup_*$ means successive upper limits with the new weights.
+First take globally measurable tests and multiply by an arbitrary
+bounded function of $b$ in the third slot. The actual graphs
+preserve $b$ exactly and have the limiting one-state marginals.
+For global tests their integrals have the asserted lifted limit,
+by first taking continuous compactly supported functions of $h$
+times original tests in each slot. Indeed the low shifts on the
+actual graph converge jointly with the slope parameters, so this
+is the defining limit with continuous slope tests. Bounded
+approximation in $L^1$ on finite windows gives all the stated
+global tests. The triangle inequality and successive reverse
+Fatou give \eqref{eq:ssupper} almost everywhere by testing on
+arbitrary $b$ sets, with the phase of $I_b$ removed. Take a
+countable global list dense with uniform bounds on almost
+every component on each of a countable exhaustion of compact
+windows. The unchanged one-state marginals give uniform $L^1$
+approximation for every graph and the limit. This proves
+\eqref{eq:ssupper} as stated. In particular group charts and
+sections may now be chosen separately at a fixed $b$.
+
+\begin{lemma}\label{lem:ssatom}
+Let $f:D\to L$ have finite defect in a discrete abelian group.
+If $f(s)$ or $f(s/t)$ has a fixed atom of positive successive
+upper probability, then
+\[
+             \{f(q):q_\Lo\in C\}
+\]
+is finite for every compact $C\subset H$.
+\end{lemma}
+
+\begin{proof}
+Repeat the compact-coordinate construction in [K], Lemma on finite
+defects and atoms in Section 10. In a finite list of circle
+characters on $L$ this gives a compact homomorphism
+$w:D\to\T^m$ and a closed list of bounded length of possible
+outputs at any given $w$. The bound is independent of the
+character list. This follows by writing the defects in finitely
+many free coordinates, replacing their integer parts by real
+homomorphisms with bounded error, and keeping the fractional
+parts as torus coordinates. In comparing the lists at $w$ and
+$w+w(q)$, each output difference is the image of $f(q)$ up
+to one of boundedly many errors from the original defects and
+the carries.
+
+For $r=s$ or $s/t$ the law of $(r_\Lo,w(r))$ converges to
+Haar measure on
+\[
+         G_w=\overline{\{(q_\Lo,w(q)):q\in D\}},
+\]
+weighted by the density of the low ratio and normalized by
+probability Haar on the compact kernel of the projection to
+$H$. Indeed that projection is proper and onto. A torus
+character trivial on the kernel prescribes a continuous low
+character, and all others average to zero by the first-block
+calculation of Lemma~\ref{lem:ssmixed}, also with continuous
+low weights. In the case $s/t$ one uses that $t$ is close to
+one at the fixed primes in the first block. This proves the
+claim by character approximation.
+
+Choose $n$ points with low coordinates in $C$ having distinct
+values of $f$, and choose the character list to separate them.
+Let $B$ be the compact low support of the ratio. The set of
+compact points above $B$ allowing the specified atom has Haar
+measure at least the atom probability divided by the fixed
+upper bound for the low density, by closedness. Its $n$
+translates by the chosen points have bounded overlap by the
+list comparison, and are contained over $BC$. The Haar measure
+there is just the Haar measure of $BC$, independently of the
+characters used. This bounds $n$.
+\end{proof}
+
+Fix one labelled group $M$ from Proposition~\ref{prop:sslabels}.
+Write $G_M$ for its transport group, $K_M$ for the compact kernel,
+$\Lambda=G_M/K_M$ for the abelian quotient, $\gamma$ for the
+finite-defect map into $\Lambda$, and $g(q,\widetilde u)$ for
+actual pullback. We suppress the quotient map with an overline.
+The ordinary leg condition holds:
+\begin{equation}\label{eq:ssleg}
+ \Pr_N\big\{\gamma(s/t)K_M v=K_M w\big\}\to0
+                        \quad(v\ne0,\ w\in M).
+\end{equation}
+Indeed on the lifted relative square over $\widetilde U_b$ the
+orthogonal complement of the base has no $\mathscr P$ spectrum.
+Before conditioning on $b$ this follows from $M(Y\mid U)$ by
+tensoring with the Haar representation on $H$, which has spectrum
+in $\mathscr F$. It passes to almost every $b$ by disintegration
+as in Lemma~\ref{lem:ssseq}. Here $b$ belongs to the base so the
+conditional squares are the required ones. Consequently the
+ordinary mean squared conditional pairings of bounded, finite-window
+phase tests centred over the base tend to zero by the spectral
+theorem on the square, as in [K], Lemma 4.1. On the event in
+\eqref{eq:ssleg} the actual transport of $v$ lies in a fixed
+finite list at every base point by the finite kernel orbits and
+the finite-error formula in [K], Section 15. For $(s/t)_\Lo$
+in a prescribed compact set, restrict the starting point to
+a Haar window of positive finite measure and take a larger
+compact window at arrival. The asserted vanishing of conditional
+pairings against the finite list gives \eqref{eq:ssleg} there.
+The ordinary law of $(s/t)_\Lo$ is tight by fixed-prime counting
+and the real slope law, proving the assertion.
+
+Call $v\in M$ admissible if its cyclic module $\Z[G_M]v$ is
+torsion-free and for every compact $C\subset H$ the set
+\begin{equation}\label{eq:ssfinite}
+ \{q^{-2}g v:q_\Lo\in C,\ g\in G_M,\ \bar g=\gamma(q)\}
+                       \subset M\otimes\Q
+\end{equation}
+is finite. Allowing any fixed finite multiplicative errors in
+$\bar g$ gives the same requirement by abelianness modulo
+$K_M$ and finiteness of its orbits. Both requirements persist
+under $G_M$ translation.
+
+\begin{proposition}\label{prop:ssadmissible}
+If fixed $v_i\in M$ have positive successive upper probability of
+a solution
+\[
+       g_1v_1+g_2v_2+v_3=0,\qquad
+           \bar g_i\in\gamma(d_i)E \quad(i=1,2)
+\]
+for a fixed finite $E\subset\Lambda$, all three are admissible.
+In the rationalization, outside probability tending to zero,
+\[
+       d_1^{-2}g_1v_1/A=d_2^{-2}g_2v_2/B=-v_3/C_0,
+             \qquad A/C_0=\alpha^2,\quad B/C_0=\beta^2 .
+\]
+The admissible labels form a torsion-free invariant subgroup
+in which every prime $p>j$ acts bijectively.
+\end{proposition}
+
+\begin{proof}
+Absorb the fixed rational normalizations into $E$. By
+\eqref{eq:ssleg} the ordinary finite-defect theorem applies to
+the fixed target $-v_3$. Its density-zero exceptions remain
+negligible on all these grids. It gives the indicated alignment.
+The cyclic modules of the first two entries are torsion-free.
+Indeed choose a fixed grid and a subsequence with positive
+ordinary proportion. If a word $\sum n_i h_i v_1$ is nonzero
+torsion, choose one solution per successful sample. Multiply
+the equation by $\sum n_i k_i h_i$ with $k_i$ independent
+Haar in $K_M$. The resulting first vector equals
+$g_1\sum n_i h_i v_1$ with fixed positive probability, by
+normality and finiteness of the kernel orbits. Fix the $k_i$
+by reverse Fatou, then fix the resulting second input on a
+further positive part since it takes finitely many values
+before $g_2$. This violates the torsion assertion of the
+ordinary theorem. Exchange the two legs for the other case.
+
+In the rationalization, the normalized value on the first
+leg is fixed on the aligned solutions. On the set of kernel
+orbits use the abelian action of $\Q_{>0}^\times\times\Lambda$
+by scalars and operators. Project $(q^{-2},\gamma(q))$ modulo
+the stabilizer of $K_M v_1$. At $s$ the map takes one of
+finitely many values on the solutions. Apply Lemma~\ref{lem:ssatom}
+and restore the finite kernel orbits, giving
+\eqref{eq:ssfinite}. The second leg and the third have the same
+stabilizer up to rational scaling, since one aligned solution
+suffices to put them in the same orbit. The all-zero case is
+immediate.
+
+It remains to check sums in the presence of torsion. For any
+finite list $w_i$ of admissible labels, no integer combination
+$w$ of them can be nonzero torsion. Suppose its order is $m$.
+For $q_\Lo$ in a fixed compact set and $q$ a unit at each prime
+of $m$, choose any lift $l_q$ of $\gamma(q)$. Equal normalized
+tuples in \eqref{eq:ssfinite} for $q,q'$ imply
+\[
+                 l_q w_i=(q/q')^2l_{q'}w_i
+\]
+after clearing denominators in the actual groups, by injectivity
+on the individual cyclic modules. The denominator of $(q/q')^2$
+is coprime to $m$, so the same comparison puts $l_q w$ in a finite
+list. This remains true when the valuations at primes of $m$ are
+in any fixed finite list, by factoring out fixed rational times
+and allowing finite quotient errors. The ordinary leg ratio
+satisfies these and the compact low restrictions with probability
+arbitrarily close to one on enlarging the bounds. This contradicts
+\eqref{eq:ssleg}. Thus the invariant span of admissible labels is
+torsion-free, and finiteness for sums is automatic. In particular
+$v_3$ belongs to this span by one actual equation.
+
+Finally if $p>j$ take $q$ with compact low coordinates and $v_p(q)$
+arbitrarily large by weak approximation. From finitely many
+normalized values for a fixed $v$ one occurs along unbounded
+$v_p(q)$. Comparing to a fixed occurrence shows that $l_q v$ is
+arbitrarily $p$-divisible in the torsion-free span: clear the
+denominator, which is prime to $p$ for all large $v_p(q)$, and
+use B\'ezout. Apply $l_q^{-1}$ to obtain the same assertion for
+$v$. This proves the proposition.
+\end{proof}
+\end{document}

@@ -1,0 +1,278 @@
+% Verification worker, 30 December 2026, 19:51 UTC.
+% Append to norm-ratios.tex.
+\section{An arithmetic criterion for varying phases}
+\label{sec:nrphases}
+Write $L_A=L_B=S,\ L_C=J$. Let $\chi=\chi_N$ be any
+completely multiplicative phase, allowed to vary with $N$.
+Put $X=N^2$. For a real $t$ and $L=S,J$ put
+\[
+  d_L(t)^2=\sum_{\substack{p\le X\\p\in L}}
+     \frac{|\chi(p)p^{-it}-1|^2}{p},\qquad
+  b_L(t)=2\sum_{\substack{p\le X\\p\in L}}
+     \frac{\arg(\chi(p)p^{-it})}{p}
+\]
+with principal arguments.
+\begin{theorem}\label{thm:nrphases}
+For distinct forms $F,G$ among $A,B,C$, the modulus of
+\[
+          c_N=\E_{w\in[N]^2}\chi(F(w))\overline{\chi(G(w))}
+\]
+tends to one if and only if for some $t=t_N\to0$ both
+$d_{L_F}(t),d_{L_G}(t)$ tend to zero. In that case
+\[
+             c_N=\exp\big(i(b_{L_F}(t)-b_{L_G}(t))\big)+o(1).
+\]
+Thus convergence of the real part to one requires in addition
+that the drift difference tend to zero modulo $2\pi$. For
+the two endpoints this additional condition is automatic.
+\end{theorem}
+
+For the single-form argument use the signed version
+$\W_N^\pm$ of $\W_N$, allowing either sign on both
+coordinates. Adding the axes where applicable has no effect
+on any limit. If $\chi(F(w))$ is within
+$o(1)$ in mean square of a constant of modulus one on
+$\W_N^\pm$, then $d_{L_F}(t_N)\to0$ for some $t_N\to0$.
+Conversely, for any such $t=t_N$ we have on $\W_N^\pm$
+\begin{equation}\label{eq:nronephase}
+           \chi(F(w))=X^{it}\exp(i b_{L_F}(t))+o_{L^2}(1).
+\end{equation}
+
+\subsection*{Passing to a single mean over ideals}
+Write $L=L_F$ and $h=h_N$ for the unit constant.
+The prime multiplier comparison at the end of Section 2,
+applied to this form alone, gives $\chi(p)\to1$ for each
+fixed $p\in L$. Define $\chi_0$ by keeping $\chi$ on $L$
+and putting one on the remaining primes. On primitive vectors
+of mixed parity, $\chi_0(F)=\chi(F)$. Consequently
+$\chi_0(F)$ concentrates about $h$ on all mixed parity
+vectors in the signed box. Indeed each fixed common divisor
+costs an asymptotically trivial square factor, and large
+common divisors have arbitrarily small total mass.
+
+Use the ring $\Z[\sqrt2]$ for either endpoint and $\Z[i]$
+for $C$, representing $F$ by the absolute norm as in
+Section 2. Every nonzero integral ideal is principal.
+The odd-norm ideals of norm at most $T$ have count
+\[
+                D(T)=cT+O(\sqrt T),\qquad c>0,\quad T\ge1 .
+\]
+For the real ring choose a generator with first embedding
+positive and embedding ratio in absolute value in
+$[1,(1+\sqrt2)^2)$. This is a fundamental domain since
+$1+\sqrt2$ generates the units up to sign. Indeed a unit
+with positive first embedding strictly between $1$ and
+$1+\sqrt2$ would have positive integral coefficient of
+$\sqrt2$ strictly less than one, using its second embedding
+$\pm1$ divided by the first. For the Gaussian ring take
+a half-open quadrant. The count now follows by counting
+lattice points of odd norm in dilates of bounded regions
+with piecewise smooth boundary. These representatives have
+both vector coordinates $O(\sqrt T)$.
+
+Fix a sufficiently small constant $\kappa>0$, put
+$X_1=\kappa X$, and let $n(\mathfrak a)$ denote ideal norm.
+All ideal sums below have odd norm. The representatives
+just chosen lie in the original signed box up to $X_1$.
+With
+\[
+ m(T)=D(T)^{-1}\sum_{n(\mathfrak a)\le T}\chi_0(n(\mathfrak a))
+\]
+we therefore have
+\begin{equation}\label{eq:nridealconc}
+   X_1^{-1}\sum_{n(\mathfrak a)\le X_1}
+              |\chi_0(n(\mathfrak a))-h|^2=o(1).
+\end{equation}
+
+\subsection*{The logarithmic scale}
+Put $Y=\log X_1$ and
+$H(x)=h\overline{m(X_1 e^{-xY})}$ for $0<x<1$.
+For any fixed $\eta>0$ and $j=1,2$ we have, with $1\le i\le j$,
+\begin{equation}\label{eq:nrlogtest}
+ \sum_{\substack{p_i\in L,\ x_i=\log p_i/Y\ge\eta\\
+                            \sum x_i\le1-\eta}}
+   \frac{\big|\prod_i\chi(p_i)-H(\sum_i x_i)\big|^2}
+                    {\prod_i p_i}=o_\eta(1).
+\end{equation}
+Choose one prime ideal over each such prime and restrict
+\eqref{eq:nridealconc} to its multiples, using the product
+of the chosen ideals for $j=2$. Every ideal is counted
+$O_\eta(1)$ times. The claim follows by Jensen's inequality
+and $D(T)\asymp T$.
+
+It follows that
+\begin{equation}\label{eq:nraddlog}
+ \int_0^1 (1-|H(x)|)^2\,dx+
+ \int_{\substack{x,y>0\\x+y<1}}
+            |H(x+y)-H(x)H(y)|^2\,dx\,dy=o(1).
+\end{equation}
+Indeed \eqref{eq:nrlogtest} gives the analogous bounds for
+prime sums with reciprocal weights away from the boundary,
+using the single-prime bound in both variables and the bounded
+total reciprocal mass there. To transfer, divide the
+$\log p$ axis into intervals of fixed length $\delta<1$.
+On an interior interval the discrepancy of any two $H$
+values at the corresponding arguments is $O(\delta)+o_\eta(1)$
+by the count $D$, also for sums of two such arguments.
+The prime number theorem in the fixed progressions gives
+reciprocal mass $(1+o_{\eta,\delta}(1))\delta/(2\log p)$
+on each such interval, uniformly in the interior.
+Take the limits in order $N\to\infty$, $\delta\to0$,
+$\eta\to0$.
+
+There are real $\lambda_N$ with
+$\|H(x)-\exp(i\lambda_N x)\|_{L^2(0,1)}=o(1)$.
+Here is a compactness proof. Extend $H$ by zero and use
+\eqref{eq:nraddlog} to get
+$\int (H*H)\overline H=1/2+o(1)$. By Plancherel, $H$
+has a Fourier coefficient on the line bounded away from
+zero. Demodulate by its frequency and pass to a weak $L^2$
+limit $H_0\ne0$ along a subsequence, starting with an arbitrary
+subsequence. The demodulated functions $G$ still satisfy
+\eqref{eq:nraddlog}. Choose $0<r<1$ with
+$\int_0^r |H_0|^2>0$. On $(0,1-r)$ we have
+\[
+  G(x)\int_0^r G(y)\overline{H_0(y)}\,dy
+      =\int_0^r G(x+y)\overline{H_0(y)}\,dy+o_{L^2}(1).
+\]
+The operator on the right has a square-integrable kernel.
+Thus convergence is strong there. Strong convergence
+on $(0,a)$ propagates to $(0,\min(2a,1))$ by
+\eqref{eq:nraddlog}, averaging over $x,y\in(0,a)$ with
+$x+y<1$ and using boundedness to discard the ends where
+the convolution weight is small. The limiting function
+has modulus one and satisfies the character identity
+almost everywhere. The same convolution formula using
+any $0<r<1$ gives a continuous version on $(0,1)$,
+so the identity holds everywhere in the triangle and
+the function is an exponential. This proves the assertion
+by the subsequence criterion.
+
+In fact $t=\lambda_N/Y\to0$. For $0\le u\le1$ and
+$T=X_1 e^{-xY}$ with $1/4\le x\le1/2$, we have
+\[
+ |m(e^{-u}T)-m(T)|^2
+       \le \frac{D(T)}{D(e^{-u}T)}(1-|m(T)|^2).
+\]
+Integrate in $x,u$ and compare the exponential approximation
+at $x$ and $x+u/Y$. This gives
+$\int_0^1|\exp(itu)-1|^2du=o(1)$, proving the claim.
+Using the same fixed mesh in $\log p$ and
+\eqref{eq:nrlogtest}, we get for each fixed $\eta>0$
+\begin{equation}\label{eq:nrinterior}
+      \sum_{\substack{p\in L\\ X_1^\eta\le p\le X_1^{1-\eta}}}
+                  \frac{|\chi(p)p^{-it}-1|^2}{p}=o_\eta(1).
+\end{equation}
+
+\subsection*{Recovering the small primes}
+Fix $0<\eta<1/10$. Sample an ideal $\mathfrak u$ supported
+on both prime ideals above all $p\in L,\ p\le X_1^\eta$,
+with probability proportional to $1/u$ where $u=n(\mathfrak u)$.
+The normalizing sum is
+$\prod(1-1/p)^{-2}\asymp\eta\log X_1$ by Mertens' theorem
+in the fixed classes. The prime-ideal valuations are
+independent geometric variables. Since
+$\E\log u=2\sum\log p/(p-1)\ll\eta\log X_1$,
+discarding $u>X_1^{1/8}$ costs $O(\eta)$.
+
+Independently choose a prime $r\in L$ between $X_1^{1/4}$
+and $X_1^{3/8}$ with probability proportional to $1/r$.
+On the retained event choose a further prime $p\in L$
+uniformly in
+\[
+                   \left[X_1/(2ur),\,X_1/(ur)\right].
+\]
+Use one fixed prime ideal over each of these two primes.
+Their product with $\mathfrak u$ has probability at most
+$O_\eta(1/X_1)$ per ideal by the prime number theorem
+and uniqueness of the three parts. Hence
+\eqref{eq:nridealconc} applies. The last prime has conditional
+mass $O(1/p)$ given $u$, after averaging over $r$. Indeed
+its probability given $u,r$ is $O(ur\log X_1/X_1)$,
+and there are $O(X_1/(up\log X_1))$ possible $r$.
+Thus \eqref{eq:nrinterior} applies to both primes.
+Since $urp$ is between $X_1/2$ and $X_1$, and $t\to0$,
+we conclude on restoring the discarded part that
+\[
+    \E\,|\chi_0(u)u^{-it}-hX_1^{-it}|^2
+                                  \ll \eta+o_\eta(1).
+\]
+Consequently $|\E\,\chi_0(u)u^{-it}|\ge1-O(\eta)-o_\eta(1)$.
+The exact product of these geometric expectations gives
+\[
+ -\log |\E\,\chi_0(u)u^{-it}|=
+   \sum_{\substack{p\in L\\p\le X_1^\eta}}
+       \log\left(1+\frac{p|\chi(p)p^{-it}-1|^2}{(p-1)^2}\right).
+\]
+This dominates a constant times the required squared
+distance on these primes. The range $X_1^{1-\eta}<p\le X$
+has reciprocal mass $O(\eta)+o(1)$. Letting $\eta\to0$
+in combination with \eqref{eq:nrinterior} proves necessity
+for a single form.
+
+\subsection*{The converse and the relative drift}
+Suppose $d_L(t)=o(1)$ with $t\to0$ and put
+$\alpha_p=\arg(\chi(p)p^{-it})$ for $p\in L$.
+We may extend the upper bound $X$ to $4X$ in the
+distance and drift at cost $o(1)$. On $\W_N^\pm$ we claim
+\[
+                \sum_{p\in L}v_p(F(w))\alpha_p
+                       = b_L(t)+o(1)
+                       \quad\text{in probability}.
+\]
+On the full signed box the first divisibility indicators
+for $p\le N^{1/5}$ have local means $2/p-1/p^2$ from the
+two root lines. Their centred sum with coefficients
+$\alpha_p$ has second moment
+$O(\sum\alpha_p^2/p)+o(1)=o(1)$, by the residue error
+$O(pq/N)$ for each pair. This estimate survives restriction
+to $\W_N^\pm$, a set of positive density. Replacing the
+local means by $2/p$ costs $o(1)$ as $\alpha_p\to0$
+at each fixed prime.
+
+On the primitive set, the probability of $p^j\mid F(w)$
+is $O(p^{-j})$ for every $p\in L$, since each of the two
+lifted lines defines a lattice of minimum length
+$\gg p^{j/2}$ by irreducibility, and we count nonzero vectors.
+Repeated factors therefore cost $o(1)$ in first mean,
+using fixed-prime convergence and summability. The remaining
+primes above $N^{1/5}$ cost $o(1)$ in first mean and in
+the drift by Cauchy--Schwarz and bounded reciprocal sum.
+This proves the claim. Finally $(F(w)/X)^{it}\to1$ in
+probability since the real null set has area zero. This
+gives \eqref{eq:nronephase}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:nrphases}]
+Assume $|c_N|\to1$. Take the scalar representation
+$U_q=\chi(q)$ with vectors $1,c_N/|c_N|$ in
+Theorem~\ref{thm:nrunif}, interchanging both forms and
+vectors if needed.
+It gives single-form concentration on $\W_N$, with the
+constants allowed to differ by a phase. For two endpoints
+the gap \eqref{eq:nrantigap} makes this phase tend to one.
+For an endpoint and $C$, swapping $m,n$ gives the same
+concentration at the other endpoint. Thus the symmetries
+extend each concentration to $\W_N^\pm$ with the same
+constant as for that form on $\W_N$.
+
+If the single-form arguments give exponents $t,t'$ on
+different prime sets, the shared primes $p\equiv1\bmod8$
+give $(t-t')\log X\to0$. Indeed, using the same logarithmic
+mesh as before on the band $X^{1/4}\le p\le X^{1/2}$ yields
+\[
+       \int_{1/4}^{1/2}|\exp(i(t-t')x\log X)-1|^2\,dx=o(1).
+\]
+Thus one can use $t$ throughout since
+$\sum_{p\le X}(\log p)^2/p\ll(\log X)^2$.
+Conversely, given a common exponent, apply
+\eqref{eq:nronephase} to the two forms. Their ratio of
+phases has the asserted asymptotic value in mean square
+on $\W_N^\pm$, hence also in the full box by the
+odd-odd change and removal of common divisors in Section 2.
+\end{proof}
+
+For example, with $F=A,G=C$ prescribe $\chi(p)=\exp(i a_N)$
+on $p\equiv7\bmod8$ and one elsewhere, where
+$a_N=\alpha/(2\sum_{p\le X,\,p\equiv7\bmod8}1/p)$
+for fixed real $\alpha$. Both distances tend to zero at
+$t=0$ but $c_N\to\exp(i\alpha)$.

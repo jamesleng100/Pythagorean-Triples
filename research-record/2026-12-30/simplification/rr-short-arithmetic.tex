@@ -1,0 +1,213 @@
+% Simplification worker, 2026-12-30 19:51 UTC.
+\section{From local shifts to finite sets of normalized labels}
+\label{sec:ssarithmetic}
+
+The arithmetic input in this section is the finite-defect theorem
+for the ordinary triangle, only with a fixed target. In terms of
+the longer draft this follows from \texttt{sections/defect-target.tex}
+and the elementary first paragraph of the proof in
+\texttt{sections/ordinary-formal-N.tex}. No inverse result about
+general actions is needed. We detail where the change of weights
+enters.
+
+\paragraph{Testing one component at a time.}
+For bounded tests $f_i$ on $\widetilde Y_b$ supported in compact
+$h$ windows, write $I_b$ for their lifted limiting integral and
+$I_{b,\mathbf d}$ for their integral on the actual graph
+\[
+          (T_{d_1}\widetilde y,T_{d_2}\widetilde y,\widetilde y)
+\]
+within $\widetilde Y_b$. For almost every $b$, simultaneously for
+all such tests,
+\begin{equation}\label{eq:ssupper}
+       |I_b|\le \limsup_* \E_{\mathbf d}|I_{b,\mathbf d}|.
+\end{equation}
+Here $\limsup_*$ means successive upper limits with the new weights.
+First take globally measurable tests and multiply by an arbitrary
+bounded function of $b$ in the third slot. The actual graphs
+preserve $b$ exactly and have the limiting one-state marginals.
+For global tests their integrals have the asserted lifted limit,
+by first taking continuous compactly supported functions of $h$
+times original tests in each slot. Indeed the low shifts on the
+actual graph converge jointly with the slope parameters, so this
+is the defining limit with continuous slope tests. Bounded
+approximation in $L^1$ on finite windows gives all the stated
+global tests. The triangle inequality and successive reverse
+Fatou give \eqref{eq:ssupper} almost everywhere by testing on
+arbitrary $b$ sets, with the phase of $I_b$ removed. Take a
+countable global list dense with uniform bounds on almost
+every component on each of a countable exhaustion of compact
+windows. The unchanged one-state marginals give uniform $L^1$
+approximation for every graph and the limit. This proves
+\eqref{eq:ssupper} as stated. In particular group charts and
+sections may now be chosen separately at a fixed $b$.
+
+\begin{lemma}\label{lem:ssatom}
+Let $f:D\to L$ have finite defect in a discrete abelian group.
+If $f(s)$ or $f(s/t)$ has a fixed atom of positive successive
+upper probability, then
+\[
+             \{f(q):q_\Lo\in C\}
+\]
+is finite for every compact $C\subset H$.
+\end{lemma}
+
+\begin{proof}
+Repeat the compact-coordinate construction in [K], Lemma on finite
+defects and atoms in Section 10. In a finite list of circle
+characters on $L$ this gives a compact homomorphism
+$w:D\to\T^m$ and a closed list of bounded length of possible
+outputs at any given $w$. The bound is independent of the
+character list. This follows by writing the defects in finitely
+many free coordinates, replacing their integer parts by real
+homomorphisms with bounded error, and keeping the fractional
+parts as torus coordinates. In comparing the lists at $w$ and
+$w+w(q)$, each output difference is the image of $f(q)$ up
+to one of boundedly many errors from the original defects and
+the carries.
+
+For $r=s$ or $s/t$ the law of $(r_\Lo,w(r))$ converges to
+Haar measure on
+\[
+         G_w=\overline{\{(q_\Lo,w(q)):q\in D\}},
+\]
+weighted by the density of the low ratio and normalized by
+probability Haar on the compact kernel of the projection to
+$H$. Indeed that projection is proper and onto. A torus
+character trivial on the kernel prescribes a continuous low
+character, and all others average to zero by the first-block
+calculation of Lemma~\ref{lem:ssmixed}, also with continuous
+low weights. In the case $s/t$ one uses that $t$ is close to
+one at the fixed primes in the first block. This proves the
+claim by character approximation.
+
+Choose $n$ points with low coordinates in $C$ having distinct
+values of $f$, and choose the character list to separate them.
+Let $B$ be the compact low support of the ratio. The set of
+compact points above $B$ allowing the specified atom has Haar
+measure at least the atom probability divided by the fixed
+upper bound for the low density, by closedness. Its $n$
+translates by the chosen points have bounded overlap by the
+list comparison, and are contained over $BC$. The Haar measure
+there is just the Haar measure of $BC$, independently of the
+characters used. This bounds $n$.
+\end{proof}
+
+Fix one labelled group $M$ from Proposition~\ref{prop:sslabels}.
+Write $G_M$ for its transport group, $K_M$ for the compact kernel,
+$\Lambda=G_M/K_M$ for the abelian quotient, $\gamma$ for the
+finite-defect map into $\Lambda$, and $g(q,\widetilde u)$ for
+actual pullback. We suppress the quotient map with an overline.
+The ordinary leg condition holds:
+\begin{equation}\label{eq:ssleg}
+ \Pr_N\big\{\gamma(s/t)K_M v=K_M w\big\}\to0
+                        \quad(v\ne0,\ w\in M).
+\end{equation}
+Indeed on the lifted relative square over $\widetilde U_b$ the
+orthogonal complement of the base has no $\mathscr P$ spectrum.
+Before conditioning on $b$ this follows from $M(Y\mid U)$ by
+tensoring with the Haar representation on $H$, which has spectrum
+in $\mathscr F$. It passes to almost every $b$ by disintegration
+as in Lemma~\ref{lem:ssseq}. Here $b$ belongs to the base so the
+conditional squares are the required ones. Consequently the
+ordinary mean squared conditional pairings of bounded, finite-window
+phase tests centred over the base tend to zero by the spectral
+theorem on the square, as in [K], Lemma 4.1. On the event in
+\eqref{eq:ssleg} the actual transport of $v$ lies in a fixed
+finite list at every base point by the finite kernel orbits and
+the finite-error formula in [K], Section 15. For $(s/t)_\Lo$
+in a prescribed compact set, restrict the starting point to
+a Haar window of positive finite measure and take a larger
+compact window at arrival. The asserted vanishing of conditional
+pairings against the finite list gives \eqref{eq:ssleg} there.
+The ordinary law of $(s/t)_\Lo$ is tight by fixed-prime counting
+and the real slope law, proving the assertion.
+
+Call $v\in M$ admissible if its cyclic module $\Z[G_M]v$ is
+torsion-free and for every compact $C\subset H$ the set
+\begin{equation}\label{eq:ssfinite}
+ \{q^{-2}g v:q_\Lo\in C,\ g\in G_M,\ \bar g=\gamma(q)\}
+                       \subset M\otimes\Q
+\end{equation}
+is finite. Allowing any fixed finite multiplicative errors in
+$\bar g$ gives the same requirement by abelianness modulo
+$K_M$ and finiteness of its orbits. Both requirements persist
+under $G_M$ translation.
+
+\begin{proposition}\label{prop:ssadmissible}
+If fixed $v_i\in M$ have positive successive upper probability of
+a solution
+\[
+       g_1v_1+g_2v_2+v_3=0,\qquad
+           \bar g_i\in\gamma(d_i)E \quad(i=1,2)
+\]
+for a fixed finite $E\subset\Lambda$, all three are admissible.
+In the rationalization, outside probability tending to zero,
+\[
+       d_1^{-2}g_1v_1/A=d_2^{-2}g_2v_2/B=-v_3/C_0,
+             \qquad A/C_0=\alpha^2,\quad B/C_0=\beta^2 .
+\]
+The admissible labels form a torsion-free invariant subgroup
+in which every prime $p>j$ acts bijectively.
+\end{proposition}
+
+\begin{proof}
+Absorb the fixed rational normalizations into $E$. By
+\eqref{eq:ssleg} the ordinary finite-defect theorem applies to
+the fixed target $-v_3$. Its density-zero exceptions remain
+negligible on all these grids. It gives the indicated alignment.
+The cyclic modules of the first two entries are torsion-free.
+Indeed choose a fixed grid and a subsequence with positive
+ordinary proportion. If a word $\sum n_i h_i v_1$ is nonzero
+torsion, choose one solution per successful sample. Multiply
+the equation by $\sum n_i k_i h_i$ with $k_i$ independent
+Haar in $K_M$. The resulting first vector equals
+$g_1\sum n_i h_i v_1$ with fixed positive probability, by
+normality and finiteness of the kernel orbits. Fix the $k_i$
+by reverse Fatou, then fix the resulting second input on a
+further positive part since it takes finitely many values
+before $g_2$. This violates the torsion assertion of the
+ordinary theorem. Exchange the two legs for the other case.
+
+In the rationalization, the normalized value on the first
+leg is fixed on the aligned solutions. On the set of kernel
+orbits use the abelian action of $\Q_{>0}^\times\times\Lambda$
+by scalars and operators. Project $(q^{-2},\gamma(q))$ modulo
+the stabilizer of $K_M v_1$. At $s$ the map takes one of
+finitely many values on the solutions. Apply Lemma~\ref{lem:ssatom}
+and restore the finite kernel orbits, giving
+\eqref{eq:ssfinite}. The second leg and the third have the same
+stabilizer up to rational scaling, since one aligned solution
+suffices to put them in the same orbit. The all-zero case is
+immediate.
+
+It remains to check sums in the presence of torsion. For any
+finite list $w_i$ of admissible labels, no integer combination
+$w$ of them can be nonzero torsion. Suppose its order is $m$.
+For $q_\Lo$ in a fixed compact set and $q$ a unit at each prime
+of $m$, choose any lift $l_q$ of $\gamma(q)$. Equal normalized
+tuples in \eqref{eq:ssfinite} for $q,q'$ imply
+\[
+                 l_q w_i=(q/q')^2l_{q'}w_i
+\]
+after clearing denominators in the actual groups, by injectivity
+on the individual cyclic modules. The denominator of $(q/q')^2$
+is coprime to $m$, so the same comparison puts $l_q w$ in a finite
+list. This remains true when the valuations at primes of $m$ are
+in any fixed finite list, by factoring out fixed rational times
+and allowing finite quotient errors. The ordinary leg ratio
+satisfies these and the compact low restrictions with probability
+arbitrarily close to one on enlarging the bounds. This contradicts
+\eqref{eq:ssleg}. Thus the invariant span of admissible labels is
+torsion-free, and finiteness for sums is automatic. In particular
+$v_3$ belongs to this span by one actual equation.
+
+Finally if $p>j$ take $q$ with compact low coordinates and $v_p(q)$
+arbitrarily large by weak approximation. From finitely many
+normalized values for a fixed $v$ one occurs along unbounded
+$v_p(q)$. Comparing to a fixed occurrence shows that $l_q v$ is
+arbitrarily $p$-divisible in the torsion-free span: clear the
+denominator, which is prime to $p$ for all large $v_p(q)$, and
+use B\'ezout. Apply $l_q^{-1}$ to obtain the same assertion for
+$v$. This proves the proposition.
+\end{proof}

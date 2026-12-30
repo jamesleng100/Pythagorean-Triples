@@ -1,0 +1,145 @@
+% Simplification worker, 2026-12-30, begun 19:36 UTC.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{mathrsfs,amsmath,amssymb,amsthm,mathtools,hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Lo}{\mathrm l}
+\newcommand{\Hi}{\mathrm h}
+\newcommand{\KK}{\mathrm K}
+\newcommand{\DD}{\mathsf C}
+\newcommand{\Id}{\mathrm{Id}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\supp}{supp}
+\title{Keeping finitely many local slopes free in the weighted inverse argument}
+\author{Research draft}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\section{The weighted law}
+
+Write [K] for \texttt{inverse-colours.tex}, and use its $D=\Q_{>0}^\times$,
+$\mathscr F\subset\mathscr P$, and factors $\F\subset\PP\subset\HH$.
+The characters in $\mathscr F$ are exactly the restrictions of continuous
+characters of
+\[
+ G=H\times K,\qquad H=\R_{>0}\times\prod_{p\le j}\Q_p^\times,
+ \qquad K=\prod_{p>j}\Q_p^\times ,
+\]
+in the product topology. Indeed a continuous character involves only
+finitely many places and is locally constant on the unit group at each
+prime. Conversely one can correct the local prime values of a Dirichlet
+character times a real power by unramified characters at finitely many
+primes. Restriction is injective by weak approximation. Write $q_\Lo,q_\Hi$
+for the two projections and $S$ for the $G$ action on $\F$. Such an
+action exists in the measure algebra by the spectral theorem, since
+translates are strong limits with inverses of translates by $D$. The
+extension of a character is Borel by compact exhaustion of its finite
+supports, conductors and real exponents. The same assertions hold on
+$\sigma$-finite spaces having full $\mathscr F$ spectrum. We use measurable
+representatives of the transformations in products of parameters.
+For example these can be obtained by approximating the translated
+indicators of a countable generating ring by simple functions in the
+transformation parameter. Thus a transformation identity at every fixed
+choice of parameters can be applied at independent random states by
+Fubini. Let $W$ denote the $K$-invariant part of $\F$.
+
+Fix rational $\alpha,\beta>0$ with $\alpha^2+\beta^2=1$. Take $j\ge7$
+larger than the prime factors of their numerators and denominators.
+Use the normalized times
+\[
+ d_1=s/\alpha,\qquad d_2=t/\beta,\qquad
+ s=\frac{2mn}{m^2+n^2},\qquad t=\frac{m^2-n^2}{m^2+n^2}.
+\]
+Keep the local slope $\theta=n/m$ at the real and first $j$ places
+(here and below the latter means $p\le j$), with law equivalent to
+Haar measure on a small product box at
+$\theta_*=\alpha/(1+\beta)$. Take Lebesgue and normalized additive
+Haar measures there. Write $x(\theta)=d_1(\theta)$,
+$y(\theta)=d_2(\theta)$ in $H$. Each of $x,y,x/y$ is an analytic
+coordinate there, after shrinking the box. The additive Haar measures
+on the box and multiplicative Haar measures in these coordinates have
+bounded density ratios. Write
+\[
+ k=(1/\beta)_{p>j}\in K .
+\]
+
+Choose integers $j<R<L<B$ and use the grid $m=Qm'+a,n=Qn'+b$ of
+[K], Section 3, $Q=\prod_{p\le B}p^{4B}$. At $p>j$ use $a=1$ locally. At $p\le j$ use $a=1$ and prescribe $b$
+to approximate the selected local slope to precision $p^{4B}$, first
+choosing the box in $\Z_p$ if possible. For a slope outside $\Z_p$ one
+instead uses a fixed pair of integral residues with the denominator
+of fixed valuation and numerator a unit. In either chart the residues
+can be sampled from a finite partition at that precision. Use the
+given real sector, retaining the real slope as a parameter.
+Independently at each remaining prime prescribe the following residues.
+\begin{itemize}
+\item For $j<p\le R$, take $b=p^{e_p}u_p$ modulo $p^{4B}$,
+where $R< e_p\le2R$ is uniform and $u_p$ is a uniform unit.
+\item For $R<p\le L$, take $b=1+p^{e_p}$, with $L<e_p\le2L$
+uniform.
+\item For $L<p\le B$, avoid the zeros of $b(b^2-1)(b^2+1)$.
+\end{itemize}
+Use successive limits in the order of the square size, $B,L,R$,
+with $j$ fixed. Subsequences in the innermost size are permitted.
+Every fixed grid and sector has bounded cost in the original triangular
+measure, allowing a fixed change of scale. Equivalently one can impose
+the residue conditions in the original triangle, with the same limits.
+
+\begin{lemma}\label{lem:ssmixed}
+In a limiting joining $J$, given $\theta$, the following description
+holds if at least one of the three tests belongs to $\HH$. Draw
+$u,v$ independently over a common $W$-point, with the original $\F$
+law on both. The three $\F$-points are
+\begin{equation}\label{eq:ssbase}
+       S_{x(\theta)}u,\qquad S_{y(\theta)}S_k v,\qquad v .
+\end{equation}
+Use independent original conditional laws above these points.
+Consequently, given $\theta$ and all three $\F$-points, any two
+states are independent with their stated laws.
+\end{lemma}
+
+\begin{proof}
+By [K], Section 2, fixed-grid cancellation first reduces all three
+tests to $\PP$. Work on characters in $\mathscr P$. Outside the
+conductor and after removing the real and Dirichlet factors, the
+tail above $B$ in either leg ratio can be replaced by the common
+drift of [K], Lemma 2.3, in mean square. This drift is independent
+of the residues. Once $R$ contains the conductor, the first ratio
+therefore depends, apart from a vanishing error, only on the low
+coordinates and the first random block. The second depends only on
+the low coordinates and the second block. In the first block $t$
+is congruent to $1$ to increasing precision. In the second block
+$s$ is a unit and the exceptional part of the second leg is
+evaluated at $p^{e_p}$.
+
+For the first leg, a nontrivial unit character at a prime $p>j$
+averages to zero on its uniform unit. In the absence of one, sum
+geometrically in a single $e_p$ at a prime of discrepancy from
+the continuous character of $H$, if there is one. For each such
+fixed prime this works as $R\to\infty$. In the second leg, a
+character outside $\mathscr F$ has a discrepant prime beyond every
+$R$, so the same argument works as $L\to\infty$ with $R$ fixed
+and sufficiently large. The surviving characters have no tail
+drift. This gives the two conditional operators
+$S_{x(\theta)}P_W$ and $S_{y(\theta)}S_k P_{\F}$.
+All estimates pass by bounded spectral integration, first replacing
+the two random vectors by their conditional means over the opposite
+independent block, as in [K], Section 3. The proof works against
+bounded continuous functions of the local parameters and hence
+determines the indicated conditional law. For the last assertion
+multiply tests by the three $\F$ tests and take the missing slot to
+be an $\F$ test.
+\end{proof}

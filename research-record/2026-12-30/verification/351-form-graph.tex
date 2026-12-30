@@ -1,0 +1,84 @@
+% Verification worker, 30 December 2026, 19:44 UTC.
+\section{A bipartite obstruction on the rational forms}
+
+The following graph tests attempts to prove endpoint pair
+recurrence by using many simultaneous identities of
+quadratic forms in two common parameters.
+Take as vertices, up to sign, the rational forms
+$F(x,y)=a x^2+2bxy+c y^2$ with $b^2-ac=2$.
+In particular this includes every determinant-normalized
+linear change of $x^2+2xy-y^2$. Join distinct vertices if
+\[
+                        F^2+G^2=2H^2
+\]
+identically, for some rational quadratic form $H$.
+
+\begin{proposition}
+This graph is bipartite. In particular, for any probability
+weights on any finite set of its vertices there is an
+independent set of weight at least half.
+\end{proposition}
+\begin{proof}
+Write
+\[
+       S_F=\begin{pmatrix}b&c\\-a&-b\end{pmatrix},
+           \qquad S_F^2=2I .
+\]
+Since $F,G$ are irreducible over $\Q$ and nonproportional,
+they have no common linear factor over $\mathbb C$. Thus
+$F+iG$ and $F-iG$ are coprime. Their product is a square up
+to a scalar, so $F+iG$ has discriminant zero. Equivalently
+$S_F S_G+S_G S_F=0$.
+
+Work over $\Q_2$. The homothety classes of lattices stable
+under $S_F$ form a pair of adjacent vertices in the lattice
+tree. Indeed identify the plane with $\Q_2(\sqrt2)$ so that
+$S_F$ acts by $\sqrt2$. A stable lattice is a fractional
+ideal of $\Z_2[\sqrt2]$, hence a power of $\sqrt2$ times
+that ring. For completeness, every nonzero element
+$x+y\sqrt2$ has normalized valuation
+$\min(2v_2(x),1+2v_2(y))$ by taking its norm. The elements
+of nonnegative valuation form exactly the asserted ring,
+and dividing an ideal by an element of least valuation
+gives this ring. Up to rational homothety just the parity
+of the power remains.
+
+For adjacent forms $F,G$, anticommutation makes $S_G$ permute
+the two stable lattice classes of $S_F$. Its determinant
+has valuation one, so it exchanges them. Take one such
+lattice $\Lambda$. The other has unique representative
+$\Lambda'$ of index two in $\Lambda$. Since $S_G\Lambda$
+is in that class with the prescribed covolume, it equals
+$\Lambda'$, and $S_G\Lambda'=2\Lambda$. Hence the two
+classes are precisely the stable pair also for $G$.
+
+For each occurring pair choose once an ordering and a basis
+$e_1,e_2$ of $\Lambda$ with
+$\Lambda'=\langle2e_1,e_2\rangle_{\Z_2}$. Every matrix of
+a vertex with this stable pair has the form
+\[
+        S=\begin{pmatrix}2d&2b'\\ c'&-2d\end{pmatrix},
+        \qquad b'c'=1-2d^2,\qquad d,b',c'\in\Z_2 .
+\]
+Here the first row is even since $S\Lambda=\Lambda'$,
+and the trace is zero. Colour by $d\bmod2$, independent
+of the sign of $S$. For a second such matrix with entries
+$D,B',C'$, anticommutation gives
+\[
+                4dD+b'C'+B'c'=0 .
+\]
+Both $c'$ and $C'$ are odd and are their own inverses
+modulo four. The left side is therefore
+$2c'C'(1-d-D)$ modulo four. Thus the two colours differ.
+\end{proof}
+
+The same argument covers arbitrary nonzero rational scalar
+multiples of the vertices. An identity as above forces the
+two discriminants to agree by the real part of the
+discriminant of $F+iG$, so the two normalizing scalars
+have the same absolute value. This obstruction concerns
+identities in common variables. It gives no colouring of
+the rational endpoint \emph{values}, where different
+forms may take the same value. In fact the three-vertex
+construction in the prime-height section of the squares
+draft already rules out a bipartition of that latter graph.

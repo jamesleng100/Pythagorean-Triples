@@ -1,6 +1,6 @@
 # Files saved on 2026-12-30 UTC
 
-The 985 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
+The 996 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
 Each directory identifies the research role. The two retrospective notes concern the previous day.
 
 ## 02:00 UTC
@@ -1071,10 +1071,21 @@ Each directory identifies the research role. The two retrospective notes concern
 | 19:27:35 | [`lead/nr-intro.tex`](lead/nr-intro.tex) | 5444 |
 | 19:28:22 | [`lead/nr-common.tex`](lead/nr-common.tex) | 7057 |
 | 19:29:05 | [`lead/nr-root.tex`](lead/nr-root.tex) | 5116 |
-| 19:29:33 | [`simplification/README.md`](simplification/README.md) | 83797 |
 | 19:29:52 | [`lead/nr-count.tex`](lead/nr-count.tex) | 5342 |
 | 19:30:26 | [`lead/nr-sampling.tex`](lead/nr-sampling.tex) | 4092 |
 | 19:31:12 | [`lead/nr-frequency.tex`](lead/nr-frequency.tex) | 5073 |
 | 19:31:37 | [`lead/nr-proof.tex`](lead/nr-proof.tex) | 2929 |
 | 19:33:40 | [`verification/350-norm-ratios-audit.md`](verification/350-norm-ratios-audit.md) | 4710 |
+| 19:41:35 | [`simplification/README.md`](simplification/README.md) | 84529 |
+| 19:43:48 | [`verification/351-form-graph.tex`](verification/351-form-graph.tex) | 3471 |
+| 19:45:06 | [`simplification/rr-short-places.tex`](simplification/rr-short-places.tex) | 4258 |
+| 19:45:28 | [`simplification/rr-short-intro.tex`](simplification/rr-short-intro.tex) | 6980 |
+| 19:48:23 | [`simplification/rr-short-blocks.tex`](simplification/rr-short-blocks.tex) | 7026 |
+| 19:49:14 | [`simplification/rr-short-geometry.tex`](simplification/rr-short-geometry.tex) | 6668 |
+| 19:50:45 | [`simplification/rr-short-component.tex`](simplification/rr-short-component.tex) | 6781 |
+| 19:51:50 | [`simplification/rr-short-arithmetic.tex`](simplification/rr-short-arithmetic.tex) | 10297 |
+| 19:52:51 | [`lead/local-slopes.py`](lead/local-slopes.py) | 1243 |
+| 19:53:13 | [`verification/352-norm-phases.tex`](verification/352-norm-phases.tex) | 11735 |
+| 19:53:37 | [`simplification/rr-short-lift.tex`](simplification/rr-short-lift.tex) | 7797 |
+| 19:53:37 | [`simplification/rr-short-two.tex`](simplification/rr-short-two.tex) | 9462 |
 
