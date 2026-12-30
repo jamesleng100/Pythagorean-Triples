@@ -1,0 +1,118 @@
+% Simplification worker, 2026-12-30 20:12 UTC.
+\section{Lifting the additive class}
+\label{sec:sslifting}
+
+The kernel of $\partial:\mathcal U\to\mathcal Z$ is exactly
+\begin{equation}\label{eq:ssE}
+               \{h\mapsto\iota(h^2 t):t\in E\}.
+\end{equation}
+Indeed a homogeneous function on $H_1$ for $\Gamma_1$ extends
+to $Z_1$ by assigning $p^2$ times its value on each branch
+$\delta(p)H_1$. This is well defined and homogeneous by the
+rule on $\Gamma_1$. Pull it back to $V$ and use
+Lemma~\ref{lem:ssindependent} and ergodicity. The parametrization
+in \eqref{eq:ssE} is a topological identification, by automatic
+continuity of its Borel inverse.
+
+\begin{lemma}\label{lem:sslifting}
+Some positive integer multiple of $J$ in
+Lemma~\ref{lem:sslocaladd} has a continuous additive lift to
+$\mathcal Z$. Every continuous additive map $S\to\mathcal Z$
+with image in $\partial\mathcal U$ admits a continuous additive
+lift through $\partial$.
+\end{lemma}
+
+\begin{proof}
+Work separately on the two summands
+$G=\R,\prod_{p\le j}p^e\Z_p$, and add the lifts, taking a common
+integer multiplier when needed. Use measurable cochains with
+trivial coefficient action, with identities holding almost
+everywhere. We need three facts:
+\[
+  H^2_m(G,E)=0,\qquad H^3_m(G,E)\ \text{is torsion},\qquad
+  H^2_m(G,\mathcal U)=0 .
+\]
+
+For the first two use
+\href{https://arxiv.org/pdf/1004.4937}{Austin and Moore,
+Theorems A, B and E}. With real coefficients, continuous
+cochains suffice and compact groups have vanishing positive-degree
+cohomology by Theorem A. On the real line the continuous
+cohomology also vanishes in degrees $n\ge2$. For detail let
+$C$ be a continuous $n$-cocycle and $\phi$ a smooth compactly
+supported probability density. Integrate $C$ in its last variable
+against $\phi$ to obtain $B_0$. By the equation $dC=0$, with
+$d$ the ordinary inhomogeneous cochain differential,
+\[
+ F=C-(-1)^n d B_0
+   =\int (C(x_1,\ldots,x_{n-1},x_n+t)
+           -C(x_1,\ldots,x_{n-1},t))\phi(t)\,dt .
+\]
+Thus $F$ has a continuous last derivative, with $F(\cdot,0)=0$.
+Put
+\[
+ B_1(x)=\int_0^{x_{n-1}}\partial_n F(x_1,\ldots,x_{n-2},s,0)\,ds .
+\]
+Differentiating $dF=0$ in the last argument at zero gives
+$\partial_n dB_1=(-1)^{n+1}\partial_n F$.
+Both primitives vanish at zero, so $F=(-1)^{n+1}dB_1$.
+
+For discrete coefficients on the line use Theorem E and
+contractibility of the classifying space, by contraction
+through scalar homomorphisms. For $T$ on the compact group use
+Theorem B, writing it as an inverse limit of finite cyclic
+groups by the Chinese remainder theorem. In degree two on
+a finite cyclic group with divisible coefficients every
+central extension splits, by correcting a lift of the generator
+to have the required order. Degree three with coefficients
+$T$ is torsion already at the level of finite-group cochains.
+This proves the first two facts. We also have
+$H^2_m(G,\R/\Z)=0$. On the compact group use Theorem B with
+circle coefficients and the same cyclic argument. On the line
+lift a circle cocycle to a real cochain. Its differential is an
+integer $3$-cocycle, so subtract an integer primitive and use
+the vanishing in degree two with real coefficients.
+
+To prove the third fact first take coefficients $L_0$. Write
+$R=\bigcup_n N_n^{-1}\Z$ with $N_n\mid N_{n+1}$ supported on
+high primes. Read an $L_0$-valued cocycle at the frequencies
+$1/N_n$ and split the circle cocycles just obtained. The
+successive primitives can be made compatible. Their discrepancy
+under multiplication by $N_{n+1}/N_n$ is an almost everywhere
+homomorphism, hence agrees almost everywhere with a character.
+Subtract a character at the next stage to remove it, using
+divisibility of $\widehat G$ (the real line or a finite direct
+sum of quasicyclic groups). These primitives give the required
+$L_0$ splitting. For $\mathcal U$ apply this pointwise at
+almost every $h$ by Fubini. The primitive can be chosen
+measurably since the cochain differential on $L^0(G,L_0)$
+is a continuous homomorphism with Borel right inverse on its
+image. Here and below use the quotient by the closed kernel,
+Borel inversion of the induced injection and a Borel section
+of the open quotient. Such a section is obtained by nested balls
+of shrinking diameter meeting a given coset in a complete metric.
+
+
+Now lift the additive defect of a Borel representative of $J$
+through $\partial$ to a Borel $2$-cochain in $\mathcal U$.
+Its differential is an $E$-valued $3$-cocycle. Multiply by a
+positive integer killing its class and subtract an $E$-valued
+primitive. The result splits in $\mathcal U$ by the third
+fact. Subtracting the image under $\partial$ of the splitting
+cochain from the multiplied representative gives an almost
+everywhere homomorphism. Its continuous correction represents
+the required multiple of $J$ everywhere, by additivity and
+agreement on a conull set. For the second assertion the defect
+of a Borel lift through $\partial$ is already an $E$-valued
+$2$-cocycle, so the same correction works without multiplication.
+
+For clarity, a measurable almost everywhere homomorphism $f$
+into a Polish group admits the continuous correction used here:
+the set of $x$ for which $f(x+y)f(y)^{-1}$ is essentially
+constant in $y$ is a conull subgroup, hence the whole group.
+The constants form a Borel homomorphism, by taking their point
+mass laws in $y$ against an equivalent probability. It is
+continuous by the positive-measure difference-set theorem
+and separability.
+\end{proof}
+

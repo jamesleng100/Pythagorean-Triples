@@ -1,0 +1,130 @@
+% Simplification worker, 2026-12-30 20:14 UTC.
+\section{Eliminating the additive derivative}
+\label{sec:ssescape}
+
+\begin{lemma}\label{lem:ssreal}
+Let $u:D^0\to\R$ be additive. If
+\[
+                     A d_1^2u(d_1)+B d_2^2u(d_2)
+\]
+is bounded on a set of positive weighted upper probability, then
+$u$ is a multiple of the logarithm.
+\end{lemma}
+
+\begin{proof}
+Extend by zero on the low primes. Positive weighted upper
+probability implies positive ordinary upper density, by fixing
+one grid and sector and using the fixed cost of that restriction.
+Take $a_i=-u(\alpha),-u(\beta),0$ respectively and
+$D_i=u(P_i)+a_i$. The expression in the lemma is $C$ times
+$(P_1^2D_1+P_2^2D_2-P_3^2D_3)/P_3^2$.
+The relative-error estimate of Proposition~\ref{prop:derivativeerror}
+thus gives a fixed bound for $\max_{i,i'}|D_i-D_{i'}|$ on a
+subset of positive ordinary upper density, by taking a slowly
+increasing threshold if this fails.
+
+In particular $u(P_1/P_2)$ is bounded on such a subset.
+Integrating $\exp(it u(P_1/P_2))$ against a Gaussian shows by
+fixed-grid scalar cancellation that $\exp(it u)$ is pretentious
+on a positive-measure subgroup of $\R$, hence everywhere.
+The real exponent and primitive Dirichlet character are unique
+and Borel, hence give continuous homomorphisms, respectively
+$t\mapsto\alpha_0 t$ and the trivial character. Thus
+$v=u-\alpha_0\log$ satisfies
+$\sum_p \min(1,|v(p)|^2)/p<\infty$.
+Indeed $\sum_p |1-\exp(itv(p))|^2/p$ is bounded on some
+positive-measure set, hence by the triangle inequality on
+an interval about zero. Integrate over that interval.
+
+By concentration on the tail above the innermost cutoff,
+up to errors tending to zero in probability the pair of $v(d_i)$
+is
+\[
+     \left( b_N+\sum_{j<p\le R}e_pv(p),\
+            b_N+\sum_{R<p\le L}e_pv(p)\right).
+\]
+Here $b_N$ is the common tail drift, independent of the sampled
+exponents. This is the real-valued concentration estimate before
+exponentiation. The low valuations are zero and the two distinct
+legs have equal root counts at all high primes. We may take
+the real slope continuous and independent of the exponents
+when testing boundedness of the expression in the lemma.
+Indeed for fixed inner grid the real slope converges to the
+same law in each residue class. If the drift tends to infinity
+in modulus the expression escapes on that grid, since
+$A d_1^2+B d_2^2=C$. Otherwise take a subsequence with convergent
+drift and use a closed bound enlarged by one for the errors.
+
+If some fixed $p>j$ has $v(p)\ne0$, condition on the real slope
+and all exponents but $e_p$, taking $R\ge p$. The term
+$A d_1^2 e_p v(p)$ has coefficient bounded away from zero
+on the fixed real chart. The probability of any fixed bounded
+interval for the sum therefore tends to zero as $R$ increases.
+The logarithmic terms on this chart are bounded. This contradiction
+gives the assertion.
+\end{proof}
+
+
+Let $\gamma$ be a cocycle on $V$ as in
+Section~\ref{sec:sscompare}. Adjoin to $\Omega$ a coordinate
+$z\in L_0$ with probability kernel satisfying two properties.
+First, under $q$ it transforms by
+\begin{equation}\label{eq:sskernelrule}
+      z\mapsto q^2 z+
+             A\gamma(q,r)+B\gamma(q,r_2)-C\gamma(q,r_3).
+\end{equation}
+Second, the upper bound \eqref{eq:ssupper} holds also with an
+extra factor $e_t(z)$ for each $t\in R$, using on the actual
+graph the value
+\begin{equation}\label{eq:ssactualz}
+          z=A\gamma(d_1,u)+B\gamma(d_2,u).
+\end{equation}
+
+\begin{proposition}\label{prop:ssescape}
+If this kernel is not Haar on a positive-measure set, then
+some positive integer multiple of $\gamma$ is a coboundary on $V$.
+\end{proposition}
+
+\begin{proof}
+Apply Lemma~\ref{lem:sssection} to obtain
+\eqref{eq:sssumsection}, hence Theorem~\ref{thm:ssderivative}.
+After the change
+\[
+       z'=M z-A b(r)-B b(r_2)+C b(r_3)
+\]
+the rule \eqref{eq:sskernelrule} is homogeneous since
+$A x^2+B y^2=C$. By the proof of Lemma~\ref{lem:sssection}
+the original kernel has positive mass on a single coset of
+$E_0$ on a positive set. This persists after the change, so
+by Lemma~\ref{lem:ssindependent} the law of $z'$ has positive
+mass in $E_0$. Consequently the law of $z'$ given $h$ alone
+is not Haar on a positive set.
+
+Choose $t\ne0$ in $R$ and a compactly supported bounded test
+$\varphi(h)$ detecting this. In \eqref{eq:ssupper} use frequency
+$Mt$ and put the three transfer terms in the respective tests.
+Use compact windows in the other two slots containing all low
+shifts of the support of $\varphi$. We obtain
+\[
+ 0<\limsup_* \E_{\mathbf d}
+      \left|\int\varphi(h)e_t\big(\iota(h^2\Lambda)\big)\,dh\right|,
+ \qquad
+ \Lambda=A d_1^2\lambda(d_1)+B d_2^2\lambda(d_2).
+\]
+
+
+The integral tends to zero as $\Lambda$ leaves compact subsets
+of $E$. Indeed $h\mapsto h^2$ sends the indicated measure to an
+absolutely continuous finite measure for additive Haar on
+$\R\times\prod_{p\le j}\Z_p$, by the nonzero local derivatives.
+Use the Riemann--Lebesgue lemma on this group, whose dual is $E$.
+Multiplication by $t$ is proper on $E$. It follows that $\Lambda$
+lies in some fixed compact subset with positive weighted upper
+probability. Lemma~\ref{lem:acprimary} at each of the finitely
+many low primes gives bounded order of the torsion part of
+$\lambda$. Lemma~\ref{lem:ssreal} gives a logarithm on the real
+part, whose term in \eqref{eq:ssderivative} is the coboundary
+of the corresponding multiple of $\iota(h_\infty^2\log h_\infty,0)$.
+Clearing the torsion proves the result.
+\end{proof}
+

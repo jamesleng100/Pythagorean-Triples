@@ -1,0 +1,191 @@
+% Verification worker, 30 December 2026, 20:10 UTC.
+% Place after lem:moving and lem:treecompare. Uses lem:fixedatom.
+\section{A torsion estimate with polynomial coefficients}
+\label{sec:torsionpoly}
+
+Fix a prime $p$ and write $D_p=\mathbb Q_p/\mathbb Z_p$ additively.
+The finite-value property for a homomorphism $\lambda:D\to D_p$
+says that $p^m\lambda(\ell)=0$ off a set of primes $\ell$ of
+finite reciprocal sum, for some $m\ge0$.
+
+\begin{lemma}\label{lem:torsionpoly}
+Use the forms $L_i$, $1\le i\le d$, and the polygon of
+Lemma~\ref{lem:moving}. Let $W_i$ be nonzero homogeneous integer
+polynomials in the two variables, all of the same degree $a$.
+If for a fixed integer $b\ge0$
+\[
+        p^b\sum_i W_i(z)\lambda(L_i(z))=0
+\]
+on a set of positive upper density, then $\lambda$ has the
+finite-value property.
+\end{lemma}
+\begin{proof}
+Otherwise for each fixed $r$ the largest atom of $p^r\lambda(n)$
+on $[\,\lfloor CN\rfloor\,]$ tends to zero by
+Lemma~\ref{lem:fixedatom}. Indeed multiplication by $p^r$ has
+finite kernel on $D_p$. Take $r_N\to\infty$ sufficiently slowly
+that the same holds for $r=r_N$. Put $U=p^{r_N}\lambda$. It
+vanishes eventually on every fixed prime and the equation holds
+for $U$ without the factor $p^b$ on the indicated set.
+
+By fixed residue counting we can restrict to a fixed positive
+part on which every $L_i(z)$ has $p$-adic valuation bounded by
+$K$ and every $W_i(z)$ has prescribed valuation $e_i\le K$.
+Here $K$ may be taken large first, since the zero sets have Haar
+measure zero. Put $U_i=p^{e_i}U$ and $V_i=p^{-e_i}W_i$. Each
+$V_i$ takes unit values on this restriction. The largest atom of
+each $U_i(n)$ still tends to zero.
+
+We compare the actual observations $x_i=U_i(L_i(z))$ with the
+model retaining the same $z$ and drawing $x_i=U_i(n_i)$ at
+independent uniform $n_i\in[\,\lfloor CN\rfloor\,]$, independent
+of $z$. Any bounded number of simultaneous coset conditions on
+the $x_i$, with a fixed congruence restriction on $z$, have the
+same probabilities up to $o(1)$ in the two models by
+Lemma~\ref{lem:moving} and character integration. The cosets
+can vary with $N$.
+
+Choose $h=h_N$ such that all the observed $x_i$ are killed by
+$p^h$. Their level-$k$ prefixes are $p^{h-k}x_i$ for $0\le k\le h$.
+Success at level $k$ means
+\[
+              \sum_i V_i(z)p^{h-k}x_i=0\quad\text{in }D_p.
+\]
+Success implies success at earlier levels, and for fixed $z$
+every prefix is determined by the others on success.
+
+\paragraph{Comparing a single unknown prefix.}
+At any level, prescribe every prefix except the one at slot $i$.
+We can compare success in the two models with error $o(1)$,
+even if we require this remaining prefix to belong to an arbitrary
+prescribed subset. To prove this use fixed lifts $u_j\in\mathbb Q_p$
+of the prefix values, writing $u_i$ for the varying lift. Write
+\[
+                 P(z)=\sum_j V_j(z)u_j .
+\]
+Success means $P(z)\in\mathbb Z_p$. We claim that the part where
+the largest absolute value of a coefficient of $P$ exceeds $p^B$
+has upper probability tending to zero as $B\to\infty$, uniformly
+in the prescribed values and the level.
+
+In the actual model fix $n=L_i(z)$. This fixes $u_i$ as well.
+Complete $L_i$ to an invertible rational linear change $(n,w)$
+with integral entries. In these coordinates $P$ is a sum of
+monomials $c_l n^{a-l}w^l$. By invertibility and $v_p(n)\le K$
+the maximum coefficient norm in the variable $w$ alone is at
+least $p^{B-O(1)}$ on the part under consideration. Multiply by
+a power of $p$ to give coefficient norm one. The proportion of
+residue classes modulo $p^s$ where a polynomial in one variable
+of degree at most $a$ and coefficient norm one vanishes modulo
+$p^s$ tends uniformly to zero as $s\to\infty$. Otherwise take a
+convergent subsequence of coefficient tuples, giving a nonzero
+limit polynomial with a positive-measure zero set by testing
+each fixed precision. Thus for $s=B-O(1)$ the number of allowed
+$w=O(N)$ is at most $\epsilon_B N+O(p^s)$ with $\epsilon_B\to0$.
+Summing over $O(N)$ choices of $n$ proves the claim. In the
+independent model fix $x_i$ first and use the same argument.
+
+For the remaining polynomials there are at most $p^B$ choices
+of the unknown prefix. Indeed the difference of two polynomials
+is $V_i$ times the difference of their lifts, and $V_i$ has a unit
+value on the prescribed restriction. For each choice success is
+determined by $z$ modulo $p^B$ and the fixed restrictions. Thus
+the coset comparison applies with $B$ fixed. Letting $B$ increase
+proves the claim about comparison.
+
+\paragraph{The first light prefix.}
+We include the short version of the argument of
+Lemma~\ref{lem:treecompare} for this setting.
+Call a prefix heavy if its marginal probability in the independent
+model is at least $\eta>0$. Let $K_i$ be the first level with a
+light prefix in slot $i$. For large $N$ this exists for every
+observation since the final largest masses tend to zero. Partition
+the levels into $O_d(1/\epsilon)$ consecutive intervals, isolating
+as singletons any level with $\sum_i\Pr(K_i=k)>\epsilon$ and
+grouping the rest greedily so that
+$\sum_i\Pr(K_i\in I)\le2\epsilon$ on each remaining interval.
+For these latter intervals a collision of two $K_i$ in the same
+interval has total cost $O_d(\epsilon)+o(1)$ in both models.
+Indeed the bound follows from independence in the second model,
+and the heavy-prefix tests at interval boundaries are bounded
+unions of cosets for fixed $\eta$.
+
+Consider the first occupied interval and impose success only at
+its end. In a nonsingleton interval the other slots are still
+heavy outside the discarded collisions. Prescribe their prefixes
+there, leaving the slot becoming light subject to its own
+first-light condition. This is the single-unknown comparison
+above. In a singleton interval we may do the same, counting each
+newly light slot in turn, since each earlier heavy prefix in
+the other slots has at most $p$ children. Thus all these tests
+are compared up to $o(1)$ for fixed $\eta,\epsilon$. In the
+independent model fix $z$ and all slots except a specified
+newly light slot. The possible successful prefixes there are
+unique and nested, so they can first become light in at most
+one interval. Their mass there is less than $\eta$. Summing gives
+an upper bound $d\eta+O_d(\epsilon)+o(1)$ on actual success.
+This contradicts positive upper density.
+\end{proof}
+
+
+\begin{corollary}\label{cor:torsionratio}
+Let $p\le l\le j$ and let $\lambda$ be a homomorphism from
+the subgroup of $D$ generated by primes above $l$ to $D_p$.
+Use the weighted law at level $j$, with
+$d_1=s/(a/c)$ and $d_2=t/(b/c)$ units at all primes up to $j$.
+If for some fixed $k\ge0$ the event
+\[
+       p^k\big(a^2 d_1^2\lambda(d_1)+b^2 d_2^2\lambda(d_2)\big)=0
+\]
+has positive weighted probability, then $\lambda$ has finite image.
+\end{corollary}
+\begin{proof}
+Extend $\lambda$ by zero at primes up to $l$. After multiplying
+by $P_3^2$ and a fixed further power of $p$ to kill the constants
+$\lambda(a/c),\lambda(b/c)$ and absorb the factor $c^2$, we obtain
+\[
+   p^u\big(P_1^2\lambda(P_1)+P_2^2\lambda(P_2)
+                                  -P_3^2\lambda(P_3)\big)=0
+\]
+on a set of positive upper ordinary triangular density. Here
+$P_1^2+P_2^2=P_3^2$.
+
+Use the two Gaussian rotations leading to
+\eqref{eq:eightlines}, with fixed distinct odd prime norms
+$r,r'$. At points $z$ common to the two pulled-back sets the
+third forms are $r|z|^2,r'|z|^2$. Multiply the two equations by
+$r'^2,r^2$ respectively and subtract. The $\lambda(|z|^2)$
+terms cancel. After killing the finitely many constant values
+by an additional power of $p$, each remaining leg $P_i=\kappa L L'$
+contributes a nonzero homogeneous quartic weight on both
+$\lambda(L)$ and $\lambda(L')$. These are the eight pairwise
+nonproportional forms of that argument. The preceding lemma now
+shows that $\lambda$ has the finite-value property.
+
+Choose $m$ such that $\mu=p^m\lambda$ vanishes on all primes
+outside a set of finite reciprocal sum. The original event still
+holds with $\mu$ in place of $\lambda$. Up to weighted probability
+zero, the two values $\mu(d_i)$ are given by
+\[
+           \sum_{j<q\le R} e_q\mu(q),\qquad
+           \sum_{R<q\le L} e_q\mu(q)
+\]
+respectively, with $q$ prime. Indeed the low valuations vanish
+and the exceptional primes above the innermost cutoff are
+negligible by the counting estimates of Lemma~\ref{lem:conc}.
+At fixed $R,L$ the two sums have bounded order, with the bound
+allowed to depend on $R,L$. Consequently the multipliers
+$d_i^2$ in the event can be evaluated at the low $p$-adic slope
+alone, independently of the random exponents. This is exact
+for the two sums for all sufficiently fine low grids.
+
+Fix any prime $q>j$ with $\mu(q)$ of order $p^v$. For $R\ge q$,
+condition on all exponents but $e_q$ and on the low slopes.
+The equation prescribes at most one class of $e_q$ modulo
+$p^{\max(0,v-k-2v_p(a))}$ since $d_1$ is a $p$-adic unit.
+Letting $R$ tend to infinity bounds the original probability by
+$p^{-\max(0,v-k-2v_p(a))}$. Thus the orders of all $\mu(q)$
+are bounded. This proves bounded order, hence finiteness of
+the image of $\lambda$ in $D_p$.
+\end{proof}
+

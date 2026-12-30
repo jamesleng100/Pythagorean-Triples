@@ -1,6 +1,6 @@
 # Files saved on 2026-12-30 UTC
 
-The 998 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
+The 1023 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
 Each directory identifies the research role. The two retrospective notes concern the previous day.
 
 ## 02:00 UTC
@@ -1075,10 +1075,8 @@ Each directory identifies the research role. The two retrospective notes concern
 | 19:31:12 | [`lead/nr-frequency.tex`](lead/nr-frequency.tex) | 5073 |
 | 19:31:37 | [`lead/nr-proof.tex`](lead/nr-proof.tex) | 2929 |
 | 19:33:40 | [`verification/350-norm-ratios-audit.md`](verification/350-norm-ratios-audit.md) | 4710 |
-| 19:41:35 | [`simplification/README.md`](simplification/README.md) | 84529 |
 | 19:43:48 | [`verification/351-form-graph.tex`](verification/351-form-graph.tex) | 3471 |
 | 19:45:06 | [`simplification/rr-short-places.tex`](simplification/rr-short-places.tex) | 4258 |
-| 19:45:28 | [`simplification/rr-short-intro.tex`](simplification/rr-short-intro.tex) | 6980 |
 | 19:48:23 | [`simplification/rr-short-blocks.tex`](simplification/rr-short-blocks.tex) | 7026 |
 | 19:49:14 | [`simplification/rr-short-geometry.tex`](simplification/rr-short-geometry.tex) | 6668 |
 | 19:50:45 | [`simplification/rr-short-component.tex`](simplification/rr-short-component.tex) | 6781 |
@@ -1086,8 +1084,40 @@ Each directory identifies the research role. The two retrospective notes concern
 | 19:53:13 | [`verification/352-norm-phases.tex`](verification/352-norm-phases.tex) | 11735 |
 | 19:53:37 | [`simplification/rr-short-lift.tex`](simplification/rr-short-lift.tex) | 7797 |
 | 19:53:37 | [`simplification/rr-short-two.tex`](simplification/rr-short-two.tex) | 9462 |
-| 19:55:16 | [`simplification/rr-short-arithmetic.tex`](simplification/rr-short-arithmetic.tex) | 10485 |
-| 19:55:51 | [`simplification/rr-short-lists.tex`](simplification/rr-short-lists.tex) | 4971 |
 | 19:56:14 | [`lead/nr-intro.tex`](lead/nr-intro.tex) | 5594 |
-| 19:56:26 | [`simplification/rr-short-homogeneous.tex`](simplification/rr-short-homogeneous.tex) | 5408 |
+| 19:56:58 | [`simplification/rr-short-record.tex`](simplification/rr-short-record.tex) | 5037 |
+| 19:58:42 | [`lead/ac-atom.tex`](lead/ac-atom.tex) | 5830 |
+| 19:59:02 | [`simplification/rr-short-homogeneous.tex`](simplification/rr-short-homogeneous.tex) | 5422 |
+| 19:59:02 | [`simplification/rr-short-intro.tex`](simplification/rr-short-intro.tex) | 7008 |
+| 19:59:02 | [`simplification/rr-short-lists.tex`](simplification/rr-short-lists.tex) | 4955 |
+| 19:59:36 | [`verification/353-local-slopes-audit.md`](verification/353-local-slopes-audit.md) | 14207 |
+| 19:59:40 | [`lead/ac-scalar.tex`](lead/ac-scalar.tex) | 7675 |
+
+## 20:00 UTC
+
+| Last save | File | Bytes |
+| --- | --- | ---: |
+| 20:00:36 | [`simplification/rr-short-arithmetic.tex`](simplification/rr-short-arithmetic.tex) | 10524 |
+| 20:00:36 | [`simplification/rr-short-energy.tex`](simplification/rr-short-energy.tex) | 9724 |
+| 20:00:46 | [`lead/ac-uniform.tex`](lead/ac-uniform.tex) | 4636 |
+| 20:01:28 | [`lead/ac-genuine.tex`](lead/ac-genuine.tex) | 6472 |
+| 20:01:59 | [`verification/354-orders-records-energy.md`](verification/354-orders-records-energy.md) | 7794 |
+| 20:03:10 | [`lead/ac-defect.tex`](lead/ac-defect.tex) | 5123 |
+| 20:03:37 | [`lead/ac-projective.tex`](lead/ac-projective.tex) | 7045 |
+| 20:04:15 | [`simplification/README.md`](simplification/README.md) | 85973 |
+| 20:05:08 | [`lead/ac-kernel.tex`](lead/ac-kernel.tex) | 10518 |
+| 20:06:11 | [`lead/ac-factor.tex`](lead/ac-factor.tex) | 716 |
+| 20:06:32 | [`verification/355-local-arithmetic-audit.md`](verification/355-local-arithmetic-audit.md) | 13109 |
+| 20:08:35 | [`simplification/rr-short-sections.tex`](simplification/rr-short-sections.tex) | 5748 |
+| 20:09:40 | [`simplification/rr-short-rows.tex`](simplification/rr-short-rows.tex) | 5989 |
+| 20:10:19 | [`simplification/rr-short-compare.tex`](simplification/rr-short-compare.tex) | 4729 |
+| 20:10:35 | [`verification/356-weighted-torsion.tex`](verification/356-weighted-torsion.tex) | 9149 |
+| 20:11:38 | [`lead/ac-limits.tex`](lead/ac-limits.tex) | 1627 |
+| 20:11:47 | [`simplification/rr-short-local.tex`](simplification/rr-short-local.tex) | 5819 |
+| 20:13:28 | [`simplification/rr-short-derivative.tex`](simplification/rr-short-derivative.tex) | 4361 |
+| 20:15:46 | [`simplification/rr-short-escape.tex`](simplification/rr-short-escape.tex) | 5469 |
+| 20:15:46 | [`simplification/rr-short-lifting.tex`](simplification/rr-short-lifting.tex) | 5456 |
+| 20:16:06 | [`lead/square-density.py`](lead/square-density.py) | 16795 |
+| 20:16:18 | [`verification/357-local-descent-audit.md`](verification/357-local-descent-audit.md) | 8501 |
+| 20:16:20 | [`lead/ac-potential.tex`](lead/ac-potential.tex) | 11253 |
 
