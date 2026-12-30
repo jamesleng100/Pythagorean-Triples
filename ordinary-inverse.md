@@ -324,3 +324,16 @@ Keep the part on which this displacement has positive upper probability of stayi
 
 The key distinction is between generating a factor and detecting a particular input. Dividing a label by large integers sends the tested real frequency to zero, so finite displacement mass suffices for generating the factor. At a particular label the Fourier transform of that mass can vanish. [Section 137](sections/real-orbits.tex) gives individual tests. In finite rank the scalar mean-square test only needs finite displacement mass, since a subsequence can be chosen with pointwise limits in the one-point compactification for all linear combinations of a fixed finite list of displacements. The signed test keeps a conditional average given the slope.
 
+
+## A single prime height
+
+Suppose that after removing the square dilation and translation the action on the counting space extends continuously to $\mathbb Q_p^\times$. It may have infinite label families and noncompact valuation shifts. [Theorem 139.1](sections/prime-bridge.tex) examines the translation on one path through the counting space. Put $q^\circ=q p^{-v_p(q)}$, and similarly for the path coordinate $x\in\mathbb Q_p^\times$. After a measurable change of compact coordinate the only candidate for survival is
+$$
+ \iota_p\big(x^2q^2(g(q^\circ)+B_{q^\circ}(x^\circ))\big),
+$$
+where $g$ is an additive homomorphism on the rational units and $B$ is a uniformly bounded additive cocycle on the unit group. In this formula $g$ is unique up to a bounded homomorphism. The proof takes an additive derivative on a ball, lifts it through a quotient with a discrete kernel and uses a single power of $p$ to handle the obstruction to lifting.
+
+[Theorem 140.1](sections/prime-level.tex) determines exactly how bounded the residual must be at a given frequency. When the two leg ratios have valuations $a,b$, the unit-slice phase needs a representation with every value of $B$ in $p^{-2\min(a,b)}\mathbb Z_p$. Otherwise the phase cancels at almost every local slope on this chart. Existence of that representation is forced by an eigenfunction of a twisted unit action. Once it exists, the residual disappears and only the homomorphism displacement $s^2g(s^\circ)+t^2g(t^\circ)$ remains after the change of coordinates.
+
+[Theorem 141.2](sections/prime-orbits.tex) gives individual tests, and [Theorem 142.1](sections/prime-factor.tex) describes the least sufficient factor in each position for scalar mean square. The groups of fibre characters of these factors are modules over $\mathbb Z_{(p)}$, so one can divide by every integer prime to $p$. Their rational spans agree and have an exact compact mass test. In [Proposition 143.1](sections/prime-example.tex) the actual label group is precisely $\mathbb Z_{(3)}$ inside $\mathbb Q$ in all three positions, even for the signed problem on the full triangle. The example has zero homomorphism displacement. Thus compact return alone would give a strictly larger factor here.
+

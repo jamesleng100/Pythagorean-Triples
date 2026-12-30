@@ -1,0 +1,287 @@
+% Simplification worker, 2026-12-30 07:52 UTC.
+\section{A large prime in all three forms}
+\label{sec:sqthreelarge}
+
+Use the smooth weight $W$ and normalized count
+$\mathbb E_m$ of Section~\ref{sec:sqdensityinverse}.
+Assume $W$ has support inside the disk of radius
+$1/2$, so all three $Q_i$ are between fixed positive
+multiples of $X$ and $X$ on the weighted inputs.
+Use a fixed permitted class of modulus $m$ with fixed
+prime support $P$. For $n\ge2$ let $P^+(n)$ denote
+its largest prime factor.
+
+\begin{theorem}\label{thm:sqthreelarge}
+There are $\delta,c>0$ depending only on $W$ and
+$P$ such that for all sufficiently large $X$,
+\begin{equation}\label{eq:sqthreelarge}
+     \mathbb E_m\mathbf1_{\prod_{i=1}^3 P^+(Q_i(z))
+                                      > X^{2+\delta}}\ge c.
+\end{equation}
+The threshold for $X$ may depend on the class.
+\end{theorem}
+
+Put $T=\log X$ and fix a small $\beta>0$. Condition
+on the event $\mathcal A$ that $C(z)=Q_3(z)$ has a
+prime divisor $q$ with
+\[
+                    X^{1-\beta}<q\le X^{1-\beta/2}.
+\]
+Here and below $\beta<1/100$. These primes must be
+split in the Gaussian field, their events are
+disjoint, and ordinary lattice counting gives
+\begin{equation}\label{eq:sqthreeprob}
+       \mathbb E_m\mathbf1_{\mathcal A}
+          =\sum_{\substack{X^{1-\beta}<q\le X^{1-\beta/2}\\
+                             q\equiv1\bmod4}}\frac2q+o(1)
+          =\log\frac{1-\beta/2}{1-\beta}+o(1)\asymp\beta .
+\end{equation}
+Indeed there are two norm lattices with shortest
+length $\sqrt q$, the overlap is empty on the support
+and the errors in \eqref{eq:sqprimelattice} are
+summable after normalization. The reciprocal sum
+uses the prime number theorem in progressions.
+
+Write $\mathbb E_{\mathcal A}$ for restriction and
+normalization by \eqref{eq:sqthreeprob}. We will show
+that each endpoint contributes, conditionally, a
+largest prime of mean logarithm strictly greater
+than $T/2$ by a fixed multiple of $T$. The estimates
+do not require independence between the endpoints.
+
+\subsection{The logarithms of the smaller divisors}
+
+For $i=1,2$ and each fixed $0<\alpha<1/2$ with
+$2\alpha<1-\beta$ we claim
+\begin{equation}\label{eq:sqthreehalf}
+     \mathbb E_{\mathcal A}\!
+         \sum_{p\le X^\alpha}
+                 \frac{\log p}{T}\,v_p(Q_i(z))=\alpha+o(1).
+\end{equation}
+It suffices to use $p\in S\setminus P$ and the sum
+$J_p(z)$ of the two indicators of the root lines
+of $Q_i$ modulo $p$ in place of the valuation.
+In fact the unconditional expected error in this
+replacement is $o(1)$ after division by $T$.
+The fixed primes cost $O_m(1)$ before division.
+The inert primes and the extra count at the intersection
+of lines require both coordinates divisible by $p$,
+of mass $O_m(1/p^2)$. For higher powers, sum
+\eqref{eq:sqvgrid} for $b\ge2$, $p^b\le X$ with
+weight $\log p$. The $p^{-b}$ part is summable
+and the $m^2/X$ part costs $o(1)$ before division.
+Use \eqref{eq:sqthreeprob} to pass to the conditional
+law. Thus it suffices to show the conditional mean of
+\[
+       H(z)=\sum_{\substack{p\le X^\alpha\\p\in S\setminus P}}
+               \frac{\log p}{T}\left(J_p(z)-\frac2p\right)
+\]
+tends to zero, since the mean term tends to $\alpha$.
+
+Split $q$ into dyadic blocks $R^2/2<q\le R^2$ and
+put $K=X/R^2$. Thus $K\gg X^{\beta/2}$.
+For each of the two prime generators $\pi$ of norm
+$q$ use $z=\pi w$ in Gaussian notation. The class
+for $w$ is a single $b\bmod m$ which can depend on
+$\pi$. In this block define for Gaussian integers $u$
+\[
+           Z_{u,b}=\frac{m^2}K\sum_{w\equiv b\bmod m}
+                    W\big((u/R)(w/\sqrt K)\big)\,H(uw).
+\]
+We prove for each $b$ the mean square estimate
+\begin{equation}\label{eq:sqthreevariance}
+       \frac1{R^2}\sum_{R^2/2<|u|^2\le R^2}|Z_{u,b}|^2
+                                               \ll_m T^{-2}.
+\end{equation}
+Then the contribution to the original unconditional
+integral of $H\mathbf1_{\mathcal A}$ from this block
+is $R^{-2}\sum_\pi Z_{\pi,b(\pi)}$, of size
+$O_m(T^{-3/2})$ by Cauchy--Schwarz, the prime counting
+bound and summing \eqref{eq:sqthreevariance} over the
+fixed number of possible classes. There are $O(T)$
+blocks, proving \eqref{eq:sqthreehalf} for fixed
+$\beta$.
+
+For \eqref{eq:sqthreevariance} majorize the annulus
+by a fixed smooth weight in $y=u/R$, compactly supported
+away from zero. First integrate in $y$ and take
+independent uniform residue pairs for $u$ at the
+test primes in the arithmetic factors only. We justify
+this comparison below. In this model write $X_p$ for
+the sum defining $Z_{u,b}$ at a single $p$, omitting
+$\log p/T$. We have uniformly in $y$
+\begin{equation}\label{eq:sqthreemodel}
+        \mathbb E|X_p|^2\ll_m
+             \frac{\log(2K)}{pK}+\frac1{p^2},\qquad
+        |\mathbb E X_p|\ll_m 1/p^2 .
+\end{equation}
+Here is the calculation including the nonunit residues.
+
+For $u$ uniform on units modulo $p$, multiplication
+pulls each endpoint root line back to a uniform
+line among the $p-1$ or $p+1$ projective lines off
+$C=0$, as in \eqref{eq:sqlogline}. If the corresponding
+lattice has shortest length $\lambda$, its unnormalized
+discrepancy against the integral divided by $p m^2$
+is $O(1+\sqrt K/(m\lambda))$ by
+\eqref{eq:sqprimelattice}. There are $O(L^2)$ such
+lines with $\lambda\le L$. Summing in dyadic ranges
+up to $O(\sqrt K)$ gives expected squared discrepancy
+$O(K\log(2K)/p)$. For larger shortest length the sum
+is empty, and $K\ll p$, so the squared integral term
+also fits the bound. The ordinary grid term multiplied
+by $2/p$ fits as well. This proves the first term of
+the second moment for unit residues.
+
+For a nonzero nonunit $u$, of probability $O(1/p)$,
+the image of multiplication lies on a root line of
+$C$, which meets the endpoint lines only at zero.
+Thus a contributing $w$ must be on the kernel line,
+also a root line of $C$. The unnormalized count is
+$O(K/p)$ by the shortest length $\gg\sqrt p$ and
+the exclusion of the origin. The zero residue for
+$u$ has probability $1/p^2$ and contributes a bounded
+normalized sum. This gives the other second moment
+term. Finally, for each $w$ which is a unit modulo
+$p$, multiplication by $w$ sends the full uniform
+residue $u$ to a uniform residue, so the mean is
+exactly zero. For a nonzero nonunit $w$ the inner
+line sum has mean $2/p$ by its kernel, and for
+$w=0\bmod p$ use the count $O(K/p^2)$. This proves
+\eqref{eq:sqthreemodel}. Consequently independence
+gives $O_m(T^{-2})$ for the model second moment,
+using $\sum_p(\log p)^2/p^2<\infty$ and the power
+growth of $K$.
+
+To compare with the actual generators, expand the
+square at fixed nonzero $w,w'$ in the support.
+Each pair of line conditions in $u$ cuts out a
+lattice of index at most $p p'\le X^{2\alpha}$,
+including when $p=p'$ and also when a line condition
+is automatic. Its density is exactly the probability
+in the residue model. The archimedean weight in $y$
+has bounded first derivatives since
+$|w|,|w'|\ll\sqrt K$. The family over $p,p'$ satisfies
+the multiplicity hypothesis for
+\eqref{eq:sqprimelambda}: membership of $v\ne0$
+implies $p\mid Q_i(vw)$ and $p'\mid Q_i(vw')$,
+both nonzero integers of polynomial size. Thus
+\eqref{eq:sqprimelattice} gives total normalized
+error at most
+\[
+          X^{o(1)}\left(\frac{X^{2\alpha}}{R^2}
+                                      +\frac{X^\alpha}R\right)
+\]
+for these terms at each pair $w,w'$. Terms involving
+the constant $2/p$ have the same bound by
+$\sum_{p\le X^\alpha}(\log p)/(pT)\ll1$
+and the single-line version of the estimate.
+There are $O_m(K^2)$ pairs with normalization
+$m^4/K^2$. Since $2\alpha<1-\beta$ the resulting
+bound is a power saving. This proves
+\eqref{eq:sqthreevariance}.
+
+\subsection{A thin range about the halfway point}
+
+We also need, for $0.45\le r<s\le0.55$ fixed,
+\begin{equation}\label{eq:sqthreestrip}
+        \mathbb E_{\mathcal A}\mathbf1_{
+              \exists p\mid Q_i(z),\ X^r\le p\le X^s}
+                           \le C_0(s-r)+o(1)
+                               \qquad(i=1,2),
+\end{equation}
+with $C_0$ depending only on $P,W$ and uniform in
+small fixed $\beta$. Inert primes cost $o(1)$ as
+before. For split primes again use the dyadic blocks
+in $q$ and write $z=\pi w$.
+
+Fix a unit class $a\bmod m$ of $\pi$, so
+$w\equiv a^{-1}z_0\bmod m$ when $z_0$ denotes the
+fixed class. There are $O(K/m^2)$ possible $w$
+for large $X$. At each $w$ the divisibility by $p$
+is covered by two line conditions on $\pi$ of index
+$p$ since $|w|^2\ll K\ll X^\beta<p$. On each such
+lattice apply the upper sieve of
+Section~\ref{sec:sqprimecomparison} to $u$ in the
+class $a$, with a smooth majorant of the annulus
+in $u/R$. Require $|u|^2$ not divisible by any
+prime $\ell\le X^\rho$ that is $1\bmod4$ outside
+$P$, with $\sigma=10^{-2}$ and $\rho$ sufficiently
+small. This condition holds for the prime generators.
+The proportions are $2/\ell-1/\ell^2$, so the product
+in \eqref{eq:sqprimeselberg} is $O_P(1/T)$ by the
+reciprocal prime estimates. The main bound per
+lattice is therefore $O_P(R^2/(p m^2 T))$.
+
+At fixed $w$ the sum of the sieve remainders over
+the test primes $p$ is at most
+\[
+              X^{6\sigma+o(1)}
+                            (X^{0.55}+R X^{0.275})
+                 \ll R^2 X^{-c_0}
+\]
+for an absolute $c_0>0$. Indeed
+\eqref{eq:sqprimelambda} applies since each $p$
+for a given nonzero vector $v$ divides $Q_i(vw)$.
+After summation over $w$ and the at most $m^2$
+possible classes $a$, and normalization by $m^2/X$,
+the main term in this block is
+\[
+             \ll_P T^{-1}\sum_{X^r\le p\le X^s}1/p
+                        \ll_P T^{-1}(s-r+o(1)).
+\]
+The remainder is a power saving at fixed $m$. There
+are $O(\beta T)$ blocks for large $X$ at fixed $\beta$.
+Divide by \eqref{eq:sqthreeprob} to prove
+\eqref{eq:sqthreestrip}.
+
+\subsection{A gain over one half}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sqthreelarge}]
+For either endpoint put $M_i=\log P^+(Q_i)/T$ and
+\[
+                   U_i=\sum_{p>X^{1/2-\xi}}
+                                \frac{\log p}{T}v_p(Q_i)
+\]
+with $\xi>0$ small and $\beta<\xi$.
+By \eqref{eq:sqthreehalf},
+$\mathbb E_{\mathcal A} U_i=1/2+\xi+o(1)$.
+For fixed small $\epsilon>\xi$, whenever
+$M_i>1/2-\xi$ we have $U_i\ge1/2+\epsilon$
+except possibly if $M_i$ is in the intervening
+strip, in which case $U_i\ge1/2-\xi$. Consequently
+\begin{align*}
+     (1/2+\epsilon)\Pr_{\mathcal A}(M_i>1/2-\xi)
+       &\le \mathbb E_{\mathcal A} U_i+
+                      C_0(\epsilon+\xi)^2+o(1)\\
+       &=1/2+\xi+C_0(\epsilon+\xi)^2+o(1).
+\end{align*}
+Choose $\epsilon$ sufficiently small, then
+$0<\xi<\epsilon/8$. For all large $X$ this leaves
+probability at least $\epsilon/2$ that
+$M_i\le1/2-\xi$.
+
+Take $\alpha=\epsilon/8$ in \eqref{eq:sqthreehalf}.
+Since the sum of all the normalized prime logarithms
+is $1+O(1/T)$, the probability of $M_i\le\alpha$ is
+at most $\alpha+o(1)$. Hence on a set of probability
+at least $\epsilon/4$ we have $U_i=0$ but $M_i>\alpha$.
+On the set $U_i>0$ we have $U_i=M_i$ unless there
+are at least two prime factors, with multiplicity,
+above $X^{1/2-\xi}$. In this last case $M_i$ lies
+in the strip $[1/2-\xi,1/2+\xi]$ because $Q_i\le X$.
+Therefore
+\[
+         \mathbb E_{\mathcal A} M_i
+               \ge 1/2+\xi-2 C_0\xi+\epsilon^2/32+o(1).
+\]
+Take $\xi$ sufficiently small in terms of $\epsilon,C_0$
+and then $\beta<\xi$ sufficiently small. Since
+$\log P^+(Q_3)/T>1-\beta$ on $\mathcal A$, the
+conditional expectation of the sum of all three
+normalized largest prime logarithms exceeds $2$
+by a fixed positive amount. The sum is at most 3,
+so the probability of exceeding $2+\delta$ is
+bounded below for some fixed $\delta>0$. Now
+\eqref{eq:sqthreeprob} gives \eqref{eq:sqthreelarge}.
+\end{proof}

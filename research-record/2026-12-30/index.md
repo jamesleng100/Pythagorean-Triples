@@ -1,6 +1,6 @@
 # Files saved on 2026-12-30 UTC
 
-The 245 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
+The 259 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
 Each directory identifies the research role. The two retrospective notes concern the previous day.
 
 ## 02:00 UTC
@@ -276,5 +276,19 @@ Each directory identifies the research role. The two retrospective notes concern
 | 07:41:09 | [`simplification/squares-real-vector-endpoint.tex`](simplification/squares-real-vector-endpoint.tex) | 12044 |
 | 07:41:13 | [`verification/103-squares-density-audit.md`](verification/103-squares-density-audit.md) | 5542 |
 | 07:41:45 | [`simplification/README.md`](simplification/README.md) | 24997 |
-| 07:42:55 | [`lead/prime-bridge.tex`](lead/prime-bridge.tex) | 8882 |
+| 07:45:35 | [`simplification/squares-real-vector-windows.tex`](simplification/squares-real-vector-windows.tex) | 7084 |
+| 07:45:46 | [`lead/prime-bridge.tex`](lead/prime-bridge.tex) | 21778 |
+| 07:46:02 | [`verification/104-unit-bridge.tex`](verification/104-unit-bridge.tex) | 11081 |
+| 07:48:35 | [`lead/prime-level.tex`](lead/prime-level.tex) | 8087 |
+| 07:50:13 | [`verification/105-unit-compact.tex`](verification/105-unit-compact.tex) | 7113 |
+| 07:50:13 | [`verification/106-unit-moving.tex`](verification/106-unit-moving.tex) | 14345 |
+| 07:50:39 | [`lead/prime-orbits.tex`](lead/prime-orbits.tex) | 9156 |
+| 07:51:03 | [`verification/108-prime-bridge-audit.md`](verification/108-prime-bridge-audit.md) | 4517 |
+| 07:51:54 | [`simplification/squares-prime-comparison.tex`](simplification/squares-prime-comparison.tex) | 5294 |
+| 07:52:21 | [`lead/prime-factor.tex`](lead/prime-factor.tex) | 7705 |
+| 07:53:22 | [`lead/prime-example.tex`](lead/prime-example.tex) | 6572 |
+| 07:53:26 | [`verification/107-unit-specialization.tex`](verification/107-unit-specialization.tex) | 6458 |
+| 07:53:32 | [`simplification/squares-three-large-primes.tex`](simplification/squares-three-large-primes.tex) | 11658 |
+| 07:54:18 | [`verification/109-prime-factors-audit.md`](verification/109-prime-factors-audit.md) | 5693 |
+| 07:54:38 | [`simplification/squares-real-vector-slopes.tex`](simplification/squares-real-vector-slopes.tex) | 6507 |
 
