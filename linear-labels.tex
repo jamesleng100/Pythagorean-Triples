@@ -1,0 +1,796 @@
+% 2026-12-30. Additive relations among labels at three linear forms.
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype}
+\usepackage{enumitem,xcolor,hyperref}
+\definecolor{deepblue}{HTML}{184975}
+\hypersetup{colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+ pdftitle={Additive relations among labels at three linear forms}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\one}{\mathbf1}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\PP}{\mathscr P}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\hs}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/e931a29c5871e5674fba208b291543d3196561d8/hyperbola.pdf}{[H]}}
+\newcommand{\du}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/6269ed23929669fd84ec47013c65dbc95c8e8e8b/two-scalings.pdf}{[D]}}
+\newcommand{\A}{\mathbb A}
+\newcommand{\whZ}{\widehat{\Z}}
+\newcommand{\loc}{\mathcal E}
+\newcommand{\obs}{\mathcal O}
+\newcommand{\pc}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/6269ed23929669fd84ec47013c65dbc95c8e8e8b/prime-coordinates.pdf}{[P]}}
+\newcommand{\cl}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/7806fccebaeaceb9a74ccc23cc24acbe51797a85/local-slope-laws.pdf}{[C]}}
+\newcommand{\di}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/7806fccebaeaceb9a74ccc23cc24acbe51797a85/diagonal-returns.pdf}{[R]}}
+\newcommand{\grid}{\mathcal W}
+\newcommand{\PPt}{\mathcal P}
+\newcommand{\wds}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/73377ae480a642efff1fb510fff3ae99f21feedc/weighted-displacements.pdf}{[W]}}
+\title{Additive relations among labels at three linear forms}
+\author{Research draft prepared with OpenAI Codex}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study a linear relation modulo a Borel rational
+subspace among three measurable labels sampled by a
+multiplicative action at pairwise independent linear
+forms. Even when the relation only holds in a limiting
+law, it forces a positive density of exact coincidences
+of second differences of each label on the original
+system. In particular the relation cannot involve a
+nonzero class transforming by a rational power of
+weight other than zero or one. We separate the small
+prime factors of one input, and use an additive
+graph on a one-dimensional interval.
+\end{abstract}
+
+\section{The three forms}
+
+Let $D=\Q_{>0}^\times$ act by probability-preserving
+maps $S_d$ on a standard space $Y$. Write
+$L=\operatorname{Hom}(\Q,\mathbb T)$, with
+$(d\xi)(q)=\xi(dq)$, and let $G\le L$ be any Borel
+rational vector subspace. Our main example is the
+subspace $E_1$ of \hs. In a quotient such as $L/G$
+we use only algebra and Borel tests of equality of
+classes. No measurable system of representatives
+is assumed.
+
+For pairwise independent linear forms
+$L_1,L_2,L_3$ over $\Q$ in two variables, take
+integer samples $m,n$ uniformly in $[N]^2$, and
+independently $y$ with its original law. Put
+\[
+        x_i=S_{|L_i(m,n)|}y,\qquad X_i=\xi_i(x_i)
+\]
+for arbitrary measurable $\xi_i:Y\to L$, ignoring
+the negligible zero arguments. Record also a fixed
+event $C$ at $x_1$. We allow subsampling of uniformly
+bounded density, including nonnegative weights of
+bounded size. Limits mean weak limits of the joint
+laws of the three labels and the event indicator
+along subsequences as $N\to\infty$.
+
+Call $H\le D$ large if for independent uniform
+$a,b\in[N]$ we have $\limsup_N\Pr(a/b\in H)>0$.
+\begin{theorem}\label{thm:llmain}
+Suppose for some large $H$ and integer $s\notin\{0,1\}$
+that
+\[
+        \xi_1(S_d y)-d^s\xi_1(y)\in G
+                   \quad\text{almost surely for each }d\in H .
+\]
+For any nonzero rational $c_1,c_2,c_3$ and any limit
+as above, the following event has measure zero:
+\[
+     x_1\in C,\qquad X_1\notin G,\qquad
+                       c_1 X_1+c_2 X_2+c_3 X_3\in G .
+\]
+\end{theorem}
+The same assertion holds on any fixed dilate of a
+bounded box about zero instead of $[N]^2$.
+The relation in the theorem is tested \emph{after}
+taking the limit. In particular we cannot simply
+apply an estimate on exact relations before the
+limit if $G$ is dense. Section 5 gives the inverse
+statement without the power law.
+% 2026-12-30. One smooth scalar and one translated interval.
+\section{Separating the small primes of one form}
+
+For the rest of the proof suppose the event in
+Theorem~\ref{thm:llmain} has positive mass in some
+limit, without imposing the power law. Replacing
+$C$ by $C\cap\{\xi_1\notin G\}$ is legitimate since
+the first endpoint retains its original marginal in
+the unweighted law, and in any weighted limit the
+marginal is dominated by a fixed multiple of it.
+In detail, add the new indicator and dominate by the
+unweighted joint law, which is supported on the correct
+Borel graph of the indicator.
+
+\begin{lemma}\label{lem:llresample}
+There are $\delta>0$ and arbitrarily large integers
+$M$ with the following property on the original space.
+For $x$ in a set of probability at least $\delta$
+there are lists $B_v,D_w$ in $L/G$ of indices
+$|v|\le 2M$, $|w|\le3M$, such that at least
+$\delta M^2$ pairs $u\in[M]$, $|v|\le2M$ satisfy
+\[
+       S_u x\in C,\qquad
+       A_u+B_v=D_{u+v},\qquad A_u=\xi_1(S_u x)+G .
+\]
+\end{lemma}
+
+\begin{proof}
+Write $L_3=a L_1+b L_2$ with $ab\ne0$, and use
+the two new variables $m=h a L_1$, $n=h b L_2$
+where $h$ clears denominators. This is an injective
+map of the integer samples to integer pairs. Replace
+the labels, including the mark, by fixed translates
+absorbing the three scale factors, and absorb the
+coefficients by rational division, keeping the first
+coefficient one. A simultaneous sign change has no
+effect on the absolute arguments. The resulting
+measure is dominated by a constant times the uniform
+law over $1\le m\le N$, $|n|\le N$, with $N$ now
+enlarged by a fixed factor and rounded up. This
+domination passes to any joint weak limit by
+testing nonnegative continuous functions. Thus we
+can use this full box with the three arguments
+$m,|n|,|m+n|$ and the equation $X_1+X_2=X_3$ modulo
+$G$, absorbing also the sign in the third label.
+A fixed translate of the first label and mark is
+undone at the end by a measure-preserving change
+of $x$.
+
+In the unweighted limit keep also $(m/N,(m)_p)$,
+whose law is product Haar on $[0,1]\times\widehat{\Z}$.
+For a fixed large $T$ put
+\[
+ P_T(m)=\prod_{p\le T}p^{v_p(m)},\qquad
+ A=m/P_T(m),\qquad R=N/A .
+\]
+The event $T^{1/4}\le R\le T^{1/2}$ is a continuity
+set on this base up to a null set, using
+$R=P_T(m)/(m/N)$. As $T\to\infty$ its indicators on
+the limiting base tend weakly against integrable
+tests to the constant $e^{-\gamma}/4$, where $\gamma$
+is Euler's constant. Indeed, given the real coordinate
+$z>0$ and the coordinates at the primes up to a fixed
+bound $J$, write $P_T=P_J l$. The probability of
+each eligible $l$ is
+\[
+       \frac1l\prod_{J<p\le T}(1-1/p),\qquad
+       \frac{zT^{1/4}}{P_J}\le l\le \frac{zT^{1/2}}{P_J},
+                      \quad (l,\textstyle\prod_{p\le J}p)=1 .
+\]
+Here all prime divisors of $l$ are at most $T$.
+Sum the harmonic progression using inclusion-exclusion
+and apply Mertens' product theorem. Bounded convergence
+and approximation give the assertion. In particular
+by testing the conditional probability of the limiting
+event on this base, the event retains mass bounded
+below on these windows for all sufficiently large $T$.
+
+Now fix such a $T$ before taking the lattice limit.
+Condition on $A$ and $B=n\bmod A$, $0\le B<A$.
+We have
+\[
+                 m=uA,\qquad n=B+vA .
+\]
+The integer $A$ has no prime factor at most $T$,
+and $M=\lfloor R\rfloor<T$. Thus $u$ runs over
+\emph{all} of $[M]$ uniformly. Independently $v$
+is uniform in an interval of integers of size at
+least $M$ in $[-2M,2M]$. Write $x=S_A y$, which
+has its original law. The three lists are given
+before taking classes by
+\[
+ \xi_1(S_u x),\qquad \xi_2(S_{|B+vA|}y),\qquad
+                         \xi_3(S_{|B+wA|}y)
+\]
+with the modified labels just specified. Zero
+arguments can be filled arbitrarily. The original
+samples of a zero form have vanishing total mass.
+
+For fixed $T$ there are only finitely many choices
+of $M$ and the index interval. Pass to a joint
+limit of all the lists in $L$ and the first list
+of marks with these discrete data, conditional
+on the window. The uniform index choice is
+preserved. For each choice of the data, the first
+list with marks has precisely its original law
+for a random $x$. The sampled marginal agrees
+with the previously chosen limit on the window,
+first on continuous tests and then on Borel sets.
+Hence with probability bounded below the number of
+successful pairs is at least a fixed multiple of
+$M^2$. Fix data with this conditional lower bound,
+take the quotient classes, and use the first-list
+law. Existence of suitable other lists is measurable
+in the completed probability space, either by
+projection or by solving the finitely many graph
+equations by differences along a spanning forest.
+This proves the lemma since $M\to\infty$ with $T$.
+\end{proof}
+% 2026-12-30. A short graph form of Balog--Szemeredi--Gowers.
+\section{A graph with few differences}
+
+\begin{lemma}\label{lem:llgraph}
+Under the conclusion of Lemma~\ref{lem:llresample},
+for each such $M,x$ there is a set $I\subset[M]$
+of size at least $c M$, with $S_u x\in C$ for
+$u\in I$, such that the graph
+\[
+            \Gamma=\{(u,A_u):u\in I\}\subset\Z\times (L/G)
+\]
+satisfies $|\Gamma-\Gamma|\le K|\Gamma|$, for
+$c>0,K<\infty$ depending only on $\delta$. In
+particular for any fixed positive integers $p,q$
+the set
+\begin{equation}\label{eq:llvertical}
+         \{q A_{p t}-p A_{q t}:pt,qt\in I\}
+\end{equation}
+has size at most $K^{p+q+1}$.
+\end{lemma}
+
+\begin{proof}
+Here is the graph argument for the first assertion.
+Use the successful pairs as a bipartite graph.
+There is a set of at least $cM$ first vertices in
+which any two are connected by $\gg_\delta M^3$
+walks of length four. In fact call an ordered
+pair bad if it has fewer than $\eta M$ common
+neighbours. The neighbourhood of a random second
+vertex has mean size at least $\delta M/5$ and
+contains at most $\eta M^2$ bad pairs in expectation.
+With probability bounded below in terms of $\delta$
+it has at least $\delta M/10$ vertices. For sufficiently
+small $\eta=\eta(\delta)>0$ choose such a neighbourhood
+of size $h$ with fewer than $h^2/100$ bad pairs.
+Discard vertices having more than $h/4$ bad
+partners there. For any two remaining vertices
+at least $h/2$ possible middle vertices are good
+with both, giving the walks claimed.
+
+Write $\mathcal D=\{(w,D_w):|w|\le3M\}$. For a
+walk $u,v,z,v',u'$ we have
+\[
+ (u,A_u)-(u',A_{u'})
+        =D^*_{u+v}-D^*_{z+v}+D^*_{z+v'}-D^*_{u'+v'},
+                 \qquad D^*_w=(w,D_w).
+\]
+For fixed endpoints the four indices determine
+the walk. Thus every difference has $\gg_\delta M^3$
+representations and there are at most $|\mathcal D|^4$
+ordered quadruples in total. This proves the first
+assertion.
+
+For completeness, $|a\Gamma-b\Gamma|\le
+K^{a+b}|\Gamma|$ for positive integers $a,b$,
+where the multiples denote iterated sumsets. To
+see this, choose nonempty $U\subset\Gamma$ minimizing
+$|U-\Gamma|/|U|=\kappa\le K$. For every finite $V$
+we have $|U+V-\Gamma|\le\kappa|U+V|$. Add the
+translates $U+v$ one at a time. If $U_0+v$ is
+the old part of such a translate, at least
+$|U_0-\Gamma|\ge\kappa|U_0|$ of its expanded
+translate has already been counted. This proves
+the bound and gives $|U-a\Gamma|\le K^a|U|$
+by iteration. Fix one representation $a'-b'$
+of each difference in $a\Gamma-b\Gamma$. The
+map sending the difference and $u\in U$ to
+$(u-a',u-b')$ is injective, giving the claimed
+estimate. Every value in \eqref{eq:llvertical}
+is the second coordinate of an element with
+first coordinate zero in $q\Gamma-p\Gamma$.
+Adding the graph to these vertical elements gives
+disjoint translates of it inside
+$(q+1)\Gamma-p\Gamma$. This proves the last bound.
+\end{proof}
+% 2026-12-30. Many rational overlaps of dense sets.
+\section{Returning to the graph at rational multiples}
+
+We give a density observation that also applies to
+some nonhomogeneous labels. For $I\subset[M]$ put
+\[
+        w_I(r)=M^{-1}|\{u\in I:ru\in I\}|\qquad(r\in D).
+\]
+
+\begin{lemma}\label{lem:lloverlaps}
+Let $I_M\subset[M]$ have density at least $c>0$ along
+a sequence tending to infinity. Pass to a subsequence
+where $w_{I_M}(r)$ converges for every $r\in D$ and
+let $B$ consist of the $r$ with positive limit.
+Then
+\[
+            \limsup_{L\to\infty}
+                    \Pr_{a,b\in[L]}\{a/b\in B\}>0 .
+\]
+Moreover $B$ meets every large subgroup outside the
+identity.
+\end{lemma}
+
+\begin{proof}
+Further pass to a weak limit of the measures of
+$(u/M,(u)_p)$ with mass $1/M$ at each $u\in I_M$.
+The limit is dominated by product Haar and has mass
+at least $c$. Apply the smooth part window of
+Section 2, now to $u\le M$ and
+$R=M/(u/P_T(u))$. For every sufficiently large fixed
+$T$, a proportion bounded below of $[M]$ belongs to
+$I_M$ inside this window for all large $M$ in the
+subsequence. In the window write $u=Aa$. As before,
+for each eligible $A$ all $a\in[L]$ occur, with
+$L=\lfloor M/A\rfloor$ between $T^{1/4}-1$ and
+$T^{1/2}$. The sum of these lengths is at most $M$.
+
+Thus for some such $L$ and a subfamily of $A$ of
+this length we have
+\[
+        |J_A|\ge c' L,\qquad
+        J_A=\{a\in[L]:Aa\in I_M\},
+\]
+with at least $c_T M$ such $A$, where $c'>0$ is
+independent of $T$ and $c_T>0$ may depend on $T$.
+There are only finitely many choices of $L$ and
+$J_A$ for fixed $T$. Along an infinite subsequence
+we can therefore fix $L$ and one set $J$ attained
+for $\gg_T M$ values of $A$. Each ratio of two
+members of $J$ belongs to $B$, proving the first
+assertion since $L\to\infty$ as $T\to\infty$.
+
+For the second assertion recall from \di, Section 6,
+that on $I_{N,j}$ the ratios are concentrated, in
+successive limits, on finitely many cosets of any
+large subgroup $H$. We include a direct way to use
+this observation on $[L]$. In fact the coset of a
+uniform integer of $[L]$ has a tight distribution
+up to translation uniformly in $L$. To see this,
+the pretentious characters in the compact dual of
+$D/H$ form an open subgroup by \di, Section 6.
+On this subgroup the real exponent and the unit
+character in the pretentious representation of
+\wds, Section 2, are Borel homomorphisms. By automatic
+continuity the real exponent is zero and the unit
+character has finite image. On their common open
+kernel $K$ we have
+$\sum_p |1-\chi(p)|^2/p<\infty$. These sums are
+uniformly bounded on $K$. Indeed the closed sublevel
+sets cover $K$, so one contains a relatively open
+set by Baire's theorem. The square root is subadditive
+under multiplication, giving boundedness near the
+identity and then on $K$ by compactness. Integrating
+over $K$ shows that the primes outside its finite
+annihilator in $D/H$ have finite reciprocal sum.
+A random integer avoids the tail of those primes
+with arbitrarily high probability uniformly in $L$.
+Their remaining finitely many valuations are tight
+by counting multiples. This gives the assertion,
+even without translation. In particular $J$ of
+density at least $c'$ contains two distinct members
+of one coset of $H$ for large $L$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:llmain}]
+Choose graphs as in Sections 2 and 3 along a sequence
+$M\to\infty$, using points satisfying the power law
+at all their translates by countability. By
+Lemma~\ref{lem:lloverlaps} fix $p/q\in H$ other
+than one, in lowest terms, with $\gg M$ values
+of $t$ such that $pt,qt\in I$. But then
+\[
+         q A_{pt}-p A_{qt}=
+                   \big(q(p/q)^s-p\big) A_{qt}.
+\]
+The scalar is nonzero. By \eqref{eq:llvertical} some
+one value of $A_{qt}$ occurs on a positive-density
+subset of $[M]$ in the variable $qt$. This value
+may vary with $M$ but is nonzero by the cell condition.
+Applying Lemma~\ref{lem:lloverlaps} again gives two
+distinct indices in this subset with quotient in $H$.
+The power law contradicts equality of the two
+nonzero values since $s\ne0$.
+\end{proof}
+% 2026-12-30. Exact differences on the original system.
+\section{The inverse statement for arbitrary labels}
+
+Write $[\xi]$ for reduction of a label modulo $G$.
+For $r\in D$ let $C_r=C\cap S_r^{-1}C$, and put
+\[
+        F_r(y)=[\xi_1(S_r y)-r\xi_1(y)].
+\]
+We can use $C$ already intersected with
+$\{\xi_1\notin G\}$.
+
+\begin{theorem}\label{thm:llinverse}
+Suppose some limit in Section 1 gives positive
+mass to the indicated event, with no power law
+assumed. Then the set of $r$ satisfying
+\begin{equation}\label{eq:llreturn}
+  \limsup_{M\to\infty}
+      \E_{u,v\in[M]}\Pr_x\{
+         S_u x,S_v x\in C_r,\ F_r(S_u x)=F_r(S_v x)\}>0
+\end{equation}
+has positive upper probability for $r=a/b$ with
+$a,b$ independent uniform in $[L]$, as $L\to\infty$.
+Each equality here is on the original system. It
+says that
+\[
+         (S_{v/u}-1)(S_r-r)\xi_1\in G
+                         \quad\text{at }S_u x ,
+\]
+using pullbacks on functions. One can require that
+all four points lie in the same cell of any
+prescribed finite measurable partition.
+\end{theorem}
+
+\begin{proof}
+Choose $I_M(x)$ from Lemma~\ref{lem:llgraph} on the
+set of probability at least $\delta$ in
+Lemma~\ref{lem:llresample}, setting it empty elsewhere.
+Measurability follows by finite search among subsets
+testing the conclusion of Lemma~\ref{lem:llgraph}
+by equality of classes. To impose the extra cell
+condition retain the largest sublist in one cell.
+The size lower bound and doubling constant change
+only by fixed factors.
+
+The overlap lemma holds with the limit defining $B$
+taken for $\int w_{I_M(x)}(r)\,d\mu(x)$ in place of
+$w_{I_M}(r)$. Indeed use the averaged measures
+of $u/M,(u)_p$ in its proof and count the pairs
+$(x,A)$ with measure $\mu$ times counting measure.
+The same pigeonhole step fixes $L$ and $J$ on a set
+of pairs of measure $\gg_T M$. This gives the
+positive upper probability of $B$.
+
+For $r=p/q\in B$ in lowest terms, on the indices
+$u$ with $u,ru\in I_M(x)$ the values of $q F_r(S_u x)$
+belong to \eqref{eq:llvertical}, hence occupy at
+most $K^{p+q+1}$ classes. The fraction of pairs
+giving \eqref{eq:llreturn} before integrating over
+$x$ is at least
+$w_{I_M(x)}(r)^2/K^{p+q+1}$. Integrate and apply
+Cauchy--Schwarz.
+\end{proof}
+
+\subsection*{The pretentious projection}
+
+There is an equivalent projection test for
+\eqref{eq:llreturn}. Over each $x$ use counting
+measure on the distinct classes
+$\{F_r(S_d x):d\in D\}$. This gives a standard
+$\sigma$-finite space by using first occurrences
+in a fixed enumeration. The action moves $x$ and
+keeps the class unchanged. Let $v$ indicate the
+graph of $F_r$ over $C_r$. The mean in
+\eqref{eq:llreturn} is the squared norm of
+$\E_{u\in[M]} S_u v$. Its upper limit is positive
+exactly when the spectral measure of $v$ gives
+positive mass to pretentious characters. In one
+direction use Hal\'asz's theorem. In the other use
+the successive grid means from \wds, Section 2.
+The argument there for spectra of unitary
+representations applies without a probability
+assumption on this space. A positive squared norm
+on some fixed grid gives positive upper limit
+on the full box by nonnegativity of the pair
+integrands and domination.
+% 2026-12-30. The support of the pretentious subspace on a counting bundle.
+\section{A necessary condition on the individual class}
+
+Fix $\xi=\xi_1$ and use the countable rational
+spaces
+\[
+           V_y=\operatorname{span}_{\Q}
+                       \{[\xi(S_d y)]:d\in D\}\subset L/G .
+\]
+Each space is constant along an orbit as an actual
+set of classes. They give a measurable bundle by
+enumerating expressions and keeping first occurrences.
+The constructions below work also for any such
+bundle of countable rational spaces, including its
+quotient by an invariant measurable subspace.
+For $s\in\Z$ put counting measure over each $y$
+and use the measure-preserving action
+\[
+                  (y,v)\longmapsto(S_d y,d^s v).
+\]
+Write $U_s(V)_y$ for the support of the pretentious
+spectral subspace on this bundle. Specifically take
+a countable dense family in that subspace, and keep
+the points of the bundle at which at least one
+of the functions is nonzero. All support assertions
+are modulo null sets. This is unambiguous by
+separability, and is invariant.
+
+\begin{lemma}\label{lem:llsupport}
+Each $U_s(V)_y$ is a rational subspace almost surely,
+and $U_s(V)_y\cap U_t(V)_y=\{0\}$ for $s\ne t$.
+\end{lemma}
+
+\begin{proof}
+A vector is in the pretentious spectral subspace
+if and only if its translates by ratios of two
+independent grid samples approach it in mean
+square in the successive limits. See \wds, Section 2.
+This test applies on counting bundles by the
+unitary spectral theorem. The zero section belongs
+to the support by its invariant indicator.
+Multiplication by any nonzero rational permutes
+the fibres equivariantly and preserves the support.
+
+The support can be covered by countably many
+nonnegative vectors passing the test and having
+fibre $\ell^2$ norm at most one. Take the absolute
+value and project each fibre vector onto its unit
+ball. Both operations are equivariant contractions
+preserving the nonzero set. Take two such vectors
+$f,g$, possibly of different weights. Their product
+$f(y,v)g(y,w)$ on the bundle of pairs passes the
+test for the simultaneous action with those weights.
+Indeed the fibre norm of the product difference is
+at most the sum of the two fibre norms of differences.
+For equal weights group the entries by $v+w$, taking
+the $\ell^2$ norm on each group. This is again an
+equivariant contraction. The output is positive on
+all sums of points where the input was positive,
+so the support is closed under addition.
+
+For distinct weights every finite-measure subset
+of the nonzero diagonal $v=w\ne0$ has pairwise
+disjoint translates. Its indicator is orthogonal to
+the pretentious spectral subspace. Indeed the norm of
+its grid mean tends to zero, whereas the squared norm
+of grid means tends in successive limits to the
+squared norm of the pretentious projection. Thus
+every such nonnegative product vanishes on the
+nonzero diagonal. Countable covers prove the lemma.
+\end{proof}
+
+Put $V'_y=V_y/U_0(V)_y$ and write $v(y)$ for the
+image of $[\xi(y)]$ there.
+\begin{theorem}\label{thm:llflag}
+In every limiting law of Section 1, on the event of
+the three-term relation one has
+\[
+                         v(x_1)\in U_1(V')_{x_1}
+                       \quad\text{almost surely}.
+\]
+The assertion uses a fixed additional event indicator
+at $x_1$. The analogous statements hold at both other
+endpoints.
+\end{theorem}
+
+\begin{proof}
+Suppose the event of failure has positive mass.
+Mark the bad set by $C$. It is independent of the
+choice of the other labels and excludes $[\xi]=0$.
+Use the graphs of Section 5. For fixed $r=p/q$
+in lowest terms we have
+\begin{equation}\label{eq:llexceptions}
+ \int\frac1M\sum_{\substack{u\in I_M(x)\\ru\in I_M(x)}}
+  \one_{\{F_r(S_u x)\notin U_0(V)_{S_u x}\}}\,d\mu(x)
+                                    \longrightarrow0 .
+\end{equation}
+Indeed restrict the graph indicator of $F_r$ in
+the last paragraph of Section 5 to the complement
+of this support. Its pretentious projection is
+zero, so the squared norm of its full interval mean
+tends to zero. On the indices in the sum, the
+classes $F_r(S_u x)$ have at most $K^{p+q+1}$
+values at fixed $x$. Their squared counts, divided
+by $M^2$ and integrated, are bounded by that squared
+norm, since all graph indicators are nonnegative.
+Cauchy--Schwarz proves \eqref{eq:llexceptions}. On
+all indices outside this error we have the actual
+equality
+\[
+                           v(S_{ru}x)=r v(S_u x).
+\]
+
+As in the averaged version of
+Lemma~\ref{lem:lloverlaps}, choose any sufficiently
+large fixed $T$ after passing to a common subsequence.
+Sum over the eligible rough $A$ of Section 4 with
+$L_A=\lfloor M/A\rfloor$, using
+$J_A(x)=\{a\le L_A:Aa\in I_M(x)\}$. We have
+$\sum_A L_A/M\le1$ and
+\[
+       \sum_A\frac{L_A}M\int\frac{|J_A(x)|}{L_A}\,d\mu(x)
+                                         \ge c_0>0 ,
+\]
+uniformly for large $M$ with $c_0$ independent
+of $T$. Consequently the same left side using the
+square of the fraction is at least $c_0^2$.
+For the pairs $a,b\in J_A(x)$ discard failures
+of $v(S_{Aa}x)=(a/b)v(S_{Ab}x)$. Their cost in
+this squared average tends to zero for fixed $T$.
+Indeed for fixed $a,b\le T$ every discarded
+summand has weight $1/(M L_A)\le1/M$ and $u=Ab$
+determines $A$. Apply \eqref{eq:llexceptions}
+to $r=a/b$ and sum over this finite list.
+
+Dropping the index restrictions except for
+membership of both points in $C$, and changing
+$x$ by $S_A$, gives
+\[
+ c_0^2-o(1)\le
+     \sum_A\frac{L_A}M
+     \E_{a,b\in[L_A]}\Pr_x\{S_a x,S_b x\in C,\
+                         v(S_a x)/a=v(S_b x)/b\}.
+\]
+The inner quantity is the squared norm of the
+interval mean of the graph indicator of $v$ over
+$C$ for the action of weight one on $V'$.
+It tends to zero as the length tends to infinity,
+since the indicator is off the pretentious support.
+But $L_A\ge T^{1/4}-1$. Sending $M$ and then $T$
+to infinity is a contradiction.
+\end{proof}
+% Verification worker. 30 December 2026, 17:56 UTC.
+% Append to linear-labels.tex. Theorem 1.1 is the three-form result.
+\section{A consequence for the sum phase}
+\label{sec:linslope}
+
+Write $\xi_m=\xi\circ S_m$ and likewise for $\eta$.
+We use only countably many equality tests in this
+rational vector space. Let $\xi,\eta$ be two labels,
+and assume the first satisfies the power hypothesis
+of Theorem~\ref{thm:llmain} on a large subgroup, of weight
+$s\notin\{0,1\}$. No hypothesis on $\eta$ is needed.
+
+\begin{corollary}\label{cor:linslope}
+For $m,n$ uniform on $[N]$, take any limiting joint
+law of
+\[
+       \xi_m,\quad \eta_n,\quad
+           W=\frac{m-n}{m+n}(\xi_m+\eta_n).
+\]
+On $\{\xi_m\notin G\}$ the limiting $W$ has zero
+mass on each fixed coset of $G$. This holds also
+on each fixed progression and interval grid of
+positive density. If $G=E_1$ and $\eta=\xi$, the limiting $W$
+is local exactly when both endpoint labels are
+local, almost surely.
+\end{corollary}
+
+\begin{proof}
+Suppose the event $[W]=[\alpha]$, $[\xi_m]\ne0$
+has positive limiting probability. Apply the smooth
+part restriction of Section 2 to $m+n$ in place of
+$m$. Its normalized real coordinate has triangular
+law on $[0,2]$, independent of its Haar finite part.
+The same proof therefore retains positive mass,
+bounded below independently of sufficiently large
+$T$. Write $m+n=P_T(m+n)A$, $R=N/A$, so that
+$T^{1/4}\le R\le T^{1/2}$ on the restriction.
+Fix $T$ henceforth.
+
+Condition on $A$ and $B=m\bmod A$, $0\le B<A$.
+Write $m=B+j A$ and $-n=B+i A$. The allowed
+indices $i,j$ now run independently and uniformly
+over two intervals of lengths $R+O(1)$, since
+every possible $j-i\le2R$ is $T$-smooth. Keep the
+finite arrays
+\[
+ \begin{split}
+     X_i&=\eta_{|B+i A|}\quad\text{on rows},\qquad
+     X_j=\xi_{B+j A}\quad\text{on columns},\\
+     Y_h&=(B/A+h)X_h\quad\text{on either side}.
+ \end{split}
+\]
+Pass to their joint weak limit with the discrete
+intervals. As in Section 2 this preserves the uniform
+choice of indices and the indicated positive mass.
+The event becomes an edge of the graph
+\begin{equation}\label{eq:linslope}
+           2[Y_i+Y_j]=(j-i)[X_j-X_i+\alpha],
+                         \qquad [X_j]\ne0 .
+\end{equation}
+For sufficiently large fixed $T$ some two rows
+and three columns form a complete bipartite graph
+with positive probability. Indeed a fixed positive
+edge density gives a positive lower bound on the
+proportion of such tuples by Jensen twice, and
+repetitions cost $O(1/R)$.
+
+For fixed such rows $i,k$, subtraction gives
+\[
+  2[Y_i-Y_k]=(k-i)[X_j+\alpha]
+                          +(i-j)[X_i]+(j-k)[X_k].
+\]
+Thus $[X_j]$ is affine in $j$ on the three distinct
+columns. They give a three-term linear relation with
+all coefficients nonzero and all three labels
+nonzero in the quotient. Fix the five indices and
+intervals on an event of positive probability.
+The joint law of the three column labels there
+is dominated by a fixed multiple of a limit for
+the three pairwise independent forms $B+jA$.
+Indeed before restriction to the graph the weights
+of $A,B$ are $O_T(N^{-2})$, since each pair has
+$O_T(1)$ representations. Conditioning on the
+discrete intervals of positive limiting mass
+preserves domination. Theorem~\ref{thm:llmain}
+now gives a contradiction. Fixed positive-density
+grids preserve the assertion by domination.
+
+For $G=E_1$ and equal labels apply the result also with the
+endpoints interchanged. Conversely two local
+endpoints give local $W$ by the finite-place
+truncation of the ratio acting on each endpoint
+separately. Indeed at large primes discard square
+divisors of $m+n$ and divisibility by any exceptional
+prime of the fixed endpoint lift. Their tails vanish
+in probability since each endpoint separately is
+independent of the sampled integers. In the limit
+the hit primes have summable reciprocal sum almost
+surely, so the resulting lifts are in $\mathcal E$.
+\end{proof}
+
+
+\begin{theorem}\label{thm:llboth}
+For arbitrary measurable $\xi,\eta$ and any fixed
+$\alpha\in L$, the portion of a full-square limiting
+law on $\{W\in\alpha+G\}$ satisfies
+\[
+       [\xi(x_1)]\in U_0(V^\xi)_{x_1},\qquad
+       [\eta(x_2)]\in U_0(V^\eta)_{x_2}
+                         \quad\text{almost surely}.
+\]
+Here the endpoints are $x_1=S_m y,x_2=S_n y$,
+$V^\xi,V^\eta$ are the respective bundles of
+Section 6, and we retain the indicated membership
+tests in the limiting law. This holds also on any
+subsamples of uniformly bounded density.
+\end{theorem}
+
+\begin{proof}
+For the first label form $V'$ as in Section 6.
+Repeat the proof of Corollary~\ref{cor:linslope}
+with the column requirement $[X_j]\ne0$ replaced by
+\[
+             v(x_j)\notin U_1(V')_{x_j},
+                     \qquad x_j=S_{B+j A}y .
+\]
+If the restricted event has positive limiting mass,
+the same two rows and three columns give the linear
+relation on the three columns with all three marked
+as bad. This contradicts Theorem~\ref{thm:llflag}.
+There is no power hypothesis in the graph argument.
+Thus $v(x_1)\in U_1(V')_{x_1}$ almost surely on the
+specified portion.
+
+Apply this conclusion to the inverse action
+$S'_d=S_{1/d}$ using $z=S_{mn}y$ and interchanging
+$m,n$. Each endpoint is unchanged and $W$ changes
+sign. The orbit spans are unchanged. Pretentious
+spectrum is preserved by inversion, so $U_0$ is
+unchanged, whereas $U_1$ for the inverse action
+is $U_{-1}$ for the original action on $V'$.
+Thus $v(x_1)$ belongs also to $U_{-1}(V')_{x_1}$.
+Lemma~\ref{lem:llsupport} forces $v(x_1)=0$.
+Exchanging the endpoints gives the second statement.
+
+More explicitly, all the membership tests used here
+can be included in the compact model as indicators,
+using their invariance under the above change of
+sample variables. Each endpoint marginal is the
+original law, so the argument applies on extensions
+of any given limiting law by these fixed tests.
+The full-square conclusion implies the assertion
+for bounded subsampling by domination.
+\end{proof}
+\end{document}

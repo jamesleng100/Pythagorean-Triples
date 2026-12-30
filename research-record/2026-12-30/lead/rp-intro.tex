@@ -1,4 +1,4 @@
-% 2026-12-30. Relative mixing for simple rational poles.
+% 2026-12-30. From a one-slot inverse theorem to Pythagorean triples.
 \documentclass[10pt]{article}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
@@ -8,7 +8,7 @@
 \usepackage{enumitem,xcolor,hyperref}
 \definecolor{deepblue}{HTML}{184975}
 \hypersetup{colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
- pdftitle={Relative mixing at rational slopes with simple poles}}
+ pdftitle={From a one-slot inverse theorem to Pythagorean triples}}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -19,90 +19,107 @@
 \newcommand{\R}{\mathbb R}
 \newcommand{\E}{\mathbb E}
 \newcommand{\Prob}{\mathbb P}
-\newcommand{\ac}{\operatorname{acl}}
-\newcommand{\calR}{\mathsf R}
-\newcommand{\calC}{\mathsf C}
-\newcommand{\calS}{\mathsf S}
-\newcommand{\calL}{\mathcal L}
-\newcommand{\calQ}{\mathcal Q}
-\newcommand{\Law}{\operatorname{Law}}
-\newcommand{\Aut}{\operatorname{Aut}}
 \newcommand{\one}{\mathbf1}
-\newcommand{\nb}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/e931a29c5871e5674fba208b291543d3196561d8/pythagorean-triples.pdf}{[N]}}
-\newcommand{\hs}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/e931a29c5871e5674fba208b291543d3196561d8/hyperbola.pdf}{[H]}}
-\newcommand{\af}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/6b4d1510a1044b06bc35e2671b61378ef3d55336/rational-fields.pdf}{[F]}}
-\newcommand{\opai}{\href{https://github.com/openai/math/tree/main/preprints/Rokhlins-multiple-mixing-problem-for-one-transformation-September-23-2026}{[O]}}
-\newcommand{\mx}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/f8e0eabbcb809694cc5ad85e413e6ba87ebb6194/rational-mixing.pdf}{[M]}}
-\newcommand{\ff}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/5566715c72c76ea2b8f3b352e8149f54c7c5efaf/affine-four.pdf}{[A]}}
-\newcommand{\tr}{\operatorname{trdeg}}
-\newcommand{\ord}{\operatorname{ord}}
-\title{Relative mixing at rational slopes with simple poles}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\PP}{\mathscr P}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\nb}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/987c97464713cbd9fc90f4fcac1a28114f5b458b/pythagorean-triples.pdf}{[N]}}
+\title{From a one-slot inverse theorem to Pythagorean triples}
 \author{Research draft prepared with OpenAI Codex}
 \date{30 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-For extensions of additive rational actions we give an argument
-that a relative pair test at $m/n$ implies relative mixing of
-all orders for distinct rational functions with simple rational
-poles. We use the relative inverse construction of \mx,
-an algebraic argument over arbitrary fields from \af, and a
-modification of the counting-measure argument of the research
-notebook \nb. In particular this would supply the additive
-hypothesis of the four-term factor theorem of \ff\ over the
-terminal additive factor on any affine system. The remaining
-recurrence on that factor and its relative dilation extensions
-is a separate problem. The draft needs independent checking.
+We give a short deduction of partition regularity
+from the weighted inverse theorem on the relative
+square. Only the projection in the second position
+is needed. Independent reference points in one fibre
+turn the kernels into finite sets of solenoid points.
+The Pythagorean identity then makes the projected
+colour probabilities at the second and third positions
+close on an event seen from the first position and the
+reference points. This replaces the final obstruction
+argument of the finite-colour draft. The inverse input
+still uses its main arithmetic and dynamical results.
 \end{abstract}
 
-\section{The pair test}
+\section{Inputs and conclusion}
 
-We use standard probability spaces. Let $T_q$ be an additive
-action of $\Q$ and also denote composition with the point map
-by $T_q$. Sample $m,n$ independently and uniformly from
-$[N]=\{1,\ldots,N\}$ and put $t=m/n$, omitting poles. We take
-finite lists $P_i\in\Q(t)$ whose only poles are simple and
-rational, including at most a simple pole at infinity, with
-$P_i-P_j$ nonconstant for $i\ne j$. The system $X$ has a factor
-$B$ with conditional measures $\mu_b$.
-\begin{theorem}\label{thm:rppair}
-Suppose for bounded $f,g$ on $X$ with $\E(f\mid B)=0$ that
-\begin{equation}\label{eq:rppair}
-       \E_{m,n\le N}\|\E((T_t f)g\mid B)\|_1\longrightarrow0.
-\end{equation}
-Let $Y$ have factors $X,U$, with $B$ a factor of $U$ and
-$\Law(x\mid U)=\mu_b$. For any list as above take bounded $f_i$
-on $Y$ with at least one a function on $X$ centred over $B$.
-Then
+Use the notation of the research notebook \nb.
+Let $T$ be a probability-preserving action of
+$D=\Q_{>0}^\times$ on a standard ergodic probability
+space $(X,\mu)$. Put
 \[
-       \E_{m,n\le N}
-       \left\|\E\left(\prod_i T_{P_i(t)}f_i\mid U\right)\right\|_1
-                                                  \longrightarrow0 .
+           P_1=2mn,\quad P_2=m^2-n^2,\quad P_3=m^2+n^2
+                            \qquad (m>n>0).
 \]
+Write $J(X)$ for any of the successive weighted
+joinings of \nb, Sections 5 and 7. In any system
+$W$ its law on triples is specified by
+\[
+        \int\prod_i f_i(w_i)\,dJ(W)
+            =\lim_*\E_* \int\prod_i f_i(T_{P_i}w)\,d\mu_W(w).
+\]
+In particular these laws respect factor maps.
+Use the factor $B=\mathsf C(X\mid\mathcal H)$
+of \nb, Section 7, and let $\mu_b$ denote the
+conditional probabilities on its fibres. We recall
+the precise properties used here.
+
+\begin{enumerate}[leftmargin=*,label=(\roman*)]
+\item On any ergodic extension $W$ of $X$, in $J(W)$
+the point $b_1$ is independent of the entire pair
+$w_2,w_3$. For every positive-measure set $E$ of $W$,
+\[
+                    \Pr(w_2,w_3\in E)\ge\mu_W(E)^2 .
+\]
+Indeed $B$ pulls back inside $\mathsf C(W\mid\mathcal H(W))$
+by functoriality. Use Proposition 7.4 and the pair law
+of Theorem 5.1 of \nb. The latter probability is the
+squared norm of a conditional expectation.
+
+\item Let $Y$ consist of $x$ and $l$ reference points
+$u=(x'_1,\ldots,x'_l)$ independently sampled from
+$\mu_b$ at a common $b$, with simultaneous action.
+Write $U$ for the reference tuple factor, including
+$b$. In $J(Y)$, given $u_1,u_2,u_3$, the $x$ coordinates
+at any two positions $i,j$ have law
+$\mu_{b_i}\otimes\mu_{b_j}$. Indeed $M(X\mid B)$
+holds by Lemma 7.2 of \nb, and $M(Y\mid U)$ follows
+by testing products $f(x)h(u)$ and centering the
+first term over $B$. Use Lemma 7.1 there. Also $Y$
+is ergodic, by iterating the same relative mixing
+over the successive reference tuples, since invariant
+functions are measurable on the base at each step.
+\end{enumerate}
+
+Let $L=\widehat{(\Q,+)}$, $(d t)(a)=t(da)$,
+$e(t)=\exp(2\pi i t)$. A finite measurable set
+$\Phi(x,x')\subset L$ of uniformly bounded cardinality
+is allowed when on $X\times_B X$ it satisfies
+\[
+              \Phi(T_d x,T_d x')=d^2\Phi(x,x')
+                           \quad(d\in D).
+\]
+Let $Z$ be the factor of $X$ generated by
+\begin{equation}\label{eq:rpkernel}
+       \int g(x')\sum_{t\in\Phi(x,x')} e(t(1))\,d\mu_b(x'),
+                     \qquad g\in L^\infty(X).
+\end{equation}
+It contains $B$ by the constant set $\{0\}$.
+
+\begin{theorem}\label{thm:rp}
+Suppose for all bounded $f_1,f_2,f_3$ that
+\begin{equation}\label{eq:rpinverse}
+       \int f_1(x_1)f_2(x_2)f_3(x_3)\,dJ(X)
+       =\int f_1(x_1)\E(f_2\mid Z)(x_2)f_3(x_3)\,dJ(X).
+\end{equation}
+Then every finite measurable colouring of $X$ has
+positive monochromatic probability under $J(X)$.
 \end{theorem}
 
-Theorem~\ref{thm:sqpolerelative} below proves this in the
-notation of \mx. The factor $B$ can carry arbitrary dynamics.
-The assertion for $Y=X$ and $U=B$ gives the relative product
-formula by telescoping, with the absolute value inside the
-sampling average. For $B$ a point, \mx, Theorem 1.1 also
-allows poles of higher order.
-
-Here is a guide to the proof. Section~\ref{sec:sqpoledefect}
-addresses errors in a homomorphism into a group of automorphisms.
-The errors lie in a fixed finite set. Section~\ref{sec:sqpolesquarefree}
-allows a further loss of higher prime powers in denominators.
-Sections~\ref{sec:sqpoleeuler}--\ref{sec:sqpolecentres}
-construct the local action and the approximate homomorphism.
-At a first failure of mixing the marked joining from \mx\
-gives an exact equation on the fibres. Sections~\ref{sec:sqpolerelative}
-through~\ref{sec:sqpoleclosure} move the equation onto one
-countable group. After the correction, the unknown inputs in
-that group can be restricted to fixed finite lists. The
-algebraic argument excludes the resulting equations.
-
-Write $E_1\subset\widehat\Q$ for the subgroup of \hs, (1).
-Call a set of primes sparse when the sum of their reciprocals
-is finite. We use $\E_N$ for the sampling average and ignore
-null sets in all equivariance and disintegration statements.
-
+Equation \eqref{eq:rpinverse} is the sufficiency
+direction of \nb, Theorem 38.1, used at one slot
+and followed by Cauchy--Schwarz. The argument below
+uses neither a description of $Z$ as an affine
+system nor a converse to \eqref{eq:rpinverse}.

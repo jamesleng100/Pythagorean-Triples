@@ -1,0 +1,147 @@
+% Simplification worker, 2026-12-30 18:08 UTC.
+\section{The alternating form is characteristic at the grid threshold}
+
+Let $S\to\infty$, $R=S^{o(1)}$, with $R$ larger than
+every fixed power of $\log S$. Take $1\le c\le R$,
+$(c,R)=1$, and a prime law
+\[
+       S\le q\le2S,\quad q\equiv c\bmod R,\qquad
+                  \Pr(q)\le C\varphi(R)(\log S)/S.
+\]
+Take two intervals of integers starting at zero with
+lengths comparable to $SR$. For the two coordinates
+$x,y$ define digits and the alternating form by
+\[
+    x=c u+R a,\qquad y=c v+R b,\qquad 0\le u,v<R,
+             \qquad \mathcal D(x,y)=a v-b u .
+\]
+\begin{theorem}\label{thm:gridcritical}
+For one-bounded $F$ on these intervals the mean cut
+norm on the simultaneous grids modulo $q$ tends to
+zero if and only if
+\begin{equation}\label{eq:gridcritical}
+          \sup_{\theta\in\T}
+               \|F(x,y)e(\theta\mathcal D(x,y))\|_{\rm cut}=o(1).
+\end{equation}
+\end{theorem}
+In particular a single real frequency on the alternating
+form, together with separate coordinate tests, suffices
+for this inverse theorem. The forward implication follows
+immediately from the rectangle subdivision of
+Proposition~\ref{prop:gridalternating}.
+
+\subsection{A sieve in the two digits}
+
+We will use the joint factor of Section 5. The first
+step is to prove the path implication
+\eqref{eq:gridendpointpath} with the prime law above.
+As in Section 15 refine by an auxiliary prime $d$
+uniform in $[D,2D]$, excluding divisors of $R$,
+where $D=\epsilon R/K$ for fixed $\epsilon,K$.
+Write $q=c+R n$, $T=S/R$. Record
+\[
+                 z=(d,dn),\qquad \sigma(z)=c z_1+R z_2=dq .
+\]
+The ambient scales of the two entries of $z$ are
+$D,DT$. Put $V=D^2 T$ and $\nu(z)=V\Pr((d,dn)=z)$,
+extended by zero to $\Z^2$. Its pointwise bound is
+$O(D(\varphi(R)/R)\log S\log D)$.
+
+The counterpart of \eqref{eq:gridtwocubes} holds
+on $\Z^2$ with normalization $V^{-r-2}$, requiring
+distinct values of the first coordinate within each
+of the two cubes separately. As in Section 19 the
+part sharing a first coordinate between the two cubes
+is $o(1)$. Crucially the limiting bounds are independent
+of $K,\epsilon$.
+
+\begin{proof}
+Use the two independent origins $z,z'$ and $r$ common
+vector increments. Pass to $w=z'-z$ and write the
+$s=2^{r+1}$ shifts as $(h_i,k_i)$. They are the
+corresponding subset sums of the increments, with
+$w$ added for the second cube. Coincidences among the
+$k_i$ cost $o(1)$ by counting, since $DT=S^{1+o(1)}$
+and the weight bound is $S^{o(1)}$.
+Fix the first coordinates of all parameters, so the
+primes $d_i=z_1+h_i$ are fixed. If they do not have
+the required size, primality, coprimality and
+distinctness within each cube the contribution is
+zero. With $b$ distinct primes put $Q=\prod_{d_i}d_i$
+over distinct values.
+
+For fixed second-coordinate shifts the conditions
+$d_i\mid z_2+k_i$ prescribe at most one class of
+$z_2\bmod Q$. In that class sieve the simultaneous
+primes
+\[
+                         c+R(z_2+k_i)/d_i .
+\]
+At each prime $p\nmid RQ$ the excluded residues for
+$z_2$ are $-k_i-c d_i/R$. Thus \eqref{eq:gridsieve}
+bounds the fraction of the $z_2$ interval of length
+$O(DT)$ by
+\[
+       \frac{O_s(1)}{D^b(\log S)^s}
+         \left(\frac R{\varphi(R)}\right)^s
+           \prod_{\substack{p\mid\Delta'\\p\nmid R}}
+                       (1+C_s/p),\quad
+   \Delta'=\prod_{i<j}|R(k_i-k_j)+c(d_i-d_j)|.
+\]
+Here one can use a fixed containing interval of
+length comparable to $DT$. Zero factors in $\Delta'$
+are again negligible by counting. The product has
+bounded moments of every fixed order over the second
+coordinates of $w$ and the increments, uniformly in
+the first coordinates. This is the divisor bound
+after \eqref{eq:gridsieve}, with step $R$ invertible
+at the tested moduli and the range of divisors enlarged
+to $O_s(RDT)$. The endpoint error is still $o(1)$
+by Mertens' estimate.
+
+If $k=s-b\ge1$ primes are shared, the associated
+$k$ divisibility coincidences determine $w_2$
+modulo their product. Thus the last bound gains
+$O_s(D^{-k(1-\gamma)})$ on averaging the second
+coordinates, by H\"older for any fixed small $\gamma>0$.
+The first coordinates already have a coincidence, of
+probability $O_s(1/D)$ under uniform counting in
+their ambient boxes. After multiplying by the $s$
+pointwise weights this gives
+$O_s((\log D)^s D^{-1+k\gamma})=o(1)$ for
+$\gamma<1/s$.
+
+In the case $b=s$ the remaining loss $(\log D)^s$
+is cancelled by the simultaneous primality of
+$z_1+h_i$. Indeed the $h_i$ are distinct, so apply
+\eqref{eq:gridsieve} with size $D$, no divisibility
+conditions, and the shifts $h_i$. Average its singular
+product over $w_1$ and the increments as before.
+This proves the assertions, with constants depending
+only on $s$ and the point-mass constant.
+\end{proof}
+
+Use \eqref{eq:gridweightedcs} with vector increments
+and the linear map $\sigma$, retaining distinctness
+after each Cauchy--Schwarz as in Section 19. The final
+directions are now the rank-two multisets
+\[
+             \{(c t_1+R t_2)u_i:
+                          |t_1|\le 8D,\ |t_2|\le 8DT\}
+\]
+and the whole group. The arguments leading to
+\eqref{eq:grid4box} are unchanged, with a lower bound
+independent of $K$. The same single application of
+the qualitative Bessel inequality thus permits
+keeping nonparallel pairs of directions for $K$
+large enough. Each scalar progression displayed above,
+even after fixed shrinkage, has bounded density on
+an integer interval of length $O(SR)$, with constants
+now allowed to depend on $K,\epsilon$ and the shrinkage.
+Indeed the output determines $t_1\bmod R$ and then,
+given $t_1$, determines $t_2$, while $D^2T\asymp SR$.
+The argument for nonparallel sums and for sums on
+a coordinate subgroup applies verbatim. We obtain
+\eqref{eq:gridendpointpath} and therefore the sampled
+part of Proposition~\ref{prop:gridchar}.
+

@@ -1,0 +1,113 @@
+% 2026-12-30. Agreement via independent reference points.
+\section{The reference points}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rp}]
+For the colour indicators $f_a$ set
+\[
+           p_a=\E(f_a\mid Z),\qquad d_a(b)=\E(f_a\mid B)(b).
+\]
+Choose a positive-measure set $D_0$ of $b$ on which
+the list $I$ of colours with positive $d_a(b)$ is
+fixed and all these values are at least some $\delta>0$.
+We use
+\begin{equation}\label{eq:rpconditional}
+     \int p_a f_a\,d\mu_b=\int p_a^2\,d\mu_b
+                       \ge d_a(b)^2
+\end{equation}
+by the tower property. Fix $0<\epsilon<\delta^2/4$.
+
+\smallskip
+\noindent\emph{Finite observations.}
+For sufficiently many reference points there are
+approximations $Q_a(x,u)$ to $p_a(x)$ on $Y$
+of arbitrarily small total $L^1$ error, of the form
+\[
+ Q_a(x,u)=F_a\big(c(u),\Phi_1(x,u),\ldots,\Phi_h(x,u)\big).
+\]
+Here $c$ has values in a compact metric space, each
+$\Phi_j$ is an allowed set evaluated at $x$ and one
+of the reference points, and each $F_a$ is continuous
+in its arguments and symmetric in the enumeration of
+each set. Indeed approximate in $L^1$ by polynomials
+in finitely many generators \eqref{eq:rpkernel} and
+their conjugates. Replace their integrals by sample
+means over the reference points. Given $x$, the
+summands for each mean are bounded and independent
+with the required conditional mean, so the mean
+square errors are $O(1/l)$. All variables stay
+bounded for each fixed polynomial. The vector of
+bounded evaluations $g(x'_i)$ supplies $c(u)$.
+Sizes of the sets are constant almost surely by
+ergodicity of the relative square. Discard empty sets.
+
+Take total error smaller than $\epsilon\mu_B(D_0)$.
+There is a positive-measure set of $u$ above $D_0$
+on which
+\[
+      \sum_a\int|p_a(x)-Q_a(x,u)|\,d\mu_{b(u)}(x)<\epsilon .
+\]
+By uniform continuity, shrink it to a positive-measure
+set $A$ on which $c$ has sufficiently small diameter,
+and choose an open neighbourhood $O$ of zero in $L$,
+so that for $u_2,u_3\in A$,
+\begin{equation}\label{eq:rpclose}
+               |Q_a(x_2,u_2)-Q_a(x_3,u_3)|<\epsilon
+                                      \quad\text{for every }a
+\end{equation}
+whenever each corresponding pair of sets can be
+enumerated with entrywise differences in $O$.
+
+\smallskip
+\noindent\emph{An event seen from the first position.}
+In $J(Y)$ consider
+\[
+     E=\{ b_1\in D_0,\ u_2,u_3\in A,\
+                      \Phi_j(x_1,u_1)\subset O\quad(1\le j\le h)\}.
+\]
+Then $E$ has positive probability and implies
+\eqref{eq:rpclose} almost surely. To see this, order
+each set uniformly at random on a finite extension
+of $Y$, transporting the ordered entries by $d^2$.
+Use an ergodic component, which still projects to
+$Y$ by ergodicity. In its weighted joining, every
+ordered coordinate satisfies
+\[
+                         t_1+t_2=t_3
+\]
+almost surely. This is a closed identity holding
+at every sample by $P_1^2+P_2^2=P_3^2$, and the
+joint laws of the coordinates pass to the joining
+by continuous product approximation. This proves
+the implication on projecting down.
+
+On that extension take a positive-measure cell above
+$A$ where each ordered coordinate lies in a set
+whose pairwise differences lie in $O$. Such a cell
+exists by a finite cover. By (i) the second and
+third points visit this cell simultaneously with
+positive probability, independently of $b_1\in D_0$.
+The identity forces the projected triple into $E$.
+
+\smallskip
+\noindent\emph{Finishing with one projection.}
+Condition downstairs in $J(Y)$ on
+$\mathcal G=\sigma(x_1,u_1,u_2,u_3)$. The event
+$E$ is measurable here. By (ii), $x_2,x_3$ separately
+retain laws $\mu_{b_2},\mu_{b_3}$. Thus on $E$,
+\[
+ \E\big(|p_a(x_2)-p_a(x_3)|\mid\mathcal G\big)
+                                                 \le3\epsilon
+\]
+by the two approximation bounds and \eqref{eq:rpclose}.
+Consequently for every $a\in I$, by \eqref{eq:rpconditional},
+\[
+     \E\big(p_a(x_2) f_a(x_3)\mid\mathcal G\big)
+                               \ge\delta^2-3\epsilon>0 .
+\]
+The colour of $x_1$ belongs to $I$ almost surely
+on $E$. Multiply by $f_a(x_1)$, sum and integrate.
+Nonnegativity off $E$ gives a strictly positive
+sum. Since the $x$-triple projects to $J(X)$,
+\eqref{eq:rpinverse} identifies this sum with the
+monochromatic probability.
+\end{proof}

@@ -1,0 +1,137 @@
+% Simplification worker, 2026-12-30 17:58 UTC.
+\section{Prescribing the product class above the square threshold}
+
+We give a counterpart of Proposition~\ref{prop:gridfermat}
+on the other side of the square of the modulus, with
+a gap of logarithmic size. Take any integer $R=N^{o(1)}$
+and the band and product interval of Section 18, with
+$1\le j\le L_0$ and $j\to\infty$. Write
+\[
+    M=X_0 H,\qquad H=N^{o(1)},\qquad
+           H/R^2\gg_a L_0^a\quad\text{for every fixed }a .
+\]
+On the prescribed reduced class $t\equiv c\bmod R$
+use the unnormalized tuple weights of Section 18,
+with the optional factors of Section 13.
+
+\begin{theorem}\label{thm:gridclassfull}
+The bounded tensor approximation of
+Theorem~\ref{thm:gridfull} holds in this setting,
+with the same row and residue conventions. The
+bounds depend only on $\ell$ and the desired accuracy.
+No lower bound on the total weight is needed.
+The individual prime-residue vectors can be kept
+the same for all $c$, allowing the row multipliers
+and the test $f$ to depend on $c$.
+\end{theorem}
+
+\subsection{A grid sampled from one residue class}
+
+We first extend Theorem~\ref{thm:gridendpoint} to
+a prime $q$ in a fixed reduced class modulo
+$R=S^{o(1)}$, with the permitted maximal atom
+increased by a factor of $\varphi(R)$. In this
+paragraph let $H=L/S$ as in Section 15 and assume
+for some fixed $\epsilon_0>0$ that
+\[
+             H/R^{1+\epsilon_0}\gg_a (\log S)^a
+                                  \quad\text{for all fixed }a .
+\]
+This version will be applied with $H$ here potentially
+different from the row-length ratio in the theorem.
+
+As in Section 15 choose the auxiliary prime $d$ from
+$[D,2D]$ with $D$ a fixed positive multiple of $H$.
+In particular $d>R$ for large $S$. Apply the two-cube
+estimate \eqref{eq:gridtwocubes} with one change.
+In each of the two cubes separately require that the
+auxiliary primes at its vertices be distinct. This
+is a well-defined restriction on the support of the
+weight by uniqueness of $d$. We claim a uniform bound
+with this restriction, and an $o(1)$ bound if moreover
+some prime is shared by the two cubes.
+
+Split each box of $z,w,\mathbf t$ in the proof of
+\eqref{eq:gridtwocubes} further by the residues of all
+variables modulo $R$. All $z+h_i$ must be units there.
+Each $d_i$ is then restricted to a fixed reduced
+class modulo $R$. Its number of choices is
+$O_{r,\epsilon_0}(D/(j\varphi(R)\log D))$ by
+Brun--Titchmarsh, since $D/j\ge R D^{c_0}$ for
+some fixed $c_0>0$. At fixed $w,\mathbf t,d_i$
+the sieve in the $z$ variable within its prescribed
+class gives the same bound \eqref{eq:gridsieve}
+relative to this class, except for an extra factor
+$(R/\varphi(R))^s$ and omission of $p\mid R$ from
+the singular product. Indeed the class length after
+also imposing $Q$ is still $S^{1+o(1)}$ and in
+the Euler product one simply omits $p\mid R$.
+The omitted factors at allowed primes are at most
+a constant times $(R/\varphi(R))^s$ by summability
+of $p^{-2}$. Equal integer shifts may be discarded
+at cost $o(1)$ as before since the pointwise bound
+for $\nu$ has gained only a factor $\varphi(R)$.
+
+Every fixed moment of the remaining singular product
+is bounded on each residue box by the same divisor
+argument, since its moduli are coprime to $R$.
+Suppose $k$ primes are shared between cubes. At fixed
+$\mathbf t$ the $k$ corresponding congruences between
+shifts each determine $w$ modulo their repeated prime.
+These primes are distinct, so the proportion of $w$
+in the prescribed residue interval is $O(D^{-k})$.
+H\"older's inequality therefore gives a saving
+$O(D^{-k(1-\gamma)})$ even with the singular product,
+for any small fixed $\gamma>0$.
+Repeating the count in Section 15 with $b=s-k$ gives
+a bound
+\[
+  O\left(
+    (R/\varphi(R))^s
+        (j\varphi(R)(\log D) D^{-1+\gamma})^k
+     \right)
+\]
+on each admissible residue box, where $s$ is the
+number of vertices of the two cubes together.
+The parenthesis raised to $k$ tends to zero for
+small enough $\gamma$ by the size assumption on $D$.
+Finally the fraction of admissible residue boxes is
+$O_s((\varphi(R)/R)^s)$. At each $p\mid R$ the affine
+forms $z+h_i$ are pairwise independent and uniform
+modulo $p$, so the probability they are all nonzero
+is $1-s/p+O_s(p^{-2})$. Multiply these bounds by the
+Chinese remainder theorem and use summability of
+$p^{-2}$. Residue boxes have equal sizes up to
+relative $o(1)$. This proves both claims.
+
+To deduce \eqref{eq:gridweightedcs} up to $o(1)$,
+at each Cauchy--Schwarz step retain distinct auxiliary
+primes on the cube so far. On expanding the next square,
+the two copies each have distinct auxiliary primes,
+and shared ones cost $o(1)$ by the second claim for
+this smaller cube. For the first step this is simply
+the collision probability of two independent $d$.
+Thus one can retain distinctness on the enlarged cube.
+At the last Cauchy--Schwarz in the increments use
+the first claim. This proves the needed estimate, so
+the directional and one-coordinate arguments of
+Section 15 apply.
+
+For the nilsequence sampling argument write $q=b+Rv$
+on the prescribed class. Among integers $v$ in a
+range of size $O(S/R)$ the proportion satisfying the
+recurrence inequality at positive prime probability
+is at least a negative power of $\log S$. Applying
+\GT, Proposition 2.3, to $(b+Rv)^a\theta$ as a
+polynomial in $v$ gives
+\[
+  \|l R^a\theta\|_{\T}
+       \le(\log S)^{O(1)}R^a L^{-a},
+            \qquad 1\le l\le(\log S)^{O(1)} .
+\]
+The right side times $q^a$, as well as
+$lR^a(q/L)^a$, tends to zero. Since $(q,lR)=1$,
+the nearest integer to $lR^a\theta$ is divisible
+by $lR^a$. This recovers the conclusion in Section 15
+and proves the claimed grid extension.
+

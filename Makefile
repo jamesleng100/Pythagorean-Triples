@@ -4,7 +4,7 @@ THIRDS_FLAGS ?= -O3 -std=c++17
 SOURCES := main.tex $(wildcard sections/*.tex)
 
 .PHONY: all check check-thirds check-two-maps check-cover check-frequency check-energy
-all: pythagorean-triples.pdf three-colours.pdf finite-colours.pdf Pythagorean.pdf squares.pdf layouts.pdf moving-labels.pdf adelic-lift.pdf stationary-descent.pdf procyclic.pdf concentration.pdf signed-profiles.pdf individual-inputs.pdf hyperbola.pdf rational-fields.pdf rational-mixing.pdf affine-four.pdf relative-poles.pdf conditional-overlaps.pdf matching-translates.pdf cocycle-rigidity.pdf commuting-sequences.pdf no-exact-factor.pdf entropy-returns.pdf diagonal-returns.pdf prime-coordinates.pdf thin-primes.pdf carry-returns.pdf sieved-cubes.pdf fixed-area.pdf equivariant-sums.pdf rectangle-columns.pdf opposite-intervals.pdf perfect-sums.pdf averaged-frequencies.pdf polynomial-rows.pdf sparse-prediction.pdf conditional-rows.pdf affine-displacements.pdf prime-actions.pdf short-reciprocals.pdf two-scalings.pdf translated-observations.pdf local-slope-laws.pdf weighted-displacements.pdf local-dilation.pdf
+all: pythagorean-triples.pdf three-colours.pdf finite-colours.pdf Pythagorean.pdf squares.pdf layouts.pdf moving-labels.pdf adelic-lift.pdf stationary-descent.pdf procyclic.pdf concentration.pdf signed-profiles.pdf individual-inputs.pdf hyperbola.pdf rational-fields.pdf rational-mixing.pdf affine-four.pdf relative-poles.pdf conditional-overlaps.pdf matching-translates.pdf cocycle-rigidity.pdf commuting-sequences.pdf no-exact-factor.pdf entropy-returns.pdf diagonal-returns.pdf prime-coordinates.pdf thin-primes.pdf carry-returns.pdf sieved-cubes.pdf fixed-area.pdf equivariant-sums.pdf rectangle-columns.pdf opposite-intervals.pdf perfect-sums.pdf averaged-frequencies.pdf polynomial-rows.pdf sparse-prediction.pdf conditional-rows.pdf affine-displacements.pdf prime-actions.pdf short-reciprocals.pdf two-scalings.pdf translated-observations.pdf local-slope-laws.pdf weighted-displacements.pdf local-dilation.pdf linear-labels.pdf reference-points.pdf
 
 Pythagorean.pdf: Pythagorean.tex
 	$(MAKE) --no-print-directory build/Pythagorean.pdf
@@ -101,6 +101,14 @@ weighted-displacements.pdf: weighted-displacements.tex
 local-dilation.pdf: local-dilation.tex
 	$(MAKE) --no-print-directory build/local-dilation.pdf
 	cp build/local-dilation.pdf $@
+
+linear-labels.pdf: linear-labels.tex
+	$(MAKE) --no-print-directory build/linear-labels.pdf
+	cp build/linear-labels.pdf $@
+
+reference-points.pdf: reference-points.tex
+	$(MAKE) --no-print-directory build/reference-points.pdf
+	cp build/reference-points.pdf $@
 
 no-exact-factor.pdf: no-exact-factor.tex
 	$(MAKE) --no-print-directory build/no-exact-factor.pdf

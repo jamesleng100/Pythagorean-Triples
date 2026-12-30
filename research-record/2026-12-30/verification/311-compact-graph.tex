@@ -1,0 +1,129 @@
+% Verification worker. 30 December 2026, 18:06 UTC.
+% Append after the general inverse in linear-labels.tex.
+\section{A refinement with compact errors}
+\label{sec:llcompact}
+
+Use the counting bundle of distinct classes generated
+by all translates of $[\xi_1]$, optionally enlarged by
+other countably many labels and their translates.
+Under $S_d$ move the base point and keep the class
+unchanged. Let $U_0$ be the support of the pretentious
+spectral subspace for this action on the bundle, taken
+up to null sets for the integrated counting measure.
+Thus $[\xi_1]\in U_0$ at $y$ means that its graph point
+lies in this support.
+
+\begin{theorem}\label{thm:llcompact}
+Assume the positive-mass hypothesis of
+Theorem~\ref{thm:llinverse}, with $[\xi_1]\in U_0$
+on the marked cell $C$. There exists a compact set
+$K_*\subset G$ such that
+\[
+ \limsup_{M\to\infty}\E_{u,v\in[M]}\Pr_x
+ \{ S_u x,S_v x\in C,\quad
+       \xi_1(S_u x)-\xi_1(S_v x)\in K_*\}>0 .
+\]
+\end{theorem}
+
+Start by restricting the limiting relation to a fixed
+compact symmetric $K\subset G$ containing zero, after
+dividing by its first coefficient. This retains positive
+mass by regularity. Section 2 then gives, for arbitrarily
+large $M$ and a set of $x$ of probability bounded below,
+lists in $L$ satisfying
+\[
+     S_u x\in C,\qquad A_u+B_v-D_{u+v}\in K,
+                 \qquad A_u=\xi_1(S_u x),
+\]
+on $\gg M^2$ pairs. All bounds below are uniform in
+these $M,x$. Write $aK$ for iterated sums when $a$
+is a positive integer.
+
+Use the common-neighbour argument of Section 3 to
+take $I=I_M(x)\subset[M]$ of size $\gg M$ inside
+the marked indices, with $\gg M^3$ walks of length
+four between every pair. For $|h|\le M$ there are
+finite lists $F_h\subset L$ with
+\begin{equation}\label{eq:llpacks}
+  A_{z+h}-A_z\in F_h+8K\quad(z,z+h\in I),
+                   \qquad \sum_h|F_h|\ll M .
+\end{equation}
+Indeed take a maximal list of such differences at
+each $h$ with pairwise differences outside $8K$.
+Each member lies within $4K$ of the alternating
+sums of $\gg M^3$ quadruples of $D$ entries with
+alternating index sum $h$. These quadruple sets
+are disjoint, out of $O(M^4)$ possibilities.
+This is the walk count of Section 3. One can
+choose $I$ measurably by checking
+\eqref{eq:llpacks} with greedy lists in a fixed
+order, and set $I=\varnothing$ elsewhere.
+
+\begin{lemma}\label{lem:llcompactvertical}
+Suppose \eqref{eq:llpacks} holds with $|I|\gg M$.
+Fix distinct positive integers $p,q$, and let
+$T\subset[M]$, $|T|\gg M$, with $pt,qt\in I$
+for $t\in T$. For all sufficiently large $M$,
+on a subset of $T$ of size $\gg M$ all the
+\[
+                  V_t=q A_{pt}-p A_{qt}
+\]
+belong to a single translate of $80(p+q)K$.
+The implicit constants may depend on $p,q$ and
+the given bounds.
+\end{lemma}
+
+\begin{proof}
+For every $\epsilon>0$ there is a list $D'$ of
+bounded size depending on $\epsilon$ and the
+constant in \eqref{eq:llpacks}, such that for
+all but $\epsilon M^3$ triples with the four
+indices in $I$,
+\begin{equation}\label{eq:lldouble}
+       A_{z+h+k}-A_{z+k}-A_{z+h}+A_z\in D'+80K .
+\end{equation}
+Indeed discard steps $h,k$ with list size above
+a sufficiently large $L_0$, at cost at most
+$\epsilon M^3/2$. For retained steps put
+$E_h=F_h-F_h$. The difference belongs to both
+$E_h+16K$ and $E_k+16K$. Call an entry $e$ frequent
+if $e\in E_k+32K$ for at least $\delta M$ retained
+$k$. The triples using an infrequent entry from
+$E_h$ cost at most $(2M+1)L_0^2\delta M^2$,
+which suffices for small $\delta$. Take a maximal
+list $D'$ of frequent entries with differences
+outside $64K$. Each uses at least $\delta M$
+distinct incidences $(k,e')$, $e'\in E_k$, and
+the lists of incidences are disjoint. Thus
+$|D'|\le (2M+1)L_0^2/(\delta M)$, proving
+\eqref{eq:lldouble}.
+
+There are $\gg M^3$ triples $t,t',z$ with
+$t,t'\in T$, $a=t-t'>0$, and
+$z,z+a,\ldots,z+pq a\in I$. Indeed $T\times I$
+has positive density on $\gg M$ lines of slope
+one. On each such line use the Varnavides form
+of Szemer\'edi's theorem for progressions of
+length $pq+1$, starting at $(t',z)$.
+For each triple subtract the two telescoping
+sums from $z$ to $z+pq a$ with steps $pa,qa$.
+This gives
+\[
+ \begin{split}
+ V_t-V_{t'}={}&
+ \sum_{i<q}\big(A_{pt}-A_{pt'}
+                -A_{z+(i+1)pa}+A_{z+ipa}\big)\\
+ &-\sum_{i<p}\big(A_{qt}-A_{qt'}
+                -A_{z+(i+1)qa}+A_{z+iqa}\big),
+ \end{split}
+\]
+starting each sum at zero. Each bracket uses an
+injective linear substitution in \eqref{eq:lldouble},
+up to sign. For the first use
+$(pt',pa,z+ipa-pt')$ in place of $(z,h,k)$.
+Take $\epsilon$ small enough that $\gg M^3$ triples
+survive all $p+q$ tests. Thus for $\gg M^2$ pairs,
+$V_t-V_{t'}$ lies in a bounded number of translates
+of $80(p+q)K$. Fixing $t'$ and a translate proves
+the lemma.
+\end{proof}

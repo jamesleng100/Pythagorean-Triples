@@ -1,0 +1,136 @@
+% Simplification worker, 2026-12-30 18:08 UTC.
+\subsection{A horizontal coefficient estimate}
+
+We will use a simple consequence of the large
+size of the digit ranges. Let
+$P(n)=\sum_{i=0}^{d}\alpha_i n^i$ have fixed degree
+bound. Suppose
+\[
+                  \|P(n)\|_{\T}\le M^{-1}
+       \qquad\text{for positive probability of }n=(q-c)/R,
+\]
+where $M$ dominates every fixed power of $\log S$.
+Then there is a bounded positive integer $l$ such that
+\begin{equation}\label{eq:gridcriticalrec}
+              \|l\alpha_i\|_{\T}\ll 1/(M T^i)
+                                  \qquad (0\le i\le d).
+\end{equation}
+The constants depend on the positive probability bound,
+the point-mass constant and $d$ only.
+
+\begin{proof}
+There are at least inverse logarithmic power density
+many such $n$ among $[1,2T]$. By \GT, Proposition 2.3,
+including the constant coefficient and clearing
+bounded factorials, we have
+\[
+             P(n)=A(n)/b+E(n),
+\quad b\le B,\quad A\in\Z[n],\quad
+    |[n^i] E|\le B/(M T^i)
+\]
+with $B$ a fixed power of $\log S$ and the coefficients
+of $A$ primitive together with $b$. On the good set
+we must have $b\mid A(n)$ and $|E(n)|\le M^{-1}$.
+Each residue class modulo $b$ has probability
+$O(1/\varphi(b))$ by Brun--Titchmarsh at modulus
+$Rb$, since $\varphi(Rb)\ge\varphi(R)\varphi(b)$.
+A class not reduced for $q$ is empty for large $S$.
+
+For $d\ge1$ the number of roots of $A$ modulo $b$
+is $O_{d,\epsilon}(b^{1-\kappa+\epsilon})$ for some
+$\kappa=\kappa(d)>0$. Indeed for each $p^e\Vert b$,
+$d+1$ roots in distinct classes modulo
+$p^{\lceil e/\binom{d+1}{2}\rceil}$ would give a
+Vandermonde determinant not divisible by $p^e$,
+whereas the adjugate identity and some coefficient
+prime to $p$ require divisibility. Multiply the bounds
+over the primes. The case $d=0$ forces $b=1$.
+Thus $b$ is bounded, since $\varphi(b)\gg_\epsilon
+b^{1-\epsilon}$. Finally every fixed-length fraction
+$\delta T$ of the range of $n$ has probability
+$O(\delta)$ in the limit by Brun--Titchmarsh at
+modulus $R$. Choose $d+1$ good points separated
+by $\gg T$ and interpolate $E$ at them. This proves
+\eqref{eq:gridcriticalrec} with $l=b$.
+\end{proof}
+
+\subsection{Homogeneous descent on two digit pairs}
+
+We next analyze a bounded-complexity nilsequence
+on the two integer coordinates, considered as a
+function of $X=(u,a),Y=(v,b)$ via the digit formulas.
+Its polynomial orbit is still of bounded degree in
+these four variables. Use a connected simply connected
+nilpotent Lie group $G$ with rational lattice $\Gamma$.
+After taking a subsequence we may use the same group
+and filtration throughout, and uniformly Lipschitz
+tests. We give the reduction for any bounded-degree
+polynomial orbit in $X,Y$.
+
+Write $\mathfrak p$ for the Lie algebra of based
+polynomial maps $P(X,Y)$ into $\mathfrak g$, with
+coefficients of total degree $d$ in filtration
+level $\mathfrak g_d$ and zero constant term. One
+can stretch the filtration if necessary. The bracket
+is pointwise and the exponential is pointwise, by
+the finite Baker--Campbell--Hausdorff formula. This
+algebra is rational with the two gradings
+\[
+        (d,b')=(\text{total degree},\ 
+                          \text{total degree in }a,b),\qquad
+                   M_{d,b'}=R^d T^{b'}.
+\]
+We remove the initial constant on the left, having
+first made it bounded by constant right translation
+in the lattice.
+
+After passing to a subsequence the based orbit is
+\begin{equation}\label{eq:gridcriticalfactor}
+               g=\epsilon\, h\,\gamma,\quad
+                     \log h\in\mathfrak h
+\end{equation}
+for a fixed rational bigraded Lie subalgebra
+$\mathfrak h\subset\mathfrak p$. The logarithm of
+$\epsilon$ has coefficients $O(1/M_{d,b'})$ at every
+bidegree. The logarithm of $\gamma$ has rational
+coefficients of bounded denominator. For every
+nonzero rational linear form $l$ on $\mathfrak h_{d,b'}$
+vanishing on its intersection with $[\mathfrak h,\mathfrak h]$
+one has
+\begin{equation}\label{eq:gridcriticalirr}
+       M_{d,b'}\|l((\log h)_{d,b'})\|_{\T}\to\infty .
+\end{equation}
+Indeed start with $\mathfrak p$. If this last property
+fails along a subsequence, extend the offending $l$ by
+zero on other bidegrees and take a rational vector
+$W$ of its bidegree with $l(W)=1$. Write the value
+of $l$ as $n+\delta$ with integer $n$ and
+$\delta=O(1/M_{d,b'})$. Remove $\exp(\delta W)$ on
+the left and $\exp(nW)$ on the right. The remaining
+element is in the group of $\ker l$, since $l$ kills
+brackets. Continue in that smaller algebra. The bounds
+on the accumulated factors are preserved because
+weights multiply under brackets, and the dimension
+drops at every step.
+
+On integer arguments $\gamma(X,Y)\Gamma$ takes
+values in a fixed finite set of rational cosets
+and is periodic modulo a bounded integer. Indeed
+the group operations in rational Mal'cev coordinates
+are fixed rational polynomials. Clearing bounded
+denominators in the coordinates of
+$\gamma(\mathbf z)^{-1}\gamma(\mathbf z+Q\mathbf n)$
+puts them in the lattice for a sufficiently divisible
+fixed $Q$. We may therefore work on residue classes
+of $X,Y$ and with a fixed finite-cover lattice,
+by intersecting the conjugates of $\Gamma$ by the
+finitely many right translates. These are commensurable
+rational lattices by the same denominator argument.
+The left factor in \eqref{eq:gridcriticalfactor}
+is uniformly Lipschitz in $u/R,v/R,a/S,b/S$ on
+bounded boxes. Approximate it by constants on a
+finite partition into rectangles. We are left with
+bounded continuous tests of $h(X,Y)$ on a fixed
+nilmanifold, with separate coordinate restrictions
+to boxes and congruences.
+

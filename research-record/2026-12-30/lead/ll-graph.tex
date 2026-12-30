@@ -1,0 +1,75 @@
+% 2026-12-30. A short graph form of Balog--Szemeredi--Gowers.
+\section{A graph with few differences}
+
+\begin{lemma}\label{lem:llgraph}
+Under the conclusion of Lemma~\ref{lem:llresample},
+for each such $M,x$ there is a set $I\subset[M]$
+of size at least $c M$, with $S_u x\in C$ for
+$u\in I$, such that the graph
+\[
+            \Gamma=\{(u,A_u):u\in I\}\subset\Z\times (L/G)
+\]
+satisfies $|\Gamma-\Gamma|\le K|\Gamma|$, for
+$c>0,K<\infty$ depending only on $\delta$. In
+particular for any fixed positive integers $p,q$
+the set
+\begin{equation}\label{eq:llvertical}
+         \{q A_{p t}-p A_{q t}:pt,qt\in I\}
+\end{equation}
+has size at most $K^{p+q+1}$.
+\end{lemma}
+
+\begin{proof}
+Here is the graph argument for the first assertion.
+Use the successful pairs as a bipartite graph.
+There is a set of at least $cM$ first vertices in
+which any two are connected by $\gg_\delta M^3$
+walks of length four. In fact call an ordered
+pair bad if it has fewer than $\eta M$ common
+neighbours. The neighbourhood of a random second
+vertex has mean size at least $\delta M/5$ and
+contains at most $\eta M^2$ bad pairs in expectation.
+With probability bounded below in terms of $\delta$
+it has at least $\delta M/10$ vertices. For sufficiently
+small $\eta=\eta(\delta)>0$ choose such a neighbourhood
+of size $h$ with fewer than $h^2/100$ bad pairs.
+Discard vertices having more than $h/4$ bad
+partners there. For any two remaining vertices
+at least $h/2$ possible middle vertices are good
+with both, giving the walks claimed.
+
+Write $\mathcal D=\{(w,D_w):|w|\le3M\}$. For a
+walk $u,v,z,v',u'$ we have
+\[
+ (u,A_u)-(u',A_{u'})
+        =D^*_{u+v}-D^*_{z+v}+D^*_{z+v'}-D^*_{u'+v'},
+                 \qquad D^*_w=(w,D_w).
+\]
+For fixed endpoints the four indices determine
+the walk. Thus every difference has $\gg_\delta M^3$
+representations and there are at most $|\mathcal D|^4$
+ordered quadruples in total. This proves the first
+assertion.
+
+For completeness, $|a\Gamma-b\Gamma|\le
+K^{a+b}|\Gamma|$ for positive integers $a,b$,
+where the multiples denote iterated sumsets. To
+see this, choose nonempty $U\subset\Gamma$ minimizing
+$|U-\Gamma|/|U|=\kappa\le K$. For every finite $V$
+we have $|U+V-\Gamma|\le\kappa|U+V|$. Add the
+translates $U+v$ one at a time. If $U_0+v$ is
+the old part of such a translate, at least
+$|U_0-\Gamma|\ge\kappa|U_0|$ of its expanded
+translate has already been counted. This proves
+the bound and gives $|U-a\Gamma|\le K^a|U|$
+by iteration. Fix one representation $a'-b'$
+of each difference in $a\Gamma-b\Gamma$. The
+map sending the difference and $u\in U$ to
+$(u-a',u-b')$ is injective, giving the claimed
+estimate. Every value in \eqref{eq:llvertical}
+is the second coordinate of an element with
+first coordinate zero in $q\Gamma-p\Gamma$.
+Adding the graph to these vertical elements gives
+disjoint translates of it inside
+$(q+1)\Gamma-p\Gamma$. This proves the last bound.
+\end{proof}
