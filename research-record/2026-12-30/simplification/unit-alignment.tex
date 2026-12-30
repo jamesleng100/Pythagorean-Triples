@@ -1,0 +1,369 @@
+% 2026-12-30 02:27 UTC. Standalone note.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\T}{\mathbb T}
+\setlength{\emergencystretch}{2em}
+\title{Alignment over an arbitrary base by counting exceptional slopes}
+\author{Research note}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give an inverse test for conditional Pythagorean correlations
+of affine systems whose square-normalized action on dual groups
+permutes basis vectors with weights in a multiplicative group of
+finite rational rank in characteristic zero. The base, the permutations,
+the exponents of the weights and the affine translations can be
+arbitrary. The input is a height bound for two-variable $S$-unit
+equations. The same argument applies if the number of possible
+normalized labels grows sufficiently slowly, or if their coordinate
+values satisfy a suitable variant of the group condition.
+\end{abstract}
+
+\section{Exceptional slopes}
+
+Use the uniform law $\Prob_N$ on $1\le n<m\le N$ and put
+\[
+  P_1=2mn,\qquad P_2=m^2-n^2,\qquad P_3=m^2+n^2,\qquad
+  s=P_1/P_3,\quad t=P_2/P_3 .
+\]
+Thus $s^2+t^2=1$ and each of $s,t,s/t$ determines $n/m$.
+We call a solution of
+\[
+                    s^2a+t^2b+c=0
+\]
+in a rational vector space \emph{aligned} if $a=b=-c$.
+
+\begin{lemma}\label{lem:count}
+A set of $K\ge1$ slopes has probability $O(\sqrt K/N)$.
+\end{lemma}
+\begin{proof}
+In lowest terms each slope of denominator $d$ has at most $N/d$
+representatives. The denominators $d\le\sqrt K$ thus contribute
+at most $N\sqrt K$ in total, and the others at most $NK/\sqrt K$.
+\end{proof}
+
+\begin{theorem}\label{thm:unit}
+Let $F$ be any field of characteristic zero and
+$\Gamma\le F^\times$ of finite rational rank. Thus there
+are finitely many generators in $\Gamma$ such that every
+element has a positive power in the group they generate.
+There is a set of $O_\Gamma((1+\log N)^C)$ slopes, with $C$
+depending only on the chosen generators, outside which
+\[
+ s^2a+t^2b+c=0,\qquad a,b,c\in\Gamma\cup\{0\}
+       \quad\Longrightarrow\quad a=b=-c .
+\]
+The exceptional set works simultaneously for all three entries.
+The same conclusion holds for vectors of arbitrary length, even
+infinite, with each coordinate in $\Gamma\cup\{0\}$.
+\end{theorem}
+\begin{proof}
+Include $-1$ in $\Gamma$.
+
+\smallskip
+\emph{The finitely generated case over a number field.}
+Take a finite set $S$ of places of $F$
+containing the archimedean places and the supports of the
+generators. Write $H$ for the absolute multiplicative Weil height.
+For nonzero $a,b,c$ set $x=-a/c$ and $y=-b/c$. These are $S$-units,
+and $s^2x+t^2y=1$. The coefficient heights are at most $4N^4$.
+The theorem of Bugeaud and Gy\H ory~\cite[p.~68, (2)]{BG}
+gives
+\[
+              \max(\log H(x),\log H(y))\ll_{F,S}1+\log N .
+\]
+For fixed $F,S$ the number of $S$-units of logarithmic height
+at most $L$ is $O_{F,S}((1+L)^{|S|-1})$. This follows from the
+lattice of logarithms of $S$-units and its finite kernel, since
+the product formula bounds every coordinate by $O_F(L)$.
+Each pair $x\ne y$ recovers $s^2=(1-y)/(x-y)$ and hence the slope.
+For $x=y$ both must equal one. With exactly two nonzero entries,
+one of $s^2,t^2,s^2/t^2$ is an $S$-unit of height at most $4N^4$,
+which gives the same counting bound. A single nonzero entry
+is impossible.
+
+\smallskip
+\emph{Allowing radicals over a number field.}
+Fix a number field $K$, and let $\Gamma$ consist of elements
+of $\overline{\Q}^\times$ each having a positive power in
+$\mathcal O_{K,S}^\times$. To handle the two-entry case,
+any rational number with such a power is already an $S$-unit.
+In the three-entry case embed $\overline{\Q}$ in $\mathbb C$
+and consider the orbit of $(x,y)$ over $K$. All conjugates
+have the same absolute values as $x,y$, respectively.
+Since $s^2 x+t^2 y=1$, the point $s^2x$ lies on circles of
+fixed radii with distinct centres $0,1$. Thus
+$[K(x,y):K]\le2$. Every conjugate $x'$ of $x$ over $K$
+belongs to $K(x,y)$, and $x'/x$ is a root of unity of
+degree at most $2[K:\Q]$. The same is true for $y$. Killing
+all roots of unity of bounded degree by a common integer $D$
+gives $x^D,y^D\in\mathcal O_{K,S}^\times$.
+Adjoin $D$th roots of a finite generating set of this unit
+group and all $D$th roots of unity. The resulting fixed number
+field contains $x,y$, which are units away from the places
+above $S$. The preceding count applies.
+
+\smallskip
+\emph{Specialization.}
+Write $\Gamma_0$ for the finitely generated subgroup in the
+hypothesis, enlarged by $-1$, and $A=\Q[\Gamma_0]$.
+There are finitely many specializations $A\to\overline{\Q}$
+jointly injective on $\Gamma_0$. Indeed for any non-torsion
+$g\in\Gamma_0$ we can specialize it to a non-torsion number.
+For algebraic $g$ every specialization has this property.
+Otherwise begin a transcendence basis of $\operatorname{Frac}A$
+over $\Q$ with $g$. For either choice of basis, after inverting
+a nonzero polynomial in its entries, adjoining the generators
+and their inverses gives a finite integral extension of the
+localized polynomial ring, by clearing the denominators of
+their monic equations. Specialize the basis to rationals
+avoiding the polynomial's zeros, taking $g>1$ in the
+transcendental case. Extend the specialization by lying over.
+Starting with one specialization and repeating on a non-torsion
+element of the common kernel drops the rank strictly each time.
+Torsion is preserved since the specialization is injective on
+each number field contained in $A$.
+
+Each specialization extends to $A[a,b,c]$ by integrality.
+Its images of the nonzero entries lie in the radical group
+of the preceding paragraph for a fixed $K,S$ depending only
+on the images of the generators. Outside the union of the
+finitely many exceptional sets every specialized triple aligns.
+Take a common positive power of the nonzero entries in
+$\Gamma_0$. Joint injectivity shows that any ratio required
+to equal one by alignment has this power equal to one.
+It is therefore a root of unity and is itself one, since
+specialization preserves its order. Nonzero entries remain
+nonzero under specialization because their powers are units.
+Finally the same exceptional set applies to every coordinate,
+giving the vector assertion.
+\end{proof}
+
+\begin{remark}\label{rem:growing}
+There is a version for changing rational groups. Let $L=\log N$.
+At each $N$ allow $N^{o(1)}$ different sets of at most $L^{1/3}$
+rational primes $\le\exp(L^{1/3})$. For each set allow
+$N^{o(1)}$ prescribed triples of nonzero rational multipliers,
+each of logarithmic height at most a fixed power of $1+L$,
+applied respectively
+to the three entries. Each nonzero entry, before the multiplier,
+must be supported on this common set of primes. The conclusion
+still holds outside $N^{o(1)}$ slopes, uniformly in these choices.
+Indeed move the multipliers to the coefficients of the unit
+equation. In the bound of Bugeaud and Gy\H ory, with $F=\Q$,
+the factor multiplying the logarithmic height of the coefficients
+is at most $\exp(O(L^{1/3}\log(2L)))$. Here the $S$-regulator
+is the product of the logarithms of the primes, the largest
+prime is at most $\exp(L^{1/3})$, and the remaining explicit
+factor contributes at most $\exp(O(|S|\log(2|S|)))$.
+Counting the possible
+prime exponents gives $N^{o(1)}$ possibilities, also in the
+two-entry case. The trivial group can be treated directly.
+\end{remark}
+
+\section{Normalized transport}
+
+Let $D=\Q_{>0}$ and let $(B,\beta,T)$ be a probability $D$-system.
+Use a measurable field of countable rational vector spaces $V_b$
+with linear pullback maps
+\[
+ h(q,b):V_{T_qb}\longrightarrow V_b,\qquad
+ h(qr,b)=h(q,b)h(r,T_qb).
+\]
+On sections put $U_qv(b)=h(q,b)v(T_qb)$ and $R_q=q^{-2}U_q$.
+The countability hypothesis permits measurable enumeration.
+Consider the exact equation
+\begin{equation}\label{eq:actual}
+ U_{P_1}v_1+U_{P_2}v_2+U_{P_3}v_3=0 .
+\end{equation}
+Its alignment means $R_{P_1}v_1=R_{P_2}v_2=-R_{P_3}v_3$.
+
+\begin{proposition}\label{prop:align}
+For three fixed sections suppose that, with arbitrarily small
+loss in $\Prob_N\times\beta$ in the limit superior, at least one
+of the following two conditions holds on the retained samples.
+Write $a=R_sv_1(b)$, $d=R_tv_2(b)$ and $c=v_3(b)$ after using
+$T_{P_3}b$ as the new base variable.
+\begin{enumerate}
+\item For each base point the pair $(a,d)$ lies in a list of
+$o(N^2)$ possibilities depending on $b,N$ only, with a uniform
+size bound.
+\item In a rational-linear embedding of the target fibre into
+a product of copies of a characteristic-zero field, every
+coordinate of $a,d,c$ belongs to $\Gamma\cup\{0\}$ with
+a fixed multiplicative group of finite rational rank as above.
+\end{enumerate}
+Then the probability of an unaligned solution of \eqref{eq:actual}
+tends to zero. The embeddings and the data may depend on the
+tolerance. In the second condition one may also use the
+changing groups of Remark~\ref{rem:growing}.
+\end{proposition}
+\begin{proof}
+Pull \eqref{eq:actual} back by the inverse of the third transport.
+The resulting equation is $s^2a+t^2d+c=0$. In the first case,
+at fixed $b$ each pair with $a\ne d$ determines at most one
+slope. Equality $a=d$ forces alignment. Apply Lemma~\ref{lem:count}.
+In the second case use Theorem~\ref{thm:unit} and the same lemma.
+The change of base preserves the product law. Let the loss
+tend to zero.
+\end{proof}
+
+\begin{corollary}\label{cor:monomial}
+Assume the fibres are rational-linearly embedded in countable
+direct sums of copies of a countable characteristic-zero
+field. Suppose normalized
+transport is the restriction of a permutation of coordinates
+followed by coordinatewise multiplication by elements of a
+fixed group $\Gamma$ of finite rational rank in the multiplicative group
+of the field. Then Proposition~\ref{prop:align} applies to every
+triple of sections. There is no upper bound on the size of
+the permutations or on the exponents of the multipliers.
+\end{corollary}
+\begin{proof}
+Each input section has finite support at almost every point.
+Outside an event of arbitrarily small measure, all its nonzero
+entries belong to a fixed finite list in the number field,
+by countability. This truncation still works in the three
+shifted marginals. Enlarge $\Gamma$ by the nonzero entries
+of the three lists. Condition 2 now applies.
+\end{proof}
+
+\begin{remark}
+The first condition also follows from a word length estimate.
+Suppose the normalized transport matrices belong almost surely
+to a fixed finitely generated group of polynomial growth,
+with at most $C(1+L)^d$ elements of word length $\le L$,
+where $d>0$. If the two lengths at $s,t$ divided by $N^{1/d}$
+tend to zero in probability, truncate both to a common
+$o(N^{1/d})$ bound before truncating the inputs to fixed lists.
+This includes arbitrary base dependence of the matrices.
+\end{remark}
+
+\section{A conditional inverse theorem}
+
+Let $X\to B$ be an extension by compact connected metrizable
+abelian groups with conditional Haar measure. The transformations
+between fibres are affine automorphisms, and $M_b$ denotes the
+character group of the fibre. On rationalizing $M_b$ we have
+the field $V_b=M_b\otimes\Q$ with the pullback transport above,
+using the linear part of the action. Write $\chi_v$ for the
+character associated to a section of $M_b$ and
+$f_v(b)=\E(f\overline{\chi_v}\mid B)(b)$.
+For each ordered triple $f_1,f_2,f_3$ of bounded tests consider
+the error measured by
+\begin{equation}\label{eq:measure}
+ \E_N\left\|\E\left(\prod_{l=1}^3 T_{P_l}f_l\mid B\right)\right\|_2^2 .
+\end{equation}
+Write $\epsilon_1=\epsilon_2=1$ and $\epsilon_3=-1$.
+
+\begin{theorem}\label{thm:inverse}
+Suppose the conclusion of Proposition~\ref{prop:align} holds
+for every triple of sections, as in Corollary~\ref{cor:monomial}.
+Fix a position $i$. For bounded $f_i=f$, expression
+\eqref{eq:measure} tends to zero against all bounded partners
+if and only if the following condition holds for every section
+$v$ of $M_b$ and every pair of finite lists $F_j$ of sections
+of $M_b$ in the remaining positions.
+
+Draw $b_i$ with law $\beta$, independently of the triangle.
+Put $b_j=T_{P_j/P_i}b_i$. The event
+\[
+ f_v(b_i)\ne0,\qquad
+ \epsilon_i\epsilon_j
+ (P_i/P_j)^{-2}h(P_i/P_j,b_j)v(b_i)
+       \in \{w(b_j):w\in F_j\}\qquad(j\ne i)
+\]
+must have probability tending to zero. Thus arbitrary
+translations in the affine action leave this test unchanged.
+\end{theorem}
+\begin{proof}
+Fix character sections in the partner positions. On a given
+sample the absolute conditional integral is the modulus of one
+coefficient of $f$ at $b_i$. Indeed the sum of the two partner
+labels, transported back to the common fibre and negated,
+determines a unique label in the $i$th fibre. The affine
+translations multiply this integral by a scalar of modulus one.
+For each fixed $v$ the event that this label equals $v(b_i)$ is
+\eqref{eq:actual}, which differs by a negligible event from
+alignment. Transporting the alignment identities to $b_j$
+gives the displayed test.
+
+A failure of the test leaves, on a subsequence, a fixed pair
+of partners with positive probability of a hit where
+$|f_v|\ge\eta$ for some $\eta>0$. This uses the finite lists
+and the fixed marginal at $b_i$. Hence \eqref{eq:measure}
+does not tend to zero. Conversely, enumerate the characters
+in each fibre measurably and approximate $f$ in $L^2$ by the
+first finitely many terms of its Fourier expansion, using only
+defined entries. The test gives vanishing for each retained
+term against fixed character partners, also with bounded
+base coefficients. For the remainder use the $L^2$ contraction
+of conditional expectation, invariance and the fixed supremum
+bounds on the two partners. Approximate arbitrary bounded
+partners in turn by their finite expansions, holding the other
+tests fixed at each step. Each finite expansion is bounded,
+so the same estimate applies. This proves the equivalence.
+\end{proof}
+
+\begin{proposition}
+Under Corollary~\ref{cor:monomial} one also has relative
+mixing in the following sense. For independent triangle
+samples $r=P_1/P_2$ and $r'$ at the same size,
+\[
+ \E_{r,r'}\big\|\E(T_rf\,T_{r'}g\mid B)\big\|_2^2\longrightarrow0
+       \qquad\text{if }\E(f\mid B)=0
+\]
+for all bounded $f,g$. The same holds for $r'=1$ with $r$
+any ratio of distinct $P_i$.
+\end{proposition}
+\begin{proof}
+Use the same truncations as before. A surviving character
+pair requires $(r/r')^2$ to be a ratio of two nonzero
+normalized coordinate values up to sign. These values lie
+in a fixed group $\Gamma$ of finite rational rank. Its
+intersection with $\Q^\times$ is supported on a fixed
+finite set of primes. Indeed the prime-exponent vectors of
+this intersection span a finite-dimensional rational space,
+and a basis has finite combined support. The height of the
+ratio squared is $O(N^8)$. There are therefore at most
+polylogarithmically many possible ratios, and on fixing
+$r'$ each determines at most one slope for the first sample.
+Lemma~\ref{lem:count} gives the result.
+\end{proof}
+
+\begin{remark}
+If one only knows that the normalized matrices belong to a
+finitely generated linear group, the coordinate hypothesis
+can fail. Even on the two dimensional space with basis
+$e_1,e_2$, the powers of the shear $e_2\mapsto e_2+e_1$
+can send $e_2$ to $a=e_2+P_2^2e_1$ and $d=e_2-P_1^2e_1$.
+These give $s^2a+t^2d-e_2=0$ for every sample with no alignment.
+This example concerns the possible matrix values. It supplies
+no cocycle realizing the two assignments simultaneously.
+Thus the recurrence and compatibility of different times would
+have to enter a proof for such an unrestricted collection of
+matrices. Also, the conditional test above concerns the
+squared modulus before averaging and does not detect cancellation
+in the signed scalar average.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{BG} Y.~Bugeaud and K.~Gy\H ory,
+\href{https://matwbn.icm.edu.pl/ksiazki/aa/aa74/aa7416.pdf}
+{Bounds for the solutions of unit equations},
+\emph{Acta Arithmetica} \textbf{74} (1996), 67--80.
+\end{thebibliography}
+\end{document}
