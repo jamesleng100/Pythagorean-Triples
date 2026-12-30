@@ -1,0 +1,2096 @@
+% Standalone research draft, December 2026. Prepared with OpenAI Codex.
+% Layout adapted from Partition regularity of Pythagorean triples,
+% communicated by James Leng, https://hexagonmath.org/2612.11841v2
+% CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+% New manuscript. This file is not the posted Hexagon submission.
+
+\documentclass[11pt,a4paper,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,textwidth=160mm,top=25mm,bottom=27mm,headheight=14pt,headsep=12pt]{geometry}
+\usepackage{amssymb,mathrsfs,microtype}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\newcommand{\drafttitle}{Three-colour partition regularity of Pythagorean triples}
+\hypersetup{hidelinks,pdftitle={\drafttitle},
+ pdfauthor={James Leng (contributor)},
+ pdfsubject={Research draft prepared with OpenAI Codex, December 2026}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\setlist{itemsep=0.15em,topsep=0.35em}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{1.5em}
+
+\title[Pythagorean triples in three colours]{Three-colour partition regularity\\of Pythagorean triples}
+\dedicatory{\normalsize\itshape Communicated by James Leng}
+\date{December 2026. Research draft prepared with OpenAI Codex. Independent review pending}
+
+\begin{document}
+\pagestyle{headings}
+
+\begin{abstract}
+We give a proof of three-colour partition regularity for the
+Pythagorean equation. The pair estimates in the two-colour argument
+are just strong enough to force an equality case. In a putative
+counterexample, a typical triple would use exactly two colours and
+each colour would have conditional probability one third. We use
+a simultaneous inverse theorem for triple correlations to compare
+the resulting colour functions on compact abelian groups.
+Four rational rotations exclude finite groups. In the infinite
+case a phase of perfect correlation gives a contradiction.
+\end{abstract}
+\maketitle
+
+\tableofcontents
+\medskip
+
+\section{Introduction}
+Does every colouring of the positive integers with three colours
+contain a monochromatic right triangle with integral sides?
+We prove the following recurrence statement. Let
+$D=\mathbb Q_{>0}^{\times}$, let $\mathbb E_N$ denote the uniform
+average over $1\le n<m\le N$ and write
+\[
+ P_1=2mn,\qquad P_2=m^2-n^2,\qquad P_3=m^2+n^2.
+\]
+
+\begin{theorem}\label{thm:threeproof}
+For every $C:\mathbb N\to\{0,1,2\}$ there exist positive integers
+$x,y,z$ with
+\[
+        x^2+y^2=z^2,\qquad C(x)=C(y)=C(z).
+\]
+More generally, for every probability-preserving action of $D$
+on $(X,\mu)$ and every measurable $C:X\to\{0,1,2\}$,
+\begin{equation}\label{eq:threemean}
+ \liminf_{N\to\infty}\mathbb E_N
+ \mu\{x:C(T_{P_1}x)=C(T_{P_2}x)=C(T_{P_3}x)\}>0.
+\end{equation}
+\end{theorem}
+
+Heule, Kullmann and Marek~\cite{HKM} established the sharp
+two-colour threshold $7825$. The arguments of Leng~\cite{Leng}
+and Wesley~\cite{Wesley} exploit the fact that a nonmonochromatic
+two-colour triple contains exactly one equal pair.
+With a third colour, the triple may instead have no equal pair.
+For any three entries, if $M$ denotes the monochromatic event
+and $R$ the event of three distinct colours, then
+\[
+       \#\{\text{equal pairs}\}-1=2{\bf1}_M-{\bf1}_R .
+\]
+For three independent uniform colours the left side has mean zero.
+This is the threshold at which the pair bounds of
+Frantzikinakis, Klurman and Moreira~\cite{FKM,FKM2} and the common
+weights of Leng become useful. After averaging, the left side is
+nonnegative. If $M$ disappears, so does $R$. Moreover the three
+colour indicators are balanced even after conditioning on an
+appropriate factor. For $r>3$ uniform colours the corresponding
+mean is $3/r-1<0$, so this step is specific to three colours.
+
+Theorem~\ref{thm:representation} gives a common family of orthogonal
+phase lines for several limiting averages. The proof uses
+sated extensions as in Austin~\cite{Austin} and the operator
+argument in the work on Rokhlin's problem~\cite{OAI}.
+For three colours the equality case lets us recover a compact
+group from the colours themselves. Lemma~\ref{lem:coset}
+describes the possibilities. The two uses of the rotations in
+Lemma~\ref{lem:cycle} are quite different. In a finite group, a
+bounded number of labels would determine arbitrarily many
+pairwise independent labels. In an infinite group, the rotations
+classify a phase whose product is constant on the limiting triples.
+
+\section{AI use and methodology}
+James Leng asked OpenAI Codex for a proof via an inverse theorem
+for multiplicative averages. This version combines the simplified
+prime weights and relative mixing argument with the equality case
+for three colours. All arguments from this project that are used
+below are included here. The
+\href{https://github.com/jamesleng100/Pythagorean-Triples}{project repository}
+records the drafts and internal checks. This draft awaits independent
+mathematical review.
+
+\section{A perfect-correlation inverse theorem}\label{sec:exact}
+
+Use the multiplicative group $D=\mathbb Q_{>0}$ and write $[r]$ for
+dilation by $|r|$ when $r\in\mathbb Q^\times$. The target of a phase
+can be $\mathbb T=\mathbb R/\mathbb Z$ in additive notation. Here we
+can allow arbitrary abelian groups, including groups with torsion.
+
+\begin{theorem}[Asymptotic equality]\label{thm:asymexact}
+Let $D$ act by isometric automorphisms on an abelian group $L$ with
+a bounded translation-invariant metric $d$. Suppose $F,G,H\in L$ satisfy
+\begin{equation}\label{eq:perfectlim}
+ \liminf_N\mathbb E_N d([P_1]F+[P_2]G,[P_3]H)=0.
+\end{equation}
+Then $[a]F+[b]G=[c]H$ for \emph{every} positive rational
+Pythagorean triple. More precisely, there are invariant $\alpha,\beta$
+and an additive $\ell:\mathbb Q\to L$ with
+$[q]\ell(s)=\ell(q^2s)$ such that
+$F=\alpha+\ell(1)$, $G=\beta+\ell(1)$ and $H=\alpha+\beta+\ell(1)$.
+\end{theorem}
+
+The proof uses an identity on four rational
+rotations. The key point is to compare a rotation to its reflection
+before taking differences in the slope variable.
+
+\subsection{Formal dilation identities}
+Let $u,v$ be indeterminates. In the group ring over $\mathbb Z$ of
+$\mathbb Q(u,v)^\times/\{\pm1\}$, denote the monomial of a nonzero
+rational function $r$ by $[r]$, so $[r][s]=[rs]$.
+Take the free module with generators $F,G,H$ and impose
+\begin{equation}\label{eq:formal}
+ [2AB]F+[(A+B)(A-B)]G=[A^2+B^2]H
+\end{equation}
+for all linearly independent rational linear forms $A,B$ in $u,v$.
+Denote this quotient module by $\mathcal V$. Any identity here is a
+finite integer combination of the displayed relations multiplied by
+monomials. Substituting $A+B,A-B$ and dividing by $[2]$ shows that
+the relations also hold with $F,G$ interchanged.
+
+We say that a function on $\mathbb Q$ with values in an abelian group
+is polynomial of degree at most $k$ if
+$(S_h-1)^{k+1}$ annihilates it for every $h\in\mathbb Q$, where
+$S_h f(t)=f(t+h)$. This also gives vanishing of mixed differences
+of order $k+1$, since finitely many rational increments are integral
+multiples of a common increment.
+
+\begin{lemma}[A cycle of four rotations]\label{lem:cycle}
+There is an absolute $k$ such that for any independent forms $A,B$
+and $V=F,G$ the function
+\[
+ t\longmapsto [A+tB]V\quad(t\in\mathbb Q)
+\]
+is polynomial of degree at most $k$ in $\mathcal V$.
+\end{lemma}
+\begin{proof}
+Put $A_t=A+tB$. For $d>0$ rational introduce functions of $t$
+\[
+ X_V(t)=[A_t B]V,\qquad
+ Y_{V,d}(t)=\left[\frac{A_t^2-d^2B^2}{2d}\right]V,\qquad
+ Z_d(t)=\left[\frac{A_t^2+d^2B^2}{2d}\right]H .
+\]
+Take any positive rational triple $a^2+b^2=c^2$ and put
+\[
+ d=1/c,\quad h=a/(bc),\quad h'=b/(ac).
+\]
+For $(V,W)=(F,G)$ or $(G,F)$ one has
+\begin{align}
+ X_V(t)+Y_{W,1/c}(t)= Z_{1/c}(t)
+ &=Y_{V,1/b}(t+h)+Y_{W,1/a}(t-h')\notag\\
+ &=Y_{V,1/b}(t-h)+Y_{W,1/a}(t+h').\label{eq:rotation}
+\end{align}
+Indeed the first decomposition uses $A_t,dB$.
+For the second, put $s=(a+c)/b$ and use the two forms
+$A_t+s dB,s A_t-dB$, dividing the three indices by $2d(1+s^2)$.
+The identities $(s-s^{-1})/2=a/b$ and $(s+s^{-1})/2=c/b$
+give the two terms, with signs immaterial inside brackets.
+Reflecting $dB$ to $-dB$ gives the third decomposition.
+
+Write $D_h=S_h-S_{-h}$. Subtraction gives
+\begin{equation}\label{eq:sine}
+ D_hY_{V,1/b}=D_{h'}Y_{W,1/a}.
+\end{equation}
+Use successively the ordered triples
+\[
+ (15,20,25),\quad(20,48,52),\quad
+ (48,36,60),\quad(36,15,39),
+\]
+alternating the two generators at consecutive vertices of the cycle.
+By commutation of the shifts, the difference
+$\prod D_h-\prod D_{h'}$ kills $Y_{V,1/15}$ for either starting
+generator $V$. This involves no cancellation of a difference operator.
+All increments are multiples of $1/46800$ and their positive sums are
+$5699/46800$ and $5741/46800$, respectively. Hence, after multiplication
+by a shift and a sign, this operator is $P(S_{1/46800})$, where
+$P$ is a monic integer polynomial of degree $11482$ with constant
+coefficient a unit. The unequal sums ensure the two extreme coefficients
+cannot cancel.
+
+Scale all four triples by $1/(15d)$ to see that
+$P(S_{d/3120})Y_{V,d}=0$ for every positive rational $d$.
+Now use \eqref{eq:rotation} with $(a,b,c)$ proportional to $(3,4,5)$
+and $1/c=d$. The three indices of $Y$ are $d,5d/4,5d/3$.
+Consequently
+\begin{equation}\label{eq:unirec}
+ R(S_z)X_V=0\quad(z\in\mathbb Q_{>0}),\qquad
+ R(w)=P(w^{12})P(w^{15})P(w^{20}),
+\end{equation}
+by taking $z=d/(12\cdot3120)$.
+
+For completeness, such a recurrence at all rational scales implies
+polynomiality over \emph{any} abelian group. Put $k=\deg R$ and consider
+\[
+ \mathcal A=\mathbb Z[w,w^{-1}]/(R(w^j):j\ge1).
+\]
+Its additive group is finitely generated by at most $k$ elements by
+monicity and the unit constant term. On complexifying, each eigenvalue
+$\lambda$ of multiplication by $w$ satisfies $R(\lambda^j)=0$
+for every $j\ge1$, hence has order at most $k$. It follows that
+$(w^{k!}-1)^k$ belongs to the finite torsion subgroup of $\mathcal A$.
+Multiplication by $w$ has finite order on this subgroup. Taking $e$
+a common multiple of this order and $k!$ yields $(w^e-1)^{k+1}=0$
+in $\mathcal A$. Substitute $S_{h/e}$ for $w$ in this ideal identity
+and use \eqref{eq:unirec} for $h>0$. Negative increments follow by
+translation. Finally cancel $[B]$ from $X_V$. This proves the lemma.
+\end{proof}
+
+\subsection{From two independent forms to constant dilations}
+\begin{lemma}\label{lem:const}
+In $\mathcal V$ there are $D$-invariant $\alpha,\beta$ and an
+additive map $\ell:\mathbb Q\to\mathcal V$ with
+$[q]\ell(s)=\ell(q^2s)$ such that
+\[
+ [q]F=\alpha+\ell(q^2),\qquad [q]G=\beta+\ell(q^2)
+ \qquad(q\in D).
+\]
+All these values are in the subgroup generated by $[q]F,[q]G$,
+$q\in D$.
+\end{lemma}
+\begin{proof}
+For $V=F,G$ the function $r\mapsto [r]V$ on $\mathbb Q^\times$
+extends to a polynomial of degree $\le k$ on $\mathbb Q$. Indeed
+let $c_j=(-1)^{j-1}\binom{k+1}{j}$. By the vanishing difference
+of order $k+1$ in the direction $v$, for $r\ne0$,
+\begin{equation}\label{eq:interpol}
+ [r]V=[1/u]\sum_{j=1}^{k+1}c_j[ru+jv]V.
+\end{equation}
+The right side is polynomial in $r$ on the whole line by
+Lemma~\ref{lem:cycle}, now in the direction $u$. Its value at zero
+is $\sum_j c_j[j]V$ by the same difference rule on the extended line.
+Thus the extension only uses constant dilations. It is unique, since
+a polynomial vanishing away from zero vanishes at zero too.
+
+Recall that a polynomial $f:\mathbb Q\to L$ into any abelian group
+has a unique expression
+\[
+ f(r)=f(0)+\sum_{i=1}^k \ell_i(r^i)
+\]
+with additive maps $\ell_i:\mathbb Q\to L$. To see this, the top
+mixed difference is independent of the starting point and additive
+in every increment, by the difference product identity.
+A multiadditive map on $k$ copies of $\mathbb Q$ equals an additive
+map $D_0$ of the product. For instance, move integer factors between
+arguments using multiadditivity after passing to a common denominator.
+Subtract $D_0(r^k/k!)$ and induct, since its top mixed difference is
+$D_0$ of the product. This argument also gives uniqueness and uses
+division only in the domain. The space $\operatorname{Hom}(\mathbb Q,L)$
+is a rational vector space by precomposition with scalar multiplication.
+
+The extensions of $[r]F,[r]G$ are even. Hence only the even degrees
+can occur. Write these polynomials as
+\[
+ \alpha+\sum_{i\ge1}\ell_i(r^{2i}),\qquad
+ \beta+\sum_{i\ge1}\psi_i(r^{2i}).
+\]
+Uniqueness applied after a dilation $[q]$ gives invariance of the constants
+and $[q]\ell_i(s)=\ell_i(q^{2i}s)$, and similarly for $\psi_i$.
+
+We now compare two decompositions with the same norm. For rational
+$a>b>0$ put $\sigma=2ab/(a^2+b^2)$, $\tau=(a^2-b^2)/(a^2+b^2)$.
+Use the forms $u,tv$ in \eqref{eq:formal} for $t\ne0$ and compare with
+$au+btv,bu-atv$, dividing the latter indices by $a^2+b^2$.
+The $H$ terms cancel. Both sides of the remaining identity extend
+polynomially to $t=0$. Indeed an index which is a product of two
+linear factors can first be treated with separate parameters in the
+two factors. Each direction has degree at most $k$ by the cycle lemma
+and commutation. A factor which is a constant multiple of $t$ times
+$v$ uses the extension just constructed. The restriction to the
+diagonal has degree at most $2k$, by expanding
+$S_h^{(1)}S_h^{(2)}-1=(S_h^{(1)}-1)S_h^{(2)}+(S_h^{(2)}-1)$.
+The identity therefore persists at zero. It reads
+\[
+ [2uv]\alpha+[u^2]G=[\sigma u^2]F+[\tau u^2]G .
+\]
+Cancel $[u^2]$ and apply $[r]$ for $r\in D$. The first term
+$[2v/u]\alpha$ is fixed by every such dilation. Comparing coefficients
+of the resulting polynomials in $r$ gives
+\[
+ \sigma^{2i}\ell_i+\tau^{2i}\psi_i=\psi_i\qquad(i\ge1).
+\]
+Evenness allows comparison on the full rational line.
+Interchanging $\sigma,\tau$ is achieved by using $a+b,a-b$.
+Already $(\sigma,\tau)=(3/5,4/5)$ and its interchange give
+$\ell_i=\psi_i$, and $\sigma^{2i}+\tau^{2i}<1$ for $i>1$ eliminates
+all but the quadratic term. This proves the lemma.
+\end{proof}
+
+\subsection{Transfer to a limiting correlation}
+\begin{proof}[Proof of Theorem~\ref{thm:asymexact}]
+Take a subsequence along which the error in \eqref{eq:perfectlim}
+tends to zero. Every identity in Lemma~\ref{lem:const} involving
+constant dilations transfers to $L$. To verify this statement, fix
+a finite expression in the generators \eqref{eq:formal} for the
+identity. Substitute positive integers $m,n\le\delta N$ for $u,v$,
+where $\delta>0$ is sufficiently small for all the finitely many
+forms involved. Avoid zeros and poles of all the nonzero rational
+functions used, which removes $O(N)$ pairs by the polynomial root
+bound. Each pair of independent forms $A,B$ can be cleared to
+integral forms by a fixed common denominator. Take the absolute
+values of the two resulting integers and put the larger first.
+Outside the omitted pairs these are distinct positive numbers at
+most $N$, and the map has bounded multiplicity by independence.
+The discrepancy of the corresponding relation is therefore $o(1)$
+on average, since the common denominator, the signs and any extra
+dilation monomial have no effect on the distance. By the triangle
+inequality the same holds for the given finite combination. Its
+discrepancy involves only constant indices, so it is zero.
+
+More formally this gives a homomorphism from the subgroup of
+$\mathcal V$ generated by constant dilations of $F,G$ into $L$
+taking them to the prescribed elements. Thus Lemma~\ref{lem:const}
+gives the two claimed representations. They imply
+$[P_1]F+[P_2]G=[P_3](\alpha+\beta+\ell(1))$ at every fixed parameter
+pair. Isometry and \eqref{eq:perfectlim} give
+$H=\alpha+\beta+\ell(1)$.
+\end{proof}
+
+\section{A reduction for arbitrary multiplicative actions}\label{sec:mixed}
+
+From now on $[N]$ denotes $\{1,\ldots,N\}$.
+Let $D=\mathbb Q_{>0}$ act by invertible measure-preserving
+transformations on a standard probability space $(X,\mu)$. We write
+$T_q U(x)=U(T_q x)$. For positive $u>v$ write
+\[
+ P_1=2uv,\qquad P_2=u^2-v^2,\qquad P_3=u^2+v^2.
+\]
+Unless specified otherwise, $\mathbb E_N$ denotes the uniform average
+over $1\le n<m\le N$ and $u=m,\ v=n$. The coordinates of a test
+$(U_1,U_2,U_3)$ always correspond to $(P_1,P_2,P_3)$ in this order.
+We will also allow fixed \emph{grids and sectors}. Take
+$u=Qm+a,v=Qn+b$ with $Q\ge1$ and $a,b\ge0$ integral, and restrict
+$(m,n)\in[N]^2$ by $u>v$ and $u/v\in I$ for a fixed interval
+$I\subset(1,\infty)$ of positive length. Normalize to mass one.
+Write
+\begin{equation}\label{eq:avg}
+ \Lambda_N(U_1,U_2,U_3)=
+ \mathbb E_N\int T_{P_1} U_1\,T_{P_2}U_2\,T_{P_3}U_3\,d\mu .
+\end{equation}
+With the absolute value on the difference of squares, the full box
+off the diagonal gives the same average as the basic triangle, by symmetry.
+The ratio $P_i/P_k$ is independent of a common dilation of $u,v$.
+Likewise an extra common multiplier $k$ on $P_1,P_2,P_3$ has no effect
+in \eqref{eq:avg}.
+
+\subsection{Three spectral subspaces}
+The compact dual $\widehat D$ consists of the completely multiplicative
+phases $\xi$ on the positive integers, extended to $D$. Denote by
+$\mathscr P$ the subgroup of pretentious phases, i.e.\ those for which
+\begin{equation}\label{eq:pret}
+ \sum_{p\nmid d}\frac{|\xi(p)-\chi(p)p^{it}|^2}{p}<\infty
+\end{equation}
+for a Dirichlet character $\chi$ modulo $d$ and $t\in\mathbb R$.
+All phases outside $\mathscr P$ are aperiodic, meaning that their
+averages on each fixed arithmetic progression tend to zero, by
+the pretentiousness criterion~\cite[Proposition 4.1]{Fr}.
+Denote by $\mathscr F$ the subgroup
+where equality $\xi(p)=\chi(p)p^{it}$ holds outside a finite set of primes.
+These groups are Borel. For instance one can restrict $t$ to compact
+intervals and the sum to a bounded sublevel set, then project compact sets
+and take a countable union.
+
+Use $\sigma_U$ for the spectral measure of $U\in L^2(\mu)$, so that
+$\langle T_q U,U\rangle=\int \xi(q)\,d\sigma_U(\xi)$ with inner product
+linear in the first argument. Let $\mathcal P$ be the factor whose $L^2$
+space is the spectral subspace of $\mathscr P$. We recall the argument for this factor assertion
+(cf.~\cite[Proposition 5.4 and Corollary 5.5]{Fr}).
+Take $J=((1-\delta)N,N]\cap\mathbb N$, $0<\delta<1/2$.
+For $U\in L^2$, the spectral theorem gives
+\[
+ \tfrac12\mathbb E_{m,n\in J}
+   \|T_{M!m+1}U-T_{M!n+1}U\|_2^2
+  =\int (1-|\mathbb E_{n\in J}\xi(M!n+1)|^2)\,d\sigma_U(\xi).
+\]
+This tends to $\sigma_U(\widehat D\setminus\mathscr P)$ in
+successive $\limsup$ absolute error as $N,M\to\infty$ and
+then $\delta\downarrow0$. Indeed off $\mathscr P$ this is
+aperiodicity. On $\mathscr P$, for $M\ge d$, write
+$\xi(M!n+1)=(M!n+1)^{it}W_n$. By Lemma~\ref{lem:conc} below
+with $B=M$, $Q=M!$, $a=b=1$, $i=1$, the product $W_mW_n$
+is approximated by a constant in mean square on $[N]^2$.
+Hence $1-|\mathbb E_{[N]} W_n|^4$ tends to zero, and so does
+the variance of $W_n$ on $J$, at a cost at most $1/\delta$
+on restricting from $[N]$. The power has oscillation
+$O_t(\delta)$ on $J$. Integrate by successive reverse Fatou.
+The vanishing of the left side is preserved by Lipschitz
+truncations, conjugation and products of bounded tests.
+The bounded monotone class theorem now gives the factor.
+Similarly write $\mathcal F$ for the spectral
+subspace of $\mathscr F$ (the factor assertion is proved below).
+Finally define the closed subspace
+\[
+ L^2(\mathcal H)=
+ \bigoplus_{\gamma\mathscr P\in\widehat D/\mathscr P}
+ {\bf 1}_{\gamma\mathscr P}(T)L^2(\mu),
+\]
+where the summands are spectral subspaces. In other words $\sigma_U$
+is carried by countably many cosets of $\mathscr P$. The complementary
+condition $U\perp\mathcal H$ means
+\begin{equation}\label{eq:diffuse}
+ \sigma_U(\gamma\mathscr P)=0\quad\text{for every }\gamma\in\widehat D.
+\end{equation}
+We use no measurable selection of representatives in the quotient.
+The factor $\mathcal H$ contains both $\mathcal P$ and the Kronecker
+factor of the $D$-action.
+
+\begin{lemma}\label{lem:Hfactor}
+The subspace $L^2(\mathcal H)$ is the $L^2$ space of an invariant factor.
+Projection onto any one coset takes bounded functions to bounded functions
+with no increase in the essential supremum.
+\end{lemma}
+\begin{proof}
+On $X\times\mathbb S^1$ with independent Haar coordinate $z$ let
+$T_q z=\overline{\gamma(q)}z$. The $\mathcal P$-projection of $Uz$ in
+the extension equals $z$ times the projection of $U$ onto the coset
+$\gamma\mathscr P$, by the spectral theorem. This gives the bound.
+On the extension by two independent circles with twists $\gamma_1,\gamma_2$,
+two bounded functions in the respective cosets become $\mathcal P$-measurable
+after multiplication by the respective coordinates. Their product is still
+$\mathcal P$-measurable. Removing the coordinates shows that the original
+product lies in the coset $\gamma_1\gamma_2\mathscr P$.
+Thus the finite sums of bounded functions in single cosets form a
+unital self-adjoint algebra. The projection bound and truncation give
+density in the indicated closed sum. The monotone class theorem identifies
+this closure with the $L^2$ space of the generated factor.
+\end{proof}
+
+Write $U_{\mathcal B}=\mathbb E(U\mid\mathcal B)$ for any factor
+$\mathcal B$ and $U^\circ=U-U_{\mathcal H}$. We prove the following
+partial characteristic factor result.
+
+\begin{theorem}[Mixed terms]\label{thm:mixed}
+For any fixed grid and sector and any bounded functions,
+\[
+ \Lambda_N(U_1,U_2,U_3)
+ =
+ \Lambda_N((U_1)_{\mathcal P},(U_2)_{\mathcal P},(U_3)_{\mathcal P})
+ +\Lambda_N(U_1^\circ,U_2^\circ,U_3^\circ)+o(1).
+\]
+In particular if just one test belongs to $L^2(\mathcal H)$, the
+pretentious projections suffice. No ergodicity or finite generation is
+required.
+\end{theorem}
+
+\subsection{An elementary concentration estimate}\label{sec:concentration}
+We record details to handle also the varying grids in
+Section~\ref{sec:weighted}. Fix $\xi\in\mathscr P$ and $\chi,t,d$ as
+in \eqref{eq:pret}. At primes $p\nmid d$ write
+$\xi(p)=\chi(p)p^{it}\exp(i\theta_p)$ with $-\pi<\theta_p\le\pi$.
+For $B\ge\max(2,d)$ and $i=1,2,3$ set
+\[
+ \rho_1(p)=\rho_2(p)=2,\qquad
+ \rho_3(p)=1+\left(\frac{-1}{p}\right),\qquad
+ D_i(B,N)=\sum_{B<p\le N^{1/10}}\rho_i(p)\theta_p/p .
+\]
+Here and below $p$ always denotes a prime.
+
+\begin{lemma}\label{lem:conc}
+Suppose $Q$ has no prime divisor above $B$. For each fixed $Q,a,b$,
+on the full square $[N]^2$, omitting zero values, one has
+\[
+ \limsup_{N\to\infty}\mathbb E_{[N]^2}
+ \left|\exp\left(i\sum_{p>B}v_p(|P_i|)\theta_p\right)
+                 -\exp(iD_i(B,N))\right|^2
+ \ll \sum_{p>B}\frac{|\theta_p|^2}{p}+\frac1B .
+\]
+The implied constant is absolute, in particular independent of the fixed
+grid. We use the estimate in the order $N\to\infty$ first.
+\end{lemma}
+\begin{proof}
+For $B<p\le N^{1/10}$ put $I_p={\bf 1}_{p\mid P_i}$.
+The proportion of zeros modulo $p$ is
+$\delta_p=\rho_i(p)/p+O(p^{-2})$ by counting the distinct lines,
+or just the origin if $-1$ is a nonsquare in the norm case.
+A square of residues modulo $l$ with $(l,Q)=1$ has distribution
+within $O(l/N)$ in total variation of uniform for $l\le N$.
+Apply this for $l=p,p^2,pp'$ and use the Chinese remainder theorem.
+The variance estimate is
+\[
+ \mathbb E\left|\sum_{B<p\le N^{1/10}}\theta_p(I_p-\delta_p)\right|^2
+ \ll \sum_{p>B}|\theta_p|^2/p+O(N^{4/10-1}).
+\]
+The difference of the two deterministic centerings is $O(B^{-1})$.
+The fraction on which any such $p^2$ divides $P_i$ is
+$O(B^{-1})+o(1)$. Indeed modulo $p^2$ there are $O(p^2)$ zeros,
+as follows by lifting the nonzero zeros modulo $p$ and counting multiples
+of $p$ in both variables separately. Zero values of $P_i$ occur on
+$O(N)$ pairs. These estimates suffice for the indicated small primes,
+since the exponentials are bounded.
+
+For larger primes, each nonzero value has $O(1)$ factors above
+$N^{1/10}$ counted with multiplicity once $N$ is sufficiently large
+for the fixed grid. The probability that $p\mid P_i\ne0$ is
+$O_{Q,a,b}(1/p)$. For the split forms, use the separate linear factors
+in a box of side $O_{Q,a,b}(N)$ and $p\ll_{Q,a,b}N$.
+For the norm form the zeros belong to at most two lattices of shortest
+nonzero vector at least $\sqrt p$, since every nonzero norm there
+is a positive multiple of $p$. Packing in the box gives
+$O_{Q,a,b}((1+N/\sqrt p)^2)$ points and $p\ll_{Q,a,b}N^2$.
+Cauchy--Schwarz bounds the mean square contribution to the phase from
+these primes by $O_{Q,a,b}(\sum_{p>N^{1/10}}|\theta_p|^2/p)=o(1)$.
+This proves the claim.
+\end{proof}
+
+\begin{lemma}\label{lem:finitecells}
+Let $i\ne k$ and $\sigma_U$ be supported on $\gamma\mathscr P$.
+For every $\epsilon>0$ and fixed grid and sector, there is a finite
+partition into congruence classes and subsectors, independent of $N$,
+and vectors $V_{N,C}$ of norm at most $\|U\|_2$, such that
+\[
+ \limsup_N\mathbb E_N
+ \|T_{P_i/P_k}U-\gamma(P_i/P_k)V_{N,C(m,n)}\|_2^2<\epsilon .
+\]
+\end{lemma}
+\begin{proof}
+Take the cell averages of
+$\overline{\gamma(P_i/P_k)}T_{P_i/P_k}U$. Use successively finer
+partitions by residues of $m,n$ modulo $j!$ and dyadic intervals
+of length $2^{-j}$ in $v/u$.
+By the spectral theorem the mean square error is the integral against
+$\sigma_U$ of the scalar mean square cell error for
+$\xi(P_i/P_k)$, with $\xi$ the spectral variable divided by $\gamma$.
+These errors are bounded by 1. It suffices by reverse Fatou and dominated
+convergence to prove, for each fixed $\xi\in\mathscr P$, that their
+$\limsup_N$ tends to zero as $j\to\infty$.
+
+Choose $B$ arbitrarily large including all primes dividing $Qd$. By
+Lemma~\ref{lem:conc} the tails above $B$ can be replaced by constant
+phases with mean square errors tending to zero as $B\to\infty$.
+Restricting to the given sector costs a fixed factor.
+For $l=i,k$ put $s_l=\prod_{p\le B}p^{v_p(P_l)}$. The remaining factors
+after taking out $P_l^{it}$ are
+\[
+ \xi(s_l)s_l^{-it}\chi(P_l/s_l).
+\]
+They are constant on congruence classes once the valuations are bounded
+and the modulus sufficiently divisible. For each fixed prime the proportion
+of pairs with arbitrarily high valuation tends to zero in the successive
+limits, since a nonzero polynomial has zero set of Haar measure zero on
+$\mathbb Z_p^2$ (apply Fubini and the univariate root bound).
+Finally $(P_i/P_k)^{it}$ is continuous as a function of $v/u$ away
+from 0 and 1, with the two endpoint intervals of vanishing mass.
+This supplies cell approximations with the required errors. Cell
+averages give at most these errors.
+\end{proof}
+
+\subsection{The scalar cancellation that is needed}
+For $\xi_1,\xi_2,\xi_3\in\widehat D$ with $\xi_1\xi_2\xi_3=1$ and at
+least one outside $\mathscr P$,
+\begin{equation}\label{eq:scalar}
+ \mathbb E_N\prod_{l=1}^3\xi_l(P_l)\longrightarrow0 .
+\end{equation}
+Indeed at least one of $\xi_1,\xi_2$ is aperiodic, since $\mathscr P$
+is a subgroup. Apply Frantzikinakis--Klurman--Moreira
+\cite[Theorem 3.1]{FKM2} with the four pairwise nonproportional
+linear forms $u,v,u-v,u+v$ and the irreducible $u^2+v^2$.
+The constant $\xi_1(2)$ is harmless. The theorem allows precisely
+the fixed grids and homogeneous convex sectors used here.
+The same conclusion holds on inserting a cell indicator as in
+Lemma~\ref{lem:finitecells}. Splitting into residue classes
+gives fixed grids again, up to $O(N)$ boundary terms.
+
+\begin{proof}[Proof of Theorem~\ref{thm:mixed}]
+Suppose first $U_i$ is supported on $\gamma\mathscr P$. Choose a
+permutation $(i,j,k)$ of the three indices. By invariance divide all
+arguments by $P_k$, so that $U_k$ stays fixed. Apply
+Lemma~\ref{lem:finitecells} in slot $i$, at a cost at most
+$\epsilon^{1/2}\|U_j\|_\infty\|U_k\|_\infty$ in the limit superior.
+On each of the finitely many cells the absolute value of the resulting
+term is at most
+\[
+ \|U\!{}_i\|_2\|U_k\|_\infty
+ \left\|\mathbb E_N{\bf1}_C\,\gamma(P_i/P_k)\,T_{P_j/P_k}U_j\right\|_2 .
+\]
+Its squared norm factor is the integral of
+\[
+ \left|\mathbb E_N{\bf1}_C\,
+       \gamma(P_i)\psi(P_j)\overline{\gamma\psi}(P_k)\right|^2
+\]
+against $\sigma_{U_j}(\psi)$. By \eqref{eq:scalar} and dominated
+convergence it tends to zero if $\gamma\notin\mathscr P$ or
+$U_j\perp\mathcal P$. As $\epsilon$ was arbitrary, a nonpretentious
+single coset in any slot gives zero in the limit. A pretentious test
+in one slot permits projection of both other tests onto $\mathcal P$,
+by choosing $j$ in turn and using bounded conditional expectations.
+
+If a test belongs to $L^2(\mathcal H)$, approximate its component
+orthogonal to $\mathcal P$ by finite sums of bounded nonpretentious
+single-coset tests in $L^2$. The other two functions are bounded so
+the error is uniform in $N$. This proves the assertion with at least
+one test from $\mathcal H$. Expanding each original test as its
+$\mathcal H$ projection plus its orthogonal complement proves the formula.
+\end{proof}
+
+A consequence for pair averages is useful. If $U\perp\mathcal H$,
+$V\in L^2(\mu)$ and $i\ne k$, then
+\begin{equation}\label{eq:pairabsolute}
+ \mathbb E_N|\langle T_{P_i/P_k}U,V\rangle|^2\longrightarrow0 .
+\end{equation}
+Indeed $U\otimes\overline U$ on the product system is orthogonal
+to $\mathcal P$ by \eqref{eq:diffuse}, Fubini and the convolution formula
+for its spectrum. Apply the spectral theorem and \eqref{eq:scalar}
+to its ratio average, and test against $V\otimes\overline V$.
+
+\section{Two independent blocks of primes}\label{sec:weighted}
+
+We randomize both the unit parts and the exponents in a
+variant of the weights of Leng~\cite{Leng}. Write
+$s=P_1/P_3$, $t=P_2/P_3$, $r=s/t$. Fix $6<R<K<Y$ and put
+$Q=\prod_{p\le Y} p^{4Y}$. On the grid $u=Qm+1,\ v=Qn+b$
+choose $0\le b<Q$ by independent residues at each prime.
+\begin{itemize}
+\item For $p\le R$, set $b=p^{e_p}w_p$ modulo $p^{4Y}$,
+using exponent $e_2-1$ at $p=2$ in place of $e_2$.
+Here $R<e_p\le2R$ is uniform integral and $w_p$ a uniform
+unit, independently.
+\item For $R<p\le K$, use $b=1+p^{e_p}w_p$ with
+$K<e_p\le2K$ and the same conventions.
+\item At the remaining primes avoid the roots of
+$b(b^2-1)(b^2+1)$ modulo $p$.
+\end{itemize}
+Give $[N]^2$ weights proportional to
+$(m/n){\bf1}_{[L,2L]}(\log(m/n))$, with $L\ge2$.
+The real log ratio is asymptotically uniform on this interval
+by changing variables at fixed $m/N$ in the limiting integral.
+The weight on each grid is approximable in normalized $L^1$
+by sector weights. Use $\mathbb E_*$ for these probabilities
+and take successive limits in the order $N,Y,K,R,L$.
+Convergence means vanishing successive upper limit of the
+absolute error. One may take a prescribed subsequence of
+sizes in the innermost limit.
+Every event of ordinary triangular density zero has weighted
+probability zero, by bounding each fixed grid by a constant
+times uniform measure on the enclosing triangle of side
+$Q(N+1)$. In particular positive weighted probability implies
+positive upper density on ordinary triangles.
+
+\begin{theorem}\label{thm:weighted}
+The spectral space of $\mathscr F$ defines a factor
+$\mathcal F$. For bounded $U,V,W$ at least one of which
+belongs to $\mathcal H$,
+\begin{equation}\label{eq:weighted}
+ \mathbb E_*\int T_s U\,T_t V\,W\,d\mu\longrightarrow
+             \int U_{\mathcal I}V_{\mathcal F}W_{\mathcal F}\,d\mu
+\end{equation}
+where $\mathcal I$ is the invariant factor.
+\end{theorem}
+
+\begin{proof}
+For a pretentious character $\xi$ of exponent $\tau$ and
+Dirichlet part $\chi=\prod\chi_p$ write
+\[
+ \xi_p(z)=\chi_p(p^{-v_p(z)}z)
+       \left(\xi(p)p^{-i\tau}
+                    \prod_{\ell\ne p}\overline{\chi_\ell(p)}\right)^{v_p(z)}.
+\]
+Together with the real power the local factors multiply to
+$\xi$ on $D$. For $Y$ beyond the conductor the tail of this
+product above $Y$ on either $s,t$ is, in mean square, the
+common scalar $\exp(i(D_1(Y,N)-D_3(Y,N)))$ up to the error
+of Lemma~\ref{lem:conc}. It is independent of the sampled
+residues. The estimate is used with $L$ fixed, allowing the
+constant for the weight. Each local value up to $Y$ is given
+by its residue data, for $Y$ sufficiently large. At primes
+beyond the conductor only the valuations matter.
+
+At each fixed prime in the first block the first ratio has
+valuation $e_p$ and asymptotically uniform unit part, whereas
+$t$ tends to one there. Thus a nontrivial unit character kills
+the first average. In the absence of one, any unramified
+discrepancy at a fixed prime kills it by geometric summation.
+For a pure real power the logarithm of $s$ is
+$\log 2-\log(m/n)+O(e^{-2L})+o(1)$ in probability, so its
+mean tends to zero unless the character is trivial. For the
+second ratio, once $R$ contains the conductor, any discrepant
+prime beyond $R$ gives zero by summation in its second-block
+exponent as $K\to\infty$. If the character lies in
+$\mathscr F$, eventually all discrepancies are in the first
+block and the tail drift vanishes. Its real power at $t$
+tends to one.
+
+Using \eqref{eq:scalar} for aperiodic characters gives the
+strong limits of the two operator averages, namely the
+invariant projection and the $\mathscr F$ projection. The
+latter preserves positivity, integrals and constants. By
+Jensen applied to squared moduli and integration, its bounded
+range is closed under squared moduli, hence under products.
+Bounded approximation therefore gives the factor assertion.
+
+By Theorem~\ref{thm:mixed} it remains to handle three pretentious
+tests. In mean squared $L^2$ norm we may replace $T_sU$ by its
+conditional expectation retaining just the first prime block
+and the sample $(m,n)$, and $T_tV$ by its conditional expectation
+retaining just the second block. Indeed the preceding
+approximations at each character have these dependencies after
+replacing the real power of $t$ by one. The primes beyond $K$
+use no further random data in these approximations, since those
+through $Y$ have zero valuations and the tail is a common
+deterministic drift. The conditional variances pass by
+bounded spectral integration and successive reverse Fatou.
+The new vectors depend on independent variables. Their mean
+product is thus the product of their means, giving the theorem.
+\end{proof}
+
+\section{Relative mixing and the least factor}\label{sec:tower}
+
+We will need joinings on extensions of a system, and then joinings
+of these joinings. All systems below are standard probability systems
+with an action of $D$. We work modulo null sets. A factor is
+$D$-invariant as a $\sigma$-field. We write $Y|U$ for an extension
+of a factor $U$ and $\eta_u$ for its conditional measures. All the
+actions preserve the corresponding measures, and conditional measures
+are equivariant almost surely by uniqueness of disintegration and
+countability of $D$.
+
+\subsection{Layouts and limits}
+A template is a finite list of indices $Q_i$ of the forms
+\[
+ c|AB|,\qquad c(A^2+B^2),
+\]
+where $c\in D$ and $A,B$ are independent rational linear forms in
+$u,v$, possibly different at different positions. A pair $i,j$ is
+\emph{separated} if the reduced ratio $Q_i/Q_j$ has at least one
+linear factor with exponent $1$ or $-1$ and at most one irreducible
+quadratic factor, of exponent $1$ or $-1$. All three pairs in the
+basic template $(P_1,P_2,P_3)$ are separated.
+
+The following observation will be used repeatedly. For any separated
+pair, and $\xi\notin\mathscr P$,
+\begin{equation}\label{eq:sepscalar}
+ \mathbb E_N \xi(Q_i/Q_j)\longrightarrow0.
+\end{equation}
+It holds on fixed grids and sectors too. Here and throughout we
+discard the $O(N)$ exceptional points of a fixed grid where indices
+vanish. This is again \cite[Theorem 3.1]{FKM2}. Clear denominators,
+cancel common factors and put the appropriate powers of $\xi$ on the
+distinct linear factors. At least one of these phases is aperiodic.
+If there is no quadratic, put a constant test on an auxiliary norm
+form. Signs are immaterial using absolute values.
+
+Fix any countable list of averaging procedures $\tau$. Each uses
+a template with finite index set $I_\tau$ and takes a limit of averages
+of the simultaneous translates by these indices. We allow
+\begin{itemize}
+\item a free ultralimit in $N$ of triangle averages, including any
+subsequence and fixed grids and sectors,
+\item successive ultralimits for the weighted averages of
+Section~\ref{sec:weighted}. The free ultrafilter at each
+stage may depend on the fixed outer parameter values.
+\end{itemize}
+The same procedures will be used on \emph{all} systems. Each defines
+a joining $J_\tau(Y)$ on $Y^{I_\tau}$, with coordinates $y_i$, by
+\begin{equation}\label{eq:functor}
+ \int \prod_i f_i(y_i)\,dJ_\tau(Y)
+ =
+ \lim_\tau\mathbb E\int \prod_i T_{Q_i} f_i\,d\eta .
+\end{equation}
+Here $Y$ has measure $\eta$ and the $f_i$ are bounded measurable.
+Indeed, realize $Y$ on a compact metric space and take weak limits
+of the laws. The fixed marginals allow $L^1$ approximation by
+continuous functions one at a time. This gives \eqref{eq:functor},
+uniqueness, invariance under the diagonal action, and compatibility
+with all factor maps. In particular these are again standard
+$D$-systems. Any nonnegative bounded error tending to zero in
+unweighted triangular mean still tends to zero in a weighted limit,
+by comparison to a larger triangle for each fixed grid and weight
+before taking the outer limits. We will also use this comparison
+after a fixed nonsingular linear substitution, clearing denominators
+and allowing signs and a common dilation as in
+Theorem~\ref{thm:asymexact}.
+
+Write $J_*$ for any weighted limit of the basic template.
+
+\subsection{A least factor for relative mixing}
+
+Use $r=P_1/P_2$ on the ordinary triangle and an independent copy
+$r'$ at the same size. For a factor $U$ of $Y$ write $M(Y|U)$
+if, for all bounded $f,g$ on $Y$ with $f_U=0$,
+\begin{equation}\label{eq:M2}
+ \mathbb E_{r,r'}\big\|\mathbb E(T_r f\, T_{r'}g\mid U)\big\|_2^2
+ \longrightarrow0 .
+\end{equation}
+We give a test for this property that produces a least such factor
+directly by intersection. It will also allow us to enlarge
+the base of a joining while retaining prescribed conditional laws.
+
+Say a bounded $h$ has the approximation property over $U$ if for
+every $\epsilon>0$ there are $k,L<\infty$ with approximations
+\begin{equation}\label{eq:module}
+ T_r h\simeq\sum_{a=1}^k b_{N,r,a}(u) F_{N,a}(y),\qquad
+ |b_{N,r,a}|,|F_{N,a}|\le L,
+\end{equation}
+whose mean squared $L^2$ error over $r$ has limit superior
+below $\epsilon$. This property passes to extensions with any
+enlarged base. Every bounded $U$-test has this property, with $F_{N,1}=1$.
+It is closed under the action, conjugation,
+linear combinations, products and bounded $L^2$ limits. For
+products first approximate one factor using the bound on the
+other, then approximate the latter using the uniform bound of
+the first approximation. Hence these functions are precisely
+the bounded tests of a factor by the monotone class theorem.
+
+\begin{lemma}\label{lem:stationary}
+The following conditions are equivalent.
+\begin{enumerate}
+\item $M(Y|U)$.
+\item Every bounded $h$ satisfying \eqref{eq:module} belongs to $U$.
+\item On the relatively independent square over $U$,
+\begin{equation}\label{eq:relativeP}
+              \mathcal P(Y\times_U Y)\subseteq U .
+\end{equation}
+\end{enumerate}
+They imply for $f,g$ as above
+\begin{equation}\label{eq:M1}
+ \mathbb E_N\big\|\mathbb E(T_{Q_i/Q_j}f\cdot g\mid U)\big\|_2^2
+       \longrightarrow0 \quad\text{for each separated pair }i,j.
+\end{equation}
+In particular $U$ contains the invariant factor.
+\end{lemma}
+\begin{proof}
+For the first implication, on the relative square apply
+Cauchy--Schwarz to $\mathbb E_r T_r(f\otimes\bar f)$ against
+$\bar F_N\otimes F_N$, obtaining
+\begin{equation}\label{eq:leastcauchy}
+ \mathbb E_r\|\mathbb E(T_r f\cdot\bar F_N\mid U)\|_2^2
+ \le\|F_N\|_\infty^2
+ \Big(\mathbb E_{r,r'}\|\mathbb E(T_r f\,T_{r'}\bar f\mid U)\|_2^2
+ \Big)^{1/2}.
+\end{equation}
+Thus $\langle f,h\rangle=\mathbb E_r\langle T_r f,T_r h\rangle$
+vanishes for $h$ as in \eqref{eq:module} by testing each term
+and then letting the error tend to zero.
+
+For the second implication take bounded $K$ from the left side
+of \eqref{eq:relativeP}. Every function
+\[
+ h(y)=\int K(y,z)V(z)\,d\eta_u(z)
+\]
+with $V$ bounded has property \eqref{eq:module}. Indeed by
+Lemma~\ref{lem:finitecells} with $\gamma=1$ the translates $T_rK$
+are approximable in mean squared $L^2$ norm by boundedly many
+representative translates depending on $N$. One actual translate
+on each cell suffices, since the mean squared distance of two
+draws from a cell is twice the cell variance. Approximate $K$
+once in $L^2$ by a sum of bounded product tests and translate
+this sum for the representatives. Integrating against $T_rV$
+gives \eqref{eq:module} by equivariance, at cost at most
+$\|V\|_\infty$ times the norm error. Thus $h$ belongs to $U$.
+Using countably many determining $V$ and reversing the two
+variables makes $K$ constant on almost every fibre product.
+
+Finally $f\otimes\bar f$ is orthogonal to $U$ on that square.
+Under \eqref{eq:relativeP}, the spectral theorem and
+\eqref{eq:sepscalar} make its averages along all separated ratios $Q_i/Q_j$ tend
+to zero in norm. Test against $\bar g\otimes g$ or the independent
+average of its $r'$ translates. This gives \eqref{eq:M1} and
+\eqref{eq:M2}. Apply \eqref{eq:M1} to a centered invariant
+function and its conjugate for the last assertion.
+\end{proof}
+
+Given $U$, set
+\[
+ \mathsf C(Y|U)=\bigcap_{V\supseteq U:\ M(Y|V)} V .
+\]
+By condition 2 of Lemma~\ref{lem:stationary} this intersection
+itself has $M$, since an approximation over the intersection
+works over every $V$ in it. The same test proves functoriality.
+If $Y'$ extends $Y$ and $U'$ contains the pullback of $U$,
+the intersection of $\mathsf C(Y'|U')$ with $Y$ has $M$ in $Y$,
+so contains $\mathsf C(Y|U)$. Also $\mathcal H(Y)$ lies in
+$\mathsf C(Y|\mathbf0)$ for the trivial factor $\mathbf0$, by
+applying the representative argument above to bounded tests in
+single cosets in Lemma~\ref{lem:finitecells}, retaining the scalar
+phases in the coefficients. These tests span a dense subspace
+by Lemma~\ref{lem:Hfactor}.
+Thus $\mathsf C(Y|\mathcal H(Y))=\mathsf C(Y|\mathbf0)$.
+
+\begin{lemma}[Preservation of a conditional law]\label{lem:preserve}
+Let $X,Y$ be jointly distributed systems with factors $B\subset U$
+respectively and $\operatorname{Law}(x\mid U)=\mu_b$. Suppose
+$M(X|B)$. Then
+\[
+       \operatorname{Law}(x\mid\mathsf C(Y|U))=\mu_b .
+\]
+It suffices that a spanning family of bounded functions $f$ on
+$X$ centered over $B$ each satisfy either
+$\mathbb E(f\mid Y)=0$ or \eqref{eq:M2} for $f,\bar f$ over $B$.
+\end{lemma}
+\begin{proof}
+Take an inclusion-maximal extension $V$ of $U$ inside $Y$
+preserving this law. Such a factor exists by
+maximizing a positive summable weighted sum of the squared
+projection norms of a dense list of unit tests along successive
+enlargements. Preservation passes to an increasing join by
+martingale convergence. At step $n$ approach the supremum over
+enlargements of the current factor to within $1/n$. Any strict
+enlargement of the join would increase the sum.
+
+For $f$ satisfying the second test, the calculation
+\eqref{eq:leastcauchy} on the joint system over $V$ has right
+side tending to zero, since conditional correlations of the
+$X$-tests are the original ones over $B$. Thus $f$ is orthogonal
+to every test of \eqref{eq:module} over $V$. This is immediate
+also for the first test. The factor of these approximable
+functions therefore still preserves the law. By maximality
+it equals $V$, so $M(Y|V)$ by Lemma~\ref{lem:stationary}.
+Now $\mathsf C(Y|U)\subseteq V$ as required.
+\end{proof}
+
+\begin{lemma}\label{lem:stab}
+Suppose $M(Y|U)$.
+\begin{enumerate}
+\item For a separated pair $i,j$, in $J_\tau(Y)$ conditionally on
+the \emph{whole} array of $U$-coordinates, the two states $y_i,y_j$
+have law $\eta_{u_i}\otimes\eta_{u_j}$. Each single coordinate has
+law $\eta_{u_i}$ given the whole array, also at isolated positions.
+\item Over any joining of two copies of $U$, the extension obtained
+by taking conditionally independent copies of $Y$ with the respective
+conditional laws has property $M$ over that joining.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For the first assertion multiply two tests by arbitrary bounded
+functions of the $U$-coordinates. A centered term disappears by
+conditioning on $U$ in the original system and using \eqref{eq:M1},
+after dividing the indices by $Q_j$. For a single centered test the
+conditional expectation is already zero. This proves the kernel
+statements by product tests.
+
+For the second assertion use finite sums of products of bounded tests
+in the two coordinates. After centering over the base, each summand
+can be taken to have a centered test in at least one coordinate.
+The conditional correlations factor, and the appropriate estimate
+on that coordinate suffices since the other is bounded. Bounded
+approximation, for example by finite partitions, gives the result.
+\end{proof}
+
+\begin{proposition}\label{prop:independentB}
+In $J_*(X)$ for ergodic $X$, the factor $B=\mathsf C(X|\mathcal H)$
+in position 1 is independent of the full pair in positions $2,3$.
+\end{proposition}
+\begin{proof}
+Apply Lemma~\ref{lem:preserve} with the opposite pair system $Z$
+playing the role of $X$ there and with trivial initial factors.
+For a centered bounded $\mathcal H(Z)$ test its projection onto
+position 1 belongs to $\mathcal H(X)$ by spectral intertwining,
+and vanishes by \eqref{eq:weighted}. For bounded $f\perp\mathcal H(Z)$,
+$f\otimes\bar f\perp\mathcal P(Z\times Z)$ by convolution of
+spectral measures as in \eqref{eq:pairabsolute}. This gives the
+second test of the lemma by \eqref{eq:scalar}.
+\end{proof}
+
+\section{The equality case for three colours}\label{sec:three}
+Let $X$ be ergodic. Throughout this section suppose that
+a measurable colouring $C$ has zero monochromatic probability
+in one weighted joining $J_*(X)$ of the basic triple.
+Identify the three colours with $\mathbb F_3$. Say a triple has type $D_2$
+if exactly two entries are equal. This is equivalent to a nonzero sum in
+$\mathbb F_3$. Write $C$ for the colouring observable, $f_j={\bf1}_{C=j}-1/3$,
+and, for any test $U$, write $U^{(i)}=T_{P_i}U$. Denote by $\mathcal R$
+the event of three distinct colours at the three positions, and by $\mathcal M$
+the monochromatic event. We have the pointwise identity
+\begin{equation}\label{eq:equal}
+ \sum_{1\le i<k\le3}\sum_{j=0}^2 f_j^{(i)}f_j^{(k)}
+ =2{\bf1}_{\mathcal M}-{\bf1}_{\mathcal R}.
+\end{equation}
+Indeed the sum counts equal pairs minus one.
+
+\begin{theorem}\label{thm:three}
+In the chosen weighted joining the triple has type $D_2$ almost
+surely. Each colour is balanced over $\mathcal H$, that is,
+\begin{equation}\label{eq:uniform}
+ \mathbb E({\bf1}_{C=j}\mid\mathcal H)=1/3
+ \quad(j=0,1,2).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Integrate \eqref{eq:equal} in $J_*(X)$ and apply
+Theorem~\ref{thm:weighted} with the unused test equal to 1.
+The integral of the left side is
+\[
+ \sum_j\left(2\|(f_j)_{\mathcal I}\|_2^2+\|(f_j)_{\mathcal F}\|_2^2\right).
+\]
+The right side has integral $-J_*(X)(\mathcal R)$, so every
+term vanishes. This proves the first assertion.
+
+Now multiply \eqref{eq:equal} by
+$W^{(2)}\overline{W^{(3)}}$ for an arbitrary bounded
+$\mathcal H$-measurable $W$. The right side still vanishes in this joining.
+For the pairs $1,2$ and $1,3$ there is a test from $L^2(\mathcal H)$
+in the unused position, and $(f_j)_{\mathcal I}=0$ in the first.
+Hence both contributions vanish by \eqref{eq:weighted}. For the
+pair $2,3$ the first test is 1, giving
+\[
+ \sum_j\|\mathbb E(f_j W\mid\mathcal F)\|_2^2=0.
+\]
+Integration and duality give \eqref{eq:uniform}. This use of the
+unused position is what allows one to go beyond the finite-deviation
+factor detected by the pair averages.
+
+\end{proof}
+
+Put $B=\mathsf C(X|\mathcal H)$.
+\begin{corollary}\label{cor:balanceB}
+Under the same hypothesis,
+$\mathbb E({\bf1}_{C=j}\mid B)=1/3$ for every $j$.
+\end{corollary}
+\begin{proof}
+Set $p(b)=(\mathbb E(f_j\mid B))_{j=0}^2$ with $f_j$ as in
+Section~\ref{sec:three}. By Lemmas~\ref{lem:stationary}
+and~\ref{lem:stab}, conditioning \eqref{eq:equal} in the weighted
+joining on the three $B$-coordinates gives
+\[
+ \sum_{i<k}p(b_i)\cdot p(b_k)=0
+\]
+almost surely. Indeed both events on the right have probability zero there.
+By Proposition~\ref{prop:independentB} and $\int p=0$ we may integrate
+out $b_1$ to obtain $p(b_2)\cdot p(b_3)=0$. The last two coordinates
+are independent copies over $\mathcal F$ by \eqref{eq:weighted}.
+Thus the integral of the squared dot product is the sum of the
+squared $L^2$ norms of $\mathbb E(p_j p_l\mid\mathcal F)$ for
+$0\le j,l\le2$. The diagonal terms imply $p=0$.
+\end{proof}
+
+One further consequence will be needed in ordinary triangular
+limits. For every separated pair in any fixed template the colour
+pair tends in law to two independent uniform colours. Indeed
+\eqref{eq:uniform} gives $f_j\perp\mathcal H$. The proof of
+\eqref{eq:pairabsolute} applies to $Q_i/Q_k$ using \eqref{eq:sepscalar}.
+Consequently, on any distinguished triple (three pairwise separated
+positions) of zero monochromatic probability in such a limit, the
+expected number of equal pairs is one. Its type is $D_2$ almost
+surely by \eqref{eq:equal}.
+
+\section{The operator argument at a crossing}\label{sec:crossing}
+
+We use the three-slot case of the operator argument of
+OpenAI~\cite[\S4, in particular Proposition 4.8]{OAI} on Rokhlin's
+multiple-mixing problem. We give details here to specify all the
+conditional independence needed for the application. Neither a
+mixing theorem for a single transformation nor an extension of such
+a theorem to $D$ is being assumed.
+
+Let $\lambda$ be a law of $(x_1,x_2,x_3)$ with independent pairs,
+with the three marginal laws possibly different. Following
+\cite{OAI}, call the closed span in the $i$th $L^2$ space of
+\[
+ \mathbb E_\lambda(g(x_j)h(x_k)\mid x_i),\qquad \{i,j,k\}=\{1,2,3\},
+\]
+the \emph{active space}. An \emph{exact line} is the line through
+a phase $\chi_i$ appearing in a relation
+\begin{equation}\label{eq:exactline}
+ \chi_1(x_1)\chi_2(x_2)\chi_3(x_3)=c,\qquad |c|=1
+ \quad\lambda\text{-almost surely}.
+\end{equation}
+All phases are complex of modulus one. Each exact line lies in the
+active space. Exact lines at one position form a countable abelian
+group under multiplication modulo constants, with distinct members
+orthogonal. The two partner lines in \eqref{eq:exactline} are unique,
+and the matching is an isomorphism of groups. Indeed the three
+absolute means satisfy $a_i=a_j a_k$, so are all zero or all one.
+Apply this dichotomy to quotients of relations and use separability.
+
+\begin{proposition}[Operator square, {\cite[\S4]{OAI}}]\label{prop:cross}
+Suppose there is a square of nine random variables, in three rows
+and three columns, with the following properties in every ordering
+of its rows and columns.
+\begin{enumerate}
+\item Each row and each column has independent pairs.
+\item Given one whole row, any two columns are independent, each
+with its own column law conditioned on the cell in the given row.
+\item For a cell off the given row, its conditional law given that
+row and the two columns missing the cell is the law in its own
+row given the other two cells of that row.
+\end{enumerate}
+At every cell the row-active and column-active projections commute.
+Their intersection of ranges is spanned by the lines exact for
+both laws at that cell.
+\end{proposition}
+
+\begin{proof}
+Use the layout
+\[
+ \begin{array}{c|cc}
+ z&c&d\\\hline
+ x&a&b\\
+ y&e&f
+ \end{array}
+\]
+and write the lower square of conditional-expectation operators as
+\[
+ \begin{array}{ccc}
+ L^2(a)&\xleftarrow{\ F(x)\ }&L^2(b)\\
+ \big\uparrow{\scriptstyle K(c)}&&\big\uparrow{\scriptstyle N(d)}\\
+ L^2(e)&\xleftarrow{\ G(y)\ }&L^2(f).
+ \end{array}
+\]
+Thus $F(x)$ sends a function of $b$ to its conditional expectation
+given $a$ in the second row with $x$ fixed. The independent pairs
+make these contractions between fixed Hilbert spaces. Reversal is
+adjunction. The pairs $(x,y)$ and $(c,d)$ are independent given $z$,
+with all four single marginals independent of $z$, by the first two
+hypotheses. In particular any three of $x,y,c,d$ have product law.
+
+Given $z,x,y,c,d$, the two column pairs $(a,e),(b,f)$ have their
+own laws conditioned on $c,d$, respectively. The operator between
+their $L^2$ spaces restricts on functions of $b,f$ to $F,G$
+respectively, and its adjoint restricts on functions of $a,e$ to
+$F^*,G^*$, by the third hypothesis. Computing the cross inner
+products of functions of $a,f$, and then of $b,e$, therefore gives
+\begin{equation}\label{eq:rect}
+ FN=KG,\qquad F^*K=NG^* .
+\end{equation}
+All operator assertions use countable dense sets of tests on separable
+Hilbert spaces, so are simultaneous outside null sets.
+
+The smallest closed subspace containing the ranges of almost every
+$F(x)$ is the row-active space at $a$. Indeed the generating
+contractions are $\int w(x) F(x)h\,d\mu_x$ and one can vary $w,h$
+in testing orthogonality. This holds on each oriented edge of the
+square. By $FN=KG$ the operator $K(c)$ maps the row-active space
+at $e$ into that at $a$, since $c,y$ are independent. The adjoint
+of the second identity gives the reverse assertion for $K(c)^*$.
+Thus $K$ intertwines the row-active projections. Similarly $F$
+intertwines the column-active projections, using independence of
+$x,d$ and $x,c$. The same arguments work on all edges. Consequently
+the row projection at $a$ preserves the essential closed range span
+of $K$, so commutes with the column projection.
+
+Denote the intersection spaces by $D_v$ at each cell $v$. They are
+closed under conjugation. Each edge intertwines the projections onto
+the intersections, since it already has range in its own active
+space and kills the inactive space at its source. On restricting
+all edges to these intersections, the essential closed range spans
+are the entire targets, also for reverse edges. This follows by
+projecting the original spanning statements. One more consequence
+is that contractions onto $v$ of product tests in the other two
+intersection spaces of its row span $D_v$ and belong to $D_v$.
+Indeed the projection on the output can be moved to either input
+by the integral formula for contractions and the intertwining,
+and hence to both by idempotence. This argument extends from bounded
+tests by the bound $\|\mathbb E(gh\mid v)\|_2\le\|g\|_2\|h\|_2$
+from pair independence. It applies also to columns.
+
+Work now on the intersections. From \eqref{eq:rect} we get
+\[
+ KK^* F=F NN^*,\quad K^*K G=G N^*N,\quad
+ F^*F N=N G^*G,\quad FF^* K=K GG^* .
+\]
+All eight positive squares are fixed operators. For example in the
+first equation vary $c$ with $x,d$ fixed, using the product law.
+The difference of two values of $KK^*$ kills the ranges of almost
+all $F$, so is zero. The adjoint gives the assertion for $NN^*$,
+and the other identities give the rest. These squares are injective
+by the essential range spans of the operators and their adjoints.
+The polar parts $A(x),B(y),C(c),D(d)$ of $F,G,K,N$ are therefore
+unitaries, and
+\[
+ AD=CB .
+\]
+In fact $|F|N=N|G|$ by functional calculus, so $AN=KB$ by dense
+range of $|G|$. Taking polar parts proves the identity. The polar
+parts are measurable by strong approximation, for example using
+$F(F^*F+\epsilon)^{-1/2}$.
+
+For clarity we include the normalization of this unitary identity.
+Use the strong topology on unitaries. For a typical fixed $z_0$
+the identity holds on the product of the two conditional pair
+supports by continuity and conditional independence. Choose a pair
+from each support, and identify the four Hilbert spaces by these
+reference unitaries. The identity makes the identifications consistent.
+Thus both pair supports at $z_0$ contain $(1,1)$. Holding one pair
+there shows that the other pair is diagonal throughout its support,
+in both directions. The individual marginals are independent of $z$,
+so $A,B$ have a common law $\rho$, and $C,D$ a common law $\sigma$.
+Their supports contain the identity and commute with one another.
+
+For general $z$, condition on $z,C,D$. The laws of $A,B$ are both
+$\rho$, so $\rho=C\rho D^{-1}$. Unconditionally $C,D$ are independent,
+so this holds for every pair in $\operatorname{supp}(\sigma)^2$ by
+continuity. Likewise $\sigma=A\sigma B^{-1}$ throughout
+$\operatorname{supp}(\rho)^2$. Taking one entry to be the identity
+shows that the two supports coincide and are preserved by all their
+own left translations. Thus their common support is an abelian
+group $G$ of unitaries with invariant probability $\rho$. Conditional
+independence and the identity give
+\[
+ AB^{-1}=CD^{-1}=h(z)
+\]
+for a measurable $G$-valued function $h$. Indeed the two ratios are
+conditionally independent and equal.
+
+The group has a simultaneous eigenbasis. Average the conjugates of
+any positive injective trace-class operator by $\rho$. The result
+is still positive, injective and trace-class, and commutes with $G$.
+Diagonalize the commuting unitaries on its finite-dimensional positive
+eigenspaces. Products of integer powers of finitely many of the
+diagonal coordinates of $h(z)$ span $L^2(\sigma(h(z)))$ by
+trigonometric approximation and increasing conditional expectations.
+Each of these phases is exact in both directions at $z$, by the
+two expressions for $h$.
+
+Finally $D_x\subseteq L^2(\sigma(A(x)))$ because its spanning
+contractions from $D_a,D_b$ are coefficients of $F(x)=A(x)|F|$
+with $|F|$ fixed. Likewise $D_y\subseteq L^2(\sigma(B(y)))$.
+Conditionally on $z$ the pair $(A,B)$ has law $(h(z)U,U)$ with
+$U$ of law $\rho$. Thus the contractions from $D_x,D_y$ onto $z$
+are functions of $h(z)$, giving $D_z\subseteq L^2(\sigma(h(z)))$.
+This proves the spanning claim at $z$ and hence at every cell.
+\end{proof}
+
+\section{An inverse theorem for limits of triple correlations}\label{sec:joining}
+
+We now turn the operator argument into a statement for multiplicative
+actions. We use the conditional-expectation method of sated extensions
+of Austin~\cite{Austin}, as used for arrays in \cite[\S3]{OAI}.
+Two points here are important. The array laws will always be limits
+of \emph{actual translates} of a system. Also, we will compare individual
+lines of two triples at a single common cell. This needs less independence
+on parameter spaces than an identification of the entire active group
+from one coordinate.
+
+A distinguished triple of a template is any ordered triple of positions
+with all three pairs separated. Recall the limits $J_\tau$ in
+\eqref{eq:functor}. For an extension $Y|U$ write
+\[
+ \mathcal Q_\tau=\mathsf C\big(J_\tau(Y)\mid J_\tau(U)\big),\qquad
+ \pi_\tau=\operatorname{Law}(p),\quad p\text{ the }\mathcal Q_\tau
+ \text{ coordinate}.
+\]
+Thus $p$ records in particular every $u_i$ in the template, written
+$u_i(p)$. Denote the conditional law of the states given $p$ by
+$\lambda_{\tau,p}$, or $\lambda_p$ when the template is clear.
+Use the same notation with an extra subscript $e$ for its marginal
+on a triple $e$.
+
+\begin{theorem}[Simultaneous representation]\label{thm:representation}
+Let $M(X|B)$ and fix a countable list of averaging procedures as above.
+There exist a system $Y$ with factors $X,U$, $B\subset U$,
+and a measurable countable family of phase lines $\mathcal L(u)$
+in $L^2(\eta_u)$, with the following properties.
+\begin{enumerate}
+\item $M(Y|U)$ holds and $\operatorname{Law}(x\mid U)=\mu_b$.
+The lines at $u$ are pairwise orthogonal and include the constants.
+\item In each $\lambda_p$, almost surely in $p$, the marginal
+at $i$ is $\eta_{u_i}$ and the marginal at any separated pair
+is the product of these laws.
+\item For every distinguished triple $e$, almost surely in $p$,
+the active space of $\lambda_{p,e}$ at each position $i\in e$ is
+spanned by its exact lines, all in $\mathcal L(u_i)$. In particular,
+for every line in $\mathcal L(u_i)$, either it is exact there or
+it is orthogonal to the active space there.
+\end{enumerate}
+The families can be chosen equivariant under $D$, acting on lines
+by transport between fibres.
+\end{theorem}
+
+Here a measurable countable family means that the lines can be listed
+by measurable partial sections, without repetitions. Its members
+need not all be exact on the same triple. For example, a line
+visible in one limiting correlation may be absent in another.
+
+For a triple written in order $1,2,3$ choose unit representatives
+$\chi_{u,\ell}$ of the listed lines. For bounded $f_i$ on $Y$ write
+\[
+ a_i(u,\ell)=\int f_i(y)\overline{\chi_{u,\ell}(y)}\,d\eta_u(y).
+\]
+The conditional triple correlation is exactly
+\begin{equation}\label{eq:inverse}
+ \int \prod_{i=1}^3 f_i(y_i)\,d\lambda_{p,e}
+ =\sum_{(\ell_1,\ell_2,\ell_3)\ {\rm matched}}
+ c_p(\ell_1,\ell_2,\ell_3)
+ \prod_{i=1}^3 a_i(u_i,\ell_i),
+\end{equation}
+where $c_p$ is the constant product of the matching representatives.
+To see this, a test orthogonal to the active space gives zero, and
+one exact line in the first slot expresses its representative as
+the product of its conjugate partners times a scalar. Pair independence
+now gives the formula. For $L^2$ tests the trilinear functional is
+bounded by the product of the three norms, by Cauchy--Schwarz and
+pair independence, justifying all expansions. The sum is absolutely
+convergent by uniqueness of matching and Bessel's inequality.
+
+In particular let $|f_i|\le1$ and let $f_i$ come from $X$. If the
+limiting correlation differs by $\delta>0$ in absolute value from
+the one for the three $B$-projections, then for \emph{each} $i$
+\begin{equation}\label{eq:inversebound}
+ \int\sup_{\ell\in\mathcal L(u)\setminus\{0\}}
+ |a_i(u,\ell)|^2\,d\nu(u)\ge\delta^2 ,
+\end{equation}
+with $0$ the constant line and $\nu$ the law of $U$. Indeed the
+constant summand gives the projected correlation by part 1.
+Bound one coefficient by its supremum and sum the other two by
+Cauchy--Schwarz. The same family of lines works for all tests.
+This supplies a conditional inverse statement even if the original
+average has several subsequential limits. One may always take
+$B=\mathsf C(X|\mathcal I)$ by Lemma~\ref{lem:stationary}.
+
+\subsection{Sating the extensions}
+An admissible object consists of a system $Y$ with factors $X,U$ as
+in part 1, initially requiring only $B\subset U$ and
+$\operatorname{Law}(x\mid U)=\mu_b$. Extensions are factor maps
+preserving the map to $X$ and pulling the old $U$ into the new $U$.
+The starting object is $Y=X,U=B$. On $J_\tau(Y)$ put
+$\mathcal O_J=\sigma(y_j:j\in J)$ for subsets of positions.
+We use the following data fields:
+\begin{equation}\label{eq:data}
+ U\text{ on } Y,\qquad
+ \mathcal Q_\tau,\quad\mathcal O_J,\quad
+ \mathcal Q_\tau\vee\mathcal O_J\text{ on }J_\tau(Y).
+\end{equation}
+Each is contained after pullback in the corresponding field on an
+extension. This uses functoriality of both \eqref{eq:functor} and
+the least factor construction.
+
+Choose an admissible object for which on every extension
+\begin{equation}\label{eq:sated}
+ \mathbb E(F\circ\theta\mid\mathcal D')=
+ \mathbb E(F\mid\mathcal D)\circ\theta
+\end{equation}
+for every old $L^2$ test $F$ and every field in \eqref{eq:data}.
+Here $\theta$ denotes the factor map on the appropriate space and
+primes denote the extension. We include the existence argument.
+A sequential inverse limit is admissible with the increasing join of
+the base factors, by the martingale convergence theorem. On each
+joining the tests from finite stages are dense in the limit, since
+the finitely many coordinate fields generate and the projections
+give the prescribed laws. The limit data contain the pullbacks of
+all finite-stage data. Equality with their join is unnecessary.
+
+Starting from the initial object, at each stage choose a countable
+dense list of tests on every space involved and enumerate their
+pairings with all corresponding fields. At round $s$ process the
+first $s$ pairings from each of the first $s$ stages already built.
+For each pairing pass to an extension where the norm of the indicated
+conditional expectation of the pulled-back test is within $2^{-s}$
+of its supremum over extensions of the current object. Include the
+identity extension as an option. Norms are bounded and nondecreasing
+under extension. For every finite-stage test processed infinitely
+often, no extension of the inverse limit can thus increase that norm.
+Density gives the assertion for all tests, and equality of norms
+for nested orthogonal projections gives \eqref{eq:sated}.
+
+Fix this object. Enlarging $U$ to $\mathsf C(Y|U)$ is allowed by
+Lemma~\ref{lem:preserve}. Satedness for $U$ implies $\mathsf C(Y|U)=U$,
+so $M(Y|U)$ holds. The conditional marginal assertions of part 2
+first hold over $J_\tau(U)$ by Lemma~\ref{lem:stab}. Each separated
+pair over its two base coordinates itself has property $M$ by the
+second part of that lemma. Lemma~\ref{lem:preserve} now gives the
+same marginal assertions over $\mathcal Q_\tau$, for pairs and
+likewise for singletons.
+
+\subsection{A square made of two different templates}
+Take two procedures $\sigma,\tau$, which may coincide. Use $a,b$
+as position indices for $\sigma$ and $i,j$ for $\tau$.
+The new system and its base are
+\[
+ Z=J_\sigma(Y),\qquad V=\mathcal Q_\sigma .
+\]
+By the least factor construction $M(Z|V)$ holds. Projection onto any one
+state $y_a$ makes $(Z,V)$ an admissible extension of $(Y,U)$.
+Moreover, if $a,b$ are separated, projection onto $a$ is still
+admissible after adjoining $y_b$ to $V$. Indeed by part 2 the law
+of $y_a$ given $(V,y_b)$ is $\eta_{u_a}$, which gives precisely
+$\mu_{b(u_a)}$ on $X$. Here $b(u_a)$ denotes its original base point.
+
+Consider $J_\tau(Z)$ as the law of the matrix $(y_{a,j})$ and put
+\[
+ E=\mathsf C\big(J_\tau(Z)\mid J_\tau(V)\big).
+\]
+Write $q_j$ for the $\sigma$ parameter of column $j$ and $p_a$
+for the $\tau$ parameter of row $a$. Both are functions of $E$,
+the second by functoriality for the projection onto $a$.
+The following four facts hold.
+\begin{enumerate}
+\item Given $E$, any two separated columns are independent, each
+with its own law $\lambda_{\sigma,q_j}$. This follows by the proof
+of part 2 applied to $M(Z|V)$.
+\item Given $E$, any two separated rows are independent, each with
+law $\lambda_{\tau,p_a}$. Indeed \eqref{eq:sated} for
+$\mathcal Q_\tau$ under projection to $a$ gives exactly this row
+law given $E$. Use the extension with $y_b$ adjoined to $V$.
+Its enlarged data contain $E$ and the whole row $b$, so the same
+law holds even given $E$ and row $b$.
+\item Given $E$ and a whole row $b$, two separated columns are
+independent with their laws in item 1 each conditioned on its own
+entry in row $b$. To verify this let $J$ consist of the two columns.
+By \eqref{eq:sated} for $\mathcal Q_\tau\vee\mathcal O_J$ under
+projection to $b$ with base $V$, the law of the full row $b$ given
+$E$ and these columns depends on the columns only through their
+entries in that row. Thus conditioning the two independent columns
+of item 1 on these entries separately, the rest of the row gives no
+further information. This proves the claim by disintegration.
+\item Suppose $a,b$ are separated and $e$ is a distinguished triple
+of $\tau$ with $j\in e$. Given $E$, row $b$ and the two full columns
+with indices in $J=e\setminus\{j\}$, the law of $y_{a,j}$ equals
+its conditional law in $\lambda_{\tau,p_a,e}$ given the other
+two cells of this row triple. This is \eqref{eq:sated} for
+$\mathcal Q_\tau\vee\mathcal O_J$ under projection to $a$ using
+the extension with $y_b$ adjoined to $V$. Again the enlarged data
+contain everything conditioned on in the assertion.
+\end{enumerate}
+After restriction to any two distinguished triples these are the
+hypotheses of Proposition~\ref{prop:cross} at almost every $E$.
+For items 3 and 4 simply condition down to the indicated cells.
+Their stated kernels on the submatrix require no discarded cells.
+The orientations and all these kernel identities may be imposed
+simultaneously by countable determining tests.
+
+There is one further independence, involving only a single column.
+In the same matrix, for every $a,j$,
+\begin{equation}\label{eq:singlecross}
+ \operatorname{Law}(q_j\mid p_a)
+ =\pi_\sigma(\,\cdot\mid u_a(q)=u_j(p_a)).
+\end{equation}
+In fact apply \eqref{eq:sated} for $\mathcal O_{\{j\}}$ under projection
+to $a$ with base $V$. The conditional law of the whole row given
+the column depends only on the shared state $y_{a,j}$. Since this
+state belongs to both, the row and column are independent given the
+state. In the column law, the joint law of $(q_j,y_{a,j})$ is
+$\pi_\sigma(dq)\eta_{u_a(q)}(dy)$. Thus the conditional law of the
+parameter given the state depends only on its $U$-coordinate.
+Conditioning down to $p_a$ proves \eqref{eq:singlecross}.
+In particular, given the common $u$, the two incident parameters
+have the product of their conditional laws. We have used no
+independence of several column parameters given the row parameter.
+
+\subsection{From crossings to one list of lines}
+We give the measurability details. Coordinate the separable Hilbert
+spaces $H_u=L^2(\eta_u)$ by applying Gram--Schmidt to a countable
+generating algebra of bounded simple tests, with zero padding in
+$\ell^2$. Active projections are measurable fields. Indeed, the
+contractions of a countable set of product tests have measurable
+coefficients by disintegration and span the active space. Take
+increasing finite span projections. We may also list all exact lines
+at a given conditional triple measurably. Use unit vectors in these
+coordinates normalized by requiring the first nonzero coefficient
+to be real positive. Modulus one is a Borel condition in the fibres,
+as seen by taking the $L^2$ norm of $|\chi|-1$. For each triple of
+such vectors the absolute integral of the product being one is Borel
+by the trilinear bound following \eqref{eq:inverse} and approximation
+in Hilbert coordinates. The sections of the resulting Borel relation
+over the parameter are countable by orthogonality and uniqueness
+of partners. The Lusin--Novikov theorem~\cite[Theorem 18.10]{Kechris}
+therefore gives the desired enumerations. Here we restrict to the
+Borel conull parameter sets satisfying the stated marginal identities.
+Measurable sections can be realized as jointly measurable functions
+by approximation with simple sections to summable $L^2$ errors.
+All references to lines or tests in variable Hilbert spaces below
+use this convention.
+
+For an occurrence (procedure, distinguished triple, position) fix
+$u$ and let $P$ denote the random active projection under the
+conditional distribution of its parameter given $u$ at that position.
+By \eqref{eq:singlecross} and Proposition~\ref{prop:cross}, for almost
+every $u$ two independent draws $P,P'$ commute, and their intersection
+is spanned by common exact lines. The same is true for independent
+draws from \emph{different} occurrences at $u$. These assertions
+are measurable by the preceding paragraph, or by disintegrating
+the conull set of good squares.
+
+Here is the projection argument of \cite[Lemma 5.1]{OAI}.
+Fix such a $u$ and a single occurrence, and let $A=\mathbb E P$
+be the weak operator average. Almost surely $\operatorname{Ran}P$
+is perpendicular to $\ker A$, by testing on a countable dense
+subset of $\ker A$ and using positivity. For a typical first draw,
+let $v$ be in its range and perpendicular to all its exact lines.
+For almost every second draw, $P'v$ lies in the intersection of the
+ranges, hence $\|P'v\|^2=\langle v,P'v\rangle=0$. Therefore $v$
+is in $\ker A$ and is zero. This proves the spanning assertion of
+part 3 for each occurrence.
+
+For two independent draws as above, every exact line of one is either
+identical or orthogonal to each exact line of the other. Indeed, the
+projection of a line of the first onto the second range equals its
+projection onto the intersection, which is spanned by a subset of
+the orthogonal lines of the first. This projection either fixes or
+kills the line. Now for each $u$ form a probability distribution on
+lines by mixing all the conditional enumerations with strictly positive
+summable weights, including the constant line and using it as a
+default for missing indices. Represent lines by rank-one orthogonal
+projections in the Hilbert--Schmidt metric on $\ell^2$. Two independent
+samples are equal or orthogonal almost surely. These alternatives
+form a closed relation, so apply to the whole support. The support
+is thus a countable orthogonal set, each point an atom. Its graph is
+Borel, since being in the support is tested by positive mass in all
+balls of radii $1/n$. Apply Lusin--Novikov again to list this support
+$\mathcal L(u)$.
+
+This construction depends only on which lines occur with positive
+conditional probability, and is therefore equivariant by uniqueness
+of conditional measures, simultaneously for the countably many
+group elements. It proves Theorem~\ref{thm:representation}.
+
+\section{The finite labels forced by a closed event}\label{sec:closed}
+
+First we record a combinatorial use of the same four rotations
+as in the perfect-correlation theorem. We call an ordered triple
+of indices a Pythagorean occurrence if it comes from our parametrization
+by independent rational linear forms, with absolute values, either leg
+order and a common positive multiplier.
+
+\begin{lemma}[Finite labels]\label{lem:labels}
+For each integer $k\ge2$ there is a finite template with a list of
+Pythagorean occurrences, each a distinguished triple, on which the
+following is impossible. At every position appearing in these triples
+there is a random label uniform on $[k]$ such that
+\begin{enumerate}
+\item separated positions have independent labels,
+\item on each listed triple any two labels determine the third
+almost surely.
+\end{enumerate}
+The determining functions may vary arbitrarily from triple to triple.
+\end{lemma}
+
+\begin{proof}
+Use the four ordered triples $(a_i,a_{i+1},c_i)$ in
+Lemma~\ref{lem:cycle}, with indices modulo 4, and put
+\[
+ H_i=46800\,a_i/(a_{i+1}c_i),\qquad
+ H'_i=46800\,a_{i+1}/(a_i c_i).
+\]
+These are positive integers with $\sum_i(H'_i-H_i)=42$. Choose
+integral offsets $r_i$ satisfying
+\[
+ r_{i+1}-r_i=H_i-H'_i+\delta_i,\qquad
+ (\delta_0,\delta_1,\delta_2,\delta_3)=(10,10,11,11).
+\]
+This is possible since the right sides sum to zero. With
+$A_t=u+(t/46800)v$ define
+\[
+ Y_i(t)=\left|\frac{A_t^2-v^2/a_i^2}{2/a_i}\right|,\qquad
+ Z_i(t)=\frac{A_t^2+v^2/c_i^2}{2/c_i}.
+\]
+The $Y_i(t)$ at distinct $(i,t)$ have distinct unordered pairs
+of linear factors, by their midpoint and separation. Thus every
+two distinct $Y$ positions are separated.
+
+Choose an integer $B_0$ exceeding all $2H'_i,2H_i+\delta_i$.
+Use the $Y_i(t)$ with $-B_0\le t-r_i\le J$. For each $i$ and
+$1\le l\le J$ put $t=r_i+l-H'_i$. Include the two triples
+with common hypotenuse $Z_i(t)$ and leg pairs
+\[
+ \big(Y_{i+1}(t+H_i),Y_i(t-H'_i)\big),\qquad
+ \big(Y_{i+1}(t-H_i),Y_i(t+H'_i)\big).
+\]
+These are precisely the reflected decompositions in
+\eqref{eq:rotation}. Each pair in either triple is separated.
+
+By finding the label at $Z_i(t)$ using the first triple, then
+using the second, the label at $Y_i(r_i+l)=Y_i(t+H'_i)$ is
+determined by the other three leg labels. Their levels, measured
+by subtracting the offset of their own sequence, are
+\[
+ l-\delta_i,\qquad l-2H'_i,\qquad l-\delta_i-2H_i.
+\]
+All are strictly earlier, and none is below $-B_0$. Omit any
+unused initial positions. Thus every positive-level label is
+determined by at most $4(B_0+1)$ initial labels, the same list for
+every level. Functions of the latter span a space of dimension at
+most $k^{4(B_0+1)}$. On the other hand, the centered indicators
+of label 1 at the $4J$ positive-level positions are nonzero and
+pairwise orthogonal. Taking $J>k^{4(B_0+1)}$ is impossible.
+\end{proof}
+
+The next theorem will be used also on systems other than the original
+colouring system. Its conclusion refers to the entire action.
+
+\begin{theorem}[Closed events]\label{thm:closed}
+For a measurable set $A$ in a $D$-system, suppose
+\begin{equation}\label{eq:closedevent}
+ \liminf_N\mathbb E_N\,\mu\left\{x:
+      \sum_{i=1}^3 {\bf1}_A(T_{P_i}x)=2\right\}=0 .
+\end{equation}
+Then $A$ is invariant modulo null sets.
+\end{theorem}
+\begin{proof}
+By taking a subsequence with summable errors and using ergodic
+decomposition, it suffices to treat the ergodic case. Replace the
+system by the factor generated by the $D$-translates of $A$.
+Fix a subsequence $N_l\to\infty$ on which the error tends to zero.
+
+\smallskip
+\noindent\emph{The factor $\mathcal H$ is trivial.}
+For a finite intersection of translates of $A$ let $L$ be its
+indicator and $d_L=\int L$. Whenever membership at any two positions
+forces membership at all three for the individual events, the same
+holds for their intersection. By the union bound and invariance the
+same subsequence thus works for all these $L$.
+Use a weighted joining as in Section~\ref{sec:weighted}, with the
+innermost limit taken along a suitably shrunk subsequence. Explicitly
+for each fixed outer choice take the inner size
+$\lfloor N_l/(2Q+2)\rfloor$, so all substituted indices $u,v$
+in that square are at most $N_l$ for large $l$. The fixed weights
+and grids cost a fixed factor in the error. The proof of
+\eqref{eq:weighted} applies unchanged since its bounds are in
+successive limit superior. Therefore in this joining
+\[
+ L_1L_2=L_1L_3=L_2L_3\quad\text{almost surely},
+ \qquad L_i=L(x_i).
+\]
+Taking integrals gives $\|L_{\mathcal F}\|_2^2=d_L^2$, so
+$L_{\mathcal F}=d_L$. For a bounded $W\in L^2(\mathcal H)$
+with $W_{\mathcal F}=0$, multiply the equality of the first and
+last products by $W(x_2)\overline{W(x_3)}$. By \eqref{eq:weighted}
+the first integral is zero and the last is
+$\|\mathbb E(LW\mid\mathcal F)\|_2^2$. Thus $L_{\mathcal H}=d_L$.
+The linear span of these indicators, including the constant, is
+dense in the $L^2$ of the generated system. This proves the claim.
+
+Consequently $M(X|\{\varnothing,X\})$ holds. Indeed every
+centered bounded $f$ is orthogonal to $\mathcal H$, so
+$f\otimes\bar f$ is orthogonal to the pretentious factor of
+the product system as in \eqref{eq:pairabsolute}. The calculation
+after \eqref{eq:relativeP} now gives \eqref{eq:M2}. Write $d=\mu(A)$
+and assume $0<d<1$. Apply Theorem~\ref{thm:representation} with
+trivial base to the templates of Lemma~\ref{lem:labels} for all $k$.
+For each fixed template take a triangular limit of size
+$\lfloor c N_l\rfloor$ for $c>0$ sufficiently small that each of
+its finitely many substitutions, after clearing denominators and
+taking absolute values, has both arguments at most $N_l$. Each
+substitution has bounded multiplicity after sorting the arguments.
+A common multiplier of the three indices has no effect by invariance.
+Thus every listed triple has the two-imply-three property in its
+limiting law and almost surely in its conditional law.
+
+\smallskip
+\noindent\emph{A finite group of lines.}
+On $Y$ write $I$ for the pullback of $\mathbf1_A$. Its conditional
+mean at almost every $u$ is $d$. In a listed conditional triple
+denote its three copies by $I_i$. By pair independence and the
+two-imply-three property,
+\[
+ \mathbb E(I_j I_h\mid y_i)=\mathbb E(I_i I_j\mid y_i)=dI_i
+ \qquad(\{i,j,h\}=\{1,2,3\}).
+\]
+Hence each $I_i$ is active. For a matched triple of exact lines,
+let $a_i$ denote the absolute Fourier coefficient of $I_i$ on
+its line. By the displayed conditional identity and the matching
+formula, $d a_i=a_j a_h$ for every permutation of $i,j,h$.
+Since $0\le a_i\le d$, either all are zero or all equal $d$.
+As the active space is spanned by exact lines, Parseval gives
+exactly $1/d$ lines in the support at each position. In particular
+$k=1/d$ must be an integer at least two.
+
+On each supporting line its representative is constant on $A$
+in that fibre, by equality in the triangle inequality. Thus these
+lines form a subgroup, since products and conjugates of lines in the
+same exact group remain exact and constant on $A$. The supports
+are matched isomorphically. Importantly the support at a position
+is determined just by $u$ and $I$. Indeed, by
+Theorem~\ref{thm:representation} it consists of \emph{all} lines
+of $\mathcal L(u)$ with nonzero coefficient. This identifies the
+same subgroup at a vertex used by more than one triple.
+
+For each such line choose the representative equal to 1 on $A$.
+These representatives multiply exactly, so their evaluations are
+a point of the dual of this order-$k$ group. The point is uniform
+since the nonidentity representatives have zero mean. All choices
+can be made using the countable enumeration, or simply at the
+fixed finitely many fibres after conditioning. Fix a typical
+parameter for the template indexed by this $k$. Each separated
+pair of these labels is independent, and the exact relations on
+the matched supporting groups determine any third label from
+the other two. This contradicts Lemma~\ref{lem:labels}.
+\end{proof}
+
+\section{Three functions on a Haar coset}\label{sec:cosets}
+
+We isolate a rigidity statement for colourings. Write
+$\omega=\exp(2\pi i/3)$. Let $K_i$ be compact metrizable abelian
+groups, $\Gamma_i=\widehat K_i$, with characters written
+multiplicatively as functions and additively as elements of the dual.
+Let $\nu$ be Haar on a coset in $\prod_i K_i$ with all three pair
+projections equal to the product of the respective Haar measures.
+Suppose $f_i$ is a measurable cube-root-valued function on $K_i$,
+balanced (mean zero) and with Fourier support generating $\Gamma_i$,
+and
+\begin{equation}\label{eq:cosetD}
+ f_1(x_1) f_2(x_2) f_3(x_3)\ne1\quad \nu\text{-almost surely}.
+\end{equation}
+Put $n_i=|\Gamma_i|$, allowing $\infty$. Then $n_i<\infty$ if and
+only if $f_i$ has a continuous representative. In fact, a continuous
+map into a finite set on a compact group is unchanged by translations
+from a neighbourhood of zero and hence factors through a finite
+quotient. Its Fourier support generates a finite group. A finite
+Fourier expansion would likewise give a continuous representative.
+
+\begin{lemma}\label{lem:coset}
+Under these hypotheses the following hold.
+\begin{enumerate}
+\item The minimum of $n_1,n_2,n_3$ occurs at least twice.
+\item If all three equal a finite $n$, any two points determine
+the third almost surely under $\nu$.
+\item If all three orders are infinite, each $K_i$ is isomorphic
+to the circle. Each $f_i$ has a unique largest Fourier coefficient
+in absolute value, of magnitude $3\sqrt3/(2\pi)$. Let $U_i$ be the
+orthogonal projection of $f_i$ onto that character line divided by
+its $L^2$ norm. Then
+\[
+ U_1(x_1)U_2(x_2)U_3(x_3)=-1
+ \qquad \nu\text{-almost surely}.
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let $L\le\prod_i\Gamma_i$ be the triples of characters whose product
+is constant on the coset. Projection of $L$ onto each coordinate
+is injective, since a relation on just two coordinates would violate
+pair independence. Hence each frequency has at most one match in
+the other two slots.
+
+Let $g_i(x_i)=\mathbb E_\nu(f_j(x_j)f_k(x_k)\mid x_i)$.
+By the matching observation its Fourier series has terms indexed by
+$L$ with coefficients, up to phases, $\widehat f_j(\chi_j)
+\widehat f_k(\chi_k)$ at $-\chi_i$. Their absolute sum is at most 1
+by Cauchy--Schwarz. This expansion follows first for characters,
+then by $L^2$ approximation and independence of $x_j,x_k$.
+Thus $g_i$ is continuous. Almost everywhere
+\[
+ \Re(f_i g_i)=-1/2,\qquad |g_i|\le1.
+\]
+The possible $g_i$ lie on the three closed edges of the triangle
+with vertices $1,\omega,\omega^2$, each edge specifying $f_i$ except
+at a common endpoint. Continuity and full support give the boundary
+condition everywhere. If $g_i$ never attains a vertex, the disjoint
+preimages of the three edges give a continuous representative for $f_i$.
+Hence if $n_i=\infty$, equality holds in the absolute sum bound.
+Every frequency in the supports of $f_j,f_k$ must then be matched,
+and their matched absolute coefficients must agree. Two infinite
+$n_i$ therefore force the third to be infinite.
+
+For a proof of the remaining minimum assertion let $m=|L|$, which
+is finite if any $n_i$ is finite. Condition on the three factors
+generated by the respective projections of $L$. The remaining
+variables are conditionally independent, since the product of the
+three annihilators of these projections is contained in the subgroup
+underlying the coset. If two functions failed to be measurable on
+their respective smaller factors, with positive probability both
+would have at least two conditional values, by independence of those
+two smaller factors. Two subsets of $\mathbb F_3$ of size at least
+two add to the whole field, contradicting \eqref{eq:cosetD}. Thus
+at least two functions are measurable on the smaller factors. By
+generation, their dual groups have order $m$, which is at most every
+$n_i$. If all orders agree and are finite, the characters at any
+one position are determined by the other two points, proving part 2.
+
+In the infinite case equality in all three coefficient bounds
+matches the entire supports with equal magnitudes. The coordinate
+injections of $L$ are onto by generation. Thus the three groups can
+be identified with $J=\widehat L$ so that the law becomes
+\[
+ y_1+y_2+y_3=t,\qquad y_1,y_2\text{ independent Haar on }J
+\]
+for some $t\in J$, by the character criterion. Use the same notation
+for the functions under these identifications.
+
+For a finite-valued function with no continuous representative
+there is a point in the essential closures of two of its colour
+classes. Here essential closure means that every neighbourhood
+meets the class in positive measure. Otherwise these finitely
+many closed sets form a clopen partition and give a continuous
+representative. Take such points $x_0,y_0$ for $f_1,f_2$ respectively
+and put $z_0=t-x_0-y_0$. Continuity forces $g_1(x_0)$ and $g_2(y_0)$
+to be vertices of the triangle, say $v$ and $w$. The convolutions
+defining the $g_i$ are continuous at every point by continuity of
+translations in $L^2$. An average of phases with modulus one is
+constant almost surely. Hence for almost every $r$
+\[
+ f_2(y_0+r) f_3(z_0-r)=v,\qquad
+ f_1(x_0+r) f_3(z_0-r)=w .
+\]
+Consequently
+\[
+ A(r):=v f_1(x_0+r)=w f_2(y_0+r),\qquad
+ f_3(z_0-r)=vw\,\overline{A(r)}.
+\]
+The restriction \eqref{eq:cosetD} now reads
+$A(r)A(s)\overline{A(r+s)}\ne1$ for almost every $r,s$.
+
+Write $e(t)=\exp(2\pi it)$ and $A(r)=e(a(r)/3)$ with integer
+representatives. The difference $a(r)+a(s)-a(r+s)$ modulo three
+has a unique lift $D(r,s)\in\{1,2\}$ almost everywhere.
+Observe that
+\[
+ D(r,s)+D(r+s,h)=D(r,s+h)+D(s,h)
+\]
+as an \emph{integer} identity almost everywhere. The two sides
+agree modulo three and both belong to $\{2,3,4\}$. All four
+pairs in the identity have Haar law on $J^2$. Integrating in
+$h$ gives
+\[
+ D(r,s)=\phi(r)+\phi(s)-\phi(r+s),\qquad
+ \phi(r)=\int D(r,h)\,dh\in[1,2].
+\]
+Thus $\chi=e((a-\phi)/3)$ satisfies the character equation almost
+everywhere and agrees almost everywhere with a continuous character.
+Indeed take any nonzero Fourier coefficient of $\chi$, say at
+$\gamma$, and integrate the equation
+$\chi(r+s)=\chi(r)\chi(s)$ against $\overline{\gamma(s)}$.
+It gives $\chi(r)=\gamma(r)$ almost everywhere.
+
+If $\chi$ had finite image, its kernel would be open. For almost
+every $r$ in the kernel, $\phi(r)$ is an integer, so it is
+one of the endpoints 1 and 2. Its defining average then forces
+$D(r,s)=\phi(r)$ for almost every $s$. This implies
+$A(r+s)=\chi(r)A(s)=A(s)$. Averaging over the kernel gives a
+continuous representative for $A$ factoring through the finite
+quotient, a contradiction. Therefore $\chi$ is onto the circle.
+
+Write $\chi(r)=e(\theta(r))$ with $\theta(r)\in[0,1)$.
+Since $a-\phi=3\theta\bmod 3$ and $\phi\in[1,2]$, we have
+\[
+ A(r)=q(\theta(r)),\qquad q(u)=\omega^{2+\lfloor3u\rfloor}
+      \quad(0\le u<1)
+\]
+away from the three endpoints, a null set. In particular $\chi$
+generates $\widehat J$ by the support hypothesis, and $J$ is
+isomorphic to the circle. The first Fourier coefficient is
+\[
+ \widehat q(1)=3\omega^2\int_0^{1/3}e(-u)\,du
+             =-\frac{3\sqrt3}{2\pi}.
+\]
+Its magnitude exceeds $1/\sqrt2$, so by Parseval it is the unique
+largest in magnitude. At the point $(x_0+r,y_0+s,z_0-r-s)$ the
+three normalized projections are
+\[
+ -\bar v\chi(r),\qquad -\bar w\chi(s),\qquad
+ -vw\,\overline{\chi(r+s)}.
+\]
+Their product is $-1$, proving part 3.
+\end{proof}
+
+The finite case needs its own argument. On $J=\mathbb F_3^2$
+put $a(x,y)=x+y-(x-y)^2$ and use $f_1=f_2=\omega^a$,
+$f_3=\omega^{a+1}$ on the coset $z_1+z_2+z_3=0$. The functions
+are balanced since $x+y$ and $x-y$ are independent. Writing
+$u,v$ for the first two values of $x-y$, the sum of exponents
+is $1-u^2-v^2-(u+v)^2=1+(u-v)^2\ne0$ in $\mathbb F_3$.
+Each function has three coefficients of equal magnitude $1/\sqrt3$
+at the characters $\omega^{x+y+j(x-y)}$, $j\in\mathbb F_3$,
+by direct summation. These characters generate the dual.
+
+\section{Proof of three-colour partition regularity}\label{sec:proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:threeproof}]
+Suppose that \eqref{eq:threemean} fails. Pass to the factor
+generated by the countably many translates of the colouring.
+Choose $N_l\to\infty$ with summable monochromatic means.
+Then on almost every ergodic component the means still tend to
+zero along this sequence. Fix such a component $X$.
+
+Use the following averaging procedures.
+\begin{enumerate}
+\item Take a weighted limit of the basic triple, with the inner
+size $\lfloor N_l/(2Q+2)\rfloor$ for each fixed choice of the outer
+parameters in Section~\ref{sec:weighted}. The fixed grid and weights
+cost a bounded factor, so this triple has zero monochromatic
+probability. Section~\ref{sec:three} applies.
+\item Take an ordinary triangular limit along $N_l$ for the basic
+triple.
+\item For each integer $k\ge2$ take an ordinary triangular limit for
+the template of Lemma~\ref{lem:labels}, at sizes
+$\lfloor c_k N_l\rfloor$ with $c_k>0$ sufficiently small. Each
+listed occurrence has zero monochromatic probability in this limit
+by the bounded multiplicity comparison in the proof of
+Theorem~\ref{thm:closed}.
+\end{enumerate}
+Every indicated triple in all three cases thus has type $D_2$
+almost surely, by Theorem~\ref{thm:three} and the last paragraph
+of Section~\ref{sec:three}.
+
+Apply Theorem~\ref{thm:representation} to this countable list
+with $B=\mathsf C(X|\mathcal H)$. The type restriction persists
+in the extension and in almost every conditional triple.
+Write $\omega=\exp(2\pi i/3)$.
+The pullback $f=\omega^C$ to $Y$ is balanced
+on almost every $U$-fibre by Corollary~\ref{cor:balanceB} and part 1
+of Theorem~\ref{thm:representation}. Thus throughout the proof
+the product of the three values of $f$ is different from 1, almost
+surely for each indicated conditional triple.
+
+\par\smallskip\noindent\emph{The lines seen by the colour at one position.}
+We first explain the role of the weighted triple in the proof.
+Given its parameter $p$, let $\mathcal A_i$ be the factor on the
+$i$th fibre generated by the exact lines of this triple. Its $L^2$
+is the active space, since the lines form a group modulo constants
+and span this space. By \eqref{eq:inverse}, replacing each of three
+tests by its conditional expectation onto $\mathcal A_i$ preserves
+their product integral. Equivalently, given the three factor values
+the remaining states are conditionally independent with their own
+conditional laws. For this equivalence one may multiply each of
+the tests by a bounded function of its own factor and use product
+tests to characterize conditional expectation.
+
+At least two of the three copies of $f$ are in their active spaces.
+Otherwise each of two copies would have at least two possible
+conditional colours on a positive-measure set of its own factor.
+The two sets can occur together by pair independence. Conditional
+independence of the remaining states would allow all three field
+sums in $\mathbb F_3$, contrary to $D_2$.
+
+For almost every $u$, there is positive conditional probability
+of an occurrence in the weighted triple where $f$ at $u$ is
+in the active space. Indeed, let $D_0$ be the set of $u$ for
+which this probability is zero in all three positions, each
+conditioned just on $u$ in that position. These probabilities are
+measurable by the active projections. Write $\nu$ for the law of $U$. If $\nu(D_0)>0$, the first
+two positions can both be in $D_0$ with positive probability,
+since in $J_*(Y)$ those positions are independent over the
+invariant factor by \eqref{eq:weighted}. The probability is
+$\|\mathbb E({\bf1}_{D_0}\mid\mathcal I)\|_2^2$. This contradicts
+the preceding paragraph.
+
+Let $S(u)$ be the members of the common family $\mathcal L(u)$
+on which $f$ has nonzero coefficient. For almost every $u$, the
+previous paragraph and Theorem~\ref{thm:representation} give the
+following two facts.
+\begin{enumerate}
+\item $f$ on this fibre belongs to the closed span of $S(u)$.
+\item The group $\Gamma(u)$ generated by $S(u)$, with multiplication
+of phase lines modulo constants, consists entirely of members of
+$\mathcal L(u)$.
+\end{enumerate}
+Indeed in a typical occurrence with full activity the supporting
+lines are exactly $S(u)$, and all their products and inverses are
+exact in that same occurrence. This use of one occurrence is why
+we do not have to assume that the whole family $\mathcal L(u)$ is
+a group. Both $S(u)$ and $\Gamma(u)$ are measurable families, by
+testing coefficients and equality of products of enumerated lines
+up to scalar phases. Put
+\[
+ n(u)=|\Gamma(u)|\in\mathbb N\cup\{\infty\}.
+\]
+
+\par\smallskip\noindent\emph{The same labels in every template.}
+For a fixed such $u$, the lines of $\Gamma(u)$ can be realized as
+the characters of a Haar coordinate on $K(u)=\widehat{\Gamma(u)}$.
+In fact choose representatives of the countably many lines, take
+a point of the fibre where all multiplication identities up to
+constants hold simultaneously, and divide each representative by
+its value there. The normalized representatives multiply exactly,
+so evaluation gives a map into $K(u)$. The image law is Haar by
+orthogonality to the constant line. The function $f$ thus becomes
+a function $f_u$ on $K(u)$ with Fourier support generating
+$\Gamma(u)$. This description is needed only on individual fibres.
+Changing the normalization just translates the group coordinate.
+
+Fix any of the conditional triples listed above. For each of
+the three positions use these labels, with the same choice at
+shared positions of a template. The joint label law is Haar on
+a coset, with all pairs product. Indeed by part 3 of
+Theorem~\ref{thm:representation} each representative at a position
+is either an exact line of this particular triple or perpendicular
+to its active space. Thus every Fourier coefficient of the law
+is either zero or has modulus one, by \eqref{eq:inverse}. For
+completeness, the characters constant almost surely are a subgroup.
+Translate by a point where all those constants hold. The Fourier
+coefficients of the translated law are then 1 on the subgroup
+and 0 elsewhere, identifying Haar on its annihilator. The pair
+assertion follows from part 2 of the representation theorem.
+
+Lemma~\ref{lem:coset} now applies. In the ordinary basic joining
+the minimum of the three $n(u_i)$ occurs at least twice. Therefore
+for every integer $l$ the event $n>l$ has probability zero of
+exactly two hits in this joining. As this joining is an actual
+ultralimit \eqref{eq:functor}, the hypothesis of
+Theorem~\ref{thm:closed} holds on $Y$. It follows that $n$ is
+invariant. Consequently in \emph{each} of the joinings being
+used, all positions have the same value of $n$ almost surely.
+This also follows directly from \eqref{eq:functor} by testing
+the individual level sets of $n$.
+
+If a finite value $k$ occurs with positive probability, balance
+gives $k\ge3$. In the template of Lemma~\ref{lem:labels} for
+this $k$, fix a typical parameter where all sizes equal $k$.
+The labels on these finite groups are uniform and independent
+on separated pairs given the parameter. By part 2 of
+Lemma~\ref{lem:coset} on each listed triple any two labels
+determine the third. Labelling the individual groups by $[k]$
+contradicts Lemma~\ref{lem:labels}.
+
+\par\smallskip\noindent\emph{Infinite groups.}
+It remains that $n=\infty$ almost everywhere.
+For almost every $u$ the projection of $f$ onto the line with
+largest absolute coefficient in $\mathcal L(u)$ is unique, by
+part 3 of Lemma~\ref{lem:coset} for the ordinary basic joining.
+Define $W_0$ to be the negative of this projection divided by
+its fibre $L^2$ norm. This is a measurable phase by the common
+enumeration of the lines. Its conditional mean over $U$ is zero
+by balance. No choice of isomorphisms with the circle is needed
+in defining it. By the product identity in the lemma the three
+values of $W_0$ have product one in the ordinary joining. Hence
+\[
+ \liminf_N\mathbb E_N\int
+ |(T_{P_1}W_0)(T_{P_2}W_0)(T_{P_3}W_0)-1|^2\,d\eta=0 .
+\]
+Theorem~\ref{thm:asymexact} on the group of measurable phases with
+$L^2$ distance forces $W_0$ to be invariant. In additive notation
+use $F=G=W_0$, $H=-W_0$. The representations of $F,H$ imply that
+$2\ell(q^2)$ is independent of $q\in D$. Taking differences with
+$q,2q$ gives $6\ell(q^2)=0$ for all $q$. Since the rational squares
+generate $\mathbb Q$ additively and $\mathbb Q$ is divisible,
+$\ell=0$. Now $M(Y|U)$ puts every invariant function in $U$,
+contrary to $W_0$ having modulus one and conditional mean zero.
+The two cases exhaust the possibilities, proving \eqref{eq:threemean}.
+
+Finally, an avoiding three-colouring of the integers would yield an
+avoiding colouring of $D$. Indeed every finite subset can be
+coloured by clearing denominators with a common multiplier, so
+compactness gives a simultaneous colouring. These avoiding
+colourings form a nonempty closed shift-invariant subspace of
+the compact space of all colourings of $D$. The abelian group
+$D$ preserves some probability measure there by amenability.
+Testing \eqref{eq:threemean} with the colour at $1$ gives a
+contradiction since each $(P_1,P_2,P_3)$ is Pythagorean.
+\end{proof}
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Austin} T.~Austin,
+\href{https://arxiv.org/abs/0905.0518}{Pleasant extensions retaining algebraic structure, I},
+J. Anal. Math. \textbf{125} (2015), 1--36.
+
+\bibitem{Fr} N.~Frantzikinakis,
+\href{https://arxiv.org/abs/2503.15175}{Decomposition results for multiplicative actions and applications},
+arXiv:2503.15175v4.
+
+\bibitem{FKM} N.~Frantzikinakis, O.~Klurman and J.~Moreira,
+\href{https://arxiv.org/abs/2309.10636}{Partition regularity of Pythagorean pairs},
+arXiv:2309.10636v5.
+
+\bibitem{FKM2} N.~Frantzikinakis, O.~Klurman and J.~Moreira,
+\href{https://arxiv.org/abs/2407.08360}{Partition regularity of generalized Pythagorean pairs},
+arXiv:2407.08360v3.
+
+\bibitem{HKM} M.~J.~H.~Heule, O.~Kullmann and V.~W.~Marek,
+\href{https://arxiv.org/abs/1605.00723}{Solving and verifying the Boolean Pythagorean triples problem via cube-and-conquer},
+SAT 2016, arXiv:1605.00723.
+
+\bibitem{Kechris} A.~S.~Kechris, \emph{Classical Descriptive Set Theory},
+Graduate Texts in Mathematics \textbf{156}, Springer, 1995.
+
+\bibitem{Leng} J.~Leng,
+\href{https://arxiv.org/abs/2609.34676}{A new proof of two-color partition regularity of Pythagorean triples},
+arXiv:2609.34676v1.
+
+\bibitem{OAI} OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/Rokhlins-multiple-mixing-problem-for-one-transformation-September-23-2026/paper.pdf}{Rokhlin's multiple-mixing problem for one transformation},
+preprint, 23 September 2026.
+
+\bibitem{Wesley} W.~J.~Wesley,
+\href{https://arxiv.org/abs/2609.39063}{An elementary proof of the 2-regularity of Pythagorean triples},
+arXiv:2609.39063v1.
+
+\end{thebibliography}
+\end{document}

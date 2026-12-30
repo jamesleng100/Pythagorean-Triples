@@ -4,7 +4,15 @@
 
 The [comparison with Hexagon v2](hexagon-v2.md) locates the two clarifications in the posted 57-page version and maps its sections to those of the standalone draft.
 
-## Which review to read
+## Simplified manuscripts
+
+* **Arbitrary finite colours.** [Report 363](2026-12-30/verification/363-partition-simplifications.md) reviews the two prime blocks and shortened arithmetic. [Report 364](2026-12-30/verification/364-final-integration.md) checks their integration in the [48-page source](editions/partition-simple.tex). In the [formatted paper](../partition-simple.pdf), Theorem 6.1 and Proposition 6.2 give the characteristic factor and the deduction for colourings.
+* **Three colours.** [Report 365](2026-12-30/verification/365-three-simple.md) checks the integration of the simplified argument with the separated pairs, the equality case, and the finite and infinite group alternatives in the [24-page paper](../three-simple.pdf). It is an integration check. The earlier [circle argument](2026-12-29/exploration/review-three.md) is relevant to §11. Two notation clarifications were applied after the check.
+* **Density regularity.** The [scope of the final pass](2026-12-30/verification/364-final-integration.md#square-density-manuscript) matters. The second reading of the assembly stopped at the local functional equation. The later steps were reviewed separately while in draft. The [table below](#the-density-argument-for-square-coefficients) identifies these reports.
+
+The [edition guide](editions/README.md) gives the copies used during review and a table of the new numbers.
+
+## Earlier partition regularity manuscripts
 
 The [66-page manuscript](../finite-colours.pdf) uses the numbering of the reviews below. The [57-page revision of Hexagon v2](../Pythagorean.pdf) has an extra section on provenance, so the numbers shift by one from §3 onwards. The [three-colour paper](../three-colours.pdf) has a separate ending. The [full manuscript](../pythagorean-triples.pdf) includes many further claims. Checking the standalone proof does not check all those applications.
 
@@ -62,6 +70,8 @@ The [standalone source](../square-density.tex) and [PDF](../square-density.pdf) 
 | Descent and local cohomology | [Report 357](2026-12-30/verification/357-local-descent-audit.md) |
 | The energy increment with a fixed linear bound | [Report 358](2026-12-30/verification/358-potential-audit.md) |
 | The affine inverse statement and the limiting progression | [Report 359](2026-12-30/verification/359-affine-inverse-and-density.md) |
+
+[Report 360](2026-12-30/verification/360-square-density-front.md) covers §§1–14 of the earlier assembly, [361](2026-12-30/verification/361-square-density-coefficients.md) covers §§15–20 and [362](2026-12-30/verification/362-square-density-faces.md) covers the positive-characteristic step. [Report 364](2026-12-30/verification/364-final-integration.md) checks the two clarifications and describes the subsequent coverage. The [82-page edition](../square-density.pdf) inserts §2, which shifts later numbers by one.
 
 The first isolated build used only the 78-page source with SHA-256 `ce7c6137cd99ba250e4e742e00fd55c2222fa269027e6153a6b407b313967ef0` and a standard TeX installation.
 

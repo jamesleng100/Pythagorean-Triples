@@ -4,7 +4,7 @@ THIRDS_FLAGS ?= -O3 -std=c++17
 SOURCES := main.tex $(wildcard sections/*.tex)
 
 .PHONY: all check check-thirds check-two-maps check-cover check-frequency check-energy
-all: pythagorean-triples.pdf three-colours.pdf finite-colours.pdf Pythagorean.pdf squares.pdf layouts.pdf moving-labels.pdf adelic-lift.pdf stationary-descent.pdf procyclic.pdf concentration.pdf signed-profiles.pdf individual-inputs.pdf hyperbola.pdf rational-fields.pdf rational-mixing.pdf affine-four.pdf relative-poles.pdf conditional-overlaps.pdf matching-translates.pdf cocycle-rigidity.pdf commuting-sequences.pdf no-exact-factor.pdf entropy-returns.pdf diagonal-returns.pdf prime-coordinates.pdf thin-primes.pdf carry-returns.pdf sieved-cubes.pdf fixed-area.pdf equivariant-sums.pdf rectangle-columns.pdf opposite-intervals.pdf perfect-sums.pdf averaged-frequencies.pdf polynomial-rows.pdf sparse-prediction.pdf conditional-rows.pdf affine-displacements.pdf prime-actions.pdf short-reciprocals.pdf two-scalings.pdf translated-observations.pdf local-slope-laws.pdf weighted-displacements.pdf local-dilation.pdf linear-labels.pdf reference-points.pdf inverse-colours.pdf cover-bounds.pdf square-coefficients.pdf haar-labels.pdf norm-ratios.pdf local-slopes.pdf square-density.pdf
+all: pythagorean-triples.pdf three-colours.pdf finite-colours.pdf Pythagorean.pdf squares.pdf layouts.pdf moving-labels.pdf adelic-lift.pdf stationary-descent.pdf procyclic.pdf concentration.pdf signed-profiles.pdf individual-inputs.pdf hyperbola.pdf rational-fields.pdf rational-mixing.pdf affine-four.pdf relative-poles.pdf conditional-overlaps.pdf matching-translates.pdf cocycle-rigidity.pdf commuting-sequences.pdf no-exact-factor.pdf entropy-returns.pdf diagonal-returns.pdf prime-coordinates.pdf thin-primes.pdf carry-returns.pdf sieved-cubes.pdf fixed-area.pdf equivariant-sums.pdf rectangle-columns.pdf opposite-intervals.pdf perfect-sums.pdf averaged-frequencies.pdf polynomial-rows.pdf sparse-prediction.pdf conditional-rows.pdf affine-displacements.pdf prime-actions.pdf short-reciprocals.pdf two-scalings.pdf translated-observations.pdf local-slope-laws.pdf weighted-displacements.pdf local-dilation.pdf linear-labels.pdf reference-points.pdf inverse-colours.pdf cover-bounds.pdf square-coefficients.pdf haar-labels.pdf norm-ratios.pdf local-slopes.pdf square-density.pdf partition-simple.pdf three-simple.pdf
 
 Pythagorean.pdf: Pythagorean.tex
 	$(MAKE) --no-print-directory build/Pythagorean.pdf
@@ -137,6 +137,14 @@ local-slopes.pdf: local-slopes.tex
 square-density.pdf: square-density.tex
 	$(MAKE) --no-print-directory build/square-density.pdf
 	cp build/square-density.pdf $@
+
+three-simple.pdf: three-simple.tex
+	$(MAKE) --no-print-directory build/three-simple.pdf
+	cp build/three-simple.pdf $@
+
+partition-simple.pdf: partition-simple.tex
+	$(MAKE) --no-print-directory build/partition-simple.pdf
+	cp build/partition-simple.pdf $@
 
 no-exact-factor.pdf: no-exact-factor.tex
 	$(MAKE) --no-print-directory build/no-exact-factor.pdf

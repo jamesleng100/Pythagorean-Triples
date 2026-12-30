@@ -1,6 +1,6 @@
 # Files saved on 2026-12-30 UTC
 
-The 1039 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
+The 1047 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
 Each directory identifies the research role. The two retrospective notes concern the previous day.
 
 ## 02:00 UTC
@@ -1120,11 +1120,9 @@ Each directory identifies the research role. The two retrospective notes concern
 | 20:18:50 | [`verification/358-potential-audit.md`](verification/358-potential-audit.md) | 3592 |
 | 20:19:23 | [`simplification/rr-short-positive.tex`](simplification/rr-short-positive.tex) | 6453 |
 | 20:19:24 | [`lead/ac-intro.tex`](lead/ac-intro.tex) | 5113 |
-| 20:19:47 | [`simplification/README.md`](simplification/README.md) | 87868 |
 | 20:19:49 | [`lead/ac-close.tex`](lead/ac-close.tex) | 1347 |
 | 20:21:29 | [`verification/359-affine-inverse-and-density.md`](verification/359-affine-inverse-and-density.md) | 9643 |
 | 20:23:59 | [`lead/square-density.py`](lead/square-density.py) | 22137 |
-| 20:25:01 | [`simplification/pc-weight.tex`](simplification/pc-weight.tex) | 6073 |
 | 20:25:28 | [`simplification/pc-atom.tex`](simplification/pc-atom.tex) | 3859 |
 | 20:25:33 | [`verification/360-square-density-front.md`](verification/360-square-density-front.md) | 10895 |
 | 20:26:13 | [`simplification/pc-scalar.tex`](simplification/pc-scalar.tex) | 5960 |
@@ -1136,4 +1134,14 @@ Each directory identifies the research role. The two retrospective notes concern
 | 20:28:50 | [`lead/nr-intro.tex`](lead/nr-intro.tex) | 5761 |
 | 20:29:05 | [`simplification/pc-kernel.tex`](simplification/pc-kernel.tex) | 7095 |
 | 20:29:30 | [`simplification/pc-end.tex`](simplification/pc-end.tex) | 3361 |
+| 20:30:05 | [`simplification/pc-intro.tex`](simplification/pc-intro.tex) | 589 |
+| 20:30:05 | [`simplification/pc-outline.tex`](simplification/pc-outline.tex) | 1552 |
+| 20:30:47 | [`verification/362-square-density-faces.md`](verification/362-square-density-faces.md) | 6884 |
+| 20:31:00 | [`simplification/pc-weight.tex`](simplification/pc-weight.tex) | 6542 |
+| 20:31:57 | [`verification/363-partition-simplifications.md`](verification/363-partition-simplifications.md) | 7259 |
+| 20:33:43 | [`simplification/partition-simple.py`](simplification/partition-simple.py) | 3631 |
+| 20:33:45 | [`simplification/partition-simple.tex`](simplification/partition-simple.tex) | 215800 |
+| 20:35:05 | [`simplification/README.md`](simplification/README.md) | 90127 |
+| 20:35:12 | [`verification/364-final-integration.md`](verification/364-final-integration.md) | 6372 |
+| 20:42:29 | [`verification/365-three-simple.md`](verification/365-three-simple.md) | 2387 |
 

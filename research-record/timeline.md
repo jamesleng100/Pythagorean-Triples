@@ -27,3 +27,13 @@ More precise attributions and their confidence levels appear in the [verificatio
 The renewed verification and simplification assignments began at 02:17 UTC. The first two files record how the earlier work is attributed. Verification then examined the finite-colour manuscript with SHA-256 `66778d03c7d1f4f9292c8fc69d22e097cfd4b832e6f6fda0a38f2441cb3ce637`. Simplification revisited the moving-difference lemma for ordinary averages. The lead reconstructed the archive, compared the dated records with GitHub and continued the progression problem.
 
 For the dated sequence of reports and proofs from these assignments see the [index for 30 December](2026-12-30/index.md).
+
+| Time | Role and activity | Evidence |
+| --- | --- | --- |
+| 02:17–04:04 | Verification read the finite-colour manuscript. Simplification revisited ordinary averages. The lead organized the drafts, checked early progression results and prepared the revision of the Hexagon paper. | [Reviews](reviews.md) and [Hexagon comparison](hexagon-v2.md) |
+| 04:04–18:48 | The lead and two workers developed and checked characteristic factors, recurrence criteria and limitations for the ordinary and weighted problems. The lead assembled the proof using a single reference point. | [Detailed entries](../work-log.md) and [weighted inverse manuscript](../inverse-colours.pdf) |
+| 18:48–20:29 | The lead assembled the density argument for square coefficients and worked on the two-norm inverse problem. Simplification shortened the inputs and verification reviewed the assemblies and individual sections. | [Density edition](editions/square-density.pdf), [norm ratios](../norm-ratios.pdf) and [review scope](reviews.md#the-density-argument-for-square-coefficients) |
+| 20:29–20:35 | Simplification delivered the shortened finite-colour proof. Verification finished checking the assembly. At the user's request the mathematical investigation ended. | [Simplification record](2026-12-30/simplification/README.md) and [final integration](2026-12-30/verification/364-final-integration.md) |
+| 20:38–20:46 | The lead prepared the short three-colour edition, incorporated notation suggestions from verification, matched the three papers to Hexagon and rebuilt each from its own TeX source. | [Three-colour integration](2026-12-30/verification/365-three-simple.md) and [editions](editions/README.md) |
+
+The periods give a guide to overlapping work. For file-by-file UTC times see the dated inventories and the [work log](../work-log.md).
