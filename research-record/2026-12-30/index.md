@@ -1,6 +1,6 @@
 # Files saved on 2026-12-30 UTC
 
-The 649 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
+The 668 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
 Each directory identifies the research role. The two retrospective notes concern the previous day.
 
 ## 02:00 UTC
@@ -706,8 +706,6 @@ Each directory identifies the research role. The two retrospective notes concern
 | 15:36:49 | [`verification/237-perfect-interpolate.tex`](verification/237-perfect-interpolate.tex) | 2801 |
 | 15:36:51 | [`simplification/squares-digits-lift-local.tex`](simplification/squares-digits-lift-local.tex) | 6366 |
 | 15:37:08 | [`verification/238-perfect-edits.md`](verification/238-perfect-edits.md) | 4111 |
-| 15:37:31 | [`simplification/squares-digits-lift-return.tex`](simplification/squares-digits-lift-return.tex) | 6192 |
-| 15:38:03 | [`simplification/README.md`](simplification/README.md) | 58352 |
 | 15:38:09 | [`lead/ps-local.tex`](lead/ps-local.tex) | 8360 |
 | 15:38:18 | [`lead/ps-conclusion.tex`](lead/ps-conclusion.tex) | 1503 |
 | 15:38:18 | [`lead/ps-return.tex`](lead/ps-return.tex) | 3208 |
@@ -721,4 +719,25 @@ Each directory identifies the research role. The two retrospective notes concern
 | 15:42:26 | [`verification/241-rows-avoidance.tex`](verification/241-rows-avoidance.tex) | 4205 |
 | 15:43:00 | [`verification/242-rows-return.tex`](verification/242-rows-return.tex) | 3592 |
 | 15:43:54 | [`lead/ps-poles.tex`](lead/ps-poles.tex) | 4778 |
+| 15:45:35 | [`verification/243-perfect-local.tex`](verification/243-perfect-local.tex) | 1974 |
+| 15:46:13 | [`simplification/squares-polynomial-group.tex`](simplification/squares-polynomial-group.tex) | 6417 |
+| 15:47:51 | [`lead/qa-bundle.tex`](lead/qa-bundle.tex) | 6575 |
+| 15:47:58 | [`simplification/squares-polynomial-fibres.tex`](simplification/squares-polynomial-fibres.tex) | 5010 |
+| 15:48:06 | [`verification/244-common-lifts-review.md`](verification/244-common-lifts-review.md) | 5067 |
+| 15:48:16 | [`lead/qa-return.tex`](lead/qa-return.tex) | 2600 |
+| 15:48:24 | [`verification/245-perfect-finite-review.md`](verification/245-perfect-finite-review.md) | 1729 |
+| 15:48:46 | [`simplification/squares-polynomial-return.tex`](simplification/squares-polynomial-return.tex) | 1940 |
+| 15:48:57 | [`lead/qa-converse.tex`](lead/qa-converse.tex) | 3535 |
+| 15:49:03 | [`simplification/squares-digits-lift-return.tex`](simplification/squares-digits-lift-return.tex) | 6224 |
+| 15:49:03 | [`simplification/squares-polynomial-descent.tex`](simplification/squares-polynomial-descent.tex) | 7130 |
+| 15:49:03 | [`simplification/squares-polynomial-rows.tex`](simplification/squares-polynomial-rows.tex) | 8213 |
+| 15:49:32 | [`simplification/README.md`](simplification/README.md) | 59490 |
+| 15:49:32 | [`simplification/squares-polynomial-lifts.tex`](simplification/squares-polynomial-lifts.tex) | 1958 |
+| 15:50:33 | [`verification/246-averaged-frequencies-review.md`](verification/246-averaged-frequencies-review.md) | 4309 |
+| 15:51:43 | [`simplification/squares-polynomial-transfer.tex`](simplification/squares-polynomial-transfer.tex) | 18844 |
+| 15:52:06 | [`verification/247-polynomial-rows-review.md`](verification/247-polynomial-rows-review.md) | 5695 |
+| 15:52:37 | [`lead/qa-intro.tex`](lead/qa-intro.tex) | 6449 |
+| 15:56:07 | [`lead/qa-scale.tex`](lead/qa-scale.tex) | 6297 |
+| 15:56:30 | [`lead/qa-sim.tex`](lead/qa-sim.tex) | 8022 |
+| 15:56:55 | [`verification/248-past-frequencies.tex`](verification/248-past-frequencies.tex) | 4422 |
 

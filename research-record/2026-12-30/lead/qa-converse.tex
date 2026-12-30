@@ -1,0 +1,85 @@
+% 2026-12-30. Sharp distinction from the single-frequency inverse.
+\section{A limitation even at perfect correlation}
+
+Consider the product of the unit groups $\Z_p^\times$
+over all primes, with independent Haar coordinates $y_p$.
+For $d\in D$ let
+\[
+         (S_d y)_p=[d]_p^3 y_p,\qquad [d]_p=d\,p^{-v_p(d)}.
+\]
+These maps preserve probability and give an action. Put
+$A(y)=(y_p)_p\in\widehat\Z\subset L$, using
+$A(q)=\sum_p\{q y_p\}_p\bmod1$, and put $\xi=A/2$.
+Then $D_{[N]}^-(1)=1$ for the whole cell at every $N$.
+Indeed if $r\equiv-1\bmod p^k$ then
+$(A(S_r y)+A(y))_p=0\bmod p^k$. Thus
+$(A(S_m y)+A(S_n y))(n/(m+n))=0$ by the prime powers
+in the reduced denominator. Consequently
+\[
+      W^-_{m,n}(1)=-A(S_m y)(1/2)+A(S_n y)(1/2)
+\]
+is a difference of two fixed translates. This is an
+instance of
+\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/81e7cbbf9d173c26cd0dbf43fd1f658cf7a14efc/perfect-sums.pdf}{the full-correlation theorem}.
+
+Nevertheless $D_{[N]}^\sigma\to0$ for both signs, even
+if one changes $\xi$ by any measurable $E_1$-valued
+label. To see this, for four distinct positive integers
+$m_i$ the third divided difference of the four $X_{m_i}$
+at their positive indices does not belong to $E_1$
+almost surely. Outside finitely many primes its finite
+adelic coordinate is
+\[
+       \sum_{i=1}^4
+         \frac{m_i^4}{2\prod_{j\ne i}(m_i-m_j)}\,y_p
+                       =\frac{m_1+m_2+m_3+m_4}{2}\,y_p .
+\]
+The identity follows by reducing $t^4$ modulo
+$\prod_i(t-m_i)$ and reading the cubic coefficient.
+The coefficient of $y_p$ is a unit at almost every
+prime. The expectation of the sum of $1/p$ over primes
+where this residue equals a prescribed rational is
+finite, by the bound $1/(p-1)$ for a match. Take a
+countable union over rationals and over quadruples.
+An $E_1$-valued change leaves the conclusion unchanged
+by rational linearity. Thus no polynomial has four
+positive hits, precluding (i) of
+Theorem~\ref{thm:qainverse} for either sign by its proof.
+
+A useful way to combine the results is to permit
+subtraction of any finite list of labels satisfying the
+classification in the full-correlation theorem. On the
+local grids their phases are differences of fixed translates
+plus constant characters by its Corollary 5.1. The next
+statement makes this precise.
+
+
+\begin{corollary}\label{cor:qastable}
+The conclusion \eqref{eq:quareturn} holds if there is
+a probability-preserving extension and a positive-measure
+subset of the lifted cell on which
+$\xi=\eta+\theta+\epsilon$, where
+\begin{enumerate}[nosep]
+\item $\eta$ satisfies the averaged hypothesis in
+Theorem~\ref{thm:quareturn} for that subset,
+\item each coordinate of $\theta$ satisfies the
+full-correlation classification, and
+\item $\epsilon$ takes values in $E_1^k$.
+\end{enumerate}
+All labels may be defined on the extension.
+\end{corollary}
+\begin{proof}
+Set $\epsilon$ to zero outside the subset. Its translated
+contribution tends to zero in probability on the local
+grids, by the scalar strong estimate on $E_1$ integrated
+against the fixed law of $\epsilon$, since $S_m,S_n$
+preserve measure. Use the section in Section 3 for
+$\eta$. Add to $H$ there the pullback of the endpoint
+function for $\theta$ and add its constant character to
+$2b$. These are the terms in Corollary 5.1 of the cited
+draft. The new coefficient of $u$ is still invariant on
+the countable family of polynomials. Thus the same proof
+gives a positive lower bound for a smaller neighbourhood.
+Remove the negligible error and project to $Y$.
+\end{proof}
+

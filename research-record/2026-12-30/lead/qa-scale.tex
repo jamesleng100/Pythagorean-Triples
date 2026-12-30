@@ -1,0 +1,145 @@
+% 2026-12-30. An inverse at a fixed rational frequency.
+\section{An inverse at one frequency}
+
+Here use a scalar label $\eta:Y\to L$ in place of $\xi$.
+Write $D_I^\sigma(t;C)$ for the original test with $t\in\Q$,
+and $P_I^\sigma(C)$ for its interpolation probability.
+In a weighted test $D_I^\sigma(t;C,w)$ we also multiply
+each entry by a deterministic $w_{mn}$ of modulus at most
+one. We say that the process has \emph{rational scaling
+symmetry} if
+\begin{equation}\label{eq:qasymmetry}
+        (\eta(S_d y))_{d\in D}\ \overset{\rm law}=
+            (a\,\eta(S_d y))_{d\in D}\qquad(a\in D).
+\end{equation}
+There is no action of the scalars required on $Y$.
+In particular the cell and the endpoint weights are
+arbitrary, even on extensions of the process.
+
+\begin{theorem}\label{thm:qafixed}
+Assume \eqref{eq:qasymmetry}. Fix either sign and
+$t\in\Q\setminus\{0\}$. For every cell $C$ the following
+are equivalent.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item $\limsup_N\sup_{|w|\le1}D_{[N]}^\sigma(t;C,w)>0$.
+\item $\liminf_N D_{[N]}^\sigma(t;C)>0$.
+\item The projected overlap in Theorem~\ref{thm:qainverse}(ii)
+holds for $\eta,C$.
+\end{enumerate}
+\end{theorem}
+
+The symmetry applies to the unmarked law. Scaling all
+labels can change how often an arbitrary cell meets a
+particular polynomial. We therefore select the polynomials
+before testing the cell.
+
+\begin{proof}
+For an arbitrary $I$ of size $M$, choose $0<\alpha<1$
+with $\alpha M\ge4$. Call a polynomial large if it has at
+least $\alpha M$ hits on each side, with \emph{no} cell
+restriction. There are at most $8\alpha^{-3}$ large
+polynomials at each $y$, by counting triples of first-side
+hits. Remove from the matrix the union of all rectangles
+of hits belonging to these polynomials. The removal mask
+depends only on the unmarked process and is unchanged by
+a simultaneous nonzero scaling.
+
+First bound the cut norm of the remaining matrix without
+cell restrictions, keeping $w$. Its integrated value is
+the same at every nonzero rational frequency. Indeed
+\eqref{eq:qasymmetry} also gives invariance under negation.
+To see this, for any finite rational linear combination
+$B$ of process coordinates the expectations of $e(B(a))$
+are constant for positive $a$. Average along an additive
+F{\o}lner sequence of positive rationals to obtain
+$\Pr\{B=0\}$, which is real. Conjugation gives the same
+answer at negative $a$, and characters determine the law.
+
+Now average the cut norm in frequency. The four-cycle
+upper bound of Lemma~\ref{lem:quafinite} still applies,
+since after averaging each surviving weight product has
+modulus at most one. For distinct indices every surviving
+interpolating quadruple has fewer than $\alpha M$ hits
+on one side for its polynomial. If it is the second side,
+fix the first two indices and the first opposite index.
+These determine the polynomial, leaving fewer than
+$\alpha M$ choices for the last index. Interchange sides
+for the other case. The resulting bound for the integrated
+cut norm is $(2\alpha+6/M)^{1/4}$. Restoring both cell
+indicators cannot increase it.
+
+For any one of the removed rectangles let $b$ be its
+relative area after the two cell restrictions. For fixed
+$y$, $b^2$ is bounded by the conditional interpolation
+probability with cells, plus $6/M$. This gives
+\begin{equation}\label{eq:qafinstrong}
+ D_I^\sigma(t;C,w)\le (2\alpha+6/M)^{1/4}
+         +8\alpha^{-3}\big(P_I^\sigma(C)+6/M\big)^{1/2}.
+\end{equation}
+Conversely the unweighted entries on each such rectangle
+factor into a row and a column, off the diagonal, by the
+divided difference identity. Thus the unweighted pointwise
+cut norm is at least $b-2/M$ for every rectangle.
+The interpolation probability at $y$ is at most
+$2\alpha$ plus the sum of $b^2$ over the large polynomials.
+It follows that
+\[
+          P_I^\sigma(C)\le 2\alpha+
+                   8\alpha^{-3}(D_I^\sigma(t;C)+2/M).
+\]
+Choosing $\alpha$ sufficiently small in either estimate,
+the result follows from Theorem~\ref{thm:qainverse}.
+\end{proof}
+
+One description of \eqref{eq:qasymmetry} is a mixture
+of Haar laws on closed rational vector subgroups of $L^D$.
+Indeed, condition on the rational subspace of all finitely
+supported rational combinations $B$ that vanish in $L$.
+It has a countable list of membership tests. The conditional
+law still has the symmetry, since this subspace is unchanged
+under scaling. By the preceding character argument its
+Fourier transform is one on the subspace and zero elsewhere.
+This is Haar probability on the annihilator. The converse
+is immediate. For example one may use a random family of
+rational linear forms applied to independent Haar elements
+of $L$, with the forms chosen over an arbitrary base and
+the process stationary under the shifts by $D$.
+
+
+\subsection*{Two refinements}
+
+Suppose that \eqref{eq:qasymmetry} holds conditionally
+given a factor $\mathcal B$. The bound
+\eqref{eq:qafinstrong} then holds for all weights
+$w_{mn}(y)$ measurable on $\mathcal B$. Indeed one
+conditions only in estimating the remaining matrix
+before the cell is imposed. All its masks are functions
+of the label array unchanged by scaling. The estimates
+for the removed rectangles are pointwise.
+
+For the minus sign, suppose each index $m$ specifies
+at most one object $z_m$ and with each object $z$
+there is associated a polynomial $P_z(t)=a_zt^2+b_zt+c_z$
+such that
+\[
+          b_z\ne0,\qquad X_m=P_{z_m}(m)
+              \quad\text{whenever $z_m$ is specified}.
+\]
+The objects may depend arbitrarily on the point $y$.
+Include the additional mask that the two indices specify
+the same object. Then the integrated weighted cut norm is
+at most
+\begin{equation}\label{eq:qareflect}
+                 (2\alpha+6/M)^{1/4}+32\alpha^{-3}/M .
+\end{equation}
+Indeed this mask cannot increase the cut norm of the
+remaining matrix, by assigning independent fair signs to the
+objects, zero at unspecified indices, and averaging products
+of signs. For a removed rectangle with polynomial $Q$, let
+$E_z$ be the indices specifying $z$. If $Q\ne P_z$, at most
+two members of $E_z$ occur as rows. If $Q=P_z$, at most
+two occur as columns, since $P_z(t)\ne P_z(-t)$ as
+polynomials. Hence the total number of pairs retained in
+that rectangle is at most $2\sum_z|E_z|\le2M$.
+This proves \eqref{eq:qareflect} with room to spare.
+

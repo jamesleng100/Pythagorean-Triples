@@ -1,0 +1,200 @@
+% Simplification worker, 2026-12-30 15:45 UTC.
+% Standalone draft. Follow in order by squares-polynomial-{group,descent,fibres,return}.tex.
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype}
+\usepackage{enumitem,xcolor,hyperref}
+\definecolor{deepblue}{HTML}{184975}
+\hypersetup{colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+ pdftitle={An inverse theorem for an alternating array of row polynomials}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf1}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Mn}{\href{https://arxiv.org/pdf/1811.00718}{Manners}}
+\newcommand{\GT}{\href{https://arxiv.org/pdf/0709.3562}{Green--Tao}}
+\newcommand{\GTe}{\href{https://arxiv.org/pdf/1311.6170\#page=3}{Green--Tao erratum}}
+\title{An inverse theorem for an alternating array of row polynomials}
+\author{Research draft prepared with OpenAI Codex}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Assign to each integer $m\in[N]$ an arbitrary real polynomial
+$P_m$ of bounded degree. On any dense cell, the exponential
+of $P_m(n)-P_n(m)$ admits a dense subcell with either
+cancellation against arbitrary row products or uniform
+closeness to one. We deduce a simultaneous return for
+arbitrary finite tuples of such arrays. The proof uses
+Manners' inverse theorem for approximate polynomials, a
+semidirect product for evaluating the resulting lifts,
+and a two-variable homogeneous factorization. The mixed
+coordinates of the limiting nilmanifold are independent
+across the four edges in a Cauchy--Schwarz estimate.
+\end{abstract}
+
+\section{The statement and the coefficient inverse}
+
+Use $e(t)=\exp(2\pi i t)$ on $\T=\R/\Z$. For any array
+$R$ on $[N]^2$ write
+\[
+          \|R\|_{\rm cut}
+             =\sup_{|a|,|b|\le1}
+               |\E_{m,n\in[N]} a(m)b(n)R(m,n)|.
+\]
+Write $\one_A R\one_A$ for restriction by indicators at
+both rows, keeping this normalization.
+
+\begin{theorem}\label{thm:polyrows}
+Let $N\to\infty$, and let $A\subset[N]$ have density
+bounded below by a positive constant. For each $N$ and
+each $m\in[N]$ choose an arbitrary real polynomial $P_m$
+of degree at most a fixed $d$. Put
+\[
+                    R(m,n)=e(P_m(n)-P_n(m)).
+\]
+Given any $\epsilon>0$, there is a subsequence and a
+subset $A'\subset A$ still of density bounded below,
+on which either
+\[
+       \|\one_{A'} R\one_{A'}\|_{\rm cut}=o(1)
+       \qquad\text{or}\qquad
+       \sup_{m,n\in A'}|R(m,n)-1|<\epsilon .
+\]
+\end{theorem}
+
+The same conclusion holds for a fixed finite list of such
+kernels on one common subset, with either alternative for
+each kernel separately. Apply the theorem in succession,
+since further restriction preserves the two alternatives.
+
+\begin{corollary}\label{cor:polyret}
+Fix $d,k\ge1$, $\alpha>0$ and a neighbourhood $U$ of zero
+in $\T^k$. For each $m\in[N]$ let $P_m$ be any
+$\R^k$-valued polynomial of degree at most $d$. Then
+\[
+    \liminf_{N\to\infty}
+       \Pr\{m,n\in A,\ P_m(n)-P_n(m)\bmod1\in U\}>0
+\]
+uniformly over the polynomials and $A$ of density at least
+$\alpha$, with independent uniform rows.
+\end{corollary}
+
+\begin{proof}
+If the conclusion fails, take a sequence with return
+probability tending to zero. Let $\rho\le1$ be a nonnegative
+continuous function supported in $U$ with nonnegative
+Fourier coefficients of sum one and positive constant
+coefficient $c_0$. For instance convolve the indicator of
+a small ball with its reflection and normalize. Apply
+Theorem~\ref{thm:polyrows} with $\epsilon=1/2$ to finitely
+many nonconstant frequency tests omitting mass below
+$c_0/2$. On the resulting common subcell each retained
+test has mean real part at least $-o(1)$, with indicators.
+Thus the return probability is at least
+$(c_0/2)(|A'|/N)^2-o(1)$, a contradiction.
+\end{proof}
+
+\subsection*{Approximate polynomials in the row index}
+
+We can remove the constant coefficient of each $P_m$
+by a separate row phase, preserving the cut estimate.
+In the near-one case we restrict that phase to a short
+arc on a further subcell. More generally an equicontinuous
+function of two row coordinates in a fixed compact metric
+space, equal to one on the diagonal and of unit modulus,
+can be removed in this sense. Indeed, for every fixed
+accuracy one may approximate it by a bounded sum of row
+products by partitioning the two coordinates. Thus it
+preserves cut convergence to zero, and for the near-one
+conclusion we take the initial tolerance smaller and
+restrict to a small coordinate cell.
+
+Suppose $d\ge1$ and write $P_m(n)=\sum_{j=1}^d\alpha_j(m)n^j$
+with coefficients reduced to $[0,1)$. Let
+$D_j(m)=\lfloor N^j\alpha_j(m)\rfloor$.
+We show that, unless already in the cut alternative on
+a subcell, we may successively make every $D_j$ agree
+with a nil-polynomial on a common subcell. No bound on
+the real polynomial coefficients in the representation
+will be required.
+
+Pass to a subsequence on which the current restricted cut
+norm is at least $\gamma>0$. Choose row weights achieving
+this lower bound. On a cyclic group of prime order
+$L$ between $8(d+1)N$ and $16(d+1)N$ extend
+\[
+         F_n(m)=\one_A(m)a(m)e(P_m(n))
+\]
+by zero. For each $n$ the mean over $m$ of
+$F_n(m)e(-P_n(m))$ is bounded in modulus by
+$\|F_n\|_{U^{d+1}}$, using normalized cyclic group
+averages. Indeed apply the ordinary mean bound by this
+norm to the product. On every contributing cube the phase
+from $P_n$ cancels, since all vertices lie in $[N]$ and
+a cyclic cube there lifts to an integer cube. The latter
+follows by lifting each increment through the difference
+of its first adjacent pair, with no further wrap possible
+by the choice of $L$.
+
+By H\"older the mean of $\|F_n\|_{U^{d+1}}^{2^{d+1}}$
+over $n\in[N]$ is bounded below. Expand the norm and sum
+first in $n$. For $\gg_{\gamma,d}N^{d+2}$ integer cubes
+of dimension $d+1$ with all vertices in $A$ we therefore
+have
+\[
+     \left|\E_{n\in[N]}e\!\left(
+           \sum_{j=1}^d(\Delta_{h_1}\cdots\Delta_{h_{d+1}}
+                               \alpha_j)(m)n^j\right)\right|
+                        \gg_{\gamma,d}1 .
+\]
+Here $\Delta$ denotes the additive difference.
+The quantitative polynomial equidistribution criterion
+(\GT, Theorem 2.9 on the circle) gives a bounded positive
+integer $q$ with
+\[
+     \|q\,(\Delta_{h_1}\cdots\Delta_{h_{d+1}}\alpha_j)(m)\|_{\T}
+                          \ll_{\gamma,d}N^{-j}
+                               \quad(1\le j\le d).
+\]
+One can enlarge $q$ by a bounded factor to change from
+binomial to ordinary coefficients.
+
+For a chosen $j$ the alternating sum of $D_j$ on these
+cubes has only $O_{\gamma,d}(1)$ possible integer values.
+Indeed each is within a fixed distance of $N^j$ times
+a rational of bounded numerator and denominator.
+By Cauchy--Schwarz pair cubes with the same base, first
+$d$ increments and alternating sum. There are
+$\gg N^{d+3}$ such pairs. Subtracting the top faces
+gives a cube with zero alternating sum, with at most
+$O(N)$ preimages by specifying the old base. Thus
+$\gg N^{d+2}$ cubes in $A$ have vanishing $(d+1)$st
+difference of $D_j$.
+
+Apply \Mn, Theorem 1.3.3 to $D_j$ on $A\subset\Z/L\Z$.
+This gives a nil-polynomial agreeing exactly on a subcell
+of density bounded below. Before treating the next
+coefficient test the restricted cut norm again and pass
+to a subsequence, stopping if it tends to zero. This
+finishes the reduction in at most $d$ steps.
+In the remaining case also remove the bounded remainders
+$\{N^j\alpha_j(m)\}(n/N)^j$ and their reversals by the
+compact-coordinate observation. We now need only consider
+\begin{equation}\label{eq:prowkern}
+          e\!\left(\sum_{j=1}^d
+                  \big(D_j(m)(n/N)^j-D_j(n)(m/N)^j\big)\right),
+\end{equation}
+with exact nil-polynomial agreement on the retained rows.

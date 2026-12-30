@@ -1,0 +1,156 @@
+% 2026-12-30. A four-cycle inverse theorem averaged over rational frequencies.
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype}
+\usepackage{enumitem,xcolor,hyperref}
+\definecolor{deepblue}{HTML}{184975}
+\hypersetup{colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+ pdftitle={A four-cycle inverse theorem averaged over rational frequencies}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\one}{\mathbf1}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\PP}{\mathscr P}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\hs}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/e931a29c5871e5674fba208b291543d3196561d8/hyperbola.pdf}{[H]}}
+\newcommand{\mx}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/f8e0eabbcb809694cc5ad85e413e6ba87ebb6194/rational-mixing.pdf}{[M]}}
+\newcommand{\ff}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/5566715c72c76ea2b8f3b352e8149f54c7c5efaf/affine-four.pdf}{[A]}}
+\newcommand{\pp}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/d9cbd5af592c399781aa554046a8a640662b1352/relative-poles.pdf}{[P]}}
+\title{A four-cycle inverse theorem averaged over rational frequencies}
+\author{Research draft prepared with OpenAI Codex}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a positive-correlation inverse theorem for a
+variant of the moving-label question. The two free
+endpoint weights are allowed to depend on the frequency
+and on the point of the multiplicative system. We average
+the frequency in the additive group of rational vectors
+before taking the size of the integer square to infinity.
+The inverse criterion is the overlap of two projections
+onto the pretentious spectrum of a countable family of
+quadratic polynomials. Four-point interpolation gives the
+polynomials and a divisor count places them in a single
+fixed system. We deduce recurrence at the original fixed
+frequency on small-slope grids. We give an example
+distinguishing the averaged test from the one at a
+prescribed frequency. For processes with rational scaling
+symmetry we obtain a fixed-frequency inverse theorem and
+simultaneous returns on arbitrary extensions without a
+lower bound assumption on the correlation.
+\end{abstract}
+
+\section{Two tests and one return}
+
+Use a probability-preserving action $S$ of
+$D=\Q_{>0}^\times$ on a standard space $(Y,\mu)$.
+Let $\xi:Y\to L^k$ be any measurable label, where
+$L=\operatorname{Hom}((\Q,+),\mathbb T)$ and
+$\mathbb T=\R/\Z$. Write $\xi_m(y)=\xi(S_m y)$,
+$X_m=m\xi_m$, and $e(t)=\exp(2\pi i t)$.
+The group $L$ is a rational vector space with
+$(a\theta)(q)=\theta(aq)$. Fix a measurable cell
+$C\subset Y$ of positive measure. For positive integers
+$m,n$ put
+\begin{align*}
+ W^-_{m,n}&=\frac{m-n}{m+n}(\xi_m+\xi_n),\\
+ W^+_{m,n}&=\frac{m+n}{m-n}(\xi_m-\xi_n)
+                       \qquad(m\ne n).
+\end{align*}
+Set the latter to zero on the diagonal.
+For $q\in\Q^k$ and $W\in L^k$ write $W[q]=\sum_i W_i(q_i)$
+and $W(1)=(W_i(1))_i$. For $\sigma=\pm1$ and an integer
+sample set $I$ define
+\[
+ D_I^\sigma(q)=\int\sup_{|a_m|,|b_n|\le1}
+  \left|\E_{m,n\in I}a_m b_n
+     \one_C(S_m y)\one_C(S_n y)e(W^\sigma_{m,n}(y)[q])\right|d\mu(y).
+\]
+This is the integrated cut norm with complex weights.
+The supremum can be taken over countable dense discs.
+Let $(F_l)$ be any additive F{\o}lner sequence in $\Q^k$
+and put
+\[
+             D_I^\sigma=\lim_l\E_{q\in F_l}D_I^\sigma(q).
+\]
+This limit is independent of the sequence. For fixed $y$
+the matrix of phases is a homomorphic image of $q$ in
+a finite product of circles. The averages of continuous
+functions on its compact closure converge to Haar integrals,
+first for characters and then by uniform approximation.
+The masked cut norm is continuous there. Now use bounded
+convergence in $y$. The order of the two averages is important.
+
+\begin{theorem}\label{thm:quareturn}
+If for either sign
+$\limsup_{N\to\infty}D_{[N]}^\sigma>0$, then for every
+neighbourhood $O$ of zero in $\mathbb T^k$,
+\begin{equation}\label{eq:quareturn}
+ \liminf_{j\to\infty}\liminf_{N\to\infty}
+ \Pr_{m,n,y}\{S_m y,S_n y\in C,\ W^-_{m,n}(1)\in O\}>0
+\end{equation}
+for independent uniform $m,n$ on
+$I_{N,j}=[N,(1+1/j)N]\cap(1+j!\Z)$.
+In particular no frequency average occurs in the conclusion.
+\end{theorem}
+
+
+\subsection*{An exact finite test}
+
+For a fixed $y$ take four independent samples $m,m',n,n'$
+from $I$. Let $P_I^\sigma$ be the probability, also
+averaging $y$, that the indices are all distinct, all
+four translates lie in $C$, and the four points
+\[
+          (m,X_m),\quad(m',X_{m'}),\quad
+          (\sigma n,X_n),\quad(\sigma n',X_{n'})
+\]
+lie on the graph of one polynomial of degree at most two
+with coefficients in $L^k$.
+\begin{lemma}\label{lem:quafinite}
+For every finite nonempty $I$ one has
+\[
+             P_I^\sigma\ \le\ D_I^\sigma
+                 \ \le\ \big(P_I^\sigma+6/|I|\big)^{1/4}.
+\]
+\end{lemma}
+\begin{proof}
+Write $K_{mn}$ for the entries being tested, including
+the cell indicators. The four-cycle average
+\[
+      \E_{m,m',n,n'} K_{mn}\bar K_{m'n}\bar K_{mn'}K_{m'n'}
+\]
+lies between the fourth power of the cut norm and the
+cut norm. Use Cauchy--Schwarz twice for the lower
+estimate, and fix $m',n'$ for the upper estimate.
+After integration and frequency averaging, Jensen and
+orthogonality on the additive group of rational vectors
+reduce the claim to the vanishing of the alternating sum
+of the four labels. Repetitions cost at most $6/|I|$.
+
+For distinct indices, up to a sum of a row and a column
+the label is $2(X_m-X_n)/(m-\sigma n)$, since
+\[
+ W^-_{m,n}=2\frac{X_m-X_n}{m+n}-\xi_m+\xi_n,\qquad
+ W^+_{m,n}=2\frac{X_m-X_n}{m-n}-\xi_m-\xi_n .
+\]
+The alternating sum vanishes for a quadratic graph,
+since its divided differences are affine in the sum
+of the two abscissae. Conversely interpolate the first
+three values by a quadratic. The remaining ordinate
+is forced by the vanishing, since its coefficient
+$2/(m'-\sigma n')-2/(m-\sigma n')$ is nonzero.
+\end{proof}

@@ -1,0 +1,159 @@
+% 2026-12-30. Interpolation sections and the multiplicative spectrum.
+\section{A fixed countable family of polynomials}
+
+Over $y$ let $\mathcal P(y)$ be the countable family of
+triples $P=(a,b,c)\in(L^k)^3$ obtained by interpolating
+three distinct points from the list
+\[
+                 (\pm d,d\,\xi(S_d y)),\qquad d\in D ,
+\]
+using distinct abscissae. The polynomial is
+$P(t)=at^2+bt+c$. Keep each triple once. On
+$\widetilde Y=\{(y,P):P\in\mathcal P(y)\}$ take counting
+measure in each fibre, integrated against $\mu$.
+Denote this $\sigma$-finite measure by $\nu$.
+All sets and enumerations here are measurable by using
+the first occurrence in the countable interpolation list.
+The maps
+\begin{equation}\label{eq:qabundle}
+             V_d(y,a,b,c)=(S_d y,da,b,c/d)
+\end{equation}
+preserve $\nu$, since the polynomial changes to $P(dt)/d$
+and the list is carried bijectively to the new list of
+distinct triples.
+
+For a triple $\mathbf p=(p_1,p_2,p_3)$ of distinct positive rationals
+and a sign $\tau$ let $A^\tau_{\mathbf p}$ be the section
+of $\widetilde Y$ specified by
+\[
+     y\in C,\quad P(\tau)=\xi(y),\qquad
+     S_{p_i} y\in C,\quad P(\tau p_i)=p_i\xi(S_{p_i}y)
+                        \quad(1\le i\le3),
+\]
+where the three interpolation conditions alone give at
+most one polynomial. Write $\Pi$ for the spectral projection
+on $L^2(\nu)$ of the action $V$ onto the pretentious
+characters of $D$, those having
+\[
+             \sum_p \frac{|\chi(p)-\chi_0(p)p^{it}|^2}{p}
+                                                              <\infty
+\]
+for some Dirichlet character $\chi_0$ and some real $t$.
+
+\begin{theorem}\label{thm:qainverse}
+For either sign the following are equivalent.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item $\limsup_N D_{[N]}^\sigma>0$.
+\item For some fixed triples $\mathbf p,\mathbf q$ and $d\in D$
+the two sections have positive projected overlap after
+one dilation,
+\[
+      \langle\Pi\one_{A^+_{\mathbf p}},
+                 V_d\Pi\one_{A^\sigma_{\mathbf q}}\rangle>0.
+\]
+\item $\liminf_N P_{[N]}^\sigma>0$.
+\end{enumerate}
+\end{theorem}
+
+We use $V_d$ also for composition on functions. We record
+the only multiplicative inputs needed. For $f\in L^2(\nu)$
+write $M_I f=\E_{d\in I}V_d f$. For bounded or unbounded
+$L^2$ functions $f,g$,
+\begin{align}
+   \|M_{[N]}(f-\Pi f)\|_2&\longrightarrow0,           \label{eq:qaordinary}\\
+   \langle M_I f,M_I g\rangle
+         &\longrightarrow\langle\Pi f,\Pi g\rangle
+                   \quad (I=I_{N,j})                   \label{eq:qagrid}
+\end{align}
+where grid convergence means the upper limit in $N$ of
+the absolute error tends to zero as $j\to\infty$.
+These are spectral integration of the character estimates
+in \hs, Theorem 4.3 and its proof. Outside the pretentious
+spectrum the ordinary and each fixed progression mean vanish
+in the limit by Hal\'asz's theorem. On this spectrum the
+squared modulus of the local grid mean goes to one in
+successive limits. These arguments use only a unitary
+representation, so apply on our space of infinite measure.
+In particular projected overlaps of nonnegative functions
+are nonnegative, by \eqref{eq:qagrid}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:qainverse}]
+Assume (i). By Lemma~\ref{lem:quafinite}, along a
+subsequence there is $\delta>0$ such that on a set of $y$
+of measure at least $\delta$, at least $\delta N^4$
+ordered quadruples pass the interpolation test. We claim
+that for each such $y$ there is one $P$ having at least
+$\alpha N$ hits on each side, for a fixed $\alpha>0$.
+A hit on side $\tau$ means $i\in[N]$, $S_i y\in C$ and
+$P(\tau i)=X_i(y)$.
+
+For fixed distinct $m,m'$ every first-side pair which
+passes the cell test together with one opposite-side
+index $n$ determines a unique polynomial, omitting
+coincident abscissae. The numbers of opposite-side hits
+available to the various polynomials through $m,m'$
+thus sum to at most $N$, after omission. Polynomials
+with fewer than $\delta N/2$ such hits contribute at
+most $\delta N^2/2$ quadruples per first-side pair.
+There are only $O_\delta(1)$ polynomials with at least
+$\delta N/2$ opposite-side hits in all, since three
+of those hits determine the polynomial. Hence some
+one of them participates in $\gg_\delta N^4$ quadruples,
+as claimed.
+
+
+There is a finite list of triples, independent of $N,y$,
+such that every subset of $[N]$ of size at least
+$\alpha N$ contains at least $\beta N$ points $i$
+with all three $p_s i$ in the subset for one triple
+on the list. To see this choose a fixed finite set of
+primes with reciprocal sum $L$ sufficiently large.
+The count of their divisors of a uniform integer in
+$[N]$ has mean tending to $L$ and variance at most
+$L+o(1)$ by residue counting. Hence for the subset $E$
+\[
+  \sum_{a\le N}\#\{p\text{ on the list}:pa\in E\}
+                    \ge (\alpha L-\sqrt L-o(1))N>4N .
+\]
+Thus a positive fraction of the $a$ have at least three
+such primes. Fix a triple $p,p',p''$ by pigeonholing
+and use $i=pa$ and $(1,p'/p,p''/p)$ for the required
+triple of multipliers.
+
+Apply this argument to both hit sets for $P$. Pigeonholing
+the finite choices again and passing to a subsequence,
+we obtain fixed sections $A=A^+_{\mathbf p}$,
+$B=A^\sigma_{\mathbf q}$ with
+\[
+           \langle M_{[N]}\one_A,M_{[N]}\one_B\rangle
+                                             \gg_\delta1.
+\]
+Indeed the integrand at $(y,P)$ is at least $\beta^2$
+for the corresponding $y$ since \eqref{eq:qabundle}
+transports the hits. Each section has measure at most
+one. By \eqref{eq:qaordinary} we can replace the two
+indicators by their projections at cost $o(1)$. Expanding
+the mean gives (ii) for some fixed ratio.
+
+Conversely write $d=v/u$ with $u,v$ positive integers.
+Use the same sections and put for $I=I_{N,j}$
+\[
+      f=M_I V_u\one_A,\qquad g=M_I V_v\one_B .
+\]
+Then $\int fg$ is bounded below in successive limits
+by (ii) and \eqref{eq:qagrid}. Since
+$\int\sqrt{fg}\le1$, H\"older gives
+$\int f^2g^2\ge(\int fg)^3$. The expansion of this
+fourth moment counts interpolating quadruples in
+$uI,uI,vI,vI$ at the same starting polynomial. Each
+tuple has at most one witness over each $y$, even for
+repetitions, by the section condition at the first site.
+Coincident indices cost $O(1/|I|)$. Thus there is a
+positive proportion of successful quadruples on those
+four sets for each sufficiently large fixed $j$ and all
+large $N$. Take $N=\lfloor M/(2\max(u,v))\rfloor$ with
+$j$ fixed. Each of the sets has positive relative size
+in $[M]$, which proves (iii). The implication from (iii)
+to (i) follows by Lemma~\ref{lem:quafinite}.
+\end{proof}
+

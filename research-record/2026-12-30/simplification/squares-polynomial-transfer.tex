@@ -1,0 +1,438 @@
+% Simplification worker, 2026-12-30 15:51 UTC.
+% Follows squares-digits-higher-return.tex. Replaces all earlier lift drafts.
+\section{A common rational lift depending on the whole row}
+\label{sec:dglifts}
+
+The preceding theorem has a variant allowing dependence on
+the row beyond every fixed number of digits. The dependence
+can be arbitrary subject to a common lift of controlled
+size at the primes in the band.
+
+\begin{theorem}\label{thm:dglifts}
+Fix $J\ge2$, $a\ge2$, $K\ge1$ integers, and $\alpha,k,U$ as in
+Theorem~\ref{thm:thinarray}. Let $l$ be sufficiently large
+and even in terms of these data. The same uniform positive
+successive lower bound holds with all odd primes under
+the following hypothesis. There are integer vectors $Y_m$
+and a positive integer $b$ with
+\[
+       2b\mid K J_0^a,\qquad
+       |Y_m/b|_\infty\le K j^a N,\qquad J_0=j!/2,
+\]
+such that on $C$, for $p=3\bmod4$ with
+$N^{1/(2l)}<p<N^{3/(2l)}$ and $p\nmid m$,
+\[
+          2m F_p(m)=A_p(m\bmod p^J)+Y_m/b\pmod p .
+\]
+Here the $A_p$ are arbitrary. No other primes are restricted.
+\end{theorem}
+
+The grid is taken sufficiently late that all band primes
+are coprime to $b$. We can increase $J$ to at least three.
+Set $E=3(a+1)$.
+For a one-bounded kernel write
+\[
+   \|R\|_{\rm cut}=\sup_{|f|,|g|\le1}
+          |\E_{m,n} f(m)g(n)R(m,n)|
+\]
+with full-grid normalization even when the kernel
+includes row indicators.
+
+\subsection*{The kernel estimate}
+
+Fix one of finitely many frequency vectors $h\in\Z^k$ and
+write $Z_m=h\cdot Y_m$. Let $u=A/B$ be any reduced rational
+with
+\[
+           |u|\ll j^E,\qquad B\mid K' J_0^E
+\]
+for a fixed integer $K'\ge1$. Put $s_m=(m-1)/(2J_0)$,
+$x_m=j(m/N-1)$ and $w=J_0(s_m+s_n)$. Thus
+$(m+n)/2=1+w$ is a unit at $2bB$ for large $j$.
+Define the following kernel on the grid:
+\begin{align}
+ R_{h,u}(m,n)
+ &= e\!\left(\frac{(Z_m-Z_n)/b+2u(m-n)}{m+n}\right)
+   \nonumber\\
+ &\quad{}\cdot
+ e_{2b}\big(-(Z_m-Z_n)\overline{1+w}\big)
+ e_B\big(-A(m-n)\overline{1+w}\big).                \label{eq:dglkernel}
+\end{align}
+Here $e_d(a)=e(a/d)$, bars denote inverses at the
+corresponding modulus and values at modulus one are one.
+
+\begin{lemma}\label{lem:dglkernel}
+On every positive-density cell and for every $\epsilon>0$,
+after passing to a subsequence there is a subcell $C'$
+of density bounded below such that either
+\[
+     \|\one_{C'}R_{h,u}\one_{C'}\|_{\rm cut}=o(1)
+       \quad\text{or}\quad
+        \sup_{m,n\in C'}|R_{h,u}(m,n)-1|<\epsilon .
+\]
+Here $j\to\infty$ and $j\,j!=o(\log N)$.
+\end{lemma}
+
+\begin{proof}
+Apply the last corollary of \emph{An inverse theorem
+for an alternating array of row polynomials} with degree
+bound $E$. Indeed the congruence inverses are exactly the
+geometric sums through degree $E$ in $-w$. The real
+reciprocal can be expanded through this degree about
+$2N$ with $o(1)$ uniform phase error. Thus the resulting
+exponent has form $P_m(n)-P_n(m)$ with arbitrary
+bounded-degree row polynomials.
+\end{proof}
+
+\subsection*{Restriction of a small cut norm to random progressions}
+
+Use the independent list of hits $I$ among $j<p\le z$
+with $z=N^{o(1)}$, and the paired residue law of
+Lemma~\ref{lem:thinmodel}. In choosing a counterexample
+sequence we may require $(j!)^j\le\log N$.
+
+\begin{lemma}\label{lem:dgllists}
+Suppose $R$ is a one-bounded grid kernel that can be
+approximated uniformly up to $o(1)$ by a table on row
+labels, with at most $(j!)^{C_2}$ distinct labels for a
+fixed $C_2$. If $\|R\|_{\rm cut}=o(1)$, then the expected
+cut norm on the paired progressions is $o(1)$, using
+their own probability normalization and allowing the row
+weights to depend on the list and on both residue vectors.
+\end{lemma}
+
+\begin{proof}
+We show that for a single row label $V$ the distribution
+on a random progression converges in expected total
+variation to the full-grid distribution. The marginal
+residue law for each row is uniform on each list. At
+$Q_I\le N^{1/10}$ it can equivalently be drawn by sampling
+a uniform grid row and recording its residues, up to a
+negligible error by counting. The other lists have
+probability $o(1)$ by \eqref{eq:thinmod}.
+
+Discard hits up to $j(\log j)^3$ at cost $o(1)$ by the
+prime number theorem. First consider the remaining primes
+up to $U_0=(j!)^{C_2+2}$. The full product of their
+squares is $N^{o(1)}$. Thus the joint residue law differs
+in total variation by $o(1)$ from independent uniforms by
+the Chinese remainder theorem. In making this replacement
+keep the conditional law of $V$ given all these residues.
+This changes both the marginal law and the expected
+total variation under every partial reveal by $o(1)$,
+as follows by writing the latter as the distance between
+a joint law and the product of its marginals.
+
+For independent residues $R_p$ and random subset $I_0$
+of this range the chain rule for mutual information gives
+\[
+  \E_{I_0} \operatorname{I}(V;(R_p)_{p\in I_0})
+       \le \frac{1}{j(\log j)^3}
+           \operatorname{H}(V)=o(1).
+\]
+Indeed in the chain rule for the selected coordinates,
+conditioning each summand on all earlier coordinates
+only increases it, by independence of the coordinates.
+Bound the inclusion probabilities and use
+$\operatorname{H}(V)\le C_2\log(j!)$. This gives the
+desired total variation estimate by Pinsker's inequality
+and Cauchy--Schwarz.
+
+To reveal the larger primes condition on the progression
+just chosen, of length $N^{1-o(1)}$. The vector of label
+indicators has pointwise Euclidean norm one. Apply
+\eqref{eq:thinreveal} to this vector with
+$\theta=1/U_0$. The expected $\ell^1$ error on good
+lists is at most
+\[
+           O\!\left(((j!)^{C_2}(1/U_0+N^{-1/2}))^{1/2}\right)
+                      =o(1).
+\]
+This proves the assertion about each marginal.
+
+Finally for a table the cut norm is exactly that on the
+two label distributions, since we can integrate the
+one-bounded rows conditionally on each label. Its change
+under perturbations of those distributions is bounded by
+a constant times their total variation distances. Averaging
+and allowing the uniform approximation error proves the
+lemma.
+\end{proof}
+
+For \eqref{eq:dglkernel} this table approximation holds
+even after inserting arbitrary row indicators. Indeed
+record $s_m,Z_m$ modulo $2bB$, $x_m$ to accuracy $j^{-E-3}$
+and $y_m=Z_m/(bNj^a)$ to accuracy $j^{-a-2}$. Since $|u|\ll j^E$,
+the first factor changes by $o(1)$ and the others are
+determined. This uses $(j!)^{O(1)}$ labels.
+\subsection*{Localizing the prime estimates}
+
+Use the list and notation of Theorem~\ref{thm:dghreturn},
+requiring $(j!)^j\le\log N=L$. We specify the changes for
+local use of its estimates. On each of the two paired
+progressions divide the $x_m$ interval into $j^a$ equal
+parts and prescribe $s_m\bmod 2b$ independently in each
+row. Call the resulting pairs of progressions rectangles.
+Define the strength of a test as in the proof of
+Theorem~\ref{thm:digitsreturn}, taking the supremum
+also over these rectangles and using their own probability
+normalization. Use $h\cdot A_p$ as the scalar primitive
+for the local factors $f$.
+
+For any fixed strength threshold $\gamma>0$ and accuracy
+$\tau>0$, if $l$ is sufficiently large and even, a test of
+strength at least $\gamma$ again satisfies
+\eqref{eq:dgmain} on all rectangles of the good lists,
+with the same $u_*=A/B$ on all of them. We now have
+\begin{equation}\label{eq:dglrange}
+        |u_*|\ll_{\gamma,J,a} j^E,\qquad
+               B\mid K' J_0^E
+\end{equation}
+for a fixed integer $K'$ depending on $\gamma,J,a,K$.
+Moreover, for such a test $\mathcal C_{u_*}
+W_{l,\lambda_{\cdot,u_*}}$ in \eqref{eq:dgmain} may
+be replaced on $r=1\bmod4$ by
+\[
+              2\Lambda_Q A_* \chi_*(r)\,\mathcal C_{u_*}
+\]
+with additional error $\Lambda_Q(o_l(1)+o_N(1))$,
+against one-bounded row products, with the character and
+nonnegative coefficient of \eqref{eq:dgbsreal}. The
+phase $\mathcal C_{u_*}$ is now needed at all values of
+$t$ on the rectangle, and is defined by
+$e((m-n)\bar r T_t/t)$ with $T_t=u_*\bmod t$.
+All these $t$ are units at $Br$.
+
+Here are details of the localization. Replace the width
+parameter $j$ by $j^{a+1}$ in the lengths and
+$Q$ by $\widehat Q=2b Q$ in the progression moduli.
+Then the rows have length $\widehat H/2+O(1)$ with
+$\widehat H=X/(j^{a+1}\widehat Q)$ and step $2r\widehat Q$.
+The $t$ intervals are translates within
+$[X,(1+1/j)X]$ of intervals of length $X/j^{a+1}$.
+All classes of $t$ modulo $\widehat Q$ so obtained are
+units, and still have $tr=1\bmod J_0$. Importantly
+$\widehat Q/\varphi(\widehat Q)=Q/\varphi(Q)$ since the
+extra primes are all at most $j$. Thus $\Lambda_Q$ does
+not change.
+
+The estimates on boxes and the two additive comparisons
+\eqref{eq:bandscut}, \eqref{eq:dgbsreal} hold with these
+changes and with any further fixed power of $j$ in the
+interval shortening and any further modulus factor
+dividing $(j!)^c$ for fixed $c$. Indeed all these factors
+are $L^{o(1)}$.
+In the large-conductor estimate after \eqref{eq:bandsglobal}
+the deterministic part of the modulus in the divisibility
+probability is still at most $L$, and the cutoff remains
+$N^{o(1)}$. The same large sieve and small-conductor
+estimates therefore apply. The exceptional real primitive
+character with all prime factors of its conductor at most
+$j$ still has conductor dividing $J_0$ and is constant
+$\chi_*(r)$ on the new class. The class formula
+\eqref{eq:bsclass} holds on all the intervals in question.
+The errors there and in the minor arc bound allow the
+$L^{o(1)}$ shortening. The main term estimates are
+pointwise under the integral and hence use the new length
+throughout. The argument of the convolution stays $o_N(1)$
+for fixed $l$. These estimates are uniform in all the
+intervals and classes. A modulus used below is fixed before
+the random list and can depend on the test.
+
+In \eqref{eq:dgu3three} use the translated product
+interval of length $D/j^{a+1}$, $D=X/v$, and
+$M=\widehat H/v$. Its position leaves the variation bound
+and all leading constants unchanged, as the derivative
+and supremum estimates were global on the logarithmic
+variable. The error in the minor arcs is still
+$O_l(M L^{-8})$ by the $L^{-10}$ bound in the proof of
+\eqref{eq:bandscut}. For \eqref{eq:dgu3co},
+\eqref{eq:dgmarginal} and the higher-digit cofactor
+estimate the bounding box integrals acquire the new
+length, with the same negligible enlargement at both
+ends. The conductor cutoffs there change by $N^{o(1)}$.
+The progression traces use only the lengths, steps and
+the sum classes, so all the power savings, including
+those of \eqref{eq:dghtrace}, persist. The shift in the
+intervals does not affect the congruence and spacing
+bounds after \eqref{eq:dgsharp}. In particular, the
+lower bound for $|R_d|$ in the preliminary slope argument
+is now $\gg_{\gamma,J,l}D^3/j^{2a+2}$ because each of the
+two difference factors uses width $D/j^{a+1}$ and the sum
+factor remains comparable to $D$.
+
+Lemma~\ref{lem:dghfew} likewise applies with the translated
+intervals and the further shortenings and modulus factors
+just described. Its grouped sieve uses the same strict
+power inequalities with $N^{o(1)}$ changes. The argument
+at \eqref{eq:cbmajor} is relative to interval length, and
+the only high real-frequency smoothing loss becomes
+$O_l(j^c\sqrt{L/|\tau'|})=o_N(1)$ for $|\tau'|\ge L^4$,
+where $c$ is a fixed power. For the final partition of
+the rows in that lemma all lengths remain $N^{1-o(1)}$
+and steps remain coprime to the band primes.
+
+These checks yield the Taylor reduction, choice of one
+rational, and preliminary range \eqref{eq:dghpre} with
+$j^E$ and $(2bJ_0)^3$ in place of $j^3$ and $J_0^3$.
+At this preliminary stage the constants may depend on $l$.
+For recovering the independent coefficient, subdivide
+each rectangle further by $s_m\bmod 2bB$ in both rows
+and into real intervals of length $j^{-E-3}$ in the
+$x_m$ coordinate. Indeed $B$ divides $(j!)^{E+1}$ for
+all sufficiently large $j$ at fixed $l,\gamma,J,K$.
+On these smaller rectangles $\mathcal C_{u_*}$ is a
+row product up to $o_N(1)$. Use the three factors in the
+proof of Theorem~\ref{thm:dghreturn} after
+\eqref{eq:dghpre}: the two congruence factors are fixed
+by the residues and the real phase has oscillation
+$O_{\gamma,J,l}(j^E j^{-E-3})$.
+Thus Lemma~\ref{lem:dghfew} recovers the coefficient as
+before by averaging the local errors, and
+\eqref{eq:dgmain} follows on the original rectangles.
+Reapply the proof of \eqref{eq:dgrange} there, with
+the new lengths and moduli. This gives
+$|u_*|\ll_{\gamma,J,a}j^E$ and
+$B/(B,(2bJ_0)^3)\ll_{\gamma,J,a}1$, which proves
+\eqref{eq:dglrange}. Finally use the smaller rectangles
+once more for \eqref{eq:dgbsreal}. Each of the additional
+good-list conditions just used costs $o_N(1)$, as in
+Theorem~\ref{thm:dghreturn}.
+\subsection*{Combining the comparisons}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dglifts}]
+Suppose the theorem fails for arbitrarily large even $l$.
+Choose the bump $\phi$, its constant coefficient $c_0>0$
+and the finite set $\mathcal H$ of frequencies as in
+the proof of Theorem~\ref{thm:digitsreturn}.
+We use a diagonal sequence with $l\to\infty$.
+For each fixed failing $l$ take counterexamples as in
+Section~\ref{sec:primebands}, requiring $(j!)^j\le\log N$.
+On this sequence $s\to\infty$ is taken slowly enough that
+the return probability is $o(1/s)$.
+
+For clarity about the diagonal, at step $i$ take the failing
+$l$ so large that all preceding projection statements apply
+for the finitely many thresholds $\gamma=1/d$,
+$2\le d\le i$, with accuracy $\tau=1/i$.
+For this $l$ choose the counterexample sufficiently late
+that $s\ge i$, the actual return probability times
+$3^l l!/\kappa''_N$ is at most $1/i$, and all $o_N(1)$
+errors needed for these tests after normalization, including
+the probabilities of discarded lists, are at most $1/i$.
+Here
+\[
+      \kappa''_N=\frac{2l c_l^*}{L}
+                      \prod_{p\le z}(1-1/p)^{-1}\asymp_l 1/s.
+\]
+If a bound depending on fixed $l$ is used before such an
+error, choose the grid late enough to absorb it as well.
+The prior estimates are uniform in the row products and
+in the subcells used below.
+
+Use the positive weight $\Omega$ of the conclusion of
+Theorem~\ref{thm:digitsreturn}, on the common good lists
+with $r=1\bmod4$. We can ignore any hit with $p\mid mn$,
+at normalized cost $o(1)$. For the small primes its
+independent probability is at most $\sum_{p>j}p^{-2}$,
+and the positive comparison applies on every paired
+residue class. For band primes use the sum of
+$O_l((1/p+1/H)^2)$ on the original paired progressions.
+Divide by $\Lambda_Q$ there, still leaving a power saving
+at fixed $l$. The same negligible exceptions can be
+ignored in the comparisons with the independent law.
+Extend all arrays off $C$ for the tests, respecting the
+lift identity where $p\nmid m$ at band primes.
+
+Pass to limits of the localized strengths of all the tests
+in $\mathcal H$. For each positive limit use one fixed
+threshold $1/d$ smaller than that limit. The resulting
+selected slopes $u_h$ satisfy \eqref{eq:dglrange} with
+a common fixed $K'$ and implied constant. For tests with
+zero limiting strength put $u_h=0$. Write
+\[
+       V'_{z,h}\quad\text{for the small-prime phase with arrays}
+       \quad h\cdot F_p(m)-\frac{Z_m}{2mb}-u_h
+                        \qquad(j<p\le z)
+\]
+in scalar notation, taking arbitrary values when $p\mid m$.
+The Chinese remainder theorem gives the following rule on
+the weighted support, where $m+n=2rt$.
+Removing the lift at the band primes and inserting the
+common slope phase $\mathcal C_{u_h}$ leaves the multiplier
+\[
+                  e(V'_{z,h}) R_{h,u_h}(m,n).           \tag{*}
+\]
+More explicitly, this is the product of the original
+small-prime exponential, the band exponential for the
+lift alone, and $\mathcal C_{u_h}$. Indeed split
+$(Z_m-Z_n)/(2brt)$ over the coprime factors $2b,r,t$.
+The $t$ part is precisely the band exponential for the
+lift. Move the $2b,r$ parts to the other side and use
+\eqref{eq:cbcorrection} for the common slope.
+The formula for $u_h=0$ gives the multiplier before
+projecting the local test, and it extends to the whole
+paired progressions with the prescribed small hits only.
+On each original rectangle this last multiplier is a
+row product up to $o(1)$. In the modulus $2b$ factor
+the coefficient of $Z_m-Z_n$ is fixed, and the real
+exponential separates on freezing its
+denominator, with error $O(j^a j^{-a-1})$.
+
+Fix $\epsilon>0$ sufficiently small compared with $c_0$.
+Successively apply Lemma~\ref{lem:dglkernel} for every
+positive-limit test. We obtain a subcell $C'\subset C$
+on which each such kernel is within $\epsilon$ of one
+or has restricted cut norm $o(1)$. Further restriction
+preserves both conclusions with full-grid normalization.
+For the latter kernels use Lemma~\ref{lem:dgllists} also
+on the restricted kernels.
+
+Take
+$G=\one_{C'}(m)\one_{C'}(n)\rho$ as in the proof of
+Theorem~\ref{thm:digitsreturn}, using the small-prime
+coordinates $V'_{z,h}$ for the positive-limit tests and
+the same auxiliary coordinates for $\chi_h(r)$ and
+$\chi_4(r)$. Choose the bump supported where all the
+specified small-prime exponentials differ from one by
+less than $\epsilon$. Thus $M_G=\E_{\rm ind}G$ has
+positive lower limit, and insertion of
+$\one_{r=1\bmod4}$ or of this indicator times $\chi_h(r)$
+in this expectation costs $o(1)$. This uses the sequence
+form of the small-prime theorem since $1/s\to0$ on the
+diagonal. The row product expansion at fixed list and
+residues again has sum of coefficient bounds at most one.
+
+Let $V$ denote the complete phase. The positive comparison
+gives $\E\Omega G/\kappa''_N=M_G+o(1)$. For zero-limit
+tests, $\E\Omega G e(h\cdot V)/\kappa''_N=o(1)$ by the
+localized strength and the row product observation following
+$(*)$. For every positive-limit test, apply the localized
+projection followed by its signed comparison, using $(*)$
+to combine the phases. The result is
+\[
+ \frac{\E\Omega G e(h\cdot V)}{\kappa''_N}
+   = A_h^*\E_{\rm ind}\big[
+     \one_{r=1\bmod4}\chi_h(r) G
+              e(V'_{z,h}) R_{h,u_h}(m,n)\big]+o(1).
+\]
+Indeed the paired residues have exactly the relative
+normalizations used in \eqref{eq:bandstransfer}; averaging
+over the rectangles inside each pair leaves the same
+normalization. In the small cut case the right side is
+$o(1)$ by Lemma~\ref{lem:dgllists} and the row expansions.
+In the near-one case its real part is at least
+$-2\epsilon M_G-o(1)$ since $0\le A_h^*\le1$.
+Summing against the nonnegative Fourier coefficients of
+$\phi$ and allowing the omitted mass gives
+\[
+          \E\Omega G\phi(V)/\kappa''_N
+                         \ge (c_0/2)M_G-o(1).
+\]
+This contradicts the diagonal choice since
+$\Omega\le3^l l!$. The proof is complete.
+\end{proof}
+
+As before, the hypothesis at the band can be imposed
+up to errors on row sets of vanishing total $1/p$-weighted
+mass, by the last estimate in Section~\ref{sec:primebands}.

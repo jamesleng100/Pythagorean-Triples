@@ -1,0 +1,687 @@
+% Simplification worker, 2026-12-30 15:45 UTC.
+% Standalone draft. Follow in order by squares-polynomial-{group,descent,fibres,return}.tex.
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype}
+\usepackage{enumitem,xcolor,hyperref}
+\definecolor{deepblue}{HTML}{184975}
+\hypersetup{colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+ pdftitle={An inverse theorem for an alternating array of row polynomials}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf1}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Mn}{\href{https://arxiv.org/pdf/1811.00718}{Manners}}
+\newcommand{\GT}{\href{https://arxiv.org/pdf/0709.3562}{Green--Tao}}
+\newcommand{\GTe}{\href{https://arxiv.org/pdf/1311.6170\#page=3}{Green--Tao erratum}}
+\title{An inverse theorem for an alternating array of row polynomials}
+\author{Research draft prepared with OpenAI Codex}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Assign to each integer $m\in[N]$ an arbitrary real polynomial
+$P_m$ of bounded degree. On any dense cell, the exponential
+of $P_m(n)-P_n(m)$ admits a dense subcell with either
+cancellation against arbitrary row products or uniform
+closeness to one. We deduce a simultaneous return for
+arbitrary finite tuples of such arrays. The proof uses
+Manners' inverse theorem for approximate polynomials, a
+semidirect product for evaluating the resulting lifts,
+and a two-variable homogeneous factorization. The mixed
+coordinates of the limiting nilmanifold are independent
+across the four edges in a Cauchy--Schwarz estimate.
+\end{abstract}
+
+\section{The statement and the coefficient inverse}
+
+Use $e(t)=\exp(2\pi i t)$ on $\T=\R/\Z$. For any array
+$R$ on $[N]^2$ write
+\[
+          \|R\|_{\rm cut}
+             =\sup_{|a|,|b|\le1}
+               |\E_{m,n\in[N]} a(m)b(n)R(m,n)|.
+\]
+Write $\one_A R\one_A$ for restriction by indicators at
+both rows, keeping this normalization.
+
+\begin{theorem}\label{thm:polyrows}
+Let $N\to\infty$, and let $A\subset[N]$ have density
+bounded below by a positive constant. For each $N$ and
+each $m\in[N]$ choose an arbitrary real polynomial $P_m$
+of degree at most a fixed $d$. Put
+\[
+                    R(m,n)=e(P_m(n)-P_n(m)).
+\]
+Given any $\epsilon>0$, there is a subsequence and a
+subset $A'\subset A$ still of density bounded below,
+on which either
+\[
+       \|\one_{A'} R\one_{A'}\|_{\rm cut}=o(1)
+       \qquad\text{or}\qquad
+       \sup_{m,n\in A'}|R(m,n)-1|<\epsilon .
+\]
+\end{theorem}
+
+The same conclusion holds for a fixed finite list of such
+kernels on one common subset, with either alternative for
+each kernel separately. Apply the theorem in succession,
+since further restriction preserves the two alternatives.
+
+\begin{corollary}\label{cor:polyret}
+Fix $d,k\ge1$, $\alpha>0$ and a neighbourhood $U$ of zero
+in $\T^k$. For each $m\in[N]$ let $P_m$ be any
+$\R^k$-valued polynomial of degree at most $d$. Then
+\[
+    \liminf_{N\to\infty}
+       \Pr\{m,n\in A,\ P_m(n)-P_n(m)\bmod1\in U\}>0
+\]
+uniformly over the polynomials and $A$ of density at least
+$\alpha$, with independent uniform rows.
+\end{corollary}
+
+\begin{proof}
+If the conclusion fails, take a sequence with return
+probability tending to zero. Let $\rho\le1$ be a nonnegative
+continuous function supported in $U$ with nonnegative
+Fourier coefficients of sum one and positive constant
+coefficient $c_0$. For instance convolve the indicator of
+a small ball with its reflection and normalize. Apply
+Theorem~\ref{thm:polyrows} with $\epsilon=1/2$ to finitely
+many nonconstant frequency tests omitting mass below
+$c_0/2$. On the resulting common subcell each retained
+test has mean real part at least $-o(1)$, with indicators.
+Thus the return probability is at least
+$(c_0/2)(|A'|/N)^2-o(1)$, a contradiction.
+\end{proof}
+
+\subsection*{Approximate polynomials in the row index}
+
+We can remove the constant coefficient of each $P_m$
+by a separate row phase, preserving the cut estimate.
+In the near-one case we restrict that phase to a short
+arc on a further subcell. More generally an equicontinuous
+function of two row coordinates in a fixed compact metric
+space, equal to one on the diagonal and of unit modulus,
+can be removed in this sense. Indeed, for every fixed
+accuracy one may approximate it by a bounded sum of row
+products by partitioning the two coordinates. Thus it
+preserves cut convergence to zero, and for the near-one
+conclusion we take the initial tolerance smaller and
+restrict to a small coordinate cell.
+
+Suppose $d\ge1$ and write $P_m(n)=\sum_{j=1}^d\alpha_j(m)n^j$
+with coefficients reduced to $[0,1)$. Let
+$D_j(m)=\lfloor N^j\alpha_j(m)\rfloor$.
+We show that, unless already in the cut alternative on
+a subcell, we may successively make every $D_j$ agree
+with a nil-polynomial on a common subcell. No bound on
+the real polynomial coefficients in the representation
+will be required.
+
+Pass to a subsequence on which the current restricted cut
+norm is at least $\gamma>0$. Choose row weights achieving
+this lower bound. On a cyclic group of prime order
+$L$ between $8(d+1)N$ and $16(d+1)N$ extend
+\[
+         F_n(m)=\one_A(m)a(m)e(P_m(n))
+\]
+by zero. For each $n$ the mean over $m$ of
+$F_n(m)e(-P_n(m))$ is bounded in modulus by
+$\|F_n\|_{U^{d+1}}$, using normalized cyclic group
+averages. Indeed apply the ordinary mean bound by this
+norm to the product. On every contributing cube the phase
+from $P_n$ cancels, since all vertices lie in $[N]$ and
+a cyclic cube there lifts to an integer cube. The latter
+follows by lifting each increment through the difference
+of its first adjacent pair, with no further wrap possible
+by the choice of $L$.
+
+By H\"older the mean of $\|F_n\|_{U^{d+1}}^{2^{d+1}}$
+over $n\in[N]$ is bounded below. Expand the norm and sum
+first in $n$. For $\gg_{\gamma,d}N^{d+2}$ integer cubes
+of dimension $d+1$ with all vertices in $A$ we therefore
+have
+\[
+     \left|\E_{n\in[N]}e\!\left(
+           \sum_{j=1}^d(\Delta_{h_1}\cdots\Delta_{h_{d+1}}
+                               \alpha_j)(m)n^j\right)\right|
+                        \gg_{\gamma,d}1 .
+\]
+Here $\Delta$ denotes the additive difference.
+The quantitative polynomial equidistribution criterion
+(\GT, Theorem 2.9 on the circle) gives a bounded positive
+integer $q$ with
+\[
+     \|q\,(\Delta_{h_1}\cdots\Delta_{h_{d+1}}\alpha_j)(m)\|_{\T}
+                          \ll_{\gamma,d}N^{-j}
+                               \quad(1\le j\le d).
+\]
+One can enlarge $q$ by a bounded factor to change from
+binomial to ordinary coefficients.
+
+For a chosen $j$ the alternating sum of $D_j$ on these
+cubes has only $O_{\gamma,d}(1)$ possible integer values.
+Indeed each is within a fixed distance of $N^j$ times
+a rational of bounded numerator and denominator.
+By Cauchy--Schwarz pair cubes with the same base, first
+$d$ increments and alternating sum. There are
+$\gg N^{d+3}$ such pairs. Subtracting the top faces
+gives a cube with zero alternating sum, with at most
+$O(N)$ preimages by specifying the old base. Thus
+$\gg N^{d+2}$ cubes in $A$ have vanishing $(d+1)$st
+difference of $D_j$.
+
+Apply \Mn, Theorem 1.3.3 to $D_j$ on $A\subset\Z/L\Z$.
+This gives a nil-polynomial agreeing exactly on a subcell
+of density bounded below. Before treating the next
+coefficient test the restricted cut norm again and pass
+to a subsequence, stopping if it tends to zero. This
+finishes the reduction in at most $d$ steps.
+In the remaining case also remove the bounded remainders
+$\{N^j\alpha_j(m)\}(n/N)^j$ and their reversals by the
+compact-coordinate observation. We now need only consider
+\begin{equation}\label{eq:prowkern}
+          e\!\left(\sum_{j=1}^d
+                  \big(D_j(m)(n/N)^j-D_j(n)(m/N)^j\big)\right),
+\end{equation}
+with exact nil-polynomial agreement on the retained rows.
+% Simplification worker, 2026-12-30 15:46 UTC.
+% Follows squares-polynomial-rows.tex.
+\section{An evaluation on a semidirect product}
+\label{sec:prowg}
+
+We record the precise nilmanifold representation of
+\eqref{eq:prowkern}. After taking products over $j$ and
+a subsequence, \Mn, Definition 1.3.2 and Appendix C,
+give a fixed connected simply connected nilpotent Lie
+group $G$ with a rational filtration $G_\bullet$, and
+a lattice $\Gamma$. There are polynomial maps
+$p_N:\Z\to G$, bounded lifts $r_N(m)\in p_N(m)\Gamma$,
+and ordinary real polynomials $P_{j,N}$ of bounded weighted
+degree in Mal'cev coordinates, such that on the subcell
+\[
+                    D_j(m)=P_{j,N}(r_N(m)).
+\]
+Here are details about these uses of the definitions.
+By Definitions C.5, C.7 and Corollary C.16 the bounded
+dimension and complexity permit a fixed presentation, with
+integer lattice coordinates and multiplication given by
+polynomials with bounded integer coefficients in the
+binomial basis. By Definition C.10, Proposition C.13
+and Corollary C.15, coordinate polynomials of the allowed
+filtered degrees suffice. Proposition C.17 gives the
+polynomial lift of the orbit pulled back to $\Z$.
+The metric bound on the original lifts puts them in a
+fixed compact set, since word distance in Definition C.18
+dominates a fixed right-invariant Riemannian distance
+using the designated generators. By right multiplying
+$p_N$ by a constant lattice element take $p_N(0)$ in
+a fixed compact set as well.
+
+Let $V$ be the real vector space of polynomials on $G$
+of weighted degree at most a fixed bound containing all
+$P_{j,N}(X^{-1})$. A coordinate of filtration weight $i$
+is assigned degree $i$. Inversion preserves this bound by
+the weighted multiplication law. The action
+\[
+                  (\rho(g)P)(X)=P(Xg)
+\]
+is a representation on $V$, and $\rho(g)-1$ lowers
+weighted degree. Indeed the terms in a product coordinate
+other than the original left coordinate have a factor
+from the right input. The integer-valued polynomials on
+$\Gamma$ form a full lattice $\Delta$ in $V$, by the
+binomial basis, and $\rho(\Gamma)$ preserves $\Delta$.
+Consequently
+\[
+       H_1=G\ltimes_\rho V,\quad
+       (g,P)(h,Q)=(gh,P+\rho(g)Q),\qquad
+       \Gamma_1=\Gamma\ltimes\Delta
+\]
+give a connected simply connected nilpotent group and
+a lattice. Nilpotence follows from the lowering of degree
+and nilpotence of $G$. For compactness of the quotient,
+first reduce $g$ by $\Gamma$ and then the polynomial
+coordinate by the lattice $\rho(g)\Delta$.
+
+Put
+\[
+           v_N(n)(X)=\sum_{j=1}^d (n/N)^j P_{j,N}(X^{-1}).
+\]
+We use the two copies $H=H_1\times H_1$ with product
+lattice $\Gamma_H$ and the orbit
+\begin{equation}\label{eq:proworbit}
+   h_N(m,n)=
+            ((p_N(m),v_N(n)),(p_N(n),v_N(m))).
+\end{equation}
+If $\sigma$ is a local section on an open subset of
+$G/\Gamma$, the quantity
+\[
+              e\big(P(\sigma(g\Gamma)^{-1})\big)
+\]
+is well defined on the corresponding part of
+$H_1/\Gamma_1$. In fact right multiplication by
+$(\gamma,Q)\in\Gamma_1$ adds
+$Q(\sigma(g\Gamma)^{-1}g)\in\Z$ to the exponent.
+Choose finitely many continuous section charts and smaller
+compact sets inside covering $G/\Gamma$. Upon multiplying
+the sections on the right by finitely many fixed lattice
+elements, their values account for every possible bounded
+lift on these compact sets. Restrict to a subcell on one
+of these compact sets with one fixed section $\sigma$
+giving the actual lifts $r_N(m)$. Thus \eqref{eq:prowkern}
+is the first displayed section evaluation times the
+conjugate of the second, applied to \eqref{eq:proworbit}.
+We may include continuous cutoffs in the base chart,
+equal to one on the chosen compact set.
+
+\subsection*{A group of polynomial maps}
+
+For clarity we construct the group on which the two
+variables of the orbit can be dilated separately.
+Use formal real variables $a,b$ and the Lie algebra
+of polynomial maps into $\Lie H$, with pointwise bracket.
+Take the rational Lie subalgebra generated by the following
+real subspaces:
+\begin{align*}
+   a^i((Z,0),(0,W)),\qquad
+   b^i((0,W),(Z,0)),\qquad i\ge1 ,
+\end{align*}
+where $Z\in\Lie G_i$, and $W\in V$ for $i\le d$ and
+$W=0$ for $i>d$. Zero entries denote the corresponding
+zero Lie vectors. Write $\mathcal U$ for its simply
+connected group, realized by pointwise exponential.
+It is finite dimensional by nilpotence and the finite
+generating degrees, and bigraded by the powers of $(a,b)$.
+The pure subspaces are precisely the two displayed types.
+All mixed terms take values in the abelian ideal
+$V\times V$, since projecting to the two copies of $G$
+leaves only separate variables.
+
+For $s,t\in\R$ write $\delta_{s,t}$ for substitution
+$(a,b)\mapsto(sa,tb)$ and $\ev$ for evaluation at $(1,1)$.
+Use the lattice
+\[
+        \Lambda=\{u\in\mathcal U:
+                     u(i,j)\in\Gamma_H\quad(i,j\in\Z)\}.
+\]
+This is discrete by interpolation on a fixed finite grid
+in logarithmic coordinates. It contains a full lattice:
+choose a rational basis adapted to the central series,
+and take sufficiently divisible multiples so that the
+exponential of each basis element evaluates in
+$\Gamma_H$ at every integer pair. Indeed the lattice
+coordinates of each exponential are polynomials in the
+multiplying integer and the arguments, with rational
+coefficients and vanishing at multiplying integer zero.
+The subgroup generated by these exponentials is
+cocompact by triangular reduction in the adapted basis.
+The same argument applies to rational subgroups.
+Each integral $\delta_{s,t}$ preserves $\Lambda$ by
+inclusion. The grading is rational, also seen from the
+distinct eigenvalues of $\delta_{2,3}$ on the bidegrees.
+
+There is $u_N^0\in\mathcal U$ with
+\begin{equation}\label{eq:prowdil}
+       h_N(m,n)=h_N(0,0)\ev(\delta_{m,n}u_N^0).
+\end{equation}
+Indeed the logarithm of $p_N(0)^{-1}p_N(a)$ has
+coefficient at $a^i$ in $\Lie G_i$. This follows from
+the weighted polynomial coordinates of the lift and the
+polynomial change to exponential coordinates.
+The two pure $G$ maps and the two pure $V$ maps of
+$h_N(0,0)^{-1}h_N(a,b)$ thus lie in the indicated group.
+Use the $V$ maps on the left of the $G$ maps in forming
+this product. Reduce $u_N^0$ on the right by $\Lambda$
+to a bounded element $u_N$. Then \eqref{eq:prowdil}
+holds with $u_N$ in place of $u_N^0$ modulo $\Gamma_H$
+at every integral pair. This reduction requires no
+bounds on the coefficients of $P_{j,N}$.
+% Simplification worker, 2026-12-30 15:47 UTC.
+% Follows squares-polynomial-group.tex.
+\section{Homogeneous descent and the four copies}
+\label{sec:prowdescent}
+
+After a subsequence there is a rational connected
+bigraded subgroup $K\subset\mathcal U$ and a factorization
+\begin{equation}\label{eq:prowfactor}
+          u_N=(\delta_{1/N,1/N}c_N)\,k_N\,r ,
+\end{equation}
+with $c_N,k_N$ bounded, $k_N\in K$, and $r$ fixed rational.
+We require that for each nonzero rational linear functional
+$\eta$ on $\Lie K$ killing brackets and supported in a
+single bidegree $(i,j)$,
+\begin{equation}\label{eq:prowesc}
+                N^{i+j}\|\eta(\log k_N)\|_\T\longrightarrow\infty .
+\end{equation}
+
+Start with $K=\mathcal U$, $k_N=u_N$ and the other two
+factors trivial. If \eqref{eq:prowesc} fails for such a
+functional, then along a subsequence
+\[
+             \eta(\log k_N)=z+N^{-i-j}b_N,
+                   \qquad z\in\Z\ \text{fixed},\quad b_N=O(1).
+\]
+Choose a rational vector $Z$ of this bidegree with
+$\eta(Z)=1$. Replace $k_N$ by the product
+\[
+             \exp(-N^{-i-j}b_N Z)k_N\exp(-zZ)
+\]
+which lies in the
+proper bigraded subgroup with Lie algebra $\ker\eta$.
+Update $c_N$ by right multiplication by $\exp(b_N Z)$
+and $r$ by left multiplication by $\exp(zZ)$.
+All bounds persist, and the dimension decreases.
+This proves \eqref{eq:prowfactor}--\eqref{eq:prowesc}.
+
+Let $A_1,A_2,M$ denote the connected subgroups of $K$
+from bidegrees $(i,0)$, $(0,j)$ and $(i,j)$ with both
+entries positive, respectively. In the two pure cases
+only positive total degree is used. Projection to the
+pure coordinates gives
+\[
+               K/M=A_1\times A_2 ,
+\]
+since mixed bidegrees form an ideal. The subgroup $M$
+is abelian, and $\ev(M)\subset V\times V$.
+
+We specify the lattices for the subsequent evaluation.
+For a fixed integer $C\ge1$ large enough,
+$\delta_{m,n}r\ \Lambda$ depends only on $m,n\bmod C$.
+Indeed the lattice coordinates of
+$(\delta_{a,b}r)^{-1}\delta_{a+Cw,b+Cz}r$, evaluated
+at every integral pair of arguments, are polynomials
+with rational coefficients and a factor $C$ in every
+term before specializing $C$. Clear all denominators.
+For $a,b\bmod C$ put $r_{a,b}=\delta_{a,b}r$ using fixed
+representatives. Choose a lattice $\Lambda_K\subset K$
+with
+\[
+             r_{a,b}^{-1}\Lambda_K r_{a,b}
+                           \subset\Lambda\qquad\text{for all }a,b.
+\]
+One can take the exponential of the span over $L_0\Z$
+of a rational basis adapted to the bidegrees, for a fixed
+sufficiently divisible $L_0$. Indeed the
+Baker--Campbell--Hausdorff coefficients in such a basis
+are rational and all nonlinear terms have at least two
+inputs, so this gives a subgroup. It is cocompact by
+triangular reduction in order of total degree. The
+lattice inclusions follow by clearing denominators in
+the polynomial evaluations as for $\Lambda$, including
+the finitely many rational conjugations. This choice
+projects onto the product $\Lambda_1\times\Lambda_2$
+of the corresponding pure lattices, with kernel
+$\Lambda_M=\Lambda_K\cap M$.
+
+\subsection*{The four-variable limit}
+
+Take four independent uniform integers $m_1,m_2,n_1,n_2$
+in $[N]$. We claim the joint law
+\[
+          \big(\delta_{m_i,n_j} k_N\,\Lambda_K\big)_{i,j=1,2}
+\]
+converges as follows, independently of their normalized
+real coordinates and their residues modulo $C$:
+\begin{enumerate}[label=(\roman*)]
+ \item use independent Haar points of $A_1/\Lambda_1$
+       for the two $m_i$ and of $A_2/\Lambda_2$ for the
+       two $n_j$,
+ \item given these points use independent Haar laws on
+       the four corresponding fibres of
+       $K/\Lambda_K\to(A_1/\Lambda_1)\times(A_2/\Lambda_2)$.
+\end{enumerate}
+
+To prove this let $K^\square\subset K^4$ be the subgroup
+whose four copies have the prescribed sharing of the pure
+projections. Its rational Lie algebra consists of arbitrary
+pure components at the four vertices and arbitrary mixed
+components at the four edges. The subgroup is connected by
+exponentiation. The lattice
+$\Lambda^\square=K^\square\cap\Lambda_K^4$ has exactly the
+same description with lattice components in the logarithm.
+The projection of $K^\square/\Lambda^\square$ to the
+four pure nilmanifolds is onto. Over their local sections,
+write each coordinate as the product of the two pure
+representatives followed by a right factor in $M$.
+In these coordinates the fibres carry product Haar law
+on $(M/\Lambda_M)^4$. This follows by disintegration of
+Haar measure over the normal subgroup $M^4$, or by
+right and left invariance of Haar volume in exponential
+coordinates. In particular the map to
+$(K/\Lambda_K)^4$ gives precisely the law asserted above.
+
+For equidistribution on this nilmanifold apply the
+multiparameter quantitative Leibman criterion
+(\GTe, corrected Theorem 8.6). We give the verification.
+Use the filtration by total degree, rational since the
+grading is rational. A rational adapted Mal'cev basis
+exists by \GT, Propositions A.9--A.10. The map with
+components $\delta_{m_i,n_j} k_N$ is polynomial for
+this filtration. In the logarithm, degree $s$ coordinates
+have ordinary degree at most $s$. Taking a multiplicative
+difference lowers this bound by one, since each surviving
+bracket term contains a differenced coordinate and the
+grades add. Iteration proves the assertion.
+
+If convergence fails on any fixed product of residue
+classes and positive-length subintervals of the normalized
+real coordinates, the criterion gives, on a subsequence,
+a nonzero horizontal character of bounded complexity
+with bounded smoothness norm on that box. All side lengths
+are comparable to $N$. The one-dimensional or abelian
+cases can equally use the polynomial criterion on a
+torus. Pass to a fixed character, a rational linear
+functional on the Lie algebra killing brackets, applied
+to the logarithm modulo one. In the unrestricted original
+variables its polynomial has the form
+\[
+ \sum_{i,s} a_{i,s,N} m_i^s+\sum_{j,t} b_{j,t,N} n_j^t
+             +\sum_{i,j,s,t} d_{ij,s,t,N}m_i^s n_j^t,
+                  \qquad s,t\ge1.
+\]
+Take a nonzero functional component of highest total
+degree. Its monomial coefficient is $\eta(\log k_N)$
+for a nonzero rational functional on $\Lie K$ supported
+in exactly that bidegree and killing brackets. Indeed
+one may embed a copy of $\Lie K$ at the indicated
+edge, repeating each pure component at the incident
+edges as required and using zero elsewhere. This is a
+Lie homomorphism, since its other entries are pure
+projections or zero. Restrict the character by this
+homomorphism and take the corresponding bidegree.
+For a pure component use any incident edge. Restricting
+to one bidegree still kills brackets by homogeneity.
+
+After changing to progression indices the chosen top
+coefficient is multiplied by a fixed positive power of
+$C$, and by fixed factorials in binomial coordinates.
+Terms of lower total degree do not affect it. Bounded
+smoothness gives distance $O(N^{-s-t})$ to an integer
+for this fixed multiple, with the absent exponent zero
+in a pure term. This contradicts \eqref{eq:prowesc}
+applied to the multiple of $\eta$. The asserted
+equidistribution and independence follow.
+% Simplification worker, 2026-12-30 15:47 UTC.
+% Follows squares-polynomial-descent.tex.
+\section{The character on the mixed fibre}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:polyrows}]
+Pass to convergent $h_N(0,0)$ and $c_N$ and a subcell in
+one fixed residue class $a\bmod C$.
+Let $y_1(m)$ denote the first pure projection of
+$\delta_{m,n}k_N\Lambda_K$, independent of $n$, and
+$y_2(n)$ the second, independent of $m$.
+For $t=m/N$, $s=n/N$, the actual pair orbit is the
+image of $z=\delta_{m,n}k_N\Lambda_K$ by
+\begin{equation}\label{eq:prowev}
+   (t,s,z)\longmapsto h_N(0,0)\,
+       \ev\big((\delta_{t,s}c_N)\tilde z\, r_{a,a}\big)
+                                            \Gamma_H ,
+\end{equation}
+where $\tilde z$ is any representative in $K$.
+Indeed this follows from \eqref{eq:prowdil},
+\eqref{eq:prowfactor} and the choice of lattices.
+The map is well defined on the quotient and converges
+uniformly to the map using the limiting constants.
+
+Choose local sections $l_1,l_2$ on the two pure
+nilmanifolds and in these charts use
+\[
+             \tilde z=l_1(y_1)l_2(y_2) w,\qquad
+                                   w\in M/\Lambda_M
+\]
+with any lift of $w$. In \eqref{eq:prowev} let $g_1,g_2$
+denote the two actual $G$ coordinates of the displayed
+representative before taking the quotient. By construction
+$g_1$ depends just on $(t,y_1)$ and $g_2$ on $(s,y_2)$.
+The mixed subgroup maps into $V\times V$ and hence has
+no effect on these coordinates.
+
+We can use one such pair of charts on a subcell, with
+both pure row coordinates in compact subsets of the
+charts. Furthermore on neighbourhoods of the retained
+data the lifts given by the section $\sigma$ of
+Section~\ref{sec:prowg} satisfy
+\[
+            \sigma(g_i\Gamma)=g_i\gamma_i,\qquad i=1,2,
+\]
+with fixed $\gamma_1,\gamma_2\in\Gamma$.
+To justify this, cover both pure spaces by finitely many
+section charts with smaller compact sets, and work in one
+choice. In each compact coordinate domain the $g_i$
+converge uniformly. For the limiting maps the inverse
+images of the compact set selected in the chart of
+$\sigma$ admit finite covers by smaller neighbourhoods
+on which the two lattice elements are constant, by
+continuity and discreteness. Choose nested neighbourhoods
+with compact closures inside those on which the lattice
+elements are constant. For late $N$ the smaller ones
+cover all the retained row data by compactness, and the
+identities persist on the larger compact closures by
+uniform convergence. Restrict to one of these finitely
+many possibilities with positive lower density, along a
+subsequence.
+
+On this neighbourhood the section evaluation defining
+\eqref{eq:prowkern} transforms in $w$ by a single fixed
+character. Explicitly write
+\[
+         \ev(w)=((1,W_1),(1,W_2))
+\]
+for any lift in $M$, and write $b_i$ for the $G$
+projections of $\ev(r_{a,a})$. On inserting $w$ in
+\eqref{eq:prowev}, the change in the two polynomial
+coordinates is $\rho(g_i b_i^{-1})W_i$ by the group
+law. Thus the multiplier in the evaluation is exactly
+\begin{equation}\label{eq:prowch}
+       e\big(W_1(\gamma_1^{-1}b_1^{-1})-
+                         W_2(\gamma_2^{-1}b_2^{-1})\big).
+\end{equation}
+This is a character of $M/\Lambda_M$: it is linear on
+$M$, and is one on $\Lambda_M$ by the well-definedness
+of \eqref{eq:prowev} and of the section evaluation.
+In particular it is independent of the continuous
+variables and of $N$.
+
+If this character is nontrivial, use continuous cutoffs
+supported in the two neighbourhoods, equal to one on the
+retained compact data. This gives a continuous kernel
+on $[0,1]^2\times K/\Lambda_K$, extended by zero outside
+the charts, and these kernels converge uniformly along
+the subsequence. Apply Cauchy--Schwarz twice to the
+resulting array with the two residue indicators. The
+fourth power of its cut norm is at most
+\[
+     \E_{m_1,m_2,n_1,n_2}
+       F_{11}\overline{F_{12}}\,
+                     \overline{F_{21}}F_{22},
+\]
+where $F_{ij}$ denotes this array at $(m_i,n_j)$.
+By Section~\ref{sec:prowdescent} the limit is zero:
+conditional on the continuous real and pure coordinates
+and on the residues, each of the four independent mixed
+variables integrates the nontrivial character or its
+conjugate whenever the cutoffs are nonzero.
+Restriction to the actual subcell only decreases the
+cut norm. This proves the first alternative.
+
+If the character is trivial we may instead take $w=1$
+for every pair. The retained entries of \eqref{eq:prowkern}
+are therefore given by equicontinuous functions of the
+two row data
+$(m/N,y_1(m))$, $(n/N,y_2(n))$ on the compact sets.
+For $m=n$ the entries are exactly one by their original
+definition. Partition the row data into sufficiently
+small pieces and keep a common piece of positive lower
+density along a subsequence. Comparing each pair $(m,n)$
+with $(m,m)$ gives uniform closeness to one. Restoring
+the removed compact-coordinate terms as at the beginning
+of the proof yields the second alternative and completes
+the theorem.
+\end{proof}
+% Simplification worker, 2026-12-30 15:48 UTC.
+% Follows squares-polynomial-fibres.tex.
+\section{A reciprocal kernel on short progressions}
+
+The following form of the result allows lifts of each row
+of polynomial size in a local parameter, both in the real
+and in the congruence terms. We use different letters for
+the physical scale and the progression length.
+
+\begin{corollary}\label{cor:rowpolyrecip}
+For $j\to\infty$ let $J_0=j!/2$ and let
+\[
+        I=[X,(1+1/j)X]\cap (1+2J_0\Z),\qquad |I|\to\infty .
+\]
+Fix positive integers $D,K$. Let $b,B$ be positive
+integers with $2b,B\mid KJ_0^D$, and let $Z_m$ be
+arbitrary integers satisfying $|Z_m/b|\le K j^D X$
+for $m\in I$. Let $u=A/B$ with $A$ integral and
+$|u|\le K j^D$. Write $e_q(t)=e(t/q)$ on $\Z/q\Z$.
+The subcell alternative of Theorem~\ref{thm:polyrows}
+holds for the kernel on $I$
+\begin{align*}
+ &e\!\left(\frac{(Z_m-Z_n)/b+2u(m-n)}{m+n}\right)\\
+ &\hspace{1cm}{}\cdot e_{2b}\!\left(
+             -(Z_m-Z_n)\overline{(m+n)/2}\right)
+         e_B\!\left(-A(m-n)\overline{(m+n)/2}\right),
+\end{align*}
+where inverses are taken at the indicated moduli.
+In particular this applies to any fixed finite list
+of these kernels simultaneously.
+\end{corollary}
+
+\begin{proof}
+For the real factor replace $(m+n)^{-1}$ by
+\[
+          \frac1{2X}\sum_{i=0}^{D}
+                   \left(-\frac{m+n-2X}{2X}\right)^i .
+\]
+The exponent changes by $O_K(1/j)$. For the other
+factors write $w=(m+n-2)/2$. Since $J_0\mid w$,
+both inverses equal $\sum_{i=0}^{D}(-w)^i$ at their
+respective moduli once $K\mid J_0$. The resulting
+exponent is a polynomial in the second row with
+coefficients depending arbitrarily on the first, minus
+the same expression with the rows reversed. This uses
+the symmetry of every replacement in $m,n$.
+Number $I$ in increasing order and apply
+Theorem~\ref{thm:polyrows} at degree $D$. The $o(1)$
+uniform error is harmless in each alternative.
+\end{proof}
+
+\end{document}
