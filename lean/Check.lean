@@ -283,3 +283,12 @@ run_cmd do
 #print axioms Pythagorean.Labels.PrimeProblem.of_central
 #print axioms Pythagorean.Labels.RationalProblem.of_central
 #print axioms Pythagorean.partitionRegular_of_central
+#print axioms Pythagorean.Labels.CentralKernel.defect
+#print axioms Pythagorean.Labels.FiniteDefect.right_change
+#print axioms Pythagorean.Labels.mem_commutingPart
+#print axioms Pythagorean.Labels.CentralKernel.restrict_commute
+#print axioms Pythagorean.Labels.CentralKernel.restrict_kernel
+#print axioms Pythagorean.Labels.CentralSystem.commuting
+#print axioms Pythagorean.Labels.Adjusts.survives
+#print axioms Pythagorean.Labels.Adjusts.finite
+#print axioms Pythagorean.Labels.CentralKernel.range_finite

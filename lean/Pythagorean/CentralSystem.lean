@@ -30,8 +30,7 @@ namespace CentralRelation
 
 variable (h : CentralRelation σ R l u P x z t)
 
-include h in
-theorem lift_escapes (he : escapes σ (fun q => σ (l q)) R u P r) :
+theorem lift_escapes (t : A) (he : escapes σ (fun q => σ (l q)) R u P r) :
     escapes (centralMap σ R t) (fun q => σ (l q)) (centralRep σ R t) u P r := by
   intro a ha b
   have hn : a.val ≠ 0 := fun h₀ => ha (Subtype.ext h₀)
@@ -48,8 +47,8 @@ def v₃ (σ : H →* Λ) (R : H →* AddAut A) (t : A) : coreGroup σ R t :=
 
 theorem system (hk : SmallKernel σ R) :
     CentralSystem (centralMap σ R t) (centralRep σ R t) h.lift u P :=
-  ⟨hk.centralKernel t,h.escape.defect,h.lift_escapes h.escape.first,
-    h.lift_escapes h.escape.second,h.lift_escapes h.escape.ratio⟩
+  ⟨hk.centralKernel t,h.escape.defect,lift_escapes t h.escape.first,
+    lift_escapes t h.escape.second,lift_escapes t h.escape.ratio⟩
 
 theorem exact_survival :
     ¬ Rare u P (exactEvent (centralRep σ R t) h.lift h.v₁ h.v₂ (v₃ σ R t)) := by

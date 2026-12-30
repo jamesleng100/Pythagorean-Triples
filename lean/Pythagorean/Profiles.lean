@@ -85,6 +85,7 @@ theorem SmallKernel.finite_profiles (hk : SmallKernel σ R) (t : A) :
   intro g hg
   let a : coreStab (kernelCore σ R t) := ⟨g,hg⟩
   refine ⟨(j (f a)).val,hf.mem_toFinset.mpr ⟨_,rfl⟩,(j (f a)).property,?_⟩
-  exact central_of_profile_eq hg (j (f a)).property (Function.invFun_eq ⟨a,rfl⟩).symm
+  have he : f (j (f a)) = f a := Function.invFun_eq ⟨a,rfl⟩
+  exact central_of_profile_eq hg (j (f a)).property he.symm
 
 end Pythagorean.Labels

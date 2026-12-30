@@ -115,3 +115,7 @@ import Pythagorean.CentralSystem
 import Pythagorean.SubQ
 import Pythagorean.OrbitDescent
 import Pythagorean.CentralProblem
+import Pythagorean.DefectLift
+import Pythagorean.CommutingPart
+import Pythagorean.OperatorInput
+import Pythagorean.OperatorRange
