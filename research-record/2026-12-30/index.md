@@ -1,6 +1,6 @@
 # Files saved on 2026-12-30 UTC
 
-The 805 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
+The 828 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
 Each directory identifies the research role. The two retrospective notes concern the previous day.
 
 ## 02:00 UTC
@@ -885,6 +885,29 @@ Each directory identifies the research role. The two retrospective notes concern
 | 17:28:02 | [`simplification/squares-grid-shell.tex`](simplification/squares-grid-shell.tex) | 6295 |
 | 17:28:11 | [`lead/cl-intro.tex`](lead/cl-intro.tex) | 4355 |
 | 17:28:11 | [`lead/cl-rows.tex`](lead/cl-rows.tex) | 5101 |
-| 17:28:18 | [`simplification/README.md`](simplification/README.md) | 68243 |
 | 17:28:29 | [`verification/295-class-support.md`](verification/295-class-support.md) | 4495 |
+| 17:30:11 | [`verification/296-h-obstruction.tex`](verification/296-h-obstruction.tex) | 1741 |
+| 17:30:50 | [`verification/297-h-descent.tex`](verification/297-h-descent.tex) | 5150 |
+| 17:32:17 | [`simplification/squares-grid-classes.tex`](simplification/squares-grid-classes.tex) | 4121 |
+| 17:32:31 | [`verification/298-h-axes.tex`](verification/298-h-axes.tex) | 3272 |
+| 17:33:11 | [`verification/299-h-axes-family.tex`](verification/299-h-axes-family.tex) | 2021 |
+| 17:33:43 | [`lead/wd-pretentious.tex`](lead/wd-pretentious.tex) | 4971 |
+| 17:34:13 | [`lead/wd-descent.tex`](lead/wd-descent.tex) | 6917 |
+| 17:34:48 | [`verification/300-h-other-limits.tex`](verification/300-h-other-limits.tex) | 2819 |
+| 17:35:00 | [`lead/wd-kernels.tex`](lead/wd-kernels.tex) | 5734 |
+| 17:35:31 | [`lead/wd-primes.tex`](lead/wd-primes.tex) | 4122 |
+| 17:35:44 | [`simplification/squares-grid-corrected.tex`](simplification/squares-grid-corrected.tex) | 6880 |
+| 17:36:32 | [`lead/wd-pretentious-short.tex`](lead/wd-pretentious-short.tex) | 2908 |
+| 17:36:33 | [`lead/wd-descent-short.tex`](lead/wd-descent-short.tex) | 5237 |
+| 17:37:12 | [`lead/wd-residual.tex`](lead/wd-residual.tex) | 4928 |
+| 17:37:34 | [`lead/wd-return.tex`](lead/wd-return.tex) | 2864 |
+| 17:38:46 | [`verification/301-grid-tower.tex`](verification/301-grid-tower.tex) | 3957 |
+| 17:39:19 | [`verification/302-grid-triangles.tex`](verification/302-grid-triangles.tex) | 3927 |
+| 17:39:38 | [`verification/303-weighted-grid-audit.md`](verification/303-weighted-grid-audit.md) | 3157 |
+| 17:42:24 | [`verification/304-grid-entropy.tex`](verification/304-grid-entropy.tex) | 4706 |
+| 17:42:34 | [`simplification/squares-grid-log.tex`](simplification/squares-grid-log.tex) | 6712 |
+| 17:42:35 | [`lead/wd-intro.tex`](lead/wd-intro.tex) | 4379 |
+| 17:42:35 | [`lead/wd-obstruction.tex`](lead/wd-obstruction.tex) | 1776 |
+| 17:42:58 | [`simplification/squares-grid-log-rule.tex`](simplification/squares-grid-log-rule.tex) | 3248 |
+| 17:43:11 | [`simplification/README.md`](simplification/README.md) | 70199 |
 

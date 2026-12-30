@@ -236,6 +236,8 @@ These proposed results concern the successive weights of Section 5. The order of
 
 ## Three squares in arithmetic progression
 
+The [eight-page return argument](weighted-displacements.pdf) ([source](weighted-displacements.tex)) treats a weighted difference whose limiting law on one full square lies in countably many local classes. A relative square places the correction to the dilation law on the pretentious factor. A triangle argument also works for corrections on a tower of relative factors. The last section gives an example where one prime obstructs removing the correction. [Internal review through Section 5](research-record/2026-12-30/verification/303-weighted-grid-audit.md).
+
 The [five-page rigidity argument for limiting laws](local-slope-laws.pdf) ([source](local-slope-laws.tex)) gives a converse for the sum of two moving characters. If one full-square limit of $(m-n)(\xi_m+\xi_n)/(m+n)$ is carried by countably many classes modulo $E_1$, then $\xi$ itself belongs to $E_1$ almost surely. Theorem 1.1 also gives a dilation law for the weighted difference. The hypothesis is full mass on countably many classes. [Internal review](research-record/2026-12-30/verification/295-class-support.md).
 
 The [six-page note on translated observations](translated-observations.pdf) ([source](translated-observations.tex)) proves conditional Haar law for one nonlocal label given every rational translate of every observation fixed under denominator dilations. Theorems 4.1 and 5.1 extend the result to a tower of relative kernels and to pairs with a recurrence condition. [Internal review](research-record/2026-12-30/verification/294-translated-observations.md).

@@ -1,0 +1,171 @@
+% Simplification worker, 2026-12-30 17:33 UTC.
+Use the band of Section 12, with $X_0=N^{1+o(1)}$
+and $X_0\le N$, and a uniform integer $u$ in any
+interval of length $M$ with
+\[
+                 R X_0/H\le M\le 2R X_0/H .
+\]
+Take distinct band primes $\mathbf p=(p_1,\ldots,p_\ell)$
+whose product $t$ lies in
+$[X_0,(1+1/j)X_0]$. Fix a reduced class
+$t\equiv c\bmod R$ and put on each such tuple mass
+\[
+                         \omega=\frac{j\varphi(R)L_0}{X_0}.
+\]
+The total mass is $O_\ell(1)$, and for any proper
+list of positions the marginal mass is at most
+$O_\ell(1)$ times the reciprocal of the product of
+the selected primes. Indeed reserve one omitted
+prime for last, use Brun--Titchmarsh on its prescribed
+interval and class, and sum harmonic weights at any
+other omitted primes.
+
+Let $\phi_p(u)$ be arbitrary labels as in
+Theorem~\ref{thm:gridlabels} and fix $I\subsetneq[\ell]$.
+For an integer $a\bmod t$ write $a_i=a\bmod p_i$.
+The following bound is uniform over the unit class,
+without needing a lower bound for its total mass.
+
+\begin{proposition}\label{prop:gridcorrect}
+Given $\tau>0$ there are integers $K,C$ bounded
+in terms of $\ell,\tau$ and a partition $\mathcal R$
+of the rows with the following properties. First
+divide the row interval into $j$ equal subintervals
+up to rounding, and prescribe the residue modulo
+$R_*=K!R$. The partition refines each such piece
+by at most $C$ cells. Put
+\[
+           b_{p,E}(v)=\E_u(\phi_p\mid u\in E,\ u=v\bmod p)
+\]
+with any norm at most one value on empty cells.
+For every $|f|\le1$ independent of the tuple the
+following expression has mean squared norm at most
+$\tau^2$ with tuple weights $\omega$ and uniform
+$a\bmod t$,
+\begin{align*}
+ &\E_u\left(f\bigotimes_{i\in I}\phi_{p_i}
+                                 \,\middle|\,u=a\bmod t\right)\\
+ &\quad-\sum_{\lambda\in\mathcal E_K} e_t(-\lambda a/R)
+       \E_u\left(f(u)e_t(\lambda u/R)
+           \bigotimes_{i\in I} b_{p_i,\mathcal R(u)}(a_i)\right).
+\end{align*}
+The same partition works for every proper $I$ and
+every prescribed product class. The function $f$
+may be chosen separately for each class.
+\end{proposition}
+
+\begin{proof}
+Put any omitted prime $q$ last, $D=t/q$, $U=X_0/D$.
+At fixed earlier primes the candidate interval for
+$q$ forces $N^{1/(3\ell)}\le U\le N$ for large $N$.
+The class of $q$ modulo $R$ is fixed. On each
+residue progression modulo $D$ apply
+Lemma~\ref{lem:gridclass} to
+$F=f\bigotimes_{i\in I}\phi_{p_i}$ as a function of
+the progression index. The progression length is
+at least $UR/(2H)$, and the tuple weight is the
+weight of the lemma divided by $D$. On writing
+$u=u_0+Dn$ the factor $e_q(-\lambda n/R)$ is
+$e_t(-\lambda u/R)$ times a constant on the
+progression, cancelled by the constant in the
+conjugate factor. Thus we may replace the first
+line of the assertion by
+\begin{equation}\label{eq:gridfirstproj}
+     \sum_{\lambda\in\mathcal E_K} e_t(-\lambda a/R)
+       \E_u\left(F(u)e_t(\lambda u/R)
+                             \,\middle|\,u=a\bmod D\right)
+\end{equation}
+at cost at most $\tau/2$ in root mean square.
+Indeed the sum over earlier primes of $1/D$ is
+bounded, the residue densities differ from one by
+$o(1)$, and we take the accuracy of the lemma
+sufficiently small. Fix $K$ accordingly.
+
+At fixed $a\bmod D$ the outer characters in
+\eqref{eq:gridfirstproj} are orthonormal over the
+remaining $q$ choices of $a\bmod t$, since the
+frequencies are distinct there. It therefore suffices
+to compare the coefficients in squared sum over
+$\lambda$. We explain why this incurs no loss growing
+with $jH$.
+
+In each piece consisting of one interval $B$ and
+one residue $v\bmod R_*$, apply
+Theorem~\ref{thm:gridlabels} with first residues,
+ambient parameter $3N$, normalized harmonic weights on the band and a small
+accuracy $\epsilon$. These are progressions of length
+$N^{1+o(1)}$ coprime in step to the band, and every
+needed product $D\le 2X_0 N^{-1/(2\ell)}$ has a
+fixed power margin. The selected labels at the
+earlier positions outside $I$ may be omitted by
+taking the corresponding constant unit vector of
+dimension one. For simultaneous use for all subsets,
+apply the theorem to the single enlarged label
+$(1,\phi_p)/\sqrt{2}$ and project onto the chosen
+entries, at a cost depending only on $\ell$. This
+gives the required partitions of the pieces.
+
+For $\lambda=b/d$ use the reciprocity identity
+\[
+            e_t(\lambda u/R)
+              =e_{dR}(-b\bar t v)\,e(bu/(dRt))
+                           \qquad (u\equiv v\bmod R_*),
+\]
+where $\bar t$ is the inverse modulo $dR$.
+On interval $B$ let $z_B(u)\in[0,1]$ be its
+affinely normalized coordinate. Expand
+\[
+    e(bu/(dRt))=\sum_{h\ge0} c_{B,b,d,t,h}\,z_B(u)^h,
+       \qquad |c_{B,b,d,t,h}|\le(C_1 K)^h/h!
+\]
+by Taylor's formula, since $|b|\le KjH$ and
+the length of $B$ is at most $2R X_0/(jH)+1$.
+For each fixed $B,v,h$ the comparison on the piece
+with multiplier $f z_B^h$ gives a vector error
+$\delta_{B,v,h}(\mathbf p_{\ne\ell},a\bmod D)$
+whose root mean square in the full tuple law and
+$a\bmod D$ is $O_\ell(\epsilon)$. This follows
+from the marginal domination above and the uniformity
+of the theorem in the multiplier. In particular the
+error vector itself is independent of $q$.
+
+The weights of the pieces in the conditional means
+given $u=a\bmod D$ may be replaced by their ordinary
+weights $|B|/(M R_*)$ up to a relative error
+$O(j D R_*/M)$ by counting. The same estimate holds
+for the piece weights in the approximating means.
+The error saves a fixed power of $N$, so is negligible
+even after summing over all $O_K(jH)$ frequencies.
+For fixed $d,B,h$ and tuple, Parseval in $v\bmod R_*$
+gives
+\[
+   \sum_{\substack{|b|\le KjH\\(b,d)=1}}
+       \left\|\E_{v\bmod R_*}
+                  e_{dR}(-b\bar t v)\delta_{B,v,h}\right\|^2
+                      \le \E_{v\bmod R_*}\|\delta_{B,v,h}\|^2 .
+\]
+Indeed the frequencies are distinct since
+$2KjH<dR$ for large $N$. Multiply by the uniform
+coefficient bounds, average in $B$ with weights
+$|B|/M$, and sum in $h$ and the boundedly many $d$
+by the triangle inequality in root mean square.
+The total cost is $O_{K,\ell}(\epsilon)+o(1)$.
+Choosing $\epsilon$ sufficiently small proves the
+proposition.
+\end{proof}
+
+For the integer grid $m\equiv1\bmod j!$ in
+$[N,(1+1/j)N]$, use $u=(m-1)/j!$. If the prescribed
+sum is $2rt$ and $X_0=N/r$, the congruences at issue
+can include $t$ modulo $R=rj!/2$, with $(r,j!)=1$.
+Here $H$ can be taken of order $j(j!)^2$, so that
+under $j\,j!=o(\log N)$ it fits the stated range
+whenever $r$ has the indicated size. After changing
+back to $m$ the characters above have the form of
+a rational multiple of $m/(rt)$ at the primes
+of $t$, with real size of the coefficient
+$O_{\ell,\tau}(j^2)$ and denominator dividing
+$K!(j!)^2$. The extra dependence on the row residue
+modulo $R_*$ and on the interval subdivision in the
+proposition is material.
+\end{document}

@@ -1,0 +1,101 @@
+% 2026-12-30. A random set of tested primes avoids conditioning losses.
+\section{The local lift on the grids}
+
+\begin{proposition}\label{prop:wdsmall}
+With $U,V$ independent uniform on $\grid_j$ and $z$
+independent on $P$, we have
+\[
+               \pi\big(A(U,V,z)/(U+V)\big)
+                    \longrightarrow 0
+              \quad\text{in probability as }j\to\infty .
+\]
+\end{proposition}
+
+\begin{proof}
+Work with one coordinate. We give all the estimates
+in probability, so no integrability of the sizes of
+lifts is required. For a finite set $S$ the kernel
+\[
+ K(U,V)=\Pr_z\{ A_p(U,V,z)\in p^{b_p}\Z_p
+                                          \ (p\in S)\}
+\]
+is of the type of Lemma~\ref{lem:wdkernel}. Indeed
+use the vector in $L^2$ of $z$ with values in the
+standard basis indexed by tuples of cosets
+$a_p(U,z)+p^{b_p}\Z_p$. The quotient lists are
+countable. Invariance follows from \eqref{eq:wdhom}.
+Here $b_p$ are arbitrary integers. Convex mixtures
+and finite products of the equality tests before
+integration over $z$ work as well, by direct sums
+and tensor products at fixed $z$. The lemma thus
+gives $A_p\to0$ in probability at each fixed prime.
+For the real coordinate use the normalized indicator
+in $L^2(\R)$ of the interval of radius
+$\epsilon U_\infty$ about $a_\infty(U,z)$, again
+with $z$ integrated. Its inner product depends on
+the two radii and the difference of the centres and
+is unchanged by common positive scaling of all three.
+Thus the same lemma with empty $S$ shows
+$A_\infty\to0$ in probability, since disjoint intervals
+have inner product zero. The denominator $U+V$ is
+bounded away from zero at every fixed place for large
+$j$.
+
+We next prove
+\begin{equation}\label{eq:wdtail}
+ \lim_{L\to\infty}\limsup_{j\to\infty}
+       \Pr_{\grid_j^2,z}\{\exists p>L:\ A_p\notin\Z_p\}=0 .
+\end{equation}
+For any finite set $S$ of primes above $j$, compare
+the kernel with all $b_p=0$ to the unmodified law on
+$\grid^2$, by Lemma~\ref{lem:wdkernel}. Exhausting that
+tail costs at most the probability on the full window
+of a nonintegral coordinate above $j$. This tends to
+zero since $A$ is an adele almost surely.
+
+For $L<p\le j$ with $L\ge2$, choose a random set $S$
+of these primes by independent inclusion with probability
+$1/4$. Test all $p\in S$ with $b_p=0$, and take $T$
+in the lemma to be the complementary primes in this
+range. On the grid, if any prime in the range is bad,
+the test fails with conditional probability at least
+$1/4$ over the choice of $S$. On the comparison side,
+averaging the modified laws over $S$ restores the
+original independent law exactly. Indeed
+$\tfrac14\delta_{(0,0)}+\tfrac34\nu'_p=\nu_p\otimes\nu_p$.
+Failure implies a bad prime in the range irrespective
+of the test set. Thus the grid probability of any
+bad prime in the range is at most four times the
+corresponding full-window probability. This proves
+\eqref{eq:wdtail}.
+
+Finally apply the lemma with finite $S$ above $j$ and
+the kernel
+\[
+  \E_z\exp\left(-\sum_{p\in S}
+                   \one_{\{A_p\notin p\Z_p\}}/p\right).
+\]
+Each local factor is a convex combination of one and
+the equality test modulo $p\Z_p$. Exhaust the primes
+above $j$. Since $A\in\loc$ on the full window, the
+comparison gives
+\[
+        \sum_{p>j}\one_{\{A_p\notin p\Z_p\}}/p
+                      \longrightarrow0
+                      \quad\text{in grid probability}.
+\]
+This controls the primes dividing $U+V$ with a third
+independent grid point $W$. By \eqref{eq:wdtriangle}
+a bad coordinate for $U,V$ is bad for $U,W$ or $V,W$.
+Given $U,W,z$, the probability that any of the bad
+primes above $j$ for $U,W$ divides $U+V$ is bounded by
+the corresponding reciprocal sum capped at one, since
+$V_p$ is uniform there. Reverse the roles for $V,W$.
+The probability of a square divisor above $j$ also
+tends to zero by the sum of $1/p^2$. Thus division by
+$U+V$ preserves integrality above $j$ with probability
+tending to one. For odd primes at most $j$ this
+denominator is a unit. Together with \eqref{eq:wdtail}
+and the fixed-place conclusions, this proves convergence
+at every fixed rational evaluation, as required.
+\end{proof}

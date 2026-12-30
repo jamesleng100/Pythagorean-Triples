@@ -1,0 +1,114 @@
+% Simplification worker, 2026-12-30 17:32 UTC.
+% Supplement to the consolidated grid draft.
+\section{The projection after fixing the product class}
+
+In the short product interval one may also need to
+fix the product modulo an auxiliary integer $R$.
+This can leave extra frequencies in the residue
+projection. We identify them and give a version of
+Proposition~\ref{prop:gridshell} for proper subsets
+with an explicit Fourier correction.
+
+Write $L_0=\log N$ as in Section 12 and suppose
+\[
+  1\le j\le L_0,\qquad
+  1\le H\le L_0^3,\qquad L_0^{10}\le R=N^{o(1)} .
+\]
+For $K\in\mathbb N$ put
+\[
+     \mathcal E_K=\{b/d\in\Q:
+         1\le d\le K,\ |b|\le K jH,\ (b,d)=1\}.
+\]
+Use $e_t(z)=e(z/t)$, with rational arguments taken
+modulo $t$ whenever the denominator is coprime to $t$.
+
+\begin{lemma}\label{lem:gridclass}
+Take $N^\alpha\le U\le N$ with $\alpha>0$ fixed.
+On primes $q\in[U,(1+1/j)U]$ in one reduced class
+modulo $R$ take any weights
+\[
+                 0\le w_q\le j\varphi(R)L_0/U .
+\]
+Let $F$ be any Hilbert-space-valued function of a
+uniform integer $n$ in an interval of length
+$T\ge U R/(2H)$. For every $\epsilon>0$, some
+$K=K(\alpha,\epsilon)$ gives for large $N$
+\begin{align*}
+   \sum_q w_q\E_n\bigg\|
+         \E(F\mid n\bmod q)-
+          \sum_{\lambda\in\mathcal E_K}
+             e_q(-\lambda n/R)\E_{n'} e_q(\lambda n'/R)F(n')
+                                  \bigg\|^2
+                        \le \epsilon\|F\|_2^2 .
+\end{align*}
+The weights need not be normalized.
+\end{lemma}
+
+\begin{proof}
+Put mass $w_q$ at every frequency $\xi/q$.
+We show that after deleting
+$\xi=-\lambda/R\bmod q$ for
+$\lambda\in\mathcal E_K$, the remaining mass on
+any arc of length $1/T$ is arbitrarily small for
+large fixed $K$. There is at most one candidate per
+prime. Suppose an arc about $\theta$ has mass at
+least a fixed $\eta>0$. Every candidate satisfies
+\[
+                      |q\theta-\xi|\le 4H/R
+\]
+for a suitable lift of $\xi$. Write $q=c+Rv$
+for the fixed reduced residue $c$. The interval for
+$v$ has length $V=U/(jR)$, and there are at least
+$\eta V/L_0$ candidates by the point-mass bound.
+Two have a positive difference $d\ll_\eta L_0$.
+Consequently $dR\theta=a+\zeta$ with
+$|\zeta|\le 8H/R$. Divide by any common divisor
+of $d,a$. Now each candidate satisfies
+$\|dc\theta+v\zeta\|_{\T}\le4dH/R$. If
+$\zeta\ne0$, counting even integer choices of $v$
+gives
+\[
+          \eta V/L_0
+             \ll (1+V|\zeta|)(1+dH/(R|\zeta|)).
+\]
+Since $|\zeta|+dH/R=o(1/L_0)$, this implies
+$|\zeta|\ll_\eta L_0^2 H/(R V)$, also valid at zero.
+Hence the integer
+\[
+                b=dR\xi-aq
+\]
+has size $O_\eta(L_0^2 jH)=o(R)$ and is fixed,
+being congruent to $-ac\bmod R$. As $(a,d)=1$,
+the primes all lie in one class modulo $dR$, by
+taking differences. This class is reduced since
+each prime exceeds $dR$.
+
+We use the
+\href{https://jtnb.centre-mersenne.org/item/10.5802/jtnb.1024.pdf\#page=6}{Brun--Titchmarsh
+inequality on intervals}. The total candidate mass
+is $O_\alpha(\varphi(R)/\varphi(dR))$, whence
+$\varphi(d)\ll_{\alpha,\eta}1$ and
+$d\ll_{\alpha,\eta}1$. The candidate fractions have
+the form $a/(dR)+b/(dR q)$. For nonzero $b$ they
+must therefore come from a prime interval of length
+$O(dHU/|b|)$. Applying the same upper bound there
+gives total mass $O_{\alpha,\eta}(jH/|b|)$, so
+$|b|\ll_{\alpha,\eta}jH$. Here the interval used
+in this upper bound can be taken of length at least
+$U/L_0^4$, by the preliminary bound on $b$.
+Thus all the candidates have
+$\xi=b/(dR)\bmod q$, among the deleted modes for
+large enough $K$, including the case $b=0$.
+
+This proves the local mass bound. The derivative
+sampling estimate in the proof of \eqref{eq:gridls}
+bounds the weighted sum of squared Fourier coefficients
+off the deleted modes accordingly. The displayed
+projection in the lemma uses the Fourier coefficients
+of the conditional vector multiplied by the residue
+density relative to uniform. The density differs
+from one by $O(H/R)$, and the deleted modes are
+distinct at each prime for large $N$. Thus Parseval
+proves the result, as $\sum_q w_q=O_\alpha(1)$
+by the same prime upper bound.
+\end{proof}

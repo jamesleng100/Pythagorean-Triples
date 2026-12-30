@@ -1,0 +1,826 @@
+% 2026-12-30. Returns from a local law of the weighted difference.
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype}
+\usepackage{enumitem,xcolor,hyperref}
+\definecolor{deepblue}{HTML}{184975}
+\hypersetup{colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+ pdftitle={Returns from a local law of the weighted difference}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\one}{\mathbf1}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\PP}{\mathscr P}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\hs}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/e931a29c5871e5674fba208b291543d3196561d8/hyperbola.pdf}{[H]}}
+\newcommand{\du}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/6269ed23929669fd84ec47013c65dbc95c8e8e8b/two-scalings.pdf}{[D]}}
+\newcommand{\A}{\mathbb A}
+\newcommand{\whZ}{\widehat{\Z}}
+\newcommand{\loc}{\mathcal E}
+\newcommand{\obs}{\mathcal O}
+\newcommand{\pc}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/6269ed23929669fd84ec47013c65dbc95c8e8e8b/prime-coordinates.pdf}{[P]}}
+\newcommand{\cl}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/7806fccebaeaceb9a74ccc23cc24acbe51797a85/local-slope-laws.pdf}{[C]}}
+\newcommand{\di}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/7806fccebaeaceb9a74ccc23cc24acbe51797a85/diagonal-returns.pdf}{[R]}}
+\newcommand{\grid}{\mathcal W}
+\newcommand{\PPt}{\mathcal P}
+\title{Returns from a local law of the weighted difference}
+\author{Research draft prepared with OpenAI Codex}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a sufficient condition for a simultaneous
+return of two translates and a sum of their additive
+characters at a small rational slope. A single limiting
+law of the weighted difference of the two labels must
+be carried by countably many local classes. A relative
+square puts the error in the dilation law on the
+pretentious factor. On shrinking progressions the
+corrected weighted difference then transforms by
+rational scalar multiplication. A conditional
+orthogonality argument gives Haar law away from zero
+even in the presence of arbitrary endpoint events.
+We also allow errors on a tower of relative factors,
+using a positivity test on triangles. A single prime
+can obstruct the removal of the error altogether.
+\end{abstract}
+
+\section{The criterion}
+
+Write $L=\operatorname{Hom}(\Q,\mathbb T)$,
+$(d\xi)(q)=\xi(dq)$, $e(t)=\exp(2\pi i t)$ and
+$D=\Q_{>0}^\times$. As in \cl, use
+\[
+ \pi(C)(q)=qC_\infty+\sum_p\{q C_p\}_p\bmod1,\qquad
+ \loc=\{C\in\A:\sum_{p:\ C_p\notin p\Z_p}1/p<\infty\},
+                 \qquad E_1=\pi(\loc)
+\]
+for the adeles $\A$ of $\Q$. The lift in $\loc$ is
+unique when it exists and is Borel. Let $S_d$ be a
+probability-preserving $D$-action on a standard space
+$Y$. Put $\xi_m=\xi\circ S_m$ for a measurable
+$\xi:Y\to L^k$, and use
+\[
+    H=\frac{m\xi_m-n\xi_n}{m+n},\qquad
+    W=\frac{m-n}{m+n}(\xi_m+\xi_n)=2H-\xi_m+\xi_n .
+\]
+\begin{theorem}\label{thm:wdreturn}
+Suppose on some subsequence, with $m,n$ independent
+uniform in $[N]$, the laws of $H$ have a weak limit
+carried by a countable union of cosets of $E_1^k$.
+On any probability-preserving extension take an event
+$C$ of positive probability and any neighbourhood
+$O$ of zero in $L^k$. With independent uniform samples
+in $I_{N,j}=[N,(1+1/j)N]\cap(1+j!\Z)$ one has
+\[
+     \liminf_{j\to\infty}\liminf_{N\to\infty}
+       \Pr\{S_m x,S_n x\in C,\ W\in O\}>0 .
+\]
+\end{theorem}
+
+Thus in \di, Theorem 7.1, this hypothesis on each
+finite list of labels suffices for the diagonal
+return on the affine system there. We do not know
+that the hypothesis holds in general. For example
+a fixed nonlocal character gives Haar limiting law
+for $H$ by \hs. Throughout the proof absorb the
+specified extension into $Y$, leaving the hypothesis
+unchanged. Arguments for individual coordinates of
+the lift apply simultaneously to finite tuples.
+% 2026-12-30. The effective action at one independent vertex.
+\section{The pretentious factor}
+
+For each action write $\PPt$ for the spectral projection
+factor of the pretentious characters. We give the facts
+about it used below. For a pretentious $\chi$ write
+\[
+ \chi(d)=d^{it}\psi\big((d p^{-v_p(d)})_p\big)
+                 \prod_p \exp(i\theta_p v_p(d)),
+ \qquad \sum_p\theta_p^2/p<\infty,\quad
+                          -\pi<\theta_p\le\pi ,
+\]
+where $\psi$ is a character of $\whZ^\times$.
+The parameters are unique by the prime number theorem
+in progressions and are Borel by injectivity. In particular
+this is a Borel subgroup. On this spectral subspace the
+unitaries $S_{m/n}$ approach the identity in mean square
+on each vector on the grids $I_{N,j}$, first taking
+upper limits in $N$, then $j\to\infty$. Indeed for a fixed
+character the finite places eventually agree and the
+real quotient tends to one. For the remaining phase
+differences the limiting mean square at fixed $j$ is at
+most a constant times $\sum_{p>j}\theta_p^2/p$. First
+truncate using the variance bound of \cl, Lemma 2.1,
+by domination at fixed $j$. Then the finite valuations
+above $j$ are independent geometric variables in the
+limit. For a nonpretentious character the mean of
+$\chi(m)$ on any fixed progression of positive relative
+length tends to zero by Hal\'asz's theorem. One divides
+out the gcd with the modulus then expands in Dirichlet
+characters on units. The spectral theorem therefore gives
+the converse characterization by mean-square rigidity.
+It shows the projection is a conditional expectation,
+since bounded products, conjugation and Lipschitz
+truncation preserve this rigidity. These arguments apply
+also on relative powers. For $f\perp\PPt$ we have
+\begin{equation}\label{eq:wdorth}
+   \left\|\E_{m\le N} w(U_m) S_m f\right\|_2\longrightarrow0,
+           \qquad U_m=(m/N,(m)_p),
+\end{equation}
+for every continuous $w$ on $[0,1]\times\whZ$ by the
+same progression estimate.
+
+
+In particular for bounded $f,g$ the limiting two-point
+law on the grids is the relatively independent joining
+over $\PPt$. Indeed the averaged pairing equals the
+pairing against the multiplier $|\E_{m\in I_{N,j}}\chi(m)|^2$.
+By what we have just proved this tends in the successive
+limits to the pairing against the spectral projection
+onto $\PPt$. For any fixed $\PPt$-measurable function
+the two translated values thus approach one another
+in probability on the grids.
+
+We use joinings throughout in compact product models
+generated by a countable family of bounded functions
+and their translates, including the specified labels
+and compactified coordinates of any lifts. Fixed
+marginals allow passage from continuous tests to
+arbitrary measurable tests at a single point by
+approximation. For successive limits take a limit
+in $N$ for each fixed $j$, then a limit as $j\to\infty$.
+All statements apply to every such choice.
+
+% 2026-12-30. Descent by the verification worker, revised notation.
+\section{A correction on the pretentious factor}
+
+By \cl, Theorem 1.1(ii), the given limit of $H$ is
+carried by $E_1^k$, and for each $d\in D$ there is
+a unique measurable $C_d:Y\to\loc^k$ with
+\[
+              \xi_d-d^{-1}\xi=\pi(C_d).
+\]
+We give the descent argument coordinatewise, so $k=1$
+in its proof.
+\begin{proposition}\label{prop:cldescent}
+Under the hypothesis of Theorem~\ref{thm:wdreturn}
+there is a measurable $b:Y\to\loc^k$ such that
+$\eta=\xi-\pi(b)$ satisfies
+\[
+  \eta_d-d^{-1}\eta=\pi(C'_d),\qquad
+  C'_d=C_d-b\circ S_d+d^{-1}b
+                  \quad\text{measurable on }\mathcal P .
+\]
+In the sampled joining on the given subsequence,
+the lift of the limiting $H_\eta$ is measurable over
+$U_m,U_n$ and the two $\mathcal P$ coordinates. In
+particular if the original system has trivial
+pretentious factor, a further constant correction
+makes the law of weight $-1$ exact.
+\end{proposition}
+
+\begin{proof}
+Write $U,V,x,y,L_{12}$ for a joint limit of
+$U_m,U_n$, the two translated states and the local
+lift of the limiting $H_\xi$. To be precise, first
+take the limit of the characters and then lift them.
+Record also all translates under the common action
+$S_d$ on the original variable. Use compact coordinates
+for the system by a countable family of bounded
+functions and their translates, including the labels
+and compactified coordinates of the $C_d$.
+Each translated point retains its original marginal,
+independently of both base variables. The limiting law
+is invariant for the action on both points and the
+shift on the translated labels, with $U,V$ fixed.
+As in the local approximation of \cl, Section 3, at every
+place we have
+\begin{equation}\label{eq:cldescent}
+ (U+V)(L_{12}\circ S_d-d^{-1}L_{12})
+                     =U C_d(x)-V C_d(y).
+\end{equation}
+Indeed the projected correction converges by finite
+place truncation, and the right hand side divided by
+$U+V$ belongs to $\loc$ almost surely by the same
+tail estimates. Use injectivity of $\pi$ there.
+
+
+The conditional law of $x$ given $U,V,y,\mathcal P(x)$
+is the original conditional law over $\mathcal P(x)$.
+Indeed test against products of continuous functions of
+the base and bounded functions of $y,\mathcal P(x)$.
+When the test in $x$ has zero conditional mean,
+absorb the factor weight at $x$ and use \eqref{eq:wdorth} followed by Cauchy--Schwarz on
+the other sample. Approximation by recorded functions
+is valid by the fixed marginals.
+
+Duplicate the whole limit independently over
+$U,V,y,\mathcal P(x)$ and write $x',L'_{12}$ for
+the second copy. The pair $x,x'$ has the relatively
+independent law over $\mathcal P$, independently of
+$U,V$. In the product of the local fields put
+\[
+ K=\frac{U+V}{U}(L_{12}-L'_{12}).
+\]
+Then $K\circ S_d-d^{-1}K=C_d(x)-C_d(x')$.
+Thus $K$ is a function $k(x,x')$ of this pair alone.
+Indeed on the relatively independent square over the
+pair, the difference of the two copies is multiplied
+by $d^{-1}$ under $S_d$. At each place take $d$
+giving a strict contraction there. Its only invariant
+probability is concentrated at zero. This also gives
+uniqueness of $k$.
+
+In fact $k\in\loc$ almost surely. The reciprocal sum
+of primes where $U$ is a nonunit is finite almost
+surely by its expectation. Hence the same is true of
+the primes where $K_p\notin p\Z_p$. The latter sparse
+set is a function of $x,x'$, independent of $U$.
+Conditioning on the set, only finitely many of its
+primes have $U_p$ a nonunit, almost surely. The formula
+for $K$ and integrality of the two lifts at almost all
+primes now give integrality of $K$ at almost all primes.
+
+
+On the relative triple over $\mathcal P$ the difference
+$k(x,x')+k(x',x'')-k(x,x'')$ obeys that same homogeneous
+contraction law, hence is zero. Therefore
+$k(x,x')=b(x)-b(x')$ for a measurable $b$ in $\loc^k$.
+For instance draw the last point of the triple from
+the conditional law using an auxiliary uniform variable
+and fix a value working almost everywhere by Fubini.
+The equation for $k$ now gives $C'_d(x)=C'_d(x')$,
+which proves descent. These equations no longer involve
+the sampled joining.
+
+For $\eta$ obtained this way, the limiting law of
+$H_\eta$ is local by the same approximation. In
+\eqref{eq:cldescent} for this label the right side is
+known over $U,V,\mathcal P(x),\mathcal P(y)$. A last
+duplication over these data and contraction at each
+place give the asserted measurability. If $\mathcal P$
+is trivial, $C'_d$ is constant. By commutation,
+$(1-e^{-1})C'_d=(1-d^{-1})C'_e$ for all positive
+rationals $d,e$. Subtracting the constant
+$\pi(2C'_2)$ from $\eta$ finishes this case.
+\end{proof}
+
+
+
+Apply this correction and from now on write $\xi$ for
+$\eta$ and $C_d$ for $C'_d$. This is legitimate for
+the return conclusion. Indeed the phase $W$ changes
+by a quantity tending to zero in probability in the
+successive limits. For each summand this follows from
+the local approximation of \hs, Theorem 4.3, at every
+fixed rational evaluation, using that its endpoint
+label is independent of the sampled pair. Henceforth
+\begin{equation}\label{eq:wdactual}
+  H=\pi\left(\frac{m C_m-n C_n}{m+n}\right)
+\end{equation}
+is $\PPt$-measurable for each pair of integers by
+the dilation law.
+% 2026-12-30. A conditional orthogonality lemma on two endpoint fibres.
+\section{Conditional Haar law on the grids}
+
+Here is the general orthogonality step. It does not
+require the existence of a local limiting law.
+
+\begin{theorem}\label{thm:wdbessel}
+For every pair $m,n$ let $Z_{m,n}:Y\to L$ be
+$\PPt$-measurable. Take any successive limiting joining
+of the two translated points $x_1,x_2$ on the grids
+and $Z_{m,n}$ with all its translates. Denote the
+limiting label by $Z$. If
+\[
+                    Z\circ S_d=d^{-1}Z\quad(d\in D)
+\]
+on this joining, then conditionally on $x_1,x_2$
+the law of $Z$ off zero is a multiple of Haar measure.
+\end{theorem}
+
+\begin{proof}
+All actions below are simultaneous on the joining.
+The unconditional law of $Z$ is a mixture of a mass at
+zero and Haar probability. Its Fourier coefficients
+at positive rationals are identical by scaling. Their
+mean at $1,\ldots,M$ tends to $\Pr(Z(1)=0)$, and taking
+multiples of $1/k!$ instead gives the same mass for
+the decreasing events $Z(1/k!)=0$. Their intersection
+is $Z=0$. Use conjugation and Fourier uniqueness.
+
+Fix $q\ne0$. The functions
+\[
+                  v_d=\one_{\{Z\ne0\}}e(Z(q/d))
+                         \qquad(d\in D)
+\]
+are orthogonal with norms at most one. In addition
+$\E(v_1\mid z)=0$ for the common $\PPt$-point $z$ of
+$x_1,x_2$. Indeed for any test of $z$ average the
+pairing after applying $S_d$ to both functions, with
+$d=m/n$ on the grids. The test changes by a vanishing
+amount in mean square by Section 2. The average of the
+$v_d$ tends to zero in norm, since each rational ratio
+has probability at most $1/|I_{N,j}|$ for fixed $j$.
+Do this on the limiting joining, with a fresh grid.
+The argument works for every $q\ne0$. It follows by
+testing frequency differences that the $v_d$ are also
+orthogonal with norms at most one conditionally on $z$.
+
+We must show
+\begin{equation}\label{eq:wdtest}
+              \int v_1 f(x_1)g(x_2)=0
+\end{equation}
+for bounded $f,g$. On $Y\times_{\PPt}Y$ use the
+pretentious spectral subspace of the simultaneous
+action. Let $\mathcal U$ be the closed linear span
+of functions
+\[
+           Kh(x)=\int K(x,a)h(a)\,d\mu_z(a)
+\]
+for bounded $h$ and bounded kernels $K$ in that
+subspace, with $\mu_z$ the conditional probabilities.
+The subspace on the square has dense bounded elements
+by Section 2.
+
+If $f\perp\mathcal U$ is bounded then $f\otimes\bar f$
+is perpendicular to the pretentious subspace on the
+square, by the kernel pairing. Consequently
+\[
+     \E_{m,n\in I_{N,j}}\|
+              \E(S_m f\, S_n g\mid\PPt)\|_2^2
+                       \longrightarrow0
+\]
+at each fixed $j$. Expand the squared norm on the
+relative square and use the progression estimate on
+the spectrum of $f\otimes\bar f$. Since every
+$Z_{m,n}$ is $\PPt$-measurable, this kills the pairing
+against any bounded continuous function of $Z_{m,n}$.
+In the limiting law use continuous approximation of
+$\one_{\{Z\ne0\}}e(Z(q))$ to prove \eqref{eq:wdtest}.
+The same holds for $g\perp\mathcal U$.
+
+For clarity this reduction also works for unbounded
+$L^2$ components of the orthogonal splitting. In fact
+$\mathcal U$ is the $L^2$ space of a factor. To see it,
+the product of finitely many kernel images is the image
+of a bounded function under the operator $L$ with kernel
+$\prod_i K_i(x,a_i)$ on a relative power over $z$.
+The kernel of $LL^*$ on the square is pretentious by
+mean-square rigidity under the ratios. Products,
+pullbacks and equivariant conditional expectations
+preserve this rigidity for bounded inputs. Hence
+$LL^*$ has range in $\mathcal U$ first on bounded
+inputs and then by continuity. The closed range span
+of $L$ is that of $LL^*$. This proves that the bounded
+algebra generated by kernel images, including conjugates
+and constants, is contained in $\mathcal U$. Density
+gives the assertion. Thus one may split bounded functions
+using conditional expectations and then approximate in
+$L^2$ by finite sums of images.
+
+It remains to take $f=Kh$, $g=K'h'$, all inputs
+bounded by one after rescaling. Apply $S_d$ to
+\eqref{eq:wdtest} and average again over an independent
+grid of ratios $d$. The kernels $K,K'$ in the
+transformed expression can be replaced by the original
+ones at cost tending to zero in successive mean, by
+their rigidity and Cauchy--Schwarz. The inner functions
+become $S_d h,S_d h'$. For each $d$ the absolute square
+of this new integral is at most
+\[
+ \int\left|\int v_d K(x_1,a)K'(x_2,b)\,
+                   d\lambda_z(x_1,x_2,Z)\right|^2
+                  d\mu_z(a)\,d\mu_z(b)\,d\beta(z),
+\]
+where $\lambda_z$ is the conditional joining and $\beta$
+is the common factor law. This follows by expanding
+the kernel images and applying Cauchy--Schwarz in
+$z,a,b$. By conditional orthogonality and Bessel's
+inequality the sum over all $d\in D$ of these bounds
+is at most one. Thus their grid average tends to zero.
+This proves \eqref{eq:wdtest} and the theorem.
+\end{proof}
+% 2026-12-30. Completion of the return using the corrected label.
+\section{The return}
+
+\begin{corollary}\label{cor:wdsuff}
+The conclusion of Theorem~\ref{thm:wdreturn} holds
+whenever, after changing $\xi$ by an $E_1^k$-valued
+function, one has
+\[
+          \xi_d-d^{-1}\xi=\pi(C_d),\qquad
+                           C_d:Y\to\loc^k
+                    \quad\PPt\text{-measurable}
+\]
+for every $d\in D$. The pretentious factor here may
+be taken on the original system, since it pulls back
+inside the corresponding factor on any extension.
+\end{corollary}
+
+\begin{proof}
+Use the corrected label. For all $d\in D$ at the
+actual samples,
+\[
+ H\circ S_d-d^{-1}H
+ =\tfrac12\left(\pi(C_d)\circ S_m-\pi(C_d)\circ S_n\right)
+ +\tfrac{u}{2}\left(\pi(C_d)\circ S_m+\pi(C_d)\circ S_n\right),
+                  \qquad u=\frac{m-n}{m+n}.
+\]
+The first term tends to zero in grid probability
+by rigidity on $\PPt$. The second does so by the
+small-slope estimate for local labels. By
+\eqref{eq:wdactual} the actual $H$ is $\PPt$-measurable.
+Therefore Theorem~\ref{thm:wdbessel} applies in every
+successive limit to every rational linear combination
+of the coordinates of $H$. In particular for each
+$\ell\in\Q^k$,
+\[
+     \E\left(e\left(\sum_i H_i(\ell_i)\right)
+                                     \,\middle|\, x_1,x_2\right)
+         =\Pr\left\{\sum_i \ell_i H_i=0\text{ in }L
+                                     \,\middle|\,x_1,x_2\right\}
+            \ge0
+\]
+in that limit. This also covers the zero frequency.
+
+Choose a neighbourhood $O_0$ of zero with
+$2O_0+O_0-O_0\subset O$, using $2O_0$ for scalar
+multiplication by two. Take a continuous test $0\le
+\phi\le1$ supported in $O_0$ with nonnegative Fourier
+coefficients and positive Haar integral. For example
+use the normalized convolution of a nonnegative bump
+of sufficiently small support with its reflection.
+Its Fourier series converges absolutely by Parseval.
+The displayed inequality gives a lower bound of the
+Haar integral for $\E(\phi(H)\mid x_1,x_2)$.
+Choose a positive subevent $C'\subset C$ where the
+values of $\xi$ lie in a translate of $O_0$.
+The probability that both points lie in $C'$ is at
+least $\Pr(C')^2$, by their relative independence.
+The integral of $\phi(H)$ with both cell indicators
+is thus bounded below, uniformly in the choice of
+the successive limit. The indicators can be included
+among the recorded coordinates. This gives the same
+positive lower bound for the successive lower means,
+by subsequence extraction. On the indicated set with
+$\phi(H)>0$ we have $W=2H-\xi_m+\xi_n\in O$.
+As in Section 3, small-slope convergence for the
+discarded local correction permits shrinking the
+neighbourhood first and then restoring that correction.
+\end{proof}
+
+Proposition~\ref{prop:cldescent} supplies exactly the
+hypothesis of Corollary~\ref{cor:wdsuff}. This proves
+Theorem~\ref{thm:wdreturn}.
+% Verification worker. 30 December 2026, 17:38 UTC.
+% Append to weighted-displacements.tex.
+\section{Corrections on a tower of relative factors}
+\label{sec:wdtower}
+
+For any invariant factor $\BB$ containing $\PPt$ let
+$\BB^+$ be the factor generated by the images $Kh$ of
+Section 4, now using bounded pretentious kernels on
+$Y\times_{\BB}Y$. This includes $\BB$ by the constant
+kernel. The proof with $LL^*$ in Section 4 applies
+unchanged over $\BB$, so the linear span of the images
+is dense in $L^2(\BB^+)$. Start at $\PPt$, apply
+this operation at successors and take joins at countable
+limits. Write $\mathcal F$ for the stable factor,
+reached at a countable ordinal by separability.
+
+\begin{theorem}\label{thm:wdtower}
+Corollary~\ref{cor:wdsuff} holds with $\PPt$ replaced by
+$\mathcal F$. Thus the return follows if, after a local
+correction to $\xi$, all the local errors $C_d$ in the
+dilation law are measurable on this tower.
+\end{theorem}
+
+The tower on the original space pulls back inside the
+stable factor on an extension. To see this let
+$\mathcal F'$ be the latter and suppose $\BB$ already
+pulls back inside it. Let $f$ be bounded and orthogonal
+to $\mathcal F'$. With $\mathbb E_I$ denoting the
+grid averages in the successive limits, we have for
+every bounded $g$ on the extension
+\begin{equation}\label{eq:wdstable}
+ \E_{m,n\in I}
+ \|\E(S_m f\,S_n g\mid\mathcal F')\|_2^2\longrightarrow0 .
+\end{equation}
+Indeed $f\otimes\bar f$ on the square over $\mathcal F'$
+is perpendicular to the pretentious subspace by stability,
+and we expand as in Section 4. In particular \eqref{eq:wdstable}
+holds with the inner conditioning reduced to $\BB$.
+Take $g=\bar f$. The resulting average is the squared
+norm of the grid mean of $f\otimes\bar f$ on the square
+over $\BB$, hence its pretentious projection is zero.
+Thus $f$ is orthogonal to every kernel image over $\BB$,
+including pullbacks of old images. This proves the
+successor assertion. The initial stage pulls back by
+the spectral criterion and limits are immediate.
+
+
+\begin{lemma}\label{lem:wdmulti}
+On any joining of finitely many copies of $\mathcal F$
+with simultaneous action, and on any extension thereof,
+suppose $Z$ is $L$-valued with $Z\circ S_d=d^{-1}Z$.
+Conditionally on the tuple of factor points its law
+off zero is a multiple of Haar probability.
+\end{lemma}
+
+\begin{proof}
+Lift the joining to copies of $Y$ by independent
+conditional draws. At the initial stage the test functions
+of all the $\PPt$ points have pretentious spectrum,
+by the grid criterion and bounded products. Thus the
+first argument of Theorem~\ref{thm:wdbessel} gives
+the conclusion there. Suppose it holds given all
+the $\BB$ points at a stage of the tower. The functions
+$v_d$ of that proof are conditionally orthogonal with
+norms at most one. To prove the next step it suffices
+to pair $v_1$ against products of bounded kernel images
+at the individual sites. Indeed approximate one site
+at a time in $L^2$, keeping the other tests fixed and
+bounded. Translate the pairing by $S_d$ with $d$
+a fresh grid ratio. Each translated kernel can be
+replaced by the original one at a cost vanishing
+in successive mean, since the single-site marginals
+are the original ones. The inputs of the kernels
+remain translated.
+
+For precision normalize all kernels and inputs to
+modulus at most one, write $b=(b_i)_i$ for the
+$\BB$ points and $\lambda_b$ for the conditional
+joining. After replacement the squared pairing is
+bounded by
+\[
+   \int\left|\int v_d\prod_i K_i(x_i,a_i)
+                         \,d\lambda_b\right|^2
+                 \prod_i d\mu_{b_i}(a_i)\,d\beta(b),
+\]
+where $\beta$ is the joint law of $b$. Expand the
+images and use Cauchy--Schwarz in $b,(a_i)_i$.
+The sum of these bounds over all $d$ is at most
+one by conditional Bessel. The largest mass of a
+ratio tends to zero, proving the claim as in
+Section 4. Take all nonzero frequencies and use
+martingale convergence at limit stages.
+\end{proof}
+
+% Verification worker. 30 December 2026, 17:39 UTC.
+\subsection*{A test on triangles}
+
+\begin{proof}[Proof of Theorem~\ref{thm:wdtower}]
+Work on the prescribed extension, using the corrected
+label as in Section 3. In a successive grid limit
+write $x,y$ for the two original points and $a,b$
+for their $\mathcal F$ points. The pair $x,y$ has
+the relatively independent law over $\PPt$.
+Write $\nu_{ab}$ for the conditional law of $H$
+given $a,b$. In fact this is its law given $x,y$.
+Indeed $H$ is $\mathcal F$-measurable at each fixed
+sample by \eqref{eq:wdactual}. Thus \eqref{eq:wdstable}
+annihilates the pairing against any continuous test
+of $H$ times an endpoint product with one factor
+perpendicular to $\mathcal F$. Splitting both
+endpoint tests by conditional expectation proves
+the assertion.
+
+The identity in the proof of Corollary~\ref{cor:wdsuff}
+now gives the conditional covariance
+\[
+  \nu_{S_da,S_db}=
+   \left(h\mapsto d^{-1}h+
+          \tfrac12\big(\pi(C_d(a))-\pi(C_d(b))\big)\right)_*
+                                                    \nu_{ab}.
+\]
+Here the term with $u$ still tends to zero by locality.
+Also $\nu_{ba}$ is the reflected measure by symmetry
+of sampling. Take three independent $\mathcal F$ points
+$a,b,c$ over their common $\PPt$ point and conditionally
+independent edge labels with laws
+$\nu_{ab},\nu_{bc},\nu_{ca}$. The covariance gives a
+measure-preserving action on these data by the displayed
+affine maps. The corrections satisfy the cocycle identity
+by their definition from $\xi$.
+For $\ell\in\Q^k$ put
+\[
+        K_\ell(a,b)=\int e\left(\sum_i h_i(\ell_i)\right)
+                                              \,d\nu_{ab}(h).
+\]
+The $\ell$-linear combination of the sum of the three
+edge labels is homogeneous of weight $-1$, since the
+terms at the vertices cancel. Lemma~\ref{lem:wdmulti}
+shows that
+\begin{equation}\label{eq:wdtrianglepositive}
+                  K_\ell(a,b)K_\ell(b,c)K_\ell(c,a)\ge0
+\end{equation}
+almost surely. In fact it equals the conditional
+probability that this combination is zero in $L$.
+
+
+Inside any positive-measure set of $\mathcal F$ points
+one can find a positive-measure subset on whose relative
+square over $\PPt$ one has $\Re K_\ell\ge0$ almost
+surely. This holds if the kernel vanishes there.
+Otherwise in a positive-measure set of fibres choose
+an anchor $c$ with a positive-measure set of neighbours
+$a$ in the given set such that $K_\ell(a,c)\ne0$
+and its argument belongs to a common arc of length
+less than $\pi/2$. On pairs of such neighbours the
+assertion follows by \eqref{eq:wdtrianglepositive}
+and $K_\ell(c,a)=\overline{K_\ell(a,c)}$. To make the
+choice precise, partition the arguments into finitely
+many such arcs. For some one arc the mean measure of
+neighbours is positive when the anchor is drawn from
+the conditional law. Realize the draw by an auxiliary
+uniform variable and fix a value preserving positivity
+and the almost sure triangle identity by Fubini.
+Take those neighbours in each fibre. Iterating this
+argument gives the same conclusion for any finite
+list of frequencies.
+
+Use $O_0,\phi,C'$ as in Section 5. Start with a
+positive-measure set of $\mathcal F$ points where
+$\E(\one_{C'}\mid\mathcal F)$ is bounded below by
+a positive constant. Choose a finite Fourier list
+for $\phi$ including zero with tail less than half
+its constant coefficient. On the resulting relative
+square of a smaller positive set the conditional mean
+of $\phi(H)$ is at least half that coefficient.
+This square has positive probability by the squared
+frequency bound. The conditional law given $x,y$
+proved above and relative independence of the two
+points now give positive integral with both indicators
+of $C'$. Although the smaller set can depend on the
+limiting law, a zero successive lower limit would
+give an extracted joining with this integral zero.
+The support and correction arguments in Section 5
+finish the proof.
+\end{proof}
+
+% Verification worker. 30 December 2026, 17:42 UTC.
+\subsection*{A further extension and a necessary obstruction}
+
+Theorem~\ref{thm:wdtower} also allows the following
+operation interspersed with the kernel steps. Given
+$\BB$ adjoin any invariant intermediate extension
+whose entropy relative to $\BB$ under $S_{1/p}$ is
+zero, for one integer $p\ge2$. The choice of $p$ may
+change between steps. After any countable sequence
+of such operations one may again take the stable
+kernel factor. The conclusion applies in particular
+if the $C_d$ are measurable over the relative Pinsker
+factor of just one $S_{1/p}$ over $\PPt$.
+One may also use all these Pinsker factors at once
+by adjoining them successively, since conditioning
+on a larger invariant base can only decrease the
+relative entropy. Pullbacks into extensions obey
+the same inequalities. If the lifted old stage is
+already contained in a larger constructed stage,
+one can adjoin these pullbacks there. For the kernel
+steps one can first take kernel closure on the larger
+system and use \eqref{eq:wdstable}.
+
+To prove this it suffices to verify
+Lemma~\ref{lem:wdmulti} at the extra steps. On a
+finite joining the extension of the old tuple by the
+new tuple still has zero relative entropy for
+$T=S_{1/p}$, by subadditivity on finite partitions
+from the separate coordinates and approximation.
+Write $\mathcal G$ for the old tuple factor. Restrict
+to the invariant event $E=\{Z\ne0\}$ when it has
+positive probability. The same relative entropy
+bound holds on restriction. Indeed the conditional
+entropy of any block there times $\Pr(E)$ is at most
+the original conditional entropy of the block, by
+further conditioning on the event.
+
+
+Under this restriction $Z(q)$ for $q\ne0$ is uniform
+on the circle independently of $\mathcal G$, by the
+old conclusion. Let $A$ be the first $r$ digits of
+this coordinate in base $p$. Under $T^r$ the successive
+blocks $A_i=A\circ T^{ri}$ are conditionally iid
+uniform, since $Z\circ T=pZ$. For any finite-valued
+test $B$ of the new tuple, put $B_i=B\circ T^{ri}$.
+The conditional mutual information satisfies
+\[
+ n\,I(A;B\mid\mathcal G)
+   \le I((A_i)_{i<n};(B_i)_{i<n}\mid\mathcal G)
+   \le H((B_i)_{i<n}\mid\mathcal G)=o(n).
+\]
+The first inequality uses independence of the $A_i$
+and subadditivity after conditioning on the $B_i$.
+The last bound follows by retaining the full block
+of length $rn$ in the entropy estimate. Hence every
+digit block remains uniform conditionally on the new
+tuple, proving the lemma by Fourier uniqueness.
+
+More generally the tower before kernel closure may
+be replaced by any invariant factor containing
+$\PPt$ with the following property on its relatively
+independent triple over $\PPt$. There is no measurable
+finite set of nonzero labels in $L$, nonempty with
+positive probability and transformed under $S_d$ by
+multiplication by $d^{-1}$. To see this, for homogeneous
+$Z$ over that triple write $\nu$ for its conditional
+law. An atom away from zero would give such a set by
+keeping all nonzero atoms of mass at least $1/j$ for
+some $j$. These sets are measurable, for example by
+the independent sampling procedure for class lists
+in \du, Section 15. If no such atom occurs, draw two
+conditional copies of the submeasure off zero. Their
+difference has no mass at zero and is homogeneous.
+Thus its nonzero Fourier coefficients vanish, by
+the unconditional calculation in Section 4. These
+coefficients are the mean squared moduli of the Fourier
+coefficients of the conditional submeasure. This proves
+the required conditional cancellation. Only the
+relatively independent triple is used in the triangle
+argument, and its projections to earlier stages retain
+relative independence over $\PPt$.
+
+
+This last criterion also survives passage to a larger
+system before taking kernel closure. Start there with
+the pulled-back factor joined with the new pretentious
+factor. On the relative triple over that new factor,
+the old coordinates have the old relative triple law.
+Indeed conditional expectation of any new pretentious
+test onto the old system is pretentious by equivariance,
+so an old coordinate and the new pretentious factor
+are relatively independent over the old pretentious
+factor. The preceding argument therefore gives
+conditional orthogonality of the $v_d$ over the old
+triple. To include the new pretentious test $g$, pair
+$v_1$ with $fg$ for bounded $f$ on the old triple,
+translate by a fresh grid ratio and replace $S_dg$
+by $g$ at vanishing cost. The resulting pairings are
+bounded in absolute value by
+$\|f\|_2\|\E(v_dg\mid\text{old triple})\|_2$.
+Their squares are summable in $d$ by conditional
+Bessel, so the grid mean again tends to zero.
+This proves the claim.
+
+% Verification worker. 30 December 2026, 17:30 UTC.
+\section{A single prime can obstruct an exact transfer}
+
+A local correction to an exact dilation law of weight
+$-1$ need not exist under the hypothesis of
+Theorem~\ref{thm:wdreturn}.
+Fix a prime $p$. On a two-sided iid shift $(Y,T)$
+let $D_1(T^j y)$ have independent laws given by
+first choosing $M_j\ge0$ with
+$\Pr(M_j\ge k)=1/(k+1)$ for integers $k\ge0$, then
+sampling Haar probability on $p^{-M_j}\Z_p$.
+Extend uniquely to integer indices by
+\[
+       D_0=0,\qquad D_{k+l}=p^{-l}D_k+D_l\circ T^k .
+\]
+Use independent Haar variables $u\in\Z_p^\times$
+and $z\in L$ and write $\pi_p$ for $\pi$ at this
+single place. For $d=p^k v$ with $v$ a $p$-unit put
+\[
+ S_d(y,u,z)=
+   (T^k y,u/v,d^{-1}z+\pi_p(uD_k(y)/v)),\qquad \xi=z .
+\]
+The displayed cocycle identity gives the action law.
+The base maps preserve measure and the affine maps
+of $L$ preserve Haar probability. With
+$B_k=p^kD_k$, $k=v_p(m)$, $l=v_p(n)$ we have
+\[
+             H_\xi=\pi_p\left(\frac{u(B_k-B_l)}{m+n}\right).
+\]
+The three valuations of $m,n,m+n$ are tight by counting
+nonzero multiples. Thus the arguments of $\pi_p$ stay
+in fixed compact balls outside arbitrarily small
+probability, and every limiting law is local.
+
+Yet no $\loc$-valued $b$ on any probability-preserving
+extension makes $\xi-\pi(b)$ of exact weight $-1$.
+By injectivity on $\loc$ its $p$ coordinate would satisfy
+\[
+                 p^k b_p\circ S_{p^k}-b_p=uB_k .
+\]
+The left side is tight. On the right,
+$B_k=\sum_{j=0}^{k-1}p^{j+1}D_1(T^j y)$ is conditionally
+Haar on the ball of radius
+$p^{\max_{0\le j<k}(M_j-j-1)}$ given the $M_j$.
+The radius tends to infinity almost surely by
+independence and divergence of the tail sum for
+each fixed threshold. This contradicts tightness.
+
+
+\end{document}

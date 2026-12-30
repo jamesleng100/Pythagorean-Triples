@@ -1,0 +1,163 @@
+% Simplification worker, 2026-12-30 17:41 UTC.
+% Follows Section 13 of squares-grid. Omit previous end-of-document commands.
+\section{Row-dependent characters for the complete list of labels}
+
+The logarithmic example of Section 12 suggests allowing
+characters of the product constraint, with a frequency
+depending on the row. With three residues left unobserved
+this gives a complete finite approximation for arbitrary
+labels in every position. If one label already has this
+form, possibly with coefficients depending on its residue,
+one can observe \emph{all} the residues.
+
+We allow either the short product interval of Section 12,
+writing $R=1$, or the interval with a prescribed product
+class of Section 13. In the latter case take the same
+weights $\omega$, with the option of multiplying them by
+$\prod_i(\ell\log p_i)/L_0$. Let $w$ denote the resulting
+tuple measure, with total mass $O_\ell(1)$. Use $j\to\infty$.
+Write $m$ for the uniform row, called $u$ in Section 13.
+At the prime $p$ observe $T_p=m\bmod p$. The labels
+$\phi_{i,p}(m)$ may depend on the position $i$.
+
+\begin{theorem}\label{thm:gridlog}
+For any $\eta>0$ and one-bounded Hilbert labels at
+position $1$, there is a predictor
+\begin{equation}\label{eq:gridlogpredict}
+    P_p(m)=\sum_{a=1}^{h}
+       z_a(m)e(k_p\theta_a(m))\chi_{a,m}(p)\,b_{p,a},
+              \qquad k_p=\lfloor A j\log p\rfloor .
+\end{equation}
+Here $A,h$ are bounded positive integers, $|z_a|\le1$,
+$\theta_a(m)\in\T$, $\chi_{a,m}$ is a Dirichlet
+character modulo $R$, and $b_{p,a}$ are fixed vectors
+of bounded norm. All bounds depend only on $\ell,\eta$.
+For every $C\subset[\ell]$ missing position $1$ and
+at least two others, every $|f|\le1$ and all other
+one-bounded labels,
+\begin{equation}\label{eq:gridlogresid}
+ \int\!\E_{\mathbf t_C}
+ \left\|\E_m\left(f(\phi_{1,p_1}-P_{p_1})
+               \bigotimes_{i>1}\phi_{i,p_i}
+             \,\middle|\,(T_{p_i})_{i\in C}=\mathbf t_C\right)
+                                                 \right\|^2\,dw
+                    \le\eta^2 ,
+\end{equation}
+for large $N$, with tensor product also at position $1$.
+The residues are independent uniform. In Section 13
+the predictor works simultaneously for every prescribed
+product class, even if the tests depend on that class.
+\end{theorem}
+
+\begin{proof}
+On the band take the probability
+$\nu(p)$ proportional to $a_p/p$, where
+$a_p=(\ell\log p)/L_0$ in the weighted case and
+$a_p=1$ otherwise. Take a small $\delta>0$ depending
+only on $\ell,\eta$ and then a large integer
+$A\ge\ell$ depending only on $\ell,\eta,\delta$.
+Put $J=\lceil 5\ell A jL_0\rceil$,
+$G=\Z/J\Z\times(\Z/R\Z)^\times$ and
+$v(p)=(k_p,p\bmod R)\in G$.
+The image of $\nu$ has largest atom $O_\ell(1/|G|)$.
+Indeed a bin of $k_p$ has relative length
+$O(1/(Aj))$. Apply Brun--Titchmarsh in each reduced
+class, using $R=N^{o(1)}$ and $A$ fixed. The bound
+is uniform in $A$ once $N$ is sufficiently large.
+Consequently for any $|u_p|\le1$,
+\begin{equation}\label{eq:gridlogparseval}
+    \sum_{\psi\in\widehat G}
+        |\E_\nu u_p\psi(v(p))|^2\ll_\ell 1
+\end{equation}
+by Parseval.
+
+We first construct $g_p=\phi_{1,p}-P_p$ such that
+\begin{equation}\label{eq:gridlogsmall}
+ \E_{m,m'}\max_{\psi\in\widehat G}
+     |\E_\nu\langle g_p(m),g_p(m')\rangle\psi(v(p))|
+                                               \le\delta .
+\end{equation}
+Start at $g_p=\phi_{1,p}$. Its mean square over
+$m,p$ is at most one, and we keep this bound.
+If \eqref{eq:gridlogsmall} fails, put
+$d(m')^2=\E_\nu\|g_p(m')\|^2$. There is an $m'$
+with $d(m')\ge\delta/2$ for which the average in
+$m$ exceeds $\delta d(m')/2$. Indeed the remaining
+$m'$ with $d(m')<\delta/2$ contribute at most
+$\delta/2$ by Cauchy--Schwarz and $\E d\le1$.
+For each $m$ choose a maximizing character and a
+unit scalar so that the corresponding modulation
+of $g_p(m')/d(m')$ has nonnegative real scalar
+product with $g_p(m)$ after averaging in $p$, of
+the maximal magnitude divided by $d(m')$. Subtract
+$\delta/2$ times this vector field. The mean square
+decreases by at least $\delta^2/4$ and the pointwise
+bound at most doubles. Each subtracted field has
+form \eqref{eq:gridlogpredict} with one summand.
+Thus after boundedly many steps \eqref{eq:gridlogsmall}
+holds and $\|g_p(m)\|\le B(\delta)$, independently
+of $A$.
+
+
+Write $D=\prod_{i\in C}p_i$. The conditional square
+in \eqref{eq:gridlogresid} is a two-row average
+with multiplier
+\[
+ D\one_{D\mid m-m'} f(m)\overline{f(m')}
+       \prod_{i=1}^\ell u_{i,p_i}(m,m'),\quad
+ u_{i,p}=\langle\phi_{i,p}(m),\phi_{i,p}(m')\rangle
+\]
+using $g$ in place of $\phi_1$. This costs $o(1)$
+by uniform residue counting since $D/M$ saves a
+fixed power, where $M$ is the number of rows.
+For the same reason the diagonal $m=m'$ is negligible.
+
+Let $k_0=\lfloor A j\log X_0\rfloor$.
+On distinct tuples the weight $w$ is, up to a bounded
+constant depending on $N$ and a relative error $O(1/j)$,
+the product measure $\nu^{\otimes\ell}$ multiplied
+by $jL_0\varphi(R)$ and the two restrictions on
+the product $t$. This follows from $t/X_0=1+O(1/j)$
+and the normalizing estimate of Section 12.
+Replace the interval restriction by
+\[
+    0\le\sum_i k_{p_i}-k_0\le A j\log(1+1/j).
+\]
+The difference lies in two strips of relative width
+$O_\ell(1/(Aj))$. After fixing all but one prime,
+the same interval bound as before, including the
+product class, gives total weight $O_\ell(1/A)$
+there. As $\E_{m,m'}D\one_{D\mid m-m'}=1+o(1)$
+also on these strips, the cost is $O_\ell(B(\delta)^2/A)$.
+
+Keep the distinctness condition inside $C$ only.
+For $m\ne m'$ one has
+\[
+ \sum_{p}\nu(p)p\one_{p\mid m-m'}\ll_\ell1 .
+\]
+Indeed only the prime divisors of the nonzero row-index
+difference of size at most $N^{1+o(1)}$ contribute.
+Hence collisions involving at least one unobserved
+prime cost $o(1)$ even with the factor
+$jL_0\varphi(R)=N^{o(1)}$, by the power bound on
+the largest atom of $\nu$.
+
+Finally the two product restrictions now say that
+the sum of the first coordinates of $v(p_i)$ and
+the product of the second coordinates yield one of
+$O(A)$ prescribed elements of $G$, with no wrap
+in the first coordinate. Expand each such indicator
+by character orthogonality. For each fixed pair
+$m\ne m'$ and each $\psi$, the absolute contribution
+from the positions in $C$ is $O_\ell(1)$ by the last
+divisor bound. Take the maximum over $\psi$ at
+position $1$, and apply Cauchy--Schwarz and
+\eqref{eq:gridlogparseval} to two further unobserved
+positions. All other normalized factors have absolute
+value at most one. The outer multiplier is bounded
+since $A jL_0\varphi(R)/|G|=O(1)$.
+Averaging in $m,m'$ gives $O_\ell(\delta)$ by
+\eqref{eq:gridlogsmall}. Choosing $\delta$ small
+and then $A$ large proves the theorem.
+\end{proof}
+

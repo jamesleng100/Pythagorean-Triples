@@ -1,0 +1,80 @@
+% Simplification worker, 2026-12-30 17:43 UTC.
+\subsection{Reduction to the projections on proper subsets}
+
+Here is an explicit rule for the joint conditional means
+of the full tensor. In Theorem~\ref{thm:gridlog} use
+the same $C$ and take any labels in the other positions.
+Alternatively, suppose the first label already has
+form \eqref{eq:gridlogpredict}, allowing
+$b_{p,a}=b_{p,a}(T_p)$ to depend on the residue, with
+all bounds and $A$ fixed. In this alternative $C$ may
+be arbitrary, including $C=[\ell]$.
+
+For a given tuple of primes write
+\[
+         d=\sum_i k_{p_i}-k_0,\qquad
+         k_0=\lfloor A j\log X_0\rfloor ,
+                        \qquad -\ell\le d\le A+1 .
+\]
+Let $c$ be the prescribed product class, trivial for $R=1$.
+For each summand $a$ put
+\[
+ \begin{split}
+       f_{a,d}(m)&=f(m)z_a(m)\,
+          e((k_0+d)\theta_a(m))\chi_{a,m}(c),\\
+       \Phi^a_{i,p}(m)&=\phi_{i,p}(m)\,
+           e(-k_p\theta_a(m))\overline{\chi_{a,m}(p)}
+                                       \qquad (i>1).
+ \end{split}
+\]
+Write $\mathcal M_a(\mathbf t)$ for the approximation in
+Proposition~\ref{prop:gridshell}, or respectively
+Proposition~\ref{prop:gridcorrect}, with $I=\{2,\ldots,\ell\}$,
+labels $\Phi^a$ and multiplier $f_{a,d}$. Use the actual
+tuple to determine $d$, and identify the vector of residues
+with a residue modulo $t$ when needed.
+
+For each fixed accuracy one can approximate
+\[
+    \E_m\left(f\bigotimes_{i=1}^\ell \phi_{i,p_i}
+                   \,\middle|\,(T_{p_i})_{i\in C}=\mathbf t_C\right)
+\quad\text{by}\quad
+    \E_{\mathbf t_{C^c}}\sum_{a=1}^h
+                    b_{p_1,a}(t_1)\otimes\mathcal M_a(\mathbf t)
+\]
+in root mean square over $w$ and the uniform residues
+$\mathbf t_C$. In the case of arbitrary labels take
+$\eta$ sufficiently small and $b_{p,a}$ independent
+of $t_1$ as in the theorem. All partitions may be
+chosen independently of $f$. The bounds for the
+partitions and the parameters in the projections
+depend only on the accuracy and $\ell$, and in the
+alternative on the prescribed predictor bounds and $A$.
+
+Indeed apply Theorem~\ref{thm:gridlog} first when
+needed. On the exact product interval use the identity
+\[
+       e(k_{p_1}\theta_a)\chi_{a,m}(p_1)
+       = e((k_0+d)\theta_a)\chi_{a,m}(c)
+             \prod_{i>1} e(-k_{p_i}\theta_a)
+                            \overline{\chi_{a,m}(p_i)} .
+\]
+Conditioning on all first residues, the coefficients
+$b_{p_1,a}(t_1)$ factor out. There are only boundedly
+many $a,d$, so the projections on the remaining positions
+give the stated accuracy by taking their individual
+errors sufficiently small. Distinct label families in
+different positions are handled by a normalized direct
+sum followed by the corresponding coordinate projections.
+Averaging the true conditional means over the missing
+residues with independent uniform weights costs $o(1)$
+since $t/M=o(1)$ and those means are bounded. For the
+approximation error under this uniform averaging use
+Jensen's inequality.
+
+The reduction does not prove such a character
+description for arbitrary labels with only one or two
+residues left unobserved. The two remaining unobserved
+positions in the proof of Theorem~\ref{thm:gridlog}
+supply the two square-summable Fourier families.
+\end{document}
