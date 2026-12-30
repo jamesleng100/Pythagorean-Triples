@@ -1,0 +1,179 @@
+% 2026-12-30. A pure point criterion on the compact step.
+\section{Pure point spectrum in one direction}
+
+Here is a different sufficient condition. The distinction
+between compactness over $\BB$ and pure point spectrum
+over $I_V$ is important.
+
+\begin{theorem}\label{thm:rcpure}
+Let $A,B$ be two $D$-fixed finite colourings.
+If $V$ has pure point spectrum on almost every $V$-ergodic
+component, then $J(a,b)>0$ for $ab\ne0$.
+Under \eqref{eq:rcmix} it suffices that the restrictions
+to almost every such component of the $Q$-projections of
+the colour indicators lie in the closed span of the
+vertical eigenfunctions. In particular this last condition
+holds if $\BB\subset I_V$.
+\end{theorem}
+
+\begin{proof}
+We give the details for the first assertion. We use
+Theorem 1.1 of
+\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/f93865d08ec1c027ef2907a873bc2ed78a2dce31/equivariant-sums.pdf}{the equivariant sums draft [S]},
+including its relative mixing dependency. We need its
+following form for the action $U,D$. If $C$ is a positive
+$D$-invariant event and a finite list of measurable
+characters $\xi_i$ of $(\Q,+)$ satisfies
+$\xi_i(D_d x)=d\xi_i(x)$, then on a set of positive
+probability
+\begin{equation}\label{eq:rcequiv}
+   x,U_a x\in C,\qquad
+    \|(\xi_i(x)+\xi_i(U_a x))(h)\|_{\mathbb T}<\epsilon
+                    \quad\text{for every }i
+\end{equation}
+for any fixed $a\ne0,h\in\Q$ and $\epsilon>0$.
+For $a>0$ apply the theorem at separation $a$ to the
+labels $ah\xi_i$, and for $a<0$ exchange the sites.
+
+Write $Y=I_V$, with conditional laws $\mu_y$. We first
+arrange that finite eigenfunction approximations respect
+the $D$ symmetry. On almost every component enumerate the
+vertical eigencharacters measurably. For instance, take a
+countable family of bounded tests dense on the components
+and enumerate atoms of their spectral measures, which
+are measurable from their Fourier coefficients. Atoms of
+mass at least $1/r$ can be listed in a fixed Borel order
+for each $r$. The projections at a measurable label are
+given by modulated vertical F{\o}lner averages in $L^2$
+and preserve the supremum bound. The set of labels on the
+component $U_s y$ is the same as at $y$. On $D_d y$ it
+is obtained by multiplying by $d$.
+
+Mark this countable set with independent uniform numbers
+in $[0,1]$ conditionally on $y$. Transport the marks by
+these bijections for $U,D$ and leave them unchanged for $V$.
+This defines an extension with the same group laws.
+Enlarge $Y$ by the marks, which do not change the conditional
+laws of the original coordinate. For a $D$-fixed bounded
+function retain its vertical projections of conditional
+norm at least $\delta>0$, ordered by their marks and padded
+with zeros. There are boundedly many by Bessel's inequality.
+The resulting terms are $D$-fixed and their labels equivariant,
+using label zero for padding. The sums approximate the
+function in $L^2$ as $\delta\to0$.
+
+
+Take $D$-fixed real finite sums $G_i,H_j$ approximating
+the colour indicators $A_i=\one_{\{A=i\}}$ and
+$B_j=\one_{\{B=j\}}$ in $L^1$, each list summing to one
+and all bounded by $M=2(k+l)$. To arrange this, take real
+parts, clip to $[0,1]$ by uniform polynomial approximation
+on the bounded range of each sum, and take complementary
+last entries. Products and conjugates preserve the
+required form. Put
+\[
+  q_{ij,h}=(V_hG_i)(V_{-h}H_j)
+         =\sum_r W_{ij,r}(x)e\big(\xi_r(y)(h)\big).
+\]
+Here $e(t)=\exp(2\pi i t)$ and the common finite list
+runs over term pairs, using zero coefficients where
+necessary. The $W_{ij,r}$ are $D$-fixed and have vertical
+labels $\lambda_r(y)$ equal to the sums of the input
+labels. The $\xi_r(y)$ are their differences. Include a
+zero label. Both lists are equivariant under $D$.
+
+Use a positive-measure $D$-invariant event $C$ with the
+following properties.
+\begin{enumerate}[nosep]
+\item The total conditional $L^1$ error in the indicators
+over $Y$ is below $1/(16(kl)^2 M^3)$.
+\item The partition of the indices by equality of $\lambda_r$
+is fixed, including the block of zero. Each block has its
+mark in a fixed interval, with the intervals disjoint.
+\item Each $W_{ij,r}$ has arbitrarily small prescribed
+oscillation on $C$.
+\end{enumerate}
+Indeed first approximate accurately enough for the error
+test to hold on a set of positive measure. The distinct
+marks of any finite selection of labels can be separated
+by countably many choices of intervals, even when the
+selection depends on them. Then partition the coefficient
+ranges. All conditions are $D$-invariant.
+
+Take $h=-b/2$ in \eqref{eq:rcequiv}. By vertical translation
+of the rectangle, $J(a,b)$ is the integral of
+\[
+  \E\left(\sum_{ij}q_{ij,h}(x)
+                \overline{q_{ij,-h}(U_a x)}\ \middle|\ Y\right)
+\]
+when using the original indicators. On the event in
+\eqref{eq:rcequiv}, replacing them by the approximants
+costs less than $1/(4kl)$ in the conditional expectation,
+by telescoping and equivariance of the conditional laws.
+In the expansion only pairs with
+$\lambda_r(y)=\lambda_{r'}(U_a y)$ survive. Each such
+product equals its conditional expectation by vertical
+invariance. Matching labels have identical marks, hence
+must belong to the same block. In each block all its pairs
+survive or none do. In a surviving block the two sums
+before conjugation differ by arbitrarily little, by
+\eqref{eq:rcequiv} and the coefficient bounds on $C$.
+All list sizes and individual bounds were fixed before
+these tolerances were chosen. Thus the real part of the
+total differs by less than $1/(4kl)$ from the sum of the
+squared moduli of the first sums in surviving blocks.
+The zero block survives and its sums over $i,j$ add to
+one by projection onto vertical invariants. Its contribution
+alone is at least $1/(kl)$. The original conditional
+probability is therefore positive on a positive-measure
+set, as required.
+
+For the second assertion project all four slots by
+Theorem~\ref{thm:rcmain}. For each list of projected colour
+probabilities take the first maximizer. These are $D$-fixed
+colourings on the vertical pure point factor over $I_V$,
+since bounded functions in that subspace form an algebra
+on the components. The preceding proof applies there.
+On the resulting match the four probabilities for the
+selected colours have product at least $(kl)^{-2}$, and
+all other contributions are nonnegative.
+
+Finally if $\BB\subset I_V$, an invariant kernel over
+$\BB$ on almost every $\BB$-fibre is a Hilbert--Schmidt
+operator commuting with the vertical action. Its range is
+in the closed span of the eigenfunctions, by applying
+the spectral theorem to its product with its adjoint.
+These eigenfunctions restrict to eigenfunctions or zero
+on almost all invariant components inside that fibre.
+One can take a countable eigenbasis of the pure point
+subspace there. This property thus holds for every
+bounded kernel image and extends to their generated
+factor by the algebra and closure properties.
+\end{proof}
+
+
+\subsection*{Why a hypothesis is needed for arbitrary arrays}
+
+Here is the obstruction from the
+\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/f93865d08ec1c027ef2907a873bc2ed78a2dce31/research-record/2026-12-30/verification/173-area-rectangles.tex}{verification note}.
+Let $\epsilon_j(t)$ be the $j$th binary digit in the
+$2$-adic expansion of a rational $t$. Colour the plane by
+\[
+    C(s,t)=\sum_{j\in\Z}\epsilon_j(s)\epsilon_{-j}(t/4)
+                                          \pmod 2.
+\]
+Only finitely many products are nonzero at each point.
+On a rectangle with $ab=-4$, the parity of the four
+colours is one. Indeed a digit difference in the first
+variable vanishes below $v_2(a)$ and is one there.
+In the second variable the analogous threshold is
+$v_2(b/4)=-v_2(a)$. Only the product at the threshold
+contributes. The closed set of arrays obeying all these
+constraints is nonempty and stable under translations and
+reciprocal scaling. The acting group is solvable, so it
+admits an invariant probability there. Taking $A=B$ to be
+the colour at the origin excludes \eqref{eq:rcmatch} at
+every such rectangle. The specific arrays of [R] have
+additional structure, so this example does not decide
+the affine recurrence problem.
+

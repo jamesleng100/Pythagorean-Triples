@@ -1,0 +1,144 @@
+% Simplification worker, 2026-12-30 15:05 UTC.
+% Follows squares-digits-linear.tex.
+\subsection*{A sign test by four difference quotients}
+
+The signs in \eqref{eq:dgchar} are strongly constrained
+even when the frequencies $B_\sigma$ have not been identified.
+
+\begin{proposition}\label{prop:dgsigns}
+For some constant $c\in\{1,-1\}$ and either the trivial
+character or the quadratic character $\chi$ modulo $p$,
+\[
+       \Pr_{\sigma\ne0}\{s_\sigma\ne c\chi(\sigma)\}
+                  \ll \varepsilon+1/p .
+\]
+Moreover, for any fixed odd integer $k$ coprime to $p$,
+$\Pr_{\sigma\ne0}\{s_{k\sigma}\ne s_\sigma\}\ll_k\varepsilon$.
+\end{proposition}
+
+\begin{proof}
+Use $D_\sigma$ as in Proposition~\ref{prop:dglin}. Its
+identity under multiplication of the step by $k$, together
+with the frequency identity proved there, gives the second
+assertion. Indeed the product of the $k$ centered characters
+is the $k$th power of the centered character at $k\sigma$
+when the two frequencies agree. For negative steps use the
+identity at $-1$ as well.
+
+Put
+\[
+       E(m)=A^+(2m)/2-2A^+(m),\qquad
+       S(h)=s_{2h}\quad(h\in\mathbb F_p^\times).
+\]
+Since $B_{2h}=B_h$ except on an $O(\varepsilon)$ fraction,
+\eqref{eq:dgchar} gives
+\begin{equation}\label{eq:dgsign}
+  \E_{h\ne0,m}
+   \left|e_p\!\left(\frac{E(m+ph)-E(m)}h\right)-S(h)\right|^2
+                                              \ll\varepsilon.
+\end{equation}
+Indeed the exponential here is
+$D_{2h}(2m)\overline{D_h(m)}^2$. Thus all centered
+characters have canceled. Also $S(-h)=S(h)$ outside a
+fraction $O(\varepsilon)$, so we can and do replace $S$
+by an even sign with \eqref{eq:dgsign} unchanged up to
+the absolute constant.
+
+For $a,b,x\in\mathbb F_p^\times$ with $a\ne\pm b$ take
+four distinct points
+\[
+      v_1=x a(a-b),\quad v_2=x(a^2-b^2),\quad
+      v_3=x a(a+b),\quad v_4=0.
+\]
+Give the pairs $13,24$ weight $-2$ and the other pairs
+weight $1$. Denote the symmetric weights by $n_{ij}$.
+By direct substitution
+\[
+            \sum_{j\ne i}\frac{n_{ij}}{v_i-v_j}=0
+                                    \qquad(1\le i\le4).
+\]
+Consequently the product over $i<j$ of
+\[
+        e_p\!\left(
+        n_{ij}\frac{E(m+p v_i)-E(m+p v_j)}{v_i-v_j}
+        \right)
+\]
+is identically one. For fixed $a,b$ each difference
+$v_i-v_j$ is uniform nonzero as $x$ varies. Replace the
+factors by $S(v_i-v_j)^{n_{ij}}$, with squared error
+$O(\varepsilon)$ averaged in $x,m$ by \eqref{eq:dgsign}.
+The two even powers drop out. As the resulting expression
+is a sign, we have
+\begin{equation}\label{eq:dgrectangle}
+ S(xa(a+b)) S(xb(a+b))
+   =S(xa(a-b))S(xb(a-b))
+\end{equation}
+except on an $O(\varepsilon)$ proportion of $x$, for
+\emph{every} such $a,b$.
+
+For nonzero $x$ put
+\[
+     \Phi_x(a,b)=S(xab) S(xa(a+b)) S(xb(a+b)),
+\]
+extending $S(0)=1$. The expression is unchanged by
+interchanging $a,b$ and by replacing $(a,b)$ with
+$(a+b,-b)$. By \eqref{eq:dgrectangle} it is also
+unchanged under $(a,b)\mapsto(a,-b)$ except with probability
+$O(\varepsilon+1/p)$ in uniform $x$ and uniform nonzero
+vectors $(a,b)$. Thus the two elementary shears
+$(a,b)\mapsto(a+b,b)$ and $(a,b)\mapsto(a,b+a)$ have
+this same error.
+
+The
+\href{https://terrytao.wordpress.com/wp-content/uploads/2013/11/expander-book.pdf\#page=74}{uniform expansion theorem for the congruence quotients
+of $\mathrm{SL}_2(\Z)$}
+gives a Poincar\'e inequality with absolute constant for
+these two shears on nonzero vectors of $\mathbb F_p^2$.
+Indeed they and their inverses generate $\mathrm{SL}_2(\Z)$,
+and one pulls the functions back to the group
+$\mathrm{SL}_2(\mathbb F_p)$ along the orbit map at a
+nonzero vector. Applying this to each $x$ and averaging
+shows that
+$\E_x\operatorname{Var}_{a,b}\Phi_x\ll\varepsilon+1/p$.
+Take a majority sign $C(x)$, breaking ties in a fixed way.
+Then
+\[
+       \Pr_{x,a,b}(\Phi_x(a,b)\ne C(x))\ll\varepsilon+1/p .
+\]
+Since $\Phi_{x z^2}(a,b)=\Phi_x(za,zb)$ for $z\ne0$,
+$C(x)$ depends only on the square class of $x$.
+
+For $ab(a+b)\ne0$ replace $x$ by $x/(ab(a+b))$.
+We obtain, except with the same order of error,
+\[
+   S(x/a) S(x/b) S(x/(a+b))=C(x/(ab(a+b))).
+\]
+The right side is $C(x/a) C(x/b) C(x/(a+b))$ because
+$C$ is a constant sign times a quadratic or trivial
+character. Thus for each $x$ the function
+$a\mapsto S(x/a)C(x/a)$, extended by one at zero,
+passes the additive homomorphism test with average
+failure probability $O(\varepsilon+1/p)$. Use the stability
+estimate from Proposition~\ref{prop:dglin}. Every
+homomorphism $\mathbb F_p\to\{1,-1\}$ is trivial since
+$p$ is odd. On averaging in $x$ we conclude that
+$S=C$ outside a fraction $O(\varepsilon+1/p)$.
+This proves the proposition, absorbing the rescaling by two
+into the constant sign.
+\end{proof}
+
+For clarity, the quadratic alternative can occur at
+arbitrarily few primes in the following averaged sense.
+Take a finite set of $r_0$ fixed odd primes. If $\chi$ is
+quadratic and is $-1$ at any of these primes, then
+$\varepsilon+1/p\gg_{r_0}1$ by the two conclusions of
+the proposition, with the set chosen as the first $r_0$
+odd primes. Among band primes the remaining possibility
+has total $w_p/p$ weight $2^{-r_0}+o_N(1)$ by quadratic
+reciprocity, the Chinese remainder theorem and the prime
+number theorem in fixed progressions. Therefore along
+surviving tests of fixed positive strength the total
+weight of quadratic alternatives tends to zero as first
+$N$ and then $l$ tend to infinity. This argument alone
+does not give a rate $o(1/l)$.
+

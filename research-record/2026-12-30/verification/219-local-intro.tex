@@ -1,0 +1,167 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype}
+\usepackage{enumitem,xcolor,hyperref}
+\definecolor{deepblue}{HTML}{184975}
+\hypersetup{colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+ pdftitle={Equivariant labels on bounded intervals}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\one}{\mathbf1}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\PP}{\mathscr P}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\hs}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/e931a29c5871e5674fba208b291543d3196561d8/hyperbola.pdf}{[H]}}
+\newcommand{\mx}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/f8e0eabbcb809694cc5ad85e413e6ba87ebb6194/rational-mixing.pdf}{[M]}}
+\newcommand{\ff}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/5566715c72c76ea2b8f3b352e8149f54c7c5efaf/affine-four.pdf}{[A]}}
+\newcommand{\pp}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/d9cbd5af592c399781aa554046a8a640662b1352/relative-poles.pdf}{[P]}}
+% Verification worker, 2026-12-30 15:08 UTC.
+% Standalone when concatenating 219--225 in order.
+\newcommand{\yr}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/main/equivariant-sums.pdf}{[Y]}}
+\newcommand{\et}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/main/entropy-returns.pdf}{[E]}}
+\title{Equivariant labels on bounded intervals}
+\author{Research draft prepared with OpenAI Codex}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The cancellation arguments for the sum of equivariant labels
+extend to a stationary measure with Lebesgue marginal on the
+line and a finite set of places at which the dilations must
+be units. In this setting a dilation towards zero would lose
+the chosen interval. Instead we use small changes in a fixed
+nonzero displacement. The resulting spectral identity also
+identifies the local factor controlling the probability of
+a simultaneous match of conditional classes. We obtain a
+sufficient condition for returns across opposite intervals.
+That condition is an additional hypothesis. In particular
+the symmetry that exchanges the intervals need not preserve
+each of the relevant classes.
+\end{abstract}
+
+\section{The model and a conditional return theorem}
+
+Let $S$ be a finite set of primes, possibly empty. Put
+\[
+ H=\{a\in\Q:v_p(a)\ge0\ (p\in S)\},\qquad
+ D_S=\{d\in\Q_{>0}:v_p(d)=0\ (p\in S)\}.
+\]
+On a standard measure space $X$ let $t$ be a real coordinate
+with Lebesgue law. Write $\int$ for integration with respect
+to the resulting $\sigma$-finite measure $\mu$. Use translations
+$U_a$, $a\in H$, and dilations $D_d$, $d\in D_S$, with
+\[
+ D_d U_a=U_{da}D_d,\qquad
+ t(U_a x)=t(x)+a,\quad t(D_d x)=dt(x),\qquad
+ \mu(U_a A)=\mu(A),\quad \mu(D_d A)=d\mu(A).
+\]
+This includes the model in \et, Section 5. A label is a
+measurable map $Y:X\to L^k$, where
+$L=\operatorname{Hom}(\Q,\mathbb T)$,
+$\mathbb T=\R/\Z$, and $Y\circ D_d=dY$ with
+$(d\xi)(q)=\xi(dq)$. Write $e(x)=\exp(2\pi i x)$.
+Use $Y_i=Y\circ U_i$ and $C_i=U_i^{-1}C$ for any set $C$.
+
+Two Borel rational subspaces of $L$ occur here.
+Use $E_1$ as in \hs, Section 1, and
+\[
+ L_S=\left\{\xi:\xi(q)=c q+\sum_{p\in S}\{b_p q\}_p
+                 \bmod1,\quad c\in\R,\quad b_p\in\Q_p\right\}
+ \subset E_1 .
+\]
+The coordinates in $L_S$ are unique, since there is a missing
+finite place. They are Borel by continuous injectivity on
+a countable union of compact sets. The restriction to $H$
+of a character in $L$ determines membership in each of
+$E_1,L_S$, since the kernel of restriction has just the
+finite coordinates $b_p\in\Z_p$, $p\in S$. Indeed a character
+trivial on $H$ has real representative zero and integral
+residues zero at every prime outside $S$ by testing all
+reciprocal powers. All characters of $H$ extend to $\Q$ by
+divisibility of $\mathbb T$. The two images in $\widehat H$
+are Borel, for instance by using a Borel section of the
+compact quotient map. Denote the corresponding spectral
+projections for translations by $P_E$ and $P_{\rm loc}$.
+Both images are Haar null, by the Haar-nullity of $E_1$
+on $L$ and saturation under the restriction map.
+
+
+Use the additive tower over $t$ defined in Section~\ref{sec:lwbase}.
+At its terminal factor and at all earlier factors the fibres
+carry conditional probabilities. Here is a precise version of
+the reduction. The proof uses the relative mixing theorem
+of \pp{} for simple rational poles. This is a dependency of
+the result.
+
+\begin{theorem}\label{thm:lwmain}
+For each finite list $\mathcal F$ of nonzero integral
+combinations $\eta$ of $Y$ there is a countable partition
+of $X$ into $D_S$-invariant sets, modulo null sets.
+On any one part each combination has one of three types.
+\begin{enumerate}[label=(\alph*)]
+\item The label takes values in $L_S$.
+\item Its conditional coset modulo $L_S$ has positive mass
+at a successor step $B^+$, and zero mass at $B$.
+\item Its conditional coset modulo $L_S$ has zero mass
+at the terminal factor.
+\end{enumerate}
+For each combination in (b) use the random equivalence
+relation on $H$ given by
+\begin{equation}\label{eq:lwrel}
+  i\sim j\quad\Longleftrightarrow\quad
+  \Pr_{x'\mid B(x)}
+    \{\eta_i(x)-\eta_j(x)-\eta_i(x')+\eta_j(x')
+                                      \in E_1\}>0 .
+\end{equation}
+For $D_S$-invariant subsets $C^-,C^+$ of this part, put
+\[
+ M_{ij}=\one_{C^-_i\cap C^+_j}
+           \prod_{\text{relations of (b)}}\one_{\{i\sim j\}} .
+\]
+Then for every bounded interval $I$, $h\in H$ positive
+and $q\in\Q\setminus\{0\}$,
+\begin{equation}\label{eq:lwcancel}
+ \int_{\{t\in I\}} M_{0h}\ e\big((\eta_0+\eta_h)(q/h)\big)=0
+                  \qquad\text{for each type (b) or (c).}
+\end{equation}
+\end{theorem}
+
+
+For example fix $q$ and a neighbourhood $O$ of zero in
+$\mathbb T^k$. Choose a nonnegative continuous bump
+$\rho$ supported in $O$ with nonnegative summable Fourier
+coefficients and $\widehat\rho(0)>0$. Take a finite list
+$\mathcal F$ retaining all but less than
+$\widehat\rho(0)/2$ of the nonconstant Fourier mass.
+If $M_{0h}$ has positive mass on the specified interval and
+the exponentials of the combinations of type (a) have
+nonnegative real part there on this event, then
+\[
+       \mu\{t\in I,\ C^-_0,\ C^+_h,\
+                         (Y_0+Y_h)(q/h)\in O\}>0 .
+\]
+Indeed integrate the Fourier series against $M_{0h}$ and
+use \eqref{eq:lwcancel}. The test in \et, Section 5,
+uses $q=2$ and the additional term $X_0(1)-X_h(1)$.
+The latter can be made small by taking the two events
+inside the same cell for this vector of $D_S$-invariant
+observables.
+
+Section~\ref{sec:lwclass} proves that the matching classes
+in the theorem are large locally and identifies the cross
+probability using $P_{\rm loc}$. Even for the same event
+on both sides, positivity in the particular interval
+$t<0<t+h$ needs justification. Section~\ref{sec:lwconsequence}
+addresses this point.
+

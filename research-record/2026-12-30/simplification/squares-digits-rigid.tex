@@ -1,0 +1,197 @@
+% Simplification worker, 2026-12-30 15:07 UTC.
+% Follows squares-digits-linear.tex. Supersedes squares-digits-signs.tex.
+\subsection*{Rigidity of the frequencies and the signs}
+
+For the derivative in \eqref{eq:dgchar} write
+\[
+       D_h(m)=e_p\!\left(
+           \frac{A^+(m+ph)-A^+(m)}h\right).
+\]
+We shall use only a finite system of identities for
+differences of four points at a time.
+
+\begin{theorem}\label{thm:dgrigid}
+For every sufficiently large odd prime there are
+$B\in\Z/p^2\Z$, a sign $c$ and a trivial or quadratic
+character $\chi$ modulo $p$ such that
+\[
+       \Pr_{h\ne0}\{B_h\ne B\text{ or }s_h\ne c\chi(h)\}
+                                                     \ll\varepsilon .
+\]
+The character may be taken trivial for $p=3\bmod4$.
+In particular with $a$ from \eqref{eq:dgodd} we have
+\begin{equation}\label{eq:dgrigid}
+ \E_{h\ne0,m}
+ \left| f_h(m)- e_p(4a m/h)c\chi(h)
+                  e_{p^2}\!\left(B(m-ph/2)\right)
+ \right|^2\ll\varepsilon.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+First we record a correction argument valid for any
+abelian target group $K$. Let $L_z g(x)=g(zx)$ on
+$\mathbb F_p^\times$, and consider commuting operators
+\[
+               R_t=\sum_{i=1}^s c_i L_{z_i(t)}
+                   \qquad(t\in\mathbb F_p\setminus\{0,1,-1\}),
+\]
+where $c_i$ are commuting endomorphisms of $K$. Assume
+that for uniform $t$ each $z_i(t)$ has point masses at most
+$C/p$ on $\mathbb F_p^\times$. Suppose $g$ obeys
+\begin{equation}\label{eq:dgcorrect}
+              \Pr_x(g(x)\ne R_tg(x))\le\eta
+                                      \qquad\text{for every }t .
+\end{equation}
+Then for sufficiently small $\eta$ depending only on $s,C$,
+$g$ agrees outside $O_{s,C}(\eta)$ of its domain with a
+function $g'$ obeying all these equations exactly.
+Indeed for each fixed $x$ and independent uniform $t,u$,
+\[
+           R_tg(x)=R_tR_ug(x)=R_uR_tg(x)=R_ug(x)
+\]
+except with probability $O_{s,C}(\eta)$. For the first
+comparison fix $u$ and use \eqref{eq:dgcorrect} at the
+$s$ random points $xz_i(t)$, and similarly for the last.
+Thus $R_tg(x)$ equals a majority value $g'(x)$ except on
+$O_{s,C}(\eta)$ of $t$, uniformly in $x$. It follows
+from \eqref{eq:dgcorrect} that $g'=g$ except on
+$O_{s,C}(\eta)$ of $x$. For each fixed $x,t$, on most $u$
+we have
+\[
+       (1-R_t)g'(x)=(1-R_t)R_ug(x)=R_u(1-R_t)g(x)=0 .
+\]
+The last equality again uses \eqref{eq:dgcorrect} and
+the first one uses the majority property at $s+1$ points.
+This proves exactness. Also an exact solution supported
+on a sufficiently small fraction of the group is zero,
+by averaging $R_t$ at each fixed point. Consequently
+any approximate symmetry $L_zg=g$ failing with probability
+$O(\eta)$ becomes exact for $g'$, by applying this observation
+to $L_zg'-g'$.
+
+
+\smallskip\noindent
+\emph{The four points.}
+For $a,b,x\in\mathbb F_p^\times$, $a\ne\pm b$, take
+\[
+  v_1=xa(a-b),\qquad v_2=x(a^2-b^2),\qquad
+  v_3=xa(a+b),\qquad v_4=0.
+\]
+Give the pairs $13,24$ weight $-2$ and the other pairs
+weight $1$. The symmetric weights $n_{ij}$ satisfy
+\[
+   \sum_{j\ne i}n_{ij}=0,\qquad
+   \sum_{j\ne i}\frac{n_{ij}}{v_i-v_j}=0
+                                          \qquad(1\le i\le4)
+\]
+by direct substitution. The following table gives the
+six differences $h_{ij}$, taken as head minus tail
+for a choice of orientation of each pair.
+\[
+\begin{array}{c|cccccc}
+ ij&12&23&14&34&13&24\\ \hline
+ h_{ij}&xb(a-b)&xb(a+b)&xa(a-b)&xa(a+b)&2xab&x(a^2-b^2)
+\end{array}
+\]
+The second identity shows that
+\begin{equation}\label{eq:dgfour}
+               \prod_{i<j}
+ D_{h_{ij}}(m+p v_{\rm tail})^{n_{ij}}=1
+\end{equation}
+identically, since the coefficient of each value of $A^+$
+in the exponent is zero.
+
+\smallskip\noindent
+\emph{The frequencies.}
+For fixed $a,b$ each $h_{ij}$ is uniform nonzero when
+$x$ varies. Apply \eqref{eq:dgchar} in \eqref{eq:dgfour}.
+The squared error in replacing the product by its
+approximating character is $O(\varepsilon)$ averaged in
+$x,m$. A nonzero frequency would give squared error
+two after averaging in $m$. Thus
+\begin{equation}\label{eq:dgfreq}
+   B_{xb(a-b)}+B_{xb(a+b)}+B_{xa(a-b)}+B_{xa(a+b)}
+              =2B_{2xab}+2B_{x(a^2-b^2)}
+\end{equation}
+except for $O(\varepsilon)$ of $x$, uniformly in $a,b$.
+Here and below we may assume $\varepsilon$ sufficiently
+small since the claimed estimates otherwise hold trivially.
+
+Take $b=1$, $a=t$ and replace $x$ by $x/(2t)$.
+Solve for $B_x$. This is \eqref{eq:dgcorrect} with
+$K=\Z/p^2\Z$, since two is invertible and all five other
+arguments are $x$ times nonconstant rational functions
+of $t$ of degree at most two. The corrected function $B'$
+therefore satisfies \eqref{eq:dgfreq} exactly. It also
+satisfies $B'_{-x}=B'_x=B'_{2x}$ by Proposition~\ref{prop:dglin}
+and the symmetry observation above.
+
+Reduce $B'$ modulo $p$ and expand uniquely in the basis
+$x^k$, $0\le k\le p-2$. For any nonconstant mode with
+nonzero coefficient we must have $k$ even and $2^k=1$
+in $\mathbb F_p$. This excludes $k=2$ and $k=p-3$ for
+$p>3$, so $4\le k\le p-5$. By \eqref{eq:dgfreq} with
+$a=t$, $b=1$, the polynomial
+\[
+  (t^k+1)\big((t+1)^k+(t-1)^k\big)
+                -2t^k-2(t^2-1)^k
+\]
+vanishes for all $t$ other than $0,1,-1$, and it vanishes
+there too by evenness of $k$ and $2^k=1$. Its coefficients
+of $t^k$ and $t^{k-2}$ vanish individually, since no other
+exponents in $[0,2k]$ are congruent to those modulo $p-1$.
+The first equation gives
+$(-1)^{k/2}\binom{k}{k/2}=1$, and then the second gives
+\[
+            0=k(k-1)+\frac{2k}{k+2}=\frac{k^2(k+1)}{k+2},
+\]
+impossible. Thus $B'$ is constant modulo $p$. Subtract a
+constant lift and divide by $p$. The resulting
+$\mathbb F_p$-valued function satisfies the same identities,
+so it too is constant. Hence $B'$ is constant in $G$.
+
+
+\smallskip\noindent
+\emph{The signs.}
+We may now use the common frequency $B$ throughout
+\eqref{eq:dgchar}. The product of its centered characters
+in \eqref{eq:dgfour} is exactly one. Indeed the contribution
+of each pair has argument proportional to
+$n_{ij}(m+p(v_i+v_j)/2)$, and the sum of the weights at
+each vertex is zero. Consequently
+\[
+ s_{xa(a+b)}s_{xb(a+b)}=s_{xa(a-b)}s_{xb(a-b)}
+\]
+except on $O(\varepsilon)$ of $x$ for each fixed $a,b$.
+Taking $a=t$, $b=1$ and rescaling $x$ by $1/(t-1)$
+lets us solve for $s_x$ with just three other arguments,
+each a nonconstant rational multiple of $x$.
+Use the correction argument in the group $\{1,-1\}$
+to obtain an exact solution $S$ agreeing with the original
+signs outside $O(\varepsilon)$ of their domain. It is
+even by the identity $D_{-h}(m)=D_h(m-ph)$ and the
+symmetry observation. Extend $S(0)=1$. The exact equation
+now holds also for $ab(a+b)(a-b)=0$, by evenness.
+
+For nonzero $x$ put
+\[
+     \Phi_x(a,b)=S(xab)S(xa(a+b))S(xb(a+b)).
+\]
+This is unchanged by swapping $a,b$ and by replacing
+$(a,b)$ with $(a+b,-b)$. The exact equation says it is
+unchanged by $(a,b)\mapsto(a,-b)$ as well. Thus it is
+invariant under both elementary shears. They act transitively
+on nonzero vectors in $\mathbb F_p^2$, by row reduction.
+Its constant value there is $C(x)=\Phi_x(1,0)=S(x)$.
+Since $\Phi_{xz^2}(a,b)=\Phi_x(za,zb)$ for $z\ne0$,
+$S(x)$ depends only on the square class of $x$. This means
+it is a constant sign times a quadratic or trivial character.
+For $p=3\bmod4$ evenness rules out the quadratic case.
+
+Finally the derivative term for $A^+$ in $f_h(m)$ is
+$D_h(m-ph)$ by evenness, and the term for $2a m$ is
+$e_p(4a m/h)$. Combining the two estimates with
+\eqref{eq:dgodd} proves \eqref{eq:dgrigid}.
+\end{proof}
+

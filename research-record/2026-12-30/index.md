@@ -1,6 +1,6 @@
 # Files saved on 2026-12-30 UTC
 
-The 594 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
+The 603 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
 Each directory identifies the research role. The two retrospective notes concern the previous day.
 
 ## 02:00 UTC
@@ -661,4 +661,18 @@ Each directory identifies the research role. The two retrospective notes concern
 | 14:56:49 | [`simplification/squares-digits-linear.tex`](simplification/squares-digits-linear.tex) | 6213 |
 | 14:57:57 | [`lead/yr-application.tex`](lead/yr-application.tex) | 6722 |
 | 14:58:07 | [`lead/yr-intro.tex`](lead/yr-intro.tex) | 6229 |
+
+## 15:00 UTC
+
+| Last save | File | Bytes |
+| --- | --- | ---: |
+| 15:03:01 | [`verification/218-affine-audit.md`](verification/218-affine-audit.md) | 7546 |
+| 15:06:03 | [`simplification/squares-digits-signs.tex`](simplification/squares-digits-signs.tex) | 5453 |
+| 15:06:50 | [`lead/rc-intro.tex`](lead/rc-intro.tex) | 5130 |
+| 15:08:04 | [`lead/rc-projection.tex`](lead/rc-projection.tex) | 5244 |
+| 15:08:27 | [`lead/rc-invariant.tex`](lead/rc-invariant.tex) | 2250 |
+| 15:08:47 | [`simplification/squares-digits-rigid.tex`](simplification/squares-digits-rigid.tex) | 7512 |
+| 15:09:31 | [`lead/rc-pure.tex`](lead/rc-pure.tex) | 8183 |
+| 15:09:33 | [`verification/219-local-intro.tex`](verification/219-local-intro.tex) | 7316 |
+| 15:09:52 | [`verification/220-local-tower.tex`](verification/220-local-tower.tex) | 2582 |
 
