@@ -1,0 +1,149 @@
+% Simplification worker, 2026-12-30 11:51 UTC.
+% Follows hm-first.tex.
+\section{A drift on the second additive factor}
+\label{sec:hmde}
+
+The successive lower bound \eqref{eq:hmrec} cannot hold for
+all terminal additive towers. A sum of small local phases on
+the prime factors of $m+n$ can obstruct it. This obstruction
+still permits recurrence on selected scales.
+
+\begin{proposition}\label{prop:hmde}
+There is a probability-preserving affine action generated over
+a translation-invariant factor by invariant kernels on the
+additive relative square, and a colouring $F$ by eight colours,
+for which
+\[
+ \lim_{j\to\infty}\liminf_{N\to\infty}
+        \E_{m,n\in I_{N,j}} R_F(m,n)=0,\qquad
+ \liminf_{j\to\infty}\limsup_{N\to\infty}
+        \E_{m,n\in I_{N,j}} R_F(m,n)>0 .
+\]
+The whole space lies in the second additive factor.
+\end{proposition}
+
+\begin{proof}
+For each odd prime $p$ take an integer $0\le A_p<p/4$ and
+write $w_p=4A_p/p$. Require
+\[
+     w_p\to0,\qquad \sum_p w_p^2/p<\infty,\qquad
+     \sum_p w_p/p=\infty .
+\]
+For example, partition the odd primes in order into successive
+finite blocks of reciprocal sum between one and two, and take
+$A_p=\lfloor p/(4h)\rfloor$ on block $h\ge1$. In particular
+$A_p\ne0$ for every sufficiently large $p$.
+
+Let $D=\Q_{>0}$, $\mathbb T=\R/\Z$, and take independent
+Haar coordinates $z\in\prod_{p\text{ odd}}\mathbb F_p$ and
+$\theta\in\mathbb T^D$. Put
+\[
+ \psi_p(d)=\frac{(p^{-v_p(d)}d)^{p-1}-1}{p}\bmod p,\qquad
+ \lambda_z(q)=\sum_{p\text{ odd}}\{A_p\widetilde z_p q\}_p
+                          \quad\text{in }\mathbb T,
+\]
+where $\widetilde z_p\in[0,p)$ represents $z_p$ and the braces
+are $p$-adic fractional parts. The first map is a homomorphism
+on $D$ by multiplication modulo $p^2$, and the second a
+character of $(\Q,+)$ by additivity of fractional parts modulo
+one. Use the actions
+\[
+ \begin{aligned}
+  (S_d z)_p&=z_p+\psi_p(d),\qquad &(S_d\theta)_a&=\theta_{ad},\\
+  T_q z&=z,\qquad &(T_q\theta)_a&=\theta_a+
+                                      \lambda_{S_a z}(a q).
+ \end{aligned}
+\]
+They preserve probability and satisfy $S_dT_q=T_{dq}S_d$
+by substitution. On the relative square over $z$, each
+kernel $\exp(2\pi i(\theta_a-\theta'_a))$ is invariant under
+simultaneous translations and gives the projection onto the
+corresponding coordinate line. The first additive factor contains
+$z$, so these kernels remain invariant relative to it and their
+ranges generate the remaining coordinates.
+
+Colour by the eight equal half-open intervals for $\theta_1$.
+Write $s=m+n$, $d_+=2m/s$, $d_-=2n/s$. The two angular
+differences within the rows are
+\[
+      \alpha_\pm=\lambda_{S_{d_\pm}z}(2u),\qquad u=(m-n)/s.
+\]
+For any odd $p\parallel s$ with $p\nmid n$ we have
+\[
+  \psi_p(d_+)-\psi_p(d_-)=\psi_p(m/n)
+        \equiv \frac{s}{pn}\pmod p ,
+\]
+by expanding $(-1+s/n)^{p-1}$ modulo $p^2$. Since
+$2(m-n)/n\equiv-4\bmod p$, the contribution of this prime
+to $\alpha_+-\alpha_-$ is exactly $-w_p\bmod1$ for every
+$z$. Integral arguments at other primes contribute zero.
+
+For $m,n\in I_{N,j}$ all odd prime factors of $s$ exceed $j$.
+Except with probability
+$O(\sum_{p>j}p^{-2})+o_{N\to\infty;j}(1)$, all are simple
+and coprime to $n$. Indeed $p^2\mid s$ costs $O(p^{-2}+O_j(1/N))$
+for $p\ll\sqrt N$, and $p\mid m,n$ costs $(1/p+O_j(1/N))^2$
+for $p\ll N$. Thus on the good event
+\begin{equation}\label{eq:hmde}
+            \alpha_+-\alpha_-=-\sum_{p\mid s,\ p>j}w_p
+                                               \pmod1 .
+\end{equation}
+The sum on the right differs in successive probability from
+\[
+                  M_{N,j}=\sum_{j<p\le N^{1/5}} w_p/p
+\]
+by $o(1)$. The primes above $N^{1/5}$ are bounded in number
+and $w_p\to0$. For the smaller primes, any single or joint
+divisibility at distinct $p,\ell$ has probability $1/p$ or
+$1/(p\ell)$ up to $O_j(1/N)$ by counting residues of $m$
+at fixed $n$. Expansion bounds the mean square error by
+$\sum_{p>j}w_p^2/p+o_{N\to\infty;j}(1)$.
+
+At each fixed $j$, $M_{N,j}$ increases without bound with
+increments tending to zero. Choose $N$ tending to infinity
+with $M_{N,j}\to1/2\bmod1$. The matches together require
+$\|\alpha_+-\alpha_-\|_{\mathbb T}\le1/4$, impossible outside
+vanishing successive mass by \eqref{eq:hmde}. This proves the
+first assertion.
+
+Instead choose $M_{N,j}\to0\bmod1$. On mass tending
+successively to one the difference of the angles has circle
+norm below $1/64$. Also $v_2(s)=1$ for $j\ge4$, so a good
+sample has some odd prime $p>j$ dividing $s$ exactly once.
+Varying $z_p$ with the other coordinates fixed makes $\alpha_+$
+uniform on a translate of the order-$p$ grid for large $j$.
+Thus $\|\alpha_+\|_{\mathbb T}<1/64$ has conditional probability
+bounded below by an absolute positive constant. Both angle
+differences now have norm below $1/32$. Given these data each
+row has mismatch probability at most $8/32$ by uniformity of
+$\theta_{d_\pm}$. A union bound proves the second assertion.
+\end{proof}
+
+\begin{corollary}\label{cor:hmdewhole}
+For this example the lower limit is positive on the whole
+box $m,n\in[N]$, and also on each fixed grid $I_{N,j}$ with
+the lower bound allowed to depend on $j$.
+\end{corollary}
+\begin{proof}
+Fix a sufficiently large cutoff $B$ beyond $j$ and $4$ with
+$0<w_p<1/512$ for every odd prime above it. Take $K>B$
+with $\sum_{B<p\le K}w_p>1$. Impose $m\equiv n\equiv1$
+modulo $B!$. For each $N$ choose a subset of the primes
+in $(B,K]$ whose weights sum to within $1/512\bmod1$
+of $-M_{N,K}$. Successive initial segments suffice.
+At each selected prime impose $m\equiv1$, $n\equiv p-1$
+modulo $p^2$, and at the others in that interval require
+both residues one. The cost in either sampling leaves a
+positive lower proportion independent of $N$, since only
+finitely many patterns occur. If needed include a fixed
+selected prime by first reserving one and increasing $K$.
+
+Conditioned on any of these patterns the tail above $K$
+obeys the same bad-event and variance bounds, with constants
+in the vanishing size errors allowed to depend on the fixed
+modulus. Taking $B$ large enough, there is positive conditional
+probability that all large prime factors are good and the
+sum over the tail differs from $M_{N,K}$ by less than $1/128$.
+Now use the reserved prime to randomize $\alpha_+$ and repeat
+the final argument of Proposition~\ref{prop:hmde}.
+\end{proof}

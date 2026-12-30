@@ -1,6 +1,6 @@
 # Files saved on 2026-12-30 UTC
 
-The 463 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
+The 466 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
 Each directory identifies the research role. The two retrospective notes concern the previous day.
 
 ## 02:00 UTC
@@ -513,6 +513,9 @@ Each directory identifies the research role. The two retrospective notes concern
 | 11:45:18 | [`lead/ov-obstruction.tex`](lead/ov-obstruction.tex) | 4497 |
 | 11:45:18 | [`verification/174-conditional-overlaps-review.md`](verification/174-conditional-overlaps-review.md) | 6905 |
 | 11:45:40 | [`lead/ov-model.tex`](lead/ov-model.tex) | 9262 |
-| 11:47:27 | [`lead/hm-intro.tex`](lead/hm-intro.tex) | 6699 |
-| 11:48:05 | [`lead/hm-first.tex`](lead/hm-first.tex) | 4127 |
+| 11:52:23 | [`simplification/squares-horizontal-drift.tex`](simplification/squares-horizontal-drift.tex) | 6320 |
+| 11:52:41 | [`verification/175-horizontal-drift.tex`](verification/175-horizontal-drift.tex) | 5778 |
+| 11:55:07 | [`lead/hm-first.tex`](lead/hm-first.tex) | 4086 |
+| 11:55:07 | [`lead/hm-intro.tex`](lead/hm-intro.tex) | 6760 |
+| 11:55:38 | [`simplification/squares-horizontal-scales.tex`](simplification/squares-horizontal-scales.tex) | 2598 |
 
