@@ -3,3 +3,6 @@ import Pythagorean
 #print axioms Pythagorean.Param.identity
 #print axioms Pythagorean.hasTriple_of_param
 #print axioms Pythagorean.one_colour
+#print axioms Pythagorean.avoiding_nonempty
+#print axioms Pythagorean.Shift.no_return
+#print axioms Pythagorean.finite_obstruction_iff
