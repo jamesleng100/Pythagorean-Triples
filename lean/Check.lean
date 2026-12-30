@@ -52,3 +52,9 @@ import Pythagorean
 #print axioms Pythagorean.Weights.supported
 #print axioms Pythagorean.WeightedLimit.supported
 #print axioms Pythagorean.exists_weighted_joining
+#print axioms Pythagorean.Transport.recover_ratio
+#print axioms Pythagorean.Transport.continuous_recover
+#print axioms Pythagorean.Transport.ratio_measurable
+#print axioms Pythagorean.Transport.Linked.power
+#print axioms Pythagorean.Reference.continuous_approximation
+#print axioms Pythagorean.Reference.simultaneous_approximation

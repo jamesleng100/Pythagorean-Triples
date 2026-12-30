@@ -19,3 +19,5 @@ import Pythagorean.Reference
 import Pythagorean.Models
 import Pythagorean.Weak
 import Pythagorean.Weights
+import Pythagorean.Transport
+import Pythagorean.Approximation

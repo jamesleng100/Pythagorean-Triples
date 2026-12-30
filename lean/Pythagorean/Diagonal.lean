@@ -83,9 +83,9 @@ theorem hit_downstairs {π : V → X} (hπ : MeasurePreserving π ν μ)
   refine hp.trans_le (measure_mono_ae ?_)
   filter_upwards [he (posNat p.first), he (posNat p.second), he (posNat p.third)]
     with v ha hb hc hv
-  simp only [mem_preimage, Action.hit, mem_ofPred_eq, Same, Action.orbit,
-    Function.comp_apply, ha, hb, hc] at hv ⊢
-  exact hv
+  change Same (S.orbit (C₀ ∘ π) v) p.first p.second p.third at hv
+  change Same (T.orbit C₀ (π v)) p.first p.second p.third
+  simpa only [Same, Action.orbit, Function.comp_apply, ha, hb, hc] using hv
 
 end Pythagorean
 

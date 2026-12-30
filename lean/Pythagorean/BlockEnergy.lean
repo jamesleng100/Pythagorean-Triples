@@ -40,13 +40,14 @@ theorem block_moments (hW : W ≤ Z) (hZ : Z ≤ m) (hs : J.Stable W)
   exact h2.trans_eq h1.symm
 
 
+omit [IsProbabilityMeasure ν] in
 theorem component_error {R p u : V → ℝ} (hr : Integrable R ν)
     (herr : ∀ v, |p v - u v| ≤ R v) (hint : Integrable (fun v => |p v-u v|) ν)
     {i : Three V → V} (hi : MeasurePreserving i J.law ν) {E : Set (Three V)}
     (h : (∫ t in E, R (i t) ∂J.law) ≤ ε * J.law.real E) :
     (∫ t in E, |p (i t) - u (i t)| ∂J.law) ≤ ε * J.law.real E :=
   (integral_mono (hi.integrable_comp_of_integrable hint).integrableOn
-    (hi.integrable_comp_of_integrable hr).integrableOn (fun t => herr _)).trans h
+    (hi.integrable_comp_of_integrable hr).integrableOn (fun _ => herr _)).trans h
 
 /-- Quantitative error loss is three times the target approximation scale. -/
 theorem block_energy (hW : W ≤ Z) (hZ : Z ≤ m) (hs : J.Stable W)

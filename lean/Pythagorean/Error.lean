@@ -28,7 +28,7 @@ theorem small_cell {D : Set V} (hm : MeasurableSet D)
     apply measure_mono_null _ (nonpos_iff_eq_zero.mp hz)
     intro v hv
     change ¬ (v ∈ D → ε ≤ e v) at hv
-    rw [_root_.not_imp, not_le] at hv
+    rw [Classical.not_imp, not_le] at hv
     exact ⟨hv.1, hv.2.le⟩
   have hl := setIntegral_mono_on_ae (integrable_const ε) he.integrableOn hm h0
   rw [setIntegral_const, smul_eq_mul, mul_comm] at hl
