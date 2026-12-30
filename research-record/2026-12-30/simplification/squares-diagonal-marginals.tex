@@ -1,0 +1,252 @@
+% Simplification worker, 2026-12-30 12:59 UTC.
+% Uses labels and grids of di-intro.tex.
+\section{Matching classes and preserving the four marginals}
+\label{sec:dimarg}
+
+Here is a way to use a phase estimate without excluding
+relations between different dilation classes. Keep the groups,
+action, grids, factor $Y$ and additive notation of Section~1.
+Write $\mathcal B$ for the additive $E_1$ factor on $X$,
+and $P$ for conditional expectation onto it. Thus $Y\subseteq
+\mathcal B$. Write $V_\xi$ for the class of functions whose
+translation spectrum on $X_y$ lies in $\xi(y)+E_1$. We use
+the class test \eqref{eq:diclass}, also valid for arbitrary
+measurable $\xi:Y\to L$ by disintegration. In particular
+bounded members of the classes multiply into the class of
+the sum, and $f\in V_\xi$ satisfies
+\[
+            Pf=\one_{\{\xi(y)\in E_1\}} f.
+\]
+
+Assume bounded functions $f_i\in V_{\xi_i}$ have dense linear
+span in $L^2(X)$. Allow all finite integral combinations
+$\xi$ of these labels. Set $x_m=S_m x$, $y_m=S_m y$ and
+similarly at $n$. Our only phase assumption is
+\begin{equation}\label{eq:dimarginput}
+ \E_{m,n}\int a_m(x)b_n(x)
+     e\big(\xi(y_m)(u)+\xi(y_n)(u)\big)\,d\mu(x)
+                       \longrightarrow0
+\end{equation}
+in successive limits for arbitrary measurable weights of
+modulus at most one, allowed to depend on the grid, with
+$a_m$ supported on $\{\xi(y_m)\notin E_1\}$ and $b_n$
+supported on $\{\xi(y_n)\notin E_1\}$.
+No condition is imposed when one class is trivial.
+
+\begin{theorem}\label{thm:dimarg}
+These hypotheses imply the diagonal recurrence
+\eqref{eq:diret} for every finite measurable colouring.
+\end{theorem}
+
+
+\subsection*{Finite weights}
+
+Suppose the desired lower bound fails, and take successive
+samples witnessing failure. Fix an integer $s$ tending to
+infinity only after those samples. Use the first $s$ labels
+in a vector $\xi^{[s]}$ and write
+\[
+   Z_m=\xi^{[s]}(y_m)(u),\qquad
+   Z_n=\xi^{[s]}(y_n)(u).
+\]
+Choose a nonnegative trigonometric polynomial $\rho$ on
+$\mathbb T^s$ with nonnegative Fourier coefficients, constant
+coefficient one, and value at most $1/s$ outside the ball of
+radius $1/s$ about zero in the maximum metric. This follows
+by taking a sufficiently high power of the product of the
+functions $1+\cos(2\pi t_i)$ and normalizing its integral.
+Set
+\[
+ c(y)=\sum_a\widehat\rho(a)
+        \one_{\{a\cdot\xi^{[s]}(y)\in E_1\}}\ge1.
+\]
+Use a finite list $\Lambda_s$ of labels containing zero,
+all the combinations in this sum, and the first $s$ words
+of a fixed enumeration of all integral combinations.
+
+For each $y$ and grid give colours from a set of size $K$
+to the finitely many distinct classes
+\[
+       l\,\zeta(y_l)+E_1,\qquad
+                    l\in I_{N,j},\quad\zeta\in\Lambda_s .
+\]
+Take $K$ sufficiently large in terms of $|\Lambda_s|,s$.
+We can ensure the fraction of indices $l$ at which two
+distinct classes at that index get the same colour is at
+most $1/s$. Indeed independent uniform colours give this
+bound in expectation by the union bound. The choice can be
+made measurably, by listing the classes in order of first
+occurrence and taking the first successful assignment in a
+finite search, since all equality tests are Borel.
+Delete these bad indices.
+
+
+Partition the remaining indices by their ordered colour tuples
+and the cell of $x_l$ in a fixed finite partition of
+$\mathcal B$, using increasing partitions generating $\mathcal B$
+as $s\to\infty$. Denote the indicators by $w_{i,l}(x)$ for
+$i\le J_s$, with a fixed finite upper bound $J_s$ independent
+of the grid. These functions are $\mathcal B$-measurable by
+dilation invariance. On every matched pair of indices,
+\begin{equation}\label{eq:dimargmatch}
+ m\zeta(y_m)-n\eta(y_n)\in E_1
+    \quad\Longrightarrow\quad
+ (\zeta-\eta)(y_m),\ (\zeta-\eta)(y_n)\in E_1
+                  \qquad(\zeta,\eta\in\Lambda_s).
+\end{equation}
+Indeed the two tuple entries have the same colour at each
+index and hence represent the same class there. Also each
+label has the same triviality status on both sides, by using
+the zero entry of the tuple. To see the latter assertion use
+that the zero class itself has one common colour.
+
+Put $p_i(x)=\E_l w_{i,l}(x)$, $\delta_s=1/(s J_s)$ and
+\[
+     W=\sum_i\frac{w_{i,m}(x)w_{i,n}(x)}{p_i(x)+\delta_s},
+     \qquad
+     W'= W\,\frac{\rho(Z_m+Z_n)}{c(y_m)}.
+\]
+Both are nonnegative, bounded for fixed $s$ and
+$\mathcal B$-measurable. Pointwise in $x$,
+\[
+    \E_n W\le1,\quad \E_m W\le1,\quad
+    \E_{m,n} W\ge1-2/s .
+\]
+The last bound uses $p^2/(p+\delta)\ge p-\delta$.
+For any bounded measurable $a_m,b_n$ as above but without
+the support restrictions,
+\begin{equation}\label{eq:dimargweight}
+           \E_{m,n}\int (W'-W)a_m b_n\,d\mu \longrightarrow0
+\end{equation}
+in the successive limits for fixed $s$.
+
+
+Indeed expand $\rho$. Each Fourier mode has both labels
+nontrivial or both trivial on this support. In the first case
+use \eqref{eq:dimarginput}, since the remaining weights split
+into finitely many products with fixed bounds. In the second
+case the phase tends to one in mean on that event by
+\eqref{eq:digood}, invariance and bounded convergence applied
+to the distribution of the label on its trivial part.
+These terms sum to $c(y_m)$, giving \eqref{eq:dimargweight}.
+
+\subsection*{A limiting joining}
+
+Use the measure weighted by $W'$ on
+\[
+  x_m,\ x_n,\ T_u x_m,\ T_{-u}x_m,\ T_u x_n,\ T_{-u}x_n
+\]
+and the two full countable lists of phases
+$\xi_i(y_m)(u),\xi_i(y_n)(u)$. We pass first through the
+successive samples, then let $s$ grow, always taking
+subsequences when necessary. The limit is a probability
+measure $\lambda$ with all six marginals on $X$ equal to
+$\mu$. For the first two this follows from
+\eqref{eq:dimargweight} and the bounds for $W$. For a shifted
+position, against a fixed bounded test $A$, first use
+$\mathcal B$-measurability of $W'$ to replace $A$ by $PA$
+at that point. Translation and dilation preserve $\mathcal B$.
+Then remove the translation in mean by \eqref{eq:diclass}
+at label zero since $W'$ is bounded for fixed $s$. This
+gives the same limiting marginal.
+
+To justify taking limits on the stated tests, realize $X$
+in a compact metric model and first pass on continuous tests.
+At fixed $s$ all six marginals are bounded by a fixed multiple
+of $\mu$. The limiting marginals after the sample limits are
+bounded by $\mu$ itself, by the preceding argument. Thus in
+both passages approximation gives convergence also on products
+of fixed bounded measurable tests of the six points and
+continuous tests in finitely many phase coordinates. One can
+take the sample limits along a diagonal sequence witnessing
+failure and realizing all the countably many required
+vanishing errors. In \eqref{eq:dimargweight} only the
+finite list of Fourier modes at each $s$ and their uniform
+weight bounds are needed.
+
+
+Write $a,b$ for the two unshifted points in this joining,
+$a_\pm,b_\pm$ for their shifted points and $\theta_i,\theta'_i$
+for the two lists of angles. All six points agree on
+$\mathcal B$ by the matching partitions and the translation
+test at label zero. Write $z$ for this common factor point.
+The bound on $\rho$ away from zero gives
+$\theta'_i=-\theta_i$ for every $i$. By the individual class
+tests,
+\[
+       f_i(a_\pm)=e(\pm\theta_i)f_i(a),\qquad
+       f_i(b_\pm)=e(\mp\theta_i)f_i(b).
+\]
+Also for every measurable $C\subset X$,
+\begin{equation}\label{eq:dimargpsd}
+              \lambda\{a,b\in C\}\ge\mu(C)^2 .
+\end{equation}
+Indeed one may replace $W'$ by $W$ for this test.
+At each $x$ the weighted sum in the two indices is a positive
+semidefinite form by the sum of products defining $W$.
+After integration its value on the pair of indicators is
+at least the square of its value against one constant, since
+the total mass is at most one. The latter single-indicator
+integral differs from $\mu(C)$ by at most $2/s$.
+
+\subsection*{Conditioning on angular differences}
+
+Let $\mathcal A$ be generated under $\lambda$ by $z$,
+the angles and the products
+\[
+                        D_i=f_i(a)\overline{f_i(b)} .
+\]
+We claim that each of the six points has conditional law
+$\mu_z$ over $\mathcal A$, where $\mu_z$ is the original
+disintegration over $\mathcal B$.
+For the point $a$, it suffices by density to prove vanishing
+conditional mean for $f_j-Pf_j$, which is supported where
+$\xi_j\notin E_1$. Test it by a product of a bounded function
+of $z$, a continuous function of finitely many angles, and a
+monomial in finitely many $D_i$ and their conjugates. Write
+$\zeta$ for the sum of the monomial's labels at $a$, counted
+with signs. Its label at $b$ is then $-\zeta$.
+
+
+For large $s$ both $\zeta+\xi_j$ and $\zeta$ are in
+$\Lambda_s$. Before taking limits, condition the product
+on $\mathcal B$ in the original $x$ variable. Apart from
+$\mathcal B$-measurable multipliers including $W'$, it has
+additive class
+\[
+                   m(\zeta+\xi_j)(y_m)-n\zeta(y_n),
+\]
+by the affine law. A nonzero conditional expectation is
+possible only when this class is trivial, which by
+\eqref{eq:dimargmatch} requires $\xi_j(y_m)\in E_1$.
+There $f_j-Pf_j$ is zero. This proves the desired vanishing.
+The argument at $b$ reverses the roles. The shifted versions
+follow by the phase identities, since $\theta_j=0$ on the
+trivial part by \eqref{eq:digood}. Thus all the claimed
+conditional laws hold.
+
+\subsection*{Conclusion}
+
+Approximate the colour indicators in total $L^1$ error less
+than $1/32$ by fixed finite linear combinations $G_c$ of the
+$f_i$. There is a positive-measure set of $z$ where the
+total error with respect to $\mu_z$ is below $1/16$. Choose
+a positive-measure set $C$ over those $z$ on which all the
+finitely many $f_i$ in use have oscillation below a sufficiently
+small $\eta>0$. By \eqref{eq:dimargpsd} the event that $z$
+is in the good set and
+$|f_i(a)-f_i(b)|<\eta$ for the indicated $i$ has positive
+measure. It belongs to $\mathcal A$, since the squared modulus
+of each $f_i$ is $\mathcal B$-measurable and the cross
+products are the $D_i$.
+On this event $\sum_c|G_c(a_\pm)-G_c(b_\mp)|<1/4$ by choice
+of $\eta$ and the phase identities. The conditional laws
+bound the expected total error at the four positions by
+$4/16$. Thus the expected sum of the two colour-indicator
+distances is strictly below two on the event. A failed
+diagonal match costs at least two, giving positive probability
+of both matches. But for fixed $s$ the bounded weighting
+preserved the vanishing return probability along the chosen
+samples, a contradiction.
+\hfill$\square$
+

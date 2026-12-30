@@ -44,7 +44,11 @@ while two prescribed points return to the same measurable set.
 Both steps allow countably many possible spectral classes
 in each fibre. The result is a special case of an affine
 recurrence problem associated with three squares in arithmetic
-progression. For polynomial labels there is no uniform bound on the number of squares needed by the test.
+progression. For polynomial labels there is no uniform bound
+on the number of squares needed by the test. A second
+argument covers arbitrary affine automorphisms of compact
+abelian groups by keeping the spectral classes shared by
+the two rows.
 \end{abstract}
 
 \section{Statement}
@@ -146,7 +150,15 @@ coordinate characters and their finite products give
 a drift in $\Gamma$ can make the corresponding successive
 lower mean zero, even in this system. The diagonal pairing
 in \eqref{eq:diret} suffices for the endpoint quotient. We
-give the exact arithmetic implication at the end.
+give the arithmetic implication in Section 4.
+
+Sections 1--5 can be read independently. In Section 6
+we prove the sum-phase recurrence for compact abelian
+groups with arbitrary affine automorphisms. Section 7
+reduces diagonal recurrence with general measurable labels
+to the corresponding sum-phase recurrence on extensions.
+In particular Corollary~\ref{cor:diafflocal} gives the result
+for affine automorphisms, without the test of Section 1.
 % 2026-12-30. Upper bounds by relative squares.
 \section{Two estimates from the same squares}
 
@@ -585,4 +597,785 @@ concerns this sufficient test for cancellation. It gives
 no lower bound on the length of a proof of recurrence by
 other methods.
 
+% Verification worker, 2026-12-30 12:55 UTC.
+% Insert after di-phases. Uses notation there and eq:digood, eq:dibad.
+\section{Sum phases under arbitrary affine automorphisms}
+\label{sec:disumaff}
+
+We prove the return conclusion \eqref{eq:dicell} in a more
+general system. In this section the action of $D$ on $X$
+only needs a factor $Z$ with Haar law on a compact metrizable
+abelian group and
+\[
+                 z(S_d x)=U_d z(x)+b_d ,
+\]
+where the $U_d$ are continuous automorphisms. Take any fixed
+finite vector of labels $\xi=\phi+\eta$, each entry the sum
+of a continuous homomorphism $Z\to L$ and a constant in $L$.
+Put
+\[
+        V_{m,n}=\xi(z(S_m x))(u)+\xi(z(S_n x))(u),
+                 \qquad u=(m-n)/(m+n).
+\]
+
+\begin{theorem}\label{thm:disumaff}
+For every measurable $C\subset X$ of positive measure,
+every neighbourhood $U$ of zero and every subgroup
+$H_0\le D$ with
+$\limsup_{N\to\infty}\Pr_{m,n\in[N]}(m/n\in H_0)>0$,
+\[
+ \liminf_{j\to\infty}\liminf_{N\to\infty}
+    \Pr_{m,n,x}\{r\in H_0,\ S_m x,S_n x\in C,\
+                                     V_{m,n}\in U\}>0
+\]
+on the grids $I_{N,j}$.
+\end{theorem}
+
+The conclusion allows the two weights to be translates of the
+same test. A general independence assertion against arbitrary
+arrays of weights would fail. For example if $Z=L$ and
+$U_d z=d z$ with zero shift, the label $z$ gives
+$V_{m,n}=z(m)-z(n)$. The two rational dilation exponents
+$1,-1$ both give this type of obstruction. We first isolate
+them and then treat torsion, allowing arbitrary affine shifts.
+
+\subsection*{Subgroups and two tests for vanishing}
+
+Call a subgroup $H\le D$ large if
+\[
+           \limsup_{N\to\infty}\Pr_{m,n\in[N]}(m/n\in H)>0.
+\]
+Every large subgroup gives a positive successive lower bound on
+the grids, and a finite intersection of large subgroups is large.
+Here are details. On the compact dual of $D/H$ consider the
+subgroup of characters whose pullbacks $\chi$ are pretentious,
+meaning $\sum_p|\chi(p)-\psi(p)p^{it}|^2/p<\infty$ for a
+Dirichlet character $\psi$ and $t\in\R$. It is Borel by
+bounding $|t|$ and the sum by integers before taking the
+countable union, since each bounded parameter set projects
+to a compact set. It must have positive Haar
+measure if $H$ is large. Indeed the probability above equals
+the integral of the squared character mean, and nonpretentious
+characters have mean tending to zero by Hal\'asz's theorem.
+The same cancellation holds on each fixed grid, by decomposing
+the unit progression into Dirichlet characters. On pretentious
+characters the squared modulus of the grid mean tends to one
+in successive limits by \hs, Theorem 4.3. Thus for positive
+dual measure we get a lower bound on the grids, using bounded
+convergence with upper limits at the first stage. Such a bound
+implies largeness by domination at one fixed $j$.
+
+To check intersections, a positive-measure subgroup of the
+compact dual is open. Haar integration against each fixed
+character of that dual shows that the probabilities of
+individual cosets in successive limits are the masses of
+uniform measure on its finite annihilator. Hence $r=m/n$
+is concentrated in a fixed finite list of cosets in successive
+limits. This property passes to a finite intersection, by the
+injection of its quotient into the product of the quotients.
+For any subgroup each coset probability is at most the identity
+coset probability by Cauchy--Schwarz, since $m,n$ are
+independent and have the same law. This proves the claim.
+We also use that the subgroup of units at all primes in a set
+$P$ with $\sum_{\ell\in P}1/\ell<\infty$ is large. In fact
+$m,n$ avoid those primes with successive probability tending
+to one. At each fixed $j$ use the bound $O_j(1/\ell)$ for
+the probability of divisibility, the limiting value $1/\ell$
+for $\ell>j$, and dominated convergence.
+
+Let $M=\widehat Z$ with the action $R_d$ by pullback under $U_d$.
+It is useful to keep track of the constants in the group
+$B=M\oplus\mathbb T$ of continuous affine characters, in additive
+notation. On $B$ write $R_d$ also for pullback under the full
+affine action and $\pi:B\to M$ for the projection. A single
+integral combination of the labels is given by an additive
+homomorphism $\lambda:\Q\to B$, evaluated at $u$. The affine
+character of its sum phase on $Z$ is
+\[
+                 W_{m,n}=(R_m+R_n)\lambda(u).
+\]
+For the rest of the proof any extension of $X$ preserving
+probability is permitted, with $Z$ as before.
+
+We will discard some tests of the form
+\begin{equation}\label{eq:affdiscard}
+ \E_{m,n}\int a_{m,n}\, f(S_m x)g(S_n x)
+                   e(W_{m,n}(z(x)))\,d\mu(x)
+\end{equation}
+for fixed bounded $f,g$ and arbitrary sample weights
+$|a_{m,n}|\le1$ supported where $r\in H$, for a specified
+large $H$. One sufficient condition for vanishing on each
+fixed grid is as follows. For distinct fixed primes $p,p'$
+and any $w\in M$, there should be $o(N^2)$ pairs $a,n\in[N]$
+with $pa/n,p'a/n\in H$ for which, putting $t=n/a$,
+\begin{equation}\label{eq:affhit}
+ \pi\big((R_p+R_t)\lambda((p-t)/(p+t))
+       -(R_{p'}+R_t)\lambda((p'-t)/(p'+t))\big)=w.
+\end{equation}
+Indeed work first on $[N]^2$, incorporating the grid indicators
+in the weights and enlarging the box by a fixed factor as
+needed. For a finite prime set of reciprocal sum $L_0$, insert
+the number of these primes dividing $m$, divided by $L_0$.
+The error is $O(L_0^{-1/2})+o(1)$ for one-bounded inputs,
+by the mean and variance of this count. Write $m=pa$ and
+apply Cauchy--Schwarz in $a,n,x$ after removing $g$.
+The diagonal terms in the resulting square contribute
+$O(1/L_0)$. In a cross term change variables by $S_a$.
+Now the two fixed inputs are $f\circ S_p$ and
+$\overline{f\circ S_{p'}}$ and the frequency on $Z$ is
+exactly the left side of \eqref{eq:affhit}. Any constant
+phase is harmless. Approximate the conditional expectation
+of the product of the fixed inputs on $Z$ by a finite
+trigonometric polynomial in Haar $L^1$. The hit condition
+gives vanishing of each term, and we may then take $L_0$
+arbitrarily large. This proves the test.
+
+A second test permits arbitrary bounded arrays $f_m(x),g_n(x)$
+in place of the fixed translates. For a phase $W_{m,n}$, apply
+Cauchy--Schwarz first in $(m,x)$ and then in $(n,n',x)$.
+For one-bounded inputs the fourth power of the modulus is
+bounded by the probability that the four weights are supported
+and
+\begin{equation}\label{eq:affrect}
+     \pi(W_{m,n}-W_{m',n}-W_{m,n'}+W_{m',n'})=0.
+\end{equation}
+Here $m,m',n,n'$ are independent on the grid. This follows
+by Haar orthogonality on $Z$ after expanding the square.
+
+\subsection*{The rational part of a label}
+
+Work in $M_{\Q}=M\otimes_{\Z}\Q$. For $s=-1,0,1$ let
+$V_s$ consist of the vectors $v$ such that $R_h v=h^s v$
+on some large subgroup of $D$. These are invariant rational
+subspaces by commutativity and the intersection property.
+Their sum is direct, since on the intersection one may take
+a single $h\ne1$ and the three eigenvalues are distinct.
+Every large subgroup contains such an $h$, since the diagonal
+has density zero.
+
+Let $v$ be the image of $\pi\lambda(1)$. Unless
+$v\in V_1+V_{-1}$ we can discard \eqref{eq:affdiscard} on
+some large subgroup. To see this, first suppose
+$v\notin V_1+V_0+V_{-1}$. On rationalizing
+\eqref{eq:affhit} and solving for $R_t v$, every hit requires
+\begin{equation}\label{eq:affpoly}
+              R_t v=t v_1+v_0+t^{-1}v_{-1}
+\end{equation}
+for three fixed vectors. Indeed the coefficient of $R_t v$
+in the equation is $2t(p-p')/((p+t)(p'+t))$. If there
+are $\gg N^2$ hits along a subsequence, then $\gg N^2$
+ordered pairs $n,n'$ have at least three different common
+neighbours $a$, by Cauchy--Schwarz in $a$. For $d=n'/n$
+compare \eqref{eq:affpoly} at $t,dt$ for these neighbours.
+Equality at three points gives $R_d v_s=d^s v_s$ for all
+three $s$, by interpolation. The subgroup defined by these
+equalities is large. Thus $v_s\in V_s$ and one hit gives
+$v\in V_1+V_0+V_{-1}$, a contradiction.
+
+If $v$ has a nonzero component $v_0$ in $V_0$, choose a large
+$H$ acting with the indicated eigenvalues on all its components.
+For a hit with $p/t,p'/t\in H$ the $V_0$ projection of the
+rationalized left side equals
+\[
+             2\left(\frac{p-t}{p+t}
+                  -\frac{p'-t}{p'+t}\right) R_p v_0 .
+\]
+This cannot equal a fixed vector for more than two values
+of $t$. Indeed the parenthesized function is nonconstant.
+If a hit exists, the projection of the right side onto the
+direct summand is defined since it belongs to the sum.
+The first vanishing test applies in both cases.
+
+We now have $v=v_++v_-$ with $v_\pm\in V_{\pm1}$. Choose a
+large $H$ giving their eigenvalues. We may subtract a scalar
+character $\eta_0\in L$ from $\lambda$ and choose affine
+characters $a_+,a_-\in B$ such that the new $\lambda$ satisfies
+\begin{equation}\label{eq:afflift}
+   \lambda(1)=a_++a_-,\qquad
+   R_h a_\pm=h^{\pm1}a_\pm\quad\text{in }B\otimes\Q
+                                      \quad(h\in H).
+\end{equation}
+Here $\pi a_\pm$ lift $v_\pm$. To check this, choose
+$h_0\in H\setminus\{1\}$ and project $\pi\lambda(1)$ onto
+the two eigenspaces using rational linear combinations of the
+identity and $R_{h_0}$. These combinations lift to actual
+elements of $M$ using the rational arguments of $\lambda$.
+Any torsion discrepancy in their sum can be assigned to the
+first lift. Choose arbitrary constants in $B$. In $B\otimes\Q$
+adjust each lift by a scalar to make it an eigenvector of
+$R_{h_0}$. The error before adjustment is scalar and
+$1-h_0^{\pm1}$ is invertible in $\Q$. Every rationalized
+scalar lifts to a circle element by divisibility. The
+adjustment gives the eigenvalue for every $h\in H$ since
+the remaining error is a scalar eigenvector of $R_{h_0}$
+with eigenvalue different from one. Finally subtract a scalar
+character with the required value at one, giving
+\eqref{eq:afflift}. All scalar characters subtracted here
+or below will be restored in the return argument. They do
+not affect either frequency test.
+
+\subsection*{Torsion defects}
+
+For $r=M_1/N_1$ in lowest terms in $H$ put
+\begin{align*}
+  D_r^+&=(N_1 R_r-M_1)a_+,& D_r^-&=(M_1 R_r-N_1)a_-,\\
+  w_0&=a_+-a_-,&
+  L_r&=(R_r+1)\lambda((r-1)/(r+1))-(R_r-1)w_0 .
+\end{align*}
+Both $D_r^\pm$ are torsion, and the identity
+\begin{equation}\label{eq:affdef}
+       (M_1+N_1)L_r=2(-D_r^++D_r^-)
+\end{equation}
+shows that $L_r$ is torsion as well. The sum at actual
+arguments $m,n$ thus satisfies
+\begin{equation}\label{eq:affw}
+           W_{m,n}=(R_m-R_n)w_0+R_n L_r \qquad(r\in H).
+\end{equation}
+
+We claim that either the first vanishing test applies on a
+large subgroup of $H$, or, after restriction to a large
+subgroup, there is a fixed positive integer $K$ such that
+\begin{equation}\label{eq:affbounded}
+                   K D_r^+=K D_r^-=0
+\end{equation}
+there, including the scalar coordinates.
+
+First work with the projections in $M$. Denote by $P_+$ and
+$P_-$ the prime supports of the two projected families, that
+is, the sets of primes at which at least one of the projected
+defects in the respective family has a nonzero primary part.
+For $\ell\in P_+$ the $\ell$-part of $\pi D_r^+$ is nonzero
+for every $r\in H$ with $v_\ell(r)\ne0$. Indeed the two
+operators $N_1 R_r-M_1$ and $M_1 R_r-N_1$ are then invertible
+on the $\ell$-primary torsion. Up to a unit and an automorphism
+each has the form $1-\ell A$ for an endomorphism $A$, with
+inverse the geometric sum, finite on each element.
+Commuting the first operator with the corresponding operator
+of any other $s\in H$ proves the assertion. The second operator
+gives the same assertion for $P_-$.
+
+Here is a bound at a hit \eqref{eq:affhit} with
+$r=p'/t,\ h=p/p'$ and both $r,hr\in H$. From
+\eqref{eq:affw},
+\[
+             \pi R_t(L_{hr}-L_r)=w-\pi(R_p-R_{p'})w_0 .
+\]
+Consequently the orders of $\pi(L_{hr}-L_r)$ at all these
+hits divide a fixed integer, since the right side is fixed
+and torsion whenever a hit exists. Use the notation
+\[
+                  A_r=M_1 L_r+2D_r^+ .
+\]
+We show that at the hits each of
+\begin{equation}\label{eq:affhitbound}
+             \pi A_r,\qquad
+             N_1\pi D_r^+,\qquad M_1\pi D_r^-
+\end{equation}
+has order dividing a fixed positive integer, depending on
+$p,p',w$.
+
+Write $h=c/d$ in lowest terms. In \eqref{eq:affdef} for
+$hr$, use numerator and denominator $c M_1,d N_1$, which
+need not be coprime. The identity still holds with the
+corresponding unreduced defects. By commutation they are
+\[
+   c D_r^++N_1 R_r D_h^+,\qquad
+   d D_r^-+M_1 R_r D_h^- .
+\]
+Subtract $(c M_1+d N_1)L_r$ and use \eqref{eq:affdef}.
+This gives
+\[
+   (c M_1+d N_1)(L_{hr}-L_r)
+       =-(c-d)A_r
+           -2N_1 R_r D_h^+
+           +2M_1 R_r D_h^- .
+\]
+Since $c\ne d$, the first order bound follows. Next
+\[
+            (M_1+N_1)A_r=2(N_1D_r^++M_1D_r^-).
+\]
+The two summands are distinguished by the operators
+$dR_h-c$ and $cR_h-d$. Each operator applied to its own
+summand gives an element of bounded order by commutation
+with the defect operators of $r$. Applying these two operators
+to the last equality, after projection, bounds the orders of
+the two summands separately, since $c^2-d^2\ne0$.
+This proves \eqref{eq:affhitbound}.
+
+Suppose $P_+$ has divergent reciprocal sum. Outside $o(N^2)$
+pairs $a,n\in[N]$ there is a prime $\ell\in P_+$ dividing
+$a$ but not $n$, outside any prescribed finite exceptional
+set. Indeed for any finite list of those primes the limiting
+proportion avoiding them is the product of
+$1-1/\ell+1/\ell^2$, by the Chinese remainder theorem.
+Exclude the prime factors of $p,p'$ and of the bound in
+\eqref{eq:affhitbound}. At a hit this would give
+$\ell\mid M_1$ and $\ell\nmid N_1$, contradicting the bound
+on $N_1\pi D_r^+$. Thus \eqref{eq:affhit} has vanishing
+density as required. If $P_-$ has divergent reciprocal sum
+take $\ell\mid n$, $\ell\nmid a$ instead and use the last
+bound in \eqref{eq:affhitbound}.
+
+It remains to consider $P=P_+\cup P_-$ of finite reciprocal
+sum. Restrict $H$ to the large subgroup $H'$ of elements
+unit at every prime of $P$. For each positive integer $B_0$
+the elements of $H'$ satisfying
+\[
+                   B_0\pi D_r^+=B_0\pi D_r^-=0
+\]
+form a subgroup. Indeed at each $\ell\in P$ divide the
+respective defects by $N_1,M_1$ on $\ell$-primary torsion.
+Writing the results as $C_r^\pm$, the identities are
+\begin{equation}\label{eq:afftwist}
+          C_{rs}^\pm=R_r C_s^\pm+s^{\pm1} C_r^\pm.
+\end{equation}
+They follow by expansion, or in the localization allowing
+division by every integer prime to $\ell$. Outside $P$ the
+projections already vanish. If none of these subgroups is
+large, the first vanishing test applies on $H'$. Indeed
+at a hit with $r,hr\in H'$ we may remove the factors $N_1,M_1$
+in \eqref{eq:affhitbound}, since they are units at all primes
+of $P$. Such $r=p'a/n$ must lie in one fixed subgroup which
+is not large. This event has density zero by domination on
+$[p'N]^2$.
+
+Otherwise restrict to a large subgroup with one such $B_0$.
+Fix $h=c/d\ne1$ in that subgroup. Both $B_0D_r^\pm$ are scalar.
+For the plus sign use
+\[
+   (d R_h-c)D_r^+=(N_1 R_r-M_1)D_h^+.
+\]
+After multiplication by $B_0$ the left side is
+$(d-c)B_0D_r^+$, and the right side has uniformly bounded
+order. The other sign is identical with $c,d$ interchanged
+in the first operator and $M_1,N_1$ interchanged in the
+second. We obtain \eqref{eq:affbounded}. From now on use $H$
+for this final large subgroup.
+
+\subsection*{Small primes and a genuine cocycle}
+
+Fix $h=c/d\ne1$ in $H$ as above. Put
+\[
+             A=K(dR_h-c)(cR_h-d),\qquad
+                       k_0=-K(c-d)^2 .
+\]
+The endomorphism $A$ of $B$ kills $a_+,a_-$ by
+\eqref{eq:affbounded} and acts on scalars by the nonzero
+integer $k_0$. Choose an integer $J$ so large that all primes
+dividing $2K k_0$ are at most $J$. Further restrict $H$ by
+requiring $r$ to be a unit at these primes and sufficiently
+close to one there, imposing the same conditions at all primes
+through $J$. The restriction is large since these requirements
+hold identically on sufficiently late grids.
+
+For each $\ell\le J$ denote the $\ell$-primary parts of
+$D_r^+/N_1,D_r^-/M_1$ by $C_{r,\ell}^+,C_{r,\ell}^-$,
+this time including scalar coordinates. They are killed by
+$K$. We impose sufficient congruences that $r^{\pm1}$ acts as
+one on these groups and multiplication by $u$ acts as zero.
+It suffices to require $v_\ell(r-1)\ge v_\ell(K)+2$ for
+each $\ell\le J$. Then
+\begin{equation}\label{eq:affcoc}
+      (L_r)_\ell=-C_{r,\ell}^++C_{r,\ell}^- ,
+      \qquad
+      C_r=\sum_{\ell\le J}(L_r)_\ell,\qquad
+      C_{rs}=R_r C_s+C_r.
+\end{equation}
+For the first equality work in the localization at $\ell$.
+There $\lambda(u)=u(a_++a_-)$ since $u$ is $\ell$-integral.
+Substitution into $L_r$ gives
+$(u-1)C_{r,\ell}^++(u+1)C_{r,\ell}^-$, as claimed.
+The cocycle identity follows from \eqref{eq:afftwist}.
+The localization preserves $\ell$-primary torsion and kills
+all other primary torsion, so the stated equalities hold in
+$B$. These congruences handle $\ell=2$ as well.
+
+\subsection*{Scalar shifts at all remaining primes}
+
+At every prime $\ell>J$ define
+\[
+                        x_\ell=A\lambda(1/\ell)\in B[\ell].
+\]
+Here $B[\ell]$ denotes the subgroup killed by $\ell$.
+In fact $\ell x_\ell=A(a_++a_-)=0$. When
+$(1+R_r)x_\ell$ is scalar for some $r\in H$, this scalar
+has the same value for all such $r$. To see this apply
+$1+R_s$ and interchange $r,s$. The two doubled values
+coincide by commutativity, and $\ell$ is odd. We may therefore
+choose a scalar character $\eta_1\in L$, vanishing at one,
+such that after replacing $\lambda$ by $\lambda-\eta_1$,
+\begin{equation}\label{eq:affflip}
+   (1+R_r)x_\ell\text{ scalar}\quad\Longrightarrow\quad
+   (1+R_r)x_\ell=0\qquad(r\in H,\ \ell>J).
+\end{equation}
+Indeed the change in the scalar is $-2k_0\eta_1(1/\ell)$.
+Choose $\eta_1(1/\ell)\in\mathbb T[\ell]$ accordingly,
+using zero if there are no such $r$. These choices extend
+independently to a character of $\Q/\Z$, for example by
+successive roots on the primary groups. Set it to zero
+on primary groups through $J$. The value at one and all
+the defects are unchanged. In particular the conclusion
+\eqref{eq:affcoc} is unchanged.
+
+Apart from a set of vanishing successive probability, all
+prime factors of $(m+n)/2$ exceed $j$ and occur to exponent
+one. Indeed for $j$ sufficiently large the small primes are
+excluded by the progressions, and counting at each prime
+square above $j$ costs $O(\sum_{\ell>j}\ell^{-2})+o_j(1)$
+as $N\to\infty$ at fixed $j$. For these samples with
+$r\in H$, put $B_r=L_r-C_r$. By \eqref{eq:affdef} and
+\eqref{eq:affbounded} each nonzero primary part of $B_r$
+is killed by its prime $\ell$, which divides $M_1+N_1$
+and exceeds $j$ for $j\ge J$. We claim that each such part
+has nonzero projection to $M$.
+
+Indeed $A L_r=(1+R_r)A\lambda(u)$, where
+$A\lambda$ vanishes on integers. Its $\ell$-primary part
+is a nonzero integer multiple modulo $\ell$ of
+$(1+R_r)x_\ell$, since the reduced denominator of $u$
+contains $\ell$ exactly once. If $(L_r)_\ell$ is scalar,
+this implies $(1+R_r)x_\ell$ is scalar. By \eqref{eq:affflip}
+it vanishes. Thus $k_0(L_r)_\ell=0$, which forces
+$(L_r)_\ell=0$ as $\ell\nmid k_0$. This proves the claim.
+
+Consequently for the original label we have, on the good
+samples with $r\in H$,
+\begin{equation}\label{eq:affnormal}
+  W_{m,n}=2\eta(u)+(R_m-R_n)w_0+R_n C_r+R_n B_r ,
+                       \qquad \eta=\eta_0+\eta_1 .
+\end{equation}
+The part of any test supported where $B_r\ne0$ vanishes in
+successive mean, even with arbitrary arrays $f_m,g_n$ and
+arbitrary sample weights. To see this apply \eqref{eq:affrect}.
+In each rectangle a prime $\ell>j$ dividing only one of the
+four sums cannot cancel the nonzero projected $\ell$-part of
+that edge's $R_n B_r$ with any other part. The
+$(R_m-R_n)w_0$ terms cancel identically and $C_r$ is supported
+at primes at most $J$. The probability of two sums sharing a
+prime above $j$ is $O(\sum_{\ell>j}\ell^{-2})+o_j(1)$.
+Indeed for a fixed pair of distinct sums their residue tests
+are asymptotically independent at every fixed such prime.
+Uniformly in $N$ one
+has a bound $O_j(1/\ell^2)$ by conditioning on the shared
+variable if any and counting two progressions, as the prime
+is at most $4N$. Dominated convergence gives the estimate.
+This proves the asserted cancellation.
+
+\subsection*{Proof of Theorem~\ref{thm:disumaff}}
+
+Choose a nonnegative continuous function $\rho$ supported
+inside $U$ with nonnegative summable Fourier coefficients
+and constant coefficient $\kappa>0$. For instance convolve
+a nonnegative continuous bump near zero with its reflection.
+Take a finite Fourier truncation with uniform error less than
+$\kappa/4$. For each nonconstant term apply the preceding
+analysis to its single label. Intersect $H_0$ and the finitely
+many large subgroups required, using the resulting $H$ for all
+terms. The tests discarded by \eqref{eq:affhit} still vanish
+on this subgroup, and the other terms have the form
+\eqref{eq:affnormal} with their own data.
+
+For each of the latter terms adjoin a probability-preserving
+extension which makes $C_r$ a difference for $r\in H$. For
+completeness choose representatives $s(c)$ of $c\in D/H$,
+with $s(H)=1$. Use independent Haar coordinates
+$(t_c)_{c\in D/H}\in\mathbb T^{D/H}$ and let the transformation
+at $d\in D$ replace the coordinate at $c$ by
+\[
+            t_{dc}+
+             C_{d s(c)/s(dc)}\big(z(S_{s(dc)} x)\big).
+\]
+This is a permutation and translation of Haar coordinates over
+$S_d x$. Its action law follows from \eqref{eq:affcoc}, since
+for two successive transformations the two subgroup arguments
+multiply and the base arguments are related by the first
+subgroup transformation. In particular for $r\in H$ the
+coordinate $t_H$ changes by $C_r(z(x))$. Take the product of
+the finitely many such extensions over $X$ and continue using
+$S_d$ for the maps there. If
+\[
+                      F(x)=w_0(z(x))+t_H
+\]
+for one term, its two terms $(R_m-R_n)w_0+R_n C_r$ evaluated
+on $z(x)$ equal $F(S_m x)-F(S_n x)$ when $m/n\in H$.
+
+Inside the inverse image of the original $C$, take a fixed
+measurable $C'$ of positive measure where each of the finitely
+many $F$ has oscillation below $1/32$ in the circle. Use the
+nonnegative weight
+\[
+     W=\one_{C'}(S_m x)\one_{C'}(S_n x)
+                       \one_H(r)\,\omega\big((2\eta(u))_\eta\big),
+\]
+where $\omega$ is continuous between zero and one, positive
+at zero and supported where every displayed scalar has norm
+below $1/32$. The vector uses all the scalar characters in
+\eqref{eq:affnormal}. If the list is empty take $\omega=1$.
+
+This weight has a positive successive lower mean. Indeed in its
+mean we can replace $\omega$ by its integral over the closed
+subgroup of the torus annihilated by the combinations with
+$\sum_\eta k_\eta\eta\in E_1$. This integral is positive by
+continuity at zero. For such combinations use \eqref{eq:digood},
+and for all others apply \eqref{eq:dibad} pointwise in the
+extended $x$. The factor $\one_H(r)$ can be included by
+integrating $\chi(m)\overline{\chi(n)}$ against Haar measure on
+$\widehat{D/H}$. Uniform trigonometric approximation proves the
+replacement. Without $\omega$, summing the squares of the
+conditional grid averages indexed by the coset of $m$ gives
+the lower bound
+$\mu(C')^2\Pr\{r\in H\}$ by Cauchy--Schwarz, writing $\mu$
+also for the extended law.
+
+Finally evaluate the mean of $W\rho(V_{m,n})$ by the finite
+Fourier truncation. All discarded terms have vanishing mean
+by \eqref{eq:affdiscard}, since the two inputs are fixed
+translates on the extension. For every remaining term its
+exceptional samples and the part with $B_r\ne0$ have
+vanishing contribution by the rectangle argument. Where
+$B_r=0$ its real part is nonnegative on the support of $W$
+by \eqref{eq:affnormal} and the two oscillation bounds.
+The constant term gives $\kappa$ times the mean of $W$, and
+the truncation costs at most $\kappa/4$ times that mean.
+Thus the weighted mean has positive successive lower bound.
+Since $W\le1$ and $\rho$ is bounded and supported inside $U$,
+projection to the original system gives the theorem.
+\qed
+% Verification worker, 2026-12-30 13:03 UTC.
+% Alternative to 188-affine-diagonal after 187-affine-sums.tex.
+% Uses the class-colouring observation of squares-diagonal-marginals.
+\section{Local coincidences and the fourfold projection}
+\label{sec:dilocal}
+
+Let $X,Y$ be as in Section 1, with translations fixing $Y$.
+Assume the spectral support hypothesis \eqref{eq:diclasses}
+with any countable additive group $\mathcal L$ of labels.
+We allow arbitrary coincidences of the labels modulo $E_1$,
+possibly on different subsets of $Y$.
+
+\begin{theorem}\label{thm:dilocal}
+Suppose that for each finite list from $\mathcal L$ the
+sum-phase conclusion \eqref{eq:dicell} holds on every
+probability-preserving dilation extension of $X$. Then the
+diagonal return \eqref{eq:diret} holds for every finite
+measurable colouring.
+\end{theorem}
+
+We prove this by marking the countably many classes above
+each base point with independent colours. A single return of
+the marks rules out every unwanted coincidence in a finite
+list. Projecting the entire fourfold product retains a sum
+of approximate squares, including a contribution from the
+zero class.
+
+\begin{proof}
+For measurable labels $\xi:Y\to L$ use the fibre spectral
+spaces $V_\xi$ and the projection $P$ as in Section 3.
+The class test \eqref{eq:diclass} and the multiplication rule
+remain true by the same arguments, and
+\[
+               P f=\one_{\{\xi(y)\in E_1\}}f
+                              \qquad(f\in V_\xi).
+\]
+Indeed this is the fibre spectral projection where the class
+is either exactly $E_1$ or disjoint from it. The bounded
+members of $V_\xi$ for $\xi\in\mathcal L$ have dense linear
+span in $L^2(X)$. To check this one can take the projections
+in list order, restricting each output to the $Y$-measurable
+set where its class differs from all preceding ones. These
+projections then have disjoint ranges and sum to the identity
+by the spectral support assumption.
+
+For a $k$-colouring let $B_c=\one_{\{F=c\}}$. We may assume
+$k\ge2$. Choose real approximants $G_c$ which are finite sums
+of bounded class functions, with $\sum_cG_c=1$,
+$\|G_c\|_\infty\le 2k$, and arbitrarily small total $L^1$
+error. Use the bounded approximations of Section 4 for the
+first $k-1$ functions and the complementary sum for the last.
+For ordered pairs $c,d$ write
+\[
+    q_{cd,u}=(G_c\circ T_u)(G_d\circ T_{-u})
+                   =\sum_{i\in I} q_{cd,u,i},
+           \qquad q_{cd,u,i}\in V_{\xi_i}.
+\]
+Use the product expansion with its fixed finite list
+$(\xi_i)_{i\in I}$, padding with zero terms to give one common
+list containing the zero label. All bounds here are uniform
+in $u$ at the chosen approximation.
+
+Write $h_{cd,u}$ for the analogous products with $B_c,B_d$.
+By the change of variable in Section 4 the desired probability
+is the integral of the nonnegative function
+\begin{equation}\label{eq:dilocalintegrand}
+   P\left(\sum_{c,d}(h_{cd,u}\circ S_m)
+                              (h_{cd,-u}\circ S_n)\right).
+\end{equation}
+The pointwise error from replacing $h$ by $q$ is at most
+\begin{equation}\label{eq:dilocalerror}
+              D_0(S_m x)+D_0(S_n x)+e_{m,n}(x)
+\end{equation}
+with $D_0\ge0$ of integral below $1/(32k^2)$, $e_{m,n}\ge0$
+and $\E_{m,n}\int e_{m,n}\to0$ in successive limits. Indeed
+telescope the products of four factors and use positivity of
+$P$. Each term costs at most $(2k)^3$ times
+$(P|B_c-G_c|)\circ T_{\pm u}\circ S_l$, with $l=m$ or $n$,
+by equivariance of $P$. Remove the translation in mean by
+\eqref{eq:diclass} at label zero. One can thus take
+$D_0=2k(2k)^3\sum_c P|B_c-G_c|$ and choose the original
+approximations accordingly. This precedes all choices of cells.
+
+\subsection*{A dilation extension for marking the classes}
+
+At $y$ form the countable set
+\[
+       \mathcal C(y)=\{d\,\xi_i(S_d y)+E_1:
+                                      d\in D,\ i\in I\}.
+\]
+It contains the zero class. Multiplication by $l$ is a
+bijection from $\mathcal C(S_l y)$ to $\mathcal C(y)$.
+Adjoin to $X$ independent uniform marks from $\{1,\ldots,|I|\}$
+on these classes, conditionally on $x$. Under $S_l$ the mark
+at $c\in\mathcal C(S_l y)$ is transported from $lc$.
+This is a probability-preserving extension by the bijection
+and multiplication laws. For measurability one need only use
+the countable list of indices $(d,i)$ and repeat each mark
+at every occurrence of the same class. Equality is Borel
+because $E_1$ is Borel, so the product law can be assigned
+on first occurrences in a fixed enumeration.
+
+For $l=m,n$ put $x_l=S_l x$ and $y_l=S_l y$, using the
+same notation on the extension. On any cell where the tuple
+of marks of the local list $(\xi_i)_{i\in I}$ is fixed and
+distinguishes its distinct classes, the partition of $I$
+by local class is fixed. The event that the marks distinguish
+the classes has positive conditional probability over each
+$x$. If both $x_m,x_n$ belong to one
+such cell, then
+\begin{equation}\label{eq:dilocalmatch}
+ m\xi_i(y_m)-n\xi_{i'}(y_n)\in E_1
+           \quad\Longrightarrow\quad
+      i,i'\text{ belong to the same local block}.
+\end{equation}
+Indeed the two marks agree by transport from the same class
+at $y$. Within the common tuple this means equality of the
+two local classes. All uses of $P$ here are on the original
+system, with the resulting identities pulled back afterwards.
+
+\subsection*{The surviving terms}
+
+For a block $A$ write $q_{cd,u,A}=\sum_{i\in A}q_{cd,u,i}$.
+At a return of the marked cell, the approximating expression
+in \eqref{eq:dilocalintegrand} is exactly
+\begin{equation}\label{eq:dilocalsum}
+       \sum_{c,d}\sum_{A\in\mathcal I}
+                  q_{cd,u,A}(x_m)
+                         \overline{q_{cd,-u,A}(x_n)} .
+\end{equation}
+Here $\mathcal I$ is the sublist of blocks whose two dilated
+classes coincide as on the left of \eqref{eq:dilocalmatch}.
+Indeed we may conjugate the second $q$ before expansion
+since it is real before splitting. The resulting term
+belongs to the class indexed by
+$m\xi_i(y_m)-n\xi_{i'}(y_n)$ by the affine law. Projection
+onto $P$ keeps precisely the indicated coincidences, and
+the coincidence test is constant within each pair of blocks.
+The zero block $A_0$ is always retained. At $x_m$,
+\[
+                \sum_{c,d}q_{cd,u,A_0}(x_m)=1 ,
+\]
+by applying $P$ to $\sum_{c,d}q_{cd,u}=1$.
+
+The class test \eqref{eq:diclass} gives, for each $i$,
+\[
+          q_{cd,\pm u,i}(x)
+              =\sum_l A_{cd,i,l}(x)e(\pm\zeta_l(y)(u))
+                    +o(1)
+\]
+in successive mean $L^1$, using fixed bounded coefficients
+and a fixed finite list of difference labels from $\mathcal L$.
+This follows by expanding the products, applying the class test
+to each individual input before multiplying. The coefficients
+need not be $P$-measurable.
+
+Choose a positive-measure cell inside
+$\{D_0<1/(16k^2)\}$ with a fixed distinguishing tuple as
+above and with sufficiently small oscillations of all these
+coefficients. This is possible by the mark law and finite
+partitions of the bounded coefficient ranges. By hypothesis
+we have a simultaneous return to this cell and small sum
+phases for the list $(\zeta_l)$ with positive successive lower
+probability. By invariance and Markov's inequality we can also
+require all the approximation errors at $x_m,x_n$ to be as
+small as desired outside vanishing probability. Consequently
+the two factors in each summand of \eqref{eq:dilocalsum} are
+arbitrarily close before conjugation. By finiteness and the
+uniform bounds we can require the real part of this sum to be
+within $1/(4k^2)$ of the sum of squared moduli of the first
+factors. The latter is at least $1/k^2$ from $A_0$ alone,
+by Cauchy--Schwarz. Using \eqref{eq:dilocalerror} and discarding
+the vanishing exceptional sets gives a lower bound of
+$1/(2k^2)$ for \eqref{eq:dilocalintegrand} on this event.
+Elsewhere it is nonnegative. Projection of the law to $X$
+gives the result.
+\end{proof}
+
+\subsection*{A combined criterion}
+
+\begin{corollary}\label{cor:diafflocal}
+Suppose $Y$ has the Haar factor $Z$ with arbitrary affine
+automorphisms as in Theorem~\ref{thm:disumaff}. If on almost
+every $X_y$ the translation spectrum is carried by
+\[
+             \bigcup_i \big(\phi_i(z(y))+\eta_i+E_1\big)
+\]
+for a countable list of continuous homomorphisms $\phi_i:Z\to L$
+and constants $\eta_i\in L$, then \eqref{eq:diret} holds
+for every finite measurable colouring.
+\end{corollary}
+
+\begin{proof}
+Take the countable additive group generated by these labels.
+The required sum-phase conclusion holds on every dilation
+extension by Theorem~\ref{thm:disumaff}.
+\end{proof}
+
+More generally one may use a countable additive group
+$\mathcal L$ of measurable labels as in Theorem~\ref{thm:dilocal}.
+Suppose for each label there is a countable partition of $Y$
+on each part of which the label agrees modulo $E_1$ with a
+label of one of three types. The choice can depend on the part.
+\begin{enumerate}
+\item An affine label on the same $Z$.
+\item A globally defined label passing the square test of
+Section 1 with at least one square.
+\item A dilation-invariant label on $Y$.
+\end{enumerate}
+Then \eqref{eq:diret} still holds.
+
+To verify the sum-phase condition, use the proof of
+Theorem~\ref{thm:disumaff}. Fix the finite Fourier truncation
+there before refining the return cell. For each Fourier term
+use the partition of the corresponding integral combination,
+restricting the cell to a positive-measure subcell on which
+all the choices are fixed. For an invariant label separate
+out the at most countably many cosets of $E_1$ having positive
+mass under its law and refine the cell accordingly. On an
+atom use a constant representative of the class, an affine
+label. On the remainder we have an invariant label with
+diffuse class law on its invariant domain. All the changes
+by $E_1$ cost vanishing mean error by \eqref{eq:digood}
+on the indicated sets.
+
+Apply the affine analysis to the terms of the first kind.
+Discard the other terms on the final extension as follows.
+The subgroup indicator is incorporated by integrating
+characters of $D/H$. Approximate the scalar weight $\omega$
+uniformly by trigonometric polynomials. Its terms add only
+a fixed scalar character to the tested label. Such an addition
+disappears at the first relative square, so \eqref{eq:diphas}
+applies to the second kind with $b=0$. For the invariant
+remainder, each scalar addition still gives a class outside
+$E_1$ almost surely on that invariant domain. Apply
+\eqref{eq:dibad} pointwise there. This proves the required
+sum-phase return and completes the combined criterion.
 \end{document}

@@ -1,6 +1,6 @@
 # Files saved on 2026-12-30 UTC
 
-The 508 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
+The 511 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
 Each directory identifies the research role. The two retrospective notes concern the previous day.
 
 ## 02:00 UTC
@@ -563,6 +563,14 @@ Each directory identifies the research role. The two retrospective notes concern
 | 12:56:04 | [`lead/di-phases.tex`](lead/di-phases.tex) | 4582 |
 | 12:56:27 | [`lead/di-rows.tex`](lead/di-rows.tex) | 3450 |
 | 12:56:51 | [`lead/di-examples.tex`](lead/di-examples.tex) | 6487 |
-| 12:57:05 | [`verification/187-affine-sums.tex`](verification/187-affine-sums.tex) | 12729 |
-| 12:57:12 | [`lead/di-intro.tex`](lead/di-intro.tex) | 6770 |
+
+## 13:00 UTC
+
+| Last save | File | Bytes |
+| --- | --- | ---: |
+| 13:00:02 | [`simplification/squares-diagonal-marginals.tex`](simplification/squares-diagonal-marginals.tex) | 10504 |
+| 13:01:10 | [`verification/188-affine-diagonal.tex`](verification/188-affine-diagonal.tex) | 7558 |
+| 13:02:17 | [`verification/187-affine-sums.tex`](verification/187-affine-sums.tex) | 24082 |
+| 13:04:35 | [`verification/189-local-diagonal.tex`](verification/189-local-diagonal.tex) | 10518 |
+| 13:06:56 | [`lead/di-intro.tex`](lead/di-intro.tex) | 7302 |
 
