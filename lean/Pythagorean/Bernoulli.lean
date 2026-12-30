@@ -70,7 +70,7 @@ theorem mean_bit (i : I) (t : ℝ) (f : Sample I → ℝ)
         intro ω _
         unfold g
         rw [mass_flip,h,neg_mul]
-      _ = _ := sum_neg_distrib
+      _ = _ := sum_neg_distrib g
   have hz : (∑ ω, g ω) = 0 := by linarith
   apply sub_eq_zero.mp
   unfold mean

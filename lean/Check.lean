@@ -337,3 +337,11 @@ run_cmd do
 #print axioms Pythagorean.Recovery.ThreeWay.unscale
 #print axioms Pythagorean.Recovery.Diffuse.select
 #print axioms Pythagorean.Recovery.sepOn.separated
+#print axioms Pythagorean.Recovery.simultaneous_dual
+#print axioms Pythagorean.Recovery.large_rank
+#print axioms Pythagorean.Recovery.BoundedExponent.finite
+#print axioms Pythagorean.Recovery.Diffuse.small
+#print axioms Pythagorean.Recovery.ProjectiveAction.recover
+#print axioms Pythagorean.Recovery.ProjectiveAction.translate_equation
+#print axioms Pythagorean.Recovery.ProjectiveAction.rows_at
+#print axioms Pythagorean.partitionRegular_of_fields

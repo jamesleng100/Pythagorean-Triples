@@ -51,6 +51,9 @@ jobs:
       - name: Check the conditional representation and arithmetic reductions
         working-directory: lean
         run: lake build Pythagorean.LabelExtension Pythagorean.Stabilizer && lake env lean CheckModes.lean
+      - name: Check the reduction to projective and field inputs
+        working-directory: lean
+        run: lake build Pythagorean.FieldCriterion && lake env lean CheckFields.lean
       - name: Build the Lean library
         working-directory: lean
         run: lake build

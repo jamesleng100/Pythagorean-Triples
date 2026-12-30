@@ -139,3 +139,8 @@ import Pythagorean.SmallRank
 import Pythagorean.TripleRecovery
 import Pythagorean.ThreeWay
 import Pythagorean.Separated
+import Pythagorean.LargeRank
+import Pythagorean.LocalRank
+import Pythagorean.ProjectiveAction
+import Pythagorean.ProjectiveRows
+import Pythagorean.FieldCriterion
