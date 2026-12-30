@@ -1,0 +1,135 @@
+% 2026-12-30. Uniform comparison and a positive definite test modulo sparse sets.
+\section{Uniform control from a limiting pair}
+
+Fix a compact interval $I$ of positive length in
+$(0,\infty)$. Write $\E_{NI}$ for the average on its
+integer dilate. We need a uniform form of the elementary
+mean-square comparison for integer ratios.
+
+\begin{lemma}\label{lem:clvar}
+For any unitary action $T$ of the positive rationals
+and any unit vector $v$,
+\[
+ \sup_N\E_{m,n\in[N]}\|T_m v-T_n v\|^2
+ \ \ll_I\
+ \lim_{N\to\infty}\E_{m,n\in NI}\|T_m v-T_n v\|^2 .
+\]
+The limit exists. The same assertions hold with inverse
+times, without changing either value.
+\end{lemma}
+
+\begin{proof}
+By the spectral theorem it suffices to compare
+$1-|\E_{[N]}\chi|^2$ for a multiplicative character
+$\chi$ to its limiting counterpart on $NI$.
+By Hal\'asz's mean value theorem the latter is one
+unless
+\[
+       \chi(p)=p^{it}\exp(i\theta_p),\qquad
+       -\pi<\theta_p\le\pi,\qquad
+       \sum_p\theta_p^2/p<\infty
+\]
+for some real $t$. In this case the limiting squared
+modulus on $NI$ is
+\begin{equation}\label{eq:clmult}
+      |\E_{x\in I} x^{it}|^2
+        \prod_p\left|\frac{1-1/p}{1-\exp(i\theta_p)/p}
+                                                      \right|^2 .
+\end{equation}
+The first average uses normalized Lebesgue measure.
+Indeed for finitely many primes use the joint limiting
+law of the real coordinate and the independent geometric
+valuations. The error in the phases for two independent
+samples from omitted primes has mean square at most a
+constant times their sum of $\theta_p^2/p$, by the
+additive variance estimate of \pc, Section 6. To recall
+the estimate for $[N]$, write each valuation as a sum of
+divisibility indicators. For powers $p^a\le\sqrt N$
+centre by $p^{-a}$. Cross terms from distinct primes
+cost $O(1/N)$ before weights, hence in total
+$O(\sum_p\theta_p^2/p)$ by Cauchy--Schwarz with weights
+$p^{-a}$ and $\sum_{p^a\le\sqrt N}p^a=O(N)$.
+Powers of the same prime cost $O(\theta_p^2/p)$ together.
+For powers larger than $\sqrt N$ use no centering.
+Only one prime can then contribute at a time and the
+same one-prime bound applies. The estimate for $NI$
+follows by domination for the difference of two samples.
+
+One minus \eqref{eq:clmult} is bounded below by a
+constant depending on $I$ times
+$\min(1,t^2+\sum_p\theta_p^2/p)$. For the real factor
+use the positive variance of $\log x$ near $t=0$,
+strict inequality away from zero and decay at infinity.
+For the product use
+$|1-\exp(i\theta_p)/p|^2=(1-1/p)^2+2(1-\cos\theta_p)/p$.
+The same expression up to an absolute factor bounds
+$1-|\E_{[N]}\chi|^2$ from above uniformly in $N$ by
+the variance estimate and the bounded second moment
+of $\log(m/N)$. Integrate the comparison and use
+bounded convergence.
+\end{proof}
+
+Use the compact group $P=\prod_p\mathbb F_p$ and
+\[
+ d_J(z)=\sum_{p>J}\frac{\one_{\{z_p\ne0\}}}{p},\qquad
+             P_0=\{z\in P:d_0(z)<\infty\}.
+\]
+A variable $F:Y\to P$ is evaluated at $F_m=F\circ S_m$.
+
+\begin{lemma}\label{lem:cltight}
+Let $\Gamma\subset P$ be a countable subgroup. Suppose
+some limit of $(F_{1/m},F_{1/n})$ for $m,n\in NI$
+gives full mass to differences in $\Gamma+P_0$.
+For any $\epsilon>0$ there are a finite $D\subset\Gamma$
+and an integer $J$ such that uniformly for all $N$,
+\[
+    \Pr_{m,n\in[N],y}
+      \left\{\min_{d\in D}d_J(F_m-F_n-d)>\epsilon\right\}
+        <\epsilon .
+\]
+\end{lemma}
+
+\begin{proof}
+On any finite prime interval $J<p\le M$ take
+$k_{J,M}(z)=\exp(-\sum_{J<p\le M}\one_{\{z_p\ne0\}}/p)$.
+It is positive definite, by multiplying convex combinations
+of the constant one and the point mass at zero on each
+finite group. For a nonempty finite list $B\subset\Gamma$
+of distinct representatives in $\Gamma/(\Gamma\cap P_0)$
+form
+\[
+   \phi_{J,M}(z)=
+        \frac{\sum_{b,b'\in B} k_{J,M}(z+b-b')}
+             {\sum_{b,b'\in B} k_{J,M}(b-b')}.
+\]
+This is positive definite with value one at zero, by
+translating and summing the representing vectors.
+It is real and between zero and one. Apply
+Lemma~\ref{lem:clvar} to the vector field representing
+$\phi_{J,M}$ at $F(y)$, in the Hilbert space of
+square-integrable fields with the action on $y$.
+With $Z$ denoting the difference under the hypothesized
+limit, continuity of the finite tests gives
+\[
+ \sup_N \E_{[N]^2,y}(1-\phi_{J,M}(F_m-F_n))
+                  \ll_I \E(1-\phi_{J,M}(Z)).
+\]
+Let $M\to\infty$ at each $N$, using bounded convergence.
+The denominator tends to $|B|$, and in the numerator
+the surviving pairs must have $z+b-b'\in P_0$.
+Write $\phi_J$ for this limit. At most $|B|$ terms
+survive and hence
+\[
+              \phi_J(z)\le
+          \exp\big(-\min_{d\in B-B}d_J(z-d)\big).
+\]
+As $J\to\infty$, for $z\in\Gamma+P_0$ the value tends
+to the normalized overlap of the image of $B$ in the
+quotient with its translate by the class of $z$.
+Take representatives of a F{\o}lner set in this countable
+abelian group large enough that the expected overlap
+for $Z$ is arbitrarily close to one. This uses only
+a countable list of classes, tested by Borel differences.
+Now take $J$ sufficiently large. The last bound and
+Markov's inequality prove the lemma with $D=B-B$.
+\end{proof}

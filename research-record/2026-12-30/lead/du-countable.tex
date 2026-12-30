@@ -1,0 +1,140 @@
+% 2026-12-30. Countable support. Uses the rectangle identity in verification notes 287--288.
+\subsection*{Countable support forces an exact identity}
+\label{sec:dufinite}
+
+Write $\xi_d=\xi\circ S_d$. The distribution in the
+following result includes the original variable $y$.
+\begin{theorem}\label{thm:dufinite}
+If along a subsequence of squares $m,n\in[N]$ the
+laws on $L$ of
+\[
+             H_\xi(m,n)=\frac{m\xi_m-n\xi_n}{m+n}
+\]
+converge to a probability carried by a countable set,
+then $\xi_d=d^{-1}\xi$ almost surely for every positive
+rational $d$. In particular $H_\xi(m,n)=0$ identically.
+\end{theorem}
+
+\begin{proof}
+Let $G$ be the countable rational span of a supporting
+set. Write $a_s=\xi_{1/s}$ for $s>0$ rational. For
+positive rationals $B,C$ the variable
+\[
+            E(B,C)=\frac{B a_C-C a_B}{B+C}
+\]
+has the law of $H_\xi(B,C)$ by the common change
+$S_{1/(BC)}$. Use finitely many rational linear forms
+in two integer variables. Take the variables uniformly
+in an $N$-dilate of a small fixed compact rectangle
+with interior where the required forms are positive.
+For each independent pair $B,C$ of these forms,
+$E(B,C)$ belongs to $G$ almost surely in every
+subsequential joint limit along the given subsequence.
+In fact clear all fixed denominators, choosing the
+rectangle small enough that the resulting pairs are
+in $[N]^2$. Each pair runs injectively through
+$\gg N^2$ such samples. Common scaling preserves the
+law of $H_\xi$, so the marginal limit is dominated
+by a fixed multiple of the given limiting measure.
+This argument uses domination of measures tested on
+nonnegative continuous functions. It works even when
+$G$ is dense. Pass to joint limits by compactness.
+All identities passed to the limit below have fixed
+rational coefficients.
+
+Take independent forms $B,D$ and finitely many rows
+$B_i=B+iD$ with fixed distinct rational indices.
+Choose two distinct large integers $j,j'$ with
+$C_j=-B+jD$ and $C_{j'}=-B+j'D$ positive on the
+rectangle, where $D$ and the rows are positive.
+Each row and column are independent. At the samples
+\[
+   (i+j)E(B_i,C_j)=(B/D+i)a_{C_j}+(B/D-j)a_{B_i}.
+\]
+Take the rectangle difference in $i,i'$ and $j,j'$.
+The variable coefficient $B/D$ cancels, so in the
+joint limit
+\[
+          a_{B_i}-a_{B_{i'}}
+                 \equiv (i-i')\frac{a_{C_j}-a_{C_{j'}}}{j-j'}
+                                                         \pmod G .
+\]
+The congruence means just that a Borel difference lies in
+$G$. In particular the rows are affine in $i$ modulo $G$.
+
+Now fix $s>0$ rational and take independent integer
+variables $R,W$ with $W>\max(2,s)R>0$ on the rectangle.
+For $t\in\{1,2,s\}$ use the preceding assertion on
+the three rows $tR,M_t,W$ with $M_t=(tR+W)/2$ and
+then on the rows $M_t=W/2+tR/2$ together. The requisite
+columns for all applications are positive on a common
+rectangle after choosing them sufficiently large and
+then scaling the rectangle down. We obtain
+\[
+   a_{tR}\equiv 2a_{M_t}-a_W\pmod G,\qquad
+   a_{sR}-(2-s)a_R-(s-1)a_{2R}\in G .
+\]
+The joint law of the $a_{tR}$ is exactly that of the
+$a_t$ at every sample, by the common action $S_{1/R}$.
+Hence the label
+\[
+                 \eta_s=a_s-(2-s)a_1-(s-1)a_2
+\]
+takes values in $G$ almost surely.
+
+The laws of $H_{\eta_s}$ along a further subsequence
+are also supported in the limit on $G$. Indeed take
+a joint limit of the three variables $H_{a_t}$ used in
+this combination. They all have the original marginal
+law in the limit, by commutation and invariance.
+We claim $\eta_s=0$. Otherwise some $c\ne0$ has
+$\Pr(\eta_s=c)=\delta>0$. On every square the event
+$(\eta_s)_m=(\eta_s)_n=c$ has probability at least
+$\delta^2$ by averaging the squared frequency and using
+stationarity. On this event
+\[
+             H_{\eta_s}(m,n)=\frac{m-n}{m+n}c .
+\]
+For each fixed $c\in L\setminus\{0\}$ the laws of
+$u c$, $u=(m-n)/(m+n)$, converge to a nonatomic
+law $\nu_c$. Off $E_1$ this follows from \hs,
+Theorem 1.1, at the pair $m,m+n$ for each nonzero
+frequency, using $u=2m/(m+n)-1$ and approximating
+the real parallelogram by rectangles. The limit
+is Haar. For $c=\pi(C)$ with $C\in\loc$, the limit
+is the law of
+\[
+                    \pi\left(\frac{U'-V'}{U'+V'} C\right)
+\]
+for independent uniform $U',V'$ on $[0,1]\times\whZ$.
+Indeed truncate outside finitely many primes, discarding
+a denominator divisible by an exceptional prime or by
+a square there, at cost bounded by tails of convergent
+sums. At the remaining places use convergence of
+the normalized real variables and residues. At one
+place $C$ is nonzero, and the ratio has a nonatomic
+law there independently of all other places. Since
+$\pi$ is injective on each single place, this proves
+the assertion.
+
+A subsequential limit of the measures restricted
+to the equal-value event would therefore have mass
+at least $\delta^2$, be supported on the countable
+set $G$ and be dominated by $\nu_c$. This is impossible.
+
+Thus $a_s=s\zeta+\gamma$ simultaneously for all
+$s>0$ rational, with $\zeta=a_2-a_1$ and
+$\gamma=2a_1-a_2$. Reindexing by $S_{1/t}$ shows
+$\zeta\circ S_{1/t}=t\zeta$ and $\gamma\circ S_{1/t}=\gamma$.
+It follows that $H_\xi=(m-n)\gamma/(m+n)$. By bounded
+convergence its limiting law is the mixture of the
+$\nu_c$ for nonzero values of $\gamma$, with the
+remaining mass at zero. Countable support requires
+$\gamma=0$ almost surely.
+\end{proof}
+
+Indeed $H_\xi(m,n)=Y_0+Y_1$ for $r=-n,\ s=m+n$.
+The square is a continuity window in the lattice limit,
+first cutting away $s/N$ near zero at arbitrarily small
+cost. Thus neither example above can be the law of an
+actual lattice limit on the full opposite-sign region.

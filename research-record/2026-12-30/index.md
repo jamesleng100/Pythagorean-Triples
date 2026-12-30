@@ -1,6 +1,6 @@
 # Files saved on 2026-12-30 UTC
 
-The 769 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
+The 805 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
 Each directory identifies the research role. The two retrospective notes concern the previous day.
 
 ## 02:00 UTC
@@ -825,12 +825,10 @@ Each directory identifies the research role. The two retrospective notes concern
 | 16:56:35 | [`simplification/squares-cycle-scaled.tex`](simplification/squares-cycle-scaled.tex) | 5268 |
 | 16:57:10 | [`verification/279-class-atoms.tex`](verification/279-class-atoms.tex) | 6113 |
 | 16:57:12 | [`simplification/squares-cycle-operators.tex`](simplification/squares-cycle-operators.tex) | 2614 |
-| 16:57:25 | [`lead/du-model.tex`](lead/du-model.tex) | 3632 |
 | 16:57:45 | [`verification/281-one-sided.tex`](verification/281-one-sided.tex) | 4595 |
 | 16:58:09 | [`simplification/squares-cycle-comparison.tex`](simplification/squares-cycle-comparison.tex) | 4281 |
 | 16:58:09 | [`simplification/squares-cycle-intro.tex`](simplification/squares-cycle-intro.tex) | 5754 |
 | 16:58:09 | [`simplification/squares-cycle-labels.tex`](simplification/squares-cycle-labels.tex) | 7680 |
-| 16:58:29 | [`simplification/README.md`](simplification/README.md) | 64896 |
 
 ## 17:00 UTC
 
@@ -848,7 +846,45 @@ Each directory identifies the research role. The two retrospective notes concern
 | 17:06:30 | [`lead/kp-intro.tex`](lead/kp-intro.tex) | 5138 |
 | 17:06:35 | [`simplification/squares-cycle-prime-boxes.tex`](simplification/squares-cycle-prime-boxes.tex) | 7165 |
 | 17:07:28 | [`lead/du-escape.tex`](lead/du-escape.tex) | 4583 |
-| 17:07:28 | [`lead/du-intro.tex`](lead/du-intro.tex) | 5626 |
-| 17:07:28 | [`simplification/squares-cycle-prime-descent.tex`](simplification/squares-cycle-prime-descent.tex) | 8139 |
-| 17:08:04 | [`simplification/squares-cycle-prime-application.tex`](simplification/squares-cycle-prime-application.tex) | 3851 |
+| 17:08:41 | [`simplification/squares-cycle-prime-application.tex`](simplification/squares-cycle-prime-application.tex) | 6537 |
+| 17:08:41 | [`simplification/squares-cycle-prime-descent.tex`](simplification/squares-cycle-prime-descent.tex) | 7960 |
+| 17:09:07 | [`verification/285-two-scalings-relative.md`](verification/285-two-scalings-relative.md) | 4054 |
+| 17:10:40 | [`verification/286-sparse-germ.tex`](verification/286-sparse-germ.tex) | 3690 |
+| 17:11:59 | [`lead/oi-intro.tex`](lead/oi-intro.tex) | 4207 |
+| 17:13:10 | [`verification/287-finite-lattice.tex`](verification/287-finite-lattice.tex) | 2596 |
+| 17:13:30 | [`lead/oi-array.tex`](lead/oi-array.tex) | 4780 |
+| 17:13:30 | [`lead/oi-filter.tex`](lead/oi-filter.tex) | 3139 |
+| 17:13:41 | [`verification/288-finite-lattice.tex`](verification/288-finite-lattice.tex) | 3302 |
+| 17:15:27 | [`lead/oi-tower.tex`](lead/oi-tower.tex) | 5032 |
+| 17:16:17 | [`lead/oi-pair.tex`](lead/oi-pair.tex) | 5940 |
+| 17:16:22 | [`simplification/squares-grid-sampling.tex`](simplification/squares-grid-sampling.tex) | 6805 |
+| 17:16:41 | [`simplification/squares-grid-boxes.tex`](simplification/squares-grid-boxes.tex) | 2592 |
+| 17:17:04 | [`lead/du-model.tex`](lead/du-model.tex) | 3581 |
+| 17:17:09 | [`simplification/squares-grid-path.tex`](simplification/squares-grid-path.tex) | 4120 |
+| 17:17:58 | [`simplification/squares-grid-joint.tex`](simplification/squares-grid-joint.tex) | 6644 |
+| 17:18:29 | [`simplification/squares-grid-comparison.tex`](simplification/squares-grid-comparison.tex) | 3936 |
+| 17:19:18 | [`simplification/squares-grid-cycle.tex`](simplification/squares-grid-cycle.tex) | 5868 |
+| 17:19:23 | [`lead/du-countable.tex`](lead/du-countable.tex) | 5620 |
+| 17:19:23 | [`lead/du-intro.tex`](lead/du-intro.tex) | 5695 |
+| 17:20:29 | [`verification/289-atom-components.tex`](verification/289-atom-components.tex) | 2390 |
+| 17:20:55 | [`verification/290-atom-components.tex`](verification/290-atom-components.tex) | 3140 |
+| 17:21:52 | [`verification/291-atom-potential.tex`](verification/291-atom-potential.tex) | 2424 |
+| 17:22:54 | [`simplification/squares-grid-product.tex`](simplification/squares-grid-product.tex) | 4223 |
+| 17:23:10 | [`verification/292-atom-classes.tex`](verification/292-atom-classes.tex) | 4868 |
+| 17:23:59 | [`verification/293-atom-oneside.tex`](verification/293-atom-oneside.tex) | 1845 |
+| 17:24:24 | [`simplification/squares-grid-separated.tex`](simplification/squares-grid-separated.tex) | 8205 |
+| 17:25:38 | [`lead/cl-uniform.tex`](lead/cl-uniform.tex) | 5164 |
+| 17:25:53 | [`verification/294-translated-observations.md`](verification/294-translated-observations.md) | 4126 |
+| 17:26:06 | [`simplification/squares-grid-incidences.tex`](simplification/squares-grid-incidences.tex) | 5026 |
+| 17:26:06 | [`simplification/squares-grid-operators.tex`](simplification/squares-grid-operators.tex) | 4746 |
+| 17:26:28 | [`lead/cl-hits.tex`](lead/cl-hits.tex) | 6142 |
+| 17:27:36 | [`lead/cl-slope.tex`](lead/cl-slope.tex) | 4601 |
+| 17:28:02 | [`simplification/squares-grid-all-labels.tex`](simplification/squares-grid-all-labels.tex) | 10384 |
+| 17:28:02 | [`simplification/squares-grid-intro.tex`](simplification/squares-grid-intro.tex) | 5299 |
+| 17:28:02 | [`simplification/squares-grid-labels.tex`](simplification/squares-grid-labels.tex) | 5010 |
+| 17:28:02 | [`simplification/squares-grid-shell.tex`](simplification/squares-grid-shell.tex) | 6295 |
+| 17:28:11 | [`lead/cl-intro.tex`](lead/cl-intro.tex) | 4355 |
+| 17:28:11 | [`lead/cl-rows.tex`](lead/cl-rows.tex) | 5101 |
+| 17:28:18 | [`simplification/README.md`](simplification/README.md) | 68243 |
+| 17:28:29 | [`verification/295-class-support.md`](verification/295-class-support.md) | 4495 |
 

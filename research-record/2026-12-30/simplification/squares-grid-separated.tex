@@ -1,0 +1,203 @@
+% Simplification worker, 2026-12-30 17:24 UTC.
+\section{Separated edges and the full comparison}
+
+\begin{proposition}\label{prop:gridsep}
+At each vertex $v$ take a function $f_v$ on
+$\Z/D_v\Z$ which is the product of two one-bounded
+functions depending on the respective adjacent pairs.
+For example
+\[
+                   f_p(a)=F_{p;q}(a)G_{p;s}(a).
+\]
+Then under the assumptions of Section 7,
+\[
+   \E_{p,q,r,s}\left|\E_m f_p(m)f_q(m)f_r(m)f_s(m)
+                         -\prod_{v\in\{p,q,r,s\}}\E f_v\right|=o(1),
+\]
+where the separate means are uniform.
+\end{proposition}
+
+\begin{proof}
+Start at $s$. Suppose $f_s$ has all normalized Fourier
+coefficients $o(1)$ uniformly. It can here be any
+one-bounded function depending on $p,r,s$ only. Then
+the sampled average tends to zero in the stated mean
+absolute value. Indeed use the translations of
+Section 7 and apply Theorem~\ref{thm:gridcut} to
+\[
+                   F(x,y)= f_s(m+D_p x+D_r y).
+\]
+The factors $f_p,f_r$ depend on $y,x$ respectively,
+and $f_q$ depends on the two residues modulo $D_q$,
+so all three are absorbed into the grid tests.
+The matrix $F$ has cut norm $o(1)$ since $x,y$
+are each equidistributed modulo $D_s$ up to relative
+$o(1)$, and the convolution matrix on the two
+uniform residue groups has operator norm
+$\max_\lambda|\widehat f_s(\lambda)|$ by Fourier
+expansion. The argument is symmetric at $q$,
+allowing the function at the other small vertex to
+depend arbitrarily on the two large primes and its
+own prime.
+
+At these two vertices we can consequently assume
+bounded Fourier $\ell^1$ norm at an arbitrarily small
+fixed cost. Indeed given a one-bounded $f$ and
+$\eta>0$ let $\mathcal L$ be its at most $\eta^{-2}$
+frequencies of modulus greater than $\eta$, and let
+$B_0$ be the set where each corresponding character
+is within $\eta$ of one. Its density $\sigma$ is
+bounded below in terms of $\eta$ by partitioning
+the character values into small boxes and taking
+differences within a box. Put $\mu=\one_{B_0}/\sigma$
+and replace $f$ by $f*\mu*\check\mu$ using normalized
+convolution and reflection. Its mean is unchanged,
+it is one-bounded, and its Fourier $\ell^1$ norm is
+at most $1/\sigma$ by Parseval. The residual is bounded
+by two with Fourier supremum at most $2\eta$.
+The preceding argument applies successively to the
+two residuals, giving an error tending to zero as
+$\eta\to0$ after the upper limit in the scales.
+
+Suppose comparison still fails after this replacement.
+Smooth the interval weight at sufficiently small fixed
+normalized $\ell^1$ cost, weighting the independent
+mean by the same total mass. The Fourier sum of the
+smooth weight at frequency $\theta$ is
+$O((1+M\|\theta\|_{\T})^{-3})$ by finite differences.
+Expand the functions. The zero tuple cancels.
+At fixed $\lambda_q,\lambda_s$ the frequencies
+\[
+            \theta=\sum_{v\in\{p,q,r,s\}}\lambda_v/D_v
+\]
+in any arc of length $1/M$ match the large-vertex
+frequencies one-to-one, since $M\gg P^\delta V$
+and $D_p,D_r\le V P^{o(1)}$. Thus their absolute
+coefficient products at $p,r$ sum to at most one
+by Cauchy--Schwarz and Parseval. Summing the decay
+and using the two Fourier $\ell^1$ bounds permits
+discarding $\|\theta\|_{\T}>C_0/M$ for a sufficiently
+large fixed $C_0$, retaining a failure. The same
+matching holds on the remaining arc.
+
+We may also discard large-vertex coefficients of
+small modulus. Write $w_r(\lambda)=|\widehat f_r(\lambda)|^2$.
+For any fixed $\epsilon>0$ one has, uniformly at
+fixed $q,r,s$,
+\begin{equation}\label{eq:gridmoving}
+    \E_p\sup_{z\in\T}
+       \sum_{\substack{\|D_p\lambda/D_r-z\|_{\T}\le P^{-\delta/2}\\
+                        w_r(\lambda)\le\epsilon^2}}
+                        w_r(\lambda)\le\epsilon+o(1).
+\end{equation}
+Indeed square this mass. The diagonal costs
+$\epsilon^2$, and for each nonzero frequency difference
+the required event after multiplication by $p^I$
+has probability $o(1)$ uniformly, by the polynomial
+recurrence argument of Section 7. Here $f_r$ does
+not depend on $p$. Sum the off-diagonal bound against
+$w_r(\lambda)w_r(\lambda')$ and use Cauchy--Schwarz.
+On the remaining arc multiplication by $D_p$ gives
+the distance condition in \eqref{eq:gridmoving} at
+a centre depending on the small frequencies. Thus
+by the matching and Cauchy--Schwarz the large-vertex
+absolute coefficient products with
+$w_r(\lambda_r)\le\epsilon^2$ sum to at most the
+square root of the supremum in \eqref{eq:gridmoving}.
+The centre is unrestricted, so the small-vertex
+$\ell^1$ bounds apply before averaging over $p$.
+The argument at $p$ is symmetric.
+
+Consequently for some fixed $\epsilon>0$ a positive
+proportion of quadruples have a nonzero tuple on
+the arc with $|\widehat f_p(\lambda_p)|$ and
+$|\widehat f_r(\lambda_r)|$ both greater than
+$\epsilon$. At least one of $\lambda_p,\lambda_r$
+is nonzero since $D_qD_s/M=o(1)$. Fixing positions
+in the two lists of at most $\epsilon^{-2}$ large
+coefficients, we may retain a positive proportion
+with frequencies $\lambda_p(q,s)$ and $\lambda_r(q,s)$
+depending only on the indicated triples.
+
+On a further positive proportion of quadruples we
+may write
+\[
+           \lambda_p(q,s)=A_{q,p}+B_{s,p},\qquad
+           \lambda_r(q,s)=C_{q,r}+E_{s,r}.
+\]
+For the first assertion fix $p$, and let $w_{q,s}$
+be the probability over $r$ of a retained quadruple.
+Rotate the chosen coefficient on its support by a
+scalar of modulus $w_{q,s}$, so its rotated value
+is positive real. With $b=\E_{q,s} w_{q,s}$ this gives
+\[
+    \left|\E_{q,s,a}
+        F_{p;q}(a)G_{p;s}(a)z_{q,s}
+                  e(-\lambda_p(q,s)a/D_p)\right|\ge\epsilon b,
+               \qquad |z_{q,s}|=w_{q,s}.
+\]
+Apply the box inequality over $q,s$ at fixed $a$
+and Jensen in $a$. Orthogonality in $a$ gives a
+weighted rectangle count at least $(\epsilon b)^4$
+for zero alternating sum of the four frequencies.
+Fix the opposite pair $q',s'$ by averaging and
+discard the other three weights. We obtain the first
+splitting on pairs of weight at least
+$(\epsilon b)^4$. The reference pair may depend on
+$p$. Jensen in $p$ preserves positive proportion.
+Repeat at $r$ with this new set to obtain the second
+splitting.
+
+Finally multiply the original arc by $D_qD_s$.
+Its tolerance becomes at most
+$\Lambda P^{-\delta+o(1)}$. Lemma~\ref{lem:gridinc}
+now applies with
+\[
+    a_{q,p}=q^J A_{q,p},\quad b_{s,p}=s^J B_{s,p},
+    \qquad c_{q,r}=q^J C_{q,r},\quad e_{s,r}=s^J E_{s,r}.
+\]
+At least one resulting numerator is nonzero by
+coprimality. This contradiction proves the proposition.
+\end{proof}
+
+\begin{theorem}\label{thm:gridcycle}
+Under the above hypotheses, uniformly in the kernels,
+\begin{align*}
+ \E_{p,q,r,s}\left|
+     \E_m U_{pq}(m)V_{qr}(m)W_{rs}(m)Z_{sp}(m)
+    -\E_{a,b,c,d}
+        U_{pq}(a,b)V_{qr}(b,c)W_{rs}(c,d)Z_{sp}(d,a)
+                 \right|=o(1)
+\end{align*}
+with independent uniform residues in the second mean.
+\end{theorem}
+
+\begin{proof}
+For each prime pair approximate the kernel by its
+conditional expectation on a product of two partitions
+of bounded size, with residual of ordinary box norm
+at most a chosen fixed $\eta>0$. This follows by
+energy increment. If the residual box norm exceeds
+$\eta$, its cut norm is at least $\eta^4/8$ since
+the residual is bounded by two. Refine by the two
+cut witnesses rounded to a sufficiently small fixed
+mesh. Conditional orthogonality gives an increase
+bounded below in the squared norm of the conditional
+expectation. Iteration terminates in boundedly many
+steps.
+
+Replacing the four edges successively costs an amount
+tending to zero as $\eta\downarrow0$ after the upper
+limit in the scales. For the sampled average this
+follows from Lemma~\ref{lem:gridcycle} applied to the
+residual divided by two. Otherwise choose a sequence
+with $\eta\to0$ violating that lemma. For the other
+average it follows by fixing the two remaining vertices
+and applying the ordinary box inequality. Expand the
+retained conditional expectations into rectangles,
+a bounded number at fixed $\eta$. Each term is a
+product of four vertex functions, each the product of
+two factors depending on the adjacent pairs of primes.
+The comparison for these products is Proposition~\ref{prop:gridsep}.
+This proves the result.
+\end{proof}

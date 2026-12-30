@@ -1,0 +1,95 @@
+% Simplification worker, 2026-12-30 17:18 UTC.
+\section{Comparison on the joint factor}
+
+One final single-coordinate reduction will remove
+arbitrary multipliers. Let $w$ be a one-bounded
+function on $X$ orthogonal in the limit to all
+bounded-complexity periodic nilsequences there.
+Let $\psi_{q,z}(x)$ be any family of such
+nilsequences in $x$ with arbitrary dependence on
+$q,z$. Then
+\begin{equation}\label{eq:gridmult}
+       \E_{q,z\in X}
+          \left|\E_{u\sim\mu_q^X}
+                    w(z+u)\psi_{q,z}(z+u)\right|=o(1),
+\end{equation}
+where the notation averages $q$ with its given law
+and $z$ uniformly. The same holds for the fixed
+progression $R_1^X$ and in the other coordinate.
+
+To prove \eqref{eq:gridmult}, let $d\ge2$ exceed the
+fixed degree. Write $z+u=z+Q(i-j)$ with independent
+$i,j$ uniform on $[-cA/Q,cA/Q]$. Independently take
+two choices $s_a^0,s_a^1$ uniform on
+$[-c' A/Q,c' A/Q]$ for each $1\le a\le d$, with
+$0<c'\ll c$. Replace $i$ by $i+\sum_a s_a^0$
+at cost $O(d c'/c)+o(1)$ by the endpoint bound.
+Apply \eqref{eq:gridcorner} to the nilsequence at
+this new argument with increments $Q(s_a^1-s_a^0)$.
+For fixed $q,z,i,j$ the resulting products use
+the usual box in the $s$ variables, with $w$ at
+the origin and bounded factors at the other corners.
+The box inequality and averaging in $z,i,j$ by
+Hölder give a bound
+\[
+    O(d c'/c)+O(\epsilon)+o(1)
+     +O_\epsilon(1)\E_q
+         \|w\|_{\Box(R'_q,\ldots,R'_q)}
+\]
+where $R'_q$ has the new length parameter $c'$.
+Indeed $z+Q(i-j)$ is uniform in $X$ after averaging
+in $z$, so the remaining box average of the copies
+of $w$ is exactly the indicated one. By
+\eqref{eq:gridbessel} and the periodic inverse
+theorem the last term vanishes at fixed $c',\epsilon$.
+For $R_1^X$ use directly the Fourier expansion of
+its difference density as in Section 1, this time
+with $d$ directions and the ordinary $U^d(X)$ norm.
+Now send $c',\epsilon$ to zero.
+
+\begin{proof}[Proof of Theorem~\ref{thm:gridcomparison}]
+By Proposition~\ref{prop:gridchar} it suffices in
+the ultralimit to work on $\mathcal T$.
+Approximate its bounded inputs in $L^2$ by bounded
+finite sums of products
+\[
+                       A_0(x) B_0(y) \psi(x,y)
+\]
+with coordinate multipliers and a bounded-complexity
+joint periodic nilsequence. Such approximations may
+be kept uniformly bounded by clipping and uniformly
+approximating the clipping on a compact range by
+polynomials in the function and its conjugate.
+Each multilinear term in the two cube averages thus
+uses a product of the form
+\[
+          a(x)a'(x') b(y)b'(y')\,\Psi(x,x',y,y'),
+\]
+where $\Psi$ is a product of joint periodic nilsequences
+at the corners. In either average we may project
+$a$ onto the ordinary periodic nilsequence factor of
+$X$. Indeed for the orthogonal error, condition on
+$q,x',y,y'$ and use \eqref{eq:gridmult} in $x$ with
+$z=x'$. The remaining nilsequence in $x$ has uniform
+complexity independently of the conditioning. Even
+if these parameters vary, the estimate holds by taking
+a worst choice for each $q,z$. Make the same replacements
+for $a',b,b'$ and approximate the resulting factors by
+bounded-complexity periodic nilsequences.
+
+Now fix $x,y$. Write $x'=x+i-j$, $y'=y+k-l$ in the
+respective cyclic groups. At fixed $x,y$ the integrand
+is a bounded-complexity nilsequence of the four integer
+variables $i,j,k,l$, independent of $q$. Indeed every
+orbit is periodic in the relevant variables so these
+arguments use genuine affine substitutions in the
+integer lifts. In the global short average the four
+integers range over the box with first two radii $cA$
+and last two radii $cB$. In the local average they
+are further restricted to multiples of $Q$. Thus
+Lemma~\ref{lem:gridsampling} gives equality in the
+limit, uniformly in $x,y$. Taking the approximation
+errors to zero proves the comparison. Since we
+could start from any sequence of failures, this
+proves the stated uniform result.
+\end{proof}

@@ -1,0 +1,133 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype}
+\usepackage{enumitem,xcolor,hyperref}
+\definecolor{deepblue}{HTML}{184975}
+\hypersetup{colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+ pdftitle={Box averages on simultaneous prime-power grids}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf1}
+\newcommand{\GT}{\href{https://arxiv.org/pdf/1311.6170}{Green--Tao}}
+\newcommand{\TZ}{\href{https://arxiv.org/pdf/1603.07815}{Tao--Ziegler}}
+\newcommand{\man}{\href{https://arxiv.org/pdf/1404.7742}{Manners}}
+% Simplification worker, 2026-12-30 17:15 UTC.
+% Standalone. Follow by squares-grid-{sampling,boxes,path,joint,comparison,product,incidences,separated,operators,all-labels,shell}.tex.
+% Earlier version uses cycle,labels after comparison, requiring two companion papers.
+\title{Box averages on simultaneous prime-power grids}
+\author{Research draft prepared with OpenAI Codex}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Consider a bounded matrix on a square of side $L$.
+Sample a prime $q$ and test on submatrices in which
+both indices are prescribed modulo $q^J$, with a fixed
+power margin between $q^J$ and $L$. We prove that
+small global cut norm implies small mean cut norm
+on these grids, even though both coordinates use the
+same prime. A path of independent prime choices
+produces a vertical nilsequence factor. Combining it
+with the horizontal factor by the concatenation theorem
+reduces the comparison to sampling polynomial orbits
+on nilmanifolds. We apply the result to four-cycle
+averages of arbitrary residue kernels and to joint
+conditional laws of arbitrary row labels.
+\end{abstract}
+
+\section{Statements and notation}
+
+Fix an exponent $J\in\mathbb N$ and constants
+$\beta>0$, $C>J+\beta$. Take a random prime $q$ of
+size $S^{1+o(1)}$ with largest mass at most $S^{-1+o(1)}$,
+and put
+\[
+                   Q=q^J,\qquad S^{J+\beta}\le L\le S^C .
+\]
+All limits take $S\to\infty$. We allow changes of
+all input data with $S$ under the indicated bounds.
+
+For a function $F$ on a product of two finite
+probability spaces define
+\[
+  \|F\|_{\mathrm{cut}}=\sup_{|u|,|v|\le1}
+              |\E_{x,y}F(x,y)u(x)v(y)|,\qquad
+  \|F\|_\square^4=\E_{x,x',y,y'}
+             F(x,y)\overline{F(x',y)F(x,y')} F(x',y').
+\]
+Draw the four coordinates independently.
+For $|F|\le1$ we have
+$\|F\|_\square^4\le\|F\|_{\mathrm{cut}}\le\|F\|_\square$
+by fixing $x',y'$ and by Cauchy--Schwarz respectively.
+
+\begin{theorem}\label{thm:gridcut}
+Let $A,B$ be distinct primes in $[L,2L]$. For a
+one-bounded matrix $F$ on $[0,A)\times[0,B)$ with
+integer coordinates and global cut norm $o(1)$,
+\begin{equation}\label{eq:gridcut}
+    \E_q\sup_{|U_q|,|V_q|\le1}
+        \left|\E_{x,y} F(x,y)
+          U_q(y,x\bmod Q)V_q(x,y\bmod Q)\right|=o(1).
+\end{equation}
+\end{theorem}
+
+The supremum equals the average cut norm on the
+submatrices for the two residue classes, weighted
+by their relative sizes. Indeed one may choose and
+rotate the two tests separately on each submatrix.
+The conclusion applies to any comparable interval
+lengths by extension by zero to larger prime lengths
+and a bounded change of normalization.
+
+Write $X=\Z/A\Z$, $Y=\Z/B\Z$ and identify their
+elements with the indicated integer representatives.
+For any fixed $0<c<1/8$ put
+\[
+   R_q^X=\{Qh:|h|\le c A/Q\}\subset X,\qquad
+   R_q^Y=\{Qh:|h|\le c B/Q\}\subset Y,
+\]
+and write $R_1^X,R_1^Y$ for the corresponding
+progressions at $Q=1$. For any multisets $R,T$ in
+the two coordinate groups, denote by
+$\|F\|_{\Box(R,T)}^4$ the average of
+$\Delta_{(u,0)}\Delta_{(0,v)}F(x,y)$ over uniform
+$x,y$, with independent increments $u,v$ sampled
+as differences of two uniform draws from $R,T$.
+Here $\Delta_h f(z)=f(z+h)\overline{f(z)}$.
+Use the same convention for box norms of any order.
+
+\begin{theorem}\label{thm:gridcomparison}
+For any fixed $c$ as above, uniformly for $|F|\le1$,
+\begin{equation}\label{eq:gridcomparison}
+       \E_q\|F\|_{\Box(R_q^X,R_q^Y)}^4
+             =\|F\|_{\Box(R_1^X,R_1^Y)}^4+o(1).
+\end{equation}
+\end{theorem}
+
+To deduce Theorem~\ref{thm:gridcut}, apply the two
+usual Cauchy--Schwarz steps with the short translations.
+Except when a coordinate wraps around its cyclic group,
+the first factor $U_q$ is unchanged by a horizontal
+translation from $R_q^X$, and $V_q$ by a vertical
+translation from $R_q^Y$. Wraps cost $O(c)$ uniformly.
+Thus the fourth power inside \eqref{eq:gridcut}
+is at most $\|F\|_{\Box(R_q^X,R_q^Y)}^4+O(c)$.
+The right side of \eqref{eq:gridcomparison} is at most
+$O_c(\|F\|_\square^4)+o(1)$. Indeed the difference
+probability densities at $Q=1$ have nonnegative
+Fourier coefficients with sums $O(1/c)$. Expand them
+into characters and apply the ordinary box inequality
+to each product with the characters absorbed at the
+vertices. Let $c\downarrow0$ after the limit.

@@ -1,0 +1,159 @@
+% Simplification worker, 2026-12-30 17:28 UTC.
+\section{Harmonic prime weights and a short product interval}
+
+When $\nu(p)\le C_0/p$ in Theorem~\ref{thm:gridlabels},
+the admissible-tuple condition can be weakened to
+$\prod_i D_{p_i}\le M$, still requiring distinctness.
+Indeed fix all positions except the last. The discarded
+range $M/N^\epsilon<\prod_i D_{p_i}\le M$ confines
+the last prime, for each of its possible exponents,
+to a multiplicative interval of width at most
+$N^\epsilon$. Above $N^\alpha$ its harmonic mass is
+$O_\alpha(\epsilon)+o(1)$ by summing over dyadic
+blocks, each of mass $O_\alpha(1/\log N)$ by the
+prime number theorem. First take $\epsilon$ small and
+then apply the theorem with the smaller margin.
+On the added range the squared error is at most four
+as the moduli product does not exceed the row length.
+
+We next prescribe a short product interval. Write
+$L_0=\log N$ and fix $\ell\ge2$. Take an integer
+progression of length $N/L_0^2\le M\le N$, with
+step coprime to all primes in the band
+\[
+           N^{1/(2\ell)}<p<N^{3/(2\ell)} .
+\]
+One can restrict to $p\equiv3\bmod4$ throughout.
+For $1\le j\le L_0$, $L_0^8\le R_0=N^{o(1)}$ and
+$X_0=N/R_0$, sample distinct primes $\mathbf p$
+in this band with
+\[
+      X_0\le d=\prod_{i=1}^{\ell}p_i\le(1+1/j)X_0 ,
+               \qquad
+      \Pr(\mathbf p)\ \text{proportional to }\
+                      \prod_{i=1}^{\ell}\frac{\ell\log p_i}{L_0}.
+\]
+Use first residues $T_p=m\bmod p$.
+
+\begin{proposition}\label{prop:gridshell}
+Under this law a single partition of bounded size
+gives, for every proper subset $I\subsetneq[\ell]$
+and every one-bounded scalar multiplier $f$,
+\[
+  \E_{\mathbf p,\mathbf t}\left\|
+    \E_m\left(f\bigotimes_{i\in I}\phi_{p_i}
+                           \,\middle|\,(T_{p_i})_{i=1}^{\ell}=\mathbf t\right)
+       -\sum_{R\in\mathcal R}\E(f\one_R)
+                  \bigotimes_{i\in I}b_{p_i,R}(t_i)
+                           \right\|^2\le\tau^2
+\]
+for large $N$, with size bound depending only on
+$\ell,\tau$. For the full set $I=[\ell]$ and
+$j\to\infty$ this assertion fails even for
+coordinate-vector labels in fixed finite dimension.
+\end{proposition}
+
+\begin{proof}
+The normalizing weight of the tuples is
+$\asymp_\ell X_0/(j L_0)$. For the upper bound fix
+all but the last prime and use the prime number
+theorem on its prescribed interval, then sum the
+harmonic weights of the other primes. For the lower
+bound restrict each of the first $\ell-1$ prime
+exponents $\log p/L_0$ to a sufficiently small fixed
+neighborhood of $1/\ell$, so that the last interval
+is interior to the band. Each such neighborhood has
+harmonic mass bounded below. The finitely many excluded
+coincidences at each step are negligible. These
+applications use the prime number theorem with its
+classical error for fixed modulus, sufficient for
+relative interval lengths at least $1/L_0$.
+The same upper bound argument with any unselected
+prime put last gives, for every proper subset,
+\[
+               \Pr(\mathbf p_I)\ll_\ell \prod_{i\in I}1/p_i .
+\]
+For the full set the analogous bound has an additional
+factor $jL_0$ by the normalizing weight.
+
+Consequently the stated approximation with conditioning
+only on the residues in $I$ follows from
+Theorem~\ref{thm:gridlabels}, using normalized harmonic
+weights and sufficiently small accuracy. Every such
+product of moduli is at most $2X_0 N^{-1/(2\ell)}$.
+For the empty set the assertion at this stage is exact.
+
+Reveal the remaining residues successively. To bound
+one increment fix all primes except the newly exposed
+one and use the upper bound for the full law. For
+every candidate $p$ the current progression has
+length
+\[
+                    T\ge p R_0/(2L_0^2)-1.
+\]
+In a dyadic block $U\le p<2U$, the frequencies
+$a/p$ with $a\ne0\bmod p$ are spaced at least
+$1/(4U^2)$ apart. With weights $1/p$ the mass
+in an arc of length $1/T$ is
+$O(1/U+U/T)\ll_\ell N^{-1/(2\ell)}+L_0^2/R_0$.
+Sum over $O(L_0)$ blocks and apply the derivative
+sampling argument for \eqref{eq:gridls}. The loss
+$jL_0$ from the law is harmless since
+$L_0^5/R_0=o(1)$. All other primes have bounded
+total harmonic mass. The row multiplier times the
+selected labels does not depend on the prime newly
+drawn. This proves a mean-square cost $o(1)$ at each
+step. The actual joint residue laws agree with uniform
+up to relative $O(L_0^2/R_0)$, proving the first claim.
+
+For the obstruction index the rows by $n=1,\ldots,M$
+and put
+\[
+         Z_p(n)=e((\log p)n/M),\qquad
+         f(n)=e(-(\log X_0)n/M).
+\]
+Then $f\prod_i Z_{p_i}=1+o(1)$ uniformly on all
+admissible tuples. On the other hand for every cell
+$R$, uniformly over its choice and under the first
+prime marginal,
+\begin{equation}\label{eq:gridcell}
+      \E_{p,t}
+           \left|\E_m(\one_R Z_p\mid T_p=t)\right|=o(1).
+\end{equation}
+Indeed round $\log p$ to a mesh of width $1/L_0$
+with $O(L_0^2)$ values. For each rounded modulation
+remove the residue conditioning by \eqref{eq:gridls}.
+Its proof gives a power saving here, so the total
+cost is negligible. To bound the remaining means put
+\[
+             G_R(\theta)=M^{-1}\sum_{n\in R}e(\theta n/M).
+\]
+The prime marginal on each unit interval in $\log p$
+is $O_\ell(1/L_0)$ by its harmonic domination.
+The sum of squared suprema of $G_R$ over all relevant
+unit intervals is $O(1)$ by integration of
+$2|G_R|^2+2|G_R'|^2$ and Parseval over a period of
+length $M$. This proves \eqref{eq:gridcell}.
+Since $\E(\one_R\mid T_p=t)$ is also close to
+$\Pr(R)$ in mean by \eqref{eq:gridls}, for every
+bounded-size partition we obtain
+\[
+      \sum_{R\in\mathcal R}\Pr(R)
+          \E_{p,t}|\E_m(Z_p\mid m\in R,T_p=t)|=o(1).
+\]
+
+Take an integer $K>100\ell$, and round $Z_p$ to
+the nearest $K$th root of unity $z_p$. Let $\phi_p$
+be the coordinate vector indicating its index.
+Apply to the tensor error the tensor power of the
+linear functional sending each basis vector to its
+root. The true conditional scalar is within
+$\pi\ell/K+o(1)$ of one. The proposed mixture has
+mean absolute value at most $\pi/K+o(1)$, by bounding
+its last $\ell-1$ factors by one and using the
+previous display at the first prime. As the norm of
+the tensor functional is $K^{\ell/2}$, the mean-square
+error is at least $1/(4K^\ell)$ for large $N$.
+This proves the second claim.
+\end{proof}
+\end{document}

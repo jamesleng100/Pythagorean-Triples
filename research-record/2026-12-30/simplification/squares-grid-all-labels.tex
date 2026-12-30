@@ -1,0 +1,258 @@
+% Simplification worker, 2026-12-30 17:25 UTC.
+\section{Conditional labels with a bound on the product}
+
+\begin{theorem}\label{thm:gridlabels}
+Fix integers $n,j_*\ge1$ and $\alpha>0$. Let $m$
+be uniform on an integer progression of length
+$M\le N$. Take a probability $\nu$ on primes coprime
+to the step, with $p\ge N^\alpha$ and
+$\nu(p)\le N^{o(1)}/p$. For each prime fix
+$D_p=p^{j_p}$ with $1\le j_p\le j_*$, and put
+$T_p=m\bmod D_p$. Let $\phi_p(m)$ be arbitrary
+labels of norm at most one in finite-dimensional
+Hilbert spaces depending on $p$.
+
+Given $\tau>0$, for large $N$ there is a partition
+$\mathcal R$ of the rows into
+$O_{n,j_*,\alpha,\tau}(1)$ cells such that the following
+holds for all $1\le k\le n$ and all $|f(m)|\le1$.
+Sample $\mathbf p=(p_1,\ldots,p_k)$ independently
+from $\nu$, and take $\mathbf t$ independent uniform
+residues at the respective moduli. Put
+\[
+    \mathcal A_k=\left\{\mathbf p:
+          p_i\text{ distinct},\quad \prod_i D_{p_i}\le M/N^\alpha
+                          \right\}.
+\]
+Then
+\[
+  \E_{\mathbf p,\mathbf t}\one_{\mathcal A_k}
+   \left\|
+      \E_m\left(f\bigotimes_i\phi_{p_i}
+                     \,\middle|\,(T_{p_i})_i=\mathbf t\right)
+      -\sum_{R\in\mathcal R}\E_m(f\one_R)
+                         \bigotimes_i b_{p_i,R}(t_i)
+   \right\|^2\le\tau^2 ,
+\]
+where $b_{p,R}(t)=\E_m(\phi_p\mid m\in R,T_p=t)$,
+using any vector of norm at most one at empty cells.
+Only tuples in $\mathcal A_k$ are evaluated. The norm
+is Euclidean on the tensor product.
+\end{theorem}
+
+The estimate concerns the mass of admissible tuples
+under the original sampling. It gives the corresponding
+conditional statement when $\Pr(\mathcal A_k)$ stays
+bounded below. Different independent prime laws in
+the different positions are allowed by applying the
+result to their average, which dominates each law up
+to a fixed factor.
+
+\subsection{The residue sieve}
+
+On a progression of length $T\le N$, take a random
+prime with $D_p\le T/N^{\alpha/4}$, coprime to the
+step, still with $p\ge N^\alpha$ and point masses
+$N^{o(1)}/p$ or less. Then for any Hilbert-valued
+$F$ on the progression, with norms for the uniform
+row law,
+\begin{equation}\label{eq:gridls}
+      \E_p\|\E(F\mid T_p)-\E F\|_2^2=o(1)\|F\|_2^2 .
+\end{equation}
+Indeed put the mass of $p$ at every nonzero frequency
+$a/D_p\bmod 1$. In an arc of length $1/T$ there is
+at most one such frequency per prime. Group candidates
+by dyadic prime size $U$ and reduced denominator $p^e$.
+If $\theta$ is the arc centre, each candidate requires
+$\|p^e\theta\|_{\T}\le p^e/T$ with nearest integer
+coprime to $p$. There are at most $U^{1-c_4}$ such
+primes for a fixed $c_4>0$. Otherwise a sequence of
+full-order sets would give $\|\theta\|_{\T}\le1/T$
+by \eqref{eq:gridrecout} with $S=U$, $L=T$, $J=e$,
+$a=1$, $D=1$, using the fixed power margin and
+polynomial upper bound on $T$ in $U$. This forces
+nearest integer zero. Thus the mass in each arc is
+$o(1)$ even after summing over the $O_{j_*}(\log N)$
+groups. Multiplication by the progression step
+preserves the measure.
+
+Subtract the mean of $F$ and set
+$G(\theta)=T^{-1}\sum_{j=1}^T F_j e(j\theta)$
+for the reindexed progression. Over a partition into
+$T$ equal arcs, the sum of squared suprema of $\|G\|$
+is $O(\|F\|_2^2)$ by integrating
+$2T\|G\|^2+2T^{-1}\|G'\|^2$ and using Parseval.
+Thus integration of $\|G\|^2$ against the frequency
+measure costs $o(1)\|F\|_2^2$. As each residue has
+mass at least $(1-o(1))/D_p$, Parseval on the
+unnormalized residue means proves \eqref{eq:gridls}.
+Successive applications allow revealing more random
+prime residues after any fixed list, as long as each
+new modulus has the stated margin within the current
+progression length.
+
+\subsection{Operator control on each window}
+
+Choose small $\epsilon,\eta>0$ depending on $n,\tau$.
+Ignore primes with $D_p>M/N^\alpha$, which cannot
+appear in any admissible tuple. Partition the rest
+into $J_0=O_{n,j_*,\alpha,\epsilon}(1)$ windows of
+constant exponent and prime width a multiplicative
+factor $N^\sigma$, using
+Corollary~\ref{cor:cyclesmallwindow} at margin
+$\alpha/4$ and accuracy $\epsilon$. Decrease
+$\sigma$ so that $n j_*\sigma<\alpha/8$.
+Discard windows of $\nu$-mass less than $\eta/J_0$
+and use the normalized restricted laws
+on the remaining windows. Their point masses still
+satisfy the bound $N^{o(1)}/p$.
+
+For a partition of the rows put
+$g_p=\phi_p-b_{p,\mathcal R(m)}(T_p)$. We can achieve
+$\|L_g\|_{\mathrm{op}}^2\le\eta$ simultaneously on
+all retained windows by a partition of bounded size.
+Indeed if a window fails, take a unit field $u$ with
+$\|L_g^*u\|_2^2>\eta$. Then
+\[
+          |L_g^*u(m)|\le2\E_p\|u(p,T_p)\|
+\]
+in that window law. The right side without the factor
+two has mean at most one and variance $o(1)$ uniformly
+over $u$. To verify this even for very large moduli,
+test the average against scalar mean-zero $F$ of
+norm one. Its correlation is bounded by
+$(\E_p\|\E(F\mid T_p)\|_2^2)^{1/2}$ by Cauchy--Schwarz,
+which is $o(1)$ by \eqref{eq:gridls}. Thus clipping
+$L_g^*u$ at height two costs $o(1)$ in $L^2$.
+Round the result to accuracy $\eta/16$ to obtain
+$f_0$ of modulus at most three with
+$|\langle f_0,L_g^*u\rangle|\ge\eta/2$.
+Refine by its values and denote the new fields by
+$b'_p$, suppressing their arguments. Then
+\[
+       \eta^2/4\le\|L_g f_0\|^2
+           =\E_p\|\E(f_0(b'_p-b_p)\mid T_p)\|_2^2
+           \le9\E_{p,m}\|b'_p-b_p\|^2.
+\]
+By conditional orthogonality the energy
+$\E_{p\sim\nu,m}\|b_p\|^2$ increases by at least
+$\eta^3/(36J_0)$. It is bounded by one, giving
+the required partition.
+
+\subsection{Ordering and conditioning}
+
+Fix any ordered list of $k$ retained windows meeting
+$\mathcal A_k$, and use their independent normalized
+laws. Write $B_i$ for the maximal modulus of the $i$th
+window. By the window widths,
+$\prod_i B_i\le M/N^{7\alpha/8}$. Permute the
+positions so that $B_1\le\cdots\le B_k$. We may
+estimate the nonnegative squared error on all distinct
+tuples in the list. All required residue laws are
+uniform up to relative $o(1)$ by the length margin.
+Throughout one may omit prime coincidences, whose
+total probability is $o(1)$, normalizing the restricted
+laws by factors $1+o(1)$.
+
+Fix a position $i<k$. Write $p=p_i$, $q=p_k$ and
+$\mathbf h=(p_{i+1},\ldots,p_{k-1})$. First reveal the
+residues of $\mathbf h$. On this conditional row space
+use the original vectors $g_p$ in the operator
+$L_g^{\mathbf h}$ associated with the $i$th window,
+omitting the selected primes. Then
+\begin{equation}\label{eq:gridstable}
+        \E_{\mathbf h,\mathbf t_{\mathbf h}}
+                  \|L_g^{\mathbf h}\|_{\mathrm{op}}^2
+                                  \le\eta+o(1).
+\end{equation}
+Indeed compare its Gram operator with the original
+$L_g L_g^*$ compressed away from the selected primes.
+After transferring to uniform residue laws and omitting
+the diagonal prime blocks at $o(1)$ operator cost,
+the kernels at distinct $p,p'$ are, up to $o(1)$
+in Hilbert--Schmidt norm, the conditional means of
+$g_p g_{p'}^*$ given $T_p,T_{p'}$, with or without
+the further conditioning. Fix $p,p'$ and reveal
+$\mathbf h$ successively by \eqref{eq:gridls}.
+The mean squared Hilbert--Schmidt difference is $o(1)$
+after averaging, since
+\[
+             B_i^2\prod_{i<j<k} B_j
+                    \le B_i B_k\prod_{i<j<k} B_j
+                    \le M/N^{7\alpha/8}.
+\]
+This uses the order of the windows. Sum over $p,p'$
+to obtain \eqref{eq:gridstable}.
+
+The conditional length has a power margin of at least
+$N^{\alpha/2}$ over $B_i B_k$. Hence by
+Lemma~\ref{lem:cycletwo}, \eqref{eq:gridstable}
+and Jensen, for any vectors $W_q$ of norm at most one
+depending on $\mathbf h,q$ and the entire row but
+independent of $p$,
+\begin{equation}\label{eq:gridtensor}
+     \E\left\|\E_m(g_p W_q^*
+                    \mid T_{p_i},\ldots,T_{p_k})\right\|_{\mathrm{HS}}^2
+             \le4(\epsilon+\eta/4+o(1))^{1/4}.
+\end{equation}
+The outer average is over the displayed positions
+and residues. For the final position $i=k$, use
+the direct operator bound $\eta$ for the analogous
+squared norm with any bounded vector multiplier
+independent of $p_k$, applying the operator to its
+coordinates and summing.
+
+\begin{proof}[Proof of Theorem~\ref{thm:gridlabels}]
+Telescope from the first position to the last.
+In the error term with $g_{p_i}$, earlier fields have
+already been replaced by $b_{p_j,\mathcal R(m)}(T_{p_j})$.
+To apply \eqref{eq:gridtensor} we must first remove
+the conditioning on those earlier residues. Expand
+the term in the bounded number of cells $R$, pulling
+out the earlier factors at their prescribed residues
+$t_j$. In each remaining conditional expectation the
+integrand is
+\[
+                 f\one_R\, g_{p_i}
+                    \otimes\bigotimes_{j>i}\phi_{p_j},
+\]
+independent of the earlier primes. Thus
+\eqref{eq:gridls} removes the earlier conditioning
+at mean-square cost $o(1)$ by exposing those positions
+last. The number of cells is fixed before taking this
+limit.
+
+Reassemble the sum over $R$. For fixed earlier primes
+and prescribed residues its multiplier is now the
+single vector field
+\[
+                f(m)\bigotimes_{j<i}
+                         b_{p_j,\mathcal R(m)}(t_j)
+\]
+of norm at most one. Its tensor with the factors
+$\phi_{p_j}$ for $j>i$, conjugated and with coordinates
+permuted if needed, is an allowed $W_q$ in
+\eqref{eq:gridtensor}. This avoids multiplying the
+main error by the number of cells. For $i=k$ use
+the final-position operator bound above. The remaining
+fully replaced term has coefficients
+$\E_m(f\one_R\mid(T_{p_i})_i=\mathbf t)$, which
+\eqref{eq:gridls} replaces by $\E_m(f\one_R)$ at
+$o(1)$ mean-square cost.
+
+Apply the triangle inequality in mean square and
+average the bounds over the window lists with their
+original probabilities. Lists not meeting $\mathcal A_k$
+contribute zero. A discarded window occurs with
+probability at most $n\eta$ and the squared error is
+at most four there. Choosing $\epsilon,\eta$ sufficiently
+small and then $N$ sufficiently large proves the theorem.
+\end{proof}
+
+For coordinate-vector labels the reciprocal cofactor
+application in the companion note \emph{Conditional laws
+of arbitrary labels on a few prime positions} applies
+with the same admissible-tuple indicator when $j_p\ge2$,
+by its conditional Parseval argument. The estimate
+retains a fixed power margin and independent prime
+sampling before the indicator.

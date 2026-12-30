@@ -1,0 +1,129 @@
+% Simplification worker, 2026-12-30 17:23 UTC.
+\section{A frequency incidence estimate}
+
+Use the scales and prime powers of Section 7.
+Put $V=P^I$, $W=S^J$ and $\Lambda=W/V\le P^{o(1)}$.
+A set of tuples has full order if its cardinality
+is at least the product of the relevant prime scales
+times $P^{-o(1)}$.
+
+For arbitrary $u_p\bmod D_p,v_r\bmod D_r$ and fixed
+$\gamma>0$, neither of the following inequalities
+can hold on a full-order set of the indicated tuples
+with at least one nonzero entry,
+\begin{align}
+  \left\|\frac{u_p}{D_p}+\frac{v_r}{D_r}\right\|_{\T}
+                  &\le V^{-1}P^{-\gamma},
+                              &&(p,r),\label{eq:gridinc2}\\
+  \left\|s^J\left(\frac{u_p}{D_p}+\frac{v_r}{D_r}\right)\right\|_{\T}
+                  &\le \Lambda P^{-\gamma},
+                              &&(p,r,s).\label{eq:gridinc3}
+\end{align}
+For the first, multiply by $D_p$. If $v_r$ is zero
+then $u_p$ is also zero. Otherwise a full-order set
+of $p$ at fixed $r$ would contradict the polynomial
+recurrence lemma as at the end of Section 7. For the
+second, take a full-order set of pairs $p,r$ admitting
+a full-order set of $s$ each. Proposition 2.3 of
+\GT\ applied in $s$ gives
+\[
+  \left\|l\left(\frac{u_p}{D_p}+\frac{v_r}{D_r}\right)\right\|_{\T}
+        \le S^{-J}\Lambda P^{-\gamma+o(1)}
+                    =V^{-1}P^{-\gamma+o(1)}
+\]
+for an integer $1\le l\le P^{o(1)}$. Fix one such
+$l$ on a full-order subset by pigeonholing and use
+\eqref{eq:gridinc2}, since $l$ is coprime to both
+moduli.
+
+\begin{lemma}\label{lem:gridinc}
+Let
+$a_{q,p},b_{s,p}\in\Z/D_p\Z$ and
+$c_{q,r},e_{s,r}\in\Z/D_r\Z$ depend only on their
+displayed primes. The event
+\begin{align*}
+ \left\|s^J\left(\frac{a_{q,p}}{D_p}+\frac{c_{q,r}}{D_r}\right)
+       +q^J\left(\frac{b_{s,p}}{D_p}+\frac{e_{s,r}}{D_r}\right)
+                                               \right\|_{\T}
+                            &\le\Lambda P^{-\gamma},\\
+  (s^J a_{q,p}+q^J b_{s,p},s^J c_{q,r}+q^J e_{s,r})
+                            &\ne (0,0)
+\end{align*}
+has probability $o(1)$, where the second line is
+in the product residue group.
+\end{lemma}
+
+\begin{proof}
+Decrease $\gamma$ so that
+$0<\gamma<\min(\rho/4,1/4)$. Suppose there is a
+full-order set of good quadruples and retain a
+full-order set of triples $(p,r,s)$, each with
+a full-order set of good $q$.
+
+On any further full-order restriction of the triples
+we may select a fixed additive $J$-cube of primes $q$
+whose vertices are all good for a full-order set of
+retained triples. Moreover for any
+$\gamma/16\le\mu\le\log_P W$, the absolute alternating
+sum $D$ of the $J$th powers of its vertices can be
+required to satisfy
+\[
+                    P^{\mu-\gamma/16}\le D\ll_J P^\mu .
+\]
+Indeed divide the $q$ range into intervals of length
+$T=\lfloor P^{\mu/J}\rfloor\le S$. At a fixed triple
+an interval with density $\theta$ of good $q$ contains
+at least $c_J\theta^{2^J}T^{J+1}$ cubes, by the
+Gowers bound for the mean on a cyclic group of size
+$4JT$ after extending the indicator by zero. Such
+cubes lift to ordinary integer cubes, by lifting every
+two-dimensional face. Summing by convexity gives
+at least $S P^{\mu-o(1)}$ cubes. Those with any step
+shorter than $T P^{-\gamma/(32J)}$ in absolute value
+are negligible by counting, also excluding zero steps.
+The absolute alternating sum is $J!$ times the product
+of the absolute steps, giving the required bounds.
+Now average over the at most $S P^{\mu+o(1)}$
+possible cubes.
+
+First take $\mu=\gamma/16$, with corresponding
+$1\le d\ll_J P^{\gamma/16}$ and signed cube sums
+$A_p,C_r$ of the $a,c$ entries. On the retained triples
+the centred representative
+\[
+     E=\left\langle s^J\left(\frac{A_p}{D_p}+\frac{C_r}{D_r}\right)
+       +d\left(\frac{b_{s,p}}{D_p}+\frac{e_{s,r}}{D_r}\right)
+                                               \right\rangle
+\]
+has $|E|\le 2^J\Lambda P^{-\gamma}$.
+Suppose $|E|\le\Lambda P^{-\epsilon}$ with
+$\epsilon\ge\gamma/2$. Take a second cube at
+$\mu=\min(\log_P W,\epsilon-\gamma/8)$. With
+corresponding $D,A'_p,C'_r$ and centred error
+$F$ bounded by $2^J\Lambda P^{-\gamma}$, we have
+\[
+  \left\|s^J\left(\frac{D A_p-d A'_p}{D_p}+
+                       \frac{D C_r-d C'_r}{D_r}\right)\right\|_{\T}
+           \le D |E|+d|F|\ll_J\Lambda P^{-\gamma/8}.
+\]
+By \eqref{eq:gridinc3} both numerators vanish in
+their groups on a further full-order set. Therefore
+$D E=d F$ exactly, and
+$|E|\ll_J\Lambda P^{-\mu-7\gamma/8}$.
+Starting at $\epsilon=\gamma/2$ this reaches
+$\mu=\log_P W$ in a bounded number of steps,
+giving $|E|\le V^{-1}P^{-\gamma/2}$.
+
+Apply \eqref{eq:gridinc2} at fixed $s$ to obtain
+on a full-order set of triples
+\[
+         b_{s,p}=-s^J A_p/d,\qquad e_{s,r}=-s^J C_r/d
+\]
+in the corresponding groups, since $d<p,r$.
+Each such triple retains its full-order set of
+good $q$. Fix $q$ with a full-order set of these
+triples and substitute into the original inequality.
+This gives \eqref{eq:gridinc3} with
+$u_p=a_{q,p}-q^J A_p/d$, $v_r=c_{q,r}-q^J C_r/d$,
+contradicting the nonzero condition.
+\end{proof}

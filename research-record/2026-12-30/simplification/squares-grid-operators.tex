@@ -1,0 +1,122 @@
+% Simplification worker, 2026-12-30 17:24 UTC.
+\section{Two-position operators}
+
+We give a version with fixed power margins in one
+common parameter $N$.
+
+\begin{corollary}\label{cor:cyclesmallwindow}
+Fix $\alpha,\epsilon>0$ and a maximum exponent
+$j_*\in\mathbb N$. There is $\sigma>0$ such that for
+all sufficiently large $N$, the comparison error in
+Theorem~\ref{thm:gridcycle} is at most $\epsilon$
+under the following hypotheses. Use a progression of
+length $M\le N$ and step coprime to all primes. Take
+two prime laws, one for each opposite pair, with four
+independent draws. Each law is supported on a single
+exponent $j\in[1,j_*]$ and an interval of multiplicative
+width $N^\sigma$. Put $D_p=p^j$ for the appropriate
+exponent. Assume each prime is at least $N^\alpha$,
+each point mass at most $N^\sigma/p$, and
+\[
+                   D_p D_q\le M/N^\alpha
+\]
+for every pair in the two respective supports.
+
+The same conclusion holds if the kernels are matrices
+between finite-dimensional Hilbert spaces at their
+vertices, with Hilbert--Schmidt norms at most one and
+the trace of the cyclic product taken in each average.
+\end{corollary}
+
+\begin{proof}
+For the scalar case, otherwise take counterexamples
+with $N\to\infty$ and $\sigma\to0$. Absorb the
+progression in an affine change of each residue.
+Rotate so that the larger maximal modulus comes
+first, fixing the two exponents on a subsequence.
+The two maximal prime sizes $P,S$ satisfy
+$S\ge P^\alpha$, $S^J\le P^I$ and
+$M\ge P^{I+\alpha}S^J$. This contradicts
+Theorem~\ref{thm:gridcycle}.
+
+For the matrix extension put independent vectors
+of independent signs at every prime of each vertex
+class. Replace each edge matrix by its scalar pairing
+on the adjacent vectors. Taking expectation of
+the product over the signs gives the trace, by
+the second moments. The scalar pairings have bounded
+eighth moments, by the sign moment inequality applied
+to the first vector and then to each row in the
+second vector, using Hölder on quadruples of rows.
+Thus truncating at a large fixed height costs
+arbitrarily little uniformly in the residues.
+Rescale and apply the scalar comparison for fixed
+signs at a correspondingly smaller accuracy. Now
+average over the signs and remove the truncation.
+\end{proof}
+Use a row $m$ uniform on a progression of length $M$
+and the laws of Corollary~\ref{cor:cyclesmallwindow},
+with independent $p,q$ from the two indicated windows
+and the step coprime to the primes. Write $T_p=m\bmod D_p$.
+Let $g_p(m),W_q(m)$ be arbitrary vectors in Euclidean
+spaces depending on the respective primes, of norm at
+most two and one respectively. Define
+\[
+   (L_g f)(p,a)=\E_m(f(m)g_p(m)\mid T_p=a)
+\]
+as an operator on scalar $L^2(m)$ with target norm
+using the exact law of $(p,T_p)$.
+
+\begin{lemma}\label{lem:cycletwo}
+Under these assumptions, with $\sigma<\alpha/2$ in
+Corollary~\ref{cor:cyclesmallwindow}, we have
+\[
+ \E_{p,q,m}\one_{p\ne q}
+   \left\|\E(g_p W_q^*\mid T_p,T_q)\right\|_{\mathrm{HS}}^2
+      \le 4\left(\epsilon+\tfrac14\|L_g\|_{\mathrm{op}}^2
+                                      +o(1)\right)^{1/4}.
+\]
+The inner expectation keeps the two selected primes fixed.
+\end{lemma}
+
+\begin{proof}
+For distinct primes put
+\[
+       \Psi_{pq}(a,b)=
+          \tfrac12\E(g_p W_q^*\mid T_p=a,T_q=b)
+\]
+and put $\Psi_{pp}=0$. Each matrix has Hilbert--Schmidt
+norm at most one. Write $\Psi_m$ for the operator with
+kernel $\Psi_{pq}(T_p,T_q)$ from vector fields on $q$
+to vector fields on $p$, using the two prime laws.
+Write $\Psi$ for the operator with kernel
+$\Psi_{pq}(a,b)$ between fields on the prime-residue
+pairs with independent uniform residues. The left side
+of the claim is
+\[
+       2\E_m\langle g(m),\Psi_m W(m)\rangle
+                   \le4\E_m\|\Psi_m\|_{\mathrm{op}} .
+\]
+Hölder and Corollary~\ref{cor:cyclesmallwindow} give
+\[
+   \big(\E_m\|\Psi_m\|_{\mathrm{op}}\big)^4
+        \le \E_m\operatorname{tr}((\Psi_m\Psi_m^*)^2)
+        \le \operatorname{tr}((\Psi\Psi^*)^2)+\epsilon
+        \le \|\Psi\|_{\mathrm{op}}^2+\epsilon ,
+\]
+since $\|\Psi\|_{\mathrm{HS}}\le1$. Indeed expanding
+each trace gives exactly the four-cycle comparison.
+
+After unitarily transferring to uniform residues,
+$\Psi$ differs from $\tfrac12 L_g L_W^*$ by $o(1)$
+in operator norm. Off diagonal prime blocks the kernel
+changes by a relative $O(N^{-\alpha})$ factor, since
+both single and pair residue laws have this relative
+agreement with uniform. This costs $o(1)$ in
+Hilbert--Schmidt norm. On a common prime block the
+omitted operator has norm at most the geometric mean
+of the two prime masses, by applying conditional Jensen
+to the two single-prime maps. This is $o(1)$. Finally
+$\|L_W\|_{\mathrm{op}}\le1$ by conditional Jensen.
+This proves the bound.
+\end{proof}

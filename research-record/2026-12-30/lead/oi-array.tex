@@ -1,0 +1,110 @@
+% 2026-12-30. A simultaneous test for an arbitrary finite number of linear forms.
+\section{An array estimate with several directions}
+
+Let $R\to\infty$ and let $a,n$ range over integers of
+absolute value at most $CR$ for fixed $C$. Fix finitely
+many distinct rational slopes $t_1,\ldots,t_d$, where
+zero is allowed. For each integer $a$ let $\theta_a$
+be a random element of $L\cup\{*\}$, with the restriction
+of each marginal to $L$ bounded by $C$ times Haar
+probability. There is no condition on their joint law.
+
+\begin{lemma}\label{lem:oiarray}
+For arbitrary deterministic weights $|w_{a,n}|\le1$,
+uniformly in the data apart from $C$ and the slopes,
+\[
+  \E\sup_{|F_j|\le1}
+  \left|R^{-2}\sum_{a,n}
+       w_{a,n}\,e(\theta_a(1/n))
+                  \prod_{j=1}^d F_j(a+t_jn)\right|=o(1).
+\]
+Take the exponential to be zero at a star or $n=0$.
+The functions in the supremum can be chosen separately
+for each realization.
+\end{lemma}
+
+\begin{proof}
+Write $t_j=p_j/q_j$ in lowest terms with $q_j>0$.
+Extend $H(a,n)=w_{a,n}e(\theta_a(1/n))$ by zero outside
+the box. Successive applications of Cauchy--Schwarz
+along the fibres of $q_ja+p_j n$ give an upper bound for
+the $2^d$th power of the supremum, up to a fixed constant,
+by
+\begin{equation}\label{eq:oics}
+ R^{-d-2}\sum_{a,h_1,\ldots,h_d}
+ \left|\sum_n\prod_{\omega\in\{0,1\}^d}
+   \mathcal C^{|\omega|} H
+   \left(a-\sum_j\omega_j p_j h_j,\,
+         n+\sum_j\omega_j q_j h_j\right)\right|.
+\end{equation}
+Here $\mathcal C$ is complex conjugation and all
+variables are $O(R)$ with constants depending on the
+fixed slopes. Indeed at each step keep the previous
+differences fixed, square after grouping by the indicated
+form and expand pairs on each line. Their difference is
+$h_j(-p_j,q_j)$. The remaining weights at a given slope
+are still one function of its linear form with the old
+differences as parameters. The external averages in
+the old differences use Cauchy--Schwarz as well.
+Taking the absolute value at the last $n$-sum gives
+\eqref{eq:oics}.
+
+Write $D_\omega=n+\sum\omega_jq_j h_j$. Discard zero
+denominators. Up to an arbitrarily small proportion of
+the tuples, we can partition the rest into a fixed finite
+number of deterministic sets, on each of which one
+$\omega_0$ has
+\[
+     P^+(|D_{\omega_0}|)>R^\alpha,\qquad
+     P^+(|D_\omega|)\le R^{\alpha-\delta}
+                                  \quad(\omega\ne\omega_0)
+\]
+for fixed $\alpha>\delta>0$, where $P^+$ denotes largest
+prime divisor and $P^+(1)=1$. Indeed for each denominator
+exclude largest prime below $R^\epsilon$ as in \du,
+Lemma 10.1, at cost $O(1/\log(1/\epsilon))+o(1)$.
+For any two different vertices, the denominator forms
+have rank two. In fact, fixing all differences except
+one on which they differ, the pair determines $n$ and
+the remaining difference. Hence the cost of divisibility
+by $p,p'$ respectively is $O(1/(pp'))$, also for equal
+primes, by counting nonzero multiples up to $O(R)$.
+Mertens' estimate gives cost $O_\epsilon(\delta)+o(1)$
+for logarithms of largest primes above $\epsilon\log R$
+within $3\delta\log R$. Use a grid in $\delta\Z$ to
+choose the separating exponent. These estimates apply
+to the entire ambient box and hence dominate the losses
+in \eqref{eq:oics}.
+
+Fix $a,h_1,\ldots,h_d$ and one of the sets just obtained.
+All characters in the inner sum are now indexed
+independently of $n$. Its expected absolute value is
+$o(R)$, uniformly in these choices, by the following
+version of the argument of \du, Lemma 10.1. Allow an
+arbitrary simultaneous choice of the other characters,
+even if an index coincides with the distinguished one.
+Use domination by Haar for the distinguished character.
+Write it with a uniform real part in $[0,1)$ and
+independent uniform components in $\Z_p$. Conditional
+on the real part and the primes up to $R^\alpha$, each
+summand has mean zero for any fixed choice of the other
+characters. A prime above $R^\alpha$ acts through a
+nontrivial character. Changing one such prime changes
+the sum divided by $R$ by $O(1/p)$, since it requires
+$p\mid D_{\omega_0}$ and $D_{\omega_0}\ne0$. The sum of
+squares of the bounds is $O(R^{-\alpha})$. The bounded
+differences estimate of \du, Lemma 10.1, gives a tail
+$4\exp(-c t^2R^\alpha)$ for normalized magnitude above
+each fixed $t>0$.
+
+For the other characters the real parts cost
+$O(\log R/R)$ by the harmonic sum. Their prime residues
+use only powers up to $O(R)$ at primes at most
+$R^{\alpha-\delta}$. Thus the total number of possible
+lists is at most $\exp(O(R^{\alpha-\delta}\log R))$.
+A union bound proves the assertion with the supremum.
+Stars other than the distinguished one can only remove
+the whole sum at these fixed indices. Now sum
+\eqref{eq:oics}, take expectations and let the discard
+tolerance decrease to zero.
+\end{proof}

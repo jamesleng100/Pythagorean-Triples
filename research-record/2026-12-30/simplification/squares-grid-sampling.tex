@@ -1,0 +1,162 @@
+% Simplification worker, 2026-12-30 17:16 UTC.
+\section{Sampling nilsequences with a common step}
+
+We use connected simply connected nilpotent Lie groups
+with lattices and rational filtrations of finite degree.
+A nilsequence of bounded complexity means a test
+$\Phi(g(n)\Gamma)$, where the filtered nilmanifold
+comes from a fixed finite list, $g$ is polynomial,
+and $\Phi$ is one-bounded and uniformly Lipschitz.
+Polynomial coefficients may vary without bounds.
+Bounded-degree polynomials in exponential coordinates
+also suffice, allowing an increase in filtration
+degree by stretching the lower central filtration.
+
+Here is the arithmetic observation used throughout.
+Let $a\ge1$ be a fixed integer, and suppose
+\begin{equation}\label{eq:gridrec}
+            \|q^{Ja}\theta\|_{\T}
+                    \le D(q^J/L)^a
+\end{equation}
+for $S^{1-o(1)}$ primes of size $S^{1+o(1)}$, where
+$1\le D\le S^{\beta/4}$. Then
+\begin{equation}\label{eq:gridrecout}
+                           \|\theta\|_{\T}\le D/L^a .
+\end{equation}
+Indeed the polynomial recurrence lemma
+(\GT, Proposition 2.3) on an interval of size
+$S^{1+o(1)}$ containing the primes gives
+$1\le l\le S^{o(1)}$ with
+$\|l\theta\|_{\T}\le D L^{-a} S^{o(1)}$,
+using the leading binomial coefficient and absorbing
+$(Ja)!$ in $l$. The input proportion is $S^{-o(1)}$
+and the tolerance in \eqref{eq:gridrec} is smaller
+than every fixed power of that proportion. Write
+$l\theta=b+\zeta$ with $b$ integral and $\zeta$
+of that size. Then $q^{Ja}|\zeta|=o(1)$ and
+$lD(q^J/L)^a=o(1)$. Hence $l\mid q^{Ja} b$, so $l\mid b$.
+Now $\|\theta\|_{\T}q^{Ja}=o(1)$, giving
+\eqref{eq:gridrecout} directly from any one input.
+
+\begin{lemma}\label{lem:gridsampling}
+Let $\mathcal B$ be an integer box in $[-C_1L,C_1L]^t$
+of fixed dimension with each side length comparable
+to $L$. Let $\Psi(\mathbf n)$ be any nilsequence
+of bounded complexity independent of $q$. Then
+\begin{equation}\label{eq:gridsampling}
+   \E_q\left|
+       \E_{\substack{\mathbf n\in\mathcal B\\Q\mid \mathbf n}}
+                                \Psi(\mathbf n)
+                      -\E_{\mathbf n\in\mathcal B}\Psi(\mathbf n)
+                          \right|=o(1),
+\end{equation}
+where divisibility is coordinatewise. Both averages may
+also be restricted to the same fixed congruence class
+$\mathbf n\equiv\mathbf b\bmod K$.
+\end{lemma}
+
+\begin{proof}
+We prove the version with congruences by induction on
+the group dimension. Dimension zero is immediate.
+Fix a nilmanifold $H/\Gamma$ on a subsequence with
+a putative failure. Normalize $g(0)=1$ by first
+choosing a bounded lift at zero by constant right
+lattice translation, then removing that lift on the
+left and adjusting the test. One of the two polynomial
+arrays fails equidistribution to fixed accuracy on
+a set of primes of probability bounded below. The
+unsampled array is independent of the prime.
+By the corrected multiparameter quantitative Leibman
+theorem (\GT, corrected Theorem 8.6 on p.~3), we have
+a fixed nonzero horizontal character
+$\eta:H\to\R$, integral on $\Gamma$, giving bounded
+$C^\infty$ norm for the parametrized polynomial on
+a further positive proportion. Indeed all side lengths
+tend to infinity, including the sampled lengths
+$\asymp L/Q$, and there are only boundedly many
+characters of the indicated height.
+
+Write $\eta(g(\mathbf n))=\sum_\nu \theta_\nu\mathbf n^\nu$.
+After multiplying $\eta$ by a bounded positive integer,
+we obtain, for every $\nu\ne0$, either
+$\|\theta_\nu\|_{\T}\ll L^{-|\nu|}$ in the unsampled
+case or
+\[
+     \|Q^{|\nu|}\theta_\nu\|_{\T}\ll (Q/L)^{|\nu|}
+\]
+in the sampled case. To justify the parameter changes,
+convert binomial coefficients to powers by clearing
+bounded factorials. The substitution in the sampled
+case is $\mathbf n=Q(\mathbf a+K\mathbf j)$ with
+$|\mathbf a|\ll L/Q$. Undo its translation by expanding
+$(\mathbf z-\mathbf a)^\nu$ and clearing $K$ to a
+fixed power. A term of degree $d$ has error
+$O((Q/L)^d)$ and its contribution to degree $d'\le d$
+is $O((Q/L)^{d'})$. The unsampled case uses $Q=1$.
+Now \eqref{eq:gridrecout} gives the same unsampled
+bound also in the sampled case.
+
+Write $\eta\circ g=\xi+\zeta$ where the coefficients
+of $\xi$ are $O(L^{-|\nu|})$ and $\zeta$ has integral
+coefficients. Take $\gamma\in\Gamma$ with
+$\eta(\gamma)=m$ the positive generator of $\eta(\Gamma)$.
+Then
+\[
+       g'(\mathbf n)=
+           \gamma^{-\xi(\mathbf n)/m}\,g(\mathbf n)\,
+           \gamma^{-\zeta(\mathbf n)/m}
+                         \quad\text{lies in } H'=\ker\eta .
+\]
+This is a connected rational subgroup of smaller
+dimension. The polynomial degree remains bounded by
+the group law in exponential coordinates. On residue
+classes modulo $mK$ the last factor in
+$g=\gamma^{\xi/m}g'\gamma^{\zeta/m}$ may be replaced
+modulo $\Gamma$ by a fixed $\gamma_0=\gamma^{j/m}$,
+$0\le j<m$. On a fixed finite subdivision of
+$\mathcal B$ into comparable smaller boxes the first
+factor is uniformly approximated to arbitrarily
+prescribed accuracy by a constant $z$ in a compact
+set, by the coefficient bounds. The resulting test
+$h\mapsto\Phi(zh\gamma_0\Gamma)$ is uniformly Lipschitz
+on the fixed quotient
+$H'/(H'\cap\gamma_0\Gamma\gamma_0^{-1})$.
+Here $\gamma_0$ is rational, so the intersection is a
+lattice. Apply induction on each box and class. Their
+relative sizes in both averages agree up to $o(1)$
+by elementary counting, since $(q,mK)=1$ eventually.
+Taking the subdivision accuracy to zero proves the lemma.
+\end{proof}
+
+\section{Fourier bounds for sums of progressions}
+Write $e(z)=\exp(2\pi i z)$. For $A$ as in Section 1
+and fixed $c_1>0$, put
+\[
+   \omega_q(\lambda)=
+          \left|\E_{|h|\le c_1 A/Q} e(\lambda Q h/A)\right|^2,
+                         \qquad \lambda\bmod A.
+\]
+There is an integer $l_0$ depending only on $J,\beta,C$
+such that for every fixed $l\ge l_0$,
+\begin{equation}\label{eq:gridfourier}
+          \sum_{\lambda\bmod A}(\E_q\omega_q(\lambda))^l
+                                     =O_{c_1,l}(1).
+\end{equation}
+The same bound holds with $B$ in place of $A$.
+
+Indeed use $D=S^{\beta/8}$ in \eqref{eq:gridrec}
+at $a=1$. For $|\lambda|_{\mathrm{centred}}>2D$
+the probability of this inequality for
+$\theta=\lambda/A$ is $O(S^{-c_2})$ for a fixed
+$c_2>0$, since otherwise a sequence with
+$S^{1-o(1)}$ qualifying primes would contradict
+\eqref{eq:gridrecout}. Here the exponent can be fixed
+in terms of $J,\beta,C$ by the polynomial bounds in
+Proposition 2.3 used above, or by contradiction along
+a sequence of failures with the scale and point-mass
+errors tending to zero. Outside that event the geometric
+sum has modulus $O_{c_1}(1/D)$. At centred frequencies
+$0<|\lambda|\le2D$ the modulus is
+$O_{c_1}(1/|\lambda|)$ by direct summation, since
+$|\lambda|Q/A=o(1)$. This proves
+\eqref{eq:gridfourier} for $l_0$ sufficiently large.

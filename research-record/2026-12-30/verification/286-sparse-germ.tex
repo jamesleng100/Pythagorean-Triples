@@ -1,0 +1,92 @@
+% Verification worker. 30 December 2026, 17:10 UTC.
+\subsection*{Randomly thinning the observed labels}
+\label{sec:duthin}
+
+Independently mark the sites $t\in\Q$ by iid uniform
+variables $\tau_t\in[0,1]$, with the same reindexing
+as the labels under translations and dilations.
+For $0<\rho\le1$ let $\mathcal B_{O,\rho}$ contain
+the base, all marks, and just the observations used
+in $\mathcal B_O$ having $\tau_t\le\rho$. Compute
+$\alpha_{O,\rho}$ on the marked space, and set
+$\bar\alpha_{O,\rho}=\E_\tau\alpha_{O,\rho}$ on the
+original space. These functions are dilation invariant.
+
+\begin{proposition}\label{prop:duthin}
+Theorem~\ref{thm:dugerm} holds with $\alpha_O$ replaced
+by $\bar\alpha_{O,\rho}$ in the definition of $\beta$,
+with exactly the same bound. In the limiting support
+statement one may use $\bar\alpha_{O_n(\lambda),\rho_n}$
+for any fixed decreasing $\rho_n\downarrow0$.
+\end{proposition}
+
+\begin{proof}
+We first record an estimate for independent Bernoulli
+marks $M_i$ of mean $\rho$. For $|i|,|j|,|j'|\le CR$
+and any deterministic set $I$ avoiding $j,j'$,
+\[
+ \E\sup_{\xi,\zeta\in L}
+ \left|\sum_{i\in I}(M_i-\rho)
+ e\left(\xi(1/(j-i))+\zeta(1/(j'-i))\right)\right|=o(R)
+\]
+uniformly in the columns and the set. Indeed remove
+$i$ for which one denominator has a prime factor
+above $R^{1-\delta}$. This costs $O_C(\delta R)+o(R)$
+for $0<\delta<1/2$ by Mertens' theorem. Represent a
+character by real part in $[0,1)$ and finite part in
+$\whZ$. Dropping the real parts costs $O_C(\log R)$ by
+the harmonic sum. The remaining terms use at most
+$\exp(O_C(R^{1-\delta}\log R))$ lists of residues,
+since each prime needs a power at most $2CR$.
+Hoeffding's inequality and the union bound give the
+claim by sending $R\to\infty$, then $\delta\to0$.
+
+
+Multiply the original integrand, including the
+original event $E$, by $\one_{\{\tau_0\le\rho\}}$.
+This multiplies its conditional mean by $\rho$.
+In the resampled array the new factor is
+$M_i=\one_{\{\tau_{i/P}\le\rho\}}$. Weighted
+Cauchy--Schwarz bounds the squared mean by
+$\rho$ times \eqref{eq:dugpair} with $M_i$ inserted
+in the inner sum. On a dominant piece use
+$\mathcal B_j=T_{j/P}^{-1}\mathcal B_{O,\rho}$,
+so the $M_i a_i$ are known. Writing $\mathbb E_*$ for
+the average on $I_*$, the conditional Gram bound becomes
+\[
+ \left(\E\left|\E_* M_i a_i r_i\right|\right)^4
+   \le \rho^2\,\E_{\omega,\omega'\mid\mathcal B_j}
+        \left|\E_* M_i r_i(\omega)\overline{r_i(\omega')}\right|^2.
+\]
+Indeed, after squaring, bound the conditional
+covariances in absolute value and apply Cauchy--Schwarz
+with weight $M_iM_{i'}$, conditioning first
+on $\mathcal B_j$. The conditional first moment is at
+most $(\E_*M_i)^{1/2}$ times the fourth root of the
+conditional relative second moment on the right.
+Use H\"older with exponents $2,4,4$ and
+$\E\E_*M_i=\rho$.
+
+The estimate above permits replacing $M_i$ inside the
+relative second moment by $\rho$ at a cost $o(R)$
+after multiplication by $|I_*|$. Indeed all event
+indicators are independent of the index $i$, and the
+two characters may depend arbitrarily on the marks.
+The marks have their original iid marginal in this
+relative pair at each fixed base point. The unweighted
+argument now bounds the fourth power times $|I_*|$
+by
+\[
+   \rho^4 |I_*|\,
+     \E(\one_E\bar\alpha_{O,\rho}\mid
+                      \text{column base})+o(R).
+\]
+Thus the bound on the squared marked mean carries a
+factor $\rho^2$, which cancels exactly. For the limit
+use the nested marked factors in the reverse
+submartingale argument and integrate in the marks by
+bounded convergence. All final cutoffs are functions
+on the original space, as required by the initial
+multiplication.
+\end{proof}
+

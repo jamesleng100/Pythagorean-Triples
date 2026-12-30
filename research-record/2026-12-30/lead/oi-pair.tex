@@ -1,0 +1,143 @@
+% 2026-12-30. A conditional law for two observed sites on the recurring part.
+\section{A pair at a fixed displacement}
+
+Take equivariant $Z^-,Z^+$ and $h\in\Q^\times$. Put
+$\Xi=Z^-+T_h Z^+$. For any measurable label $W$ write
+$A_W^\BB$ for the same conditional class test as above.
+Define
+\[
+ R_Z^\BB=
+   \bigcup_{t\in\Q^\times} A_{T_t Z-Z}^\BB,\qquad
+ R=R_{Z^-}^\BB\cup T_h^{-1}R_{Z^+}^\BB .
+\]
+The individual $R_Z^\BB$ are dilation invariant by
+reindexing. They have another description. If $\BB^+$
+uses horizontal kernels, as in \du, Section 13, then
+\begin{equation}\label{eq:oir}
+                    R_Z^\BB=A_Z^{\BB^+}.
+\end{equation}
+Indeed on $X\times_\BB X$ the event that the difference
+label recurs modulo $E_1$ is exactly the union over $t$
+of the collision events for $T_tZ-Z$. Its section at
+$x$ has positive conditional measure precisely on
+$R_Z^\BB$. Apply \du, Proposition 8.1 and Lemma 13.1.
+In particular $R_Z^\BB$ increases as the factor grows.
+For this last assertion one only needs monotonicity of
+the conditional class test for each fixed measurable
+label. Given the smaller factor, list its countably
+many classes of positive mass using conditional samples
+as in \du, Section 15. Almost surely a point which hits
+one of the classes still hits a positive-mass class when
+one conditions further.
+
+\begin{theorem}\label{thm:oipair}
+At any strictly positive stage $\mathcal F$ of the
+tower of Section 4 over $\BB$, including its stable
+factor, we have for every $q\in\Q^\times$
+\[
+           P_{\mathcal F}(\one_R e(\Xi(q)))
+               =\one_R\one_{A_\Xi^\BB}e(\Xi(q)).
+\]
+On $R$, $\Xi$ has conditional Haar law over $\mathcal F$
+outside those original class atoms. On the atoms the
+whole value of $\Xi$ is $\mathcal F$-measurable.
+\end{theorem}
+
+\begin{proof}
+We first establish two assertions for a pair in a
+single system, without any relative factor. Put
+$A_Z=\{\exists t\ne0:\ T_t Z-Z\in E_1\}$, as in
+\du, Proposition 8.1. Then
+\begin{enumerate}[nosep]
+\item $\one_{\{\Xi\in E_1\}} e(\Xi(q))$ is available,
+including at $q=0$.
+\item On every extension for $B,T$,
+\[
+   P_{\obs}\big(\one_{A_{Z^-}\cup T_h^{-1}A_{Z^+}}
+           \one_{\{\Xi\notin E_1\}}e(\Xi(q))\big)=0
+                                        \quad(q\ne0).
+\]
+\end{enumerate}
+To prove them use the reference draws $L_i$ of
+\du, Section 12. They are translation invariant,
+scale by $1/b$ under $B_b$, and are sampled independently
+from the first label over the translation-invariant
+factor with a numerator law equivalent to Haar.
+If another extension was given, use conditional
+independence of the draws over the original system.
+On $A_{Z^-}$ choose the first $i$ with $Z^--L_i\in E_1$.
+The event of choosing $i$ is $B$-invariant. There
+$\Xi=(Z^--L_i)+T_h(L_i+Z^+)$ and the first summand
+is measurable on $\obs$, by the local argument of
+Section 3. The second label before translation has
+conditional law off $E_1$ bounded by Haar given $U,V$,
+by \du, Theorem 5.1. Use Section 3 on this extension
+and translate its result by $h$. The local event and
+local value are measurable on $\obs$ and the nonzero
+Fourier coefficients off it vanish given $\obs$.
+This proves both assertions on $A_{Z^-}$. Reverse the
+endpoints for the other restriction. Finally $\Xi\in E_1$
+requires both events, by the mixed inclusion of
+\du, Section 8. This proves (i) everywhere.
+
+Return to $\BB$. On its relative square apply (i) to
+the two difference labels in the two copies. Hence
+\[
+     K_\Xi(x,x')=\one_{\{\Xi(x)-\Xi(x')\in E_1\}}
+\]
+and $K_\Xi(x,x')e((\Xi(x)-\Xi(x'))(q))$ are available
+kernels. As in Section 4 this puts $\one_{A_\Xi^\BB}$
+and $\one_{A_\Xi^\BB}e(\Xi(q))$ in $\BB^*$. For fixed
+$t\ne0$ take $D=T_t Z^- -Z^-$. Applying (i) at
+displacement $t$ with the first sign reversed likewise
+shows availability of $K_D$ and gives
+$a_D(x)=\int K_D(x,x')\,d\mu_b(x')$ in $\BB^*$.
+
+Set $f=\one_{(A_\Xi^\BB)^c}e(\Xi(q))$. We claim
+$P_{\BB^*}(a_D f)=0$. Use a product $L(x,\vec y)$
+of kernels as in Section 4. At fixed $b,\vec y$,
+Cauchy--Schwarz on the classes of $D$ in the fibre gives
+\begin{align*}
+ &\left|\int a_D(x) f(x)L(x,\vec y)\,d\mu_b(x)\right|^2\\
+ &\qquad\le\int K_D(x,x') f(x)\overline{f(x')}
+               L(x,\vec y)\overline{L(x',\vec y)}
+                                     \,d\mu_b(x)\,d\mu_b(x').
+\end{align*}
+Indeed the right side is the sum of squares of the
+integrals over the positive-mass classes, and their
+masses have squared sum at most one.
+
+In the right side we have $\Xi(x)-\Xi(x')\notin E_1$
+almost surely on the indicated support, and $K_D$
+requires recurrence of the first difference label.
+Consequently (ii) on the relative square makes the
+right side vanish after integration on each finite
+base window and in $\vec y$. To justify the extra
+restrictions in $f$, add independent copies $u_j$
+over the same $\BB$ and use
+\[
+    \one_{(A_\Xi^\BB)^c}(x)=
+               \lim_{n\to\infty}\prod_{j=1}^n(1-K_\Xi(x,u_j))
+                          \quad\text{almost surely}.
+\]
+This follows directly from conditional independence.
+All the factors on the right are available on the
+enlarged relative power by (i). The same applies to
+$x'$. Take a common witnessing extension as in Section 4
+and use dominated convergence. This proves the claim.
+Dividing the projection by $a_D$ where positive and
+taking the union in $t$ proves the assertion on
+$R_{Z^-}^\BB$. Reversal and translation treat the
+other part of $R$.
+
+In particular $R$ is in $\BB^*$ and on it the
+conditional law after the first step is a known
+value on $A_\Xi^\BB$ and Haar on the complement,
+by all the Fourier tests. Thus the conditional class
+event is unchanged on $R$ since every class is Haar
+null. Iterate the same proof, using that the event
+of recurrence relative to each new factor contains
+the original $R$. At countable limits use martingale
+convergence on this fixed event, which keeps the
+conditional law unchanged. This proves the theorem.
+\end{proof}

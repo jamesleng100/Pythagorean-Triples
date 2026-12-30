@@ -1,0 +1,557 @@
+% 2026-12-30. Translated observations and conditional characters.
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype}
+\usepackage{enumitem,xcolor,hyperref}
+\definecolor{deepblue}{HTML}{184975}
+\hypersetup{colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+ pdftitle={Translated observations and conditional characters}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\one}{\mathbf1}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\PP}{\mathscr P}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\hs}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/e931a29c5871e5674fba208b291543d3196561d8/hyperbola.pdf}{[H]}}
+\newcommand{\du}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/6269ed23929669fd84ec47013c65dbc95c8e8e8b/two-scalings.pdf}{[D]}}
+\newcommand{\A}{\mathbb A}
+\newcommand{\whZ}{\widehat{\Z}}
+\newcommand{\loc}{\mathcal E}
+\newcommand{\obs}{\mathcal O}
+\title{Translated observations and conditional characters}
+\author{Research draft prepared with OpenAI Codex}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a conditional distribution theorem for moving
+characters attached to integer linear forms. In the
+two-scaling system a single character off the local
+subgroup has Haar law even given all rational translates
+of all observations invariant under denominator dilations.
+The same conclusion holds on extensions and up a tower
+of relative kernels. At every step there is an exact
+formula for the projection, supported on the conditional
+class atoms already present before the step. The proof
+uses repeated Cauchy--Schwarz to remove the observations
+and a separation of largest prime divisors.
+\end{abstract}
+
+\section{The distribution theorem}
+
+Use the setting of \du, Sections 1 and 6. On a standard
+space $X$ the base variables $U,V$ have product additive
+Haar measure on $\A\times\A_+$, with probability fibres.
+Here $\A$ is the adele ring of $\Q$ and the subscript
+means positive real coordinate. The transformations
+\[
+       T_h:(U,V)\mapsto(U+hV,V),\qquad
+       D_{a,b}:(U,V)\mapsto(aU,bV)
+\]
+lift to measure-preserving actions satisfying
+$D_{a,b}T_h=T_{ah/b}D_{a,b}$, for $h\in\Q$ and
+$a,b\in\Q_{>0}$. Put $B_b=D_{1,b}$ and use composition
+on functions. Define
+\[
+   L=\operatorname{Hom}(\Q,\mathbb T),\qquad
+   \pi(C)(q)=q C_\infty+\sum_p\{qC_p\}_p\bmod1,\qquad
+   e(t)=\exp(2\pi i t),
+\]
+and
+\[
+      \loc=\{C\in\A:\sum_{p:\ C_p\notin p\Z_p}1/p<\infty\},
+               \qquad E_1=\pi(\loc).
+\]
+Projection on $\loc$ is injective and $E_1$ is a Borel
+rational subspace of Haar measure zero. Call a label
+$Z:X\to L$ equivariant if $Z\circ D_{a,b}=(a/b)Z$, where
+$(cZ)(q)=Z(cq)$.
+
+For any system $Y$ of this kind write
+\[
+         \obs_Y=\sigma(U,V)\vee
+                    \bigvee_{h\in\Q}T_h^{-1}\mathcal I_Y(B),
+\]
+where $\mathcal I_Y(B)$ is the algebra of $B$-invariant
+events. This factor is preserved by the full action.
+For example if an array of observations $C_i$ is shifted
+by $T_h$ and reindexed by $i\mapsto bi$ under $B_b$,
+its entire array is in this factor.
+
+\begin{theorem}\label{thm:oisingle}
+Given $\obs_X$, an equivariant $Z$ has the following
+conditional law. On $Z\in E_1$ it is already known. On
+$Z\notin E_1$ it has Haar probability law on $L$.
+This remains true with $\obs_X$ replaced by $\obs_Y$
+on an arbitrary extension $Y$.
+\end{theorem}
+
+In particular the law of a tuple is determined by this
+rule applied to each rational linear combination. The
+nonlocal conclusion is a joint assertion with any finite
+product of observations at different translated sites.
+Theorem~\ref{thm:oitower} below addresses relative
+conditioning. Neither statement assumes that Lebesgue
+averages of the original multiplicative system converge.
+% 2026-12-30. A simultaneous test for an arbitrary finite number of linear forms.
+\section{An array estimate with several directions}
+
+Let $R\to\infty$ and let $a,n$ range over integers of
+absolute value at most $CR$ for fixed $C$. Fix finitely
+many distinct rational slopes $t_1,\ldots,t_d$, where
+zero is allowed. For each integer $a$ let $\theta_a$
+be a random element of $L\cup\{*\}$, with the restriction
+of each marginal to $L$ bounded by $C$ times Haar
+probability. There is no condition on their joint law.
+
+\begin{lemma}\label{lem:oiarray}
+For arbitrary deterministic weights $|w_{a,n}|\le1$,
+uniformly in the data apart from $C$ and the slopes,
+\[
+  \E\sup_{|F_j|\le1}
+  \left|R^{-2}\sum_{a,n}
+       w_{a,n}\,e(\theta_a(1/n))
+                  \prod_{j=1}^d F_j(a+t_jn)\right|=o(1).
+\]
+Take the exponential to be zero at a star or $n=0$.
+The functions in the supremum can be chosen separately
+for each realization.
+\end{lemma}
+
+\begin{proof}
+Write $t_j=p_j/q_j$ in lowest terms with $q_j>0$.
+Extend $H(a,n)=w_{a,n}e(\theta_a(1/n))$ by zero outside
+the box. Successive applications of Cauchy--Schwarz
+along the fibres of $q_ja+p_j n$ give an upper bound for
+the $2^d$th power of the supremum, up to a fixed constant,
+by
+\begin{equation}\label{eq:oics}
+ R^{-d-2}\sum_{a,h_1,\ldots,h_d}
+ \left|\sum_n\prod_{\omega\in\{0,1\}^d}
+   \mathcal C^{|\omega|} H
+   \left(a-\sum_j\omega_j p_j h_j,\,
+         n+\sum_j\omega_j q_j h_j\right)\right|.
+\end{equation}
+Here $\mathcal C$ is complex conjugation and all
+variables are $O(R)$ with constants depending on the
+fixed slopes. Indeed at each step keep the previous
+differences fixed, square after grouping by the indicated
+form and expand pairs on each line. Their difference is
+$h_j(-p_j,q_j)$. The remaining weights at a given slope
+are still one function of its linear form with the old
+differences as parameters. The external averages in
+the old differences use Cauchy--Schwarz as well.
+Taking the absolute value at the last $n$-sum gives
+\eqref{eq:oics}.
+
+Write $D_\omega=n+\sum\omega_jq_j h_j$. Discard zero
+denominators. Up to an arbitrarily small proportion of
+the tuples, we can partition the rest into a fixed finite
+number of deterministic sets, on each of which one
+$\omega_0$ has
+\[
+     P^+(|D_{\omega_0}|)>R^\alpha,\qquad
+     P^+(|D_\omega|)\le R^{\alpha-\delta}
+                                  \quad(\omega\ne\omega_0)
+\]
+for fixed $\alpha>\delta>0$, where $P^+$ denotes largest
+prime divisor and $P^+(1)=1$. Indeed for each denominator
+exclude largest prime below $R^\epsilon$ as in \du,
+Lemma 10.1, at cost $O(1/\log(1/\epsilon))+o(1)$.
+For any two different vertices, the denominator forms
+have rank two. In fact, fixing all differences except
+one on which they differ, the pair determines $n$ and
+the remaining difference. Hence the cost of divisibility
+by $p,p'$ respectively is $O(1/(pp'))$, also for equal
+primes, by counting nonzero multiples up to $O(R)$.
+Mertens' estimate gives cost $O_\epsilon(\delta)+o(1)$
+for logarithms of largest primes above $\epsilon\log R$
+within $3\delta\log R$. Use a grid in $\delta\Z$ to
+choose the separating exponent. These estimates apply
+to the entire ambient box and hence dominate the losses
+in \eqref{eq:oics}.
+
+Fix $a,h_1,\ldots,h_d$ and one of the sets just obtained.
+All characters in the inner sum are now indexed
+independently of $n$. Its expected absolute value is
+$o(R)$, uniformly in these choices, by the following
+version of the argument of \du, Lemma 10.1. Allow an
+arbitrary simultaneous choice of the other characters,
+even if an index coincides with the distinguished one.
+Use domination by Haar for the distinguished character.
+Write it with a uniform real part in $[0,1)$ and
+independent uniform components in $\Z_p$. Conditional
+on the real part and the primes up to $R^\alpha$, each
+summand has mean zero for any fixed choice of the other
+characters. A prime above $R^\alpha$ acts through a
+nontrivial character. Changing one such prime changes
+the sum divided by $R$ by $O(1/p)$, since it requires
+$p\mid D_{\omega_0}$ and $D_{\omega_0}\ne0$. The sum of
+squares of the bounds is $O(R^{-\alpha})$. The bounded
+differences estimate of \du, Lemma 10.1, gives a tail
+$4\exp(-c t^2R^\alpha)$ for normalized magnitude above
+each fixed $t>0$.
+
+For the other characters the real parts cost
+$O(\log R/R)$ by the harmonic sum. Their prime residues
+use only powers up to $O(R)$ at primes at most
+$R^{\alpha-\delta}$. Thus the total number of possible
+lists is at most $\exp(O(R^{\alpha-\delta}\log R))$.
+A union bound proves the assertion with the supremum.
+Stars other than the distinguished one can only remove
+the whole sum at these fixed indices. Now sum
+\eqref{eq:oics}, take expectations and let the discard
+tolerance decrease to zero.
+\end{proof}
+% 2026-12-30. Conditional cancellation over the translated invariants.
+\section{Conditioning on all translated observations}
+
+\begin{proof}[Proof of Theorem~\ref{thm:oisingle}]
+We prove the following more general implication using
+just $B,T$. Suppose $Z\circ B_b=Z/b$ and its conditional
+measure off $E_1$ given $U,V$ is bounded by a constant
+times Haar measure. These hypotheses hold on all the
+extensions in the theorem by \du, Theorem 1.1. The
+event $Z\in E_1$ is $B$-invariant, and there
+$V(\pi|_{\loc})^{-1}(Z)$ is $B$-invariant. Hence this
+part of the label is $\obs$-measurable. It remains to
+prove the vanishing on every base rectangle of the
+integral of
+\begin{equation}\label{eq:oimoment}
+     \one_{\{Z\notin E_1\}}e(Z(q))
+                         \prod_{i=1}^d T_{t_i}F_i ,
+     \qquad q\in\Q^\times,\quad |F_i|\le1,
+                      \quad B_bF_i=F_i ,
+\end{equation}
+for arbitrary distinct rational $t_i$.
+
+Use the resampling in \du, Sections 8--9. We recall the
+details for this application. Take $U$ in a bounded
+rectangle $I$ with compact open finite part, $V$ in
+$J\times E$ for a compact interval $J\subset(0,\infty)$
+of positive length and compact open $E\subset\whZ$.
+Put
+\[
+    P=\prod_{p\le M}p^{v_p(V_p)},\qquad
+    w=V/P,\qquad R=1/w_\infty .
+\]
+Insert $M^{1/4}\le R\le M^{1/2}$. In the limit this
+multiplies the integral by the positive constant
+$e^{-\gamma}/4$ by weak convergence on the window.
+Indeed the event with a specified smooth $P=n$ has
+probability $n^{-1}\prod_{p\le M}(1-1/p)$. The harmonic
+sum gives the result, also after fixing any finite set
+of valuations and unit parts.
+
+Change variables by $B_{1/P}$. We now integrate over
+$w$ in this range, with integral finite part and units
+through $M$, summing over $n\in RJ\cap\Z$ with
+$nw_f\in E$. Such $n$ are automatically smooth. Each
+change has Jacobian one by measure preservation. In the
+new state \eqref{eq:oimoment} reads
+\[
+      \one_{\{Z\notin E_1\}}e(Z(q/n))\prod_i T_{t_i n}F_i .
+\]
+Average also over $T_a$ with $1\le a\le\epsilon R$
+in a fixed progression $0\bmod k$ keeping the finite
+part of $I$ unchanged. The real boundary error is
+$O_I(\epsilon)$ times a fixed constant after integration,
+since the integral of $R$ over the indicated $w$ is
+bounded by the unit density $O(1/\log M)$ times
+$\int dw_\infty/w_\infty=O(\log M)$.
+
+Condition on the new base $U,w$. In
+Lemma~\ref{lem:oiarray} take $\theta_a=q T_aZ$, with
+a star off the required event. Each has the required
+Haar domination by equivariance of disintegration at
+$U+aw,w$. The functions at index $a+t_i n$ are the
+values of $F_i$ translated by that rational index.
+The weights encode the two progressions and the range
+and congruence conditions. The resulting sum divided
+by the number of $a$ is $o(R)$, uniformly for fixed
+$\epsilon,k$. Integrate in $U,w$ and then let
+$\epsilon\downarrow0$. This proves the vanishing.
+For general finite windows of $V$ first clear the
+denominators by a fixed $B_b$, which only changes the
+rational indices and frequency. Products in
+\eqref{eq:oimoment} and base tests generate $\obs$.
+Fourier uniqueness proves the theorem.
+\end{proof}
+% 2026-12-30. A relative tower based on translated invariant kernels.
+\section{The relative step}
+
+For any factor $\BB$ containing the base and preserved
+by the actions, form $W=X\times_\BB X$. Use $P$ with
+a subscript for conditional expectation. We allow a
+slight enlargement of $\obs_W$. Call a function available
+on $W$ if on some extension for $B,T$ its pullback is
+measurable on the extended $\obs$. This extension need
+not carry the first dilation. Any countable list can
+use one extension, by taking a relatively independent
+product over $W$. Thus bounded available functions
+constitute a factor. Availability is preserved by
+translations and both dilations. For $D_{a,1}$ use
+the same extension with projection followed by $D_{a,1}$
+and translations reindexed by $h\mapsto h/a$. These
+changes preserve the generating algebra for $\obs$.
+
+Let $\BB^*$ be generated over $\BB$ by the images
+\[
+     Kf(x)=\int K(x,x') f(x')\,d\mu_{b(x)}(x')
+\]
+for bounded available kernels and bounded
+functions $f$. Here $b(x)$ is the factor point and
+$\mu_b$ the fibre probability. This step includes kernels
+invariant under any one of the conjugates of the
+denominator dilations by a rational translation, and
+joint functions of such kernels. The factor is preserved
+by both translations and dilations.
+
+For an equivariant $Z$ set
+\[
+     A_\BB=\{x:\mu_{b(x)}\{x':Z(x)-Z(x')\in E_1\}>0\}.
+\]
+This event is dilation invariant. The definition only
+uses a Borel difference condition, even if no standard
+quotient is specified.
+
+\begin{theorem}\label{thm:oitower}
+For every bounded $B$-invariant $F$ and $q\in\Q^\times$,
+\[
+       P_{\BB^*}\big(F e(Z(q))\big)
+                         =\one_{A_\BB} F e(Z(q)).
+\]
+In particular $A_{\BB^*}=A_\BB$ almost surely.
+Both conclusions hold at every subsequent stage obtained by
+iteration and taking countable increasing joins, with the
+same $A_\BB$. From the base $\sigma(U,V)$ this gives
+conditional Haar law off $E_1$ even over the stable factor.
+\end{theorem}
+
+\begin{proof}
+We need only one direction of the usual kernel test.
+In this case care is needed because a product of
+translated invariants need not project to a product of
+translated invariants on a factor. We work on extensions
+to keep the products themselves.
+
+First take $f=\one_{A_\BB^c}F e(Z(q))$. On the square
+over $\BB$ the difference label $\Delta Z=Z(x)-Z(x')$
+is outside $E_1$ almost surely when the first point
+is in $A_\BB^c$. In particular Theorem~\ref{thm:oisingle}
+annihilates $f\otimes\bar f$ conditionally on $\obs$
+on \emph{any} extension of the square, since both weights
+are $B$-invariant. Take bounded kernels $K_1,\ldots,K_r$
+as above, put $L(x,\vec y)=\prod_i K_i(x,y_i)$ and use
+the relatively independent power with common factor
+point $b$. On this extension with variables
+$x,x',y_1,\ldots,y_r$ the product
+$L(x,\vec y)\overline{L(x',\vec y)}$ belongs to $\obs$
+after a further extension for $B,T$. For each pair
+of variables lift the witnessing extension of its kernel
+by relative independence over that pair and take all
+these lifts together. The proof of
+Theorem~\ref{thm:oisingle} uses only $B,T$ on the
+extension.
+Consequently
+\[
+   \int\left|\int f(x)L(x,\vec y)\,d\mu_b(x)\right|^2
+                           d\mu_b^r(\vec y)=0
+\]
+for almost every $b$. Indeed integrate first on any
+finite base window and use nonnegativity. This gives
+orthogonality to every product of kernel images, with
+arbitrary conjugations and bounded factor weights.
+The algebra generates $\BB^*$, proving $P_{\BB^*}f=0$.
+
+For the other part use the kernel
+\[
+       K(x,x')=\one_{\{\Delta Z\in E_1\}}
+                                             e(\Delta Z(q)).
+\]
+It belongs to $\obs_W$ by the local assertion of
+Theorem~\ref{thm:oisingle}. Acting on $e(Z(q))$ gives
+$a(x)e(Z(q))$ with $a$ the conditional probability
+in the definition of $A_\BB$. Both $a$ and $F$ belong
+to $\BB^*$ because they are $B$-invariant and can be
+used as kernels in the first coordinate. Division on
+$\{a>0\}$ proves the projection formula.
+
+For completeness, if $E$ is dilation invariant then
+\[
+   E\cap A_\BB\ \text{null}
+    \quad\Longleftrightarrow\quad
+          P_\BB(\one_E e(Z(q)))=0\quad(q\in\Q^\times).
+\]
+This is the conditional class test of \du, Section 13.
+On each base window the nonzero Fourier coefficients
+of the difference law on the relative square with
+both points in $E$ are the squared projection norms.
+Off $E_1$ this law is a multiple of Haar by \du,
+Theorem 1.1. The mass on $E_1$ is obtained by integrating
+the sum of squares of the restricted class masses.
+It follows that class events increase with the factor
+and pass to the union at increasing countable joins,
+by martingale convergence. The formula just proved on
+$A_\BB^c$ rules out any increase at the successor step.
+Iterate, using projection convergence at limits. The tower
+stabilizes at a countable ordinal by separability for
+an equivalent probability. For the starting base,
+\du, Theorem 1.1 gives $A_{\sigma(U,V)}=\{Z\in E_1\}$
+modulo null sets.
+\end{proof}
+% 2026-12-30. A conditional law for two observed sites on the recurring part.
+\section{A pair at a fixed displacement}
+
+Take equivariant $Z^-,Z^+$ and $h\in\Q^\times$. Put
+$\Xi=Z^-+T_h Z^+$. For any measurable label $W$ write
+$A_W^\BB$ for the same conditional class test as above.
+Define
+\[
+ R_Z^\BB=
+   \bigcup_{t\in\Q^\times} A_{T_t Z-Z}^\BB,\qquad
+ R=R_{Z^-}^\BB\cup T_h^{-1}R_{Z^+}^\BB .
+\]
+The individual $R_Z^\BB$ are dilation invariant by
+reindexing. They have another description. If $\BB^+$
+uses horizontal kernels, as in \du, Section 13, then
+\begin{equation}\label{eq:oir}
+                    R_Z^\BB=A_Z^{\BB^+}.
+\end{equation}
+Indeed on $X\times_\BB X$ the event that the difference
+label recurs modulo $E_1$ is exactly the union over $t$
+of the collision events for $T_tZ-Z$. Its section at
+$x$ has positive conditional measure precisely on
+$R_Z^\BB$. Apply \du, Proposition 8.1 and Lemma 13.1.
+In particular $R_Z^\BB$ increases as the factor grows.
+For this last assertion one only needs monotonicity of
+the conditional class test for each fixed measurable
+label. Given the smaller factor, list its countably
+many classes of positive mass using conditional samples
+as in \du, Section 15. Almost surely a point which hits
+one of the classes still hits a positive-mass class when
+one conditions further.
+
+\begin{theorem}\label{thm:oipair}
+At any strictly positive stage $\mathcal F$ of the
+tower of Section 4 over $\BB$, including its stable
+factor, we have for every $q\in\Q^\times$
+\[
+           P_{\mathcal F}(\one_R e(\Xi(q)))
+               =\one_R\one_{A_\Xi^\BB}e(\Xi(q)).
+\]
+On $R$, $\Xi$ has conditional Haar law over $\mathcal F$
+outside those original class atoms. On the atoms the
+whole value of $\Xi$ is $\mathcal F$-measurable.
+\end{theorem}
+
+\begin{proof}
+We first establish two assertions for a pair in a
+single system, without any relative factor. Put
+$A_Z=\{\exists t\ne0:\ T_t Z-Z\in E_1\}$, as in
+\du, Proposition 8.1. Then
+\begin{enumerate}[nosep]
+\item $\one_{\{\Xi\in E_1\}} e(\Xi(q))$ is available,
+including at $q=0$.
+\item On every extension for $B,T$,
+\[
+   P_{\obs}\big(\one_{A_{Z^-}\cup T_h^{-1}A_{Z^+}}
+           \one_{\{\Xi\notin E_1\}}e(\Xi(q))\big)=0
+                                        \quad(q\ne0).
+\]
+\end{enumerate}
+To prove them use the reference draws $L_i$ of
+\du, Section 12. They are translation invariant,
+scale by $1/b$ under $B_b$, and are sampled independently
+from the first label over the translation-invariant
+factor with a numerator law equivalent to Haar.
+If another extension was given, use conditional
+independence of the draws over the original system.
+On $A_{Z^-}$ choose the first $i$ with $Z^--L_i\in E_1$.
+The event of choosing $i$ is $B$-invariant. There
+$\Xi=(Z^--L_i)+T_h(L_i+Z^+)$ and the first summand
+is measurable on $\obs$, by the local argument of
+Section 3. The second label before translation has
+conditional law off $E_1$ bounded by Haar given $U,V$,
+by \du, Theorem 5.1. Use Section 3 on this extension
+and translate its result by $h$. The local event and
+local value are measurable on $\obs$ and the nonzero
+Fourier coefficients off it vanish given $\obs$.
+This proves both assertions on $A_{Z^-}$. Reverse the
+endpoints for the other restriction. Finally $\Xi\in E_1$
+requires both events, by the mixed inclusion of
+\du, Section 8. This proves (i) everywhere.
+
+Return to $\BB$. On its relative square apply (i) to
+the two difference labels in the two copies. Hence
+\[
+     K_\Xi(x,x')=\one_{\{\Xi(x)-\Xi(x')\in E_1\}}
+\]
+and $K_\Xi(x,x')e((\Xi(x)-\Xi(x'))(q))$ are available
+kernels. As in Section 4 this puts $\one_{A_\Xi^\BB}$
+and $\one_{A_\Xi^\BB}e(\Xi(q))$ in $\BB^*$. For fixed
+$t\ne0$ take $D=T_t Z^- -Z^-$. Applying (i) at
+displacement $t$ with the first sign reversed likewise
+shows availability of $K_D$ and gives
+$a_D(x)=\int K_D(x,x')\,d\mu_b(x')$ in $\BB^*$.
+
+Set $f=\one_{(A_\Xi^\BB)^c}e(\Xi(q))$. We claim
+$P_{\BB^*}(a_D f)=0$. Use a product $L(x,\vec y)$
+of kernels as in Section 4. At fixed $b,\vec y$,
+Cauchy--Schwarz on the classes of $D$ in the fibre gives
+\begin{align*}
+ &\left|\int a_D(x) f(x)L(x,\vec y)\,d\mu_b(x)\right|^2\\
+ &\qquad\le\int K_D(x,x') f(x)\overline{f(x')}
+               L(x,\vec y)\overline{L(x',\vec y)}
+                                     \,d\mu_b(x)\,d\mu_b(x').
+\end{align*}
+Indeed the right side is the sum of squares of the
+integrals over the positive-mass classes, and their
+masses have squared sum at most one.
+
+In the right side we have $\Xi(x)-\Xi(x')\notin E_1$
+almost surely on the indicated support, and $K_D$
+requires recurrence of the first difference label.
+Consequently (ii) on the relative square makes the
+right side vanish after integration on each finite
+base window and in $\vec y$. To justify the extra
+restrictions in $f$, add independent copies $u_j$
+over the same $\BB$ and use
+\[
+    \one_{(A_\Xi^\BB)^c}(x)=
+               \lim_{n\to\infty}\prod_{j=1}^n(1-K_\Xi(x,u_j))
+                          \quad\text{almost surely}.
+\]
+This follows directly from conditional independence.
+All the factors on the right are available on the
+enlarged relative power by (i). The same applies to
+$x'$. Take a common witnessing extension as in Section 4
+and use dominated convergence. This proves the claim.
+Dividing the projection by $a_D$ where positive and
+taking the union in $t$ proves the assertion on
+$R_{Z^-}^\BB$. Reversal and translation treat the
+other part of $R$.
+
+In particular $R$ is in $\BB^*$ and on it the
+conditional law after the first step is a known
+value on $A_\Xi^\BB$ and Haar on the complement,
+by all the Fourier tests. Thus the conditional class
+event is unchanged on $R$ since every class is Haar
+null. Iterate the same proof, using that the event
+of recurrence relative to each new factor contains
+the original $R$. At countable limits use martingale
+convergence on this fixed event, which keeps the
+conditional law unchanged. This proves the theorem.
+\end{proof}
+\end{document}

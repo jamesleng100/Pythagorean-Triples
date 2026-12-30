@@ -1,0 +1,106 @@
+% 2026-12-30. Translated observations and conditional characters.
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype}
+\usepackage{enumitem,xcolor,hyperref}
+\definecolor{deepblue}{HTML}{184975}
+\hypersetup{colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+ pdftitle={Translated observations and conditional characters}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\one}{\mathbf1}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\PP}{\mathscr P}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\hs}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/e931a29c5871e5674fba208b291543d3196561d8/hyperbola.pdf}{[H]}}
+\newcommand{\du}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/6269ed23929669fd84ec47013c65dbc95c8e8e8b/two-scalings.pdf}{[D]}}
+\newcommand{\A}{\mathbb A}
+\newcommand{\whZ}{\widehat{\Z}}
+\newcommand{\loc}{\mathcal E}
+\newcommand{\obs}{\mathcal O}
+\title{Translated observations and conditional characters}
+\author{Research draft prepared with OpenAI Codex}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a conditional distribution theorem for moving
+characters attached to integer linear forms. In the
+two-scaling system a single character off the local
+subgroup has Haar law even given all rational translates
+of all observations invariant under denominator dilations.
+The same conclusion holds on extensions and up a tower
+of relative kernels. At every step there is an exact
+formula for the projection, supported on the conditional
+class atoms already present before the step. The proof
+uses repeated Cauchy--Schwarz to remove the observations
+and a separation of largest prime divisors.
+\end{abstract}
+
+\section{The distribution theorem}
+
+Use the setting of \du, Sections 1 and 6. On a standard
+space $X$ the base variables $U,V$ have product additive
+Haar measure on $\A\times\A_+$, with probability fibres.
+Here $\A$ is the adele ring of $\Q$ and the subscript
+means positive real coordinate. The transformations
+\[
+       T_h:(U,V)\mapsto(U+hV,V),\qquad
+       D_{a,b}:(U,V)\mapsto(aU,bV)
+\]
+lift to measure-preserving actions satisfying
+$D_{a,b}T_h=T_{ah/b}D_{a,b}$, for $h\in\Q$ and
+$a,b\in\Q_{>0}$. Put $B_b=D_{1,b}$ and use composition
+on functions. Define
+\[
+   L=\operatorname{Hom}(\Q,\mathbb T),\qquad
+   \pi(C)(q)=q C_\infty+\sum_p\{qC_p\}_p\bmod1,\qquad
+   e(t)=\exp(2\pi i t),
+\]
+and
+\[
+      \loc=\{C\in\A:\sum_{p:\ C_p\notin p\Z_p}1/p<\infty\},
+               \qquad E_1=\pi(\loc).
+\]
+Projection on $\loc$ is injective and $E_1$ is a Borel
+rational subspace of Haar measure zero. Call a label
+$Z:X\to L$ equivariant if $Z\circ D_{a,b}=(a/b)Z$, where
+$(cZ)(q)=Z(cq)$.
+
+For any system $Y$ of this kind write
+\[
+         \obs_Y=\sigma(U,V)\vee
+                    \bigvee_{h\in\Q}T_h^{-1}\mathcal I_Y(B),
+\]
+where $\mathcal I_Y(B)$ is the algebra of $B$-invariant
+events. This factor is preserved by the full action.
+For example if an array of observations $C_i$ is shifted
+by $T_h$ and reindexed by $i\mapsto bi$ under $B_b$,
+its entire array is in this factor.
+
+\begin{theorem}\label{thm:oisingle}
+Given $\obs_X$, an equivariant $Z$ has the following
+conditional law. On $Z\in E_1$ it is already known. On
+$Z\notin E_1$ it has Haar probability law on $L$.
+This remains true with $\obs_X$ replaced by $\obs_Y$
+on an arbitrary extension $Y$.
+\end{theorem}
+
+In particular the law of a tuple is determined by this
+rule applied to each rational linear combination. The
+nonlocal conclusion is a joint assertion with any finite
+product of observations at different translated sites.
+Theorem~\ref{thm:oitower} below addresses relative
+conditioning. Neither statement assumes that Lebesgue
+averages of the original multiplicative system converge.

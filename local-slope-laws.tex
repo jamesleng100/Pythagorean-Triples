@@ -1,0 +1,506 @@
+% 2026-12-30. Local laws of two moving characters at a rational slope.
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype}
+\usepackage{enumitem,xcolor,hyperref}
+\definecolor{deepblue}{HTML}{184975}
+\hypersetup{colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+ pdftitle={Local laws of two moving characters at a rational slope}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\one}{\mathbf1}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\PP}{\mathscr P}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\hs}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/e931a29c5871e5674fba208b291543d3196561d8/hyperbola.pdf}{[H]}}
+\newcommand{\du}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/6269ed23929669fd84ec47013c65dbc95c8e8e8b/two-scalings.pdf}{[D]}}
+\newcommand{\A}{\mathbb A}
+\newcommand{\whZ}{\widehat{\Z}}
+\newcommand{\loc}{\mathcal E}
+\newcommand{\obs}{\mathcal O}
+\newcommand{\pc}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/6269ed23929669fd84ec47013c65dbc95c8e8e8b/prime-coordinates.pdf}{[P]}}
+\title{Local laws of two moving characters at a rational slope}
+\author{Research draft prepared with OpenAI Codex}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study two evaluations of a measurable additive character
+on a multiplicative system. If a limiting law of the
+small-slope sum is carried by countably many classes
+modulo the local characters, the original label is itself
+local. For the related difference of two weighted labels
+the same hypothesis gives a dilation law of weight minus
+one modulo local characters, and the limiting law is local.
+A rectangle identity determines the dependence on rational
+dilations. A positive definite kernel transfers a statement
+about limiting pairs to uniform bounds on discrepancies
+at the primes. Inversion of the
+action then gives a second dilation law for the sum.
+\end{abstract}
+
+\section{Statement}
+
+Let the positive rationals act by probability-preserving
+maps $S_d$ on a standard probability space $(Y,\mu)$.
+Write $\xi_d=\xi\circ S_d$ for a measurable map
+$\xi:Y\to L=\operatorname{Hom}(\Q,\mathbb T)$, with
+the topology of pointwise convergence on $L$ and
+$(t\xi)(q)=\xi(tq)$. Use independent uniform $m,n\in[N]$
+and the original law in $y$. Put
+\[
+   u=\frac{m-n}{m+n},\qquad
+   W_\xi=u(\xi_m+\xi_n),\qquad
+   H_\xi=\frac{m\xi_m-n\xi_n}{m+n}.
+\]
+These are $L$-valued random variables. In particular
+the test concerns all rational evaluations simultaneously.
+
+Use the adele ring $\A$, $\whZ=\prod_p\Z_p$ and
+\[
+  \pi(C)(q)=q C_\infty+\sum_p\{qC_p\}_p\bmod1,\qquad
+  \loc=\left\{C\in\A:\sum_{p:\ C_p\notin p\Z_p}1/p<\infty\right\},
+              \qquad E_1=\pi(\loc).
+\]
+We call these last characters local. See \hs, Section 1.
+The restriction of $\pi$ to $\loc$ is injective with
+Borel inverse, since the kernel of $\pi$ consists of a
+common rational at finite places with its negative at
+infinity. The image $E_1$ is a Borel rational subspace
+of Haar measure zero. We allow
+\[
+                     G=E_1+A
+\]
+where $A$ is any countable rational vector subspace
+of $L$. Thus $G$ is again Borel and Haar null.
+
+\begin{theorem}\label{thm:clmain}
+Suppose along a subsequence the law of $W_\xi$, respectively
+$H_\xi$, converges weakly to a probability carried by $G$.
+\begin{enumerate}[label=(\roman*),nosep]
+\item For $W_\xi$ we have $\xi\in E_1$ almost surely.
+\item For $H_\xi$ we have
+$\xi_d-d^{-1}\xi\in E_1$ almost surely for every
+$d\in\Q_{>0}$. The limiting law gives full mass to $E_1$.
+\end{enumerate}
+\end{theorem}
+
+Part (i) is a converse to the local approximation of the
+small-slope sum. In particular it is enough to assume a
+countable family of classes, even without any individual
+point masses. The theorem concerns full probability on
+those classes. It does not apply directly to a limiting
+law having only some of its mass there.
+% 2026-12-30. Uniform comparison and a positive definite test modulo sparse sets.
+\section{Uniform control from a limiting pair}
+
+Fix a compact interval $I$ of positive length in
+$(0,\infty)$. Write $\E_{NI}$ for the average on its
+integer dilate. We need a uniform form of the elementary
+mean-square comparison for integer ratios.
+
+\begin{lemma}\label{lem:clvar}
+For any unitary action $T$ of the positive rationals
+and any unit vector $v$,
+\[
+ \sup_N\E_{m,n\in[N]}\|T_m v-T_n v\|^2
+ \ \ll_I\
+ \lim_{N\to\infty}\E_{m,n\in NI}\|T_m v-T_n v\|^2 .
+\]
+The limit exists. The same assertions hold with inverse
+times, without changing either value.
+\end{lemma}
+
+\begin{proof}
+By the spectral theorem it suffices to compare
+$1-|\E_{[N]}\chi|^2$ for a multiplicative character
+$\chi$ to its limiting counterpart on $NI$.
+By Hal\'asz's mean value theorem the latter is one
+unless
+\[
+       \chi(p)=p^{it}\exp(i\theta_p),\qquad
+       -\pi<\theta_p\le\pi,\qquad
+       \sum_p\theta_p^2/p<\infty
+\]
+for some real $t$. In this case the limiting squared
+modulus on $NI$ is
+\begin{equation}\label{eq:clmult}
+      |\E_{x\in I} x^{it}|^2
+        \prod_p\left|\frac{1-1/p}{1-\exp(i\theta_p)/p}
+                                                      \right|^2 .
+\end{equation}
+The first average uses normalized Lebesgue measure.
+Indeed for finitely many primes use the joint limiting
+law of the real coordinate and the independent geometric
+valuations. The error in the phases for two independent
+samples from omitted primes has mean square at most a
+constant times their sum of $\theta_p^2/p$, by the
+additive variance estimate of \pc, Section 6. To recall
+the estimate for $[N]$, write each valuation as a sum of
+divisibility indicators. For powers $p^a\le\sqrt N$
+centre by $p^{-a}$. Cross terms from distinct primes
+cost $O(1/N)$ before weights, hence in total
+$O(\sum_p\theta_p^2/p)$ by Cauchy--Schwarz with weights
+$p^{-a}$ and $\sum_{p^a\le\sqrt N}p^a=O(N)$.
+Powers of the same prime cost $O(\theta_p^2/p)$ together.
+For powers larger than $\sqrt N$ use no centering.
+Only one prime can then contribute at a time and the
+same one-prime bound applies. The estimate for $NI$
+follows by domination for the difference of two samples.
+
+One minus \eqref{eq:clmult} is bounded below by a
+constant depending on $I$ times
+$\min(1,t^2+\sum_p\theta_p^2/p)$. For the real factor
+use the positive variance of $\log x$ near $t=0$,
+strict inequality away from zero and decay at infinity.
+For the product use
+$|1-\exp(i\theta_p)/p|^2=(1-1/p)^2+2(1-\cos\theta_p)/p$.
+The same expression up to an absolute factor bounds
+$1-|\E_{[N]}\chi|^2$ from above uniformly in $N$ by
+the variance estimate and the bounded second moment
+of $\log(m/N)$. Integrate the comparison and use
+bounded convergence.
+\end{proof}
+
+Use the compact group $P=\prod_p\mathbb F_p$ and
+\[
+ d_J(z)=\sum_{p>J}\frac{\one_{\{z_p\ne0\}}}{p},\qquad
+             P_0=\{z\in P:d_0(z)<\infty\}.
+\]
+A variable $F:Y\to P$ is evaluated at $F_m=F\circ S_m$.
+
+\begin{lemma}\label{lem:cltight}
+Let $\Gamma\subset P$ be a countable subgroup. Suppose
+some limit of $(F_{1/m},F_{1/n})$ for $m,n\in NI$
+gives full mass to differences in $\Gamma+P_0$.
+For any $\epsilon>0$ there are a finite $D\subset\Gamma$
+and an integer $J$ such that uniformly for all $N$,
+\[
+    \Pr_{m,n\in[N],y}
+      \left\{\min_{d\in D}d_J(F_m-F_n-d)>\epsilon\right\}
+        <\epsilon .
+\]
+\end{lemma}
+
+\begin{proof}
+On any finite prime interval $J<p\le M$ take
+$k_{J,M}(z)=\exp(-\sum_{J<p\le M}\one_{\{z_p\ne0\}}/p)$.
+It is positive definite, by multiplying convex combinations
+of the constant one and the point mass at zero on each
+finite group. For a nonempty finite list $B\subset\Gamma$
+of distinct representatives in $\Gamma/(\Gamma\cap P_0)$
+form
+\[
+   \phi_{J,M}(z)=
+        \frac{\sum_{b,b'\in B} k_{J,M}(z+b-b')}
+             {\sum_{b,b'\in B} k_{J,M}(b-b')}.
+\]
+This is positive definite with value one at zero, by
+translating and summing the representing vectors.
+It is real and between zero and one. Apply
+Lemma~\ref{lem:clvar} to the vector field representing
+$\phi_{J,M}$ at $F(y)$, in the Hilbert space of
+square-integrable fields with the action on $y$.
+With $Z$ denoting the difference under the hypothesized
+limit, continuity of the finite tests gives
+\[
+ \sup_N \E_{[N]^2,y}(1-\phi_{J,M}(F_m-F_n))
+                  \ll_I \E(1-\phi_{J,M}(Z)).
+\]
+Let $M\to\infty$ at each $N$, using bounded convergence.
+The denominator tends to $|B|$, and in the numerator
+the surviving pairs must have $z+b-b'\in P_0$.
+Write $\phi_J$ for this limit. At most $|B|$ terms
+survive and hence
+\[
+              \phi_J(z)\le
+          \exp\big(-\min_{d\in B-B}d_J(z-d)\big).
+\]
+As $J\to\infty$, for $z\in\Gamma+P_0$ the value tends
+to the normalized overlap of the image of $B$ in the
+quotient with its translate by the class of $z$.
+Take representatives of a F{\o}lner set in this countable
+abelian group large enough that the expected overlap
+for $Z$ is arbitrarily close to one. This uses only
+a countable list of classes, tested by Borel differences.
+Now take $J$ sufficiently large. The last bound and
+Markov's inequality prove the lemma with $D=B-B$.
+\end{proof}
+% 2026-12-30. Using a third independent index before testing divisibility of a sum.
+\section{Controlling primes dividing the moving denominator}
+
+Write a character in its standard form with real part
+in $[0,1)$ and integral finite coordinates. Its first
+residues are the reductions of these coordinates modulo
+$p$, a point of $P$. Fix a countable subgroup $\Gamma$
+containing the first residues of every element of $A$
+and of every rational scalar, the latter reduced away
+from denominator primes with arbitrary fixed choices
+there. Take the subgroup generated by these elements.
+For any two characters with first residues $F,F'$,
+\[
+     \xi-\xi'\in G\quad\Longleftrightarrow\quad
+                 F-F'\in\Gamma+P_0 .
+\]
+This follows from the kernel of $\pi$. In particular,
+for $d\in\Gamma$ let $\lambda_d\in G$ have real part
+zero and any integral lifts of the residues $d$.
+
+We use the following elementary limit rule. Bound the
+real part and the denominators at the first $J$ primes
+of a representative, require integrality elsewhere and
+bound the total reciprocal sum of the primes where the
+coordinate lies outside $p\Z_p$. These conditions give
+a compact subset of $\loc$ by finite truncation. The
+projected characters thus stay in a compact part of
+$E_1$.
+
+\begin{lemma}\label{lem:clhits}
+Let $\eta:Y\to L$. Suppose a limiting law of
+$(\eta_{1/m},\eta_{1/n})$ on $NI$ gives full mass
+to differences in $G$. If some limiting law on
+$[N]^2$ of either $W_\eta$ or $H_\eta$ gives full
+mass to $G$, then $\eta\in E_1$ almost surely.
+The two subsequences need not agree.
+\end{lemma}
+
+\begin{proof}
+Let $F$ be the first residues of $\eta$. The pair
+hypothesis of Lemma~\ref{lem:cltight} holds after
+passing to a joint limit also with the standard
+representatives, keeping the possible endpoint one
+in the real coordinate. The criterion above is
+unchanged by an integral adjustment.
+
+Take $k$ independent uniform in $[N]$ and use
+Lemma~\ref{lem:cltight} separately for $(m,k)$ and
+$(n,k)$. Except on probability $2\epsilon$ we have
+\[
+ d_J(F_m-F_k-d_1)\le\epsilon,\qquad
+ d_J(F_n-F_k-d_2)\le\epsilon,\qquad d_1,d_2\in D.
+\]
+Choose $d_1$ using only $y,m,k$ and $d_2$ using
+only $y,n,k$, taking a default value on failure.
+For a fixed $m$ the probability that $p\mid m+n$
+is at most $3/p$ since the sum is at most $2N$.
+Thus outside probability $O(\epsilon)$, at all
+$p>J$ dividing $m+n$ we have $F_m-F_n=d_1-d_2$
+in that coordinate. In this estimate first fix
+$y,m,k$ on the first good event and average in $n$
+over its own exceptional primes. Reverse the roles
+for the other event. This is the reason for the
+third index.
+
+For $d=d_1-d_2$ put
+$D_{mn}=\eta_m-\eta_n-\lambda_d$. It has a representative
+with bounded real part and integral finite coordinates.
+The desired conclusion for the moving correction is
+\begin{equation}\label{eq:clmoving}
+  u D_{mn}\ \text{has all its subsequential laws
+          carried by $E_1$ up to mass }O(\epsilon).
+\end{equation}
+Here one must also control the \emph{unhit} primes.
+In the representative the weighted tail of the nonzero
+first residues is at most $2\epsilon$ on the good event.
+For the hits, discard any $p^2\mid m+n$ for $p>J$ at
+cost at most $3\sum_{p>J}p^{-2}$, enlarging $J$ first.
+After multiplication by $u$, all coordinates beyond $J$
+are integral and the additional weighted cost at those
+hit primes is at most $\sum_{p>J,\ p\mid m+n}1/p$.
+This has expectation at most $3\sum_{p>J}p^{-2}$.
+At the first $J$ primes, bound the valuations of $m+n$
+outside an arbitrarily small probability, again by
+counting nonzero multiples. Consequently off probability
+$O(\epsilon)$ the new representatives lie in a fixed
+compact subset of $\loc$, by the finite truncation
+argument of \du, Proposition 16.1. This proves
+\eqref{eq:clmoving} by passage to a weak limit.
+
+The resulting identities are
+\begin{align*}
+     W_\eta&=u(2\eta_m-\lambda_d)-uD_{mn},\\
+     2H_\eta&=u(2\eta_m-\lambda_d)-uD_{mn}
+                                        +(\eta_m-\eta_n).
+\end{align*}
+For the second identity we also need
+$\eta_m-\eta_n\in G$ in the limit up to mass
+$O(\epsilon)$. This follows directly from the same
+tail bound on $D_{mn}$ before multiplying by $u$.
+On the other hand, on $\{\eta_m\notin G\}$ each
+$u(2\eta_m-\lambda_d)$ for fixed $d\in D-D$ has
+limiting Haar law up to mass. Indeed $\eta_m$ has
+its original law independently of $m,n$. For each
+nonlocal fixed character $c$ the laws of $uc$ tend
+to Haar by \hs, Theorem 1.1, using $u=2m/(m+n)-1$
+on a parallelogram. Apply bounded convergence.
+Even after the choice of $d$ the limiting measure
+on this event is dominated by the sum of finitely
+many such Haar measures. This follows by testing
+nonnegative continuous functions. Take joint limits
+of all the displayed variables and the event flag
+along the second subsequence of the lemma. Since $G$
+is Haar null, the assumed support gives
+$\Pr(\eta\notin G)=O(\epsilon)$. Send $\epsilon$ to zero.
+
+
+Finally we record why any label $\eta$ already in $G$
+almost surely, with the asserted support of $W_\eta$
+or $H_\eta$, belongs to $E_1$. If not, one fixed
+nonlocal class $c+E_1$ has probability $\delta>0$.
+Both sampled labels are in this class with probability
+at least $\delta^2$ by the squared frequency bound.
+On this restriction they equal $c$ plus local labels.
+The contributions of the local labels stay in $E_1$
+in the limit. To see this, extend the two errors by
+zero and lift them in $\loc$. At each endpoint the law
+of the lift is fixed independently of $m,n$. For either
+lift discard a hit $p\mid m+n$ at an exceptional prime
+$p>J$, meaning its coordinate is outside $p\Z_p$.
+This costs at most the expectation of
+$\min(1,3\sum_{\text{exceptional }p>J}1/p)$, tending
+to zero. Exclude square hits, control the weighted
+tail of hits and truncate the small coordinates as
+above. This proves tightness on compact subsets of
+$\loc$ after multiplication by $m/(m+n)$, $n/(m+n)$
+or $u$. The remaining term is $2uc$ or $uc$, whose
+restricted limit is dominated by Haar. As before this
+contradicts full mass on $G$. This last argument does
+not need the first hypothesis of the lemma.
+\end{proof}
+% 2026-12-30. Intercepts from the rectangle identity for two signed laws.
+\section{The affine dependence modulo local characters}
+
+We treat either expression $H$ or $W$, keeping the
+same choice throughout and calling it the test. By
+linearity, if the test of $\xi$ has limiting support
+in $G$, the same holds for every fixed rational
+linear combination of its dilates, on any subsequence
+where the new law converges. Indeed the test for each
+dilate has the original marginal law by invariance
+under the common action. Use joint compactness and
+pass the fixed linear combination to the limit. All
+subsequences in this section are taken from the one
+in Theorem~\ref{thm:clmain}.
+
+Put $a_s=\xi_{1/s}$. We recall a rectangle argument
+from the countable-support case in the companion
+draft. For independent positive rational linear forms
+$B,C$ in two integer variables use
+\[
+                E(B,C)=\frac{B a_C-C a_B}{B+C}.
+\]
+By the change $S_{1/(BC)}$ the test has the law of
+$E(B,C)$ in the $H$ case, and of
+$2E(B,C)+a_B-a_C$ in the $W$ case. Take the integer
+variables in an $N$-dilate of a small fixed rectangle
+with interior, with all forms used positive there.
+After clearing denominators arrange by a common
+constant shrinking of the rectangle that all the
+integer forms are in $[N]$. For every pair of
+independent forms the limiting law of the corresponding
+test on that rectangle gives full mass to $G$. This
+uses injectivity of the linear map, positive area
+and invariance of the marginal law of the test under
+common scaling of both indices. Thus the limit is
+dominated by a fixed multiple of the full limiting
+law, as seen by nonnegative continuous tests.
+
+Take independent forms $B,D$ and finitely many
+positive rows $B_i=B+iD$ with fixed rational indices.
+Take two columns $C_j=-B+jD$ with distinct sufficiently
+large integers $j$, assuming $D>0$ on the rectangle.
+All row-column pairs are independent. Before taking
+limits we have
+\[
+  (i+j)E(B_i,C_j)=(B/D+i)a_{C_j}+(B/D-j)a_{B_i}.
+\]
+Taking a rectangle difference removes the variable
+coefficient $B/D$. For $W$, the corresponding identity is
+\[
+ (i+j)(2E(B_i,C_j)+a_{B_i}-a_{C_j})
+                    =(2B/D+i-j)(a_{B_i}+a_{C_j}).
+\]
+In either case the same conclusion holds in every
+joint limit, for two rows $i,i'$ and columns $j,j'$,
+\[
+   (j-j')(a_{B_i}-a_{B_{i'}})
+                 \equiv(i-i')(a_{C_j}-a_{C_{j'}})\pmod G .
+\]
+Only fixed coefficients enter this limit. The congruence
+is a Borel difference test. In particular the rows are
+affine in $i$ modulo $G$. For any two independent forms
+$P,Q$ this gives the midpoint identity
+\[
+               2a_{(P+Q)/2}\equiv a_P+a_Q\pmod G
+\]
+where the forms are positive and we have chosen a
+rectangle away from $P=Q$, orienting the step positively.
+
+For any fixed $s>0$ rational take variables $R,V$
+on a rectangle with $V>\max(2,s)R>0$. For
+$t\in\{1,2,s\}$ use the midpoint identity on $tR,V$.
+The three midpoints $V/2+tR/2$ are themselves rows
+of the displayed type. All the required columns can
+be taken positive before the final shrinking of the
+rectangle. Thus in the limit $a_{sR}-(2-s)a_R-(s-1)a_{2R}$
+belongs to $G$. The joint law of the three terms equals
+the law for $R=1$ by the action $S_{1/R}$. The final
+part of Lemma~\ref{lem:clhits} gives
+\[
+        a_s-(2-s)a_1-(s-1)a_2\in E_1\quad\text{almost surely}.
+\]
+
+To eliminate the intercept $\gamma=2a_1-a_2$, use
+independent variables $B,C$ on a sufficiently small
+fixed rectangle avoiding the finitely many coincidences
+in the next applications. The pairs $(2B,C)$ and
+$(B,B+C)$ have the same midpoint, as do $(2C,B)$
+and $(C,B+C)$. Thus
+\[
+   a_{2B}+a_C\equiv a_B+a_{B+C},\qquad
+   a_{2C}+a_B\equiv a_C+a_{B+C}\pmod G .
+\]
+Subtract to get $\gamma_{1/B}-\gamma_{1/C}\in G$
+in the joint limit. Using two independent choices
+of $B$ on the same interval and a common independent
+$C$, we obtain the first hypothesis of
+Lemma~\ref{lem:clhits} on the interval of $B$.
+By that lemma $\gamma\in E_1$ almost surely.
+Substitution now gives
+\begin{equation}\label{eq:clscale}
+            \xi_d-d^{-1}\xi=\pi(C_d),\qquad C_d\in\loc
+\end{equation}
+simultaneously at all positive rational $d$. The
+$C_d$ are measurable by uniqueness of the lift.
+
+Let the limiting character of the chosen test be $Z$.
+For each fixed $d$, in joint limits the test for
+$\xi_d$ differs from $d^{-1}Z$ by a local label,
+by \eqref{eq:clscale} and the local approximation at
+the end of Section 3. It has the same law as $Z$.
+Thus the probability on the countable set of classes
+of $G$ modulo $E_1$ is preserved by multiplication by
+$d^{-1}$. Every nonzero class has infinite orbit,
+since $E_1$ is rational linear. Hence $Z\in E_1$
+almost surely. This proves part (ii) and the same
+two conclusions for the test $W$.
+
+For part (i), apply this same proof to the inverse
+action $S'_d=S_{1/d}$. At each pair the law of
+$u(\xi_{1/m}+\xi_{1/n})$ agrees with that of $W_\xi$
+by the common change $S_{mn}$. Thus we have both
+$\xi_d-d^{-1}\xi\in E_1$ and $\xi_d-d\xi\in E_1$.
+Subtract at $d=2$ to get $\xi\in E_1$. This proves
+Theorem~\ref{thm:clmain}.\hfill$\square$
+\end{document}

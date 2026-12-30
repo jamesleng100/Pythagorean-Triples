@@ -1,0 +1,115 @@
+% Simplification worker, 2026-12-30 17:23 UTC.
+\section{General four-cycle kernels at prime powers}
+
+Fix positive integers $I,J$ and constants $\rho,\delta>0$.
+Take independent primes $p,r$ of sizes $P^{1+o(1)}$
+with point masses at most $P^{-1+o(1)}$, and $q,s$
+of sizes $S^{1+o(1)}$ with masses at most
+$S^{-1+o(1)}$, where
+\[
+                  S\ge P^\rho,\qquad S^J\le P^{I+o(1)}.
+\]
+Omit coincidences at negligible cost. Write
+$D_p=p^I,D_r=r^I,D_q=q^J,D_s=s^J$. Let $m$ be
+uniform on an interval of length $M\ge P^{I+\delta} S^J$.
+For each prime pair $p,q$ consider an arbitrary
+one-bounded kernel $U_{pq}$ on
+$\Z/D_p\Z\times\Z/D_q\Z$, writing $U_{pq}(m)$ for
+evaluation at the two residues of $m$. Use the same
+convention on the other three edges. Each kernel
+depends only on its own two primes.
+
+\begin{lemma}\label{lem:gridcycle}
+If $\E_{r,s}\|W_{rs}\|_\square^4=o(1)$, using
+independent uniform residues, then
+\[
+   \E_{p,q,r,s}\left|
+         \E_m U_{pq}(m)V_{qr}(m)W_{rs}(m)Z_{sp}(m)
+                          \right|=o(1).
+\]
+The same holds with any one edge in the hypothesis.
+\end{lemma}
+
+\begin{proof}
+Choose $L=S^J P^{\delta/3}$ and distinct primes
+$A,B\in[L,2L]$. They exist by the prime number
+theorem. Average over the extra translations
+\[
+               n=m+D_p x+D_r y,\qquad
+                0\le x<A,\quad 0\le y<B .
+\]
+The endpoint cost is $O(P^{I+o(1)} L/M)=o(1)$.
+With $p,r,s,m$ fixed the function
+\[
+                   F(x,y)=W_{rs}(n)Z_{sp}(n)
+\]
+is independent of $q$. At $n$, the $U$ edge uses
+only $y,x\bmod D_q$ and the $V$ edge uses only
+$x,y\bmod D_q$. Thus by Theorem~\ref{thm:gridcut}
+and the triangle inequality it suffices to show
+that $\|F\|_{\mathrm{cut}}=o(1)$ in probability over
+$p,r,s,m$. Indeed the theorem is uniform for matrices
+of vanishing cut norm, and $L$ has the required
+power margin and polynomial upper bound in $S$.
+
+Set $b=n\bmod D_s$ and $a(x)=m+D_p x\bmod D_r$.
+For any one-bounded $u(x),v(y)$, first condition
+on $x_0=x\bmod D_s$ and $y_0=y\bmod D_s$.
+The two variables are then independent, $b$ is
+fixed, and the $Z$ edge depends only on $y$.
+The conditional means in $y$ of the other factors
+are bounded by one. Cauchy--Schwarz gives
+\[
+ \left|\E_{x,y}F(x,y)u(x)v(y)\right|^2
+       \le \E_{x_0,b}\left|
+          \E_{x\mid x_0}W_{rs}(a(x),b)u(x)
+                        \right|^2+o(1),
+\]
+where $b$ is now uniform and independent of $x_0$.
+Indeed as $y_0$ varies it permutes the classes and
+the original $y_0$ law is uniformly close to uniform.
+Expand the square and apply Cauchy--Schwarz again.
+With $K(a,a')=\E_b W_{rs}(a,b)\overline{W_{rs}(a',b)}$
+this gives
+\begin{equation}\label{eq:gridK}
+  \|F\|_{\mathrm{cut}}^4
+     \le \E_{x_0}\E_{x,x'\mid x_0}
+                      |K(a(x),a(x'))|^2+o(1).
+\end{equation}
+
+Put $T=\lceil A/D_s\rceil$. Given $x$, the
+displacement $x'-x$ is $D_s h$ with $|h|\le T$
+and each $h$ has mass $O(1/T)$. Dominate its law
+by a constant multiple of the difference of two
+uniform draws from $[-2T,2T]$, now independent of
+$x$. This is legitimate in \eqref{eq:gridK} by
+nonnegativity, extending the formula for $a(x')$
+to all integers. Now average over $m$. For each fixed $x$, the value
+$a(x)$ is uniform modulo $D_r$ up to a relative
+$O(D_r/M)$ error. Thus the mean of the right side
+is at most
+\[
+            O(1)\E_h\E_a
+                  |K(a,a+D_pD_s h)|^2+o(1).
+\]
+The function $z\mapsto\E_a|K(a,a+z)|^2$ has
+nonnegative Fourier coefficients of sum at most one.
+Indeed expand the square as an average over $b,b'$
+of autocorrelations in $a$. The constant coefficient
+is $\|W_{rs}\|_\square^4$. For each nonzero
+$\lambda\bmod D_r$ the average over $p,h$ of
+$e(\lambda D_pD_s h/D_r)$ is $o(1)$ uniformly.
+This follows by geometric summation and
+Proposition 2.3 of \GT. Specifically $T$ has a fixed
+power lower bound in $P$, and a full-order set of
+$p$ with
+$\|p^I\lambda D_s/D_r\|_{\T}\le T^{-1/2}$ would
+give $1\le l\le P^{o(1)}$ with
+$\|l\lambda D_s/D_r\|_{\T}\le P^{-I+o(1)}T^{-1/2}$.
+This is impossible since $lD_s$ is coprime to $D_r$.
+This bound is uniform in $r,s$. Averaging
+\eqref{eq:gridK} proves the claim for the displayed
+edge. Reversal and relabeling within the two
+opposite pairs handle any edge.
+\end{proof}
+

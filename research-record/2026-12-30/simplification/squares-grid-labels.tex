@@ -1,0 +1,118 @@
+% Simplification worker, 2026-12-30 17:19 UTC.
+\section{Conditional labels at the full number of prime powers}
+
+\begin{corollary}\label{cor:gridlabels}
+Fix $n\ge2$, $j_*\in\mathbb N$ and $\alpha>0$.
+Take a uniform row $m$ on a progression of length
+$M\le N$ and any probability $\nu$ on primes coprime
+to the step, with
+\[
+      p\ge N^\alpha,\qquad
+      D_p=p^{j_p},\quad 1\le j_p\le j_*,\qquad
+      D_p^n\le M/N^\alpha,\qquad
+      \nu(p)\le N^{o(1)}/p .
+\]
+Set $T_p=m\bmod D_p$ and take arbitrary vector labels
+$\phi_p(m)$ of norm at most one in finite-dimensional
+spaces depending on $p$. For each fixed $\tau>0$,
+for large $N$ there is a partition $\mathcal R$ of
+the rows of cardinality $O_{n,j_*,\alpha,\tau}(1)$
+such that for $1\le k\le n$ and all scalar $|f|\le1$,
+\[
+  \E_{\mathbf p,\mathbf t}\left\|
+     \E_m\left(f\bigotimes_{i=1}^k\phi_{p_i}
+                  \,\middle|\,(T_{p_i})_i=\mathbf t\right)
+    -\sum_{R\in\mathcal R}\E_m(f\one_R)
+                          \bigotimes_i b_{p_i,R}(t_i)
+                             \right\|^2\le\tau^2 .
+\]
+Here the $p_i$ are independent draws from $\nu$
+conditioned to be distinct, the $t_i$ are independent
+uniform residues, and
+$b_{p,R}(t)=\E_m(\phi_p\mid m\in R,T_p=t)$
+with an arbitrary norm at most one value at empty
+cells. The norm is Euclidean on the tensor product.
+\end{corollary}
+
+\begin{proof}
+We give the changes to Sections 8--10 of
+\emph{Four-cycle averages of arbitrary prime residue
+kernels}. Replace each first residue by the indicated
+prime-power residue. The matrix extension of the
+four-cycle comparison is unchanged. More explicitly
+insert independent random sign vectors at the four
+vertex classes, replacing each matrix by its scalar
+pairing on the adjacent vectors. Averaging the
+product over the signs gives the trace. For matrices
+of Hilbert--Schmidt norm at most one, the scalar
+pairings have bounded eighth moments by two applications
+of the sign moment inequality. Thus truncate at a
+fixed large height and use Theorem~\ref{thm:gridcycle}
+before removing the truncation by Hölder. A progression
+of step coprime to the primes is absorbed by an affine
+change of each residue.
+
+In the short-window version (Corollary 8.2 of that
+note) take windows of constant exponent and prime
+width a multiplicative factor $N^\sigma$, and bound
+$D_p$ instead of $p$ by $(M/N^\alpha)^{1/2}$.
+The same contradiction proof applies. Taking
+$\sigma\to0$ along putative failures, fix each exponent
+on a subsequence and put the larger modulus scale
+first by rotation. Taking the two maximal prime sizes
+as $P,S$ gives $S\ge P^\alpha$, $S^J\le P^I$ and
+$M\ge P^{2I+\alpha}$. Thus the two-position trace
+estimate (Lemma 9.1 there) holds, since only pair
+equidistribution and the matrix comparison are used.
+
+It remains to check the residue sieve. Write $D_*$ for
+the largest modulus. On an interval reindexing any
+progression of length $T\ge D_* N^\alpha-1$, put
+mass $\nu(p)$ at each frequency $a/D_p$, $a\ne0\bmod D_p$.
+There is at most one such frequency per prime in an
+arc of length $1/T$. Group the candidates by dyadic
+prime size $U$, exponent $j_p$ and reduced denominator
+$p^e$. If $\theta$ is the arc centre, each candidate
+satisfies
+\[
+       \|p^e\theta\|_{\T}\le p^e/T
+          \quad\text{with nearest integer coprime to }p.
+\]
+There are at most $U^{1-c}$ such primes in a group
+for a fixed $c>0$. Indeed a full-order set of candidates
+would give $\|\theta\|_{\T}\le 1/T$ by
+\eqref{eq:gridrecout}, with $S=U$, $L=T$, $J=e$,
+$a=1$, $D=1$, using the fixed power margin and
+polynomial upper bound on $T$ in $U$. This forces
+nearest integer zero at every candidate. Consequently
+the total mass per arc is $N^{-c'+o(1)}$ for some
+$c'>0$, also for the restricted window laws of fixed
+positive mass. Reindexing the progression permutes the
+frequencies. The derivative sampling argument of
+Section 10 of the companion note now yields the
+required vanishing mean-square change upon revealing
+one further random residue. All joint laws through
+$n$ positions are within relative $O(N^{-\alpha})$
+of uniform by length.
+
+For clarity, the remaining use of the sieve is to
+choose one bounded cell partition for which the
+operator $f\mapsto\E_m(f(\phi_p-b_p)\mid T_p)$ has
+small norm in each retained window, by the energy
+increment of Section 10. After exposing $k-2$ prime
+positions the Gram comparison uses two further primes,
+hence at most $k$ positions in the sieve. The remaining
+row length is at least $D_*^2 N^\alpha-1$, so the
+two-position trace estimate applies there with margin
+$\alpha/2$. Telescoping the tensor product and removing
+the conditioning from the cell weights give precisely
+the bound of Theorem 10.1 there. This proves the
+corollary.
+\end{proof}
+
+In particular the reciprocal cofactor application
+of \emph{Conditional laws of arbitrary labels on a
+few prime positions} holds for these same tuples
+when $j_p\ge2$, by its conditional Parseval argument.
+The modulus restriction still has a fixed power margin.
+\end{document}
