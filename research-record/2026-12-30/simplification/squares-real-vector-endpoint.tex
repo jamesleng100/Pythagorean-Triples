@@ -1,0 +1,293 @@
+% Simplification worker, 2026-12-30 07:40 UTC.
+\section{Bounded intervals for displacements with irregular endpoints}
+\label{sec:sqrealvectorendpoint}
+
+This section gives a further class of real homomorphisms
+satisfying \eqref{eq:sqdensitydiscard}. It combines
+Gaussian rotations and independence of small prime
+marks from Section~\ref{sec:apesieve} with a real
+frequency integral. An angular condition after
+integration has uniformly bounded complexity even
+when the real values on individual primes grow
+arbitrarily fast.
+
+Let $h:D\to\mathbb R$ be additive and put $X=N^2$.
+Assume that for each sufficiently small fixed
+$\theta>0$ there are $d_N\in\mathbb R$, $L_N\ge1$
+and a finite set $U_N\subset\mathbb R$, all allowed
+to depend on $\theta$, with $\sup_N |U_N|<\infty$ at
+fixed $\theta$, such that with $g_N=h-d_N\log$,
+\begin{align}
+   &\sum_{\substack{p\in S,\ N^\theta<p\le X\\
+                  \operatorname{dist}(g_N(p),U_N)>L_N}}
+                                   \frac1p\to0,
+                          \label{eq:sqdensityendpointtail}\\
+   &\sum_{\substack{p\in S\\p\le N^\theta}}
+             \frac{\min(1,|g_N(p)|^2/L_N^2)}p\to\infty .
+                          \label{eq:sqdensityendpointvar}
+\end{align}
+There is no condition on $S_5$.
+
+\begin{theorem}\label{thm:sqdensityendpoint}
+Under \eqref{eq:sqdensityendpointtail} and
+\eqref{eq:sqdensityendpointvar}, for each fixed
+$B_0<\infty$ the set $|\Delta_h|\le B_0$ has density
+zero in every fixed open sector of $0<n/m<1/4$
+and on every fixed class there.
+\end{theorem}
+
+Here and below disk counting can be done with radius
+a fixed small multiple of $N$ so that $Q_i\le X$
+for all three forms. For example take radius $N/2$.
+The zero-density conclusion then holds for every
+radius tending to infinity by reparametrization.
+
+As a first example, if $h$ fails the square condition
+on $S$, then \eqref{eq:sqdensityendpointvar} holds
+with $L_N=1$ and \emph{any} $d_N$. Indeed boundedness
+of the sums on a subsequence would bound the $d_N$
+by testing any fixed prime set of reciprocal mass
+larger than that bound. A converging subsequence and
+Fatou's lemma would give the square condition.
+Thus the theorem applies to arbitrary bounded values
+on the endpoint primes in this case, and also to
+any bounded number of clusters on each large-prime
+range after logarithm subtraction, with bounded radii
+at each fixed $\theta$. The radii can be absorbed
+into $L_N$ at fixed $\theta$. The centres can move
+with $N$ without a bound on their size.
+
+\subsection{Two auxiliary estimates}
+
+First, for independent Bernoulli variables $X_p$ of
+means $2/p$ on the primes $p\in S$, the sum
+\[
+             \sum_{M<p\le N^\theta,\ p\in S}
+                              X_p g_N(p)/L_N
+\]
+has probability $o(1)$ of lying in any fixed-length
+interval, uniformly in the centre, under
+\eqref{eq:sqdensityendpointvar}. Here $M$ is fixed.
+Indeed its characteristic function in modulus is at
+most
+\[
+         \exp\left(-c\sum_p
+                 |1-e(u g_N(p)/L_N)|^2/p\right).
+\]
+On any fixed bounded interval $I$ in $u$ the integral
+of this upper bound tends to zero. Otherwise there
+are sets $E_N\subset I$ of measure bounded below by
+some $\alpha>0$ on which the sum is bounded.
+But uniformly over all such sets,
+\[
+               \int_{E_N}|1-e(ux)|^2\,du
+                                 \gg_{I,\alpha}\min(1,|x|^2).
+\]
+For small $x$ this follows by excluding a short
+interval around zero. When $|x|$ is bounded below,
+the part of $I$ with $ux$ within $\delta$ of an
+integer has measure $O_I(\delta)$, allowing dependence
+on that lower bound. Choose $\delta$ sufficiently
+small. This would contradict
+\eqref{eq:sqdensityendpointvar}. A Gaussian majorant
+and Fourier inversion as in
+Lemma~\ref{lem:sqdensitymiddle} prove the assertion.
+
+Second, the total variation estimate of
+Lemma~\ref{lem:apsmall} applies also to tests of the
+mark pattern and the angle of the lattice point,
+bounded by one, which for each fixed pattern are
+indicators of unions of at most $A$ angular intervals.
+One compares to the product of the independent mark
+law and the actual limiting angular law on the region.
+Here $A$ can depend on the fixed $\theta$ and the
+other fixed data, but is independent of $N$.
+Indeed use inclusion-exclusion on patterns at each
+angle as in that proof. For any set of primes of
+product $d\le N^{1/5}$, on each joint residue class
+the grid discrepancy against angular intervals is
+bounded by the same ordinary grid error up to a factor
+$O(1+A)$. In normalized total variation over residues
+this costs $O((1+A)d/N)$, since intersecting a fixed
+sector or intersection of sectors and disks with any
+angular interval leaves uniformly bounded boundary
+length before scaling. The truncated comparison error
+is therefore still $o(1)$ at fixed $A$. The binomial
+majorant of the omitted terms is independent of the
+angle, so the leading total variation error is
+independent of $A$. We only need regions built from
+the indicated sectors and disks.
+
+\subsection{Gaussian rotations before removing the large values}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sqdensityendpoint}]
+It suffices to prove the result on the entire sector
+without a congruence restriction, since a fixed class
+has fixed positive relative density there. Fix a
+finite set $\mathcal L$ of Gaussian primes, one above
+each of distinct odd split rational primes, and put
+$H=\sum_{\pi\in\mathcal L}1/|\pi|^2$. We will choose
+$H$ arbitrarily large. At fixed list we may take
+the estimates for the four forms
+\[
+             A(\pi w),\quad B(\pi w),\quad
+             A(\pi' w),\quad B(\pi' w)
+                                    \qquad(\pi\ne\pi')
+\]
+simultaneously. These are pairwise nonproportional
+as in the proof of Theorem~\ref{thm:apflat}.
+
+Fix a large constant $M$ for these forms, then a
+small $\theta>0$ for the preceding angular version
+of Lemma~\ref{lem:apsmall}. Discard inputs $z$ with
+a prime $p>M$ dividing both integer coordinates,
+or with $p^2$ dividing either endpoint for
+$M<p\le N^\theta$. The cost is $O(1/M)+o(1)$ as
+in that lemma. For primes $p\le M$ restrict the
+endpoint valuations to a sufficiently large fixed
+bound at arbitrarily small cost. Indeed for each
+fixed prime the zero sets of the nonzero forms
+have measure zero in $\mathbb Z_p^2$, by Fubini,
+and each fixed divisibility condition is counted
+by the grid. Finally discard the inputs at which
+a prime exceptional in \eqref{eq:sqdensityendpointtail}
+divides an endpoint. This costs $o(1)$ by quadratic
+lattice packing, giving $O(1/p)$ up to $p\le X$.
+
+Write $a(z)=s^2$, $b(z)=2-a(z)$. For $i=1,2$
+let
+\[
+         Y_i(z)=\sum_{p\le M} g_N(p)v_p(Q_i(z))
+               +\sum_{\substack{M<p\le N^\theta\\p\in S}}
+                        g_N(p)\mathbf1_{p\mid Q_i(z)} .
+\]
+On the retained points $g_N(Q_i(z))$ differs from
+$Y_i(z)+r_i(z)$ by at most $2L_N/\theta$, with
+$r_i(z)$ in a common finite set $R_N$ of cardinality
+bounded independently of $N$ at fixed $\theta$. Take
+all sums of at most $2/\theta$ members of $U_N$,
+including the empty sum, and use the actual choices
+of nearest values as $r_i(z)$. This works because
+large endpoint prime factors lie in $S$ on these
+inputs and there are at most $2/\theta$ with
+multiplicity. Put
+\[
+ \begin{aligned}
+   Y(z)&=a(z)(Y_1(z)+r_1(z))+b(z)(Y_2(z)+r_2(z))
+                       +d_N\Delta_{\log}(z),\\
+   F(z)&=Y(z)-2g_N(C(z)),\qquad
+   R=(B_0+1+4/\theta)L_N .
+ \end{aligned}
+\]
+Thus $|\Delta_h|\le B_0$ implies $|F|\le R$.
+
+Let $\chi(z)$ indicate the retained points of the
+sector in the disk. Let $\varphi$ be a nonnegative
+Gaussian density with Fourier transform
+$\widehat\varphi(x)=\exp(-x^2)$. It suffices to make
+\[
+     I_N=N^{-2}\sum_z\chi(z)\int\varphi(u)e(uF(z)/R)\,du
+\]
+small, since each such integral is nonnegative and
+at least $e^{-1}$ on $|F|\le R$.
+As in Theorem~\ref{thm:apflat}, insert
+$H^{-1}\sum_{\pi\in\mathcal L}\mathbf1_{\pi\mid z}$
+at cost $O(H^{-1/2})+o(1)$. In the resulting $I'_N$
+write $z=\pi w$. Since $C(\pi w)=|\pi|^2 C(w)$,
+the factor $e(-2u g_N(C(w))/R)$ is common to the
+summands in $\pi$. Applying Cauchy--Schwarz jointly
+in $(w,u)$ therefore gives
+\[
+ |I'_N|^2\ll \frac1{H^2 N^2}
+       \sum_{\pi,\pi'\in\mathcal L}\sum_w
+       \chi(\pi w)\chi(\pi'w)
+       \exp\left(-\frac{|F(\pi w)-F(\pi'w)|^2}{R^2}\right).
+\]
+The diagonal costs $O(1/H)+o(1)$.
+In a fixed off-diagonal term bound the exponential
+by $e^{-K^2}$ plus the indicator of
+$|F(\pi w)-F(\pi'w)|\le K R$ for a large fixed $K$.
+The difference before taking its modulus is
+\begin{equation}\label{eq:sqdensityendpointdiff}
+       Y(\pi w)-Y(\pi'w)
+                 -2g_N(|\pi|^2)+2g_N(|\pi'|^2).
+\end{equation}
+In particular the unknown value at $C(w)$ has
+disappeared.
+
+\subsection*{Angular comparison and the order of choices}
+
+Keep only the sector, disk and small valuation
+conditions from the two indicators $\chi$. On their
+intersection bound the last event by the union over
+all four choices of $r_i$ in $R_N$, allowing all
+elements independently at each of the four forms.
+The small valuations split the region into finitely
+many fixed residue classes. For each class and fixed
+mark pattern the union is a union of a bounded number
+of angular intervals, uniformly in the numerical
+values of all coefficients as $N$ varies. To see
+this, $a(\pi w)$ is $1+\sin(4(\arg w+\arg\pi))$,
+and $\Delta_{\log}$ is the real analytic function
+\[
+                \tfrac12(a\log a+(2-a)\log(2-a))
+\]
+of $a$ on the closed angular range here. Indeed on
+$0\le n/m\le1/4$ both $a$ and $2-a$ are bounded away
+from zero. Thus for each fixed choice the two
+threshold comparisons of \eqref{eq:sqdensityendpointdiff}
+are sign tests in a fixed finite-dimensional space
+of real analytic functions of the angle on each
+compact intersection interval. A nonzero function
+in this space has a uniformly bounded number of
+zeros there. Otherwise normalize coefficients in
+a basis and take a convergent subsequence with
+nonzero limit. Near each of its finitely many zeros
+some derivative is bounded away from zero, and
+Rolle's theorem gives a uniform local bound. Outside
+these neighbourhoods there are no zeros eventually.
+The identically zero case needs no subdivisions.
+The cardinality bound on $R_N$ proves the assertion.
+
+Apply the angular comparison to this union before
+summing over the possible choices. Only in the
+independent model take a union bound. For each
+choice and angle, condition on the marks of the
+last three forms. The remaining random sum from
+the first form has coefficient $a(\pi w)$ bounded
+below. Dividing the event by $L_N$ restricts that
+sum, normalized by $L_N$, to an interval of bounded
+length depending on $K,B_0,\theta$. By the first
+auxiliary estimate the probability is $o(1)$ uniformly
+in the centre and angle. There are only boundedly
+many choices at fixed $\theta$. This proves that
+the normalized off-diagonal contribution is bounded
+by the angular comparison error and the Gaussian
+tail, up to $o(1)$.
+
+For precision one first fixes $\mathcal L$, then
+makes both the tail bound $e^{-K^2}$ and the leading
+angular comparison error arbitrarily small for this
+finite list. The latter is possible by choosing $M$
+large, the small valuation bound large and $\theta$
+sufficiently small. The small valuation subdivision
+does not multiply the leading error, by averaging the
+conditional estimates. The complexity of the union
+of angular intervals affects only the error tending
+to zero as $N\to\infty$ at fixed choices. The total
+discarded mass can be made arbitrarily small in the
+same order. Taking $H$ arbitrarily large proves the
+theorem.
+\end{proof}
+
+By the last observation of
+Section~\ref{sec:sqrealvectormiddle}, simultaneous
+escape with positive upper density follows when all
+but one of the tested homomorphisms satisfy either
+the square condition on $S$, or
+\eqref{eq:sqdensityendpointtail} and
+\eqref{eq:sqdensityendpointvar}. For example one
+can allow countably many simultaneous bounded
+endpoint profiles in the height application, with
+arbitrary and independent values on the primes
+$5\bmod8$.

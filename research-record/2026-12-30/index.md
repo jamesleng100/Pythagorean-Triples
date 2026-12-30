@@ -1,6 +1,6 @@
 # Files saved on 2026-12-30 UTC
 
-The 241 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
+The 245 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
 Each directory identifies the research role. The two retrospective notes concern the previous day.
 
 ## 02:00 UTC
@@ -255,7 +255,6 @@ Each directory identifies the research role. The two retrospective notes concern
 | 07:12:50 | [`simplification/squares-height-local-samples.tex`](simplification/squares-height-local-samples.tex) | 11266 |
 | 07:14:33 | [`simplification/squares-height-local-inverse.tex`](simplification/squares-height-local-inverse.tex) | 13162 |
 | 07:15:46 | [`simplification/squares-height-local-application.tex`](simplification/squares-height-local-application.tex) | 10621 |
-| 07:16:14 | [`simplification/README.md`](simplification/README.md) | 22706 |
 | 07:16:33 | [`lead/scalar-escape.tex`](lead/scalar-escape.tex) | 18064 |
 | 07:17:36 | [`verification/95-moving-local.tex`](verification/95-moving-local.tex) | 13278 |
 | 07:18:33 | [`verification/94-moving-finite.tex`](verification/94-moving-finite.tex) | 14458 |
@@ -272,5 +271,10 @@ Each directory identifies the research role. The two retrospective notes concern
 | 07:35:26 | [`verification/98-real-bridge.tex`](verification/98-real-bridge.tex) | 11861 |
 | 07:35:51 | [`simplification/squares-real-vector-convex.tex`](simplification/squares-real-vector-convex.tex) | 11294 |
 | 07:36:11 | [`verification/101-convex-audit.md`](verification/101-convex-audit.md) | 2322 |
-| 07:36:53 | [`simplification/squares-real-vector-middle.tex`](simplification/squares-real-vector-middle.tex) | 10568 |
+| 07:37:15 | [`simplification/squares-real-vector-middle.tex`](simplification/squares-real-vector-middle.tex) | 10950 |
+| 07:40:07 | [`verification/102-sigma-audit.md`](verification/102-sigma-audit.md) | 8771 |
+| 07:41:09 | [`simplification/squares-real-vector-endpoint.tex`](simplification/squares-real-vector-endpoint.tex) | 12044 |
+| 07:41:13 | [`verification/103-squares-density-audit.md`](verification/103-squares-density-audit.md) | 5542 |
+| 07:41:45 | [`simplification/README.md`](simplification/README.md) | 24997 |
+| 07:42:55 | [`lead/prime-bridge.tex`](lead/prime-bridge.tex) | 8882 |
 

@@ -307,3 +307,20 @@ Here $\tau$ denotes counting measure over the base probability. This tests the *
 
 [Proposition 135.1](sections/sigma-examples.tex) uses a recurrent random walk for the normalized labels. No nonzero label belongs to a finite invariant family, yet with zero translation the ordinary signed limit detects every nonzero input in each position. [Proposition 135.2](sections/sigma-examples.tex) gives a different example in which a common drift can prevent the three labels from returning together, even with zero translation.
 
+
+## One least factor on a real flow
+
+In [Sections 136](sections/real-bridge.tex), [137](sections/real-orbits.tex) and [138](sections/real-factor.tex) the normalized action on pairs of base points and labels has spectrum carried by $q\mapsto q^{it}$. The counting space may now have a real height. Its action extends to a real flow $P_u$.
+
+On the path through $j$ look for a measurable change of coordinates after which
+$$
+ Z_q(P_u j)=\iota_\infty(e^{2u}q^2g_j(q)).
+$$
+Here $g_j$ is a real additive homomorphism on the positive rationals, normalized by $g_j(2)=0$. Outside the paths admitting this description every label cancels. On the remaining paths use the displacement
+$$
+       s^2g_j(s)+t^2g_j(t).
+$$
+Keep the part on which this displacement has positive upper probability of staying in a compact interval, in the sense of the integrated test in [Section 138](sections/real-factor.tex). Adjoin to the base the characters in the rational span of the retained labels at each base point. This gives the same least sufficient factor in **all three positions** for both the signed average and the scalar mean square.
+
+The key distinction is between generating a factor and detecting a particular input. Dividing a label by large integers sends the tested real frequency to zero, so finite displacement mass suffices for generating the factor. At a particular label the Fourier transform of that mass can vanish. [Section 137](sections/real-orbits.tex) gives individual tests. In finite rank the scalar mean-square test only needs finite displacement mass, since a subsequence can be chosen with pointwise limits in the one-point compactification for all linear combinations of a fixed finite list of displacements. The signed test keeps a conditional average given the slope.
+
