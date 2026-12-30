@@ -39,9 +39,9 @@ theorem phase_geometry {r : ℕ} {Q : K × G → Fin r → ℝ} (hQ : Continuous
         ∀ i, |Q (k,y) i - Q (l,z) i| ≤ ε := by
   let F : (G × K × G) → Fin r → ℝ := fun u => Q (u.2.1, u.1 * u.2.2)
   have hf : Continuous F := hQ.comp (by fun_prop)
-  obtain ⟨α,ha,hα⟩ := Metric.uniformContinuous_iff.mp (uniformContinuous_of_compact hf) ε he
+  obtain ⟨α,ha,hα⟩ := Metric.uniformContinuous_iff.mp (CompactSpace.uniformContinuous_of_continuous hf) ε he
   have hg : Continuous (fun w : G × G => w.1 / w.2) := by fun_prop
-  obtain ⟨β,hb,hβ⟩ := Metric.uniformContinuous_iff.mp (uniformContinuous_of_compact hg) α ha
+  obtain ⟨β,hb,hβ⟩ := Metric.uniformContinuous_iff.mp (CompactSpace.uniformContinuous_of_continuous hg) α ha
   refine ⟨α, β, ha, hb, ?_, ?_⟩
   · rintro x y z rfl h
     have h' : dist (x*y,y) (y,y) < β := by

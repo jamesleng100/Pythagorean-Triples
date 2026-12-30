@@ -8,3 +8,6 @@ import Pythagorean.ErgodicCorrespondence
 import Pythagorean.Energy
 import Pythagorean.Palette
 import Pythagorean.Geometry
+import Pythagorean.Joining
+import Pythagorean.ReferenceCell
+import Pythagorean.Support

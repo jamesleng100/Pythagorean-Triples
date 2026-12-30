@@ -27,3 +27,9 @@ import Pythagorean
 #print axioms Pythagorean.Reference.twist_cancel
 #print axioms Pythagorean.Reference.phase_geometry
 #print axioms Pythagorean.Reference.positive_cell
+#print axioms Pythagorean.measurable_block
+#print axioms Pythagorean.Joining.positive_block
+#print axioms Pythagorean.Reference.reference_cell
+#print axioms Pythagorean.Reference.fix_colour
+#print axioms Pythagorean.Joining.Supported.closed_relation
+#print axioms Pythagorean.Joining.Supported.phase

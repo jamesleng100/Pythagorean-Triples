@@ -35,12 +35,13 @@ def palette (d : ι → X → ℝ) (I : Set ι) (δ : ℝ) : Set X :=
 
 theorem measurable_palette [Finite ι] {d : ι → X → ℝ} (hd : ∀ i, Measurable (d i))
     (I : Set ι) (δ : ℝ) : MeasurableSet (palette d I δ) := by
-  simp only [palette, setOf_and, setOf_forall]
+  simp only [palette, ofPred_and, ofPred_forall]
   exact (MeasurableSet.iInter fun i => MeasurableSet.iInter fun _ =>
     measurableSet_le measurable_const (hd i)).inter
     (MeasurableSet.iInter fun i => MeasurableSet.iInter fun _ =>
       measurableSet_eq_fun (hd i) measurable_const)
 
+omit [MeasurableSpace X] in
 theorem palette_cover [Finite ι] {d : ι → X → ℝ} (x : X) (hd : ∀ i, 0 ≤ d i x) :
     ∃ p : Set ι × ℕ, x ∈ palette d p.1 (1 / (p.2 + 1 : ℝ)) := by
   let I := {i | 0 < d i x}

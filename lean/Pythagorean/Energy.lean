@@ -57,8 +57,8 @@ theorem projected_bound {p q u v f : Ω → ℝ} {δ ε : ℝ}
         abs_nonneg (q x - v x)]
     · nlinarith [mul_le_mul_of_nonneg_left hx.2 (sub_nonneg.mpr h)]
   have h := integral_mono_ae hqf (((hpf.add he).add he').add (integrable_const ε)) h3
-  simp only [Pi.add_apply, integral_add ((hpf.add he).add he') (integrable_const ε),
-    integral_add (hpf.add he) he', integral_add hpf he, integral_const, smul_eq_mul] at h
+  rw [integral_add' ((hpf.add he).add he') (integrable_const ε),
+    integral_add' (hpf.add he) he', integral_add' hpf he, integral_const, smul_eq_mul] at h
   linarith
 
 end Pythagorean.Reference

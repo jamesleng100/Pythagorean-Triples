@@ -20,7 +20,7 @@ variable {X : Type*} [MeasurableSpace X]
 
 /-- Ergodicity for the whole family, allowing invariance modulo null sets. -/
 def JointlyErgodic {ι : Type*} (T : ι → X → X) (μ : Measure X) : Prop :=
-  ∀ A : Set X, MeasurableSet A → (∀ i, T i ⁻¹' A =ᵐ[μ] A) →
+  ∀ A : Set X, MeasurableSet A → (∀ i, T i ⁻¹' A =ᵐ[(μ : Measure X)] A) →
     μ A = 0 ∨ μ Aᶜ = 0
 
 def condition (μ : ProbabilityMeasure X) (A : Set X) (h : (μ : Measure X) A ≠ 0) :
@@ -32,7 +32,7 @@ def condition (μ : ProbabilityMeasure X) (A : Set X) (h : (μ : Measure X) A �
 
 theorem condition_preserves {f : X → X} {μ : ProbabilityMeasure X}
     (hf : MeasurePreserving f (μ : Measure X) μ) {A : Set X} (hA : MeasurableSet A)
-    (hinv : f ⁻¹' A =ᵐ[μ] A) (h : (μ : Measure X) A ≠ 0) :
+    (hinv : f ⁻¹' A =ᵐ[(μ : Measure X)] A) (h : (μ : Measure X) A ≠ 0) :
     MeasurePreserving f (condition μ A h : Measure X) (condition μ A h) := by
   refine ⟨hf.measurable, ?_⟩
   change (_ • (μ : Measure X).restrict A : Measure X).map f = _
@@ -49,6 +49,7 @@ def coordinates (μ : ProbabilityMeasure X) : (X →ᵇ ℝ) → ℝ := fun g =>
 theorem coordinates_continuous : Continuous (coordinates (X := X)) :=
   continuous_pi fun g => ProbabilityMeasure.continuous_integral_boundedContinuousFunction g
 
+omit [BorelSpace X] in
 theorem scaled_condition (μ : ProbabilityMeasure X) (A : Set X)
     (h : (μ : Measure X) A ≠ 0) (g : X →ᵇ ℝ) :
     (μ : Measure X).real A * coordinates (condition μ A h) g = ∫ x in A, g x ∂μ := by
@@ -109,7 +110,7 @@ theorem exists_ergodic_invariant {ι : Type*} [Nonempty X] (T : ι → X → X)
   refine ⟨μ,hμ,?_⟩
   intro A hA hInv
   by_contra! h
-  have hA' (i : ι) : T i ⁻¹' Aᶜ =ᵐ[μ] Aᶜ := by
+  have hA' (i : ι) : T i ⁻¹' Aᶜ =ᵐ[(μ : Measure X)] Aᶜ := by
     filter_upwards [hInv i] with x hx
     exact congrArg Not hx
   have ha : condition μ A h.1 ∈ K :=
