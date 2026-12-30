@@ -1,6 +1,6 @@
 # Files saved on 2026-12-30 UTC
 
-The 443 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
+The 450 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
 Each directory identifies the research role. The two retrospective notes concern the previous day.
 
 ## 02:00 UTC
@@ -492,7 +492,14 @@ Each directory identifies the research role. The two retrospective notes concern
 | 11:14:11 | [`simplification/squares-pole-relative.tex`](simplification/squares-pole-relative.tex) | 12215 |
 | 11:15:57 | [`simplification/squares-pole-marks.tex`](simplification/squares-pole-marks.tex) | 14766 |
 | 11:16:36 | [`simplification/squares-pole-closure.tex`](simplification/squares-pole-closure.tex) | 5297 |
-| 11:19:37 | [`verification/169-affine-finite-frame.tex`](verification/169-affine-finite-frame.tex) | 5871 |
 | 11:19:55 | [`lead/af-application.tex`](lead/af-application.tex) | 7375 |
 | 11:19:55 | [`lead/af-proof.tex`](lead/af-proof.tex) | 4500 |
+| 11:20:28 | [`verification/169-affine-finite-frame.tex`](verification/169-affine-finite-frame.tex) | 8396 |
+| 11:22:37 | [`verification/168-pole-lifts-review.md`](verification/168-pole-lifts-review.md) | 5717 |
+| 11:23:49 | [`verification/170-relative-simple-review.md`](verification/170-relative-simple-review.md) | 7044 |
+| 11:26:36 | [`verification/171-affine-padic-array.tex`](verification/171-affine-padic-array.tex) | 5513 |
+| 11:26:37 | [`lead/rp-intro.tex`](lead/rp-intro.tex) | 5339 |
+| 11:27:01 | [`verification/172-affine-four-review.md`](verification/172-affine-four-review.md) | 3289 |
+| 11:27:27 | [`lead/rp-app.tex`](lead/rp-app.tex) | 4326 |
+| 11:28:19 | [`simplification/squares-pole-short-module.tex`](simplification/squares-pole-short-module.tex) | 6845 |
 

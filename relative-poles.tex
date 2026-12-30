@@ -1,0 +1,2192 @@
+% 2026-12-30. Relative mixing for simple rational poles.
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype}
+\usepackage{enumitem,xcolor,hyperref}
+\definecolor{deepblue}{HTML}{184975}
+\hypersetup{colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+ pdftitle={Relative mixing at rational slopes with simple poles}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ac}{\operatorname{acl}}
+\newcommand{\calR}{\mathsf R}
+\newcommand{\calC}{\mathsf C}
+\newcommand{\calS}{\mathsf S}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calQ}{\mathcal Q}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\nb}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/e931a29c5871e5674fba208b291543d3196561d8/pythagorean-triples.pdf}{[N]}}
+\newcommand{\hs}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/e931a29c5871e5674fba208b291543d3196561d8/hyperbola.pdf}{[H]}}
+\newcommand{\af}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/6b4d1510a1044b06bc35e2671b61378ef3d55336/rational-fields.pdf}{[F]}}
+\newcommand{\opai}{\href{https://github.com/openai/math/tree/main/preprints/Rokhlins-multiple-mixing-problem-for-one-transformation-September-23-2026}{[O]}}
+\newcommand{\mx}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/f8e0eabbcb809694cc5ad85e413e6ba87ebb6194/rational-mixing.pdf}{[M]}}
+\newcommand{\ff}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/5566715c72c76ea2b8f3b352e8149f54c7c5efaf/affine-four.pdf}{[A]}}
+\newcommand{\tr}{\operatorname{trdeg}}
+\newcommand{\ord}{\operatorname{ord}}
+\title{Relative mixing at rational slopes with simple poles}
+\author{Research draft prepared with OpenAI Codex}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For extensions of additive rational actions we give an argument
+that a relative pair test at $m/n$ implies relative mixing of
+all orders for distinct rational functions with simple rational
+poles. We use the relative inverse construction of \mx,
+an algebraic argument over arbitrary fields from \af, and a
+modification of the counting-measure argument of the research
+notebook \nb. In particular this would supply the additive
+hypothesis of the four-term factor theorem of \ff\ over the
+terminal additive factor on any affine system. The remaining
+recurrence on that factor and its relative dilation extensions
+is a separate problem. The draft needs independent checking.
+\end{abstract}
+
+\section{The pair test}
+
+We use standard probability spaces. Let $T_q$ be an additive
+action of $\Q$ and also denote composition with the point map
+by $T_q$. Sample $m,n$ independently and uniformly from
+$[N]=\{1,\ldots,N\}$ and put $t=m/n$, omitting poles. We take
+finite lists $P_i\in\Q(t)$ whose only poles are simple and
+rational, including at most a simple pole at infinity, with
+$P_i-P_j$ nonconstant for $i\ne j$. The system $X$ has a factor
+$B$ with conditional measures $\mu_b$.
+\begin{theorem}\label{thm:rppair}
+Suppose for bounded $f,g$ on $X$ with $\E(f\mid B)=0$ that
+\begin{equation}\label{eq:rppair}
+       \E_{m,n\le N}\|\E((T_t f)g\mid B)\|_1\longrightarrow0.
+\end{equation}
+Let $Y$ have factors $X,U$, with $B$ a factor of $U$ and
+$\Law(x\mid U)=\mu_b$. For any list as above take bounded $f_i$
+on $Y$ with at least one a function on $X$ centred over $B$.
+Then
+\[
+       \E_{m,n\le N}
+       \left\|\E\left(\prod_i T_{P_i(t)}f_i\mid U\right)\right\|_1
+                                                  \longrightarrow0 .
+\]
+\end{theorem}
+
+Theorem~\ref{thm:sqpolerelative} below proves this in the
+notation of \mx. The factor $B$ can carry arbitrary dynamics.
+The assertion for $Y=X$ and $U=B$ gives the relative product
+formula by telescoping, with the absolute value inside the
+sampling average. For $B$ a point, \mx, Theorem 1.1 also
+allows poles of higher order.
+
+Here is a guide to the proof. Section~\ref{sec:sqpoledefect}
+addresses errors in a homomorphism into a group of automorphisms.
+The errors lie in a fixed finite set. Section~\ref{sec:sqpolesquarefree}
+allows a further loss of higher prime powers in denominators.
+Sections~\ref{sec:sqpoleeuler}--\ref{sec:sqpolecentres}
+construct the local action and the approximate homomorphism.
+At a first failure of mixing the marked joining from \mx\
+gives an exact equation on the fibres. Sections~\ref{sec:sqpolerelative}
+through~\ref{sec:sqpoleclosure} move the equation onto one
+countable group. After the correction, the unknown inputs in
+that group can be restricted to fixed finite lists. The
+algebraic argument excludes the resulting equations.
+
+Write $E_1\subset\widehat\Q$ for the subgroup of \hs, (1).
+Call a set of primes sparse when the sum of their reciprocals
+is finite. We use $\E_N$ for the sampling average and ignore
+null sets in all equivariance and disintegration statements.
+
+
+% Simplification worker, 2026-12-30 10:59 UTC.
+\section{Operators with finite defect}
+\label{sec:sqpoledefect}
+
+We extend the module argument to the maps obtained by choosing
+centres on a bundle. A map on $(\Q,+)$ to a multiplicative group
+has finite defect if $g(x+y)g(y)^{-1}g(x)^{-1}$ takes values in
+a fixed finite set.
+
+\begin{lemma}\label{lem:sqpoledefectfield}
+In Theorem~1.1 of \af, implication $(1)\Rightarrow(2)$
+holds for a finite-defect map $f:\Q\to k^\times$ if the active
+orders are computed using the kernel of the homomorphism to
+$k^\times/B$, where $B$ is any subgroup containing all defects.
+\end{lemma}
+
+\begin{proof}
+Here are the changes to the field proof. In
+Theorem~2.1 of \af{} one may replace the power law by
+\[
+            f_N(dv)^{d^j}/f_N(v)\in E_{d,N}
+                 \quad(v\ne0),\qquad \sup_N|E_{d,N}|<\infty
+\]
+for each fixed $d$, with no uniformity in $d$. Indeed the law
+enters only in the final degree comparison. At the generic sample
+each coordinate of $V_d^{d^e}$ is now the corresponding coordinate
+of $Z$ times an element of $K^\times$. A choice from a bounded
+list is the evaluation of a coefficient sequence there.
+Consequently $[K(V_d):K(Z)]$ is still $d^{er}$.
+
+For $f$ of finite defect, any fixed sum of arguments gives
+a product of values up to a multiplier in a fixed finite list,
+and likewise for any fixed integer multiple. Dividing an
+equation by one of the terms and replacing the quotients by
+values at differences therefore just requires restricting to
+a dense subfamily with the finite list of corrections fixed.
+Absorb these in the coefficients. Nonvanishing of each proper
+subsum persists. In the argument with numerator shifts all
+the other poles still give elements in the face field $K$ by
+the same finite-list observation. The binomial expansion
+leading to (4) of \af{} gives extra factors in $K^\times$,
+possibly depending on $d$. For each fixed $d$ there are only
+finitely many possible correction factors, so these do not
+affect the degree in the chosen transcendence basis over $K$.
+Finally the freezing and collision argument applies to the
+homomorphism modulo $B$, so gives diffuseness of the actual
+values. These values satisfy the modified power law above.
+All other steps are unchanged.
+\end{proof}
+
+\begin{theorem}\label{thm:sqpoledefect}
+Let $A$ act by automorphisms of an abelian group $M$.
+Suppose $A$ has a finite central subgroup $K$ with $A/K$
+abelian. Let $g:\Q\to A$ project to a finite-defect map into
+$A/K$. Take fixed vectors $v_i$, not all zero. Assume for
+each nonzero vector $w$ in the subgroup generated by their
+$A$-translates and each fixed target $z$ that
+\begin{equation}\label{eq:sqpoledefectatom}
+                \Prob_{m,n\le N}\{g(m/n)w=z\}\longrightarrow0 .
+\end{equation}
+For $P_i\in\Q(t)$ with only rational poles and pairwise
+nonconstant differences,
+\[
+         \Prob_{m,n\le N}
+          \left\{\sum_i g(P_i(m/n))v_i=0\right\}\longrightarrow0 .
+\]
+If all $P_i$ are nonconstant, the target zero can be replaced
+by any $z_N\in M$. One may allow each $g(P_i(m/n))$ to be
+multiplied on either side by any member of a fixed finite
+subset of $A$, varying arbitrarily with the sample.
+\end{theorem}
+
+\begin{proof}
+Let $e=|K|$. Replacing $g(q)$ by $g(q/e)^e$ costs a finite
+set of multipliers because $K$ is finite. The new values are
+central by the commutator identity in a group with central
+commutators, and the new defect set is still finite.
+Condition~\eqref{eq:sqpoledefectatom} persists by the union
+bound. The finite multipliers may now be put on the inputs,
+so we can fix them by another finite union.
+
+For the moving target case suppose we have a dense family of
+solutions with all $P_i$ nonconstant. Apply
+Lemma~2.2 of \af{} with $y=m$ to obtain two distinct
+integers $d,e'$ such that $(dv,n)$ and $(e'v,n)$ are both
+solutions on a dense family of $(v,n)$. We can require all
+differences $P_i(dt)-P_j(e't)$ to be nonconstant. Indeed each
+pair $i,j$ forbids only finitely many positive ratios $d/e'$
+by examining a nonconstant Laurent coefficient at zero, and
+the lemma provides arbitrarily large lists of simultaneous
+multipliers. Subtracting the equations reduces to target zero
+for the doubled list. Thus write $\Lambda$ for the abelian
+group generated by the new values and work with a fixed tuple
+and zero target.
+
+\emph{Fixing the scalar subgroup.}
+Let $\Lambda_0$ be generated by the defects and $g(1)$.
+It is finitely generated, and $\Lambda/\Lambda_0$ is torsion
+since it is a quotient of $\Q/\Z$. Put
+$R=\Z[\Lambda]$ and $R_0=\Z[\Lambda_0]$.
+The latter is Noetherian. Among the nonzero tuples in the
+cyclic $R$-module of the given tuple choose one with maximal
+$R_0$-annihilator $\mathfrak p$. Replace the tuple by this
+one. This preserves every equation by commutativity.
+The ideal $\mathfrak p$ is prime and each nonzero tuple in the
+new cyclic module has the same $R_0$-annihilator, by applying
+maximality to further multiples.
+
+Let $W$ be generated by the individual new entries over $R$.
+Tensor over $R_0$ with the field
+$k_0=\operatorname{Frac}(R_0/\mathfrak p)$. This is
+localization since $\mathfrak p W=0$. On the cyclic module of
+the tuple it is injective, though this need not hold on all
+of $W$. In particular a nonzero tuple obtained by a common
+multiplier after localization cannot have a tight law under
+$g(m/n)$. Indeed clear its common denominator and use
+injectivity on the cyclic module, then apply
+\eqref{eq:sqpoledefectatom} to a nonzero component.
+
+Use the image algebra on the localized $W$. Write $L$ for
+the image of $\Lambda$ in its units, $B$ for the image of
+$\Lambda_0$ in $k_0^\times$, and $b(q)$ for the image of
+$g(q)$. The group $B$ is finitely generated and $L/B$ is
+torsion. Fix an identification of $B$ modulo torsion with
+$\Z^r$ and denote its coordinate map by $\kappa$. It extends
+canonically to $L$ with values in $\Q^r$ by dividing after
+taking a power into $B$. The extension also exists on any
+field image of $L$ preserving the scalars $k_0$, and takes
+the same values there.
+
+We use the following consequences.
+\begin{enumerate}[nosep]
+\item $|\kappa(b(q))|\ll 1+|q|$. In fact the map has bounded
+additive error. Its homogenization $\lim_{n\to\infty}
+2^{-n}\kappa(b(2^nq))$ differs from it by a bounded error
+by a geometric series and is additive, hence linear on $\Q$.
+\item In any one $B$-coset the number of elements with
+$|\kappa|\le C$ is bounded solely in terms of $C$ and $B$.
+Indeed the free coordinates lie in one translate of $\Z^r$
+and the torsion subgroup of $B$ is finite.
+\end{enumerate}
+
+\emph{The prime-to-characteristic part.}
+Let $\ell$ be the characteristic of $k_0$. Use the $k_0$-algebra
+$C$ generated by $a\in L$ with $a^n\in B$ for some $n\ge1$
+prime to $\ell$, allowing all $n$ if $\ell=0$. It is a directed
+union of finite products of fields. Indeed adjoining finitely
+many such roots gives a quotient of a tensor product of finite
+separable algebras over $k_0$. Consequently $C$ is commutative
+von Neumann regular, since each $a$ has $a=a^2c$ in the
+corresponding finite product of fields. It is reduced, all its
+prime quotients are fields, and its spectrum $X$ has a clopen
+basis indexed by idempotents, since $ac$ is idempotent and
+generates the same ideal as $a$.
+
+At each $x\in X$ localize at its prime. The local ring of $C$
+is the residue field, since a local commutative regular ring
+is a field. The tuple survives because the image algebra acts
+faithfully and the entries generate the module. The full
+localized algebra is local. In positive characteristic every
+element has some $\ell$-power in the field by the definition
+of $C$, so is either a unit or nilpotent. In characteristic
+zero the whole algebra is already the field. Thus Nakayama's
+lemma and a linear functional on the nonzero residue module
+give, for every solution in the original system, an equation
+\begin{equation}\label{eq:sqpoledefectfield}
+              \sum_i a_i(x)f_x(P_i(m/n))=0 .
+\end{equation}
+Here $f_x$ is the image of $b$ in the full residue field and
+the $a_i(x)$ are fixed elements of that field, not all zero.
+We view $B$ inside this field.
+
+For $p\ne\ell$ not dividing the order of the torsion of $B$,
+let $U_p=\{x:f_x(1/p)\notin B\}$. This set is clopen.
+Indeed $b(1/p)\in C$, its $p$th power is in $B$, and in $B$
+that power has at most one $p$th root. For every nonempty
+basic clopen $U$ one has
+\begin{equation}\label{eq:sqpoledefectfresh}
+             \sum_{p:U\cap U_p\ne\varnothing}1/p=\infty .
+\end{equation}
+Otherwise, on the idempotent $e_U$ of $U$ the operators
+$b(1/p)$ equal scalars in $B$ for all $p$ outside a sparse
+set, by the uniqueness just proved and reducedness. Modulo
+$B$, the map $b$ on $e_U W$ is a homomorphism killing
+$\Z$ and all these $1/p$. Its values at $m/n$ are tight,
+since modulo this kernel one can discard all but finitely
+many primary components of $m/n\bmod\Z$ with arbitrarily
+small error. Indeed beyond a large cutoff the probability
+of any $p^2\mid n$ or any $p\mid n$ in the sparse set is
+bounded by the corresponding tails of $\sum p^{-2}$ and
+$\sum_{\rm sparse}p^{-1}$. At fixed primes the valuations
+are tight. As the real size of $m/n$ is tight too, the two
+bounds for $\kappa$ above show that the operators themselves
+take only finitely many values outside small error. Here
+$k_0$ still acts faithfully on the nonzero $e_U W$, so the
+same $\kappa$ is available on its image. Applying the
+operators to the nonzero tuple $e_U v$ contradicts
+\eqref{eq:sqpoledefectatom} after clearing denominators.
+
+\emph{Separating orders.}
+Write the partial fractions
+\[
+   P_i=c_i+\sum_{j=1}^s\sum_{a=1}^J c_{ija}(A_j/L_j)^a,
+\]
+using independent integral linear forms $A_j,L_j$ in $m,n$
+for each pole, with the $L_j$ pairwise nonproportional.
+The arrays $(c_{ija})_{j,a}$ are distinct. We may assume
+$s,J\ge1$ since a single nonzero term cannot vanish.
+Fix $\epsilon>0$. Apart from upper density below $\epsilon$,
+all $A_j/L_j$ belong to a fixed bounded real interval. On
+this restriction $|\kappa(b(P_i))|$ and the corresponding
+quantities for all partial sums of the $P_i$ are bounded
+by a common constant depending on the restriction.
+
+Fix $x$ and let $h$ be the first active order of $f_x\bmod B$,
+possibly infinite. Write $P_i=P_i^++P_i^-$ by putting orders
+$a\ge h$ in $P_i^+$ and the rest including the constant in
+$P_i^-$. Set
+\[
+        d_i(x)=f_x(P_i)/f_x(P_i^+).
+\]
+These coefficients depend on the sample. Modulo $B$ they
+equal the images of $P_i^-$ under the homomorphism
+$f_x\bmod B$, which factors through $\Q/\Z$. These classes
+can be recovered from fixed residue data up to arbitrarily
+small error in upper density. Indeed outside a finite set of
+primes containing the coefficient denominators, a nontrivial
+$p$-component requires either $p^2\mid L_j$ or $p\mid L_j$
+and $f_x(1/p^a)\notin B$ for some $a<h$ in the list.
+The latter primes form a sparse set. At $p\ll\sqrt N$ the
+first cost is $O(1/p^2+1/N)$ and at $p\ll N$ the second
+is $O(1/p+1/N)$ by counting congruences, ignoring zeros
+of the linear forms. Thus the tails vanish, using also
+$\#\{p\le CN\}=o(N)$. At each fixed prime truncate the
+denominator valuations, then use a fixed modulus.
+
+The bounds on $\kappa$ now give tightness of all $d_i(x)$ on
+the real restriction. Applying Lemma~\ref{lem:sqpoledefectfield}
+to the distinct $P_i^+$, after choosing the $d_i(x)$ from
+finite lists, gives the following. Outside a set of density
+zero, each solution on this restriction satisfies
+\begin{equation}\label{eq:sqpoledefectcluster}
+              \sum_{i\in D} a_i(x)d_i(x)=0
+\end{equation}
+for each class $D$ of indices with common $P_i^+$. Indeed any
+two distinct upper parts differ at a pole of order at least
+$h$. One can let the error of the finite lists tend to zero.
+With just one class \eqref{eq:sqpoledefectcluster} follows
+directly from \eqref{eq:sqpoledefectfield}.
+
+\emph{Choosing the primes.}
+Let $D_0$ be a common denominator for all coefficients.
+Take a large lower bound $P_0>J$ for primes, excluding also
+$\ell$, divisors of $D_0$ or the order of the torsion of $B$,
+and the finitely many primes at which some required pair of
+forms becomes dependent. We exclude a further sparse set as
+follows. For each $1\le a\le J$ define
+\[
+        E_a=\{p:\kappa(b(1/p^a))\notin\Z^r\}.
+\]
+If $E_a$ is sparse exclude it. If it is not sparse, every
+$x$ has first active order at most $a$, since $\kappa$ is
+unchanged in each specialization. Thus at every allowed
+prime, for every $x$ and every order $a<h$ used at $x$,
+$\kappa(b(1/p^a))$ is integral.
+
+Start with $U=X$. At stage $j$ choose a finite ordered block
+of fresh allowed primes with $U\cap U_p\ne\varnothing$ and
+reciprocal sum so large that for independent Haar residue
+data the probability of no success is below $\epsilon/s$.
+A success means $v_p(L_j)=1$ and $p\nmid A_j$, of probability
+$(1-1/p)^2/p$. This is possible by
+\eqref{eq:sqpoledefectfresh}. Branch by the first success
+$p=p_j$ and replace $U$ by $U\cap U_p$. Continue through
+the $s$ poles, using fresh primes at each node. There are
+finitely many leaves and the upper density of failure to
+reach a leaf is at most $\epsilon$ by the Chinese remainder
+theorem.
+
+At each leaf fix one $x$ in the final clopen and choose a
+class $D$ as in \eqref{eq:sqpoledefectcluster} containing
+a nonzero $a_i(x)$. At each $p=p_j$ and each $1\le a<h$
+in the list, $f_x(1/p^a)$ has $p^a$th power in $B$.
+The integrality of $\kappa$ allows multiplication by an
+element of $B$ to make that power torsion. Since the
+$p^a$th power map is bijective on the torsion subgroup of
+$B$, another multiplication makes the power equal to one.
+This gives a representative $\zeta_{pa}$ of the coset
+which is a primitive $p^a$th root of unity, because the
+$p^{a-1}$st power of the coset is the nontrivial coset of
+$f_x(1/p)$. In particular $\kappa(\zeta_{pa})=0$.
+
+\emph{Testing digits.}
+For fixed $x$ the joint law of the classes $d_i(x)\bmod B$
+and the branch conditions converges in total variation to
+the corresponding Haar residue model on $\prod_p\Z_p^2$.
+This follows from the residue approximation above, whose
+summable tails also justify the model almost surely. To bound
+the probability of \eqref{eq:sqpoledefectcluster} on the real
+restriction we may therefore work in this model, allowing
+any representatives of the given cosets satisfying the bound
+on $|\kappa(d_i(x))|$ from the restriction.
+
+Condition on the path and on all primes except the chosen
+$p_j$. At $p=p_j$ every other pole denominator is a unit.
+The variables $z_j=A_j/(L_j/p)$ are independent uniform
+units in $\Z_p$, since the displayed success conditions are
+the only restrictions there. Put $r_{ija}=D_0 c_{ija}\in\Z$
+and let $\beta_{pa}$ invert $D_0$ modulo $p^a$. Representatives
+for the contributions from the chosen primes are
+\[
+         Z_i=\prod_{j=1}^s
+               \prod_{\substack{1\le a\le J\\a<h}}
+          \zeta_{p_j a}^{\,\beta_{p_j a} r_{ija}z_j^a} .
+\]
+The exponents use residues modulo $p_j^a$, obtained by
+reducing in $\Q_{p_j}/\Z_{p_j}$. Since $\kappa(Z_i)=0$,
+each $d_i(x)/Z_i$ now ranges over a list of uniformly
+bounded length fixed by the other primes, by the second
+bound on $\kappa$. Take a union bound over these lists.
+
+For fixed choices test the sum in
+\eqref{eq:sqpoledefectcluster} one order at a time, in
+descending order at each pole. Group by the equal current
+coefficients $r_{ija}$. Holding the lower digits fixed,
+vary the digit $u$ of $z_j$ at place $a-1$.
+For $a>1$ the varying factor, relative to the choice zero,
+is
+\[
+        \left(\zeta_{pa}^{\,p^{a-1}\beta_{pa}a
+                                   z_j^{a-1}u}\right)^{r_{ija}},
+                         \qquad p=p_j .
+\]
+For $a=1$ use the same expression with $z_j^0=1$ and a
+uniform nonzero $u$. The sum is a Laurent polynomial of
+bounded width in a uniform choice among $p$ or $p-1$ distinct
+points, since $p>J$. Except on an event of conditional
+probability $O(1/P_0)$, vanishing implies that each group
+coefficient vanishes. Divide out the common order-$a$ factor
+in each group. The resulting sums involve only lower digits
+at this pole, so the same argument iterates by a union bound.
+There are boundedly many groups and orders. The final groups
+in $D$ are singletons since the higher coefficients already
+agreed there. A singleton with $a_i(x)\ne0$ cannot vanish.
+
+Thus uniformly over the leaves the conditional probability is
+$O_\epsilon(1/P_0)$. The upper density in question is at most
+$2\epsilon+O_\epsilon(1/P_0)$. First increasing $P_0$ and then
+decreasing $\epsilon$ proves the theorem.
+\end{proof}
+
+
+% Simplification worker, 2026-12-30 11:04 UTC.
+\section{The subgroup of squarefree denominators}
+\label{sec:sqpolesquarefree}
+
+Put
+\[
+     H=\{q\in\Q:v_p(q)\ge-1\text{ for all }p\}.
+\]
+For $q\in\Q$ define $\pi(q)\in H\cap[0,1)$ by its primary
+components modulo $\Z$. Keep the component of $q$ at $p$ if
+$v_p(q)\ge-1$ and otherwise put zero. These prescriptions have
+finite support and specify a unique rational in the indicated
+interval. Two facts will be used:
+\begin{enumerate}[nosep]
+\item For each fixed integer $a$, $\pi(aq)-a\pi(q)$ takes
+only finitely many values. Indeed the primary components cancel
+at every $p\nmid a$ and the real size is bounded.
+\item For a fixed finite set $S$ of primes and a fixed list
+length $b$, $\pi(\sum q_i)-\sum\pi(q_i)$ takes only finitely
+many values on $q_i$ satisfying $v_p(q_i)\ge-1$ outside $S$.
+Again the primary components cancel there.
+\end{enumerate}
+
+\begin{proposition}\label{prop:sqpolesquarefree}
+Theorem~\ref{thm:sqpoledefect} for functions with only simple
+rational poles remains true if $g:\Q\to A$ is replaced
+throughout, including in \eqref{eq:sqpoledefectatom}, by
+$g\circ\pi$ for a map $g:H\to A$ with finite defect modulo $K$.
+\end{proposition}
+
+\begin{proof}
+We detail the changes, since finite defect on the full group
+$\Q$ need not be available.
+
+\emph{The scalar input.}
+For $f:H\to k^\times$ with defects in a fixed finite subset
+of $B\le k^\times$, assume $f(1)\in B$ and
+$\sum_{p:f(1/p)\notin B}1/p=\infty$.
+Then the conclusion of Lemma~\ref{lem:sqpoledefectfield}
+holds for $f\circ\pi$ and simple rational poles with pairwise
+nonconstant differences.
+
+Indeed on any proposed dense family require every denominator
+linear form in the proof of Theorem~1.1 of \af{} to be
+squarefree outside a fixed finite set of primes. This includes
+the denominators of the original partial fractions and their
+counterparts after the chosen change of coordinates. One can
+include all possible choices of distinguished pole and the
+initial form $Y$ in each coordinate system. For any one
+nonzero integral linear form $L$, away from finitely many
+primes the probability of $p^2\mid L$ is $O(1/p^2+1/N)$ and
+one needs only $p\ll\sqrt N$ after omitting zero values.
+Thus the restriction costs arbitrarily little density.
+Multiplication by fixed integers in the lifting of the dense
+family may enlarge the finite exceptional set harmlessly.
+
+Every fixed expansion used in dividing by one input and
+passing to the numerator shifts now incurs only finitely many
+corrections by the two properties of $\pi$. For clarity, the
+face expansion of $A_\nu/L_\nu$ splits a numerator into terms
+with this same denominator. For each $d$ the denominator
+belongs to the shifted good family. The terms involving
+$(X+Mdh)/Y$ retain the common denominator $Y$. The simple-pole
+assumption prevents higher powers of those denominators.
+These corrections are therefore coefficient sequences in the
+generic sample, as in Lemma~\ref{lem:sqpoledefectfield}.
+The final function $f_N(y)=f(\pi(Mh_N/(By)))$ in the notation
+of the field proof has the required inverse power law up to
+finite lists by the first property of $\pi$, even on unrestricted
+integers. Its diffuseness follows by excluding the residue
+events
+\[
+              v_p(y)=1,\qquad p\nmid h_N y'
+\]
+at the indicated primes with $f(1/p)\notin B$, outside fixed
+denominator and numerator factors. On such an event the
+$p$-primary component of the first argument modulo $\Z$ has
+order $p$, and that of the second is zero. Their images under
+$f\bmod B$ cannot agree, by uniqueness of the primary
+decomposition in a torsion abelian group. These independent
+residue exclusions still have divergent total probability.
+This proves the scalar input.
+
+\emph{Centralization and the module.}
+For $e=|K|$, the subgroup $eH$ has finite index in $H$.
+Indeed $H$ is generated by $\Z$ and the $1/p$ and for $p\nmid e$
+the class of $1/p$ modulo $eH$ is an integer class.
+Write $q=eu+c$ in $H$ using fixed coset representatives $c$.
+Replacing $g(q)$ by $g(u)^e$ still costs only a fixed finite
+list, centralizes the values and retains finite defect.
+The argument localizing at the scalar subgroup is unchanged,
+since $H/\Z$ is torsion. The bound on $\kappa$ also persists,
+as a real additive map on $H$ is linear there.
+
+To check \eqref{eq:sqpoledefectfresh}, use the primary
+components of $\pi(m/n)$ instead of those of $m/n$. The
+sparse-prime estimate suffices, and $\pi(m/n)$ is bounded.
+For each field image $f_x$ either the scalar input applies
+immediately to \eqref{eq:sqpoledefectfield} with $\pi$ in
+the arguments, or the active primes of $f_x\bmod B$ are
+sparse. In the latter case take the single class of all
+indices and use $d_i(x)=f_x(\pi(P_i))$.
+The cosets modulo $B$ depend up to small error only on fixed
+residue data, by the same sparse prime and denominator bounds.
+The $\kappa$ coordinates are uniformly bounded.
+
+Finally use the tree of primes with just order one.
+On each branch either the scalar input gives density zero or
+at the selected prime $p_j$ the denominator $L_j$ has
+valuation one and the other denominators are units. Thus
+$\pi$ leaves the local component of each $P_i$ unchanged.
+The same primitive root representatives and the same
+degree estimate apply. This proves the proposition.
+\end{proof}
+
+
+% Simplification worker, 2026-12-30 11:05 UTC.
+\section{Local translations at the rational poles}
+\label{sec:sqpoleeuler}
+
+Let $P\in\Q(t)$ be nonconstant with only simple rational poles,
+including any pole at infinity. Use $t=m/n$ on $[N]^2$ with
+multiplicity as above. Write
+\[
+          \mathcal C=\R\times\prod_p\Q_p,\qquad
+          j(q)=(q,(q)_p),\qquad D_p=\Q_p/\Z_p .
+\]
+This is the full product. Let $\nu$ be the product law with
+real coordinate $P(X/Y)$ for independent uniform $X,Y\in(0,1)$
+and $p$-coordinate $P(X_p/Y_p)$ for independent Haar
+$X_p,Y_p\in\Z_p$. For each fixed $\xi\in E_1$ write uniquely
+\[
+       e_q(\xi)=e\left(\alpha q+
+                \sum_p\{\beta_p q\}_p\right),\qquad
+       \alpha\in\R,\quad \beta_p\in\Q_p,\qquad
+       \beta_p\in p\Z_p\text{ off a sparse set},
+\]
+requiring $\beta_p\in\Z_p$ off a finite set. Existence follows
+from (1) of \hs, and two representations differ by a
+diagonal rational adjustment, necessarily zero by the condition
+modulo $p$. The parameters are Borel by testing a countable
+list of rational adjustments.
+
+For any list of $k\ge3$ signs let $\omega$ be the convolution
+of $k$ independent copies of $\nu$ with these signs. Use
+the following reference probability $m_0$ on $\mathcal C$.
+The real part is standard normal. At each sufficiently large
+prime take the coset $\delta_p\in D_p$ with law $\tau_p$
+given by $\omega$, and conditionally take Haar probability on
+this coset. At the remaining primes use any full-support law
+on the countable set $D_p$ and again Haar probability within
+cosets. All choices are independent.
+
+\begin{lemma}\label{lem:sqpoleac}
+The law $\omega$ is absolutely continuous with respect to $m_0$.
+Translations by $j(\Q)$ are nonsingular for $m_0$. At all
+sufficiently large primes the law $\tau_p$ gives positive mass
+to every element and satisfies
+\[
+ \tau_p(0)=1-O(1/p),\qquad
+ \tau_p\{\operatorname{ord}(\delta_p)\ge p^2\}=O(1/p^2).
+\]
+For each $a\ge1$ the mass on the elements of order $p^a$
+is distributed uniformly and has total at least
+$(1-O(1/p))ks p^{-a}$, where $s$ denotes the number of poles.
+\end{lemma}
+
+\begin{proof}
+At the real place the law has a density by ordinary change of
+variables. At each fixed prime the projective input has a
+density in either chart. The rational function is locally
+invertible with nonzero derivative outside finitely many points,
+and on a sufficiently small ball at any such point it maps
+Haar measure to a constant multiple of Haar measure on a ball.
+This follows directly from its Taylor expansion on that ball
+and lifting the digits of the inverse. Thus the local output
+laws are absolutely continuous.
+
+For all sufficiently large $p$ the projective direction is
+uniform on $\mathbf P^1(\mathbb F_p)$ and within each residue
+ball it is Haar in a unit chart. Indeed divide out the common
+power of $p$ in the two inputs and condition on the denominator
+in such a chart. On each of the $s$ pole balls the reciprocal
+of $P$ is a measure-preserving coordinate onto $p\Z_p$,
+since the poles are simple and distinct modulo $p$. In
+particular a single output has valuation $-a$ with probability
+\[
+                \rho_p(a)=\frac{s(p-1)}{(p+1)p^a}
+                       \qquad(a\ge1)
+\]
+and conditionally is uniform on the corresponding shell,
+by inversion there. Else the output is integral. The one-step
+coset law is invariant by units. This proves the estimates for
+$\tau_p$ by taking a single specified transition of order $p^a$
+and all other transitions zero, summing over the $k$ choices,
+and using the union bound for the upper estimates.
+Nonsingularity follows because at all but finitely many $p$
+the translation is by an integer of $\Z_p$.
+
+For absolute continuity of the full convolution it remains
+to control the densities within each coset. Whenever at least
+one of the $k$ inputs has nonzero coset, the sum has Haar
+conditional distribution within its resulting coset. In the
+case of all zero cosets the inputs are conditioned to avoid
+the pole balls. Among these a critical residue of $P$ has
+probability $O_P(1/p)$, since the derivative is nonzero as a
+rational function modulo every sufficiently large prime.
+If at least one residue is noncritical, conditional on all
+residues the output is Haar within its residue ball modulo $p$.
+
+The sum on the all-integral event, before excluding the
+all-critical case, has every nontrivial Fourier coefficient
+modulo $p$ of size $O_{P,k}(p^{-k/2})$. Indeed for one
+term use the \href{https://msp.org/ant/2014/8-9/ant-v8-n9-p.pdf\#page=72}
+{Weil bound, Polymath, Lemma~4.2}, adding or omitting the
+point at infinity at bounded cost. A rational function with
+a simple pole cannot be of the form $G^p-G+c$.
+The exclusion and renormalization change each coefficient by
+$O_{P,k}(p^{-k})$. Parseval gives a squared $L^2$ norm at most
+$1+O_{P,k}(p^{1-k})$ for the normalized density on $\Z_p$.
+
+Replace the conditional output on the all-integral all-critical
+event by Haar probability on $\Z_p$. This preserves the coset
+law, and the displayed bound applies also to the squared
+$L^2$ norm relative to the local reference by convexity.
+The product of these modified densities on large primes is
+an $L^2$-bounded martingale and gives an absolutely continuous
+product law. The original and modified outputs can be coupled
+to agree beyond any cutoff except with probability bounded by
+the tail of $\sum O_{P,k}(p^{-k})$. Using the unmodified
+densities up to the cutoff and letting it increase proves the
+assertion.
+\end{proof}
+
+\begin{lemma}\label{lem:sqpoleeigen}
+The nonsingular action of $j(\Q)$ on $(\mathcal C,m_0)$ is
+ergodic. Its measurable eigenfunctions with character $\xi$
+vanish unless $\xi\in E_1$, in which case they are constant
+multiples of
+\[
+         \Phi_\xi(c)=e\left(\alpha c_\infty+
+                        \sum_p\{\beta_p c_p\}_p\right).
+\]
+For any unitary representation $R$ of $\Q$ on a separable
+Hilbert space, each measurable Hilbert-valued $F$ with
+$F(c+j(q))=R_qF(c)$ belongs almost everywhere to the $E_1$
+spectral subspace. This applies also to each column of an
+equivariant measurable operator field.
+\end{lemma}
+
+\begin{proof}
+The displayed phase is defined almost surely by finitely many
+nonzero terms. Indeed a large prime contributes only on a
+coset of order at least $p^2$, or a nonzero coset at a sparse
+bad prime. The probability sum converges by
+Lemma~\ref{lem:sqpoleac}. This holds also under $\nu$ and
+any fixed finite sum or difference of the indicated random
+variables, without independence. The phases respect addition
+where the relevant sums exist.
+
+For necessity start with a bounded nonzero scalar eigenfunction.
+Write $c_p=u_p+\{\delta_p\}_p$ with $u_p$ Haar in $\Z_p$
+and the standard fractional representative of the coset.
+Project in $u$ to one nonzero Fourier mode. These projections
+commute with the action since the compact translations commute.
+The character on $\prod_p\Z_p$ has form
+$e(\sum_p\{r u_p\}_p)$ for some $r\in\Q$, determined modulo
+$\Z$. Extend it to $\prod_p\Q_p$ using only the nontrivial
+places $p\mid\operatorname{den}(r)$, by the same local formula.
+After dividing by that extension the mode depends only on
+$c_\infty$ and $\delta$. Its multiplier at $1$ is $e(c_0-r)$,
+where $c_0\in[0,1)$ is the original real parameter of $\xi$
+in (1) of \hs. Fourier expansion after untwisting this
+unit shift yields a nonzero term
+$e(\alpha c_\infty)h(\delta)$ with $\alpha=c_0-r+l$,
+$l\in\Z$. This projection also commutes with the action,
+since after untwisting we translate the real variable modulo
+one. The Gaussian is equivalent to Lebesgue measure here.
+
+The remaining function $h$ is an eigenfunction for
+$\Q/\Z=\bigoplus_p D_p$ acting on $\prod_p D_p$ by translation.
+At every large $p$ its multiplier on $1/p$ is
+\[
+                 e\left(\frac{b_p+r-l\bmod p}{p}\right),
+\]
+where $b_p$ is the residue parameter of $\xi$.
+Indeed $\sum_s\{r/p\}_s=r/p$ modulo one, and the extension
+previously divided out uses the terms at the denominator
+primes of $r$. For a finite set of coordinates, the dependence
+of $h$ on them is exactly their eigencharacter times a
+function of the rest, since the coordinate measures have full
+support. If this eigencharacter is nontrivial at $1/p$,
+its mean against $\tau_p$ has modulus at most $1-c/p$ for
+an absolute $c>0$ at large $p$. This follows from the mass
+uniform on the elements of order $p$, where the average is
+$-1/(p-1)$. A divergent reciprocal sum of such primes would
+force every finite-coordinate conditional expectation of $h$
+to vanish, by integrating out arbitrarily many further primes.
+Thus $b_p\equiv l-r\bmod p$ outside a sparse set, as needed.
+
+For the trivial eigencharacter this forces $l=r$, so $r$
+is integral and $\alpha=0$. Only the constant compact and
+real modes remain. Finite coordinate changes of the independent
+cosets are ergodic by the tail zero-one law, proving ergodicity.
+Truncating by modulus and dividing by $\Phi_\xi$ now gives
+the full scalar assertion. For Hilbert-valued maps the norm
+is invariant and hence constant almost surely. Use a countable
+sum of cyclic spectral representations and Fubini to apply
+the scalar assertion to the corresponding measurable functions
+at almost every frequency. Equivariance for all $q$ persists
+there by countability and nonsingularity. This proves the
+spectral assertion.
+\end{proof}
+
+\subsection*{The topology at the identity}
+
+Put
+\[
+ d_1(\xi,\eta)=\|\Phi_\xi-\Phi_\eta\|_{L^2(m_0)}
+                    \quad(\xi,\eta\in E_1),\qquad
+ \ell_P(\xi)=\lim_{N\to\infty}\E_{m,n\le N} e_{P(m/n)}(\xi).
+\]
+For $\xi\notin E_1$ the limit is zero by
+Corollary~3.3 of \hs. For $\xi\in E_1$ it is
+$\int\Phi_\xi\,d\nu$. Indeed the real and any fixed local
+coordinates converge jointly in law by residue and interval
+counting. In the tail a nonzero phase requires divisibility
+of a denominator form by a sparse prime or divisibility by
+a prime square, up to finitely many exceptional places.
+The same elementary tails as for (2) of \hs{} apply.
+A zero of a denominator form costs $O_P(1/N)$.
+
+\begin{lemma}\label{lem:sqpolemetric}
+The metric $d_1$ is complete and separable with the original
+Borel sets, and the inclusion into $\widehat\Q$ is continuous.
+Convergence to the identity means the following for the unique
+parameters:
+\begin{equation}\label{eq:sqpolesmall}
+ \begin{gathered}
+ \alpha\longrightarrow0,\qquad
+ \beta_p\in\Z_p\text{ for every }p\text{ eventually
+ (simultaneously)},\\
+ \beta_p\longrightarrow0\text{ at every fixed }p,\qquad
+ \sum_{p:\,\beta_p\notin p\Z_p}\frac1p\longrightarrow0 .
+ \end{gathered}
+\end{equation}
+Moreover $|\ell_P(\xi)|\to1$ is equivalent to eventual membership
+in $E_1$ with \eqref{eq:sqpolesmall}. In particular the following
+holds for every other fixed rational function $Q$ with simple
+rational poles, allowing constants:
+\begin{equation}\label{eq:sqpoleuniform}
+   \lim_{d_1(\xi,0)\to0}\;
+    \sup_N \E_{m,n\le N}|1-e_{Q(m/n)}(\xi)|^2=0 .
+\end{equation}
+Assign zero argument to any omitted poles in this formula.
+\end{lemma}
+
+\begin{proof}
+For $m_0$ the real factor of the Fourier integral is Gaussian.
+A nonintegral $\beta_p$ gives a zero factor by Haar integration.
+At every fixed prime full support and continuity force
+$\beta_p\to0$ once the local Fourier modulus tends to one,
+by compactness of $\Z_p$. At large $p$, a unit $\beta_p$
+gives modulus at most $1-c/p$ by the order-$p$ calculation
+in Lemma~\ref{lem:sqpoleeigen}. These prove necessity.
+Conversely use the summable probability bounds of that lemma
+in the tail and continuity at fixed places.
+
+For $\nu$ the real factor has a density and its Fourier modulus
+tends to zero at infinity. At each fixed prime the same holds
+by the local density, by approximation with indicators of
+balls. Its local support contains all sufficiently large
+$p$-adic arguments, by taking a neighbourhood of a rational
+simple pole. Thus modulus one is possible only at the trivial
+character, since differences of the support fill $\Q_p$.
+At large $p$ the order-$p$ estimate for unit $\beta_p$ remains
+valid. For nonintegral $\beta_p$ the local Fourier modulus is
+$O_P(p^{-1/2})$ uniformly. At conductor $p$ use the same
+Weil bound, allowing also the $O_P(1/p)$ mass of the pole
+balls. At higher conductor the contribution on every integral
+noncritical ball vanishes by Haar integration and all other
+balls have mass $O_P(1/p)$. These estimates give exactly
+\eqref{eq:sqpolesmall}, with simultaneous integrality.
+
+Completeness follows by taking coordinatewise limits for a
+Cauchy sequence. The difference from a fixed late term is
+integral at all primes, and Fatou's lemma controls the
+weighted sum in \eqref{eq:sqpolesmall}. Thus the limit still
+has only finitely many nonintegral parameters and has the
+required sparseness. Separability follows also from the
+$L^2$ embedding. Pointwise continuity follows by testing each
+fixed denominator, and the parametrization and its inverse
+are Borel as above. Finally \eqref{eq:sqpoleuniform} follows
+by the same square-divisor and sparse-prime bounds for the
+denominator forms of $Q$, uniformly on any sequence of sizes
+tending to infinity. The remaining fixed real and local
+arguments are tight, and bounded sizes follow by pointwise
+convergence.
+\end{proof}
+
+\begin{corollary}\label{cor:sqpolemaps}
+For any separable unitary representation with spectrum in $E_1$,
+the random operators at $P(m/n)$ converge in law for the strong
+topology, jointly with their adjoints, to the spectral multipliers
+$\Phi_\xi(c)$ with $c\sim\nu$. For a measure-preserving action on
+a standard probability space let $\mathcal P$ denote the $E_1$
+factor. Write $\mu_b$ for conditional probabilities over this
+factor and $\lambda$ for its law. There are automorphisms $S_c$
+on the factor for which the limiting law of $(T_{P(m/n)}x,x)$
+on products of bounded tests is
+\[
+            \iint\mu_{S_cb}\otimes\mu_b\,
+                                 d\lambda(b)\,d\nu(c).
+\]
+The automorphisms exist also for $m_0$-almost every $c$ and
+satisfy the spectral product rules for the corresponding
+sums and inverses. The assertions extend to standard
+$\sigma$-finite actions if the $E_1$ spectral subspace has
+full support, testing on finite-measure rectangles.
+\end{corollary}
+
+\begin{proof}
+For strong convergence in law on a representation supported
+on $E_1$, approximate finitely many vectors by their
+decompositions on small spectral pieces in $d_1$. One can
+use finitely many balls of small radius up to arbitrarily
+small spectral mass by separability. Replacing the multiplier
+on each piece by that at a representative gives small
+mean-square error uniformly in $N$ by
+\eqref{eq:sqpoleuniform}, and likewise in the limit.
+The scalar joint laws for finitely many representatives
+converge by the finite-place and tail argument above.
+This proves the assertion, including adjoints.
+
+To see the factor property also in infinite measure, partition
+the sample by successively refined finite cells of its real and
+residue data. One may use dyadic cells of $m/N,n/N$ and the
+residues of $m,n$ modulo successive factorials. For a vector
+in $E_1$ the mean squared deviation of its translates from
+their cell means tends to zero, first in limit superior in $N$
+and then under refinement. This follows by approximating the
+scalar phase in mean square with these cells for each frequency
+and integrating. Outside $E_1$ each fixed cell mean tends to
+zero in norm by Corollary~3.3 of \hs{} and the spectral
+theorem. Thus vanishing deviation characterizes the subspace.
+This property persists for Lipschitz functions of finite
+tuples vanishing at the origin, by comparison with the same
+function of the cell means. In particular the bounded vectors
+form a self-adjoint algebra, dense by truncation. Level
+indicators of absolute values away from zero follow by bounded
+approximation. By the full support assumption these give a
+finite-measure exhaustion, so the algebra generates a
+$\sigma$-finite factor with precisely the specified $L^2$ space.
+
+On the factor the limiting unitaries preserve the algebra of
+finite-measure indicators in both directions by strong convergence
+with adjoints and closedness of such indicators of each fixed
+measure in $L^2$. This gives automorphisms, with measurable
+versions by using a countable generating algebra. The formula
+for the limiting pair follows from the spectral theorem and the
+vanishing multiplier off the factor. Products of the spectral
+maps yield automorphisms for $\omega$-almost every parameter by
+the phase identities. Their existence is preserved by
+translation of the parameter by any $j(q)$, since this composes
+with the actual $T_q$. The property is measurable by testing
+a countable dense list of indicators. Absolute continuity and
+ergodicity now give the assertion for $m_0$.
+\end{proof}
+
+
+% Simplification worker, 2026-12-30 11:07 UTC.
+\section{Writing actual pole times as local increments}
+\label{sec:sqpolebridge}
+
+Use $\mathcal C,j,m_0$ from Section~\ref{sec:sqpoleeuler},
+with any $P$ and sign list there. The function whose graph
+we now lift may be different.
+
+\begin{theorem}\label{thm:sqpolebridge}
+For every fixed $R\in\Q(t)$ with only simple rational poles
+and every $\epsilon>0$, discard at most $\epsilon$ probability
+from $[N]^2$, omitting any pole inputs. On the retained
+subprobability space, with extra randomness, we can write
+\[
+                  j(R(m/n))=\sum_{i=1}^b (Y_i-X_i)
+\]
+with $b$ bounded in terms of $R$ alone. Each of the $2b$
+marginal subprobabilities is bounded by $C_{\epsilon,R}m_0$
+uniformly over $N$.
+\end{theorem}
+
+\begin{proof}
+We can split the partial fractions, treating each term
+$A(m,n)/L(m,n)$ separately for independent integral linear
+forms. For a constant the construction below uses only
+the real and fixed-prime steps and the integral translations
+at all other primes.
+
+The image pair $(A,L)$, after taking absolute values, is
+dominated up to a fixed constant by two independent uniform
+integers $U,V\in[X]$, $X=\lceil C N\rceil$. Indeed the
+linear substitution is injective before splitting signs.
+Zero numerators can be handled by the identity coupling.
+All kernels below can be used conditionally on this pair and
+on its signs, and the losses may be made arbitrarily small
+in the dominating model. We explain the construction there
+for $U/V$, reversing pairs for a negative sign.
+
+At the real place restrict $|U/V|$ to a fixed large interval
+and write it as the difference of its translate of a uniform
+point of $[0,1]$ and that point. Both marginals have bounded
+densities relative to the Gaussian. At a fixed initial set of
+primes truncate the valuations of $V$ and use the same
+construction with Haar probability on $\Z_p$. The terminal
+coset then belongs to a fixed finite list of positive
+reference mass. Both discards cost arbitrarily little.
+At all remaining primes we first work in $D_p$.
+
+Choose small $\kappa>0$. Use the
+\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/08dc8abd2d5e29ba8e22715ad55bd9e578575781/sections/leg-bridge.tex}
+{two prime ranges lemma for one uniform integer}.
+For convenience, if $Z_p$ are independent geometric variables
+of laws $\Prob(Z_p=a)=(1-1/p)p^{-a}$, then on each range
+$p\le X^\kappa$ and $X^\kappa<p\le X$ separately the vector
+$(v_p(V))$ is dominated by $C_\kappa$ times the corresponding
+product law, discarding in the first range the event that
+its encoded divisor exceeds $\sqrt X$. The discard costs
+$O(\kappa)$ by averaging the logarithm. For the second range
+domination follows by counting multiples of the specified
+divisor and using $\sum_{X^\kappa<p\le X}1/p\ll_\kappa1$.
+For the first, a fixed divisor $d\le\sqrt X$ occurs with
+probability at most $C_\kappa/(d\log X^\kappa)$, by counting
+integers up to $X/d$ without prime factors up to $X^\kappa$.
+Indeed remove one prime factor and use $\#\{p\le y\}\ll y/\log y$
+and the same reciprocal-prime bound on the remaining factors.
+The claimed domination follows by the elementary Mertens product
+bound. Bounded $X$ may be absorbed in the constants.
+
+Conditionally on $V$, the residue of $U$ modulo $V$ has law
+dominated by twice uniform. Consequently the cosets of $U/V$
+at $p\mid V$ are dominated jointly by twice the product of
+uniform measures on $p^{-v_p(V)}\Z_p/\Z_p$.
+Indeed the Chinese remainder theorem applies, and multiplication
+by the inverse of the prime-to-$p$ part of $V$ permutes residues.
+On either of the two ranges, deleting the initial set of primes,
+the coset vector is therefore dominated by a fixed multiple
+of the independent model that draws $Z_p$ and then a uniform
+coset in $p^{-Z_p}\Z_p/\Z_p$.
+
+Call this single-prime model $\sigma_p$. Its mass on cosets
+of order $p^a$, $a\ge1$, is uniform there and at most
+$\Prob(Z_p\ge a)=p^{-a}$. Thus, for sufficiently large $p$,
+$\tau_p$ dominates $\tfrac12\sigma_p$ off zero and has mass
+at zero at least $\tfrac12\sigma_p(D_p\setminus\{0\})$.
+There is a kernel given an increment $z$ of law $\sigma_p$
+that gives a pair of marginals $\tau_p$ with difference $z$.
+For $z\ne0$ take $(0,z)$ or $(-z,0)$ with equal probabilities.
+For $z=0$ take the two points equal according to the normalized
+remaining common marginal. This works by symmetry. Include
+all smaller primes in the initial set above.
+
+Use one pair of increments in $\mathcal C$ for each of the two
+prime ranges. In its range apply these kernels independently
+to the actual input cosets. Outside the range draw identical
+reference cosets. Within cosets use Haar initial points,
+translating them by the actual local value $U/V$ on the range
+and leaving them unchanged elsewhere. This includes integral
+arguments, with their zero coset. For the primes above $X$, use identical reference cosets of laws $\tau_p$, independently Haar within each coset at the start of each pair. Translate by the integral $U/V$ only in the second pair. The increment kernels are used only through $X$.
+Put the real and
+initial-prime shifts on the first pair, leaving these coordinates
+equal with reference law on the second. All conditional
+within-coset randomizations are independent across primes.
+The uniform domination just proved for each separate range
+and the bounds at the remaining coordinates give the desired
+marginal estimates. In particular no independence between
+the two ranges is needed. Summing the differences gives the
+desired element. Apply the construction to all partial
+fractions, taking the union of the discards and restricting
+the kernels to the common retained subset.
+\end{proof}
+
+
+% Simplification worker, 2026-12-30 11:09 UTC.
+\section{A local character lift}
+\label{sec:sqpolelift}
+
+Write $H=\{q\in\Q:v_p(q)\ge-1\ \forall p\}$ and let
+$\pi(q)\in H\cap[0,1)$ be obtained by retaining modulo $\Z$
+the primary components of order $p$ and discarding all others.
+Take any fixed finite list of rational functions with only
+simple rational poles, including $t$. Let $\mathcal D$ be the
+family of their laws at $m/n$ for all $N$, with poles assigned
+argument zero. A finite number of further functions of the same
+kind may always be included. Let $\Lambda$ be a countable discrete
+abelian group and $C=\widehat\Lambda$. Write $\alpha(a)$ in
+$\R/\Z$ for $\alpha\in C$, $a\in\Lambda$.
+
+\begin{lemma}\label{lem:sqpolelift}
+Suppose $a_q\in\Lambda$ for $q\in\Q$, and suppose there is
+a Borel choice $\xi_\alpha\in\widehat\Q$ with
+\begin{equation}\label{eq:sqpolelift}
+   \lim_{\alpha\to0}\sup_{\rho\in\mathcal D}
+       \int |e(\alpha(a_q))-e_q(\xi_\alpha)|^2\,d\rho(q)=0 .
+\end{equation}
+Then some $\gamma:H\to\Lambda$ with finite defect has
+$a_q-\gamma(\pi(q))$ tight over $\mathcal D$.
+\end{lemma}
+
+\begin{proof}
+We may take $\xi_0=0$. Use the coordinates
+\[
+      e_q(\xi_\alpha)=e\left(c_\alpha q+
+                  \sum_p\{b_{\alpha,p}q\}_p\right),
+      \qquad -1/2\le c_\alpha<1/2,\quad b_{\alpha,p}\in\Z_p .
+\]
+Here $c_\alpha$ uses the principal argument at $1$, without
+the rational adjustment for $E_1$. Each fixed positive rational
+occurs with positive probability on some grid of $t$. Hence
+$c_\alpha\to0$ and $b_{\alpha,p}\to0$ at each fixed prime as
+$\alpha\to0$ by \eqref{eq:sqpolelift}.
+
+By that same estimate the defects
+$\xi_\alpha+\xi_\beta-\xi_{\alpha+\beta}$ tend to the identity
+in mean square uniformly over $\mathcal D$ as $\alpha,\beta\to0$.
+Use the limiting multiplier at $t$ in
+Lemma~\ref{lem:sqpolemetric}. The defects belong to $E_1$
+for all sufficiently small $\alpha,\beta$, and have parameters
+satisfying \eqref{eq:sqpolesmall}. The rational adjustment
+from the coordinatewise differences of $(c,b)$ must be integral,
+by simultaneous integrality at all primes. It is therefore
+zero by smallness of both real parts. Reducing $b_{\alpha,p}$
+modulo $p$ to $f_p(\alpha)\in\mathbb F_p$ gives
+\begin{equation}\label{eq:sqpolecarries}
+       \sum_p \frac1p\mathbf1_{\{
+        f_p(\alpha)+f_p(\beta)\ne f_p(\alpha+\beta)\}}
+                             \longrightarrow0 .
+\end{equation}
+
+\emph{Passing to a compact group.}
+Choose a neighbourhood $U$ of zero on which the sum in
+\eqref{eq:sqpolecarries} is at most one for all pairs.
+Choose a finitely generated subgroup $\Lambda_0\le\Lambda$
+whose annihilator $C_0$ is contained in $U$. Fix coordinates
+$\Lambda_0/\Lambda_{0,\mathrm{tor}}=\Z^r$ and extend the
+coordinate map to a homomorphism $v:\Lambda\to\R^r$, possible
+by divisibility. Write $\iota(s)(a)=s\cdot v(a)\bmod1$.
+Near zero each $\alpha$ has unique coordinates
+$\alpha=\iota(s)+\theta$ with $s$ small and $\theta\in C_0$,
+varying continuously. Indeed the restriction to $\Lambda_0$
+is trivial on its torsion for all small $\alpha$, and the
+remaining coordinates have unique small lifts. Fix $0<d<1/4$
+so that $\iota([-2d,2d]^r)+C_0\subset U$.
+
+For $w=(s,\theta)$ in the compact group
+$(\R/d\Z)^r\times C_0$ use the representatives $s\in[0,d)^r$.
+Write $b_{pj}\in[0,p)$ for the integer representing
+$f_p(\iota(d e_j))$. Form the circle-valued maps
+\[
+ F_p(w)=e\left(\frac{f_p(\iota(s)+\theta)}p-
+                    \sum_{j=1}^r\frac{s_j b_{pj}}{d p}\right).
+\]
+For independent Haar $w,w'$ let $\delta_p$ be the probability
+that $F_p(w+w')\ne F_p(w)F_p(w')$. Then
+$\sum_p\delta_p/p<\infty$. Indeed compare the sum of the two
+unwrapped arguments to their wrapped sum plus its at most $r$
+carries $\iota(d e_j)$, using \eqref{eq:sqpolecarries} at
+each addition. All intermediate arguments lie in $U$.
+
+For $\delta_p<1/10$ there is a continuous character agreeing
+with $F_p$ outside a set of measure at most $2\delta_p$.
+To check this, for each $x$ the ratio $F_p(x+y)/F_p(y)$
+has collision probability at least $1-2\delta_p$ in uniform
+$y$. Indeed compare its values at $y,y+z$ using the two
+products with $z$ for independent Haar $y,z$. Thus it has
+an atom of mass at least $1-2\delta_p$. This unique majority
+value is multiplicative in $x$ by the telescoping identity
+for the ratios and a union bound. It is measurable by
+integration of the ratio laws and the measurable enumeration
+of their atoms, hence continuous, for example by continuity
+of translations in $L^2$. Its disagreement probability is
+at most $\delta_p/(1-2\delta_p)$ by testing against $F_p(x)$.
+
+On the torus part this character must be trivial. In fact
+positive probability of agreement, on raising to the $p$th
+power and holding $\theta$ fixed, requires each integer
+frequency $n_j$ on the torus to satisfy $p n_j=-b_{pj}$.
+Hence both vanish, and the character on $C_0$ takes values
+in the $p$th roots of unity. For the last assertion, agreement
+on more than half the group forces the kernel of its $p$th
+power to be the whole group. Thus writing the character as
+$e(\theta(\lambda_p))$, we have $\lambda_p\in
+(\Lambda/\Lambda_0)[p]$. Put $\lambda_p=0$ on the exceptional
+set $\delta_p\ge1/10$, which is sparse.
+
+\emph{Recovering the local assertion.}
+For $\alpha=\iota(s)+\theta$ in the local chart put
+\[
+        D(\alpha)=\sum_p\frac1p\mathbf1_{\{
+                  f_p(\alpha)/p\ne\theta(\lambda_p)
+                                   \text{ in }\R/\Z\}}.
+\]
+The preceding construction gives integrability on
+$[0,d)^r\times C_0$. In fact $D(\alpha)\to0$ as $\alpha\to0$,
+allowing negative $s_j$ as well. To see this, fix
+$\epsilon>0$ and take a small neighbourhood on which the sum
+in \eqref{eq:sqpolecarries} is below $\epsilon$. Average over
+$\beta$ in a positive-measure product set in this neighbourhood
+strictly inside the real box, with $\alpha+\beta$ still in
+the box for all sufficiently small $\alpha$. The tail of
+$D(\alpha)$ is bounded by $\epsilon$ plus the corresponding
+tails at $\beta$ and $\alpha+\beta$, by the union bound in
+\eqref{eq:sqpolecarries}. The average of the last two tails
+tends to zero uniformly with the cutoff since both measures
+are dominated by a fixed multiple of Haar on the box.
+The contribution from any fixed finite set of primes tends
+to zero by pointwise convergence of the residues and continuity
+of the finitely many characters. This proves the claim.
+
+The homomorphism $H/\Z\to\Lambda/\Lambda_0$ taking $1/p$ to
+$\lambda_p$ exists by primary decomposition. For each $u\in H$
+lift the image of its class to $\gamma(u)\in\Lambda$ with
+$v(\gamma(u))\in[0,1)^r$. This is possible by the free
+coordinates of $\Lambda_0$. Its defects belong to
+$\Lambda_0$ with bounded coordinates, hence form a finite set.
+For $\alpha\to0$ the real contribution $s\cdot v(\gamma(u))$
+tends uniformly to zero. At a sample $q$, the part
+$\theta(\gamma(\pi(q)))$ agrees place by place with the phase
+of $b_{\alpha,p}q$ whenever $v_p(q)\ge-1$ and $p$ gives no
+discrepancy in $D(\alpha)$. Indeed when $q$ has local
+fractional part $j/p$, both contributions are $j f_p(\alpha)/p$.
+
+At fixed primes use tightness of the denominator valuations
+and the two pointwise limits above. Beyond a large cutoff
+use the union bound on prime squares in the finitely many
+linear denominators, and on single divisibility at the
+discrepancy primes. Along any sequence $N\to\infty$ the
+latter bound is $O(D(\alpha))+o(1)$ by congruence counting.
+Use tightness on the real line and $c_\alpha\to0$ for the
+remaining factor. Bounded sizes follow directly from fixed
+arguments. We have proved
+\[
+ \sup_{\rho\in\mathcal D}\int
+       |e(\alpha(\gamma(\pi(q))))-e_q(\xi_\alpha)|^2
+                                      \,d\rho(q)\to0 .
+\]
+Combining with \eqref{eq:sqpolelift} and integrating over a
+small neighbourhood of zero in $C$ gives tightness of
+$a_q-\gamma(\pi(q))$. Explicitly the normalized Haar restriction
+to this neighbourhood has Fourier coefficients of modulus
+below $1/2$ outside a finite subset of $\Lambda$, by the
+Riemann--Lebesgue lemma. Thus the integrated squared phase
+difference bounds the probability outside this finite set.
+\end{proof}
+
+The subgroup $H$ matters. For
+$\Lambda=\bigoplus_p\mathbb F_p$ take $a_q$ to record the
+retained primary components modulo $\Z$ of $\pi(q)$. Use
+$c_\alpha=0$ and let $b_{\alpha,p}$ be the integer in $[0,p)$
+representing the corresponding dual coordinate. These choices
+give \eqref{eq:sqpolelift} by the same square-divisor and
+fixed-prime estimates. Yet every finite-defect map on the
+whole of $\Q$ into this $\Lambda$ has finite range. Indeed
+the subgroup generated by its defects is finite and the
+quotient has no nonzero divisible subgroup. The $a_{m/n}$
+are not tight, since $v_p(n)=1,\ p\nmid m$ give independent
+events in the limit on each finite set of primes and the
+sum of the corresponding probabilities diverges.
+
+
+% Simplification worker, 2026-12-30 11:12 UTC.
+\section{Centres for a countable group of automorphisms}
+\label{sec:sqpolecentres}
+
+We state precisely the changes to \nb, Sections 92--93,
+for additive times. Use $\mathcal D$ from
+Section~\ref{sec:sqpolelift}, including also the negatives of
+its times. Call one fixed nonconstant simple-pole function
+$P$ in the list the reference, and write $r=P(m/n)$.
+For a family of measure-preserving bijections $V_q$ on a
+standard $\sigma$-finite space $(W,\lambda)$, tightness means
+that for every $B$ of finite measure and $\epsilon>0$ there
+exists $C$ of finite measure with
+\[
+         \sup_{\rho\in\mathcal D}\int
+                 \lambda(V_q B\setminus C)\,d\rho(q)<\epsilon.
+\]
+The same then holds for the images of any finite absolutely
+continuous measure by truncating its density and support.
+
+For an action, tightness just for the reference laws is
+equivalent to full support of the $E_1$ spectral subspace
+and implies tightness for $\mathcal D$. Indeed the averages
+of indicators of finite-measure sets off the support converge
+to zero in norm by the spectral theorem. On the support
+use the level sets of $E_1$ vectors. Their translates are
+tight by the finite spectral partition approximation of
+Corollary~\ref{cor:sqpolemaps}, uniformly over $\mathcal D$
+by \eqref{eq:sqpoleuniform}. This argument also gives the
+equivalence with fibrewise tightness in a disintegration
+over an invariant parameter, since the spectral projection
+disintegrates. These are the assertions of \nb, Lemma 92.1.
+
+\begin{theorem}\label{thm:sqpolecentres}
+Suppose a countable group $G$ acts freely on a nonzero
+standard $\sigma$-finite measure space $W$ preserving measure
+and with measurable fundamental domain. Let $V_q$ be an
+action of $\Q$ commuting with $G$. If the induced action on
+$G\backslash(W\times W)$ is tight for the reference laws,
+there is a subgroup $A\le G$ with finite central derived group
+$K$ and a finite-defect map
+\[
+                         \gamma:H\to A/K
+\]
+such that for any lifts $l_h$ of $\gamma(h)$ to $A$ the
+family $l_{\pi(q)}^{-1}V_q$ is tight for $\mathcal D$.
+The quotient uses counting on the relative group coordinate
+and two copies of the fundamental domain measure.
+\end{theorem}
+
+\begin{proof}
+First use \nb, Lemma 92.2, and the proof of Lemma 93.3 there.
+Their consequences are centres $b_q\in G$ with $b_q^{-1}V_q$
+and their inverses tight, and a subgroup $A$ with central
+finitely generated derived group, sufficient in the sense
+that $A b_q$ is tight in $A\backslash G$. For any sufficient
+subgroup one may replace the centres by $a_q\in A$ retaining
+tightness, and the action on $A\backslash W$ has a nonzero
+$E_1$ spectral vector. For clarity, the choice and commutator
+arguments there use only tightness on the relative position
+space, closure of the family under inverse times and
+commutation of the $V_q$. The implication from positive
+returns to sufficiency uses the reference multiplier
+vanishing off $E_1$ and tightness of translates of an $E_1$
+vector, proved above. No arithmetic of the old time group is
+needed in these steps.
+
+Here are the spectral details of the remaining reduction.
+Fix any sufficient $A$, set $\Lambda=A/A'$, let $Y=A\backslash W$
+and choose a section $p:Y\to W$ by fixed representatives
+for $A\backslash G$. Define
+\[
+ V_qp(y)=u(q,y)p(\bar V_q y),\qquad
+ (R^\alpha_q f)(\bar V_q y)=e(\alpha(\overline{u(q,y)}))f(y)
+                         \quad(\alpha\in\widehat\Lambda)
+\]
+where bars indicate quotient images. The $R^\alpha$ are
+unitary actions, continuous in $\alpha$ for each fixed $q$
+in the strong topology. As in \nb, Lemma 93.4,
+\[
+      \sup_{\rho\in\mathcal D}\int
+          \|R^\alpha_q f-e(\alpha(\bar a_q))R^0_q f\|^2
+                                      \,d\rho(q)\to0
+                           \qquad(\alpha\to0).
+\]
+Indeed on the lift of a finite-measure set the first coordinate
+of $a_q^{-1}V_qp(y)$ determines $a_q^{-1}u(q,y)$ and is tight.
+Approximate general $f$ by bounded tests of finite support
+in measure.
+
+Choose a unit vector $v$ of $E_1$ spectrum for $R^0$.
+Tensoring with the conjugate removes the scalar at $v$.
+The proof of \nb, Lemma 93.1, now gives on a subsequence of
+any $\alpha_j\to0$ characters $\xi_j$ of $\Q$ such that
+\[
+     \sup_{\rho\in\mathcal D}\int
+      \|R^{\alpha_j}_q v-e_q(\xi_j)R^0_qv\|^2
+                                      \,d\rho(q)\to0 .
+\]
+To specify the applicability, the comparison of the squared
+tensor spectral laws there uses the limits of translated
+reference multipliers $\ell_P(\xi-\eta)$, $\eta\in E_1$.
+They vanish outside $E_1$, and closeness of their real part
+to one forces $d_1(\xi,\eta)$ small. Thus the finite-ball
+and trigonometric polynomial argument gives tightness in
+the complete metric $d_1$ after dropping mass tending to zero.
+Recentering the individual spectral laws uses just this
+tightness for the differences of two independent draws and
+the continuous injection into the compact dual. The final
+projection comparison on small balls uses
+\eqref{eq:sqpoleuniform}. This verifies all the time-dependent
+inputs of that lemma.
+
+Consequently $\bar a_q$ satisfies \eqref{eq:sqpolelift}.
+For a Borel choice minimize the cost there over the compact
+dual, taking $\xi_0=0$. The cost is jointly lower
+semicontinuous by the countable supremum of finite averages,
+so a minimizing choice is Borel by successive compact
+restrictions of shrinking diameter. Apply
+Lemma~\ref{lem:sqpolelift} to obtain $\gamma:H\to\Lambda$
+with $\bar a_q-\gamma(\pi(q))$ tight.
+
+It remains to make the central commutator finite.
+Apply this conclusion to the subgroup $A$ with central
+finitely generated $K_0=A'$. Use the commutator pairing
+\[
+     \Omega:\Lambda\times\Lambda\longrightarrow
+                           K_0/(K_0)_{\mathrm{tor}} .
+\]
+It is alternating and biadditive. The subgroup
+$\Lambda_1=\langle\gamma(H)\rangle$ has finite rational rank,
+since modulo the finitely generated subgroup of defects and
+$\gamma(1)$ it is a quotient of $H/\Z$. Choose $x_1,\ldots,x_l$
+in it giving a basis after tensoring with $\Q$. For each $i$
+the map $h\mapsto\Omega(\gamma(h),x_i)$ into a finite-rank
+integer lattice has finite defect, so is bounded on
+$H\cap[0,1)$ by the homogenization argument for
+$\kappa$ in Theorem~\ref{thm:sqpoledefect}.
+Hence $\gamma(\pi(q))$ lies in finitely many cosets of
+\[
+     \Lambda_2=\{x\in\Lambda_1:\Omega(x,x_i)=0
+                                            \text{ for all }i\}.
+\]
+The preimage of $\Lambda_2$ in $A$ is sufficient and its
+derived group lies in the finite subgroup $(K_0)_{\mathrm{tor}}$,
+since $\Omega(\Lambda_2,\Lambda_1)=0$.
+Apply the preceding spectral argument again to this subgroup.
+Lifting incurs only finite further error. This proves the theorem.
+\end{proof}
+
+\begin{lemma}\label{lem:sqpoleatom}
+With $A,K,\gamma,l$ as above, let $A$ act on a countable set.
+For any $v$, if a fixed atom of $l_{\pi(m/n)}v$ has positive
+upper probability, the laws of $l_{\pi(m/n)}v$ are tight.
+\end{lemma}
+
+\begin{proof}
+Use the map $f:H\to\Lambda$ obtained by projecting $\gamma$
+to the quotient of $A/K$ by the stabilizer of $Kv$. Write
+$B\le\Lambda$ for the subgroup generated by the defects and
+$f(1)$. Modulo $B$ we have a homomorphism on $H/\Z$.
+If its active primes, where $1/p$ has nonzero image, have
+divergent reciprocal sum, two independent drawings of
+$f(\pi(m/n))$ agree with probability tending to zero.
+Indeed at each such prime the events
+$v_p(n)=1,\ p\nmid m n'$ prevent equality, and the exclusion
+probabilities multiply in the limit over any finite prime set.
+Otherwise the homomorphism values are tight since contributions
+from active primes in the tail have probability bounded by
+the tail reciprocal sum. The group generated by $f(H)$
+modulo $B$ is torsion, so the free coordinates of $B$ extend
+to this group with rational values. Their compositions with
+$f$ have finite defect, hence are bounded on $H\cap[0,1)$.
+Within each $B$-coset these bounds leave finitely many values.
+This proves tightness in $\Lambda$ and then on the original
+orbit because $K$ is finite.
+\end{proof}
+
+
+% Simplification worker, 2026-12-30 11:13 UTC.
+\section{Relative mixing for simple rational poles}
+\label{sec:sqpolerelative}
+
+Use all finite lists of rational functions with only simple
+rational poles, including infinity, having pairwise nonconstant
+differences. The sampling is $t=m/n$ on $[N]^2$ as before.
+Use $\calR_j$ in the sense of Section 2 of \mx{} for this family.
+
+\begin{theorem}\label{thm:sqpolerelative}
+Let $X|B$ be any extension of probability-preserving
+$(\Q,+)$-systems. If $\calR_2(X|B)$ holds then
+$\calR_k(X|B)$ holds for every $k$. To check the hypothesis
+it suffices to test, for bounded $f,g$ on $X$ with
+$\E(f\mid B)=0$,
+\[
+           \lim_N\E_{m,n\le N}
+                 \|\E((T_{m/n} f)g\mid B)\|_1=0 .
+\]
+\end{theorem}
+
+First consider the assertion about the hypothesis. For
+$F=f\otimes\bar f$ on $X\times_B X$, the test gives
+$\E_{m,n\le N}|\langle T_{m/n}F,G\rangle|\to0$ for all
+$G\in L^2$, first on products by conditional independence,
+then by density. This implies that $F$ has zero spectral
+mass on $E_1$. Otherwise project to that subspace and use
+the compact approximation of Corollary~\ref{cor:sqpolemaps}.
+The translated projection has constant nonzero norm and
+can be approximated by a finite list of tests outside a set
+of small probability. Its correlations with those tests
+cannot all vanish in absolute mean. Taking the tests in the
+subspace gives a contradiction. Now for every nonconstant
+difference of the indicated type the average of the translates
+of $F$ tends to zero in $L^2$ by scalar cancellation. Pairing
+with $\bar g\otimes g$ and using Cauchy--Schwarz gives the
+full pair estimate, hence $\calR_2$ by Section 2 of \mx.
+
+We assume a first failure at $k\ge3$. The argument will use
+the sated objects of Sections 3--5 of \mx{} before descending the
+lines to the original factor. This keeps the exact matching
+groups available at all positions. We give the relative
+construction and the changes to the counting-measure arguments
+of \nb, Sections 85, 87 and 94--100.
+
+\subsection*{Marking an actual match}
+
+As in the proof of Theorem~2.1 of \mx, choose a failing
+sampling $q_i=P_i(t)$ and pass to a sated object over a
+failing admissible extension with the original weight marked.
+A nonzero integral and the conditional expansion provide
+fixed measurable sections $\chi_i$ of nonconstant phase lines
+in the common lists for which
+\[
+             \limsup_N \E_N\int
+               \mathbf1_{\rm defined}
+                \left|\int\prod_i T_{q_i}\chi_i\,d\eta_u\right|
+                                                      \,d\nu_U(u)>0 .
+\]
+Indeed the distinguished input is centred over the base,
+so the constant match contributes zero. It suffices to use
+one tuple of the countable summands with all their single-state
+coefficients retained, and then bound these coefficients by
+their suprema. Here the indicator means that all sections
+are defined at the sampled base points.
+
+By (7) of \mx{} we can retain positive mass on a
+subsequence with all sections defined and the inner product
+of phases constant on the fibre. Mark on the starting base
+the indicator of this event and the corresponding constant.
+Take a fresh sated extension for this marked procedure as in
+Section 4 of \mx, with the preceding system as starting object.
+Call it $Y|U$, writing $\eta_u$ for the fibres and $\nu_U$
+for the base law. It has $\calR_{k-1}(Y|U)$.
+The actual equalities persist on the marked samples, since
+the new base preserves the old conditional law. In the new
+joining the pulled-back sections form a match almost surely
+on the event. Indeed the integral there of the squared
+difference of the product and the marked value is zero.
+The mark lies in the joining parameter and the conditional
+single-state laws are the prescribed ones. The sections
+are still centred on their domains, so these are nonconstant
+exact lines in the new lists. We use the resulting positive
+weighted mass on the actual samples throughout.
+
+\subsection*{Types on the spectral factor}
+
+Write $W$ for the new marked joining, $p$ for its parameter
+and $\mathcal P$ for the $E_1$ factor. Set
+\[
+                  A=\mathcal P(U),\qquad Z=\mathcal P(W),
+\]
+with laws $\alpha,\zeta$ and factor maps $a:U\to A$,
+$a_i:Z\to A$ for the projections at the $k$ positions.
+Write $\zeta^i_a$ for disintegration via $a_i$.
+Then $\mathcal P(Y)=A$ and $Z$ is contained in the parameter,
+by the pair estimate off the respective bases as in the
+compact approximation above. The joint law of $u_i,z$ is
+\[
+                    \nu_U(du)\,\zeta^i_{a(u)}(dz).
+\]
+In fact a test on $U$ orthogonal to $A$ remains orthogonal
+to $Z$ by the spectral theorem. The same holds for a full
+state in place of $u_i$.
+
+Take just the listed lines occurring with positive conditional
+probability at some position of this procedure. For such a
+line $l$ at $u$ define
+\[
+ \theta_i(u,l;z)=\Prob(l\text{ exact at }i\mid u_i=u,Z=z),
+ \qquad
+ \theta(u,l)=(\theta_i(u,l;\cdot))_{i=1}^k
+                       \in\bigoplus_{i=1}^k L^2(\zeta^i_{a(u)}).
+\]
+The versions are measurable by using the countable line lists
+and measurable Hilbert coordinates, and equivariant under
+actual times. We record the facts needed from the argument
+of \nb, Section 85.
+
+\begin{lemma}\label{lem:sqpoletypes}
+Every component of each occurring type $\theta$ is an indicator,
+and its integral is positive. The occurring types form a
+measurable countable list $\mathscr T_a$ over $A$, up to
+conditional null sets. On each match the partner type at
+any other position is determined by the given type and the
+pair of $A$-coordinates. Matching gives bijections of the
+corresponding whole classes of lines. The bundle
+\[
+             B_*=\{(a,\theta):\theta\in\mathscr T_a\},
+\]
+with counting measure over $\alpha$, has spectrum in $E_1$.
+For the marked samples, outside mass tending to zero along
+the procedure, all $k$ types are carried to each other by
+the actual differences of times.
+\end{lemma}
+
+\begin{proof}
+Fix positions $j\ne l$. In the pair law of translates of
+$W$ by $q_j,q_l$, the two states are independent given their
+two $Z$-coordinates, by Corollary~\ref{cor:sqpolemaps} for
+$P_j-P_l$. Let $\lambda_i^{jl}(a',a)$ be the law of those
+two coordinates conditioned on their images $a',a$ by
+$a_i$. Its marginals are $\zeta^i_{a'},\zeta^i_a$ because
+the pair operator commutes with projection to the factor
+$a_i$, as does each translation.
+
+In the square of Section 4 of \mx{} use this procedure on both axes.
+Given the parameter $p$ of row $i$, the two columns $j,l$
+have the following joint law of their parameters. First take
+$(z_j,z_l)$ with law $\lambda_i^{jl}(a(u_j),a(u_l))$, then
+sample the two column parameters independently from their
+respective laws given $(u_i,z)$ at the shared positions.
+Indeed satedness for $\mathcal O_{\{j,l\}}$ makes the row
+and the two columns conditionally independent given the two
+shared states. In the pair law just described, the shared
+states depend conditionally on the two $Z$-coordinates only
+through their $A$-coordinates. The column parameter given
+one shared state and its $Z$-coordinate uses that state
+only through its $U$-coordinate. This proves the formula
+by conditioning down to $p$.
+
+Take any row match $(l_j)_j$, measurably in $p$. Its
+membership indicators in the exact groups of the respective
+columns at position $i$ agree, by the intertwining argument
+of Section 5 of \mx. For each pair, group those two row slots
+as singletons and the remaining slots together, keeping
+position $i$ a singleton on the other axis. The edge operator
+takes one phase to the conjugate partner times a unit
+scalar and intertwines the column-active projections.
+The preceding conditional law makes these membership
+indicators independent given $p,z_j,z_l$. Thus they are
+deterministic there and
+\begin{equation}\label{eq:sqpoletypes}
+           \theta_i(u_j,l_j;z_j)=\theta_i(u_l,l_l;z_l)
+                \quad\lambda_i^{jl}(a(u_j),a(u_l))
+                                      \text{-almost surely}.
+\end{equation}
+Since the marginals are prescribed, the indicator property
+holds for each occurring line by conditioning on a positive
+occurrence. The integrals in \eqref{eq:sqpoletypes} also
+agree. At slot $i$ its own integral is positive almost surely
+on a match by countability and conditioning on $u_i$.
+Varying $i$ gives all the positivity assertions.
+
+At fixed $a',a$ the identities determine at most one partner
+type in either direction by the two full marginals.
+The comparisons are measurable by integrating the squared
+differences. The two $U$-points are independent over their
+$A$-points by the pair law. Thus matches occur only at
+conditional atoms of the type distributions over $A$, obtained
+by giving every listed line positive probability. Indeed
+two independent draws in a partial bijection are almost
+surely atoms there. Use countable enumeration of these atoms
+for $\mathscr T_a$. The indicator property determines the
+entire exact group given $u_i,z$. Consequently a type class
+occurring in a match is matched in full, bijectively to its
+partner classes by uniqueness.
+
+Use now $P=P_1-P_2$ as reference in
+Section~\ref{sec:sqpoleeuler}. In the pair law on $Z$ the
+coordinates are $(S_c z,z)$ for independent $c\sim\nu,z\sim\zeta$.
+These shifts respect each $a_i$, by the spectral formula.
+Disintegrate $c,a$ over $(S_ca,a)$ and use this conditional
+law of $c$ to augment the parameter $p$ of the row, using its
+two $A$-points. The conditional law of $c$ is the same for
+each $a_i$. Thus on any match the first type is
+\[
+             S_c\theta=(\theta_i\circ S_c^{-1})_{i=1}^k
+\]
+for the second type $\theta$, by \eqref{eq:sqpoletypes}.
+The marginal of $(u_2,c)$ is $\nu_U\otimes\nu$, by the pair
+law of $U$. Consequently almost every $(a,\theta)$ of $B_*$
+has positive probability of $S_c\theta\in\mathscr T_{S_ca}$
+by positive occurrence at slot two.
+
+Take the partial bijections $(a,\theta)\mapsto(S_ca,S_c\theta)$
+where defined on the lists. They preserve measure on their
+domains. Three independent successive steps have positive
+probability of success from almost every point, by the last
+assertion and Fubini, and are included in the map for their
+sum. Use now $m_0$ with the three positive signs. The pullbacks
+$V_c$ of the partial bijections, extended by zero, satisfy
+$V_{c+j(q)}=T_q V_c$ by equivariance of the lists.
+Lemma~\ref{lem:sqpoleeigen} puts their ranges in the $E_1$
+spectral subspace for almost every $c$ of law $m_0$. This
+holds also at the three-step sum by
+Lemma~\ref{lem:sqpoleac}. The range is the full space
+supported on the domain, so the positive probabilities prove
+the spectral assertion by Fubini.
+
+Finally fix the two type indices at $j,l$ on the marked
+event, after truncating to finite lists using the fixed
+single-state marginals. This is legitimate since membership
+in the occurring lists holds in the marked limit and is
+a single-state test for each section. At a sampled pair
+$a'=T_{q_j-q_l}a,a$ with chosen types $\theta',\theta$, form
+\[
+         D_N=\sum_{i=1}^k\int
+         |\theta'_i(T_{q_j-q_l} z)-\theta_i(z)|^2\,d\zeta^i_a(z),
+\]
+taking $k$ if either index is undefined. The unweighted
+pair measure times $D_N$ converges on rectangles to the
+pair measure times the corresponding function computed
+using $\lambda_i^{jl}$, by expanding the squares and using
+the pair law on $Z$. It is zero on the set of compatible
+types by \eqref{eq:sqpoletypes}. Any limit with the event
+weight is dominated by this measure and also by $k$ times
+the weighted pair limit supported on that set. Thus the
+weighted mean of $D_N$ tends to zero. Domination on rectangles
+suffices by taking finite disjoint unions and using compact
+models with fixed dominating marginals.
+
+Since $B_*$ has $E_1$ spectrum, the index of the transported
+second type is tight at the first point by the tightness
+criterion of Section~\ref{sec:sqpolecentres} applied to its
+graph. For any fixed finite segment of indices the minimum
+positive distance to the chosen first type is pointwise
+positive, taking one if there are no distinct competitors.
+By the fixed first marginal, small mean distance now gives
+exact agreement outside vanishing mass. This is the
+argument of \nb, Section 87. Apply it to every pair.
+\end{proof}
+
+
+% Simplification worker, 2026-12-30 11:14 UTC.
+\section{Isomorphisms and simultaneous centres on the type bundle}
+\label{sec:sqpolemarks}
+
+On
+\[
+         X_*=\{(u,\theta):\theta\in\mathscr T_{a(u)}\}
+\]
+use counting over $\nu_U$, with measure $\mu_*$. The $E_1$
+factor of this space is exactly $B_*$. Here are details.
+Products $fg$ with $f$ bounded on $U$ orthogonal to $A$ and
+$g\in L^2(B_*)$ span the orthogonal complement of $L^2(B_*)$
+after closure, by conditioning. For every $\xi\in E_1$ the
+averages of $\overline{e_r(\xi)}T_r(fg)$ converge weakly
+to zero, where $r=(P_1-P_2)(m/n)$. Indeed replace $T_r g$
+by finite sums of fixed vectors times phases $e_r(\eta)$,
+$\eta\in E_1$, in mean square by spectral partition. After
+testing against a fixed $L^2$ vector this leaves a weighted
+average of $T_r f$ tested against a fixed $L^1$ function on
+$U$. Truncation and scalar cancellation off $E_1$ give zero.
+The limiting multiplier of this average is $\ell_P(\cdot-\xi)$.
+A countable $d_1$-dense set of $\xi$ suffices to cover $E_1$
+by the nonzero sets of these multipliers. This proves the
+assertion.
+
+The shifts on $B_*$ are the actual maps on type functions
+used in Lemma~\ref{lem:sqpoletypes}, now defined on the
+whole bundle almost surely. Indeed take the joint strong
+limits on $B_*$ and $Z$ in Corollary~\ref{cor:sqpolemaps}.
+The induced pullbacks on $B_*\times_A Z$ via each $a_i$
+also converge in law, by bounded product tests with finite
+support on $B_*$. For the second factor first hold the
+limiting first factor fixed and truncate its integrable
+weight over $A$. This proves continuity along strongly
+converging sequences of compatible maps with adjoints.
+Multiplication by the indicator $\theta_i(z)$ commutes
+with every actual translation on this space, a closed
+condition. Thus it commutes with the shifts, proving the
+claimed formula by disintegration.
+
+At $x=(u,\theta)$ let $M_x$ be the subgroup of phases modulo
+constants generated by the lines of this type. Use the trivial
+group for an empty class. Every nonzero word is a centred
+occurring line. Indeed all generators are simultaneously
+exact with positive conditional probability given $u$, by
+the indicator rule, and the exact lines at one position
+form a group. Thus all words can be read from a single
+countable list at $u$, independently of any added parameters.
+Write $h(q,x):M_{T_q x}\to M_x$ for the actual pullback
+isomorphisms and $V_q$ for their action on the counting
+bundle, sending $(T_q x,v)$ to $(x,h(q,x)v)$.
+
+\subsection*{Marks on actual graphs}
+
+We spell out the use of \nb, Sections 94 and 96. A marked
+coupling over $S_c$ has base points $(S_cb,b)$ in $B_*$.
+It gives a joint law of $x',x$ with their prescribed
+conditional marginals and absolutely continuous with respect
+to their product. It also gives a random isomorphism
+$M_x\to M_{x'}$. The law is equivariant under simultaneous
+translation of both points by any actual time $q$ and
+transport of the isomorphism by the pullbacks. A full
+coupling has the conditional product law for the two points.
+
+Use the augmented parameter $p,c$ of
+Lemma~\ref{lem:sqpoletypes}, writing $a=a(u_2)$.
+Given $c,a$, the two $U$-points are independent with their
+prescribed marginals, by the pair formula. Given also
+$z\in Z$ the individual marginals are unchanged: the two
+$A$-points are determined by $z$, and $c$ was drawn
+independently given those points. For each $\theta$ at $a$
+condition on $\theta_2(z)=1$ whenever this has positive
+probability given $c,a$. The two marginals are unchanged
+and the pair law remains absolutely continuous relative
+to their product.
+
+On this event the matching carries the entire type class
+at $(u_2,\theta)$ to the class at $(u_1,S_c\theta)$.
+To include empty classes, given $c,a,z$ on the event the
+second class is nonempty with positive probability by the
+definition using atoms and the unchanged marginal. This
+forces the first indicator $(S_c\theta)_1(z)$ to be one
+almost surely there. So every line in the first class also
+matches back. By the group law of matches the bijection
+preserves every integer relation in both directions, hence
+gives the required isomorphism. These kernels are
+equivariant by disintegration. For almost every $(a,\theta)$
+they are available on a positive measure of $c\sim\nu$
+by positive occurrence at the second slot.
+
+These give full couplings on the entire bundle for
+$m_0$-almost every $c$. In detail, compose three couplings
+over independent positive increments and disintegrate over
+the starting point and sum. The domain is invariant under
+actual times and has positive $m_0$-measure at almost every
+starting point by Lemma~\ref{lem:sqpoleac}. Translate the
+terminal point by actual times and use the first available
+translation in a fixed enumeration. Ergodicity from
+Lemma~\ref{lem:sqpoleeigen} gives couplings on the whole
+base. For fullness apply the maximal-support argument of
+\nb, Theorem 94.1. Compose a coupling with its inverse
+and take a convex mixture of identity couplings maximal in
+positive density support. Composition and inversion make
+that support a conditional equivalence relation modulo null
+sets with positive-measure classes. Their codes give a
+countable extension inside $X_*$ of the factor $B_*$.
+All couplings over a given shift induce the same bijection
+on the classes, since composing two such couplings through
+a positive-density identity pair must return to the identity
+support. These bijections are measurable, preserve the
+class probabilities and compose by uniqueness. Their
+pullback unitaries $U_c$ satisfy $U_{c+j(q)}=T_q U_c$.
+By Lemma~\ref{lem:sqpoleeigen} this extension has $E_1$
+spectrum and hence equals $B_*$. Thus the maximal identity
+density is positive almost everywhere. Replace its pair law
+by the product, retaining the conditional isomorphisms, and
+compose at the start of each whole-base coupling. This gives
+the full couplings.
+
+Use $\mathcal D$ containing the reference, $t$, all
+$P_i-P_j$ for $i\ne j$, and negatives. As in \nb, Theorem
+96.1, there is a probability-fibre extension $\widetilde X_*$,
+with measure $\widetilde\mu$, and a single countable group
+$\Gamma$ of fibre automorphisms commuting with all $V_q$,
+with the following property. After a discard of probability
+at most $2^{-a}$ from each reference sampling, one can
+choose $\sigma=\sigma_{a,N,m,n}\in\Gamma$ so that
+$\sigma^{-1}V_r$ is tight on the lifted counting bundle over
+the retained samples, uniformly in $N$ at each fixed $a$.
+
+Indeed use the paths of Theorem~\ref{thm:sqpolebridge}.
+For a retained sample use the path starting at $x$ and
+ending at $T_r x$ with increments $-X_i,Y_i$ using the
+notation of that theorem. On $B_*$ they compose to the
+actual time $r$ by the spectral product rule, using the
+absolute continuity of each increment law. At the internal
+points independently draw states over their indicated
+$B_*$-points. Every adjacent pair then has the prescribed
+product law. Apply the full kernels on the edges, inverting
+for negative increments, and let $z:M_{T_r x}\to M_x$
+be the inverse composed mark. Its distribution transforms
+by $z\mapsto h(q,x)^{-1}z h(q,T_r x)$ under $T_q$.
+Adjoin these choices independently over $x$ for all retained
+samples, scales and $a$. Use the free group on these indices
+with generators acting at $x$ by $h(r,x)z^{-1}$. They commute
+with actual transport and the corrected map acts by $z$.
+The labelled measure on each edge averaged over retained
+samples is dominated by a fixed multiple of the reference
+marked measure, using the marginal bounds of
+Theorem~\ref{thm:sqpolebridge}, preservation of the base
+measure and bijections of the counting fibres. Truncating
+the first label and then each successive label to finite
+measure therefore proves tightness, including on the new
+space by lifting the exhaustion. Only the reference laws
+are needed for these individual corrections.
+
+\subsection*{Ideals of the marked action}
+
+At $x\in\widetilde X_*$ and $v\in M_x$ use the left ideal
+\[
+             I_x(v)=\{D\in\Z[\Gamma]: Dv=0\}.
+\]
+These ideals are unchanged by $V_q$. Give the space of ideals
+the metric of weighted Hamming distance, with weights $2^{-n}$
+on an enumeration starting at one. Write $B'=\mathcal
+P(\widetilde X_*)$, which is defined since $B_*$ lifts to
+a factor with full support.
+
+\begin{lemma}\label{lem:sqpoleideal}
+Fix one difference $Q=P_j-P_l$. There is an equivariant
+countable list of ideals over $B'$ with $E_1$ spectrum
+for counting over the base and transport leaving the
+ideal unchanged. Take $x_j=T_{Q(t)}x_l$ with $x_l$ of
+measure $\widetilde\mu$, and fixed partial label sections
+on finite-measure domains. Use any weights between zero
+and one supported where both are defined. If the weighted
+integral of the distance between their ideals tends to zero,
+then outside vanishing weighted mass the ideals agree
+exactly and belong to that list.
+\end{lemma}
+
+\begin{proof}
+This is \nb, Lemma 97.1, with the following inputs. Take the
+atoms of the conditional ideal law over $B'$ using positive
+probability weights on every fibre list. The weighted limit on
+the two finite domains is dominated by the product of the two
+conditional laws over $(S_c b',b')$, integrated against the
+local law for $Q$ and the base measure. This uses
+Corollary~\ref{cor:sqpolemaps} in infinite measure and tests on
+rectangles. Zero mean distance forces equality in this limit,
+hence both values lie in the atom lists. Keep the atoms that
+move with unchanged ideal to another listed atom on a positive
+measure of shifts, using either the law for $Q$ or its reflection.
+Almost surely in the limit the two chosen atoms have this
+property, by Fubini and the countable lists.
+
+The partial bijections leaving the ideal unchanged preserve
+counting over the base. A successful forward step almost surely
+lands on a backward active point by reversing the bijection,
+and conversely. Thus three successive steps with alternating
+signs are possible with positive probability from almost every
+retained atom, for one of the two choices of first sign.
+As in Lemma~\ref{lem:sqpoletypes}, apply
+Lemmas~\ref{lem:sqpoleac} and~\ref{lem:sqpoleeigen} to the
+partial pullbacks for each such sum, using $Q$ for the local
+law. This gives $E_1$ spectrum on the retained bundle.
+Membership in the list is a one-state test at either point.
+Finally truncate the second index, transport it to the first
+list using tightness there, and use the minimum positive
+distance in each finite segment as in
+Lemma~\ref{lem:sqpoletypes}. This gives exact equality on
+the actual samples.
+\end{proof}
+
+Use the ideal list for $P_1-P_2$. Let $\mathcal B$ be the
+space of $(x,I)$ with $I$ on this list at $b'(x)$ and realized
+by a nonzero label at $x$, with counting over $\widetilde\mu$,
+denoted by $\beta$. Its $E_1$ spectral subspace has full
+support by the listed factor and restriction to an invariant
+set. Write
+\[
+        L(x,I)=\{v\in M_x:I_x(v)=I\},\qquad
+        M(x,I)=\langle L(x,I)\rangle .
+\]
+
+\begin{lemma}\label{lem:sqpolecommon}
+There are groups $A_I$ acting on $M(x,I)$ with finite
+central derived groups $K_I$, and finite-defect maps
+$\gamma_I:H\to A_I/K_I$, chosen measurably in $I$, with
+the following property. Taking any measurable lifts
+$l_{h,I}\in A_I$, the maps
+\[
+                    U_q=l_{\pi(q),I}^{-1} V_q
+\]
+on the bundle of $M(x,I)$ are tight for $\mathcal D$ with
+counting over $\beta$. The $A_I$ actions commute with $V_q$.
+\end{lemma}
+
+\begin{proof}
+Use \nb, Section 98, with Theorem~\ref{thm:sqpolecentres}
+in place of its centre theorem. Here are the details of the
+reduction. Disintegrate $\beta$ over $I$ with invariant
+$\sigma$-finite conditional measures $m_I$ by first passing
+to an equivalent probability and then dividing out the
+density. The group
+\[
+     G_I=\{g\in\Gamma:Ig^{-1}=I\}/\{g\in\Gamma:g-1\in I\}
+\]
+acts on $M(x,I)$ and freely on the bundle $W_I$ of $L(x,I)$
+over $m_I$, with a measurable fundamental domain by first
+representatives. Indeed $I_x(gv)=I_x(v)g^{-1}$, and the
+denominator is the stabilizer of every generator. All
+actions commute with $V_q$.
+
+On the integral over $I$ of $G_I\backslash(W_I\times W_I)$
+the induced diagonal action is tight for the reference laws.
+Indeed start with a finite-measure set and select representatives
+$(x_i,v_i)$ with common $I$, $i=1,2$. Their two individual
+marginals are absolutely continuous both on the label bundle
+and on $\mathcal B$, by the quotient product description
+and recoverability of $I$ from $v_i$. On the retained samples
+of the graph construction above use the same correction
+$\sigma$ on both labels. Write $x'_i=T_{-r}x_i$ and
+$v'_i=\sigma^{-1}V_rv_i$. Both $(x'_i,I)$ in $\mathcal B$
+and $(x'_i,v'_i)$ on the full label bundle can be truncated
+to sets of finite measure with arbitrarily small loss. Use
+tightness on $\mathcal B$ and the graph corrections, with $a$
+first chosen large enough. The ideals of both corrected labels
+are the same $J=I\sigma$.
+
+Choose the first $g\in\Gamma$ with $Jg^{-1}=I$, possible
+since $\sigma$ works. This $g$ is tight. Indeed outside small
+loss both $I$ and $v'_1$ have bounded indices at $x'_1$ in
+their respective lists. Thus $g$ belongs to a fixed finite
+list of measurable functions of $x'_1$. Truncate these
+functions on a finite-measure domain using tightness on
+$\widetilde X_*$ and uniform absolute continuity of the
+images of a fixed finite absolutely continuous measure under
+measure-preserving maps. The two $g v'_i$ now have tight
+indices and represent the diagonal output because
+$g\sigma^{-1}$ normalizes $I$. In these truncations one can
+use finite-measure sets of $\mathcal B$ whose conditional
+$m_I$-masses are uniformly bounded, by exhausting also in that
+bound. Their fibre products with bounded indices have finite
+integrated measure, as do their quotient images. This proves
+the claimed tightness.
+
+The disintegration assertion at the start of
+Section~\ref{sec:sqpolecentres} gives tightness on almost
+every quotient fibre. Apply Theorem~\ref{thm:sqpolecentres}
+on $W_I$. The choices are measurable by selection for
+analytic sets, with Borel versions off a null set, as in
+\nb, Theorem 98.1. Indeed all the group data and maps are
+countably coded and the tightness tests use only countably
+many finite laws and a fixed measurable exhaustion. Integrate
+the tightness on $W_I$ by dominated convergence with the
+supremum over the laws inside the integral. For the passage
+to $M(x,I)$ truncate measurable word lengths and apply the
+generator bound to each summand. Each summand of a finite
+initial measure has absolutely continuous law on the generator
+bundle. Bounded words from a fixed finite part of the lists
+over a finite-measure base give finite counting measure.
+The zero word uses only tightness on $\mathcal B$.
+\end{proof}
+
+
+% Simplification worker, 2026-12-30 11:16 UTC.
+\section{The conditional arithmetic contradiction}
+\label{sec:sqpoleclosure}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:sqpolerelative}]
+We first exclude atoms simultaneously on all words. For
+$\beta$-almost every $(x,I)$ and all $v\ne0,w$ in $M(x,I)$
+one has
+\begin{equation}\label{eq:sqpolewordescape}
+         \Prob_{m,n\le N}\{l_{\pi(m/n),I}v=w\}\to0 .
+\end{equation}
+Otherwise by Lemma~\ref{lem:sqpoleatom} one can choose
+measurably on a set of finite positive measure a nonzero
+$v$ whose corrected group orbit $l_{\pi(m/n),I}v$ is tight
+at each point. Use the normalized restricted measure and
+choose pointwise finite lists capturing at least $3/4$ of
+this orbit law for every $N$. These are countable measurable
+tests and the list lengths may be truncated at arbitrarily
+small cost. Now for $q=m/n$,
+\[
+                   V_qv=U_q(l_{\pi(q),I}v)
+\]
+by commutation. Applying Lemma~\ref{lem:sqpolecommon} to
+the finite lists, we conclude that the input and output
+indices in the original line lists at $u,T_{-q}u$ are both
+bounded with probability bounded below. Indeed tightness on
+the counting bundle permits truncation of any measurable
+index, since the initial graph measures are absolutely
+continuous and their images uniformly absolutely continuous.
+
+At fixed nonzero indices this equality of transported lines
+forces modulus one for a conditional pair correlation on $Y$
+over $U$. Extend the centred line representatives by zero
+off their domains. The input law on $U$ is absolutely
+continuous with respect to $\nu_U$, so truncate its density
+before changing variables to $T_{-q}u$. The pair estimate of
+$\calR_{k-1}(Y|U)$ for $(t,0)$ now gives a contradiction.
+This proves \eqref{eq:sqpolewordescape}.
+
+Return to the marked samples with positive limiting mass.
+By Lemma~\ref{lem:sqpoletypes} we may assume the types all
+agree after actual transport. Truncate their indices to
+finite ranges at arbitrarily small cost. Use position $k$
+as anchor. Lift $(u_k,\theta_k)$ at random to
+$x_k\in\widetilde X_*$ by its conditional probability,
+and put
+\[
+           d_i=q_i-q_k,\qquad x_i=T_{d_i}x_k .
+\]
+For each fixed sample the submeasure at any $x_i$ is bounded
+by $\widetilde\mu$, by the graph of the initial type section
+and measure preservation. The points lie in fixed
+finite-measure domains by the type truncations. Writing $v_i$
+for the chosen lines at their positions gives fixed partial
+sections on these domains with
+\begin{equation}\label{eq:sqpoleactual}
+                  \sum_{i=1}^k V_{d_i}v_i=0
+                          \qquad\text{in }M_{x_k}.
+\end{equation}
+In fact the original product was constant on the fibre,
+and we have merely transported that equation to position $k$.
+
+For every fixed $D\in\Z[\Gamma]$ the event that some but
+not all of the $Dv_i$ vanish has mass tending to zero.
+Indeed otherwise apply $D$ to \eqref{eq:sqpoleactual}.
+The transports commute with $D$. This gives a shorter
+equation in nonzero labels on a fixed proper nonempty
+sublist on a subsequence of positive mass. The labels are
+centred lines in the original lists, so truncate their
+indices by the fixed finite domains and domination just
+noted. For each fixed choice of indices the product of
+their translated representatives is constant of modulus
+one conditionally over $U$, on the event in question.
+Use the times $q_i$ on the retained sublist, transporting
+back by the common $q_k$. The initial $U$-law for every
+sample is bounded by $\nu_U$. The estimate of
+$\calR_{k-1}(Y|U)$ therefore rules out positive mass for
+each choice. This use of the entire shorter-order hypothesis
+avoids any need to project the words onto $X$.
+
+By summing the weighted Hamming distances, all pairwise
+ideal distances tend to zero in weighted mean. Apply
+Lemma~\ref{lem:sqpoleideal} to every pair. We obtain outside
+vanishing mass a common ideal $I$ in the list for $P_1-P_2$.
+Membership in this list at the other positions follows by
+equivariance with ideal unchanged. This ideal is proper and
+realized at every $x_i$. For every sample the submeasure at
+$(x_i,I,v_i)$ is dominated by the graph over
+$\widetilde\mu$ on the fixed finite domain, since the ideal
+is read from the label. It is absolutely continuous relative
+to counting over $\beta$. Thus by Lemma~\ref{lem:sqpolecommon}
+we can require
+\[
+                    v'_i=U_{d_i}v_i
+\]
+to lie in fixed initial segments of the lists of $M(x_k,I)$
+over a fixed finite-measure domain of $\mathcal B$, retaining
+positive mass. This uses tightness only after domination by
+the fixed graph measures, so no independence is required of
+the ideal and the sample.
+
+Now \eqref{eq:sqpoleactual} reads
+\[
+                \sum_{i=1}^k l_{\pi(d_i),I}v'_i=0
+                           \qquad\text{in }M(x_k,I).
+\]
+For every sample the submeasure at $(x_k,I)$ is bounded by
+$\beta$. At almost every fixed point of the finite domain,
+the probability of this equation for any nonzero choices
+from the fixed finite lists tends to zero by
+Proposition~\ref{prop:sqpolesquarefree} and
+\eqref{eq:sqpolewordescape}. Indeed $d_k=0$ and all
+differences $d_i-d_j$ are nonconstant, with only simple
+rational poles. Dominated convergence gives the contradiction
+to positive mass and completes the proof.
+\end{proof}
+
+
+% 2026-12-30. Dilation modules over the terminal additive factor.
+\section{The terminal additive factor in an affine action}
+
+Keep the notation of \ff. For an affine action of $\Q$ let
+$\mathcal D$ be obtained by iterating the following construction
+from the point factor. At each step adjoin the ranges of the
+kernels on the relative square with additive spectrum in $E_1$.
+Take joins at limit ordinals. Equivariance and stability of
+$E_1$ under nonzero rational multiplication keep every step
+affine-invariant. Stabilization occurs at a countable ordinal
+by separability, since each strict successor would give a new
+unit vector orthogonal to everything at earlier steps.
+
+\begin{corollary}\label{cor:rpaffine}
+With $B=\mathcal D$ the hypothesis of \ff, Theorem 1.1 holds
+for every probability-preserving affine action. Thus the four
+positions
+\[
+  X_{\sigma,\tau}=T_{\tau u}S_{1+\sigma u}x,\qquad
+           u=(m-n)/(m+n),\qquad \sigma,\tau\in\{-1,1\}
+\]
+have characteristic factors $\mathcal K_{-\sigma\tau}$ over
+$\mathcal D$ in the conditional mean absolute sense of that
+theorem. Here $\mathcal K_b$ adjoins the ranges of the kernels
+over $\mathcal D$ with pretentious spectrum for dilation about
+$b$. Moreover, the family $(\mathcal K_b)_{b\in\Q}$ is mutually
+conditionally independent over $\mathcal D$.
+\end{corollary}
+\begin{proof}
+For bounded $f\perp L^2(\mathcal D)$, the function
+$f\otimes\bar f$ on the relative square has zero $E_1$ projection
+by the kernel criterion of \hs, Section 6, at stabilization.
+Its diagonal translates by $t=m/n$ therefore tend to zero in
+$L^2$ on average by the spectral theorem and \hs, Theorem 1.1.
+Here we mean the norm of the average. Pairing with
+$\bar g\otimes g$ gives \eqref{eq:rppair} by Cauchy--Schwarz.
+Apply Theorem~\ref{thm:rppair} and telescope to obtain the
+claim about the hypothesis and the characteristic factors.
+
+To see independence take distinct $b_i\in\Q$ and bounded
+$F_i$ on $\mathcal K_0$, with at least one centred over
+$\mathcal D$. We show
+\[
+      \left\|\E\left(\prod_i T_{-b_i} F_i
+                      \,\middle|\,\mathcal D\right)\right\|_1=0 .
+\]
+The point change $x\mapsto S_{1/t}x$ leaves this norm unchanged
+and changes each input to $T_{-t b_i}(F_i\circ S_{1/t})$.
+Use the grids $I_{N,j}$ of \ff, Section 4, for both integers.
+
+For every $\epsilon>0$, each $F_i\circ S_{1/t}$ is approximable
+with successive mean $L^1$ error below $\epsilon$ by
+\[
+                  \sum_{a=1}^A H_a(x) h_{a,t}(z),
+                       \qquad z=\mathcal D(x),
+\]
+with fixed bounded $H_a$ and uniformly bounded coefficients.
+In fact approximate $F_i$ by bounded algebra expressions in
+bounded kernel images and base functions. Simultaneous dilation
+by $1/t$ changes each kernel by a quantity tending to zero in
+successive mean square, by \hs, Theorem 4.3 and its proof on the
+relative square. Thus leave the kernel unchanged and translate
+only its input. Replace each fixed kernel by a bounded finite
+sum of products in the two variables by taking conditional
+expectations on finite partitions, giving the displayed form.
+For the centred input subtract the conditional expectation,
+centring each $H_a$, with at most double the error.
+
+Approximate in succession, choosing the next tolerance small
+enough to accommodate the previous bounds on the approximants.
+This makes the error for the product arbitrarily small.
+In the expanded conditional expectation the coefficients are
+bounded base multipliers. Every term tends to zero in mean
+absolute value by Theorem~\ref{thm:rppair} at the distinct
+linear functions $-t b_i$, first for every fixed grid by
+domination. This proves the assertion and independence by
+centring and expansion.
+\end{proof}
+
+For clarity, if $A$ denotes the probability space of the
+extension $\mathcal K_0|\mathcal D$, then over each base point
+$z$ the join of all the centre factors has fibre law
+\[
+                  \bigotimes_{b\in\Q} \mu^{A}_{T_{-b}z}.
+\]
+Indeed its coordinate at $b$ is the $A$-coordinate of $T_{-b}x$.
+The translation $T_c$ takes that coordinate from $b-c$ and
+the dilation $S_d$ takes it from $b/d$, applying the action
+of $S_d$ on $A$. The four-term theorem keeps just one coordinate
+at each position. Simultaneous return of the two pairs of
+coordinates still involves the dilation action over the moving
+base.
+
+
+\end{document}

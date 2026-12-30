@@ -1,0 +1,108 @@
+% 2026-12-30. Relative mixing for simple rational poles.
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype}
+\usepackage{enumitem,xcolor,hyperref}
+\definecolor{deepblue}{HTML}{184975}
+\hypersetup{colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+ pdftitle={Relative mixing at rational slopes with simple poles}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ac}{\operatorname{acl}}
+\newcommand{\calR}{\mathsf R}
+\newcommand{\calC}{\mathsf C}
+\newcommand{\calS}{\mathsf S}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calQ}{\mathcal Q}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\nb}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/e931a29c5871e5674fba208b291543d3196561d8/pythagorean-triples.pdf}{[N]}}
+\newcommand{\hs}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/e931a29c5871e5674fba208b291543d3196561d8/hyperbola.pdf}{[H]}}
+\newcommand{\af}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/6b4d1510a1044b06bc35e2671b61378ef3d55336/rational-fields.pdf}{[F]}}
+\newcommand{\opai}{\href{https://github.com/openai/math/tree/main/preprints/Rokhlins-multiple-mixing-problem-for-one-transformation-September-23-2026}{[O]}}
+\newcommand{\mx}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/f8e0eabbcb809694cc5ad85e413e6ba87ebb6194/rational-mixing.pdf}{[M]}}
+\newcommand{\ff}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/5566715c72c76ea2b8f3b352e8149f54c7c5efaf/affine-four.pdf}{[A]}}
+\newcommand{\tr}{\operatorname{trdeg}}
+\newcommand{\ord}{\operatorname{ord}}
+\title{Relative mixing at rational slopes with simple poles}
+\author{Research draft prepared with OpenAI Codex}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For extensions of additive rational actions we give an argument
+that a relative pair test at $m/n$ implies relative mixing of
+all orders for distinct rational functions with simple rational
+poles. We use the relative inverse construction of \mx,
+an algebraic argument over arbitrary fields from \af, and a
+modification of the counting-measure argument of the research
+notebook \nb. In particular this would supply the additive
+hypothesis of the four-term factor theorem of \ff\ over the
+terminal additive factor on any affine system. The remaining
+recurrence on that factor and its relative dilation extensions
+is a separate problem. The draft needs independent checking.
+\end{abstract}
+
+\section{The pair test}
+
+We use standard probability spaces. Let $T_q$ be an additive
+action of $\Q$ and also denote composition with the point map
+by $T_q$. Sample $m,n$ independently and uniformly from
+$[N]=\{1,\ldots,N\}$ and put $t=m/n$, omitting poles. We take
+finite lists $P_i\in\Q(t)$ whose only poles are simple and
+rational, including at most a simple pole at infinity, with
+$P_i-P_j$ nonconstant for $i\ne j$. The system $X$ has a factor
+$B$ with conditional measures $\mu_b$.
+\begin{theorem}\label{thm:rppair}
+Suppose for bounded $f,g$ on $X$ with $\E(f\mid B)=0$ that
+\begin{equation}\label{eq:rppair}
+       \E_{m,n\le N}\|\E((T_t f)g\mid B)\|_1\longrightarrow0.
+\end{equation}
+Let $Y$ have factors $X,U$, with $B$ a factor of $U$ and
+$\Law(x\mid U)=\mu_b$. For any list as above take bounded $f_i$
+on $Y$ with at least one a function on $X$ centred over $B$.
+Then
+\[
+       \E_{m,n\le N}
+       \left\|\E\left(\prod_i T_{P_i(t)}f_i\mid U\right)\right\|_1
+                                                  \longrightarrow0 .
+\]
+\end{theorem}
+
+Theorem~\ref{thm:sqpolerelative} below proves this in the
+notation of \mx. The factor $B$ can carry arbitrary dynamics.
+The assertion for $Y=X$ and $U=B$ gives the relative product
+formula by telescoping, with the absolute value inside the
+sampling average. For $B$ a point, \mx, Theorem 1.1 also
+allows poles of higher order.
+
+Here is a guide to the proof. Section~\ref{sec:sqpoledefect}
+addresses errors in a homomorphism into a group of automorphisms.
+The errors lie in a fixed finite set. Section~\ref{sec:sqpolesquarefree}
+allows a further loss of higher prime powers in denominators.
+Sections~\ref{sec:sqpoleeuler}--\ref{sec:sqpolecentres}
+construct the local action and the approximate homomorphism.
+At a first failure of mixing the marked joining from \mx\
+gives an exact equation on the fibres. Sections~\ref{sec:sqpolerelative}
+through~\ref{sec:sqpoleclosure} move the equation onto one
+countable group. After the correction, the unknown inputs in
+that group can be restricted to fixed finite lists. The
+algebraic argument excludes the resulting equations.
+
+Write $E_1\subset\widehat\Q$ for the subgroup of \hs, (1).
+Call a set of primes sparse when the sum of their reciprocals
+is finite. We use $\E_N$ for the sampling average and ignore
+null sets in all equivariance and disintegration statements.
+
