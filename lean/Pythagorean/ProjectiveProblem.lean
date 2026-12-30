@@ -46,7 +46,7 @@ theorem CentralRational.of_projective (hp : CentralPrime u P)
 theorem KernelProblem.of_projective (ha : AtomProblem u P)
     (hp : ProjectivePrime u P) (hq : ProjectiveRational u P)
     (ho : OperatorPrime u P) (hor : OperatorRational u P) : KernelProblem u P := by
-  have hc := CentralPrime.of_projective hp ho
+  have hc : CentralPrime u P := CentralPrime.of_projective hp ho
   exact KernelProblem.of_central ha hc (CentralRational.of_projective hc hq hor)
 
 end Pythagorean.Labels

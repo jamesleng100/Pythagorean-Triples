@@ -23,9 +23,9 @@ variable (h : Restricts F M)
 def op (q : D) : AddAut M where
   toFun v := ⟨F q v.val,h.forward _ _ v.2⟩
   invFun v := ⟨(F q).symm v.val,h.inverse _ _ v.2⟩
-  left_inv v := Subtype.ext (AddEquiv.symm_apply_apply _ _)
-  right_inv v := Subtype.ext (AddEquiv.apply_symm_apply _ _)
-  map_add' x y := Subtype.ext (map_add (F q) _ _)
+  left_inv _ := Subtype.ext (AddEquiv.symm_apply_apply _ _)
+  right_inv _ := Subtype.ext (AddEquiv.apply_symm_apply _ _)
+  map_add' _ _ := Subtype.ext (map_add (F q) _ _)
 
 theorem error (p : D × D) (v : M) :
     (errorValue h.op p v).val = errorValue F p v.val := rfl
