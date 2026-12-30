@@ -1,0 +1,297 @@
+% Simplification worker, 2026-12-30 14:54 UTC.
+% Follows thin-primes.tex, Sections 8--10. The affine-digit result is independent.
+\section{A cubic uniformity test for arbitrary second digits}
+\label{sec:dgu3}
+
+We now allow arbitrary functions of both first digits at
+every prime of the band. This section gives an inverse
+estimate in that case. It is independent of the reduction
+for affine digits.
+
+Use the notation of Sections~\ref{sec:primebands} and
+\ref{sec:shearband}, with $l$ sufficiently large,
+$\mathscr B=\{p:N^{1/(2l)}<p<N^{3/(2l)}\}$,
+$w_p=l\log p/L$ and $L=\log N$. Put
+$k_1=\lfloor l/500\rfloor$. Let $W_h(d)$ be the sum
+of $\prod_i w_{p_i}$ over ordered representations
+$d=p_1\cdots p_h$ in this band, so $W_l$ is the former
+positive weight $W_1$. The subscript on $W_h$ in this
+section counts positions.
+
+For each $p\in\mathscr B$ and each
+$\sigma\in\mathbb F_p^\times$ let $f_{p,\sigma}$ be
+one-bounded on $\Z/p^2\Z$. Define
+\[
+    \omega_p=\E_{\sigma\ne0}
+            \|f_{p,\sigma}\|_{U^3(\Z/p^2\Z)},\qquad
+    \omega=\sum_{p\in\mathscr B}\frac{w_p}{p}\omega_p .
+\]
+Here $\|f\|_{U^3}^8$ is the mean of
+$\Delta_{h_1}\Delta_{h_2}\Delta_{h_3}f(x)$ over
+independent uniform $x,h_1,h_2,h_3$ in the indicated
+group, with $\Delta_h f(x)=f(x+h)\overline{f(x)}$.
+Recall $X=N/r$, $Q=J_0 r$, $H=X/(jQ)$,
+$t=(m+n)/(2r)$ and
+$\Lambda_Q=l c_l^* Q/(\varphi(Q)L)$.
+
+\begin{theorem}\label{thm:dgu3}
+On good lists, uniformly on the paired progressions of
+\eqref{eq:bandspair} and against any one-bounded rows,
+\[
+ \left|\E_{m,n} a(m)b(n)\,
+          \mu^2(t)W_l(t)\prod_{p\mid t}
+                 f_{p,2rt/p}(m)\right|
+      \le \Lambda_Q\left(C\omega^{k_1/4}+o_N(1)\right).
+\]
+Here $\mu$ is the M\"obius function, the product is needed
+only on squarefree $t$ with $W_l(t)>0$, and $C$ is an
+absolute constant. The $o_N(1)$ can depend on $l$.
+\end{theorem}
+
+Two counting estimates will keep the leading constant
+independent of $l$. We write $\ll$ for absolute constants
+in the main terms. For $h\ge2$ put
+$c_h(y)=\one_{[-1/2,1/2]}^{*h}(y)$. The bounds
+$\|c_h\|_\infty\ll h^{-1/2}$ follow by Fourier inversion
+and integration of the $h$th power of the absolute sinc
+function, using a Gaussian bound near zero and geometric
+decay in $h$ away from zero. The total variation of
+$c_h$ is also $O(h^{-1/2})$, by differentiating the first
+factor and using $\|c_{h-1}\|_\infty$. Recall
+$c_l^*\gg l^{-1/2}$.
+
+\subsection*{Three factors on a progression}
+
+Let $D$ be any scale with
+$N^{k_1/(2l)}/2\le D\le N^{3k_1/(2l)}$.
+Put $M=D/(jQ)$ and fix a unit class $d_0\bmod Q$.
+On the interval $\mathcal D=[D,(1+1/j)D]$ write
+\[
+   Z(\theta)=\sum_{h:\ d_0+Qh\in\mathcal D}
+                     W_{k_1}(d_0+Qh)e(\theta h).
+\]
+We claim
+\begin{equation}\label{eq:dgu3three}
+                    \int_{\mathbb T}|Z|^3\ll M^2\Lambda_Q^3 .
+\end{equation}
+In particular the sum over any three such products at a
+prescribed alternating sum, weighted by the three $W_{k_1}$,
+has this same upper bound.
+
+Use the proof of \eqref{eq:bandscut} at scale $D$ with
+$k_1$ prime factors. The positive-weight box estimate
+there uses the density
+$(l/L)c_{k_1}(l\log x/L-k_1)$, as in the proof of
+\eqref{eq:cbother}. The prime boxes and the conditions on
+$Q$ do not change. Both bilinear variables are still at
+least fixed powers of $N$, so when the approximating
+denominator exceeds $L^{24}$ we have
+$Z(\theta)=O_l(M L^{-8})$. For smaller denominators the
+same bound holds for the error in the major arc calculation.
+For a nonzero main term the frequency $\theta_0$ of
+\eqref{eq:bandscut} must have reduced denominator
+$q\le L^{24}$ squarefree and coprime to $Q$. Its local
+mean has modulus $1/\varphi(q)$ by the same residue
+calculation, including $q=1$. By the two bounds on $c_{k_1}$
+and integration by parts, the main term has modulus at most
+\[
+    \frac{C M\Lambda_Q}
+          {\varphi(q)(1+M\|\theta-\theta_0\|_{\mathbb T})}.
+\]
+Here $\sqrt{l/k_1}=O(1)$, so $C$ is absolute.
+On $|Z|\le C_l M L^{-8}$ the integral of its cube is
+$O_l(M^2 L^{-8})$ by Parseval, since $W_{k_1}\ll_l1$.
+With $C_l$ large enough, on the complement use twice
+the main bound. Its cubed integral summed over reduced
+fractions is $O(M^2\Lambda_Q^3\sum_q\varphi(q)^{-2})$,
+which proves \eqref{eq:dgu3three}. The last series
+converges by the Euler product.
+
+
+\subsection*{The cofactor modulo the distinguished product}
+
+Fix a unit $b_0\bmod Q$, and write
+\[
+  U(d,v)=\prod_{p\mid d}
+               \|f_{p,2r(d/p)v}\|_{U^3(\Z/p^2\Z)}
+\]
+when $d$ is squarefree and $(d,v)=1$. We will use
+\begin{equation}\label{eq:dgu3co}
+  \frac1H
+   \sum_{\substack{dv\in\mathcal T,\ dv=b_0\bmod Q\\
+                   d\ {\rm squarefree},\ (d,v)=1}}
+           W_{k_1}(d) W_{l-k_1}(v) U(d,v)
+       \ll \Lambda_Q\big(\omega^{k_1}+o_N(1)\big).
+\end{equation}
+In fact, for all squarefree $d$ except a set of
+$W_{k_1}(d)/d$ mass $O_l(N^{-1/(4l)})$, we have the
+pointwise upper bound
+\[
+  \sum_{\substack{v:\,dv\in\mathcal T,\ dv=b_0\bmod Q\\
+                              (d,v)=1}}
+       W_{l-k_1}(v)U(d,v)
+       \ll \frac{H\Lambda_Q}{d}\prod_{p\mid d}\omega_p .
+\]
+
+To prove this, use the boxes in \eqref{eq:bandssieve}
+with $A=24$, $B=50$. For each tuple of boxes of the
+$l-k_1$ primes in $v$, consider first the product of
+independent uniform primes in the boxes. Outside the
+exceptional set of $d$ its mass at every \emph{unit}
+class modulo $Qd$ is at most $2/\varphi(Qd)$, simultaneously
+for every such tuple. For the characters induced from
+$Q$, excluding the principal character, the sum of the
+absolute products of normalized prime sums is $o_N(1)$
+by \eqref{eq:bandssieve} on two positions. To handle the
+others split the tuple of boxes into two groups as equal
+as possible. For a group write $T$ for the product of
+the upper endpoints. Then $T\ge N^{1/5}$, and
+\[
+ \sum_{f\le Q N^{3k_1/(2l)}}\sum_{\chi\bmod f}^{*}
+    \left|\prod_{\text{group boxes }\mathcal D'}
+                                      S_{\mathcal D'}(\chi)\right|^2
+            \ll_l L^{O_l(1)} .
+\]
+Indeed this is the proof of \eqref{eq:bandsglobal} on
+the group product variable. The coefficient of each
+product in its normalized law is bounded by
+$O_l(L^{O_l(1)}/T)$ by the prime number theorem on the
+boxes and bounded representation count. The fourth
+power of the conductor cutoff is $o(T)$.
+
+Each primitive conductor under consideration that divides
+$Qd$ but does not divide $Q$ forces a band prime $p$
+into $d$, of total mass
+$\sum_{p\mid d} W_{k_1}(d)/d\ll_l 1/p\le N^{-1/(2l)}$,
+where the sum is over multiples of that fixed prime.
+In passing from primitive to induced characters a prime
+box sum must omit the prime divisors of $Qd$. Rather than
+estimate these omissions for each character, use the
+following observation. For conductors with a band prime
+in the modulus, expand the normalized group law on the
+integer product variable. Replacing it by its restriction
+to units modulo $Qd$ removes total mass $O_l(N^{-1/(2l)}
+L^{O_l(1)})$, by counting the primes of $d$ in each box.
+The sum of squared character coefficients of this removed
+part, over primitive characters of all conductors up to
+$Q N^{3k_1/(2l)}$, is $O_l(N^{-1/(2l)}L^{O_l(1)})$
+by the same large sieve, now applied at the fixed $d$.
+The squared $\ell^2$ norm of the removed coefficients
+on integers is bounded by their total mass times the
+same maximal coefficient. This argument applies also
+to the induced characters of conductor dividing $Q$.
+
+Combining these bounds for the two groups by
+Cauchy--Schwarz, the total contribution of the characters
+not induced from $Q$, averaged in $W_{k_1}(d)/d$, is
+$O_l(N^{-1/(2l)} L^{O_l(1)})$. There are only
+$L^{O_l(1)}$ box tuples. Markov's inequality and the
+character formula give the asserted unit mass bound
+outside the stated exceptional set.
+
+On the unit progression for $v$ modulo $Q$, summing this
+bound over its classes modulo $d$ with weight $U(d,v)$
+gives at most $2\prod_{p\mid d}\omega_p/\varphi(Q)$,
+by the Chinese remainder theorem. To reinsert the $w_p$
+use their maximum on each box, at relative cost $1+o_N(1)$
+for the product. Sum over tuples meeting $\mathcal T/d$.
+Their total unrestricted weight is
+\[
+       \ll \frac{l}{L}\frac X{jd}\|c_{l-k_1}\|_\infty .
+\]
+Indeed integrate the positive prime number densities on
+these boxes as in \eqref{eq:bsclass}, enlarging the
+product interval by a relative $O_l(L^{-53})$ at its
+endpoints. This proves the pointwise bound. The exceptional
+$d$ cost $o_N(\Lambda_Q)$ in \eqref{eq:dgu3co} by
+$W_{l-k_1}\ll_l1$ and the progression lengths.
+Summation over $d$ proves \eqref{eq:dgu3co}.
+
+
+\subsection*{The trace with three Cauchy--Schwarz steps}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dgu3}]
+Write $t=dv$ with the first $k_1$ positions in $d$.
+At a fixed squarefree $v$ in the support of $W_{l-k_1}$
+put $D=X/v$ and $M=H/v$. When any tuple contributes,
+$D$ is in the range used above. Let $Z_v$ be the
+unnormalized two-row sum with weight $W_{k_1}(d)$ and
+the specified local factors on all of $t$, requiring
+$t$ squarefree. We keep $W_{l-k_1}(v)$ outside.
+
+Use the blocks modulo $v$ of \eqref{eq:cbtrace}. The
+inequality before geometric summation gives
+\[
+ \left|\frac{Z_v}{HM}\right|^4
+  \ll \frac1{M^3}
+   \sum_{d_1+d_4=d_2+d_3}
+       \left(\prod_{a=1}^4 W_{k_1}(d_a)\right)
+                 |Y_{v,\mathbf d}|,
+\]
+where all $d_a$ are in $\mathcal D$ in the same unit class
+modulo $Q$, squarefree and coprime to $v$. Here $Y$ is a
+sum over an interval in the free first row index $i$ of
+length at most $H$, divided by $H$. The summand is the
+product of the four corresponding local arrays, conjugated
+at the second and third corners. The implicit constant is
+absolute since each of the $v$ blocks has row lengths at
+most $2M$.
+
+Quadruples with two products sharing a prime have negligible
+cost. Indeed for each pair of positions choose their common
+band prime $p$, the two multiples of $p$ in $[D,2D]$,
+and a third product there. This gives at most
+$O(D^3\sum_{p\in\mathscr B}p^{-2})$ choices when $k_1\ge4$.
+Since $D/M=jQ=N^{o(1)}$ and $W_{k_1}\ll_l1$,
+the normalized contribution is $O_l(N^{-1/(2l)+o(1)})$.
+
+For pairwise coprime $d_a$ write $P=d_1d_2d_3d_4$.
+Factor $v=v_1v_2v_3$ by assigning each successive prime
+to a currently smallest product. Thus
+$v_i\ll N^{1/3+3/(2l)}$. The summand of $Y$ has the form
+\[
+              F(i)\,G_1(i)G_2(i)G_3(i)
+\]
+with each factor one-bounded, $G_j$ of period $v_j^2$ and
+$F$ of period $P^2$. Indeed all row indices in the trace
+are a translate of $i$ or its negative, and the cofactors
+are fixed. We have the bound
+\[
+          |Y|^8\le \|F\|_{U^3(\Z/P^2\Z)}^8+O(N^{-1/5}).
+\]
+To see this, average the sum first over translations
+$v_1^2 h$, $1\le h\le P^2$. The endpoint error is
+$O(v_1^2 P^2/H)=O(N^{-1/5})$, since
+$P^2\le (2D)^8\ll N^{12k_1/l}$. The factor $G_1$
+is unchanged and is removed by Cauchy--Schwarz in $i$.
+On expanding the square and translating back, up to the
+same endpoint cost the remaining factors have each been
+differenced with step $v_1^2(h-h')$. Repeat with $v_2^2$
+and $v_3^2$, applying Cauchy--Schwarz also over all
+previous shift variables. The three steps are independent
+uniform residues modulo $P^2$, since $(v,P)=1$. The last
+interval can be replaced by its length times the uniform
+average on $\Z/P^2\Z$, with error $O(P^2/H)$. The length
+divided by $H$ is at most one, proving the bound.
+
+By the Chinese remainder theorem the resulting norm is
+the product of the local norms over all four products.
+The affine maps in $i$ have invertible linear coefficient
+modulo $P^2$. In particular $|Y|\le U(d_1,v)+O(N^{-1/40})$.
+Use \eqref{eq:dgu3three} to sum over the other three
+products. Including the elementary errors we obtain
+\[
+     |Z_v/(HM)|^4
+       \ll \frac{\Lambda_Q^3}{M}
+                   \sum_{d_1} W_{k_1}(d_1) U(d_1,v)
+                             +o_N(\Lambda_Q^4).
+\]
+Finally $\sum_v W_{l-k_1}(v)/v\le
+(\sum_{p\in\mathscr B}w_p/p)^{l-k_1}=1+o_N(1)$.
+Apply H\"older in this measure to the sum of $Z_v/(HM)$,
+then use \eqref{eq:dgu3co} and $Mv=H$. The ratio of
+$H^2$ to the product of the two original progression
+lengths is bounded by an absolute constant. This proves
+the theorem.
+\end{proof}
+

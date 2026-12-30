@@ -1,0 +1,142 @@
+% 2026-12-30. Recurrence for the sum of two equivariant labels.
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype}
+\usepackage{enumitem,xcolor,hyperref}
+\definecolor{deepblue}{HTML}{184975}
+\hypersetup{colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+ pdftitle={Recurrence for the sum of two equivariant labels}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\one}{\mathbf1}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\PP}{\mathscr P}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\hs}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/e931a29c5871e5674fba208b291543d3196561d8/hyperbola.pdf}{[H]}}
+\newcommand{\mx}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/f8e0eabbcb809694cc5ad85e413e6ba87ebb6194/rational-mixing.pdf}{[M]}}
+\newcommand{\ff}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/5566715c72c76ea2b8f3b352e8149f54c7c5efaf/affine-four.pdf}{[A]}}
+\newcommand{\pp}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/d9cbd5af592c399781aa554046a8a640662b1352/relative-poles.pdf}{[P]}}
+\title{Recurrence for the sum of two equivariant labels}
+\author{Research draft prepared with OpenAI Codex}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $Y$ be a random additive character of the rationals
+in a stationary process on the rational line. Suppose scaling
+the line by $d>0$ scales the label by $d$. We prove, subject
+to the relative mixing theorem cited below, that the sum
+of two neighbouring labels can be made small simultaneously
+with a return to any given dilation-invariant event.
+The proof separates the labels according to where they
+first have conditional atoms in a tower of additive factors.
+At a successor step we compare classes of differences, and
+use a four-cycle estimate for a single Haar character.
+For a label still diffuse over the tower we use the edges
+of an additive cube. We give an application with no condition
+on the original multiplicative system or its measurable
+labels. The argument uses the reciprocal of the usual
+slope parameter. For an affine action whose translations
+have pure point spectrum on each ergodic component, this
+gives two simultaneous colour matches. The last application
+concerns sign tests on three squares in arithmetic progression.
+\end{abstract}
+
+\section{The stationary problem}
+
+Write $L=\operatorname{Hom}((\Q,+),\mathbb T)$,
+$\mathbb T=\R/\Z$ and $e(t)=\exp(2\pi i t)$, with
+$(d\xi)(q)=\xi(dq)$ for $\xi\in L$.
+Use probability-preserving point maps $U_a,D_d$ on a
+standard probability space $X$, for $a\in\Q$ and
+$d\in\Q_{>0}$, giving an affine action
+\[
+              D_d U_a=U_{da}D_d .
+\]
+Let $Y:X\to L^k$ be measurable, and set $Y_a=Y\circ U_a$.
+We say $Y$ is equivariant if $Y\circ D_d=dY$. Thus
+$Y_{da}\circ D_d=dY_a$. Write $C_a=U_a^{-1}C$ for events.
+
+\begin{theorem}\label{thm:yrmain}
+For any equivariant $Y$, event $C$ of positive probability
+invariant under $D$, and neighbourhood $O$ of zero
+in $\mathbb T^k$,
+\[
+      \Pr\{C_0,\ C_1,\ (Y_0+Y_1)(1)\in O\}>0 .
+\]
+Equivalently we may use $Y_0+Y_1$ in any neighbourhood
+of zero in $L^k$. More generally the law with sites $i<j$
+and evaluation at $1/(j-i)$ is the same for all rational
+$i<j$.
+\end{theorem}
+
+The last assertion follows by stationarity and scaling.
+For the solenoid assertion include finitely many rational
+multiples of the labels. One immediate application is the
+following.
+
+\begin{corollary}\label{cor:yrmultiplicative}
+Let $S$ be any probability-preserving action of the
+positive rational dilations, $A$ any positive-measure event
+and $\xi$ any measurable map to $L^k$. For arbitrarily large
+positive rational $x$,
+\[
+ \Pr_z\left\{S_x z,S_{x+1}z\in A,\
+   \big(\xi(S_x z)+\xi(S_{x+1}z)\big)(2x+1)\in O\right\}>0 .
+\]
+In fact the probability has positive mean for every
+mean invariant under positive affine maps on the rational line
+concentrated at positive infinity.
+\end{corollary}
+
+
+In terms of $m,n$ take $x=n/(m-n)$, $m>n>0$, and change
+variables by $S_{m-n}$. The argument of the characters
+is $(m+n)/(m-n)$. The analogous question for the argument
+$(m-n)/(m+n)$ with specified successive sampling limits
+is the diagonal recurrence problem in
+\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/b7dfeade46c7e760ce09ed94cecfd10eaa58ef95/diagonal-returns.pdf}{the earlier draft},
+Sections 6 and 7. Corollary~\ref{cor:yrmultiplicative}
+does not give those sampling limits.
+
+\begin{proof}[Proof of Corollary~\ref{cor:yrmultiplicative} from Theorem~\ref{thm:yrmain}]
+Choose a positive-measure subevent $A'$ of $A$ where
+$\xi(z)(1)$ has small oscillation. For $a\in\Q$ put
+\[
+    W_a=\one_{A'}(S_{x+a}z),\qquad
+    X_a=\xi(S_{x+a}z),\qquad Y_a=(x+a)X_a .
+\]
+Use the indicated mean in $x$ and the original law in $z$,
+assigning arbitrary values for $x+a\le0$.
+Such means exist by amenability of the affine group with
+positive dilations, which acts on the compact convex set
+of means extending the limit at positive infinity.
+On the countable product of these compact metric coordinate
+spaces, integration of continuous cylinder tests gives an
+ordinary probability law. Shifting $x$ gives stationarity.
+Changing $x$ to $dx$ and $z$ to $S_{1/d}z$ gives the
+scaling rule with $W_{da},X_{da}$ pulled back to
+$W_a,X_a$, and $Y_{da}$ to $dY_a$. These maps on arrays
+give the required affine action.
+
+Use $C=\{W_0=1\}$. The identity on the original samples is
+\[
+   (X_0+X_1)(2x+1)=2(Y_0+Y_1)(1)+(X_0-X_1)(1).
+\]
+Apply Theorem~\ref{thm:yrmain} in a sufficiently small open
+neighbourhood. The conclusion transfers by a nonnegative
+continuous test supported inside that neighbourhood and
+of positive integral on the event. This uses continuous
+tests only. The extra term is small by the choice of $A'$.
+\end{proof}

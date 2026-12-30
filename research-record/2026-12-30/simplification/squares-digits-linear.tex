@@ -1,0 +1,159 @@
+% Simplification worker, 2026-12-30 14:56 UTC.
+% Follows squares-digits-u3.tex.
+\subsection*{The character forced by a large local norm}
+
+We give an elementary inverse statement particularly suited
+to the local terms of Theorem~\ref{thm:thinarray}. All
+constants below are absolute unless a dependence is stated.
+At an odd prime $p$ put $G=\Z/p^2\Z$ and use the notation
+$e_{p^j}(z)=e(z/p^j)$. Let $A:G\to\mathbb F_p$ be arbitrary.
+Define
+\[
+ f_\sigma(m)=e_p\!\left(\frac{A(m)-A(p\sigma-m)}{\sigma}\right),
+ \qquad
+ \varepsilon=\E_{\sigma\ne0}(1-\|f_\sigma\|_{U^3(G)}).
+\]
+For a scalar Fourier test of an arbitrary second-digit
+array the relevant $A$ is $A(m)=2(m\bmod p)F_p(m)$.
+Write $A^+(m)=(A(m)+A(-m))/2$.
+
+\begin{proposition}\label{prop:dglin}
+There is a scalar $a\in\mathbb F_p$ such that
+\begin{equation}\label{eq:dgodd}
+      \Pr_{m\in G}\{A(m)\ne A^+(m)+2a m\}\ll\varepsilon .
+\end{equation}
+Moreover for some $B_\sigma\in G$ and signs $s_\sigma$
+we have
+\begin{equation}\label{eq:dgchar}
+ \E_{\sigma\ne0,m}
+ \left| e_p\!\left(\frac{A^+(m+p\sigma)-A^+(m)}{\sigma}\right)
+       -s_\sigma e_{p^2}\!\left(B_\sigma(m+p\sigma/2)\right)
+ \right|^2\ll\varepsilon .
+\end{equation}
+Division by two in the character is in $G$.
+For each fixed nonzero integer $k$ coprime to $p$,
+\[
+                \Pr_{\sigma\ne0}(B_{k\sigma}\ne B_\sigma)
+                                 \ll_k \varepsilon .
+\]
+\end{proposition}
+
+\begin{proof}
+We recall the elementary stability estimate for an
+approximately additive map $\psi$ of finite abelian groups.
+If $\psi(x+y)=\psi(x)+\psi(y)$ fails on at most an $\eta$
+fraction of pairs, with $\eta<1/10$, then $\psi$ agrees
+with a homomorphism outside a fraction $O(\eta)$ of its
+domain. Indeed for each $h$, the difference
+$\psi(x+h)-\psi(x)$ agrees with its value at an independent
+$y$ except on a $2\eta$ fraction, by applying the two
+tests at $(x+h,y)$ and $(x,y+h)$. Its most frequent value
+has probability at least $1-2\eta$. These values are
+additive by the exact telescoping identity for differences
+and a union bound, and agree with $\psi$ to the stated
+accuracy by the original test.
+
+If a unit-modulus $f$ on $G$ has $\|f\|_{U^3}=1-\kappa$,
+then it is within squared $L^2$ distance $O(\kappa)$ of
+a phase $c e_{p^2}(\alpha m^2+\beta m)$ with $|c|=1$.
+To see this, use
+\[
+  \|f\|_{U^3}^8
+    =\E_h\sum_{\xi\in G}|\widehat{\Delta_h f}(\xi)|^4 .
+\]
+Select a maximizing frequency $\psi(h)$ in each inner
+sum and a phase $c_h$. Since the inner sum is at most
+the square of the largest Fourier modulus, the mean
+squared distance from $\Delta_h f$ to
+$c_h e_{p^2}(\psi(h)m)$ is $O(\kappa)$.
+The cocycle identity for differences and orthogonality
+of distinct characters give the additive test for $\psi$
+with error $O(\kappa)$. We may take $\kappa$ sufficiently
+small since otherwise the asserted distance estimate is
+trivial. The stability estimate replaces $\psi(h)$ by
+$2\alpha h$ at the same cost. For
+$g(m)=f(m)e_{p^2}(-\alpha m^2)$ this gives
+$\sum_\xi|\widehat g(\xi)|^4
+=\E_h|\E_m\Delta_h g(m)|^2\ge1-O(\kappa)$.
+Hence one Fourier coefficient has modulus $1-O(\kappa)$,
+as required.
+
+For $f_\sigma$ we also have
+$f_\sigma(p\sigma-m)=\overline{f_\sigma(m)}$.
+Thus, for sufficiently small local defect, the product
+of the approximating quadratic phase at $m$ and $p\sigma-m$
+has mean of modulus greater than $3/4$. This forces
+$\alpha=0$. Indeed its quadratic coefficient is $2\alpha$,
+and the squared modulus of the mean of any quadratic
+exponential with nonzero quadratic coefficient $u$ on $G$
+is at most $\Pr_h(2u h=0)\le1/p$, by differencing.
+Consequently for some unit phases $c_\sigma$ and
+$\beta_\sigma\in G$ we have
+\[
+ \E_{\sigma\ne0,m}
+       |f_\sigma(m)-c_\sigma e_{p^2}(\beta_\sigma m)|^2
+                   \ll\varepsilon.
+\]
+
+To deduce \eqref{eq:dgodd}, put $J(m)=A(m)-A(-m)$.
+Use the exact identity
+\[
+ e_p(J(m)/\sigma)=
+   \overline{f_\sigma(-m)}\
+   \overline{f_{2\sigma}(m+p\sigma)}^{\,2} f_\sigma(m).
+\]
+It follows that $e_p(uJ(m))$ for $u=1/\sigma$
+is within average squared error $O(\varepsilon)$ of
+a unit multiple of the character at
+$2(\beta_\sigma-\beta_{2\sigma})$. At $u=0$ choose
+the trivial character. The left side is multiplicative
+under addition of $u$. Orthogonality and the same
+stability estimate therefore replace these frequencies
+by a homomorphism $\mathbb F_p\to G$, necessarily
+$u\mapsto p C u$. Thus
+\[
+  \Pr_{m,m'}\{J(m)-Cm=J(m')-Cm'\}
+       =\E_{u\in\mathbb F_p}|\E_m e_p(u(J(m)-Cm))|^2
+       \ge1-O(\varepsilon).
+\]
+For small enough $\varepsilon$ the majority value must
+be zero by oddness, proving \eqref{eq:dgodd} with $a=C/4$.
+
+After replacing $A$ by $A^++2a m$ we still have linear
+approximation to $f_\sigma$ with squared error
+$O(\varepsilon)$ on average. The added term from $2a m$
+is a linear character, and for even $A^+$ the function
+at $m+p\sigma$ is precisely the derivative on the left
+in \eqref{eq:dgchar}. This derivative, denoted $D_\sigma(m)$,
+satisfies $D_\sigma(-m-p\sigma)=\overline{D_\sigma(m)}$.
+Hence its approximating character written around
+$-p\sigma/2$ has a coefficient within mean squared
+distance $O(\varepsilon)$ of a real sign. This proves
+\eqref{eq:dgchar}. Finally
+\[
+    D_{k\sigma}(m)^k=\prod_{a=0}^{k-1}D_\sigma(m+a p\sigma)
+                                     \qquad(k>0).
+\]
+The character approximations on the two sides must
+have equal frequencies except for an $O_k(\varepsilon)$
+fraction of $\sigma$. Since $k$ is a unit, this gives
+the assertion, and negative $k$ follow from
+$D_{-\sigma}(m)=D_\sigma(m-p\sigma)$.
+\end{proof}
+
+In particular if the normalized test in
+Theorem~\ref{thm:dgu3} is bounded below by $\gamma>0$,
+the deficiencies $\varepsilon_p$ above satisfy
+\[
+              \sum_{p\in\mathscr B}\frac{w_p}{p}
+                          \varepsilon_p
+               \ll \frac{1+\log^+(1/\gamma)}l+o_N(1).
+\]
+Indeed $\sum w_p/p=1+o_N(1)$ and the power of $\omega$
+in that theorem is comparable to $l$.
+Thus even without a formula for either digit, a surviving
+test forces the odd part of $2(m\bmod p)F_p(m)$ to be
+linear on most residues in this averaged sense. This
+statement does not identify the frequencies $B_\sigma$
+of the even part at unrelated values of $\sigma$.
+

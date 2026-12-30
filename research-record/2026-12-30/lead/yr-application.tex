@@ -1,0 +1,157 @@
+% 2026-12-30. An application with moving pure point spectra.
+\section{Matching two translates across two positive dilations}
+\label{sec:yrpure}
+
+On a standard probability space use affine point maps
+$T_s,S_d$ with $S_d T_s=T_{ds} S_d$ for $s\in\Q$, $d>0$
+rational. Let $B$ be the translation invariant factor.
+It is invariant under the dilation action, which can act
+arbitrarily on $B$.
+
+\begin{theorem}\label{thm:yrpure}
+Suppose the translations have pure point spectrum on
+almost every fibre over $B$. For any finite measurable
+colouring $F$, put $u=2x+1$. The event
+\begin{equation}\label{eq:yrpure}
+     F(T_{\pm u} S_{x+1}z)=F(T_{\mp u} S_x z)
+                  \qquad\text{for both signs}
+\end{equation}
+has positive probability for arbitrarily large positive
+rational $x$. Its probability has positive mean for every
+mean of Corollary~\ref{cor:yrmultiplicative}. There is no
+countability restriction on the union of the spectra over
+the base.
+\end{theorem}
+
+\begin{proof}
+We give details because a fixed approximation error could
+exceed the mass of the final return. Use the marking
+argument of Section 7 of
+\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/b7dfeade46c7e760ce09ed94cecfd10eaa58ef95/diagonal-returns.pdf}{the diagonal draft}
+with exact eigencharacters. Bounded functions $g$ with
+\[
+           g(T_t z)=e(\lambda(b)(t))g(z),\qquad b=B(z)
+\]
+for measurable labels $\lambda:B\to L$ span a dense
+subspace of $L^2$. Indeed a countable dense test list
+on the fibres yields measurable spectral measures from
+their countably many Fourier coefficients. Enumerate
+their atoms measurably, first taking masses at least
+$1/q$ for each integer $q$ and using a fixed Borel order
+on finite sets. The corresponding projections are
+F{\o}lner limits of modulated averages on the fibres
+and in $L^2$ by bounded convergence, so preserve the
+supremum bound. Pure point spectrum gives the assertion.
+
+For $k\ge2$ colours approximate their indicators $B_c$
+by real finite sums $G_c$ of such functions with
+$\sum G_c=1$, $\|G_c\|_\infty\le 2k$ and arbitrarily small
+total $L^1$ error. Indeed the bounded span is an algebra
+closed under conjugation. Approximate the first $k-1$
+indicators, clip to $[0,1]$ using polynomial approximation
+on the bounded ranges, and take the complementary sum.
+For the product
+\[
+ q_{cd,t}=(G_c\circ T_t)(G_d\circ T_{-t})
+   =\sum_i H_{cd,i}(z)e(\zeta_i(b)(t))
+\]
+use a common finite list including the zero eigencharacter.
+Each $H_{cd,i}$ has eigencharacter $\lambda_i(b)$, the
+sum of the two input labels. Each $\zeta_i$ is their
+difference. The list can be padded by zero functions.
+
+
+Over $b$ mark the countable set
+$\{a\lambda_i(S_a b):a\in\Q_{>0},\ i\text{ in the list}\}$
+by independent uniform colours, as many colours as indices.
+Under $S_d$ the mark of a label at the new base is read
+at $d$ times that label at the old base. This bijection
+respects composition and defines a probability-preserving
+dilation extension, using first occurrences in the list.
+Choose a positive-measure event $A$ on this extension
+where the local tuple of marks on the $\lambda_i$ is
+fixed and separates its distinct values, all coefficients
+$H_{cd,i}$ have suitably small oscillation, and
+\[
+             D(b)=2(2k)^3\sum_c\E(|B_c-G_c|\mid B)(b)
+                                  <1/(8k^2).
+\]
+The error condition holds on a positive-measure set by
+the initial approximation. The separation has positive
+conditional probability at each point, and then only
+finite partitions are required.
+
+Apply Corollary~\ref{cor:yrmultiplicative} on this extension
+with event $A$ and the labels $\zeta_i$. Put $m=x+1,n=x$,
+$z_a=S_a z$, $b_a=S_a b$. On the resulting event both
+points are in $A$, and the sums of the phases at $u$
+are arbitrarily small. Compare the following expression
+on the original system, pulled back to the extension:
+\[
+  \E\left(\sum_{c,d}q_{cd,u}(z_m)
+                 \overline{q_{cd,-u}(z_n)}\ \middle|\ B\right).
+\]
+With the indicators in place of the approximants this is
+the conditional probability of \eqref{eq:yrpure}.
+By telescoping and transport of conditional laws, the
+error at every such base is bounded by $D(b_m)+D(b_n)$,
+uniformly in $u$.
+
+In the expansion only terms with
+$m\lambda_i(b_m)=n\lambda_j(b_n)$ survive. Indeed all
+other terms have nonzero translation frequency on the
+starting fibre. Each surviving product already equals
+its conditional expectation by invariance. The matching
+indices have equal marks and so lie in the same block
+of the common local partition by character. Each block
+contributes either all its pairs or none. In a retained
+block the sum is therefore the product of two block
+sums, the second conjugated. They are arbitrarily close
+before conjugation, by the oscillation and phase conditions.
+All bounds are fixed before choosing those tolerances.
+The block at zero is always retained, and its first
+sums over $c,d$ add to one by projection and $\sum G_c=1$.
+Their squared moduli sum to at least $1/k^2$. Taking the
+tolerances sufficiently small and using the bound for $D$
+gives conditional probability at least $1/(2k^2)$ on
+the event obtained. Its probability has positive mean,
+proving the result.
+\end{proof}
+
+
+For example take a finite tuple of completely multiplicative
+signs, written as an additive map $g:\Q_{>0}^\times\to
+(\Z/2\Z)^d$, and the even colouring $F(t)=g(|t^2-2|)$.
+Assume an affine-invariant mean on $\Q$ for which the
+system of this colouring satisfies the hypothesis of
+Theorem~\ref{thm:yrpure}. Then we obtain rational
+$s,t>0$, distinct and arbitrarily close to one at any
+prescribed finite list of places, with
+\[
+                         s^2+t^2=2,\qquad g(st)=0 .
+\]
+Indeed the system is the law of the countable array of
+colours at rational affine changes of the input, with
+the action by precomposition on the input. Finite
+coincidences of positive probability transfer to positive
+mean in the rational variable $z$. Put $c=z/2$ and
+\[
+ Q(y)=y^2-2,\qquad w=\frac{(c^2-2)-(c^2-1)u^2}{2cu},
+ \qquad (s,t)=\frac{(Q(w+1),Q(w-1))}{w^2+1}.
+\]
+By evenness, \eqref{eq:yrpure} says the two values at
+$c(1+\sigma u)+\tau u$ for $\sigma=\pm1$ agree at
+each fixed $\tau=\pm1$. The identity from \ff, Section 5,
+\[
+       4c^2u^2 Q(w+\tau)
+          =\prod_{\sigma=\pm1}Q(c(1+\sigma u)+\tau u)
+\]
+then gives the assertion since $g$ kills squares.
+The conic identity follows by expansion. For fixed $u>1$
+we may take $|c|$ arbitrarily large simultaneously at the
+specified places and at infinity, as each bounded ball has
+mean zero by translation invariance. Then $|w|$ is also
+large at these places. The spectral hypothesis on the
+colouring is an extra assumption. We do not know it for
+arbitrary tuples of signs.
+

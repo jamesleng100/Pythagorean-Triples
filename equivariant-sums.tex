@@ -1,0 +1,787 @@
+% 2026-12-30. Recurrence for the sum of two equivariant labels.
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype}
+\usepackage{enumitem,xcolor,hyperref}
+\definecolor{deepblue}{HTML}{184975}
+\hypersetup{colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+ pdftitle={Recurrence for the sum of two equivariant labels}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\one}{\mathbf1}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\PP}{\mathscr P}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\hs}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/e931a29c5871e5674fba208b291543d3196561d8/hyperbola.pdf}{[H]}}
+\newcommand{\mx}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/f8e0eabbcb809694cc5ad85e413e6ba87ebb6194/rational-mixing.pdf}{[M]}}
+\newcommand{\ff}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/5566715c72c76ea2b8f3b352e8149f54c7c5efaf/affine-four.pdf}{[A]}}
+\newcommand{\pp}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/d9cbd5af592c399781aa554046a8a640662b1352/relative-poles.pdf}{[P]}}
+\title{Recurrence for the sum of two equivariant labels}
+\author{Research draft prepared with OpenAI Codex}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $Y$ be a random additive character of the rationals
+in a stationary process on the rational line. Suppose scaling
+the line by $d>0$ scales the label by $d$. We prove, subject
+to the relative mixing theorem cited below, that the sum
+of two neighbouring labels can be made small simultaneously
+with a return to any given dilation-invariant event.
+The proof separates the labels according to where they
+first have conditional atoms in a tower of additive factors.
+At a successor step we compare classes of differences, and
+use a four-cycle estimate for a single Haar character.
+For a label still diffuse over the tower we use the edges
+of an additive cube. We give an application with no condition
+on the original multiplicative system or its measurable
+labels. The argument uses the reciprocal of the usual
+slope parameter. For an affine action whose translations
+have pure point spectrum on each ergodic component, this
+gives two simultaneous colour matches. The last application
+concerns sign tests on three squares in arithmetic progression.
+\end{abstract}
+
+\section{The stationary problem}
+
+Write $L=\operatorname{Hom}((\Q,+),\mathbb T)$,
+$\mathbb T=\R/\Z$ and $e(t)=\exp(2\pi i t)$, with
+$(d\xi)(q)=\xi(dq)$ for $\xi\in L$.
+Use probability-preserving point maps $U_a,D_d$ on a
+standard probability space $X$, for $a\in\Q$ and
+$d\in\Q_{>0}$, giving an affine action
+\[
+              D_d U_a=U_{da}D_d .
+\]
+Let $Y:X\to L^k$ be measurable, and set $Y_a=Y\circ U_a$.
+We say $Y$ is equivariant if $Y\circ D_d=dY$. Thus
+$Y_{da}\circ D_d=dY_a$. Write $C_a=U_a^{-1}C$ for events.
+
+\begin{theorem}\label{thm:yrmain}
+For any equivariant $Y$, event $C$ of positive probability
+invariant under $D$, and neighbourhood $O$ of zero
+in $\mathbb T^k$,
+\[
+      \Pr\{C_0,\ C_1,\ (Y_0+Y_1)(1)\in O\}>0 .
+\]
+Equivalently we may use $Y_0+Y_1$ in any neighbourhood
+of zero in $L^k$. More generally the law with sites $i<j$
+and evaluation at $1/(j-i)$ is the same for all rational
+$i<j$.
+\end{theorem}
+
+The last assertion follows by stationarity and scaling.
+For the solenoid assertion include finitely many rational
+multiples of the labels. One immediate application is the
+following.
+
+\begin{corollary}\label{cor:yrmultiplicative}
+Let $S$ be any probability-preserving action of the
+positive rational dilations, $A$ any positive-measure event
+and $\xi$ any measurable map to $L^k$. For arbitrarily large
+positive rational $x$,
+\[
+ \Pr_z\left\{S_x z,S_{x+1}z\in A,\
+   \big(\xi(S_x z)+\xi(S_{x+1}z)\big)(2x+1)\in O\right\}>0 .
+\]
+In fact the probability has positive mean for every
+mean invariant under positive affine maps on the rational line
+concentrated at positive infinity.
+\end{corollary}
+
+
+In terms of $m,n$ take $x=n/(m-n)$, $m>n>0$, and change
+variables by $S_{m-n}$. The argument of the characters
+is $(m+n)/(m-n)$. The analogous question for the argument
+$(m-n)/(m+n)$ with specified successive sampling limits
+is the diagonal recurrence problem in
+\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/b7dfeade46c7e760ce09ed94cecfd10eaa58ef95/diagonal-returns.pdf}{the earlier draft},
+Sections 6 and 7. Corollary~\ref{cor:yrmultiplicative}
+does not give those sampling limits.
+
+\begin{proof}[Proof of Corollary~\ref{cor:yrmultiplicative} from Theorem~\ref{thm:yrmain}]
+Choose a positive-measure subevent $A'$ of $A$ where
+$\xi(z)(1)$ has small oscillation. For $a\in\Q$ put
+\[
+    W_a=\one_{A'}(S_{x+a}z),\qquad
+    X_a=\xi(S_{x+a}z),\qquad Y_a=(x+a)X_a .
+\]
+Use the indicated mean in $x$ and the original law in $z$,
+assigning arbitrary values for $x+a\le0$.
+Such means exist by amenability of the affine group with
+positive dilations, which acts on the compact convex set
+of means extending the limit at positive infinity.
+On the countable product of these compact metric coordinate
+spaces, integration of continuous cylinder tests gives an
+ordinary probability law. Shifting $x$ gives stationarity.
+Changing $x$ to $dx$ and $z$ to $S_{1/d}z$ gives the
+scaling rule with $W_{da},X_{da}$ pulled back to
+$W_a,X_a$, and $Y_{da}$ to $dY_a$. These maps on arrays
+give the required affine action.
+
+Use $C=\{W_0=1\}$. The identity on the original samples is
+\[
+   (X_0+X_1)(2x+1)=2(Y_0+Y_1)(1)+(X_0-X_1)(1).
+\]
+Apply Theorem~\ref{thm:yrmain} in a sufficiently small open
+neighbourhood. The conclusion transfers by a nonnegative
+continuous test supported inside that neighbourhood and
+of positive integral on the event. This uses continuous
+tests only. The extra term is small by the choice of $A'$.
+\end{proof}
+% 2026-12-30. Additive inputs to the sum theorem.
+\section{The additive tower}
+
+We give the exact dependencies. Write
+$\eta(1/s)=(c+b_s)/s\bmod1$ with $0\le c<1$
+and coherent $b_s\in\Z/s\Z$. Let $E_1\subset L$ be
+the Borel rational subspace from
+\hs, Section 1. Membership means that $b_p$ agrees
+modulo $p$ with one rational number apart from a set
+of primes of finite reciprocal sum. Haar measure gives
+$E_1$ mass zero, since the expected reciprocal sum of
+primes agreeing with any given rational is finite.
+
+For a factor $B$ invariant under the affine action, give
+$X\times_B X$ its relatively independent law. Write $B^+$
+for the factor over $B$ generated by the ranges of the
+kernels with spectrum on $E_1$ for the simultaneous
+translations $U$ on that square. A kernel acts by
+\[
+                Kf(x)=\int K(x,x') f(x')\,d\mu_b(x')
+\]
+on bounded inputs, with $\mu_b$ the conditional law over
+$b\in B$. Iterate this operation from the trivial factor,
+taking joins at limit ordinals. The factors stay invariant
+under the affine action by stability of $E_1$ under scaling.
+The tower stops at a countable stage by separability. Denote
+the terminal factor by $\mathcal D$.
+
+We will use three properties.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item For independent uniform $m,n$ on
+$[N,(1+1/j)N]\cap(1+j!\Z)$, write $v=(m-n)/(m+n)$.
+Then the mean of $e(\eta(v))$ tends to $\one_{E_1}(\eta)$
+as $N\to\infty$ and then $j\to\infty$. The same holds
+conditionally on $m>n$. Outside $E_1$ use
+\hs, Corollary 3.3 on each fixed grid, with the ordering
+restriction approximated by rectangles. Inside $E_1$
+use the strong assertion of \hs, Theorem 4.3.
+Thus averaging translations at $v$ gives the spectral
+projection onto $E_1$ in the weak operator sense on any
+unitary representation.
+
+\item For bounded $f$,
+\begin{equation}\label{eq:yrkernel}
+       f\otimes\bar f\perp L^2_{E_1}(X\times_B X)
+                \quad\Longrightarrow\quad \E(f\mid B^+)=0.
+\end{equation}
+Indeed the spectral subspace in any finite fibre power is
+closed under bounded products and conjugation, with bounded
+elements dense. This follows from (i), since membership
+is equivalent to mean squared invariance along $v$, which
+also permits Lipschitz truncations. For bounded kernels
+$K_i$ in the subspace consider the operator from a fibre
+power to $X$ with kernel $\prod_i K_i(x,x_i)$.
+Its product with its adjoint is a kernel in the subspace
+on the original square, by multiplication on a larger fibre
+power followed by equivariant conditional expectation.
+Hence the adjoint annihilates $f$ by the premise. This
+proves orthogonality to all products of bounded kernel
+images, also allowing conjugates and bounded $B$ multipliers
+on the inputs. Such products span a dense space in
+$L^2(B^+)$ by truncation of the kernels and the definition
+of $B^+$. The constant kernel includes the base.
+\item For $t=m/n$ on $[N]^2$ and rational functions $R_i$
+with only simple rational poles and pairwise nonconstant
+differences,
+\begin{equation}\label{eq:yrmix}
+ \E_{m,n}\left\|\E\left(\prod_i g_i\circ U_{R_i(t)}
+                                  \mid\mathcal D\right)
+        -\prod_i\E(g_i\mid\mathcal D)\circ U_{R_i(t)}
+             \right\|_1\longrightarrow0
+\end{equation}
+for fixed bounded $g_i$. This is \pp, Theorem 8.1 and
+Corollary 11.1, whose proof is a dependency of the present
+draft. We use it only in Section~\ref{sec:yrdiffuse}.
+\end{enumerate}
+
+% 2026-12-30. Locating atoms.
+\section{Where a label first has atoms}
+
+Fix an integral combination $\eta$ of the coordinates of
+$Y$. Write $\eta_i=\eta\circ U_i$. Any finite positive
+measure on $L$ invariant under positive rational scaling
+is a sum of a mass at zero and a multiple of Haar measure.
+Indeed the Fourier coefficients at positive rationals
+are identical. Averaging those at $1,\ldots,n$ and passing
+to the limit identifies the common value as the mass of
+$\{\eta:\eta(1)=0\}$. The analogous sets with $1$ replaced
+by $1/k!$ have the same mass and decrease to $\{0\}$.
+Use conjugation for negative frequencies.
+
+Let $A_B$ be the event that $\eta(x)$ is an atom of the
+conditional law of $\eta$ over $B$. It is measurable by
+integration of the equality relation, and invariant under
+$D$ by equivariance of the disintegration. Write
+$\Delta\eta_i=\eta_i(x)-\eta_i(x')$ on $X\times_B X$.
+On this square with both points in any $D$-invariant
+event $H$, the law of $\Delta\eta_0$ is invariant under
+positive scaling. The preceding observation gives
+\begin{equation}\label{eq:yratom}
+ \left\|\E(\one_H e(\eta_0(1))\mid B)\right\|_2^2
+     =\Pr_{X\times_B X}\{x,x'\in H,\ \Delta\eta_0=0\}.
+\end{equation}
+This is positive precisely when $\Pr(H\cap A_B)>0$.
+In a conditional law the right hand side sums the squares
+of the restricted atomic masses.
+
+Consequently $A_B$ increases modulo null sets up the tower.
+Apply \eqref{eq:yratom} to a putative difference event
+and use monotonicity of projection norms. At a countable
+limit it agrees with the union of the earlier events, by
+the same test and martingale convergence. At the point
+factor it is just $\{\eta=0\}$ modulo null sets. Hence
+after restricting $C$ to a $D$-invariant subevent of
+positive measure we are in one of the cases
+\begin{enumerate}[label=(\alph*),nosep]
+\item $\eta=0$ on $C$,
+\item $C\subset A_{B^+}\setminus A_B$ for some step $B$,
+\item $C\subset X\setminus A_{\mathcal D}$.
+\end{enumerate}
+For any fixed finite list of combinations make these
+choices simultaneously. The step in (b) may depend on
+the combination.
+
+For intuition, scaling also identifies the additive
+spectral measure of $e(\eta_0(1))$ with the law of
+$\eta_1-\eta_0$, with the convention that the coefficient
+at $t$ is $\int f\circ U_t\,\bar f$. Indeed the equality
+of coefficients holds at $t>0$ by scaling, hence also
+at negative $t$, and both masses are one.
+We use the same argument on a relative square to handle
+case (b).
+
+% 2026-12-30. Random equivalence relations.
+\section{An equivalence relation with large classes}
+
+For a label in case (b), say $i\sim j$ at $x$ if
+\begin{equation}\label{eq:yrrel}
+ \mu_b\{x':\Delta\eta_i-\Delta\eta_j\in E_1\}>0,
+                          \qquad b=B(x).
+\end{equation}
+In words, the difference between the labels is in a coset
+of positive conditional mass. This condition is Borel
+without any choice of a quotient model. In each fibre
+there are at most countably many such cosets for each
+pair. The relation is almost surely transitive, since
+when two differences belong to the countable lists, the
+third is in a countable list of sums. Its value in that
+list almost surely has positive mass. This proves
+transitivity after conditioning on $b$. Reflexivity and
+symmetry are immediate. The random equivalence relation
+on $\Q$ transforms with the sites under translations and
+positive dilations, by the invariance of $E_1$ under scaling.
+
+\begin{lemma}\label{lem:yrsingleton}
+On $C$ the class of zero is almost surely not a singleton.
+\end{lemma}
+\begin{proof}
+Let $H$ be the part of $C$ where it is a singleton. It is
+$D$-invariant. Set $f=\one_H e(\eta_0(1))$ and
+$F=f\otimes\bar f$ on $X\times_B X$. For $t>0$ scaling
+gives
+\[
+ \langle F\circ U_t,F\rangle
+   =\int\one_{H_0\cap H_1}(x)\one_{H_0\cap H_1}(x')
+                   e\big((\Delta\eta_1-\Delta\eta_0)(t)\big).
+\]
+On this support $\Delta\eta_1-\Delta\eta_0\notin E_1$
+almost surely, by \eqref{eq:yrrel} and $0\not\sim1$.
+Average at $t=v$ with $m>n$ as in Section 2(i). Bounded
+convergence in successive limits gives zero on the right.
+The left side tends to the squared norm of the spectral
+projection on $E_1$. Now \eqref{eq:yrkernel} gives
+$\E(f\mid B^+)=0$. This contradicts \eqref{eq:yratom}
+at $B^+$ if $H$ has positive measure.
+\end{proof}
+
+
+\begin{lemma}\label{lem:yrcommon}
+For finitely many such relations, the event $C_0\cap C_1$
+and $0\sim1$ in every relation has positive probability.
+\end{lemma}
+\begin{proof}
+For one relation attach independent fair signs to its
+classes, conditionally on the process. This defines a
+stationary, scaling-invariant joint law with signs $s_i$,
+since every finite-dimensional distribution uses only
+the equivalence relation. We can assign signs at the
+first occurrences in a fixed enumeration. The inner
+products of any two distinct $s_i$ are the same number
+$p=\Pr(0\sim1)$. Hence averages of signs on any deterministic
+sets of $N$ distinct sites converge in $L^2$ to the same
+element $Z$, fixed by every translation and dilation.
+Indeed the squared distance between two such averages is
+$(1-p)$ times the squared $\ell^2$ distance of their
+coefficient vectors.
+
+It follows by conditional expectation of $s_0$ times these
+averages that the sampled fraction in the class of zero
+converges in $L^2$ to a $D$-invariant variable $q\ge0$,
+uniformly over all these sets. On the event $C\cap\{q=0\}$
+the probability of matching any fixed positive site is
+zero. Indeed all such joint probabilities are equal by
+scaling and their average tends to zero. Use negative
+sites as well. By Lemma~\ref{lem:yrsingleton}, $q>0$
+almost surely on $C$.
+
+For a sufficiently small fixed $\delta>0$, on $[N]$ the
+expected proportion of $i$ with $C_i$ true and its class
+in each relation of size at least $\delta N$ is at least
+$\Pr(C)/2$ for large $N$. This follows from the preceding
+uniform convergence, translating each test to zero and
+taking a finite union bound. There are at most
+$\delta^{-h}$ intersections of such large classes for $h$
+relations. By Cauchy--Schwarz the expected fraction of
+ordered pairs in the same such intersection with both
+events true is at least $\delta^h\Pr(C)^2/4$. The diagonal
+costs $1/N$. All distinct pairs have the same probability
+for the required event without the size restriction,
+proving the claim.
+\end{proof}
+
+We denote the indicator of the joint event at $i,j$ by
+$M_{ij}$. It always includes $\one_{C_i}\one_{C_j}$.
+For any finite set of indices it is the expectation of
+$w_i\overline{w_j}$ given the process, with
+$w_i$ the indicator of $C_i$ times the product of independent
+class signs for the relations. Thus products by such
+indicators are permitted in bounds uniform over arbitrary
+one-bounded row and column weights.
+
+% 2026-12-30. Cancellation at a common class.
+\section{Cancellation on a single class of differences}
+\label{sec:yrpivot}
+
+Here is an estimate independent of the additive tower.
+For a matrix on $[N]^2$ write $\|K\|_\square$ for
+\[
+       \sup_{|a_i|,|b_j|\le1}
+       \left|N^{-2}\sum_{i<j} a_i b_j K_{ij}\right| .
+\]
+All weights may depend on the realization of the process.
+For Haar $\gamma\in L$ one has
+\begin{equation}\label{eq:yrhaar}
+       \E_\gamma\left\|
+            e\big(2\gamma(1/(j-i))\big)
+                       \right\|_\square=o(1).
+\end{equation}
+Indeed extend the matrix by zero outside $i<j$ and bound
+the fourth power by the average over four-cycles, by
+Cauchy--Schwarz twice. Haar integration requires
+\[
+ \frac1{j-i}-\frac1{j-i'}=\frac1{j'-i}-\frac1{j'-i'} .
+\]
+For $i\ne i'$, strict monotonicity of
+$(j-i)(j-i')$ on $j>\max(i,i')$ forces $j=j'$.
+The bound before the fourth root is at most $2/N$.
+
+\begin{lemma}\label{lem:yrpivot}
+For any scalar equivariant label $Z$ on an affine action,
+\[
+ \E\left\|\one_{\{Z_i-Z_j\in E_1\}}
+    \one_{\{Z_i\notin E_1\}}\,
+    e\big((Z_i+Z_j)(1/(j-i))\big)\right\|_\square=o(1).
+\]
+\end{lemma}
+\begin{proof}
+Group the indices using $Z_i-Z_j\in E_1$. It suffices to
+prove a uniform $o(1)$ bound for the expectation of the norm
+on the class of any fixed $k\in[N]$ with $Z_k\notin E_1$.
+Indeed sample $R$ independent uniform anchors. Use the first
+one in each class that occurs and delete the others.
+The expected fraction of pairs in missed classes is at
+most $\sum_\alpha x_\alpha^2(1-x_\alpha)^R\le1/(R+1)$,
+where $x_\alpha$ are the class proportions. First fix $R$,
+then increase it.
+
+On this class, for $i\ne k$ write
+\[
+              Z_i=Z_k+(i-k)K_i,\qquad K_i\in E_1 .
+\]
+We may discard pairs touching $k$. The subprobability law
+of $K_i$ on the class, ignoring the condition on $Z_k$,
+is fixed for each order of $i,k$. This follows by
+translation and positive scaling. With the condition it
+is dominated by the same law. Also the law of $Z_k$
+restricted to $Z_k\notin E_1$ is a multiple of Haar
+measure by Section 3.
+
+
+We record carefully how to remove
+$e(K_i((i-k)/(j-i)))$ from the phase. To any fixed
+accuracy in expected normalized $L^1$ on the retained
+pairs it is a sum of boundedly many row products, uniformly
+in $N,k$. The same holds with $K_j,(j-k)/(j-i)$.
+For the first assertion set $m=i-k$, $n=j-i$.
+These range injectively over a subset of
+$[-N,N]\times[N]$. For a fixed $\xi\in E_1$, approximate
+$e(\xi(m/n))$ by the real and residue approximation in
+\hs, Section 2. In detail, discard $n<\epsilon N$.
+Using a real coefficient and finite adelic coordinates
+in $p\Z_p$ outside a set of finite reciprocal sum,
+all sufficiently large prime contributions are trivial
+except if such an exceptional prime or a large prime
+square divides $n$. This has arbitrarily small upper
+density by the union bound. At the remaining finitely
+many primes truncate denominator valuations and use
+finite residue data. On the real part use a fine fixed
+mesh for $i/N,j/N$, evaluating the smooth phase with the
+actual $k/N$. All approximations can be taken bounded by
+one. The same count works for $m=j-k$.
+
+For a distribution on $E_1$ one can make the parameters
+common outside arbitrarily small mass. To see this,
+the rational residue in the definition of $E_1$ is
+unique and Borel. Restrict it to a finite list, so that
+the adjusted real coefficient is bounded. The reciprocal
+tail of exceptional primes tends to zero almost surely,
+and fixed-prime valuations of the coefficients are
+bounded below outside arbitrarily small mass. These
+restrictions give common cutoffs. For each row the
+coefficients may use its entire $K_i$. The other index
+is used only through a fixed list of residue and interval
+cells, giving the stated row products. In summing the
+errors one may drop the condition on the other index
+and integrate against the two fixed dominating laws
+above. This is why no independence of the rows is needed.
+
+After inserting both approximations and the class
+indicators, the remaining matrix is precisely that of
+\eqref{eq:yrhaar} with $\gamma=Z_k$. All additional
+factors have a bounded row-product expansion at the
+fixed accuracy. Apply \eqref{eq:yrhaar} and then let the
+accuracy tend to zero.
+\end{proof}
+
+% 2026-12-30. Transfer from the relative square.
+\section{The case of an atom at a successor step}
+
+For a combination $\eta$ in case (b), we show
+\begin{equation}\label{eq:yrcancel}
+      \E M_{01} e\big((\eta_0+\eta_1)(1)\big)=0 .
+\end{equation}
+In the proof all the other equivalence relations can be
+kept in $M$. Put
+\[
+          F_{ij}=M_{ij}e\big((\eta_i+\eta_j)(1/(j-i))\big),
+                  \qquad i<j.
+\]
+The following number is nonnegative and independent of
+$i<j$ by stationarity and scaling:
+\[
+   R=\int_{X\times_B X} F_{ij}(x)\overline{F_{ij}(x')}
+                  \one_{\{\Delta\eta_i-\Delta\eta_j\in E_1\}} .
+\]
+For nonnegativity, fix a base point. The conditional
+integral is
+\[
+      \sum_A \left|\int_{\{\eta_i-\eta_j\in A\}}
+                                  F_{ij}(x)\,d\mu_b(x)\right|^2,
+\]
+where $A$ ranges over positive-mass cosets of $E_1$ for
+the difference. This identity follows by Fubini in each
+fibre, and the original double integral defines the
+measurable quantity without a measurable enumeration.
+
+On the support of the two masks,
+$\Delta\eta_i\notin E_1$ almost surely. Indeed at site zero,
+on the event that both points lie in $C$, the difference
+has an invariant law under scaling with no atom at zero
+by $C\cap A_B=\varnothing$. Its law is thus a multiple of
+Haar measure. Translate this assertion to $i$.
+Average the display defining $R$ over $i<j$ in $[N]$.
+The two masks are averages of row products as explained
+in Section 4. Lemma~\ref{lem:yrpivot} on $X\times_B X$
+with $Z=\Delta\eta_0$ now gives $R=0$.
+
+It follows that each term of the conditional sum is zero
+almost surely. Since $M_{ij}$ already requires $i\sim j$
+for this combination, $F_{ij}$ vanishes off the union of
+the cosets summed over. Thus $\E(F_{ij}\mid B)=0$,
+proving \eqref{eq:yrcancel}.
+
+% 2026-12-30. Variable arguments on a cube.
+\section{Labels diffuse over the terminal factor}
+\label{sec:yrdiffuse}
+
+Suppose now that $\eta$ is in case (c). We again prove
+\eqref{eq:yrcancel}, retaining all equivalence relations.
+Choose additive F{\o}lner sets of distinct positive
+rationals $c_1,\ldots,c_l$, with $l\to\infty$ along the
+chosen sequence. Put
+\[
+                   g_i=\one_C e(\eta_0(c_i)).
+\]
+Then
+\begin{equation}\label{eq:yrgram}
+    l^{-2}\sum_{i,j}\|\E(g_i\bar g_j\mid\mathcal D)\|_1=o(1).
+\end{equation}
+Indeed the mean of the squared $L^2$ norms equals the
+integral on $X\times_{\mathcal D} X$, restricted to two
+points in $C$, of $|l^{-1}\sum_i e(\Delta\eta_0(c_i))|^2$.
+There $\Delta\eta_0\ne0$ almost surely by case (c), and
+the F{\o}lner property gives the assertion.
+
+For $t=m/n>0$ set
+\[
+        q_a(t)=\sum_{i=1}^l\frac{a_i}{t+c_i},
+               \qquad a\in\{0,1\}^l .
+\]
+All differences at distinct vertices are nonconstant by
+their poles. For $a_i=0$, $b=a+e_i$, the expectation
+in \eqref{eq:yrcancel} equals
+\[
+ \E\, M_{q_a,q_b}
+         e\big((\eta_{q_a}+\eta_{q_b})(t+c_i)\big)
+\]
+by scaling. Average over the $l2^{l-1}$ directed edges.
+Each phase at $t$ is a single vertex multiplier, common
+to all incident edges. Absorb also the class signs of
+Section 4 into vertex multipliers, leaving the indicators
+of $C$ in $g_i$. The modulus of \eqref{eq:yrcancel}'s
+left hand side is bounded by
+\begin{equation}\label{eq:yrcube}
+ \E\sup_{|z_a|,|w_a|\le1}
+   \frac1{l2^{l-1}}\left|\sum_{a,i:\ a_i=0}
+      z_a w_{a+e_i}\,g_i(U_{q_a}x)g_i(U_{q_{a+e_i}}x)\right| .
+\end{equation}
+
+At fixed $l$ average this bound over $m,n\in[N]$ and
+send $N$ to infinity. By \eqref{eq:yrmix} we can use
+independent vertex vectors given the base point in
+$\mathcal D$, with laws sampled at the translated base
+points. Indeed the supremum is continuous on the finite
+product of compact polydiscs, hence uniformly approximable
+by sums of products of vertex tests. Apply
+\eqref{eq:yrmix} to each product.
+
+
+In this model split the sum by the parity of
+$\sum_j a_j$. In each part the sources and targets are
+disjoint, so all their vectors are conditionally independent.
+Lemma 2.1 of \ff{} bounds the expected supremum by $o(1)$
+as $l\to\infty$, uniformly in the sample. Use zero vectors
+at unused sites of each type. Its hypothesis on the
+conditional inner products is precisely \eqref{eq:yrgram}
+after integrating over the base, since each base translation
+preserves the law. For clarity, fixing the target multipliers
+and conditioning on all target vectors gives independent
+normalized source sums of second moment bounded by the
+corresponding conditional Gram averages. Outside a vanishing
+fraction of sources in expectation these averages are
+arbitrarily small. The conditional probability of a large
+sum at a prescribed positive fraction of the remaining
+sources then beats the size of any fixed mesh to the power
+$2^l$, by independence. This is the finite net argument
+of that lemma. Taking the limits in the indicated order
+proves \eqref{eq:yrcancel}.
+
+% 2026-12-30. Positive Fourier test.
+\section{The simultaneous return}
+
+\begin{proof}[Proof of Theorem~\ref{thm:yrmain}]
+Choose an open neighbourhood $O'$ of zero inside $O$ and
+a nonnegative continuous function $\rho\le1$ supported in
+$O'$ with nonnegative summable Fourier coefficients and
+$\widehat\rho(0)>0$. One may convolve the indicator of a
+small ball with its reflection and normalize at zero.
+Choose a finite set of nonzero frequencies so that the
+omitted mass apart from the constant is below
+$\widehat\rho(0)/2$.
+
+Apply Section 3 to these combinations of $Y$, shrinking
+$C$ while retaining positive measure. Form $M_{01}$ from
+this event and all the relations for case (b).
+Lemma~\ref{lem:yrcommon} gives $\E M_{01}>0$. For
+combinations in case (a) the phase is one on this event.
+For each of the other retained frequencies use
+\eqref{eq:yrcancel}. The omitted terms cost at most their
+total Fourier mass times $\E M_{01}$. Thus
+\[
+ \E M_{01}\rho\big((Y_0+Y_1)(1)\big)
+         \ge \tfrac12\widehat\rho(0)\E M_{01}>0 ,
+\]
+which proves the assertion.
+\end{proof}
+
+% 2026-12-30. An application with moving pure point spectra.
+\section{Matching two translates across two positive dilations}
+\label{sec:yrpure}
+
+On a standard probability space use affine point maps
+$T_s,S_d$ with $S_d T_s=T_{ds} S_d$ for $s\in\Q$, $d>0$
+rational. Let $B$ be the translation invariant factor.
+It is invariant under the dilation action, which can act
+arbitrarily on $B$.
+
+\begin{theorem}\label{thm:yrpure}
+Suppose the translations have pure point spectrum on
+almost every fibre over $B$. For any finite measurable
+colouring $F$, put $u=2x+1$. The event
+\begin{equation}\label{eq:yrpure}
+     F(T_{\pm u} S_{x+1}z)=F(T_{\mp u} S_x z)
+                  \qquad\text{for both signs}
+\end{equation}
+has positive probability for arbitrarily large positive
+rational $x$. Its probability has positive mean for every
+mean of Corollary~\ref{cor:yrmultiplicative}. There is no
+countability restriction on the union of the spectra over
+the base.
+\end{theorem}
+
+\begin{proof}
+We give details because a fixed approximation error could
+exceed the mass of the final return. Use the marking
+argument of Section 7 of
+\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/b7dfeade46c7e760ce09ed94cecfd10eaa58ef95/diagonal-returns.pdf}{the diagonal draft}
+with exact eigencharacters. Bounded functions $g$ with
+\[
+           g(T_t z)=e(\lambda(b)(t))g(z),\qquad b=B(z)
+\]
+for measurable labels $\lambda:B\to L$ span a dense
+subspace of $L^2$. Indeed a countable dense test list
+on the fibres yields measurable spectral measures from
+their countably many Fourier coefficients. Enumerate
+their atoms measurably, first taking masses at least
+$1/q$ for each integer $q$ and using a fixed Borel order
+on finite sets. The corresponding projections are
+F{\o}lner limits of modulated averages on the fibres
+and in $L^2$ by bounded convergence, so preserve the
+supremum bound. Pure point spectrum gives the assertion.
+
+For $k\ge2$ colours approximate their indicators $B_c$
+by real finite sums $G_c$ of such functions with
+$\sum G_c=1$, $\|G_c\|_\infty\le 2k$ and arbitrarily small
+total $L^1$ error. Indeed the bounded span is an algebra
+closed under conjugation. Approximate the first $k-1$
+indicators, clip to $[0,1]$ using polynomial approximation
+on the bounded ranges, and take the complementary sum.
+For the product
+\[
+ q_{cd,t}=(G_c\circ T_t)(G_d\circ T_{-t})
+   =\sum_i H_{cd,i}(z)e(\zeta_i(b)(t))
+\]
+use a common finite list including the zero eigencharacter.
+Each $H_{cd,i}$ has eigencharacter $\lambda_i(b)$, the
+sum of the two input labels. Each $\zeta_i$ is their
+difference. The list can be padded by zero functions.
+
+
+Over $b$ mark the countable set
+$\{a\lambda_i(S_a b):a\in\Q_{>0},\ i\text{ in the list}\}$
+by independent uniform colours, as many colours as indices.
+Under $S_d$ the mark of a label at the new base is read
+at $d$ times that label at the old base. This bijection
+respects composition and defines a probability-preserving
+dilation extension, using first occurrences in the list.
+Choose a positive-measure event $A$ on this extension
+where the local tuple of marks on the $\lambda_i$ is
+fixed and separates its distinct values, all coefficients
+$H_{cd,i}$ have suitably small oscillation, and
+\[
+             D(b)=2(2k)^3\sum_c\E(|B_c-G_c|\mid B)(b)
+                                  <1/(8k^2).
+\]
+The error condition holds on a positive-measure set by
+the initial approximation. The separation has positive
+conditional probability at each point, and then only
+finite partitions are required.
+
+Apply Corollary~\ref{cor:yrmultiplicative} on this extension
+with event $A$ and the labels $\zeta_i$. Put $m=x+1,n=x$,
+$z_a=S_a z$, $b_a=S_a b$. On the resulting event both
+points are in $A$, and the sums of the phases at $u$
+are arbitrarily small. Compare the following expression
+on the original system, pulled back to the extension:
+\[
+  \E\left(\sum_{c,d}q_{cd,u}(z_m)
+                 \overline{q_{cd,-u}(z_n)}\ \middle|\ B\right).
+\]
+With the indicators in place of the approximants this is
+the conditional probability of \eqref{eq:yrpure}.
+By telescoping and transport of conditional laws, the
+error at every such base is bounded by $D(b_m)+D(b_n)$,
+uniformly in $u$.
+
+In the expansion only terms with
+$m\lambda_i(b_m)=n\lambda_j(b_n)$ survive. Indeed all
+other terms have nonzero translation frequency on the
+starting fibre. Each surviving product already equals
+its conditional expectation by invariance. The matching
+indices have equal marks and so lie in the same block
+of the common local partition by character. Each block
+contributes either all its pairs or none. In a retained
+block the sum is therefore the product of two block
+sums, the second conjugated. They are arbitrarily close
+before conjugation, by the oscillation and phase conditions.
+All bounds are fixed before choosing those tolerances.
+The block at zero is always retained, and its first
+sums over $c,d$ add to one by projection and $\sum G_c=1$.
+Their squared moduli sum to at least $1/k^2$. Taking the
+tolerances sufficiently small and using the bound for $D$
+gives conditional probability at least $1/(2k^2)$ on
+the event obtained. Its probability has positive mean,
+proving the result.
+\end{proof}
+
+
+For example take a finite tuple of completely multiplicative
+signs, written as an additive map $g:\Q_{>0}^\times\to
+(\Z/2\Z)^d$, and the even colouring $F(t)=g(|t^2-2|)$.
+Assume an affine-invariant mean on $\Q$ for which the
+system of this colouring satisfies the hypothesis of
+Theorem~\ref{thm:yrpure}. Then we obtain rational
+$s,t>0$, distinct and arbitrarily close to one at any
+prescribed finite list of places, with
+\[
+                         s^2+t^2=2,\qquad g(st)=0 .
+\]
+Indeed the system is the law of the countable array of
+colours at rational affine changes of the input, with
+the action by precomposition on the input. Finite
+coincidences of positive probability transfer to positive
+mean in the rational variable $z$. Put $c=z/2$ and
+\[
+ Q(y)=y^2-2,\qquad w=\frac{(c^2-2)-(c^2-1)u^2}{2cu},
+ \qquad (s,t)=\frac{(Q(w+1),Q(w-1))}{w^2+1}.
+\]
+By evenness, \eqref{eq:yrpure} says the two values at
+$c(1+\sigma u)+\tau u$ for $\sigma=\pm1$ agree at
+each fixed $\tau=\pm1$. The identity from \ff, Section 5,
+\[
+       4c^2u^2 Q(w+\tau)
+          =\prod_{\sigma=\pm1}Q(c(1+\sigma u)+\tau u)
+\]
+then gives the assertion since $g$ kills squares.
+The conic identity follows by expansion. For fixed $u>1$
+we may take $|c|$ arbitrarily large simultaneously at the
+specified places and at infinity, as each bounded ball has
+mean zero by translation invariance. Then $|w|$ is also
+large at these places. The spectral hypothesis on the
+colouring is an extra assumption. We do not know it for
+arbitrary tuples of signs.
+
+\end{document}

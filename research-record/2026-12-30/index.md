@@ -1,6 +1,6 @@
 # Files saved on 2026-12-30 UTC
 
-The 583 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
+The 594 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
 Each directory identifies the research role. The two retrospective notes concern the previous day.
 
 ## 02:00 UTC
@@ -650,4 +650,15 @@ Each directory identifies the research role. The two retrospective notes concern
 | 14:48:31 | [`simplification/README.md`](simplification/README.md) | 54299 |
 | 14:49:45 | [`verification/213-band-inverse.tex`](verification/213-band-inverse.tex) | 6926 |
 | 14:50:39 | [`lead/thn-intro.tex`](lead/thn-intro.tex) | 3519 |
+| 14:53:31 | [`lead/yr-tower.tex`](lead/yr-tower.tex) | 3428 |
+| 14:53:49 | [`lead/yr-atoms.tex`](lead/yr-atoms.tex) | 2476 |
+| 14:54:23 | [`lead/yr-masks.tex`](lead/yr-masks.tex) | 4270 |
+| 14:55:00 | [`lead/yr-pivot.tex`](lead/yr-pivot.tex) | 4280 |
+| 14:55:15 | [`lead/yr-successor.tex`](lead/yr-successor.tex) | 1804 |
+| 14:55:36 | [`simplification/squares-digits-u3.tex`](simplification/squares-digits-u3.tex) | 12170 |
+| 14:55:52 | [`lead/yr-diffuse.tex`](lead/yr-diffuse.tex) | 3067 |
+| 14:55:52 | [`lead/yr-finish.tex`](lead/yr-finish.tex) | 1075 |
+| 14:56:49 | [`simplification/squares-digits-linear.tex`](simplification/squares-digits-linear.tex) | 6213 |
+| 14:57:57 | [`lead/yr-application.tex`](lead/yr-application.tex) | 6722 |
+| 14:58:07 | [`lead/yr-intro.tex`](lead/yr-intro.tex) | 6229 |
 

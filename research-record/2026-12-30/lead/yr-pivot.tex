@@ -1,0 +1,105 @@
+% 2026-12-30. Cancellation at a common class.
+\section{Cancellation on a single class of differences}
+\label{sec:yrpivot}
+
+Here is an estimate independent of the additive tower.
+For a matrix on $[N]^2$ write $\|K\|_\square$ for
+\[
+       \sup_{|a_i|,|b_j|\le1}
+       \left|N^{-2}\sum_{i<j} a_i b_j K_{ij}\right| .
+\]
+All weights may depend on the realization of the process.
+For Haar $\gamma\in L$ one has
+\begin{equation}\label{eq:yrhaar}
+       \E_\gamma\left\|
+            e\big(2\gamma(1/(j-i))\big)
+                       \right\|_\square=o(1).
+\end{equation}
+Indeed extend the matrix by zero outside $i<j$ and bound
+the fourth power by the average over four-cycles, by
+Cauchy--Schwarz twice. Haar integration requires
+\[
+ \frac1{j-i}-\frac1{j-i'}=\frac1{j'-i}-\frac1{j'-i'} .
+\]
+For $i\ne i'$, strict monotonicity of
+$(j-i)(j-i')$ on $j>\max(i,i')$ forces $j=j'$.
+The bound before the fourth root is at most $2/N$.
+
+\begin{lemma}\label{lem:yrpivot}
+For any scalar equivariant label $Z$ on an affine action,
+\[
+ \E\left\|\one_{\{Z_i-Z_j\in E_1\}}
+    \one_{\{Z_i\notin E_1\}}\,
+    e\big((Z_i+Z_j)(1/(j-i))\big)\right\|_\square=o(1).
+\]
+\end{lemma}
+\begin{proof}
+Group the indices using $Z_i-Z_j\in E_1$. It suffices to
+prove a uniform $o(1)$ bound for the expectation of the norm
+on the class of any fixed $k\in[N]$ with $Z_k\notin E_1$.
+Indeed sample $R$ independent uniform anchors. Use the first
+one in each class that occurs and delete the others.
+The expected fraction of pairs in missed classes is at
+most $\sum_\alpha x_\alpha^2(1-x_\alpha)^R\le1/(R+1)$,
+where $x_\alpha$ are the class proportions. First fix $R$,
+then increase it.
+
+On this class, for $i\ne k$ write
+\[
+              Z_i=Z_k+(i-k)K_i,\qquad K_i\in E_1 .
+\]
+We may discard pairs touching $k$. The subprobability law
+of $K_i$ on the class, ignoring the condition on $Z_k$,
+is fixed for each order of $i,k$. This follows by
+translation and positive scaling. With the condition it
+is dominated by the same law. Also the law of $Z_k$
+restricted to $Z_k\notin E_1$ is a multiple of Haar
+measure by Section 3.
+
+
+We record carefully how to remove
+$e(K_i((i-k)/(j-i)))$ from the phase. To any fixed
+accuracy in expected normalized $L^1$ on the retained
+pairs it is a sum of boundedly many row products, uniformly
+in $N,k$. The same holds with $K_j,(j-k)/(j-i)$.
+For the first assertion set $m=i-k$, $n=j-i$.
+These range injectively over a subset of
+$[-N,N]\times[N]$. For a fixed $\xi\in E_1$, approximate
+$e(\xi(m/n))$ by the real and residue approximation in
+\hs, Section 2. In detail, discard $n<\epsilon N$.
+Using a real coefficient and finite adelic coordinates
+in $p\Z_p$ outside a set of finite reciprocal sum,
+all sufficiently large prime contributions are trivial
+except if such an exceptional prime or a large prime
+square divides $n$. This has arbitrarily small upper
+density by the union bound. At the remaining finitely
+many primes truncate denominator valuations and use
+finite residue data. On the real part use a fine fixed
+mesh for $i/N,j/N$, evaluating the smooth phase with the
+actual $k/N$. All approximations can be taken bounded by
+one. The same count works for $m=j-k$.
+
+For a distribution on $E_1$ one can make the parameters
+common outside arbitrarily small mass. To see this,
+the rational residue in the definition of $E_1$ is
+unique and Borel. Restrict it to a finite list, so that
+the adjusted real coefficient is bounded. The reciprocal
+tail of exceptional primes tends to zero almost surely,
+and fixed-prime valuations of the coefficients are
+bounded below outside arbitrarily small mass. These
+restrictions give common cutoffs. For each row the
+coefficients may use its entire $K_i$. The other index
+is used only through a fixed list of residue and interval
+cells, giving the stated row products. In summing the
+errors one may drop the condition on the other index
+and integrate against the two fixed dominating laws
+above. This is why no independence of the rows is needed.
+
+After inserting both approximations and the class
+indicators, the remaining matrix is precisely that of
+\eqref{eq:yrhaar} with $\gamma=Z_k$. All additional
+factors have a bounded row-product expansion at the
+fixed accuracy. Apply \eqref{eq:yrhaar} and then let the
+accuracy tend to zero.
+\end{proof}
+
