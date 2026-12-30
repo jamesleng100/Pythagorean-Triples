@@ -1,6 +1,6 @@
 # Files saved on 2026-12-30 UTC
 
-The 496 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
+The 500 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
 Each directory identifies the research role. The two retrospective notes concern the previous day.
 
 ## 02:00 UTC
@@ -530,8 +530,6 @@ Each directory identifies the research role. The two retrospective notes concern
 | 12:10:34 | [`verification/178-linear-fractional-obstruction.tex`](verification/178-linear-fractional-obstruction.tex) | 5337 |
 | 12:10:38 | [`lead/hm-proof.tex`](lead/hm-proof.tex) | 1920 |
 | 12:10:39 | [`lead/hm-rigid.tex`](lead/hm-rigid.tex) | 7240 |
-| 12:10:48 | [`lead/hm-intro.tex`](lead/hm-intro.tex) | 7013 |
-| 12:11:12 | [`simplification/README.md`](simplification/README.md) | 43737 |
 | 12:15:14 | [`lead/ang-sharp.tex`](lead/ang-sharp.tex) | 4640 |
 | 12:15:15 | [`lead/ang-intro.tex`](lead/ang-intro.tex) | 7362 |
 | 12:18:03 | [`lead/ang-lines.tex`](lead/ang-lines.tex) | 5402 |
@@ -553,4 +551,10 @@ Each directory identifies the research role. The two retrospective notes concern
 | 12:33:20 | [`lead/nf-shifts.tex`](lead/nf-shifts.tex) | 4507 |
 | 12:33:28 | [`simplification/squares-horizontal-frame.tex`](simplification/squares-horizontal-frame.tex) | 8146 |
 | 12:34:33 | [`simplification/squares-horizontal-frame-spectrum.tex`](simplification/squares-horizontal-frame-spectrum.tex) | 5067 |
+| 12:34:58 | [`simplification/README.md`](simplification/README.md) | 46139 |
+| 12:36:02 | [`verification/184-joint-return.tex`](verification/184-joint-return.tex) | 7551 |
+| 12:37:46 | [`verification/185-kernel-entropy.tex`](verification/185-kernel-entropy.tex) | 5499 |
+| 12:38:54 | [`verification/186-independent-events-and-entropy-review.md`](verification/186-independent-events-and-entropy-review.md) | 8985 |
+| 12:41:20 | [`lead/en-intro.tex`](lead/en-intro.tex) | 3602 |
+| 12:41:41 | [`lead/hm-intro.tex`](lead/hm-intro.tex) | 7216 |
 

@@ -1,0 +1,189 @@
+% Verification worker, 2026-12-30 12:35 UTC.
+% Follows 183-horizontal-joint.tex.
+\section{Returns for joint kernels over a fixed translation base}
+\label{sec:hmjointreturn}
+
+Continue with Section~\ref{sec:hmjoint}. Suppose translations
+act trivially on $Y$. There is no restriction on the dilation
+action on that base. The following result applies even when
+the additive spectral classes of the fibres vary over $Y$.
+
+\begin{theorem}\label{thm:hmjointreturn}
+Every finite measurable colouring on $\mathcal J$ satisfies
+the positive successive lower bound \eqref{eq:hmrec}.
+\end{theorem}
+
+\begin{proof}
+Write $X_y$ for the probability fibre with measure $\mu_y$
+and $\beta$ for the law of $y$. Translation by $a\in\Q$ induces
+a unitary $U_a^y$ on $L^2(X_y)$ by pullback. For a finite list
+of bounded joint kernels $K_l$ let
+\[
+      D_a(y)=\sum_l\|(U_a^y-1)K_{l,y}\|_{\rm HS}^2,
+\]
+where the unitary acts on the output of the fibre operator.
+The function is bounded uniformly in $a,y$, say by $C$,
+and $D_{-a}=D_a$. We continue using the grids and successive
+limits of Theorem~\ref{thm:hmfirst}.
+
+\subsection*{Fibre distributions}
+
+For almost every fixed $y$, each of the pairs
+\begin{equation}\label{eq:hmjointangles}
+       (D_u(y),D_{u/r}(y)),\qquad (D_{ru}(y),D_u(y))
+\end{equation}
+converges in distribution to two independent copies of one
+law $\nu_y$ on $[0,C]$. This means convergence against every
+continuous test in the successive limits. The law gives
+positive mass to every neighbourhood of zero, and $D_{a u}(y)$
+has the same limiting law for every fixed nonzero rational $a$.
+
+Indeed write $e_t(\xi)$ for evaluation of an additive character
+in complex notation. There is a finite positive measure
+$\rho_y$ on the additive dual with
+\[
+          D_t(y)=\int |e_t(\xi)-1|^2\,d\rho_y(\xi).
+\]
+Take the sum of spectral measures of the kernels under
+translation in their first variable alone. This measure is
+carried by countably many cosets of $E_1$. To see this,
+the diagonal additive condition on the kernels disintegrates
+over $Y$ since $Y$ is pointwise fixed. This also follows from
+the integral of the fibre spectral measures by uniqueness
+of their Fourier transforms. For a maximal spectral type
+$\sigma$ on $X_y$, the joint spectrum under the two separate
+translations on $X_y^2$ is dominated by $\sigma\otimes\sigma$.
+For each kernel it is concentrated on
+$\{(\xi,\eta):\xi+\eta\in E_1\}$. By Fubini, its first
+marginal is therefore carried by the countably many cosets
+for which the opposite coset has positive $\sigma$-mass.
+
+For these fixed fibres expand mixed moments in
+\eqref{eq:hmjointangles}. By \hs, Corollary 3.3 and
+Theorem 4.3, we have
+\[
+      \lim \E_{m,n} e_u(\xi)e_v(\eta)
+            =\one_{E_1}(\xi)\one_{E_1}(\eta)
+                       \qquad(v=u/r\text{ or }ru).
+\]
+Indeed
+\[
+ u=1-\frac2{r+1},\qquad
+ \frac ur=-\frac1r+\frac2{r+1},\qquad
+ ru=r-2+\frac2{r+1}.
+\]
+In either choice the nonconstant coefficients are all in
+$E_1$ exactly when $\xi,\eta$ both belong to $E_1$. If any
+coefficient is outside, cancellation holds on each fixed grid.
+Otherwise use the strong assertion there for $u$ and
+$(r-1)u$, interchanging $m,n$ as needed. Integrating the
+expanded moments by bounded convergence gives independence
+and the equality of the marginal limits, including invariance
+under fixed rational rescaling since $E_1$ is a rational vector
+space. For successive convergence one can use reverse Fatou
+on bounded absolute errors at the first limit.
+
+To describe the marginal, choose representatives $\xi_i$ of
+the countable cosets carrying $\rho_y$, with masses $w_i$.
+On the product of circles take Haar probability on the closed
+subgroup with annihilator
+\[
+             \{(n_i)\text{ of finite support}:
+                    \textstyle\sum_i n_i\xi_i\in E_1\},
+               \qquad n_i\in\Z .
+\]
+The law of $\sum_i w_i |z_i-1|^2$ on this group has exactly
+the limiting moments just found. The sum converges uniformly,
+so continuity at the identity proves the positive mass claim.
+The moments determine these laws by compactness, and their
+expressions as limits show measurability in $y$. No measurable
+choice of all the representatives is needed.
+
+
+\subsection*{A weight preserving both marginal bounds}
+
+Fix a nonnegative Lipschitz function $\rho\le1$ on $[0,C]$
+supported in a small neighbourhood of zero and positive at
+zero. Put
+\[
+           c(y)=\int \rho\,d\nu_y>0 .
+\]
+For $z=S_r y$ the pullback $V_{r,y}:L^2(X_z)\to L^2(X_y)$
+satisfies $V_{r,y} U_t^z=U_{t/r}^y V_{r,y}$. Set
+\[
+     b_r(y)=\sum_l
+       \|V_{r,y}K_{l,z}V_{r,y}^{-1}-K_{l,y}\|_{\rm HS}.
+\]
+Its integral tends to zero in successive mean since every
+kernel has pretentious dilation spectrum on the relative square.
+The operator identity and the triangle inequality give
+\[
+        |D_t(z)-D_{t/r}(y)|\ll b_r(y)
+                             \qquad(t\in\Q).
+\]
+The implied constant uses only the kernel bounds. Also
+$|c(z)-c(y)|\ll_\rho b_r(y)$. Indeed for each fixed $r$ use
+the inequality on an independent grid variable $t$ of the form
+$u$, then take its successive limits by rational rescaling.
+These assertions hold simultaneously for all $r\in D$ by
+countability.
+
+For fixed $\delta>0$ write $c_\delta=\max(c,\delta)$ and use
+the weight
+\[
+       W=\frac{\rho(D_u(y))\rho(D_u(z))}
+                         {c_\delta(y)c_\delta(z)} .
+\]
+For every fixed bounded measurable $h$ on $Y$, both
+\[
+   \E_{m,n}\int W h(y)\,d\beta(y),\qquad
+   \E_{m,n}\int W h(z)\,d\beta(y)
+\]
+converge in successive limits to
+\begin{equation}\label{eq:hmjointmass}
+         \int h(y)\left(\frac{c(y)}{c_\delta(y)}\right)^2
+                                                      d\beta(y).
+\end{equation}
+For the first assertion replace $D_u(z)$ by $D_{u/r}(y)$
+and $c_\delta(z)$ by $c_\delta(y)$, at vanishing cost. Apply
+the first pair in \eqref{eq:hmjointangles} and integrate in
+$y$. For the second, change variables to $z$, replace $D_u(y)$
+by $D_{ru}(z)$ and use the second pair. In particular the
+limiting density in either marginal is bounded by one, and
+we can make the limiting total mass greater than $3/4$ by
+taking $\delta$ small.
+
+
+\subsection*{Colourings}
+
+Approximate all colour indicators in total $L^1$ error
+less than $1/16$ by finite sums of outputs $K_l g_l$ with
+bounded joint kernels and bounded $g_l$, using the density
+argument in Theorem~\ref{thm:hmjoint}. Make the support of
+$\rho$ small enough that
+\[
+             2\sqrt{D}\sum_l\|g_l\|_\infty<1/8
+                 \quad\text{for }D\text{ in its support},
+\]
+counting each summand separately. Use the preceding weight
+with these choices and then choose $\delta$ for the stated
+mass bound.
+
+After changing variables by $S_{1-u}$ the two starting
+points of the rows are $x,S_r x$ over $y,z$. On a fibre
+over $y$, the total $L^1$ difference of the approximants at
+$T_u x,T_{-u}x$ is at most
+$2\sqrt{D_u(y)}\sum_l\|g_l\|_\infty$ by the definition of
+$D_u$. The analogous estimate holds over $z$. Hence on
+the support of the weight the two comparisons cost at most
+$2/8$ together after fibre integration, multiplied by the
+total weighted mass. The errors from approximating the
+indicators at the four points cost at most $4/16+o(1)$
+in weighted mean by \eqref{eq:hmjointmass}. Indeed the
+conditional laws on the fibres are preserved by translations
+and transported by the dilations. A failed match costs at
+least two in the sum of indicator differences. The weighted
+match probability therefore has a positive successive lower
+bound, and $W\le\delta^{-2}$ proves the theorem.
+\end{proof}
+

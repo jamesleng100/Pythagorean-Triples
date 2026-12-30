@@ -1,0 +1,1010 @@
+% 2026-12-30. Entropy and recurrence for two pairs of translates.
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype}
+\usepackage{enumitem,xcolor,hyperref}
+\definecolor{deepblue}{HTML}{184975}
+\hypersetup{colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+ pdftitle={Entropy and recurrence for two pairs of translates}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\one}{\mathbf1}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\PP}{\mathscr P}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\hs}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/e931a29c5871e5674fba208b291543d3196561d8/hyperbola.pdf}{[H]}}
+\newcommand{\mx}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/f8e0eabbcb809694cc5ad85e413e6ba87ebb6194/rational-mixing.pdf}{[M]}}
+\newcommand{\ff}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/5566715c72c76ea2b8f3b352e8149f54c7c5efaf/affine-four.pdf}{[A]}}
+\newcommand{\pp}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/d9cbd5af592c399781aa554046a8a640662b1352/relative-poles.pdf}{[P]}}
+\title{Entropy and recurrence for two pairs of translates}
+\author{Research draft prepared with OpenAI Codex}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We show how to use the zero-entropy factor of a dilation action
+to study two simultaneous colour matches in an affine action.
+For a correlation of two moving phases sampled at $m/n$,
+only the conditional atoms modulo a specific group of additive
+characters can contribute. If these atoms come from one countable
+list, we obtain a lower bound of $1/k^2$ for $k$ colours on an
+additive extension. The argument includes the case of trivial
+dilation Pinsker factor. A related construction with rational
+translations permits further localization of the surviving
+phases. We do not know how to treat every zero-entropy base.
+\end{abstract}
+
+\noindent
+Let $D=\Q_{>0}^\times$, $L=\operatorname{Hom}(\Q,\mathbb T)$,
+$\mathbb T=\R/\Z$. For $\xi\in L$ write
+$\xi(1/s)=(c+b_s)/s\bmod1$, with $0\le c<1$ and
+$b_s=b\bmod s$ for $b\in\widehat\Z$. As in \hs, let $E_1$
+consist of the characters with $b_p$ equal to the same
+rational modulo $p$ outside a set of primes with finite
+reciprocal sum. Equivalently one can choose real and finite
+adelic coordinates with the latter in $p\Z_p$ outside such a set.
+We use point maps $T_q,S_d$ for translations and positive
+dilations preserving a standard probability space, so
+$S_d T_q=T_{dq} S_d$. For a finite colouring $F$ let
+\[
+ R_F(m,n)=\Pr_x\big\{F(T_u S_{1\pm u}x)=F(T_{-u} S_{1\pm u}x)
+       \ \text{for both signs}\big\},\qquad u=(m-n)/(m+n).
+\]
+The two common colours may differ. For the connection to
+three squares in arithmetic progression see
+\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/main/matching-translates.pdf}{Matching the two translates of each dilation}.
+Successive means are taken with $m,n$ independent and uniform in
+\[
+ I_{N,j}=[N,(1+1/j)N]\cap(1+j!\Z),
+\]
+first as $N\to\infty$, then as $j\to\infty$. For errors we use
+successive upper limits. The first two sections are independent
+of the return problem.
+
+% Simplification worker, 2026-12-30 12:23 UTC.
+\section{Entropy and moving polynomial phases}
+\label{sec:hmentropy}
+
+Let $(\Omega,\mu,R)$ be any probability-preserving action of
+$(\Q,+)$ on a standard probability space. Let $\mathcal P$
+be its Pinsker factor, consisting of the events whose binary
+partitions have entropy rate zero for the whole additive group.
+Write $e(t)=\exp(2\pi i t)$ for $t\in\mathbb T$.
+
+\begin{theorem}\label{thm:hmentropy}
+For $1\le i\le k$ let $h_i(j)\in\Q$ for positive integers $j$.
+Suppose for each $i\ne i'$ the values of $h_i(j)-h_{i'}(j)$
+have bounded multiplicity. Let
+\[
+   F_{i,j}=f_i\,e\left(\sum_{a=1}^{d} j^a Z_{i,a}\right)
+\]
+with fixed bounded measurable $f_i$ and measurable circle-valued
+$Z_{i,a}$ on $\Omega$. Then
+\begin{equation}\label{eq:hmentropy}
+ \lim_{L\to\infty}\frac1L\sum_{j=1}^{L}
+ \left|\int\prod_{i=1}^k F_{i,j}\circ R_{h_i(j)}\,d\mu
+       -\int\prod_{i=1}^k
+           \E(F_{i,j}\mid\mathcal P)\circ R_{h_i(j)}\,d\mu
+ \right|=0 .
+\end{equation}
+Moreover in every projected input one can first restrict to those
+points at which $Z_i=(Z_{i,1},\ldots,Z_{i,d})$ is an atom of its
+conditional law given $\mathcal P$.
+\end{theorem}
+
+In particular this applies to $h_1=0,\ h_2=1/j$ with arbitrary
+linear phases. No mixing hypothesis on the original action is
+imposed. The projection leaves a zero-entropy system which can
+still have nontrivial correlations.
+
+\subsection*{A joining estimate}
+
+We include the entropy details. For a finite partition $\xi$ put
+$\xi_A=\bigvee_{t\in A}R_t^{-1}\xi$. For any invariant factor
+$\mathcal B$ the conditional entropy rate is
+\[
+ h(\xi\mid\mathcal B)=
+       \inf_{0<|A|<\infty}|A|^{-1}H(\xi_A\mid\mathcal B)
+   = \lim_F |F|^{-1} H(\xi_F\mid\mathcal B)
+\]
+along a Følner sequence of finite sets in $\Q$. Indeed cover $F$
+by its intersections with all translates of $A$ that meet $F$.
+Each coordinate occurs exactly $|A|$ times. By the chain rule in
+one common ordering, the sum of their conditional entropies is
+at least $|A| H(\xi_F\mid\mathcal B)$, and the number of translates
+is $|F|+o(|F|)$. Without conditioning write $h(\xi)$. We denote
+the supremum of the rates of finite partitions in $\mathcal B$
+by $h(\mathcal B)$. The zero-rate events form an invariant factor
+by subadditivity and continuity under partition approximation.
+
+We use the equality
+\begin{equation}\label{eq:hmchain}
+  h(\xi\mid\mathcal B)
+       =\inf_{\eta\subset\mathcal B}
+                  \big(h(\xi\vee\eta)-h(\eta)\big)
+       \ \ge\ h(\xi)-h(\mathcal B),
+\end{equation}
+where $\eta$ ranges over finite partitions. Each difference is
+the limit of $H(\xi_F\mid\eta_F)/|F|$, giving one inequality.
+For the other, fix $A$ and approximate $H(\xi_A\mid\mathcal B)$
+by $H(\xi_A\mid\eta)$ for one such $\eta$. Use the preceding cover,
+now conditioning on $\eta_F$. All but $o(|F|)$ of the translates
+have centres in $F$ and so cost at most $H(\xi_A\mid\eta)$.
+This proves \eqref{eq:hmchain}.
+
+Let $\mathcal C_L$ be invariant factors on arbitrary extensions
+of $\Omega$, containing $\mathcal P$, with $h(\mathcal C_L)\to0$.
+Take two conditionally independent copies of the extension over
+$\mathcal C_L$ and let $\lambda_L$ be their joining on
+$\Omega^2$. Then for all bounded measurable $f,g$,
+\begin{equation}\label{eq:hmjoin}
+ \int f\otimes g\,d\lambda_L
+    \ \longrightarrow\
+ \int \E(f\mid\mathcal P)\E(g\mid\mathcal P)\,d\mu .
+\end{equation}
+Here and below the original functions are lifted to the extensions
+when needed.
+
+
+Indeed take any subsequential limit $\lambda$ on fixed rectangle
+tests. Such limits exist by separability, taking a compact metric
+model and then approximating in the two fixed marginals. For any
+finite partitions $\xi,\eta$ in the first and second copies,
+respectively, conditional independence and \eqref{eq:hmchain} give
+\[
+ h_{\lambda_L}(\xi\vee\eta)
+    \ge h(\xi\mid\mathcal C_L)+h(\eta\mid\mathcal C_L)
+    \ge h(\xi)+h(\eta)-2h(\mathcal C_L).
+\]
+The rate on the left is upper semicontinuous on these rectangle
+tests by the finite-set infimum. Thus the two rates add under
+$\lambda$ for every pair of finite partitions. Write $\mathcal A$
+for the whole first coordinate. Applying \eqref{eq:hmchain} to
+this joining shows $h_\lambda(\eta\mid\mathcal A)=h(\eta)$.
+
+For any event $B$ in the second copy, take $s$ conditionally
+independent copies of its binary process over $\mathcal A$ under
+$\lambda$. Their joint partition $\eta^{(s)}$ has conditional
+rate $s h(\eta)$ and hence also absolute rate $s h(\eta)$ by
+subadditivity, with $\eta$ the binary partition of $B$. Consequently
+\[
+ h(\xi)\le h(\xi\vee\eta^{(s)})-h(\eta^{(s)})
+                     \le H(\xi\mid\eta^{(s)})
+\]
+for every first-coordinate partition $\xi$. The first inequality
+follows by conditioning the second term in the chain rule for
+$h(\xi\vee\eta^{(s)})$ on $\mathcal A$. Take $\xi$ to be the
+binary partition given by thresholding
+$\E_\lambda(\one_B\mid\mathcal A)$ at a non-atom of its law.
+The empirical frequency of $B$ in these copies approximates this
+conditional expectation in mean square, so the right side tends to
+zero by the binary entropy bound on prediction errors.
+It follows that $\E_\lambda(\one_B\mid\mathcal A)$ is measurable
+on the first Pinsker factor. Since the two copies agree on
+$\mathcal P$ already under $\lambda_L$, the same holds under
+$\lambda$, proving \eqref{eq:hmjoin}.
+
+\subsection*{Conditioning on a sparse sample}
+
+We work with any finite partition $W$ of $\Omega$, possibly
+depending on $L$, of entropy $H(W)=O(\log(2L))$. Write $W_t$
+for its label at $R_t x$. Choose $0<\epsilon<1/3$, then choose
+$p$ uniformly in $[\epsilon,2\epsilon]$ independently of $x$.
+Conditionally on $p$ select each site in $\Q$ independently with
+probability $p$. Extend the action by shifts on the selection
+coordinates, keeping $p$ fixed. Write $\mathcal C$ for the factor
+recording $\mathcal P$, $p$, the selected sites and their labels.
+Then
+\begin{equation}\label{eq:hmrevcost}
+     h(\mathcal C)\le H_{\rm bin}(2\epsilon)+2\epsilon H(W)
+                  \qquad(2\epsilon<1/2).
+\end{equation}
+Indeed use subadditivity for $\mathcal P$, the invariant $p$,
+and the one-site partition of selection and revealed label, then
+approximate by finite partitions in finitely many translates.
+
+For any finite set $A$ of distinct nonzero sites,
+\begin{equation}\label{eq:hmrevone}
+      \sum_{a\in A} I(W_0;W_a\mid\mathcal C)
+                            \le H(W)/\epsilon .
+\end{equation}
+For a fixed finite set of candidate sites containing $A$,
+first reveal only among these sites. At fixed $p$ the mean of the
+conditional entropy of $W_0$ given $\mathcal P$ and these reveals
+is a polynomial in $p$. Its negative derivative equals the sum,
+over candidate sites, of the expected conditional mutual information
+between $W_0$ and that site's label when revealing only the other
+candidates. This follows by differentiating the independent
+probabilities one coordinate at a time. Revealing the whole set
+instead multiplies each summand by $1-p$. Integrating gives the
+bound, and increasing the candidate sets to the group proves
+\eqref{eq:hmrevone} by martingale convergence.
+
+
+The conditional mutual information between $W_0$ and $W_a$ after
+also revealing $r$ specified extra labels is at most
+$\epsilon^{-r} I(W_0;W_a\mid\mathcal C)$. Indeed condition on
+$p$ and the selection statuses outside these extra sites. Once
+their labels are included, their selection statuses no longer
+matter, and with probability at least $\epsilon^r$ all were
+already selected.
+
+For each $j$ compare the conditional law of
+$(W_{h_i(j)})_{i=1}^k$ with the product of its conditional
+marginals given $\mathcal C$. The expected relative entropy of
+the first with respect to the second is the sum, over $i$, of
+the conditional mutual information of site $i$ with the preceding
+sites. By the chain rule this is bounded by a sum of pair terms
+conditioned on at most $k-2$ extra labels. For $k\ge2$ their
+mean over $j\le L$ is therefore
+\[
+        O_k\left(\frac{B H(W)}{L\epsilon^{k-1}}\right)
+\]
+by stationarity, \eqref{eq:hmrevone} and the multiplicity bound
+$B$, omitting $O_k(B)$ indices with a coinciding pair of sites.
+Taking $\epsilon=L^{-1/(2k)}$ makes this tend to zero and also
+makes the cost \eqref{eq:hmrevcost} tend to zero. Pinsker's
+inequality now gives convergence to zero in mean total variation.
+All these assertions are immediate when $k=1$.
+
+\subsection*{The moving inputs}
+
+Choose $W$ by quantizing the real and imaginary parts of all
+$f_i$ and the coordinates of $Z_i$ to mesh $L^{-d-2}$. It has
+the stated logarithmic entropy bound, and every $F_{i,j}$ for
+$j\le L$ is uniformly approximated up to $o(1)$ by a function of
+$W$. The total variation conclusion allows replacement of each
+input under the integral in \eqref{eq:hmentropy} by its conditional
+expectation on $\mathcal C_L=\mathcal C$ on the extension, with
+mean absolute error tending to zero. Invariance gives this statement
+for the shifted conditional expectations appearing there.
+
+We show for a single input, dropping the index $i$, that
+\begin{equation}\label{eq:hmperc}
+ \lim_{L\to\infty}\frac1L\sum_{j\le L}
+ \|\E(F_j\mid\mathcal C_L)-\E(F_j\mid\mathcal P)\|_2^2=0 .
+\end{equation}
+On the graph of a conditional atom $z$ of $Z$ over $\mathcal P$,
+the exponential is a $\mathcal P$-measurable multiplier after
+restriction of $f$ to $\{Z=z\}$. Thus \eqref{eq:hmperc} on
+this graph follows from \eqref{eq:hmjoin} applied to the restricted
+$f$ and its conjugate. Here $z$ varies measurably with the
+factor. One may enumerate the atoms in decreasing mass, breaking
+ties by a fixed Borel order. This is measurable, for instance by
+listing first those of mass at least $1/n$ using nested finite
+dyadic partitions. Truncating this countable list in $L^2$ gives
+the conclusion on the whole atomic part.
+
+Restrict $f$ now to the complement of these graphs. The mean of
+$\|\E(F_j\mid\mathcal C_L)\|_2^2$ is
+\[
+   \int f(x)\overline{f(x')}\,
+     \frac1L\sum_{j=1}^L e\left(
+       \sum_{a=1}^d j^a (Z_a(x)-Z_a(x'))\right)
+                                      \,d\lambda_L(x,x').
+\]
+We claim it tends to zero. Indeed under the limiting joining
+in \eqref{eq:hmjoin}, on the two diffuse parts the difference
+of the two $Z$ values almost surely has some irrational coordinate,
+by conditional independence and countability of the rational
+vectors. The polynomial exponential mean tends to zero even along
+any sequence of coefficient vectors tending to such a difference.
+
+
+Here are details for the last uniformity assertion. A polynomial
+mean of degree at most $d$ on $[L]$ of modulus at least $\delta$
+forces the coefficient of $j^d$ to be within $O_{d,\delta}(L^{-d})$
+of a rational of denominator $O_{d,\delta}(1)$. For $d=1$ use
+the geometric sum. For $d\ge2$ square the sum and group pairs by
+difference $h$. For $\gg_\delta L$ positive $h$, the difference
+polynomial has a mean bounded below on an interval of length
+$\gg_\delta L$. By induction and the common multiple of the
+bounded denominators, for the top coefficient $\alpha$ there is
+a bounded positive integer $c$ such that
+$\|c h\alpha\|\ll_{d,\delta}L^{1-d}$ on these shifts. Two of
+them have bounded positive difference. Multiplying $c$ by this
+difference gives $\|c\alpha\|\ll_{d,\delta} L^{1-d}$, preserving
+the previous bound on the shifts. For the signed representative
+$\beta$ of $c\alpha$ near zero, the $h\beta$ lie in a bounded
+interval. Thus $\gg_{d,\delta}L$ of them are within
+$O_{d,\delta}(L^{1-d})$ of the same integer. Subtracting the
+extreme two gives $|\beta|\ll_{d,\delta}L^{-d}$, as claimed.
+Pass to a subsequence fixing the approximating rational, split
+into progressions modulo its denominator and remove the remaining
+top monomial by summation by parts, since its total phase variation
+is bounded. A lower-degree polynomial mean remains large on a
+subinterval of length comparable to $L$ in one progression.
+One can take a prefix of that progression starting at its bounded
+least positive representative, by a second subtraction if needed.
+Induction shows that all limiting coefficients on that progression
+are rational. Inverting the fixed rational affine substitution
+shows that all the original limiting coefficients are rational.
+
+Finally \eqref{eq:hmjoin} gives weak convergence of the pairs
+of $Z$ values also under the positive weight $|f(x)f(x')|$.
+The uniformity assertion just proved implies convergence of the
+weighted integral of the absolute polynomial means to zero, by
+the coupling characterization of weak convergence on a compact
+metric space, or by finite open covers of compact subsets of
+full measure up to an arbitrary error. This proves the claim.
+Projection to $\mathcal P$ has still smaller norm, so both terms
+in \eqref{eq:hmperc} vanish in mean square on the diffuse part.
+Now telescope the bounded products to conclude the theorem.
+\hfill$\square$
+
+% Simplification worker, 2026-12-30 12:25 UTC.
+\section{The entropy estimate for the original ratios}
+\label{sec:hmdent}
+
+Let $(\Omega,\mu,S)$ be a probability-preserving action of $D$
+on a standard probability space and $\mathcal P$ its Pinsker
+factor for the whole multiplicative group. For this section
+write additive characters as homomorphisms into $\mathbb T$,
+using $e(\xi(q))$ for their exponentials. Put
+\[
+     r=m/n,\qquad u=(m-n)/(m+n),\qquad
+     F_u(x)=f(x)e(\xi(x)(u)),\quad
+     G_u(x)=g(x)e(\eta(x)(u))
+\]
+for bounded measurable $f,g$ and measurable
+$\xi,\eta:\Omega\to\widehat\Q$. For $x$ over the Pinsker point $z$
+let $\chi_\xi(x)$ be the indicator that $\xi(x)+E_1$ has positive
+mass under the conditional law of $\xi$ given $z$, and likewise
+for $\eta$.
+
+\begin{theorem}\label{thm:hmdent}
+One has
+\[
+ \lim_{N\to\infty}\E_{m,n\le N}
+ \left|\int(F_u\circ S_r)G_u\,d\mu -
+    \int\big(\E(\chi_\xi F_u\mid\mathcal P)\circ S_r\big)
+                     \E(\chi_\eta G_u\mid\mathcal P)\,d\mu
+ \right|=0 .
+\]
+One may omit either or both of the indicators in the formula.
+The result holds on each fixed grid $I_{N,j}$ as well, by
+domination.
+\end{theorem}
+
+
+\subsection*{The complexity of all the required evaluations}
+
+The entropy and joining arguments preceding
+\eqref{eq:hmperc} apply verbatim on the countable abelian
+group $D$, using multiplication in place of addition. For
+$k=2$ a one-site partition of entropy $o(N)$ suffices to
+treat $N^2$ samples, provided the shift multiplicities are
+bounded. Indeed choose $\epsilon=1/N$ in the sparse sampling
+argument. Then the entropy cost is $o(1)$ and the error in
+mean relative entropy is $O(B H(W)/N)$ for multiplicity bound
+$B$, deleting the diagonal of vanishing density.
+Here $\gcd(m,n)>B$ has probability at most
+$\sum_{d>B}1/d^2$, and all remaining ratios have multiplicity
+at most $B$. We can thus let $B\to\infty$ at the end.
+
+Discard also the samples where $s=m+n$ has a prime power divisor
+larger than $M=N/(\log N)^3$. The discarded probability is
+\[
+ \ll \sum_{\substack{M<p^a\le2N\\ a\ge1}}\frac1{p^a}=o(1)
+\]
+by partial summation for primes and summability for higher
+powers. Indeed the number of pairs at each $s$ is at most $N$.
+Every remaining $s$ divides $Q_N=\operatorname{lcm}(1,\ldots,
+\lfloor M\rfloor)$, with $\log Q_N\le M\log M=o(N)$.
+Quantize each of $\xi(1/Q_N),\eta(1/Q_N)$ to precision
+$1/(N Q_N)$, and $f,g$ to precision $1/N$. This gives
+$H(W)=o(N)$ and approximates all the needed functions uniformly
+to $o(1)$ since $|u|\le1$. Thus in mean absolute error we may
+replace both inputs by their conditional expectations over
+$\mathcal C_N$ in the sparse sampling extension. In particular
+the joining assertion \eqref{eq:hmjoin} is available for these
+extensions.
+
+
+\subsection*{The diffuse part}
+
+For any sequence $\alpha_N\to\alpha$ of additive characters,
+\begin{equation}\label{eq:hmduniform}
+  \alpha\notin E_1
+     \quad\Longrightarrow\quad
+  \E_{m,n\le N} e(\alpha_N(u))\longrightarrow0 .
+\end{equation}
+In fact represent $2\alpha_N$ by $(c_N,b_N)$ as in \hs,
+Section 1, with $0\le c_N<1$ and $b_N\in\widehat\Z$.
+Along a subsequence one may take $c_N\to c$ and $b_N\to b$.
+This represents $2\alpha$, allowing $c=1$.
+If the mean has modulus at least $\delta>0$, sum the geometric
+progression at fixed $s=m+n$, using $u=2m/s-1$. For a positive
+proportion of $s\le2N$ one must have
+$\|(2\alpha_N)(1/s)\|\ll_\delta 1/N$. Thus $b_N\bmod s$
+has a signed representative of bounded absolute value.
+On a further subsequence one integer $a$ works for a positive
+proportion. For any fixed finite set of primes $p$ for which
+$b\not\equiv a\bmod p$, these $s$ are eventually coprime to
+their product. By residue counting the product of $1-1/p$ on
+every such finite set is bounded below uniformly. Hence the
+exceptional set is sparse. This puts $2\alpha$ and therefore
+$\alpha$ in $E_1$, proving \eqref{eq:hmduniform}.
+
+Restrict $f$ to $\{\chi_\xi=0\}$. As in the proof of
+\eqref{eq:hmperc}, the mean of the squared norm of the
+projection of $F_u$ on $\mathcal C_N$ is bounded by
+\[
+ \int |f(x) f(x')|
+   \left|\E_{m,n\le N} e\big((\xi(x)-\xi(x'))(u)\big)\right|
+                                             d\lambda_N(x,x').
+\]
+Under the limiting joining and this positive weight, differences
+in $E_1$ have measure zero by the definition of $\chi_\xi$.
+Push forward the weighted joinings by the difference map.
+They converge weakly by \eqref{eq:hmjoin} on products and
+uniform approximation of continuous tests on the compact pair
+of character spaces. Thus \eqref{eq:hmduniform} makes the
+display tend to zero. This also bounds the corresponding mean
+square with $\mathcal P$ in place of $\mathcal C_N$.
+
+
+\subsection*{Positive-mass cosets}
+
+There are countably many measurable choices $w_i(z)$ meeting
+every positive-mass coset in almost every fibre. To obtain them,
+take an independent sequence of draws from the conditional law
+using auxiliary uniform variables. Almost surely for each good
+fibre these meet all cosets of positive mass, since there are
+only countably many. Fubini fixes the auxiliary variables
+simultaneously up to a null set of fibres. For measurability,
+the missed mass on the positive-mass cosets is a measurable
+integral by the Borel condition defining $E_1$.
+
+Separate the support into the disjoint sets assigned to their
+first such representative. A finite list suffices up to any
+$L^2$ error, so consider one of these sets and write
+$\xi=w(z)+\zeta(x)$ there with $\zeta\in E_1$. The first
+summand gives a multiplier measurable over $\mathcal P$.
+For the second, the functions $f(x)e(\zeta(x)(u))$ can be
+approximated in mean square over the sample and $\mu$, uniformly
+up to a vanishing error as $N\to\infty$, by a finite sum
+\[
+                    \sum_{i=1}^J b_i(u) H_i(x)
+\]
+with fixed bounded $H_i$ and uniformly bounded coefficients.
+To see this use the adelic representative from \hs, (1),
+choosing the first admissible rational in a countable enumeration.
+Outside a sparse set depending on $x$, the finite coordinates
+are divisible by $p$. Thus for fixed $x$, deleting the terms
+above $K$ costs at most a constant times
+\[
+       \sum_{p>K}\frac1{p^2}
+          +\sum_{\substack{p>K\\p\text{ exceptional at }x}}\frac1p
+\]
+in probability, since $p^a\mid m+n$ has probability at most
+$2/p^a$. Integrate the minimum of this bound and one and use
+dominated convergence. For the first $K$ primes truncate the
+denominator valuations of $m+n$ sufficiently high. Then $u$
+belongs to a compact set at these places and at infinity.
+Truncate the representative to compact sets up to arbitrarily
+small $\mu$-error and discretize it there by uniform continuity
+of the local pairings. This gives the claimed finite sum.
+
+For each fixed $H_i$, the difference of its projections onto
+$\mathcal C_N$ and onto $\mathcal P$ tends to zero in $L^2$
+by \eqref{eq:hmjoin}. Thus the mean square analogue of
+\eqref{eq:hmperc} holds on every positive-mass coset as well.
+Combining the two parts, and treating $\eta$ in the same way,
+proves Theorem~\ref{thm:hmdent}.
+\hfill$\square$
+
+% Simplification worker, 2026-12-30 12:27 UTC.
+\section{Returns under a countability hypothesis}
+\label{sec:hmdreturn}
+
+Suppose the affine system is generated over a translation-invariant
+factor $Y$ by bounded functions $f_i$ with
+$f_i(T_q x)=e(\xi_i(y)(q)) f_i(x)$ for measurable additive characters on $Y$. Here translations fix $Y$ pointwise.
+Consider all finite integral combinations $\xi$ of the $\xi_i$.
+Let $\mathcal P$ denote the Pinsker factor of the action of
+the whole dilation group $D$ on $X$. Assume that for each such
+$\xi$ there is a fixed countable list of cosets of $E_1$ such
+that in almost every fibre over $\mathcal P$ every coset having
+positive conditional $\xi$-mass belongs to this list. The
+hypothesis holds, for example, if the dilation Pinsker factor
+is trivial. It allows a diffuse distribution of cosets.
+
+\begin{corollary}\label{cor:hmdreturn}
+Under this hypothesis every finite colouring $F$ of $X$ with
+$k$ colours satisfies
+\[
+       \liminf_{j\to\infty}\liminf_{N\to\infty}
+              \E_{m,n\in I_{N,j}} R_F(m,n)\ge 1/k^2 .
+\]
+\end{corollary}
+
+\begin{proof}
+For the colour indicators $B_i$ write
+\[
+       A_u(x)=\sum_{i=1}^k B_i(T_u x) B_i(T_{-u}x).
+\]
+Changing variables by the minus dilation gives
+$R_F(m,n)=\int (A_u\circ S_r)\overline{A_u}\,d\mu$.
+For every $u$, $A_u$ can be approximated in $L^2$, uniformly
+in $u$, by finite sums of $a(x)e(\xi(x)(u))$ for bounded
+coefficients and the indicated combinations of characters.
+Indeed approximate the original indicators by bounded polynomials
+in the $f_i,\bar f_i$ with bounded base coefficients, using
+density and bounded truncation followed by polynomial
+approximation of the truncation on a compact range. Translations
+preserve the errors and fix the base.
+
+
+By Theorem~\ref{thm:hmdent} and approximation we may replace
+$A_u$ by $\E(A_u\mid\mathcal P)$ in the expression for $R_F$
+at vanishing mean absolute cost on each fixed grid. In
+successive mean square this last function is approximable to
+arbitrary accuracy by
+\[
+             C_u=\sum_{\ell=0}^M c_\ell(x)e(\alpha_\ell(u))
+\]
+with fixed bounded coefficients and fixed characters from
+distinct cosets of $E_1$, including $\alpha_0=0$.
+In fact remove the diffuse parts by the proof of
+Theorem~\ref{thm:hmdent}, and truncate the fixed countable lists
+at arbitrarily small cost. On each surviving coset remove the
+residual $E_1$ phase by \hs, Theorem 4.3 and dominated
+convergence in the successive limits.
+
+For $\ell\ne l$, $\alpha_\ell-\alpha_l\notin E_1$.
+Hence the corresponding term of
+$\E_{m,n\in I_{N,j}}\int(C_u\circ S_r)\overline{C_u}\,d\mu$
+vanishes in the limit for fixed $j$. Indeed use the spectral
+measure of $c_\ell,c_l$ for the multiplicative action, and
+apply \hs, Corollary 3.3 to the additive phase with the two
+multiplicative line weights and grid restrictions. Integrate
+by bounded convergence. The diagonal terms sum to
+\[
+       \sum_{\ell=0}^M
+          \left\|\E_{m\in I_{N,j}} c_\ell\circ S_m\right\|_2^2
+                    \ge \left|\int c_0\,d\mu\right|^2 .
+\]
+By the same additive estimate $\int c_0\,d\mu$ is the limiting
+mean of $\int C_u\,d\mu$ at each fixed $j$.
+On the other hand the successive mean of $\int A_u\,d\mu$
+is $\sum_{i=1}^k\|\Pi_{E_1} B_i\|_2^2\ge1/k$ by \hs,
+Theorem 4.3 applied to $2u$. Here $\Pi_{E_1}$ is the
+additive spectral projection. Consequently $\int c_0\,d\mu$
+differs from this number by at most the chosen mean square
+approximation error in norm. The replacement in the two-slot
+average costs at most that error times two plus its square
+by Cauchy--Schwarz. Letting the error tend to zero proves
+the assertion.
+\end{proof}
+
+% Verification worker, 2026-12-30 12:37 UTC.
+% Follows squares-horizontal-entropy-return.tex.
+\section{Conditional spectral classes beyond eigenfunctions}
+\label{sec:hmkernelentropy}
+
+The preceding countability test extends to an entire additive
+kernel step over any affine base $Y$ fixed pointwise by translations.
+Write $X_y$ for its probability fibres and $\sigma_y$ for a
+measurable choice of maximal spectral probabilities for the
+translation actions on $X_y$. For instance, take a weighted sum
+of spectral measures of countably many bounded functions from
+a generating algebra, dense on each fibre, including the
+constant one. Normalize the sum to mass one. Let $\mathcal A$
+be generated over $Y$ by the outputs of kernels with diagonal
+additive spectrum in $E_1$ on $X\times_Y X$. Let $\mathcal P$
+be the Pinsker factor of the dilation action on $X$, and define
+the probability kernel
+\[
+             \tau_z=\E(\sigma_y\mid\mathcal P)(z).
+\]
+Here $z$ denotes the factor point of $\mathcal P$, and $y$
+is read from the point of $X$. The two factors need not be nested.
+
+\begin{corollary}\label{cor:hmkernelentropy}
+Suppose there is a fixed countable list of cosets of $E_1$
+containing all the positive-mass cosets of $\tau_z$ for almost
+every $z$. For every measurable colouring $F$ on $\mathcal A$
+with $k$ colours,
+\[
+    \liminf_{j\to\infty}\liminf_{N\to\infty}
+      \E_{m,n\in I_{N,j}} R_F(m,n)\ \ge\ 1/k^2 .
+\]
+In particular this holds when the dilation Pinsker factor is
+trivial.
+\end{corollary}
+
+\begin{proof}
+Choose countably many measurable representatives $\xi_l(y)$
+meeting every positive-mass coset of $\sigma_y$ for almost
+every $y$. As in Theorem~\ref{thm:hmdent} one can use a common
+sequence of auxiliary uniform draws, then fix the draws by
+Fubini. Project fibrewise onto the individual cosets, using
+the zero projection if the coset is repeated or has zero mass.
+These projections are measurable. Indeed the scalar fibre
+spectral measures on pairs of fixed functions form measurable
+kernels by their Fourier coefficients and polarization, and
+the moving spectral sets are Borel.
+
+For a fixed fibre the subspace for a coset $\xi+E_1$ consists
+precisely of functions $h$ with
+\[
+     \|h\circ T_u-e(\xi(u))h\|_2^2
+         \longrightarrow0\qquad\text{in successive mean}.
+\]
+This follows by twisting the additive representation and
+using \hs, Theorem 4.3 at $u$ in place of $2u$. Rational
+scaling preserves $E_1$. The corresponding spectral projection
+is the successive weak limit of the averages of
+$e(-\xi(u))T_u$, and hence preserves a uniform supremum bound.
+Products of bounded members from two cosets belong to the sum
+coset by the displayed test. Conjugation negates the class.
+These conclusions apply also at $-u$.
+
+The ranges of our countably many projections span
+$L^2(\mathcal A)$ after closure. For the inclusion needed
+below, each allowed kernel belongs on almost every fibre to
+the spectral set $\{(\alpha,\beta):\alpha+\beta\in E_1\}$
+for the two separate translations. Their joint type is
+dominated by $\sigma_y\otimes\sigma_y$, hence Fubini puts
+its first coordinate on the listed cosets. Taking a partial
+inner product gives the same support for its output.
+The closed sum is the $L^2$ space of a factor. Indeed bounded
+vectors in individual listed subspaces span a dense subspace
+of it, their products return to the sum since a nonzero
+product requires a positive-mass coset in that fibre, and
+the constants and conjugates are included. Conversely each
+bounded individual vector $h$ is recovered on its support
+from the output of $h\otimes\bar h$ by dividing by the base
+function $\E(|h|^2\mid Y)$. This kernel has diagonal spectrum
+in $E_1$ by the same fibre test.
+
+
+In the notation of Corollary~\ref{cor:hmdreturn}, approximate
+the row function $A_u$ in successive mean square by finite
+sums of
+\begin{equation}\label{eq:hmkernelexp}
+     h(x)h'(x)e\big((\xi_l(y)-\xi_{l'}(y))(u)\big)
+\end{equation}
+with bounded $h,h'$ from the respective projected subspaces.
+In fact approximate each shifted indicator first by a shifted
+finite sum in $L^2$. Choose the error for the second indicator
+in each product after fixing a supremum bound for the first
+approximation. Then use the fibre test and bounded convergence
+in $y$.
+
+On fibres where $h h'$ is nonzero in $L^2$, so is
+$h\overline{h'}$. Consequently the difference class in
+\eqref{eq:hmkernelexp} has positive $\sigma_y$-mass by the
+product rule. Set the difference character equal to zero on
+all other fibres. This does not change the expression and
+leaves a positive-mass class there as well, by the constant
+vector. Conditionally on $\mathcal P$, every class of positive
+probability for this choice of character then has positive
+$\tau_z$-mass. Indeed the integrand defining that mass is
+positive on the indicated conditional event. This reasoning
+holds for all such classes at once on almost every fibre,
+using one conditional law of $y$ there and the pointwise
+positive-mass property.
+
+Now use Theorem~\ref{thm:hmdent} on the finite approximants.
+Their projections onto $\mathcal P$ reduce in successive mean
+square to finite sums of fixed characters times fixed bounded
+coefficients, up to arbitrarily small error. This is the
+diffuse-part removal, countable truncation and $E_1$ estimate
+of Corollary~\ref{cor:hmdreturn}, justified here by the
+hypothesis on $\tau_z$. Its diagonal estimate applies unchanged
+and gives $1/k^2$ after removing the approximation errors by
+Cauchy--Schwarz.
+\end{proof}
+
+% Simplification worker, 2026-12-30 12:32 UTC.
+\section{A second stationary model on rational translations}
+\label{sec:hmtframe}
+
+The following construction keeps the two original numerator
+forms positive. It allows arbitrary, even deterministic,
+labels indexed by positive integers. One example is
+an arbitrary homomorphism $\Gamma:D\to L^k$.
+
+Fix a finite set of primes $S$. Write $H$ for the additive
+group of rationals integral at every prime in $S$ and $D_S$
+for the positive rational units at all of $S$. Thus $D_SH=H$.
+Let $L=\widehat\Q$ in additive notation and
+\[
+                    B_n\in L^k\qquad(n\ge1)
+\]
+be jointly distributed in any prescribed way, independently
+of the sampling below. For instance $B_n=\xi(S_n y)$ for
+measurable characters on a dilation system, or $B_n=\Gamma(n)$.
+We construct a measure space of real parameter $t$ and
+coordinates $X_a,Y_a\in L^k$ indexed by $a\in H$, with
+Lebesgue marginal in $t$. Dilation and translation act by
+\[
+ \begin{split}
+  T_h(t,(X_a,Y_a)_a)&=(t+h,(X_{a+h},Y_{a+h})_a),\\
+  D_d(t,(X_a,Y_a)_a)&=(dt,(X_{a/d},dY_{a/d})_a)
+                                        \qquad(d\in D_S).
+ \end{split}
+\]
+Translations preserve the measure. Dilation maps each interval
+of $t$ with its normalized law onto the dilated interval with
+its normalized law.
+
+
+Take finite multiplicative Følner sets $W_i$ in $D_S$ consisting
+of integers, all eventually divisible by each fixed positive
+integer prime to $S$. For example use the first $i$ primes
+outside $S$, each with exponent in $[i,2i]$. Choose $w$ uniformly
+from $W_i$ and $v$ uniformly in $[N_i,2N_i]\cap\Z$, where
+$N_i\to\infty$ can grow arbitrarily fast. Set $V=w v$. For
+every integer $U$ put mass $1/V$ at the sample
+\begin{equation}\label{eq:hmtfrsample}
+    t=U/V,\qquad X_a=B_{|U+aV|},\qquad
+                    Y_a=(t+a)B_{|U+aV|}.
+\end{equation}
+An undefined coordinate can be set to zero. Use the joint law
+of the labels at each sample and average over $w,v$. Take
+a subsequential limit on bounded intervals. This exists by
+compactness of the coordinate spaces and local boundedness of
+the masses, with Lebesgue marginal. The change $U\mapsto U+hV$
+is available eventually for every fixed $h\in H$ and gives
+the required translation law. The change $w\mapsto w/d$ works
+for a proportion tending to one of $W_i$. It implements the
+dilation formula, with the weight $1/V$ changing by $d$.
+This gives the stated assertions.
+
+Consider an interval where $t<0<t+h$, with $h\in H$ positive.
+At the original sample put
+\[
+        m=U+hV,\qquad n=-U,\qquad
+             u=(m-n)/(m+n)=1+2t/h .
+\]
+Then the two evaluations $B_m(u),B_n(u)$ become
+\begin{equation}\label{eq:hmtfrrows}
+      2Y_h(1/h)-X_h(1),\qquad 2Y_0(1/h)+X_0(1)
+\end{equation}
+respectively. For $B_n=\Gamma(n)$ their difference equals
+$\Gamma(m/n)(u)$. Choices with $t$ close to $-1$ and $h$ close
+to $2$ give small $|u|$.
+
+
+Suppose a nonnegative continuous function of the two original
+evaluations, or of these together with the two original labels,
+has mean tending to zero over $1\le m,n\le N$. Then $N_i$ can
+be chosen so its limiting expectation in \eqref{eq:hmtfrrows}
+is zero for every fixed positive $h\in H$ on every such interval.
+Indeed for fixed $w,h$ the map $(U,v)\mapsto(m,n)$ is injective
+and reaches a box of size $O_{w,h}(N_i)$, with each mass
+$O_w(N_i^{-2})$ including the averaging over $v$. Enumerate
+the countably many choices of $h$ and use the finite $W_i$
+before taking $N_i$ sufficiently large. This is a consequence
+of the vanishing upper mean assumption. No positive-density
+assertion is needed for the limiting denominator sequence alone.
+
+\subsection*{Periods and their Pinsker factors}
+
+For $b\in H$ positive restrict to $0\le t<b$ with the normalized
+measure. The group $H/b\Z$ acts by translating $t$ modulo $b$,
+using $T_{h-kb}$ at a point where $h-kb$ gives the required
+representative in the interval. Uniqueness of representatives
+proves the action law and the piecewise translations preserve
+the probability measure. The real-coordinate factor has entropy
+rate zero. For a partition into intervals the joins over finite
+subgroups have at most a constant times the subgroup size many
+atoms. Use approximation for general finite partitions of $t$.
+The group is a countable increasing union of finite subgroups.
+
+There is one factor $\mathcal P_*$ on the full space invariant
+under all translations and dilations above, containing $t$,
+whose restriction to any interval $[a,a+b)$ with $a,b\in H$,
+$b>0$, is the Pinsker factor of the action with that period.
+Here and below restrictions are taken modulo null sets.
+To see compatibility, first replace $b$ by $kb$ with $k$ a
+positive integer. The larger interval is $k$ copies of the
+smaller one, identified by $T_{jb}$ for $0\le j<k$.
+Finite subgroups $F$ of $H/b\Z$ lift to finite subgroups
+$\widetilde F$ of size $k|F|$ in $H/kb\Z$.
+
+
+For a finite partition on the larger interval, its $\widetilde F$
+name consists, up to a permutation, of all $F$ names of its $k$
+restrictions on the smaller interval. The permutation is specified
+by the starting copy and by the location of $t$ among the cut
+points for the translations in $F$. Its entropy is
+$O(\log(k|F|+1))$. Thus the rate is $1/k$ times the rate of the
+joint partition of the $k$ restrictions. In particular zero
+rate is equivalent to zero rate on every copy. Define
+$\mathcal P_*$ on the whole line by gluing copies of the period
+one factor on unit intervals via integer translations. The
+argument for larger integer periods and invariance under their
+actions gives invariance under every $T_h$, by restricting to
+intervals before wrap and using integer shifts. Every rational
+period has a positive integer multiple, so the same restriction
+claim holds for all periods and starting points specified above.
+Finally $D_d$ conjugates the period one action to the period $d$
+action via multiplication of the translating group by $d$.
+This preserves entropy rate and gives the required invariance.
+
+\subsection*{Projection on the original two rows}
+
+Take the period four model on $[-2,2)$ with normalized law
+$\lambda$. Fix $I\subset(-5/4,-3/4)$ an interval and
+$7/4<h<9/4$ in $H$, so $t+h$ lies in $(0,2)$ when $t\in I$.
+Write $R_h$ for the action with this period. Let $f,g$ be fixed
+bounded measurable functions, $\alpha,\beta$ fixed integral
+vectors of length $k$, and put
+\[
+     F_h=f\,e(\alpha\cdot Y_0(1/h)),\qquad
+     G_h=g\,e(\beta\cdot Y_0(1/h)).
+\]
+For any integer vector $\alpha$ let $\chi_\alpha$ indicate that
+the $E_1$-coset of $\alpha\cdot Y_0$ has positive mass in its
+conditional distribution given $\mathcal P_*$.
+
+
+\begin{corollary}\label{cor:hmtfrproj}
+With $h=a/b$ for $a,b\in[M]$ and the sum restricted by
+$h\in H\cap(7/4,9/4)$,
+\[
+ \lim_{M\to\infty}\frac1{M^2}\sum_{a,b}
+ \left|
+ \int_{\{t\in I\}} (F_h\circ R_h)G_h\,d\lambda
+ -
+ \int_{\{t\in I\}}
+     \big(\E(\chi_\alpha F_h\mid\mathcal P_*)\circ R_h\big)
+     \E(\chi_\beta G_h\mid\mathcal P_*)\,d\lambda
+ \right|=0 .
+\]
+In particular this applies to all Fourier tests of
+\eqref{eq:hmtfrrows}, by absorbing $X_0(1)$ terms into $f,g$.
+\end{corollary}
+
+\begin{proof}
+Apply the proof of Theorem~\ref{thm:hmdent}. The increments
+$h$ here do not collide modulo the period, except for the
+usual coincidences of ratios handled by the common divisor
+cutoff. The partition for sparse sampling quantizes
+$Y_0(1/Q_M)$ at precision $1/(M^2 Q_M)$ to evaluate the
+arguments $b/a$, truncating the large prime powers of $a$
+as before. For the projection in mean square one may use all
+$a,b$ with $b/a$ bounded, by nonnegativity. On the diffuse part
+dominate this by the unrestricted mean square, using
+\eqref{eq:hmduniform} for $b/a$ in place of $u$.
+Its proof now sums the geometric progression in $b$ at fixed
+$a$, without the factor two. On each positive-mass coset the
+finite approximation argument applies on the indicated bounded
+range of $b/a$ by the same prime-power counts. The period group
+is countable abelian, so all entropy arguments apply unchanged.
+Finally $t$ is part of $\mathcal P_*$, as required for the
+interval restriction.
+\end{proof}
+
+% Simplification worker, 2026-12-30 12:34 UTC.
+\section{The conditional spectrum in the second model}
+\label{sec:hmtfsp}
+
+Write
+\[
+   L_S=\left\{\xi:\ \xi(q)=c q+\sum_{p\in S}\{b_p q\}_p\bmod1
+                   \quad(c\in\R,\ b_p\in\Q_p)\right\}\subset L .
+\]
+These coordinates are unique. Indeed a rational character
+trivial on all rationals in this adelic notation has diagonal
+parameters (with the corresponding signs), and there is a
+missing finite place. More directly, on multiplying a trivial
+representation by an integer to make all $b_p$ integral,
+evaluation at $1$ forces $c$ integral and evaluation at the
+reciprocals of arbitrarily high powers of any prime outside
+$S$ gives $c=0$. Evaluation at powers of the primes of $S$
+then gives each $b_p=0$. The parametrization is a continuous
+injection from a countable union of compact sets and thus
+has Borel image and Borel inverse. This is a rational vector
+subspace of $E_1$.
+
+\begin{lemma}\label{lem:hmtfsptv}
+Let $\nu$ be a finite positive measure on $L$ with
+\[
+             \|d_*\nu-\nu\|_{\rm TV}\to0
+\]
+as $d\in D_S$ tends to one in the real and all the $S$-adic
+topologies. Then $\nu|_{L\setminus L_S}$ is a constant multiple
+of Haar measure.
+\end{lemma}
+\begin{proof}
+Since $L_S$ is invariant we may suppose $\nu(L_S)=0$.
+Fix $q\in\Q\setminus\{0\}$ and $\delta>0$. Average
+$e((d\xi)(q))$ over $d=a/b$ with $|a/b-1|\le\delta$,
+$a\equiv b\bmod M$, where $M$ is a fixed product of powers of
+the primes of $S$, divisible by each of them. Take $0<\delta<1$
+and let $b$ run through a sequence prime to $S$, tending to
+infinity and eventually divisible by every fixed integer prime
+to $S$.
+
+
+For every $\xi\notin L_S$ this average tends to zero.
+Otherwise the geometric sum implies
+$\|(M q\xi)(1/b)\|\ll 1/b$ along a subsequence. Represent
+$M q\xi$ by a real parameter and integral finite coordinates
+as in \hs, Section 1. A further subsequence then gives
+one bounded signed integer representing the finite residues
+modulo $b$. Hence at every prime outside $S$ the finite
+coordinate equals that same integer. Translating by this
+diagonal rational gives $M q\xi\in L_S$, a contradiction.
+Now integrate over $\nu$, using dominated convergence.
+Since the variation error is arbitrarily small when $\delta$
+is small and the prime exponents in $M$ large, the $q$-th
+Fourier coefficient of $\nu$ vanishes. This proves the lemma.
+\end{proof}
+
+Consider a fixed finite number of independent copies of the
+full model conditioned on $\mathcal P_*$. They have the same
+real coordinate $t$. Use the notation $\mathbf X,\mathbf Y$
+for the vectors formed by concatenating their $X_0,Y_0$
+coordinates, of total length $l$. Normalize to an arbitrary
+bounded interval of positive length in $t$. Define the random
+rational subspace
+\[
+       W=\{v\in\Q^l:v\cdot\mathbf Y\in L_S\}.
+\]
+
+\begin{proposition}\label{prop:hmtfsphaar}
+Conditionally on
+\[
+     t,\ \mathbf X,\ W,\ (v\cdot\mathbf Y)_{v\in W},
+\]
+the law of $\mathbf Y$ is Haar on the affine coset in $L^l$
+specified by these linear equations. In particular
+$v\cdot\mathbf Y\in E_1$ implies $v\cdot\mathbf Y\in L_S$
+almost surely, simultaneously for all $v\in\Q^l$.
+\end{proposition}
+
+
+\begin{proof}
+Disintegration over $\mathcal P_*$ commutes with the dilations
+between normalized intervals by their invariance property.
+Thus these act on our copies together by
+$(t,\mathbf X,\mathbf Y)\mapsto(dt,\mathbf X,d\mathbf Y)$.
+Fix the value of $W$, one of countably many, and weight the
+resulting measure by a bounded nonnegative continuous function
+of $t,\mathbf X$ and the real and $S$-adic coordinates of
+$v\cdot\mathbf Y$ for a basis of $W$. For $w\notin W$ the law
+of $w\cdot\mathbf Y$ with this weight satisfies the lemma's
+variation hypothesis. Indeed the change of interval costs a
+vanishing relative symmetric difference and the weight changes
+in $L^1$ by dominated convergence, since the local coordinates
+scale continuously. This law gives no mass to $L_S$, so is
+Haar up to normalization. Varying the weights gives the same
+conditioned on the listed data. Characters of $L^l$ are
+exactly the evaluations of $w\cdot\mathbf Y$ at one for
+$w\in\Q^l$. The coefficients for $w\in W$ are prescribed and
+all others vanish, proving the assertion about the conditional
+law. Finally $E_1$ has Haar measure zero. With the coordinates
+of \hs, Section 1, the integral residues at distinct primes
+are independent uniform. For each prescribed rational, the
+expected reciprocal sum over primes matching it is finite,
+and there are countably many such rationals.
+\end{proof}
+
+It follows by using two conditional copies that the indicator
+$\chi_\alpha$ in Corollary~\ref{cor:hmtfrproj} is unchanged if
+$E_1$ there is replaced by $L_S$. Indeed in almost every fibre
+two draws with difference in $E_1$ have difference in $L_S$
+almost surely. Restricting to any positive-mass $E_1$-coset
+in that fibre shows concentration on a single $L_S$-coset.
+The conclusion uses the full construction with dilation
+covariance. The projection theorem in isolation does not give
+this reduction.
+
+\end{document}

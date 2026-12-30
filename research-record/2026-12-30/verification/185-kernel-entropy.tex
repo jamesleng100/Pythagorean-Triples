@@ -1,0 +1,120 @@
+% Verification worker, 2026-12-30 12:37 UTC.
+% Follows squares-horizontal-entropy-return.tex.
+\section{Conditional spectral classes beyond eigenfunctions}
+\label{sec:hmkernelentropy}
+
+The preceding countability test extends to an entire additive
+kernel step over any affine base $Y$ fixed pointwise by translations.
+Write $X_y$ for its probability fibres and $\sigma_y$ for a
+measurable choice of maximal spectral probabilities for the
+translation actions on $X_y$. For instance, take a weighted sum
+of spectral measures of countably many bounded functions from
+a generating algebra, dense on each fibre, including the
+constant one. Normalize the sum to mass one. Let $\mathcal A$
+be generated over $Y$ by the outputs of kernels with diagonal
+additive spectrum in $E_1$ on $X\times_Y X$. Let $\mathcal P$
+be the Pinsker factor of the dilation action on $X$, and define
+the probability kernel
+\[
+             \tau_z=\E(\sigma_y\mid\mathcal P)(z).
+\]
+Here $z$ denotes the factor point of $\mathcal P$, and $y$
+is read from the point of $X$. The two factors need not be nested.
+
+\begin{corollary}\label{cor:hmkernelentropy}
+Suppose there is a fixed countable list of cosets of $E_1$
+containing all the positive-mass cosets of $\tau_z$ for almost
+every $z$. For every measurable colouring $F$ on $\mathcal A$
+with $k$ colours,
+\[
+    \liminf_{j\to\infty}\liminf_{N\to\infty}
+      \E_{m,n\in I_{N,j}} R_F(m,n)\ \ge\ 1/k^2 .
+\]
+In particular this holds when the dilation Pinsker factor is
+trivial.
+\end{corollary}
+
+\begin{proof}
+Choose countably many measurable representatives $\xi_l(y)$
+meeting every positive-mass coset of $\sigma_y$ for almost
+every $y$. As in Theorem~\ref{thm:hmdent} one can use a common
+sequence of auxiliary uniform draws, then fix the draws by
+Fubini. Project fibrewise onto the individual cosets, using
+the zero projection if the coset is repeated or has zero mass.
+These projections are measurable. Indeed the scalar fibre
+spectral measures on pairs of fixed functions form measurable
+kernels by their Fourier coefficients and polarization, and
+the moving spectral sets are Borel.
+
+For a fixed fibre the subspace for a coset $\xi+E_1$ consists
+precisely of functions $h$ with
+\[
+     \|h\circ T_u-e(\xi(u))h\|_2^2
+         \longrightarrow0\qquad\text{in successive mean}.
+\]
+This follows by twisting the additive representation and
+using \hs, Theorem 4.3 at $u$ in place of $2u$. Rational
+scaling preserves $E_1$. The corresponding spectral projection
+is the successive weak limit of the averages of
+$e(-\xi(u))T_u$, and hence preserves a uniform supremum bound.
+Products of bounded members from two cosets belong to the sum
+coset by the displayed test. Conjugation negates the class.
+These conclusions apply also at $-u$.
+
+The ranges of our countably many projections span
+$L^2(\mathcal A)$ after closure. For the inclusion needed
+below, each allowed kernel belongs on almost every fibre to
+the spectral set $\{(\alpha,\beta):\alpha+\beta\in E_1\}$
+for the two separate translations. Their joint type is
+dominated by $\sigma_y\otimes\sigma_y$, hence Fubini puts
+its first coordinate on the listed cosets. Taking a partial
+inner product gives the same support for its output.
+The closed sum is the $L^2$ space of a factor. Indeed bounded
+vectors in individual listed subspaces span a dense subspace
+of it, their products return to the sum since a nonzero
+product requires a positive-mass coset in that fibre, and
+the constants and conjugates are included. Conversely each
+bounded individual vector $h$ is recovered on its support
+from the output of $h\otimes\bar h$ by dividing by the base
+function $\E(|h|^2\mid Y)$. This kernel has diagonal spectrum
+in $E_1$ by the same fibre test.
+
+
+In the notation of Corollary~\ref{cor:hmdreturn}, approximate
+the row function $A_u$ in successive mean square by finite
+sums of
+\begin{equation}\label{eq:hmkernelexp}
+     h(x)h'(x)e\big((\xi_l(y)-\xi_{l'}(y))(u)\big)
+\end{equation}
+with bounded $h,h'$ from the respective projected subspaces.
+In fact approximate each shifted indicator first by a shifted
+finite sum in $L^2$. Choose the error for the second indicator
+in each product after fixing a supremum bound for the first
+approximation. Then use the fibre test and bounded convergence
+in $y$.
+
+On fibres where $h h'$ is nonzero in $L^2$, so is
+$h\overline{h'}$. Consequently the difference class in
+\eqref{eq:hmkernelexp} has positive $\sigma_y$-mass by the
+product rule. Set the difference character equal to zero on
+all other fibres. This does not change the expression and
+leaves a positive-mass class there as well, by the constant
+vector. Conditionally on $\mathcal P$, every class of positive
+probability for this choice of character then has positive
+$\tau_z$-mass. Indeed the integrand defining that mass is
+positive on the indicated conditional event. This reasoning
+holds for all such classes at once on almost every fibre,
+using one conditional law of $y$ there and the pointwise
+positive-mass property.
+
+Now use Theorem~\ref{thm:hmdent} on the finite approximants.
+Their projections onto $\mathcal P$ reduce in successive mean
+square to finite sums of fixed characters times fixed bounded
+coefficients, up to arbitrarily small error. This is the
+diffuse-part removal, countable truncation and $E_1$ estimate
+of Corollary~\ref{cor:hmdreturn}, justified here by the
+hypothesis on $\tau_z$. Its diagonal estimate applies unchanged
+and gives $1/k^2$ after removing the approximation errors by
+Cauchy--Schwarz.
+\end{proof}
+

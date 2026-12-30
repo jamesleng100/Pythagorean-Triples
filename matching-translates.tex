@@ -46,7 +46,11 @@ why the choice of limits matters. We prove an upper-mean
 result for moving eigencharacters when their differences
 on the sampled translations are asymptotically sums of
 homomorphisms on three linear forms. We also give a lower-mean
-result over compact abelian groups with automorphisms. We rely on the proposed relative
+result over compact abelian groups with automorphisms.
+Finally, at any additive step one can project each row onto
+a factor common to translations and dilations. On this factor
+we prove recurrence if translations fix the base pointwise.
+The initial reduction relies on the proposed relative
 mixing and characteristic factor theorems in \pp{} and \ff.
 \end{abstract}
 
@@ -898,6 +902,382 @@ $4/16+o(1)$ and the two polynomial comparisons at most $2/8$.
 A mismatch costs at least two. Thus the weighted match
 probability has positive successive lower bound, and the
 uniform upper bound on the weights gives the conclusion.
+\end{proof}
+
+% Verification worker, 2026-12-30 12:32 UTC.
+% May follow Section 2 of matching-translates.tex.
+\section{Common kernels at an arbitrary additive step}
+\label{sec:hmjoint}
+
+Here we study one step of the tower over any affine factor $Y$.
+There is no mixing or ergodicity hypothesis. On the relative
+square $X\times_Y X$ let $\Pi$ denote the additive spectral
+projection on $E_1$ and $\Lambda_b$ the pretentious spectral
+projection for the homotheties $T_{b(1-d)}S_d$ about $b\in\Q$,
+acting diagonally. By \hs, Theorem 4.3 applied to this square,
+\begin{equation}\label{eq:hmjointproj}
+       \Pi\Lambda_b=\Lambda_b\Pi=\Pi\Lambda_0,\qquad
+       \Lambda_b\Lambda_{b'}=\Pi\Lambda_0\quad (b\ne b').
+\end{equation}
+A kernel $K$ on this square acts by
+\[
+       Kf(x)=\int K(x,x') f(x')\,d\mu_y(x')
+\]
+for bounded $f$, where $\mu_y$ are the conditional laws over $Y$.
+Write $\mathcal A,\mathcal D_b,\mathcal J$ for the factors
+generated over $Y$ by outputs of the $L^2$ kernels in the ranges
+of $\Pi,\Lambda_b,\Pi\Lambda_0$, respectively. Thus
+$\mathcal A$ is one additive step. Use $P_{\mathcal F}$ for
+conditional expectation onto a factor $\mathcal F$ on $X$.
+
+\begin{theorem}\label{thm:hmjoint}
+The factor $\mathcal J$ is affine invariant. For every $b$
+and distinct $b,b'$,
+\begin{equation}\label{eq:hmjointfactors}
+   P_{\mathcal A}P_{\mathcal D_b}=P_{\mathcal J},\qquad
+   P_{\mathcal D_b}P_{\mathcal D_{b'}}=P_{\mathcal J}.
+\end{equation}
+In particular when $X=\mathcal A$, the centred dilation
+kernel factors all coincide with $\mathcal J$.
+\end{theorem}
+
+\begin{proof}
+The common kernel space in \eqref{eq:hmjointproj} is affine
+invariant because affine conjugation preserves the additive
+spectral condition and permutes the centred dilation conditions.
+Thus its output factor is affine invariant.
+
+We give details for passing from the kernel projections to the
+output factors. For each of the kernel spaces, bounded kernels
+are dense. Indeed membership in the additive spectral space
+is equivalent to mean squared invariance on the grids of
+Theorem~\ref{thm:hmfirst} under translation by $2u$, using
+\hs, Theorem 4.3 and expanding the squared norm. The analogous
+statement for $\Lambda_b$ uses the homothety about $b$ at
+$r=m/n$. Both tests allow bounded truncation. The bounded
+kernels of each space are closed under conjugation, adjoint,
+pointwise multiplication and operator composition over $Y$.
+For the last assertion use equivariance of disintegration and
+\[
+       \|KL\|_{L^2(X\times_Y X)}
+            \le\|K\|_\infty\|L\|_{L^2(X\times_Y X)}
+\]
+and the symmetric bound. Here and below $\|K\|_\infty$ denotes
+the essential supremum of the kernel.
+
+For each such space the linear span of outputs of bounded
+kernels on bounded inputs is dense in the $L^2$ space of its
+factor. To check products of two outputs $Kf,Lg$, consider the
+operator $V$ from $L^2(X\times_Y X)$ to $L^2(X)$ with fibre
+kernel $K(x,x')L(x,x'')$ acting in $(x',x'')$. Then
+$(Kf)(Lg)=V(f\otimes g)$ belongs to the closure of the range
+of $VV^*$. The latter operator has kernel given by the
+pointwise product of the kernels $KK^*$ and $LL^*$, so is
+of the given class. Iteration, using bounded multiplication
+by each successive generator, handles finite products.
+Conjugates and bounded base functions are already included,
+and approximation of kernels in $L^2$ suffices on bounded
+inputs. This proves the density claim.
+
+Let $K,L$ be bounded kernels from the first and second spaces
+of either pair in \eqref{eq:hmjointproj}. Set
+$K'=(1-P_{\mathcal J})K$ as operators. The kernel of
+$P_{\mathcal J}K$ is the conditional expectation of $K$ onto
+$\mathcal J$ in the first variable, keeping the second variable.
+This follows by conditional independence over $Y\subseteq
+\mathcal J$. The conditional expectation commutes with the
+diagonal affine action, so $K'$ is bounded and in the same
+kernel space as $K$. With inner products linear in the first
+variable, Fubini gives
+\[
+   \|L^* K'\|_{L^2(X\times_Y X)}^2
+        =\langle K'K'^*,LL^*\rangle
+        =\langle K'K'^*,\Pi\Lambda_0(LL^*)\rangle=0 .
+\]
+Indeed the second equality uses \eqref{eq:hmjointproj} on
+the two composed kernels. For the last equality the projected
+kernel has outputs in $\mathcal J$ and hence is
+$\mathcal J$-measurable in the first variable. To see this
+directly, applying the corresponding conditional expectation
+does not change the output on any bounded test, which determines
+a kernel by density of rectangle tests. The kernel $K'K'^*$
+has zero conditional expectation in that variable. The density
+claim therefore gives \eqref{eq:hmjointfactors} since both
+factors in either pair contain $\mathcal J$.
+\end{proof}
+
+\subsection*{Projecting whole rows}
+
+Write $r=m/n$, $u=(r-1)/(r+1)$ as before. For bounded
+$\mathcal A$-measurable inputs let
+\[
+       G_{\pm,u}=(f_{\pm,+}\circ T_u)
+                       (f_{\pm,-}\circ T_{-u}) .
+\]
+
+\begin{proposition}\label{prop:hmjointrows}
+In successive mean on the grids, first $N\to\infty$ then
+$j\to\infty$, we have
+\[
+   \left\|\E\!\left(
+        (G_{+,u}\circ S_r)G_{-,u}
+        -\big((P_{\mathcal J}G_{+,u})\circ S_r\big)
+                                  (P_{\mathcal J}G_{-,u})
+                              \ \middle|\ Y\right)\right\|_1
+                          \longrightarrow 0 .
+\]
+Thus if $F$ is a colouring on $\mathcal A$, we can compute
+$R_F(m,n)$ with vanishing successive mean absolute error by
+forming
+\[
+    a_u=P_{\mathcal J}\!\left(
+                \one_{\{F\circ T_u=F\circ T_{-u}\}}\right)
+\]
+and taking $\int (a_u\circ S_r)a_u\,d\mu$.
+\end{proposition}
+
+\begin{proof}
+For bounded $f,g$ with $P_{\mathcal D_0}f=0$ the relative
+pair estimate
+\[
+        \left\|\E\big((f\circ S_r)g\mid Y\big)\right\|_2^2
+                              \longrightarrow0
+              \quad\text{in successive mean}
+\]
+follows by writing the square as a matrix coefficient of
+$f\otimes\bar f$ on $X\times_Y X$. Its projection by
+$\Lambda_0$ is zero, since pairing with a kernel $K$ in that
+space is given, up to conjugation, by pairing $Kf$ with $f$.
+Use \hs, Theorem 4.3 on the square. The same estimate holds
+if the other input is perpendicular, by interchanging $m,n$.
+
+
+Every bounded $\mathcal A$-measurable $f$ gives a family
+$f\circ T_u$ approximable to arbitrary accuracy in successive
+mean square by
+\[
+             \sum_{i=1}^L h_i(x)c_{i,m,n}(y)
+\]
+with fixed bounded $h_i$ and uniformly bounded base coefficients.
+Indeed by the density proof it suffices to consider $f=Kg$
+for an additive kernel and bounded $g$. Then $(Kg)\circ T_u$
+can be replaced by $K(g\circ T_u)$ at vanishing mean square
+cost by the additive invariance of the kernel on the grids.
+Here we use the strong assertion in \hs, Theorem 4.3 for $u$
+itself. Approximate $K$ in $L^2$ by finite sums of bounded
+rectangle functions. Their outputs have the required form.
+The same proof works for $-u$. Products of two families with
+these approximations have the same property. Approximate
+the first while the second has its original bound, then
+approximate the second to an accuracy depending on the
+chosen bound for the first approximation.
+
+The relative pair estimate now allows replacement of each
+$G_{\pm,u}$ by its projection onto $\mathcal D_0$. Indeed
+on the approximants the coefficients pass through the
+projection and can be taken outside the conditional expectation
+over $Y$, after composition with the base dilation when needed.
+Telescope and use the estimate for the finitely many fixed
+functions. The errors in conditional $L^1$ are controlled by
+Cauchy--Schwarz in sample and state. Since $\mathcal A$ is
+affine invariant, Theorem~\ref{thm:hmjoint} gives the displayed
+assertion. For the colouring, change variables by $S_{1-u}$
+and sum over its finitely many colour indicators.
+\end{proof}
+
+This result leaves the dependence of $a_u$ on $u$ inside
+the conditional expectation. In particular it does not replace
+the projection of a product within a row by the product of
+the individual projections.
+
+
+% Verification worker, 2026-12-30 12:35 UTC.
+% Follows 183-horizontal-joint.tex.
+\section{Returns for joint kernels over a fixed translation base}
+\label{sec:hmjointreturn}
+
+Continue with Section~\ref{sec:hmjoint}. Suppose translations
+act trivially on $Y$. There is no restriction on the dilation
+action on that base. The following result applies even when
+the additive spectral classes of the fibres vary over $Y$.
+
+\begin{theorem}\label{thm:hmjointreturn}
+Every finite measurable colouring on $\mathcal J$ satisfies
+the positive successive lower bound \eqref{eq:hmrec}.
+\end{theorem}
+
+\begin{proof}
+Write $X_y$ for the probability fibre with measure $\mu_y$
+and $\beta$ for the law of $y$. Translation by $a\in\Q$ induces
+a unitary $U_a^y$ on $L^2(X_y)$ by pullback. For a finite list
+of bounded joint kernels $K_l$ let
+\[
+      D_a(y)=\sum_l\|(U_a^y-1)K_{l,y}\|_{\rm HS}^2,
+\]
+where the unitary acts on the output of the fibre operator.
+The function is bounded uniformly in $a,y$, say by $C$,
+and $D_{-a}=D_a$. We continue using the grids and successive
+limits of Theorem~\ref{thm:hmfirst}.
+
+\subsection*{Fibre distributions}
+
+For almost every fixed $y$, each of the pairs
+\begin{equation}\label{eq:hmjointangles}
+       (D_u(y),D_{u/r}(y)),\qquad (D_{ru}(y),D_u(y))
+\end{equation}
+converges in distribution to two independent copies of one
+law $\nu_y$ on $[0,C]$. This means convergence against every
+continuous test in the successive limits. The law gives
+positive mass to every neighbourhood of zero, and $D_{a u}(y)$
+has the same limiting law for every fixed nonzero rational $a$.
+
+Indeed write $e_t(\xi)$ for evaluation of an additive character
+in complex notation. There is a finite positive measure
+$\rho_y$ on the additive dual with
+\[
+          D_t(y)=\int |e_t(\xi)-1|^2\,d\rho_y(\xi).
+\]
+Take the sum of spectral measures of the kernels under
+translation in their first variable alone. This measure is
+carried by countably many cosets of $E_1$. To see this,
+the diagonal additive condition on the kernels disintegrates
+over $Y$ since $Y$ is pointwise fixed. This also follows from
+the integral of the fibre spectral measures by uniqueness
+of their Fourier transforms. For a maximal spectral type
+$\sigma$ on $X_y$, the joint spectrum under the two separate
+translations on $X_y^2$ is dominated by $\sigma\otimes\sigma$.
+For each kernel it is concentrated on
+$\{(\xi,\eta):\xi+\eta\in E_1\}$. By Fubini, its first
+marginal is therefore carried by the countably many cosets
+for which the opposite coset has positive $\sigma$-mass.
+
+For these fixed fibres expand mixed moments in
+\eqref{eq:hmjointangles}. By \hs, Corollary 3.3 and
+Theorem 4.3, we have
+\[
+      \lim \E_{m,n} e_u(\xi)e_v(\eta)
+            =\one_{E_1}(\xi)\one_{E_1}(\eta)
+                       \qquad(v=u/r\text{ or }ru).
+\]
+Indeed
+\[
+ u=1-\frac2{r+1},\qquad
+ \frac ur=-\frac1r+\frac2{r+1},\qquad
+ ru=r-2+\frac2{r+1}.
+\]
+In either choice the nonconstant coefficients are all in
+$E_1$ exactly when $\xi,\eta$ both belong to $E_1$. If any
+coefficient is outside, cancellation holds on each fixed grid.
+Otherwise use the strong assertion there for $u$ and
+$(r-1)u$, interchanging $m,n$ as needed. Integrating the
+expanded moments by bounded convergence gives independence
+and the equality of the marginal limits, including invariance
+under fixed rational rescaling since $E_1$ is a rational vector
+space. For successive convergence one can use reverse Fatou
+on bounded absolute errors at the first limit.
+
+To describe the marginal, choose representatives $\xi_i$ of
+the countable cosets carrying $\rho_y$, with masses $w_i$.
+On the product of circles take Haar probability on the closed
+subgroup with annihilator
+\[
+             \{(n_i)\text{ of finite support}:
+                    \textstyle\sum_i n_i\xi_i\in E_1\},
+               \qquad n_i\in\Z .
+\]
+The law of $\sum_i w_i |z_i-1|^2$ on this group has exactly
+the limiting moments just found. The sum converges uniformly,
+so continuity at the identity proves the positive mass claim.
+The moments determine these laws by compactness, and their
+expressions as limits show measurability in $y$. No measurable
+choice of all the representatives is needed.
+
+
+\subsection*{A weight preserving both marginal bounds}
+
+Fix a nonnegative Lipschitz function $\rho\le1$ on $[0,C]$
+supported in a small neighbourhood of zero and positive at
+zero. Put
+\[
+           c(y)=\int \rho\,d\nu_y>0 .
+\]
+For $z=S_r y$ the pullback $V_{r,y}:L^2(X_z)\to L^2(X_y)$
+satisfies $V_{r,y} U_t^z=U_{t/r}^y V_{r,y}$. Set
+\[
+     b_r(y)=\sum_l
+       \|V_{r,y}K_{l,z}V_{r,y}^{-1}-K_{l,y}\|_{\rm HS}.
+\]
+Its integral tends to zero in successive mean since every
+kernel has pretentious dilation spectrum on the relative square.
+The operator identity and the triangle inequality give
+\[
+        |D_t(z)-D_{t/r}(y)|\ll b_r(y)
+                             \qquad(t\in\Q).
+\]
+The implied constant uses only the kernel bounds. Also
+$|c(z)-c(y)|\ll_\rho b_r(y)$. Indeed for each fixed $r$ use
+the inequality on an independent grid variable $t$ of the form
+$u$, then take its successive limits by rational rescaling.
+These assertions hold simultaneously for all $r\in D$ by
+countability.
+
+For fixed $\delta>0$ write $c_\delta=\max(c,\delta)$ and use
+the weight
+\[
+       W=\frac{\rho(D_u(y))\rho(D_u(z))}
+                         {c_\delta(y)c_\delta(z)} .
+\]
+For every fixed bounded measurable $h$ on $Y$, both
+\[
+   \E_{m,n}\int W h(y)\,d\beta(y),\qquad
+   \E_{m,n}\int W h(z)\,d\beta(y)
+\]
+converge in successive limits to
+\begin{equation}\label{eq:hmjointmass}
+         \int h(y)\left(\frac{c(y)}{c_\delta(y)}\right)^2
+                                                      d\beta(y).
+\end{equation}
+For the first assertion replace $D_u(z)$ by $D_{u/r}(y)$
+and $c_\delta(z)$ by $c_\delta(y)$, at vanishing cost. Apply
+the first pair in \eqref{eq:hmjointangles} and integrate in
+$y$. For the second, change variables to $z$, replace $D_u(y)$
+by $D_{ru}(z)$ and use the second pair. In particular the
+limiting density in either marginal is bounded by one, and
+we can make the limiting total mass greater than $3/4$ by
+taking $\delta$ small.
+
+
+\subsection*{Colourings}
+
+Approximate all colour indicators in total $L^1$ error
+less than $1/16$ by finite sums of outputs $K_l g_l$ with
+bounded joint kernels and bounded $g_l$, using the density
+argument in Theorem~\ref{thm:hmjoint}. Make the support of
+$\rho$ small enough that
+\[
+             2\sqrt{D}\sum_l\|g_l\|_\infty<1/8
+                 \quad\text{for }D\text{ in its support},
+\]
+counting each summand separately. Use the preceding weight
+with these choices and then choose $\delta$ for the stated
+mass bound.
+
+After changing variables by $S_{1-u}$ the two starting
+points of the rows are $x,S_r x$ over $y,z$. On a fibre
+over $y$, the total $L^1$ difference of the approximants at
+$T_u x,T_{-u}x$ is at most
+$2\sqrt{D_u(y)}\sum_l\|g_l\|_\infty$ by the definition of
+$D_u$. The analogous estimate holds over $z$. Hence on
+the support of the weight the two comparisons cost at most
+$2/8$ together after fibre integration, multiplied by the
+total weighted mass. The errors from approximating the
+indicators at the four points cost at most $4/16+o(1)$
+in weighted mean by \eqref{eq:hmjointmass}. Indeed the
+conditional laws on the fibres are preserved by translations
+and transported by the dilations. A failed match costs at
+least two in the sum of indicator differences. The weighted
+match probability therefore has a positive successive lower
+bound, and $W\le\delta^{-2}$ proves the theorem.
 \end{proof}
 
 \end{document}
