@@ -1,0 +1,268 @@
+% Verification worker, 2026-12-30 07:02 UTC. Follows #89.
+\subsection{A graph with a shared leg variable}
+
+Use an arbitrarily large graph $G$ as in
+Lemma~\ref{lem:scalargraph} and remove four $Y$-edges
+at pairwise distances greater than $100$. The remaining
+ordinary graph is connected. Its minimum degree is two,
+so a small component on at most twenty vertices would
+contradict the girth, and the deletion property excludes
+two larger components. The eight exposed vertices are
+mutually at distance greater than $100$ in this graph,
+also for the ends of a single removed edge by girth.
+Label the eight vertices by the binary triples $\epsilon$,
+matching their bipartite signs with $\sigma_\epsilon$.
+We use ordinary roots $x,y,z$ on the remaining edges
+of the respective colours, and one more root $w$ shared
+by all exposed vertices. At the vertex labelled by
+$\epsilon$ put $y=a_\epsilon w$, with the positive
+integers of Lemma~\ref{lem:torsionmultipliers}. Impose
+$x^2+y^2=z^2$ at every vertex.
+
+\begin{lemma}\label{lem:torsiongraphcoupling}
+For every $F\subset\Theta$ of positive $\mu_\Theta$-measure
+and every finite-order $\gamma\notin\mathscr P$, one can
+choose fixed multipliers satisfying
+\eqref{eq:torsionmultiplieridentity} and a probability
+on solutions of these equations at all places, with
+positive real roots and nonzero roots everywhere, such
+that all vertex slopes belong to $F$ almost surely and
+each individual slope law is absolutely continuous
+relative to $\mu_\Theta$.
+\end{lemma}
+
+\begin{proof}
+We verify the changes needed in
+Sections~\ref{sec:scalarlocal} and~\ref{sec:scalarcoupling}.
+The ordinary squared variables are denoted by $X,Y,Z$
+according to colour and we put $W=w^2$. At an exposed
+vertex use $Y=a_\epsilon^2W$ in the linear equation
+$X+Y=Z$. The signed row sum is zero by
+\eqref{eq:torsionmultiplieridentity}.
+
+An ordinary spanning tree therefore solves the equations
+integrally in terms of the other variables, also over
+$\mathbb Z_p$ with full reduction modulo $p$.
+
+\paragraph{Local independence.}
+At an odd prime $p$, shorten each row with
+$p\mid a_\epsilon$ by identifying its $X,Z$ variables
+and deleting the row. Keep $W$ even if it is now a
+free variable. On the shortened space of solutions the
+coordinates are nonzero and pairwise nonproportional as
+linear forms. Moreover parts 1 and 2 of
+Lemma~\ref{lem:graphlocal} hold, including the option of
+setting $W$ to zero. In particular one or two nonzero
+proportions at distinct remaining stars can be prescribed,
+or one variable set to zero with one optional further
+nonincident prescription. Each operation has rank one
+and each conclusion about linear forms persists after
+the required identifications.
+
+Here are the details for this modified graph. A row-space
+relation supported on at most sixteen variables before
+shortening has a representation by at most twenty rows.
+Indeed delete the four chosen edges and all ordinary edges
+in the support. The row multipliers agree on the large
+component and may be set to zero there using the signed
+row convention and the zero sum. The deletion property
+gives the assertion. For any set of at most fifty original
+rows the incident stars form a forest. Without $W$ this
+follows from girth. Attaching $W$ to up to eight distant
+vertices preserves the assertion by their separation.
+Initial shortening amounts to contracting the two incident
+edges of each shortened row.
+
+To check a relation on one or two coordinates after the
+operations, use one original representative for each,
+moving the equations for prescriptions and for the
+possible zero to the other side. This uses at most
+sixteen original variables. All new identifications
+are consequences of those equations and the rows.
+The resulting test can thus be carried out on the forest
+of at most twenty representing rows, up to eight initially
+shortened rows, at most two prescribed stars and at most
+eight stars incident to a zero.
+
+Delete the zero variable if present, merging the two
+remaining neighbours at each incident star, and merge
+the neighbours of each prescribed star in the given
+proportions. Remove all stars used for merging. This
+leaves a forest in which every remaining row has three
+distinct neighbours with nonzero entries. A nonempty
+combination of $k$ such rows has at least $k+2$ leaf
+variables with nonzero coefficients, so cannot give the
+proposed relation. This proves the assertion about the
+forms. Before imposing each prescription its row still
+has two independent variables, since no two of its nodes
+have been merged by the previous operations, by the same
+forest argument. This proves the rank assertions.
+
+\paragraph{Marginals at large primes.}
+Call $p$ regular when $p$ divides none of the multipliers.
+For all sufficiently large $p$, with threshold depending
+only on $G$, we construct solutions at $p$ with vertex
+densities $D_v$ relative to the projective law $\mu_p$.
+At every regular prime these have
+\[
+       D_v\ll_G 1,\qquad
+                \int D_v^2\,d\mu_p=1+O_G(p^{-2}).
+\]
+At an irregular prime they have
+\[
+       D_v\ll_G 1,\qquad
+                \int D_v^2\,d\mu_p=1+O_G(p^{-1})
+\]
+except at the exposed vertices with $p\mid a_\epsilon$,
+where $D_v\ll_G p$.
+
+Indeed, begin with the solution law uniform on the nonzero
+square values of every variable modulo $p$, choosing
+independent signs on original variables, using just one
+sign for $w$. Shortened $X,Z$ variables retain separate
+signs. At a remaining star the one-star count
+\eqref{eq:graphcount} gives density $1+O_G(p^{-1/2})$
+relative to the uniform law on the projective classes
+with all three entries nonzero. The same holds for
+any two such stars jointly. As before each prescription
+costs one linear constraint and removes two variables
+from the square test.
+
+Even two exposed stars share just one variable, so
+both have four independent equiprobable projective sign
+choices when considered together. The one-star and
+two-star estimates are uniform since the preceding
+rank arguments did not require separation of the
+nonzero coefficients modulo $p$.
+
+At regular primes apply the same correction of the
+all-unit probability as in
+Lemma~\ref{lem:graphlocalprob}, subtracting the sum of
+the individual density errors from the weight one and
+normalizing. Each error has conditional mean $O_G(1/p)$
+given the residue at a different vertex, by the pair
+estimate. Thus the corrected individual density on
+the all-unit classes is $1+O_G(1/p)$.
+Give mass $2/p$ to the alternative of setting each one
+leg variable to zero, and likewise for each $Z$ variable
+when $p\equiv1\bmod4$. This list contains the alternative
+$W=0$ just once. In that alternative the eight exposed
+stars have $X=Z$ simultaneously. All required proportionalities
+are by squares, and the one-zero and optional extra
+prescription estimates above give existence and bounded
+marginal density on nonincident stars by
+\eqref{eq:graphcount}. At each incident star independently
+chosen original signs give equal probabilities to the
+two residue classes for the indicated zero.
+
+Use the same lifts as in Lemma~\ref{lem:graphlocalprob}.
+Off a zero choose uniform digits in the linear space
+and lift unit roots with their chosen signs. For a zero
+first prescribe the root with valuation one and independent
+uniform unit, then lift the remaining variables by conditional
+Haar. At each incident star a nonvanishing squared variable
+and the vanishing one are independent linear coordinates
+modulo $p$, so the ratio of roots used as a local coordinate
+has valuation one and uniform unit. This also works at every
+star incident to $W=0$ since $a_\epsilon$ is a unit.
+At each nonincident star the corresponding two coordinates
+remain independent after fixing the zero, by the local
+independence assertion. Thus the projective higher digits
+are uniform there.
+
+At a regular prime every allowed zero class therefore
+has mass $1/p$ and is uniform subject to valuation one.
+As in that lemma this gives total squared error
+$O_G(p^{-2})$. The density on the other classes is
+$1+O_G(1/p)$ including the $O_G(1/p)$ total weight
+of the extra alternatives. This proves the regular
+estimates.
+
+At an irregular prime use only the initial all-unit
+law in the original variables, with uniform lifts. The
+$O_G(p^{-1/2})$ error at remaining stars and omission
+of classes of mass $O(1/p)$ give the asserted second
+moment there. At a shortened star use the ratio of $w$
+and the $Z$ root before multiplying by $a_\epsilon$.
+Its unit density is bounded because $W,Z$ are independent
+coordinates before the square restrictions, which cost
+a bounded factor, and the higher digits are uniform.
+The multiplier is squarefree, so this gives a
+valuation-one coordinate with density $O_G(p)$ relative
+to the full projective law. This proves all marginal
+bounds.
+
+\paragraph{Simultaneous success.}
+Choose a small $\eta>0$ depending only on $G$ and $m$.
+As in the proof of Theorem~\ref{thm:graphcouple}, take
+a cylinder $B_0$ imposing conditions on the real slope and
+all places through $P$ for which
+$\mu_\Theta(F\mid B_0)>1-\eta$, with $P$ above the local
+threshold and at least twenty. Use the same regular charts
+there. Choose $M$ sufficiently divisible at these primes
+and $\delta$ sufficiently small. Lemma~\ref{lem:torsionmultipliers}
+supplies the finite law of multipliers. At each place in
+the cylinder absorb $a_{000}$ into $w$, so the remaining
+coefficients $a_\epsilon/a_{000}$ are as close to one as
+required.
+
+At equal coefficients use the same slope $u$ at all
+vertices, setting ordinary roots to $s(u),t(u),1$ and the
+rescaled common root to $t(u)$. Keep the common root and
+all ordinary non-tree values fixed and solve the tree for
+the perturbed coefficients. This works by the signed
+identity in \eqref{eq:torsionmultiplieridentity}. Each
+squared value is its original value plus a linear
+combination of $\big((a_\epsilon/a_{000})^2-1\big)t(u)^2$
+with fixed coefficients. Take the close branches of the
+square roots. The slope maps therefore have exactly the
+same regularity as in Theorem~\ref{thm:graphcouple}.
+On each specified $p$-adic ball they are bijective
+isometries, because the displacement from the identity
+has Lipschitz constant less than one and lands in the
+difference ball. On the middle half of the specified real
+interval they take values inside the interval with derivative
+at least $1/2$, with all roots positive. Independent
+uniform inputs on the balls and the middle half consequently
+give individual slope densities bounded by four relative
+to the specified cylinder law.
+
+Outside these places take the above local laws independently
+for the chosen multipliers. At any vertex except an exposed
+one all the product densities have uniformly bounded
+$L^2$ norm relative to $\mu_\Theta(\cdot\mid B_0)$, since
+the regular squared errors are summable and the number
+of irregular primes is $O_m(1)$. At the exposed vertex
+labelled by $\epsilon$ the same holds after omitting the
+prime factors of $a_\epsilon$. These infinite product
+density assertions follow by the finite-product martingale
+bound.
+
+
+Take two independent draws of the multipliers. At the
+exposed vertex under consideration the inner product
+of their two densities is at most
+\[
+                         C_{G,m}\gcd(a_\epsilon,a'_\epsilon).
+\]
+Indeed at a common exceptional prime use the $O_G(p)$
+bound on one density and mass one on the other. At a
+prime exceptional in just one copy use the bounded density
+of the other. The number of such primes is bounded, and
+elsewhere use Cauchy--Schwarz. Now
+\[
+ \mathbb E\gcd(a_\epsilon,a'_\epsilon)
+      \le\sum_{d\ge1}d\,\Pr(d\mid a_\epsilon)^2
+      \ll_m\sum_{d\ge1}\Pr(d\mid a_\epsilon)\ll_m1 ,
+\]
+by the divisor estimate and the bounded number of divisors
+from squarefreeness and item 3 of
+Lemma~\ref{lem:torsionmultipliers}. The mixed density has
+bounded $L^2$ norm at every vertex. Consequently the chance
+that some vertex misses $F$ is $O_{G,m}(\sqrt\eta)$.
+Choose $\eta$ sufficiently small, fix one tuple of multipliers
+with positive probability of simultaneous success and
+condition on that event. The individual slope laws remain
+absolutely continuous. This proves the lemma.
+\end{proof}
+

@@ -1,6 +1,6 @@
 # Files saved on 2026-12-30 UTC
 
-The 210 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
+The 218 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
 Each directory identifies the research role. The two retrospective notes concern the previous day.
 
 ## 02:00 UTC
@@ -237,4 +237,17 @@ Each directory identifies the research role. The two retrospective notes concern
 | 06:55:45 | [`simplification/squares-height-bridge-application.tex`](simplification/squares-height-bridge-application.tex) | 5532 |
 | 06:56:01 | [`lead/torsion-plan.md`](lead/torsion-plan.md) | 9888 |
 | 06:56:51 | [`simplification/README.md`](simplification/README.md) | 21276 |
+| 06:59:11 | [`verification/87-torsion-plan-audit.md`](verification/87-torsion-plan-audit.md) | 8159 |
+
+## 07:00 UTC
+
+| Last save | File | Bytes |
+| --- | --- | ---: |
+| 07:00:29 | [`verification/88-torsion-reduction.tex`](verification/88-torsion-reduction.tex) | 8405 |
+| 07:00:43 | [`lead/scalar-product-additive.tex`](lead/scalar-product-additive.tex) | 15328 |
+| 07:02:25 | [`verification/89-torsion-multipliers.tex`](verification/89-torsion-multipliers.tex) | 11780 |
+| 07:03:38 | [`simplification/squares-height-flow.tex`](simplification/squares-height-flow.tex) | 14018 |
+| 07:04:28 | [`verification/90-torsion-coupling.tex`](verification/90-torsion-coupling.tex) | 12167 |
+| 07:04:54 | [`verification/91-torsion-conclusion.tex`](verification/91-torsion-conclusion.tex) | 2747 |
+| 07:06:13 | [`lead/scalar-kernel-descent.tex`](lead/scalar-kernel-descent.tex) | 20120 |
 

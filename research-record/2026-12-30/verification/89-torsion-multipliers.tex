@@ -1,0 +1,273 @@
+% Verification worker, 2026-12-30 07:00 UTC. Follows #88.
+\subsection{Eight rational multipliers}
+
+Write $\epsilon=(\epsilon_1,\epsilon_2,\epsilon_3)\in\{0,1\}^3$
+and $\sigma_\epsilon=(-1)^{\epsilon_1+\epsilon_2+\epsilon_3}$.
+The following elementary construction gives the multipliers
+for the graph. Its divisor estimate controls the local
+slope densities at the primes of the multipliers.
+
+\begin{lemma}\label{lem:torsionmultipliers}
+Let $\gamma\notin\mathscr P$ have finite order $m$.
+For every $P\ge20$, every modulus $M$ supported on the
+primes through $P$ and divisible by all of them, and every
+$\delta>0$, there is a finitely supported probability law
+of eight positive squarefree integers $a_\epsilon$ such that
+\begin{enumerate}
+\item all are congruent to one another and invertible modulo
+$M$, and $|a_\epsilon/a_{\epsilon'}-1|<\delta$ for every
+pair of indices,
+\item
+\begin{equation}\label{eq:torsionmultiplieridentity}
+ \sum_\epsilon\sigma_\epsilon a_\epsilon^2=0,\qquad
+ \sum_\epsilon\sigma_\epsilon a_\epsilon^2
+                                      \overline{\gamma(a_\epsilon)}
+                                     \ne0 ,
+\end{equation}
+\item for each index, the number of prime factors of
+$a_\epsilon$ is $O_m(1)$, and for every integer $d\ge1$
+\[
+                        \Pr(d\mid a_\epsilon)\ll_m 1/d .
+\]
+\end{enumerate}
+The constants are independent of $P,M,\delta$.
+\end{lemma}
+
+\begin{proof}
+First choose a finitely supported pair $(a,b)$, both
+squarefree, invertible and congruent to each other modulo
+$M$, with $\gamma(a)\ne\gamma(b)$ and $a/b$ arbitrarily
+close to one. We require the divisor bounds of item 3
+for both.
+
+
+In a given invertible residue class modulo $M$, call a
+value of $\gamma$ frequent if the primes there taking
+that value have divergent reciprocal sum. Every class
+has such a value by the prime number theorem in
+progressions. If some class has two frequent values, take
+$A,B$ to be independent primes in that class with those two
+values. Otherwise the function of the residue class given
+by the unique frequent value cannot be multiplicative.
+Indeed that would make $\gamma$ agree with a Dirichlet
+character outside primes of finite reciprocal sum, contrary
+to $\gamma\notin\mathscr P$. Choose residue classes $r,s$
+witnessing failure of multiplicativity. Take $A$ the product
+of independent primes in the classes $r,s$ with their
+frequent values and $B$ a prime in $rs$ with its frequent
+value. In either case use disjoint finite supports above
+$P$ and draw each prime with weights proportional to its
+reciprocal on a set of reciprocal sum at least one.
+Thus $A\equiv B\bmod M$, $\gamma(A)\ne\gamma(B)$,
+and each individual prime has mass at most its reciprocal.
+
+Conditional on these values put $c=(B/A)^{1/m}\ne1$.
+Take $m$ independent pairs $(p_i,q_i)$ of large primes
+$1\bmod M$, with pairwise disjoint ranges also disjoint
+from the earlier primes. Each ratio $p_i/q_i$ can be
+made as close to $c$ as desired while ensuring that
+$(\gamma(p_i),\gamma(q_i))$ is the same fixed pair
+for every $i$ and that every individual prime, even
+conditionally on $A,B$, has mass at most its reciprocal.
+Here is the construction. Use a fixed small $\eta>0$ and
+for large integers $l$ the intervals
+\[
+         c[2^l,(1+\eta)2^l),\qquad [2^l,(1+\eta)2^l) .
+\]
+Take $\eta$ small enough for the ratio requirement and
+for disjointness within a pair.
+
+Keep a fixed arithmetic progression of $l$ with sufficiently
+large spacing for both intervals to be disjoint from those
+at every other retained scale. In each take a most numerous
+value of $\gamma$ among the primes $1\bmod M$. By the
+prime number theorem in progressions there are
+$\gg_{c,\eta,M,m}2^l/l$ such primes in each interval.
+One pair of values persists along a set of scales with
+$\sum 1/l=\infty$. Use disjoint finite subsets for the
+$m$ draws, choosing a scale with weights proportional to
+$1/l$ and then drawing a uniform prime in each selected class.
+Taking the normalizing sums large enough proves the claimed
+individual bounds.
+
+Set
+\[
+              a=A\prod_{i=1}^m p_i,\qquad b=B\prod_{i=1}^m q_i .
+\]
+The common phase pair contributes one on each side and
+the products give the required approximation to $a/b=1$.
+For the divisor bound assign the distinct prime factors
+of a squarefree $d$ to slots on one side. Conditional on
+the initial choices the later slots on this side are
+independent, so each assignment costs at most $1/d$
+after averaging over the independent initial slots.
+There are boundedly many assignments in terms of $m$,
+since each side has at most $m+2$ slots. A nonsquarefree
+$d$ cannot divide either side.
+
+\paragraph{The cube of linear forms.}
+For each fixed pair $a,b$ take positive integers $l,x,y$ and
+put
+\[
+       a_\epsilon=c_{\epsilon_1}l+\epsilon_2 x+\epsilon_3 y,
+                     \qquad c_0=a,\quad c_1=b .
+\]
+Use $l\equiv1\bmod M$ and $x,y\equiv0\bmod M$.
+In a box $X<l\le2X$, $\eta'X<x,y\le2\eta'X$
+take $\eta'>0$ so small, and in the previous step take
+$a/b$ so close to one, that item 1 holds.
+
+The first equality of \eqref{eq:torsionmultiplieridentity}
+is automatic since a third difference of a quadratic
+polynomial is zero.
+
+The second assertion fails on at most $O_{a,b,\eta',m}(X^2)$
+tuples. In fact fix any of the finitely many possible
+phase assignments $v_\epsilon=\overline{\gamma(a_\epsilon)}$.
+We have $v_{000}\ne v_{100}$. In the quadratic polynomial
+$\sum_\epsilon\sigma_\epsilon v_\epsilon a_\epsilon^2$,
+identity of the coefficients of $xy,x^2,y^2$ with zero would
+give $v_{0jk}=v_{1jk}$ for $(j,k)\ne(0,0)$.
+The $lx,ly$ coefficients would then make these six values
+equal to one common $v$, as $a\ne b$. Finally the $l^2$
+coefficient would require
+\[
+                 a^2 v_{000}-b^2 v_{100}=(a^2-b^2)v .
+\]
+The modulus of the left side strictly exceeds $|a^2-b^2|$
+since the unit phases differ. Hence each polynomial is
+nonzero, giving the count by the elementary root bound in
+a box, by induction on the number of variables.
+
+\paragraph{A sieve with fixed coefficients.}
+The seven forms now of interest are $l$ and the six
+$a_\epsilon$ with $(\epsilon_2,\epsilon_3)\ne(0,0)$.
+They are primitive integer linear forms, pairwise
+nonproportional. In the remainder of this paragraph and
+the next, constants can depend on all the fixed choices.
+For some absolute $\theta>0$, the number of tuples with
+all seven values free of prime factors through $X^\theta$
+is
+\begin{equation}\label{eq:torsionrough}
+                     \gg X^3/(\log X)^7 .
+\end{equation}
+Moreover for any one of the seven forms $f$, the number
+of these tuples with $f=n$ is
+\begin{equation}\label{eq:torsionslice}
+                     \ll X^2/(\log X)^6
+\end{equation}
+uniformly in $n$.
+
+
+For \eqref{eq:torsionrough} mark a prime $P<p\le X^\theta$
+if one of the forms vanishes modulo $p$. Primes through
+$P$ are already excluded by the progression. The model
+mark probabilities are at most $7/p$, and $7/p+O(1/p^2)$
+off finitely many primes by distinctness of the seven
+hyperplanes there. For \eqref{eq:torsionslice} we may
+assume $n$ is free of primes through $X^\theta$.
+Parametrize the integral slice by eliminating a variable
+of coefficient one, and enlarge the other two variables
+to a box of side $O(X)$, dropping the progression for
+this upper bound. Sieve the six remaining forms at primes above $P$. Outside
+a fixed finite set of primes their restrictions are six
+distinct nonconstant affine forms up to proportionality
+of their equations. Indeed before restriction the original
+homogeneous forms are pairwise nonproportional modulo
+such a prime. Two proportional restrictions would imply
+that a homogeneous linear combination vanishes on
+$f=n\bmod p$, which spans the whole space since $p\nmid n$.
+The model probabilities for this upper sieve are therefore
+$6/p+O(1/p^2)$, uniformly in $n$.
+
+Here are elementary bounds for the two sieves. In either
+box the normalized count of simultaneous marks for a
+squarefree product $d$ differs by $O(d/X)$ from the
+independent residue model, by reduction modulo $d$.
+The fixed progression in the first count has modulus prime
+to $d$. Use blocks
+$(X^{\theta/2^{j+1}},X^{\theta/2^j}]$, omitting the
+excluded primes. Write $w_p$ for the model probabilities.
+By the reciprocal prime estimate the sum of $w_p$ in each
+block is bounded by an absolute constant $C$. If $N_j$
+is the number of marks, put
+\[
+   r_j=2(r+j),\quad
+   U_j=\sum_{k=0}^{r_j}(-1)^k\binom{N_j}k,\qquad
+   D_j=\binom{N_j}{r_j+1}.
+\]
+
+We have $0\le U_j-{\bf1}_{N_j=0}\le D_j$. Hence the
+no-mark indicator lies between $\prod_j U_j$ and
+\[
+                 \prod_j U_j-\sum_j D_j\prod_{i\ne j}U_i .
+\]
+In the independent model each block has no-mark probability
+at least $e^{-2C}$, and
+$\mathbb E D_j\le C^{r_j+1}/(r_j+1)!$. Choose $r$ an
+absolute integer making the sum of these latter bounds
+smaller than $e^{-2C}/2$. The two model expectations are
+then bounded above and below by absolute constant multiples
+of $\prod_p(1-w_p)$ by independence, the latter product
+having order $(\log X)^{-7}$ or $(\log X)^{-6}$,
+respectively, by Mertens' theorem. Take $\theta>0$
+so small that $\theta\sum_{j\ge0}(r_j+1)2^{-j}<1/4$.
+Expanding either bound uses only $d\le X^{1/4}$, with
+each subset occurring at most once, so the total
+normalized comparison error is $O(X^{-1/2})$. This
+proves both estimates. The same upper sieve in one
+dimension bounds the number of integers up to $Y$ with
+all prime divisors greater than $Y^\theta$ by
+$O(Y/\log Y)$ for $Y\ge2$, omitting the small primes
+in the upper sieve.
+
+Discard tuples violating
+\eqref{eq:torsionmultiplieridentity} and those for which
+any of the seven values is not squarefree. The latter
+cost $O(X^2\sum_{p>X^\theta}X/p^2)=O(X^{3-\theta})$,
+by counting possible nonzero multiples of $p^2$ up to
+a fixed multiple of $X$ and using the trivial $O(X^2)$
+bound on a slice. Thus \eqref{eq:torsionrough} still
+holds. For sufficiently large $X$ all prime factors of
+the seven values exceed $a,b,P$, and the number in each
+value is bounded by $2/\theta$.
+
+
+\paragraph{Removing dependence of the divisor bound on the coefficients.}
+Take uniform tuples among the retained ones at each dyadic
+scale $X=2^j$. Fix one of the seven forms $f$ and choose
+$C_1$ with $f\le C_1 X$ throughout the box. By
+\eqref{eq:torsionrough} and \eqref{eq:torsionslice} the mass
+of any value is $O(\log X/X)$. For $d>1$ divisibility
+by $d$ requires $X^\theta\le d\le C_1X$. Possible values
+are $d$ and $dh$ with $h>1$ having no prime factors
+through $X^\theta$. The latter case requires
+$Y=C_1X/d\ge X^\theta$ and $Y\le X$ for large $X$.
+The one-dimensional upper bound just proved gives
+$O(Y/\log Y)=O(X/(d\log X))$ possibilities. Thus at this
+scale
+\[
+     \Pr(d\mid f)\le C_2\,{\bf1}_{X^\theta\le d\le C_1X}
+                           \left(\frac{\log X}{X}+\frac1d\right)
+\]
+with $C_2$ independent of $j,d$.
+
+Mix finitely many sufficiently large scales with weights
+proportional to $1/j$. Before normalization the displayed
+bound sums to $O(1/d)$ uniformly in $d>1$. Indeed the
+first term sums geometrically for $2^j\ge d/C_1$ and
+in the second term the admissible $j$ lie between
+$\log_2(d/C_1)$ and $\theta^{-1}\log_2 d$, with bounded
+reciprocal sum after the fixed initial cutoff. Take the
+normalizing sum arbitrarily large to obtain
+$\Pr(d\mid f)\le 1/d$ simultaneously for all seven $f$,
+conditionally on $a,b$. This removes every dependence
+of the bound on the fixed choices.
+
+The two remaining expressions $a l,b l$ satisfy item 3 by
+splitting the required divisor between the two factors
+and using first the conditional estimate on $l$ and then
+the earlier bound on $a,b$. There are only $O_m(1)$
+splits to consider by squarefreeness and the bound on
+the number of prime factors. This proves the lemma.
+\end{proof}
