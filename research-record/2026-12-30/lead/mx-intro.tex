@@ -1,0 +1,100 @@
+% 2026-12-30. Rational slopes and higher relative mixing.
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype}
+\usepackage{enumitem,xcolor,hyperref}
+\definecolor{deepblue}{HTML}{184975}
+\hypersetup{colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+ pdftitle={Rational slopes and higher relative mixing}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ac}{\operatorname{acl}}
+\newcommand{\calR}{\mathsf R}
+\newcommand{\calC}{\mathsf C}
+\newcommand{\calS}{\mathsf S}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calQ}{\mathcal Q}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\nb}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/e931a29c5871e5674fba208b291543d3196561d8/pythagorean-triples.pdf}{[N]}}
+\newcommand{\hs}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/e931a29c5871e5674fba208b291543d3196561d8/hyperbola.pdf}{[H]}}
+\newcommand{\af}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/6b4d1510a1044b06bc35e2671b61378ef3d55336/rational-fields.pdf}{[F]}}
+\newcommand{\opai}{\href{https://github.com/openai/math/tree/main/preprints/Rokhlins-multiple-mixing-problem-for-one-transformation-September-23-2026}{[O]}}
+\title{Rational slopes and higher relative mixing}
+\author{Research draft prepared with OpenAI Codex}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We propose an all-orders mixing theorem for additive actions
+of the rationals at rational functions of $m/n$ with rational
+poles. We assume a spectral condition on one factor and allow
+the other inputs on arbitrary extensions. The proof gives a
+relative inverse statement for general countable abelian
+groups. A failure at the first order beyond relative mixing
+gives equations in countable abelian groups over the original
+base, with compact ambiguity in their transport. The draft
+uses the operator square from the work on Rokhlin's problem
+and two arithmetic companion proofs. It awaits independent
+verification.
+\end{abstract}
+
+\section{Rational slopes}
+
+Write $T_q f=f\circ T_q$ for a probability-preserving action.
+All probability systems are standard. In
+$L=\widehat{(\Q,+)}$ use the Borel subgroup $E_1$ of \hs,
+(1). Thus $\xi(1/n)=\exp(2\pi i(c+b_n)/n)$ with
+$c\in[0,1)$ and coherent residues $b_n$. Membership means
+there is a rational $r$ such that $b_p\equiv r\bmod p$ outside
+a set of primes of finite reciprocal sum, ignoring denominator
+primes.
+
+\begin{theorem}\label{thm:mxmain}
+Let $X$ be a probability-preserving $(\Q,+)$-system.
+Suppose that on $L^2_0(X)$ every spectral measure gives
+measure zero to every coset of $E_1$. Let
+$P_1,\ldots,P_k\in\Q(t)$ have only rational poles, including
+possibly infinity, with all differences $P_i-P_j$ nonconstant
+for $i\ne j$. Then for bounded $f_i$ on $X$,
+\begin{equation}\label{eq:mxmain}
+ \lim_{N\to\infty}\E_{m,n\le N}
+ \left|\int_X\prod_i T_{P_i(m/n)}f_i
+                      -\prod_i\int_X f_i\right|=0.
+\end{equation}
+Omit the poles. More generally, let $Y$ have factors $X,U$
+independent of one another. Take bounded $f_i$ on $Y$ with
+one $f_i$ a centred function on $X$. Then
+\[
+ \lim_{N\to\infty}\E_{m,n\le N}
+     \left\|\E\left(\prod_i T_{P_i(m/n)} f_i
+                                     \,\middle|\, U\right)\right\|_1=0.
+\]
+\end{theorem}
+
+We explain how this goes beyond a one-variable polynomial
+exhaustion. Several different denominators may occur. Even
+$1/t$ and $1/(1+t)$ together with $t$ cannot all be made
+polynomial in one fractional linear coordinate. The arithmetic
+inputs are scalar cancellation in \hs, Corollary 3.3, and the
+module theorem \af, Theorem 5.1. The ergodic argument below
+uses the operator square of \opai, Section 4, in the version
+proved in \nb, Proposition 8.1. Sections 9, 47, 48 and 59
+of \nb\ treat representations, projection to the original
+fibres, actual equations and grouped positions for specific
+multiplicative averages. Two changes matter here. We build a
+tower using partners on extensions at \emph{all} smaller
+orders. We also descend partners that need not project
+nontrivially on the original space.

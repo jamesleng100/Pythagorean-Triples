@@ -1,0 +1,105 @@
+% 2026-12-30. Towers via tests on extensions.
+\section{A tower of factors tested on extensions}
+
+First $\calR_s$ passes to conditionally independent products
+over arbitrary joinings of the bases. Indeed let $X|B$ be
+such a product of $X_a|B_a$ and consider an admissible
+extension $Y|U$. Approximate a distinguished centred input
+by sums of products, each having one factor on $X_a$ centred
+over $B_a$. This is possible by conditional independence and
+expansion about the conditional means. Adjoin all other
+$X$-coordinates to $U$. The law of $x_a$ given this enlarged
+factor is still its law given $b_a$. Thus the other factors
+at the distinguished position are bounded base multipliers
+and \eqref{eq:mxR} follows from $\calR_s(X_a|B_a)$.
+Approximation by uniformly bounded finite partition tests
+and contraction of conditional expectation suffice.
+
+\begin{proposition}\label{prop:mxtower}
+There is an invariant factor $\calC_s(Y|U)$ containing $U$
+such that $\calR_s(Y|\calC_s(Y|U))$ holds. It has the following
+two properties.
+\begin{enumerate}
+\item If $Y'$ extends $Y$ and $U'$ contains the pullback of
+$U$, the new factor contains the old factor under pullback.
+\item If $Y|U$ is an admissible extension of $X|B$ and
+$\calR_s(X|B)$ holds, then $Y|\calC_s(Y|U)$ is still admissible
+over $X|B$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Define $\calS_s(Y|U)$ to be generated over $U$ as follows.
+Use any admissible extension $Z|V$ of $Y|U$, any sampling of
+length $l\le s$, a distinguished position $i$, fixed bounded
+tests $g_j$ on $Z$ at the other positions and arbitrary uniformly
+bounded functions $w_{N,\omega}$ on $V$. Take all weak limits
+$h$ along subsequences in $L^2(Y)$ specified by
+\begin{equation}\label{eq:mxgenerator}
+  \int_Y f h
+    =\lim_N\E_N\int_Z
+       (T_{q_i}f)\,w_{N,\omega}(v)\prod_{j\ne i}T_{q_j}g_j .
+\end{equation}
+Here $f$ is arbitrary on $Y$. The sequence of representing
+functions is uniformly bounded and weakly sequentially
+precompact. Taking translates and conjugates stays in the
+class. The generators are all $U$-measurable exactly when
+$\calR_s(Y|U)$ holds, since one can choose the weights to turn
+conditional integrals into their absolute values.
+
+This construction respects pullback as in item 1. Replace $Z$
+by $Z\times_Y Y'$ with conditionally independent copies over
+$Y$, using base $V\vee U'$. Indeed $V$ is independent of
+$Y'$ given $U$ since $V$ is independent of $Y$ given $U$
+and the extra copy is conditionally independent over $Y$.
+The resulting extension of $Y'|U'$ is admissible. For any
+test $f'$ on $Y'$, conditioning on $Z$ in the displayed formula
+replaces it by $\E(f'\mid Y)$. Thus the weak limit is exactly
+the pullback.
+
+For item 2 it is important to treat \emph{products} of generators.
+We prove inductively that each such product, including a bounded
+$U$-multiplier, is the conditional expectation onto $Y$ of a
+bounded variable $a$ on a factor $A$ of an extension $W$ of
+$Y$, with $U\subset A$ and $\Law(x\mid A)=\mu_b$.
+Start with $W=Y$, $A=U$. For another generator as in
+\eqref{eq:mxgenerator}, form
+\[
+                R=W\times_Y Z,\qquad D=A\vee V .
+\]
+Again $V$ is independent of $W$ given $U$, so
+$\Law(x\mid D)=\mu_b$.
+
+Take a subsequential limiting joint law on $R^l$ of
+$(T_{q_j}r)_j$ together with the bounded marks
+$(w_{N,\omega}(T_t v))_{t\in G}$. Use compact metric models
+and further subsequences. The action is diagonal on the states
+and by index shifts on the marks. The law is invariant by the
+commutation of the times. Each state has fixed marginal,
+so products of bounded measurable state tests times continuous
+mark tests pass to the limit by $L^1$ approximation. On this
+new extension of $Y$ via position $i$ use the factor generated
+by all marks, all $D$-coordinates, and the \emph{entire} other
+states. It preserves the law of $x_i$ over $b_i$ by
+$\calR_s(X|B)$ on $R|D$. Indeed in testing a centred function
+at $i$, the marks and $D$-coordinates are bounded weights on
+the initial $D$ at every sample. Product tests and bounded
+approximation give the assertion.
+
+On this factor take as new variable $a$ the product of the
+old $a$ at $i$, the mark at zero and the $g_j$ at the other
+positions. Its projection on $y_i$ is the old projection times
+$h$. In fact before taking the limit condition on $Z$ at the
+initial point. By conditional independence this replaces the
+translated $a$ by the translated old projection. Apply
+\eqref{eq:mxgenerator} to the product of that projection
+and the test on $Y$. This proves the induction.
+
+Consequently each bounded function of $x$ centred over $B$
+is orthogonal to all these products, and hence to the whole
+generated factor. This proves item 2 for $\calS_s$. Iterate
+it through countable ordinals with joins at limit stages.
+The assertions persist by transfinite induction and martingale
+convergence. There is a countable stationary stage by
+separability, giving the required $\calC_s$.
+\end{proof}

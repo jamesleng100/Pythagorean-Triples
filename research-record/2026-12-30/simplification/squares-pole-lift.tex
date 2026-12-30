@@ -1,0 +1,186 @@
+% Simplification worker, 2026-12-30 11:09 UTC.
+\section{A local character lift}
+\label{sec:sqpolelift}
+
+Write $H=\{q\in\Q:v_p(q)\ge-1\ \forall p\}$ and let
+$\pi(q)\in H\cap[0,1)$ be obtained by retaining modulo $\Z$
+the primary components of order $p$ and discarding all others.
+Take any fixed finite list of rational functions with only
+simple rational poles, including $t$. Let $\mathcal D$ be the
+family of their laws at $m/n$ for all $N$, with poles assigned
+argument zero. A finite number of further functions of the same
+kind may always be included. Let $\Lambda$ be a countable discrete
+abelian group and $C=\widehat\Lambda$. Write $\alpha(a)$ in
+$\R/\Z$ for $\alpha\in C$, $a\in\Lambda$.
+
+\begin{lemma}\label{lem:sqpolelift}
+Suppose $a_q\in\Lambda$ for $q\in\Q$, and suppose there is
+a Borel choice $\xi_\alpha\in\widehat\Q$ with
+\begin{equation}\label{eq:sqpolelift}
+   \lim_{\alpha\to0}\sup_{\rho\in\mathcal D}
+       \int |e(\alpha(a_q))-e_q(\xi_\alpha)|^2\,d\rho(q)=0 .
+\end{equation}
+Then some $\gamma:H\to\Lambda$ with finite defect has
+$a_q-\gamma(\pi(q))$ tight over $\mathcal D$.
+\end{lemma}
+
+\begin{proof}
+We may take $\xi_0=0$. Use the coordinates
+\[
+      e_q(\xi_\alpha)=e\left(c_\alpha q+
+                  \sum_p\{b_{\alpha,p}q\}_p\right),
+      \qquad -1/2\le c_\alpha<1/2,\quad b_{\alpha,p}\in\Z_p .
+\]
+Here $c_\alpha$ uses the principal argument at $1$, without
+the rational adjustment for $E_1$. Each fixed positive rational
+occurs with positive probability on some grid of $t$. Hence
+$c_\alpha\to0$ and $b_{\alpha,p}\to0$ at each fixed prime as
+$\alpha\to0$ by \eqref{eq:sqpolelift}.
+
+By that same estimate the defects
+$\xi_\alpha+\xi_\beta-\xi_{\alpha+\beta}$ tend to the identity
+in mean square uniformly over $\mathcal D$ as $\alpha,\beta\to0$.
+Use the limiting multiplier at $t$ in
+Lemma~\ref{lem:sqpolemetric}. The defects belong to $E_1$
+for all sufficiently small $\alpha,\beta$, and have parameters
+satisfying \eqref{eq:sqpolesmall}. The rational adjustment
+from the coordinatewise differences of $(c,b)$ must be integral,
+by simultaneous integrality at all primes. It is therefore
+zero by smallness of both real parts. Reducing $b_{\alpha,p}$
+modulo $p$ to $f_p(\alpha)\in\mathbb F_p$ gives
+\begin{equation}\label{eq:sqpolecarries}
+       \sum_p \frac1p\mathbf1_{\{
+        f_p(\alpha)+f_p(\beta)\ne f_p(\alpha+\beta)\}}
+                             \longrightarrow0 .
+\end{equation}
+
+\emph{Passing to a compact group.}
+Choose a neighbourhood $U$ of zero on which the sum in
+\eqref{eq:sqpolecarries} is at most one for all pairs.
+Choose a finitely generated subgroup $\Lambda_0\le\Lambda$
+whose annihilator $C_0$ is contained in $U$. Fix coordinates
+$\Lambda_0/\Lambda_{0,\mathrm{tor}}=\Z^r$ and extend the
+coordinate map to a homomorphism $v:\Lambda\to\R^r$, possible
+by divisibility. Write $\iota(s)(a)=s\cdot v(a)\bmod1$.
+Near zero each $\alpha$ has unique coordinates
+$\alpha=\iota(s)+\theta$ with $s$ small and $\theta\in C_0$,
+varying continuously. Indeed the restriction to $\Lambda_0$
+is trivial on its torsion for all small $\alpha$, and the
+remaining coordinates have unique small lifts. Fix $0<d<1/4$
+so that $\iota([-2d,2d]^r)+C_0\subset U$.
+
+For $w=(s,\theta)$ in the compact group
+$(\R/d\Z)^r\times C_0$ use the representatives $s\in[0,d)^r$.
+Write $b_{pj}\in[0,p)$ for the integer representing
+$f_p(\iota(d e_j))$. Form the circle-valued maps
+\[
+ F_p(w)=e\left(\frac{f_p(\iota(s)+\theta)}p-
+                    \sum_{j=1}^r\frac{s_j b_{pj}}{d p}\right).
+\]
+For independent Haar $w,w'$ let $\delta_p$ be the probability
+that $F_p(w+w')\ne F_p(w)F_p(w')$. Then
+$\sum_p\delta_p/p<\infty$. Indeed compare the sum of the two
+unwrapped arguments to their wrapped sum plus its at most $r$
+carries $\iota(d e_j)$, using \eqref{eq:sqpolecarries} at
+each addition. All intermediate arguments lie in $U$.
+
+For $\delta_p<1/10$ there is a continuous character agreeing
+with $F_p$ outside a set of measure at most $2\delta_p$.
+To check this, for each $x$ the ratio $F_p(x+y)/F_p(y)$
+has collision probability at least $1-2\delta_p$ in uniform
+$y$. Indeed compare its values at $y,y+z$ using the two
+products with $z$ for independent Haar $y,z$. Thus it has
+an atom of mass at least $1-2\delta_p$. This unique majority
+value is multiplicative in $x$ by the telescoping identity
+for the ratios and a union bound. It is measurable by
+integration of the ratio laws and the measurable enumeration
+of their atoms, hence continuous, for example by continuity
+of translations in $L^2$. Its disagreement probability is
+at most $\delta_p/(1-2\delta_p)$ by testing against $F_p(x)$.
+
+On the torus part this character must be trivial. In fact
+positive probability of agreement, on raising to the $p$th
+power and holding $\theta$ fixed, requires each integer
+frequency $n_j$ on the torus to satisfy $p n_j=-b_{pj}$.
+Hence both vanish, and the character on $C_0$ takes values
+in the $p$th roots of unity. For the last assertion, agreement
+on more than half the group forces the kernel of its $p$th
+power to be the whole group. Thus writing the character as
+$e(\theta(\lambda_p))$, we have $\lambda_p\in
+(\Lambda/\Lambda_0)[p]$. Put $\lambda_p=0$ on the exceptional
+set $\delta_p\ge1/10$, which is sparse.
+
+\emph{Recovering the local assertion.}
+For $\alpha=\iota(s)+\theta$ in the local chart put
+\[
+        D(\alpha)=\sum_p\frac1p\mathbf1_{\{
+                  f_p(\alpha)/p\ne\theta(\lambda_p)
+                                   \text{ in }\R/\Z\}}.
+\]
+The preceding construction gives integrability on
+$[0,d)^r\times C_0$. In fact $D(\alpha)\to0$ as $\alpha\to0$,
+allowing negative $s_j$ as well. To see this, fix
+$\epsilon>0$ and take a small neighbourhood on which the sum
+in \eqref{eq:sqpolecarries} is below $\epsilon$. Average over
+$\beta$ in a positive-measure product set in this neighbourhood
+strictly inside the real box, with $\alpha+\beta$ still in
+the box for all sufficiently small $\alpha$. The tail of
+$D(\alpha)$ is bounded by $\epsilon$ plus the corresponding
+tails at $\beta$ and $\alpha+\beta$, by the union bound in
+\eqref{eq:sqpolecarries}. The average of the last two tails
+tends to zero uniformly with the cutoff since both measures
+are dominated by a fixed multiple of Haar on the box.
+The contribution from any fixed finite set of primes tends
+to zero by pointwise convergence of the residues and continuity
+of the finitely many characters. This proves the claim.
+
+The homomorphism $H/\Z\to\Lambda/\Lambda_0$ taking $1/p$ to
+$\lambda_p$ exists by primary decomposition. For each $u\in H$
+lift the image of its class to $\gamma(u)\in\Lambda$ with
+$v(\gamma(u))\in[0,1)^r$. This is possible by the free
+coordinates of $\Lambda_0$. Its defects belong to
+$\Lambda_0$ with bounded coordinates, hence form a finite set.
+For $\alpha\to0$ the real contribution $s\cdot v(\gamma(u))$
+tends uniformly to zero. At a sample $q$, the part
+$\theta(\gamma(\pi(q)))$ agrees place by place with the phase
+of $b_{\alpha,p}q$ whenever $v_p(q)\ge-1$ and $p$ gives no
+discrepancy in $D(\alpha)$. Indeed when $q$ has local
+fractional part $j/p$, both contributions are $j f_p(\alpha)/p$.
+
+At fixed primes use tightness of the denominator valuations
+and the two pointwise limits above. Beyond a large cutoff
+use the union bound on prime squares in the finitely many
+linear denominators, and on single divisibility at the
+discrepancy primes. Along any sequence $N\to\infty$ the
+latter bound is $O(D(\alpha))+o(1)$ by congruence counting.
+Use tightness on the real line and $c_\alpha\to0$ for the
+remaining factor. Bounded sizes follow directly from fixed
+arguments. We have proved
+\[
+ \sup_{\rho\in\mathcal D}\int
+       |e(\alpha(\gamma(\pi(q))))-e_q(\xi_\alpha)|^2
+                                      \,d\rho(q)\to0 .
+\]
+Combining with \eqref{eq:sqpolelift} and integrating over a
+small neighbourhood of zero in $C$ gives tightness of
+$a_q-\gamma(\pi(q))$. Explicitly the normalized Haar restriction
+to this neighbourhood has Fourier coefficients of modulus
+below $1/2$ outside a finite subset of $\Lambda$, by the
+Riemann--Lebesgue lemma. Thus the integrated squared phase
+difference bounds the probability outside this finite set.
+\end{proof}
+
+The subgroup $H$ matters. For
+$\Lambda=\bigoplus_p\mathbb F_p$ take $a_q$ to record the
+retained primary components modulo $\Z$ of $\pi(q)$. Use
+$c_\alpha=0$ and let $b_{\alpha,p}$ be the integer in $[0,p)$
+representing the corresponding dual coordinate. These choices
+give \eqref{eq:sqpolelift} by the same square-divisor and
+fixed-prime estimates. Yet every finite-defect map on the
+whole of $\Q$ into this $\Lambda$ has finite range. Indeed
+the subgroup generated by its defects is finite and the
+quotient has no nonzero divisible subgroup. The $a_{m/n}$
+are not tight, since $v_p(n)=1,\ p\nmid m$ give independent
+events in the limit on each finite set of primes and the
+sum of the corresponding probabilities diverges.
+

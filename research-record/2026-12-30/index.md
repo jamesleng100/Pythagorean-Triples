@@ -1,6 +1,6 @@
 # Files saved on 2026-12-30 UTC
 
-The 420 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
+The 434 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
 Each directory identifies the research role. The two retrospective notes concern the previous day.
 
 ## 02:00 UTC
@@ -470,6 +470,20 @@ Each directory identifies the research role. The two retrospective notes concern
 | 11:01:41 | [`simplification/squares-pole-defect.tex`](simplification/squares-pole-defect.tex) | 16589 |
 | 11:02:13 | [`lead/fld-compact.tex`](lead/fld-compact.tex) | 5437 |
 | 11:02:13 | [`lead/fld-modules.tex`](lead/fld-modules.tex) | 11564 |
-| 11:02:14 | [`lead/fld-intro.tex`](lead/fld-intro.tex) | 5987 |
 | 11:02:18 | [`simplification/README.md`](simplification/README.md) | 39921 |
+| 11:04:11 | [`lead/mx-inverse.tex`](lead/mx-inverse.tex) | 4060 |
+| 11:04:42 | [`lead/mx-tower.tex`](lead/mx-tower.tex) | 4939 |
+| 11:04:52 | [`lead/fld-intro.tex`](lead/fld-intro.tex) | 5980 |
+| 11:04:52 | [`lead/mx-intro.tex`](lead/mx-intro.tex) | 4612 |
+| 11:04:55 | [`simplification/squares-pole-squarefree.tex`](simplification/squares-pole-squarefree.tex) | 5303 |
+| 11:05:48 | [`lead/mx-cross.tex`](lead/mx-cross.tex) | 9927 |
+| 11:06:10 | [`lead/mx-actual.tex`](lead/mx-actual.tex) | 3307 |
+| 11:06:42 | [`lead/mx-transfer.tex`](lead/mx-transfer.tex) | 4814 |
+| 11:06:56 | [`simplification/squares-pole-euler.tex`](simplification/squares-pole-euler.tex) | 16807 |
+| 11:07:17 | [`lead/mx-groups.tex`](lead/mx-groups.tex) | 6268 |
+| 11:07:53 | [`simplification/squares-pole-bridge.tex`](simplification/squares-pole-bridge.tex) | 5522 |
+| 11:07:56 | [`verification/165-grid-overlap.tex`](verification/165-grid-overlap.tex) | 1599 |
+| 11:09:37 | [`verification/166-rational-mixing-review.md`](verification/166-rational-mixing-review.md) | 9538 |
+| 11:09:59 | [`simplification/squares-pole-lift.tex`](simplification/squares-pole-lift.tex) | 8903 |
+| 11:10:17 | [`verification/167-defect-review.md`](verification/167-defect-review.md) | 3436 |
 

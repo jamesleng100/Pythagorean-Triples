@@ -1,0 +1,111 @@
+% Simplification worker, 2026-12-30 11:07 UTC.
+\section{Writing actual pole times as local increments}
+\label{sec:sqpolebridge}
+
+Use $\mathcal C,j,m_0$ from Section~\ref{sec:sqpoleeuler},
+with any $P$ and sign list there. The function whose graph
+we now lift may be different.
+
+\begin{theorem}\label{thm:sqpolebridge}
+For every fixed $R\in\Q(t)$ with only simple rational poles
+and every $\epsilon>0$, discard at most $\epsilon$ probability
+from $[N]^2$, omitting any pole inputs. On the retained
+subprobability space, with extra randomness, we can write
+\[
+                  j(R(m/n))=\sum_{i=1}^b (Y_i-X_i)
+\]
+with $b$ bounded in terms of $R$ alone. Each of the $2b$
+marginal subprobabilities is bounded by $C_{\epsilon,R}m_0$
+uniformly over $N$.
+\end{theorem}
+
+\begin{proof}
+We can split the partial fractions, treating each term
+$A(m,n)/L(m,n)$ separately for independent integral linear
+forms. For a constant the construction below uses only
+the real and fixed-prime steps and the integral translations
+at all other primes.
+
+The image pair $(A,L)$, after taking absolute values, is
+dominated up to a fixed constant by two independent uniform
+integers $U,V\in[X]$, $X=\lceil C N\rceil$. Indeed the
+linear substitution is injective before splitting signs.
+Zero numerators can be handled by the identity coupling.
+All kernels below can be used conditionally on this pair and
+on its signs, and the losses may be made arbitrarily small
+in the dominating model. We explain the construction there
+for $U/V$, reversing pairs for a negative sign.
+
+At the real place restrict $|U/V|$ to a fixed large interval
+and write it as the difference of its translate of a uniform
+point of $[0,1]$ and that point. Both marginals have bounded
+densities relative to the Gaussian. At a fixed initial set of
+primes truncate the valuations of $V$ and use the same
+construction with Haar probability on $\Z_p$. The terminal
+coset then belongs to a fixed finite list of positive
+reference mass. Both discards cost arbitrarily little.
+At all remaining primes we first work in $D_p$.
+
+Choose small $\kappa>0$. Use the
+\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/08dc8abd2d5e29ba8e22715ad55bd9e578575781/sections/leg-bridge.tex}
+{two prime ranges lemma for one uniform integer}.
+For convenience, if $Z_p$ are independent geometric variables
+of laws $\Prob(Z_p=a)=(1-1/p)p^{-a}$, then on each range
+$p\le X^\kappa$ and $X^\kappa<p\le X$ separately the vector
+$(v_p(V))$ is dominated by $C_\kappa$ times the corresponding
+product law, discarding in the first range the event that
+its encoded divisor exceeds $\sqrt X$. The discard costs
+$O(\kappa)$ by averaging the logarithm. For the second range
+domination follows by counting multiples of the specified
+divisor and using $\sum_{X^\kappa<p\le X}1/p\ll_\kappa1$.
+For the first, a fixed divisor $d\le\sqrt X$ occurs with
+probability at most $C_\kappa/(d\log X^\kappa)$, by counting
+integers up to $X/d$ without prime factors up to $X^\kappa$.
+Indeed remove one prime factor and use $\#\{p\le y\}\ll y/\log y$
+and the same reciprocal-prime bound on the remaining factors.
+The claimed domination follows by the elementary Mertens product
+bound. Bounded $X$ may be absorbed in the constants.
+
+Conditionally on $V$, the residue of $U$ modulo $V$ has law
+dominated by twice uniform. Consequently the cosets of $U/V$
+at $p\mid V$ are dominated jointly by twice the product of
+uniform measures on $p^{-v_p(V)}\Z_p/\Z_p$.
+Indeed the Chinese remainder theorem applies, and multiplication
+by the inverse of the prime-to-$p$ part of $V$ permutes residues.
+On either of the two ranges, deleting the initial set of primes,
+the coset vector is therefore dominated by a fixed multiple
+of the independent model that draws $Z_p$ and then a uniform
+coset in $p^{-Z_p}\Z_p/\Z_p$.
+
+Call this single-prime model $\sigma_p$. Its mass on cosets
+of order $p^a$, $a\ge1$, is uniform there and at most
+$\Prob(Z_p\ge a)=p^{-a}$. Thus, for sufficiently large $p$,
+$\tau_p$ dominates $\tfrac12\sigma_p$ off zero and has mass
+at zero at least $\tfrac12\sigma_p(D_p\setminus\{0\})$.
+There is a kernel given an increment $z$ of law $\sigma_p$
+that gives a pair of marginals $\tau_p$ with difference $z$.
+For $z\ne0$ take $(0,z)$ or $(-z,0)$ with equal probabilities.
+For $z=0$ take the two points equal according to the normalized
+remaining common marginal. This works by symmetry. Include
+all smaller primes in the initial set above.
+
+Use one pair of increments in $\mathcal C$ for each of the two
+prime ranges. In its range apply these kernels independently
+to the actual input cosets. Outside the range draw identical
+reference cosets. Within cosets use Haar initial points,
+translating them by the actual local value $U/V$ on the range
+and leaving them unchanged elsewhere. This includes integral
+arguments, with their zero coset. Assign all primes above $X$
+to the second range in this prescription. Put the real and
+initial-prime shifts on the first pair, leaving these coordinates
+equal with reference law on the second. All conditional
+within-coset randomizations are independent across primes.
+The uniform domination just proved for each separate range
+and the bounds at the remaining coordinates give the desired
+marginal estimates. In particular no independence between
+the two ranges is needed. Summing the differences gives the
+desired element. Apply the construction to all partial
+fractions, taking the union of the discards and restricting
+the kernels to the common retained subset.
+\end{proof}
+

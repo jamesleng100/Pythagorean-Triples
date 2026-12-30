@@ -1,0 +1,803 @@
+% 2026-12-30. Rational slopes and higher relative mixing.
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype}
+\usepackage{enumitem,xcolor,hyperref}
+\definecolor{deepblue}{HTML}{184975}
+\hypersetup{colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+ pdftitle={Rational slopes and higher relative mixing}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ac}{\operatorname{acl}}
+\newcommand{\calR}{\mathsf R}
+\newcommand{\calC}{\mathsf C}
+\newcommand{\calS}{\mathsf S}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calQ}{\mathcal Q}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\nb}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/e931a29c5871e5674fba208b291543d3196561d8/pythagorean-triples.pdf}{[N]}}
+\newcommand{\hs}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/e931a29c5871e5674fba208b291543d3196561d8/hyperbola.pdf}{[H]}}
+\newcommand{\af}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/6b4d1510a1044b06bc35e2671b61378ef3d55336/rational-fields.pdf}{[F]}}
+\newcommand{\opai}{\href{https://github.com/openai/math/tree/main/preprints/Rokhlins-multiple-mixing-problem-for-one-transformation-September-23-2026}{[O]}}
+\title{Rational slopes and higher relative mixing}
+\author{Research draft prepared with OpenAI Codex}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We propose an all-orders mixing theorem for additive actions
+of the rationals at rational functions of $m/n$ with rational
+poles. We assume a spectral condition on one factor and allow
+the other inputs on arbitrary extensions. The proof gives a
+relative inverse statement for general countable abelian
+groups. A failure at the first order beyond relative mixing
+gives equations in countable abelian groups over the original
+base, with compact ambiguity in their transport. The draft
+uses the operator square from the work on Rokhlin's problem
+and two arithmetic companion proofs. It awaits independent
+verification.
+\end{abstract}
+
+\section{Rational slopes}
+
+Write $T_q f=f\circ T_q$ for a probability-preserving action.
+All probability systems are standard. In
+$L=\widehat{(\Q,+)}$ use the Borel subgroup $E_1$ of \hs,
+(1). Thus $\xi(1/n)=\exp(2\pi i(c+b_n)/n)$ with
+$c\in[0,1)$ and coherent residues $b_n$. Membership means
+there is a rational $r$ such that $b_p\equiv r\bmod p$ outside
+a set of primes of finite reciprocal sum, ignoring denominator
+primes.
+
+\begin{theorem}\label{thm:mxmain}
+Let $X$ be a probability-preserving $(\Q,+)$-system.
+Suppose that on $L^2_0(X)$ every spectral measure gives
+measure zero to every coset of $E_1$. Let
+$P_1,\ldots,P_k\in\Q(t)$ have only rational poles, including
+possibly infinity, with all differences $P_i-P_j$ nonconstant
+for $i\ne j$. Then for bounded $f_i$ on $X$,
+\begin{equation}\label{eq:mxmain}
+ \lim_{N\to\infty}\E_{m,n\le N}
+ \left|\int_X\prod_i T_{P_i(m/n)}f_i
+                      -\prod_i\int_X f_i\right|=0.
+\end{equation}
+Omit the poles. More generally, let $Y$ have factors $X,U$
+independent of one another. Take bounded $f_i$ on $Y$ with
+one $f_i$ a centred function on $X$. Then
+\[
+ \lim_{N\to\infty}\E_{m,n\le N}
+     \left\|\E\left(\prod_i T_{P_i(m/n)} f_i
+                                     \,\middle|\, U\right)\right\|_1=0.
+\]
+\end{theorem}
+
+We explain how this goes beyond a one-variable polynomial
+exhaustion. Several different denominators may occur. Even
+$1/t$ and $1/(1+t)$ together with $t$ cannot all be made
+polynomial in one fractional linear coordinate. The arithmetic
+inputs are scalar cancellation in \hs, Corollary 3.3, and the
+module theorem \af, Theorem 5.1. The ergodic argument below
+uses the operator square of \opai, Section 4, in the version
+proved in \nb, Proposition 8.1. Sections 9, 47, 48 and 59
+of \nb\ treat representations, projection to the original
+fibres, actual equations and grouped positions for specific
+multiplicative averages. Two changes matter here. We build a
+tower using partners on extensions at \emph{all} smaller
+orders. We also descend partners that need not project
+nontrivially on the original space.
+% 2026-12-30. A first-failure inverse statement.
+\section{The relative inverse statement}
+
+Let $G$ be a countable abelian group written additively.
+Fix a countable family of samplings closed under sublists.
+Each sampling of length $l$ specifies finite probability
+spaces $\Omega_N$ and times $q_i=q_i(N,\omega)\in G$ for
+$1\le i\le l$. Write $\E_N$ for expectation on $\Omega_N$.
+None of the families below need have limiting joint laws.
+
+For an extension $X|B$ write $\mu_b$ for its conditional
+measures and $\beta$ for the law on $B$. Call $Y|U$ an
+admissible extension of $X|B$ if $Y$ has factors $X,U$ with
+the given $B$ a factor of $U$ and
+\[
+                       \Law(x\mid U)=\mu_b .
+\]
+Maps throughout are equivariant. Admissible extensions compose.
+We say $\calR_s(X|B)$ holds if for all samplings of length
+$l\le s$, all admissible extensions $Y|U$, and all bounded
+inputs on $Y$ of which one is a function on $X$ centred
+over $B$,
+\begin{equation}\label{eq:mxR}
+        \lim_N\E_N
+          \left\|\E\left(\prod_i T_{q_i} f_i
+                                           \,\middle|\, U\right)\right\|_1=0 .
+\end{equation}
+For $s=2$ it suffices to check $Y=X$, $U=B$. In fact
+translate the partner to time zero, condition it on $(x,u)$,
+then approximate by finite sums of products using the prescribed
+conditional law. The $L^1$ error is uniform after averaging
+since the other input is bounded. The assertion for singletons
+is automatic.
+
+\begin{theorem}\label{thm:mxinv}
+Suppose $k\ge3$, $\calR_{k-1}(X|B)$ holds and
+$\calR_k(X|B)$ fails. There are measurable countable
+discrete abelian groups $M_b$, compact groups
+$K_b\le\Aut(M_b)$ in the pointwise topology, and isomorphisms
+\[
+              L(q,b):M_{T_qb}\longrightarrow M_b .
+\]
+They conjugate $K_{T_qb}$ onto $K_b$ and satisfy
+\[
+             L(q,b)L(r,T_qb)\in K_b L(q+r,b).
+\]
+The following assertions hold.
+\begin{enumerate}
+\item For every pair sampling and any measurable sections
+$w,z$,
+\begin{equation}\label{eq:mxescape}
+ \lim_N \E_N\beta\{b:z(b)\ne0,\
+   L(q_1-q_2,b)w(T_{q_1-q_2} b)\in K_b z(b)\}=0 .
+\end{equation}
+\item For a failing length-$k$ sampling there are sections
+$v_i$ for which, writing $b_i=T_{q_i}b$,
+\begin{equation}\label{eq:mxhit}
+ \limsup_N\E_N\beta\left\{ b:\ 
+   v_i(b_i)\ne0\text{ for every }i,\quad
+   0\in\sum_i L(q_i,b)K_{b_i}v_i(b_i)\right\}>0 .
+\end{equation}
+The sum is of sets, allowing separate choices of representatives.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Deduction of Theorem~\ref{thm:mxmain}]
+Use all the indicated rational function lists, assigning the
+negligible samples at poles arbitrary times compatibly with
+sublists. Take $B$ a point. For centred $f$ the spectral
+measure of $f\otimes\bar f$ on $X\times X$ gives $E_1$
+mass zero by convolution and Fubini. By \hs, Corollary 3.3,
+for a nonconstant difference $P$ the average of $\xi(P(m/n))$
+vanishes for each $\xi\notin E_1$. At any nonzero pole term
+the coefficient is a nonzero rational multiple of $\xi$,
+still outside $E_1$, hence outside the subgroup for its order.
+The spectral theorem gives vanishing of the averaged translates
+of $f\otimes\bar f$ in $L^2$. Pair against $\bar g\otimes g$
+for the mean square of the pair coefficient. Thus $\calR_2$
+holds.
+
+At the first failing order apply Theorem~\ref{thm:mxinv}.
+The cosets $K L(q)$ have a genuine lift to a homomorphism
+$R:\Q\to\Aut(M)$. Indeed in the compact product of the
+cosets impose the closed equations $R_qR_r=R_{q+r}$. Every
+finite subsystem can be solved by lifting the generator of
+the cyclic subgroup generated by its indices.
+There is no nonzero $w\in M$ with $R_{d/p}w=w$ for any
+fixed positive integer $d$ and all primes outside a sparse
+set. Otherwise $R_{m/n}w$ is tight by \af, Lemma 6.1, in
+contradiction to \eqref{eq:mxescape} for $(t,0)$.
+Now each $Kv_i$ is finite by compactness. Fix one tuple
+in \eqref{eq:mxhit} on positive upper density. This contradicts
+\af, Theorem 5.1 for $R$. This proves the extension assertion
+at all orders. Expanding about the means gives \eqref{eq:mxmain}.
+\end{proof}
+% 2026-12-30. Towers via tests on extensions.
+\section{A tower of factors tested on extensions}
+
+First $\calR_s$ passes to conditionally independent products
+over arbitrary joinings of the bases. Indeed let $X|B$ be
+such a product of $X_a|B_a$ and consider an admissible
+extension $Y|U$. Approximate a distinguished centred input
+by sums of products, each having one factor on $X_a$ centred
+over $B_a$. This is possible by conditional independence and
+expansion about the conditional means. Adjoin all other
+$X$-coordinates to $U$. The law of $x_a$ given this enlarged
+factor is still its law given $b_a$. Thus the other factors
+at the distinguished position are bounded base multipliers
+and \eqref{eq:mxR} follows from $\calR_s(X_a|B_a)$.
+Approximation by uniformly bounded finite partition tests
+and contraction of conditional expectation suffice.
+
+\begin{proposition}\label{prop:mxtower}
+There is an invariant factor $\calC_s(Y|U)$ containing $U$
+such that $\calR_s(Y|\calC_s(Y|U))$ holds. It has the following
+two properties.
+\begin{enumerate}
+\item If $Y'$ extends $Y$ and $U'$ contains the pullback of
+$U$, the new factor contains the old factor under pullback.
+\item If $Y|U$ is an admissible extension of $X|B$ and
+$\calR_s(X|B)$ holds, then $Y|\calC_s(Y|U)$ is still admissible
+over $X|B$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Define $\calS_s(Y|U)$ to be generated over $U$ as follows.
+Use any admissible extension $Z|V$ of $Y|U$, any sampling of
+length $l\le s$, a distinguished position $i$, fixed bounded
+tests $g_j$ on $Z$ at the other positions and arbitrary uniformly
+bounded functions $w_{N,\omega}$ on $V$. Take all weak limits
+$h$ along subsequences in $L^2(Y)$ specified by
+\begin{equation}\label{eq:mxgenerator}
+  \int_Y f h
+    =\lim_N\E_N\int_Z
+       (T_{q_i}f)\,w_{N,\omega}(v)\prod_{j\ne i}T_{q_j}g_j .
+\end{equation}
+Here $f$ is arbitrary on $Y$. The sequence of representing
+functions is uniformly bounded and weakly sequentially
+precompact. Taking translates and conjugates stays in the
+class. The generators are all $U$-measurable exactly when
+$\calR_s(Y|U)$ holds, since one can choose the weights to turn
+conditional integrals into their absolute values.
+
+This construction respects pullback as in item 1. Replace $Z$
+by $Z\times_Y Y'$ with conditionally independent copies over
+$Y$, using base $V\vee U'$. Indeed $V$ is independent of
+$Y'$ given $U$ since $V$ is independent of $Y$ given $U$
+and the extra copy is conditionally independent over $Y$.
+The resulting extension of $Y'|U'$ is admissible. For any
+test $f'$ on $Y'$, conditioning on $Z$ in the displayed formula
+replaces it by $\E(f'\mid Y)$. Thus the weak limit is exactly
+the pullback.
+
+For item 2 it is important to treat \emph{products} of generators.
+We prove inductively that each such product, including a bounded
+$U$-multiplier, is the conditional expectation onto $Y$ of a
+bounded variable $a$ on a factor $A$ of an extension $W$ of
+$Y$, with $U\subset A$ and $\Law(x\mid A)=\mu_b$.
+Start with $W=Y$, $A=U$. For another generator as in
+\eqref{eq:mxgenerator}, form
+\[
+                R=W\times_Y Z,\qquad D=A\vee V .
+\]
+Again $V$ is independent of $W$ given $U$, so
+$\Law(x\mid D)=\mu_b$.
+
+Take a subsequential limiting joint law on $R^l$ of
+$(T_{q_j}r)_j$ together with the bounded marks
+$(w_{N,\omega}(T_t v))_{t\in G}$. Use compact metric models
+and further subsequences. The action is diagonal on the states
+and by index shifts on the marks. The law is invariant by the
+commutation of the times. Each state has fixed marginal,
+so products of bounded measurable state tests times continuous
+mark tests pass to the limit by $L^1$ approximation. On this
+new extension of $Y$ via position $i$ use the factor generated
+by all marks, all $D$-coordinates, and the \emph{entire} other
+states. It preserves the law of $x_i$ over $b_i$ by
+$\calR_s(X|B)$ on $R|D$. Indeed in testing a centred function
+at $i$, the marks and $D$-coordinates are bounded weights on
+the initial $D$ at every sample. Product tests and bounded
+approximation give the assertion.
+
+On this factor take as new variable $a$ the product of the
+old $a$ at $i$, the mark at zero and the $g_j$ at the other
+positions. Its projection on $y_i$ is the old projection times
+$h$. In fact before taking the limit condition on $Z$ at the
+initial point. By conditional independence this replaces the
+translated $a$ by the translated old projection. Apply
+\eqref{eq:mxgenerator} to the product of that projection
+and the test on $Y$. This proves the induction.
+
+Consequently each bounded function of $x$ centred over $B$
+is orthogonal to all these products, and hence to the whole
+generated factor. This proves item 2 for $\calS_s$. Iterate
+it through countable ordinals with joins at limit stages.
+The assertions persist by transfinite induction and martingale
+convergence. There is a countable stationary stage by
+separability, giving the required $\calC_s$.
+\end{proof}
+% 2026-12-30. Satedness and the operator square.
+\section{Conditional lines for a first failure}
+
+Fix $k\ge3$ and abbreviate $\calC_{k-1}$ to $\calC$.
+Use a starting object $Y_0|U_0$ satisfying $\calR_{k-1}$.
+Use any countable list of procedures $\tau$, each a free
+ultralimit over $N$ for a length-$k$ sampling with optional
+bounded marks from $U_0$. We detail the extension argument
+to specify precisely which laws are needed at higher orders.
+
+\subsection*{Sating the object}
+
+For any admissible extension $Y|U$ of the starting object
+let $J_\tau(Y)$ be the limiting law of
+$(T_{q_j}y)_{1\le j\le k}$ and its marks. As in Section 3 also
+keep every $G$-translate of the marks. To allow simultaneous
+projections, maintain a countable list of factor maps
+$U\to U_0$, starting with the given map, and keep the marks
+evaluated through every listed map. Extensions pull back these
+maps and can add others. The compact-model construction in
+Section 3 gives compatible laws under projection.
+Set
+\[
+    \calQ_\tau=\calC(J_\tau(Y)\mid J_\tau(U)),
+\]
+where $J_\tau(U)$ includes all marks. Denote this parameter by
+$p$, its law by $\pi_\tau$ and the conditional state law by
+$\lambda_{\tau,p}$. Denote the conditional law of a single
+state over $U$ by $\eta_u$.
+
+There is an admissible extension sated for the following data
+fields, meaning for every test on its indicated space the
+conditional expectation onto that field remains the same
+after pullback to each further admissible object with the
+enlarged field:
+\[
+ U\text{ on }Y,\qquad
+ \calQ_\tau,\quad \mathcal O_I,\quad\calQ_\tau\vee\mathcal O_I
+                  \text{ on }J_\tau(Y),
+ \qquad\mathcal O_I=\sigma(y_i:i\in I).
+\]
+Here $I$ ranges over all subsets and $\mathcal O_I$ omits
+the marks. The spaces form the category of extensions of the
+starting object, with maps preserving its states and pulling
+back all old parameters. Further maps need only preserve the
+conditional law of the \emph{starting} state over their base.
+The fields are monotone by Proposition~\ref{prop:mxtower}.
+For existence choose dense countable lists of tests at each
+stage. Revisit every pairing of a test and a field infinitely
+often, each time extending to within an error tending to zero
+of the supremum of the projected norm among current extensions.
+At the sequential inverse limit use the join of all bases
+and the union of all map lists. Admissibility follows by
+martingale convergence. Tests from finite stages are dense
+also in each joining, since they generate its coordinate and
+mark fields. Monotonicity now gives equality of the projected
+norms under every extension of the limit, hence equality of
+the projections. This is the energy argument in \nb, Section 9.
+
+Take such an object. Enlarging $U$ to $\calC(Y|U)$ is allowed
+by Proposition~\ref{prop:mxtower}, so satedness gives equality
+and $\calR_{k-1}(Y|U)$. Under $\lambda_{\tau,p}$ every proper
+subset of the states has the product of the corresponding
+laws $\eta_{u_i}$. This holds first given $J_\tau(U)$ by
+expanding about the conditional means and applying
+\eqref{eq:mxR} to the proper sublist. The marks just give bounded
+base weights. It persists upon adjoining $\calQ_\tau$ by the
+product property and Proposition~\ref{prop:mxtower}, applied
+to the proper subtuple over its own base coordinates.
+
+\subsection*{The square}
+
+Use $Z=J_\sigma(Y)$ with base $V=\calQ_\sigma$. Project
+through any position $a$ to $Y$. This is admissible even
+after adjoining any $k-2$ other states to $V$ by proper
+conditional independence. List on $V$ the maps via every slot.
+On $J_\tau(Z)$ write
+\[
+ E=\calC(J_\tau(Z)\mid J_\tau(V)).
+\]
+View the states as a matrix with row indices $a$ from
+$\sigma$ and column indices $i$ from $\tau$. Column parameters
+$v_i$ and row parameters $p_a$ are all in $E$ by functoriality.
+All identities below are simultaneous almost surely.
+
+Given $E$, any proper collection of columns has product law
+with individual laws $\lambda_{\sigma,v_i}$, since
+$\calR_{k-1}(Z|V)$ holds. Given $E$ and any $k-2$ other rows,
+row $a$ has law $\lambda_{\tau,p_a}$ by satedness for
+$\calQ_\tau$, using the extension adjoining those rows'
+states to $V$. Given also any proper collection of columns,
+its law is the same row law conditioned on its entries in those
+columns, by satedness for $\calQ_\tau\vee\mathcal O_I$.
+Indeed the enlarged fields contain all the displayed data,
+so one can condition down. Thus any proper set of rows has
+the product law given $E$, and given also the specified
+columns it has the product of the indicated conditional kernels.
+By disintegration the columns in that set, conditioned on
+$E$ and the specified rows, remain independent with each law
+conditioned just on its own entries in the rows.
+
+There is a useful extra identity at one cell. For fixed $a,i$,
+given $p_a$ the law of $v_i$ is its one-column law conditioned
+only on the common $u_{a,i}$. Indeed satedness for
+$\mathcal O_{\{i\}}$ says that the entire row, including its
+marks, and the column are independent given their shared state.
+The column parameter conditioned on that state depends only
+on its $U$-coordinate, by the single-state law above.
+
+\subsection*{The operator argument}
+
+Partition each axis into three nonempty sets and regard each
+of the nine resulting rectangles as one cell. Given $E$, the
+three requirements of \nb, Proposition 8.1, hold. Any two
+groups on one axis have proper union. This gives independent
+pairs on each grouped row and column, and independent pairs
+of grouped columns given a whole grouped row. The conditional
+law of another cell given that row and the two other columns
+is the kernel of its own row given its other two cells, by
+the product statement above for the two row groups. Thus the
+operator square applies.
+
+Recall its conclusions. In one grouped row law the active
+space at a cell is the closed span of expectations of products
+at the other two cells conditioned on this cell. An exact line
+is spanned by a phase (a function of modulus one) whose product
+with two partner phases at the other cells is constant almost
+surely. The row and column active projections at a cell commute
+and their intersection is spanned by lines exact for both.
+In addition the conditional-expectation operators along the
+row between two cells with the third cell fixed intertwine
+the column-active projections. This last fact is proved by
+the two rectangle identities in that proposition.
+
+Keep a specified slot a singleton on each axis. Its active
+space for a parameter is independent of the grouping of the
+other slots by density of product tests. By the one-cell
+identity, given its $u$ the row and column parameters are
+independent with their respective conditional laws. Therefore
+for any two occurrences and groupings at the same $u$, the
+two independent active projections $P,P'$ commute almost
+surely and their intersection is spanned by common exact
+lines.
+
+For completeness, for one occurrence set $A=\E(P\mid u)$.
+Almost every range is perpendicular to $\ker A$, by testing
+on a countable dense set in that kernel. In such a range a
+vector perpendicular to the exact lines is killed by almost
+every $P'$, because $P'P$ projects onto the intersection.
+It belongs to $\ker A$ and vanishes. Thus exact lines span
+the range. They are orthogonal unless identical, by applying
+pair independence to the quotient of two phase relations.
+The same intersection argument shows that lines from two
+independent draws are identical or orthogonal. Indeed the
+projection of a first line into the other range is its
+projection on the intersection, hence fixes or kills it.
+
+This gives one measurable countable orthogonal list
+$\calL(u)$ covering almost surely all exact lines at every
+singleton occurrence. To see the measurability, use measurable
+Hilbert coordinates by Gram--Schmidt on countable dense tests.
+The exact relations of unit lines are Borel with countable
+sections, since partners are unique and distinct exact lines
+orthogonal. Test the modulus of the product integral, using
+the $L^2$ product bound from proper independence. Enumerate
+by the Lusin--Novikov theorem as in \nb, Section 9.
+Mix the countably many resulting conditional line laws at $u$
+with strictly positive weights, including constants. Use the
+support in the space of rank-one orthogonal projections. The
+identical-or-orthogonal condition on pairs is closed, so the
+support is countable, all its members are atoms and its graph
+is measurable by the countable ball test. Thus each listed
+line occurs with positive conditional probability somewhere.
+The lists are equivariant since the positive-occurrence
+criterion is intrinsic.
+
+For a fixed parameter the subset spanning the active space
+at a slot is now identical for all choices of grouping,
+by orthogonality of the common list. Each such line occurs in
+a full relation
+\begin{equation}\label{eq:mxexact}
+                 \prod_{i=1}^k\chi_i(y_i)=c,\qquad |c|=1 .
+\end{equation}
+Indeed the phase at the singleton, expressed as a function
+of the other $k-1$ independent coordinates, factors off each
+one of them separately, by grouping it as the second singleton.
+It is therefore a product of one-coordinate phases. For
+example divide off the first factorization's one-coordinate
+phase and continue, fixing a typical value of that coordinate.
+The converse is immediate. At every slot these full exact
+lines form a group modulo constants and the matching is
+bijective. The absolute means of a relation satisfy
+$a_i=\prod_{j\ne i}a_j$, so either all are zero or all are
+one. Applied to quotients this gives orthogonality and
+uniqueness. In particular the conditional integral of $k$
+bounded tests is the sum over matches of the products of
+their respective Fourier coefficients times $c$. Use
+Cauchy--Schwarz and proper independence to bound the integral
+by the product of the $L^2$ norms. The series is absolutely
+summable by Bessel's inequality and uniqueness of partners.
+% 2026-12-30. Exact equations in the sampled systems.
+\section{Returning to the sampled times}
+
+For sections of $\calL(u)$ take measurable unit representatives
+$\chi_i$, continued by the constant on any unused domain. Write
+\[
+       F_{N,\omega}(u)=\int_Y \prod_i T_{q_i}\chi_i\,d\eta_u .
+\]
+For every length-$k$ sampling used in the construction we have
+\begin{equation}\label{eq:mxactual}
+       \lim_N\E_N\int |F_{N,\omega}|\,
+                          \one_{\{|F_{N,\omega}|<1\}}\,d\nu=0
+\end{equation}
+where $\nu$ is the law on $U$.
+
+We give the passage from limiting to actual equations, following
+\nb, Theorem 48.1. Suppose the left side stays positive along
+a subsequence. Add a procedure along it, marked at the initial
+$U$-point by $\overline F/|F|$ on $0<|F|<1$ and zero elsewhere.
+Take a new sated extension starting at $Y|U$, which has
+$\calR_{k-1}$. Retain also all old procedures, with their
+lists to $U_0$ separate from the new list to $U$. The new
+object is admissible in the old category after forgetting the
+new list. Old matches persist, since old satedness for
+$\calQ_\sigma$ preserves the old row law given the new parameter.
+Old listed lines still occur with positive conditional probability
+over the new base. Indeed satedness for the single state says
+that the old row parameter given a new state has its law
+given the old state, which depends only on the old $u$.
+
+The new marked integral is nonzero by hypothesis. Thus on
+a positive parameter event the pulled-back lines are matched
+in the new row and the mark is nonzero, by the common list
+and expansion. Restrict to positive measure where at the
+first position the line occurs with positive conditional
+probability at a specified position $a$ of an old procedure
+$\sigma$. Take the square with this old procedure on columns
+and the new procedure on rows, using the mark via slot $a$.
+By the one-cell identity there is positive probability of
+that event on row $a$ together with the first line being
+exact in its column at $a$.
+
+On that event every row line is exact in its own column at
+$a$. Indeed group the first and any other position as separate
+singletons on the row, and $a$ as a singleton on the other
+axis. The conditional edge operator taking the first phase
+to the opposite position with the remaining row coordinates
+fixed gives a scalar of modulus one times the conjugate
+partner by \eqref{eq:mxexact}. It intertwines the column-active
+projections. The partner is thus active, hence exact since
+it is a listed line.
+
+Let $A_i(v)$ indicate that the pulled-back section $\chi_i$
+is exact at $a$ in the column of parameter $v$. The positive
+event just obtained implies a positive limit of
+\[
+            \E_N\int |w_{N,\omega}(u_a(v))|
+                    \prod_i A_i(T_{q_i}v)\,d\pi_\sigma(v)
+\]
+using the old procedure's column law on the new object.
+Here $w$ is the new mark and $u_a(v)$ the original $U$-value
+in that slot. But this expression vanishes at every scale.
+If the indicators are one, equivariance pulls all the phases
+back to the same exact group at $a$ of the column at $v$.
+Their product has mean zero or modulus one there.
+The marginal at $a$ projects to $\eta_{u_a(v)}$ by admissibility,
+so that mean is $F_{N,\omega}(u_a(v))$ and the mark vanishes.
+This contradiction proves \eqref{eq:mxactual}.
+% 2026-12-30. Transfer of hidden partners.
+\section{Transfer across copies sharing one factor}
+
+Assume now that $Y_0|U_0$ is admissible over $X|B$ and
+$\calR_{k-1}(X|B)$ holds. In particular $Y|U$ is admissible
+over $X|B$. The lines in the preceding sections are on $Y$.
+We need groups and transport over $B$, even if the other
+$k-1$ inputs do not come from $X$.
+
+Take two independent copies of $Y$ given the same $x$ and put
+\[
+            Z_{12}=Y\times_X Y,\qquad
+            V_{12}=\calC(Z_{12}\mid U_1\vee U_2).
+\]
+Given $U_1,U_2$, each $y_i$ has law $\eta_{u_i}$, since
+the $u_i$ are independent over $B$ and, given $x$, their
+laws depend only on $b$. The same holds given $V_{12}$ by
+Proposition~\ref{prop:mxtower} for $Y|U$. Write $\kappa_v$
+for this joining of the two fibre laws at $v\in V_{12}$.
+At $v$ say that a line at $u_1$ \emph{transfers} to a line at
+$u_2$ if their phases agree up to a unit scalar under
+$\kappa_v$. This is a measurable partial bijection on the
+two lists, by testing the absolute inner product and using
+orthogonality.
+
+Call a listed line at $u$ \emph{visible} if its projection
+onto $x$ in $\eta_u$ is nonzero. Let $\Theta(u)$ consist
+of the listed lines transferring to some listed line almost
+surely under the law of $v$ given $u_1=u$. The reverse
+definition gives the same set by symmetry. These are
+measurable equivariant lists.
+
+\begin{lemma}\label{lem:mxpartners}
+In almost every conditional row, every match with at least
+one visible line consists entirely of lines in $\Theta$.
+\end{lemma}
+\begin{proof}
+Apply the row procedure to $Z_{12}|V_{12}$ including maps
+from both copies, and condition on the enlarged parameter
+$\calC(J_\tau(Z_{12})\mid J_\tau(V_{12}))$.
+Both projections are admissible in the sated category.
+The two rows have their own prescribed conditional laws by
+satedness. Every proper set of columns is independent with
+its laws $\kappa_{v_i}$ by $\calR_{k-1}(Z_{12}|V_{12})$
+and preservation. Given also the second row, these columns
+remain independent with each law conditioned on its second
+entry. Indeed satedness at the second projection for
+$\calQ_\tau\vee\mathcal O_I$ says that given the columns
+in $I$ the second-row conditional law uses just its entries
+there. As before, each $v_i$ given the parameter of the
+first row has its law given just the shared $u_{1,i}$.
+This argument does not require the states within a column
+to be independent.
+
+For a first-row match let
+$A_i(y_{2,i})=\E_{\kappa_{v_i}}(\chi_i(y_{1,i})\mid y_{2,i})$.
+From \eqref{eq:mxexact} and conditional independence of any
+$k-1$ columns given the second row,
+\[
+                   \prod_{j\ne i} A_j=c\overline{A_i}.
+\]
+The norms consequently satisfy $\prod_{j\ne i}a_j=a_i$,
+using proper independence in the second row. A visible
+line has positive norm after this projection since the
+$x$-state is common. All norms are therefore one. Equality
+for conditional expectation gives equality of the two phases
+within the individual column law. They form a match on
+the second row and are thus on its list. The one-column
+parameter identity now gives the asserted almost sure
+transfer for each partner. This holds simultaneously for the
+countably many matches.
+\end{proof}
+
+\begin{lemma}\label{lem:mxcocycle}
+Almost surely the transfers give a bijection
+$\sigma_{12}:\Theta(u_1)\to\Theta(u_2)$. With three independent
+copies over $X$ the bijections satisfy
+$\sigma_{23}\sigma_{12}=\sigma_{13}$. Moreover the two
+successive parameters $v_{12},v_{23}$ are independent given
+$u_2$.
+\end{lemma}
+
+\begin{proof}
+On three copies condition on
+$V_{123}=\calC(Z_{123}\mid U_1\vee U_2\vee U_3)$.
+It contains every pair parameter. Given $V_{123}$ each
+pair still has its own law $\kappa_{v_{ij}}$. To apply
+Proposition~\ref{prop:mxtower} note that adjoining $u_k$
+to $V_{ij}$ does not change that conditional law, since given
+the first two underlying states the distribution of the third
+$u$ depends only on $b$. The tower from $V_{ij}\vee U_k$
+equals $V_{123}$ by monotonicity in both directions, since
+the former starting factor both contains the three $U$
+coordinates and is contained in the stationary factor.
+The extension $Z_{ij}|V_{ij}$ has $\calR_{k-1}$, giving
+the claim.
+
+The parameters $v_{12},v_{23}$ are independent given $y_2$
+by the construction over the common $x$. Each conditional law
+given $y_2$ depends only on $u_2$, by the one-state marginals
+of $\kappa$. This gives the stated independence. A line in
+$\Theta(u_1)$ has partners at both $u_2$ and $u_3$. Given
+$V_{123}$ these two phases therefore agree up to scalar.
+The prescribed pair law makes this a transfer at $v_{23}$.
+Conditional independence now shows that the selected partner
+at $u_2$ is itself in $\Theta(u_2)$. Reverse the argument for
+surjectivity. Uniqueness gives the composition identity.
+\end{proof}
+% 2026-12-30. Countable blocks by a projection on counting measure.
+\section{Finite blocks and the proof of Theorem~\ref{thm:mxinv}}
+
+Consider the countable bundle of lines $\Theta(u)$ with counting
+measure over $\nu$. There is a symmetric transition on this
+space. Starting at $(u_1,l)$, draw $v_{12}$ given $u_1$
+and output $(u_2,\sigma_{12}l)$. It preserves counting over
+$\nu$ by the bijections, and commutes with $G$ by equivariance.
+By Lemma~\ref{lem:mxcocycle} the Markov operator $P$ satisfies
+$P^2=P$. Its transition stays over $b$. This projection
+replaces the counting-operator argument of \opai, Lemmas 5.3--5.4,
+for the present comparison over a factor.
+
+\subsection*{The blocks}
+
+There is a countable partition on each $\Theta(u)$ identified
+over $b$ such that the blocks are finite, transfers respect
+each identified block, and time permutes blocks over the
+action on $B$. Indeed choose a countable dense sequence in
+the $L^2$ range of $P$, including a strictly positive
+function (apply $P$ to positive summable weights in each
+enumeration). Include its $G$-translates and record all the
+values in $\psi(u,l)$. Equality of norms for the fixed
+vectors gives
+\[
+           \psi(u_1,l)=\psi(u_2,\sigma_{12} l)
+\]
+almost surely by the conditional variance identity.
+Given $u_1,l$, the point $u_2$ still has its whole law
+over $b$. Thus for almost every $b$ the lists of values,
+with multiplicities, agree for independent $u_1,u_2$ above
+$b$. Each level is finite by square summability on the
+fibre and positivity. For measurable enumeration take the
+conditional distribution over $b$ of the recorded vectors
+using strictly positive probability weights on each list.
+Its atoms are exactly the common values. Enumerate them by
+the countable-section theorem and read the common cardinalities
+by conditional probabilities. The time action permutes the
+values by the choice of the translated tests.
+
+\subsection*{The groups}
+
+On a fibre over $u$ form the abelian group of all monomials
+in the $\Theta$-phases modulo almost surely constant phases.
+Transfer induces an isomorphism preserving all relations, by
+the two given marginals of $\kappa_v$. Record for each
+integer word in the ordered blocks the absolute value of
+the mean of its phase. Equality to one records the zero
+words. The other recorded numbers give the variances, which
+will be used below. Two ordered tables over the same $b$
+agree up to permutations within blocks almost surely for
+independent $u$'s. Choose a common table by lexicographic
+minimization over this compact product of finite permutation
+groups, as in \nb, Proposition 48.2. At each finite stage
+only finitely many coordinates occur. Minima are measurable
+and compactness gives a simultaneous minimizer. Choose
+its coordinates successively by first feasible choices,
+testing all finite initial segments for feasibility. The
+minimized table is a function of $b$ by independence.
+
+The group presented by this table is $M_b$. Let $K_b$ be
+the image in its automorphism group of the permutations
+within blocks preserving the table. It is compact, and the
+image of every word has finite orbit. The group $M_b$ and
+its word operations are measurable by using first representatives
+in a countable enumeration. Time pullback carries the blocks at
+$T_qb$ bijectively to their prescribed blocks at $b$ and
+preserves all the recorded numbers. Choose any bijection
+within those prescriptions preserving the table, by the same
+measurable finite tests. The induced isomorphism $L(q,b)$
+conjugates the compact groups, and the ambiguity is exactly
+left multiplication by $K_b$. In particular it satisfies the
+composition rule. At almost every $u$ the actual pullback on
+monomials is one of these choices.
+
+\subsection*{Escape of nonzero words}
+
+Choose measurable word representatives of $w,z$ and realize
+them on the fibres over $U$. Centre their phases over $U$.
+For $q=q_1-q_2$, on the event in \eqref{eq:mxescape},
+the translated phase of $w$ is a scalar multiple of the
+phase of a member of $K_b z(b)$ in the fibre over $u$.
+Indeed the actual bijection is among the allowed choices.
+Restrict to where this finite orbit has size at most $D$
+and its common variance is at least $\epsilon>0$.
+There a conditional pair correlation of the translated
+centred phase and one of $D$ fixed centred sections has
+absolute value at least $\epsilon$. Enumerate the orbit
+by measurable word tests, padding with zeros. Apply
+$\calR_{k-1}(Y|U)$ to each pair, translating the two times
+by $-q_2$ using invariance. Exhaustion by $D$ and $\epsilon$
+proves \eqref{eq:mxescape}.
+
+\subsection*{A sampled equation}
+
+Choose a failure of $\calR_k(X|B)$ in an admissible extension.
+Enlarge its base by $\calC$ using Proposition~\ref{prop:mxtower},
+retaining admissibility and the failure by conditional
+expectation. This is $Y_0|U_0$ for Section 4. Pass to a
+subsequence of positive lower bound and mark by a weight
+of modulus at most one on the initial $U_0$ making the
+conditional integral nonnegative real of the same absolute
+value. The sated marked joining has nonzero integral of this
+mark times the $k$ tests. The distinguished centred $X$-test
+has zero conditional mean given $U$ and can have a nonzero
+coefficient only on a visible line.
+
+By the conditional expansion, Lemma~\ref{lem:mxpartners}
+and countable summation, there are sections of nonconstant
+$\Theta$-lines such that the integral using only these
+terms is nonzero. Here we include each coefficient as a
+function of its own $u_i$, setting it to zero off the domain.
+One may fix the block and position within the block for
+each section by countable expansion. The integral is the
+limit of the corresponding sampled integrals. By
+\eqref{eq:mxactual}, for positive upper probability all
+sections are defined at $T_{q_i}u$ and the product of their
+actual pullbacks has conditional mean of modulus one.
+It is then constant on the fibre. The corresponding words
+are nonzero because the phases are centred. Their sum after
+the actual transports is zero, so the image event over $B$
+gives \eqref{eq:mxhit}. If necessary choose a fixed word
+for each section by truncating the countable enumerations
+with arbitrarily small marginal losses. This completes the
+proof of Theorem~\ref{thm:mxinv}.
+\hfill$\square$
+\end{document}
