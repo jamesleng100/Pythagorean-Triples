@@ -205,3 +205,8 @@ run_cmd do
 #print axioms Pythagorean.Centered.annihilates
 #print axioms Pythagorean.Visible.one
 #print axioms Pythagorean.Detects.cancels
+#print axioms Pythagorean.Labels.ExactFinite.with_errors
+#print axioms Pythagorean.Labels.ExactFinite.visible
+#print axioms Pythagorean.Rare.dominates
+#print axioms Pythagorean.Rare.finiteUnion
+#print axioms Pythagorean.Labels.Hull.visible

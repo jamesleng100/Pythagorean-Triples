@@ -28,6 +28,7 @@ def Decomposition (T : Action ρ) (w : ℕ → Weights) (π : Ω → X) (H : Set
   ∀ h ∈ H, ∀ ε : ℝ, 0 < ε → ∃ g, MixingTest T w g ∧ ProductsIn ρ H (translates T g) ∧
     ∀ A : Set X, MeasurableSet A → |(∫ x in π ⁻¹' A, h x ∂ρ) - ∫ x in π ⁻¹' A, g x ∂ρ| < ε
 
+omit m in
 theorem Separated.uncorrelated (hs : Separated ρ π H W) (hg : MixingTest T w g)
     (hh : ProductsIn ρ H (translates T g)) :
     Uncorrelated ρ π (translates T g) W := by
@@ -49,6 +50,7 @@ theorem Decomposition.separated [IsProbabilityMeasure μ] (h : Decomposition T w
     Separated ρ π H (least S w) := by
   refine separated_least hp.measurable hh ?_
   intro W hW A ha f hf
+  let _ : MeasurableSpace X := m
   by_contra hn
   obtain ⟨g,hg,hprod,herr⟩ := h f hf _ (abs_pos.mpr hn)
   have hu := Separated.uncorrelated hW.2.2 hg hprod

@@ -59,7 +59,7 @@ theorem matchPerm_spec {e f : Fin s → E} (hi : Function.Injective e)
     apply hi
     rw [← ha,← ha,hjk]
   have hex : ∃ b : Equiv.Perm (Fin s), ∀ j, f (b j) = e j :=
-    ⟨Equiv.ofBijective a (Finite.bijective_iff_injective.mpr hin),ha⟩
+    ⟨Equiv.ofBijective a ⟨hin,Finite.surjective_of_injective hin⟩,ha⟩
   rw [matchPerm,dif_pos hex]
   exact hex.choose_spec i
 

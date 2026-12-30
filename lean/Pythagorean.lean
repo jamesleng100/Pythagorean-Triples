@@ -78,3 +78,6 @@ import Pythagorean.Normalized
 import Pythagorean.Visible
 import Pythagorean.Visibility
 import Pythagorean.Detection
+import Pythagorean.FiniteErrors
+import Pythagorean.Rare
+import Pythagorean.Hull
