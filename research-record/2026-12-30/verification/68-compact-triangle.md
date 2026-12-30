@@ -1,0 +1,16 @@
+# Simultaneous compact tests on thin prime sets
+
+Verification worker, 2026-12-30 06:09 UTC. I found no missing implication in Theorem sqcompacttriangle. The exact scope of the argument matters.
+
+* The rational functions for the three endpoints and all three positive middle roots are regular at the initial parameter zero and equal one there. See the algebra in note 56. All reduced numerators and denominators of the three normalized products can therefore be taken with constant term one. Clearing each pair to a common degree by a power of the denominator variable gives six monic integral polynomials once the fixed numerator variable is divisible by the coefficient denominators. A possible common polynomial factor or repeated factor causes no problem.
+* For the product polynomial of fixed degree $D_0$ and any $H>2D_0$, there are at most $D_0$ roots modulo every prime above $H$. Below $H$ and at $H$, each polynomial equals one modulo each such prime on the chosen progression. In the lower sieve of squares/brun.tex replace 24 by $D_0$. Both the block sum bound and the choice of $\theta$ then depend only on $D_0$. The comparison error may depend on the fixed progression, harmless since $N$ grows after this choice. The proof at lines 217–262 needs neither irreducibility nor a uniform threshold in the progression. The resulting multiplicity bound on the reduced products follows by cancellation. The large-prime threshold and the arbitrary nondecreasing upper bound on the counting function are therefore compatible.
+* In any one primitive edge written as $(x,y,z)$, all entries are odd and pairwise coprime. A prime on an endpoint splits for $2$, and one on the middle splits for $-1$. Thus the support of $xy/z^2$ is exactly the union of the supports of $x/z,y/z$ and its valuations off the endpoint prime set are even. Distinctness and positivity give $0<xy/z^2<1$, so the union of the three supports is nonempty.
+* The metric error in replacing the residual homomorphism by its nearest sign on the endpoint primes is bounded by the sum of absolute valuations times the maximal error. On the remaining primes use half the sum of absolute valuations times the maximal doubled error. This works for any invariant metric. The sign assignment extends to a homomorphism by freeness of the prime generators. The three unnormalized vertices have only two possible images, and the middle term always disappears when doubled. The matching edge thus has normalized product tending to the identity in the original compact group. Proximity at each fixed place follows from the numerator divisibility and the continuity at zero, uniformly across the three possible choices of edge.
+
+The order-two bound concerns the common subgroup available at endpoint primes in a given block. No compatibility between blocks is needed. For two unrelated signs at endpoint primes, three different values at the vertices are possible and this last pigeonhole step gives no conclusion.
+
+## Sources reviewed
+
+    abf60f5913bc1f1127e92073ec86f46963b4bc6f8739115d4a099afa7a39c6d2  squares/prime-height.tex
+    d33db686de78e61e38de3d8d49bc4bdf60ebb46b2b990b0557fdc2624458235e  squares/brun.tex
+    58de67650fa679327a29fe064972cce5525d2754ded2f8a3f894b7aeb5a09057  exploration/simplification-dec30/squares-compact-triangle.tex

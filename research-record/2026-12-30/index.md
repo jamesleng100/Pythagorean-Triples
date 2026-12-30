@@ -1,6 +1,6 @@
 # Files saved on 2026-12-30 UTC
 
-The 172 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
+The 178 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
 Each directory identifies the research role. The two retrospective notes concern the previous day.
 
 ## 02:00 UTC
@@ -199,4 +199,10 @@ Each directory identifies the research role. The two retrospective notes concern
 | 06:00:32 | [`simplification/squares-compact-triangle.tex`](simplification/squares-compact-triangle.tex) | 5033 |
 | 06:00:50 | [`verification/66-height-products-audit.md`](verification/66-height-products-audit.md) | 11334 |
 | 06:01:54 | [`simplification/squares-height-product-application.tex`](simplification/squares-height-product-application.tex) | 12331 |
+| 06:06:48 | [`verification/67-one-prime-affine.md`](verification/67-one-prime-affine.md) | 19383 |
+| 06:08:55 | [`verification/68-compact-triangle.md`](verification/68-compact-triangle.md) | 3311 |
+| 06:11:22 | [`lead/scalar-return.tex`](lead/scalar-return.tex) | 10497 |
+| 06:11:31 | [`lead/scalar-orbits.tex`](lead/scalar-orbits.tex) | 9392 |
+| 06:11:34 | [`verification/69-scalar-return.md`](verification/69-scalar-return.md) | 9655 |
+| 06:12:09 | [`simplification/squares-log-drift.tex`](simplification/squares-log-drift.tex) | 19302 |
 

@@ -2,7 +2,38 @@
 
 **Research draft, 30 December 2026.** These are proposed results from the [full manuscript](pythagorean-triples.pdf). The [work log](work-log.md) records internal checks. Independent verification is still needed. The [short finite-colour proof](finite-colours.pdf) uses a different, weighted average and does not rely on these new claims.
 
-## What the test decides
+## Direct bounds for the scalar integral
+
+[Theorem 117.1](sections/scalar-return.tex) proposes an inverse bound with **no tower in the definition of the test**. Write $A=\mathcal P(X)$ for the factor with spectral measure supported on the pretentious characters and $H=\mathcal H(X)$ for the factor allowing countably many cosets of those characters. For $|f_i|\le1$ put
+
+$$
+ I_{m,n}=\int T_{2mn}f_1\,T_{m^2-n^2}f_2\,T_{m^2+n^2}f_3\,d\mu,
+ \qquad
+ \delta_A=\limsup_N|\mathbb E_{m,n}I_{m,n}|,\quad
+ \delta_H=\limsup_N(\mathbb E_{m,n}|I_{m,n}|^2)^{1/2}.
+$$
+
+Use the uniform triangle $1\le n<m\le N$. For $F=A$ or $H$, write $u$ for the factor point, $\mu_u$ for the law of $x$ given $u$, and $\xi$ for the law of $u$. Form $X\times_F X$ by drawing $x,x'$ independently from $\mu_u$. A test consists of a probability distribution $\kappa(x,x')$ on $L=\widehat{\mathbb Q}$ for each such pair. It must meet two conditions.
+
+1. For every positive-measure set $E$ in $F$, there is a fixed positive rational $q$ such that, with $d=2mn/(q(m^2+n^2))$, a positive upper proportion of samples $(m,n,u)$ have $u,T_du\in E$ and
+   $$
+       \kappa(T_dx,T_dx')=(d^2)_*\kappa(x,x')
+   $$
+   for almost every pair over $u$. Here $d^2$ acts on $L$ by duality with multiplication by $d^2$ on $\mathbb Q$.
+2. The kernel $k(x,x')=\int e_1\,d\kappa(x,x')$ is positive semidefinite on almost every fibre, where $e_1$ is evaluation at $1$.
+
+For **each** input $f=f_i$ there is such a test with
+
+$$
+ \int\!\!\iint f(x)\overline{f(x')k(x,x')}\,
+       d\mu_u(x)d\mu_u(x')d\xi(u)\ \ge\ \delta_F^6 .
+$$
+
+Taking the square root of the supremum gives $\|f\|_{\mathrm{ret},F}\ge\delta_F^3$. Equivalently a small seminorm in one slot bounds the scalar correlation for every pair of bounded partners. The factor generated over $F$ by the ranges of these kernels suffices in every position. The theorem is a one-way inverse estimate. The equivalence below concerns a different quantity, the conditional mean square over the stationary base.
+
+The proof first [groups the quadratic orbits over the pretentious factor](sections/scalar-orbits.tex). In a scalar limit, the stationary coordinate at one vertex and the opposite two states are independent over the spectral coordinate, by [Theorem 115.1](sections/scalar-tower.tex). One can therefore compare a phase at $x$ with a sample of that phase conditioned on the stationary coordinate and the opposite pair. The common translation disappears in their difference. Repeat at $x'$ using the **same** opposite pair, then average over that pair. This gives positivity, exact dilation on returns and the quantitative lower bound.
+
+## The conditional question
 
 Let $T$ be a probability-preserving action of $D=\mathbb Q_{>0}^{\times}$ on a standard probability space $X$. Put $T_q f=f\circ T_q$. For an action of the positive integers one can first take its invertible extension. Average uniformly over $1\le n<m\le N$, writing
 

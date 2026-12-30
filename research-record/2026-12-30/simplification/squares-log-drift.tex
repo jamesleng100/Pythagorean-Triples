@@ -1,0 +1,467 @@
+% Simplification worker, 2026-12-30 06:09 UTC.
+\section{Rigidity of bounded real displacements}
+\label{sec:sqlogdrift}
+
+We give a different result for the real translations in
+\eqref{eq:sqrealaction}. It does not require compactness on
+the residual primes of a lower sieve. The input will be a
+quadratic mean bound allowing logarithmic growth at the primes.
+In the scalar case a bounded displacement on any open sector
+already forces a logarithm on all relevant primes.
+
+Use $Q_1=A,Q_2=B,Q_3=C$ in the original quadratic
+parametrization, and put
+\[
+    S_1=S_2=L_\pm,\qquad S_3=L_{\rm i},\qquad
+    S_*=\bigcup_i S_i .
+\]
+For an additive homomorphism $g:D\to\mathbb R$ suppose
+\begin{equation}\label{eq:sqlogdyadic}
+     \sup_{Y\ge2}\ \sum_{\substack{Y<p\le2Y\\p\in S_*}}
+                 \frac{|g(p)|^2}{p\log p}<\infty .
+\end{equation}
+This includes all $g$ with $g(p)=O(\log p)$ on $S_*$.
+For $z=(m,n)$ with $0<n/m<1/4$ put
+\[
+  s=Q_1(z)/Q_3(z),\qquad t=Q_2(z)/Q_3(z),\qquad
+  \Delta_g(z)=s^2 g(s)+t^2 g(t).
+\]
+\begin{theorem}\label{thm:sqlogdrift}
+If \eqref{eq:sqlogdyadic} holds and $|\Delta_g|$ is bounded
+on the integer points of any nonempty open interval of slopes
+in $(0,1/4)$, there is $c\in\mathbb R$ with
+\[
+                        g(p)=c\log p\qquad(p\in S_*).
+\]
+\end{theorem}
+
+The large primes in one form are detected by writing its
+input as a prime element times a smaller vector. On testing
+divisibility of a different form, varying the prime element
+rotates a line modulo each test prime. This gives a summable
+variance estimate over the possible sizes of the smaller
+vector. For the same form the line does not rotate. The
+boundary contribution at large primes then accounts for
+the logarithm in the conclusion.
+
+\subsection{Norm lattices and the prime elements}
+
+An odd prime dividing a primitive value of $Q_i$ must
+belong to $S_i$. Also the quotients $s,t$ are odd units
+by the parity argument of Section~\ref{sec:sqprimeheight}.
+Thus in computing $\Delta_g$ we may set $g$ to zero
+on all primes outside $S_*$. Indeed cancel the common
+factor of $m,n$ first. Under \eqref{eq:sqlogdyadic},
+Cauchy--Schwarz and the prime counting bound give
+\begin{equation}\label{eq:sqlogfirst}
+        \sum_{Y<p\le2Y}|g(p)|/p\ll1,\qquad
+        \sum_p |g(p)|/p^2<\infty .
+\end{equation}
+
+Choose a nonnegative smooth weight $W$ of integral one
+supported in a compact part of the prescribed open sector
+with $m>0$ and
+\[
+                 0<c_0\le Q_i(z)\le1
+                        \quad(z\in\operatorname{supp} W)
+\]
+for all three forms. Write $W_1=s^2W,W_2=t^2W,W_3=-2W$
+and $I_i=\int W_i$, all nonzero. Use the unnormalized
+weighted sums $N^{-2}\sum_{z\in\mathbb Z^2}W_i(z/N)$
+and put $X=N^2$. The weights and implied constants in
+what follows are fixed independently of the test primes.
+
+Use the coordinates $m+n+n\sqrt2$, $m-n+n\sqrt2$ and
+$m+ni$ for the three forms respectively. Each identifies
+$\mathbb Z^2$ by a unimodular map with the integral lattice
+in the corresponding quadratic ring, with $Q_i$ as norm.
+Both rings are Euclidean for the absolute norm, by rounding
+the two coefficients to nearest integers. For an odd
+split prime $q\in S_i$ the two root lines modulo $q$
+are therefore the images of multiplication by two prime
+elements $\pi$ of absolute norm $q$. Take one generator
+for each of these two ideals. In the real case multiplication
+by a unit of norm $-1$ and then by powers of $3+2\sqrt2$
+allows norm $q$ and both real embeddings of size
+comparable to $\sqrt q$. Thus the integral matrix $M_\pi$
+of multiplication in the indicated coordinates has
+\[
+       \det M_\pi=q,\quad
+       \|M_\pi\|\ll\sqrt q,\quad
+       \|M_\pi^{-1}\|\ll1/\sqrt q,\quad
+       Q_i(M_\pi w)=q Q_i(w).
+\]
+The two image lattices intersect in $q\mathbb Z^2$.
+At an inert prime divisibility requires this last lattice.
+
+For every odd prime $q$ and $k\ge1$ the number of nonzero
+vectors in the support of $W(z/N)$ with $q^k\mid Q_i(z)$
+is $O((k+1)X/q^k)$. In fact the condition is a union
+of at most $k+1$ ideal lattices of elements with norms
+divisible by $q^k$, by prime ideal factorization. In each,
+nonzero vectors have length $\gg q^{k/2}$, since the
+forms have no nonzero rational zero. Packing proves the
+bound, including when the count is zero. This also gives
+the needed bound on the intersection $q\mathbb Z^2$ with
+$q^2$ in the denominator.
+
+We need a simple upper sieve estimate. In the following
+statement coordinates of $\pi$ are the two coefficients
+in the appropriate integral ring $\mathcal O$.
+\begin{lemma}\label{lem:sqlogprimes}
+For each fixed squarefree odd integer $M$, put
+$\mathcal U_M=(\mathcal O/M\mathcal O)^\times$.
+As $R\to\infty$, every weak limit of the finite measures
+\[
+       R^{-2}\sum_{\substack{R^2/2<q\le R^2\\q\in S_i}}
+              \sum_{\pi\mid q}(\log q)
+                  \delta_{(\pi/R,\,\pi\bmod M)}
+\]
+is dominated by an absolute constant times planar Lebesgue
+measure times uniform probability on $\mathcal U_M$. Here
+$\pi\mid q$ denotes the two chosen generators. Their scaled
+coordinates lie in a fixed compact set where the multiplication
+matrices are invertible.
+\end{lemma}
+\begin{proof}
+It suffices to test an open rectangle of fixed positive
+area and one invertible class modulo $M$. Among all lattice
+points in the dilated rectangle in this class sieve out
+divisibility of the norm by the split primes $\ell\le R^\theta$
+not dividing $M$, with $\theta>0$ sufficiently small.
+Each such mark has probability
+$w_\ell=2/\ell-1/\ell^2$ in the independent residue model.
+For a squarefree product $d$ of these primes the true
+probability of all marks differs by $O_M(d/R)$, with
+additional dependence on the fixed rectangle.
+
+Use the blocks and the even upper truncations $U_j$ in
+the lower sieve proof of Proposition~\ref{prop:apbrun}.
+The product of the $U_j$ is an upper bound. In the
+independent model its expectation is at most
+\[
+   C\prod_{\ell\le R^\theta,\ \ell\in S_i,\ \ell\nmid M}
+                                              (1-w_\ell).
+\]
+Indeed on each block the additive error over the probability
+of no marks is at most $C_1^{r_j+1}/(r_j+1)!$, while that
+probability is bounded below by an absolute constant.
+The relative errors are summable with absolute bound.
+The choices of $\theta,r_j$ there again keep every tested
+$d\le R^{1/4}$, giving total error $O_M(R^{-1/2})$.
+By the reciprocal prime estimates in progressions modulo
+eight the product is
+\[
+     \ll(\log R)^{-1}\prod_{\ell\mid M,\ \ell\in S_i}
+                               (1-1/\ell)^{-2}
+       \le (\log R)^{-1} M^2/|\mathcal U_M|
+\]
+up to an absolute constant. Multiply by the total lattice
+count, asymptotic to $R^2$ times the area divided by $M^2$,
+and by $2\log R$. Every prime element in the sum survives
+for large $R$. The open-rectangle upper bounds imply the
+measure domination by regularity. The last assertion
+follows from the chosen balance of generators.
+\end{proof}
+
+\subsection{A test on split lines}
+
+Fix a slot $j$ and a finite set $\mathcal P\subset S_j$
+of test primes. Write
+\[
+       \omega_p=2/p-1/p^2,\quad
+       H(z)=\sum_{p\in\mathcal P} h_p
+                        ({\bf1}_{p\mid Q_j(z)}-\omega_p),
+       \qquad \|h\|_*^2=\sum_{p\in\mathcal P}h_p^2/p
+\]
+for arbitrary real coefficients $h_p$. The Chinese
+remainder theorem gives limiting mean zero and
+limiting second moment at most $2\|h\|_*^2$ under $W$.
+We now identify, up to controlled errors, the terms in
+\[
+    L_i(X)=X^{-1}\sum_z W_i(z/N) H(z)\,g(Q_i(z)).
+\]
+
+We first record a geometric estimate for the case $i\ne j$.
+Let $K\ge1$. Use a weight $F(w)=F_0(w/\sqrt K)$ with
+$F_0$ smooth of bounded $C^1$ norm and supported in a fixed
+compact annulus. For $M=\prod_{p\in\mathcal P}p$ let $a$
+be uniform on $\mathcal U_M$, and let $M_a$ denote
+multiplication by $a$ in the $i$th coordinates modulo $M$.
+Then for $i\ne j$
+\begin{equation}\label{eq:sqlogline}
+ \left\|K^{-1}\sum_w F(w) H(M_a w)\right\|_{L^2(a)}
+                                  \ll K^{-1/4}\|h\|_* .
+\end{equation}
+
+To prove \eqref{eq:sqlogline}, for a line $\ell$ modulo $p$
+write $\lambda_\ell$ for the shortest nonzero length in
+its inverse-image lattice of determinant $p$. We have
+\begin{equation}\label{eq:sqloglattice}
+ \left|\sum_{w\bmod p\in\ell} F(w)
+               -p^{-1}\int_{\mathbb R^2} F(w)\,dw\right|
+                 \ll 1+\sqrt K/\lambda_\ell .
+\end{equation}
+Indeed sum first along parallel lines with step
+$\lambda_\ell$ and then over lines at separation
+$p/\lambda_\ell$. A shortest vector is primitive in
+the lattice and extends to a basis, giving this separation.
+A one-dimensional sum differs from its integral divided
+by the step by at most the total variation of the test.
+Thus the first error is $O(1+\sqrt K\lambda_\ell/p)$,
+and the second is $O(\sqrt K/\lambda_\ell)$.
+Use $\lambda_\ell\ll\sqrt p$ by the pigeonhole principle.
+There are $O(H_0^2)$ lines with $\lambda_\ell\le H_0$
+for $H_0\ge1$, by counting their shortest vectors
+when $H_0<p$ and trivially otherwise.
+
+For an individual $p$ put
+\[
+       X_p=K^{-1}\sum_w F(w)
+                     ({\bf1}_{p\mid Q_j(M_a w)}-\omega_p).
+\]
+The two lines from the $j$th form are disjoint projectively
+from any root of $Q_i$ at all odd primes. Indeed common
+divisibility would force both coordinates to vanish.
+The $i$th unit group acts transitively on the remaining
+projective lines, since vectors on them are invertible
+in the quadratic algebra and can be divided. Each inverse
+image of a $j$th line is thus uniform among $p-1$ or $p+1$
+lines. For a uniform such line the squared error in
+\eqref{eq:sqloglattice} has expectation
+$O(K\log(2K)/p)$. To see this, for
+$\lambda_\ell\le C\sqrt K$ sum the squared bound by
+dyadic lengths using the preceding count. For larger
+$\lambda_\ell$ the sum is empty if $C$ is sufficiently
+large, and in this case $K\ll p$, so the squared integral
+term is $O(K/p)$. The overlap of the two lines is
+$p\mathbb Z^2$, with discrepancy $O(1+\sqrt K/p)$
+against $p^{-2}\int F$. If $p$ exceeds the outer radius
+of the support its sum is empty and the error is $O(K/p^2)$.
+Together with the ordinary lattice error for $\sum F$,
+these estimates give
+\[
+                   \mathbb E |X_p|^2\ll\frac{\log(2K)}{pK}.
+\]
+
+We also have $|\mathbb E X_p|\ll 1/p^2$.
+For a nonzero residue $w$ with $Q_i(w)\ne0$ modulo $p$,
+the probability in the indicator is $2/(p\pm1)$,
+differing from $\omega_p$ by $O(1/p^2)$. For nonzero
+residues on $Q_i=0$ it is zero, and the number of such
+$w$ in the support is $O(K/p)$ by the norm lattice bound.
+There are $O(K/p^2)$ vectors in the support with both
+coordinates zero modulo $p$, since the support excludes
+the origin. This proves the mean estimate.
+
+The $X_p$ are independent by the Chinese remainder theorem.
+Their centred sum with coefficients $h_p$ has $L^2$ norm
+$O(\sqrt{\log(2K)/K}\,\|h\|_*)$. For the means use
+Cauchy--Schwarz and
+\[
+     \sum_p p|\mathbb E X_p|^2
+       \ll K^{1/4}\frac{\log(2K)}K+\sum_{p>K^{1/4}}p^{-3}
+       \ll K^{-1/2},
+\]
+using the second moment bound below the cutoff. This proves
+\eqref{eq:sqlogline}.
+
+\subsection{The large-prime contribution}
+
+For each fixed test, terms in $L_i(X)$ from bounded
+primes are computed by residue averaging. We evaluate the
+rest using a cutoff $Q$ larger than all test primes, taking
+$X\to\infty$ first and then $Q\to\infty$. Contributions
+from $q>Q$ at powers $q^k$ for $k\ge2$, at inert primes,
+or at the intersection of the two split lines cost in total
+\[
+            O\left(\|H\|_\infty\sum_{q>Q}|g(q)|/q^2\right)
+                    =o_{Q\to\infty}(1)
+\]
+uniformly in $X$, by the norm lattice bounds. Thus for
+$q>Q$ we can sum over the two generators of each split
+$q$, with input $z=M_\pi w$. Use dyadic blocks
+\[
+        X/(2K)<q\le X/K,\qquad K=1,2,4,\ldots .
+\]
+The weight $F(w)=W_i(M_\pi w/N)$ satisfies the hypotheses
+of \eqref{eq:sqlogline} uniformly by balance. Its integral
+is $(X/q) I_i$.
+
+For $i\ne j$ the contribution of each fixed block has
+limsup of absolute value $O(K^{-1/4}\|h\|_*)$.
+Indeed put $R=N/\sqrt K$ and
+\[
+             Z_\pi=K^{-1}\sum_w W_i(M_\pi w/N) H(M_\pi w).
+\]
+The absolute value is at most
+\[
+ \left(R^{-2}\sum_{q,\pi}\frac{|g(q)|^2}{\log q}\right)^{1/2}
+ \left(R^{-2}\sum_{q,\pi}(\log q)|Z_\pi|^2\right)^{1/2}.
+\]
+The first factor is bounded by \eqref{eq:sqlogdyadic}.
+For fixed $K$ the expression $Z_\pi$ is a continuous
+function of $(\pi/R,\pi\bmod M)$ on the compact region
+in Lemma~\ref{lem:sqlogprimes}, being a finite sum with
+archimedean weight $W_i(M_{\pi/R} w/\sqrt K)$. The second
+factor therefore has the asserted bound in limsup by
+that lemma and \eqref{eq:sqlogline}. To sum these estimates,
+for fixed $H$ we also have $|Z_\pi|\ll_H K^{-1/2}$ uniformly
+by residue averaging modulo $M$, since $M_\pi$ is invertible
+there and $H$ has mean zero. Thus the block bounds in
+\eqref{eq:sqlogfirst} control the tail by a convergent
+geometric sum before taking limits. We have proved an
+overall limsup bound $O(\|h\|_*)$ for these large primes
+when $i\ne j$.
+
+For $i=j$, divisibility by $p$ is unchanged when passing
+from $M_\pi w$ to $w$. For $p\le C K$ the discrepancy
+in the sum of $F(w)({\bf1}_{p\mid Q_j(w)}-\omega_p)$
+is $O(1+\sqrt{K/p})$ by \eqref{eq:sqloglattice}, since
+both lattices have shortest length $\gg\sqrt p$. For
+$p>C K$ with $C$ fixed sufficiently large the indicator
+vanishes throughout the support, and we get
+$-\omega_p (X/q) I_j+O(\omega_p\sqrt K)$. Using
+\eqref{eq:sqlogfirst}, the accumulated error for each
+$p$, before multiplication by $h_p$, is at most a constant
+times
+\[
+       \sum_{K\ge p/C}\left(\frac1K+\frac1{\sqrt{pK}}\right)
+                    +\sum_{K<p/C}\frac1{p\sqrt K}
+       \ll1/p ,
+\]
+where $K$ is dyadic. Replacing the cutoff in the main term
+by $q>X/p$ costs another $O(1/p)$ since this only changes
+a bounded number of blocks or parts thereof. For fixed
+test primes $X/p>Q$ eventually. Counting the two generators,
+we obtain the following expression for the large split
+prime contribution when $i=j$:
+\[
+   -2 I_j \sum_{p\in\mathcal P} h_p\omega_p
+                 \sum_{\substack{X/p<q\le X\\q\in S_j}}
+                       \frac{g(q)}q
+             +O\left(\sum_{p\in\mathcal P}|h_p|/p\right).
+\]
+
+\subsection{Recovering the logarithm}
+
+For the bounded primes, only $q=p$ in a test term can
+contribute in the limit, by the Chinese remainder theorem.
+One may first truncate the powers at each fixed prime and
+then use the norm lattice bounds for the remaining powers.
+At $i=j$ the local covariance of
+$\mathbf1_{p\mid Q_j}$ and $v_p(Q_j)$ is
+$(1-\omega_p)2/(p-1)$. Indeed the two split linear factors
+are independent uniform $p$-adic integers. At $i\ne j$ the
+covariance of $\mathbf1_{p\mid Q_j}$ and $v_p(Q_i)$ is
+$O(1/p^2)$, since simultaneous divisibility requires both
+coordinates zero modulo $p$ and the expected valuation
+there is $2+O(1/p)$. Thus the total finite-prime term is
+\[
+           2 I_j\sum_{p\in\mathcal P} h_p g(p)/p
+                                  +O(\|h\|_*).
+\]
+Here $\sum_p |g(p)|^2/p^3<\infty$ by
+\eqref{eq:sqlogdyadic}. The error in replacing
+$\omega_p$ by $2/p$ in the large-prime formula also costs
+$O(\|h\|_*)$, since the inner sum is $O(\log p)$ by
+\eqref{eq:sqlogfirst}.
+
+Under the boundedness hypothesis of
+Theorem~\ref{thm:sqlogdrift}, the sum of the three $L_i(X)$
+has limsup in absolute value $O(\|h\|_*)$, by
+Cauchy--Schwarz applied to $\Delta_g$ and the test.
+Combining the estimates and using $I_j\ne0$ gives
+\begin{equation}\label{eq:sqlogdual}
+ \limsup_{X\to\infty}
+ \left|
+ \sum_{p\in\mathcal P}\frac{h_p}p
+    \left(g(p)-2\sum_{\substack{X/p<q\le X\\q\in S_j}}
+                       \frac{g(q)}q\right)
+ \right|
+ \ll \|h\|_*+\sum_{p\in\mathcal P}|h_p|/p .
+\end{equation}
+All constants are independent of the finite test.
+
+Take $X=e^t$ and average over $T<t<2T$. Along a common
+sequence $T\to\infty$ the bounded quantities
+\[
+         \frac2T\sum_{\substack{e^T<q\le e^{2T}\\q\in S_j}}
+                               \frac{g(q)}q
+\]
+have limits $c_j$. For each fixed $p$ the average of
+twice the inner sum in \eqref{eq:sqlogdual} tends to
+$c_j\log p$. Indeed the weight of each included prime
+is the interval length $\log p$ before normalization,
+up to boundary intervals costing $O((\log p)^2/T)$ by
+\eqref{eq:sqlogfirst}. Consequently
+\[
+        \left|\sum_{p\in\mathcal P} h_p
+                      \frac{g(p)-c_j\log p}{p}\right|
+          \le C_2\left(\|h\|_*+\sum_{p\in\mathcal P}|h_p|/p\right).
+\]
+Test with
+\[
+       h_p=\operatorname{sgn}(g(p)-c_j\log p)\,
+                     (|g(p)-c_j\log p|-C_2)_+ .
+\]
+Then $\|h\|_*\le C_2$ on every finite set, whence
+\[
+        \sum_{p\in S_j}\frac{(|g(p)-c_j\log p|-C_2)_+^2}{p}
+                                                 <\infty.
+\]
+By the divergent reciprocal sum on the common primes
+$1\bmod8$, the $c_j$ must coincide, say with $c$. In
+particular for $g_1(p)=g(p)-c\log p$ on $S_*$, set to zero
+on the other primes and extended additively, we have
+\begin{equation}\label{eq:sqlogtail}
+                \sum_{Y<p\le2Y}|g_1(p)|/p\longrightarrow0 .
+\end{equation}
+Indeed use the last square sum and the prime reciprocal
+bound on the dyadic interval. The displacement for $g_1$
+is still uniformly bounded on the chosen sector, since
+the contribution of a logarithm is bounded there.
+
+Finally fix $p\in S_j$ and $k\ge1$. Choose a primitive
+residue class modulo $p^{k+1}$ with $v_p(Q_j)=k$ and
+with the other two forms units. This is possible by
+simple root lifting and disjointness. Use also the class
+$(1,0)$ with all three forms units. Replace $H$ by the
+difference of their two residue indicators, each divided
+by its uniform probability. This is a fixed mean-zero
+periodic test for these $p,k$ and has limiting $L^1$ norm
+two under $W$. In testing $\Delta_{g_1}$, the bounded primes
+contribute exactly $k I_j g_1(p)$ in the limit, by the
+Chinese remainder theorem and the same truncation of powers.
+
+For this test the remaining primes contribute zero in
+the successive limits. Indeed for $q>Q>p$ the same bound
+$|Z_\pi|\ll_H K^{-1/2}$ from periodicity holds for every
+slot, since the modulus is fixed and $M_\pi$ invertible
+modulo it. For each fixed $K$ the block now tends to zero
+by \eqref{eq:sqlogtail}. The summable geometric bound
+still applies, and the higher powers and intersections
+are again negligible as $Q\to\infty$. We obtain
+\[
+       |k I_j g_1(p)|\le 2\sup_{\operatorname{supp} W(z/N)}
+                                            |\Delta_{g_1}(z)|,
+\]
+where the supremum can be taken over the original sector
+and is independent of $k$. Hence $g_1(p)=0$ for every
+$p\in S_*$. This proves Theorem~\ref{thm:sqlogdrift}.
+
+\begin{corollary}\label{cor:sqlogdrift}
+For scalar $g$ satisfying \eqref{eq:sqlogdyadic}, the real
+suspension \eqref{eq:sqrealaction} with $d=1$ has recurrence
+of every positive-measure event for arbitrarily small
+$0<n/m<1/4$.
+\end{corollary}
+\begin{proof}
+If $g$ is logarithmic on $S_*$ the displacement tends to
+zero at the diagonal. Otherwise by Theorem~\ref{thm:sqlogdrift}
+we can choose samples approaching the diagonal with
+$|\Delta_g|\to\infty$. In either case the Fourier argument
+in Theorem~\ref{thm:sqrealheight} applies directly, with
+every real linear functional of the scalar displacement
+either vanishing or tending to infinity in absolute value.
+\end{proof}
