@@ -1,6 +1,6 @@
 # Files saved on 2026-12-30 UTC
 
-The 227 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
+The 230 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
 Each directory identifies the research role. The two retrospective notes concern the previous day.
 
 ## 02:00 UTC
@@ -254,9 +254,12 @@ Each directory identifies the research role. The two retrospective notes concern
 | 07:11:36 | [`lead/scalar-adeles.tex`](lead/scalar-adeles.tex) | 14684 |
 | 07:12:50 | [`simplification/squares-height-local-samples.tex`](simplification/squares-height-local-samples.tex) | 11266 |
 | 07:14:33 | [`simplification/squares-height-local-inverse.tex`](simplification/squares-height-local-inverse.tex) | 13162 |
-| 07:15:35 | [`verification/94-moving-finite.tex`](verification/94-moving-finite.tex) | 13119 |
 | 07:15:46 | [`simplification/squares-height-local-application.tex`](simplification/squares-height-local-application.tex) | 10621 |
 | 07:16:14 | [`simplification/README.md`](simplification/README.md) | 22706 |
 | 07:16:33 | [`lead/scalar-escape.tex`](lead/scalar-escape.tex) | 18064 |
 | 07:17:36 | [`verification/95-moving-local.tex`](verification/95-moving-local.tex) | 13278 |
+| 07:18:33 | [`verification/94-moving-finite.tex`](verification/94-moving-finite.tex) | 14458 |
+| 07:21:08 | [`verification/96-adeles-escape-audit.md`](verification/96-adeles-escape-audit.md) | 8179 |
+| 07:21:35 | [`lead/scalar-separated.tex`](lead/scalar-separated.tex) | 12245 |
+| 07:22:28 | [`verification/97-height-local-audit.md`](verification/97-height-local-audit.md) | 8011 |
 

@@ -267,3 +267,19 @@ $$
 $$
 The proof uses the fact that, in almost every limiting law obtained by retaining the sample, each of the two leg states on $\mathcal H(B)$ determines the other. The rational span appears when generating a factor. We have not assumed the set of labels passing the test is closed under addition. [Corollary 128.2](sections/scalar-escape.tex) gives the separate cancellation tests for the hypotenuse and for individual inputs in the signed problem. The general scalar question with arbitrary moving labels remains open in this account.
 
+
+## A prime sum when the places act separately
+
+[Theorem 129.1](sections/scalar-separated.tex) evaluates the compact mass test when each output coordinate of $W$ depends on the idele only through the same place. Write $\epsilon_p$ for the probability that the $p$-coordinate of the translation at $p$ is nonintegral. The label occurs exactly when $\sum_p\epsilon_p/p$ converges. This follows by estimating the probability that $p$ divides one of the three quadratic forms and using the independence of the local fields of random variables implied by the cocycle law and ergodicity.
+
+[Proposition 129.2](sections/scalar-separated.tex) gives two examples over products of local Bernoulli shifts.
+
+- With $\epsilon_p=1/p$ every input can be detected even in the signed average. There is a transfer separately at each prime, and there is no global transfer in any nonzero label.
+- With $\epsilon_p=1$ every sparse representation in Theorem 127.1 has pretentious spectrum and the translation already has a continuous adelic lift, yet every nonzero label disappears in scalar mean square.
+
+## Moving labels in finite invariant families
+
+[Theorem 130.1 and Corollary 130.3](sections/moving-finite.tex) allow the normalised Fourier labels to move by a measurable rational linear cocycle over the base. On each invariant family with finite fibres, the base point together with the label forms a finite cover. After splitting into ergodic pieces, apply the one-label test above to the translation evaluated on that cover. One can isolate each piece by choosing the two partners with the corresponding frequencies. This treats countably many finite families without a finite-rank assumption. Under the stated tightness assumption the part carried by finite families separates from the other labels even if those labels are present.
+
+[Theorem 131.1](sections/moving-local.tex) gives convergence and least sufficient factors for mean square in all three positions on the finite-family part when the pretentious factor of the original base has finitely many local parameters. A finite cover can gain extra spectral characters on infinitely many sparse primes. The proof uses the adelic lift to eliminate the extra coordinates of the translation before applying local detection.
+
