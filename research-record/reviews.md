@@ -44,4 +44,6 @@ The ordinary inverse theorems are separate results, with their own internal repo
 | Descent from the stationary tower | [Normalized orbits and relative square](2026-12-30/verification/134-station-orbits-bound-audit.md) |
 | Concentration on the Pythagorean conic | [Nine-page version through §6](2026-12-30/verification/148-concentration-review.md). The subsequent [extension to the adeles](2026-12-30/verification/151-adelic-criterion.tex) was written by the reviewer and checked by the lead. |
 | Signed profiles | [Review of the 21-page version](2026-12-30/verification/150-signed-review.md). The revised §5 uses the reviewer's [shorter simultaneous redraw](2026-12-30/verification/149-unit-redraw.tex). |
+| Additive characters and affine pairs | [Review of the scalar arguments and conditional alignment](2026-12-30/verification/159-hyperbola-review.md). The tower in §6 is by the reviewer. |
+| Algebraic relations at rational slopes | [Review of §§1–4 and the module reduction](2026-12-30/verification/164-rational-fields-review.md). Section 6 treats compact ambiguity and moving targets. |
 | Single reference, individual inputs and pairs | [Review of §§1–4 and the new §5](2026-12-30/verification/152-individual-review.md). The invariant domain of a normalized character is distinguished from the varying congruence restriction in Lemma 2.1. |

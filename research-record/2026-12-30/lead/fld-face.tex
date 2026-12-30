@@ -1,0 +1,114 @@
+% 2026-12-30. Multiplicative overlaps and a triangular field bound.
+\section{A face theorem with an inverse power law}
+
+Allow algebraically closed fields $k_N$ of any characteristics.
+Call a family of integer $d$-tuples dense if it has size
+$\gg N^d$ in a box $[-CN,CN]^d$ on a subsequence tending to
+infinity. Call $f_N:\Z\to k_N^\times$ diffuse if for every $C$
+\[
+       \max_z\#\{x\in[-CN,CN]\cap\Z:f_N(x)=z\}=o(N).
+\]
+A face function is an arbitrary function of all but one
+of the $d$ variables, possibly ignoring more. All lists have
+bounded length. A determination of $y$ by a tuple $z$ means
+\begin{equation}\label{eq:algsensor}
+           P(y,z)=0,\qquad P(U,z)\ne0\text{ in } k_N[U]
+\end{equation}
+for a polynomial of bounded total degree, with coefficients
+allowed to depend on $N$. The second condition is pointwise.
+
+\begin{theorem}\label{thm:flface}
+Suppose $f_N$ is diffuse and for a fixed integer $j\ge1$,
+\[
+               f_N(dv)^{d^j}=f_N(v)
+                        \qquad(v\ne0,\ d\ge1).
+\]
+Then $f_N(x_1+\cdots+x_a)$ cannot be determined by a list
+of face functions on a dense family, for any $a\ge1$.
+\end{theorem}
+
+We first give two ingredients. The first guarantees many
+simultaneous dilations. The second controls the prime factors
+of a degree when a long computation uses low-degree steps.
+
+\begin{lemma}\label{lem:flcommon}
+Given a dense family $E_N$ in variables $(u,y)$ with $y$ a
+single integer, there is $\eta>0$ such that for arbitrarily
+large fixed dyadic $D$ there is a fixed set
+$\mathcal S\subset[D,2D)$ of at least $\eta D$ integers for
+which
+\[
+                (u,dv)\in E_N\qquad(d\in\mathcal S)
+\]
+holds on a dense family of $(u,v)$.
+Moreover, for any fixed $C_0,A_0$ the product of the distinct
+primes $p>C_0$ dividing members of any such $\mathcal S$
+exceeds $D^{A_0}$ for all sufficiently large $D$.
+\end{lemma}
+\begin{proof}
+Keep $|y|\ge\tau N$ with $\tau>0$ fixed sufficiently small.
+At cutoff $T$ let $d$ be the part of $|y|$ supported on the
+primes $\le T$ and write $y=dv$. For uniform nonzero $y$
+in the box, the mean of $\log d$ is
+$O(\sum_{p\le T}\log p/(p-1))=O(\log T)$, by the elementary
+prime upper bound. Thus we retain a fixed positive density
+with $d\le T^L$ for sufficiently large fixed $L$.
+For fixed $T$ the sum of $1/|v|$ over possible $v$ in
+$\tau N/T^L\le |v|\le CN$ tends to
+\[
+        2\log(CT^L/\tau)\prod_{p\le T}(1-1/p)=O_L(1)
+\]
+if we include all $v$ coprime to the primes through $T$.
+The product bound follows already by comparison of its
+reciprocal with the harmonic sum through $T$.
+The contribution with $d$ below any fixed bound tends to zero
+in upper density as $T\to\infty$, by the same product.
+
+Consequently for any fixed lower threshold, after fixing $T$
+large enough, a positive proportion of the retained tuples
+come from fibres $(u,v)$ with at least $\eta' N/|v|$ choices
+of $d$ above the threshold, for a fixed $\eta'>0$. Otherwise
+sum the preceding bound over all $u$. As $d\le CN/|v|$,
+one dyadic interval on each such fibre has at least $\eta D$
+choices there, for a uniform $\eta>0$. There are only finitely
+many possible choices once $T$ is fixed, and each fibre has at
+most $T^L$ entries. Pigeonholing yields the dense family.
+
+For the last assertion sum $\log d$ over $\mathcal S$.
+Primes up to $Y=(\log D)^2$ contribute at most
+$2D\sum_{p\le Y}\log p/(p-1)=O(D\log\log D)$.
+If the product in the assertion were at most $D^{A_0}$, the
+larger primes would contribute at most
+$2D A_0\log D/(Y-1)$. This contradicts the lower bound
+$\eta D\log D$.
+\end{proof}
+
+\begin{lemma}\label{lem:flcircuit}
+Let $U$ be $r$ algebraically independent elements over a field
+$K$. Adjoin $l$ elements successively, each satisfying a
+polynomial of total degree $\le B$ in itself and the preceding
+entries which remains nonzero in the new variable. Write $L$
+for the resulting field. For any $r$ independent entries $V$
+among the resulting list,
+\[
+                       [L:K(V)]\le B^l .
+\]
+In the forward direction every prime divisor of $[L:K(U)]$
+is at most $B$.
+\end{lemma}
+\begin{proof}
+The forward assertion follows by the tower law. For the other
+bound filter the algebra of the entries by total degree in
+its generators. If its dimension through degree $n$ is $h(n)$,
+adjoining an indeterminate gives dimension
+$\sum_{m=0}^n h(m)$. Multiplication by the nonzero relation
+injects the part through $n-B$ into the kernel of evaluation,
+since the old algebra is a domain. The new dimension is thus
+at most $B h(n)$. After $l$ steps it is at most
+$B^l\binom{n+r}r$. Clear denominators in any finite list of
+$K(V)$-independent elements of $L$, putting them all in the
+algebra through degree $b$ for some fixed $b$. Their products
+with the monomials in $V$ of degree at most $n-b$ are
+$K$-independent. Divide by $\binom{n-b+r}r$ and let $n$
+tend to infinity.
+\end{proof}

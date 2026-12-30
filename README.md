@@ -232,6 +232,8 @@ These proposed results concern the successive weights of Section 5. The order of
 
 ## Three squares in arithmetic progression
 
+The [ten-page algebraic paper](rational-fields.pdf) ([source](rational-fields.tex)) proposes a criterion for exact equations over fields of arbitrary characteristic at rational slopes. Theorem 1.1 treats additive characters at rational functions with rational poles. The proof compares prime factors of field degrees. Theorem 5.1 and Corollary 6.2 treat actions on abelian groups with an application to the inverse argument. The condition on all words is necessary in general.
+
 The [ten-page note on rational slopes](hyperbola.pdf) ([source](hyperbola.tex)) treats an affine four-term problem arising from the endpoint ratio. Theorems 1.1 and 3.1 give cancellation criteria for additive characters at rational functions with rational poles. Theorem 4.3 gives all six pair laws, and Proposition 5.1 combines them under a hypothesis on the colouring. Theorem 6.1 gives a tower of characteristic factors for additive progressions sampled at a single slope. The general four-term recurrence problem remains open.
 
 The [separate note](squares.pdf) asks whether positive upper density along a multiplicative Følner sequence forces a nonconstant solution of $x^2+y^2=2z^2$. **The unrestricted question remains unresolved here.** The note is independent of the proposed finite-colour proof.

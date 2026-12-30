@@ -1,0 +1,245 @@
+% Verification worker, 2026-12-30 10:54 UTC.
+% Continuation of 162-affine-base.tex.
+\section{A compact extension step for affine returns}
+\label{sec:hyadlift}
+
+Let $\mathcal V$ be an affine-invariant factor. Denote by
+$\mathcal V^+$ its successor under the kernel construction of
+Section~\ref{sec:hyadtower}. Use $\mu_z$ for the conditional
+probability at $z$ in $\mathcal V$, and $\|\cdot\|_{2,z}$ for
+its $L^2$ norm.
+
+\begin{theorem}\label{thm:hyadlift}
+If $\mathcal V$ has the return property \eqref{eq:hyadR}, so
+does the affine-invariant factor
+\begin{equation}\label{eq:hyadlift}
+                  \mathcal V\vee
+          \bigvee_{b\in\Q}(K_b\cap\mathcal V^+).
+\end{equation}
+The property also passes to increasing countable joins of
+affine-invariant factors having it.
+\end{theorem}
+
+The polynomial shifts below can have degree two. A common
+dilation about the centre of a letter changes all of them
+into rational functions with only simple poles. The compact
+approximation then uses the same finite number of colours for
+every such shift, fixed before choosing the polynomial
+Hales--Jewett dimension.
+
+\begin{lemma}\label{lem:hyadlists}
+Let $F$ be bounded on $\mathcal V^+$. Given $\eta,\epsilon>0$,
+there are a set $V$ in $\mathcal V$ of measure at least
+$1-\epsilon$ and a finite list of bounded functions $H_1,\ldots,H_s$
+on $X$ as follows. For each fixed rational function $R$ as in
+\eqref{eq:hyadRrigid}, in the sampling \eqref{eq:hyadgrid}
+and outside vanishing successive probability in $(h,z)$, one has
+\[
+       z,\ T_{R(h)}z\in V
+       \quad\Longrightarrow\quad
+       \min_t\|F\circ T_{R(h)}-H_t\|_{2,z}<\eta .
+\]
+Here $z$ is sampled independently of $h$.
+\end{lemma}
+\begin{proof}
+The $E_1$ spectral subspace on the relative square is closed
+under bounded Lipschitz truncations, by \eqref{eq:hyadRrigid}
+at $R(h)=h$ and its converse. Bounded kernels therefore suffice
+for generating $\mathcal V^+$, by $L^2$ approximation and the
+kernel norm inequality on bounded inputs.
+Approximate $F$ in $L^2$ by a fixed finite sum $F'$ of products
+of bounded base functions and vectors $K g$, with $K$ a bounded
+$E_1$ kernel and $g$ bounded. This is possible by the definition
+of the factor and closure of the family of generators under
+complex conjugation. The approximation may be chosen so that
+$\|F-F'\|_{2,z}<\eta/4$ outside a set of base measure below
+$\epsilon/2$. This part of the error after translation uses the
+condition at $T_{R(h)}z$.
+
+By equivariance, for $t=R(h)$ the translate of $K g$ differs
+from $K(T_t g)$ in fibre norm at $z$ by at most
+\[
+      \|g\|_\infty
+         \|(T_t\otimes T_t)K-K\|_{L^2(\mu_z\otimes\mu_z)} .
+\]
+This tends to zero in successive probability by
+\eqref{eq:hyadRrigid}. All the factors being bounded, replacing
+every translated kernel vector in $F'$ this way costs less than
+$\eta/4$ except with vanishing successive probability.
+
+Approximate each fixed $K$ by a finite sum of products of bounded
+functions of the first and second point, with a fixed uniform
+bound on the approximating kernels. For example use conditional
+expectations onto finite product partitions of the relative
+square. The errors in $L^2(\mu_z\otimes\mu_z)$ can be made
+arbitrarily small off one further fixed set of base measure
+below $\epsilon/2$. Choose them to cost less than $\eta/4$ in
+the finite expression, uniformly for all translates of the
+bounded $g$. This uses the condition at $z$. The outputs now
+lie in the span of a fixed finite list of bounded functions on
+each fibre, with coefficients bounded independently of $t,z$.
+The translated base multipliers are also bounded scalars on
+each fibre. Discretizing the coefficients costs less than
+$\eta/4$ and gives the claimed list. Intersect the two good
+sets of base points to get $V$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:hyadlift}]
+Fix the $k$ maps $M_i$ in \eqref{eq:hyadmaps} and a set $W$ of
+positive measure in \eqref{eq:hyadlift}. Choose $\delta>0$ so
+that the set of $z$ with $\mu_z(W)>\delta$ has positive measure.
+By approximation in measure, there are a finite-valued base
+function $G$, finitely many indicators $F_b$ in
+$K_b\cap\mathcal V^+$ and a Boolean function $\Phi$ such that
+on a positive-measure base set $V_0$,
+\begin{equation}\label{eq:hyadgood}
+ \mu_z(W)>\delta,\qquad
+ \|\mathbf1_W-\Phi(G,(F_b)_b)\|_{1,z}<\delta/(16k),
+                    \qquad G(z)=c_0 .
+\end{equation}
+Indeed first ensure small conditional error on a positive
+subset by Markov, and then fix one value of $G$. Allow several
+indicators at the same centre, treating the index $b$ as a letter
+with the indicated centre. A constant indicator may be added, so
+their number $l$ is positive. Take $\eta>0$ with
+$10l\eta<\delta/(16k)$.
+
+Apply Lemma~\ref{lem:hyadlists} to every $F_b$, with tolerance
+$\eta$ and exceptional measures small enough that a common
+positive-measure subset $V$ of $V_0$ is retained.
+Use the resulting lists of lengths $s_b$. We record how they
+apply to any fixed finite collection of polynomials $p(h)$ of
+degree at most two with zero constant term, including zero.
+Write
+\[
+      \lambda=\frac1{1+h},\qquad
+      H^b_\lambda=T_{(1-\lambda)b}S_\lambda .
+\]
+Thus $H^b_\lambda$ is homothety about $b$, and
+\begin{equation}\label{eq:hyadlistmaps}
+ H^b_\lambda T_{p(h)}
+    =T_{\lambda p(h)}H^b_\lambda
+    =S_{1/(1+h)}T_{p(h)+b h}.
+\end{equation}
+By strong convergence on $K_b$, the difference between
+$F_b\circ T_{p(h)}$ and $F_b\circ H^b_\lambda T_{p(h)}$
+has global $L^2$ norm tending to zero in successive mean,
+by invariance under the final point change $T_{p(h)}$.
+Since $\lambda p(h)$ has only simple poles, the lemma applies
+at $H^b_\lambda z$. For fixed $h$ this point has the original
+base law, and the corresponding point map transports conditional
+probabilities. Outside vanishing successive probability for
+$(h,z)$, whenever
+\begin{equation}\label{eq:hyadlistwindow}
+              H^b_\lambda z,\ H^b_\lambda T_{p(h)}z\in V ,
+\end{equation}
+the conditional function $F_b\circ T_{p(h)}$ at $z$ is within
+$2\eta$ in $\|\cdot\|_{2,z}$ of one of the $s_b$ functions
+$H_t\circ H^b_\lambda$ from the list for $F_b$. These functions
+may depend on $h$ through the same $H^b_\lambda$ for every
+$p$. The list lengths were fixed before specifying the
+collection of polynomials. The conclusion holds simultaneously
+for any fixed finite collection by the union bound.
+
+
+Define polynomials
+\[
+                 p_{i,b}(h)=Q_i(h)+a_i b h .
+\]
+Apply the \href{https://arxiv.org/abs/math/9907201}{polynomial
+Hales--Jewett theorem of Bergelson and Leibman} with degree two,
+$kl$ labels $(i,b)$ and $\prod_b s_b$ colours. Let $H$ be its
+dimension. There is a fixed finite set $\mathcal L$ of polynomials
+of degree at most two and zero constant term such that in every
+such colouring of $\mathcal L$, for some $v\in\mathcal L$ and
+$1\le d\le H$ all the polynomials
+\begin{equation}\label{eq:hyadpj}
+                   v(h),\qquad v(h)+p_{i,b}(d h)
+\end{equation}
+are in $\mathcal L$ with the same colour. Indeed for
+$p_{i,b}(h)=A h+B h^2$ give cell $(a,a',i,b)$ weight
+$A h\mathbf1_{a=a'}+B h^2$, and use the sums over all subsets
+of $[H]^2$ times the label set as $\mathcal L$. Adjoining a
+disjoint square of side size $d$ in label $(i,b)$ adds
+$p_{i,b}(dh)$.
+
+Use the sampling \eqref{eq:hyadgrid} with $L_0 H$ in place of
+$L_0$. On the base impose \eqref{eq:hyadlistwindow} for every
+$b$ and every $p\in\mathcal L$. Also require
+\begin{equation}\label{eq:hyadslotwindow}
+            M_i(dh)T_{v(h)} z\in V
+     \qquad (1\le d\le H,\ 1\le i\le k,\ v\in\mathcal L).
+\end{equation}
+These are all permitted maps in \eqref{eq:hyadmaps}. For the
+first list use \eqref{eq:hyadlistmaps}. For the second the
+coefficient is $a_i d$ and the numerator polynomial is
+$Q_i(dh)+v(h)$. Thus all these conditions hold with positive
+lower probability by the return property on $\mathcal V$.
+
+Finally, for every $i,b,d,v$ as above, in successive mean
+\begin{equation}\label{eq:hyadslotapprox}
+ \left\|F_b\circ M_i(dh)T_{v(h)}
+      -F_b\circ T_{v(h)+p_{i,b}(dh)}\right\|_2\longrightarrow0 .
+\end{equation}
+In fact the first point map is the second followed by homothety
+about $b$ of ratio $1/(1-a_i d h)$, so use the strong assertion
+on $K_b$. By Markov we can require every error in
+\eqref{eq:hyadslotapprox} in fibre norm at $z$ to be less than
+$\eta$, and all the conclusions after \eqref{eq:hyadlistwindow}
+to hold, still with positive lower probability.
+
+
+At such $(h,z)$ colour $p\in\mathcal L$ by the tuple of chosen
+approximant indices for all $b$. Use \eqref{eq:hyadpj}. On the
+fibre over $z$, each $F_b\circ M_i(dh)T_{v(h)}$ is within
+$5\eta$ of $F_b\circ T_{v(h)}$ in $L^2$, by the two errors of
+size $2\eta$ and \eqref{eq:hyadslotapprox}. By
+\eqref{eq:hyadgood} and \eqref{eq:hyadslotwindow}, the $k$
+indicators of $W$ at the points $M_i(dh)T_{v(h)}x$ are each
+within
+\[
+                    \delta/(16k)+5l\eta<\delta/(8k)
+\]
+in conditional $L^1$ of the same indicator
+$\Phi(c_0,(F_b\circ T_{v(h)})_b)$. Each of the $k$ indicators
+has conditional integral greater than $\delta$. Hence the
+intersection has conditional measure at least $\delta/2$.
+In particular no lower bound on the measure of $W$ on the
+intermediate fibre $T_{v(h)}z$ is needed.
+
+Sum the intersection probabilities over the finite choices
+$d,v$ and integrate over $(h,z)$. For fixed $d,v,h$ the common
+$T_{v(h)}$ disappears by invariance of $\mu$. For each $d$
+the image of the grid by $(m,n)\mapsto(dm,n)$ is contained
+in the original $L_0$ grid with bounded density, by counting.
+Thus \eqref{eq:hyadR} follows. Affine invariance of the new
+factor follows because conjugation carries homotheties about
+one rational centre to homotheties about another, and the kernel
+construction respects dilations.
+
+At an increasing join, given an event of positive measure,
+choose a previous factor where its conditional probability is
+greater than $1-1/(2k)$ on a set of positive measure by martingale
+convergence. Apply the return property on that set. Since every
+point map acts on the previous factor, on each simultaneous
+base return the conditional probability of the desired
+intersection is at least $1/2$ by the union bound. This proves
+the limit assertion.
+\end{proof}
+
+In particular by Theorem~\ref{thm:hyadbase} the factor
+\[
+             \mathcal C_1\vee\bigvee_{b\in\Q}(K_b\cap\mathcal C_2)
+\]
+has the return property. One can also iterate \eqref{eq:hyadlift}
+through countable ordinals from $\mathcal C_1$, taking joins
+at limits. Let $\mathcal V_\infty$ be the factor at stabilization,
+which occurs at a countable stage by separability. If
+$K\cap\mathcal D\subseteq\mathcal V_\infty$, then
+$\mathcal B_0\subseteq\mathcal V_\infty$ by translation invariance,
+so the argument following Corollary~\ref{cor:hyadreturn} gives
+the simultaneous coincidences for every finite colouring on
+$\mathcal B$. This applies for example if $K\cap\mathcal D$
+is contained in $\mathcal C_2$. The general inclusion in
+$\mathcal V_\infty$ would need further justification.
+

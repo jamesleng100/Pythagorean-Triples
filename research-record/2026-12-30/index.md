@@ -1,6 +1,6 @@
 # Files saved on 2026-12-30 UTC
 
-The 405 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
+The 420 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
 Each directory identifies the research role. The two retrospective notes concern the previous day.
 
 ## 02:00 UTC
@@ -417,7 +417,6 @@ Each directory identifies the research role. The two retrospective notes concern
 | 10:03:29 | [`lead/sig-conclusion.tex`](lead/sig-conclusion.tex) | 11195 |
 | 10:04:31 | [`verification/149-unit-redraw.tex`](verification/149-unit-redraw.tex) | 7397 |
 | 10:07:26 | [`verification/150-signed-review.md`](verification/150-signed-review.md) | 19713 |
-| 10:12:10 | [`simplification/README.md`](simplification/README.md) | 36720 |
 | 10:12:10 | [`simplification/procyclic-full-sharp.tex`](simplification/procyclic-full-sharp.tex) | 10789 |
 | 10:12:10 | [`simplification/signed-optimized-lift.tex`](simplification/signed-optimized-lift.tex) | 5889 |
 | 10:12:43 | [`lead/ang-formula.tex`](lead/ang-formula.tex) | 5924 |
@@ -452,4 +451,25 @@ Each directory identifies the research role. The two retrospective notes concern
 | 10:43:50 | [`lead/hyp-tower.tex`](lead/hyp-tower.tex) | 8178 |
 | 10:44:10 | [`lead/con-loss.tex`](lead/con-loss.tex) | 5553 |
 | 10:45:30 | [`verification/159-hyperbola-review.md`](verification/159-hyperbola-review.md) | 9875 |
+| 10:46:52 | [`verification/160-polynomial-tower.tex`](verification/160-polynomial-tower.tex) | 7237 |
+| 10:48:33 | [`verification/161-centre-reduction.tex`](verification/161-centre-reduction.tex) | 7954 |
+| 10:53:35 | [`verification/162-affine-base.tex`](verification/162-affine-base.tex) | 8371 |
+| 10:53:36 | [`simplification/squares-pole-modules.tex`](simplification/squares-pole-modules.tex) | 12138 |
+| 10:54:27 | [`lead/fld-face.tex`](lead/fld-face.tex) | 4844 |
+| 10:55:05 | [`lead/fld-array.tex`](lead/fld-array.tex) | 4663 |
+| 10:55:05 | [`lead/fld-minimal.tex`](lead/fld-minimal.tex) | 6231 |
+| 10:55:42 | [`simplification/squares-pole-compact.tex`](simplification/squares-pole-compact.tex) | 5466 |
+| 10:55:43 | [`lead/fld-proof.tex`](lead/fld-proof.tex) | 5515 |
+| 10:56:19 | [`verification/163-affine-compact.tex`](verification/163-affine-compact.tex) | 11022 |
+
+## 11:00 UTC
+
+| Last save | File | Bytes |
+| --- | --- | ---: |
+| 11:00:40 | [`verification/164-rational-fields-review.md`](verification/164-rational-fields-review.md) | 9155 |
+| 11:01:41 | [`simplification/squares-pole-defect.tex`](simplification/squares-pole-defect.tex) | 16589 |
+| 11:02:13 | [`lead/fld-compact.tex`](lead/fld-compact.tex) | 5437 |
+| 11:02:13 | [`lead/fld-modules.tex`](lead/fld-modules.tex) | 11564 |
+| 11:02:14 | [`lead/fld-intro.tex`](lead/fld-intro.tex) | 5987 |
+| 11:02:18 | [`simplification/README.md`](simplification/README.md) | 39921 |
 

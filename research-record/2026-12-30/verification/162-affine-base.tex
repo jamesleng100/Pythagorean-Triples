@@ -1,0 +1,175 @@
+% Verification worker, 2026-12-30 10:52 UTC.
+% Uses the multiple-pole result, the affine action and Section 6.
+\section{A family of affine returns for the first additive factor}
+\label{sec:hyadbase}
+
+For this section and the next, choose any positive integer $L_0$.
+Use independent uniform integers on the following grids, with
+$J=2j!$ and $h=m/n$:
+\begin{equation}\label{eq:hyadgrid}
+ \begin{split}
+    1\le m\le N/(8L_0j),\qquad & m\equiv 0\bmod J,\\
+    N+N/(3j)\le n\le N+2N/(3j),\qquad & n\equiv1\bmod J .
+ \end{split}
+\end{equation}
+Take first $N\to\infty$ and then $j\to\infty$. The family of
+point transformations to be used is
+\begin{equation}\label{eq:hyadmaps}
+ M_i(h)=S_{1/(1-a_i h)}T_{Q_i(h)},\qquad
+ a_i\in\Z,\quad 0<|a_i|\le L_0,\quad
+ Q_i\in\Q[t],\quad Q_i(0)=0,\quad\deg Q_i\le2 .
+\end{equation}
+The zero polynomial is allowed. Say that a factor has the return
+property if, for every $L_0$, every finite nonempty list of
+\eqref{eq:hyadmaps} and every measurable $W$ in the factor
+of positive measure,
+\begin{equation}\label{eq:hyadR}
+    \liminf_{j\to\infty}\liminf_{N\to\infty}
+    \E_{m,n}\mu\left(\bigcap_i M_i(h)^{-1}W\right)>0.
+\end{equation}
+
+This implies \eqref{eq:hyadbase} for sets in that factor.
+Indeed use $L_0=1$, $a_i=\sigma$ and
+$Q_i(h)=\tau h-\sigma\tau h^2$ for the four slots. With
+the original pair of sample integers taken to be $n+m,n-m$,
+the old $u$ is $h$. Replacing the common point by
+$S_{1/(1-h^2)}x$ gives exactly \eqref{eq:hyadmaps}.
+The new pair lies on the refined grids and its law is dominated
+by a fixed multiple of the refined product law by injectivity
+and counting. In particular the implication holds with lower
+limits in place of upper limits.
+
+\subsection*{Two forms of rigidity}
+
+On \eqref{eq:hyadgrid}, for any nonzero integer $a$ with
+$|a|\le L_0$, the ratios $1-a h=(n-a m)/n$ and their inverses
+give strong convergence to the identity in successive mean square
+on $K$. This follows from Theorem~\ref{thm:hypairs} since
+$(n-a m,n)$ lies on the original grid and its probability law
+is bounded by a fixed multiple of the product law. The same
+conclusion holds on $K_b$ for homotheties about $b$.
+
+For any rational function $R$ with $R(0)=0$ and only simple
+poles, all rational, including the possible pole at infinity, one
+has for $\xi\in E_1$
+\begin{equation}\label{eq:hyadRrigid}
+             e_{R(h)}(\xi)\longrightarrow1
+                  \quad\text{in successive mean square}.
+\end{equation}
+Indeed $h$ tends to zero at every fixed place. In a reduced
+expression the denominator of $R(m/n)$ divides, up to constant
+factors, a product of pairwise nonproportional integral linear
+forms, using $n$ once if there is a pole at infinity. Outside a
+fixed finite set and at primes $p>j$, one line vanishes with
+probability at most $1/p+O_{j,L_0}(1/N)$, a line vanishes modulo
+$p^2$ with probability at most $1/p^2+O_{j,L_0}(1/N)$, and
+two lines vanish simultaneously only if $p\mid m,n$. In the
+first two bounds the constants can depend on the fixed forms.
+Exclude their exact zeros. Then the error terms are summed only
+up to $O(N)$ at primes and $O(\sqrt N)$ for squares. The common
+divisor cost uses independence as in the pair proof.
+At the remaining sufficiently large primes $p\le j$ the
+denominator factors are units, since $R$ is regular at zero.
+Thus the sparse and repeated-prime exceptions have vanishing
+successive probability, proving \eqref{eq:hyadRrigid}.
+By spectral integration the corresponding strong assertion
+holds on the $E_1$ subspace of any unitary additive action.
+Conversely a vector unchanged in mean square for $R(h)=h$
+has spectrum in $E_1$ by Theorem~\ref{thm:hylaurent} on each
+fixed grid.
+
+\begin{theorem}\label{thm:hyadbase}
+The factor $\mathcal C_1$ has the return property.
+\end{theorem}
+\begin{proof}
+Write $D_i=1/(1-a_i h)$ and $R_i=D_iQ_i(h)$, so that
+$M_i=T_{R_i}S_{D_i}$. The functions $R_i$ meet the hypotheses
+of \eqref{eq:hyadRrigid}, since $a_i\ne0$ and the numerator has
+degree at most two.
+
+First omit all translations. For any positive-measure set $W$
+we have
+\begin{equation}\label{eq:hyaddil}
+        \E_{m,n}\int\prod_i\mathbf1_W(S_{D_i}x)\,d\mu(x)
+                                                        \ge c>0
+\end{equation}
+for all large $N$ at fixed $j$, with $c$ independent of $j$.
+After the change of point $x\mapsto S_{1/n}x$, the positions
+are $S_{1/(n-a_i m)}x$. Put $n=1+J k$, $m=J l$, and let $I$
+be the allowed interval of $k$, of length $H\sim N/(3jJ)$.
+For a set of $x$ of measure at least $\mu(W)/2$, the set of
+$k\in I$ with $S_{1/(1+J k)}x\in W$ has density at least
+$\mu(W)/2$. By the
+\href{https://arxiv.org/abs/math/0405251}{finite Szemer\'edi
+theorem} it contains $\gg H^2$ progressions with positions
+$k-a_i l$, $l>0$ in the allowed range. For detail, choose
+a fixed progression length $M$ large enough that density
+$\mu(W)/4$ in $[M]$ forces a progression of length $2L_0+1$.
+Average the density on length-$M$ progressions inside $I$
+of positive step at most $\gamma H/M$, where $\gamma>0$ is
+small in terms of $\mu(W)$ and $1/L_0$. For each step the
+average over starts differs from the interval density by
+$O(\gamma)$ by endpoint loss. Thus a positive proportion work.
+The resulting length-$(2L_0+1)$ progression has middle $k$
+and step $l\le\gamma H$, and is counted at most $O_M(1)$
+times by fixing its start and step within the longer one.
+This proves \eqref{eq:hyaddil}.
+
+For the full problem, approximate $\mathbf1_W$, $W$ in
+$\mathcal C_1$, by a finite sum $f$ of bounded single-coset
+vectors, with $|f|\le2$ and arbitrarily small $L^1$ error.
+Indeed the criterion for spectral support in $\xi+E_1$ is
+\[
+     \|T_h f-e_h(\xi)f\|_2\longrightarrow0
+                       \quad\text{in successive mean square}.
+\]
+This follows by twisting the unitary action and using the
+preceding rigidity calculation. Thus radial truncations preserve
+single-coset support and bounded products add the supporting
+cosets. Along with conjugation this gives a bounded algebra
+generating $\mathcal C_1$ by Section~\ref{sec:hyadtower}.
+After approximation take real parts and approximate clipping
+to $[0,1]$ by a real polynomial on the bounded range.
+
+For each coset representative $\xi$ used in $f$, and for every
+$i$, require $e_{R_i}(\xi)$ to be sufficiently close to one.
+The simultaneous requirement has a continuous weight $0\le b\le1$
+on the finite torus of these phases, equal to one near the
+identity and supported where all requirements hold.
+For any character of this torus the combined phase has only
+simple rational poles. If all the partial-fraction coefficients
+at its poles belong to $E_1$, it tends to one in successive mean
+square by \eqref{eq:hyadRrigid}, using that the argument vanishes
+at zero. More explicitly, subtract the value at zero from each
+individual partial fraction to use \eqref{eq:hyadRrigid}, with
+the constants cancelling. Otherwise the mean tends to zero
+by Corollary~\ref{cor:hypoles}, even against a product of
+bounded weights on the linear forms $n-a_i m$. The first class
+of characters forms a subgroup. Consequently the phases have
+limiting law Haar measure on its annihilator. In particular
+$\E b\to b_0>0$ in successive mean, and uniformly for the
+indicated products of weights $w$ of modulus at most one,
+\[
+             \E_{m,n} b\, w=b_0 \E_{m,n} w+o(1).
+\]
+This follows by trigonometric polynomial approximation.
+The vanishing assertion uses ordinary box domination for the
+fixed grids, taking $N\to\infty$ first.
+
+Apply this identity to \eqref{eq:hyaddil}, after the same
+change by $S_{1/n}$, for each $x$ and then integrate.
+The pure dilation expression weighted by $b$ is at least
+$c b_0-o(1)$. The errors from replacing its inputs or those
+of the full expression by $f$ are at most a constant times
+$\|\mathbf1_W-f\|_1\E b$ by the marginal laws. Between the
+two expressions for $f$, translating each single-coset vector
+only contributes its phase up to $o(1)$ in successive mean,
+by \eqref{eq:hyadRrigid} after twisting. On the support of $b$
+one can make the total phase error smaller than $(c/4)\E b$
+by choosing the phase tolerance sufficiently small after $f$
+is fixed. Choose the original approximation in terms of $c$
+before choosing this tolerance. Thus the full weighted
+expression for $W$ is at least $c b_0/2-o(1)$. Removing $b$
+can only increase it, proving \eqref{eq:hyadR}.
+\end{proof}
+

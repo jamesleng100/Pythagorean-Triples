@@ -1,0 +1,151 @@
+% Verification worker, 2026-12-30 10:46 UTC.
+% For hyperbola.tex, after Section 6.
+\section{Polynomials over the terminal factor}
+\label{sec:hyadpoly}
+
+Continue the tower of Section~\ref{sec:hyadtower} through the
+countable ordinals, adjoining the same kernel ranges at successor
+steps and taking the generated factor at limits. It stabilizes
+at a countable stage, since a strictly increasing chain with a
+new vector at every successor would give uncountably many
+orthogonal unit vectors in a separable space. Call the resulting
+factor $\mathcal D$. For an affine action every stage is also
+invariant under dilations. Indeed these normalize the additive
+action, preserve $E_1$ on its dual, and carry an equivariant
+relative square and the kernel construction into themselves.
+In particular $\mathcal D$ contains $P$ and commutes as a
+projection with $K$ and every $K_b$. The latter follows since
+its projection commutes with every point transformation in the
+affine action. We also write $P_{\mathcal D}f=\E(f\mid\mathcal D)$.
+
+\begin{theorem}\label{thm:hyadpoly}
+For $p_1,\ldots,p_k\in\Q[t]$ with pairwise nonconstant
+differences and bounded $f_i$, one has, with $r=m/n$,
+\begin{equation}\label{eq:hyadpoly}
+ \lim_{N\to\infty}\E_{m,n\le N}
+ \left\|P_{\mathcal D}\left(\prod_{i=1}^k T_{p_i(r)}f_i\right)
+             -\prod_{i=1}^k T_{p_i(r)}P_{\mathcal D} f_i\right\|_1=0 .
+\end{equation}
+The same holds with $r$ any fixed nonconstant fractional linear
+function of $m/n$ over $\Q$, away from its poles. In particular
+we can use the grids of Theorem~\ref{thm:hypairs} at each fixed
+$j$ and the argument $u=(m-n)/(m+n)$.
+\end{theorem}
+
+\begin{proof}
+We give the polynomial exhaustion argument with the denominator
+split from Theorem~\ref{thm:hyadlinear}. Assume the inputs are
+bounded by one. For nonconstant $p_i$ as in the statement and
+at least one $P_{\mathcal D}f_i=0$, we first prove
+\begin{equation}\label{eq:hyadpolyrow}
+ \lim_{N\to\infty}
+ \sup_{B_{mn}}\E_{n\le N}\left\|\E_{m\le N} B_{mn}
+                       \prod_i T_{p_i(m/n)}f_i\right\|_2^2=0 ,
+\end{equation}
+where every $B_{mn}$ is $\mathcal D$-measurable and bounded
+by one. Constant terms in the polynomials may be absorbed into
+the fixed tests. Order families of fixed maximum degree by the
+vector of the numbers of distinct leading coefficients at each
+degree, reading from highest degree down, in lexicographic order.
+
+For the induction, let $p_i$ have minimal degree and write it
+as $p_*$. If we have a linear polynomial with a centred input,
+choose that one as $p_*$. Split $n=dv$ as in Section~\ref{sec:hyadtower}
+and use exactly the same shifts $m\mapsto m+lv$,
+$0\le l<J_d$. We incur squared norm error at most $2\epsilon$
+as before and use Jensen in $m$. After expansion fix $d,l,l'$
+and put $a=l/d,\ a'=l'/d$. Translate the integrand by
+$-p_*(r+a')$. The new times are
+\[
+       p_i(r+a)-p_*(r+a'),\qquad
+       p_i(r+a')-p_*(r+a').
+\]
+The new coefficient functions remain bounded and
+$\mathcal D$-measurable and may depend on both indices.
+Group times differing by constants, absorbing each such difference
+into its input and multiplying. Keep all constant times as one
+fixed bounded test outside the $m$ average. The family of
+nonconstant times has strictly smaller vector. At higher degrees
+the sets of leading coefficients are unchanged. At the minimum
+degree the distinct coefficients are translated by minus the
+coefficient of $p_*$, and zero is removed.
+
+For all but finitely many differences $a-a'$, the two copies of
+an original time of degree at least two remain distinct modulo
+constants and each is distinct from all other times, except
+for its own possible subtraction to zero. Indeed two original
+polynomials of which one is nonlinear can agree up to a constant
+after a relative shift for at most one shift, by comparing
+derivatives. The exceptional pairs have probability
+$O_{p_i}(1/J_d)$, which tends to zero in $\omega_P$-mean as
+$P\to\infty$. Here $P$ as a subscript of $\omega_P$ denotes the
+prime cutoff, and $\omega_P(d\le R)\to0$ for each fixed $R$.
+
+If a centred input has degree at least two, its shifted copy
+therefore survives among the nonconstant times with a centred
+input. Induction gives zero in the limit $N\to\infty$, for
+each fixed nonexceptional $d,l,l'$. Indeed after normalization
+the expression is an integral against the fixed constant-time
+test of the new weighted average. Cauchy--Schwarz and
+\eqref{eq:hyadpolyrow} suffice, with weights zero off the chosen
+denominator class. The same applies to absolute scalar errors
+by multiplying the weights by phases.
+
+In the remaining case a centred linear input $f_*$ was chosen
+at $p_*$, with slope $c\ne0$. For the nonexceptional pairs
+the only constant-time inputs are its two copies, giving
+\[
+                   g=(T_{c(a-a')}f_*)\bar f_* .
+\]
+Use induction to replace each nonconstant-time input by its
+$\mathcal D$ projection, telescoping one at a time. This also
+covers the initial one-linear-polynomial family, in which no
+such inputs remain. The resulting bound for each term is at
+most $\|P_{\mathcal D}g\|_2$ since all other factors are
+$\mathcal D$-measurable. Its square averaged over $d,l,l'$ is
+\[
+  \int_L \sum_d\omega_P(d)
+       \left|\E_{0\le l<J_d}e_{cl/d}(\xi)\right|^2
+                                                 d\rho(\xi),
+\]
+where $\rho$ is the spectral measure of $f_*\otimes\bar f_*$
+on the relative square over $\mathcal D$. Since $\mathcal D$
+is a fixed point of the kernel step, \eqref{eq:hyadorth} at
+that step gives $\rho(E_1)=0$. Thus this bound tends to zero
+by \eqref{eq:hyadsmall}. In both cases truncate $d$ for each
+fixed cutoff before taking $N\to\infty$, then undo the truncation,
+let $P\to\infty$ and finally let $\epsilon\to0$. This proves
+\eqref{eq:hyadpolyrow}.
+
+For \eqref{eq:hyadpoly} telescope and use a bounded
+$\mathcal D$-measurable phase separately at each $(m,n)$
+to extract the $L^1$ norm of the projected difference. With
+$k\ge2$ subtract the time of any input other than the centred
+one from all times. This leaves a fixed bounded test against
+a row average of the form \eqref{eq:hyadpolyrow}. The case
+$k=1$ is exact by equivariance. The fractional linear assertion
+follows by the same box domination as before, allowing sign
+changes in the polynomial argument.
+\end{proof}
+
+\begin{corollary}\label{cor:hyadcentres}
+In an affine system the family $(K_b)_{b\in\Q}$ is conditionally
+independent over $\mathcal D$ in the following precise sense.
+For any distinct $b_i$ and bounded $f_i$ in $K$, one has
+\[
+    P_{\mathcal D}\left(\prod_i T_{-b_i}f_i\right)
+                              =\prod_i T_{-b_i}P_{\mathcal D}f_i .
+\]
+\end{corollary}
+\begin{proof}
+Evaluate the difference at $S_{1/r}x$ in the sampling of
+Theorem~\ref{thm:hypairs}. The conditional expectation commutes
+with this change and $T_{-b_i}S_{1/r}=S_{1/r}T_{-r b_i}$ on
+points. By strong convergence on $K$ in successive mean, each
+$f_i\circ S_{1/r}$ may be replaced by $f_i$ with vanishing mean
+$L^1$ error. The same applies to $P_{\mathcal D}f_i$ since the
+two projections commute. Now \eqref{eq:hyadpoly} for the times
+$-b_i r$ gives vanishing mean $L^1$ norm of the difference.
+Its original $L^1$ norm was unchanged by $S_{1/r}$.
+\end{proof}
+
