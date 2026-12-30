@@ -1,6 +1,6 @@
 # Files saved on 2026-12-30 UTC
 
-The 16 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
+The 29 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
 Each directory identifies the research role. The two retrospective notes concern the previous day.
 
 ## 02:00 UTC
@@ -17,10 +17,23 @@ Each directory identifies the research role. The two retrospective notes concern
 | 02:26:43 | [`verification/05-positive-characteristic.md`](verification/05-positive-characteristic.md) | 11703 |
 | 02:30:13 | [`lead/definitions.md`](lead/definitions.md) | 1374 |
 | 02:30:41 | [`verification/06-scope-clarifications.md`](verification/06-scope-clarifications.md) | 3304 |
-| 02:32:04 | [`simplification/splitting.tex`](simplification/splitting.tex) | 2447 |
-| 02:32:09 | [`simplification/unit-alignment.tex`](simplification/unit-alignment.tex) | 20158 |
 | 02:32:26 | [`lead/both_directions.py`](lead/both_directions.py) | 2679 |
 | 02:32:38 | [`simplification/review.md`](simplification/review.md) | 5914 |
 | 02:33:21 | [`simplification/mixed-powers.tex`](simplification/mixed-powers.tex) | 3731 |
 | 02:33:30 | [`lead/boolean_check.py`](lead/boolean_check.py) | 1508 |
+| 02:35:40 | [`verification/07-ordinary-descent.md`](verification/07-ordinary-descent.md) | 13079 |
+| 02:36:39 | [`verification/08-moving-difference.md`](verification/08-moving-difference.md) | 9872 |
+| 02:38:42 | [`lead/fourth_search.cpp`](lead/fourth_search.cpp) | 1610 |
+| 02:39:39 | [`verification/09-moving-targets.md`](verification/09-moving-targets.md) | 15436 |
+| 02:40:53 | [`verification/10-ordinary-norm.md`](verification/10-ordinary-norm.md) | 10742 |
+| 02:41:11 | [`simplification/compact-pair.tex`](simplification/compact-pair.tex) | 10898 |
+| 02:41:32 | [`lead/order_search.cpp`](lead/order_search.cpp) | 3480 |
+| 02:42:04 | [`lead/order_inputs.py`](lead/order_inputs.py) | 2137 |
+| 02:43:19 | [`simplification/splitting.tex`](simplification/splitting.tex) | 2446 |
+| 02:43:19 | [`simplification/unit-alignment.tex`](simplification/unit-alignment.tex) | 20247 |
+| 02:44:27 | [`lead/order_weights.py`](lead/order_weights.py) | 2157 |
+| 02:45:30 | [`verification/11-cocycle-criteria.md`](verification/11-cocycle-criteria.md) | 9364 |
+| 02:46:56 | [`simplification/matrix-cocycle.tex`](simplification/matrix-cocycle.tex) | 18581 |
+| 02:48:00 | [`lead/finite-orders.md`](lead/finite-orders.md) | 2592 |
+| 02:48:16 | [`verification/12-bounded-sums.md`](verification/12-bounded-sums.md) | 6223 |
 
