@@ -1,6 +1,7 @@
 # Pythagorean triples and finite colourings
 
 **Research draft for independent checking.** Start with [Partition regularity of Pythagorean triples](finite-colours.pdf). Theorem 1.1 proposes a proof for every finite number of colours and a strengthening for probability-preserving actions of the positive rationals. The argument is provisional and needs independent mathematical review.
+See the [review record](research-record/reviews.md) for the internal checks, corrections and precise manuscript versions.
 
 The [full manuscript](pythagorean-triples.pdf) also proposes a sharp density result in [Section 43](sections/density.tex). A set of upper density strictly greater than $1/3$ along any multiplicative Følner sequence must contain a Pythagorean triple. The threshold is attained by triple-free sets.
 

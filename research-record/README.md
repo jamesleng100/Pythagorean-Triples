@@ -1,6 +1,6 @@
 # Research record
 
-Start with the [original research prompt](prompt.txt), the [timeline by research role](timeline.md) and the [mathematical guide](mathematical-guide.md). The [current manuscripts](../README.md) contain the proposed proofs. They are research drafts awaiting independent mathematical review. An earlier referee note can describe a problem already corrected in a later version.
+Start with the [original research prompt](prompt.txt), the [review record](reviews.md), the [timeline by research role](timeline.md) and the [mathematical guide](mathematical-guide.md). The [current manuscripts](../README.md) contain the proposed proofs. They are research drafts awaiting independent mathematical review. An earlier referee note can describe a problem already corrected in a later version.
 
 ## Saved work
 

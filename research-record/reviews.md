@@ -1,0 +1,29 @@
+# Reviews of the proposed partition regularity proofs
+
+**Status on 30 December 2026.** Several internal reviews by AI agents examined the mathematical arguments. They identified corrections and exposition issues. They did not find a fatal error in the main deduction. These reviews share a project context and may share blind spots. There is no independent human referee report or full formal proof in this record. In particular, “independent” in some file titles refers to a separate pass within this project.
+
+## Which review to read
+
+The [66-page manuscript](../finite-colours.pdf) is the shortest complete version of the claim for arbitrary finite colourings. The [three-colour paper](../three-colours.pdf) has a separate ending. The [full manuscript](../pythagorean-triples.pdf) includes many further claims. Checking the standalone proof does not check all those applications.
+
+| Scope | Internal reports | Main issue to check |
+| --- | --- | --- |
+| Three colours | [First review](2026-12-29/exploration/review-three.md) | The step from equality in the pair estimate to a common compact group, and the finite and infinite alternatives |
+| Earlier arbitrary-colour drafts | [72-page version](2026-12-29/exploration/review-short.md), [ergodic theory](2026-12-29/exploration/review-ergodic.md), [arithmetic](2026-12-29/exploration/review-arithmetic.md), [citations](2026-12-29/exploration/review-citations.md) | Which statements and dependencies changed during shortening |
+| 66-page version | [29 December review](2026-12-29/exploration/review-fresh-66.md) and the five reports below from 30 December | The entire implication, including forward references |
+| §§1–5 | [Dynamical inputs](2026-12-30/verification/01-dynamical-inputs.md) | Common weighting, the relative mixing factor, and the two operator identities at a crossing |
+| §§6–9 | [Conditional lines](2026-12-30/verification/02-conditional-lines.md) | Admissibility of the extensions and the passage to common lines on each component, then the finite obstruction and projective rank estimate |
+| §§10–14 | [Arithmetic and lifting](2026-12-30/verification/03-arithmetic-and-lifting.md) | Uniformity when finite lists vary with scale, principal units and localization |
+| §§15–16 | [Transport and geometry](2026-12-30/verification/04-transport-and-geometry.md) | Compact ambiguity in the label action, the finite change of frame and exclusion of off-diagonal matches |
+| §§17–18 | [Positive characteristic](2026-12-30/verification/05-positive-characteristic.md) | Minimal faces, uniform field-degree bounds, and the passage from weighted to ordinary recurrence |
+| Quantifiers | [Second pass](2026-12-30/verification/06-scope-clarifications.md) | Finite rank, the choice of the finite set and the order of grid and averaging limits |
+
+## What changed
+
+* In the parameter-box discussion, the additive map is $a/s\mapsto as[1/s]b$. Omitting the factor $s$ can already give inconsistent values for $1/1$ and $2/2$. The corrected formula appears in [the box section](../sections/box.tex). The three-colour deduction does not use this variant.
+* In Section 17 of the standalone proof, using cardinal addition for infinite ranks would give a false criterion for field independence. The [correction](2026-12-30/lead/definitions.md) tests finite tuples. The fields used in the degree argument have finite relative rank.
+* Section 10 now says explicitly that the finite list for the values of a homomorphism can depend on the allowed exceptional probability. For instance the valuation at 2 has unbounded support on the first leg even though the prime exceptional set is finite.
+
+The fresh checks used [this source](https://github.com/jamesleng100/Pythagorean-Triples/blob/e189b7fb1bcd6a04f6a014f0220c8353ea2495fa/finite-colours.tex) with SHA-256 beginning `66778d03`. The text after the two clarifications in §§10 and 17 has digest `0aa84e6ee77197d05e7daf7e77a744f31508987812b3a9119ed3d03c09fb6747`.
+
+For an external review, the points with the most interdependent hypotheses are the two conditional laws at the crossing in §6, the passage from labels to actual equations in §15, and the independence and uniform field-degree comparisons in §17. The computational checks in the [repository](../checks) address only specific finite assertions.
