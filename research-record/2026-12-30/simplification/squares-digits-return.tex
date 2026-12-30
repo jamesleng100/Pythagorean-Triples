@@ -1,0 +1,175 @@
+% Simplification worker, 2026-12-30 15:15 UTC.
+% Follows squares-digits-rational.tex.
+\subsection*{Closing the return argument}
+
+\begin{proof}[Proof of Theorem~\ref{thm:digitsreturn}]
+Take the nonnegative bump $\phi$ on $\mathbb T^k$
+supported in $U$, with nonnegative Fourier coefficients of
+sum one and constant coefficient $c_0>0$, as in
+Theorem~\ref{thm:cbconstant}. Fix a finite set
+$\mathcal H$ of nonzero tests such that the omitted
+Fourier mass is at most $c_0/4$, and put $m_*=|\mathcal H|$.
+Fix a tolerance $0<\delta<c_0/100$.
+
+We first specify bounds for the small-prime returns
+that may be required. Suppose a subset $\mathcal H'$
+of the tests has been assigned rational slopes $u_h=A/B$
+satisfying \eqref{eq:dgrange} with a given constant $C_*$
+and real primitive characters $\chi_h$ of conductor
+dividing $J_0$. The construction following
+\eqref{eq:cbcorrection} gives a subcell $C'\subset C$
+of density at least $\alpha_*(C_*)>0$, where this lower
+bound depends only on $C_*$ and the fixed initial data.
+For every $h\in\mathcal H'$,
+\[
+       \left|e\!\left(2u_h\frac{m-n}{m+n}
+              -\frac{A(m-n)\overline{(m+n)/2}}B\right)-1\right|
+              \le\delta\qquad(m,n\in C').
+\]
+Indeed the common integer $K_1$ clearing the denominators
+in that construction, the interval subdivision and the
+number of phase arcs all have bounds depending only
+on $C_*$ and the fixed data.
+
+Let $V_z$ be the original small-prime phase. Use $V_{z,h}'$
+for the small-prime phase with scalar arrays
+$h\cdot F_p-u_h\bmod p$ on $j<p\le z$, as in
+\eqref{eq:cbcorrection}. Adjoin phases $Z_h$ to encode
+$\chi_h(r)$ as in the proof of Theorem~\ref{thm:shearband}.
+In addition adjoin $Z_0$ for $\chi_4(r)$, even if
+$\mathcal H'$ is empty. Choose a nonnegative bump
+$\rho$ on these modified and auxiliary coordinates with
+$\rho(0)=1$, nonnegative Fourier coefficients of sum one,
+and support where $|e(V_{z,h}')-1|\le\delta$ and
+$\|Z_h\|_{\mathbb T}<1/10$ for all applicable indices,
+including $Z_0$. Put
+\[
+     G=\one_{C'}(m)\one_{C'}(n)\rho,\qquad
+     M_G=\E_{\rm ind}G .
+\]
+As before we have a bound
+\begin{equation}\label{eq:dgsmall}
+             \liminf M_G\ge\beta(C_*)>0 ,
+\end{equation}
+by the small-prime theorem and Lemma~\ref{lem:thinmodel}.
+This is uniform over all slopes and characters obeying
+the stated conditions. Indeed the small-prime arrays
+may vary freely with the grid, the cutoff has
+$\log z/\log N=1/s\to0$, and there are only finitely
+many choices of the subset and bumps. We can take the
+bound nonincreasing in $C_*$. Also, in the independent law,
+\[
+ \E_{\rm ind}G\one_{r=1\bmod4}=M_G+o_N(1),\qquad
+ \E_{\rm ind}G\one_{r=1\bmod4}\chi_h(r)=M_G+o_N(1)
+                                      \quad(h\in\mathcal H').
+\]
+These follow from the $L^1$ approximations to the encoded
+characters. At fixed paired residues the row product
+expansions of both $G$ and $G e(h\cdot V_z)$ have absolute
+coefficient sums at most one.
+
+\smallskip\noindent
+\emph{The order of constants.}
+Choose decreasing positive thresholds
+$\gamma_1,\ldots,\gamma_{m_*+2}$, starting with $1/2$.
+Given $\gamma_i$, select the constant $C_{\gamma_i}$
+of \eqref{eq:dgrange}, and require
+\[
+        \gamma_{i+1}<\tfrac1{100}c_0\beta(C_{\gamma_i}).
+\]
+These are finitely many choices independent of $l$.
+Let $\beta_*$ be the smallest lower bound thereby obtained.
+Take $\tau>0$ so small that $\tau<c_0\beta_*/100$.
+Take $l$ even and sufficiently large for \eqref{eq:dgrange}
+and \eqref{eq:dgmain} at all the chosen thresholds and
+this accuracy, and so that the leading error in
+\eqref{eq:dgbsreal} is smaller than
+$(c_0\beta_*/100)\Lambda_Q$. This is possible since
+the choice of $u_*$ does not depend on the Taylor degree
+or on $\tau$.
+
+
+Pass to a subsequence on which one fixed interval
+$[\gamma_{i+1},\gamma_i)$ contains no test strength.
+Such an interval exists at every grid because there are
+$m_*+1$ disjoint intervals and $m_*$ tests. The subset
+$\mathcal H'$ of strengths at least $\gamma_i$ can also
+be taken fixed. For each of its tests use the slope
+$u_h=u_*$ in \eqref{eq:dgmain}, bounded as in
+\eqref{eq:dgrange}, and the character $\chi_h$ and number
+$A_h^*\in[0,1]$ furnished by \eqref{eq:dgbsreal} for
+$\lambda_{p,u_h}$. Intersect the finitely many good-list
+events. Now perform the preceding small-prime construction
+with $C_*=C_{\gamma_i}$.
+
+\smallskip\noindent
+\emph{Weighted comparison.}
+Use the positive weight $\Omega$ of \eqref{eq:bandstransfer}
+on these good lists, replacing the product count there by
+$\mu^2(t)W_l(t)$ and requiring $r=1\bmod4$. Its normalization
+is
+\[
+       \kappa''_N=\frac{2l c_l^*}{L}
+                    \prod_{p\le z}(1-1/p)^{-1}
+                          \asymp_l 1/s .
+\]
+Let $V$ be the full summed phase. The positive-weight
+comparison gives
+\[
+                     \E\Omega G/\kappa''_N=M_G+o_N(1).
+\]
+If $h\notin\mathcal H'$ is one of the tested frequencies,
+\[
+               |\E\Omega G e(h\cdot V)|/\kappa''_N
+                          \le\gamma_{i+1}+o_N(1).
+\]
+Indeed use the paired residue comparison of
+\eqref{eq:bandstransfer} and the definition of strength,
+since $G e(h\cdot V_z)$ has the stated row expansion.
+Dropping more lists cannot increase the averaged supremum.
+
+For $h\in\mathcal H'$ first apply \eqref{eq:dgmain}
+against $G e(h\cdot V_z)$ at cost at most
+$\tau+o_N(1)$ after normalization. Use
+\eqref{eq:cbcorrection} with the common slope to
+combine the two phases. On the support of $G$ their
+product differs from one by at most $2\delta$,
+by the cell and bump restrictions. The signed scalar
+weight is dominated by the positive weight, so this
+costs at most $2\delta M_G+o_N(1)$ after normalization.
+Finally apply \eqref{eq:dgbsreal} against $G$, at cost
+at most $c_0\beta_*/100+o_N(1)$. The main term becomes
+$A_h^* M_G+o_N(1)$ by the encoded characters.
+In particular
+\[
+       \frac{\Re\E\Omega G e(h\cdot V)}{\kappa''_N}
+       \ \ge\
+       -2\delta M_G-\tau-c_0\beta_*/100-o_N(1).
+\]
+All uses of the weighted comparison here are on the
+actual support $m+n=2rt$ with no primes outside the
+small list and the restricted band. For the scalar
+comparison on a fixed pair of progressions the small
+phases use only the prescribed list as in
+\eqref{eq:cbcorrection}.
+
+Thus every tested frequency has real contribution at
+least $-(c_0/4)M_G-o_N(1)$ by \eqref{eq:dgsmall}.
+The omitted Fourier mass costs at most
+$(c_0/4)\E\Omega G$ before normalization. It follows that
+\[
+             \E\Omega G\phi(V)/\kappa''_N
+                          \ge(c_0/2)M_G-o_N(1).
+\]
+The right hand side has positive lower limit, whereas
+the numerator on the left is bounded by a constant
+depending on $l$ times the actual probability of return.
+This contradicts the counterexample probability $o(1/s)$.
+\end{proof}
+
+The same conclusion holds for agreement with two-digit
+functions on the cell except on row sets of vanishing
+total $1/p$-weighted mass in the indicated band.
+The discarded-mass argument of Section~\ref{sec:primebands}
+applies, since the positive prime weights are at most three.
+

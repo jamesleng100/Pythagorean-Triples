@@ -1,0 +1,165 @@
+% Verification worker, 2026-12-30 15:11 UTC.
+\section{A pivot estimate on two small windows}
+
+For a scalar equivariant $Z$ on $X$, fix $q\in\Q^\times$,
+a positive $h\in H$, bounded interval $I$ and
+$0<\epsilon<h/4$. Take an integer $J$ divisible by
+$p^{1+v_p(h)}$ for every $p\in S$, with no other prime
+divisors. Let $N$ tend to infinity through multiples of the
+denominator of $h$ prime to $S$. Take
+\[
+ {\cal I}_N=\{a/N: |a|\le\epsilon N,\ a=0\bmod J\},\qquad
+ {\cal J}_N=h+{\cal I}_N .
+\]
+Both have size comparable to $N$ with the other parameters
+fixed. For $i\in{\cal I}_N$, $j\in{\cal J}_N$,
+$j-i$ is in $hD_S$ and differs from $h$ by at most
+$2\epsilon$. On this rectangle use the norm
+\[
+           \|K\|_\square=
+               \sup_{|a_i|,|b_j|\le1}
+                        \left|\E_{i,j}a_i b_j K_{ij}\right|.
+\]
+
+\begin{lemma}\label{lem:lwpivot}
+One has
+\[
+ \int_{\{t\in I\}}\left\|
+  \one_{\{Z_i-Z_j\in E_1\}}\one_{\{Z_i\notin E_1\}}
+          e\big((Z_i+Z_j)(q/(j-i))\big)\right\|_\square
+                                           \longrightarrow0 .
+\]
+\end{lemma}
+\begin{proof}
+Group the indices in the union by $Z_i-Z_j\in E_1$.
+As in \yr, Lemma 5.1, it suffices to handle uniformly
+the class through one anchor $k$ in the union.
+Indeed sample $R$ independent anchors from the union and
+keep the classes occurring at least once. A class of
+proportion $x$ can have rectangle weight at most $4x^2$,
+so the expected missed weight is at most $4/(R+1)$.
+Take $N\to\infty$ before $R\to\infty$.
+
+For fixed $k$ the measure of $Z_k$ off $E_1$ restricted
+to $t\in I$ is a multiple of Haar measure by translation
+and Section~\ref{sec:lwbase}. Thus the matrix
+\[
+                      e(2Z_k(q/(j-i)))
+\]
+has expected cut norm tending to zero there. In fact two
+applications of Cauchy--Schwarz and Haar orthogonality
+give a bound for the fourth power by $O_I(1/|{\cal I}_N|)$
+after integration. Equality
+\[
+            \frac1{j-i}-\frac1{j-i'}
+             =\frac1{j'-i}-\frac1{j'-i'}
+\]
+forces $i=i'$ or $j=j'$ since the second window lies
+strictly above the first.
+
+
+On the selected class write
+\[
+      Z_i=Z_k+(i-k)K_i,\qquad
+                       K_i=(Z_i-Z_k)/(i-k)\in E_1 .
+\]
+The analogues for $j$ use the same notation. Discard
+indices within $\delta$ of $k$ in the real variable or with
+$v_p(i-k)>A$ for some $p\in S$, and similarly for $j$.
+The discarded fraction is arbitrarily small uniformly
+in $k$ for $\delta$ small and $A$ large, by residue
+counting in the two progressions, as $N$ is prime to $S$.
+
+The laws of $K_i$ on the remaining indices, restricted to
+$t\in I$ and $Z_i-Z_k\in E_1$, are dominated by a common
+finite measure on $E_1$. Indeed write
+$i-k=d a$ with $d\in D_S$ and
+\[
+                 a=\operatorname{sgn}(i-k)
+                             \prod_{p\in S}p^{v_p(i-k)} .
+\]
+There are only finitely many $a$ and $d$ is bounded above
+and bounded away from zero. Translate by $k$ and then
+scale by $1/d$. This gives the fixed variable
+$(Z_a-Z_0)/a$ restricted to $E_1$, on an interval of $t$
+contained in a common bounded interval, with a bounded
+density change. The assertion follows for $K_j$ as well.
+
+For each fixed $\xi\in E_1$ the factors
+\[
+                e\big(\xi(q(i-k)/(j-i))\big)
+\]
+are approximable on this rectangle by bounded row products
+summed over a fixed finite list, to any prescribed accuracy
+in mean absolute error. Use the ordinary adelic approximation
+in \hs, Section 2, for the character $q\xi$. Indeed the
+integer numerator $N(i-k)$ and denominator $N(j-i)$ range
+injectively in a box of size $O(N)$ with denominator
+bounded below by a positive multiple of $N$. Discard
+denominators divisible by a large exceptional prime or
+any large prime square. The probability is small by the
+convergent reciprocal tail of the exceptional set and
+the reciprocal square tail. At the finitely many remaining
+primes truncate denominator valuations and retain residue
+data. In the real part use a fine fixed interval mesh on
+$i,j$ with the actual $k$. All approximations can be
+taken bounded by one. For the common dominating measure
+the parameters can be chosen uniformly outside arbitrarily
+small measure. Indeed the rational residue in the criterion
+for $E_1$ is unique and Borel. Restrict to a finite list
+of these rationals to bound the adjusted real coefficient
+and the denominators at the fixed places. The exceptional
+reciprocal tail is arbitrarily small outside arbitrarily
+small measure for some fixed cutoff.
+
+Use these approximants with $\xi=K_i$ at $i$ and the
+analogous ones for $K_j$ at $j$. The first error bound
+holds on integration since the law for each fixed $i$
+is dominated by the common measure, after dropping the
+other index restriction. The second follows likewise.
+The coefficients may use the whole $K_i$ on row $i$,
+since the other index enters only through a fixed list of
+cells. All class and index restrictions split between
+the two sides at fixed $k$. We are left with the anchor
+matrix multiplied by finitely many one-bounded row products.
+Use its cut bound and then send the approximation errors
+and discarded proportions to zero.
+\end{proof}
+
+
+\begin{proof}[Proof of \eqref{eq:lwcancel} in case (b)]
+On $X\times_B X$ use $Z=\eta(x)-\eta(x')$. Put
+\[
+  F_{ij}=M_{ij} e\big((\eta_i+\eta_j)(q/(j-i))\big),\qquad
+  R(i,j;I)=
+   \int_{\{t\in I\}}F_{ij}(x)\overline{F_{ij}(x')}
+                          \one_{\{Z_i-Z_j\in E_1\}} .
+\]
+For $i,j$ in the two windows of the lemma set $d=(j-i)/h$.
+By equivariance of the masks and of the disintegration,
+\[
+ R(i,j;I)=d R(0,h;(I+i)/d)
+                 =R(0,h;I)+O_{I,h}(\epsilon).
+\]
+On the support of both masks $Z_i\notin E_1$ almost surely.
+Indeed in either copy the label at the first site has
+conditional coset mass zero modulo $L_S$ over $B$ on the
+specified set. The difference of the two labels in these
+sets is Haar up to mass on each bounded window, by
+Section~\ref{sec:lwbase} and translation. The two masks are
+averages of row products by the independent class signs.
+Thus Lemma~\ref{lem:lwpivot} on the relative square gives
+$\E_{i,j}R(i,j;I)\to0$. Letting $\epsilon\to0$ now gives
+$R(0,h;I)=0$.
+
+Conditionally on $B$, the double integral defining this
+quantity is the sum of squared moduli of the integrals of
+$F_{0h}$ on the positive-mass cosets of $\eta_0-\eta_h$
+modulo $E_1$, with the interval restriction. This is a
+fibrewise identity by Fubini, requiring no measurable
+enumeration. Every term vanishes almost everywhere.
+The relevant relation in $M_{0h}$ restricts the integrand
+to exactly this countable union of cosets. This proves
+\eqref{eq:lwcancel}.
+\end{proof}
+

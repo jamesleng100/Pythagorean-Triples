@@ -1,0 +1,1180 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype}
+\usepackage{enumitem,xcolor,hyperref}
+\definecolor{deepblue}{HTML}{184975}
+\hypersetup{colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+ pdftitle={Equivariant labels on bounded intervals}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\one}{\mathbf1}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\PP}{\mathscr P}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\hs}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/e931a29c5871e5674fba208b291543d3196561d8/hyperbola.pdf}{[H]}}
+\newcommand{\mx}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/f8e0eabbcb809694cc5ad85e413e6ba87ebb6194/rational-mixing.pdf}{[M]}}
+\newcommand{\ff}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/5566715c72c76ea2b8f3b352e8149f54c7c5efaf/affine-four.pdf}{[A]}}
+\newcommand{\pp}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/d9cbd5af592c399781aa554046a8a640662b1352/relative-poles.pdf}{[P]}}
+% Verification worker, 2026-12-30 15:08 UTC.
+% Standalone when concatenating 219--229 in order.
+\newcommand{\yr}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/main/equivariant-sums.pdf}{[Y]}}
+\newcommand{\et}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/main/entropy-returns.pdf}{[E]}}
+\title{Equivariant labels on bounded intervals}
+\author{Research draft prepared with OpenAI Codex}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The cancellation arguments for the sum of equivariant labels
+extend to a stationary measure with Lebesgue marginal on the
+line and a finite set of places at which the dilations must
+be units. In this setting a dilation towards zero would lose
+the chosen interval. Instead we use small changes in a fixed
+nonzero displacement. The resulting spectral identity also
+identifies the local factor controlling the probability of
+a simultaneous match of conditional classes. We obtain a
+sufficient condition for returns across opposite intervals.
+That condition is an additional hypothesis. In particular
+the symmetry that exchanges the intervals need not preserve
+each of the relevant classes.
+A two-anchor argument then gives an inverse statement for
+individual Fourier coefficients without imposing this match.
+It singles out conditional atoms of the sum modulo $E_1$.
+\end{abstract}
+
+\section{The model and a conditional return theorem}
+
+Let $S$ be a finite set of primes, possibly empty. Put
+\[
+ H=\{a\in\Q:v_p(a)\ge0\ (p\in S)\},\qquad
+ D_S=\{d\in\Q_{>0}:v_p(d)=0\ (p\in S)\}.
+\]
+On a standard measure space $X$ let $t$ be a real coordinate
+with Lebesgue law. Write $\int$ for integration with respect
+to the resulting $\sigma$-finite measure $\mu$. Use translations
+$U_a$, $a\in H$, and dilations $D_d$, $d\in D_S$, with
+\[
+ D_d U_a=U_{da}D_d,\qquad
+ t(U_a x)=t(x)+a,\quad t(D_d x)=dt(x),\qquad
+ \mu(U_a A)=\mu(A),\quad \mu(D_d A)=d\mu(A).
+\]
+This includes the model in \et, Section 5. A label is a
+measurable map $Y:X\to L^k$, where
+$L=\operatorname{Hom}(\Q,\mathbb T)$,
+$\mathbb T=\R/\Z$, and $Y\circ D_d=dY$ with
+$(d\xi)(q)=\xi(dq)$. Write $e(x)=\exp(2\pi i x)$.
+Use $Y_i=Y\circ U_i$ and $C_i=U_i^{-1}C$ for any set $C$.
+
+Two Borel rational subspaces of $L$ occur here.
+Use $E_1$ as in \hs, Section 1, and
+\[
+ L_S=\left\{\xi:\xi(q)=c q+\sum_{p\in S}\{b_p q\}_p
+                 \bmod1,\quad c\in\R,\quad b_p\in\Q_p\right\}
+ \subset E_1 .
+\]
+The coordinates in $L_S$ are unique, since there is a missing
+finite place. They are Borel by continuous injectivity on
+a countable union of compact sets. The restriction to $H$
+of a character in $L$ determines membership in each of
+$E_1,L_S$, since the kernel of restriction has just the
+finite coordinates $b_p\in\Z_p$, $p\in S$. Indeed a character
+trivial on $H$ has real representative zero and integral
+residues zero at every prime outside $S$ by testing all
+reciprocal powers. All characters of $H$ extend to $\Q$ by
+divisibility of $\mathbb T$. The two images in $\widehat H$
+are Borel, for instance by using a Borel section of the
+compact quotient map. Denote the corresponding spectral
+projections for translations by $P_E$ and $P_{\rm loc}$.
+Both images are Haar null, by the Haar-nullity of $E_1$
+on $L$ and saturation under the restriction map.
+
+
+Use the additive tower over $t$ defined in Section~\ref{sec:lwbase}.
+At its terminal factor and at all earlier factors the fibres
+carry conditional probabilities. Here is a precise version of
+the reduction. The proof uses the relative mixing theorem
+of \pp{} for simple rational poles. This is a dependency of
+the result.
+
+\begin{theorem}\label{thm:lwmain}
+For each finite list $\mathcal F$ of nonzero integral
+combinations $\eta$ of $Y$ there is a countable partition
+of $X$ into $D_S$-invariant sets, modulo null sets.
+On any one part each combination has one of three types.
+\begin{enumerate}[label=(\alph*)]
+\item The label takes values in $L_S$.
+\item Its conditional coset modulo $L_S$ has positive mass
+at a successor step $B^+$, and zero mass at $B$.
+\item Its conditional coset modulo $L_S$ has zero mass
+at the terminal factor.
+\end{enumerate}
+For each combination in (b) use the random equivalence
+relation on $H$ given by
+\begin{equation}\label{eq:lwrel}
+  i\sim j\quad\Longleftrightarrow\quad
+  \Pr_{x'\mid B(x)}
+    \{\eta_i(x)-\eta_j(x)-\eta_i(x')+\eta_j(x')
+                                      \in E_1\}>0 .
+\end{equation}
+For $D_S$-invariant subsets $C^-,C^+$ of this part, put
+\[
+ M_{ij}=\one_{C^-_i\cap C^+_j}
+           \prod_{\text{relations of (b)}}\one_{\{i\sim j\}} .
+\]
+Then for every bounded interval $I$, $h\in H$ positive
+and $q\in\Q\setminus\{0\}$,
+\begin{equation}\label{eq:lwcancel}
+ \int_{\{t\in I\}} M_{0h}\ e\big((\eta_0+\eta_h)(q/h)\big)=0
+                  \qquad\text{for each type (b) or (c).}
+\end{equation}
+\end{theorem}
+
+
+For example fix $q$ and a neighbourhood $O$ of zero in
+$\mathbb T^k$. Choose a nonnegative continuous bump
+$\rho$ supported in $O$ with nonnegative summable Fourier
+coefficients and $\widehat\rho(0)>0$. Take a finite list
+$\mathcal F$ retaining all but less than
+$\widehat\rho(0)/2$ of the nonconstant Fourier mass.
+If $M_{0h}$ has positive mass on the specified interval and
+the exponentials of the combinations of type (a) have
+nonnegative real part there on this event, then
+\[
+       \mu\{t\in I,\ C^-_0,\ C^+_h,\
+                         (Y_0+Y_h)(q/h)\in O\}>0 .
+\]
+Indeed integrate the Fourier series against $M_{0h}$ and
+use \eqref{eq:lwcancel}. The test in \et, Section 5,
+uses $q=2$ and the additional term $X_0(1)-X_h(1)$.
+The latter can be made small by taking the two events
+inside the same cell for this vector of $D_S$-invariant
+observables.
+
+Section~\ref{sec:lwclass} proves that the matching classes
+in the theorem are large locally and identifies the cross
+probability using $P_{\rm loc}$. Even for the same event
+on both sides, positivity in the particular interval
+$t<0<t+h$ needs justification. Section~\ref{sec:lwconsequence}
+addresses this point.
+
+% Verification worker, 2026-12-30 15:10 UTC.
+\section{Two averaging laws and the tower}\label{sec:lwbase}
+
+We write $d\longrightarrow 1$ locally for convergence in
+$\R$ and in all the $\Q_p$ with $p\in S$. We use two
+averaging laws for positive rational $d\in D_S$ approaching
+one locally. In successive limits, for every $\xi\in L$,
+\begin{align}
+       \E_{\mathrm{I}}e(\xi(d-1))&\longrightarrow \one_{E_1}(\xi),
+               \label{eq:lwlawi}\\
+       \E_{\mathrm{II}}e(\xi(d-1))&\longrightarrow \one_{L_S}(\xi).
+               \label{eq:lwlawii}
+\end{align}
+The limits allow integration against any fixed finite
+measure by bounded convergence with upper limits. For the
+first law use $d=m/n$ on the grids
+$[N,(1+1/j)N]\cap(1+j!\Z)$, first $N\to\infty$ and then
+$j\to\infty$. Apply \hs, Theorems 1.1 and 4.3. For a direct
+check on $E_1$, use an adelic representative with coordinates
+in $p\Z_p$ off a sparse set of primes. At the fixed primes
+the argument $d-1$ goes to zero locally. For the tail the
+exceptional primes and large prime squares dividing $n$
+cost arbitrarily small successive mass by residue counting.
+
+For the second law take $d=a/b$, where $b$ tends to infinity
+through integers prime to $S$ and eventually divisible by
+every fixed integer prime to $S$. Use uniform positive $a$
+with $|a-b|\le\epsilon b$ and $a=b\bmod M$, where $M$ is
+a product of powers of all primes in $S$. Let $\epsilon$
+decrease to zero and the exponents increase after the
+$b$ limit. As in \et, Lemma 6.1, a nonvanishing average
+in the first limit would give
+$\|(M\xi)(1/b)\|_{\mathbb T}\ll 1/b$ on a subsequence
+by geometric summation. Thus in the representation
+$(M\xi)(1/b)=(c+b_b)/b$ with $0\le c<1$ and coherent
+integer residues $b_b\bmod b$, the residues on that
+subsequence agree with a fixed bounded signed integer,
+after a further subsequence. This holds to all powers
+at every prime outside $S$, proving $\xi\in L_S$.
+On $L_S$ use continuity. Both averaging laws thus have
+the stated properties.
+
+In particular, any equivariant scalar label $Z$, restricted
+to a dilation-invariant event and a bounded interval of $t$,
+has distribution off $L_S$ a multiple of Haar measure.
+Indeed its restricted measure off $L_S$ changes in total
+variation by $o(1)$ under scaling by $d\to1$ locally.
+Average a nonzero Fourier coefficient under law II, using
+\eqref{eq:lwlawii} with the label multiplied by a nonzero
+rational. All such coefficients vanish. This also works on
+any relative power over an affine factor containing $t$.
+In particular $Z\in E_1$ implies $Z\in L_S$ almost surely.
+
+
+Start with $B_0$ generated by $t$. At each step let
+$B^+$ be generated over $B$ by the ranges of kernels
+with translation spectrum on $E_1$ on the relatively
+independent square $X\times_B X$. Thus a kernel in the
+range of $P_E$ on that square acts on bounded functions by
+\[
+          Kg(x)=\int K(x,x')g(x')\,d\mu_{B(x)}(x').
+\]
+The conditional laws are probabilities since the factor
+contains $t$. They are equivariant under dilations as well
+as translations, by uniqueness of disintegration and the
+constant scaling of measure. The factors are affine
+invariant by stability under scaling of the spectrum set.
+Join at limits. The tower stabilizes at a countable stage
+by separability, giving a terminal factor $\mathcal D$.
+
+For bounded $f$ supported in a bounded window of $t$,
+\begin{equation}\label{eq:lwker}
+  \E(f\mid B^+)=0
+       \quad\Longleftrightarrow\quad
+          P_E(f\otimes\bar f)=0\quad\text{over }B.
+\end{equation}
+One direction follows by pairing against the kernel images.
+For the converse, the spectral subspace in each relative
+power is characterized by convergence to zero of the mean
+squared translation difference under $U_{d-1}$ in law I.
+Indeed \eqref{eq:lwlawi} gives the spectral projection for
+the mean of these translations. Thus the subspace permits
+bounded products, Lipschitz truncation and multiplication
+by window indicators. For bounded kernels $K_i$ in this
+subspace localized to a common bounded window, form the
+operator from a relative power to $X$ whose kernel is
+$\prod_i K_i(x,x_i)$. Composed with its adjoint this gives
+a kernel in the same spectral subspace on the square by
+multiplication followed by equivariant conditional expectation.
+So the adjoint kills $f$ by the right side of
+\eqref{eq:lwker}. This gives orthogonality to products of
+the kernel images, allowing conjugation and bounded base
+multipliers on the inputs. Window indicators as kernels
+also give the base. The resulting bounded algebra on each
+window generates $B^+$ there, by truncation and approximation
+of the original kernels in $L^2$. This gives the converse.
+
+
+Let $A_B$ be the event that the conditional coset of
+$\eta$ modulo $L_S$ has positive mass over $B$. It is
+measurable since it is defined by integrating the Borel
+difference relation, and $D_S$-invariant. For every
+$D_S$-invariant event $A$ and bounded interval $I$,
+\begin{align}
+  \mu(A\cap\{t\in I\}\cap A_B)=0
+  \quad\Longleftrightarrow\quad
+  \E(\one_A\one_{\{t\in I\}} e(\eta(q))\mid B)=0
+                           \quad\text{for every }q\in\Q^\times .
+                                            \label{eq:lwatom}
+\end{align}
+Indeed for the two conditional copies in $A$ with $t\in I$,
+the law of $\eta(x)-\eta(x')$ is Haar up to mass off
+$L_S$. Its full mass in $L_S$ is the integral of the sum
+of squares of the restricted masses in positive-mass
+cosets. This vanishes exactly on the left-hand condition.
+All its nonzero Fourier coefficients are the squared
+norms for the right-hand condition. If they vanish the
+law is itself a multiple of Haar measure, proving the
+equivalence.
+
+This test gives monotonicity of $A_B$ and absence of
+new mass at countable limits as in \yr, Section 3.
+For precision, test a putative difference of events in
+\eqref{eq:lwatom}. Projection norms increase as the
+factor grows and at a limit converge to the norm over
+the join. Use bounded intervals exhausting the line.
+At the factor generated by $t$, the event $A_B$ is just
+$\{\eta\in L_S\}$. In fact on its complement in the sense
+$\eta\notin L_S$, the label restricted to every interval
+has Haar law up to mass, hence the conditional restricted
+law given $t$ is also Haar up to mass. This proves the
+partition assertion of Theorem~\ref{thm:lwmain} by taking
+the first occurrence for each of the finitely many labels.
+
+% Verification worker, 2026-12-30 15:10 UTC.
+\section{The local factor of the class signs}\label{sec:lwclass}
+
+For type (b), the relation in \eqref{eq:lwrel} is an
+equivalence relation almost surely, transforming with the
+indices under translations and dilations. Indeed at fixed
+base point, the cosets of positive conditional mass for
+each difference are countable. Two differences in their
+respective lists force their sum into a countable list,
+where the actual value almost surely has positive conditional
+mass. This argument handles all countably many triples.
+
+\begin{lemma}\label{lem:lwsingle}
+On the designated part of the partition the class of zero
+is almost surely not a singleton.
+\end{lemma}
+\begin{proof}
+Write $A$ for the subset on which the class is a singleton.
+Fix $q\in\Q^\times$ and a bounded interval $I$. Put
+$f=\one_{\{t\in I\}}\one_A e(\eta(q))$,
+$F=f\otimes\bar f$ on $X\times_B X$, and
+$Z_i=\eta_i(x)-\eta_i(x')$. For each fixed $h\in H$
+different from zero, change variables by $D_d$ in
+$\langle F\circ U_{hd},F\rangle$. For $d\to1$ locally
+this gives
+\[
+  \int_{\{t,t+h\in I\}}
+    \one_{A\cap A_h}(x)\one_{A\cap A_h}(x')
+                 e((Z_h-Z_0)(dq)) +o(1).
+\]
+Indeed the event $A$ is dilation invariant, and the error
+from the factor $d$ and replacing $I/d$ by $I$ vanishes.
+On this support $Z_h-Z_0\notin E_1$ almost surely by
+\eqref{eq:lwrel}. Hence the mean in law I tends to zero.
+On the spectral side the same mean tends to
+$\langle (P_E F)\circ U_h,P_E F\rangle$ by
+\eqref{eq:lwlawi} and rational linearity of $E_1$.
+This last expression thus vanishes at every nonzero $h$.
+The spectral measure of $P_E F$ must be a multiple of Haar
+measure on $\widehat H$, so is zero by its support.
+By \eqref{eq:lwker}, $f$ projects to zero on $B^+$.
+Use this for all $q$ in \eqref{eq:lwatom} at $B^+$.
+Since $A\subset A_{B^+}$ this gives $\mu(A)=0$.
+\end{proof}
+
+For the finite list of relations attach independent fair
+signs to their classes, independently across relations
+conditionally on $X$. This gives an affine extension with
+the same measure scaling, since the equivalences transform
+with the indices. Let $s_i$ denote either the signs for one
+relation or the products of the signs for all the relations.
+Use $P_{\rm loc}$ also on the extension.
+
+
+For bounded $D_S$-invariant $f,g$ multiplied respectively
+by indicators of bounded intervals, write $F,G$ for these
+localized functions. For every $h\ne0$ one has
+\begin{equation}\label{eq:lwlocal}
+   \langle F\circ U_h,G\rangle
+         =\langle(P_{\rm loc} F)\circ U_h,P_{\rm loc} G\rangle .
+\end{equation}
+Indeed the left side changes by $o(1)$ on replacing $h$
+by $hd$ with $d\to1$ locally, by the same change of variables
+as in Lemma~\ref{lem:lwsingle}. On averaging in law II the
+new expression tends to the right side by
+\eqref{eq:lwlawii}. In particular the spectrum of the
+component of $F$ off $L_S$ is a multiple of Haar measure.
+Applied to the product signs, with
+\[
+ F=\one_{\{t\in I+h\}}\one_{C^+}s_0,\qquad
+ G=\one_{\{t\in I\}}\one_{C^-}s_0 ,
+\]
+the left side is exactly $\int_{\{t\in I\}}M_{0h}$.
+
+Here is an additional property, although positivity on
+opposite intervals does not follow from it alone.
+If $C$ is a $D_S$-invariant subset of the chosen part,
+and $\mu\{C,t\in I\}>0$, then
+\begin{equation}\label{eq:lwnorm}
+                  P_{\rm loc}(\one_{\{t\in I\}}\one_C s_0)\ne0 .
+\end{equation}
+To see this, let $J_n\subset H$ be any deterministic sets
+of distinct indices of cardinalities tending to infinity
+with all indices tending uniformly to zero locally.
+Such sets exist by the density of $H$ in
+$\R\times\prod_{p\in S}\Z_p$. This density follows from
+the Chinese remainder theorem using arbitrarily large
+denominators prime to $S$. The normalized averages of
+$F\circ U_i$ on these sets converge in $L^2$ to $P_{\rm loc}F$.
+For the local part this follows by continuity of each
+character. The residual Haar part contributes squared norm
+$O(1/|J_n|)$. This works for every such sequence of sets,
+so also uniformly over a finite family of alternatives at
+each $n$ satisfying the same two bounds.
+
+
+Use first the signs of one relation. Localize $s_0$ on a
+slightly larger interval so the average on $I$ has no
+boundary effect. Multiply by $s_0$ and integrate out the
+signs. Then
+\[
+       |J_n|^{-1}\sum_{i\in J_n}\one_{\{0\sim i\}}
+                                      \longrightarrow Q_0
+\]
+in $L^2$ on bounded intervals, for some nonnegative
+$D_S$-invariant $Q_0$ independent of the choice of $J_n$.
+Invariance follows since multiplying the sets of indices
+by any fixed dilation gives another permitted sequence.
+On $A=C\cap\{Q_0=0\}$, every localization of
+$\one_A s_0$ has zero local projection. Indeed its mean
+inner product with its translates along $J_n$ tends to
+zero by the displayed limit. Pair this localization
+against translates of $s_0$ localized to any other bounded
+interval, by \eqref{eq:lwlocal}. Thus almost surely on $A$
+the class of zero contains no fixed nonzero $h$.
+Lemma~\ref{lem:lwsingle} implies $\mu(A)=0$.
+
+Return to all the relations. By translating to zero and
+using $J_n-i$ instead of $J_n$, the same convergence holds
+uniformly for testing the class of $i\in J_n$. For some
+fixed sufficiently small $\delta>0$, the integral of the
+fraction of $i\in J_n$ with $C_i$, $t+i\in I$ and class
+size at least $\delta|J_n|$ inside $J_n$ for every relation
+is bounded below by $\mu\{C,t\in I\}/2$ for all large $n$.
+This uses the positivity just proved for each of the finitely
+many limits on $C$. All these fractions are supported on
+one bounded interval. For $r$ relations there are at most
+$\delta^{-r}$ intersections of such large classes. By
+Cauchy--Schwarz the integral of the fraction of ordered pairs
+whose two indices meet the membership tests and lie in one
+such intersection stays positive. This is bounded above by
+the squared norm of the corresponding average of the
+localized product signs with the mask $C$. Taking the limit
+proves \eqref{eq:lwnorm}.
+
+% Verification worker, 2026-12-30 15:11 UTC.
+\section{A pivot estimate on two small windows}
+
+For a scalar equivariant $Z$ on $X$, fix $q\in\Q^\times$,
+a positive $h\in H$, bounded interval $I$ and
+$0<\epsilon<h/4$. Take an integer $J$ divisible by
+$p^{1+v_p(h)}$ for every $p\in S$, with no other prime
+divisors. Let $N$ tend to infinity through multiples of the
+denominator of $h$ prime to $S$. Take
+\[
+ {\cal I}_N=\{a/N: |a|\le\epsilon N,\ a=0\bmod J\},\qquad
+ {\cal J}_N=h+{\cal I}_N .
+\]
+Both have size comparable to $N$ with the other parameters
+fixed. For $i\in{\cal I}_N$, $j\in{\cal J}_N$,
+$j-i$ is in $hD_S$ and differs from $h$ by at most
+$2\epsilon$. On this rectangle use the norm
+\[
+           \|K\|_\square=
+               \sup_{|a_i|,|b_j|\le1}
+                        \left|\E_{i,j}a_i b_j K_{ij}\right|.
+\]
+
+\begin{lemma}\label{lem:lwpivot}
+One has
+\[
+ \int_{\{t\in I\}}\left\|
+  \one_{\{Z_i-Z_j\in E_1\}}\one_{\{Z_i\notin E_1\}}
+          e\big((Z_i+Z_j)(q/(j-i))\big)\right\|_\square
+                                           \longrightarrow0 .
+\]
+\end{lemma}
+\begin{proof}
+Group the indices in the union by $Z_i-Z_j\in E_1$.
+As in \yr, Lemma 5.1, it suffices to handle uniformly
+the class through one anchor $k$ in the union.
+Indeed sample $R$ independent anchors from the union and
+keep the classes occurring at least once. A class of
+proportion $x$ can have rectangle weight at most $4x^2$,
+so the expected missed weight is at most $4/(R+1)$.
+Take $N\to\infty$ before $R\to\infty$.
+
+For fixed $k$ the measure of $Z_k$ off $E_1$ restricted
+to $t\in I$ is a multiple of Haar measure by translation
+and Section~\ref{sec:lwbase}. Thus the matrix
+\[
+                      e(2Z_k(q/(j-i)))
+\]
+has expected cut norm tending to zero there. In fact two
+applications of Cauchy--Schwarz and Haar orthogonality
+give a bound for the fourth power by $O_I(1/|{\cal I}_N|)$
+after integration. Equality
+\[
+            \frac1{j-i}-\frac1{j-i'}
+             =\frac1{j'-i}-\frac1{j'-i'}
+\]
+forces $i=i'$ or $j=j'$ since the second window lies
+strictly above the first.
+
+
+On the selected class write
+\[
+      Z_i=Z_k+(i-k)K_i,\qquad
+                       K_i=(Z_i-Z_k)/(i-k)\in E_1 .
+\]
+The analogues for $j$ use the same notation. Discard
+indices within $\delta$ of $k$ in the real variable or with
+$v_p(i-k)>A$ for some $p\in S$, and similarly for $j$.
+The discarded fraction is arbitrarily small uniformly
+in $k$ for $\delta$ small and $A$ large, by residue
+counting in the two progressions, as $N$ is prime to $S$.
+
+The laws of $K_i$ on the remaining indices, restricted to
+$t\in I$ and $Z_i-Z_k\in E_1$, are dominated by a common
+finite measure on $E_1$. Indeed write
+$i-k=d a$ with $d\in D_S$ and
+\[
+                 a=\operatorname{sgn}(i-k)
+                             \prod_{p\in S}p^{v_p(i-k)} .
+\]
+There are only finitely many $a$ and $d$ is bounded above
+and bounded away from zero. Translate by $k$ and then
+scale by $1/d$. This gives the fixed variable
+$(Z_a-Z_0)/a$ restricted to $E_1$, on an interval of $t$
+contained in a common bounded interval, with a bounded
+density change. The assertion follows for $K_j$ as well.
+
+For each fixed $\xi\in E_1$ the factors
+\[
+                e\big(\xi(q(i-k)/(j-i))\big)
+\]
+are approximable on this rectangle by bounded row products
+summed over a fixed finite list, to any prescribed accuracy
+in mean absolute error. Use the ordinary adelic approximation
+in \hs, Section 2, for the character $q\xi$. Indeed the
+integer numerator $N(i-k)$ and denominator $N(j-i)$ range
+injectively in a box of size $O(N)$ with denominator
+bounded below by a positive multiple of $N$. Discard
+denominators divisible by a large exceptional prime or
+any large prime square. The probability is small by the
+convergent reciprocal tail of the exceptional set and
+the reciprocal square tail. At the finitely many remaining
+primes truncate denominator valuations and retain residue
+data. In the real part use a fine fixed interval mesh on
+$i,j$ with the actual $k$. All approximations can be
+taken bounded by one. For the common dominating measure
+the parameters can be chosen uniformly outside arbitrarily
+small measure. Indeed the rational residue in the criterion
+for $E_1$ is unique and Borel. Restrict to a finite list
+of these rationals to bound the adjusted real coefficient
+and the denominators at the fixed places. The exceptional
+reciprocal tail is arbitrarily small outside arbitrarily
+small measure for some fixed cutoff.
+
+Use these approximants with $\xi=K_i$ at $i$ and the
+analogous ones for $K_j$ at $j$. The first error bound
+holds on integration since the law for each fixed $i$
+is dominated by the common measure, after dropping the
+other index restriction. The second follows likewise.
+The coefficients may use the whole $K_i$ on row $i$,
+since the other index enters only through a fixed list of
+cells. All class and index restrictions split between
+the two sides at fixed $k$. We are left with the anchor
+matrix multiplied by finitely many one-bounded row products.
+Use its cut bound and then send the approximation errors
+and discarded proportions to zero.
+\end{proof}
+
+
+\begin{proof}[Proof of \eqref{eq:lwcancel} in case (b)]
+On $X\times_B X$ use $Z=\eta(x)-\eta(x')$. Put
+\[
+  F_{ij}=M_{ij} e\big((\eta_i+\eta_j)(q/(j-i))\big),\qquad
+  R(i,j;I)=
+   \int_{\{t\in I\}}F_{ij}(x)\overline{F_{ij}(x')}
+                          \one_{\{Z_i-Z_j\in E_1\}} .
+\]
+For $i,j$ in the two windows of the lemma set $d=(j-i)/h$.
+By equivariance of the masks and of the disintegration,
+\[
+ R(i,j;I)=d R(0,h;(I+i)/d)
+                 =R(0,h;I)+O_{I,h}(\epsilon).
+\]
+On the support of both masks $Z_i\notin E_1$ almost surely.
+Indeed in either copy the label at the first site has
+conditional coset mass zero modulo $L_S$ over $B$ on the
+specified set. The difference of the two labels in these
+sets is Haar up to mass on each bounded window, by
+Section~\ref{sec:lwbase} and translation. The two masks are
+averages of row products by the independent class signs.
+Thus Lemma~\ref{lem:lwpivot} on the relative square gives
+$\E_{i,j}R(i,j;I)\to0$. Letting $\epsilon\to0$ now gives
+$R(0,h;I)=0$.
+
+Conditionally on $B$, the double integral defining this
+quantity is the sum of squared moduli of the integrals of
+$F_{0h}$ on the positive-mass cosets of $\eta_0-\eta_h$
+modulo $E_1$, with the interval restriction. This is a
+fibrewise identity by Fubini, requiring no measurable
+enumeration. Every term vanishes almost everywhere.
+The relevant relation in $M_{0h}$ restricts the integrand
+to exactly this countable union of cosets. This proves
+\eqref{eq:lwcancel}.
+\end{proof}
+
+% Verification worker, 2026-12-30 15:12 UTC.
+\section{Relative mixing on a period}\label{sec:lwmixing}
+
+Restrict the action of $H$ to a bounded interval $J$ of
+length a positive integer $b$ with its normalized law.
+Translate the real coordinate modulo $b$ by applying
+$U_{a-nb}$ for the unique integer $n$ putting the result
+back in the half-open interval, as in \et, Section 5.
+Write $T_a$ for this probability-preserving action.
+Use the restriction of $\mathcal D$ as its factor.
+The conditional laws are unchanged since $\mathcal D$
+contains $t$.
+
+For every bounded $f$ on this period centred over
+$\mathcal D$, $f\otimes\bar f$ has zero $P_E$ on the
+relative square for $T$. Indeed extend by zero off $J$.
+On the full line the projection is zero by stabilization
+and \eqref{eq:lwker}. Compare the mean inner products with
+translates at $d-1$ in law I for $U$ and $T$. The only
+difference after normalization is on windows of width at
+most $|d-1|$ at the endpoints. This proves the claim by
+\eqref{eq:lwlawi}.
+
+Use $s=m/n$ for $m,n$ uniform independent in $[N]$.
+For any fixed $c\in\Q$, bounded $f,g$ on the period with
+$f$ centred over $\mathcal D$, we therefore have
+\begin{equation}\label{eq:lwpair}
+ \E_{m,n}\one_{\{s-c\in H\}}\,
+         \|\E((f\circ T_{s-c})g\mid\mathcal D)\|_1
+                                               \longrightarrow0 .
+\end{equation}
+In fact the average of the squared $L^2$ norms with
+the same indicator is bounded by the norm of the
+corresponding average of translates of $f\otimes\bar f$
+times $\|g\|_\infty^2$. For every character of $H$ outside
+the restricted $E_1$, extend to $L$. Its averages at $s-c$
+with the displayed indicator tend to zero by \hs,
+Theorem 1.1. Indeed, truncate the valuations of $n$ at
+$S$ and the indicator then uses only fixed residues of
+$m,n$. Apply the spectral theorem.
+
+For rational functions $R_i$ having only simple rational
+poles, possibly including infinity, and pairwise nonconstant
+differences, the analogue for products is
+\begin{align}
+ \E_{m,n} \one_{\{\forall i,\ R_i(s)\in H\}}
+   \left\|\E\left(\prod_i f_i\circ T_{R_i(s)}
+                          \mid\mathcal D\right)
+      -\prod_i\E(f_i\mid\mathcal D)\circ T_{R_i(s)}\right\|_1
+                                               \longrightarrow0 .
+                                             \label{eq:lwmix}
+\end{align}
+As usual omit poles. We explain the reduction to \pp,
+Theorem 1.1, which is stated for actions of $\Q$.
+
+
+Use independent copies of the period indexed by
+$\Q/H$, with the product of the copies of $\mathcal D$
+as factor. Choose representatives $c_z$ with $c_0=0$.
+The probability-preserving action of $\Q$ is
+\[
+             (\widetilde T_a x)_z
+                   = T_{c_z+a-c_{z+a}} x_{z+a}.
+\]
+It has the pair property required by \pp. To see this,
+test two bounded products on finite sets of coordinates,
+the first product containing one coordinate $z$ centred
+over $\mathcal D$. Their relative pair average involves
+the first product translated by $s$. Unless $z+s$ is one
+of the finitely many coordinates $w$ of the second product,
+the conditional expectation is zero. In the remaining
+cases its norm is bounded by a fixed constant times
+\[
+         \left\|\E((f_z\circ T_{s+c_z-c_w})g_w
+                              \mid\mathcal D)\right\|_1.
+\]
+Apply \eqref{eq:lwpair} with $c=c_w-c_z$. Products with
+a centred coordinate span a dense subspace of the
+orthocomplement of the product factor, by expansion and
+density of cylinder functions. Thus the required pair
+property follows by $L^2$ approximation and Cauchy--Schwarz.
+Now use \pp, Theorem 1.1, restrict the resulting bound to
+the event in \eqref{eq:lwmix} by domination and take all
+the inputs at coordinate zero. This proves \eqref{eq:lwmix}.
+
+% Verification worker, 2026-12-30 15:15 UTC.
+\section{Keeping a cube inside two bounded intervals}
+
+\begin{proof}[Proof of \eqref{eq:lwcancel} in case (c)]
+We adapt \yr, Section 6. Fix the bounded interval $I$,
+the displacement $h>0$ and $q\ne0$. Take $0<\epsilon<
+\min(1,h/4)$ and $l\ge2$. Choose $l$ distinct positive
+rationals $c_i$ sufficiently close to zero locally, so
+that for positive $s=m/n$ in a fixed open neighbourhood
+of $1/h$ in the real and $S$-adic topologies,
+\[
+          h_i(s)=\frac{1}{s+c_i}\in hD_S,\qquad
+                         |h_i(s)-h|\le\epsilon/l .
+\]
+The resulting condition has positive lower density for
+independent uniform $m,n$ in $[N]$ with $l,\epsilon$ fixed.
+Indeed one may use a real sector and residue classes of
+$m,n$ agreeing to sufficiently high powers at $S$ with
+a numerator and a denominator for $1/h$.
+
+At vertex $a\in\{0,1\}^l$ put
+\[
+     R_a(s)=\sum_{i=1}^l a_i(h_i(s)-h)
+                   +\bigl(|a|\bmod 2\bigr)h,\qquad
+                   |a|=\sum_i a_i.
+\]
+These functions have only simple rational poles and
+pairwise nonconstant differences. Keep exactly the edges
+$a\to b=a+e_i$ with $a_i=0$ and $|a|$ even. There are
+$l2^{l-2}$ such edges. On each,
+\[
+              |R_a|\le\epsilon,\qquad
+              |R_b-h|\le\epsilon,\qquad
+              R_b-R_a=h_i(s).
+\]
+The recentering at each parity keeps the needed interval
+length independent of $l$.
+
+For an edge write $u=R_a$, $v=R_b$, $d=(v-u)/h$.
+The change of variables $x\mapsto D_{1/d}U_u x$ shows that
+\[
+  \int_{\{t\in I\}}M_{uv}\,
+                    e\big((\eta_u+\eta_v)(q(s+c_i))\big)
+\]
+equals the left side of \eqref{eq:lwcancel} up to
+$O_{I,h}(\epsilon)$. Indeed the new interval is $(I+u)/d$,
+the factor in the measure is $d$ and $d(s+c_i)=1/h$.
+
+Take a period $J$ as in Section~\ref{sec:lwmixing}
+containing both $I+[-1,1]$ and $I+h+[-1,1]$ in its
+interior. Put $g_i^\pm=\one_{C^\pm} e(\eta(qc_i))$ there.
+For $i\ne j$,
+\[
+                   \E(g_i^-\bar g_j^-\mid\mathcal D)=0 .
+\]
+Indeed the squared $L^2$ norm is the nonzero-frequency
+Fourier coefficient at $q(c_i-c_j)$ of the difference
+of two conditional labels on $C^-$ and $t\in J$.
+Case (c) and the averaging argument of
+Section~\ref{sec:lwbase} make this law Haar up to mass.
+The same conclusion holds on the plus side.
+
+
+Average the last edge integrals over the retained edges.
+Use the class signs and absorb both these and the factors
+at argument $qs$ into one-bounded vertex multipliers.
+Translations of points with $t\in I$ do not wrap around
+the period. Up to the $O_{I,h}(\epsilon)$ error, the
+modulus in \eqref{eq:lwcancel} is therefore bounded by
+\[
+ \frac{|J|}{l 2^{l-2}}
+       \E_J\sup_{|z_a|,|w_b|\le1}
+          \left|\sum_{a\to b}
+                   z_a w_b\, g_i^-(T_{R_a} x)
+                                g_i^+(T_{R_b} x)\right|,
+\]
+where $\E_J$ uses the normalized law of the period.
+
+Average this expression over the indicated samples $m,n$
+and send $N\to\infty$. At fixed $l,\epsilon$ we can
+replace the vertex vectors by vectors sampled independently
+given the base in $\mathcal D$, using the conditional laws
+at the respective translated base points. This follows
+from \eqref{eq:lwmix}, since the supremum is continuous
+on a finite product of compact polydiscs and can be
+uniformly approximated by sums of products of vertex tests.
+The normalization by the density of the permitted samples
+costs only a constant at this stage.
+
+Apply \ff, Lemma 2.1, to the independent vectors with
+zero vectors on unused sides. The two parities are
+disjoint and all off-diagonal conditional inner products
+at each source vanish by the displayed identity for the
+$g_i^-$. Thus the expected supremum divided by $l2^l$
+is $o(1)$ as $l\to\infty$, uniformly in the sample.
+The length $|J|$ is fixed. Sending $l\to\infty$ and then
+$\epsilon\to0$ finishes case (c) and hence
+Theorem~\ref{thm:lwmain}.
+\end{proof}
+
+% Verification worker, 2026-12-30 15:16 UTC.
+\section{A sufficient condition and a limitation}
+\label{sec:lwconsequence}
+
+We give one sufficient local condition for positive mass of
+the mask $M_{0h}$ across opposite intervals. Work on the
+extension by all the class signs. The translations restricted
+to the range of $P_{\rm loc}$ extend to a strongly continuous
+representation of
+\[
+                       \R\times K,\qquad K=\prod_{p\in S}\Z_p .
+\]
+This follows from the parametrization of the spectrum by
+$L_S$ and the spectral theorem. Also $P_{\rm loc}$ commutes
+with multiplication by indicators of bounded intervals in
+$t$. Indeed the range is characterized by mean squared
+translation difference tending to zero under law II, and
+multiplication by these indicators preserves this property
+by absolute continuity of the integral.
+
+Assume a representation of this range as
+$L^2(\R;\mathcal H)$ for a separable Hilbert space, with
+window cutoffs acting in the real variable and translation
+by $(a,u)$ acting by
+\[
+                       F(t)\mapsto V(u)F(t+a),
+\]
+for a strongly continuous unitary action $V$ of $K$.
+Write $F^\pm(t)$ for the locally square integrable fields
+obtained by projecting $\one_{C^\pm}s_0$ on bounded windows.
+Assume, for an interval $I_0$ around $-1$ contained in
+$(-5/4,-3/4)$, and some fixed $u\in K$, that
+\begin{equation}\label{eq:lwalign}
+     V(u)F^+(-t)=F^-(t)\quad\text{a.e. on }I_0,\qquad
+                  \mu\{C^-,t\in I_0\}>0 .
+\end{equation}
+
+By \eqref{eq:lwnorm} there is a common Lebesgue point
+$t_0\in I_0$ for $F^-$ and its squared norm with
+$F^-(t_0)\ne0$. The assertion for Hilbert-valued functions
+also follows by using a countable dense set of scalar
+tests and the squared norm. For a sufficiently short
+interval $I$ centred at $t_0$ we have
+\[
+      \operatorname{Re}\int_I
+        \langle V(u)F^+(t-2t_0), F^-(t)\rangle\,dt>0 .
+\]
+Indeed $V(u)F^+(t-2t_0)=F^-(2t_0-t)$, so the average
+approaches $\|F^-(t_0)\|^2$. By strong continuity and the
+density of $H$ the same holds with $(-2t_0,u)$ replaced
+by a rational $h\in H$ arbitrarily close in the indicated
+topologies. By \eqref{eq:lwlocal} this means
+$\int_{\{t\in I\}}M_{0h}>0$. The real slope $1+2t/h$ may
+be kept arbitrarily small by shrinking $I$ and the error
+in approximating $-2t_0$. Together with the condition on the
+type (a) phases in Section 1, this suffices for the stated
+sum return.
+
+
+Here is a limitation of a fixed choice of $S$. Suppose
+$3\notin S$ and define
+$\chi(n)$ as the nontrivial character modulo $3$ evaluated
+on $n/3^{v_3(n)}$. In the model of \et, Section 5, take
+$B_n=\chi(n)\varepsilon\xi$ for a common independent fair
+sign $\varepsilon$ and a fixed nonzero $\xi\in L$.
+Take $C^-=C^+=\{X_0=\xi\}$ and use the identically zero
+label in Theorem~\ref{thm:lwmain}, keeping the $X$ coordinates
+of the model. The event $C^-$ has conditional mass $1/2$
+on every interval. The model has the symmetry reflecting
+$t$ and reversing translation indices, preserving $C^-$.
+Nevertheless
+\[
+             \mu\{t<0<t+h,\ C^-_0,\ C^+_h\}=0
+                 \qquad(h\in H,\ h>0).
+\]
+Indeed $v_3(V)$ tends to infinity in the sampling of \et,
+whereas the mass with $v_3(U)\ge j$ on a bounded interval
+is $O(3^{-j})$ in the limit. For each fixed $h$ we therefore
+have $v_3(hV)>v_3(U)$ with probability tending to one
+on any such interval. On opposite sides of zero the two
+positive integers $|U|,|U+hV|$ then give opposite signs
+under $\chi$. This proves the assertion on passing to the
+limit. The same event is encoded by a dilation system on
+a pair of signs. In particular a proof requiring a specific
+cross match must justify it or allow the choice of places
+or the matching criterion to change.
+
+% Verification worker, 2026-12-30 15:17 UTC.
+\section{A two-anchor inverse statement}
+
+We now allow the two labels to have different conditional
+types. We will not require any class match between the two
+intervals. The estimate below uses the reciprocal cube
+lemma from \hs, Section 3, in addition to the preceding
+dependencies.
+
+For scalar equivariant labels $\eta^-,\eta^+$ and any
+factor $B$ of the tower, put
+\[
+    A_{ij}=\eta^-_i+\eta^+_j,\qquad
+    P^B_{ij}(x)=
+         \one_{\{\mu_{B(x)}\{x':A_{ij}(x)-A_{ij}(x')
+                                           \in E_1\}>0\}} .
+\]
+Thus $P^B_{ij}$ tests a conditional atom of the sum modulo
+$E_1$. We allow additional masks $W_{ij}$ which are finite
+linear combinations of products of the following tests.
+\begin{itemize}
+\item A bounded dilation-invariant function at $i$ or at $j$.
+\item The indicator that a tagged site $(i,-)$ is equivalent
+to $(j,+)$ for a measurable random equivalence relation on
+$H\times\{-,+\}$ transforming with the indices under translations
+and dilations. Its complement is allowed as well.
+\end{itemize}
+These include $P^B_{ij}$, by giving the first set of sites
+labels $\eta^-_i$ and the second labels $-\eta^+_j$, then
+testing positive conditional mass of differences modulo $E_1$
+as in \eqref{eq:lwrel}. Every such mask splits into a bounded
+combination of averages of row products by class signs.
+
+\begin{theorem}\label{thm:lwinverse}
+Let $C^\pm$ be dilation-invariant events and
+$M'_{ij}=\one_{C^-_i\cap C^+_j}W_{ij}$. Fix $h>0$ in $H$,
+$q\in\Q^\times$ and a bounded real interval $I$.
+\begin{enumerate}[label=(\roman*)]
+\item If on at least one of $C^\pm$ its own label has
+type (c), then
+\[
+             \int_{\{t\in I\}} M'_{0h}e(A_{0h}(q/h))=0 .
+\]
+\item Suppose that at some successor $B^+$ both labels
+have positive conditional coset mass modulo $L_S$, each on
+its own event. Then
+\begin{equation}\label{eq:lwsumatom}
+   \E\big(M'_{0h}(1-P^B_{0h})e(A_{0h}(q/h))\mid B\big)=0 .
+\end{equation}
+In particular one can insert $P^B_{0h}$ in the integral
+of part (i) without changing its value.
+\end{enumerate}
+\end{theorem}
+
+For part (i) the cube proof applies unchanged, putting
+the two separate labels at even and odd vertices. Use
+the conditional Gram bound at whichever parity has
+type (c). For part (ii), take the later of the two entry
+steps if the labels enter at different steps. One then
+has zero coset mass over $B$ and the other has positive
+coset mass there. The former assertion is also true
+modulo $E_1$ by the relative-square Haar argument in
+Section~\ref{sec:lwbase}. Thus $P^B_{0h}$ is zero almost
+surely on the indicated event by countability of the
+positive-mass cosets in each fibre. A surviving frequency
+therefore needs simultaneous entry at the same step and,
+at a successor, a conditional sum atom over the preceding
+factor. This leaves open the behaviour on the sum atoms.
+
+% Verification worker, 2026-12-30 15:18 UTC.
+\section{Local frequencies on the relative square}
+\label{sec:lwdensity}
+
+On $\Omega=X\times_B X$ take the two scalar labels
+\[
+               Z^\pm(x,x')=\eta^\pm(x)-\eta^\pm(x').
+\]
+Use the equivalence relations $i\approx_\pm j$ on
+$\Omega$ given by $Z^\pm_i-Z^\pm_j\in E_1$. For each
+one let
+\[
+             Q^\pm=\lim_{J_n}
+                 \E_{i\in J_n}\one_{\{0\approx_\pm i\}},
+\]
+where $J_n$ have size tending to infinity with all indices
+tending uniformly to zero locally. The limit exists in
+$L^2$ on bounded windows, is independent of the choice of
+sets, has values in $[0,1]$ and is dilation-invariant.
+Moreover
+\begin{equation}\label{eq:lwsingzero}
+       Q^\pm=0 \quad\Longrightarrow\quad
+                    \text{the class at zero is a singleton}
+                       \qquad\text{almost surely.}
+\end{equation}
+These follow from the local sign argument after
+\eqref{eq:lwnorm}, now on $\Omega$. For the implication,
+the zero set of $Q^\pm$ times its sign has zero local
+projection on every window. Its correlation with the
+unrestricted sign at any fixed nonzero site vanishes
+by \eqref{eq:lwlocal}, which proves the implication.
+
+Write
+\[
+         a^\pm(x)=\int Q^\pm(x,x')\,d\mu_{B(x)}(x').
+\]
+Under the hypotheses of Theorem~\ref{thm:lwinverse}(ii)
+these are dilation-invariant and
+\begin{equation}\label{eq:lwapos}
+                     a^\pm>0\quad\text{a.e. on } C^\pm.
+\end{equation}
+Indeed Lemma~\ref{lem:lwsingle} for the single label
+$\eta^\pm$ over $B$ needs only positive coset mass
+at $B^+$ on $C^\pm$. Its proof uses no assumption on
+the coset mass over $B$. Thus for almost every such $x$
+there is some nonzero $i$ with positive conditional
+probability in $x'$ of $Z_i^\pm-Z_0^\pm\in E_1$.
+Use \eqref{eq:lwsingzero}.
+
+There is a useful inequality for the product of the two
+weights. For any bounded $F$ supported on a bounded window,
+\begin{equation}\label{eq:lwgramminor}
+ \left\|\E(F a^-_0 a^+_h\mid B)\right\|_2^2
+             \le \int_\Omega F(x)\overline{F(x')}
+                                  Q^-_0(x,x')Q^+_h(x,x').
+\end{equation}
+Here $a_i,Q_i$ denote translates as before. To prove it,
+first replace $Q^-_0,Q^+_h$ by their finite averages,
+and the $a$'s by their corresponding conditional integrals.
+For fixed indices $k,l$ in the two averages, the two kernels
+are indicators of equality of cosets in the conditional
+fibre, for $\eta^-_k-\eta^-_0$ and
+$\eta^+_{h+l}-\eta^+_h$. Let $p_A,r_D$ be the masses
+of the respective atoms $A,D$. The integral on that fibre
+of $F$ times the two row masses is
+\[
+                 \sum_{A,D} p_A r_D \int_{A\cap D}F .
+\]
+Its squared modulus is at most the sum of squares of the
+last integrals, since $\sum_{A,D}p_A^2r_D^2\le1$.
+This sum of squares equals the fibre integral on the
+right with the two fixed kernels. Non-atom cosets contribute
+zero by Fubini. Average in $k,l$ independently using Jensen
+on the left. Pass to the limit using boundedness and local
+$L^2$ convergence. This proves \eqref{eq:lwgramminor}
+without choosing enumerations measurably.
+
+% Verification worker, 2026-12-30 15:18 UTC.
+\section{Separate anchors on the two sides}
+\label{sec:lwanchors}
+
+Use the windows $\mathcal I_N,\mathcal J_N$ of
+Lemma~\ref{lem:lwpivot}. Here $i,k$ range independently
+over the first and $j,l$ independently over the second.
+All estimates in this section are for fixed
+$\epsilon,J$ as $N\to\infty$.
+
+\begin{lemma}\label{lem:lwanchor}
+For any fixed $\xi\in L\setminus E_1$,
+\[
+        \E_{k,l}
+            \left\|\left(e\left(\xi\left(
+                     \frac{l-k}{j-i}\right)\right)
+                         \right)_{i,j}\right\|_\square
+                                                    \longrightarrow0.
+\]
+\end{lemma}
+\begin{proof}
+By two Cauchy--Schwarz inequalities the fourth power
+of the cut norm is at most the expectation over
+$i,i',j,j'$ of
+\[
+ e\left(N(l-k)\left(\alpha_{v}-\alpha_{v+d}
+                    -\alpha_{v+e'}+\alpha_{v+d+e'}\right)\right),
+\]
+where
+\[
+ \alpha_v=\xi(1/v),\quad v=N(j-i),\quad
+       d=N(i-i'),\quad e'=N(j'-j).
+\]
+All four arguments are positive integers bounded by $C N$
+for a fixed $C$. Each triple $(v,d,e')$ has probability
+$O(N^{-3})$. By \hs, Lemma 3.2 with $j=1$ and cube
+dimension two, the probability that the alternating sum
+has distance at most $A/N$ from zero tends to zero for
+every fixed $A$. Off this set, averaging in $k,l$ bounds
+the displayed average by $O(1/A)$ if the anchor progressions
+have step one in integer coordinates. With step $J$, apply
+the same argument to $J\xi\notin E_1$ to bound the geometric
+sum over $Nk$ at that step, keeping $l$ fixed. Let $A$
+tend to infinity and use Jensen.
+\end{proof}
+
+\begin{lemma}\label{lem:lwanchorZ}
+For the labels on $\Omega$ of Section~\ref{sec:lwdensity},
+\begin{align*}
+ \E_{k,l}\int_{\{t\in I\}}
+ \Big\|\Big(
+       &\one_{\{i\approx_- k\}}\one_{\{j\approx_+ l\}}
+                         \one_{\{ Z_i^-+Z_j^+\notin E_1\}}\\[-2pt]
+       &{}\cdot e\big((Z_i^-+Z_j^+)(q/(j-i))\big)
+                                      \Big)_{i,j}\Big\|_\square
+                                                   \longrightarrow0 .
+\end{align*}
+\end{lemma}
+\begin{proof}
+On the two chosen classes write
+\[
+             Z_i^-+Z_j^+
+                 = Z_k^-+Z_l^+ +(i-k)K_i+(j-l)K'_j,
+\]
+with $K_i,K'_j\in E_1$ given by dividing the appropriate
+differences as in Lemma~\ref{lem:lwpivot}.
+The last indicator in the statement now depends only on
+$k,l$. The terms with $K_i,K'_j$ admit exactly the row
+product approximations of that lemma, with arbitrarily
+small integrated error uniformly in $k,l$. For example,
+for $K'_j$ delete the indices with $|j-l|<\delta$ or
+$v_p(j-l)>A$ at any $p\in S$. The remaining differences
+are in a fixed compact real range away from zero with
+bounded valuations at $S$, so the domination argument
+applies. The numerator $N(j-l)$ and denominator $N(j-i)$
+again form an injective pair for fixed $l$ as $i,j$ vary.
+It suffices to estimate the anchor matrix.
+
+
+Set
+\[
+                 \xi=\frac{q}{l-k}(Z_k^-+Z_l^+) .
+\]
+On the retained set $\xi\notin E_1$. Uniformly in $k,l$,
+its restricted law on the window is dominated by one
+finite measure on $L\setminus E_1$. To see this, put
+$d=(l-k)/h\in D_S$ and apply $D_{1/d}U_k$. The variable
+becomes $(q/h)(Z_0^-+Z_h^+)$ on an interval contained in
+one bounded interval, with bounded change of density.
+Apply Lemma~\ref{lem:lwanchor} to the anchor matrix
+$e(\xi((l-k)/(j-i)))$, integrated against the common
+dominating measure. This bound tends to zero by bounded
+convergence, completing the proof.
+\end{proof}
+
+% Verification worker, 2026-12-30 15:19 UTC.
+\section{Removing the weights}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lwinverse}(ii)]
+Put
+\[
+         F_{ij}=M'_{ij}(1-P^B_{ij})e(A_{ij}(q/(j-i))).
+\]
+Consider the following nonnegative quantity, where
+nonnegativity follows from \eqref{eq:lwgramminor}.
+\[
+        R(i,j;I)=\int_{\Omega,\ t\in I}
+                 F_{ij}(x)\overline{F_{ij}(x')} Q_i^- Q_j^+ .
+\]
+By the change of variables $D_{1/d}U_i$, $d=(j-i)/h$,
+\[
+         R(i,j;I)=R(0,h;I)+O_{I,h,W}(\epsilon)
+\]
+on the two windows. The support of the product contains
+only pairs with $Z_i^-+Z_j^+\notin E_1$ up to null sets,
+by definition of $P^B_{ij}$ and conditional integration.
+The masks, including the two factors $1-P^B_{ij}$, split
+into bounded combinations of averages of row products.
+
+Let $J=J(\epsilon)$ tend to zero at each prime of $S$
+as $\epsilon\to0$, retaining the requirements from
+Lemma~\ref{lem:lwpivot}. In the successive limits
+$N\to\infty$ and $\epsilon\to0$, uniformly in $i,j$
+in the two windows, the replacements
+\[
+   Q_i^-\ \rightsquigarrow\
+        \E_{k\in\mathcal I_N}\one_{\{i\approx_- k\}},
+   \qquad
+   Q_j^+\ \rightsquigarrow\
+        \E_{l\in\mathcal J_N}\one_{\{j\approx_+ l\}}
+\]
+cost $o(1)$ in $L^2$ on every bounded interval.
+Indeed, after translating by $i$ the first replacing set
+of indices is $\mathcal I_N-i$, of size tending to infinity
+for fixed $\epsilon$ and tending uniformly to zero locally
+as $\epsilon\to0$. All translated intervals lie in one
+bounded interval. A failure would yield by diagonalization
+a sequence contradicting the defining convergence for
+$Q^-$ in Section~\ref{sec:lwdensity}. The second replacement
+uses the same argument.
+
+
+Thus $\E_{i,j}R(i,j;I)$ tends to zero in these limits by
+Lemma~\ref{lem:lwanchorZ}. This proves $R(0,h;I)=0$.
+Inequality \eqref{eq:lwgramminor} gives
+\[
+        \E(\one_{\{t\in I\}} F_{0h} a^-_0 a^+_h\mid B)=0 .
+\]
+The proof applies also after multiplying the mask by
+$\min(n,1/a^-_0)\min(n,1/a^+_h)$ with the factors set to
+$n$ where the denominators are zero. These are admissible
+row factors by dilation invariance of $a^\pm$. Now let
+$n\to\infty$ and use \eqref{eq:lwapos} and bounded
+convergence. Exhausting the real line proves
+\eqref{eq:lwsumatom}.
+\end{proof}
+\end{document}
+

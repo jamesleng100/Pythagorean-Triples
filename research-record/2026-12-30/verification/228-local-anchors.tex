@@ -1,0 +1,95 @@
+% Verification worker, 2026-12-30 15:18 UTC.
+\section{Separate anchors on the two sides}
+\label{sec:lwanchors}
+
+Use the windows $\mathcal I_N,\mathcal J_N$ of
+Lemma~\ref{lem:lwpivot}. Here $i,k$ range independently
+over the first and $j,l$ independently over the second.
+All estimates in this section are for fixed
+$\epsilon,J$ as $N\to\infty$.
+
+\begin{lemma}\label{lem:lwanchor}
+For any fixed $\xi\in L\setminus E_1$,
+\[
+        \E_{k,l}
+            \left\|\left(e\left(\xi\left(
+                     \frac{l-k}{j-i}\right)\right)
+                         \right)_{i,j}\right\|_\square
+                                                    \longrightarrow0.
+\]
+\end{lemma}
+\begin{proof}
+By two Cauchy--Schwarz inequalities the fourth power
+of the cut norm is at most the expectation over
+$i,i',j,j'$ of
+\[
+ e\left(N(l-k)\left(\alpha_{v}-\alpha_{v+d}
+                    -\alpha_{v+e'}+\alpha_{v+d+e'}\right)\right),
+\]
+where
+\[
+ \alpha_v=\xi(1/v),\quad v=N(j-i),\quad
+       d=N(i-i'),\quad e'=N(j'-j).
+\]
+All four arguments are positive integers bounded by $C N$
+for a fixed $C$. Each triple $(v,d,e')$ has probability
+$O(N^{-3})$. By \hs, Lemma 3.2 with $j=1$ and cube
+dimension two, the probability that the alternating sum
+has distance at most $A/N$ from zero tends to zero for
+every fixed $A$. Off this set, averaging in $k,l$ bounds
+the displayed average by $O(1/A)$ if the anchor progressions
+have step one in integer coordinates. With step $J$, apply
+the same argument to $J\xi\notin E_1$ to bound the geometric
+sum over $Nk$ at that step, keeping $l$ fixed. Let $A$
+tend to infinity and use Jensen.
+\end{proof}
+
+\begin{lemma}\label{lem:lwanchorZ}
+For the labels on $\Omega$ of Section~\ref{sec:lwdensity},
+\begin{align*}
+ \E_{k,l}\int_{\{t\in I\}}
+ \Big\|\Big(
+       &\one_{\{i\approx_- k\}}\one_{\{j\approx_+ l\}}
+                         \one_{\{ Z_i^-+Z_j^+\notin E_1\}}\\[-2pt]
+       &{}\cdot e\big((Z_i^-+Z_j^+)(q/(j-i))\big)
+                                      \Big)_{i,j}\Big\|_\square
+                                                   \longrightarrow0 .
+\end{align*}
+\end{lemma}
+\begin{proof}
+On the two chosen classes write
+\[
+             Z_i^-+Z_j^+
+                 = Z_k^-+Z_l^+ +(i-k)K_i+(j-l)K'_j,
+\]
+with $K_i,K'_j\in E_1$ given by dividing the appropriate
+differences as in Lemma~\ref{lem:lwpivot}.
+The last indicator in the statement now depends only on
+$k,l$. The terms with $K_i,K'_j$ admit exactly the row
+product approximations of that lemma, with arbitrarily
+small integrated error uniformly in $k,l$. For example,
+for $K'_j$ delete the indices with $|j-l|<\delta$ or
+$v_p(j-l)>A$ at any $p\in S$. The remaining differences
+are in a fixed compact real range away from zero with
+bounded valuations at $S$, so the domination argument
+applies. The numerator $N(j-l)$ and denominator $N(j-i)$
+again form an injective pair for fixed $l$ as $i,j$ vary.
+It suffices to estimate the anchor matrix.
+
+
+Set
+\[
+                 \xi=\frac{q}{l-k}(Z_k^-+Z_l^+) .
+\]
+On the retained set $\xi\notin E_1$. Uniformly in $k,l$,
+its restricted law on the window is dominated by one
+finite measure on $L\setminus E_1$. To see this, put
+$d=(l-k)/h\in D_S$ and apply $D_{1/d}U_k$. The variable
+becomes $(q/h)(Z_0^-+Z_h^+)$ on an interval contained in
+one bounded interval, with bounded change of density.
+Apply Lemma~\ref{lem:lwanchor} to the anchor matrix
+$e(\xi((l-k)/(j-i)))$, integrated against the common
+dominating measure. This bound tends to zero by bounded
+convergence, completing the proof.
+\end{proof}
+

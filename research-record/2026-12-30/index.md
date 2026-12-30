@@ -1,6 +1,6 @@
 # Files saved on 2026-12-30 UTC
 
-The 603 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
+The 620 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
 Each directory identifies the research role. The two retrospective notes concern the previous day.
 
 ## 02:00 UTC
@@ -647,9 +647,7 @@ Each directory identifies the research role. The two retrospective notes concern
 | 14:45:37 | [`verification/216-band-relative.tex`](verification/216-band-relative.tex) | 6073 |
 | 14:46:31 | [`verification/217-band-conclusion.tex`](verification/217-band-conclusion.tex) | 7048 |
 | 14:48:06 | [`simplification/squares-affine-digits.tex`](simplification/squares-affine-digits.tex) | 14910 |
-| 14:48:31 | [`simplification/README.md`](simplification/README.md) | 54299 |
 | 14:49:45 | [`verification/213-band-inverse.tex`](verification/213-band-inverse.tex) | 6926 |
-| 14:50:39 | [`lead/thn-intro.tex`](lead/thn-intro.tex) | 3519 |
 | 14:53:31 | [`lead/yr-tower.tex`](lead/yr-tower.tex) | 3428 |
 | 14:53:49 | [`lead/yr-atoms.tex`](lead/yr-atoms.tex) | 2476 |
 | 14:54:23 | [`lead/yr-masks.tex`](lead/yr-masks.tex) | 4270 |
@@ -673,6 +671,25 @@ Each directory identifies the research role. The two retrospective notes concern
 | 15:08:27 | [`lead/rc-invariant.tex`](lead/rc-invariant.tex) | 2250 |
 | 15:08:47 | [`simplification/squares-digits-rigid.tex`](simplification/squares-digits-rigid.tex) | 7512 |
 | 15:09:31 | [`lead/rc-pure.tex`](lead/rc-pure.tex) | 8183 |
-| 15:09:33 | [`verification/219-local-intro.tex`](verification/219-local-intro.tex) | 7316 |
-| 15:09:52 | [`verification/220-local-tower.tex`](verification/220-local-tower.tex) | 2582 |
+| 15:10:19 | [`verification/220-local-tower.tex`](verification/220-local-tower.tex) | 6379 |
+| 15:11:04 | [`verification/221-local-classes.tex`](verification/221-local-classes.tex) | 6001 |
+| 15:11:57 | [`verification/222-local-pivot.tex`](verification/222-local-pivot.tex) | 6611 |
+| 15:12:07 | [`simplification/squares-digits-restricted.tex`](simplification/squares-digits-restricted.tex) | 5308 |
+| 15:12:55 | [`simplification/squares-digits-replace.tex`](simplification/squares-digits-replace.tex) | 6693 |
+| 15:13:25 | [`simplification/squares-digits-moments.tex`](simplification/squares-digits-moments.tex) | 4265 |
+| 15:14:33 | [`simplification/squares-digits-projection.tex`](simplification/squares-digits-projection.tex) | 8224 |
+| 15:15:25 | [`simplification/squares-digits-rational.tex`](simplification/squares-digits-rational.tex) | 4724 |
+| 15:15:26 | [`verification/223-local-mixing.tex`](verification/223-local-mixing.tex) | 3762 |
+| 15:15:57 | [`verification/224-local-cube.tex`](verification/224-local-cube.tex) | 3895 |
+| 15:16:19 | [`simplification/squares-digits-return.tex`](simplification/squares-digits-return.tex) | 7036 |
+| 15:17:14 | [`verification/219-local-intro.tex`](verification/219-local-intro.tex) | 7493 |
+| 15:17:14 | [`verification/225-local-consequence.tex`](verification/225-local-consequence.tex) | 3714 |
+| 15:17:35 | [`verification/226-local-inverse.tex`](verification/226-local-inverse.tex) | 2887 |
+| 15:17:58 | [`verification/227-local-density.tex`](verification/227-local-density.tex) | 3082 |
+| 15:19:02 | [`verification/228-local-anchors.tex`](verification/228-local-anchors.tex) | 3527 |
+| 15:19:09 | [`verification/229-local-conclusion.tex`](verification/229-local-conclusion.tex) | 2284 |
+| 15:21:17 | [`simplification/squares-digits-higher-local.tex`](simplification/squares-digits-higher-local.tex) | 11606 |
+| 15:21:33 | [`verification/230-two-digits-review.md`](verification/230-two-digits-review.md) | 8228 |
+| 15:22:05 | [`simplification/README.md`](simplification/README.md) | 56562 |
+| 15:23:07 | [`lead/thn-intro.tex`](lead/thn-intro.tex) | 3734 |
 

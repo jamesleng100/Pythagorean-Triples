@@ -1,0 +1,155 @@
+% Simplification worker, 2026-12-30 15:12 UTC.
+% Follows squares-digits-restricted.tex.
+\subsection*{Two estimates for a bounded number of positions}
+
+At each position of an ordered squarefree tuple
+$p_1\cdots p_l=t$, put $\sigma_p=2rt/p\bmod p$.
+The following replacements are in the paired average
+against arbitrary one-bounded rows, with the product of
+the positive prime weights included. The scalar multiplier
+at a position can depend on its index.
+
+\begin{lemma}\label{lem:dgfew}
+In at most $l/100$ positions use one-bounded functions
+$K_p(\sigma_p)$. In the other positions use arbitrary
+one-bounded prime coefficients independent of $\sigma_p$.
+We may replace every $K_p$ by its mean over
+$\mathbb F_p^\times$ at a total cost
+$O_l(N^{-1/(5l)})$.
+\end{lemma}
+
+\begin{proof}
+Expand into means and mean-zero functions. For a nonempty
+set of the latter, write $P$ for their prime product and
+$v$ for the remaining product. Their contribution at fixed
+$P$ is a function $g_P(v\bmod P)$ bounded by $O_l(1)$,
+extended by zero when $(P,v)>1$. Indeed for $p\mid P$
+the cofactor is $2r(P/p)v\bmod p$. Each local function has
+mean zero after extension by zero at the zero residue,
+so the Fourier expansion of $g_P$ is supported on reduced
+fractions of denominator $P$. The other positions give
+a weight $B(v)\ll_l1$ independent of $P$.
+
+It suffices by Fourier inversion on the row sum and
+Parseval to estimate
+\[
+       \sum_{Pv\in\mathcal T} g_P(v)B(v)e(\lambda Pv)
+\]
+uniformly in real $\lambda$, since the progression
+restriction can be imposed by orthogonality and
+$X/H=N^{o(1)}$. Take $P\in[D,2D)$ with
+$N^{1/(2l)}/2\le D\le N^{3/200}$ and put $V=X/D$.
+Cauchy--Schwarz in $v\asymp V$ removes $B(v)$.
+After expansion the inner sum for $P,P'$ is over an
+interval, with phase frequencies
+\[
+           a/P-a'/P'+\lambda(P-P'),
+           \qquad(a,P)=(a',P')=1 .
+\]
+For $P\ne P'$ call the pair exceptional if any of these
+has circle norm at most $X^{-1/2}$. Then $\lambda$
+is within $X^{-1/2}$ of a rational of denominator
+at most $8D^3$. Modulo one this rational is unique
+across all exceptional pairs by spacing. Its denominator
+must contain each prime dividing just one of $P,P'$.
+In particular at least one of the two products shares
+a band prime with this fixed denominator. There are
+$O_l(1)$ such primes and hence
+$O_l(D^2 N^{-1/(2l)})$ exceptional pairs, a bound also
+covering the diagonal. For them use the trivial bound
+$O_l(V)$ before Fourier expansion. Otherwise geometric
+summation gives $O_l(D X^{1/2})$, since each Fourier
+coefficient vector has $\ell^1$ norm $O_l(\sqrt D)$
+by Parseval. Squaring the original block thus costs
+$O_l(X^2 N^{-1/(2l)})$. Take square roots, sum the
+blocks, and absorb the $N^{o(1)}$ losses.
+\end{proof}
+
+\begin{lemma}\label{lem:dgsecond}
+In at most $k_1-1$ positions use arbitrary one-bounded
+functions $g_{p,\sigma_p}(m\bmod p^2)$. In all remaining
+positions use functions of the form
+\begin{equation}\label{eq:dgbaseline}
+          c_p\, e_p(4a_p m/\sigma_p)
+                    e_{p^2}(B_p(m-p\sigma_p/2)),
+\end{equation}
+where $|c_p|\le1$, $a_p\in\mathbb F_p$ and
+$B_p\in\Z/p^2\Z$. We may replace the function at
+\emph{every} position by its average over the second
+digit at fixed first residue and fixed $\sigma_p$, with
+error $O_l(N^{-c_l})$ for some $c_l>0$.
+\end{lemma}
+
+\begin{proof}
+Telescope one position at a time. Averaging a function
+of the form \eqref{eq:dgbaseline} leaves it unchanged
+or gives zero. Group the distinguished position, all the
+arbitrary positions and enough other positions into a
+product $d$ of exactly $k_1$ primes, leaving product $v$.
+At the distinguished position we have a function with
+zero average on each first residue. Apply the trace
+from Theorem~\ref{thm:dgu3} at fixed $v$, using the
+boundedly many possible orderings at a cost depending
+on $l$. On primes in $v$ the $B_p$ characters cancel
+identically in this trace, since
+$m-p\sigma_p/2=(m-n)/2\bmod p^2$ on a hit. Hence their
+remaining product has period $v$ in the free index $i$.
+At the other four products $d_a$ the factors have period
+$P^2$, $P=\prod_a d_a$, and common prime divisors cost
+a power saving as in that proof.
+
+
+As in Lemma~\ref{lem:dgcut}, write $i=w+vy$,
+$0\le w<v$, take a common interval of length $O(M)$
+for $y$ with $M=H/v$, and apply Cauchy--Schwarz over $w$.
+Replace $w$ by uniform residues modulo $P^2$. At a fixed
+ordering of each of the four products the resulting bound
+for the squared normalized inner sum is
+\[
+ \ll_l M^{-1}+P^2/v+
+     \sum_{\xi_p\bmod p^2}
+     \prod_{p\mid P}|\widehat g_{p,\sigma_p}(\xi_p)|^2
+     \min\!\left(1,\frac1{M^2
+            \|2rQv\sum_{p\mid P}\pm\xi_p/p^2\|_{\mathbb T}^2}\right).
+\]
+Here $g$ denotes the current local function at each prime
+of the four products, including the centered difference
+at the distinguished position. Their cofactors are
+$2r(d_a/p)v\bmod p$ on $p\mid d_a$. Parseval gives
+the displayed bound as in that lemma.
+
+Average this nonnegative upper bound in a dyadic interval
+of $v$, extending to all integers coprime to $P$ at fixed
+$d_1,\ldots,d_4$. The interval length greatly exceeds
+$P^2$ and the distribution divided by its length is
+bounded by a constant times the uniform law on units
+modulo $P^2$. The other factors and the normalized counts
+of $v$ are bounded in terms of $l$. For the distinguished
+prime $p$ of $d_1$, the Fourier support excludes
+$p\mid \xi_p$, by the centering. Condition on $v\bmod p$
+and on all other prime-square residues. All the spectral
+masses are now fixed. As $v$ varies over its $p$ lifts,
+the argument in the minimum runs over a translate of
+the uniform $p$-grid. Thus its average is
+$O(1/p+1/M)$ by spacing. The sums of the spectral masses
+are bounded by Parseval. This gives a power saving in
+the mean square. The trace sum has $O_l((X/v)^3)$ choices
+in a dyadic block and $(X/v)/M=N^{o(1)}$. The same
+Cauchy--Schwarz and fourth-root estimates as in
+Lemma~\ref{lem:dgcut} finish the proof.
+\end{proof}
+
+Combining these two lemmas, a product of arbitrary bounded
+functions of $(m\bmod p^2,\sigma_p)$ in at most $k_1-1$
+positions, with local factors one elsewhere, can be
+replaced against the row product \emph{one} by the product
+of the independent means over both variables, with a power
+saving. Indeed after averaging the second digits the
+remaining first residues are uniform to a power saving
+at fixed $t$, since the index interval in $m$ has length
+at most $O(H)$ and we can count complete periods of product
+at most $N^{3k_1/(2l)}$. This costs $O_l(N^{3k_1/(2l)}/H)$
+in the normalized total even for short intervals at the
+ends, by the absolute endpoint error and $O(H)$ choices
+of $t$. Then apply Lemma~\ref{lem:dgfew}.
+

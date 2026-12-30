@@ -1,0 +1,198 @@
+% Simplification worker, 2026-12-30 15:13 UTC.
+% Follows squares-digits-moments.tex.
+\subsection*{Projecting to the common slope}
+
+Let $\mathcal U$ consist of rationals $u=A/B$ in lowest
+terms with $|A|,B\le N^{10\eta}$, $B>0$, where
+$\eta=1/(10^5l)$ as in Section~\ref{sec:cbconstant}.
+They give distinct residues at every band prime.
+For a tuple write
+\[
+       \mathcal C_u(m,n)
+         =\prod_{p\mid t} e_p(4u m/\sigma_p)
+         = e\!\left(\frac{(m-n)\bar r T_t}{t}\right),
+                  \qquad T_t=u\bmod t.
+\]
+Here $e_p$ reduces rational arguments modulo $p$.
+For a general product of local factors
+$g_{i,p_i,\sigma_{p_i}}(m)$, define
+\begin{equation}\label{eq:dgproj}
+        K_{\mathbf p,u}(g)
+        =\prod_{i=1}^l
+             \E_{\sigma\ne0,\,z\bmod p_i^2}
+                 g_{i,p_i,\sigma}(z)e_{p_i}(-4u z/\sigma).
+\end{equation}
+This is its coefficient at the common slope $u$ under
+the independent local law. We use the same notation
+by linearity for sums of products.
+
+\begin{lemma}\label{lem:dgproject}
+Suppose that except in at most $k_1-1$ positions the local
+factors are the baseline factors $f^*$ of
+\eqref{eq:dgbaseline}. The other factors can be any
+one-bounded functions of both local variables.
+In the weighted average against arbitrary one-bounded
+rows we may replace the product on each ordered prime
+tuple by
+\[
+                \sum_{u\in\mathcal U}
+                       \mathcal C_u(m,n)\, K_{\mathbf p,u}(g)
+\]
+at total cost $o_N(\Lambda_Q)$. Apart from terms of
+total size $O_l(N^{-1/(3l)})$ per tuple, a summand
+requires $B_{p_i}=0$ and $a_{p_i}=u\bmod p_i$ on all
+baseline positions. Thus there is at most one such rational
+even when the exceptional positions vary.
+\end{lemma}
+
+\begin{proof}
+First use Lemma~\ref{lem:dgsecond} to average each
+function over the second digit. This leaves
+\eqref{eq:dgproj} unchanged. A baseline factor vanishes
+unless $p\mid B_p$. For $B_p=p b_p$ it is
+$c_p e_p((4a_p/\sigma+b_p)m)$. If $b_p\ne0$ this
+satisfies \eqref{eq:dgcut} since each specified
+frequency $c/\sigma$ can occur for at most one
+$\sigma$. Thus use Lemma~\ref{lem:dgcut} to discard
+all such terms, telescoping over the baseline positions.
+In \eqref{eq:dgproj} these discarded terms have one
+coefficient bounded by $1/(p-1)$, so even summing over
+$O(N^{20\eta})$ rationals the change is negligible.
+All remaining baseline coefficients vanish unless
+$a_p=u\bmod p$. Two different sets of baseline positions
+always intersect since $k_1<l/2$, proving the uniqueness
+assertion with the stated negligible error.
+
+We detail the step for the exceptional positions.
+After second-digit averaging expand each such factor as
+\[
+      g_{p,\sigma}(z)
+          =\sum_{c\bmod p} A_{p,c}(\sigma)e_p(4c z/\sigma),
+              \qquad\sum_c |A_{p,c}(\sigma)|^2\le1 .
+\]
+In these positions in order use positive thresholds
+$\delta_i$ increasing by a factor of $100$, with last
+threshold at most $\eta/(100l)$. Keep only coefficients
+with $\E_\sigma |A_{p,c}(\sigma)|^2\ge N^{-\delta_i}$.
+There are at most $N^{\delta_i}$ of them at a prime.
+The discarded part has second moment at most one in
+$z$ at fixed $\sigma$, has supremum at most $1+N^{\delta_i}$,
+and satisfies \eqref{eq:dgcut} with exponent $\delta_i$.
+
+For precision, the proof of Lemma~\ref{lem:dgcut} gives
+the same bound $O_l(N^{-\delta_i/9})$ for this discarded
+part. The supremum bound there was used only for
+coincidences and the endpoints of the $y$ intervals and
+the error of replacing residues by uniform ones. Those
+bounds can be multiplied by $O(N^{8\delta_i})$ and
+still have a power saving much stronger than
+$N^{-\delta_i}$. In the spectral expression only the
+second moment is used, and a product of distinct
+position weights of modulus at most one causes no change.
+Previously truncated positions cost a factor at most
+$N^{\sum_{j<i}\delta_j}\le N^{\delta_i/99}$ by their
+supremum bounds. Thus telescoping justifies all
+truncations on the actual average.
+
+
+Now order the retained $c$ at each prime and expand,
+as in the argument following \eqref{eq:dgscalar}. Each
+choice of indices has scalar amplitudes depending on the
+tuple and one specified slope at each position. The
+nonconstant choices, in the sense of \eqref{eq:cbsmall},
+cost $O_l(N^{-\eta/8}\nu)$ per index tuple by exactly
+that argument. This is summable over the at most
+$N^{\sum_i\delta_i}$ choices. For a retained common
+rational $u$, the actual contribution is
+$\mathcal C_u(m,n)$ times the product of the retained
+$A_{p,u}(\sigma_p)$ and the scalar baseline coefficients
+$c_p\one_{B_p=0}\one_{a_p=u\bmod p}$.
+This uses just one index choice per tuple and rational.
+
+We can replace these $A_{p,u}$ by their means over $\sigma$
+by Lemma~\ref{lem:dgfew}, even with the multiplier
+$\mathcal C_u$. Indeed for $u=A/B$ the identity
+\[
+ \mathcal C_u(m,n)=
+ e\!\left(\frac{2u(m-n)}{m+n}\right)
+            e_{Br}\big(-A(m-n)\overline t\big)
+\]
+follows by the Chinese remainder theorem. Here $t$
+is a unit modulo $Br$. The second factor is prescribed
+by the two row residues modulo $2Br^2$. For the first,
+partition each row interval into $\lceil N^{20\eta}\rceil$
+equal subintervals. On each resulting rectangle its
+variation is $O(N^{-10\eta})$ by $|u|\le N^{10\eta}$.
+This approximation costs $o_N(\Lambda_Q)$ in the sum
+over all $u$, since the surviving baseline masks admit
+at most one $u$ per tuple before and after the replacement.
+The total number of row products, including all the
+rational choices, is at most $N^{80\eta+o(1)}$, absorbed
+by $N^{-1/(5l)}$ in Lemma~\ref{lem:dgfew}.
+
+Finally restore the omitted coefficients in the independent
+means for this unique rational. Their absolute means are
+bounded by $N^{-\delta_i/2}$ by Cauchy--Schwarz, so this
+costs $o_N(\Lambda_Q)$. The resulting expression is
+\eqref{eq:dgproj}, proving the lemma.
+\end{proof}
+
+\subsection*{Choosing one rational for the test}
+
+For all $u\in\mathcal U$ define the real numbers
+\[
+       \lambda_{p,u}=\E_{\sigma\ne0,\,z\bmod p^2}
+                     f_{p,\sigma}(z)e_p(-4u z/\sigma).
+\]
+They are real by reflection $z\mapsto p\sigma-z$.
+Orthogonality at fixed $\sigma$ gives
+$\sum_u|\lambda_{p,u}|^2\le1$, since the residues of the
+rationals in $\mathcal U$ are distinct. Select $u_*$ of
+maximal mass $\sum_p (w_p/p)|\lambda_{p,u}|^2$,
+independently of the list and of the Taylor degree.
+
+For any fixed $\gamma,\tau>0$, for all sufficiently large
+even $l$ depending only on these two numbers, a test of
+strength at least $\gamma$ satisfies
+\begin{equation}\label{eq:dgmain}
+  \sup_{|a|,|b|\le1}
+  \left|\E_{m,n}a(m)b(n)
+      \left(\mathcal W_f-
+          \mathcal C_{u_*} W_{l,\lambda_{\cdot,u_*}}(t)\right)\right|
+            \le (\tau+o_N(1))\Lambda_Q
+\end{equation}
+on all the positive-weight good progressions.
+Use any bounded convention at the negligible repeated
+products in this formula.
+
+Indeed use \eqref{eq:dgtaylor} and Lemma~\ref{lem:dgproject}
+on each monomial of the Taylor polynomial times the
+baseline product. The number of terms and their bounds
+are fixed once $l,M_0$ are fixed. For each tuple this gives,
+up to negligible errors, only the coefficient at a single
+rational, if there is one. Under the independent law the
+coefficient at \emph{any one} $u$ differs from the exact
+product $\prod_{p\mid t}\lambda_{p,u}$ by at most the
+independent Taylor remainder on that tuple. Thus keeping
+the exact product for $u_*$, even on tuples for which
+the polynomial coefficient there is negligible, costs
+at most twice that remainder and
+\[
+                      \sum_{u\ne u_*}\prod_{p\mid t}
+                                               |\lambda_{p,u}|.
+\]
+This last quantity has weighted average
+$O(\Lambda_Q)(2^{-\lfloor l/100\rfloor/2}+o_N(1))$.
+To see this retain just the first $j_1=\lfloor l/100\rfloor$
+positions, apply \eqref{eq:dgmarginal}, and sum
+\[
+       \sum_{u\ne u_*}
+            \left(\sum_p(w_p/p)|\lambda_{p,u}|\right)^{j_1}.
+\]
+By Cauchy--Schwarz this is bounded by $1+o_N(1)$ times
+the sum of the $j_1/2$ powers of the corresponding
+masses. The masses sum to at most $1+o_N(1)$, and each
+remaining one is at most $(1+o_N(1))/2$.
+Choosing $M_0$ large in terms of $\gamma,\tau$, then
+$l$ sufficiently large, now proves \eqref{eq:dgmain}.
+

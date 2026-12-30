@@ -1,0 +1,274 @@
+% Simplification worker, 2026-12-30 15:20 UTC.
+% Follows squares-digits-{u3,linear,rigid,restricted,replace,moments,projection,rational,return}.
+\section{Local structure for a fixed number of digits}
+\label{sec:dghigher}
+
+Here $J\ge3$ is fixed, $p$ is a sufficiently large prime
+in terms of $J$, and $p=3\bmod4$. Write $G=\Z/p^J\Z$,
+$H_p=(\Z/p^{J-1}\Z)^\times$ and $t=m\bmod p$.
+For $h\in H_p$ write $h=a+p b\bmod p^2$, using a fixed
+representative $1\le a<p$. The variables $t,a,b$ when
+used in $\mathbb F_p$ are reduced modulo $p$. For
+$A:G\to\mathbb F_p$ put
+\[
+       f_h(m)=e_p\!\left(\frac{A(m)-A(ph-m)}a\right),
+       \qquad
+       \varepsilon=\E_{h\in H_p}(1-\|f_h\|_{U^{J+1}(G)}).
+\]
+
+We will use the following two alternatives for an approximant
+$g_h(m)$. The first allows $g_h$ to be suppressed by a trace
+bound, and the second retains a first-residue phase.
+Write $\widehat g_h$ for normalized Fourier coefficients on
+$G$. All constants in this section can depend on $J$.
+\begin{proposition}\label{prop:dghigher}
+There exist unit-modulus functions $g_h$ with
+$\E_{h,m}|f_h(m)-g_h(m)|^2\ll_J\varepsilon$ and with
+$g_h(ph-m)=\overline{g_h(m)}$. In all cases there is
+a unit-modulus function of $m$ independent of $h$ whose
+product with a function of $t,h$ is $g_h(m)$.
+One of the following holds.
+\begin{enumerate}[label=(\roman*)]
+\item For each unit $c\bmod p^J$,
+\[
+  \max_{\lambda\in G}
+        \E_{v\in G^\times}
+           |\widehat g_{cv}(\lambda/v)|^2\ll_J 1/p ,
+\]
+where $cv$ as a step is reduced modulo $p^{J-1}$.
+\item For an odd polynomial $Q\in\mathbb F_p[t]$ of degree
+at most $J$, a sign $s$ and $\alpha\in\mathbb F_p$,
+\[
+                   g_h(m)=s\,e_p(4\alpha t/a+Q(t)).
+\]
+\end{enumerate}
+\end{proposition}
+
+\subsection*{Approximate polynomials and shifts by $p^2$}
+
+A polynomial phase of degree at most $d\le J$ on $G$ will
+mean $c e_{p^J}(P(m))$, with $|c|=1$ and $P$ a polynomial
+of degree at most $d$ over $\Z/p^J\Z$ with zero constant
+coefficient. Distinct such polynomials give phases a
+squared $L^2$ distance bounded below in terms of $J$,
+regardless of the constants. Indeed if their difference
+has degree $r\ge1$, its $r$th additive difference is
+$r!$ times its leading coefficient times a product of $r$
+increments. The corresponding mean exponential has modulus
+$O_J(1/p)$ by averaging the last increment when the first
+$r-1$ are units. A phase close to one in $L^2$ has every
+such difference close to one on average, by telescoping.
+
+We give details of the near-extremizer estimate used below.
+For unit-modulus $f$ there is a phase of degree at most $d$
+at squared distance $O_J(1-\|f\|_{U^{d+1}})$.
+For $d=0$ choose the closest constant. Inductively put
+$\kappa=1-\|f\|_{U^{d+1}}$ and approximate each
+$\Delta_h f$ by a phase of degree at most $d-1$ with
+mean squared error $O_J(\kappa)$ on averaging in $h$,
+using the recursion for the uniformity norms.
+Modulo constants the approximants define a map
+$h\mapsto P_h$ with
+\[
+           P_{h+k}=P_h+P_k(\cdot+h)\pmod{\text{constants}}
+\]
+except on an $O_J(\kappa)$ fraction of pairs by the
+separation estimate. This is the homomorphism test in
+the semidirect product of the additive group with the
+group of polynomials modulo constants under translations.
+The stability estimate used in Proposition~\ref{prop:dglin}
+still applies to a nonabelian target. For an approximate
+homomorphism $F$ compare $F(h+x)F(x)^{-1}$ at $x$ and
+$y$ using the two tests with last increment $y-x$.
+The majority functions multiply exactly by telescoping
+and a union bound. Their first coordinate is still $h$.
+Thus the map to polynomials can be corrected at cost
+$O_J(\kappa)$, assuming $\kappa$ is sufficiently small.
+
+The corrected cocycle is determined by its value at one.
+Choose a polynomial of degree at most $d$ having this
+value as first difference modulo constants. This is
+possible by solving from top degree down since
+$1,\ldots,d$ are units. After removing its phase, all
+differences of the remaining function are within mean
+squared error $O_J(\kappa)$ of constants. As in
+Proposition~\ref{prop:dglin} a single Fourier coefficient
+then has modulus $1-O_J(\kappa)$, proving the assertion.
+
+
+We now apply this estimate to $f_h$. When $\varepsilon$
+is bounded below in terms of $J$, the proposition follows
+with $g_h=1$, so we assume it is sufficiently small.
+We use a direct consequence of the separation estimate.
+If $Z:G\to\mathbb F_p$ has $e_p(u Z(m))$ within mean
+squared error $O_J(\varepsilon)$ of phases of degree
+at most $J$ on average over $u\in\mathbb F_p^\times$,
+then $Z$ agrees with a polynomial in $t$ of degree at
+most $J$ outside $O_J(\varepsilon)$ of $G$.
+Indeed at $u=0$ use the constant one. The map from $u$
+to polynomials modulo constants obeys the additive test
+by phase multiplication and separation, hence agrees
+with an additive map up to $O_J(\varepsilon)$. Its
+coefficients are necessarily $p^{J-1}$ times linear
+functions of $u\bmod p$. Remove that polynomial phase
+and use orthogonality in $u$ on two independent samples,
+as in \eqref{eq:dgodd}, to recover the constant term.
+
+The identity used to prove \eqref{eq:dgodd} remains valid
+with $h\in H_p$ and denominator $a$. Thus $A(m)-A(-m)$
+agrees almost everywhere in the above quantitative sense
+with a polynomial in $t$. For each $u=1/a$ one may
+average over the lifts $h$ or use the approximant of
+least error. By oddness and the root bound the polynomial
+is odd. Consequently
+\[
+        A(m)=E(m)+O_0(t)\quad\text{except on }O_J(\varepsilon)
+               \text{ of }G,\qquad
+           E(m)=(A(m)+A(-m))/2
+\]
+for an odd polynomial $O_0$ over $\mathbb F_p$ of degree
+at most $J$. The odd part contributes $e_p(2O_0(t)/a)$.
+Removing it and translating by $ph$, we obtain polynomial
+phase approximation with mean squared error $O_J(\varepsilon)$
+for
+\[
+                  D_h(m)=e_p((E(m+ph)-E(m))/a).
+\]
+
+Fix any $u\bmod p^{J-2}$. For the difference
+$Z_u(m)=E(m+p^2 u)-E(m)$ we have
+\[
+    e_p(Z_u(m)/a)=D_{h+p u}(m-ph)\overline{D_h(m-ph)} .
+\]
+Since $h+p u$ is again a uniform unit, the preceding
+consequence gives a polynomial $C_u(t)$ of degree at most
+$J$ agreeing with $Z_u$ outside $O_J(\varepsilon)$ of $G$,
+uniformly for every $u$. For every pair $u,v$ the exact
+difference identity forces $C_{u+v}=C_u+C_v$, by the
+polynomial root bound and the fact that translation by
+$p^2 u$ preserves $t$. Thus $C_u=(u\bmod p)C$ for a
+single polynomial $C$. It is odd, by
+$Z_u(-m-p^2u)=-Z_u(m)$.
+
+Consequently we can replace $E$ by an even function $E'$
+with the exact rule
+\[
+         E'(m+p^2u)-E'(m)=(u\bmod p) C(t)
+\]
+at a cost of changing $O_J(\varepsilon)$ of the values.
+Indeed choose symmetric representatives $m_0$ modulo
+$p^2$, write $m=m_0+p^2 y$, and take the most frequent
+value of $E(m)-(y\bmod p)C(t)$ on each fibre. The mean
+disagreement is at most the mean disagreement between two
+independent values in the same fibre, bounded by averaging
+the assertion for $Z_u$. Break ties in a fixed way,
+so reflection gives the same value on opposite fibres.
+
+The resulting derivatives are periodic modulo $p^2$ in
+$m$ and obey
+\[
+      D'_h(m)=D'_a(m)e_p((b/a)C(t)).
+\]
+They retain polynomial phase approximations with the
+same mean squared error bound. Moreover these approximants
+can be taken modulo $p^2$. To check this, a phase close
+enough to a $p^2$-periodic function must have all
+nonconstant coefficients divisible by $p^{J-2}$.
+Otherwise take the highest degree $j$ with a coefficient
+not divisible by $p^{J-2}$. If $j>1$, differencing by
+$p^2$ gives a nonconstant polynomial of degree $j-1$,
+contradicting separation. If $j=1$, differencing by
+$p^2u$ gives constants of mean zero in $u$, again
+impossible. For derivatives whose approximation error
+exceeds the fixed threshold one can use arbitrary constant
+approximants.
+
+
+\subsection*{The residual polynomials}
+
+\begin{proof}[Conclusion of the proof of Proposition~\ref{prop:dghigher}]
+Remove the term $e_p((b/a)C(t))$, itself a polynomial
+phase, choosing a lift with least error at each $a$.
+Because $E'$ is even, $D'_a(-m-pa)=\overline{D'_a(m)}$.
+By separation, a sufficiently accurate approximant written
+around $-pa/2$ must have only odd nonconstant terms, with
+the constant phase close to a sign. We obtain
+\[
+       D'_h(m)\simeq s_a
+             e_{p^2}\big(P_a(m+pa/2)\big)e_p((b/a)C(t)),
+\]
+where $P_a$ is odd of degree at most $J$ over
+$\Z/p^2\Z$ and $\simeq$ denotes mean squared error
+$O_J(\varepsilon)$ in $m,h$. The same error holds in
+$m,a$ for any selection of the lifts $h$.
+
+Every coefficient of $P_a\bmod p$ is constant in $a$
+outside $O_J(\varepsilon)$ of the residues. Indeed apply
+the four-point identity \eqref{eq:dgfour} to $E'$,
+lifting the four vertices arbitrarily modulo $p^{J-1}$
+and taking their actual differences as steps. The identity
+is still exact, since its coefficients use only residues
+modulo $p$. For each fixed shape the product of the
+approximants is within mean squared error
+$O_J(\varepsilon)$ of one in $x,m$. By separation all
+its nonconstant polynomial coefficients vanish except
+on $O_J(\varepsilon)$ of $x$. Reducing these coefficients
+modulo $p$ removes the $C$ terms and all translations by
+multiples of $p$. Hence each coefficient obeys
+\eqref{eq:dgfreq}. The derivative identities at steps
+$2h,-h$ give the symmetries under doubling and negation
+with the same error. The correction and interpolation
+argument of Theorem~\ref{thm:dgrigid} over $\mathbb F_p$
+proves the assertion.
+
+It follows that we may take $P_a=P+p Q_a$ for a common
+odd $P$ over $\Z/p^2\Z$ and odd $Q_a$ over $\mathbb F_p$.
+If $P\bmod p$ is zero take $P=0$. Thus $f_h$ is
+approximated to the stated accuracy by
+\begin{equation}\label{eq:dghmodel}
+ g_h(m)=s_a e_{p^2}(P(m-pa/2))\,
+         e_p\big(Q_a(t)+(b/a)C(t)+2O_0(t)/a\big).
+\end{equation}
+These functions conjugate under $m\mapsto ph-m$.
+The first exponential factors as
+$e_{p^2}(P(m))e_p(-aP'(t)/2)$, giving the required
+factorization.
+
+The function $g_h$ on $G$ factors through $\Z/p^2\Z$,
+so only frequencies corresponding to
+$\xi\bmod p^2$ need consideration. In the estimate (i)
+we may absorb the fixed unit $c$ into $\lambda$ by a
+change of variable, and write the relevant frequency as
+$\xi=\lambda'/h\bmod p^2$. Summing first over
+$m=t+p y\bmod p^2$ shows that the coefficient is supported
+by the residues $t$ with $P'(t)=\xi\bmod p$. If $P'$
+is nonconstant modulo $p$, every such Fourier coefficient
+has modulus at most $J/p$. If $P'$ is a nonzero constant,
+its equality to $\lambda'/a\bmod p$ permits at most one
+$a$. In either case (i) follows.
+
+It remains to consider $P=0$. Then the function has
+period $p$. For $\lambda'$ divisible by $p$ the relevant
+frequency on the first residue is $\lambda''/a$ where
+$\lambda''=\lambda'/p$. If $C\ne0$, averaging the
+squared Fourier coefficient over $b$ gives at most
+$\max_z\Pr_t(C(t)=z)\le J/p$, by orthogonality. Hence
+we may assume $C=0$ as well. Now in the four-point
+and symmetry identities the approximants to $D'_h$
+are simply $s_a e_p(Q_a(t))$. Apply separation once
+more, this time to the coefficients modulo $p$ themselves.
+The same argument gives a common odd polynomial $Q$,
+and after replacement the signs satisfy the sign equations
+of Theorem~\ref{thm:dgrigid}. Thus we can take $s_a=s$
+constant since $p=3\bmod4$.
+
+Finally average the squared Fourier coefficient of
+$s e_p(Q(t)+2O_0(t)/a)$ at $\lambda''/a$ over $a$.
+By orthogonality it is at most
+\[
+       \frac{p}{p-1}\max_z\Pr_t(2O_0(t)-\lambda''t=z).
+\]
+This is $O_J(1/p)$ unless $O_0$ is linear. In that
+case $O_0(t)=2\alpha t$ for some $\alpha$, proving (ii).
+\end{proof}
+

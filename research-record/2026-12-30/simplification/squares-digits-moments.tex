@@ -1,0 +1,102 @@
+% Simplification worker, 2026-12-30 15:13 UTC.
+% Follows squares-digits-replace.tex.
+\subsection*{Approximating the product of the errors}
+
+For a fixed nonzero Fourier test of the band phase let
+$f_{p,\sigma}(m)$ be its local exponential, extended to
+all two-digit residues as above. Write
+\[
+ \mathcal W_f(m,n)=\mu^2(t)W_l(t)\prod_{p\mid t} f_{p,\sigma_p}(m)
+\]
+with the convention of Theorem~\ref{thm:dgu3}.
+Say this test has strength at least $\gamma>0$ if
+\[
+    \E_I\one_{\rm good}(I)
+       \sup_{\text{paired progressions},\,|a|,|b|\le1}
+       \frac{|\E_{m,n} a(m)b(n)\mathcal W_f(m,n)|}{2\Lambda_Q}
+                                                    \ge\gamma .
+\]
+Use the common positive-weight good lists, with $r\le R$.
+The supremum in this average is at most $1+o_N(1)$
+by the positive estimate. Thus we can later remove
+additional exceptional lists of probability $o_N(1)$.
+Take $\gamma$ fixed independently of $l$.
+
+For such a test Theorem~\ref{thm:dgu3} and
+Theorem~\ref{thm:dgrigid} give baseline factors
+$f^*_{p,\sigma}$ of the form \eqref{eq:dgbaseline},
+with $c_p$ signs, such that
+\begin{equation}\label{eq:dgenergy}
+         \sum_{p\in\mathscr B}\frac{w_p}{p}
+           \E_{\sigma,m}|f_{p,\sigma}(m)-f^*_{p,\sigma}(m)|^2
+                   \le K_\gamma/l .
+\end{equation}
+The expectation at a single prime is uniform on
+$\mathbb F_p^\times\times\Z/p^2\Z$ and $K_\gamma$
+is independent of $l$. Indeed the local primitive
+$A_p(m)=2(m\bmod p)F_p(m)$ uses the scalar component
+at the chosen test, and the primes are $3\bmod4$.
+
+Write $f=f^*\exp(i\theta)$ with real angles $|\theta|\le\pi$.
+Both the local exponentials and the baseline factors
+are conjugated under $m\mapsto p\sigma-m$.
+Choose opposite angles on each orbit of size two.
+At the unique fixed point we may set $\theta=0$, changing
+a local value if necessary. This costs a power saving
+in our tests. For fixed $p$, the event in question implies
+$p\mid m,n$, and its probability is $O((1/p+1/H)^2)$
+on the two progressions. The weights are $O_l(1)$,
+and the analogous cost with independent local residues
+is bounded by summing $p^{-2}$ over the positions.
+Hence all odd moments of $\theta$ vanish even conditionally
+on $\sigma$, while
+\begin{equation}\label{eq:dgtheta}
+           \sum_{p\in\mathscr B}\frac{w_p}{p}
+                     \E_{\sigma,m} \theta_p^2 \ll K_\gamma/l .
+\end{equation}
+
+Let $\Theta=\sum_{p\mid t}\theta_{p,\sigma_p}(m)$.
+For an integer $M_0\ge1$ with $2M_0<k_1$ put
+\[
+      P_{M_0}(x)=\sum_{j=0}^{2M_0-1}(ix)^j/j!.
+\]
+In the positive weighted average we can approximate
+$\exp(i\Theta)$ by $P_{M_0}(\Theta)$ with absolute
+mean error at most
+\begin{equation}\label{eq:dgtaylor}
+           \Lambda_Q\big(C 2^{-2M_0}\exp(C K_\gamma)+o_N(1)\big).
+\end{equation}
+Moreover the same estimate holds when, at each prime
+of each tuple, we instead draw independent uniform local
+variables $(m_p,\sigma_p)$ and use the corresponding sum
+of angles, keeping the prime tuple weights unchanged.
+
+Indeed the Taylor remainder is at most
+$\Theta^{2M_0}/(2M_0)!$. Expand this moment by positions.
+By the last assertion following Lemma~\ref{lem:dgsecond},
+we may replace every monomial by its independent local
+mean, at total cost $o_N(\Lambda_Q)$ for fixed $l,M_0$.
+Terms with an odd exponent vanish. For the other terms
+apply \eqref{eq:dgmarginal}, dropping distinctness of
+the chosen primes in the resulting nonnegative sum.
+After division by $\Lambda_Q$ the moment is thus bounded,
+up to an absolute factor and $o_N(1)$, by the same moment
+of the sum of $l$ independent symmetric angles, each
+drawn by choosing a prime with probability proportional
+to $w_p/p$ and then uniform local variables.
+Normalizing the prime probabilities costs $1+o_N(1)$
+for fixed $l$. For one such angle $Y$ we have
+\[
+   \E e^{2Y}=\E\cosh(2Y)
+       \le 1+C\E Y^2\le 1+C K_\gamma/l ,
+\]
+since $|Y|\le\pi$. Taking the $l$th power bounds
+$2^{2M_0}$ times the normalized even moment by
+$\exp(CK_\gamma)$, proving \eqref{eq:dgtaylor}.
+
+In particular for any fixed target accuracy we can
+choose $M_0$ in terms of that accuracy and $\gamma$,
+then take $l$ sufficiently large. Every monomial of
+the resulting approximation involves only a bounded
+number of positions in addition to the baseline factors.
+

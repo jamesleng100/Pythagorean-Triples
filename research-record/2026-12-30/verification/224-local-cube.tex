@@ -1,0 +1,100 @@
+% Verification worker, 2026-12-30 15:15 UTC.
+\section{Keeping a cube inside two bounded intervals}
+
+\begin{proof}[Proof of \eqref{eq:lwcancel} in case (c)]
+We adapt \yr, Section 6. Fix the bounded interval $I$,
+the displacement $h>0$ and $q\ne0$. Take $0<\epsilon<
+\min(1,h/4)$ and $l\ge2$. Choose $l$ distinct positive
+rationals $c_i$ sufficiently close to zero locally, so
+that for positive $s=m/n$ in a fixed open neighbourhood
+of $1/h$ in the real and $S$-adic topologies,
+\[
+          h_i(s)=\frac{1}{s+c_i}\in hD_S,\qquad
+                         |h_i(s)-h|\le\epsilon/l .
+\]
+The resulting condition has positive lower density for
+independent uniform $m,n$ in $[N]$ with $l,\epsilon$ fixed.
+Indeed one may use a real sector and residue classes of
+$m,n$ agreeing to sufficiently high powers at $S$ with
+a numerator and a denominator for $1/h$.
+
+At vertex $a\in\{0,1\}^l$ put
+\[
+     R_a(s)=\sum_{i=1}^l a_i(h_i(s)-h)
+                   +\bigl(|a|\bmod 2\bigr)h,\qquad
+                   |a|=\sum_i a_i.
+\]
+These functions have only simple rational poles and
+pairwise nonconstant differences. Keep exactly the edges
+$a\to b=a+e_i$ with $a_i=0$ and $|a|$ even. There are
+$l2^{l-2}$ such edges. On each,
+\[
+              |R_a|\le\epsilon,\qquad
+              |R_b-h|\le\epsilon,\qquad
+              R_b-R_a=h_i(s).
+\]
+The recentering at each parity keeps the needed interval
+length independent of $l$.
+
+For an edge write $u=R_a$, $v=R_b$, $d=(v-u)/h$.
+The change of variables $x\mapsto D_{1/d}U_u x$ shows that
+\[
+  \int_{\{t\in I\}}M_{uv}\,
+                    e\big((\eta_u+\eta_v)(q(s+c_i))\big)
+\]
+equals the left side of \eqref{eq:lwcancel} up to
+$O_{I,h}(\epsilon)$. Indeed the new interval is $(I+u)/d$,
+the factor in the measure is $d$ and $d(s+c_i)=1/h$.
+
+Take a period $J$ as in Section~\ref{sec:lwmixing}
+containing both $I+[-1,1]$ and $I+h+[-1,1]$ in its
+interior. Put $g_i^\pm=\one_{C^\pm} e(\eta(qc_i))$ there.
+For $i\ne j$,
+\[
+                   \E(g_i^-\bar g_j^-\mid\mathcal D)=0 .
+\]
+Indeed the squared $L^2$ norm is the nonzero-frequency
+Fourier coefficient at $q(c_i-c_j)$ of the difference
+of two conditional labels on $C^-$ and $t\in J$.
+Case (c) and the averaging argument of
+Section~\ref{sec:lwbase} make this law Haar up to mass.
+The same conclusion holds on the plus side.
+
+
+Average the last edge integrals over the retained edges.
+Use the class signs and absorb both these and the factors
+at argument $qs$ into one-bounded vertex multipliers.
+Translations of points with $t\in I$ do not wrap around
+the period. Up to the $O_{I,h}(\epsilon)$ error, the
+modulus in \eqref{eq:lwcancel} is therefore bounded by
+\[
+ \frac{|J|}{l 2^{l-2}}
+       \E_J\sup_{|z_a|,|w_b|\le1}
+          \left|\sum_{a\to b}
+                   z_a w_b\, g_i^-(T_{R_a} x)
+                                g_i^+(T_{R_b} x)\right|,
+\]
+where $\E_J$ uses the normalized law of the period.
+
+Average this expression over the indicated samples $m,n$
+and send $N\to\infty$. At fixed $l,\epsilon$ we can
+replace the vertex vectors by vectors sampled independently
+given the base in $\mathcal D$, using the conditional laws
+at the respective translated base points. This follows
+from \eqref{eq:lwmix}, since the supremum is continuous
+on a finite product of compact polydiscs and can be
+uniformly approximated by sums of products of vertex tests.
+The normalization by the density of the permitted samples
+costs only a constant at this stage.
+
+Apply \ff, Lemma 2.1, to the independent vectors with
+zero vectors on unused sides. The two parities are
+disjoint and all off-diagonal conditional inner products
+at each source vanish by the displayed identity for the
+$g_i^-$. Thus the expected supremum divided by $l2^l$
+is $o(1)$ as $l\to\infty$, uniformly in the sample.
+The length $|J|$ is fixed. Sending $l\to\infty$ and then
+$\epsilon\to0$ finishes case (c) and hence
+Theorem~\ref{thm:lwmain}.
+\end{proof}
+
