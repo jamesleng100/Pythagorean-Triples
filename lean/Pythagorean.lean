@@ -119,3 +119,7 @@ import Pythagorean.DefectLift
 import Pythagorean.CommutingPart
 import Pythagorean.OperatorInput
 import Pythagorean.OperatorRange
+import Pythagorean.OperatorProblem
+import Pythagorean.OperatorEscape
+import Pythagorean.CentralDifference
+import Pythagorean.Primary

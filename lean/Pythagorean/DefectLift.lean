@@ -35,6 +35,7 @@ theorem CentralKernel.defect (hk : CentralKernel σ R)
   refine ⟨C,?_⟩
   intro q r
   obtain ⟨d,hd,he⟩ := hB q r
+  dsimp only at he
   let k := (l q * l r)⁻¹ * l (q*r)
   have h₀ : σ k = d := by
     unfold k
@@ -50,7 +51,7 @@ theorem defect_comp {m : D → H} (hd : FiniteDefect m) (φ : H →* J) :
   refine ⟨B.image φ,?_⟩
   intro q r
   obtain ⟨e,he,heq⟩ := hB q r
-  exact ⟨φ e,Finset.mem_image_of_mem _ he,by rw [heq,map_mul,map_mul]⟩
+  exact ⟨φ e,Finset.mem_image_of_mem _ he,by simp only [heq,map_mul]⟩
 
 theorem FiniteDefect.right_change {m : D → H} (B : Finset H)
     (hf : ∀ q, ∃ b ∈ B, l q = m q * b)
@@ -60,6 +61,6 @@ theorem FiniteDefect.right_change {m : D → H} (B : Finset H)
   refine ⟨B.image σ,?_⟩
   intro q
   obtain ⟨b,hb,h⟩ := hf q
-  exact ⟨σ b,Finset.mem_image_of_mem _ hb,by rw [h,map_mul,mul_comm]⟩
+  exact ⟨σ b,Finset.mem_image_of_mem _ hb,by simp only [h,map_mul,mul_comm]⟩
 
 end Pythagorean.Labels

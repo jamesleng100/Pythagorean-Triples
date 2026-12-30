@@ -50,7 +50,8 @@ theorem escapes.avoid (he : escapes σ (fun q => σ (l q)) R u P r)
   intro p hp
   obtain ⟨b,hb,h⟩ := hB (r p)
   refine mem_iUnion₂.mpr ⟨b,hb,b*m (r p),?_,?_⟩
-  · rw [map_mul,h,map_mul,mul_comm]
+  · change σ (b*m (r p)) = σ (l (r p))
+    rw [map_mul,h,map_mul,mul_comm]
   · rw [map_mul]
     exact congrArg (R b) hp
 

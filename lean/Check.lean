@@ -292,3 +292,12 @@ run_cmd do
 #print axioms Pythagorean.Labels.Adjusts.survives
 #print axioms Pythagorean.Labels.Adjusts.finite
 #print axioms Pythagorean.Labels.CentralKernel.range_finite
+#print axioms Pythagorean.Labels.Patch.prime
+#print axioms Pythagorean.Labels.Patch.rational
+#print axioms Pythagorean.Labels.Active.dichotomy
+#print axioms Pythagorean.Labels.Active.map
+#print axioms Pythagorean.Labels.Active.scale
+#print axioms Pythagorean.Labels.Active.prime_multiple
+#print axioms Pythagorean.Labels.CentralSystem.integral
+#print axioms Pythagorean.Labels.RationalPatch.integral
+#print axioms Pythagorean.Labels.difference_nilpotent
