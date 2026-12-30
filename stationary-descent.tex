@@ -1,0 +1,1966 @@
+% 2026-12-30. Inverse tests and descent of Pythagorean correlations.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype}
+\usepackage{enumitem,xcolor,hyperref}
+\definecolor{deepblue}{HTML}{184975}
+\hypersetup{colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+ pdftitle={Descent of Pythagorean correlations along stationary towers}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\moving}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/af25bbdd9ab1e387c81cb5b555e3d4f919b7e7a4/moving-labels.pdf}{[M]}}
+\newcommand{\adelic}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/d2bcb39351217e84fbfbf494a804f9a681ab3a17/adelic-lift.pdf}{[A]}}
+\newcommand{\notebook}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/d2bcb39351217e84fbfbf494a804f9a681ab3a17/pythagorean-triples.pdf}{[N]}}
+\title{Descent of Pythagorean correlations\\along stationary towers}
+\author{Research draft prepared with OpenAI Codex}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We propose an inverse criterion for a solenoid-valued
+square cocycle over a stationary action, allowing infinite
+invariant measure. The extra spectrum in the tower is
+unrestricted. Up to a coboundary and a transported compact
+error, every contributing cocycle comes from an adelic
+one on the pretentious factor. The remaining condition
+is a joint return on that factor. Nonvanishing for
+some profiles at one frequency gives a signed witness at
+each prescribed nonzero rational frequency, with profiles
+allowed to vary. A four-point descent lemma produces
+one bound for all times even with infinitely many prime
+heights. Using the earlier canonical factor theorem
+we give an application to arbitrary probability-preserving
+actions. It includes a one-input test by limiting
+measures and a structural criterion for contribution
+from an invariant family of normalized phase orbits.
+\end{abstract}
+
+\section{The result}
+
+Use three earlier drafts, with their own numbering.
+The short paper \moving\ treats moving Fourier labels,
+\adelic\ proves an adelic lift for countably many
+spectral cosets, and \notebook\ denotes the longer
+research notebook. Our use of \notebook\ is principally
+the tensor contraction in Theorem~114.2. All results
+are subject to independent verification. The
+application to an arbitrary probability-preserving
+action is Theorem~\ref{thm:storiginal}. In addition
+to the tensor result, it uses the canonical factor
+and alignment theorems of \notebook. For a structural
+one-input bound see Theorem~\ref{thm:stbound}.
+It uses a single spectral projection on a relative
+square after the changes of coordinates in the
+inverse theorem.
+
+Let $D=\mathbb Q_{>0}$ act by measure-preserving maps
+$T_q$ on a standard ergodic $\sigma$-finite space
+$(Y,\beta)$. Say a character $\xi$ of $D$ belongs to
+$\mathscr P$ if for some Dirichlet character $\chi$
+and real $t_0$ one has
+\[
+          \sum_p\frac{|\xi(p)-\chi(p)p^{it_0}|^2}{p}
+                                                    <\infty.
+\]
+Assume the spectral subspace for $\mathscr P$ has
+full support, meaning that the supports of its members
+cover the space modulo null sets. Write $W$ for the
+factor whose $L^2$ space is this subspace, and $C$
+for the factor given by the closed sum of the spectral
+subspaces of the cosets $\omega\mathscr P$. These
+factors are $\sigma$-finite for the projected measures.
+See Section~\ref{sec:sthom}.
+
+Average uniformly over $1\le n<m\le N$, and put
+\[
+   s=\frac{2mn}{m^2+n^2},\qquad
+   t=\frac{m^2-n^2}{m^2+n^2},\qquad l=s/t.
+\]
+Our tower hypothesis is the following version of
+stationarity in \notebook, Section~7. There is an
+increasing tower of factors from $W$ to $Y$ indexed
+by a countable ordinal, with joins at limits.
+At each successor of $V$, for each bounded $L^2$
+function $f$ of the successor and each $\epsilon>0$
+there are $k,M<\infty$ and approximations
+\begin{equation}\label{eq:stmodule}
+    \limsup_N\mathbb E_N\left\|
+      T_l f-\sum_{j=1}^k b_{N,l,j}\,F_{N,j}\right\|_2^2
+      <\epsilon,\qquad |b_{N,l,j}|,|F_{N,j}|\le M,
+\end{equation}
+where $b_{N,l,j}$ is $V$-measurable. Here and below
+$T_qf=f\circ T_q$. No restriction is imposed on
+the spectrum of the new layers. The hypothesis is
+automatic on a pretentious system, and Section~6
+gives the application to counting extensions.
+
+
+Put $L=\widehat{\mathbb Q}$ and use $e_r$ for
+evaluation at $r$. Take a measurable square cocycle
+$Z_q:Y\to L$, so $Z_{qu}=q^2Z_u+Z_q\circ T_u$.
+Write $(\partial B)_q=B\circ T_q-q^2B$. For bounded
+$L^2$ profiles $F_i$ and $r\in\mathbb Q^\times$ put
+\begin{equation}\label{eq:sttest}
+ I_{s,t,r}(F)=\int_Y e_r(Z_s+Z_t)
+                    (T_s F_1)(T_t F_2)F_3\,d\beta .
+\end{equation}
+
+\begin{theorem}\label{thm:stmain}
+Under the tower hypothesis the following are equivalent.
+\begin{enumerate}
+\item For some $r,F$ the upper limit of
+$\mathbb E_N |I_{s,t,r}(F)|^2$ is positive.
+\item For every $r\ne0$ there are $F$ for which
+$\limsup_N|\mathbb E_N I_{s,t,r}(F)|>0$.
+\item Up to a coboundary and a compact error as in
+\eqref{eq:stfinalrep}, $Z$ comes from an adelic
+square cocycle $\mathcal V$ on $W$ satisfying the
+equivariance of \adelic, Theorem~1.1, and the
+joint return condition \eqref{eq:stfinalret}.
+\end{enumerate}
+After removing the coboundary in the third assertion,
+the profiles in the second can be indicators of
+finite-measure sets on $W$.
+\end{theorem}
+
+This is a criterion for existence of three profiles,
+all free to vary. It does not decide the value for
+three given profiles or assert convergence. In
+particular a fixed support restriction on an individual
+Fourier label is a different question.
+
+Here is the notation for compact errors. Let
+$\mathbb A$ be the adeles, $\pi:\mathbb A\to L$ the
+quotient by diagonal $\mathbb Q$ as in \moving,
+and $F$ the primes admitting integer heights
+$h_p(T_qy)=h_p(y)+v_p(q)$. For constants
+$d_p\in\mathbb Z\cup\{+\infty\}$ on this list put
+\[
+        j_p(y)=2h_p(y)+d_p,\qquad
+        K^d_y=\prod_{p\in F}p^{j_p(y)}\mathbb Z_p
+\]
+with zero coordinates elsewhere, including the real
+place, and zero at depth $+\infty$. Call $d$
+admissible if almost surely the depths are eventually
+nonnegative and the primes with $j_p<2$ are sparse,
+meaning of finite reciprocal sum. Write $A_F^{(2)}$
+for the adeles with arbitrary real part, $x_p=0$
+off $F$, and $v_p(x_p)\ge2$ off a sparse set.
+Its image $\mathcal E_F$ is Borel and Haar null,
+and $\pi$ is injective on this group by \moving,
+Lemma~4.1. Write $\mathcal E$ for the image allowing
+all primes. Notice that $K^d_{T_qy}=q^2K^d_y$.
+The heights can be read on $W$ by conditional medians,
+as explained next.
+% 2026-12-30. Descent across a relatively independent square.
+\section{A descent lemma with infinitely many compact errors}
+\label{sec:stdescent}
+
+Here is the cohomological step in isolation. Suppose
+$Y$ is ergodic with a $\sigma$-finite factor $C$ and
+conditional probabilities $\beta_c$. Use the same
+symbol $T$ on both spaces. Relative powers over $C$
+use independent draws from $\beta_c$ with the given
+marginal on $C$. Write $y_i$ for the draws. Every
+integer height on $Y$ factors through $C$. Indeed the
+conditional lower median gives a height on $C$ and
+the difference is an invariant integer on $Y$.
+The same argument works with positive real heights
+transforming by square dilation, using a ratio in
+place of a difference.
+
+\begin{lemma}\label{lem:stdesc}
+Suppose the homogeneous kernel conclusion of
+\moving, Lemma~4.1, holds on the relative cube
+$Y^3_C$. Let $Z$ be a square cocycle on $Y$.
+On $Y^2_C$ suppose there is an equivariant probability
+kernel supported pointwise on a single coset of
+$\mathcal E_F$, with affine rule
+\[
+          z\longmapsto q^2z+Z_q(y_1)-Z_q(y_2).
+\]
+Then for a measurable $B:Y\to L$, a genuine $L$-valued
+square cocycle $V$ on $C$ and a single admissible $d$,
+\begin{equation}\label{eq:stdesc}
+     Z_q(y)-(\partial B)_q(y)-V_q(c)
+                 \in \pi K^d_{T_qc}\qquad(q\in D).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use the real median and nested prime balls of
+\adelic, Lemma~3.1, pointwise on the given kernel.
+They give a measurable centre $A_{12}=A(y_1,y_2)$
+with
+\begin{equation}\label{eq:stcentre}
+  A(T_qy_1,T_qy_2)-q^2A_{12}-Z_q(y_1)+Z_q(y_2)
+                                \in\pi K^{d_{12}}_{T_qc}.
+\end{equation}
+Here $d_{12}$ is invariant on the relative square.
+It need not be constant. It gives admissible depths
+at the sampled point $c$ almost surely. The dependence
+on the pair is the main issue.
+
+On the relative cube put $D_{123}=A_{12}+A_{23}-A_{13}$.
+The point mass there convolved with Haar probability on
+$\pi K^{\min(d_{12},d_{23},d_{13})}_c$ is homogeneous.
+It is supported pointwise on a Haar null set. Thus
+$D_{123}\in\mathcal E_F$ by hypothesis, and we write
+$D_{123}=\pi(H_{123})$ with $H_{123}\in A_F^{(2)}$.
+This lift is unique. In particular
+\begin{equation}\label{eq:stclosed}
+          H_{123}-H_{124}=H_{234}-H_{134}.
+\end{equation}
+Under simultaneous translation $H_{123}$ transforms
+by square dilation up to the sum of the three error
+lattices at the destination. All these identities hold
+also with the indices permuted, by the conditional
+product law.
+
+\subsection*{The prime coordinates}
+
+Put $\epsilon=10^{-3}$. For $p\in F$ put
+\[
+ t_{123,p}=\min\{d_{12,p},d_{23,p},d_{13,p},
+                   v_p(H_{123,p})-2h_p(c)\}.
+\]
+This is invariant since the three compact errors have
+the indicated lower bounds. For every invariant event
+on a relative power, its conditional probability given
+any single $y_i$ is constant by ergodicity. Thus the
+law of $t_{123}$ given $y_i$ is a common probability
+law, also independent of $c$. Use this law to put
+\[
+     d_p=\sup\{m\in\mathbb Z:\Pr(t_{123,p}<m)\le\epsilon\}.
+\]
+Then $d$ is admissible by the quantile lemma of
+\adelic, Section~6. Indeed $2h_p(c)+t_{123,p}$ obeys
+both tail conditions at almost every sampled triple,
+and the law of $t_{123}$ is independent of $c$.
+The event $t_{123,p}<d_p$ has probability at most
+$\epsilon$ even conditionally on any one vertex.
+
+Fix $p$ and write $\equiv$ for congruence modulo
+$p^{2h_p(c)+d_p}\mathbb Z_p$, with equality at infinite
+depth. For almost every fixed pair $y_1,y_2$ and fresh
+independent $y_3,y_4$ we have
+\[
+                  H_{123,p}\equiv H_{124,p}
+\]
+with probability at least $1-2\epsilon$, by
+\eqref{eq:stclosed} and the two estimates conditioned
+on $y_1$ and $y_2$. Thus there is a unique class
+of probability at least $1-2\epsilon$ in the law of
+$H_{123,p}$ over $y_3$. Take a measurable representative
+$b_{12,p}$ of this class. For instance sample a sequence
+of trials and accept the first with agreement probability
+above $0.99$, using a typical fixed sequence of random
+seeds. These representatives belong jointly to the
+finite part of $A_F^{(2)}$ almost surely. Indeed for
+almost every pair the depths of $H_{123,p}$ themselves
+satisfy both tail conditions almost surely in the last
+variable. Their lower $\epsilon$ quantiles still do,
+by the same argument as for $d$. Each representative
+has depth at least the minimum of this quantile and
+$2h_p(c)+d_p$, by intersection of the high-probability
+events.
+
+For fixed $y_1,y_2,y_3$ choose a fourth point giving
+all three majority classes in $H_{124,p},H_{234,p}$
+and $H_{134,p}$. Equation~\eqref{eq:stclosed} gives
+\[
+           H_{123,p}\equiv b_{12,p}+b_{23,p}-b_{13,p}.
+\]
+The change to $A_{12}$ by subtracting $\pi(b_{12})$
+also makes \eqref{eq:stcentre} valid at this coordinate
+with the \emph{uniform} bound $d_p$. Indeed use a
+third point giving the majority both before and after
+translation and with $d_{13,p},d_{23,p}\ge d_p$.
+The failure probabilities add to less than one because
+each of the latter tests fixes only one vertex. In the
+difference of the two $H_{123}$ values, the only
+remaining error modulo the arrival lattice is precisely
+the edge error in \eqref{eq:stcentre} for $12$.
+This argument is separate at each prime and each
+rational time. It requires no simultaneous good draw.
+
+
+\subsection*{The real coordinate}
+
+The real part of $H$ transforms exactly by square
+dilation. If nonzero on a set of positive measure, the
+conditional law of its absolute value given $c$, restricted
+to positive values and normalized, has a positive finite
+median $a(c)$ with $a(T_qc)=q^2a(c)$. Here the mass
+of the positive part is an invariant constant by
+ergodicity. Put $R_{123}=H_{123,\infty}/a(c)$. This
+real function is invariant and satisfies
+\eqref{eq:stclosed}. Choose $M<\infty$ so that
+$|R_{123}|\le M$ with probability at least $1-\epsilon$
+given any one vertex, using ergodicity again.
+
+Let $m_{12}$ be the lower median of $R_{123}$ over
+$y_3$, an invariant function. By \eqref{eq:stclosed}
+two independent draws given $y_1,y_2$ differ by at most
+$2M$ with probability at least $1-2\epsilon$. Thus an
+interval of radius $2M$ carries probability above $0.99$,
+and the interval of radius $4M$ about the median does
+also. Use a simultaneous choice of $y_4$ as above.
+Then
+\[
+   |R'_{123}|\le12M,\qquad
+   R'_{123}=R_{123}-m_{12}-m_{23}+m_{13}.
+\]
+The function $R'$ still satisfies \eqref{eq:stclosed}.
+Integrating this identity in $y_4$ shows that
+\[
+ b_{12,\infty}=a(c)\left(m_{12}
+            +\int R'_{123}\,d\beta_c(y_3)\right)
+\]
+transforms by square dilation and has triangle
+difference exactly $H_{123,\infty}$. If the real
+part was zero take $b_{12,\infty}=0$.
+
+\subsection*{Obtaining an actual cocycle}
+
+Replace $A$ by $A-\pi(b)$. Its triangle difference
+belongs to $\pi K^d_c$ and \eqref{eq:stcentre} now
+holds with $d$ throughout. Fix a typical third point
+measurably in each fibre by a common random seed.
+The triangle identity with that point gives
+\[
+             A_{12}\equiv B(y_1)-B(y_2)
+                                      \pmod{\pi K^d_c}
+\]
+for a measurable $B$ on $Y$. It follows that
+$Z_q-(\partial B)_q$ is constant on each fibre modulo
+$\pi K^d_{T_qc}$. Select representatives $U_q(c)$
+by a typical seed. These satisfy the cocycle identity
+modulo the arrival lattice.
+
+If some $t\ne1$ fixes almost every $c$, compare $qt$
+and $tq$ to get
+\[
+       (1-t^2)U_q(c)\equiv U_t(T_qc)-q^2U_t(c)
+                                   \pmod{\pi K^d_{T_qc}}.
+\]
+Thus one may use $V=\partial(U_t/(1-t^2))$, enlarging
+the lattice by taking its sum with $(1-t^2)^{-1}$ times
+itself. Only finitely many depths change.
+
+Otherwise the action on $C$ is free on an invariant
+conull Borel set, since each fixed set is invariant.
+Choose Borel models there with all the countably many
+identities imposed. By
+\href{https://sites.math.unt.edu/~sgao/pub/paper30.pdf\#page=62}{Gao
+and Jackson, Corollary~8.2}, the orbit relation is an
+increasing union of finite Borel equivalence relations.
+The quotient transport from $c$ to $T_qc$ is the map
+$z\mapsto q^2z+U_q(c)$ between the respective quotients
+of $L$ by the lattices. Lift these transports compatibly
+along the increasing union. Starting with singleton
+classes, on amalgamating finitely many old classes
+choose one root in each and a common root among them.
+From the common root to each of the other roots use
+the actual affine map on $L$ given by the representative
+$U_q$ at the unique connecting time. Extend to all pairs
+by composition with these maps, their inverses and the
+old transports. This preserves every old transport and
+lifts the prescribed quotient maps by their composition
+law. The choices are Borel by ordering each finite class
+in a fixed Borel order, enumerating the rational times.
+The consistent union gives genuine affine transports
+whose translations $V_q(c)$ give \eqref{eq:stdesc}.
+\end{proof}
+% 2026-12-30. Relative stationary extensions.
+\section{Homogeneous kernels on stationary extensions}
+\label{sec:sthom}
+
+We use $\mathscr P$ for the subgroup of pretentious
+characters of $D$. We recall two spectral facts used
+throughout. The ratios $P_i/P_j$ refer to
+$P_1=2mn,P_2=m^2-n^2,P_3=m^2+n^2$. For a vector
+with spectrum on $\mathscr P$ the translates at each
+ratio have a finite list approximation in the sense of
+\moving, Section~2. The list can be fixed independently
+of $N$ for $s/t$ and $t/s$. In particular for a
+finite-measure set $E$ in $W$, writing $l=s/t$, one
+can choose $E'$ of finite measure so that
+\begin{equation}\label{eq:sttight}
+          \limsup_N\mathbb E_N
+                 |T_l^{-1}E\setminus E'|<\epsilon .
+\end{equation}
+Use the fixed list for $\mathbf1_E$ and truncate it on
+a common finite-measure set. Here $|\cdot|$ denotes
+the relevant measure.
+
+Conversely, for $l=s/t$, compare two independent samples
+in the same cell of a subdivision by fixed residues of
+$m,n$ and intervals of $m/N,n/m$, choosing the cell by
+its probability. The mean squared norm of the difference
+of the translates tends to zero as the subdivision is
+refined after the upper limit in $N$ precisely for
+vectors with pretentious spectrum. The forward estimate
+for such vectors is in \moving. For the converse, on
+the orthogonal complement the vector average in every
+fixed cell tends to zero by the spectral theorem and
+\href{https://arxiv.org/pdf/2407.08360\#page=12}{Frantzikinakis,
+Klurman and Moreira, Theorem 3.1}, applied to the four
+linear factors with the constant phase on the norm.
+The restriction on $n/m$ gives a homogeneous convex
+sector. A cutoff on $m/N$ just changes the square
+scale, so use differences of two such cutoffs.
+The concentration argument on these cells is
+unchanged, since $n/N=(n/m)(m/N)$.
+We use the aperiodicity criterion of
+\href{https://arxiv.org/pdf/2503.15175\#page=15}{Frantzikinakis,
+Proposition 4.1}. Thus the conditional variance tends
+to the full squared norm. These proofs work for arbitrary
+unitary representations. Twisting by
+$\overline{\omega(l)}$ tests for $\omega\mathscr P$.
+In particular bounded radial truncation preserves a
+coset subspace and products of bounded square-integrable
+vectors in two cosets lie in the product coset. These
+subspaces are modules over bounded functions of $W$,
+first by products and then exhaustion on $W$. This
+also proves the factor assertions for $W,C$ by
+the monotone class theorem on a finite-measure exhaustion.
+The exhaustion for $W$ follows from full support by
+taking level sets of a countable dense family.
+
+\begin{proposition}\label{prop:sthom}
+Assume the tower hypothesis of Section~1. The homogeneous
+and affine kernel conclusions of Lemma~4.1 and
+Proposition~4.2 of \moving\ hold on every invariant
+joining of finitely many copies of $Y$ with dominated
+marginals and extra invariant marks.
+\end{proposition}
+
+\begin{proof}
+First project a homogeneous adelic kernel to the
+$W$-coordinates and the invariant marks. By \moving\
+it is supported on $A_F^{(2)}$ there and hence upstairs.
+The lists of heights agree by the median argument.
+For a homogeneous solenoid kernel restrict off
+$\mathcal E$, weighting the joining by the mass there
+and normalizing the kernel. The new joining still has
+dominated marginals. Its conditional law on the solenoid
+given the $W$-coordinates and marks is Haar by \moving.
+The part inside $\mathcal E$ is handled by the adelic
+argument and Borel inversion. We show that this Haar
+law stays Haar on conditioning on all states.
+
+Write $z$ for the solenoid point. Adjoin the towers one
+coordinate at a time, taking joins at limit steps. Suppose
+the current factor is $U$ and $z$ is Haar given $U$.
+Adjoin a successor in one slot. For a bounded $L^2$
+function $f$ of this successor, first supported over a
+set $E\subset W$ of finite measure, and a bounded
+function $g$ of $U$, it suffices to prove
+\[
+                     \int f\,g\,e_a(z)=0
+                                   \qquad (a\in\mathbb Q^\times).
+\]
+Translate simultaneously by $l$ and average. By
+\eqref{eq:sttight} restrict to $E'$ in the unshifted
+$W$-coordinate at arbitrarily small cost. Apply
+\eqref{eq:stmodule} to $T_l f$ there. The error is
+bounded by its averaged root mean square times
+$\|g\|_\infty |E'|^{1/2}$ by marginal domination.
+For each of the finitely many terms it remains to bound
+\[
+        \mathbb E_N\int_{E'}
+            b_{N,l}\,T_l g\, F_N\, e_{al^2}(z).
+\]
+The first two factors are bounded functions of $U$.
+The functions $e_{al^2}$ at distinct $l$ are orthonormal
+conditionally on $U$. Conditional Bessel and
+Cauchy--Schwarz bound the expression by a constant
+depending only on the uniform bounds, times
+$|E'|\max_l\Pr_N(l)^{1/2}$. This tends to zero since
+the limiting ratio law is nonatomic. The approximations
+are chosen after $E'$ and before $N$ tends to infinity.
+Exhaustion and the monotone class theorem prove the
+induction. This proves the homogeneous conclusions.
+The affine proof in \moving\ now applies unchanged,
+since relative squares over retained data are again
+joinings of the stated kind.
+\end{proof}
+% 2026-12-30. The unmarked joining.
+\section{The joining of the three states}
+\label{sec:ststates}
+
+Use the topology with dominated marginals in \moving,
+Section~2.2. Retain the slope $\theta_N=n/m$ as a real
+and a projective $p$-adic point for every prime, with
+limiting law $\nu$ as in \adelic, Section~2. Take any
+subsequential limiting measure $\Gamma$ of
+\[
+     \mathbb E_N\operatorname{Law}_\beta
+                      (\theta_N,T_sy,T_ty,y)
+\]
+where $\operatorname{Law}$ denotes pushforward also for
+an infinite measure. Its projection to the three $W$
+coordinates and the slope is given, after passing to a
+further subsequence, by
+\begin{equation}\label{eq:stdrift}
+   (\theta,X(\theta)w,Y_1(\theta)w,v),\qquad
+                        d\nu(\theta)\,dJ(w,v).
+\end{equation}
+Here $J$ is the drift joining on $W^2$ with dominated
+marginals, and $X,Y_1$ the limiting translations after
+a common reference shift, by \adelic, Section~2.
+The projection commutes with limits since the preimage
+of any finite-measure set has finite measure.
+
+\begin{proposition}\label{prop:ststates}
+Given the coordinates in \eqref{eq:stdrift}, the three
+$Y$-points are independent with their individual
+conditional laws over $W$. Every bounded invariant
+function on $\Gamma$ is measurable over the slope
+and the three $C$-points.
+\end{proposition}
+
+The proof uses the infinite-measure tensor contraction
+theorem in \notebook, Theorem~114.2. We give details
+of the reduction, since the original tower in
+Theorem~115.1 there lived on a probability space.
+All conditioning below is over $\sigma$-finite factors
+and uses probability kernels. Marginals of nonzero
+joinings dominated by the original ergodic measure
+are positive constant multiples of it.
+
+\subsection*{Pair independence and finite-rank fields}
+
+For bounded $L^2$ tests, the unweighted scalar limit
+with at least one input in $C$ equals the limit with
+all three inputs projected to $W$. This holds also
+with any continuous slope test. Indeed take the
+indicated input in a single coset $\omega\mathscr P$
+and translate so that one of the other positions $k$
+is stationary. On each fixed cell the moving input
+in position $i$ is approximated in mean square by a
+fixed vector for that scale times $\omega(P_i/P_k)$.
+The error is controlled by the other two norms,
+one $L^2$ and one supremum. For the remaining moving
+input $j$, the spectral multiplier to test on a cell
+is the average there of
+\[
+                 \omega(P_i/P_k)\chi(P_j/P_k).
+\]
+It tends to zero unless both characters are pretentious.
+Indeed unless both are, one of the two leg characters
+is aperiodic, and the same Theorem~3.1 applies with
+four linear forms and one norm. The cell restrictions
+give affine grids and differences of homogeneous
+sectors truncated at two scales as above. A continuous slope test may be approximated
+by such restrictions by discarding small neighbourhoods
+of the real origin and large common powers of each of
+finitely many primes. Orthogonality and spectral
+integration prove the assertion when $\omega$ is
+nonpretentious, or when $\omega$ is pretentious and
+input $j$ is centred over $W$. In the remaining case
+both moving tests are on $W$, so one can project the
+last input exactly. Bounded single-coset tests span
+densely in $L^2(C)$. This proves the reduction.
+
+Absorb the three $W$-multipliers into the tests in
+their respective slots. The reduction with one
+$W$-input shows that, conditionally on \eqref{eq:stdrift},
+each pair has the product of its two indicated laws.
+For this and the following tensor arguments one can
+always restrict the three $W$-coordinates to sets of
+finite measure and then exhaust.
+
+We recall the operator tools with their measure bounds.
+For any intermediate factor $V$ above $W$, take the
+fields of Hilbert--Schmidt operators on
+$L^2(\beta_v)$, where here $\beta_v$ denotes the
+conditional law given $V$. Call a square-integrable
+field pretentious if its spectrum under transport lies
+in $\mathscr P$. The following facts are the versions
+of Lemma~112.1 and Theorem~112.2 of \notebook\ we need.
+
+\begin{enumerate}
+\item The next layer of the tower is contained in the
+closed span of the ranges of pretentious projection
+fields of bounded rank and integrable trace over $V$.
+Such fields have bounded orthonormal frames.
+\item Over $W$, in any invariant closed $W$-module
+contained in this span, there is an orthogonal
+decomposition into finite-dimensional blocks permuted
+by the action, with the label bundle pretentious for
+counting measure over $W$.
+\end{enumerate}
+
+For detail, the cell criterion proves stability of
+pretentious fields under adjoints, composition for
+bounded operator norms and compression by equivariant
+projections. The Hilbert--Schmidt norm is $W$-measurable.
+Positive spectral cutoffs of $K K^*$ are pretentious
+by polynomial approximation away from zero, after
+truncating the norm of $K$. They have integrable trace
+by the square norm bound and bounded rank. For a
+bounded-rank field supported over a finite-measure set
+of $W$, the finite-rank diagonal is $W$-measurable.
+In fact for two translates of rank at most $m$ the
+$L^1$ difference of the diagonals is bounded by the
+integral of $\sqrt{2m}$ times the fibre Hilbert--Schmidt
+difference. Both translates together have support over
+measure at most twice the original bound. Thus bounded
+Lipschitz truncations vanishing at zero pass the cell
+test. Exhaustion over $W$ gives the general assertion.
+For projections the diagonal is the rank, which bounds
+each squared frame entry.
+
+If $f$ is orthogonal to all the indicated ranges, cut
+it on $V$ to have bounded conditional $L^2$ norm. Then
+$f\otimes_V\bar f$ is orthogonal to all pretentious
+fields, by the spectral cutoffs and the module property
+of the ranges. The average of its translates at $l$
+tends to zero in norm by scalar cancellation. To test
+$f$ against a bounded $L^2$ function in the successor,
+cut both over a common finite set $E$ of $W$. Translate
+both, restrict to $E'$ by \eqref{eq:sttight}, and use
+\eqref{eq:stmodule} on the successor test. The error
+outside $E'$ is small by the conditional norm bound
+and the supremum bound. For each list entry the mean
+squared conditional inner product of $T_l f$ with
+$\mathbf1_{E'} F_{N,j}$ is given by pairing the
+preceding average with the corresponding tensor square,
+of uniformly bounded $L^2$ norm. Thus the pairing
+vanishes by Cauchy--Schwarz on $E'$. This proves the
+first assertion by exhaustion.
+
+For the second assertion the fibre algebra argument
+of Theorem~112.2 applies directly. Indeed the compressed
+pretentious fields over $W$ give all square-integrable
+sections of a measurable field of Hilbert--Schmidt
+$*$-algebras by the $W$-module property. Compression
+preserves the spanning assertion by spectral cutoffs.
+In that proof restrict the matrix units of each fixed
+rank to a finite-measure exhaustion of $W$ to use the
+diagonal assertion just verified. Thus a minimal
+projection of rank $m$ has at most $m$ mutually
+orthogonal equivalent copies, by the pointwise
+orthogonality of their frames in $\mathbb C^m$.
+The resulting blocks have finite dimension, and
+the normalized block projections give the same
+equivariant isometry of the counting space into the
+pretentious fields as there.
+
+
+\subsection*{Reduction to three blocks}
+
+Suppose full independence fails. Use the first layer
+such that independence between a point of that layer
+and the two entire opposite states given
+\eqref{eq:stdrift} fails in some position. It is a
+successor of a factor $V$ by approximation at limits.
+Centre the indicated input over $V$, which removes
+a term giving precisely the projected integral.
+The remainder gives a nonzero test with a continuous
+slope multiplier and two bounded $L^2$ partners.
+The mixed reduction permits removing both partners'
+$C$-projections since the indicated input is centred
+over $W$. By the spanning assertion and compression
+off $V$, we may take the indicated input to be one
+bounded section of a pretentious projection field
+$E$ of rank at most $m$ over $V$, centred over $V$
+and still giving a nonzero test.
+
+In this position $i$ condition further on the $V$-point.
+Writing $p$ for all the conditioning data, the marginal
+in this slot is $\beta_{v_i}$ and the other pair still
+has its product law by minimality of the step. The
+conditional expectation of a test of $y_i$ given
+$y_j,y_k$ is therefore a contraction
+\[
+       L_p:L^2(\beta_{v_i})\longrightarrow
+                     L^2(\beta_{w_j})\otimes L^2(\beta_{w_k}).
+\]
+Here $w_j,w_k$ denote the shifted $W$-points in
+\eqref{eq:stdrift}. Average the partial trace
+$\operatorname{Tr}_k L_p E(v_i)L_p^*$ given $w_j$.
+This gives a positive pretentious field $Q_j$ over
+$W$ of trace bounded by $m$ and integrable trace.
+Indeed the conditional maps are equivariant, and
+for two translates the output difference in $L^2$
+Hilbert--Schmidt norm is bounded by a fixed constant
+times the input difference. Use the trace-norm
+contraction of both operations, the input rank bound
+$2m$ for the difference, conditional Jensen and the
+constant marginal densities. The cell criterion gives
+pretentiousness.
+
+As in \notebook, Section~115, an opposite test whose
+conjugate is perpendicular to this range gives zero.
+The quadratic form of $Q_j$ integrates the squared
+norms of the partial contractions against the opposite
+test, summed on a frame of $E$. Hence it suffices to
+project to the conjugate of the closed range. This
+lies in the span of pretentious projection ranges
+over $W$. The same holds at $k$. We can remove the
+$C$-projections again since the remaining input in
+slot $i$ is centred over $W$. Approximate one slot
+at a time by bounded sections using spectral cutoffs
+and compression off $C$ over $W$. Repeat the argument
+starting with such a section in slot $j$, this time
+conditioning over $W$ alone. The mixed reduction
+permits keeping all three inputs in the span over
+$W$ and perpendicular to $C$, with a nonzero integral.
+These approximations use one other $L^2$ bound and
+one fixed supremum bound at each replacement.
+
+In the first leg let $\mathcal N$ consist of $L^2$
+vectors giving zero against all bounded $L^2$ partners
+in every signed subsequential limit with a continuous
+slope test, even after multiplication by any bounded
+$W$-function. This is a closed invariant $W$-module by the
+two-norm bound and simultaneous translation.
+It contains $L^2(C)\ominus L^2(W)$ by the mixed
+reduction and is perpendicular to $L^2(W)$. For
+the latter test against two $W$ partners in our
+nonzero $\Gamma$. Multiply the first test by the
+phase of the conjugate of its $W$-projection and
+restrict to any finite-measure part of $W$. Only
+the projection matters by the mixed reduction.
+Exhausting the other two coordinates shows that
+the projection vanishes, since the first marginal
+has positive constant density. Thus projecting the
+first test off $\mathcal N$ preserves orthogonality
+to $C$ and its nonzero contribution.
+
+Compression by this equivariant module projection and
+spectral cutoffs still give spanning fields. Apply
+the block assertion in these three modules and
+approximate by bounded single-block sections on
+bounded block sizes with finite $W$ support. A nonzero
+integral persists.
+
+
+\subsection*{The auxiliary system and varying cosets}
+
+As in \notebook, Section~114, put counting measure on
+the three block labels over $w,w,v$ in \eqref{eq:stdrift},
+independently, and denote the resulting system over
+$J$ by $(\Omega,\lambda)$. The product estimate of
+Lemma~114.1 applies with constant marginal densities.
+Indeed a dense class consists of products of three
+bounded label functions of bounded fibre $\ell^2$
+norms and finite-measure support on their separate
+bases. The $L^2$ error of changing one factor is bounded
+by the two other fibre bounds times the norm of the
+change on that label bundle, times the square root of
+its base marginal density. This proves pretentious
+spectrum by the cell criterion. Choose the reference
+in \eqref{eq:stdrift} including the maximal spectral
+types of the three label bundles. This may be done
+on the same subsequence after choosing the modules,
+since $\Gamma$ was already fixed. The strong limits
+on the bundles cover the base limits and preserve
+counting fibres by disintegration. The same product
+bound gives strong simultaneous limits on $\Omega$.
+The comparison of two independent slopes and
+disintegration in Lemma~114.1 now give the balanced
+shift identities on almost every component. These
+use the concentration argument for a finite maximal
+spectral measure of $\Omega$, with no finiteness
+assumption on its invariant measure. Thus the shifts
+meet the hypotheses of the contraction proof in
+Theorem~114.2, even for couplings chosen after fixing
+a component.
+
+Here is the relevant spectral exclusion on these
+components. Disintegrate $\Omega$ over $w$ with
+equivariant $\sigma$-finite fibres $\lambda_w$, using
+the dominated marginal of $J$ and the independent
+counting measures. On the product with a $Y$-point
+of law $\beta_w$, the pretentious subspace consists
+of the functions of $\Omega$ alone. Indeed for a
+pretentious $F$ in this product and any
+$\psi\in L^2(\Omega)$,
+\[
+             f_\psi(y)=\int F(o,y)\psi(o)\,d\lambda_w(o)
+\]
+is in $L^1(Y)$ by Cauchy--Schwarz. Two simultaneous
+translates of the two factors have $L^1$ output
+difference bounded by the sum of their $L^2$
+differences times the other norms. The cell criterion
+on Lipschitz truncations vanishing at zero therefore
+makes $f_\psi$ measurable on $W$. Testing with all
+$\psi$ proves the claim by the product law.
+
+On almost every ergodic component of $\Omega$ the
+pullback of the first module has no spectral vectors
+on any single coset. For clarity, the statement
+concerns sections of the module on the component,
+with the original fibre laws $\beta_w$. Otherwise
+choose a nonzero square-integrable $F$ in the pulled
+module having spectrum on countably many cosets on
+almost every component separately. Such a choice is
+measurable by the spectral projections of \notebook,
+Section~113.1, using the component maximal spectral
+probabilities. The module is orthogonal to $W$,
+so the preceding paragraph and disintegration exclude
+the trivial coset almost everywhere. Multiplication
+by a bounded $\psi(o)$ preserves the component coset
+property by the twisted cell test, applied with
+finite-measure exhaustion on each component.
+
+Take bounded $\psi$ supported on $K$ of finite measure
+with $\lambda_w(K)$ bounded. Then $f_\psi$ is in the
+first module by the fibrewise definition and the
+$L^2$ bound. It is also in $\mathcal N$, as follows.
+A multiplier on $W$ can be included in $\psi$.
+Rewrite the signed test with $f_\psi$ in slot one as
+the average of
+\[
+                \int T_s(\psi F)\,T_t g\,h
+\]
+in the product space, by equivariance, with $g,h$
+bounded and depending on $y$ alone. Insert a fixed
+cutoff $\mathbf1_{K'}(o)$ of finite measure with $g$.
+The average cost is bounded by
+\[
+ \|g\|_\infty\|h\|_\infty\|\psi F\|_2
+ \left(\mathbb E_N
+       \int_K\mathbf1_{\Omega\setminus K'}(T_{t/s}o)
+                                  \,d\lambda(o)\right)^{1/2}.
+\]
+This can be made arbitrarily small by
+\eqref{eq:sttight} on $\Omega$. On each component
+use the mixed calculation above with $\psi F$ on
+nontrivial cosets, $g\mathbf1_{K'}$ square-integrable,
+and $h$ only bounded. In this calculation the error
+uses the norm of the second test and the bound of
+the third. For the main term pair the cell vector
+times $h$ with the twisted cell average of the second
+test. Thus it tends to zero, also with continuous slope
+tests. The product of component $L^2$ norms gives
+integrable domination. It follows that $f_\psi$ is
+in $\mathcal N$, hence zero. Such $\psi$ suffice by
+exhaustion, contradicting $F\ne0$.
+
+Given \eqref{eq:stdrift}, restrict the conditional
+trilinear form to the three shifted blocks. This
+gives a measurable invariant tensor, by the bounded
+frames and equivariance, nonzero on a set of positive
+measure in $\nu\times\lambda$. Indeed each separate
+shift bijects the corresponding counting labels.
+Fix an ergodic component giving a nonzero tensor on
+a positive set of slopes and satisfying the preceding
+exclusion. Split the three unshifted finite-dimensional
+representations into irreducible summands. For one
+choice of summands the shifted tensor component is
+nonzero on a positive set of slopes. Its norm for
+each such slope is a positive constant by invariance,
+so normalize it. Theorem~114.2 of \notebook\ now
+forces spectrum in a single coset on the first
+summand, a contradiction. This proves independence.
+
+
+\subsection*{Invariant functions}
+
+By independence, a bounded invariant function is an
+invariant tensor given \eqref{eq:stdrift}, in the
+tensor product of the three fibre $L^2$ spaces.
+Average each one-slot partial trace of its rank-one
+operator given that slot's $W$-point. These positive
+trace-class fields are invariant, of uniformly bounded
+trace. Their spectral projections above $1/n$ have
+bounded finite rank. The tensor lies almost surely
+in the tensor product of their closed ranges, using
+the increasing union of these projections. Indeed
+integrating a squared partial pairing conditional on
+one $W$-point gives exactly the corresponding quadratic
+form. We may thus detect a nonzero component centred
+over $C$ in any slot by restricting to three invariant
+finite-rank modules over $W$, separating their images
+under the projections to $C$ and its orthogonal
+complement. Here the ranks may be bounded globally
+without integrability, since all assertions are
+pointwise and the averaged fields have bounded trace.
+
+We no longer need counting labels. Almost every
+ergodic component of $J$ has each projection a
+positive finite multiple of the measure of $W$.
+To see this, restrict $J$ to any invariant event.
+Its projections have constant densities by ergodicity.
+On a finite-measure exhaustion, disintegration over
+the invariant factor therefore gives proportionality
+on a countable determining ring, using the ratio
+to one fixed set of finite positive marginal measure.
+More explicitly the conditional mass of that set is
+finite almost surely. The equalities with the indicated
+ratios then hold for every ring member, since their
+integrals agree on every invariant event. A zero
+constant would give a zero component. Apply this
+to both coordinates.
+
+On each such component a module pulled from $W$ and
+orthogonal to $C$ has no spectrum in any coset.
+The original sections retain their spectral measures
+up to a constant. Multiplying them by bounded functions
+of the component preserves orthogonality to each
+coset, since multiplication by the conjugate
+preserves that coset by the cell test on the
+pretentious component. These multiples span densely.
+Likewise a pulled module in $C$ has spectrum in
+countably many cosets. These statements persist after
+the shifts by unitary equivalence.
+
+A nonzero tensor with the first leg orthogonal to $C$
+now contradicts Theorem~114.2 as before. For the second
+leg use the same argument interchanging the legs by
+$\theta\mapsto(1-\theta)/(1+\theta)$ at each place.
+The substitution interchanges $s,t$, preserves measure
+class at the real place and at $2$, and preserves the
+projective law at every odd prime. The same reference
+for the two shifts may be retained, since the contraction
+uses only balanced differences. If only the third
+slot is orthogonal to $C$, contract there at one
+typical slope giving a nonzero tensor on a fixed
+component. This gives a nonzero bounded intertwiner
+from the conjugate third module into the tensor of
+the two leg modules. The pointwise tensor norm is
+constant on the component. The target has spectrum
+on countably many cosets by taking products of
+bounded sections on conditionally independent fibres
+and using the cell test, with finite-measure base
+cutoffs. This is again impossible. The proof of
+Proposition~\ref{prop:ststates} is complete.
+\hfill$\square$
+
+\subsection*{A kernel on the whole relative square}
+
+Suppose a test \eqref{eq:sttest} has positive upper mean
+square. On a subsequence witnessing this, take the
+limit with slope, three states, solenoid phase and
+the bounded invariant mark $\overline{I_{s,t,r}(F)}$.
+The sample invariance in \moving, Section~2.2, gives
+the affine rule with translation
+$Z_q(y_1)+Z_q(y_2)-Z_q(y_3)$. The conditional kernel
+over the other data must differ from Haar on a nonnull
+invariant set. By Proposition~\ref{prop:sthom} take
+the normalized coset part, project off the mark and
+normalize again on the positive domain. This gives
+an equivariant coset kernel on an invariant set
+$G$ of positive $\Gamma$-measure. The set $G$ is
+measurable over the three $C$-points and slope by
+Proposition~\ref{prop:ststates}.
+
+Now duplicate the first $Y$-point independently
+over its $C$-point. Membership in $G$ is unchanged.
+The duplicated pair is independent of all other data
+given this $C$-point by Proposition~\ref{prop:ststates}.
+The projection of $\mathbf1_G\Gamma$ on the first
+$C$-point has positive constant density by ergodicity.
+Thus on restriction to $G$ the marginal law of the pair
+is a positive constant times $Y_C^2$. Subtract two
+independent draws from the coset kernels using the two
+first points and the same opposite states. The law is
+carried by a single coset and the two opposite terms
+cancel from the affine rule. Project to the pair by
+Proposition~\ref{prop:sthom} and normalize. This yields
+the hypothesis of Lemma~\ref{lem:stdesc} on the whole
+relative square, giving \eqref{eq:stdesc}.
+% Verification worker, 2026-12-30 08:57 UTC.
+\section{Descent to the pretentious factor and the return test}
+\label{sec:stwitness}
+
+Say a cocycle is detected if some test has positive
+upper scalar mean square, allowing the choice of a
+nonzero rational frequency and all three profiles.
+We first explain the frequency quantifier, then show
+that detection survives both steps $Y\to C\to W$.
+We use the kernel conclusions of Proposition~\ref{prop:sthom}
+on $Y$, and of \moving, Section~4, on $C$ and $W$.
+
+\subsection*{A prescribed frequency}
+
+For a detected cocycle take a subsequential law of the
+sample measures of the three states and the solenoid
+phase $Z_s+Z_t$, keeping the sample measure as an
+invariant mark, as in \moving. The conditional phase law
+over the states and mark is equivariant for
+\[
+           z\longmapsto q^2z+Z_q(y_1)+Z_q(y_2)-Z_q(y_3).
+\]
+This follows from the cocycle law and $s^2+t^2=1$.
+The identity passes to limits since the extra phase at
+each fixed frequency is a product of three bounded
+state multipliers. The conditional law has a positive
+coset part on a nonnull set, since otherwise the
+limiting mean square is zero. On forgetting the mark
+this part is still carried conditionally by one coset
+by the projection assertion of \moving, Proposition~4.2,
+applied on the joining weighted by its coset mass.
+The Haar part stays Haar. In particular the barycentre
+still has a positive coset part.
+
+Write $\nu_{\mathbf y}$ for the normalized coset
+probability in the barycentre wherever its weight
+is positive. Put $m_r(\mathbf y)=|\int e_r\,d\nu_{\mathbf y}|$.
+For each prescribed $r\in\mathbb Q^\times$ we have
+\[
+          m_r(T_q\mathbf y)=m_{rq^2}(\mathbf y).
+\]
+The essential supremum of $m_r$ on every nonnull
+invariant subset of this part is one. Indeed let
+$N_j=(j!)^j$ and take $q=N_j/\ell$ with $\ell>jN_j$
+drawn from a finite list of primes of reciprocal sum
+at least one, with weights proportional to $1/\ell$.
+For each $x\in A_F^{(2)}$ one has
+\[
+             \mathbb E_\ell e_{rq^2}(\pi x)\longrightarrow1 .
+\]
+The real coordinate tends to zero after scaling,
+$N_j^2$ eventually clears all fixed denominators,
+and the probability of $v_\ell(rx_\ell)<2$ tends
+to zero by sparseness. Apply bounded convergence
+to the difference of two independent draws of
+$\nu_{\mathbf y}$. This gives
+$\mathbb E_\ell m_{rq^2}(\mathbf y)^2\to1$ almost
+everywhere. The claim follows by covariance and
+countability.
+
+The conditional coefficient at $r$ for the barycentre
+is therefore nonzero on a set of positive measure.
+Testing on a finite-measure rectangle gives a nonzero
+subsequential signed limit at $r$. Indeed such rectangles
+determine the complex measure on each product of
+finite-measure sets by marginal domination. This proves
+the same equivalence on restricting all three states
+to an invariant domain. It does not identify the
+individual labels detected at a fixed frequency in
+\moving. A translation used to pass from $rq^2$ to $r$
+may move a state outside a specified label set.
+
+\subsection*{Passing a compact error}
+
+Suppose \eqref{eq:stdesc} holds, with $c$ the projection
+of $y$. Correct the phase by replacing $Z$ with
+$Z-\partial B$. This only multiplies the profiles
+by phases in their own variables. Given the three
+states convolve the corrected phase law with Haar
+probability on
+\[
+            \pi\big(K^d_{c_1}+K^d_{c_2}+K^d_{c_3}\big).
+\]
+This operation commutes with the limits above. At
+frequency $r$ it restricts each of the three tests
+to the corresponding set
+\[
+     D_r=\{c:e_r(\pi x)=1\text{ for all }x\in K^d_c\}.
+\]
+These are measurable sets by the measurable lattice
+laws. After projection to $C^3$ the resulting law
+agrees at every sample with the same convolution
+for $V_s+V_t$ on $C$. Moreover the affine rule on
+the convolved law already upstairs has translation
+$V_q(c_1)+V_q(c_2)-V_q(c_3)$. Here the third lattice
+absorbs the error from the stationary coordinate.
+
+If $Z$ is detected, the corrected barycentre has
+a positive coset part along some subsequence. The
+convolution preserves this part since all three
+lattices project into $\mathcal E_F$. On projection
+to $C^3$ it stays a coset part by the same projection
+assertion as before. Equivalently one can use two
+independent conditional lifts of the projected triple.
+The difference of their convolved draws from the
+normalized coset parts is homogeneous and pointwise
+singular. Proposition~\ref{prop:sthom} puts it in
+$\mathcal E_F$, proving the assertion. Thus the
+preceding frequency argument applied to the projected
+convolved law gives a signed test at every prescribed
+$r$. Intersecting the three rectangle sides with
+$D_r$ gives such a test for $V$ itself.
+Conversely if $V$ is detected, convolve its barycentre
+as above and apply the same frequency argument there.
+The three restricted indicators pull back to witnesses
+for $Z-\partial B$ on $Y$ by the sample identity.
+This proves equivalence in both directions. The proof
+works verbatim for $C\to W$, or directly for $Y\to W$.
+
+
+\subsection*{Removing the compact kernel}
+
+Suppose now that $V$ on $C$ is detected. Its base
+has spectrum on countably many cosets of $\mathscr P$.
+Use the compact kernel $K$ of the cover in
+\adelic, Section~10. Averaging over $K$ is conditional
+expectation onto $W$, by the spectral multiplier
+formula there. Thus the law of $(kc,c)$ with a Haar
+draw $k$ and the given measure on $C$ is exactly the
+relatively independent square $C^2_W$. This follows
+by testing products, with finite-measure restrictions
+on $W$ if necessary.
+
+By \adelic, Theorem~10.1, $[V\circ k-V]=0$ for every
+$k\in K$ in the quotient of Section~3 there. We can
+therefore choose, for almost every $k$, a probability
+kernel on $L$ carried by one coset of $\mathcal E_F$
+and equivariant with translation $V_q(kc)-V_q(c)$.
+For measurability use the compact kernel space in
+\adelic, Lemma~3.1. The affine rule is closed jointly
+in the cocycle and the kernel and the cocycle depends
+continuously on $k$ in local convergence in measure.
+For each $k$ use the first positive reciprocal integer
+lower bound on distance from the constant Haar kernel
+with nonempty compact section, and select measurably
+there. The joint representatives are obtained by
+conditional expectation on increasing finite partitions
+for an equivalent probability on $C$, at the countably
+many Fourier coefficients. Normalize the coset part
+of this choice using \moving, Proposition~4.2. It is
+nonzero almost everywhere for the chosen $k$ by
+ergodicity. All assertions only require joint versions
+modulo product null sets.
+
+Forget $k$ in this joining, retaining $(kc,c)$. The
+translation depends only on those two states, so
+\moving, Proposition~4.2, gives the required coset
+kernel on $C^2_W$. Apply Lemma~\ref{lem:stdesc} to
+$C\to W$. We obtain a genuine square cocycle on $W$,
+detected by the preceding argument. The two descents
+compose by adding their transfers and taking the
+coordinatewise minimum of the two admissible vectors,
+using the same heights pulled back from $W$.
+
+\subsection*{The final criterion}
+
+Consequently, whenever detection gives \eqref{eq:stdesc}
+on the ergodic system $Y$, detection is equivalent
+to the following representation and return condition.
+Write $w$ for the image of $y$ in $W$ and $\beta_W$
+for the projected measure. There must exist a
+measurable $B:Y\to L$, an adelic square cocycle
+$\mathcal V$ on $W$ and an admissible $d$ with
+\begin{equation}\label{eq:stfinalrep}
+       Z_q(y)-(\partial B)_q(y)-\pi\mathcal V_q(w)
+                \in \pi K^d_{T_qw}\qquad(q\in D).
+\end{equation}
+The cocycle $\mathcal V$ must have the equivariance of
+\adelic, Theorem~1.1. For a single admissible $d'$
+and each $a\in\mathbb H$ there is an adelic transfer
+$C_a$ on $W$ such that
+\[
+  \mathcal V_q(S_a w)-a^2\mathcal V_q(w)-(\partial C_a)_q(w)
+                           \in K^{d'}_{T_qw}\qquad(q\in D).
+\]
+Finally for some finite-measure $E\subset W$ and
+compact $Q\subset\mathbb A$ one requires
+\begin{equation}\label{eq:stfinalret}
+ \limsup_N\mathbb E_N\,\beta_W
+ \{w:T_sw,T_tw,w\in E,\ 
+                 \mathcal V_s(w)+\mathcal V_t(w)\in Q\}>0 .
+\end{equation}
+
+Indeed apply \adelic, Theorem~1.1, on $W$ after the
+two descents and absorb its transfer into $B$.
+Conversely that theorem gives detection of
+$\pi\mathcal V$ on $W$, and \eqref{eq:stfinalrep}
+transfers detection back to $Y$. For every fixed
+$r\ne0$ there are signed witnesses for $Z-\partial B$
+which are indicators pulled back from $W$. The
+residual in \eqref{eq:stfinalrep} itself lifts uniquely
+in the indicated lattices to an adelic cocycle on
+$Y$, by injectivity on $A_F^{(2)}$. Thus no choice
+of a quotient cocycle on $W$ enters the return test.
+
+
+% 2026-12-30. Nonergodic variant and application.
+\section{Counting extensions and the affine application}
+\label{sec:stapp}
+
+\begin{corollary}\label{cor:stgeneral}
+Theorem~\ref{thm:stmain} holds without ergodicity,
+requiring the representation in its third assertion
+only on an invariant part with positive return in
+\eqref{eq:stfinalret}. Use componentwise choices of
+height lists and admissible vectors. In the second
+assertion the corrected indicators can be taken on
+that part and extended by zero.
+\end{corollary}
+
+\begin{proof}
+Disintegrate over the invariant factor as in \adelic,
+Section~9. The spectrum on $\mathscr P$ disintegrates
+by Borel functional calculus, and a positive
+square-integrable $W$-function remains positive on
+almost every component. Invariant multipliers commute
+with spectral projections, so the invariant factor
+is in $W$. The factor $W$ restricts to the component
+pretentious factor almost surely, by using the
+projection on a countable family dense on typical
+fibres. In particular relative products over every
+intermediate factor disintegrate to the corresponding
+products over the restricted factor.
+
+The tower hypothesis persists almost surely. At any
+successor take countably many of the projection fields
+of Section~\ref{sec:ststates} whose ranges span a
+space containing the successor, in the relative
+square over the preceding layer. They disintegrate
+to pretentious fields on the component relative
+squares. To be precise, one can use fields defined
+on the successor itself, applying the spanning
+argument there. In \eqref{eq:stmodule} first
+conditionally average the list over that successor,
+which contracts the error and preserves the bounds. The finite rank and integrable trace
+conditions hold almost surely. A bounded section $f$
+in such a range satisfies \eqref{eq:stmodule} on the
+component. Indeed use a bounded frame on the support
+of its projection $P$, of finite measure by the trace
+bound. Approximate $T_lP$ by a finite list of actual
+translates in mean squared Hilbert--Schmidt norm by
+the cell criterion. The errors applied to $T_lf$
+cost at most its supremum bound times the kernel
+errors. Expand the resulting projections in the
+corresponding translated frames with bounded base
+coefficients. Bounded finite sums of these sections
+are dense, also on typical components, by approximating
+countably many determining tests and taking subsequences
+in component $L^2$. The approximation property passes
+by $L^2$ limits. This proves the tower assertion by
+countability.
+
+We select the invariant part where
+\eqref{eq:stfinalrep} with the indicated equivariance
+is possible, before imposing the return requirement.
+Use the component codes and selection in \adelic,
+Section~9, on $W$, adding codes for $B$ on $Y$ and
+$d$ and the countable tests \eqref{eq:stfinalrep}.
+The extra tests are Borel by integration against
+the conditional measures, and the subgroup argument
+there upgrades almost every unit parameter to all,
+unchanged on $W$. This gives a measurable choice
+on the largest such part. All tests vanish in mean
+square on its complement by the ergodic theorem just
+proved, using dominated convergence on component root
+mean squares. The product of two component $L^2$ norms
+times the remaining uniform bound is integrable.
+
+On the selected part use the compact-error argument
+in Section~\ref{sec:stwitness} directly from $Y$ to
+$W$. It requires only Proposition~\ref{prop:sthom},
+which used no ergodicity beyond the notation for
+heights. For general joinings the height lists are
+read separately on the marginals and the resulting
+subgroups lie in $\mathcal E$. The proof of
+Proposition~\ref{prop:sthom} applies also with
+these lists since conditional medians still give
+heights on their projected domains. Apply \adelic,
+Theorem~1.1, on $W$. Its return condition uses the
+global measures at the same scales on every component,
+as required. This proves the corollary.
+\end{proof}
+
+
+\subsection*{Where the hypotheses hold}
+
+Let $B_0$ be a stationary probability system in
+the sense of \notebook, Section~7. Let $Y$ be a
+counting extension of $B_0$, with rational times
+acting by bijections of the countable fibres.
+Assume the pretentious spectral subspace has full
+support on $Y$. Then $Y$ has the tower used above.
+
+Indeed by Lemma~116.1 of \notebook\ and its proof,
+$W$ is a counting bundle over the pretentious factor
+$A$ of $B_0$, of measure $n(w)$ times counting over
+$A$, with $n$ a positive finite integer invariant
+under the action. Over a point $b_0$ of $B_0$ above
+$a$, exactly $n(w)$ points map to $w$ for each
+$w\in W_a$. Thus $W\vee B_0$ has the relatively
+independent law over $A$, and $Y$ is a finite
+extension of that join with possibly unbounded
+multiplicity.
+
+Starting at $W$ adjoin the successive probability
+layers joined with $W$. To see \eqref{eq:stmodule},
+test products $\mathbf1_E(w) f(b_0)$ at the new layer,
+where the total weight $\sum_{w\in E_a}n(w)$ is
+uniformly bounded. Such sets exhaust $W$ by measurable
+enumeration. Lift the approximation for $T_l f$
+and multiply the base coefficients by $T_l\mathbf1_E$.
+The squared error is bounded by that on $B_0$ times
+the fibre weight bound, since $T_l$ preserves those
+weights. Density gives the assertion. For the last
+finite extension, cut at $n\le M$ and enumerate the
+points. Every translate there is a linear combination
+of the $M$ fixed sheet indicators with bounded
+coefficients on the join. Let $M$ tend to infinity.
+This also proves the assertion for invariant
+restrictions by multiplying approximations by their
+indicators, which are $W$-measurable by spectral
+projection and exhaustion.
+
+\begin{corollary}\label{cor:stfourier}
+In the affine system
+\[
+ T_q(b_0,x)=(T_q b_0,q^2 R_q(b_0)^*x+\beta_q(b_0))
+\]
+of \moving, suppose $B_0$ is stationary and the
+pretentious spectral subspace has full support on
+the normalized counting bundle
+\[
+       Y=B_0\times V,\qquad
+       S_q(b_0,v)=(T_q b_0,R_q(b_0)^{-1}v)
+\]
+of its countable rational dual $V$. Then the least
+\emph{Fourier} factors of \moving, Corollary~5.2,
+and the one-input upper bounds of equation (19)
+there remain valid. The common least rational Fourier
+factor in all six problems is obtained as follows.
+
+On $Y$ put $e_r(Z_q(b_0,v))=
+e_{rR_q(b_0)^{-1}v}(\beta_q(b_0))$.
+Discard the largest invariant domain on which
+the representation and return test of
+Corollary~\ref{cor:stgeneral} fails. Over each $b_0$
+take the rational span of the remaining labels.
+This gives the claimed factor together with $B_0$.
+\end{corollary}
+
+
+\begin{proof}
+First check the alignment in \moving, Lemma~2.1.
+Fix a label $v$ and either $u=s$ or $u=t$.
+The graph of $v$ projects into some $E\subset W$
+of uniformly bounded fibre weight $M$ except for
+a set of arbitrarily small probability. So its
+pullback under $S_u$ projects into $T_u^{-1}E$
+with the same error. The latter indicators have
+finite list approximations in $L^2(W)$ by \moving,
+Section~2. At each $a\in A$ round each list entry
+to an indicator with fibre weight at most $M$ if
+within distance $1/2$ in the weighted fibre norm,
+and to zero otherwise. The indicators are separated
+by at least one, and can be enumerated measurably.
+For each sample choose a closest list entry in
+global $L^2$. Any fibre missed by its rounding costs
+at least $1/4$ in squared error. Lifting the union
+of the rounded lists to each $b_0$ gives a bounded
+number of candidate labels, independent of the sample
+at that scale, including $R_u(b_0)v$ with arbitrarily
+small averaged failure probability. Thus the proof of
+Lemma~2.1 applies. In particular all unaligned matches
+are negligible since each fixed unaligned candidate
+allows at most one value of $s^2$.
+
+The limit measures and projection tests of \moving\
+now apply with the present $Y$ and $Z$. In detail,
+the least Fourier factors only use rectangle detection
+of the conditional coefficient on the three states,
+keeping the sample measure for mean square. The
+upper bounds use conditional Cauchy--Schwarz.
+Neither requires determination of one leg by the
+other. Proposition~\ref{prop:sthom} supplies the
+homogeneous and affine assertions for these measures.
+Simultaneous rational scaling on the labels still
+preserves the samples with the corresponding change
+of phase. Thus the proof of Corollary~5.2 of \moving\
+applies, including the common rational span.
+Its generating domain $D_*$ is invariant under $S$.
+On any invariant restriction, membership in that
+restriction agrees at all three states. The restriction
+meets $D_*$ in positive measure exactly when some
+test there is detected, by the positive coset mass
+criterion in Section~\ref{sec:stwitness}. Hence its
+complement is precisely the largest discarded domain
+in the statement by Corollary~\ref{cor:stgeneral}.
+\end{proof}
+
+In this generality we have not asserted that the least
+Fourier factors are least among arbitrary factors.
+In particular the two leg states need no longer
+determine one another when the sample measure is given.
+% 2026-12-30. Removing the affine-model assumption.
+\section{The normalized phase orbits of an arbitrary action}
+\label{sec:storbits}
+
+We apply the preceding results to a general standard
+probability-preserving $D$-system $(X,\mu)$ using
+the canonical factor theorem of \notebook. There
+are two complications. A rational multiple of a
+label need not occur on the original system. Even
+when it occurs, the ambiguity in the choice of
+representative can annihilate its average. Both
+issues are accounted for by one transported
+compact subgroup.
+
+\subsection*{Cocycles specified modulo a lattice}
+
+First, on any $Y$ as in Corollary~\ref{cor:stgeneral},
+suppose $U_q:Y\to L$ is only specified modulo
+$H_{T_q y}=\pi K^a_{T_q y}$ for an admissible $a$,
+and
+\begin{equation}\label{eq:storbitquot}
+       U_{qt}(y)\equiv q^2 U_t(y)+U_q(T_t y)
+                                         \pmod{H_{T_{qt}y}} .
+\end{equation}
+For each sample use the pushforward of $\beta$
+to $\mathbf y=(T_s y,T_t y,y)$ with phase law
+\begin{equation}\label{eq:storbitphase}
+    \delta_{U_s(y)+U_t(y)}*m_{H_{y_1}+H_{y_2}+H_{y_3}},
+\end{equation}
+where $m$ denotes Haar probability. This defines
+$\lambda_{s,t}$ on $Y^3\times L$. It has the usual
+affine invariance with translation
+$U_q(y_1)+U_q(y_2)-U_q(y_3)$, since all errors in
+comparing $qs$ to $sq$ and $qt$ to $tq$ lie in the
+sum at the destination. The individual representatives
+can be chosen measurably. The integral at frequency
+$r$ now uses the multiplier
+$\prod_i\mathbf1_{H_{y_i}^\perp}(r)$.
+
+For existence of a nonzero test, either signed or
+in mean square, one may use the criterion of
+Corollary~\ref{cor:stgeneral} with $U$ in place
+of $Z$ in \eqref{eq:stfinalrep}, requiring the new
+error lattices to contain $K^a$. Indeed the final
+lifting argument of Lemma~\ref{lem:stdesc}, on
+$Y$ itself, gives a genuine cocycle agreeing with
+$U$ modulo an enlarged admissible lattice. For a
+nonergodic action, split off the free part and the
+invariant pieces according to the first nonidentity
+element in an enumeration fixing the point. This
+makes the enlargement measurable. Apply the
+compact-error argument of Section~\ref{sec:stwitness}
+to compare with this genuine cocycle. Convolution
+with the larger lattice on all three coordinates
+gives the same measures on both sides, and preserves
+the positive coset part in both directions. At any
+fixed $r$ undoing this convolution simply restricts
+the profiles to the corresponding annihilator sets.
+The prescribed-frequency argument and projection of
+the coset part apply also to \eqref{eq:storbitphase},
+since they need only the stated equivariance and
+the homogeneous difference law. In using the affine
+kernel argument here, the translations may be chosen
+at each $q$ separately. Their discrepancies under
+composition cancel between independent draws. Thus
+the same proof works without any exact lift at the
+original lattice size.
+
+
+\subsection*{The canonical data}
+
+Take $B_0=\mathsf C(X\mid\mathbf0)$, the stationary
+factor of \notebook, Section~7, and the canonical
+quadratic factor $Z_2(X\mid B_0)$ of Theorem~84.1
+there. We use the following results from \notebook.
+
+\begin{enumerate}
+\item By Theorem~101.1, projecting all three inputs
+to this factor costs a term tending to zero in scalar
+mean square. Over $b\in B_0$ the fibre is the quotient
+of the compact dual of a countable torsion-free group
+$M_b$ with Haar probability by a compact ambiguity
+group $G_b$ acting by affine transformations.
+The monomial representatives $\chi_v$ for $v\in M_b$
+are chosen multiplicatively. Their orbits as functions
+are finite. Time $q$ has affine pullbacks from $T_q b$
+to $b$ in the character description, with linear
+part $h(q,b)$, conjugating the ambiguity groups and
+composing up to them. These statements use
+Theorem~84.1 and the construction of Proposition~48.2.
+\item A label is admissible if its stabilizer in
+$G_b$ fixes $\chi_v$. Admissible orbits give an
+orthonormal basis on the quotient by the normalized
+sums in equation (244) of \notebook. Write $V_b$
+for $M_b\otimes\mathbb Q$. On $G_b$-orbits in $V_b$
+use the normalized pullback $q^{-2}h(q,b)$.
+Take the bundle $Y$ of Section~116, consisting of
+the orbits $O$ in the domain $\mathcal D_b$ of
+Section~82, with counting over the base. This domain
+is the essential union of supports of weak limit
+adjoints of the $s$-averages of normalized transports
+applied to a strictly positive $L^2$ function. It
+includes zero and is invariant under rational
+scaling. Write $T_q y$ for the orbit above $T_q b$
+whose normalized pullback is $O$ at $y=(b,O)$.
+By Section~103 and Lemma~116.2, orbits outside this
+domain give zero contribution in scalar mean square.
+\item Every restriction of a positive-measure partial
+graph in $Y$ to a set of positive measure has a
+nontrivial return along $s/q$ for some fixed $q$,
+as in Section~116. By the spectral theorem and
+aperiodic cancellation for this ratio the pretentious
+spectral subspace has full support. Hence the tower
+hypothesis holds by Section~\ref{sec:stapp}.
+\end{enumerate}
+
+Choose $v_y\in O$ measurably and put
+\[
+ I_y=\{r\in\mathbb Q:r v_y\in M_b
+           \text{ and }r v_y\text{ is admissible}\},
+                    \qquad k(y)=|O|.
+\]
+This is a nonzero additive subgroup. Multiply $v_y$
+by a denominator and then kill the finite scalar
+action of the stabilizer by a further integer.
+All nonzero multiples have the same stabilizer, so
+closure follows from multiplication of characters.
+We have $I_{T_q y}=q^{-2} I_y$ and $k(T_q y)=k(y)$.
+Put
+\[
+               j_p(y)=\sup_{0\ne r\in I_y}(-v_p(r)).
+\]
+Every rational whose valuations are at least
+$-j_p(y)$ at all primes belongs to $I_y$. In fact
+divide the subgroup by any one nonzero element
+to reduce to a group containing one. In that case
+B\'ezout gives the reciprocal of every allowed
+prime power and then all products for distinct
+primes. The depths are eventually nonnegative,
+and $\{p:j_p<2\}$ is sparse by (248) of \notebook,
+first on an admissible integer multiple of the
+label and then on the original label, changing only
+finitely many depths. Clearly
+$j_p(T_q y)=j_p(y)+2v_p(q)$. On their finite domains
+$\lfloor j_p/2\rfloor$ are therefore heights and
+the parities are invariant.
+
+Consequently
+\begin{equation}\label{eq:storbitann}
+          H_y=I_y^\perp
+             =\pi\left(\prod_p p^{j_p(y)}\mathbb Z_p\right)
+             =\pi K^a_y
+\end{equation}
+with zero real coordinate and admissible $a$, using
+infinite depth for any unused height. Indeed the
+annihilator of the displayed compact image is exactly
+$I_y$ by testing individual coordinates, and closed
+subgroups are determined by their annihilators.
+
+
+For $r\in I_y\setminus\{0\}$ let $\Phi_{y,r}$ be
+the normalized sum of the distinct $G_b$-translates
+of $\chi_{r v_y}$. In particular $\Phi_{y,-r}=
+\overline{\Phi_{y,r}}$. At zero label the sum is
+the constant one. The transport rule is
+\begin{equation}\label{eq:storbitmult}
+ T_q\Phi_{T_q y,r}
+          =e_r(U_q(y))\,\Phi_{y,q^2r}
+                  \qquad(0\ne r\in I_{T_q y}).
+\end{equation}
+Indeed choose one affine pullback adjusted by
+$G_b$ to send $v_{T_q y}$ to $q^2v_y$ in the
+rationalized groups. This works for all the
+multiples simultaneously. The scalar on monomials
+is multiplicative in $r$ and carries over to the
+sums since the groups are conjugated. Thus the
+scalar in \eqref{eq:storbitmult}, determined by
+the sums alone, is a character of $I_{T_q y}$,
+taking value one at zero. Choose a measurable
+extension to $\mathbb Q$. One can adjoin the
+rationals in order, taking the first root in a
+fixed argument convention for the least positive
+multiple already specified. All such choices give
+the same $U_q$ modulo $H_{T_q y}$. Applying
+\eqref{eq:storbitmult} twice proves
+\eqref{eq:storbitquot}.
+
+\subsection*{An inverse test on one function}
+
+For fixed $r\ne0$ write $\epsilon_1=\epsilon_2=1$,
+$\epsilon_3=-1$ and define the three profile maps by
+\begin{equation}\label{eq:storbitprofile}
+       P_{i,r}f(y)=
+        \mathbf1_{r\in I_y}\,
+          \langle f,\Phi_{y,\epsilon_i r}\rangle_{L^2(\mu_b)}.
+\end{equation}
+An absent term is read as zero. The maps contract
+both the $L^2$ and supremum norms, by orthonormality
+and normalization. For fixed $r$, multiplication by
+$r$ bijects the orbits in $\mathcal D_b$ with
+themselves, so all bounded profiles on finitely
+many partial graphs with $r\in I_y$ and bounded $k$
+are realized by bounded inputs. The inverse map on
+these graphs uses the indicated normalized sums.
+
+For the sample measures $\lambda_{s,t}$ of
+\eqref{eq:storbitphase} let $\mathcal Q$ range over
+subsequential laws and $\bar\lambda$ denote their
+barycentres, as in \moving, Section~2.2. Write
+$C_{m,n}(f)=\int_X\prod_i T_{P_i}f_i\,d\mu$.
+In the next theorem one can use $r=1$ throughout.
+
+\begin{theorem}\label{thm:storiginal}
+For the arbitrary action $X$ just described and
+any fixed $r\ne0$, the following statements hold.
+\begin{enumerate}
+\item With $F_i=P_{i,r}f_i$ for bounded inputs,
+\begin{equation}\label{eq:storbitapprox}
+ \mathbb E_N\left|C_{m,n}(f)-
+        \int k(y_3)^{-1/2}e_r(z)\prod_i F_i(y_i)
+                           \,d\lambda_{s,t}(\mathbf y,z)\right|^2
+                                                        \longrightarrow0 .
+\end{equation}
+\item A bounded $f$ in slot $i$ gives vanishing scalar
+mean square against all bounded partners exactly when
+for every $\mathcal Q$, for $\mathcal Q$-almost every
+$\lambda$, the projection of
+\begin{equation}\label{eq:stopp}
+       k(y_3)^{-1/2}P_{i,r}f(y_i)e_r(z)\,
+                                     d\lambda(\mathbf y,z)
+\end{equation}
+onto the two opposite states is zero. For vanishing
+of the signed average use every $\bar\lambda$ in
+place of $\lambda$. Test the projections on rectangles
+of finite marginal measure.
+\item Given an invariant part of $Y$, the following
+are equivalent.
+\begin{enumerate}
+\item Some bounded input supported in the associated
+orbit sums in a specified slot gives nonvanishing
+mean square for some bounded partners.
+\item This is possible for the signed average, in
+each of the three slots, allowing different inputs.
+\item On an invariant subset of that part,
+\eqref{eq:stfinalrep} holds with $U$ in place of $Z$
+and the stated equivariance and return
+\eqref{eq:stfinalret}.
+\end{enumerate}
+Here the orbit sums in slot $i$ are precisely the
+$\Phi_{y,\epsilon_i r}$ in \eqref{eq:storbitprofile}
+indexed by the part. The condition in the last
+item does not depend on $r$.
+\end{enumerate}
+\end{theorem}
+
+
+\begin{proof}
+Use the reduction to the canonical factor and first
+take finite sums of fibre basis sections of bounded
+orbit sizes with bounded base coefficients. Terms
+outside $\mathcal D$ can be discarded by the
+canonical results cited above. Translate the integral
+to the third time. By Theorem~81.1 of \notebook\
+as applied in Lemma~116.2 there, the contribution of
+unaligned triples tends to zero in scalar mean square.
+Concretely a surviving term in the fibre Haar integral
+requires three monomials with labels adding to zero.
+Except on sets of vanishing averaged measure, their
+labels after transport are
+\[
+                     s^2 r v,\qquad t^2 r v,\qquad -r v
+\]
+for one $v$ in the rationalized fibre. This statement
+simultaneously covers all choices in each finite
+orbit. It forces the orbit indices to be
+$T_s y,T_t y,y$ for some $y$.
+
+Apply \eqref{eq:storbitmult} for the two legs.
+There are exactly $k(y)$ aligned terms, one for
+each $v\in O$. At the selected $v_y$ the product
+of the three source characters is one since
+$s^2+t^2=1$ and the representatives are multiplicative.
+The other products are translates of the same
+constant by $G_b$. The normalized sums contribute
+the factor $k(y)/k(y)^{3/2}$. The two scalars from
+\eqref{eq:storbitmult} multiply to $e_r(U_s+U_t)$,
+with exactly the admissibility restrictions encoded
+by \eqref{eq:storbitphase}. This proves
+\eqref{eq:storbitapprox} for finite lists.
+Approximate in $L^2$ one input at a time, using one
+other $L^2$ norm and one supremum bound in both
+integrals. This is valid also for the inactive terms
+by applying the canonical reduction before expansion.
+
+The sample integrals on the right are continuous in
+the measure topology because $k(y_3)^{-1/2}$ is a
+bounded state multiplier. Hence the limiting signed
+and mean-square tests are respectively the integral
+against $\bar\lambda$ and the integral over $\mathcal Q$
+of the squared modulus of the test against $\lambda$.
+The coefficient at $r$ is supported on
+$r\in I_{y_i}$ in every slot by the convolution,
+also in limits. The values of $k$ agree across the
+three slots, again by marginal bounds and the exact
+sample identities. Thus the realizable profiles
+suffice to test every rectangle by taking limits
+in $L^2$, first cutting off large $k$. Use a countable
+determining ring for a common full-measure set of
+$\lambda$ in the mean-square problem. This proves
+the second assertion.
+
+For the last assertion, restricting one state to
+an invariant part restricts all three to that part.
+Detection on this restriction is unchanged by the
+factor $k^{-1/2}$, since we may first localize a
+nonzero test to a level set of $k$ and then use the
+realizable profiles. Apply the quotient-cocycle
+argument at the start of this section. This proves
+the equivalences.
+\end{proof}
+
+
+\subsection*{Exact seminorms and least factors}
+
+For a measure $\lambda$ above let $\lambda_{-i}$ be its
+marginal on the two opposite states. Let $J_{i,\lambda}f$
+denote the density of the projection in \eqref{eq:stopp}
+relative to $\lambda_{-i}$. Set
+\[
+ \begin{split}
+   U_{i,\rm ms}(f)^2&=\sup_{\mathcal Q}
+          \int\|J_{i,\lambda}f\|_{L^2(\lambda_{-i})}^2
+                                              \,d\mathcal Q(\lambda),\\
+   U_{i,\rm av}(f)^2&=\sup_{\mathcal Q}
+          \|J_{i,\bar\lambda}f\|_{L^2(\bar\lambda_{-i})}^2.
+ \end{split}
+\]
+Equivalently take two independent copies over the
+opposite states, keeping the same $\lambda$ in the
+first test, and integrate the product of the density
+in \eqref{eq:stopp} before projection with its conjugate
+on the other copy. The squared norms are measurable
+by testing with countably many simple functions.
+These are seminorms on $L^2(X)$ and
+$U_{i,\rm av}(f)\le U_{i,\rm ms}(f)\le\|f\|_2$ by
+conditional Jensen and marginal domination. They
+bound respectively the upper absolute signed average
+and the upper root mean square for opposite inputs
+bounded by one, by Cauchy--Schwarz on the opposite
+states. Their kernels are exactly the two individual
+null spaces by Theorem~\ref{thm:storiginal} and $L^2$
+approximation. This gives the least sufficient factor
+in each problem and position, namely the factor
+generated by the orthogonal complement of the
+corresponding kernel. Indeed simultaneous translation
+preserves the null space. Any sufficient factor has
+its orthogonal complement in the kernel, by bounded
+approximation followed by centring. The displayed
+factor is sufficient by the reverse inclusion of
+orthogonal complements. These tests use the limiting
+phase laws. The next estimate avoids those laws
+when testing the individual input.
+
+% 2026-12-30. Removing the sampled phase by a relative square.
+\section{A one-input seminorm on a relative square}
+\label{sec:stbound}
+
+The exact individual test in Theorem~\ref{thm:storiginal}
+uses limiting sample measures. We now give a structural
+upper bound for the same scalar problem. Once the
+representation is chosen, testing an input uses just
+one spectral projection on a relative square.
+
+In Section~\ref{sec:storbits} retain the largest
+invariant part on which \eqref{eq:stfinalrep} is possible
+for $U$ with the stated equivariance, without imposing
+\eqref{eq:stfinalret}. The selection is the same as in
+Corollary~\ref{cor:stgeneral}, adding the requirement
+$K^d_y\supset K^a_y$. Its complement contributes zero
+in scalar mean square by Theorem~\ref{thm:storiginal}.
+As an option we may also discard the largest invariant
+domain on which the return criterion fails. Such a
+largest domain exists by the positive coset mass
+argument of Corollary~\ref{cor:stfourier}, or by
+countable unions and approximation of the profiles
+in $L^2$. All spaces below are restricted to the
+retained part.
+
+Form a compact extension $\widetilde Y$ of $Y$ by
+the groups
+\[
+             D_y=\pi K^d_y/H_y,\qquad
+             \widetilde T_q(y,u)=(T_q y,q^2u+R_q(y)),
+\]
+with Haar probability on each fibre. Here
+$R_q(y)=U_q(y)-(\partial B)_q(y)-\pi\mathcal V_q(w)$
+is read in $D_{T_q y}$, using \eqref{eq:storbitquot}.
+It satisfies the exact square cocycle law there.
+Write $\widetilde\beta_w$ for the conditional
+probability on $\widetilde Y$ over $W$. Fix any
+$r\ne0$. For $f$ in slot $i$ set
+\begin{equation}\label{eq:stsharp}
+        G_i(y,u)=k(y)^{-1/6}P_{i,r}f(y)
+                          e_{\epsilon_i r}\big(B(y)+u\big).
+\end{equation}
+The expression is zero where $r\notin I_y$, so the
+character is well defined. The map contracts $L^2$
+and the supremum norm. Taking the exponent $-1/6$
+at each slot distributes $k^{-1/2}$ equally.
+
+Use the relative square
+$\mathcal R=\widetilde Y\times_W\widetilde Y$,
+and let $\Pi$ denote spectral projection there onto
+$\mathscr P$. View this space of functions as fields
+of Hilbert--Schmidt operators on
+$\mathcal H_w=L^2(\widetilde\beta_w)$. The projection
+acts fibrewise, written $\Pi_w$, since the spectral
+space is a module over $W$ by the cell criterion.
+For $F\in L^2(\widetilde Y)$ put
+\begin{equation}\label{eq:stsnorm}
+     \|F\|_{\Box}^2=
+       \int_W\|\Pi_w(F_w\otimes\overline{F_w})\|_{\rm op}
+                                                    \,d\beta_W(w).
+\end{equation}
+Here $F_w$ denotes its conditional section. One may
+use the fibre formula even when the relative tensor
+square is only locally square-integrable on a
+measurable exhaustion.
+
+\begin{theorem}\label{thm:stbound}
+The expression \eqref{eq:stsnorm} defines a seminorm
+bounded by $\|F\|_2$. For any probability-preserving
+action as in Theorem~\ref{thm:storiginal}, any
+$|f_i|\le1$, and the three profiles \eqref{eq:stsharp},
+\begin{equation}\label{eq:stineq}
+ \limsup_N(\mathbb E_N|C_{m,n}(f)|^2)^{1/2}
+                     \le\min_i\|G_i\|_{\Box}.
+\end{equation}
+If the left hand side is $\delta>0$, in each slot
+there is a measurable field of finite-rank orthogonal
+projections $E(w)$ in the range of $\Pi_w$ with
+\[
+       \int_W\frac{\|E(w)G_{i,w}\|^2}{\operatorname{rank}E(w)}
+                  \,d\beta_W(w)\ \ge\ \delta^2 ,
+\]
+reading $0/0$ as zero. At the cost of any positive
+loss one can require bounded rank and finite-measure
+support, so the field itself has pretentious spectrum
+on $\mathcal R$.
+\end{theorem}
+
+
+\begin{proof}
+The range of $\Pi_w$ is almost surely a closed
+Hilbert--Schmidt $*$-algebra by the calculus of
+Section~\ref{sec:ststates}. Indeed bounded
+Hilbert--Schmidt sections are closed under adjoints
+and products by the cell test. Use a countable dense
+family cut at bounded norms, and continuity of
+multiplication in Hilbert--Schmidt norm. Projection
+onto such an algebra preserves positivity. For a
+positive input the output is self-adjoint, and its
+negative part belongs to the same algebra by spectral
+cutoffs. The inner product with that part equals
+the negative of its squared norm and also equals the
+inner product of the positive input with it, hence
+vanishes.
+
+Suppress $w$ temporarily. For any vector $v$ the
+positive compact operator $P=\Pi_w(v\otimes\bar v)$
+has
+\begin{equation}\label{eq:stsup}
+ \|P\|_{\rm op}=
+     \sup_E \frac{\|Ev\|^2}{\operatorname{rank} E},
+\end{equation}
+where $E$ runs over the finite-rank projections in
+the algebra including zero. Indeed
+$\|Ev\|^2=\operatorname{Tr}(EP)$ by orthogonal
+projection. For $P\ne0$ the top eigenspace projection
+attains equality and belongs to the algebra by
+functional calculus. It is measurable as a field,
+for example by powers after dividing by the norm.
+Thus the square root in \eqref{eq:stsup} is a seminorm
+bounded by $\|v\|$. Minkowski proves the corresponding
+global assertion. Truncating the maximizing field
+at bounded ranks and over a finite-measure exhaustion
+gives the last assertion once we prove \eqref{eq:stineq}.
+
+We record the unweighted fact needed on $\mathcal R$.
+For three bounded $L^2$ tests $A_i$ there, the signed
+average changes by $o(1)$ when replacing \emph{just
+one} $A_i$ by $\Pi A_i$. To see this, $\mathcal R$
+has full pretentious support by pullback from $W$ and
+satisfies the tower hypothesis. Indeed one may first
+adjoin the two towers of $Y$ over $W$, using the
+marginal bounds for \eqref{eq:stmodule} and bounded
+products with tests from the layers already present.
+Then adjoin the compact coordinates. For each prime
+with nontrivial quotient, dividing by the lower
+power in the lattice identifies the fibre with
+$\mathbb Z_p/p^j\mathbb Z_p$, where $j$ is invariant
+and may be infinite. Under translation its linear
+part is multiplication by the square of the unit
+part of $q$. On cylinder functions of finitely many
+digits the action permutes finitely many possibilities
+with coefficients measurable on the preceding layer.
+One may use the first $n$ digits with missing digits
+set to zero on shorter quotients. Localize over sets
+of finite measure in $W$ and use density. If the
+pretentious factor on $\mathcal R$ exceeds $W$,
+join it to every layer. The approximations persist
+by bounded products with functions of that factor
+and exhaustion. This proves the tower assertion.
+Proposition~\ref{prop:ststates} gives the unweighted
+fact in the ergodic case since projecting all three
+tests gives the same result either way. In general
+disintegrate as in Corollary~\ref{cor:stgeneral}
+and use the product of two component norms for
+domination.
+
+By \eqref{eq:storbitapprox} we may use instead of
+$C_{m,n}(f)$ the integral
+\begin{equation}\label{eq:stcorrected}
+ \int_W e_r\big(\pi(\mathcal V_s+\mathcal V_t)(w)\big)
+       \int \prod_{i=1}^3
+             G_i(\widetilde T_{d_i}x)\,d\widetilde\beta_w(x)
+                                               \,d\beta_W(w),
+    \qquad (d_1,d_2,d_3)=(s,t,1).
+\end{equation}
+Indeed $u$ cancels by $s^2+t^2=1$. The transfer
+contributes $B(T_s y)+B(T_t y)-B(y)$ and the
+remaining compact translations give $R_s+R_t$.
+This recovers the required phase wherever all
+three profiles are supported.
+
+
+Fix slot $i$ and write $j,h$ for its partners.
+Let $a(w)=\|G_{j,w}\|_2$, so $\|a\|_2\le1$.
+Discard the part $a(T_{d_j}w)<\eta$ in
+\eqref{eq:stcorrected}. Its absolute contribution
+is at most $\|G_j\mathbf1_{a<\eta}\|_2$ by the
+other $L^2$ and supremum bounds, uniformly in the
+sample. This tends to zero by dominated convergence.
+Put $G'_j=\mathbf1_{a\ge\eta}G_j/a$ with zero
+where $a=0$. By Cauchy--Schwarz against
+$a(T_{d_j}w)$ the squared modulus of the remaining
+integral is at most
+\[
+   \int_W\left|\int
+            (\widetilde T_{d_i}G_i)
+            (\widetilde T_{d_j}G'_j)
+            (\widetilde T_{d_h}G_h)\,d\widetilde\beta_w
+                                                \right|^2
+                                                   d\beta_W(w).
+\]
+Its average is the unweighted signed test on
+$\mathcal R$ with the three corresponding tensor
+squares, bounded and in $L^2$ for fixed $\eta$.
+Thus up to $o(1)$ we may replace only the first
+indicated tensor square by
+$\Pi(G_i\otimes_W\overline{G_i})$.
+
+For each sample and $w$ the resulting integrand is
+a quadratic form of the transported operator from
+$T_{d_i}w$ on the conjugate of
+$(\widetilde T_{d_j}G'_j)(\widetilde T_{d_h}G_h)$.
+This vector has conditional norm at most one by
+the normalization and the bound on $G_h$.
+Integration therefore costs at most
+$\|G_i\|_{\Box}^2$ by invariance of $\beta_W$.
+Letting $\eta\downarrow0$ proves \eqref{eq:stineq}.
+\end{proof}
+
+In particular after \eqref{eq:stsharp} only the
+ranges of the pretentious projection fields over
+$W$ are needed. The proof concerns one successor
+of $W$ on the compact extension. It does not assert
+that all the vectors in that successor contribute.
+
+\end{document}

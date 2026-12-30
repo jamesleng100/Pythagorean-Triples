@@ -1,0 +1,160 @@
+% 2026-12-30. Inverse tests and descent of Pythagorean correlations.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype}
+\usepackage{enumitem,xcolor,hyperref}
+\definecolor{deepblue}{HTML}{184975}
+\hypersetup{colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+ pdftitle={Descent of Pythagorean correlations along stationary towers}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\moving}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/af25bbdd9ab1e387c81cb5b555e3d4f919b7e7a4/moving-labels.pdf}{[M]}}
+\newcommand{\adelic}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/d2bcb39351217e84fbfbf494a804f9a681ab3a17/adelic-lift.pdf}{[A]}}
+\newcommand{\notebook}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/d2bcb39351217e84fbfbf494a804f9a681ab3a17/pythagorean-triples.pdf}{[N]}}
+\title{Descent of Pythagorean correlations\\along stationary towers}
+\author{Research draft prepared with OpenAI Codex}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We propose an inverse criterion for a solenoid-valued
+square cocycle over a stationary action, allowing infinite
+invariant measure. The extra spectrum in the tower is
+unrestricted. Up to a coboundary and a transported compact
+error, every contributing cocycle comes from an adelic
+one on the pretentious factor. The remaining condition
+is a joint return on that factor. Nonvanishing for
+some profiles at one frequency gives a signed witness at
+each prescribed nonzero rational frequency, with profiles
+allowed to vary. A four-point descent lemma produces
+one bound for all times even with infinitely many prime
+heights. Using the earlier canonical factor theorem
+we give an application to arbitrary probability-preserving
+actions. It includes a one-input test by limiting
+measures and a structural criterion for contribution
+from an invariant family of normalized phase orbits.
+\end{abstract}
+
+\section{The result}
+
+Use three earlier drafts, with their own numbering.
+The short paper \moving\ treats moving Fourier labels,
+\adelic\ proves an adelic lift for countably many
+spectral cosets, and \notebook\ denotes the longer
+research notebook. Our use of \notebook\ is principally
+the tensor contraction in Theorem~114.2. All results
+are subject to independent verification. The
+application to an arbitrary probability-preserving
+action is Theorem~\ref{thm:storiginal}. In addition
+to the tensor result, it uses the canonical factor
+and alignment theorems of \notebook. For a structural
+one-input bound see Theorem~\ref{thm:stbound}.
+It uses a single spectral projection on a relative
+square after the changes of coordinates in the
+inverse theorem.
+
+Let $D=\mathbb Q_{>0}$ act by measure-preserving maps
+$T_q$ on a standard ergodic $\sigma$-finite space
+$(Y,\beta)$. Say a character $\xi$ of $D$ belongs to
+$\mathscr P$ if for some Dirichlet character $\chi$
+and real $t_0$ one has
+\[
+          \sum_p\frac{|\xi(p)-\chi(p)p^{it_0}|^2}{p}
+                                                    <\infty.
+\]
+Assume the spectral subspace for $\mathscr P$ has
+full support, meaning that the supports of its members
+cover the space modulo null sets. Write $W$ for the
+factor whose $L^2$ space is this subspace, and $C$
+for the factor given by the closed sum of the spectral
+subspaces of the cosets $\omega\mathscr P$. These
+factors are $\sigma$-finite for the projected measures.
+See Section~\ref{sec:sthom}.
+
+Average uniformly over $1\le n<m\le N$, and put
+\[
+   s=\frac{2mn}{m^2+n^2},\qquad
+   t=\frac{m^2-n^2}{m^2+n^2},\qquad l=s/t.
+\]
+Our tower hypothesis is the following version of
+stationarity in \notebook, Section~7. There is an
+increasing tower of factors from $W$ to $Y$ indexed
+by a countable ordinal, with joins at limits.
+At each successor of $V$, for each bounded $L^2$
+function $f$ of the successor and each $\epsilon>0$
+there are $k,M<\infty$ and approximations
+\begin{equation}\label{eq:stmodule}
+    \limsup_N\mathbb E_N\left\|
+      T_l f-\sum_{j=1}^k b_{N,l,j}\,F_{N,j}\right\|_2^2
+      <\epsilon,\qquad |b_{N,l,j}|,|F_{N,j}|\le M,
+\end{equation}
+where $b_{N,l,j}$ is $V$-measurable. Here and below
+$T_qf=f\circ T_q$. No restriction is imposed on
+the spectrum of the new layers. The hypothesis is
+automatic on a pretentious system, and Section~6
+gives the application to counting extensions.
+
+
+Put $L=\widehat{\mathbb Q}$ and use $e_r$ for
+evaluation at $r$. Take a measurable square cocycle
+$Z_q:Y\to L$, so $Z_{qu}=q^2Z_u+Z_q\circ T_u$.
+Write $(\partial B)_q=B\circ T_q-q^2B$. For bounded
+$L^2$ profiles $F_i$ and $r\in\mathbb Q^\times$ put
+\begin{equation}\label{eq:sttest}
+ I_{s,t,r}(F)=\int_Y e_r(Z_s+Z_t)
+                    (T_s F_1)(T_t F_2)F_3\,d\beta .
+\end{equation}
+
+\begin{theorem}\label{thm:stmain}
+Under the tower hypothesis the following are equivalent.
+\begin{enumerate}
+\item For some $r,F$ the upper limit of
+$\mathbb E_N |I_{s,t,r}(F)|^2$ is positive.
+\item For every $r\ne0$ there are $F$ for which
+$\limsup_N|\mathbb E_N I_{s,t,r}(F)|>0$.
+\item Up to a coboundary and a compact error as in
+\eqref{eq:stfinalrep}, $Z$ comes from an adelic
+square cocycle $\mathcal V$ on $W$ satisfying the
+equivariance of \adelic, Theorem~1.1, and the
+joint return condition \eqref{eq:stfinalret}.
+\end{enumerate}
+After removing the coboundary in the third assertion,
+the profiles in the second can be indicators of
+finite-measure sets on $W$.
+\end{theorem}
+
+This is a criterion for existence of three profiles,
+all free to vary. It does not decide the value for
+three given profiles or assert convergence. In
+particular a fixed support restriction on an individual
+Fourier label is a different question.
+
+Here is the notation for compact errors. Let
+$\mathbb A$ be the adeles, $\pi:\mathbb A\to L$ the
+quotient by diagonal $\mathbb Q$ as in \moving,
+and $F$ the primes admitting integer heights
+$h_p(T_qy)=h_p(y)+v_p(q)$. For constants
+$d_p\in\mathbb Z\cup\{+\infty\}$ on this list put
+\[
+        j_p(y)=2h_p(y)+d_p,\qquad
+        K^d_y=\prod_{p\in F}p^{j_p(y)}\mathbb Z_p
+\]
+with zero coordinates elsewhere, including the real
+place, and zero at depth $+\infty$. Call $d$
+admissible if almost surely the depths are eventually
+nonnegative and the primes with $j_p<2$ are sparse,
+meaning of finite reciprocal sum. Write $A_F^{(2)}$
+for the adeles with arbitrary real part, $x_p=0$
+off $F$, and $v_p(x_p)\ge2$ off a sparse set.
+Its image $\mathcal E_F$ is Borel and Haar null,
+and $\pi$ is injective on this group by \moving,
+Lemma~4.1. Write $\mathcal E$ for the image allowing
+all primes. Notice that $K^d_{T_qy}=q^2K^d_y$.
+The heights can be read on $W$ by conditional medians,
+as explained next.

@@ -1,4 +1,4 @@
-% Simplification worker, 2026-12-30 08:47 UTC.
+% Simplification worker, 2026-12-30 08:51 UTC.
 \section{Arbitrary choices from thin sets of logarithmic coefficients}
 \label{sec:sqrealvectorthin}
 
@@ -9,7 +9,7 @@ take
                   h(p)=c_p\log p+O(1)
 \]
 with arbitrary $c_p$ in a fixed compact set of Assouad dimension
-less than $1/5$. This includes the set of all $2^{-j}$ for
+less than $1/4$. This includes the set of all $2^{-j}$ for
 $j\ge0$ together with zero. There is again no restriction on
 the primes $5\bmod8$.
 
@@ -23,7 +23,7 @@ as $k\to\infty$, suppose
 \[
                  |h(p)-c_p\log p|\le C,\qquad c_p\in K_k .
 \]
-For fixed $C$ and $0\le d<1/5$ require
+For fixed $C$ and $0\le d<1/4$ require
 $\operatorname{diam}(K_k)\le2^{Ck}$ and, for every interval
 $I$ and $0<\epsilon<1$, that $K_k\cap I$ is covered by at most
 $C\epsilon^{-d}$ intervals of length $\epsilon |I|$.
@@ -48,8 +48,8 @@ interval of length $R_k/2^k$ contains all but weight $\eta$
 of the $c_p$. These quantities depend on $h$ and $\eta$,
 and $0\le\log_2 R_k\le (C+1)k$.
 
-Fix an integer $M$ with $(M-1)(1-d)>4Md$, using a common
-$d<1/5$ for the finite list. For large fixed $L$ set $Z=K L$
+Fix an integer $M$ with $M-1>4Md$, using a common
+$d<1/4$ for the finite list. For large fixed $L$ set $Z=K L$
 with a sufficiently large fixed integer $K$. There are arbitrarily
 large $n$ such that, simultaneously for each $h$, either
 $R_n\le 2^{MZ}$ or there are at least $L$ distinct earlier
@@ -64,3 +64,151 @@ after any fixed lower cutoff for $k$. There are
 $O(1+(C+1)N/Z)$ bins. The union of failures over the list
 therefore leaves arbitrarily many choices by taking $K$ large
 enough. Increase the lower cutoff on a subsequence.
+
+\emph{A pair of smaller prime factors.}
+Consider $R_n>2^{MZ}$. In each of the $L$ earlier shells
+of \eqref{eq:sqthinwidth}, choose disjoint sets of retained
+primes $U_k,V_k$, each of weight at least $\eta/4$, with
+their coefficients separated by at least $R_k/2^{k+1}$.
+Indeed the interval between the lower and upper quantiles of
+tail weight $\eta/4$ must have at least this length, by minimality
+and $R_k>1$. The total weight is bounded below for large $k$
+by the prime number theorem in progressions.
+
+At a cost $O_\eta(1/L)+o(1)$ in the original normalized count
+we can require each of $A(z),B(z)$ to have prime factors
+in both $U_k,V_k$ for at least one selected $k$, allowing
+different $k$ for the two forms. To see this for $A$, let $N_U$ count
+primes from $U$ dividing $A$ and consider $\sum_k N_{U_k}N_{V_k}$.
+In the independent residue model the expectation is
+$\gg\eta^2 L$ and the variance is $O(L)$ by disjointness,
+the bounded reciprocal masses and the root proportions
+$2/p-1/p^2$. Both moments transfer with error $o(1)$.
+Indeed each product involves at most four primes through
+$X^{2^{-10}}$ outside the fixed modulus, with normalized grid
+error $O_m(X^{4\cdot2^{-10}}/\sqrt Y)$ per tuple and at most
+$O(X^{4\cdot2^{-10}})$ tuples for each fixed $L$.
+Chebyshev's inequality proves the claim for $A$, and $B$ has
+the same root proportions.
+
+In both width cases discard inputs involving an exceptional
+prime of the hypothesis or outside the chosen interval for
+$R_n$ in the top shell $\mathcal P_n$, at cost $O_m(\eta)+o(1)$
+by norm lattice packing. Apply the Gaussian rotation argument
+of Section~\ref{sec:sqrealvectorprofiles} to the remaining
+inputs. In a fixed off-diagonal pair the large primes all lie
+in $\mathcal P_n$. In the large width case the extra divisibility
+condition now holds on each $d_i$, since the smaller primes
+avoid the fixed exceptional factors and the largest prime.
+Use the comparison with $q=1$ in that section.
+
+If $R_n\le 2^{MZ}$, the chosen interval gives a single logarithmic
+coefficient with bounded error $C+2^{MZ}$ at fixed $L$. The
+off-diagonal estimate for polynomial lists applies. Its proof
+uses the exceptional-prime assumption only to make the initial
+discard, already made here.
+
+\emph{Concentration in an earlier shell.}
+Suppose $R_n>2^{MZ}$ and put $H=2^{-MZ}R_n>1$.
+Cover the chosen interval intersected with $K_n$ by
+$O(2^{MdZ})$ intervals of length $H/2^n$. Use one coefficient
+per interval, giving log-linear profiles with error $O(H)$.
+The comparison is applied once to the union over the four
+choices, with the divisibility conditions on the $d_i$. It applies
+since at fixed $L$ the enlarged regions meet every line in
+boundedly many intervals, as in the polynomial case. In the
+model fix the choices of coefficients $c_i$. For $c=c_i$
+in each earlier shell at least one of $U_k,V_k$, denoted $E_k$, has
+$|c_p-c|\ge R_k/2^{k+2}$ throughout. Consequently for large $L$
+\[
+          |h(p)-c\log p|\gg R_k\ge 2^{(M-1)Z}H
+                                        \qquad(p\in E_k).
+\]
+
+Put $R=2^{-Z}R_n$ and $\epsilon=H/R=2^{-(M-1)Z}$.
+For any such choice the measure
+\[
+      \mu=\sum_{p\in E_k}\frac1p\,\delta_{(h(p)-c\log p)/R}
+\]
+satisfies, uniformly in $b$ and $\epsilon\le r\le1$,
+\begin{equation}\label{eq:sqthininterval}
+                       \mu([b-r,b+r])\ll r^{1-d}+o(1).
+\end{equation}
+For sufficiently small $r$, if nonempty then $|b|\gg1$,
+and the contributing $c_p$ lie in an interval about $c$
+of length $O(|b|R/2^k)$. Cover them by $O(r^{-d})$ intervals
+of length $O(r|b|R/2^k)$. Within any one, replacing $c_p$
+by a contributing representative costs $O(r|b|R)$ in
+the unscaled test. This also absorbs the additive error $C$
+since $rR\ge H>1$. The representative differs from $c$ by
+$\gg |b|R/2^k$. Thus $\log p$ lies in an interval of length
+$O(r2^k)$, of reciprocal mass $O(r)+o(1)$ uniformly by the
+prime number theorem, since $L$ is fixed as $k\to\infty$.
+For larger $r$ use bounded total mass. This proves
+\eqref{eq:sqthininterval}.
+
+\emph{Using the four angular weights together.}
+For each $i$ sum over the $L$ possible shells and write
+$d_i=pv_i$ with $p$ in the corresponding $E_k$ for $c_i$.
+Its model weight satisfies $\nu_i(pv_i)\le 2\nu_i(v_i)/p$
+by the split prime formula $r_i(p^j)=j+1$. Drop the cutoff
+on $pv_i$, retaining $v_i\le X$. For each fixed tuple of
+$v_i$ and shells this bounds the test by a constant times
+\[
+ \int \mathbf1_{\left|\sum_i a_i(\theta)x_i+B(y)\right|
+                          \le C_1\epsilon}
+                          W(y)\,dy\,\prod_i d\mu_i(x_i)
+\]
+under the four measures just constructed. Here $\theta=\arg y$,
+$C_1$ is fixed, and $B$ absorbs all other terms. Indeed after
+using the chosen log-linear profiles in \eqref{eq:sqprofiletest}
+and dividing by $R$, each marked prime enters only through
+$x_i=(h(p)-c_i\log p)/R$.
+
+This integral is $O_{C_1}(\epsilon)+o(1)$, uniformly in $B$.
+To see this, majorize the interval by a constant times a
+rescaled squared sinc function, with Fourier transform bounded
+by $O_{C_1}(\epsilon)$ and supported in $|t|\le1/\epsilon$.
+Take absolute values after the $x_i$ integrals. The frequencies
+$|t|\le1$ cost $O_{C_1}(\epsilon)$. For $1\le J\le1/\epsilon$,
+\eqref{eq:sqthininterval} gives for each $i$
+\[
+       \int_{|v|\le 4J}|\widehat\mu_i(v)|^2\,dv\ll J^d+o(1)
+\]
+by smooth majorization and summing dyadic distances from
+$1/J$ outwards against the rapidly decreasing kernel.
+On $J<|t|\le2J$ and the angular support, the map
+$(t,\theta)\mapsto(ta_1(\theta),ta_2(\theta))$ has bounded
+multiplicity and Jacobian $\gg J$, since $a_1+a_2=2$ and
+the angular derivative of $a_1$ is bounded away from zero.
+This uses the sector $0<n/m<1/4$. The same holds for
+$(a_3,a_4)$ with sum $-2$. Thus Cauchy--Schwarz gives
+\[
+   \int_{J<|t|\le2J}\int_{\arg\mathcal Y}
+           \prod_{i=1}^4|\widehat\mu_i(t a_i(\theta))|
+                      \,d\theta\,dt
+                               \ll J^{2d-1}+o(1).
+\]
+The dyadic sum is bounded since $d<1/2$, giving the claim
+after integration in the bounded radial variable.
+
+Summing over $v_i$ by bounded mass of $\nu_i$, over the shells,
+and over all four choices of coefficients gives model bound
+\[
+               O_{C_1}\big(L^4\,2^{(4Md-(M-1))Z}\big)+o(1).
+\]
+This tends to zero as $n\to\infty$ along the selected
+sequence and then $L\to\infty$.
+
+In detail, to reach any fixed precision first fix the classes,
+then take $\eta$ small and the Gaussian list sufficiently large.
+Fix the auxiliary valuation truncations for its finitely many
+off-diagonal pairs. All the leading constants and $C_1$ are
+then fixed independently of $L$. Take $L$ sufficiently large
+and then $n$ on the chosen sequence. The previous bounds and
+the square-root comparison give the required arbitrarily small
+mass simultaneously on the finitely many classes and tests.
+A diagonal choice gives \eqref{eq:sqprofilediscard} along
+unbounded scales and proves the theorem.
+\end{proof}
+

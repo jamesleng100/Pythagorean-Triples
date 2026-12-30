@@ -1,6 +1,6 @@
 # Files saved on 2026-12-30 UTC
 
-The 315 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
+The 332 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
 Each directory identifies the research role. The two retrospective notes concern the previous day.
 
 ## 02:00 UTC
@@ -330,7 +330,6 @@ Each directory identifies the research role. The two retrospective notes concern
 | 08:32:29 | [`lead/sparse-factor.tex`](lead/sparse-factor.tex) | 17536 |
 | 08:33:00 | [`simplification/squares-real-vector-endpoint-profiles.tex`](simplification/squares-real-vector-endpoint-profiles.tex) | 37702 |
 | 08:34:43 | [`verification/123-squares-profiles-audit.md`](verification/123-squares-profiles-audit.md) | 10136 |
-| 08:36:55 | [`simplification/README.md`](simplification/README.md) | 29620 |
 | 08:38:10 | [`verification/124-short-character.tex`](verification/124-short-character.tex) | 2274 |
 | 08:38:24 | [`lead/lift-slopes.tex`](lead/lift-slopes.tex) | 10980 |
 | 08:40:03 | [`lead/lift-centres.tex`](lead/lift-centres.tex) | 7107 |
@@ -351,5 +350,28 @@ Each directory identifies the research role. The two retrospective notes concern
 | 08:47:15 | [`lead/lift-126.tex`](lead/lift-126.tex) | 6087 |
 | 08:47:16 | [`lead/lift-127.tex`](lead/lift-127.tex) | 2615 |
 | 08:47:16 | [`lead/lift-intro.tex`](lead/lift-intro.tex) | 7582 |
-| 08:47:40 | [`simplification/squares-real-vector-thin.tex`](simplification/squares-real-vector-thin.tex) | 2888 |
+| 08:51:12 | [`simplification/squares-real-vector-thin.tex`](simplification/squares-real-vector-thin.tex) | 9833 |
+| 08:52:59 | [`lead/station-descent.tex`](lead/station-descent.tex) | 8936 |
+| 08:53:19 | [`verification/129-descended-witness.tex`](verification/129-descended-witness.tex) | 10245 |
+| 08:57:26 | [`verification/130-station-descent-audit.md`](verification/130-station-descent-audit.md) | 3869 |
+| 08:58:29 | [`verification/131-station-witness.tex`](verification/131-station-witness.tex) | 8695 |
+| 08:59:08 | [`lead/station-witness.tex`](lead/station-witness.tex) | 8696 |
+| 08:59:26 | [`simplification/README.md`](simplification/README.md) | 31385 |
+
+## 09:00 UTC
+
+| Last save | File | Bytes |
+| --- | --- | ---: |
+| 09:00:41 | [`lead/station-hom.tex`](lead/station-hom.tex) | 5137 |
+| 09:00:41 | [`lead/station-states.tex`](lead/station-states.tex) | 21541 |
+| 09:01:20 | [`verification/132-station-tower-audit.md`](verification/132-station-tower-audit.md) | 11752 |
+| 09:04:00 | [`simplification/squares-real-vector-thin-average.tex`](simplification/squares-real-vector-thin-average.tex) | 11055 |
+| 09:04:00 | [`simplification/squares-real-vector-thin-three.tex`](simplification/squares-real-vector-thin-three.tex) | 11911 |
+| 09:05:52 | [`verification/133-station-application-audit.md`](verification/133-station-application-audit.md) | 6041 |
+| 09:09:53 | [`lead/station-bound.tex`](lead/station-bound.tex) | 8870 |
+| 09:10:31 | [`lead/station-orbits.tex`](lead/station-orbits.tex) | 15105 |
+| 09:10:39 | [`lead/station-intro.tex`](lead/station-intro.tex) | 6981 |
+| 09:10:40 | [`lead/station-application.tex`](lead/station-application.tex) | 8980 |
+| 09:11:00 | [`verification/134-station-orbits-bound-audit.md`](verification/134-station-orbits-bound-audit.md) | 7920 |
+| 09:11:31 | [`verification/135-prime-three-residual.tex`](verification/135-prime-three-residual.tex) | 4524 |
 

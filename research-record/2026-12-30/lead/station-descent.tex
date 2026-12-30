@@ -1,0 +1,220 @@
+% 2026-12-30. Descent across a relatively independent square.
+\section{A descent lemma with infinitely many compact errors}
+\label{sec:stdescent}
+
+Here is the cohomological step in isolation. Suppose
+$Y$ is ergodic with a $\sigma$-finite factor $C$ and
+conditional probabilities $\beta_c$. Use the same
+symbol $T$ on both spaces. Relative powers over $C$
+use independent draws from $\beta_c$ with the given
+marginal on $C$. Write $y_i$ for the draws. Every
+integer height on $Y$ factors through $C$. Indeed the
+conditional lower median gives a height on $C$ and
+the difference is an invariant integer on $Y$.
+The same argument works with positive real heights
+transforming by square dilation, using a ratio in
+place of a difference.
+
+\begin{lemma}\label{lem:stdesc}
+Suppose the homogeneous kernel conclusion of
+\moving, Lemma~4.1, holds on the relative cube
+$Y^3_C$. Let $Z$ be a square cocycle on $Y$.
+On $Y^2_C$ suppose there is an equivariant probability
+kernel supported pointwise on a single coset of
+$\mathcal E_F$, with affine rule
+\[
+          z\longmapsto q^2z+Z_q(y_1)-Z_q(y_2).
+\]
+Then for a measurable $B:Y\to L$, a genuine $L$-valued
+square cocycle $V$ on $C$ and a single admissible $d$,
+\begin{equation}\label{eq:stdesc}
+     Z_q(y)-(\partial B)_q(y)-V_q(c)
+                 \in \pi K^d_{T_qc}\qquad(q\in D).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use the real median and nested prime balls of
+\adelic, Lemma~3.1, pointwise on the given kernel.
+They give a measurable centre $A_{12}=A(y_1,y_2)$
+with
+\begin{equation}\label{eq:stcentre}
+  A(T_qy_1,T_qy_2)-q^2A_{12}-Z_q(y_1)+Z_q(y_2)
+                                \in\pi K^{d_{12}}_{T_qc}.
+\end{equation}
+Here $d_{12}$ is invariant on the relative square.
+It need not be constant. It gives admissible depths
+at the sampled point $c$ almost surely. The dependence
+on the pair is the main issue.
+
+On the relative cube put $D_{123}=A_{12}+A_{23}-A_{13}$.
+The point mass there convolved with Haar probability on
+$\pi K^{\min(d_{12},d_{23},d_{13})}_c$ is homogeneous.
+It is supported pointwise on a Haar null set. Thus
+$D_{123}\in\mathcal E_F$ by hypothesis, and we write
+$D_{123}=\pi(H_{123})$ with $H_{123}\in A_F^{(2)}$.
+This lift is unique. In particular
+\begin{equation}\label{eq:stclosed}
+          H_{123}-H_{124}=H_{234}-H_{134}.
+\end{equation}
+Under simultaneous translation $H_{123}$ transforms
+by square dilation up to the sum of the three error
+lattices at the destination. All these identities hold
+also with the indices permuted, by the conditional
+product law.
+
+\subsection*{The prime coordinates}
+
+Put $\epsilon=10^{-3}$. For $p\in F$ put
+\[
+ t_{123,p}=\min\{d_{12,p},d_{23,p},d_{13,p},
+                   v_p(H_{123,p})-2h_p(c)\}.
+\]
+This is invariant since the three compact errors have
+the indicated lower bounds. For every invariant event
+on a relative power, its conditional probability given
+any single $y_i$ is constant by ergodicity. Thus the
+law of $t_{123}$ given $y_i$ is a common probability
+law, also independent of $c$. Use this law to put
+\[
+     d_p=\sup\{m\in\mathbb Z:\Pr(t_{123,p}<m)\le\epsilon\}.
+\]
+Then $d$ is admissible by the quantile lemma of
+\adelic, Section~6. Indeed $2h_p(c)+t_{123,p}$ obeys
+both tail conditions at almost every sampled triple,
+and the law of $t_{123}$ is independent of $c$.
+The event $t_{123,p}<d_p$ has probability at most
+$\epsilon$ even conditionally on any one vertex.
+
+Fix $p$ and write $\equiv$ for congruence modulo
+$p^{2h_p(c)+d_p}\mathbb Z_p$, with equality at infinite
+depth. For almost every fixed pair $y_1,y_2$ and fresh
+independent $y_3,y_4$ we have
+\[
+                  H_{123,p}\equiv H_{124,p}
+\]
+with probability at least $1-2\epsilon$, by
+\eqref{eq:stclosed} and the two estimates conditioned
+on $y_1$ and $y_2$. Thus there is a unique class
+of probability at least $1-2\epsilon$ in the law of
+$H_{123,p}$ over $y_3$. Take a measurable representative
+$b_{12,p}$ of this class. For instance sample a sequence
+of trials and accept the first with agreement probability
+above $0.99$, using a typical fixed sequence of random
+seeds. These representatives belong jointly to the
+finite part of $A_F^{(2)}$ almost surely. Indeed for
+almost every pair the depths of $H_{123,p}$ themselves
+satisfy both tail conditions almost surely in the last
+variable. Their lower $\epsilon$ quantiles still do,
+by the same argument as for $d$. Each representative
+has depth at least the minimum of this quantile and
+$2h_p(c)+d_p$, by intersection of the high-probability
+events.
+
+For fixed $y_1,y_2,y_3$ choose a fourth point giving
+all three majority classes in $H_{124,p},H_{234,p}$
+and $H_{134,p}$. Equation~\eqref{eq:stclosed} gives
+\[
+           H_{123,p}\equiv b_{12,p}+b_{23,p}-b_{13,p}.
+\]
+The change to $A_{12}$ by subtracting $\pi(b_{12})$
+also makes \eqref{eq:stcentre} valid at this coordinate
+with the \emph{uniform} bound $d_p$. Indeed use a
+third point giving the majority both before and after
+translation and with $d_{13,p},d_{23,p}\ge d_p$.
+The failure probabilities add to less than one because
+each of the latter tests fixes only one vertex. In the
+difference of the two $H_{123}$ values, the only
+remaining error modulo the arrival lattice is precisely
+the edge error in \eqref{eq:stcentre} for $12$.
+This argument is separate at each prime and each
+rational time. It requires no simultaneous good draw.
+
+
+\subsection*{The real coordinate}
+
+The real part of $H$ transforms exactly by square
+dilation. If nonzero on a set of positive measure, the
+conditional law of its absolute value given $c$, restricted
+to positive values and normalized, has a positive finite
+median $a(c)$ with $a(T_qc)=q^2a(c)$. Here the mass
+of the positive part is an invariant constant by
+ergodicity. Put $R_{123}=H_{123,\infty}/a(c)$. This
+real function is invariant and satisfies
+\eqref{eq:stclosed}. Choose $M<\infty$ so that
+$|R_{123}|\le M$ with probability at least $1-\epsilon$
+given any one vertex, using ergodicity again.
+
+Let $m_{12}$ be the lower median of $R_{123}$ over
+$y_3$, an invariant function. By \eqref{eq:stclosed}
+two independent draws given $y_1,y_2$ differ by at most
+$2M$ with probability at least $1-2\epsilon$. Thus an
+interval of radius $2M$ carries probability above $0.99$,
+and the interval of radius $4M$ about the median does
+also. Use a simultaneous choice of $y_4$ as above.
+Then
+\[
+   |R'_{123}|\le12M,\qquad
+   R'_{123}=R_{123}-m_{12}-m_{23}+m_{13}.
+\]
+The function $R'$ still satisfies \eqref{eq:stclosed}.
+Integrating this identity in $y_4$ shows that
+\[
+ b_{12,\infty}=a(c)\left(m_{12}
+            +\int R'_{123}\,d\beta_c(y_3)\right)
+\]
+transforms by square dilation and has triangle
+difference exactly $H_{123,\infty}$. If the real
+part was zero take $b_{12,\infty}=0$.
+
+\subsection*{Obtaining an actual cocycle}
+
+Replace $A$ by $A-\pi(b)$. Its triangle difference
+belongs to $\pi K^d_c$ and \eqref{eq:stcentre} now
+holds with $d$ throughout. Fix a typical third point
+measurably in each fibre by a common random seed.
+The triangle identity with that point gives
+\[
+             A_{12}\equiv B(y_1)-B(y_2)
+                                      \pmod{\pi K^d_c}
+\]
+for a measurable $B$ on $Y$. It follows that
+$Z_q-(\partial B)_q$ is constant on each fibre modulo
+$\pi K^d_{T_qc}$. Select representatives $U_q(c)$
+by a typical seed. These satisfy the cocycle identity
+modulo the arrival lattice.
+
+If some $t\ne1$ fixes almost every $c$, compare $qt$
+and $tq$ to get
+\[
+       (1-t^2)U_q(c)\equiv U_t(T_qc)-q^2U_t(c)
+                                   \pmod{\pi K^d_{T_qc}}.
+\]
+Thus one may use $V=\partial(U_t/(1-t^2))$, enlarging
+the lattice by taking its sum with $(1-t^2)^{-1}$ times
+itself. Only finitely many depths change.
+
+Otherwise the action on $C$ is free on an invariant
+conull Borel set, since each fixed set is invariant.
+Choose Borel models there with all the countably many
+identities imposed. By
+\href{https://sites.math.unt.edu/~sgao/pub/paper30.pdf\#page=62}{Gao
+and Jackson, Corollary~8.2}, the orbit relation is an
+increasing union of finite Borel equivalence relations.
+The quotient transport from $c$ to $T_qc$ is the map
+$z\mapsto q^2z+U_q(c)$ between the respective quotients
+of $L$ by the lattices. Lift these transports compatibly
+along the increasing union. Starting with singleton
+classes, on amalgamating finitely many old classes
+choose one root in each and a common root among them.
+From the common root to each of the other roots use
+the actual affine map on $L$ given by the representative
+$U_q$ at the unique connecting time. Extend to all pairs
+by composition with these maps, their inverses and the
+old transports. This preserves every old transport and
+lifts the prescribed quotient maps by their composition
+law. The choices are Borel by ordering each finite class
+in a fixed Borel order, enumerating the rational times.
+The consistent union gives genuine affine transports
+whose translations $V_q(c)$ give \eqref{eq:stdesc}.
+\end{proof}

@@ -1,0 +1,216 @@
+% 2026-12-30. Removing the sampled phase by a relative square.
+\section{A one-input seminorm on a relative square}
+\label{sec:stbound}
+
+The exact individual test in Theorem~\ref{thm:storiginal}
+uses limiting sample measures. We now give a structural
+upper bound for the same scalar problem. Once the
+representation is chosen, testing an input uses just
+one spectral projection on a relative square.
+
+In Section~\ref{sec:storbits} retain the largest
+invariant part on which \eqref{eq:stfinalrep} is possible
+for $U$ with the stated equivariance, without imposing
+\eqref{eq:stfinalret}. The selection is the same as in
+Corollary~\ref{cor:stgeneral}, adding the requirement
+$K^d_y\supset K^a_y$. Its complement contributes zero
+in scalar mean square by Theorem~\ref{thm:storiginal}.
+As an option we may also discard the largest invariant
+domain on which the return criterion fails. Such a
+largest domain exists by the positive coset mass
+argument of Corollary~\ref{cor:stfourier}, or by
+countable unions and approximation of the profiles
+in $L^2$. All spaces below are restricted to the
+retained part.
+
+Form a compact extension $\widetilde Y$ of $Y$ by
+the groups
+\[
+             D_y=\pi K^d_y/H_y,\qquad
+             \widetilde T_q(y,u)=(T_q y,q^2u+R_q(y)),
+\]
+with Haar probability on each fibre. Here
+$R_q(y)=U_q(y)-(\partial B)_q(y)-\pi\mathcal V_q(w)$
+is read in $D_{T_q y}$, using \eqref{eq:storbitquot}.
+It satisfies the exact square cocycle law there.
+Write $\widetilde\beta_w$ for the conditional
+probability on $\widetilde Y$ over $W$. Fix any
+$r\ne0$. For $f$ in slot $i$ set
+\begin{equation}\label{eq:stsharp}
+        G_i(y,u)=k(y)^{-1/6}P_{i,r}f(y)
+                          e_{\epsilon_i r}\big(B(y)+u\big).
+\end{equation}
+The expression is zero where $r\notin I_y$, so the
+character is well defined. The map contracts $L^2$
+and the supremum norm. Taking the exponent $-1/6$
+at each slot distributes $k^{-1/2}$ equally.
+
+Use the relative square
+$\mathcal R=\widetilde Y\times_W\widetilde Y$,
+and let $\Pi$ denote spectral projection there onto
+$\mathscr P$. View this space of functions as fields
+of Hilbert--Schmidt operators on
+$\mathcal H_w=L^2(\widetilde\beta_w)$. The projection
+acts fibrewise, written $\Pi_w$, since the spectral
+space is a module over $W$ by the cell criterion.
+For $F\in L^2(\widetilde Y)$ put
+\begin{equation}\label{eq:stsnorm}
+     \|F\|_{\Box}^2=
+       \int_W\|\Pi_w(F_w\otimes\overline{F_w})\|_{\rm op}
+                                                    \,d\beta_W(w).
+\end{equation}
+Here $F_w$ denotes its conditional section. One may
+use the fibre formula even when the relative tensor
+square is only locally square-integrable on a
+measurable exhaustion.
+
+\begin{theorem}\label{thm:stbound}
+The expression \eqref{eq:stsnorm} defines a seminorm
+bounded by $\|F\|_2$. For any probability-preserving
+action as in Theorem~\ref{thm:storiginal}, any
+$|f_i|\le1$, and the three profiles \eqref{eq:stsharp},
+\begin{equation}\label{eq:stineq}
+ \limsup_N(\mathbb E_N|C_{m,n}(f)|^2)^{1/2}
+                     \le\min_i\|G_i\|_{\Box}.
+\end{equation}
+If the left hand side is $\delta>0$, in each slot
+there is a measurable field of finite-rank orthogonal
+projections $E(w)$ in the range of $\Pi_w$ with
+\[
+       \int_W\frac{\|E(w)G_{i,w}\|^2}{\operatorname{rank}E(w)}
+                  \,d\beta_W(w)\ \ge\ \delta^2 ,
+\]
+reading $0/0$ as zero. At the cost of any positive
+loss one can require bounded rank and finite-measure
+support, so the field itself has pretentious spectrum
+on $\mathcal R$.
+\end{theorem}
+
+
+\begin{proof}
+The range of $\Pi_w$ is almost surely a closed
+Hilbert--Schmidt $*$-algebra by the calculus of
+Section~\ref{sec:ststates}. Indeed bounded
+Hilbert--Schmidt sections are closed under adjoints
+and products by the cell test. Use a countable dense
+family cut at bounded norms, and continuity of
+multiplication in Hilbert--Schmidt norm. Projection
+onto such an algebra preserves positivity. For a
+positive input the output is self-adjoint, and its
+negative part belongs to the same algebra by spectral
+cutoffs. The inner product with that part equals
+the negative of its squared norm and also equals the
+inner product of the positive input with it, hence
+vanishes.
+
+Suppress $w$ temporarily. For any vector $v$ the
+positive compact operator $P=\Pi_w(v\otimes\bar v)$
+has
+\begin{equation}\label{eq:stsup}
+ \|P\|_{\rm op}=
+     \sup_E \frac{\|Ev\|^2}{\operatorname{rank} E},
+\end{equation}
+where $E$ runs over the finite-rank projections in
+the algebra including zero. Indeed
+$\|Ev\|^2=\operatorname{Tr}(EP)$ by orthogonal
+projection. For $P\ne0$ the top eigenspace projection
+attains equality and belongs to the algebra by
+functional calculus. It is measurable as a field,
+for example by powers after dividing by the norm.
+Thus the square root in \eqref{eq:stsup} is a seminorm
+bounded by $\|v\|$. Minkowski proves the corresponding
+global assertion. Truncating the maximizing field
+at bounded ranks and over a finite-measure exhaustion
+gives the last assertion once we prove \eqref{eq:stineq}.
+
+We record the unweighted fact needed on $\mathcal R$.
+For three bounded $L^2$ tests $A_i$ there, the signed
+average changes by $o(1)$ when replacing \emph{just
+one} $A_i$ by $\Pi A_i$. To see this, $\mathcal R$
+has full pretentious support by pullback from $W$ and
+satisfies the tower hypothesis. Indeed one may first
+adjoin the two towers of $Y$ over $W$, using the
+marginal bounds for \eqref{eq:stmodule} and bounded
+products with tests from the layers already present.
+Then adjoin the compact coordinates. For each prime
+with nontrivial quotient, dividing by the lower
+power in the lattice identifies the fibre with
+$\mathbb Z_p/p^j\mathbb Z_p$, where $j$ is invariant
+and may be infinite. Under translation its linear
+part is multiplication by the square of the unit
+part of $q$. On cylinder functions of finitely many
+digits the action permutes finitely many possibilities
+with coefficients measurable on the preceding layer.
+One may use the first $n$ digits with missing digits
+set to zero on shorter quotients. Localize over sets
+of finite measure in $W$ and use density. If the
+pretentious factor on $\mathcal R$ exceeds $W$,
+join it to every layer. The approximations persist
+by bounded products with functions of that factor
+and exhaustion. This proves the tower assertion.
+Proposition~\ref{prop:ststates} gives the unweighted
+fact in the ergodic case since projecting all three
+tests gives the same result either way. In general
+disintegrate as in Corollary~\ref{cor:stgeneral}
+and use the product of two component norms for
+domination.
+
+By \eqref{eq:storbitapprox} we may use instead of
+$C_{m,n}(f)$ the integral
+\begin{equation}\label{eq:stcorrected}
+ \int_W e_r\big(\pi(\mathcal V_s+\mathcal V_t)(w)\big)
+       \int \prod_{i=1}^3
+             G_i(\widetilde T_{d_i}x)\,d\widetilde\beta_w(x)
+                                               \,d\beta_W(w),
+    \qquad (d_1,d_2,d_3)=(s,t,1).
+\end{equation}
+Indeed $u$ cancels by $s^2+t^2=1$. The transfer
+contributes $B(T_s y)+B(T_t y)-B(y)$ and the
+remaining compact translations give $R_s+R_t$.
+This recovers the required phase wherever all
+three profiles are supported.
+
+
+Fix slot $i$ and write $j,h$ for its partners.
+Let $a(w)=\|G_{j,w}\|_2$, so $\|a\|_2\le1$.
+Discard the part $a(T_{d_j}w)<\eta$ in
+\eqref{eq:stcorrected}. Its absolute contribution
+is at most $\|G_j\mathbf1_{a<\eta}\|_2$ by the
+other $L^2$ and supremum bounds, uniformly in the
+sample. This tends to zero by dominated convergence.
+Put $G'_j=\mathbf1_{a\ge\eta}G_j/a$ with zero
+where $a=0$. By Cauchy--Schwarz against
+$a(T_{d_j}w)$ the squared modulus of the remaining
+integral is at most
+\[
+   \int_W\left|\int
+            (\widetilde T_{d_i}G_i)
+            (\widetilde T_{d_j}G'_j)
+            (\widetilde T_{d_h}G_h)\,d\widetilde\beta_w
+                                                \right|^2
+                                                   d\beta_W(w).
+\]
+Its average is the unweighted signed test on
+$\mathcal R$ with the three corresponding tensor
+squares, bounded and in $L^2$ for fixed $\eta$.
+Thus up to $o(1)$ we may replace only the first
+indicated tensor square by
+$\Pi(G_i\otimes_W\overline{G_i})$.
+
+For each sample and $w$ the resulting integrand is
+a quadratic form of the transported operator from
+$T_{d_i}w$ on the conjugate of
+$(\widetilde T_{d_j}G'_j)(\widetilde T_{d_h}G_h)$.
+This vector has conditional norm at most one by
+the normalization and the bound on $G_h$.
+Integration therefore costs at most
+$\|G_i\|_{\Box}^2$ by invariance of $\beta_W$.
+Letting $\eta\downarrow0$ proves \eqref{eq:stineq}.
+\end{proof}
+
+In particular after \eqref{eq:stsharp} only the
+ranges of the pretentious projection fields over
+$W$ are needed. The proof concerns one successor
+of $W$ on the compact extension. It does not assert
+that all the vectors in that successor contribute.
+

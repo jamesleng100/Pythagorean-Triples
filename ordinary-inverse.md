@@ -1,6 +1,24 @@
 # An inverse theorem for the ordinary Pythagorean average
 
-**Research draft, 30 December 2026.** These are proposed results from two short papers and the [full manuscript](pythagorean-triples.pdf). The [work log](work-log.md) records internal checks. Independent verification is still needed. The [short finite-colour proof](finite-colours.pdf) uses a different, weighted average and does not rely on these new claims.
+**Research draft, 30 December 2026.** These are proposed results from three short papers and the [full manuscript](pythagorean-triples.pdf). The [work log](work-log.md) records internal checks. Independent verification is still needed. The [short finite-colour proof](finite-colours.pdf) uses a different, weighted average and does not rely on these new claims.
+
+## Descent and a one-input bound for arbitrary actions
+
+The [new draft](stationary-descent.pdf) and [source](stationary-descent.tex) propose three different conclusions. The companion notes below supply two inputs. The general case also depends on the canonical quadratic model in [Theorems 84.1](sections/universal-power.tex) and [101.1](sections/ordinary-characteristic.tex), the [alignment theorem](sections/partial-division.tex) and the [tensor contraction in Theorem 114.2](sections/scalar-infinite.tex). These dependencies matter for checking the claim.
+
+* **Theorem 7.1 on page 18** gives an exact test for one function against all bounded partners, for the signed scalar average and for scalar mean square. Project the density in (16) to the two opposite states. For mean square retain the limiting sample measure as a parameter. For the signed average integrate it out first. The two seminorms at the end of §7 have exactly the respective null spaces. They require limiting phase laws.
+* **Theorems 1.1 and 7.1** give a structural criterion for an invariant family of normalized phase orbits to contribute. The translation must come, up to a change of coordinates and a compact error, from an adelic square cocycle on the pretentious factor with the equivariance and joint return of (8)–(9). A signed test exists at each prescribed rational frequency, with the three profiles allowed to vary. The restriction to an invariant family matters.
+* **Theorem 8.1 on page 20** gives a structural upper bound on an individual function. After the correction (17) write $G_i$ for its coefficient on a compact extension over the pretentious factor $W$. Let $\Pi$ be spectral projection onto the pretentious characters on the relative square of this extension over $W$. For $|f_i|\le1$ the proposed bound is
+
+$$
+ \limsup_N\mathbb E_N |C_{m,n}(f)|^2
+ \le \min_i\int_W
+   \|\Pi_w(G_{i,w}\otimes\overline{G_{i,w}})\|_{\mathrm{op}}\,d\beta_W(w).
+$$
+
+Here $\Pi_w$ acts on Hilbert–Schmidt operators on a conditional fibre. A scalar correlation of root mean square $\delta$ forces a finite-dimensional projection with integrated squared mass divided by its rank at least $\delta^2$ in each position. The converse for this structural bound is open. Neither these tests nor the earlier conditional inverse theorem assert convergence.
+
+The new step in the proof is to compare independent copies above a spectral factor. Four points give one uniform compact error across all times, even with infinitely many prime heights. Conditioning on the base, then squaring the corrected product, eliminates the remaining adelic translation from the upper bound.
 
 ## Moving Fourier labels and a conditional square
 

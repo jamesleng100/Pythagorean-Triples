@@ -1,0 +1,250 @@
+% Simplification worker, 2026-12-30 09:03 UTC.
+\section{Arbitrary choices from thin sets of logarithmic coefficients}
+\label{sec:sqrealvectorthinaverage}
+
+\begin{theorem}\label{thm:sqrealvectorthinaverage}
+The simultaneous escape conclusion of
+Theorem~\ref{thm:sqrealvectorprofiles} also holds under
+the following replacement for its profile hypotheses.
+Put $\mathcal P_k=\{p\in S:2^{k-1}<\log p\le2^k\}$.
+For each tested $h$ assume that, apart from primes of
+reciprocal sum $o(1)$ in $\mathcal P_k$ as $k\to\infty$,
+\[
+               |h(p)-c_p\log p|\le C,\qquad c_p\in K_k .
+\]
+For fixed $C$ and $0\le d'\le d$ with $2d+d'<1$, require
+$\operatorname{diam}(K_k)\le2^{Ck}$ and, for every interval
+$I$ and $0<\epsilon<1$, that $K_k\cap I$ is covered by at most
+$C\epsilon^{-d}$ intervals of length $\epsilon |I|$.
+For the coefficients at $p\equiv1\bmod8$ require this
+covering bound with exponent $d'$.
+As before the hypothesis is unnecessary for indices satisfying
+the square condition on $S$ or \eqref{eq:sqdensitydiscard}
+on every fixed class.
+\end{theorem}
+
+Thus one can take arbitrary choices from any fixed compact
+set of Assouad dimension less than $1/3$. The dimension
+on $7\bmod8$ may approach $1/2$ when the coefficients on
+$1\bmod8$ form bounded lists. There is no restriction
+at the primes $5\bmod8$.
+
+\begin{proof}
+\emph{The three cofactors.}
+Arrange the classes, weight and forcing of \eqref{eq:sqdensityforce}
+as in Section~\ref{sec:sqrealvectorprofiles}. In
+Theorem~\ref{thm:sqthreelarge} we may require also that the
+largest prime of $C(z)$ is $1\bmod8$. Indeed restrict the
+conditioning primes to this progression. The mass in
+\eqref{eq:sqthreeprob} is halved asymptotically, and the upper
+bounds proving \eqref{eq:sqthreehalf} and
+\eqref{eq:sqthreestrip} apply unchanged to this shorter list.
+Denote the event of \eqref{eq:sqthreelarge} with this
+additional restriction by $\mathcal B'$, using constants
+$\delta,c>0$ for this version.
+
+It suffices to prove \eqref{eq:sqprofilediscard} on this event at
+arbitrarily large common $X=\exp(2^n)$ for all $h$
+failing the square condition on $S$ and every class of
+the fixed list. Use $T=\log X$ and $Y=e^\lambda$ with
+$T/2\le\lambda\le T$, averaging uniformly in $\lambda$.
+Again take primitive inputs, treating fixed
+common factors as there. Use the same cofactor comparison
+at $q=1$, now with the original three $Q_i$, their prime
+sets $S,S,S_3$ and weights $a,2-a,-2$, where $a=s^2$.
+In fact in $Q_i=e_i d_i p_i$ we have $p_i>Y^\delta$
+and $\prod_i d_i<Y^{1-\delta}$, and all three $p_i$ belong
+to $S$, with $p_3$ in $S'=S\cap S_3$. The $e_i$ are
+fixed in the class. In that comparison replace $T^{-4}$
+by $T^{-3}$ in the sieve product, using $r_3=1*\chi_4$
+for the nonprincipal character modulo 4. The root lines
+are again disjoint outside the exceptional primes, and
+the lattice error proof uses the same exponent with
+$6\sigma<\delta/2$. Thus the count is bounded by a
+fixed constant times the square root of the model mass
+plus $o(1)$, with independent $\nu_i(d_i)$ and $y$ of
+density $W$. Here and below the model tests are upper
+bounds on the event after the large prime conditions
+have been used in the comparison.
+
+\emph{Finding comparable widths.}
+Fix $j_0$ with $2^{-j_0}<\delta/2$. For small fixed
+$\eta>0$ retain the nonexceptional primes with chosen
+$c_p$ in each $\mathcal P_k$. Define $R_k\ge1$ minimally
+so an interval of length $R_k/2^k$ contains all but
+weight $\eta$ of their coefficients, using weights $1/p$.
+These depend on $h$ and $\eta$, with $R_k\le2^{(C+1)k}$.
+
+We can assume $d>0$. Choose a fixed integer $M$ with
+$M(1-2d-d')>1$, valid for the entire finite list.
+For large fixed $L$
+put $Z=K L$ with $K$ a sufficiently large
+fixed integer. There are arbitrarily large $n$ such
+that for every $h$, writing
+$R_*=\max_{n-j_0\le k\le n}R_k$,
+there are $L$ earlier shells $k\le n-j_0-10$ tending
+to infinity with
+\begin{equation}\label{eq:sqthinavgwidth}
+                              R_k\ge 2^{-Z}R_* .
+\end{equation}
+Indeed bin the logarithms to base two in intervals
+of length $Z$. Start above any fixed lower cutoff.
+A bad $n$ requires a maximizing index among the first
+$L+j_0+10$ visits to its bin. There are $O(1+(C+1)N/Z)$
+bins through $n\le N$, and each index accounts for at most
+$j_0+1$ values of $n$. Sum over the fixed lists and take
+$K$ large, then increase the lower cutoff on a subsequence.
+
+\emph{The largest primes.}
+Discard any input where a $p_i$ is exceptional or outside
+the chosen interval of its shell. This costs $O_m(\eta)+o(1)$
+by norm lattice packing, since there are boundedly many shells.
+Put $H=\max(1,2^{-MZ}R_*)$. For each slot and shell take
+a maximal $H/2^k$-separated set among the remaining coefficients,
+using only $p\in S'$ for slot 3. This gives log-linear
+profiles with error $O(H)$ and list sizes bounded by
+$O((1+R_*/H)^d)$ and $O((1+R_*/H)^{d'})$
+respectively, summed over the shells. Apply the comparison
+once to the union over all three choices. For fixed $L$
+the enlarged regions meet any line in boundedly many
+intervals, by the polynomial argument of
+Section~\ref{sec:sqrealvectorprofiles}. At fixed choices
+$c_i$ the model test is
+\begin{equation}\label{eq:sqthinavgtest}
+  \left|\sum_i a_i(y)
+       \left[h(e_i d_i)+c_i\log\frac{YQ_i(y)}{e_i d_i}\right]\right|
+                                                       \le C_1 H .
+\end{equation}
+
+If $R_*\le 2^{MZ}$, then $H=1$ and this has model mass
+$o(1)$ for each of the boundedly many choices.
+Indeed for fixed $y,d_2,d_3$ the test restricts
+$h(d_1)-c_1\log d_1$ to an interval of fixed length.
+Its $\nu_1$ mass tends to zero uniformly in slope and
+centre. Otherwise discard $d_1<X^\xi$ at small fixed cost
+$O(\xi)$, then use a squared sinc majorant. For a set of
+$u$ of measure bounded below in a fixed compact interval,
+\eqref{eq:sqprofilepret} applies with $t=c_1 u$ and
+trivial character. Integrate the resulting bound as in
+Lemma~\ref{lem:sqdensitymiddle}, using the uniform lower
+bound for $\int |1-e(ux)|^2\,du$ over sets of the stated
+size by a constant times $\min(1,x^2)$. Indeed for $|x|$
+bounded below the set where $\|ux\|_{\mathbb R/\mathbb Z}$
+is smaller than $\rho$ has measure $O(\rho)$ on the fixed
+interval, and at zero use the quadratic expansion.
+This upper bounds
+\[
+               \sum_{p\in S,\ p\le X^\theta}
+                      \frac{\min(1,|h(p)-c_1\log p|^2)}p
+\]
+uniformly for some fixed $\theta>0$. The slopes are then
+bounded by comparison on a fixed initial set of reciprocal
+sum larger than the bound. Taking a convergent subsequence
+contradicts failure of the square condition.
+
+\emph{The smaller prime factors.}
+Assume now $R_*>2^{MZ}$. Set
+\[
+ R=2^{-Z}R_*,\qquad \epsilon=H/R_*=2^{-MZ}.
+\]
+In each of the $L$ earlier shells for $h$, select disjoint
+sets $U_k,V_k$ of retained primes in $S$, each of
+weight at least $\eta/4$, with coefficients separated by at
+least $R/2^{k+1}$. Indeed use the lower and upper
+quantiles of tail weight $\eta/4$, minimality of the
+width and \eqref{eq:sqthinavgwidth}. The total weight in
+this support is bounded below by the prime number
+theorem in progressions.
+
+At cost $O_\eta(1/L)+o(1)$ in the original count require
+that $Q_1$ has prime factors in both
+$U_k,V_k$ for at least one selected $k$. Let $N_U$ count
+prime divisors in $U$. In the independent residue model
+$\sum_k N_{U_k}N_{V_k}$ has mean $\gg\eta^2 L$ and
+variance $O(L)$ by disjointness, bounded reciprocal masses
+and the root proportions $2/p-1/p^2$. Both moments
+transfer with error $o(1)$ since each product involves at
+most four primes through $X^{2^{-10}}$ outside the fixed
+modulus, with normalized grid error
+$O_m(X^{4\cdot2^{-10}}/\sqrt Y)$ per tuple and at most
+$O(X^{4\cdot2^{-10}})$ tuples. Use Chebyshev's inequality.
+This condition transfers to $d_1$, since the marked
+primes are smaller than $Y^\delta$.
+
+For each $c_1$ in \eqref{eq:sqthinavgtest} at least one
+of $U_k,V_k$, denoted $E_k$, satisfies
+$|c_p-c_1|\ge R/2^{k+2}$ throughout. Thus for
+\[
+          \mu=\sum_{p\in E_k}
+                    \frac1p\,\delta_{(h(p)-c_1\log p)/R}
+\]
+we have uniformly in $u$ and $H/R\le r\le1$
+\begin{equation}\label{eq:sqthinavginterval}
+                    \mu([u-r,u+r])\ll r^{1-d}+o(1).
+\end{equation}
+Indeed for sufficiently small $r$ if nonempty then
+$|u|\gg1$, since the signed error in $h(p)$ is $O(1)$.
+The contributing $c_p$ lie in an interval about $c_1$
+of length $O(|u|R/2^k)$. Cover them by $O(r^{-d})$
+intervals of length $O(r|u|R/2^k)$. Within any one,
+replace $c_p$ by a contributing representative, at cost
+$O(r|u|R)$ in the unscaled test. The representative
+differs from $c_1$ by $\gg |u|R/2^k$. Thus $\log p$
+lies in an interval of length $O(r2^k)$ and reciprocal
+mass $O(r)+o(1)$ by the prime number theorem. Summation
+gives the claim, with bounded total mass covering larger
+$r$.
+
+\emph{Averaging over scales and angles.}
+Sum over the $L$ possible shells and write $d_1=pv$
+with $p\in E_k$. Its model weight satisfies
+$\nu_1(pv)\le 2\nu_1(v)/p$ by the split prime formula
+$r_1(p^j)=j+1$. Drop the cutoff on $pv$, keeping $v\le X$.
+At fixed $y,v,d_2,d_3$ the model test becomes
+\[
+       |aR x+F+\lambda D(a)|\le C_1 H,\qquad
+       D(a)=a(c_1-c_3)+(2-a)(c_2-c_3),
+\]
+where $x$ is distributed by $\mu$ and $F$ is independent
+of $x,\lambda$. Put $u=T|D(a)|/R_*$. The allowed
+fraction of scales for each $x$ is $O(\epsilon/(\epsilon+u))$.
+The possible $x$ lie in an interval of length
+$O(2^Z(\epsilon+u))$. Thus \eqref{eq:sqthinavginterval}
+and bounded total mass give the joint bound
+\[
+           O\big(\epsilon\,2^{(1-d)Z}(\epsilon+u)^{-d}\big)+o(1).
+\]
+
+Set $r=\max(\epsilon,\min(1,T\max_i|c_i-c_3|/R_*))$.
+Integration in $y$ gives
+\[
+             O\big(\epsilon\,2^{(1-d)Z} r^{-d}\big)+o(1).
+\]
+Indeed $a=1+\sin(4\arg y)$ has bounded density on the
+sector and $D$ is affine with values $2(c_2-c_3),2(c_1-c_3)$
+at 0,2. The negative power $-d$ of any such affine function
+normalized by the larger of these two absolute values has
+bounded integral on $[0,2]$, since $d<1$. Use the trivial
+bound when $r=\epsilon$.
+
+For each fixed $c_3$, on a dyadic range $r\asymp r_0$
+there are $O((r_0/\epsilon)^{2d})$ endpoint pairs.
+For $r_0$ bounded below this uses the global list sizes.
+Otherwise the coefficients are within $O(r_0R_*/T)$ of
+$c_3$ and we use the covering hypothesis and the separation
+of the lists on each shell. Summing the resulting geometric
+series and allowing $O(\epsilon^{-d'})$ choices for $c_3$,
+then summing over the $L$ shells and using bounded mass of
+the cofactor measures, gives model bound
+\[
+             O\big(L\,2^{(1-d)Z}\epsilon^{1-2d-d'}\big)+o(1).
+\]
+First take the finite list of classes, then $\eta$ small,
+then $L$ sufficiently large. The constants in the leading
+term and the comparison are independent of $L$. Finally
+take $n$ large on the unbounded sequence for this $L$.
+The comparison and Cauchy--Schwarz in $\lambda$ prove
+the required arbitrarily small bound simultaneously on
+every class and for every tested $h$. A diagonal choice
+proves the theorem.
+\end{proof}
