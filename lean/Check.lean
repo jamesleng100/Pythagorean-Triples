@@ -234,3 +234,15 @@ run_cmd do
 #print axioms Pythagorean.Labels.Represents.detects
 #print axioms Pythagorean.LabelExtension.square
 #print axioms Pythagorean.partitionRegular_of_representation
+#print axioms Pythagorean.Labels.Escape.stabilizers
+#print axioms Pythagorean.Labels.Surviving.aligned
+#print axioms Pythagorean.Labels.SmallKernel.cyclic_transfer
+#print axioms Pythagorean.Labels.Surviving.cyclic_torsion_free
+#print axioms Pythagorean.Labels.embedQ_clears
+#print axioms Pythagorean.Labels.embedQ_eq
+#print axioms Pythagorean.Labels.spanQ_countable
+#print axioms Pythagorean.Labels.cyclic_stable
+#print axioms Pythagorean.Labels.actionQ_integral
+#print axioms Pythagorean.Labels.intoQ_injective
+#print axioms Pythagorean.Labels.RationalFinite.hull
+#print axioms Pythagorean.Labels.KernelProblem.of_rational

@@ -94,3 +94,8 @@ import Pythagorean.KernelProblem
 import Pythagorean.Defect
 import Pythagorean.Representation
 import Pythagorean.LabelExtension
+import Pythagorean.Stabilizer
+import Pythagorean.Cyclic
+import Pythagorean.Rationalize
+import Pythagorean.CyclicAction
+import Pythagorean.CyclicHull

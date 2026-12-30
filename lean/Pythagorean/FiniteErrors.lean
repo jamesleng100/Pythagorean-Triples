@@ -69,10 +69,12 @@ theorem ExactFinite.visible (hfin : ExactFinite σ γ R v)
   have ha : Transport T (forward a) U := by
     refine forward_transport hm ?_ ?_
     · filter_upwards [h1] with y hy z
+      unfold a
       rw [hy,map_one]
       rfl
     · intro q r
       filter_upwards [hmul q r] with y hy z
+      unfold a
       rw [hy,map_mul]
       rfl
   have hi : IntegralLabels μ (forward a) (M : Set E) :=

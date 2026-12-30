@@ -34,6 +34,7 @@ structure LineLaw (T : Action μ) (R : H →* AddAut A) (h : D → Y → H)
 
 namespace LineLaw
 
+omit [Countable A] [MeasurableSingletonClass A] [MeasurableMul₂ G] in
 theorem entry (l : LineLaw T R h F U) (z : A) : Measurable (F z) :=
   (measurable_pi_apply z).comp (Measurable.of_comap_le l.measurable)
 
@@ -42,6 +43,7 @@ def multiplier (l : LineLaw T R h F U) (z : A) : ℕ → Y → G
   | 1 => fun _ => 1
   | n+2 => fun y => l.prod ((n+1) • z) z y * multiplier l z (n+1) y
 
+omit [Countable A] [MeasurableSingletonClass A] in
 theorem multiplier_meas (l : LineLaw T R h F U) (z : A) (n : ℕ) :
     Measurable[U,b] (l.multiplier z n) := by
   induction n with
@@ -51,6 +53,7 @@ theorem multiplier_meas (l : LineLaw T R h F U) (z : A) (n : ℕ) :
     | zero => exact measurable_const
     | succ n => exact (l.prod_meas _ _).mul ih
 
+omit [Countable A] [MeasurableSingletonClass A] [MeasurableMul₂ G] in
 theorem powers (l : LineLaw T R h F U) :
     ∀ᵐ y ∂μ, ∀ z, ∀ k : ℕ, 0 < k → F (k • z) y = l.multiplier z k y * F z y ^ k := by
   filter_upwards [l.add] with y hy z k hk
@@ -66,6 +69,7 @@ theorem powers (l : LineLaw T R h F U) :
 def arrival (R : H →* AddAut A) (h : D → Y → H) (n : ℕ) (z : A) (y : Y) : A :=
   (n^2) • (R (h (posNat n) y)).symm z
 
+omit [MeasurableMul₂ G] in
 theorem arrival_meas (l : LineLaw T R h F U) (n : ℕ) (z : A) :
     Measurable[U,a] (arrival R h n z) := by
   have hm := l.label_meas

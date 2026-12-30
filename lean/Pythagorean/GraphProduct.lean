@@ -38,12 +38,13 @@ theorem LineLaw.graph (l : LineLaw T R h F U) (x z t : A) (p : Param) :
   refine ⟨(measurable_of_countable (fun e : A => e+t)).comp hsum,c,?_,?_⟩
   · have hp := l.prod_meas
     have ht := l.twist_meas
+    let prod := l.prod
     let _ : MeasurableSpace Y := U
-    have h₁ : Measurable (fun y => l.prod (j y) (k y) y) :=
-      measurable_lookup (f := fun e => l.prod e.1 e.2)
+    have h₁ : Measurable (fun y => prod (j y) (k y) y) :=
+      measurable_lookup (f := fun e : A × A => prod e.1 e.2)
         (hj.prodMk hk) (fun _ => hp _ _)
-    have h₂ : Measurable (fun y => l.prod (j y+k y) t y) :=
-      measurable_lookup (f := fun e => l.prod e t) hsum (fun _ => hp _ _)
+    have h₂ : Measurable (fun y => prod (j y+k y) t y) :=
+      measurable_lookup (f := fun e => prod e t) hsum (fun _ => hp _ _)
     exact ((ht _ _).mul (ht _ _)).mul (h₁.mul h₂).inv
   · filter_upwards [l.pull (legOne p),l.pull (legTwo p),l.add] with y h₁ h₂ ha
     rw [graphWord,h₁,h₂]
