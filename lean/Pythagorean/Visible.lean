@@ -65,6 +65,7 @@ theorem Visible.measurable {f : Y → G} (h : Visible T f U) : Measurable f := b
   rw [← funext he]
   exact (measurable_pi_apply j).comp L.measurable
 
+omit [CommGroup G] in
 theorem phaseFactor_le {F : ℕ → Y → G} (hu : U ≤ m) (hf : ∀ i, Measurable (F i)) :
     phaseFactor U F ≤ m :=
   sup_le hu (measurable_pi_lambda _ hf).comap_le

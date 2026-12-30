@@ -1,4 +1,4 @@
-import Pythagorean.Hull
+import Pythagorean.Induced
 
 /-!
 # The square multipliers from the pullback and product laws on lines

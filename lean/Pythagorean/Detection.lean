@@ -41,7 +41,8 @@ theorem Visible.one (T : Action μ) (U : MeasurableSpace Y) :
   let τ := fun _ : D => fun _ : Y => (1 : Equiv.Perm (Fin 1))
   let c := fun _ : ℕ => φ
   have hs : SquareList T φ (fun n => τ (posNat n)) c U :=
-    ⟨fun _ => measurable_const,fun _ => measurable_const,fun _ _ =>
+    ⟨fun _ => (show Measurable[U,inferInstance] (fun _ : Y => fun i : Fin 1 => i) from
+      measurable_const),fun _ => measurable_const,fun _ _ =>
       Eventually.of_forall fun _ _ => by simp [φ,c]⟩
   refine ⟨⟨1,φ,τ,c,measurable_const,fun _ => measurable_const,hs,
     Eventually.of_forall fun _ => rfl,fun _ _ => Eventually.of_forall fun _ => ?_⟩,

@@ -78,6 +78,7 @@ import Pythagorean.Normalized
 import Pythagorean.Visible
 import Pythagorean.Visibility
 import Pythagorean.Detection
+import Pythagorean.ArithRelation
 import Pythagorean.FiniteErrors
 import Pythagorean.Rare
 import Pythagorean.Hull
@@ -86,3 +87,7 @@ import Pythagorean.Relations
 import Pythagorean.GraphProduct
 import Pythagorean.LabelOrthogonal
 import Pythagorean.GraphSignal
+import Pythagorean.Escape
+import Pythagorean.PrimeReduction
+import Pythagorean.Collision
+import Pythagorean.KernelProblem

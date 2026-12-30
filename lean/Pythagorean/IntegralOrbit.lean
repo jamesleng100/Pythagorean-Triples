@@ -45,7 +45,7 @@ theorem FiniteOrbit.family (ho : FiniteOrbit μ a v) (ha : Transport T a U)
     apply Measurable.and measurable_const
     apply Measurable.and measurable_const
     exact Measurable.exists fun q => measurableSet_setOfPred.mp
-      (measurableSet_eq_fun (hm q z) measurable_const)
+      ((hm q z) (measurableSet_singleton v))
   · intro k hk
     have hcomp := ae_all_iff.mpr (fun q : D => ha.compose (q / posNat k) (posNat k))
     filter_upwards [hcomp,hi k hk,(T.preserves (posNat k)).quasiMeasurePreserving.ae hfull]

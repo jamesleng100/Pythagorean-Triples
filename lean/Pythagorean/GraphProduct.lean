@@ -1,4 +1,5 @@
-import Pythagorean.Relations
+import Pythagorean.PhaseLaw
+import Pythagorean.ArithRelation
 
 /-!
 # Multiplying three transported lines on the actual graphs

@@ -1,4 +1,5 @@
 import Pythagorean.Normalized
+import Pythagorean.ArithRelation
 import Pythagorean.Detection
 
 /-!
@@ -22,9 +23,6 @@ variable {H Λ E Y G : Type} [Group H] [Group Λ] [AddCommGroup E] [Module ℚ E
 /-- All exact lifts, including arbitrary elements of the kernel. -/
 def ExactFinite (σ : H →* Λ) (γ : D → Λ) (R : H →* (E ≃ₗ[ℚ] E)) (v : E) : Prop :=
   ∃ B : Finset E, ∀ q g, σ g = γ q → (q.val^2)⁻¹ • R g v ∈ B
-
-def Near (σ : H →* Λ) (γ : D → Λ) (L : Finset H) (q : D) (g : H) : Prop :=
-  ∃ e ∈ L, σ g = σ e * γ q
 
 theorem ExactFinite.with_errors (h : ExactFinite σ γ R v) (L : Finset H) :
     ∃ B : Finset E, ∀ q g, Near σ γ L q g → (q.val^2)⁻¹ • R g v ∈ B := by

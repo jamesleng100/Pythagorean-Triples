@@ -219,3 +219,11 @@ run_cmd do
 #print axioms Pythagorean.Labels.LineLaw.support
 #print axioms Pythagorean.Labels.GraphSignal.not_rare
 #print axioms Pythagorean.Labels.GraphSignal.visible
+#print axioms Pythagorean.Labels.Escape.quotients
+#print axioms Pythagorean.Labels.Escape.dichotomy
+#print axioms Pythagorean.Labels.Surviving.scale
+#print axioms Pythagorean.Labels.Surviving.no_torsion
+#print axioms Pythagorean.Labels.SmallKernel.images
+#print axioms Pythagorean.Labels.Sparse.escapes
+#print axioms Pythagorean.Labels.kernel_of_prime_and_infinite
+#print axioms Pythagorean.Labels.KernelProblem.of_parts

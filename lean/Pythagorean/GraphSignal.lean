@@ -1,4 +1,5 @@
 import Pythagorean.LabelOrthogonal
+import Pythagorean.Relations
 
 /-!
 # A surviving graph mode in the representation forces a visible label
