@@ -1,0 +1,112 @@
+% Verification worker, 30 December 2026, 16:32 UTC.
+\section{Completion}
+
+\begin{proof}[Proof of Theorem~\ref{thm:spinv}]
+Use the full label laws. Choose row weights attaining
+real part at least $\gamma$ and set $\eta=\gamma/4$.
+Delete successively vertices with real average below
+$\eta$ against the remaining opposite set, using the
+full normalization. Total loss is at most $2\eta$.
+Each retained vertex has real response at least $\eta$
+against the opposite set in the resulting core $A_*,B_*$.
+
+Let $H\ge1$ be minimal so that on a subset $A_0$ of
+$A_*$ of density at least $\eta/8$ the ordinates $U$
+are within $H$ of a polynomial $P(x)$ of degree at most
+$r+1$. The minimum exists by finiteness of the grid
+and interpolation on separated points. Indeed the grid
+puts at most $O(\delta+1/M)$ mass on any interval of
+length $\delta$, uniformly in the label law. Thus the
+coefficients of $P$ are $O_{r,\gamma}(M^{r-2})$ by the
+initial size bound and comparison with the zero polynomial.
+Subtract $P$ and its reflection as in Section 1.
+Write $U',V'$ for the residual ordinates. They remain
+$O_{r,\gamma}(M^{r-2}T^{O_r(1)})$.
+
+Take the integer $a\ge1$ of Lemma~\ref{lem:spspread}.
+The real average on $A_0\times B_*$ is at least
+$\eta\Pr(A_0)$. Discard columns of response below
+$\eta\Pr(A_0)/4$ against $A_0$ in modulus and then
+those with $|V'|>T^aH$. By the lemma used in reverse
+the second loss is $o(1)$. Thus the remaining columns
+$B_0$ have density bounded below and the integral
+still has positive real lower bound.
+
+Suppose $H\ge T^{C_*}$ along a subsequence for a
+sufficiently large constant depending only on $r$.
+Fix one pair of labels with a positive real lower bound
+on the corresponding sections of $A_0\times B_0$.
+Use Proposition~\ref{prop:spstep} repeatedly on this
+pair, starting with $S=HT^a$ and replacing $S$ by
+$S/\sqrt T$ after each step. Each time subtract the
+resulting second polynomial and its reflection from
+the two arrays on \emph{all} labels, keeping the entries
+unchanged. The second width on the retained section is
+at most the new $S$ for all late grids. The first
+ordinates there have size at most $O(HT^{a+r+1})$
+throughout by the geometric sum of the subtractions
+and the size of the reflected arguments. Stop at
+$S=H T^{-a-2}$. These are $4a+4$ steps, with
+$b=2a+r+5$ sufficient in the proposition. Choose
+$C_*>a+2+C_{r,b}$. All global ordinate bounds remain
+below $M^{r-1}$ since $T=M^{o(1)}$.
+
+We now have a positive-density set $B_1$ in the single
+chosen second label with residual ordinates bounded by
+$HT^{-a-2}$. Give this label probability one, keeping
+the full first law. Every such column still has response
+at least $\eta$ in real part against $A_*$ by the
+core condition. Thus at least $\eta/2$ of the full first
+law consists of rows in $A_*$ with absolute response
+at least $\eta\Pr(B_1)/2$ against $B_1$. By
+Lemma~\ref{lem:spspread} at least $\eta/4$ of the full
+law then has residual ordinate at most $HT^{-2}$ in
+modulus. This contradicts minimality since the sum of
+all the polynomials subtracted still has degree at most
+$r+1$. Consequently $H<T^{C_*}$ eventually, and the
+sets $A_0,B_0$ give the desired bounds. Returning to
+the original variable uses $NP(T(m/N-1))$ and its
+reflection.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:spret}]
+Take $r$ sufficiently large for $D$ and $Q$. If the
+restricted cut norm stays bounded below on a subsequence,
+use Theorem~\ref{thm:spinv} to find a dense subcell
+where $Y_m=P(m)+O(NT^{C_r})$. If the restricted cut
+norm there does not tend to zero, pass to a further
+subsequence and apply the theorem a second time within
+this subcell. The new polynomial $P'$ and its reflection
+are each within $O(NT^{C_r})$ of $P$ on positive-density
+subsets. By interpolation in $x$ this holds throughout
+the interval. Reflecting $P'-P$ costs at most another
+$O_r(T^{r+1})$ in the bound. Therefore
+$P(m)-P(-m)=O(NT^{C_r+r+1})$ there, and on our subcell
+$Y_m$ differs from the even part of $P$ by at most this
+amount up to a fixed constant.
+
+The even part gives an alternating polynomial on division
+of the difference by $m+n$. For the residual ordinates
+expand $1/B(x,y)$ about $2$ through any fixed degree
+above $C_r+r+1$, at uniform phase cost $o(1)$. Thus
+the entire phase is an alternating array of row
+polynomials of bounded degree, up to uniform $o(1)$.
+Reindex by consecutive integers and apply \PR,
+Theorem 1.1, at half tolerance. This gives the alternative.
+
+Finally the hypotheses are preserved by fixed integral
+combinations of a finite list, increasing $D$ if needed.
+Take a continuous nonnegative bump supported in the
+target neighbourhood with nonnegative Fourier coefficients
+summing to one and constant coefficient $c>0$, such
+as the normalized autocorrelation of a small box.
+Retain finitely many frequencies with omitted mass
+below $c/2$. Successively restrict to subsequences and
+subcells for these tests at tolerance $1/2$. Both
+alternatives persist on further subcells with full
+normalization. The bump with both indicators of the
+final subcell has mean at least $c/2$ times the squared
+subcell density minus $o(1)$, excluding a sequence
+with vanishing return.
+\end{proof}
+\end{document}

@@ -1,0 +1,200 @@
+% Simplification worker, 2026-12-30 16:33 UTC.
+% Supplement to conditional-rows.
+\section{Random prime powers below the row length}
+\label{sec:fullreveal}
+
+We give a sharper sufficient hypothesis for the
+conditional laws in Theorem~\ref{thm:rmain}. The gain
+is useful when several prime positions lie close to
+the full information available from a row.
+
+\begin{lemma}\label{lem:fullls}
+Let $M\le N$ be the length of an integer progression and
+fix a positive integer $J$. Suppose $R\to\infty$,
+$R\le N$, and $\mathcal P$ is any set of primes coprime
+to the progression step, with
+\[
+         p\ge R,\qquad D_p=p^{j_p},\qquad
+         1\le j_p\le J,\qquad D_p\le M/R.
+\]
+Use any weights $0\le\nu(p)\le B/p$.
+For every Hilbert-valued row function $F$ we have
+\begin{equation}\label{eq:fullls}
+   \sum_{p\in\mathcal P}\nu(p)
+       \|\E(F\mid m\bmod D_p)-\E F\|_2^2
+              \ll_J B\log(2N)\,R^{-c_J}\|F\|_2^2
+\end{equation}
+for some $c_J>0$. The norm is for the uniform row law.
+\end{lemma}
+
+\begin{proof}
+Consider the torus measure placing weight $\nu(p)$
+at every nonzero frequency $a/D_p\bmod1$ for each
+$p$. We claim its mass in any arc of radius $1/M$
+is $O_J(B\log(2N)\,R^{-c_J})$.
+
+Fix an arc centre $\theta$ and a dyadic block
+$P\le p<2P$. Group reduced denominators as $p^e$ with
+$1\le e\le J$. There is at most one candidate fraction
+per prime and exponent, and it requires
+\begin{equation}\label{eq:fulldist}
+    \|p^e\theta\|_{\mathbb T}\le R^{-1}
+       \quad\text{with nearest integer coprime to }p.
+\end{equation}
+Let $\rho=R^{-c}$ with a small fixed $c>0$ to be
+chosen in terms of $J$. Suppose at least $\rho P$
+primes qualify. Then $(n^e\theta)_{1\le n\le2P}$ on
+the circle fails equidistribution at accuracy
+$c'\rho^2$ for a small absolute $c'>0$. Indeed test
+by a tent of height one and support of radius $\rho/10$
+about zero, of Lipschitz norm $O(1/\rho)$. By the
+polynomial Weyl estimate
+(\href{https://arxiv.org/pdf/1311.6170\#page=4}{Green--Tao,
+erratum, Proposition 2.2}) write
+\[
+   \theta=a/q+\beta,\qquad
+    (a,q)=1,\quad 1\le q\le\rho^{-C_J},\qquad
+           E=|\beta|P^e\le\rho^{-C_J}
+\]
+for a fixed $C_J\ge1$. This follows from the leading
+binomial coefficient, absorbing $e!$ in the denominator
+bound. The parameter $P\ge R/2$ is sufficiently large
+by taking $c$ small.
+
+In particular $q<p$. If $E<2^{-J-2}/q$, then for
+$q>1$ the distance in \eqref{eq:fulldist} is at least
+$1/(2q)$, and for $q=1$ the nearest integer is divisible
+by $p$. Thus $qE\gg_J1$. Multiplying the approximation
+in \eqref{eq:fulldist} by $q$ gives
+$\|q\beta p^e\|_{\mathbb T}\le q/R$.
+On $[P,2P]$ the derivative of $q\beta t^e$ has magnitude
+comparable to $qE/P$, with fixed sign. There are
+$O_J(qE)$ possible nearest integers. Hence even allowing
+all integer arguments the count is
+\[
+                 O_J(P q/R+q E)=o(\rho P)
+\]
+if, for example, $c<1/(4C_J+4)$. This contradiction
+proves the claimed local mass bound by summing over
+the dyadic blocks and exponents.
+
+Multiplication of the frequencies by the progression
+step preserves this measure. We recall the elementary
+sampling estimate for a trigonometric polynomial
+$G(\theta)=M^{-1}\sum_{n=1}^M F_n e(n\theta)$ with
+the row indexed by $n$. On each interval of length
+$1/M$, the supremum of its squared norm is at most
+twice $M$ times the integral of $\|G\|^2$ there plus
+$2/M$ times the integral of $\|G'\|^2$ there. This
+follows from the fundamental theorem of calculus and
+Cauchy--Schwarz. Summing over a partition and using
+Parseval bounds the sum of these suprema by
+$O(\|F\|_2^2)$. Thus integration against the frequency
+measure costs the claimed factor.
+
+Finally subtract the mean of $F$. Each residue has
+probability at least $(1-1/R)/D_p$. Parseval on
+residues for the unnormalized sums therefore bounds
+the squared conditional norm by $(1-1/R)^{-1}$ times
+the sum of squared Fourier coefficients at the indicated
+nonzero frequencies. This proves \eqref{eq:fullls}.
+\end{proof}
+
+\begin{corollary}\label{cor:fullreg}
+Theorem~\ref{thm:rmain} and Corollary~\ref{cor:rphase}
+hold with \eqref{eq:rsmall} replaced by
+\[
+    \max_p D_p^{n+1}\le M/R,\qquad
+    p\ge R,\quad j_p\le J,\quad
+    \nu(p)\le B/p,\quad B\log(2N) R^{-c_J}=o(1)
+\]
+for fixed $J,n$ and a row of length $M\le N$ with
+the stated coprimality. In particular one may take
+$R=N^\delta$ with any fixed $\delta>0$ and $B=N^{o(1)}$.
+\end{corollary}
+
+\begin{proof}
+In \eqref{eq:rsieve} expose the new primes successively.
+The successive increments of conditional expectations
+are orthogonal in the row space for each fixed tuple.
+Before exposing one more prime use
+Lemma~\ref{lem:fullls} on every current residue class.
+Its length is at least $D_p R-1$ by the hypothesis,
+so one can use $R/2$ there. Conditioning the new prime
+to avoid the bounded list already selected increases
+its weights by at most $1+o(1)$, since
+$\max\nu(p)=o(1)$ (decrease $c_J$ to at most $1/2$).
+Averaging the resulting bounds proves \eqref{eq:rsieve}.
+Pointwise relative equidistribution of every required
+residue tuple follows by the length bound. These are
+the two uses of \eqref{eq:rsmall} in the two results,
+with the spare prime needed in \eqref{eq:rstable}.
+\end{proof}
+
+The comparison of projections alone has an application
+even at the full number of prime positions. We state it
+for clarity, since conditioning on the first residues
+of every band prime is different from conditioning on
+their second digits.
+
+\begin{corollary}\label{cor:fullreveal}
+Use the row grid of \TP\ with $j\,j!=o(L)$, $L=\log N$.
+Take $l\ge4$ fixed. Let $\mathbf p=(p_1,\ldots,p_l)$ be
+an ordered tuple of distinct primes in the band
+$N^{1/(2l)}<p<N^{3/(2l)}$, with
+\[
+        X\le d=\prod_i p_i\le (1+1/j)X,\qquad
+        X=N/r,\qquad
+        L^{C_l}\le r=N^{o(1)}.
+\]
+Use probability proportional to $\prod_i w_{p_i}$,
+$w_p=l\log p/L$. One can additionally restrict all
+primes to $3\bmod4$. For any subset $S$ of the positions
+and arbitrary Hilbert-valued functions $F_{\mathbf p_S}(m)$
+of norm at most one depending on the selected primes
+and the whole row, one has
+\[
+ \E_{\mathbf p}
+ \left\|\E(F_{\mathbf p_S}\mid m\bmod d)
+    -\E\!\left(F_{\mathbf p_S}\mid
+                    m\bmod \prod_{i\in S}p_i\right)\right\|_2^2=o(1),
+\]
+provided $C_l$ is a sufficiently large constant.
+\end{corollary}
+
+\begin{proof}
+The tuple law has mass at each tuple
+$O_l(jL)\prod_i 1/p_i$. Indeed the total unnormalized
+weight is $\gg_l X/(jL)$ by the positive product formula
+of \TP\ at modulus one. For the restricted prime class
+the count has the same lower bound with constants depending
+on $l$, by the ordinary prime number theorem in the
+classes modulo four on the same logarithmic boxes.
+Repeated primes cost $o_l(X/(jL))$ by the elementary
+square-divisor count. For either prime set
+$\sum_p 1/p=O_l(1)$ on the band.
+
+Expose the remaining positions one at a time after $S$.
+To bound any one increment, fix every prime except the
+new one, and majorize the tuple law by the displayed
+product bound. The new prime uses weights $1/p$ on
+the allowed set. The progression conditioned on the
+previous positions has length at least
+\[
+                 \frac{p r}{(1+1/j) j\,j!}-1 .
+\]
+Use Lemma~\ref{lem:fullls} there with $J=1$ and
+$R=L^{C_l-2}$. Its step is coprime to the new prime
+and its length is at least $pR$ for large $N$.
+After summing the remaining positions the total bound
+per increment is $O_l(j L^2 R^{-c_1})=o(1)$ for the
+chosen $C_l$. Orthogonality proves the assertion.
+\end{proof}
+
+In this last result the row is drawn before prescribing
+the small-prime residues at the factors of $r$. Prescribing
+residues modulo $r^2$ would remove the length margin.
+The result applies to any product of fewer than $l$
+one-row label vectors, conditional on all first residues.
+It alone gives no independence theorem for the joint
+label at all $l$ positions.

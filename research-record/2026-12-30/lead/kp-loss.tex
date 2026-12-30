@@ -1,0 +1,88 @@
+% 2026-12-30. Removing the orthogonal part without assuming compact dynamics.
+\section{Loss outside the factor}
+
+Fix a scalar test $f_p=l\cdot F_p$ with $l\in\Z^k$.
+Use the notation of \pc, Sections 3--4. A hit at an odd
+prime means $p\nmid mn$ and $v_p(m+n)=1$.
+Then $d=-m/n$ belongs to the shell $v_p(d-1)=1$ and
+$c=c(d)=p(d+1)/(d-1)\bmod p$ is a nonzero residue.
+For limiting vertices replace $d$ by the corresponding
+negative unit ratio. Write
+\[
+  F_{p,c}=e^{2\pi i c f_p/p},\quad
+  R_p(c,g)=1-\left|\int F_{p,c}\,(g F_{p,c})\right|,\quad
+  h_p(c)=\|(1-P)F_{p,c}\|_2^2,\quad
+  \overline h_p=\E_{c\ne0} h_p(c).
+\]
+Here $g$ acts on functions and the integral uses the
+local law on $Z_p$.
+
+\begin{lemma}\label{lem:kploss}
+If $\sum_p\overline h_p/p$ diverges, the phase of this
+test on the grid has vanishing integrated cut norm at
+each fixed $j\ge4$, even after multiplication by arbitrary
+one-bounded weights depending on the two integers.
+Otherwise $f_p$ may be replaced by an observable on the
+factor of Lemma~\ref{lem:kplimit} at vanishing cost in
+successive mean.
+\end{lemma}
+
+\begin{proof}
+In the convergent case take the most probable value
+conditionally on the factor, breaking ties by a fixed
+order. Orthogonality gives
+\[
+   \overline h_p=\frac p{p-1}
+      \int\left(1-\sum_a(P\one_{\{f_p=a\}})^2\right).
+\]
+This bounds the probability of a change. Apply Section 1.
+
+In the divergent case work on the full box first, by
+domination of each fixed grid, keeping its indicators.
+By Lemma~\ref{lem:kplimit} and Cauchy--Schwarz,
+$R_p(c,T_{m/n})\ge h_p(c)-o_{L^1}(1)$ for any fixed
+$p,c$. Indeed the integral on the two projected parts
+has modulus at most $1-h_p(c)$, and the other matrix
+coefficient vanishes. For any finite list of primes use
+the four-cycle bound of \pc, Section 4. A hit at the
+first edge is retained if no neighbour divides any
+of the four sums and $p$ itself divides none of the other
+three sums. We may omit $2$ and its neighbours, a set
+of finite reciprocal sum. At retained primes the factors
+in the integral over the rectangle are independent of
+all others, by the product hypothesis. Thus the fourth
+power of the integrated cut norm, with full-box
+normalization, is at most
+\[
+   \E \exp\left(-\sum_{p\ \mathrm{retained\ in\ the\ list}}
+                           h_p(c_p)\right)+o(1)
+\]
+on the limiting independent vertices. For the neighbour
+condition, first test finitely many neighbours of each
+listed prime. The error of the other tests is bounded
+by a constant times the sum of their reciprocal tails,
+by counting divisibility. In this bound one uses the
+prime factors of the sums themselves, so a repeated
+factor can only delete extra hits.
+
+The retained series diverges almost surely. Here is one
+way to see this directly. At a large prime the retention
+test at that prime, including the hit, has probability
+$\gg1/p$ with the hit digit uniform. This follows by
+conditioning on the first two residues and avoiding the
+three other sums using the two fresh vertices. The
+additional conditions at its neighbours have joint
+probability $\gg_M1$ after omitting the neighbours of
+the primes up to $10$. Indeed at $q>10$ the cost is at
+most $4/q$ and the unit and valuation data together give
+independent Haar integers across primes. The unthinned
+summands are independent, bounded by one and have means
+$\asymp\overline h_p/p$. Hence on lists of large total
+mean the second moment of the retained sum is bounded
+by a constant times its mean squared. Divergence has
+positive probability by Cauchy--Schwarz. Changing any
+one prime affects only finitely many hits almost surely,
+since its neighbours have finite reciprocal sum.
+The zero-one law gives probability one. Increasing the
+list proves the first assertion.
+\end{proof}

@@ -1,0 +1,692 @@
+% Verification worker, 30 December 2026, 16:26 UTC.
+% Follow by 268--271. Uses the shrinking interval idea of the simplification worker.
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype}
+\usepackage{enumitem,xcolor,hyperref}
+\definecolor{deepblue}{HTML}{184975}
+\hypersetup{colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+ pdftitle={Polynomial growth on short reciprocal grids}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf1}
+\newcommand{\PR}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/bf5eb6f263cfd9c894b2b91c7d955847f6b8b5ee/polynomial-rows.pdf}{[P]}}
+\newcommand{\Mn}{\href{https://arxiv.org/pdf/1811.00718}{Manners}}
+\newcommand{\GT}{\href{https://arxiv.org/pdf/0709.3562}{Green--Tao}}
+\title{Polynomial growth on short reciprocal grids}
+\author{Research draft prepared with OpenAI Codex}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+On a short progression, positive cut norm for
+$e((Y_m-Z_n)/(m+n))$ forces an approximation by a
+polynomial and its reflection. The allowed ordinates
+grow as any fixed power of the grid length. We combine
+small cubes, two translation scales and a test that
+removes the dependence of a nil-polynomial on its
+nilmanifold coordinate. A final unweighted cube test
+bounds the polynomial degree independently of the
+number of approximation steps.
+\end{abstract}
+
+\section{The estimate}
+
+Write $e(t)=\exp(2\pi i t)$ and
+$\|K\|_{\rm cut}=\sup_{|a|,|b|\le1}|\E a(m)b(n)K(m,n)|$
+with the two rows independent and uniform. Put
+\[
+ I=[N,(1+1/T)N]\cap(m_0+L\Z),\qquad M=N/(TLq)
+\]
+for positive integers $L,q$, with $M,T\to\infty$ and
+$T=M^{o(1)}$. The label of $m$ is its index modulo $q$
+in the progression. A weight separates by labels if
+on each pair of labels it is a product of one-bounded
+row functions, allowed to depend on both labels.
+
+\begin{theorem}\label{thm:spinv}
+Fix $r\ge3$ integral. Suppose that
+$\max |Y|+\max |Z|\le NM^{r-2}$ and $W$ separates
+by labels. Let $Q$ be any real polynomial of degree
+at most $r-1$ in each variable. If
+\[
+   \left\|\one_A(m)\one_B(n) W(m,n)
+   e\!\left(Q(m,n)+\frac{Y_m-Z_n}{m+n}\right)\right\|_{\rm cut}
+                                               \ge\gamma>0 ,
+\]
+then for some real polynomial $P$ of degree at most
+$r+1$,
+\[
+    |Y_m-P(m)|\le NT^{C_r},\qquad |Z_n-P(-n)|\le NT^{C_r}
+\]
+on subsets of $A,B$ respectively of densities
+$\gg_{r,\gamma}1$ in $I$, for all sufficiently late grids.
+\end{theorem}
+
+\begin{corollary}\label{cor:spret}
+Suppose $\max |Y|\le NM^D$ for fixed $D$.
+Let $W=e(P_m(n)-P_n(m))$ separate by labels for real
+row polynomials of bounded degree and let $Q$ be
+alternating of bounded degree. For
+\[
+            K=W e\!\left(Q(m,n)+\frac{Y_m-Y_n}{m+n}\right)
+\]
+and every positive-density cell $A$ and $\epsilon>0$,
+there is, on a subsequence, a subcell $A'$ of density
+bounded below with either
+$\|\one_{A'}K\one_{A'}\|_{\rm cut}=o(1)$ or
+$\sup_{A'\times A'}|K-1|<\epsilon$.
+For every fixed finite list of such kernels there is
+a positive lower limit for the probability that both
+rows lie in $A$ and all values are within $\epsilon$ of one.
+\end{corollary}
+
+Use $x=T(m/N-1)$ and $y=T(n/N-1)$, on grids of mesh
+$1/M$ in $[0,1]$ for each pair of labels. Put
+$U=Y/N$, $V=Z/N$, and
+\[
+                    B(x,y)=2+(x+y)/T .
+\]
+Subtracting any polynomial $P(x)$ of degree at most $r+1$
+from $U$, and $P(-2T-y)$ from $V$, changes
+$(U-V)/B(x,y)$ by a polynomial of total degree at most
+$r$. Absorb pure terms into the row weights and the others
+into $Q$. Thus all weighted entries may be kept unchanged.
+All powers of $T$ below have exponents depending only on
+$r$, and a fixed multiplicative constant can always be
+absorbed by increasing the exponent by one.
+
+\subsection*{An oscillation bound}
+
+For a fixed number $d$ of factors take a proper fraction
+\[
+              R(y)=P(y)/\prod_{i=1}^d B(x_i,y),\qquad
+              x_i\in[0,1],\quad \deg P<d .
+\]
+Suppose the maximum coefficient of $P$ in absolute value
+is $O(M^{r-1})$. There is $a=a(d,r)$ such that if this
+maximum exceeds $T^a$, the grid mean of $e(R)$ tends
+to zero. The same holds on adding a polynomial of any
+fixed degree, with $a$ now depending on that degree.
+Indeed take a derivative of fixed order $k>r$ above
+the added degree. Its numerator has coefficient norm at
+least $T^{-O(1)}$ times the original norm. To see this
+use the coordinate $s=y/T$, in which differentiation of
+proper fractions is injective with a uniform lower bound
+in coefficient norms by compactness of the monic
+denominators. Changing variables and differentiating
+cost only fixed powers of $T$. Thus for large enough $a$
+the derivative numerator norm $D$ tends to infinity
+and is $o(M^k)$. After dividing by $D$, the derivative
+converges along subsequences to a nonzero polynomial.
+Away from short intervals about its zeros the
+$k$th derivative has fixed sign and magnitude comparable
+to $D$, so the discrete derivative test applies.
+
+For completeness this last test follows by induction.
+At order one use the geometric summation bound for
+monotone increments of fixed sign and size comparable to
+$D/M=o(1)$, dividing into boundedly many monotonicity
+intervals since all functions are rational of bounded
+degree. For $k\ge2$ choose $H$ with
+$\max(1,M/D)\ll H\ll\min(M,M^k/D)$, with both ratios
+tending to infinity. Apply Cauchy--Schwarz to averages
+of translates by $[H]$, with endpoint cost $O(H/M)$.
+For differences with $\delta H\le |h|\le H$ the derivative
+of order $k-1$ has size comparable to $DH/M$ and fixed
+sign by integration. Apply induction and then send
+$\delta$ to zero.
+
+We also use that if the numerator of a possibly improper
+fraction with this denominator has size $T^{O(1)}$ and
+the exponential has absolute grid mean bounded below,
+subtracting the value at zero leaves a numerator with
+bounded coefficients. Otherwise divide the resulting
+phase by its diverging coefficient norm to obtain a
+nonconstant polynomial limit in $C^2$. The mesh error
+is $o(1)$, and integration by parts off small intervals
+about the derivative zeros gives a contradiction.
+% Verification worker, 30 December 2026, 16:27 UTC.
+\section{Two polynomial tests}
+
+On a single grid write $y_i$ for its $i$th point, with
+$y_i=i/M+O(1/M)$. Let $|v_i|\le1$ on a set $E$ of
+indices. Consider tests of the form
+\begin{equation}\label{eq:sptests}
+       \left|\E_{i\in I_0}\one_E(i)w_i
+         e\!\left(P_s(y_i)+s T\,g(y_i)v_i\right)\right|\gg1 ,
+\end{equation}
+where $I_0$ is the whole grid, $|w_i|\le1$ independent
+of $s$, and $P_s$ are arbitrary real polynomials of
+bounded degree. These inequalities are required on a
+measurable set of $s$ of measure bounded below inside
+a fixed bounded interval. All bounds are uniform in
+the sequence under consideration.
+
+\begin{lemma}\label{lem:sptests}
+The test with $g=1$ gives a subset $E_1\subset E$ of
+density bounded below with the following property, after
+passing to a subsequence. If the test with $g(y)=y$
+holds there, with new weights and polynomials allowed,
+then
+\[
+                  v_i=P(y_i)+O(1/T)\qquad(i\in E_1)
+\]
+for an ordinary real polynomial of bounded degree and
+bounded coefficients, allowed to depend on the grid.
+\end{lemma}
+
+\begin{proof}
+Put $f_i=\lfloor T v_i\rfloor$. In either test replace
+$T v_i$ by $f_i$ after restricting $s$ to a sufficiently
+short fixed interval retaining a fixed positive measure.
+Indeed absorb the fractional-part phase at the centre
+into $w_i$ with arbitrarily small error.
+
+Choose $d\ge2$ larger than the degree in the first test.
+By $d$ applications of Cauchy--Schwarz the $2^d$th
+power of the modulus is bounded up to a fixed constant
+by the $2^d$th power of the $U^d$ norm of
+$\one_E(i)w_i e(s f_i)$, on a cyclic group of prime order
+between $8d|I_0|$ and $16d|I_0|$ with zero extension.
+Indeed every supported cube lifts to an integer cube,
+where the polynomial phase disappears. Integrate
+over a bounded interval with integral endpoints
+containing the parameter set. By orthogonality a
+positive proportion of all cubes have all vertices
+in $E$ and alternating sum of the $f_i$ equal to zero.
+
+Use \Mn, Theorem 1.3.3, and the univariate version of
+\PR, Sections 2--3. On a subset $E_1$ of density
+bounded below, after passing to a subsequence, this gives
+\begin{equation}\label{eq:spchart}
+       f_i=F_M(t_i,X_i),\qquad t_i=i/|I_0|,\qquad
+       X_i=\log\sigma(k_i\Lambda)
+\end{equation}
+where $F_M$ is an ordinary real polynomial of bounded
+degree, $\sigma$ a fixed local section on a compact
+part of a chart of a nilmanifold $K/\Lambda$, and
+$k_i=\delta_i k_M$ a homogeneous polynomial orbit.
+Here $K$ is connected simply connected nilpotent with
+a positive rational grading and $\delta_i$ multiplies
+degree $a$ by $i^a$. The points $k_i\Lambda$ on the
+\emph{whole} grid equidistribute with Haar law
+independently of $t_i$ and any fixed residues of $i$.
+
+We detail the factorization used here and below.
+A nil-polynomial on the agreement set is a bounded-degree
+polynomial of a bounded lift of a polynomial orbit
+in a fixed presentation, by \PR, Section 2.
+Use the group of polynomial maps in one variable
+from that proof, with its lattice of maps taking
+lattice values at integers. The orbit modulo the
+lattice is evaluation at one of a bounded element
+dilated by $i$, preceded by a bounded constant.
+The descent of \PR, Section 3, factors the bounded
+element as
+\[
+                   (\delta_{1/|I_0|}c_M)\, k_M\,b
+\]
+with $c_M$ bounded, $b$ fixed rational and $k_M$ in
+a fixed graded rational subgroup $K$, with every
+nonzero rational homogeneous horizontal functional
+of degree $a$ on $\log k_M$ escaping modulo one at
+scale $|I_0|^{-a}$. Hence $\delta_i k_M$ equidistributes
+on $K$ modulo a sufficiently divisible fixed lattice
+$\Lambda$, also on intervals of fixed relative lengths
+and fixed congruence classes, by \GT, Theorem 2.9.
+Indeed a horizontal obstruction on such a progression
+would violate escape in the highest nonzero degree.
+The right rational factor is periodic modulo the
+original lattice and can be fixed by a residue class,
+with $\Lambda$ chosen to allow its conjugation.
+On that class take a compact section chart and fix
+the bounded lattice correction of the original lift
+by further restriction. There are boundedly many
+choices by compactness. The product of the smooth
+factor $\delta_{t_i}c_M$, the section, the fixed
+rational factor and lattice correction has polynomial
+coordinates, giving \eqref{eq:spchart}. Take a
+continuous cutoff $\chi$ in the chart, equal to one
+on the retained compact set and between zero and one.
+
+Subtract from $F_M$ the part independent of $X$,
+absorbing it in the second test polynomial. Let $D_M$
+be the maximum coefficient norm of the remaining part
+$F_M^\circ$. We claim $D_M$ stays bounded. Otherwise
+pass to $D_M\to\infty$ with $F_M^\circ/D_M$ tending
+coefficientwise to $F^\circ$ depending on $X$.
+Fix any sufficiently large $J$. In the second test
+take an interval of length $J/D_M$ on which the
+parameter set has relative measure bounded below.
+Rotate the sums to have positive real part and apply
+Cauchy--Schwarz in $i$ to their average, removing the
+weight and the set restriction but retaining $\chi$.
+A fixed positive fraction of pairs give difference
+sums of absolute value bounded below. Thus for some
+real $D$ with $cJ\le |D|\le J$ we have
+\begin{equation}\label{eq:sptestnil}
+       \left|\E_i\chi(k_i\Lambda)
+          e\big(P_M(i)+D t_i F^\circ(t_i,X_i)\big)\right|\gg1
+\end{equation}
+for a polynomial $P_M$ of bounded degree. Here
+$D=(s-s')D_M$, and one uses $y_i=t_i+O(1/M)$ only
+in the bounded phase, with $J$ fixed. The lower
+bound is independent of $J$. The cutoff defines the
+summand as zero wherever the section is unavailable.
+
+Apply the same homogeneous descent to the orbit
+$(k_i,(a_j i^j)_{j=1}^{d'})$ in $K\times\R^{d'}$ modulo
+$\Lambda\times\Z^{d'}$, where
+$P_M(i)=a_0+\sum_{j=1}^{d'}a_j i^j$. On a further
+subsequence its limit given $t$ and a fixed residue
+is the law of
+\[
+                    u(t)\,h\,b'
+\]
+modulo the lattice. Here $h$ is Haar on a connected
+rational subgroup $H$ modulo a sufficiently divisible
+lattice, $b'$ is fixed rational and $u(t)$ is smooth.
+The projection $H\to K$ is onto since the first
+coordinate has independent Haar law. Indeed a proper
+connected rational subgroup gives a lower-dimensional
+closed orbit of Haar measure zero.
+
+The conditional expectation of the torus character
+$e(\sum_j z_j)$ given the first coordinate $k\Lambda$
+in this law is zero or a multiple of a horizontal
+character of $K/\Lambda$. The multiplier has modulus at
+most one and the character is independent of $t$.
+To verify this, left translations by $H$ force vanishing
+unless the character kills the kernel of $H\to K$.
+Otherwise its restriction factors through a character
+$\xi$ of $K$. Left translation by any $k_0$ of the
+first coordinate multiplies the conditional expectation
+by $\xi(k_0)$, since conjugation by $u(t)$ does not
+change a character. Thus on lifting to $K$ and
+dividing by $\xi$ one gets an almost everywhere constant
+function by translation invariance. A nonzero multiple
+requires $\xi$ trivial on $\Lambda$.
+
+Passing to a limit of $D$ in \eqref{eq:sptestnil}, we
+therefore obtain a bound below independent of $J$ for
+\[
+   \int_0^1 \left|\int \chi(\exp(X)\Lambda)
+               e\big(D t F^\circ(t,X)+\ell(X)\big)\,dX\right|dt ,
+\]
+on the fixed section domain, for some linear form $\ell$.
+Here Haar measure in logarithmic coordinates is a fixed
+multiple of Lebesgue measure. This integral tends to zero
+uniformly in $\ell$ as $|D|\to\infty$. Indeed along any
+sequence normalize the phase by $\max(|D|,\|\ell\|)$
+and pass to limits of the coefficients. The limiting
+polynomial depends on $X$ for almost every $t$, since
+$t F^\circ(t,X)$ has a nonzero mixed term. For each
+such $t$ the inner integral tends to zero by polynomial
+oscillation, by approximation with smooth weights and
+integration by parts off the critical set. This
+contradicts arbitrarily large $J$.
+
+Thus $F_M$ differs on the chart by $O(1)$ from a
+polynomial in $t$ alone. Dividing by $T$ gives the
+required approximation. The degree is bounded and
+the coefficients in $y$ are bounded by interpolation
+on a fixed number of separated points in $E_1$.
+\end{proof}
+% Verification worker, 30 December 2026, 16:28 UTC.
+\section{The small cubes and the width bound}
+
+First fix a pair of labels. Use $A,B_0$ for the
+subsets of the two grids and the normalized grid
+averages. Write $x_\omega=x+\omega\cdot h$ and
+$\sigma_\omega=(-1)^{|\omega|}$, $\omega\in\{0,1\}^r$.
+Whenever the cut norm on this pair is bounded below
+and $0<\Delta\le1$ with $M\Delta\to\infty$, a positive
+proportion of choices of $x$ and increments
+$h_i\in[-\Delta,\Delta]\cap M^{-1}\Z$ have every
+$x_\omega\in A$ and
+\begin{equation}\label{eq:spcube}
+ \left|\E_y w(y)e\!\left(\sum_\omega\sigma_\omega
+             \frac{U(x_\omega)-V(y)}{B(x_\omega,y)}\right)\right|
+                                                    \gg1.
+\end{equation}
+Here use $w=\one_{B_0}$ or $w=1$ with $V$ extended
+arbitrarily off $B_0$. All lower bounds are independent
+of $\Delta$. Indeed extend the first index by zero on a
+cyclic grid enlarged by a factor $4r+4$. Before each
+of $r$ applications of Cauchy--Schwarz average that
+index over translations by the grid in $[0,\Delta]$.
+Use the second measure $w(y)$ and remove the second
+weight on squaring the first time. Each increment thus
+has the law of two such translations differenced,
+bounded by three times the displayed uniform law.
+Contributing cubes lift to the interval without wrap,
+so $Q$ disappears by differencing. The remaining first
+weights can be bounded by one after taking the absolute
+value in \eqref{eq:spcube}. This proves the assertion.
+
+\begin{lemma}\label{lem:spspread}
+Assume $\max |U|+\max |V|\le M^{r-1}$ and $|V|\le H$
+on $B_0$, $1\le H\le M^{r-1}$. For every $\delta>0$
+the proportion of first rows with $|U|>T^a H$ whose
+absolute response against any given second weight
+on $B_0$ is at least $\delta$ tends to zero. Here
+$a$ depends only on $r$. This holds also after averaging
+over labels, with label-dependent weights as in the theorem.
+\end{lemma}
+
+\begin{proof}
+If a positive proportion of such rows exists on a
+single label pair, take them as $A$ and align their
+individual responses. In \eqref{eq:spcube} use $w=1$,
+extending $V$ by zero, and $\Delta=H^{-1/r}$. The
+$V$ term is $O_r(H(\Delta/T)^r)=o(1)$ by differences
+of the smooth denominator. Hence the numerator of
+\[
+        R(y)=\sum_\omega\sigma_\omega U(x_\omega)/B(x_\omega,y)
+\]
+over its product denominator has coefficient norm
+$T^{O_r(1)}$ by Section 1. Expanding at
+$2T+x_{\mathbf1}+y=\infty$, every fixed Laurent
+coefficient is bounded by a power of $T$. In particular,
+with $s_i=h_i/\Delta$, the following holds for some
+fixed participating $x$ on a positive density of tuples
+\[
+   \left|\sum_\omega\sigma_\omega\frac{U(x_\omega)}H
+           \left(\sum_{i:\omega_i=0}s_i\right)^r\right|
+                                                 \le T^{O_r(1)}.
+\]
+Indeed this is the Laurent coefficient of order $r+1$
+divided by $T$, using $\Delta^r=1/H$.
+
+The tuples contain a full product of $r+1$ choices per
+coordinate separated in each coordinate by a fixed
+positive distance. Draw the choices independently.
+Successive Jensen inequalities give probability at
+least the density to power $(r+1)^r$ that all tuples
+belong. Near coincidences can be discarded. On this
+product apply interpolation extracting the linear
+coefficient separately in each variable. Each term
+$\omega\ne0$ vanishes. The ordinate there uses only
+the coordinates with $\omega_i=1$, while the degree $r$
+polynomial uses fewer than $r$ other coordinates,
+so each monomial has exponent at least two somewhere
+among the latter. The all-ones term is zero already.
+We obtain $r!U(x)/H$ bounded by a power of $T$,
+contradicting the assumption for $a$ sufficiently large.
+
+With labels, a positive fraction of large responses
+gives such responses above half the threshold on a
+positive fraction of triples consisting of a first
+label, a first row and a second label. Fixing the
+label pair gives the same contradiction.
+\end{proof}
+% Verification worker, 30 December 2026, 16:31 UTC.
+\section{Improving an approximation without increasing its degree}
+
+\begin{proposition}\label{prop:spstep}
+On one label pair assume the absolute weighted integral
+on $A\times B_0$ is bounded below. Fix $b\ge1$.
+For $T^{C_{r,b}}\le S\le M^{r-1}$ and sufficiently
+large $C_{r,b}$ suppose
+\[
+                  |U|\le S T^b,\qquad |V|\le S
+\]
+on these sets, with both bounded by $M^{r-1}$.
+On a subsequence some $B_1\subset B_0$ of density bounded
+below retains a positive lower bound for the integral
+in modulus and satisfies
+\[
+               V(y)=S P(y)+O(S/T)\qquad(y\in B_1)
+\]
+for a polynomial $P$ of degree at most $r+1$ with bounded
+coefficients.
+\end{proposition}
+
+\begin{proof}
+Rotate the weights and restrict $B_0$ to columns with
+real average at least half the original real lower bound.
+Thus every further positive-density restriction retains
+a positive lower bound. Write $v=V/S$ and take in
+\eqref{eq:spcube}
+\[
+    J=T\ \text{or }T^3,\qquad
+    \Delta=T(J/S)^{1/r},\qquad z_i=h_i/\Delta .
+\]
+We have $\Delta=o(T^{-5})$ and $M\Delta$ exceeds every
+fixed power of $T$. Discard tuples with any $|z_i|$
+below a sufficiently small constant. For a positive
+proportion of the remaining $(x,h)$ we obtain
+\begin{equation}\label{eq:spdouble}
+       \left|\E_{y}\one_{B_0}(y)
+          e\left(R(y)-\frac{c\,v(y)}{B(x,y)^{r+1}}\right)\right|
+                     \gg1,\qquad c=r! J\prod_i z_i .
+\end{equation}
+Here $R$ is as in the spread proof. Indeed expand the
+difference of reciprocals to order $r$, losing
+$O_r(J\Delta/T)=o(1)$.
+
+We may require $R$ to be approximated by a polynomial
+of degree bounded in terms of $r$, up to uniform $o(1)$.
+Fix $h$ and divide the $x$ interval into $O(T^3)$
+pieces of length at most $T^{-3}$. Freeze $x$ in the
+$v$ term on each piece at cost $O_r(T^{-1})$.
+Thus the vectors $e(R)$ have correlation bounded below
+with a common one-bounded weight in each piece.
+Any two with numerator norms exceeding $T^d$, for a
+sufficiently large fixed $d=d(r)$, are nearly orthogonal
+if the two $x$ are separated by at least $T^{-4}$.
+In fact the two product denominators have roots from
+different products separated by $\gg T^{-4}$. The
+map from two numerators of degrees below $2^r$ to
+their differenced numerator over the product denominator
+has inverse of norm $T^{O_r(1)}$. Its determinant up to
+sign is the resultant, which is bounded below by a
+fixed inverse power of $T$ by the root separation and
+the leading coefficients. Section 1 therefore gives
+the claimed orthogonality. By Cauchy--Schwarz a family
+of unit vectors of correlation at least $\delta$ with
+one fixed unit vector and mutual correlations at most
+$\delta^2/2$ has size at most $2/\delta^2$. Hence the
+exceptional $x$ lie in boundedly many intervals of
+length $2T^{-4}$ per piece, of total grid mass $o(1)$.
+For the other fractions use the geometric series for
+each reciprocal through order $d+2$. This proves the
+polynomial approximation.
+
+We explain how \eqref{eq:spdouble} supplies both tests
+of Lemma~\ref{lem:sptests}. At $J=T$ replace $c/B^{r+1}$
+by $c/2^{r+1}$. The correction multiplied by $v$ is
+a compact family up to $o(1)$ on bounded $(y,v)$,
+by Taylor expansion. A finite uniform net to sufficiently
+small constant accuracy therefore puts this correction
+into the fixed weight on a positive proportion of the
+parameters. The resulting parameter $s=-c/(2^{r+1}T)$
+has a set of witnesses whose $c_1/T$ neighbourhood
+has measure bounded below, for any fixed small $c_1>0$.
+Indeed an interval of length $c_1/T$ costs
+$O_r(c_1/T+1/(M\Delta))$ in proportion after fixing
+all but the last $z_i$, allowing dependence on the
+lower bound for $|z_i|$. Thickening this way changes
+the phase by $O(c_1)$. This gives the first test, after
+which we restrict to the subset in that lemma.
+
+For the second test repeat \eqref{eq:spdouble} on this
+subset at $J=T^3$. Fix a unit interval for
+$t=c/(2+x/T)^{r+1}$ retaining a proportion $\gg T^{-3}$
+of all parameters. At each fixed $x$ such an interval
+costs $O(T^{-3})$ by the last-increment count. We thus
+retain a positive proportion of all $x$. Write $t_0$
+for the interval centre, so $|t_0|\asymp T^3$. Taylor
+expansion gives
+\[
+     \frac{c}{B(x,y)^{r+1}}
+       = t_0-\frac{(r+1)t_0}{2T}y
+       +\frac{(r+1)t_0}{4T^2}xy
+       +\binom{r+2}{2}\frac{t_0}{4T^2}y^2
+       +O_r(1).
+\]
+The bounded correction is again compact up to $o(1)$,
+by expanding one further order. Absorb all terms
+independent of $x$ against $v$ in the second weight
+and use the finite net for the correction. We keep
+a positive fraction of the $x$ and obtain the second
+test with $s=-(r+1)t_0 x/(4T^3)$, thickening as before.
+The lemma now gives $v(y)=P(y)+O(1/T)$ on the retained
+set for a bounded-degree polynomial with bounded
+coefficients.
+
+It remains essential to bound this degree by $r+1$.
+Use \eqref{eq:spcube} once more on the retained subset
+with $w=1$, extending $V=S P(y)$ outside it. Take
+$J=c_2 T$ with $c_2>0$ sufficiently small. The
+$O(1/T)$ error in $v$ now costs $O(c_2)$ and may
+be removed. Hence for one cube with $|c|\asymp T$
+we have
+\[
+       \left|\E_y e\left(
+                  R(y)-\frac{c P(y)}{B(x,y)^{r+1}}\right)\right|
+                                                        \gg1 .
+\]
+Expand $R$ through order $r$ in $\omega\cdot h$ at
+the common pole $x$. The total error is
+$O_r(S T^b(\Delta/T)^{r+1})=o(1)$ by taking $C_{r,b}$
+large. Over $B(x,y)^{r+1}$ the new numerator has form
+$P_0(y)-c P(y)$ with $\deg P_0\le r$. The part from
+$P_0$ is proper, of numerator size $O_r(M^{r-1})$.
+Dividing the other part into a polynomial and a proper
+fraction costs at most fixed powers of $T$. By the
+first oscillation estimate the resulting proper part
+has numerator of size $T^{O(1)}$. The second oscillation
+estimate therefore applies to the combined phase. For
+some constant $a_0$ we obtain
+\[
+        P_0(y)-cP(y)-a_0 B(x,y)^{r+1}=O(1)
+\]
+in coefficient norm. Thus the terms of $P$ of degree
+above $r+1$ have coefficients $O(1/T)$ and can be
+discarded. This proves the proposition.
+\end{proof}
+% Verification worker, 30 December 2026, 16:32 UTC.
+\section{Completion}
+
+\begin{proof}[Proof of Theorem~\ref{thm:spinv}]
+Use the full label laws. Choose row weights attaining
+real part at least $\gamma$ and set $\eta=\gamma/4$.
+Delete successively vertices with real average below
+$\eta$ against the remaining opposite set, using the
+full normalization. Total loss is at most $2\eta$.
+Each retained vertex has real response at least $\eta$
+against the opposite set in the resulting core $A_*,B_*$.
+
+Let $H\ge1$ be minimal so that on a subset $A_0$ of
+$A_*$ of density at least $\eta/8$ the ordinates $U$
+are within $H$ of a polynomial $P(x)$ of degree at most
+$r+1$. The minimum exists by finiteness of the grid
+and interpolation on separated points. Indeed the grid
+puts at most $O(\delta+1/M)$ mass on any interval of
+length $\delta$, uniformly in the label law. Thus the
+coefficients of $P$ are $O_{r,\gamma}(M^{r-2})$ by the
+initial size bound and comparison with the zero polynomial.
+Subtract $P$ and its reflection as in Section 1.
+Write $U',V'$ for the residual ordinates. They remain
+$O_{r,\gamma}(M^{r-2}T^{O_r(1)})$.
+
+Take the integer $a\ge1$ of Lemma~\ref{lem:spspread}.
+The real average on $A_0\times B_*$ is at least
+$\eta\Pr(A_0)$. Discard columns of response below
+$\eta\Pr(A_0)/4$ against $A_0$ in modulus and then
+those with $|V'|>T^aH$. By the lemma used in reverse
+the second loss is $o(1)$. Thus the remaining columns
+$B_0$ have density bounded below and the integral
+still has positive real lower bound.
+
+Suppose $H\ge T^{C_*}$ along a subsequence for a
+sufficiently large constant depending only on $r$.
+Fix one pair of labels with a positive real lower bound
+on the corresponding sections of $A_0\times B_0$.
+Use Proposition~\ref{prop:spstep} repeatedly on this
+pair, starting with $S=HT^a$ and replacing $S$ by
+$S/\sqrt T$ after each step. Each time subtract the
+resulting second polynomial and its reflection from
+the two arrays on \emph{all} labels, keeping the entries
+unchanged. The second width on the retained section is
+at most the new $S$ for all late grids. The first
+ordinates there have size at most $O(HT^{a+r+1})$
+throughout by the geometric sum of the subtractions
+and the size of the reflected arguments. Stop at
+$S=H T^{-a-2}$. These are $4a+4$ steps, with
+$b=2a+r+5$ sufficient in the proposition. Choose
+$C_*>a+2+C_{r,b}$. All global ordinate bounds remain
+below $M^{r-1}$ since $T=M^{o(1)}$.
+
+We now have a positive-density set $B_1$ in the single
+chosen second label with residual ordinates bounded by
+$HT^{-a-2}$. Give this label probability one, keeping
+the full first law. Every such column still has response
+at least $\eta$ in real part against $A_*$ by the
+core condition. Thus at least $\eta/2$ of the full first
+law consists of rows in $A_*$ with absolute response
+at least $\eta\Pr(B_1)/2$ against $B_1$. By
+Lemma~\ref{lem:spspread} at least $\eta/4$ of the full
+law then has residual ordinate at most $HT^{-2}$ in
+modulus. This contradicts minimality since the sum of
+all the polynomials subtracted still has degree at most
+$r+1$. Consequently $H<T^{C_*}$ eventually, and the
+sets $A_0,B_0$ give the desired bounds. Returning to
+the original variable uses $NP(T(m/N-1))$ and its
+reflection.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:spret}]
+Take $r$ sufficiently large for $D$ and $Q$. If the
+restricted cut norm stays bounded below on a subsequence,
+use Theorem~\ref{thm:spinv} to find a dense subcell
+where $Y_m=P(m)+O(NT^{C_r})$. If the restricted cut
+norm there does not tend to zero, pass to a further
+subsequence and apply the theorem a second time within
+this subcell. The new polynomial $P'$ and its reflection
+are each within $O(NT^{C_r})$ of $P$ on positive-density
+subsets. By interpolation in $x$ this holds throughout
+the interval. Reflecting $P'-P$ costs at most another
+$O_r(T^{r+1})$ in the bound. Therefore
+$P(m)-P(-m)=O(NT^{C_r+r+1})$ there, and on our subcell
+$Y_m$ differs from the even part of $P$ by at most this
+amount up to a fixed constant.
+
+The even part gives an alternating polynomial on division
+of the difference by $m+n$. For the residual ordinates
+expand $1/B(x,y)$ about $2$ through any fixed degree
+above $C_r+r+1$, at uniform phase cost $o(1)$. Thus
+the entire phase is an alternating array of row
+polynomials of bounded degree, up to uniform $o(1)$.
+Reindex by consecutive integers and apply \PR,
+Theorem 1.1, at half tolerance. This gives the alternative.
+
+Finally the hypotheses are preserved by fixed integral
+combinations of a finite list, increasing $D$ if needed.
+Take a continuous nonnegative bump supported in the
+target neighbourhood with nonnegative Fourier coefficients
+summing to one and constant coefficient $c>0$, such
+as the normalized autocorrelation of a small box.
+Retain finitely many frequencies with omitted mass
+below $c/2$. Successively restrict to subsequences and
+subcells for these tests at tolerance $1/2$. Both
+alternatives persist on further subcells with full
+normalization. The bump with both indicators of the
+final subcell has mean at least $c/2$ times the squared
+subcell density minus $o(1)$, excluding a sequence
+with vanishing return.
+\end{proof}
+\end{document}

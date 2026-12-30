@@ -1,0 +1,146 @@
+% Verification worker, 30 December 2026, 16:31 UTC.
+\section{Improving an approximation without increasing its degree}
+
+\begin{proposition}\label{prop:spstep}
+On one label pair assume the absolute weighted integral
+on $A\times B_0$ is bounded below. Fix $b\ge1$.
+For $T^{C_{r,b}}\le S\le M^{r-1}$ and sufficiently
+large $C_{r,b}$ suppose
+\[
+                  |U|\le S T^b,\qquad |V|\le S
+\]
+on these sets, with both bounded by $M^{r-1}$.
+On a subsequence some $B_1\subset B_0$ of density bounded
+below retains a positive lower bound for the integral
+in modulus and satisfies
+\[
+               V(y)=S P(y)+O(S/T)\qquad(y\in B_1)
+\]
+for a polynomial $P$ of degree at most $r+1$ with bounded
+coefficients.
+\end{proposition}
+
+\begin{proof}
+Rotate the weights and restrict $B_0$ to columns with
+real average at least half the original real lower bound.
+Thus every further positive-density restriction retains
+a positive lower bound. Write $v=V/S$ and take in
+\eqref{eq:spcube}
+\[
+    J=T\ \text{or }T^3,\qquad
+    \Delta=T(J/S)^{1/r},\qquad z_i=h_i/\Delta .
+\]
+We have $\Delta=o(T^{-5})$ and $M\Delta$ exceeds every
+fixed power of $T$. Discard tuples with any $|z_i|$
+below a sufficiently small constant. For a positive
+proportion of the remaining $(x,h)$ we obtain
+\begin{equation}\label{eq:spdouble}
+       \left|\E_{y}\one_{B_0}(y)
+          e\left(R(y)-\frac{c\,v(y)}{B(x,y)^{r+1}}\right)\right|
+                     \gg1,\qquad c=r! J\prod_i z_i .
+\end{equation}
+Here $R$ is as in the spread proof. Indeed expand the
+difference of reciprocals to order $r$, losing
+$O_r(J\Delta/T)=o(1)$.
+
+We may require $R$ to be approximated by a polynomial
+of degree bounded in terms of $r$, up to uniform $o(1)$.
+Fix $h$ and divide the $x$ interval into $O(T^3)$
+pieces of length at most $T^{-3}$. Freeze $x$ in the
+$v$ term on each piece at cost $O_r(T^{-1})$.
+Thus the vectors $e(R)$ have correlation bounded below
+with a common one-bounded weight in each piece.
+Any two with numerator norms exceeding $T^d$, for a
+sufficiently large fixed $d=d(r)$, are nearly orthogonal
+if the two $x$ are separated by at least $T^{-4}$.
+In fact the two product denominators have roots from
+different products separated by $\gg T^{-4}$. The
+map from two numerators of degrees below $2^r$ to
+their differenced numerator over the product denominator
+has inverse of norm $T^{O_r(1)}$. Its determinant up to
+sign is the resultant, which is bounded below by a
+fixed inverse power of $T$ by the root separation and
+the leading coefficients. Section 1 therefore gives
+the claimed orthogonality. By Cauchy--Schwarz a family
+of unit vectors of correlation at least $\delta$ with
+one fixed unit vector and mutual correlations at most
+$\delta^2/2$ has size at most $2/\delta^2$. Hence the
+exceptional $x$ lie in boundedly many intervals of
+length $2T^{-4}$ per piece, of total grid mass $o(1)$.
+For the other fractions use the geometric series for
+each reciprocal through order $d+2$. This proves the
+polynomial approximation.
+
+We explain how \eqref{eq:spdouble} supplies both tests
+of Lemma~\ref{lem:sptests}. At $J=T$ replace $c/B^{r+1}$
+by $c/2^{r+1}$. The correction multiplied by $v$ is
+a compact family up to $o(1)$ on bounded $(y,v)$,
+by Taylor expansion. A finite uniform net to sufficiently
+small constant accuracy therefore puts this correction
+into the fixed weight on a positive proportion of the
+parameters. The resulting parameter $s=-c/(2^{r+1}T)$
+has a set of witnesses whose $c_1/T$ neighbourhood
+has measure bounded below, for any fixed small $c_1>0$.
+Indeed an interval of length $c_1/T$ costs
+$O_r(c_1/T+1/(M\Delta))$ in proportion after fixing
+all but the last $z_i$, allowing dependence on the
+lower bound for $|z_i|$. Thickening this way changes
+the phase by $O(c_1)$. This gives the first test, after
+which we restrict to the subset in that lemma.
+
+For the second test repeat \eqref{eq:spdouble} on this
+subset at $J=T^3$. Fix a unit interval for
+$t=c/(2+x/T)^{r+1}$ retaining a proportion $\gg T^{-3}$
+of all parameters. At each fixed $x$ such an interval
+costs $O(T^{-3})$ by the last-increment count. We thus
+retain a positive proportion of all $x$. Write $t_0$
+for the interval centre, so $|t_0|\asymp T^3$. Taylor
+expansion gives
+\[
+     \frac{c}{B(x,y)^{r+1}}
+       = t_0-\frac{(r+1)t_0}{2T}y
+       +\frac{(r+1)t_0}{4T^2}xy
+       +\binom{r+2}{2}\frac{t_0}{4T^2}y^2
+       +O_r(1).
+\]
+The bounded correction is again compact up to $o(1)$,
+by expanding one further order. Absorb all terms
+independent of $x$ against $v$ in the second weight
+and use the finite net for the correction. We keep
+a positive fraction of the $x$ and obtain the second
+test with $s=-(r+1)t_0 x/(4T^3)$, thickening as before.
+The lemma now gives $v(y)=P(y)+O(1/T)$ on the retained
+set for a bounded-degree polynomial with bounded
+coefficients.
+
+It remains essential to bound this degree by $r+1$.
+Use \eqref{eq:spcube} once more on the retained subset
+with $w=1$, extending $V=S P(y)$ outside it. Take
+$J=c_2 T$ with $c_2>0$ sufficiently small. The
+$O(1/T)$ error in $v$ now costs $O(c_2)$ and may
+be removed. Hence for one cube with $|c|\asymp T$
+we have
+\[
+       \left|\E_y e\left(
+                  R(y)-\frac{c P(y)}{B(x,y)^{r+1}}\right)\right|
+                                                        \gg1 .
+\]
+Expand $R$ through order $r$ in $\omega\cdot h$ at
+the common pole $x$. The total error is
+$O_r(S T^b(\Delta/T)^{r+1})=o(1)$ by taking $C_{r,b}$
+large. Over $B(x,y)^{r+1}$ the new numerator has form
+$P_0(y)-c P(y)$ with $\deg P_0\le r$. The part from
+$P_0$ is proper, of numerator size $O_r(M^{r-1})$.
+Dividing the other part into a polynomial and a proper
+fraction costs at most fixed powers of $T$. By the
+first oscillation estimate the resulting proper part
+has numerator of size $T^{O(1)}$. The second oscillation
+estimate therefore applies to the combined phase. For
+some constant $a_0$ we obtain
+\[
+        P_0(y)-cP(y)-a_0 B(x,y)^{r+1}=O(1)
+\]
+in coefficient norm. Thus the terms of $P$ of degree
+above $r+1$ have coefficients $O(1/T)$ and can be
+discarded. This proves the proposition.
+\end{proof}

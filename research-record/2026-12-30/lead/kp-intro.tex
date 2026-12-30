@@ -1,0 +1,108 @@
+% 2026-12-30. Arbitrary dilation actions on the coordinates of a prime product.
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype}
+\usepackage{enumitem,xcolor,hyperref}
+\definecolor{deepblue}{HTML}{184975}
+\hypersetup{colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+ pdftitle={Arbitrary dilation actions on the coordinates of a prime product}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\one}{\mathbf1}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\PP}{\mathscr P}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\hs}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/e931a29c5871e5674fba208b291543d3196561d8/hyperbola.pdf}{[H]}}
+\newcommand{\pc}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/27fd927087f048cbef72415a6c57d1388d2618ea/prime-coordinates.pdf}{[P]}}
+\newcommand{\mx}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/f8e0eabbcb809694cc5ad85e413e6ba87ebb6194/rational-mixing.pdf}{[M]}}
+\newcommand{\ff}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/5566715c72c76ea2b8f3b352e8149f54c7c5efaf/affine-four.pdf}{[A]}}
+\newcommand{\pp}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/d9cbd5af592c399781aa554046a8a640662b1352/relative-poles.pdf}{[P]}}
+\title{Arbitrary dilation actions on the coordinates of a prime product}
+\author{Research draft prepared with OpenAI Codex}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We extend the prime-coordinate return theorem to arbitrary
+measure-preserving actions on the independent input spaces.
+At each prime a Fourier test outside the factor of countable
+pretentious cosets incurs a loss in a four-cycle estimate.
+On the factor we separate a compact group, a real flow and
+prime valuations. A positive correlation controls the three
+parts separately and gives the same residual signs as in the
+finite-group case. Finally we replace the condition on
+overlaps by an estimate for prediction from the other
+primes sampled in a rectangle.
+\end{abstract}
+
+\section{The return}
+
+Let $D=\Q_{>0}^{\times}$ act by measure-preserving maps
+on each of a countable collection of standard probability
+spaces. Use the product measure and diagonal action $S$.
+On an arbitrary probability-preserving extension $X$ of
+the product take a measurable map
+$\xi:X\to\operatorname{Hom}(\Q,\mathbb T)^k$, with
+$\mathbb T=\R/\Z$. Subtract the real character
+$q\mapsto qt$, using representatives $t\in[0,1)^k$
+of $\xi(1)$ at each point. This gives a map into
+$\widehat{\Z}^k$ whose residues at $p$ are denoted by $F_p$.
+They are the evaluations at $1/p$ under the identification
+$\mathbb T[p]\cong\mathbb F_p$.
+
+\begin{theorem}\label{thm:kpmain}
+Suppose $F_p$ is measurable on a subproduct $Z_p$
+with index set $\mathcal I_p$, up to errors of
+probabilities $\epsilon_p$ with $\sum_p\epsilon_p/p<\infty$.
+Assume
+\[
+ N_p=\{q\ne p:\mathcal I_q\cap\mathcal I_p\ne\varnothing\},
+ \qquad M=\sup_p\sum_{q\in N_p}1/q<\infty ,
+\]
+where the indices $p,q$ run over primes. For a positive
+measure event $C\subset X$ and any neighbourhood $O$
+of zero in $\mathbb T^k$ we have
+\[
+ \liminf_{j\to\infty}\liminf_{N\to\infty}
+ \Pr\{S_m x,S_n x\in C,\ 
+       (\xi(S_m x)+\xi(S_n x))((m-n)/(m+n))\in O\}>0 .
+\]
+Here $x$ has the given probability law on $X$, and $m,n$
+are independently uniform in
+$I=[N,(1+1/j)N]\cap(1+j!\Z)$.
+\end{theorem}
+
+See Theorem~\ref{thm:kpshared} for a generalization to
+shared inputs. Theorem~\ref{thm:kpmain} gives the conclusion of \pc, Theorem 8.2, with the
+restriction on the acting groups removed. For example
+the individual factors may be weakly mixing, or a
+whole block $p\in(A,A^2]$ may read the same arbitrary
+action, independently across disjoint blocks of this form.
+The proof below uses the local sign estimates and the
+arithmetic conclusion of \pc. Equation numbers prefixed
+by P refer to that paper.
+
+We work below with the reduced labels obtained by lifting
+the chosen residues to their least integer representatives
+in $\Z_p$, with exact dependence on $Z_p$. Indeed a real
+term costs $O(1/j)$ and repeated prime factors $p>j$
+of $m+n$ occur with vanishing successive probability.
+Each error costs at most $\epsilon_p$ in probability
+given a pair, and only primes $p>j$ dividing $m+n$
+are used. At fixed $j$ the divisibility probability
+is $O_j(1/p)$ uniformly and tends to $1/p$ for fixed
+$p>j$. Dominated convergence and then the summable tail
+give the assertion. The same applies to any one Fourier
+test in a fixed finite truncation. This also permits
+finite $\mathcal I_p$ by approximation.

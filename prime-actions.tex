@@ -1,0 +1,955 @@
+% 2026-12-30. Arbitrary dilation actions on the coordinates of a prime product.
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype}
+\usepackage{enumitem,xcolor,hyperref}
+\definecolor{deepblue}{HTML}{184975}
+\hypersetup{colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+ pdftitle={Arbitrary dilation actions on the coordinates of a prime product}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\one}{\mathbf1}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\PP}{\mathscr P}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\hs}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/e931a29c5871e5674fba208b291543d3196561d8/hyperbola.pdf}{[H]}}
+\newcommand{\pc}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/27fd927087f048cbef72415a6c57d1388d2618ea/prime-coordinates.pdf}{[P]}}
+\newcommand{\mx}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/f8e0eabbcb809694cc5ad85e413e6ba87ebb6194/rational-mixing.pdf}{[M]}}
+\newcommand{\ff}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/5566715c72c76ea2b8f3b352e8149f54c7c5efaf/affine-four.pdf}{[A]}}
+\newcommand{\pp}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/d9cbd5af592c399781aa554046a8a640662b1352/relative-poles.pdf}{[P]}}
+\title{Arbitrary dilation actions on the coordinates of a prime product}
+\author{Research draft prepared with OpenAI Codex}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We extend the prime-coordinate return theorem to arbitrary
+measure-preserving actions on the independent input spaces.
+At each prime a Fourier test outside the factor of countable
+pretentious cosets incurs a loss in a four-cycle estimate.
+On the factor we separate a compact group, a real flow and
+prime valuations. A positive correlation controls the three
+parts separately and gives the same residual signs as in the
+finite-group case. Finally we replace the condition on
+overlaps by an estimate for prediction from the other
+primes sampled in a rectangle.
+\end{abstract}
+
+\section{The return}
+
+Let $D=\Q_{>0}^{\times}$ act by measure-preserving maps
+on each of a countable collection of standard probability
+spaces. Use the product measure and diagonal action $S$.
+On an arbitrary probability-preserving extension $X$ of
+the product take a measurable map
+$\xi:X\to\operatorname{Hom}(\Q,\mathbb T)^k$, with
+$\mathbb T=\R/\Z$. Subtract the real character
+$q\mapsto qt$, using representatives $t\in[0,1)^k$
+of $\xi(1)$ at each point. This gives a map into
+$\widehat{\Z}^k$ whose residues at $p$ are denoted by $F_p$.
+They are the evaluations at $1/p$ under the identification
+$\mathbb T[p]\cong\mathbb F_p$.
+
+\begin{theorem}\label{thm:kpmain}
+Suppose $F_p$ is measurable on a subproduct $Z_p$
+with index set $\mathcal I_p$, up to errors of
+probabilities $\epsilon_p$ with $\sum_p\epsilon_p/p<\infty$.
+Assume
+\[
+ N_p=\{q\ne p:\mathcal I_q\cap\mathcal I_p\ne\varnothing\},
+ \qquad M=\sup_p\sum_{q\in N_p}1/q<\infty ,
+\]
+where the indices $p,q$ run over primes. For a positive
+measure event $C\subset X$ and any neighbourhood $O$
+of zero in $\mathbb T^k$ we have
+\[
+ \liminf_{j\to\infty}\liminf_{N\to\infty}
+ \Pr\{S_m x,S_n x\in C,\ 
+       (\xi(S_m x)+\xi(S_n x))((m-n)/(m+n))\in O\}>0 .
+\]
+Here $x$ has the given probability law on $X$, and $m,n$
+are independently uniform in
+$I=[N,(1+1/j)N]\cap(1+j!\Z)$.
+\end{theorem}
+
+See Theorem~\ref{thm:kpshared} for a generalization to
+shared inputs. Theorem~\ref{thm:kpmain} gives the conclusion of \pc, Theorem 8.2, with the
+restriction on the acting groups removed. For example
+the individual factors may be weakly mixing, or a
+whole block $p\in(A,A^2]$ may read the same arbitrary
+action, independently across disjoint blocks of this form.
+The proof below uses the local sign estimates and the
+arithmetic conclusion of \pc. Equation numbers prefixed
+by P refer to that paper.
+
+We work below with the reduced labels obtained by lifting
+the chosen residues to their least integer representatives
+in $\Z_p$, with exact dependence on $Z_p$. Indeed a real
+term costs $O(1/j)$ and repeated prime factors $p>j$
+of $m+n$ occur with vanishing successive probability.
+Each error costs at most $\epsilon_p$ in probability
+given a pair, and only primes $p>j$ dividing $m+n$
+are used. At fixed $j$ the divisibility probability
+is $O_j(1/p)$ uniformly and tends to $1/p$ for fixed
+$p>j$. Dominated convergence and then the summable tail
+give the assertion. The same applies to any one Fourier
+test in a fixed finite truncation. This also permits
+finite $\mathcal I_p$ by approximation.
+% 2026-12-30. A compact quotient with Archimedean and valuation corrections.
+\section{The factor seen by a random ratio}
+
+Use the direct sum of $L^2(Z_p)$, with Koopman operators
+$T_d$, and take a probability maximal spectral type
+$\sigma$ on $\widehat D$. Write
+\[
+ U=\prod_p\Z_p^\times,\quad
+ U(d)=(d\,p^{-v_p(d)})_p,\quad
+ A=\{(a_\ell)_\ell\in(\mathbb S^1)^{\{\text{primes}\}}:
+               \sum_\ell |1-a_\ell|^2/\ell<\infty\}.
+\]
+The pretentious subgroup $\PP$ is the direct product
+of the unit characters $\widehat U$ evaluated at $U(d)$,
+the characters $d^{it}$, and the characters with prime
+values in $A$. Indeed uniqueness follows from the
+prime number theorem in progressions and partial summation.
+The parameters are Borel by injectivity of the Borel
+parametrization. The subgroup $\PP$ contains the trivial
+character.
+
+Let $B$ be generated by $\PP$ and the at most countably
+many cosets of $\PP$ with positive $\sigma$ mass. Write
+$H$ for its spectral subspace and $P$ for orthogonal
+projection onto $H$. The projection
+$\PP\to\R\times A$ extends homomorphically to $B$, since
+the target is divisible (take principal roots for $A$).
+For instance adjoin one new generator at a time, solving
+the least positive multiple relation if one exists.
+The extension is Borel since it is Borel on each of
+countably many cosets. Write its coordinates as
+$t(\chi),a(\chi)$. Its kernel $\Gamma$ is countable
+and contains $\widehat U$. Put $K=\widehat\Gamma$
+and let $k(d)$ be evaluation at $d$ on $\Gamma$. Thus
+$K$ projects onto $U$, and
+\begin{equation}\label{eq:kpsplit}
+ \chi(d)=k(d)(\gamma(\chi))\,d^{it(\chi)}
+                          \prod_\ell a_\ell(\chi)^{v_\ell(d)}
+                  \qquad(\chi\in B)
+\end{equation}
+for a Borel $\Gamma$-valued map $\gamma$.
+
+\begin{lemma}\label{lem:kplimit}
+On each summand $P$ is a conditional expectation.
+On its factor the three multipliers in \eqref{eq:kpsplit}
+act separately by measure-preserving automorphisms.
+More precisely we have commuting actions $R$ of $K$,
+$L$ of $\R$ and $B_\ell$ of $\Z$ for each prime, using
+the multipliers $k(\gamma)$, $\exp(ist)$ and $a_\ell^v$.
+The first two are strongly continuous.
+
+Take a random vertex with independent data
+\[
+       k\sim m_K,\quad s=\log x\ (x\text{ uniform in }(0,1]),
+       \quad \Pr(V_\ell\ge a)=\ell^{-a}\quad(a\ge0)
+\]
+where all $V_\ell$ are independent nonnegative integers.
+For independent uniform $m,n\in[N]$ the law of $T_{m/n}$
+on $H$ converges strongly in distribution to
+\begin{equation}\label{eq:kpratio}
+       R_{k-k'}L_{s-s'}\prod_\ell B_\ell^{V_\ell-V'_\ell}
+\end{equation}
+using two independent vertices. This holds jointly for
+all pairs of any fixed number of vertices, with the
+individual $k(m),\log(m/N),v_\ell(m)$ converging to the
+corresponding data. On $H^\perp$ every matrix coefficient
+tends to zero in mean square.
+\end{lemma}
+
+\begin{proof}
+For the last statement expand the square spectrally.
+For almost every pair of frequencies on the complement,
+their quotient is outside $\PP$, so its mean over $[N]$
+tends to zero by Hal\'asz's theorem. For the vertex data
+every nonidentity $\gamma\in\Gamma$ is at infinite
+pretentious distance from every $d^{it}$, by construction.
+The same theorem gives zero mean on intervals of fixed
+relative length, also after fixing any finite list of
+valuations by inclusion-exclusion. Hence the asserted
+joint Haar, real and valuation laws follow by testing
+characters of $K$.
+
+The infinite product in \eqref{eq:kpratio} converges
+strongly almost surely. At each fixed frequency the sum
+of the principal angles times the independent centred
+valuation differences converges by summability of
+variances. Apply Fubini against $\sigma$ and dominated
+convergence. For the integer ratios the mean square
+error of cutting off the product after $\ell\le Q$,
+at each $\chi$, is
+\[
+       O\left(\min\{1,\sum_{\ell>Q}|1-a_\ell(\chi)|^2/\ell\}\right)
+\]
+uniformly in $N$, by the additive variance estimate in
+\pc, Section 6, applied to the principal angles. Integrate
+against spectral measures. Truncated products are strongly
+continuous in the vertex coordinates by dominated convergence.
+This proves the distributional statements on a countable
+dense family of vectors and hence on the indicated spaces.
+
+The identity is in the support of the limiting unitary
+law on $H$. Indeed centre each $V_\ell$ by its expectation
+in the real angle series. This writes the law as the
+quotient of two independent copies of a random unitary,
+and two copies have positive probability of being close
+on any finite family of vectors. Thus $P$ is a weak
+operator limit of $T_d$ on the total space. In particular
+on each summand $P$ is positive and fixes constants.
+A positive orthogonal projection fixing constants in
+a probability space is a conditional expectation. For
+example Jensen's inequality and integration show its
+bounded real fixed functions are closed under squaring,
+and bounded fixed functions are dense in the range by
+projecting truncations.
+
+On these factors the limiting unitaries are almost surely
+automorphisms, being in the strong closure of the Koopman
+operators among unitaries. Indeed they and their inverses
+preserve positivity and constants. Taking quotients of
+two instances with all but one coordinate shared gives
+the assertion for each $B_\ell$, and almost everywhere
+for translations in $K$ and in $\R$. The latter laws
+have full support, so strong continuity gives all the
+stated actions.
+\end{proof}
+% 2026-12-30. Removing the orthogonal part without assuming compact dynamics.
+\section{Loss outside the factor}
+
+Fix a scalar test $f_p=l\cdot F_p$ with $l\in\Z^k$.
+Use the notation of \pc, Sections 3--4. A hit at an odd
+prime means $p\nmid mn$ and $v_p(m+n)=1$.
+Then $d=-m/n$ belongs to the shell $v_p(d-1)=1$ and
+$c=c(d)=p(d+1)/(d-1)\bmod p$ is a nonzero residue.
+For limiting vertices replace $d$ by the corresponding
+negative unit ratio. Write
+\[
+  F_{p,c}=e^{2\pi i c f_p/p},\quad
+  R_p(c,g)=1-\left|\int F_{p,c}\,(g F_{p,c})\right|,\quad
+  h_p(c)=\|(1-P)F_{p,c}\|_2^2,\quad
+  \overline h_p=\E_{c\ne0} h_p(c).
+\]
+Here $g$ acts on functions and the integral uses the
+local law on $Z_p$.
+
+\begin{lemma}\label{lem:kploss}
+If $\sum_p\overline h_p/p$ diverges, the phase of this
+test on the grid has vanishing integrated cut norm at
+each fixed $j\ge4$, even after multiplication by arbitrary
+one-bounded weights depending on the two integers.
+Otherwise $f_p$ may be replaced by an observable on the
+factor of Lemma~\ref{lem:kplimit} at vanishing cost in
+successive mean.
+\end{lemma}
+
+\begin{proof}
+In the convergent case take the most probable value
+conditionally on the factor, breaking ties by a fixed
+order. Orthogonality gives
+\[
+   \overline h_p=\frac p{p-1}
+      \int\left(1-\sum_a(P\one_{\{f_p=a\}})^2\right).
+\]
+This bounds the probability of a change. Apply Section 1.
+
+In the divergent case work on the full box first, by
+domination of each fixed grid, keeping its indicators.
+By Lemma~\ref{lem:kplimit} and Cauchy--Schwarz,
+$R_p(c,T_{m/n})\ge h_p(c)-o_{L^1}(1)$ for any fixed
+$p,c$. Indeed the integral on the two projected parts
+has modulus at most $1-h_p(c)$, and the other matrix
+coefficient vanishes. For any finite list of primes use
+the four-cycle bound of \pc, Section 4. A hit at the
+first edge is retained if no neighbour divides any
+of the four sums and $p$ itself divides none of the other
+three sums. We may omit $2$ and its neighbours, a set
+of finite reciprocal sum. At retained primes the factors
+in the integral over the rectangle are independent of
+all others, by the product hypothesis. Thus the fourth
+power of the integrated cut norm, with full-box
+normalization, is at most
+\[
+   \E \exp\left(-\sum_{p\ \mathrm{retained\ in\ the\ list}}
+                           h_p(c_p)\right)+o(1)
+\]
+on the limiting independent vertices. For the neighbour
+condition, first test finitely many neighbours of each
+listed prime. The error of the other tests is bounded
+by a constant times the sum of their reciprocal tails,
+by counting divisibility. In this bound one uses the
+prime factors of the sums themselves, so a repeated
+factor can only delete extra hits.
+
+The retained series diverges almost surely. Here is one
+way to see this directly. At a large prime the retention
+test at that prime, including the hit, has probability
+$\gg1/p$ with the hit digit uniform. This follows by
+conditioning on the first two residues and avoiding the
+three other sums using the two fresh vertices. The
+additional conditions at its neighbours have joint
+probability $\gg_M1$ after omitting the neighbours of
+the primes up to $10$. Indeed at $q>10$ the cost is at
+most $4/q$ and the unit and valuation data together give
+independent Haar integers across primes. The unthinned
+summands are independent, bounded by one and have means
+$\asymp\overline h_p/p$. Hence on lists of large total
+mean the second moment of the retained sum is bounded
+by a constant times its mean squared. Divergence has
+positive probability by Cauchy--Schwarz. Changing any
+one prime affects only finitely many hits almost surely,
+since its neighbours have finite reciprocal sum.
+The zero-one law gives probability one. Increasing the
+list proves the first assertion.
+\end{proof}
+% 2026-12-30. Unit lifts along exact fibres of continuous quotients.
+\section{The triangle on the limiting law}
+
+For the remaining tests use their replacements on the factor.
+Write the action on each local factor additively in group
+arguments, suppressing $R,L$ when convenient. The compact,
+real and valuation parts commute. They preserve measure on
+that factor, which is still inside $Z_p$. Use one vertex law
+for every test.
+
+Choose increasing finitely generated groups
+$\Lambda_i\le\Gamma$ exhausting $\Gamma$, and put
+$K_i=\Lambda_i^\perp\le K$. The group
+$\Lambda_i\cap\widehat U$ is finite, being a torsion
+subgroup of a finitely generated group. Consequently the
+projection of $K_i$ to $U$ contains every unit vector
+supported above some $P_i$. This follows by duality,
+taking the annihilator of that intersection. For each odd
+$p$ choose
+\[
+ t_p\in K,\qquad
+ \kappa_p:1+p\Z_p\to K
+\]
+lifting the unit $-1$ at $p$ and the indicated unit group
+at $p$, with all other unit components one. The latter map
+can be chosen a continuous homomorphism. Both lifts may
+take values in $K_i$ for all $p$ large in terms of $i$,
+by making the choices with $i$ tending slowly to infinity.
+Indeed the dual of $1+p\Z_p$ is divisible. The map on
+$\widehat U+\Lambda_i$ restricting unit characters to
+$1+p\Z_p$ and killing $\Lambda_i$ is well defined for
+$p>P_i$ and thus extends to $\Gamma$. Dualize to obtain
+the homomorphic lift.
+
+For each test put
+\[
+       a_p^*=1-\max_w\Pr\{f_p+R_{t_p} f_p=w\}.
+\]
+If $\sum_p a_p^*/p=\infty$ we claim the conclusion of
+\pc, Proposition 5.1. More explicitly, on any fixed
+grid the graph of vertex pairs with finite sum of the
+isolated hit deficits
+$\min(a_p^*,R_p(c,g))$ has zero triangle probability.
+Here $g$ is the limiting ratio \eqref{eq:kpratio} on the
+local factor. A hit is isolated when no neighbour above
+the grid index divides the same sum. The grid vertex
+law is obtained by applying Lemma~\ref{lem:kplimit}
+in $[2N]$ and conditioning on the grid's real interval,
+valuations and unit congruences. These are continuity
+conditions of positive probability for fixed $j$.
+
+We give the details about conditioning that are needed
+to apply the triangle proof. On finitely many vertices,
+the valuation differences in \eqref{eq:kpratio} are
+differences of individual group elements, by the centred
+series construction in Lemma~\ref{lem:kplimit}. Individual
+centred multipliers need not be automorphisms. We need
+only their pairwise differences, which are automorphisms
+almost surely and satisfy the composition identity.
+Fix the real and valuation data. Condition also on the
+coset of each $k$ modulo $K_i$, for $i$ large enough
+to include the grid unit conditions. The remaining compact
+variables are independent Haar on these cosets. The unit
+coordinates above $P_i$ are independent Haar on the full
+tail. For almost every choice of valuations only finitely
+many primes divide two of the three integers and the primes
+dividing at least one have finite reciprocal sum. Omit
+these primes, and the neighbours of the finitely many
+primes up to a sufficiently large threshold. In this
+last omission include the neighbours of every prime
+dividing two vertices. Thus, at each remaining prime, the
+probability of avoiding all neighbour deletions on the
+three pairs is $\gg_M1$. This follows by the same product
+bound as in Section 3, now for independent high units
+at the fixed valuations.
+
+At such a prime the subgroup of $K_i$ fixing the other
+units projects onto the full unit group there. Randomize
+the three vertices by this subgroup as in \pc, Section 3.
+The fixed real and valuation differences add to the
+differences of the three starting compact elements and
+compose consistently. The three conditional hit laws
+therefore admit the coupling in \pc, Proposition 5.1,
+with actions
+\[
+                  g,\ h,\ g+h-t_p
+          \qquad\text{and frequencies }c,\ c,\ c/2 .
+\]
+In detail, after normalizing the starting units at $p$,
+take two independent Haar lifts of the same shell element
+$d$ and for the third use their sum, a Haar lift of
+$d^2$. Add $t_p$ to all three. The starting differences
+telescope and squaring preserves the shell. The identity
+in that proposition now bounds
+$1-|\int e^{2\pi i c(f_p+R_{t_p}f_p)/p}|^2$ by a constant
+times the sum of the three deficits, even after truncating
+each at $a_p^*$. The left side has mean at least $a_p^*$
+for uniform $c\ne0$. Including the hit probability gives
+a lower bound $\gg_M a_p^*/p$ for the expectation of the
+three truncated summands. Joint hit probabilities at
+different remaining primes are at most $1/(pq)$.
+The second moment bound of \pc, Section 3, now has constants
+independent of the conditioned data and of $i$.
+
+If the three series were bounded by some fixed number on
+a positive measure set, the conditional probability of
+this event could be made arbitrarily close to one by
+increasing $i$, by martingale convergence. The second
+moment bound on a sufficiently long finite tail contradicts
+this. This proves the graph assertion.
+
+The restricted cut bound (P5) follows as in \pc, Section 4.
+For clarity, approximate the selected set there by a continuity
+set depending on finitely many vertex coordinates, with the
+same losses in mass and edge density. The space here is a
+product of separable metric spaces, so finite unions of boxes
+with null boundary suffice. For a fixed finite list of
+retained hits the bound passes to the limit by the joint
+convergence of the ratio actions, including the fixed
+sample restrictions. The neighbour tails have the same
+divisibility bound as before. Given the first edge, the
+two fresh vertices still have independent uniform integer
+residues above the grid index before restriction. Thus
+the retention and zero-one argument there applies by
+absolute continuity after restriction. This proves (P5).
+% 2026-12-30. Passing from exact fibres to an open subgroup.
+\section{The remaining tests}
+
+Suppose $\sum_p a_p^*/p<\infty$. Subtract a maximizing
+$w_p/2$ from $f_p$ at each odd prime and absorb the
+resulting constant character as in \pc, Section 5. Higher
+digits have no effect in successive mean. We prove the
+alternative of \pc, Theorem 6.1.
+
+Write $\Delta_p(g)=\Pr\{g f_p\ne f_p\}$ on the commuting
+group of automorphisms, using the action on the local
+factor. Write $D_p(d,b)$ and $\alpha_p$ as in \pc,
+Sections 5--6. Explicitly, for Haar $d$ on $v_p(d-1)=1$,
+\[
+ D_p(d,b)=\int F_{p,c(d)}\,
+           \overline{(b+\kappa_p(d)) F_{p,c(d)}},\qquad
+ \alpha_p=\E_d(1-|\Re D_p(d,0)|).
+\]
+Lemma 5.2 there uses only the group operation and
+invariance, so holds for these actions. In particular
+\begin{equation}\label{eq:kpineq}
+ \Delta_p(b)+\alpha_p
+      \ll a_p^*+\E_d R_p(c(d),t_p+b+\kappa_p(d)).
+\end{equation}
+
+Consider the event (P9) for two full-box vertices,
+using \eqref{eq:kpratio} and isolation at all primes.
+If its probability is zero, the cut norm tends to zero
+on each fixed grid by the same finite-list argument
+as above. In this argument the $p$ with neighbours at
+most $j$ form a set of finite reciprocal sum, so their
+hits may be ignored. We may thus suppose (P9) holds with
+positive probability.
+
+Condition on the real and valuation data of both vertices
+and their cosets of $K_i$ as in Section 4. For some fixed
+$i$ and fixed bound on the sum in (P9), there is a set of
+conditioning data of positive probability on which the bound
+holds with conditional probability at least $1-\delta$,
+for $\delta$ sufficiently small in terms of $M$. This is
+again martingale convergence. For each coset of $K_i$
+choose a representative with all units one past $P_i$,
+using a measurable section of the quotient on this closed
+subgroup. Put $b$ equal to the action of the difference of
+representatives, plus $L_{s-s'}$ and the valuation difference
+action, in additive notation. Define
+\[
+ J_{i,p}=K_i\cap\ker U_p,\qquad
+          s_p=\sup_{h\in J_{i,p}}\Delta_p(b+h).
+\]
+Here $U_p$ denotes the $p$-unit projection on $K$.
+
+On each of the indicated good fibres we have
+\begin{equation}\label{eq:kpfibre}
+                 \sum_p(\alpha_p+s_p)/p<\infty .
+\end{equation}
+Indeed the separating argument of \pc, Section 6, applies
+inside the exact fibre. We give the estimates to specify
+the needed uniformity. Omit the primes and neighbours
+as in Section 4. Given a hit at a remaining $p$, the
+action has law $t_p+\kappa_p(d)+b+h$ with $h$ Haar on
+$J_{i,p}$ independently of $d$. Isolation conditions
+only the other unit coordinates of $h$ and has probability
+$\gg_M1$. The difference of two independent copies of this
+restricted Haar variable has law dominating a fixed multiple
+of Haar on $J_{i,p}$. Indeed each restricted unit omits one
+class out of $q-1$, giving the product lower bound
+$\prod_{q>10}(1-1/(q-2)^2)>0$ for the density, first on
+finite lists and then by convergence in measure.
+The triangle inequality for $\Delta_p$ implies that the
+restricted mean of $\Delta_p(b+h)$ controls $s_p$ up to
+an absolute factor. Apply \eqref{eq:kpineq}. The expected
+isolated deficit is at least
+$c_M(s_p+\alpha_p)/p-O_M(a_p^*/p)$. It is bounded above
+pointwise by
+\[
+   \one_{\{\mathrm{hit}\}}\big(1-|\Re D_p(d,0)|
+                                      +2s_p+2a_p^*\big).
+\]
+These upper bounds are independent across the remaining
+primes. If the series in \eqref{eq:kpfibre} diverged, the
+second moment argument of Section 4 would contradict the
+choice of $\delta$. This proves \eqref{eq:kpfibre}.
+
+\subsection*{Recovering an open subgroup and a real bound}
+
+By the triangle inequality we have
+\[
+       \sum_p\frac1p\sup_{h\in J_{i,p}}\Delta_p(h)<\infty.
+\]
+On a positive measure set of the conditioning data we
+also have $D(b)<\infty$, where
+\[
+                        D(v)^2=\sum_p\Delta_p(v)/p.
+\]
+This is a measurable extended translation-invariant
+seminorm, using the triangle inequality in $\ell^2$.
+In particular, by Fubini, for a fixed compact and real
+offset $b_0$ we have
+\begin{equation}\label{eq:kpval}
+       \Pr\left\{D\left(b_0+
+             \sum_\ell (V_\ell-V'_\ell)B_\ell\right)<\infty\right\}>0 .
+\end{equation}
+The sum here means the convergent product action.
+
+Fix all variables except the first compact coset so that
+$D(b)$ is finite on a set of positive Haar measure in
+$K/K_i$. Differences of its representatives have finite
+$D$. By Steinhaus the differences of the cosets contain
+a neighbourhood of zero. They thus generate an open
+subgroup, say $K'/K_i$. Put
+$J=K'\cap\bigcap_{p>P_i}\ker U_p$.
+Every element of $J$ is a finite sum of the representative
+differences plus a member of $K_i$ trivial on the same
+tail of units. On the latter $D$ is finite by the bound
+on $J_{i,p}$. Hence $D$ is finite on $J$ and bounded
+there by measurability, Steinhaus and compactness.
+By integrating $D^2$ over $J$ we get
+$\sum_p p^{-1}\sup_{h\in J}\Delta_p(h)<\infty$,
+since the supremum is at most twice the Haar mean by
+the triangle inequality. Each $h\in K'\cap\ker U_p$
+for $p>P_i$ can be written as the sum of an element of
+$J$ and one of $J_{i,p}$, by surjectivity on the tail.
+This proves (P10) for the open subgroup $K'$.
+
+Similarly fix all but the first real coordinate. Differences
+of a positive measure set give a neighbourhood of zero
+on which $D(L_s)$ is finite, hence it is finite everywhere
+and bounded on compact intervals by the same argument.
+For $|s|\le1$ one has
+$\Delta_p(L_s)\le\int_{-2}^2\Delta_p(L_t)\,dt$
+by averaging the triangle inequality over $[-1,1]$.
+Thus
+\begin{equation}\label{eq:kpreal}
+                \sum_p\frac1p\sup_{|s|\le1}\Delta_p(L_s)<\infty .
+\end{equation}
+% 2026-12-30. Sampled valuation corrections on the moving primes.
+\section{Passing back to integers}
+
+We verify the uniformity in the prime needed in (P15).
+On the factor for $Z_p$ define a finite positive spectral
+measure
+\[
+    \nu_p=\tfrac12\sum_{a\in\mathbb F_p}\sigma_{\one_{\{f_p=a\}}}
+\]
+on $B$. For the automorphisms used above, with spectral
+multiplier $v(\chi)$, one has
+$\Delta_p(v)=\int |1-v(\chi)|^2\,d\nu_p(\chi)$.
+This follows by summing the squared changes of all the
+indicators. It holds for the almost sure product actions
+too, since the measures are absolutely continuous with
+respect to the maximal type. This gives (P12) with
+integration against $\sum_p\nu_p/p$ in place of summation.
+
+The resampling proof of (P13) applies to \eqref{eq:kpval},
+giving a set of primes $\mathcal S$ of finite reciprocal
+sum such that, with $a_\ell^*=1$ for $\ell\in\mathcal S$
+and $a_\ell^*=a_\ell$ otherwise,
+\begin{equation}\label{eq:kpcost}
+   \sum_p\frac1p\int \min(1,A(\chi))\,d\nu_p(\chi)<\infty ,
+     \qquad A(\chi)=\sum_\ell |1-a_\ell^*(\chi)|^2/\ell .
+\end{equation}
+Here the star on $a_\ell^*(\chi)$ denotes deletion of
+columns and is unrelated to the scalar antipodal error
+$a_p^*$. To recall the proof, restrict to a cylinder
+of valuations on which a fixed bound for $D$ in
+\eqref{eq:kpval} has probability arbitrarily close to one.
+Resampling any finite set of unfixed coordinates makes
+the $D$ of the difference bounded by some $B_1$ with high
+probability, uniformly in the finite set. The columns
+with $D(B_\ell)>B_1$ are sparse by testing lists of
+small fixed reciprocal sum with exactly one change by
+a unit. Delete these and the fixed coordinates. For a
+remaining finite list write $W$ for the left side of
+\eqref{eq:kpcost} restricted to that list in $A$, and
+$Z$ for the squared $D$ of the resampled difference.
+Then
+\[
+            \E Z\gg W,\qquad \E Z^2\ll W^2+B_1^2W .
+\]
+These are precisely the moment estimates following (P14).
+The lower bound uses the characteristic function of a
+difference of geometric variables. The upper bound uses
+vectors of principal angles on $A_{\rm list}<1$ in
+$\bigoplus_p L^2(\nu_p/p)$, with norms $O(B_1)$, and the
+trivial bound elsewhere. This Hilbert space proof allows
+arbitrary spectral measures. Hence $W$ is bounded uniformly
+by Cauchy--Schwarz, proving \eqref{eq:kpcost}.
+
+Write $b^*(m)=\sum_{\ell\notin\mathcal S}v_\ell(m)B_\ell$.
+The deleted primes divide neither integer with probability
+tending to one in successive limits. For each $\chi\in B$
+and $p>j$, the expression
+\[
+    p\,\E_{m,n\in I}\one_{\{p\mid m+n\}}
+      \left|1-\prod_\ell a_\ell^*(\chi)^{v_\ell(m)-v_\ell(n)}
+      \right|^2
+\]
+is $O_j(\min(1,A(\chi)))$, uniformly in $N,p$. This
+is the same additive variance and single divisibility
+estimate as for (P15). For fixed $p,j$ the limiting bound
+has an absolute constant. To justify the latter assertion
+even when infinitely many columns are active at $\chi$,
+first truncate at a fixed prime threshold. The displayed
+estimate with only the tail gives a uniform $L^2$ error
+tending to zero for this fixed $p,j$. For the finite list
+the limiting valuations are independent geometric above
+$j$ and zero below or at $j$. Away from joint positive
+$p$-valuation the hit condition costs at most $1/(p-1)$
+given the valuations. When both are positive the
+probability is $1/p^2$ and the difference has the original
+law by memorylessness. The usual variance bound now has
+an absolute constant, uniformly in the truncation.
+This proves the assertion. By \eqref{eq:kpcost} and
+dominated convergence first at fixed $j$ and then on
+the tail $p>j$,
+\[
+       \E_{m,n\in I}\sum_{p>j,\ p\mid m+n}
+              \Delta_p(b^*(m)-b^*(n))\longrightarrow0.
+\]
+
+\subsection*{Local signs and simultaneous return}
+
+Take $\tau$ to be $k:D\to K$ followed by the finite
+quotient $K/K'$. On $\tau(m)=\tau(n)$ the action at a
+hit may now be replaced by $t_p+\kappa_p(d)$, with
+vanishing successive probability of any change to the
+local residues. Indeed the remaining compact part has
+unit one at $p$ and belongs to $K'$ for all sufficiently
+large $p$ since both chosen lifts tend uniformly to the
+identity. Apply (P10), \eqref{eq:kpreal}, the last
+valuation estimate and the single divisibility bounds.
+The real time $\log(m/n)$ lies in $[-1,1]$. All these
+comparisons are made at the site $S_n x$, whose law is
+unchanged for each fixed pair.
+
+The rest of the sign reduction in \pc, Section 6, now
+applies. To make explicit the only representation issue,
+$\kappa_p(1+p^2\Z_p)$ is a compact pro-$p$ group, so its
+unitary representation splits into characters and each
+nonidentity character still has nonidentity square.
+Equivalently, apply the compact abelian spectral theorem
+to $1+p^2\Z_p$ itself. This proves the single-digit
+projection estimate there. All subsequent comparisons
+of local signs use composition, invariance and the
+independence at non-neighbouring primes. The last holds
+because each translated function still belongs to its
+original subproduct. Thus (P6) and (P7) hold for the
+projected test, with the fixed quotient just obtained.
+This proves the alternative of Theorem 6.1 there.
+
+Finally apply Sections 7--8 of \pc{} to the scalar sign
+products, which contain no action variables. Use the
+common finite quotient and the graph selection on the
+one vertex law of Section 4 for the finitely many Fourier
+terms in the positive bump proof of \pc, Theorem 8.2.
+The divergent cases of Lemma~\ref{lem:kploss} already
+vanish with arbitrary integer masks. For the other terms
+the replacement errors have vanishing successive mean
+before restriction, and the restricted proportions
+are bounded below independently of $j$. The constant
+term retains positive mass by the same Cauchy--Schwarz
+bound over the quotient classes. This proves
+Theorem~\ref{thm:kpmain}.
+\hfill$\square$
+% Verification worker, 30 December 2026, 16:38 UTC.
+% Follows prime-actions.tex. The theorem does not assume a product action.
+\section{A test for shared actions}\label{sec:kpdep}
+
+Now take any single probability-preserving $D$-action on $X$.
+Use the labels and grids of Theorem~\ref{thm:kpmain}.
+Write $\mathcal F_p$ for the factor generated by the process
+$(F_p\circ S_d)_{d\in D}$. Fix any undirected graph on the
+primes with $\sup_p\sum_{q\in N_p}1/q<\infty$, where $N_p$
+is the neighbourhood of $p$. The empty graph is allowed.
+
+Draw $m,n,m',n'$ independently on the grid. Let $A$ be the
+primes above $j$ dividing any of the four sums of a row
+$m,m'$ and a column $n,n'$. For $p\in A$ set
+\[
+    \mathcal G_p(A)=
+          \bigvee_{q\in A\setminus(\{p\}\cup N_p)}\mathcal F_q .
+\]
+Fix an integral test $l$, let $f_p=l\cdot F_p$ and use
+only the hits $p>j$ of the first edge $(m,n)$. Define
+\[
+ H_p=e_p\!\left(c_p(f_p\circ S_m+f_p\circ S_n)\right),\quad
+ \mu_p=\int H_p,\quad b_p=1-|\mu_p|^2,\qquad
+ W=\sum_{p\ {\rm hit}}
+          \frac{\|\E(H_p\mid\mathcal G_p(A))-\mu_p\|_1^2}{b_p},
+\]
+where $e_p(z)=\exp(2\pi i z/p)$, $c_p=c(-m/n)$ at $p$,
+and $0/0$ means zero. Each summand lies in $[0,1]$.
+
+\begin{theorem}\label{thm:kpshared}
+The return of Theorem~\ref{thm:kpmain} holds, also on all
+extensions, if for each $l$ the random variables $W$ are tight,
+meaning
+\[
+       \lim_{B\to\infty}\limsup_j\limsup_N\Pr(W>B)=0 .
+\]
+\end{theorem}
+
+For example write $\rho_p$ for the maximal correlation of
+$\mathcal F_p$ with the join of all $\mathcal F_q$ for
+$q\notin\{p\}\cup N_p$, namely the operator norm of conditional
+expectation on centred $L^2$ functions from the first
+factor to the second. Then $\sum_p\rho_p^2/p<\infty$
+suffices by the one-prime count and dominated convergence
+as in Section 1. The theorem itself uses only predictors
+of one pair observable from the other sampled factors.
+
+\begin{proof}
+Use the prime residues themselves for $F_p$, or allow
+the same initial errors as in Theorem~\ref{thm:kpmain}
+and test the approximations instead. As in Section 1 we
+may work with characters lifted from these residues
+by taking least representatives at each prime. This
+also makes all higher digits at $p$ measurable on
+$\mathcal F_p$. Use Section 2 on the direct sum of
+$L^2(\mathcal F_p)$. The arguments about the vertex law,
+local deficits, triangles and signs require no independence
+of the underlying factors. We give the changes in the
+four-cycle and final product estimates.
+
+\paragraph{Four cycles.}
+For fixed integers let $J$ be any subset of the hits
+retained in the four-cycle estimate, so each $p\in J$
+occurs only on the first edge and has no neighbour
+in $A$. In the integrated product replace $H_p$ by
+$\mu_p$ for $p\in J$, in any order. All other factors
+at each step are measurable on $\mathcal G_p(A)$.
+Writing $w_p$ for the summand of $W$, the absolute value
+of the original integral is at most
+\[
+ \prod_{p\in J}|\mu_p|
+ +\sum_{p\in J}\left(\prod_{q\in J,\ q\prec p}|\mu_q|\right)
+                       \sqrt{w_p b_p}
+ \ \le\ \exp\left(-\tfrac12\sum_{p\in J}b_p\right)
+                     +\left(\sum_{p\in J}w_p\right)^{1/2}.
+\]
+Indeed the squared preceding products times $b_p$
+telescope. Suppose that $W\le B$ and the retained sum
+of the $b_p$ is at least $a(a+1)$ for a positive integer
+$a$. We can choose $a$ disjoint lists of retained primes,
+each with sum at least $a$, by stopping each time this
+threshold is crossed. Use the list with least total $w_p$.
+The bound is then $e^{-a/2}+\sqrt{B/a}$.
+
+The same divergence arguments as in Sections 3--5 apply
+to these raw $b_p$. Indeed $b_p\ge1-|\mu_p|$ and the
+loss outside the factor holds for the raw observable.
+For a conditional most likely replacement of probability
+cost $\epsilon_p$, the change in $|\mu_p|$ is at most
+$4\epsilon_p$. If $\sum_p\epsilon_p/p<\infty$ the sum
+of these changes at hits is almost surely finite in the
+vertex law. Thus divergence for the replacement implies
+divergence for the raw observable. More explicitly, first
+use a finite retained list at fixed grid index. Its
+integral deficits converge in distribution by Section 2,
+using the vanishing matrix coefficients on the complement
+and the usual neighbour truncations. The limiting sum
+over all retained hits diverges outside the exceptional
+edge event of Section 4, or almost everywhere in the
+other vanishing cases. Increase the finite list at fixed
+$j$, testing the open event that the sum exceeds $a(a+1)$.
+Then take successive upper limits, let $a$ grow for fixed
+$B$, and finally let $B$ grow. The contribution of $W>B$
+is harmless even on the restricted grids, since their
+proportions are bounded below independently of $j$.
+This gives all the required cut bounds in successive
+upper limits.
+
+\paragraph{Products of signs.}
+On the equality of quotient classes from Section 6,
+discard the exceptional samples there. For the hits of
+$(m,n)$ alone, let $M_p$ denote the corrected local phase
+after removing the deterministic character and sign,
+using the local shift $t_p+\kappa_p(d_p)$ on the factor.
+Thus $|M_p|=1$ and $M_p$ is $\mathcal F_p$-measurable.
+The estimates through the single-digit step of \pc,
+Section 6, give numbers $E_p\ge0$ with
+\[
+      |1-\E M_p|+\E|M_p-1|^2\ll E_p,\qquad
+      \sum_{p\ {\rm hit}} E_p(1+\deg(p))=o_{\Pr}(1),
+\]
+where degrees count only neighbours among those hits.
+Here and below convergence in probability is in successive
+limits and all estimates on a sample restriction are
+understood with its indicator. This last bound is just
+the two-prime count following (P15). The shift replacement
+and initial conditional-mode errors give constants
+$|\lambda_p|=1$ with
+\[
+       r_p=\|M_p-\lambda_p H_p\|_1,\qquad
+       \sum_{p\ {\rm hit}} r_p=o_{\Pr}(1).
+\]
+Indeed the local disagreement bounds before the union
+bound in Section 6 are summable in mean over the hits,
+after discarding samples with a deleted prime. In
+particular $\sum_{p\ {\rm hit}}b_p=o_{\Pr}(1)$, since
+$b_p\le 2|1-\E M_p|+2r_p$.
+
+Telescope $\int\prod M_p-1$ in any order. In the term
+involving $M_p-1$ remove the later neighbours of $p$.
+The cost is at most
+$\sum_{q\sim p}\E|M_p-1||M_q-1|\ll\sum_{q\sim p}(E_p+E_q)$.
+The remaining product is $\mathcal G_p(A)$-measurable.
+The term is therefore bounded by
+\[
+             |1-\E M_p|+2r_p+\sqrt{w_pb_p}.
+\]
+Summing gives $o_{\Pr}(1)$ by Cauchy--Schwarz and
+tightness of $W$. The corrected product thus tends to
+one in mean square over the state and samples, by boundedness
+and unimodularity. The two auxiliary vertices can be
+forgotten. The arithmetic and the final restriction
+argument of Section 6 are unchanged.
+\end{proof}
+% Verification worker, 30 December 2026, 16:39 UTC.
+% Optional examples after 274-shared.tex.
+\subsection*{Limited independence on blocks of unbounded weight}
+
+Partition the primes into finite blocks $B_i$ with
+$L_i=\sum_{p\in B_i}1/p$. Suppose the blocks of
+processes are independent and within each block every
+$k_i$ processes are jointly independent, with no condition
+on larger subfamilies. Put $s_i=\lfloor k_i/4\rfloor+1$.
+It suffices that eventually $s_i>L_i$ and
+\[
+          \sum_i \exp\big(s_i-L_i-s_i\log(s_i/L_i)\big)
+                    <\infty .
+\]
+In particular $L_i\asymp i$ and $k_i\ge (4+\epsilon)L_i$
+are allowed for any fixed $\epsilon>0$.
+
+Indeed, if $|A\cap B_i|>k_i$ then some one of the four
+sums has at least $s_i$ prime divisors from $B_i$ above
+$j$. For their number $X_i$ on a specified edge and
+$t\ge0$, expanding the product gives
+\[
+       \E e^{tX_i}\le C_j \exp((e^t-1)L_i).
+\]
+Any subset with prime product $d$ requires divisibility
+of that sum by $d$, of probability at most $C_j/d$
+by the one-variable count, since $d\le4N$ on the event.
+For each fixed block the limiting bound holds with
+$C_j=1$. Use $e^t=s_i/L_i$, take a union bound and pass
+by dominated convergence at fixed $j$. The successive
+upper probability of any overloaded block is zero since
+each fixed finite block eventually lies below $j$.
+Outside this event $W=0$ for the empty graph.
+
+For example let a block use a common Haar torus
+$\mathbb T^{k_i}$ with any translation action. For
+distinct integers $a_p$ in the block take $F_p$ to be
+an arbitrary observable of the circle coordinate
+$\sum_{h=0}^{k_i-1} a_p^h x_h$. Any $k_i$ such linear
+forms give jointly uniform outputs by the Vandermonde
+determinant, and their processes are functions of the
+separate outputs. The torus is shared within the entire
+block, even if its reciprocal weight tends to infinity.
+
+\subsection*{A common finite factor}
+
+The same conclusion holds if the assumptions of
+Theorem~\ref{thm:kpshared} hold conditionally on a
+common finite factor, with the following interpretation.
+On a fibre $Y$ let $H\le D$ be the kernel of the action
+on the finite factor. Use the $H$-processes there and
+compute $W$ only on $\tau(m)=\tau(n)$, writing $\tau$
+for the quotient $D\to D/H$. Evaluate the two terms
+of the hit observable at $S_{m/n}y,y$ on $Y$.
+Take $W=0$ off this sample restriction. Require the
+stated tightness on each positive-measure fibre.
+
+To see this, choose a fibre $Y$ on which the cell has
+positive measure. Use the product $Y^{D/H}$ with independent
+copies of its conditional measure and fix representatives
+$r_a$ of $a\in D/H$, with $r_1=1$. Give this product the
+action
+\[
+           (\widetilde S_d y)_a
+                =S_{d\,r_a/r_{\tau(d)a}} y_{\tau(d)a}.
+\]
+Use the label pulled back from coordinate $1$. The
+process factor of each prime is the product of the
+corresponding $H$-process factors in the copies, as is
+the join for any family of primes. On $\tau(m)=\tau(n)$
+the first edge uses one common copy, so its predictor
+and variance are exactly the conditional ones above.
+Off this restriction there is no hypothesis, so we explain
+why the proof still applies.
+
+Include equality of this additional quotient in the
+weight of \pc, Theorem 8.2. In each four-cycle keep the
+weight inside the kernel before Cauchy--Schwarz. Its
+four factors then require equality of the quotient for
+all four vertices. Thus the bad set $W>B$ need only be
+controlled on the indicated restriction. In the product
+of signs we are on the restriction already. The enlarged
+quotient costs only its order in the final positive
+lower bound. On the resulting pairs the two tested
+coordinates are obtained from the same copy by
+$H$-translations of ratio $m/n$. By invariance this
+gives the original return, since $S_n x$ lies in the
+chosen fibre with its original positive probability
+and has its conditional law there.
+\end{document}

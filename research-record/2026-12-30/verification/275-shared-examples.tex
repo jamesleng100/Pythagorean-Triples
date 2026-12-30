@@ -1,0 +1,89 @@
+% Verification worker, 30 December 2026, 16:39 UTC.
+% Optional examples after 274-shared.tex.
+\subsection*{Limited independence on blocks of unbounded weight}
+
+Partition the primes into finite blocks $B_i$ with
+$L_i=\sum_{p\in B_i}1/p$. Suppose the blocks of
+processes are independent and within each block every
+$k_i$ processes are jointly independent, with no condition
+on larger subfamilies. Put $s_i=\lfloor k_i/4\rfloor+1$.
+It suffices that eventually $s_i>L_i$ and
+\[
+          \sum_i \exp\big(s_i-L_i-s_i\log(s_i/L_i)\big)
+                    <\infty .
+\]
+In particular $L_i\asymp i$ and $k_i\ge (4+\epsilon)L_i$
+are allowed for any fixed $\epsilon>0$.
+
+Indeed, if $|A\cap B_i|>k_i$ then some one of the four
+sums has at least $s_i$ prime divisors from $B_i$ above
+$j$. For their number $X_i$ on a specified edge and
+$t\ge0$, expanding the product gives
+\[
+       \E e^{tX_i}\le C_j \exp((e^t-1)L_i).
+\]
+Any subset with prime product $d$ requires divisibility
+of that sum by $d$, of probability at most $C_j/d$
+by the one-variable count, since $d\le4N$ on the event.
+For each fixed block the limiting bound holds with
+$C_j=1$. Use $e^t=s_i/L_i$, take a union bound and pass
+by dominated convergence at fixed $j$. The successive
+upper probability of any overloaded block is zero since
+each fixed finite block eventually lies below $j$.
+Outside this event $W=0$ for the empty graph.
+
+For example let a block use a common Haar torus
+$\mathbb T^{k_i}$ with any translation action. For
+distinct integers $a_p$ in the block take $F_p$ to be
+an arbitrary observable of the circle coordinate
+$\sum_{h=0}^{k_i-1} a_p^h x_h$. Any $k_i$ such linear
+forms give jointly uniform outputs by the Vandermonde
+determinant, and their processes are functions of the
+separate outputs. The torus is shared within the entire
+block, even if its reciprocal weight tends to infinity.
+
+\subsection*{A common finite factor}
+
+The same conclusion holds if the assumptions of
+Theorem~\ref{thm:kpshared} hold conditionally on a
+common finite factor, with the following interpretation.
+On a fibre $Y$ let $H\le D$ be the kernel of the action
+on the finite factor. Use the $H$-processes there and
+compute $W$ only on $\tau(m)=\tau(n)$, writing $\tau$
+for the quotient $D\to D/H$. Evaluate the two terms
+of the hit observable at $S_{m/n}y,y$ on $Y$.
+Take $W=0$ off this sample restriction. Require the
+stated tightness on each positive-measure fibre.
+
+To see this, choose a fibre $Y$ on which the cell has
+positive measure. Use the product $Y^{D/H}$ with independent
+copies of its conditional measure and fix representatives
+$r_a$ of $a\in D/H$, with $r_1=1$. Give this product the
+action
+\[
+           (\widetilde S_d y)_a
+                =S_{d\,r_a/r_{\tau(d)a}} y_{\tau(d)a}.
+\]
+Use the label pulled back from coordinate $1$. The
+process factor of each prime is the product of the
+corresponding $H$-process factors in the copies, as is
+the join for any family of primes. On $\tau(m)=\tau(n)$
+the first edge uses one common copy, so its predictor
+and variance are exactly the conditional ones above.
+Off this restriction there is no hypothesis, so we explain
+why the proof still applies.
+
+Include equality of this additional quotient in the
+weight of \pc, Theorem 8.2. In each four-cycle keep the
+weight inside the kernel before Cauchy--Schwarz. Its
+four factors then require equality of the quotient for
+all four vertices. Thus the bad set $W>B$ need only be
+controlled on the indicated restriction. In the product
+of signs we are on the restriction already. The enlarged
+quotient costs only its order in the final positive
+lower bound. On the resulting pairs the two tested
+coordinates are obtained from the same copy by
+$H$-translations of ratio $m/n$. By invariance this
+gives the original return, since $S_n x$ lies in the
+chosen fibre with its original positive probability
+and has its conditional law there.

@@ -1,6 +1,6 @@
 # Files saved on 2026-12-30 UTC
 
-The 717 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
+The 731 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
 Each directory identifies the research role. The two retrospective notes concern the previous day.
 
 ## 02:00 UTC
@@ -788,10 +788,24 @@ Each directory identifies the research role. The two retrospective notes concern
 | 16:24:01 | [`verification/266-affine-reciprocal-review.md`](verification/266-affine-reciprocal-review.md) | 3911 |
 | 16:26:40 | [`verification/267-short-powers.tex`](verification/267-short-powers.tex) | 6564 |
 | 16:26:58 | [`simplification/squares-narrow-sieve.tex`](simplification/squares-narrow-sieve.tex) | 16393 |
-| 16:27:34 | [`verification/268-short-powers.tex`](verification/268-short-powers.tex) | 8170 |
-| 16:27:49 | [`simplification/README.md`](simplification/README.md) | 62535 |
 | 16:28:21 | [`lead/tc-profinite.tex`](lead/tc-profinite.tex) | 4815 |
 | 16:28:29 | [`verification/269-short-powers.tex`](verification/269-short-powers.tex) | 3922 |
 | 16:28:40 | [`lead/quadratic-splitting.md`](lead/quadratic-splitting.md) | 1546 |
 | 16:28:48 | [`lead/tc-intro.tex`](lead/tc-intro.tex) | 5364 |
+| 16:30:49 | [`lead/kp-lifts.tex`](lead/kp-lifts.tex) | 5477 |
+| 16:30:49 | [`verification/272-prime-actions-review.md`](verification/272-prime-actions-review.md) | 11938 |
+| 16:31:19 | [`lead/kp-loss.tex`](lead/kp-loss.tex) | 3760 |
+| 16:31:34 | [`verification/270-short-powers.tex`](verification/270-short-powers.tex) | 6090 |
+| 16:31:53 | [`lead/kp-triangle.tex`](lead/kp-triangle.tex) | 5838 |
+| 16:32:09 | [`verification/271-short-powers.tex`](verification/271-short-powers.tex) | 5203 |
+| 16:32:31 | [`lead/kp-budget.tex`](lead/kp-budget.tex) | 5712 |
+| 16:33:54 | [`simplification/squares-residue-threshold.tex`](simplification/squares-residue-threshold.tex) | 7843 |
+| 16:35:06 | [`simplification/README.md`](simplification/README.md) | 63343 |
+| 16:35:06 | [`simplification/short-powers-audit.md`](simplification/short-powers-audit.md) | 3244 |
+| 16:35:13 | [`verification/268-short-powers.tex`](verification/268-short-powers.tex) | 8175 |
+| 16:35:34 | [`verification/273-actions-and-intervals-review.md`](verification/273-actions-and-intervals-review.md) | 3209 |
+| 16:37:45 | [`lead/kp-finish.tex`](lead/kp-finish.tex) | 5844 |
+| 16:39:44 | [`verification/274-shared.tex`](verification/274-shared.tex) | 6655 |
+| 16:39:44 | [`verification/275-shared-examples.tex`](verification/275-shared-examples.tex) | 3889 |
+| 16:40:05 | [`lead/kp-intro.tex`](lead/kp-intro.tex) | 5029 |
 
