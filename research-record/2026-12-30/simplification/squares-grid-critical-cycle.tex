@@ -1,0 +1,127 @@
+% Simplification worker, 2026-12-30 18:11 UTC.
+\section{A four-cycle test with row-dependent frequencies}
+
+Take $P^\rho\le S\le P$ for fixed $\rho>0$ and
+$R=P^{o(1)}$ larger than every power of $\log P$.
+In Section 7 take first powers and $M\ge c_0 R P S$
+for fixed $c_0>0$. Use the prime law of
+Theorem~\ref{thm:gridcritical} at both $q,s$, with
+the \emph{same} reduced class $c\bmod R$. Take
+$p,r$ in $[P,2P]$ with analogous bounds in arbitrary
+prescribed reduced classes modulo $R$. For an edge
+$W$ on $\Z/r\Z\times\Z/s\Z$ put
+\[
+  \|W\|_*=\sup_{\alpha,\beta,\lambda}
+       \left|\E_{a,b} W(a,b)\alpha(a)\beta(b)
+                                            e_s(\lambda(a)b)\right|,
+\]
+where $|\alpha|,|\beta|\le1$ and
+$\lambda:\Z/r\Z\to\Z/s\Z$ is arbitrary.
+
+\begin{proposition}\label{prop:gridcriticalcycle}
+The conclusion of Lemma~\ref{lem:gridcycle} holds
+if $\E_{r,s}\|W_{rs}\|_*=o(1)$, in place of the
+hypothesis there.
+\end{proposition}
+
+\begin{proof}
+Use the translations of Section 7 with lengths
+$A,B$ comparable to $\epsilon SR$, $\epsilon>0$
+fixed. The endpoint cost is $O_{c_0}(\epsilon)$.
+For $n=m+p x+r y$ and
+$F(x,y)=W_{rs}(n)Z_{sp}(n)$ it suffices by
+Theorem~\ref{thm:gridcritical} to show
+\eqref{eq:gridcritical} in probability over
+$p,r,s,m$. Omit collisions throughout, of probability
+$o(1)$.
+
+Write $u,v$ for the first digits of $x,y$ from
+Section 21, and now put
+\[
+           x=s u+R d,\qquad y=s v+R l .
+\]
+This is possible because $s\equiv c\bmod R$, and
+$\mathcal D(x,y)=d v-l u$. Both $d,l$ are
+$O_\epsilon(S)$ and each value has mass
+$O_\epsilon(1/S)$ since the other digit has at
+most $R$ possibilities. At fixed $d,l$ write
+\[
+        b=m+R p d+R r l\bmod s,\qquad
+        a(x)=m+p x\bmod r .
+\]
+Then $W$ uses $a(x),b$, the $Z$ edge uses only
+$y$ and $b$, and the two coordinates are independent.
+Consequently for any coordinate tests $U,V$ the
+squared correlation against $F e(\theta\mathcal D)$
+is at most
+\[
+          \E_{d,l}
+             \left|\E_{x\mid d}
+                         W(a(x),b)U(x)e(-\theta l u)\right|^2
+\]
+by Cauchy--Schwarz. Dominate the law of $l$ here by
+a constant times the difference of two uniform draws
+from $[-C_1s,C_1s]$ for sufficiently large $C_1$,
+and expand the square. Define
+\[
+ B(a,a')=\sum_{\lambda\bmod s}
+        \left|\E_b W(a,b)\overline{W(a',b)}
+                                      e_s(\lambda b)\right|^4 .
+\]
+For each $x,x'$ the resulting average in $l$ is
+$O(B(a(x),a(x'))^{1/4})$. Indeed expand the product
+of the two $W$ terms in $b$. Its frequencies in
+$l$ are the full grid modulo $s$, since $Rr$ is
+invertible modulo $s$. The weights from averaging
+$l$ have bounded absolute sum on this grid even
+after the shift $\theta (u-u')$, by the squared
+geometric sum bound.
+
+The function $B$ lies in $[0,1]$ by Parseval.
+Taking fourth powers and using Jensen now gives
+\[
+  \sup_\theta\|F e(\theta\mathcal D)\|_{\rm cut}^8
+        \ll_\epsilon \eta+
+          \eta^{-1}\E_{x,h}B(a(x),a(x)+p s h)
+\]
+for every fixed $\eta>0$. In fact the fibres of
+$d$ with fewer than $\eta R$ entries together have
+mass $O_\epsilon(\eta)$. On every other fibre at
+fixed $x$, $x'=x+s h$ with each $h$ having mass at
+most $1/(\eta R)$ and $|h|<R$. Thus one can dominate
+its law by $O(1/\eta)$ times the difference law
+from $[-2R,2R]$, independently of $x$.
+
+Average over $m$ to make $a(x)$ uniform up to $o(1)$.
+The function
+\[
+            z\mapsto\E_a B(a,a+z)
+\]
+has nonnegative Fourier coefficients of sum at most
+one. Indeed expanding the fourth power and summing
+over $\lambda$ leaves an average of autocorrelations
+over additive quadruples in $b$. Each Fourier
+coefficient is bounded by the constant coefficient
+since the function is nonnegative. That coefficient
+is at most $\|W\|_*$, by Parseval followed by fixing
+$a'$ and choosing the largest frequency separately
+for every $a$.
+
+Finally, for fixed $\delta>0$ at most $O_\delta(1)$
+frequencies $\xi\bmod r$ satisfy
+\[
+                 \left|\E_{p,h}e_r(\xi p s h)\right|>\delta .
+\]
+Indeed this requires $\|\xi p s/r\|_{\T}\ll_\delta1/R$
+at positive probability of $p$. Applying
+\eqref{eq:gridcriticalrec} in the progression index
+of $p$ gives a bounded positive $j_1$ with
+$\|j_1 R \xi s/r\|_{\T}\ll_\delta1/P$, allowing only
+boundedly many choices. Averaging over $r,s$ and using
+the hypothesis therefore bounds the upper limit by
+$O_\epsilon(\eta+\eta^{-1}\delta)$. Send $\delta$ and
+then $\eta$ to zero. This proves the assertion for
+each fixed translation scale $\epsilon$ and taking
+$\epsilon$ to zero finishes the proof.
+\end{proof}
+\end{document}

@@ -1,0 +1,101 @@
+% Simplification worker, 2026-12-30 18:20 UTC.
+\subsection{Affine interpolation on all scales}
+
+For a common good column $v$ subtract its congruence
+from that at $v_0$. With an affine function $A_v$
+of the row index, independent of the chosen row,
+this gives
+\[
+        (v-v_0)y_u-A_v(u)= F_{u,v}\pmod1,
+                         \qquad |F_{u,v}|\le2C/R .
+\]
+The same holds at both reference rows. Use the
+centred errors and write $E_u=F_{u,v_1}$. Let $L(u)$
+be the real affine interpolation through
+$(u_0,E_{u_0})$ and $(u_1,E_{u_1})$.
+Put $E'_u=E_u-L(u)$, initially $O(1/R)$, including
+zero at both reference rows.
+
+Process property 2 in order of increasing radius
+and then property 3. At the start of each step let
+$U$ be the set of rows remaining. For a candidate
+column $v$ at that step, write $U_v$ for the rows
+of $U$ having $v\in V(u)$. Discard rows for which
+every candidate column in $V(u)$ has
+$\Pr(U_v)<L_1^{-12}$. By the candidate counts and
+the $O(D)$ possible columns per step, with $D=T$
+at the last step, this loses $O(L_1^{-4})$ per step.
+Retain the two reference rows for the interpolation
+independently of these discards.
+
+For a candidate with $\Pr(U_v)\ge L_1^{-12}$,
+write $D'=v-v_0$. Then on $U_v$ and at the reference
+rows,
+\[
+                D' E'_u-d F_{u,v}\pmod1
+\]
+is an affine function of $u$, by cancellation of
+$y_u$. Suppose its displayed real representative is
+bounded by $L_1^{40}/R$. We claim it is then a real
+affine function on this set. Indeed, the set has
+density at least an inverse power of $L_1$ among
+integers in $[1,2T]$. Applying \GT, Proposition 2.3,
+to the affine function gives a decomposition into
+an affine polynomial of denominator at most a fixed
+power of $L_1$ and an affine polynomial bounded by
+$L_1^{O(1)}/R$ throughout $[1,2T]$. The rational
+part must be integer-valued at every tested point,
+since $R$ dominates all fixed powers of $L_1$.
+The small affine part is exactly the displayed
+representative. By its values at the two reference
+rows and their separation, it is $O(|d|/R)$ on
+the entire interval. We conclude
+\[
+                       |E'_u|\ll |d|/(R|D'|).
+\]
+
+The assumed bound $L_1^{40}/R$ holds at the first
+step since $D_0\le2L_1^{20}$. After a step at
+radius $D$ the conclusion bounds $|E'_u|$ by
+$O(|d|L_1^8/(RD))$ on all surviving rows. Hence it
+suffices for the next radius, including property 3
+after the last dyadic step. The constants do not
+accumulate because each interpolation uses the same
+two reference rows and their errors $E'$ are zero.
+The last step yields
+\[
+              d y_u=\alpha u+\beta+O(|d|/(RT))\pmod1
+\]
+on a positive probability of rows, with $\alpha u+\beta
+=A_{v_1}(u)+L(u)$.
+
+On these rows the quadratic polynomial
+$(u-v_0)(\alpha u+\beta-d x_{v_0})$ is within
+$O(|d|/R)$ of an integer. Apply \eqref{eq:gridcriticalrec}
+with $P$ in place of the prime scale there, and use
+$|v_0|\le2T$. For a bounded positive integer $l$,
+\[
+          \|l d(y_u-x_{v_0})\|_{\T}\ll |d|/(RT)
+\]
+on the retained rows. Writing the nearest integer as
+$j_u$, the original test with $v_0$ gives
+$ld\mid(u-v_0)j_u$ since $|d|/R=o(1)$.
+The denominator of $j_u/(ld)$ is at most
+$l\gcd(d,u-v_0)$, bounded by property 1.
+Thus a bounded number of arcs of length $O(1/P)$
+cover the retained $y_u$, proving the lemma in the
+deterministic case.
+
+Finally for probability kernels first draw a label
+independently at each index. The good-pair probability
+has expectation at least $\delta$, so it exceeds
+$\delta/2$ with probability bounded below. Every such
+draw has a positive mass in one arc of bounded length
+times $1/P$, giving a positive conditional collision
+probability for two independent rows. The diagonal
+row probability tends to zero. On distinct indices
+the two labels are independent under the random
+draw. Thus the same collision probability is bounded
+below in the original law with twice the arc length,
+and fixing one label gives the conclusion.
+\end{document}

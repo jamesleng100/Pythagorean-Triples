@@ -1,0 +1,103 @@
+% Simplification worker, 2026-12-30 18:19 UTC.
+\section{An inverse for a bilinear constraint on prime indices}
+
+Let $P\to\infty$, $R=P^{o(1)}$ larger than every
+fixed power of $L_1=\log P$, and $T=P/R$. Take
+independent integer indices $u,v$ with $b+R u,b+R v$
+prime in $[P,2P]$ for the same $1\le b\le R$ coprime
+to $R$. Each index has point masses at most
+$C\varphi(R)(\log P)/P$. For each index choose
+$x_v,y_u\in\T$. The measures of the two indices
+need not agree.
+
+\begin{lemma}\label{lem:gridcommonarc}
+Suppose for some fixed $\delta>0$ that
+\begin{equation}\label{eq:gridcommonarc}
+       \Pr\big\{\|(u-v)(y_u-x_v)\|_{\T}\le C/R\big\}
+                                                       \ge\delta .
+\end{equation}
+Then an arc of length $O_{\delta,C}(1/P)$ carries
+$\gg_{\delta,C}1$ of the distribution of $y_u$.
+The conclusion holds also for $x_v$. The labels may
+be drawn independently from arbitrary probability
+kernels given their indices.
+\end{lemma}
+
+\subsection{Selection of three rows and short differences}
+
+Call a pair in \eqref{eq:gridcommonarc} good. First
+assume all labels are deterministic. We claim there
+exist two column indices $v_0,v_1$ with
+$0<|d|=|v_1-v_0|\le D_0$, two reference row indices
+$u_0,u_1$ with $|u_0-u_1|\gg T$, and a set of row
+indices of probability bounded below, with the
+following properties. Here $D_0$ is a dyadic number
+between $L_1^{20}$ and $2L_1^{20}$.
+For each $u$ in the set let $V(u)$ be the common
+good columns of $u,u_0,u_1$. Then
+\begin{enumerate}[nosep]
+\item $v_0,v_1\in V(u)$ and $\gcd(d,u-v_0)$ is bounded.
+\item For every dyadic $D_0\le D\le T$ there are
+at least $D/L_1^8$ elements $v$ of $V(u)$ with
+$D/L_1^8\le|v-v_0|\le D$.
+\item There are at least $T/L_1^8$ elements $v$
+of $V(u)$ with $|v-v_0|\gg T$.
+\end{enumerate}
+All implicit constants here and below may depend on
+$\delta,C$.
+
+We give the counting details. Write $w(v)$ for the
+column law. The total mass of distinct pairs with
+$|v_1-v_0|\le D_0$ is $O(D_0/T)$. More precisely,
+for $0<|d|\le D_0$,
+\begin{equation}\label{eq:gridpaird}
+     \sum_v w(v)w(v+d)
+             \ll \frac1T \prod_{p\mid d}(1+C_1/p).
+\end{equation}
+Indeed, sieve the two primes $b+Rv,b+Rv+Rd$ in
+an interval of length $O(T)$ in $v$. The proof of
+\eqref{eq:gridsieve} gives the bound for the number
+of such pairs
+\[
+       O\left(\frac{T}{(\log P)^2}
+           \left(\frac R{\varphi(R)}\right)^2
+                             \prod_{p\mid d}(1+C_1/p)\right)
+\]
+since $p\nmid R$ excludes two distinct residues
+unless $p\mid d$. Use the two point-mass bounds.
+The singular product has bounded average over
+$d$ by the divisor expansion. Furthermore the joint
+mass of these pairs and independent $u$ with
+$\gcd(d,u-v_0)>K$ is $o_{K\to\infty}(D_0/T)$
+uniformly for large $P$. Indeed, for $k\mid d$,
+$u=v_0\bmod k$ has probability $O(1/\varphi(k))$
+by Brun--Titchmarsh in modulus $Rk$. The sum of the
+singular weights over $d$ divisible by $k$ is
+$O((D_0/k)\prod_{p\mid k}(1+C_1/p))$ by factoring
+out $k$ and averaging. The resulting tail in $k$
+is summable.
+
+Draw $u_0,u_1,u$ independently. By convexity a
+positive proportion of triples have $V(u)$ of
+probability bounded below. We can retain a positive
+proportion with $|u_0-u_1|\gg T$ by the interval
+bound of Brun--Titchmarsh. The same bound gives
+property 3 for all $v_0$ at each such triple.
+Partitioning the column interval into intervals of
+length $D_0$ and using Cauchy--Schwarz, the probability
+of two columns in $V(u)$ with separation at most
+$D_0$ is $\gg D_0/T$, and the diagonal costs
+$O(L_1/T)=o(D_0/T)$. For a fixed dyadic $D$, a
+column $v_0\in V(u)$ failing property 2 lies in an
+interval in the analogous partition with at most
+$4D/L_1^8$ elements of $V(u)$. These bad columns
+have total probability $O(L_1^{-7})$ for this scale,
+and $O(L_1^{-6})$ over all scales. The second
+column within distance $D_0$ costs $O(L_1D_0/T)$
+by its point masses. Thus we may retain property 2
+and also bound the gcd in property 1 by taking $K$
+large. The surviving configurations have mass
+$\gg D_0/T$. By \eqref{eq:gridpaird} the four
+reference indices can now be fixed with the asserted
+positive remaining row probability.
+

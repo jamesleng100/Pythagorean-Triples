@@ -1,0 +1,154 @@
+% Verification worker. 30 December 2026, 18:25 UTC.
+% This stronger formulation can replace the proof using weights
+% on reference cells, requiring only the nonlocal case of #318.
+\subsection*{The conditional law on classes of positive empirical mass}
+
+In an unweighted full-square limit adjoin the limits
+$\lambda,\kappa$ of the empirical distributions
+\[
+        \lambda_N=\E_{m\in[N]}\delta_{\xi_m(y)},
+        \qquad \kappa_N=\E_{n\in[N]}\delta_{\eta_n(y)} .
+\]
+Conditionally on these, $X,Y'$ are independent with
+the indicated laws, by testing continuous products
+before taking limits. Use
+\[
+     D_0=\{\lambda(X+E_1)>0,\ \kappa(Y'+E_1)>0\}.
+\]
+These are Borel tests, since membership in a common
+class is Borel on $L^2$.
+
+\begin{theorem}\label{thm:llempiric}
+In the above law retain $U,V,x,x'$ and also any
+compact-valued observation depending on $N,y$
+alone, passing to a subsequence. The following hold.
+\begin{enumerate}
+\item On $X+Y'\in E_1$ one has $D_0$ and
+$W=\Psi(U,V,X+Y')$ almost surely.
+\item On $D_0$ with $X+Y'\notin E_1$, the law of
+$W$ conditional on all the retained data is Haar.
+\item For every fixed $\alpha$ the event
+$W\in\alpha+E_1$ lies in $D_0$ up to null sets.
+\end{enumerate}
+In particular $W\in E_1$ if and only if $X+Y'\in E_1$
+almost surely. Both this equivalence and the graph
+identity in the first assertion persist under
+bounded nonnegative weights.
+\end{theorem}
+
+\begin{proof}
+Adjoin independent uniform indices $k,l$ and call
+the limits of $\xi_k,\eta_l$ respectively $X',Y''$.
+Given all original limiting coordinates including
+$W$, these two extra labels are independent with
+laws $\lambda,\kappa$. Indeed this identity is exact
+at finite $N$ using the empirical distributions.
+The event $X+Y'\in E_1$ implies $D_0$ by conditioning
+on the empirical measures and either endpoint,
+since the other endpoint must lie in a prescribed
+class. On $D_0$ the event
+\[
+      B=\{X-X'\in E_1,\ Y'-Y''\in E_1\}
+\]
+has strictly positive conditional probability, even
+given $W$.
+
+For each of the three expressions
+\[
+       \xi_m-\xi_k,\qquad\eta_n-\eta_l,\qquad
+                         \xi_k+\eta_l
+\]
+the mark lemma applies to its two independent indices,
+changing the sign of one label when needed. We spell
+out the consequence. Up to null sets the local part
+of each limiting expression is covered by countably
+many compact restrictions of its lift with uniform
+exceptional tails. This follows by tightness and
+Egorov's theorem for those tails. For each restriction
+choose a kernel $\phi$ bounded below on it. For each
+positive rational threshold $b$ record the indicator
+that the actual mark is at least $b$, and the actual
+lift there with a dummy zero otherwise. This lift
+is confined to a compact restriction by construction.
+By Lemma~\ref{lem:llpairmark}, wherever the limiting
+mark exceeds $b$ the retained indicator is one,
+and continuity and injectivity identify the limiting
+lift there. Countably many such records suffice.
+
+Multiplication of each expression by $r$ therefore
+gives in the limit, on its local part, the prescribed
+value under $\Psi$. Indeed the first lift record
+is independent of $n$, the second of $m$ and the
+third of both. The prime truncation in the proof
+of Theorem~\ref{thm:lllocalgraph} applies to each
+compact restriction separately, without conditioning
+on any other record. On $B$ with $X+Y'\in E_1$
+all three expressions are local in the limit.
+Addition proves the graph assertion there, hence
+on the original event by the positive conditional
+probability.
+
+For the second assertion take any two of the
+kernels chosen for the first two differences, say
+$\phi,\psi$. We show that at each nonzero frequency
+the output has zero integral against bounded
+continuous tests of all the retained data, weighted by
+\[
+ \phi(X-X')\psi(Y'-Y'')\one_{\{X'+Y''\notin E_1\}} .
+\]
+For the indicator pass to a coupling with
+$\xi_k+\eta_l\to Z=X'+Y''$ almost surely as in
+Lemma~\ref{lem:llmoving}. Sample the remaining
+auxiliary variables $y,k,l$ conditionally on the
+actual sum. They are independent of $m,n$ before
+weighting. The indicator of $Z\notin E_1$ may be
+retained since $Z$ has fixed law. The other two
+marks are retained by Lemma~\ref{lem:llpairmark}.
+
+By uniform approximation take products of tests in
+the two endpoint groups and in the data depending
+on $N,y$ alone. At a fixed auxiliary realization
+with $Z\notin E_1$, the marks separate over $m,n$.
+Discarding terms with either mark below $\epsilon$
+costs at most $2\epsilon$ times the test bound.
+The remaining two lifted differences have compact
+restrictions. Their phases after multiplication
+by $r$ can be approximated in mean by finite
+sums of separated tests by truncating places and
+using continuous approximation on the remaining
+compact boxes away from zero denominators, as
+above. The error bounds are uniform since $n$
+is independent of the first lift before weighting
+and $m$ of the second. Apply the nonlocal case of
+Lemma~\ref{lem:llweightedmoving} to $\xi_k+\eta_l$
+with $w=1$. Integrate by bounded convergence and
+let $\epsilon\downarrow0$.
+
+Condition the displayed weight on the original
+limiting coordinates including $W$. By the support
+of the kernels it becomes
+\[
+ \one_{\{X+Y'\notin E_1\}}
+ \left(\int\phi(X-a)\,d\lambda(a)\right)
+ \left(\int\psi(Y'-b)\,d\kappa(b)\right).
+\]
+The positivity sets of these weights cover
+$D_0\cap\{X+Y'\notin E_1\}$ modulo null sets as
+the kernels vary over the countable choices. This
+follows from the compact covers of the limiting
+differences and the conditional law of the two
+extra labels. Fourier uniqueness proves the claim.
+
+The third assertion follows from
+Theorem~\ref{thm:lllocalgraph} and the first.
+Alternatively, Lemma~\ref{lem:llanchor} alone
+puts each endpoint on a class of positive empirical
+mass on any fixed coset event. Indeed for fixed
+cell and tolerance the condition
+$\lambda(X-\pi(K_i))\ge\delta$ is closed in
+$(\lambda,X)$ by compactness. Thus the bound on
+its failure on the cell passes to the limit, and
+the tolerance can be sent to zero. Bounded sample
+weights preserve the stated graph and support
+claims by domination.
+\end{proof}

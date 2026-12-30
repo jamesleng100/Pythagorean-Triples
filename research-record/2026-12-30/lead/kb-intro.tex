@@ -1,0 +1,84 @@
+% 2026-12-30. Quantitative recurrence for Pythagorean triples.
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype}
+\usepackage{enumitem,xcolor,hyperref}
+\definecolor{deepblue}{HTML}{184975}
+\hypersetup{colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+ pdftitle={Quantitative recurrence for Pythagorean triples}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\one}{\mathbf1}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\PP}{\mathscr P}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\nb}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/01969fe437a8b61303c80d0747ca5992c2872f59/pythagorean-triples.pdf}{[N]}}
+\newcommand{\T}{\mathbb T}
+\title{Quantitative recurrence for Pythagorean triples}
+\author{Research draft prepared with OpenAI Codex}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $A$ have measure $a$ and suppose $k$ of its multiplicative
+translates cover the space. The weighted inverse theorem in the
+research notebook gives the lower bound $a^{k+1}/k$ for the
+supremum of its Pythagorean triple intersections.
+Dependence on $k$ is necessary even at fixed $a=1/3$.
+For the specific cover by the first $k$ positive integers we obtain
+the sharp order $k^{-2}$ at this density. At smaller densities the
+exponent can be arbitrarily large. The lower bounds here use
+the indicated results of the notebook, which are research drafts.
+The examples are unconditional.
+\end{abstract}
+
+\section{What is being bounded?}
+
+On a probability space with an invertible measure-preserving
+multiplicative action $T_q$, $q\in D=\Q_{>0}^\times$, take a set
+$A$ of measure $a>0$. Put
+\[
+ M(A)=\sup_{x^2+y^2=z^2}
+       \mu(T_x^{-1}A\cap T_y^{-1}A\cap T_z^{-1}A)
+\]
+over positive integers. Write $J(A)$ for the weighted average in
+\nb, Section 43, so $M(A)\ge J(A)$. A cover means
+$\bigcup_{j=1}^k T_{q_j}^{-1} A=X$ modulo null sets. In
+\href{https://arxiv.org/pdf/2508.09778\#page=2}{Frantzikinakis and
+Mountakis, Conjecture 2}, one takes $q_j=j$. We distinguish this
+case from an arbitrary list, since the required length can be much
+larger. Here are the conclusions for the Pythagorean equation.
+
+\begin{theorem}\label{thm:kbmain}
+\begin{enumerate}
+\item In every action $J(A)\ge(3a-1)_+^2/4$. For a cover by $k$
+translates, $J(A)\ge a^{k+1}/k$ as well.
+\item For $q_j=j$, there are absolute constants $c,\epsilon>0$
+such that $a\ge1/3-\epsilon$ implies $J(A)\ge c/k^2$.
+\item For every fixed $0<a\le1/3$ and all sufficiently large $k$,
+there are examples with $q_j=j$ and $M(A)\ll_a k^{-2}$, and
+examples with arbitrary translates and $M(A)\le9(1-a)^k$.
+\end{enumerate}
+\end{theorem}
+
+Thus at $a=1/3$ the infimum of $M(A)$ for covers by the first
+$k$ translates is of order $k^{-2}$. With arbitrary translates
+the decay at this density is exponential in $k$, up to constants
+in the exponent. Without any cover, the value $M(A)=0$ is possible
+for every $0<a\le1/3$. On the compact dual $L=\widehat{(\Q,+)}$
+take Haar probability, $T_qw=q^2w$ and $w(1)$ in any measurable
+subset of $(1/3,2/3)$ of length $a$ modulo one. The arc is sum-free
+and the three evaluations satisfy the sum identity. In particular
+the bound $M(A)\ge a^4$ is false even for sets with a finite cover.
+It does follow from the density bound for $a\ge1/2$.

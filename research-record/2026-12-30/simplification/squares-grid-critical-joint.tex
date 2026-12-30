@@ -1,0 +1,127 @@
+% Simplification worker, 2026-12-30 18:14 UTC.
+\begin{theorem}\label{thm:gridcriticaljoint}
+Suppose the sampled four-cycle average in
+Lemma~\ref{lem:gridcycle} does not tend to zero,
+under the assumptions of Section 22. On a subsequence
+one has
+\[
+               \E_{r,s}\|W_{rs}\psi_{rs}\|_{\rm cut}\gg1
+\]
+for some one-bounded joint periodic nilsequences
+$\psi_{rs}$ on $\Z/r\Z\times\Z/s\Z$ of bounded
+complexity, allowed to depend on $r,s$.
+\end{theorem}
+
+\begin{proof}
+We refine one estimate in the proof of
+Proposition~\ref{prop:gridcriticalcycle}. Retain the
+fact that after expanding the square the Fourier
+weights depend only on $h,\theta$ and the primes.
+Indeed the multiplier of $l$ in $b$ is $Rr$
+independently of $x$ and $m$, and the offset in
+$b$ contributes only a unit factor. Put
+\[
+        K_\lambda(a,a')=
+             \E_b W(a,b)\overline{W(a',b)}e_s(\lambda b).
+\]
+On discarding the short fibres of $d$ and dominating
+the $h$ distribution as before, we therefore have
+\[
+ \sup_\theta\|F e(\theta\mathcal D)\|_{\rm cut}^2
+       \ll_\epsilon \eta+
+          \eta^{-1}\E_h\max_{\lambda}
+               \E_x |K_\lambda(m+p x,m+p x+p s h)| .
+\]
+Here $F,\mathcal D$ use the auxiliary variables
+$x,y$ of Section 22. Bound the fourth power of the
+last term without $\eta^{-1}$ by
+\[
+        \E_h\sum_{\lambda}
+           \left(\E_x|K_\lambda(m+p x,m+p x+p s h)|^2\right)^2 .
+\]
+The summand over all frequencies is at most one
+by Parseval and Jensen. On averaging $m$, replace
+its law modulo $r$ by uniform at cost $o(1)$.
+Writing $w=x'-x$ for the difference of two
+independent copies, the resulting expression equals
+\begin{equation}\label{eq:gridrowgradient}
+        \E_{t\bmod s}\E_{h,w,a}
+            \Delta_{p s h}\Delta_{p w} G_t(a),
+        \qquad G_t(a)=\E_b W(a,b)\overline{W(a,b+t)} .
+\end{equation}
+Indeed expand the two squared Fourier coefficients.
+Summing over the frequency sets the two shifts in
+$b$ equal with opposite signs, giving the displayed
+double difference.
+
+It follows that nonvanishing of the original four-cycle
+forces, for some fixed translation scale $\epsilon$
+and along a subsequence,
+\[
+         \E_{r,s,t}\|G_t\|_{U^{16}(\Z/r\Z)}\gg1 .
+\]
+To see this, first take $\epsilon$ small compared to
+the given failure and use Theorem~\ref{thm:gridcritical}
+by contraposition on the lifted matrices. Then take
+$\eta$ small, average \eqref{eq:gridrowgradient} also
+over $p$ and apply Lemma~\ref{lem:gridcriticalscalar}
+on a positive proportion of $r,s,t$.
+By the triangle inequality this yields
+\[
+ \E_{r,s,b,b'}\|W_{rs}(\cdot,b)
+                      \overline{W_{rs}(\cdot,b')}\|_{U^{16}}\gg1 .
+\]
+The symmetric test with the other coordinate and
+$U^2$ follows from Proposition~\ref{prop:gridcriticalcycle}
+directly, since a test counted by $\|\cdot\|_*$
+is a separate coordinate multiplier times a
+fibrewise linear character. More explicitly,
+if the test has modulus at least $\delta$, squaring
+after averaging out the second coordinate multiplier
+gives
+\[
+ \E_{a,a'}\max_\lambda
+          \left|\E_b W(a,b)\overline{W(a',b)}
+                                       e_s(\lambda b)\right|
+                          \ge\delta^2 .
+\]
+
+Apply the projection argument of Section 5 on the
+space of $(r,s,a,b)$ with the given prime laws
+and independent uniform residues. All factors there
+now include $r,s$ and allow arbitrary dependence
+on them, with uniform complexity in the nilsequence
+factors. The proof of Lemma~\ref{lem:gridjoint} is
+unchanged. In detail the ordinary dual functions
+are computed inside each fibre $(r,s)$. A bounded
+input orthogonal to the joint nilsequence factor
+has mean global $U^d$ norm tending to zero for
+every fixed $d$, by choosing separate periodic
+inverse witnesses on fibres with large norm.
+Consequently the anti-uniformity argument for
+\eqref{eq:griddual} applies on all but a vanishing
+fraction of fibres, by uniformity of concatenation.
+All remaining projections use only this identity
+and fibrewise corner completion.
+
+Rotate the sampled averages by arbitrary prime-tuple
+scalars of modulus at most one. Their duals at $W$
+are uniformly bounded since the law of $m$ modulo
+$rs$ differs from uniform by relative $o(1)$.
+The preceding two tests and the periodic inverse
+theorem show that each dual is orthogonal to the
+bounded functions orthogonal to either of
+$\mathcal N_X\vee\mathcal X$ and
+$\mathcal N_Y\vee\mathcal Y$. Indeed for the first
+test choose a reference $b'$ for each pair of primes
+and use a fibrewise inverse witness in $a$, and for
+the second choose a reference $a'$ and use Fourier
+characters in $b$. Hence the dual lies in
+$\mathcal T$ by \eqref{eq:gridintersection}.
+Use rotations making the averages nonnegative and
+approximate the dual in that factor by finite sums
+of joint periodic nilsequences with coordinate
+multipliers. A nonzero correlation gives the
+asserted conclusion.
+\end{proof}
+\end{document}

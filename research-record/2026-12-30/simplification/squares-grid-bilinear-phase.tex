@@ -1,0 +1,87 @@
+% Simplification worker, 2026-12-30 18:25 UTC.
+\begin{theorem}\label{thm:gridbilinear}
+Under the hypotheses of Theorem~\ref{thm:gridcommonfunction}
+one has
+\begin{equation}\label{eq:gridbilinear}
+            \E_{r,s}\sup_{\beta\in\T}
+                  \|\widetilde W_{rs}(A,B)e(\beta A B)\|_{\rm cut}
+                                                       \gg1 .
+\end{equation}
+The product $AB$ uses the least nonnegative representatives.
+\end{theorem}
+
+\begin{proof}
+Use the first one of the two inner means in the
+proof of Theorem~\ref{thm:gridcommonfunction}.
+Keeping its frequency $\theta$ instead of cancelling
+it with the other one gives, for a positive proportion
+of $p,r,s,m$,
+\[
+      \E_{h,d,u}\sum_{\xi\bmod s}
+         \one_{\{\|R r\xi/s-\theta h\|_{\T}\le D/s\}}
+                    |K^W_\xi(a,a+p s h)|^2\gg1
+\]
+with a fixed $D$. We may use $h$ uniform in
+$[-R,R]$, by dropping the endpoint restrictions.
+Here $a=m+p(su+Rd)\bmod r$. At fixed $u,m$ its
+distribution over $d$ is dominated by a constant
+times uniform, since $d$ has a triangular law of
+length comparable to $S\ge P$ and $pR$ is invertible
+modulo $r$. Replace $a$ by a uniform residue, and
+then keep just the supremum over $\theta$. Thus
+the remaining test is independent of $m$.
+
+Majorize the cutoff by a constant times
+\[
+          \left|\E_{0\le j<J_0}
+                      e\big(j(Rr\xi/s-\theta h)\big)\right|^2,
+                  \qquad J_0=\lfloor s/(10D+10)\rfloor .
+\]
+Expanding the square gives coefficients at most
+$1/J_0$ at $|j|<J_0$. Use the measure
+$\mu_{r,s,j}$ of Section 25, averaging first in
+$a$ and then in $h$ by the geometric sum bound.
+The zero $j$ term costs $O(1/J_0)$ and negative
+$j$ give conjugates. We obtain for a positive
+proportion of $r,s$, with $k=(p-r)/R$,
+\[
+       \E_{p}\sup_{\theta}
+          \E_{1\le j<J_0}
+             \int\one_{\{\|k x+j\theta\|_{\T}\le C_2/R\}}
+                                              d\mu_{r,s,j}(x)
+                                                   \gg1
+\]
+for a sufficiently large fixed $C_2$. Apply
+Lemma~\ref{lem:gridlinearinc} with a maximizing choice
+of $-\theta$ as $\alpha_k$, completing these
+subprobabilities by uniform measure on the circle.
+The added contribution to the output arcs is $O(1/P)$.
+By the same fixed mesh argument as for
+\eqref{eq:gridcommonbeta} this gives some $\beta,\gamma$
+with
+\[
+      \E_{1\le j<J_0}\E_{B\bmod s}
+          \left|\E_{A\bmod r}
+                    \widetilde W_{rs}(A,B)
+                    \overline{\widetilde W_{rs}(A,B+j)}
+                     e(-(\beta j+\gamma)A)\right|^2\gg1 .
+\]
+The mesh offset has been absorbed into $\gamma$.
+Write $B'=B+j\bmod s$ in the fixed representatives,
+so $j=B'-B$ or $j=B'-B+s$. Retain one case with
+positive contribution, absorbing its constant in
+$\gamma$. Then the expression inside absolute values
+is
+\[
+         \E_A N(A,B)\overline{N(A,B')}e(-\gamma A),
+                    \qquad N(A,B)=\widetilde W_{rs}(A,B)
+                                                       e(\beta AB).
+\]
+The selected pairs $B,B'$ have bounded density
+relative to independent uniform residues. Fix $B'$
+by averaging and choose column phases at $B$,
+using the conjugate reference column times
+$e(-\gamma A)$ as row factor. This gives the
+required positive cut norm and proves the theorem.
+\end{proof}
+\end{document}

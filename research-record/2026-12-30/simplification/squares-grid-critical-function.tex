@@ -1,0 +1,111 @@
+% Simplification worker, 2026-12-30 18:22 UTC.
+\subsection{A common arc for the derivative spectrum}
+
+Average \eqref{eq:gridcommonpair} over $p,r,s,m$,
+including the previously discarded parameters by
+nonnegativity apart from prime collisions. The sum
+inside is bounded by one by Parseval. The pair $a,a'$
+can be made uniform and independent by averaging $m$,
+since $pr/M=O(1/R)$ and the digit weights in
+\eqref{eq:gridcommonpair} no longer depend on $m$.
+This is the step using $P\le S$.
+
+For $j\bmod s$ put a measure of mass at most one
+on $\T$ with weights
+\[
+ \mu_{r,s,j}(k/r)=
+    \E_{B\bmod s}\left|
+     \E_{A\bmod r}
+        \widetilde W_{rs}(A,B)
+        \overline{\widetilde W_{rs}(A,B+j)}
+                                  e_r(-k A)\right|^2 ,
+                      \qquad k\bmod r .
+\]
+Define $\mu'_{p,s,j}$ using $\widetilde Z_{ps}$.
+Write $p=b+R u_1$, $r=b+R v_1$. Orthogonality gives
+\begin{align*}
+ \sum_\xi e_s(jR r\xi)\E_a |K^W_\xi(a,a+p s h)|^2
+          &= \int e(-(u_1-v_1)h x)\,d\mu_{r,s,j}(x).
+\end{align*}
+Indeed the shift in the first argument after the
+change of variables is $p h/R=(u_1-v_1)h\bmod r$.
+The shift in the second is $j$ in its new coordinates.
+On the $Z$ edge the first shift has opposite sign.
+
+Expand the indicator in \eqref{eq:gridcommonpair}
+over $j\bmod s$ by orthogonality, with coefficients
+bounded by $4D+1$ for the normalized average in $j$.
+The preceding identities and the geometric sum in $h$
+give for a sufficiently large fixed $D_2$
+\[
+ \E_{s,j}\E_{p,r}
+   \int\!\!\int
+       \one_{\{\|(u_1-v_1)(y-x)\|_{\T}\le D_2/R\}}
+                  \,d\mu_{r,s,j}(x)\,d\mu'_{p,s,j}(y)\gg1 .
+\]
+The sum outside this range costs $O_D(1/D_2)$.
+Thus for a positive proportion of $s,j$ the
+hypothesis of Lemma~\ref{lem:gridcommonarc} holds
+with $x,y$ drawn from the indicated measures.
+To apply the lemma to subprobabilities first normalize
+each joint law of index and label by its total mass,
+which is bounded below. The point-mass conditions
+on the indices persist. We conclude
+\begin{equation}\label{eq:gridcommonbeta}
+  \E_{s,j}\sup_{\beta\in\T}
+      \E_{r,B}\left|\E_{A\bmod r}
+           \widetilde W_{rs}(A,B)
+           \overline{\widetilde W_{rs}(A,B+j)}
+                         e(-\beta A)\right|^2\gg1 .
+\end{equation}
+Indeed each arc from the lemma has only boundedly many
+frequencies per $r$. A fixed fine mesh on that arc
+with step $\epsilon/P$ changes the individual
+coefficients by $O(\epsilon)$ and supplies boundedly
+many frequency choices common to all $r$.
+
+\subsection{Removing the frequency parameter}
+
+Extend $W^*_{rs}=\widetilde W_{rs}$ by zero in $A$
+to the common interval $I=[0,\lceil 2P\rceil)$.
+Using the average on $I$ in \eqref{eq:gridcommonbeta}
+only changes the lower bound by a fixed factor.
+On expanding the square, group the pair of integer
+indices by their difference $d$. Put
+\[
+      D_{r,s,A,d}(B)=W^*_{rs}(A,B)
+                            \overline{W^*_{rs}(A+d,B)},
+\]
+using zero also outside $I$. Taking absolute values
+after fixing $d$ eliminates the frequency $\beta$
+and gives
+\[
+     \E_{s,d,j}
+       \left|\E_{r,A,B}
+               D_{r,s,A,d}(B)\overline{D_{r,s,A,d}(B+j)}
+                                                    \right|\gg1
+\]
+with $d$ uniform in $I-I$. Square by Jensen and
+apply Parseval in $j$ to get
+\[
+   \E_{s,d}\sum_{\lambda\bmod s}
+      \left(\E_{r,A}
+          \left|\E_{B} D_{r,s,A,d}(B)e_s(\lambda B)\right|^2
+                                               \right)^2\gg1 .
+\]
+The sum without the outer square is at most one.
+Thus a single choice $\lambda_{s,d}$ for each $s,d$
+gives
+\[
+       \E_{s,d,r,A}
+          \left|\E_{B} D_{r,s,A,d}(B)
+                                   e_s(\lambda_{s,d}B)\right|\gg1 .
+\]
+Change variables from $A,d$ to $A,A'=A+d$, keeping
+only $A,A'\in I$ by the zero extension. Choose a
+fixed $A'$ by averaging. Then use
+$\lambda_s(A)=\lambda_{s,A'-A}$ and
+$\overline{W^*_{rs}(A',B)}$ as the column factor.
+A row phase makes the last absolute value a cut test,
+proving Theorem~\ref{thm:gridcommonfunction}.
+\end{document}

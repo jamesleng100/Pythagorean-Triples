@@ -1,0 +1,100 @@
+% Verification worker. 30 December 2026, 18:14 UTC.
+\subsection*{A moving input independent of the sampled integers}
+
+Write $U_m=(m/N,(m)_p)$, $U_n=(n/N,(n)_p)$, and
+$r=(m-n)/(m+n)$. In a limit call the two base points
+$U,V$ and write $R=(U-V)/(U+V)$ componentwise.
+For fixed $A\in\loc$, $RA\in\loc$ almost surely
+by the same prime truncation as in
+Corollary~\ref{cor:linslope}. Put
+\[
+       \Psi(U,V,z)=\pi\big(R(\pi|_{\loc})^{-1}(z)\big)
+                                      \quad(z\in E_1)
+\]
+whenever defined.
+
+\begin{lemma}\label{lem:llmoving}
+Let $Z_N$ be any random label independent of the
+uniform $m,n\in[N]$. In any limiting law of
+$(U_m,U_n,Z_N,rZ_N)$ write the last two coordinates
+as $Z,H$. Given $U,V,Z$, the law of $H$ is Haar
+if $Z\notin E_1$. If $Z\in E_1$ it is a mixture
+of Haar and the point mass at $\Psi(U,V,Z)$.
+\end{lemma}
+
+\begin{proof}
+Pass to a further subsequence and couple $Z_N\to Z$
+almost surely on an auxiliary space, still independent
+of $m,n$, by the representation theorem for weak
+convergence on a compact metric space. Work at a
+fixed convergent sequence $z_N\to z$. At any fixed
+nonzero rational frequency first suppose $z\notin E_1$.
+Use an adelic representative $(c_N,b_N)$ of the
+frequency multiple of $z_N$ with $c_N\in[-1,1]$
+and $b_N\in\whZ$. Pass further to convergent
+representatives with limit $(c,b)$.
+
+Test the base on fixed real intervals and residue
+classes modulo an integer $l$. For fixed $d=m+n$
+the phase is
+\[
+           e\left(\frac{2m}{d}(c_N+b_{N,d})-c_N\right),
+\]
+where $b_{N,d}$ is the integer residue modulo $d$.
+This follows from the adelic formula or Chinese
+remaindering. The $m$ sum on its progression has
+size at most $\epsilon N$ unless
+$2l b_{N,d}\equiv t\bmod d$ for some bounded
+integer $t$, by the geometric sum estimate and
+$d\le2N$. For each candidate the primes not
+dividing $2l$ where $2l b_p\not\equiv t\bmod p$
+have divergent reciprocal sum, since otherwise
+subtracting $t/(2l)$ from the finite coordinates
+would give a local lift. Thus only $o(N)$ such
+$d$ occur, by avoiding successively longer fixed
+lists of these primes. This proves the vanishing
+for $z\notin E_1$.
+
+If $z\in E_1$, subtract $z$ and use the representative
+$(c_N,b_N)$ of $z_N-z$ with real part in $[-1/2,1/2)$.
+Then $c_N\to0$, $b_N\to0$ in $\whZ$, by testing
+at one and each $1/k$. At any fixed rational
+frequency $q\ne0$ we may eventually use
+$(q c_N,q b_N)$ with integral finite part.
+The previous argument applies to all $t\ne0$
+since now $b=0$. The condition at $t=0$ is
+$d\mid 2lq b_N$ in $\whZ$, equivalent to
+$d\mid b_N$ up to $o(N)$ exceptional $d$. Indeed
+only fixed primes occur in $2lq$, with tight
+valuations in $d$ and divergent valuations in $b_N$.
+
+On $d\mid b_N$, dropping another $o(N)$ values
+for the denominator of $q$, the phase tends to
+one uniformly since $m/d\le1$. Thus, after
+$\epsilon\downarrow0$, each nonzero Fourier test
+of $r(z_N-z)$ may be replaced in these averages
+by the \emph{same} indicator $\one_{d\mid b_N}$.
+The fixed local term $rz$ can be restored by the
+base approximation in Corollary~\ref{cor:linslope},
+at each frequency and with any bounded additional
+weight on the approximation error.
+
+To spell out the last limit for random inputs,
+keep $Z$ in the coupling. On $Z\in E_1$ record
+$R_N'=r(Z_N-Z)$ and the indicated binary mark.
+The preceding estimates against base rectangles
+hold almost surely in the auxiliary space, hence
+in mean with any fixed bounded weight there. In
+particular they hold with tests of $Z$. Pass to
+a joint limit, keeping also the indicator of
+$Z\in E_1$. Its graph over $Z$ is preserved by
+the fixed marginal. The term $rZ$ on this event
+has limiting value $\Psi(U,V,Z)$ almost surely,
+by conditioning on $Z$ and the fixed-input
+truncation. Each nonzero Fourier coefficient of
+$R_N'$ in the limiting conditional law given
+$U,V,Z$ is the conditional mean of the binary
+mark. Fourier uniqueness, and the vanishing
+already proved on the complementary event, give
+the assertion.
+\end{proof}

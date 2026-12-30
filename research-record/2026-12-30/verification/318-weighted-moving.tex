@@ -1,0 +1,93 @@
+% Verification worker. 30 December 2026, 18:17 UTC.
+\section{A conditional law on the cells with reference indices}
+\label{sec:llweightedanchors}
+
+The compact graph argument also gives the scalar
+cancellation needed when one conditions on the
+endpoints. Here only the elementary two-difference
+case is needed.
+
+\begin{lemma}\label{lem:llweightedmoving}
+Let $z_N\to z$ in $L$ and fix $q\in\Q^\times$.
+Uniformly over one-bounded $f,g,w$, the averages
+\[
+       \E_{m,n\in[N]} f(m)g(n)w(m+n)\,
+                              e\big(z_N(qr)\big)
+\]
+tend to zero if $z\notin E_1$. If $z=0$, the
+same holds with $w$ supported on $d\nmid b_N$,
+using the representatives of $z_N$ tending to
+zero in the proof of Lemma~\ref{lem:llmoving}.
+\end{lemma}
+
+\begin{proof}
+Write $\beta_d=z_N(2q/d)$, so the varying part
+of the exponential is $e(m\beta_{m+n})$. If
+cancellation fails, there are $\gg N^3$ triples
+$d,h,k$ with all four corners in the support of
+$w$ and
+\[
+   \|\beta_d-\beta_{d+h}-\beta_{d+k}
+                      +\beta_{d+h+k}\|_{\mathbb T}\ll1/N .
+\]
+Indeed square by Cauchy--Schwarz in $m$, removing
+$f$, and expand with $n'=n+h$. Then square by
+Cauchy--Schwarz in $n,h$, removing the two $g$
+factors, and expand with $m'=m+k$. Fix $d=m+n,h,k$.
+The remaining $m$ sum on an interval has linear
+phase with the displayed slope, times a constant
+depending only on $d,h,k$. The geometric sum
+estimate proves the assertion.
+
+Group the four indices as two decompositions
+$i+j=i'+j'=s$. For $\gg N$ values of $s$ there
+are $\gg N^2$ such quadruples. Fixing a suitable
+$i',j'$ for each $s$ retains $\gg N$ pairs $i,j$.
+Put $\gamma_i=\lfloor N\beta_i\rfloor$ in
+$\Z/N\Z$. Thus $\gamma_i+\gamma_j$ takes boundedly
+many possible values for these pairs with sum $s$.
+Keeping the most popular one at each $s$ gives
+\[
+          \gamma_i+\gamma_j=D_{i+j}
+\]
+on $\gg N^2$ pairs from the support.
+
+The proof of Lemma~\ref{lem:llgraph} uses only
+the abelian group law, so applies here with
+$M=2N$. On a positive density subset $I$ of
+the support, each fixed $a,b$ gives boundedly
+many values of $b\gamma_{at}-a\gamma_{bt}$ when
+$at,bt\in I$. Choose distinct fixed positive $a,b$
+with $\gg N$ such $t$ on a subsequence by
+Lemma~\ref{lem:lloverlaps}. Keep one of the values
+on $\gg N$ indices. Since $a\beta_{at}=b\beta_{bt}$,
+\[
+         (b^2-a^2)\beta_{at}=
+                         b(b\beta_{at}-a\beta_{bt})
+\]
+lies in one arc of length $O(1/N)$ on these indices.
+Apply Lemma~\ref{lem:lloverlaps} again to the
+resulting set of $d=at$. It contains two indices
+$cu,eu$ for fixed distinct positive integers $c,e$.
+Since $c\beta_{cu}=e\beta_{eu}$, the center of
+the arc multiplied by $c-e$ is within $O(1/N)$
+of zero. We have found a fixed nonzero integer
+$l$ such that
+\[
+          \|l\beta_d\|_{\mathbb T}\ll 1/N
+\]
+on $\gg N$ indices $d$ in the support of $w$.
+
+For $z\notin E_1$, use convergent representatives
+of $qz_N$ as in Lemma~\ref{lem:llmoving}. This
+inequality requires $2lb_{N,d}\equiv t\bmod d$
+there for one of boundedly many integers $t$,
+impossible by that proof. For $z=0$ use the
+representatives $(qc_N,qb_N)$ from the second
+part of the same proof. Now all nonzero $t$ cost
+$o(N)$ values of $d$, and $d\mid 2lq b_N$ differs
+from $d\mid b_N$ on at most $o(N)$ values. This
+contradicts the support restriction. All choices
+of weights were arbitrary along the sequence,
+including the choice of support.
+\end{proof}

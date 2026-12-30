@@ -1,0 +1,115 @@
+% Simplification worker, 2026-12-30 18:24 UTC.
+\section{A bilinear phase on the two residue groups}
+
+Keep the hypotheses of Section 25. The inverse
+there permits a common frequency function of arbitrary
+shape. A complementary inverse gives a linear function
+of the first digit. In the proof only one edge needs
+to be analysed.
+
+\begin{lemma}\label{lem:gridlinearinc}
+Fix a prime $r\in[P,2P]$ in the given class, write
+$k=(p-r)/R$ with the law of $p$ above, and put $T=P/R$.
+Independently take $j$ uniform in $[J]$, $J\asymp S$,
+and draw $\xi\in\T$ with any probability kernel
+depending on $j$. For arbitrary angles $\alpha_k$,
+if
+\[
+                   \Pr\{\|k\xi-j\alpha_k\|_{\T}
+                                           \le C_2/R\}\gg1
+\]
+then for some $\beta,\gamma\in\T$ one has
+\[
+                   \Pr\{\|\xi-\beta j-\gamma\|_{\T}
+                                         \le C_3/P\}\gg1
+\]
+with bounded $C_3$.
+\end{lemma}
+
+\begin{proof}
+Here is the interpolation argument for a dense
+column index. A row is $k$ and a column is $(j,\xi)$.
+Call the displayed input condition good.
+We may fix a reference row $k_*$ with $|k_*|\gg T$
+and restrict the other rows to a set of probability
+bounded below such that each row has common good
+columns with the reference row of measure bounded
+below. This follows from Cauchy--Schwarz, removing
+a short interval about zero by Brun--Titchmarsh.
+
+Fix a sufficiently large constant dyadic $D_0$.
+As in Section 24, we may choose columns
+$(j_0,\xi_0),(j_1,\xi_1)$ with $0<|d|=|j_1-j_0|\le D_0$
+and keep positive row probability with the following
+properties. Each retained row and the reference row
+are good at both columns. At each dyadic radius
+$D=2^n D_0\le J$ the common good columns of the
+two rows give mass at least $\epsilon_n D/J$ to
+$\epsilon_n D\le |j-j_0|\le D$, where
+$\epsilon_n=\epsilon/(1+n)^2$ and $\epsilon$ is a
+sufficiently small fixed constant. They also give
+a fixed positive mass to $|j-j_0|\gg J$.
+
+For detail, in the interval partition of length $D$
+the total measure of bad choices of the first column
+is $O(\epsilon_n)$, since its interval must have
+common good mass at most $4\epsilon_n D/J+2/J$.
+Here take $D_0$ large enough that
+$2\le\epsilon_n 2^n D_0$ for every $n$.
+The lost pair mass over all scales is
+$O(\epsilon D_0/J)$ by the upper bound for the
+second column. The desired pair mass before discarding
+is $\gg D_0/J$ by convexity, with equal indices
+costing only $1/J$. The last, long-distance property
+holds automatically by the uniform index law.
+Fix the pair by averaging. This argument uses the
+column measures directly and permits random labels.
+
+On these rows let $E_k$ be the centred value of
+$d\alpha_k-k(\xi_1-\xi_0)$. It is $O(1/R)$ also
+at the reference row. Subtract $k E_{k_*}/k_*$
+to give $E'_k$. For a common good column at
+$D'=j-j_0$ let $F_k$ denote the centred value of
+$D'\alpha_k-k(\xi-\xi_0)$, also $O(1/R)$.
+At step $n$ discard rows for which no such column
+in the prescribed range is good on at least
+$(\log S)^{-6}$ of the rows still present.
+This costs $O(\epsilon_n^{-1}(\log S)^{-6})$ in
+probability at that step, by integrating over the
+columns in the range. Use the same rule for the final
+long-distance step with a fixed mass threshold
+in the column variable. The total discarded mass
+tends to zero.
+
+On every retained column the quantity
+$D'E'_k-dF_k$ is linear modulo one in $k$. Its
+absolute value is at most $(\log S)^{10}/R$
+on those rows and at $k_*$, initially by the fixed
+size of $D_0$. Therefore it is genuinely linear
+there. Indeed the argument of Section 24 gives an
+affine approximation modulo a common polylogarithmic
+denominator with errors $(\log S)^{O(1)}/R$.
+The real affine remainder can be taken linear since
+the original function has zero constant term at
+$k=0$ and the error there is also small. Thus
+$D'E'_k-dF_k=O(1/R)$ by its value at $k_*$.
+This gives $E'_k=O(1/(R\epsilon_n D))$ on the remaining
+rows, sufficient for the next step since
+$\epsilon_n^{-1}=O((\log S)^2)$. The long-distance
+step gives
+\[
+                   d\alpha_k=\beta_0 k+O(1/(RJ))\pmod1
+\]
+on a positive probability of rows.
+
+A positive mass of columns is good at a positive
+probability of those rows. For each such column
+$\|k(d\xi-\beta_0 j)\|_{\T}\ll1/R$ at that probability
+of $k$. Apply \eqref{eq:gridcriticalrec} in the
+progression index of $p$, using the linear coefficient.
+A bounded multiple of $d\xi-\beta_0 j$ is within
+$O(1/P)$ of an integer. Taking a real lift of
+$\beta_0$ and pigeonholing the boundedly many
+rational offsets proves the lemma.
+\end{proof}
+

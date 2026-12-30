@@ -1,0 +1,117 @@
+% Simplification worker, 2026-12-30 18:21 UTC.
+\section{A common frequency function across the smaller primes}
+
+In this section reverse the size convention of Section 22.
+Take $S^\rho\le P\le S$ for fixed $\rho>0$, and
+$R=S^{o(1)}$ larger than all powers of $\log S$.
+The independent primes $p,r\in[P,2P]$ are in the
+\emph{same} reduced class $b\bmod R$, and
+$q,s\in[S,2S]$ in the same reduced class $c\bmod R$.
+Use the four point-mass bounds of Section 22 at the
+corresponding scales, and $M\ge c_0 RPS$. For a
+kernel $W$ on the $r,s$ edge put
+\[
+         \widetilde W_{rs}(A,B)
+                    =W_{rs}(R s A\bmod r,R r B\bmod s).
+\]
+Identify each residue with its least nonnegative
+representative.
+
+\begin{theorem}\label{thm:gridcommonfunction}
+If the mean absolute sampled four-cycle in
+Lemma~\ref{lem:gridcycle} stays bounded below, then
+for some functions $\lambda_s:[0,2P)\cap\Z\to\Z/s\Z$,
+\begin{equation}\label{eq:gridcommonfunction}
+        \E_{r,s}
+          \left\|\widetilde W_{rs}(A,B)
+                                    e_s(\lambda_s(A)B)\right\|_{\rm cut}
+                                                           \gg1 .
+\end{equation}
+In particular the frequency function at the large
+prime is independent of the small prime. The same
+statement applies at every edge with the corresponding
+order of arguments.
+\end{theorem}
+
+\subsection{Two aligned changes of row}
+
+Write $Z_{sp}$ with its arguments reversed as
+$Z_{ps}$. In the proof of
+Proposition~\ref{prop:gridcriticalcycle} the lift
+and the use of Theorem~\ref{thm:gridcritical} require
+only that the $q,s$ classes coincide and that the
+translation cost be small. These hold in the current
+ordering. Thus at some fixed translation scale we have,
+on a positive proportion of $p,r,s,m$, a large cut
+test on $W Z$ with phase $e(\theta(dv-lu))$ where
+$x=s u+R d$, $y=s v+R l$ as in Section 22.
+The frequency $\theta$ may depend arbitrarily on
+these four parameters. In the following formulas
+suppress the prime indices and put
+\[
+ \begin{gathered}
+    a=m+p x\bmod r,\qquad a'=m+r y\bmod p,\qquad
+    z=m+R p d+R r l\bmod s ,\\
+    K^W_\xi(a,\alpha)
+          =\E_{z\bmod s} W(a,z)\overline{W(\alpha,z)}
+                                                   e_s(\xi z)
+ \end{gathered}
+\]
+and similarly for $K^Z$ on the $p,s$ edge.
+
+Take $u,v$ uniform in $[0,R)$ and $d,l$ independent
+with the difference law from $[-C_1 S,C_1 S]$, for
+large fixed $C_1$. The original tests on $x,y$
+are covered by these variables with bounded weights
+depending on $(d,u)$ and $(l,v)$ respectively.
+Indeed each allowed pair of digits has mass at least
+a constant times $1/(RS)$, and the original side
+lengths are comparable to $RS$. Accordingly there
+are one-bounded $U(d,u),V(l,v)$ with
+\[
+ \left|\E_{d,l}
+       \Big(\E_u U(d,u) W(a,z)e(-\theta l u)\Big)
+       \Big(\E_v V(l,v) Z(a',z)e(\theta d v)\Big)\right|\gg1 .
+\]
+Both inner means have large mean square.
+For $0\le u<R$ define the unit-ball vector
+$F_{d,u}(l)=W(a,z)e(-\theta l u)$ in $L^2(l)$.
+Put it equal to zero on the rest of $\Z/(4R)\Z$.
+Then
+\[
+    C_W(h)=\E_{d,u\bmod 4R}
+                   |\langle F_{d,u},F_{d,u+h}\rangle|^2
+\]
+has mean bounded below, by expanding the first
+mean square and Cauchy--Schwarz. This function of
+$h$ has nonnegative Fourier coefficients since
+it averages autocorrelations of the vectors
+$F_{d,u}\otimes\overline{F_{d,u}}$.
+The analogous function $C_Z$ from the other mean
+square has the same properties. Therefore
+$\E_h C_W(h)C_Z(h)\ge\E C_W\,\E C_Z\gg1$.
+Use centred representatives of $h$.
+The product is supported on $|h|<R$.
+
+Expand the first inner product in the frequencies
+$\xi$ of $K^W_\xi$. The averaging in $l$ weights
+these frequencies, up to unit factors, by the squared
+geometric sum at $R r\xi/s-\theta h$. The weights
+have bounded sum and total tail $O(1/D)$ outside
+$\|R r\xi/s-\theta h\|_{\T}\le D/s$. The analogous
+test at the other edge has sign $+\theta h$ and
+multiplier $R p/s$. Fix $D$ large and apply
+Cauchy--Schwarz to the boundedly many retained terms.
+The preceding lower bound implies
+\begin{equation}\label{eq:gridcommonpair}
+ \E_{h,d,u,l,v}\!
+  \sum_{\xi,\xi'\bmod s}
+   \one_{\{\|R(r\xi+p\xi')/s\|_{\T}\le2D/s\}}
+       |K^W_\xi(a,a+p s h)|^2
+       |K^Z_{\xi'}(a',a'+r s h)|^2\gg1 .
+\end{equation}
+We used nonnegativity to drop the endpoint
+restrictions on $u+h,v+h$, and can use uniform
+$h$ in $[-R,R]$ now. The cutoff has eliminated the
+moving frequency $\theta$ completely.
+

@@ -1,0 +1,111 @@
+% Verification worker. 30 December 2026, 18:23 UTC.
+\section{Stability of the local relation under two-point limits}
+\label{sec:llstablepairs}
+
+In fact the possible point mass in
+Theorem~\ref{thm:llanchorlaw} has mass one whenever
+$X+Y'\in E_1$. This follows from a two-point
+semicontinuity argument.
+
+\begin{lemma}\label{lem:llusc}
+For characters $\chi$ of $D$ the limit
+\[
+      h(\chi)=\lim_{N\to\infty}
+                    \left|\E_{m\in[N]}\chi(m)\right|^2
+\]
+exists and is upper semicontinuous on the compact
+dual.
+\end{lemma}
+\begin{proof}
+The formula is
+\[
+      h(\chi)=\sup_{t\in\R}\frac1{1+t^2}
+         \prod_p \frac{(1-1/p)^2}
+                          {|1-\chi(p)p^{-1-it}|^2}.
+\]
+Indeed, if for some $t$ the product is positive,
+write $\chi(p)p^{-it}=e^{i\theta_p}$ with principal
+arguments, so $\sum_p\theta_p^2/p<\infty$. For
+$\chi(m/n)$ the contributions of the angles beyond
+any cutoff have mean square error tending to zero
+as the cutoff tends to infinity, by the variance
+estimate used in \wds, Section 2. For finitely many
+primes the geometric valuations and the uniform
+real coordinate are independent in the limit.
+Taking the squared modulus of their averages
+gives the formula. If every product vanishes, apply
+Hal\'asz's theorem. Each product factor is at most
+one. The expression before taking the supremum is
+therefore jointly upper semicontinuous in $\chi,t$,
+including the one-point compactification in $t$ by
+putting zero at infinity. Maximizing over a compact
+space gives the result.
+\end{proof}
+
+\begin{lemma}\label{lem:llpairmark}
+Let $\phi$ be the explicit kernel in the proof of
+Lemma~\ref{lem:llanchor}. In any full-square limit
+with endpoint labels $X,Y'$ from arbitrary $\xi,\eta$,
+the extra mark $\phi(\xi_m-\eta_n)$ converges jointly
+to $\phi(X-Y')$ in the sense that every limiting
+law with the mark is supported on this graph.
+\end{lemma}
+\begin{proof}
+First $\phi$ is a decreasing limit of continuous
+positive definite functions on $L$. Take its
+displayed adelic formula on all of $\A$, retaining
+only $p\le J$ inside the exponential, and call the
+result $\Phi_J$. Periodize over the kernel of $\pi$,
+\[
+     \phi_J(\pi(A))=\sum_{a\in\Q}
+                       \Phi_J(A+(a,-a)).
+\]
+Here the sign is for the convention of adding
+the real and finite parts in the character.
+The fixed compact open restriction on the finite
+part confines the possible $a$ on each compact
+box to a fixed lattice in $\R$. Exponential decay
+therefore gives local uniform convergence and
+continuity. The periodization is positive definite.
+Indeed replace the sum by
+\[
+      |F|^{-1}\sum_{s,t\in F}
+                  \Phi_J(A+(s-t,t-s))
+\]
+for finite F{\o}lner sets $F$ in $\Q$. These kernels
+are positive definite by summing the Gram matrices
+over the duplicated indices. Absolute convergence
+gives the asserted sum in the limit. By uniqueness
+of a lift in $\loc$, the functions $\phi_J$ decrease
+to $\phi$.
+
+To compare the averages, take a list of one or two
+labels $\zeta_i$ and the positive definite function
+on $D$ given by
+\[
+       b_J(d)=\sum_{i,k}\int
+                \phi_J(\zeta_i(S_d y)-\zeta_k(y))\,d\mu(y).
+\]
+Positive definiteness follows by invariance and the
+Gram inequality. The spectral measures $\sigma_J$
+converge weakly to the measure $\sigma$ defined in
+the same way with $\phi$, by convergence of all
+Fourier coefficients. The mean of $b_J(m/n)$
+tends to $\int h\,d\sigma_J$ by bounded convergence,
+and similarly for $b$ and $\sigma$. Thus
+\[
+ \int h\,d\sigma\ \ge\ \limsup_J\int h\,d\sigma_J
+                       \ \ge\ \int h\,d\sigma
+\]
+by Lemma~\ref{lem:llusc} and $\phi_J\ge\phi$.
+
+Use the list $\xi,\eta$, retaining the four marks
+for $(i,k)$ in a further joint limit. Each limiting
+mark is at most $\phi$ of the corresponding limiting
+difference by the continuous majorants. Their
+expectations sum to $\int h\,d\sigma$, which is
+also the sum of the expectations at the limiting
+differences by the equality just proved and bounded
+convergence in $J$. Thus all four inequalities are
+equalities almost surely.
+\end{proof}

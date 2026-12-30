@@ -1,0 +1,148 @@
+% Simplification worker, 2026-12-30 18:29 UTC.
+\section{Ordinary cut norm at the critical scale}
+
+\begin{theorem}\label{thm:gridcriticalordinary}
+In the setting of Section 25 the conclusion of
+Lemma~\ref{lem:gridcycle} holds under its original
+hypothesis
+\[
+                      \E_{r,s}\|W_{rs}\|_{\rm cut}=o(1).
+\]
+\end{theorem}
+
+\begin{proof}
+We will show that each dual from
+Lemma~\ref{lem:gridglobalbilinear} belongs to
+$\mathcal C$. This suffices since a prime-tuple
+mask can realize the mean absolute value, and
+the hypothesis gives orthogonality to $\mathcal C$.
+
+It remains to test global atoms $U_{rs}V_{rs}e(\beta AB)$.
+If some fixed positive integer $l$ has
+$PS\|l\beta\|_{\T}$ bounded along the ultralimit,
+the atom belongs to $\mathcal C$. Indeed the rational
+part uses only residues modulo $l$, and the small
+error admits the approximation used in the preceding
+lemma. Otherwise the atom is orthogonal to
+$\mathcal C$ by the same box test as there. We
+must show in this second case that the sampled
+four-cycle vanishes.
+
+Suppose it does not. Replace each of the other
+three inputs in turn by its $\mathcal B_0$ projection
+and retain a single atom with nonzero contribution
+after approximation. The other inputs are bounded
+at each such step. By Lemma~\ref{lem:gridphasematch}
+two adjacent global frequencies satisfy
+\[
+         \left\| l\frac{p-r}R(\beta-\beta')\right\|_{\T}
+                                     \ll1/(SR)
+\]
+on a positive proportion of pairs, or the analogue
+with $q,s$. Fix $r$ retaining positive probability
+over $p$ and apply \eqref{eq:gridcriticalrec} to
+the linear polynomial in $(p-b)/R$. This gives
+$\|l'(\beta-\beta')\|_{\T}\ll1/(PS)$ with $l'$
+bounded. Using the connectedness of the four-cycle,
+all phases can therefore be taken equal to $\beta$.
+To see this, approximate the ratio to the chosen
+phase in each edge by finite sums of coordinate
+products as above, and retain a term giving a nonzero
+limit. There are no conjugations in the signed form
+under consideration.
+
+For a positive proportion of tuples the resulting
+$m$ average is bounded below in absolute value.
+Partition the interval of $m$ into subintervals
+of lengths comparable to $RPS$, with constants
+depending on $c_0$, and select one such subinterval
+for each of these tuples. Translate to an interval
+beginning at zero. For each edge the translation
+adds two fixed offsets to $A,B$ modulo the respective
+primes. By separating the two wrap cases at each
+coordinate this only introduces a bounded sum of
+terms with the same bilinear phase and new coordinate
+factors. From here on all coordinate factors may
+depend on the entire prime tuple.
+
+For an edge indexed by $(i,j)$ with $i\in\{p,r\}$,
+$j\in\{q,s\}$, write $A=[m/(Rj)]_i$, $B=[m/(Ri)]_j$,
+with brackets denoting least residues. Put
+$C_0=[m/(bc)]_R$. Then
+\[
+       m=Rj A+Ri B+ij(C_0+t_{ij}R),\qquad t_{ij}=O(1).
+\]
+Indeed the difference is divisible by $i,j,R$,
+which are pairwise coprime. Consequently
+\[
+ AB=\frac{(m-ij(C_0+t_{ij}R))^2}{2R^2ij}
+                         -\frac{j A^2}{2i}-\frac{iB^2}{2j}.
+\]
+To fix $t_{ij}$, partition each of
+$m/(Rij),C_0/R,A/i,B/j$ into intervals of
+length at most $1/16$. Their signed sum is an
+integer so it is determined on each product cell.
+Make this decomposition for all four edges,
+absorbing the last two quadratic terms and all
+residue cutoffs into the coordinate factors.
+Retaining a large term gives
+\begin{equation}\label{eq:gridmixedbox}
+  \left|\E_{m\in I}
+   \one_{I'}(m)\one_J(C_0)
+               f(m\bmod pq)\,g(m\bmod rs)\,e(\beta Q(m))\right|\gg1
+\end{equation}
+where $I$ is the translated interval, $I',J$ are
+intervals, the functions are one-bounded and
+\[
+ Q(m)=\sum_{i,j}\frac{(m-ij(C_0+t_{ij}R))^2}{2R^2ij}
+\]
+uses fixed integers $t_{ij}$.
+
+Average the integrand over translations
+$m\mapsto m+pq h+rs k$ with $h,k$ uniform in
+$[0,\epsilon R]$, for sufficiently small fixed
+$\epsilon>0$. The endpoint cost is $O(\epsilon)$.
+One may leave the two interval indicators
+untranslated at additional cost $O(\epsilon)+o(1)$,
+since $C_0$ is translated by $h+k$ modulo $R$.
+Outside a set of $m$ of the same size we have
+$C_0(m+pq h+rs k)=C_0(m)+h+k$ simultaneously
+for all shifts. For each such $m$ use the box
+inequality on $h,k$ to remove $f,g$, which use
+only $k,h$ respectively. The mixed difference of
+$Q$ at $h,h',k,k'$ is
+\[
+     (h-h')(k-k')\sum_{i,j}\frac{(pq-ij)(rs-ij)}{R^2ij}
+                 = -2 \frac{p-r}R\frac{q-s}R(h-h')(k-k').
+\]
+In particular the box average is independent of
+the remaining $m$. It is bounded below, so \GT,
+Proposition 2.2, gives
+\[
+     \left\| l\beta D E\right\|_{\T}\ll 1/R^2,\qquad
+             D=(p-r)/R,\quad E=(q-s)/R
+\]
+with a bounded positive integer $l$. Pigeonhole
+$l$ on a positive proportion of prime tuples.
+
+Finally, for distinct primes the laws of $D,E$
+have bounded $L^2$ densities relative to uniform
+measure on the corresponding difference intervals.
+Indeed \eqref{eq:gridpaird} holds with two different
+index laws and throughout the difference range,
+by the very same sieve in an interval of length
+$O(P/R)$, or $O(S/R)$ respectively. The singular
+products have bounded second moments by divisor
+expansion. Thus by independence and Cauchy--Schwarz
+the last inequality holds on a positive ordinary
+density of pairs of integers $D,E$ in these intervals.
+Apply \GT, Proposition 2.3, to $l\beta DE$ there.
+We obtain a bounded positive $l''$ with
+\[
+                   \|l''\beta\|_{\T}
+                    \ll (R^2(P/R)(S/R))^{-1}=1/(PS),
+\]
+contrary to the chosen case. This proves the
+theorem.
+\end{proof}
+\end{document}

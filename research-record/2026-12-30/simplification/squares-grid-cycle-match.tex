@@ -1,0 +1,79 @@
+% Simplification worker, 2026-12-30 18:26 UTC.
+\section{Matching the bilinear terms}
+
+Keep the assumptions of Section 25. We show that in
+the four-cycle the surviving bilinear terms must match
+with the same sign and a single frequency. After
+matching, the arithmetic of the common coordinate $m$
+will eliminate the high-frequency part.
+
+First consider the two edges $W_{rs},Z_{ps}$ in
+the normalized coordinates of Section 25, of the form
+\[
+   \widetilde W_{rs}(A,B)=U_{rs}(A)V_{rs}(B)e(\beta_{rs} A B),
+   \quad
+   \widetilde Z_{ps}(A,B)=U'_{ps}(A)V'_{ps}(B)e(\beta'_{ps} A B)
+\]
+with bounded coordinate factors. The following
+criterion does not require $P\le S$. It suffices
+that each scale exceeds a fixed power of the other.
+
+\begin{lemma}\label{lem:gridphasematch}
+If the sampled four-cycle has mean absolute value
+bounded below, a positive proportion of $p,r,s$
+satisfy
+\[
+     \left\| l\frac{p-r}R(\beta_{rs}-\beta'_{ps})\right\|_{\T}
+                                         \ll 1/(S R)
+\]
+with a fixed bounded positive integer $l$. One may
+also require membership of the two edges in given
+sets of prime pairs if the inputs are supported on
+those sets.
+\end{lemma}
+
+\begin{proof}
+The gate \eqref{eq:gridcommonpair} and its proof
+use neither scale ordering nor the averaging over
+$m$ modulo $pr$. Apply that argument before making
+the residues independent. We may use unimodular
+coordinate factors on the given supports. Indeed
+write each bounded factor, after normalization, as
+an average of two unimodular ones, retaining any
+support masks separately, and use the triangle
+inequality on the finitely many choices.
+
+In \eqref{eq:gridcommonpair} the nonzero kernels
+$K^W_\xi(a,a+p s h)$ come from a change in the
+normalized index $A$ by $k h$ modulo $r$, with
+$k=(p-r)/R$. In the fixed integer representatives
+this is $k h-i r$ for a bounded integer $i$, since
+$|h|\le R$. In the normalized variable $B$ the
+column factors cancel. Thus the squared coefficients
+are squared geometric sums centred at
+\[
+                  Rr\xi/s=\beta_{rs}(k h-i r)\pmod1 .
+\]
+In particular the sum of their masses outside distance
+$D_1/s$ from that centre is $O(1/D_1)$ for fixed
+$D_1$ large. The analogous centres at the other
+edge are $\beta'_{ps}(-k h-i' p)$. Taking $D_1$
+sufficiently large, the cutoff in \eqref{eq:gridcommonpair}
+therefore requires
+\[
+  \left\| k h(\beta_{rs}-\beta'_{ps})
+                 -i r\beta_{rs}-i' p\beta'_{ps}\right\|_{\T}
+                                       \ll1/S
+\]
+for some bounded $i,i'$ at a positive proportion
+of the shifts $h$. 
+
+Pigeonhole $i,i'$ and apply \GT, Proposition 2.3,
+to the linear polynomial in $h$, with a fixed
+positive density and tolerance $O(1/S)$.
+This gives the assertion, pigeonholing $l$ once
+more. The inference is necessary for every prime
+triple retained by the large cut test, so support
+masks persist.
+\end{proof}
+
