@@ -1,0 +1,118 @@
+% Simplification worker, 2026-12-30 14:37 UTC.
+% Follows squares-shear-band.tex and squares-shear-density.tex.
+\subsection*{Encoding the quadratic characters in the smaller primes}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:shearband}]
+Choose an open neighbourhood $U_0$ with $U_0+U_0\subset U$.
+Take a nonnegative continuous $\phi$ supported on $U_0$,
+with nonnegative Fourier coefficients summing to one
+and with $c_0=\widehat\phi(0)>0$. The convolution of
+a small ball indicator with its reflection, normalized at
+zero, works. Fix a finite symmetric set $\mathcal H$ of
+nonzero frequencies such that the Fourier mass outside
+$\{0\}\cup\mathcal H$ is at most $c_0/4$.
+
+For $h\in\mathcal H$ apply \eqref{eq:bsremove} with
+$f_p(t)=e(h\cdot\theta_p(t))$. Its means $a_p$ are real
+by oddness. Lemma~\ref{lem:bsreal} gives numbers
+$A_h\in[0,1]$ and real characters $\chi_h$ of conductor
+dividing $J_0$, independent of the lists. Intersect the
+finitely many good-list events with the original good
+event, at vanishing cost in the independent law.
+
+Let $V_z$ be the original contribution of primes $j<p\le z$.
+Adjoin one scalar array at these primes for each of the
+characters $\chi_h$. It is zero for $\chi_h(p)=1$, and
+for $\chi_h(p)=-1$ take $F_p(t+p x)=A_p(t)x$ as at the
+start of the section, with
+\[
+ A_p(t)=\frac{\operatorname{sgn}(t)(p-1)}{4t}\pmod p
+               \qquad (t\ne0),
+\]
+using symmetric representatives, and zero at $t=0$.
+This is even in $t$. The local phase is within $1/(2p)$
+of $1/2$ modulo one outside the exceptional hits.
+If $Z_h$ is the sum for this extra array, then in the
+independent list experiment
+\[
+                  e(Z_h)=\chi_h(r)+o(1)\quad\text{in }L^1 ,
+\]
+because the expected sum of $1/p$ over hits and the
+probability of exceptional hits are $O(\sum_{p>j}p^{-2})$.
+
+Choose a continuous nonnegative function $\rho$ of the
+enlarged small-prime phase $(V_z,(Z_h)_h)$ with absolutely
+summable Fourier coefficients, bounded by one, positive
+near zero and supported where $V_z\in U_0$ and every
+$\|Z_h\|_{\mathbb T}<1/10$. Use the abbreviation
+\[
+                 G=\one_C(m)\one_C(n)\rho(V_z,(Z_h)_h).
+\]
+The expectation $M_G$ of $G$ in the independent list
+experiment has a positive lower limit $\ge\beta>0$ by
+the small-prime return theorem and Lemma~\ref{lem:thinmodel}.
+Here it is enough to apply the sequence version of
+Corollary~\ref{cor:thnadaptive} to arrays supported on
+$j<p\le z$, since their logarithmic weight divided by
+$\log N$ tends to zero. The constant $\beta$ depends
+only on the fixed targets, dimension and $\alpha$.
+In particular it can be fixed before $l$. Moreover
+$\E_{\rm ind}(G\chi_h(r))=M_G+o(1)$, since $\chi_h(r)=-1$
+on the support of $G$ costs $o(1)$ by the preceding
+$L^1$ estimate.
+
+Use the positive weight $\Omega$ in
+\eqref{eq:bandstransfer} with $W_1$ replacing $W$ and
+the common good lists above. Put
+\[
+       \kappa_N'=\frac{l c_l^*}{L}\prod_{p\le z}(1-1/p)^{-1}
+                                                 \asymp_l 1/s .
+\]
+Write $V_{\mathscr B}$ for the sum of the local phases in
+the large band. We have
+\begin{align*}
+   \E\Omega G &= \kappa_N'(M_G+o(1)),\\
+   \E\Omega G e(h\cdot V_{\mathscr B})
+      &=\kappa_N'\big(A_h M_G
+                       +O(\|\widehat\rho\|_1\epsilon_l)+o(1)\big)
+                                            \quad(h\in\mathcal H).
+\end{align*}
+Indeed use exactly the residue comparison in
+\eqref{eq:bandstransfer}. At each fixed paired residue
+class every Fourier test of the enlarged small-prime
+phase splits into two row functions. For the first line
+use \eqref{eq:bsreal} for positive weights. At frequency
+$h$ the weighted band sum is $W_{f(m)}$ except for the
+negligible repeated-prime event. Apply
+\eqref{eq:bsremove} and \eqref{eq:bsreal}. The ratio of
+$\Lambda_Q$ to the avoidance product $d_I$ is precisely
+$\kappa_N'$. Hence before summing the Fourier terms the
+error after this comparison is bounded by
+$\kappa_N'(\epsilon_l+o(1))$ per term. The sum is justified
+by absolute convergence and uniformity in the row functions.
+
+On the support of $\Omega$ every odd prime in $m+n$ is
+either small or in the band. Applying the finite Fourier
+truncation of $\phi$ in these two formulas gives
+\[
+ \frac{\E\Omega G\phi(V_{\mathscr B})}{\kappa_N'}
+    \ \ge\ \tfrac34 c_0 M_G-O(\|\widehat\rho\|_1\epsilon_l)-o(1).
+\]
+Crucially the omitted Fourier mass costs at most
+$(c_0/4)\E\Omega G$ before normalization, so the choice
+of $\mathcal H$ did not require a lower bound for $M_G$.
+Choose $l$ even and sufficiently large in terms of the
+fixed data. The last display is bounded below by a
+strictly positive constant. The integrand is supported
+on true returns and bounded in terms of $l$.
+This contradicts the counterexample probability $o(1/s)$
+and proves the theorem.
+\end{proof}
+
+As in Section~\ref{sec:primebands}, exceptions to the
+assumed local formulas are permitted where the corresponding
+sum of error probabilities weighted by $1/p$ on the band
+tends to zero. The argument bounding the discarded mass in
+that section uses only the positive upper bound on the
+prime weights, here $3/2$.
+

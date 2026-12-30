@@ -1,0 +1,236 @@
+% Simplification worker, 2026-12-30 14:36 UTC.
+% Follows squares-shear-band.tex.
+\subsection*{Real prime weights in a symmetric interval}
+
+We now treat $W_a$ for arbitrary real $a_p\in[-1,1]$,
+which may depend on the grid. Define
+\[
+      I_*=[-1/2,1/2],\qquad c_l^*=\one_{I_*}^{*l}(0),
+      \qquad \Lambda_Q=\frac{l c_l^* Q}{\varphi(Q)L}.
+\]
+Here $c_l^*\gg l^{-1/2}$ for even $l$, by integrating the
+nonnegative $l$th power of $\sin(\pi t)/(\pi t)$ on
+$|t|\le l^{-1/2}$. The estimate we need is the following.
+
+\begin{lemma}\label{lem:bsreal}
+For each choice of the real weights, there is a real
+primitive Dirichlet character $\chi_*$ of conductor dividing
+$J_0=j!/2$ and a number $A_*\in[0,1]$, both independent
+of the random list, such that outside a set of lists of
+probability $o_N(1)$,
+\begin{equation}\label{eq:bsreal}
+ \left|\E_{m,n} A(m)B(n)
+       \left(W_a(S/(2r))-\Lambda_Q A_*\chi_*(r)\right)\right|
+       \le\Lambda_Q\big(\epsilon_l+o_N(1)\big).
+\end{equation}
+The averages use the same paired progressions as
+\eqref{eq:bsremove}, uniformly over all choices.
+The errors $\epsilon_l$ tend to zero through even $l$.
+For $a_p=1$ we can use $A_*=1$ and the principal character
+of conductor one, with $\epsilon_l=0$.
+\end{lemma}
+
+\begin{proof}
+Use \eqref{eq:bandsclasses} and \eqref{eq:bandssieve}
+with the one interval and $A=24$, $B=50$, and the same
+partition into prime boxes. We need the weighted variant
+of just the large-conductor part. For a box $\mathcal D$
+with $n_{\mathcal D}$ primes put
+\[
+        g_\chi(x)=\frac1{n_{\mathcal D}}
+                    \sum_{p\in\mathcal D}a_p\chi(p)
+\]
+on the associated interval in the $x_p$ coordinate,
+extending by zero off $I_*$. For the good lists and
+$M=Q^2d$ with $d\le L^{24}$, the mean-square estimate
+\eqref{eq:bandssieve} on the unweighted prime distribution
+gives
+\begin{equation}\label{eq:bsl2}
+               \sum_{\chi\bmod M}|g_\chi(x)|^2\le1+o_N(1)
+                          \qquad(x\in I_*).
+\end{equation}
+In fact by Parseval, replacing the mass in each unit class
+by a signed mass of no larger absolute value can only decrease
+this sum. Also for sufficiently large fixed $C_1$ we may
+require on the good lists that
+\[
+       \sum_{\substack{\chi\bmod M\\\operatorname{cond}\chi>L^{C_1}}}
+                                    |g_\chi(x)|^2\le L^{-40}
+\]
+for all boxes and $d$. Indeed \eqref{eq:bandsglobal} applies
+unchanged to prime coefficients bounded by one, since their
+squared sum in a box is at most $n_{\mathcal D}$. Use
+the same divisibility probability and union bound there,
+increasing $C_1$ if needed. This still costs $o_N(1)$
+of the lists.
+
+For each unit class $b'\bmod M$ and each subinterval
+$\mathcal T'$ of $\mathcal T=[X,(1+1/j)X]$, character
+orthogonality on the prime boxes gives
+\begin{align}
+ \sum_{\substack{t\in\mathcal T'\\ t=b'\bmod M}} W_a(t)
+ &=\frac{l}{\varphi(M)L}
+     \left(\int_{\mathcal T'}\sum_{\chi\bmod M}
+       \overline{\chi(b')}\,g_\chi^{*l}(l\log x/L-l)\,dx
+                    +O_l(X L^{-40})\right).
+                                                 \label{eq:bsclass}
+\end{align}
+To verify the normalization, in a single prime variable
+the prime number theorem gives $w_p\,dp/\log p
+=p\,dx_p$. The product measure then gives
+$(l/L)\,dt$ times convolution in $\sum_i x_{p_i}$
+under multiplication. On a full product of prime boxes
+we may replace each $w_p$ by its value at one endpoint,
+with relative error $O_l(L^{-53})$ in the positive weights.
+The character formula then uses the product of the
+$g_\chi$ for these boxes. The sum of the absolute products
+over $\chi$ is at most $1+o_N(1)$ by \eqref{eq:bsl2}
+on two factors. This also justifies replacing the box
+counts by prime number integrals with the same aggregate
+accuracy as in \eqref{eq:bandsclasses}. The boxes that
+meet an endpoint of $\mathcal T'$ are bounded using the
+unweighted estimates there. This proves \eqref{eq:bsclass}.
+
+
+\smallskip\noindent
+\emph{At most one large coefficient.}
+Use ordinary Fourier transforms in the real $x_p$ variable.
+Among all primitive characters of conductor at most $L^{C_1}$
+there is at most one with
+$\|\widehat g_\chi\|_\infty>9/10$. Indeed for two distinct
+ones the sum of the squared $L^2(I_*)$ norms is at most
+$1+o_N(1)$. On each box the two characters have scalar
+product $o_N(1)$ by Siegel--Walfisz on their quotient,
+of conductor at most $L^{2C_1}$, so use Bessel for the
+weights $a_p$ and integrate over $I_*$. Since $a_p$ are
+real, this exceptional character, if any, is real by
+conjugation. It is independent of the list. All the primes
+in the interval exceed $M$, so induced characters use the
+same box functions as their primitive versions.
+
+In the sum of convolutions in \eqref{eq:bsclass} the total
+absolute contribution from all characters other than this
+one is at most
+\[
+   (9/10)^{l-2}\sum_{\chi\bmod M}\|g_\chi\|_2^2
+                                                \le 2(9/10)^{l-2}.
+\]
+Indeed use Fourier inversion and Plancherel, observing
+that the large-conductor estimate also bounds the Fourier
+supremum for those characters. The bound holds at every
+real argument.
+
+For real $g$ with $|g|\le\one_{I_*}$ we claim
+\begin{equation}\label{eq:bspositive}
+        g^{*l}(0)\ge -O(\exp(-c l^{1/4}))
+\end{equation}
+for an absolute $c>0$ and even $l$. To see this, at a
+frequency $t$ with $|\widehat g(t)|\ge1-l^{-3/4}$ use
+\[
+  |\widehat g(t)|^2\le
+    \sup_{\theta\in\R}\int_{I_*}\cos^2(2\pi tx+\theta)\,dx
+      =\tfrac12\left(1+
+              \left|\frac{\sin(2\pi t)}{2\pi t}\right|\right).
+\]
+Thus $|t|\ll l^{-3/8}$. Since
+$|\Im \widehat g(t)|\ll |t|$ and
+$\Re\widehat g(t)=\int g+O(t^2)$, the function $g$ differs
+from a constant sign on $I_*$ by $O(l^{-3/4})$ in $L^1$.
+The symmetry of the interval then gives the improved
+bound $|\Im\widehat g(t)|\ll |t|l^{-3/4}=O(l^{-9/8})$.
+The $l$th power consequently has nonnegative real part
+at such a frequency for sufficiently large even $l$.
+The integral on all other frequencies is bounded in
+absolute value by $(1-l^{-3/4})^{l-2}\|g\|_2^2$, proving
+\eqref{eq:bspositive}.
+
+Also $|g^{*l}(0)|\le c_l^*$, and at $|t|\ge1$ the same
+cosine estimate gives $|\widehat g(t)|<9/10$.
+Consequently
+\[
+ |g^{*l}(y)-g^{*l}(0)|\le 2\pi |y|+2(9/10)^{l-2}
+\]
+by Fourier inversion. On $\mathcal T$ the argument
+$l\log x/L-l$ is $o_N(1)$ at fixed $l$. It follows that
+the convolution sum in \eqref{eq:bsclass} is, uniformly,
+\[
+               c_l^* A\,\chi(b')+
+               O\big(\exp(-c' l^{1/4})\big)+o_N(1),
+   \qquad A=\max(0,g_\chi^{*l}(0)/c_l^*) ,
+\]
+where $\chi$ is the exceptional primitive character, and
+the first term is zero if none exists or its conductor
+does not divide $M$.
+
+
+\smallskip\noindent
+\emph{Returning to additive frequencies.}
+A primitive real character has odd conductor part squarefree
+and $2$-part dividing $8$. This follows since units congruent
+to one modulo an odd prime, or modulo eight at two, are
+squares modulo all higher powers. If the exceptional conductor
+divides $J_0$, take $\chi_*=\chi$ and $A_*=A$. Otherwise
+take $\chi_*=1$, $A_*=0$. In the latter case, if there is
+an exceptional character then for large $j$ its conductor
+has a prime $p>j$. Fix one such $p$. Discard the lists
+containing $p$, of probability at most $1/p$. Thus $p\nmid Q$.
+
+We check that
+\begin{equation}\label{eq:bscut}
+  \sup_{\theta\in\mathbb T}
+ \left|\sum_{v:\ b+Qv\in\mathcal T}
+      \left(W_a(b+Qv)-\Lambda_Q A_*\chi_*(r)\right)e(\theta v)\right|
+ \le\frac{X}{jQ}\Lambda_Q\big(\epsilon'_l+o_N(1)\big)
+\end{equation}
+with $\epsilon'_l\to0$. As in \eqref{eq:bandscut}
+approximate $Q\theta$ by $a'/d$ in lowest terms, with
+$d\le X/(Q^2L^{24})$ and error at most
+$2Q^2 L^{24}/(dX)$. For $d>L^{24}$ the bilinear estimate
+of \eqref{eq:bandscut} applies unchanged since the weights
+on each variable are still bounded in terms of $l$.
+
+For $d\le L^{24}$ write $\theta=\theta_0+\lambda$ with
+$\theta_0=a'/(Qd)$. Split $v$ into classes modulo $Qd$
+on which $b+Qv$ is a unit modulo $M=Q^2d$.
+Apply \eqref{eq:bsclass} by partial summation with
+$e(\lambda(x-b)/Q)$ inside the integral. The cost
+$O(1+L^{24})$ applies only to its $O_l(X L^{-40})$
+error. Now replace the convolution sum \emph{inside}
+this integral by the preceding approximation. Summing
+the absolute errors over the $\varphi(M)/\varphi(Q)$
+unit classes costs at most the right side of
+\eqref{eq:bscut}, with
+$\epsilon'_l\ll (c_l^*)^{-1}\exp(-c' l^{1/4})$.
+
+If the exceptional conductor divides $J_0$, then
+$\chi(b+Qv)=\chi(r)$ since $b r=1\bmod J_0$ and $\chi$
+is real. The mean of $e(\theta_0 v)$ over the unit classes
+is $1$ when $\theta_0$ is integral and $o_N(1)$ otherwise,
+as in \eqref{eq:bandscut}. If instead the exceptional
+conductor has the prime $p>j$ fixed above and divides $M$,
+then $p\mid d$ and $p\nmid Q$. The analogous mean twisted
+by $\chi(b+Qv)$ has modulus $O(p^{-1/2})$. Indeed the
+$p$-part is a quadratic Gauss sum divided by $p-1$ after
+the affine change of variable, or zero if the additive
+frequency does not factor modulo $p$. The magnitude
+$\sqrt p$ for a nonzero frequency follows by squaring and
+using character orthogonality. All other factors have
+modulus at most one.
+
+Thus the main term, up to vanishing relative error, is
+zero unless $\theta_0$ is integral, in which case it is
+\[
+     \frac{\Lambda_Q A_*\chi_*(r)}{Q}
+             \int_{\mathcal T} e(\lambda(x-b)/Q)\,dx .
+\]
+The constant-weight comparison follows by the same geometric
+sum or integral estimates as in \eqref{eq:bandscut}.
+This proves \eqref{eq:bscut}, and Fourier inversion with
+Parseval on the two rows gives \eqref{eq:bsreal}, adjusting
+the absolute multiplicative constant in $\epsilon_l$.
+For positive weights use \eqref{eq:bandsclasses} directly
+with the continuous density $l\,\one_{I_*}^{*l}$ in the
+indicated variable, or repeat the proof with the unweighted
+character bounds, which have no fixed exponential error.
+\end{proof}
+

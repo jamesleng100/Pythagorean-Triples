@@ -1,0 +1,357 @@
+% Simplification worker, 2026-12-30 14:46 UTC.
+% Uses squares-shear-{band,density,return} and verification 213--215.
+\section{Arbitrary intercepts on each first residue}
+\label{sec:affinedigits}
+
+The argument on the prime interval also permits local terms
+\begin{equation}\label{eq:dglocal}
+ \theta_p(m\bmod p)+
+   \iota_p\!\left(\frac{b_p(m\bmod p)}{(m+n)/p}\right),
+\end{equation}
+where $\theta_p:\mathbb F_p\to\mathbb T^k$ and
+$b_p:\mathbb F_p\to\mathbb F_p^k$ are arbitrary odd functions.
+As before this formula need hold only on nonexceptional
+hits in the cell. Thus one may take
+$F_p(t+p x)=A_p(t)x+B_p(t)$, with symmetric representatives
+$t$, arbitrary $B_p$ and even $A_p$. Indeed take
+$\theta_p(t)=\iota_p(2tA_p(t))$ and
+$b_p(t)=2t(B_p(t)+B_p(-t))$.
+
+We prove the extension by reducing each fixed Fourier test
+to the constant-array argument of Section~\ref{sec:cbconstant}.
+Retain its notation, in particular $l\ge24$, $\eta=1/(10^5l)$,
+and put $\delta=\eta/(100l)$. All implied constants may depend
+on $l$ unless otherwise indicated. At the test in question
+write $a_p(t)$ for the exponential of the scalar component
+of $\theta_p(t)$ and abbreviate the component of $b_p(t)$
+by $b_p(t)$ again. Thus $a_p(-t)=\overline{a_p(t)}$.
+
+\subsection*{A criterion at the distinguished prime}
+
+On paired progressions, single out one prime position $d$
+in a squarefree ordered product $t=dv$. The remaining positions
+may contribute \emph{any} bounded function of the ordered
+tuple and $m\bmod v$. Write
+\[
+ e_p(x)=e(\iota_p(x)),\qquad
+ \widehat f_{p,\sigma}(\xi)=
+          \E_{x\in\mathbb F_p}f_{p,\sigma}(x)e_p(-\xi x).
+\]
+
+\begin{lemma}\label{lem:dgcut}
+Suppose $|f_{p,\sigma}|\le 2$ and
+\begin{equation}\label{eq:dgcut}
+ \max_{c\in\mathbb F_p}\ 
+    \E_{\sigma\in\mathbb F_p^\times}
+          |\widehat f_{p,\sigma}(c/\sigma)|^2\ll N^{-\delta}
+                           \qquad(p\in\mathscr B).
+\end{equation}
+Use $f_{d,2rv}(m)$ at $d$ and the arbitrary bounded terms
+above elsewhere, with any further bounded weights depending
+on the tuple. Then the whole normalized paired progression
+average against any one-bounded rows is $O_l(N^{-\delta/9})$.
+\end{lemma}
+
+\begin{proof}
+Use the block trace from \eqref{eq:cbtrace}, before geometric
+summation, with $Z_v$ now the unnormalized sum for the
+indicated terms at fixed $v$. One may sum the boundedly many
+orderings of the other positions into the bounded weight.
+Thus with $D=X/v$, $M=H/v$,
+\[
+  |Z_v/(HM)|^4 \ll_l M^{-3}
+       \sum_{d_1+d_4=d_2+d_3} |Y_{v,\mathbf d}|,
+\quad Y_{v,\mathbf d}=\frac1H\sum_{i\in J}
+   R(i\bmod v)
+     \prod_{a=1}^4\mathcal C_a
+       f_{d_a,2rv}(m_0+2rQ(i+u_a v)).
+\]
+Here $J$ is an interval of length $O(H)$, $R$ is bounded
+and may depend on the tuple, and $\mathcal C_a$ conjugates
+the second and third factors only. The $u_a$ are integers,
+since the two first indices in the trace differ by
+$(d_3-d_1)v/Q$. All $d_a$ lie in $[D,2D]$ and are
+coprime to $2rvQ$. Coincidences contribute $O(D^2/M^3)$.
+
+Take distinct $d_a$, put $P=\prod_a d_a$ and write
+$i=w+vy$ with $0\le w<v$. We may take a common interval
+for $y$ of length $O(M)$ at cost $O(1/M)$, as changing
+$w$ moves each endpoint by less than one. Apply Cauchy--Schwarz
+over $w$ to remove $R$. In the remaining square we may
+replace $w$ by a uniform residue modulo $P$, at cost
+$O(P/v)$. By Parseval on this residue, followed by geometric
+summation in $y$, we obtain, with $\sigma_a=2rv\bmod d_a$,
+\begin{align*}
+ |Y_{v,\mathbf d}|^2
+ &\ll_l M^{-1}+P/v+
+       \sum_{\xi_a\bmod d_a}
+          \prod_{a=1}^4|\widehat f_{d_a,\sigma_a}(\xi_a)|^2
+     \min\!\left(1,
+          \frac1{M^2\big\|Q\sum_a\pm\xi_a\sigma_a/d_a
+                   \big\|_{\mathbb T}^2}\right).
+\end{align*}
+Indeed the frequency in $w$ identifies all four $\xi_a$
+by the Chinese remainder theorem. The shifts $u_a$ and
+initial residue $m_0$ then contribute only unit factors.
+
+Group $v$ into dyadic intervals $[V,2V)$ and replace
+$M,D$ in upper bounds by comparable quantities
+$M_*=H/V$, $D_*=X/V$. To sum the last nonnegative expression
+at fixed $\mathbf d$, enlarge the set of $v$ to \emph{all}
+integers in this interval prime to $P$. Since
+$P\ll D_*^4=o(V)$, their unnormalized distribution divided
+by $V$ is bounded by a constant times product uniformity
+on the $\sigma_a\ne0$. Change variables to
+$c_a=\xi_a\sigma_a$. For the first prime the averaged
+spectral masses are $O(N^{-\delta})$ at every $c_1$.
+The sum over $c_1$ of the minimum in the last display is
+$O(1+d_1/M_*)=N^{o(1)}$, by spacing. Each other prime
+has total spectral mass at most four.
+Thus the average over $v$ of the squared inner sum,
+with noncontributing terms set to zero,
+is $O_l(N^{-\delta+o(1)})$. This also absorbs $P/v$ and
+$M^{-1}$ since $D_*\ll N^{3/(2l)}$, $V\gg N^{1-3/(2l)-o(1)}$
+and $M_*\gg N^{1/(2l)-o(1)}$.
+
+There are $O(D_*^3)$ quadruples and $D_*/M_*=N^{o(1)}$.
+Cauchy--Schwarz and then the fourth root show that
+$\sum_{V\le v<2V}|Z_v|/H^2\ll_l N^{-\delta/8+o(1)}$.
+Summing the dyadic intervals proves the lemma.
+\end{proof}
+
+
+\subsection*{A disjoint partition by affine lines}
+
+At each $p$ decompose the graph of $b_p$ into disjoint pieces.
+While some affine line $b_p(x)=4C x+B$ meets the unused
+part on at least $pN^{-\delta}$ residues, take all these
+unused residues, together with their reflections on
+$b_p(x)=4C x-B$, and mark them as used. Write
+$D_{p,C,B}$ for the pieces. Thus
+$-D_{p,C,B}=D_{p,C,-B}$ and there are at most $2N^\delta$
+nonempty pieces at each prime. If $B=0$ use just one piece.
+Write $E_p$ for the remaining residues.
+At this Fourier test the local factor is
+\[
+                 a_p(x)e_p\big(b_p(x)/\sigma\big).
+\]
+Its restriction to $E_p$ satisfies \eqref{eq:dgcut}. Indeed
+the left side there, for each $c$, is at most
+\[
+  \frac p{p-1}\sum_B
+      \left|\E_x\one_{E_p}(x)\one_{b_p(x)-cx=B}\,a_p(x)\right|^2
+                  \ll N^{-\delta}
+\]
+by orthogonality. Telescope to delete these remainders
+using Lemma~\ref{lem:dgcut}. At other primes in the tuple
+the local factors depend only on their first residues and
+on the tuple, as required.
+
+Put $k_{p,C,B}=\E_x\one_{D_{p,C,B}}(x)a_p(x)$.
+On a single piece we may then replace
+$\one_{D_{p,C,B}}a_p$ by $k_{p,C,B}$, leaving
+$e_p((4Cx+B)/\sigma)$ in place. In fact for a mean-zero
+one-bounded $g$ the function $g(x)e_p((4Cx+B)/\sigma)$
+has zero spectral mass at $c=4C$ in \eqref{eq:dgcut}
+and at most $1/(p-1)$ on average at any other $c$.
+This follows by the bijection
+$\sigma\mapsto(c-4C)/\sigma$ and Parseval. For the sum
+of the centered differences over all pieces use Cauchy--Schwarz
+over at most $2N^\delta$ terms. The spectral mass is
+$O(N^{2\delta}/p)\ll N^{-\delta}$ and the resulting
+sum of differences is bounded by two since the pieces
+are disjoint. Thus the same lemma, with another telescoping,
+proves this simultaneous replacement with a power saving.
+
+Consequently the entire scalar test is reduced to local factors
+\begin{equation}\label{eq:dgscalar}
+       \sum_C e_p(4Cx/\sigma) K_{p,C}(\sigma),
+ \quad K_{p,C}(\sigma)=\sum_B k_{p,C,B} e_p(B/\sigma),
+ \quad \sum_{C,B}|k_{p,C,B}|\le1 .
+\end{equation}
+Here $K_{p,C}$ is real by reflection. If
+$\rho_{p,C}=\sum_B|D_{p,C,B}|/p$ then
+$|K_{p,C}|\le\rho_{p,C}$ and $\sum_C\rho_{p,C}\le1$.
+
+\subsection*{Identifying a single rational}
+
+Expand the slopes $C$ in \eqref{eq:dgscalar}, ordering the
+at most $2N^\delta$ choices at each prime arbitrarily.
+For each fixed tuple of indices in this ordering the proof
+of \eqref{eq:cbsmall} applies with $A_p=C$ at the corresponding
+position. Indeed in a trace with distinguished position
+$d$, each of the other ordered prime positions has the
+same slope at all four corners. The coefficients $K_{p,C}$
+are scalar functions of the tuple of modulus at most one,
+so can be included in the scalar weights of that proof.
+As there, partition nonconstant choices by the first
+position whose omission still leaves a nonconstant choice.
+The error after summing the index tuples is
+\[
+       O_l\big((2N^\delta)^l N^{-\eta/8}\nu\big)=o_N(\nu).
+\]
+Only tuples where \emph{all} positions use the same rational
+$u=a/b$, $|a|,b\le N^{10\eta}$, remain.
+
+Select the rational of greatest mass
+$\sum_{p\in\mathscr B}w_p\rho_{p,u}/p$,
+using the slope $C=u\bmod p$ and zero mass when absent.
+Distinct allowed rationals give distinct residues at every
+band prime. The estimate \eqref{eq:cbother} and its
+nonnegative-weight version apply to all the other choices.
+Indeed replace class indicators by $\rho_{p,u}$ in the
+first $k_0$ prime positions of that proof, bounding the
+remaining factors by one. Summation over $u$ of the products
+of these $k_0$ weights is bounded by one for each tuple,
+and the total of the prime masses is at most $1+o_N(1)$.
+These are the only properties of the disjoint classes used
+in the majorant estimate.
+
+For the selected $u$, every local slope term agrees with
+the constant array $A_p=u\bmod p$, with scalar coefficients
+$K_{p,u}(\sigma)$. The argument giving \eqref{eq:cbrange}
+is again unaffected by these bounded tuple weights.
+We may therefore assume \eqref{eq:cbrange} unless the
+selected term is negligible. In particular $b=N^{o(1)}$,
+$|u|=N^{o(1)}$. It remains to remove the nonzero intercepts
+$B$ in $K_{p,u}(\sigma)$.
+
+
+\subsection*{A scalar estimate in the inverse of the cofactor}
+
+Write $K_p=K_{p,u}$ for the retained rational, with
+$k_p=k_{p,u,0}$. We prove the following estimate after
+the common slope has been removed. In this estimate
+$G\in[0,1]$ is a sum of products of one-bounded row
+functions with uniformly summable coefficients as in
+\eqref{eq:cbfinal}. On the good paired progressions,
+\begin{equation}\label{eq:dgcofactor}
+ \left|\E G
+   \sum_{p_1\cdots p_l=t}
+       \left(\prod_i w_{p_i}\right)
+       \left(\prod_i K_{p_i}(2rt/p_i)-\prod_i k_{p_i}\right)
+ \right|
+     \le \Lambda_Q\big(O(l^{-1/2})\E G+o_N(1)\big).
+\end{equation}
+Use squarefree products throughout. The constant in $O(l^{-1/2})$
+is absolute for large $l$.
+
+First consider a nonempty set of at most $l/100$ positions
+where the local factors are linear combinations of
+$e_p(B/\sigma)$, $B\ne0$, of coefficient absolute sum at
+most one. Suppose the other positions have scalar weights
+of modulus at most one depending only on their own prime.
+We claim a power saving in the normalized average against
+arbitrary one-bounded rows. By Fourier inversion on the sum
+index and Parseval on the rows, it suffices to prove a power
+saving relative to $X$ in the corresponding scalar sums
+over $t\in\mathcal T$, with twist $e(\lambda t)$ for
+arbitrary real $\lambda$. Indeed $X/H=N^{o(1)}$ and the
+progression restriction can be inserted by orthogonality
+modulo $Q$.
+
+Let $P$ be the product in the indicated positions and $v$
+the remaining product. Upon combining the indicated
+exponentials we get
+\[
+  e_P(c\bar v),\qquad (c,P)=1 .
+\]
+Here $e_P(z)=e(z/P)$ on integer representatives and the
+bar denotes inversion modulo $P$. For each $P$ the sum
+of absolute coefficients over all $c$ is bounded by a
+constant depending only on $l$, and independent of $v$.
+The remaining weights sum to a function $B(v)\ll_l1$.
+In a block $P\in[D,2D)$ we have
+$N^{1/(2l)}/2\le D\le N^{3/200}$.
+Cauchy--Schwarz in $v\asymp X/D$ removes $B(v)$. In the
+resulting square, terms with equal $P$ contribute
+$O_l(X^2/D)$, including the outer Cauchy--Schwarz factor.
+For distinct $P,P'$ the inner sum on an interval is
+\[
+ \sum_{(v,PP')=1}
+     e(\lambda(P-P')v)e_P(c\bar v)e_{P'}(-c'\bar v).
+\]
+The periodic part, extended by zero on nonunits, has all
+normalized Fourier coefficients modulo $[P,P']$ bounded by
+$O(p^{-1/4})$ for a prime $p$ dividing just one of the
+products. This follows by the Chinese remainder theorem
+and the elementary bound
+\[
+ \left|\sum_{x\in\mathbb F_p^\times} e_p(a x+b/x)\right|
+                      \ll p^{3/4}\qquad (b\ne0).
+\]
+In fact the fourth moment summed over $a,b\in\mathbb F_p$
+equals $p^2$ times the number of solutions to
+$x+y=z+w$, $1/x+1/y=1/z+1/w$ in nonzero residues.
+There are $O(p^2)$ solutions by treating the zero sum
+separately and otherwise recovering the product. Each
+indicated sum occurs at least $p-1$ times by scaling.
+
+Thus geometric summation of the completed series bounds
+the inner sum by
+$O(p^{-1/4}(X/D+D^2\log(2D)))$. Since
+$p\ge N^{1/(2l)}$, this is a power saving over $X/D$.
+The claim follows on summing the outer terms and the
+dyadic blocks. In particular a bounded absolute sum of
+row-product coefficients is harmless.
+
+
+Set $k_*=2\lfloor l/200\rfloor$ and write
+\[
+ K_p(\sigma)=k_p+\beta_p H_p(\sigma),
+ \qquad \beta_p=\sum_{B\ne0}|k_{p,u,B}|,
+ \qquad |k_p|+\beta_p\le1 .
+\]
+By reflection $H_p$ is a convex combination of
+$\cos(2\pi(\gamma+\iota_p(B/\sigma)))$ with $B\ne0$.
+Take $H_p=0$ if $\beta_p=0$. Expand the product. Terms
+with between one and $k_*-1$ nonconstant positions are
+covered by the preceding power saving. The total absolute
+contribution at each tuple of all terms with at least
+$k_*$ such positions is bounded, before the prime weights,
+by
+\[
+       \frac1{k_*}\sum_{i=1}^l
+                      |H_{p_i}(2rt/p_i)|^{k_*}.
+\]
+Indeed use the arithmetic--geometric mean on the chosen
+positions and sum the absolute coefficient products,
+whose total is at most one. Jensen's inequality bounds
+each power by the corresponding convex combination of
+$k_*$th powers of cosines. The constant term of any such
+power is $2^{-k_*}\binom{k_*}{k_*/2}\ll k_*^{-1/2}$
+and the other terms are covered by the one-position estimate,
+since $p>k_*$. As $G\ge0$, the positive-weight estimate
+for $W_1$ bounds the resulting average by
+\[
+ O(l k_*^{-3/2})\Lambda_Q\E G+o_N(\Lambda_Q).
+\]
+This proves \eqref{eq:dgcofactor}.
+
+\begin{theorem}\label{thm:dgreturn}
+Theorem~\ref{thm:cbconstant} holds with the general local
+terms \eqref{eq:dglocal} throughout the band.
+\end{theorem}
+
+\begin{proof}
+Run the proof of Theorem~\ref{thm:cbconstant} using the
+single rational selected above for each retained Fourier
+test $h$. Use a separate small tolerance in that proof,
+independent of our exponent $\delta$. The choice of rational
+is independent of the small hit list, and all the good-list
+conditions can be intersected over finitely many tests.
+Use $a_p=k_{p,u,0}\in[-1,1]$ in Lemma~\ref{lem:cbrelative}.
+The local expansions and removal of other rational choices
+apply to the same row weights $G e(h\cdot V_z)$ in that
+proof. For the selected slope use \eqref{eq:cbcorrection}
+and the restricted cell there to remove its exponential,
+together with the modified small-prime phase. The factors
+left over are precisely $K_{p,u}(2rt/p)$, bounded by one,
+so the tolerance error relative to $\E\Omega G$ is
+unchanged. Apply \eqref{eq:dgcofactor} in place of
+\eqref{eq:bsremove} and then use \eqref{eq:cbmodelcut}
+as before. The only additional error inside the parentheses
+of \eqref{eq:cbfinal} is $O(l^{-1/2})$, which tends to zero.
+Thus the same finite Fourier truncation proves return.
+\end{proof}
+

@@ -49,6 +49,14 @@ integer to use its own set of primes. Sections 7 and 8 give
 two ways to allow large prime factors. In particular it
 suffices that the arrays vanish in a single interval of
 prime exponents containing $1/l$ for a fixed $l\ge2$.
+Section 9 allows nonzero contributions on a band around
+$1/l$ for large even $l$, provided each such local term
+is an odd function of the residue of the first row.
+Section 10 allows an arbitrary constant array to be added
+at each such prime. A four-cycle estimate forces a common
+rational value on the prime tuples that can contribute.
+Section 11 permits arbitrary intercepts depending on the
+first residue, with even linear coefficients on the next digit.
 \end{abstract}
 
 For the motivation see
@@ -1784,5 +1792,1574 @@ bands as $t$ grows and then $h$ is taken sufficiently large.
 Each large full band contributes $\log(1.1)+o(1)$ to the
 reciprocal prime sum. Thus even with every allowed prime
 active, the return conclusion holds.
+
+% Simplification worker, 2026-12-30 14:34 UTC.
+% Follows verification notes 208--210 after thin-primes.tex.
+\section{Odd residue terms on a single band}
+\label{sec:shearband}
+
+In the preceding prime band argument we can replace
+inactivity on a band by a condition on the form of the local
+phase. The functions on that band may vary with the grid.
+
+\begin{theorem}\label{thm:shearband}
+Fix $\alpha,k,U$ as in Theorem~\ref{thm:thinarray}.
+For every sufficiently large fixed even $l$, take
+\[
+          \mathscr B=\{p:\ 1/(2l)<(\log p)/(\log N)<3/(2l)\}.
+\]
+On a hit at $p\in\mathscr B$ take as the local contribution
+an arbitrary odd function $\theta_p(m\bmod p)\in\mathbb T^k$.
+At all other odd primes use the unrestricted arrays of
+Theorem~\ref{thm:thinarray}. For any set $C$ of relative grid
+size at least $\alpha$, there is a strictly positive successive
+lower bound for simultaneous return of both rows to $C$ and
+of the summed phase to $U$, uniformly in these choices.
+\end{theorem}
+
+For example, at the primes of $\mathscr B$ this allows all
+functions of the second digit of the following form.
+Write $m=t+p x$ with $|t|\le(p-1)/2$, and take
+$F_p(m)=A_p(t)x+B_p(t)$, with $A_p$ even and $B_p$ odd.
+When $p\mid m+n$, $p^2\nmid m+n$ and $p\nmid m n$ the
+contribution of the original array is that of
+$\theta_p(t)=2t A_p(t)/p\bmod1$. Exceptional hits have
+vanishing probability by counting squares and simultaneous
+divisors. As throughout, the formula need only hold on $C$.
+
+Use the contradiction sequence and notation of
+Section~\ref{sec:primebands}, with all $J_i$ equal to this
+one interval. We assume $l\ge12$. For $L=\log N$ put
+\[
+   x_p=l\log p/L-1,\qquad w_p=1+x_p,\qquad
+   W_a(t)=\sum_{\substack{p_1\cdots p_l=t\\p_i\in\mathscr B}}
+                              \prod_{i=1}^l w_{p_i}a_{p_i}.
+\]
+Here $|a_p|\le1$ are scalar weights and $W_1$ denotes
+the positive case $a_p=1$. The weight $w_p$ makes
+the limiting logarithmic interval uniform and symmetric.
+Repeated prime factors in this sum only matter when
+$p^2\mid m+n$ for some $p\in\mathscr B$, of probability
+$O_l(N^{-1/(2l)}+N^{3/(2l)}/|I_{N,j}|)=o(1/s)$.
+The weights are bounded by $l!(3/2)^l$.
+
+\subsection*{Removing the residue dependence at a single large prime}
+
+Take paired progressions as in \eqref{eq:bandspair}, of
+step $j!r^2$, with $S=m+n$, $t=S/(2r)=b\bmod Q$ and
+$b$ a unit. Write
+\[
+ X=N/r,\qquad Q=(j!/2)r,\qquad H=X/(jQ)
+\]
+so that both progression lengths are comparable to $H$.
+Here $r\le N^{1/\sqrt s}$, hence $H=N^{1-o(1)}$.
+For arbitrary $|f_p|\le1$ on $\mathbb F_p$, put
+$a_p=\E_{z\in\mathbb F_p} f_p(z)$. We claim
+\begin{equation}\label{eq:bsremove}
+  \left|\E_{m,n} A(m)B(n)
+     \big(W_{f(m)}(t)-W_a(t)\big)\right|\ll_l N^{-c_l}
+\end{equation}
+for some $c_l>0$, uniformly in the progressions and one-bounded
+rows, where the first product uses $f_p(m\bmod p)$.
+
+Telescope one prime position at a time. Write $d$ for that
+prime, $v$ for the product in the other positions, and use
+integer indices $i,h$ for $m,n$, starting at zero on their
+respective progressions. Thus $t=t_0+Q(i+h)$.
+Group $d$ into dyadic intervals $[D,2D)$, so
+$N^{1/(2l)}/2\le D\le N^{3/(2l)}$.
+When $dv=t$ we have $m=-n\bmod d$, so the factor removed
+at this step can be written
+\[
+        G_d(h)=B(n)\,w_d\big(f_d(-n)-a_d\big).
+\]
+Extend it by zero outside its index interval. All other
+factors, summed over representations of $v$, are bounded
+in terms of $l$ and depend only on $v,i$. Put $V=X/D$.
+Up to the normalization by the two lengths the block sum is
+\[
+  Z_D=\sum_{i,\ V/2\le v\le 2V}
+           A_*(i,v)\sum_{\substack{d\in[D,2D)\cap\mathscr B\\
+                                      dv=b\bmod Q}}
+                       G_d\big((dv-t_0)/Q-i\big)
+\]
+with $|A_*|\ll_l1$. Cauchy--Schwarz over $i,v$ removes
+$A_*$, including the support restriction on $v$. Extend the
+resulting sum of squares to all $i\in\Z$ and expand. Then
+\[
+ |Z_D|^2\ll_l HV
+    \sum_{\substack{d,e\in[D,2D)\cap\mathscr B\\d=e\bmod Q}}
+ \left|\sum_{\substack{V/2\le v\le2V\\v=b/d\bmod Q}}\sum_h
+          G_d(h)\overline{G_e\big(h+(e-d)v/Q\big)}\right|.
+\]
+
+
+Take $\eta=N^{-1/(100l)}$ and $R_*=\lceil\eta^{-2}\rceil$.
+The contribution to $|Z_D|^2/H^4$ of pairs with
+$|e-d|<\eta D$ is $O_l(j^2(\eta+Q/D))$, by the count
+$O(D(\eta D/Q+1))$ of pairs and the trivial inner bound
+$O_l(HV/Q)$. For the other pairs let $g=|e-d|$. In the
+two indices $h,h'=h+(e-d)v/Q$ the inner sum is over a
+strip and one class of $h'-h$ modulo $g$. Partition the
+index interval of $n$ into $R_*$ nearly equal parts. The
+$O(R_*)$ rectangles meeting the boundaries of the strip
+cost $O_l(H^2/(gR_*))$ per pair by residue counting, since
+$g=o(H/R_*)$.
+
+On an interior rectangle $I\times I'$ the sum is bounded by
+\[
+       \frac{|I||I'|}{g}
+        \left(\sum_{\lambda:\ g\lambda=0}
+                     |\widehat G_{d,I}(\lambda)|^2\right)^{1/2}
+        \left(\sum_{\lambda:\ g\lambda=0}
+                     |\widehat G_{e,I'}(\lambda)|^2\right)^{1/2},
+       \qquad
+       \widehat G_{d,I}(\lambda)=\E_{h\in I}G_d(h)e(-\lambda h).
+\]
+Here $e(x)=\exp(2\pi i x)$ and the frequencies lie in
+$\mathbb T$. The second norm is $O(1)$ by Parseval on
+residue classes. For fixed $I$ we have
+\begin{equation}\label{eq:bspack}
+   \sum_{d\in[D,2D)\cap\mathscr B}
+        \sup_{e\in[D,2D)\cap\mathscr B,\ e\ne d}
+             \sum_{\lambda:\ g\lambda=0}
+                       |\widehat G_{d,I}(\lambda)|^2\ll1 .
+\end{equation}
+Indeed $G_d$ is $B(n)$ times a bounded periodic function
+of $h$ of period $d$ and mean zero, since $d$ is prime to
+the step. Expand that function and use Cauchy--Schwarz
+on its Fourier coefficients. For each fixed $d,e$ we need
+only the sum of squares of the Fourier transform of $B(n)$
+on $I$ at $\lambda+a/d$ for $g\lambda=0$ and $0<a<d$.
+These frequencies are distinct, of denominator at most
+$4D^2$ divisible by $d$, since $(d,g)=1$. Extend the
+bound to all such denominators before taking the supremum
+over $e$. Each frequency occurs for boundedly many primes
+$d\ge D$. Distinct frequencies have separation
+$\gg D^{-4}$, and the Gram matrix of their exponentials
+on $I$ has off-diagonal absolute row sums
+$O(D^4\log(2D)/|I|)=o(1)$ by geometric summation and
+the harmonic sum. Bessel's inequality by duality proves
+\eqref{eq:bspack}, since $|I|\gg H/R_*$ and $l\ge12$.
+
+For each $d$ there are $O(D/Q)$ choices of $e$. Thus
+\eqref{eq:bspack}, Cauchy--Schwarz in $d$ and the sum
+over rectangles bound the contribution of these pairs to
+$|Z_D|^2/H^4$ by
+\[
+       O_l\left(\frac{j}{\eta}
+                          \left(D^{-1/2}+R_*^{-1}\right)\right).
+\]
+Together these power savings prove \eqref{eq:bsremove}
+after summing the $O(\log N)$ blocks.
+
+% Simplification worker, 2026-12-30 14:36 UTC.
+% Follows squares-shear-band.tex.
+\subsection*{Real prime weights in a symmetric interval}
+
+We now treat $W_a$ for arbitrary real $a_p\in[-1,1]$,
+which may depend on the grid. Define
+\[
+      I_*=[-1/2,1/2],\qquad c_l^*=\one_{I_*}^{*l}(0),
+      \qquad \Lambda_Q=\frac{l c_l^* Q}{\varphi(Q)L}.
+\]
+Here $c_l^*\gg l^{-1/2}$ for even $l$, by integrating the
+nonnegative $l$th power of $\sin(\pi t)/(\pi t)$ on
+$|t|\le l^{-1/2}$. The estimate we need is the following.
+
+\begin{lemma}\label{lem:bsreal}
+For each choice of the real weights, there is a real
+primitive Dirichlet character $\chi_*$ of conductor dividing
+$J_0=j!/2$ and a number $A_*\in[0,1]$, both independent
+of the random list, such that outside a set of lists of
+probability $o_N(1)$,
+\begin{equation}\label{eq:bsreal}
+ \left|\E_{m,n} A(m)B(n)
+       \left(W_a(S/(2r))-\Lambda_Q A_*\chi_*(r)\right)\right|
+       \le\Lambda_Q\big(\epsilon_l+o_N(1)\big).
+\end{equation}
+The averages use the same paired progressions as
+\eqref{eq:bsremove}, uniformly over all choices.
+The errors $\epsilon_l$ tend to zero through even $l$.
+For $a_p=1$ we can use $A_*=1$ and the principal character
+of conductor one, with $\epsilon_l=0$.
+\end{lemma}
+
+\begin{proof}
+Use \eqref{eq:bandsclasses} and \eqref{eq:bandssieve}
+with the one interval and $A=24$, $B=50$, and the same
+partition into prime boxes. We need the weighted variant
+of just the large-conductor part. For a box $\mathcal D$
+with $n_{\mathcal D}$ primes put
+\[
+        g_\chi(x)=\frac1{n_{\mathcal D}}
+                    \sum_{p\in\mathcal D}a_p\chi(p)
+\]
+on the associated interval in the $x_p$ coordinate,
+extending by zero off $I_*$. For the good lists and
+$M=Q^2d$ with $d\le L^{24}$, the mean-square estimate
+\eqref{eq:bandssieve} on the unweighted prime distribution
+gives
+\begin{equation}\label{eq:bsl2}
+               \sum_{\chi\bmod M}|g_\chi(x)|^2\le1+o_N(1)
+                          \qquad(x\in I_*).
+\end{equation}
+In fact by Parseval, replacing the mass in each unit class
+by a signed mass of no larger absolute value can only decrease
+this sum. Also for sufficiently large fixed $C_1$ we may
+require on the good lists that
+\[
+       \sum_{\substack{\chi\bmod M\\\operatorname{cond}\chi>L^{C_1}}}
+                                    |g_\chi(x)|^2\le L^{-40}
+\]
+for all boxes and $d$. Indeed \eqref{eq:bandsglobal} applies
+unchanged to prime coefficients bounded by one, since their
+squared sum in a box is at most $n_{\mathcal D}$. Use
+the same divisibility probability and union bound there,
+increasing $C_1$ if needed. This still costs $o_N(1)$
+of the lists.
+
+For each unit class $b'\bmod M$ and each subinterval
+$\mathcal T'$ of $\mathcal T=[X,(1+1/j)X]$, character
+orthogonality on the prime boxes gives
+\begin{align}
+ \sum_{\substack{t\in\mathcal T'\\ t=b'\bmod M}} W_a(t)
+ &=\frac{l}{\varphi(M)L}
+     \left(\int_{\mathcal T'}\sum_{\chi\bmod M}
+       \overline{\chi(b')}\,g_\chi^{*l}(l\log x/L-l)\,dx
+                    +O_l(X L^{-40})\right).
+                                                 \label{eq:bsclass}
+\end{align}
+To verify the normalization, in a single prime variable
+the prime number theorem gives $w_p\,dp/\log p
+=p\,dx_p$. The product measure then gives
+$(l/L)\,dt$ times convolution in $\sum_i x_{p_i}$
+under multiplication. On a full product of prime boxes
+we may replace each $w_p$ by its value at one endpoint,
+with relative error $O_l(L^{-53})$ in the positive weights.
+The character formula then uses the product of the
+$g_\chi$ for these boxes. The sum of the absolute products
+over $\chi$ is at most $1+o_N(1)$ by \eqref{eq:bsl2}
+on two factors. This also justifies replacing the box
+counts by prime number integrals with the same aggregate
+accuracy as in \eqref{eq:bandsclasses}. The boxes that
+meet an endpoint of $\mathcal T'$ are bounded using the
+unweighted estimates there. This proves \eqref{eq:bsclass}.
+
+
+\smallskip\noindent
+\emph{At most one large coefficient.}
+Use ordinary Fourier transforms in the real $x_p$ variable.
+Among all primitive characters of conductor at most $L^{C_1}$
+there is at most one with
+$\|\widehat g_\chi\|_\infty>9/10$. Indeed for two distinct
+ones the sum of the squared $L^2(I_*)$ norms is at most
+$1+o_N(1)$. On each box the two characters have scalar
+product $o_N(1)$ by Siegel--Walfisz on their quotient,
+of conductor at most $L^{2C_1}$, so use Bessel for the
+weights $a_p$ and integrate over $I_*$. Since $a_p$ are
+real, this exceptional character, if any, is real by
+conjugation. It is independent of the list. All the primes
+in the interval exceed $M$, so induced characters use the
+same box functions as their primitive versions.
+
+In the sum of convolutions in \eqref{eq:bsclass} the total
+absolute contribution from all characters other than this
+one is at most
+\[
+   (9/10)^{l-2}\sum_{\chi\bmod M}\|g_\chi\|_2^2
+                                                \le 2(9/10)^{l-2}.
+\]
+Indeed use Fourier inversion and Plancherel, observing
+that the large-conductor estimate also bounds the Fourier
+supremum for those characters. The bound holds at every
+real argument.
+
+For real $g$ with $|g|\le\one_{I_*}$ we claim
+\begin{equation}\label{eq:bspositive}
+        g^{*l}(0)\ge -O(\exp(-c l^{1/4}))
+\end{equation}
+for an absolute $c>0$ and even $l$. To see this, at a
+frequency $t$ with $|\widehat g(t)|\ge1-l^{-3/4}$ use
+\[
+  |\widehat g(t)|^2\le
+    \sup_{\theta\in\R}\int_{I_*}\cos^2(2\pi tx+\theta)\,dx
+      =\tfrac12\left(1+
+              \left|\frac{\sin(2\pi t)}{2\pi t}\right|\right).
+\]
+Thus $|t|\ll l^{-3/8}$. Since
+$|\Im \widehat g(t)|\ll |t|$ and
+$\Re\widehat g(t)=\int g+O(t^2)$, the function $g$ differs
+from a constant sign on $I_*$ by $O(l^{-3/4})$ in $L^1$.
+The symmetry of the interval then gives the improved
+bound $|\Im\widehat g(t)|\ll |t|l^{-3/4}=O(l^{-9/8})$.
+The $l$th power consequently has nonnegative real part
+at such a frequency for sufficiently large even $l$.
+The integral on all other frequencies is bounded in
+absolute value by $(1-l^{-3/4})^{l-2}\|g\|_2^2$, proving
+\eqref{eq:bspositive}.
+
+Also $|g^{*l}(0)|\le c_l^*$, and at $|t|\ge1$ the same
+cosine estimate gives $|\widehat g(t)|<9/10$.
+Consequently
+\[
+ |g^{*l}(y)-g^{*l}(0)|\le 2\pi |y|+2(9/10)^{l-2}
+\]
+by Fourier inversion. On $\mathcal T$ the argument
+$l\log x/L-l$ is $o_N(1)$ at fixed $l$. It follows that
+the convolution sum in \eqref{eq:bsclass} is, uniformly,
+\[
+               c_l^* A\,\chi(b')+
+               O\big(\exp(-c' l^{1/4})\big)+o_N(1),
+   \qquad A=\max(0,g_\chi^{*l}(0)/c_l^*) ,
+\]
+where $\chi$ is the exceptional primitive character, and
+the first term is zero if none exists or its conductor
+does not divide $M$.
+
+
+\smallskip\noindent
+\emph{Returning to additive frequencies.}
+A primitive real character has odd conductor part squarefree
+and $2$-part dividing $8$. This follows since units congruent
+to one modulo an odd prime, or modulo eight at two, are
+squares modulo all higher powers. If the exceptional conductor
+divides $J_0$, take $\chi_*=\chi$ and $A_*=A$. Otherwise
+take $\chi_*=1$, $A_*=0$. In the latter case, if there is
+an exceptional character then for large $j$ its conductor
+has a prime $p>j$. Fix one such $p$. Discard the lists
+containing $p$, of probability at most $1/p$. Thus $p\nmid Q$.
+
+We check that
+\begin{equation}\label{eq:bscut}
+  \sup_{\theta\in\mathbb T}
+ \left|\sum_{v:\ b+Qv\in\mathcal T}
+      \left(W_a(b+Qv)-\Lambda_Q A_*\chi_*(r)\right)e(\theta v)\right|
+ \le\frac{X}{jQ}\Lambda_Q\big(\epsilon'_l+o_N(1)\big)
+\end{equation}
+with $\epsilon'_l\to0$. As in \eqref{eq:bandscut}
+approximate $Q\theta$ by $a'/d$ in lowest terms, with
+$d\le X/(Q^2L^{24})$ and error at most
+$2Q^2 L^{24}/(dX)$. For $d>L^{24}$ the bilinear estimate
+of \eqref{eq:bandscut} applies unchanged since the weights
+on each variable are still bounded in terms of $l$.
+
+For $d\le L^{24}$ write $\theta=\theta_0+\lambda$ with
+$\theta_0=a'/(Qd)$. Split $v$ into classes modulo $Qd$
+on which $b+Qv$ is a unit modulo $M=Q^2d$.
+Apply \eqref{eq:bsclass} by partial summation with
+$e(\lambda(x-b)/Q)$ inside the integral. The cost
+$O(1+L^{24})$ applies only to its $O_l(X L^{-40})$
+error. Now replace the convolution sum \emph{inside}
+this integral by the preceding approximation. Summing
+the absolute errors over the $\varphi(M)/\varphi(Q)$
+unit classes costs at most the right side of
+\eqref{eq:bscut}, with
+$\epsilon'_l\ll (c_l^*)^{-1}\exp(-c' l^{1/4})$.
+
+If the exceptional conductor divides $J_0$, then
+$\chi(b+Qv)=\chi(r)$ since $b r=1\bmod J_0$ and $\chi$
+is real. The mean of $e(\theta_0 v)$ over the unit classes
+is $1$ when $\theta_0$ is integral and $o_N(1)$ otherwise,
+as in \eqref{eq:bandscut}. If instead the exceptional
+conductor has the prime $p>j$ fixed above and divides $M$,
+then $p\mid d$ and $p\nmid Q$. The analogous mean twisted
+by $\chi(b+Qv)$ has modulus $O(p^{-1/2})$. Indeed the
+$p$-part is a quadratic Gauss sum divided by $p-1$ after
+the affine change of variable, or zero if the additive
+frequency does not factor modulo $p$. The magnitude
+$\sqrt p$ for a nonzero frequency follows by squaring and
+using character orthogonality. All other factors have
+modulus at most one.
+
+Thus the main term, up to vanishing relative error, is
+zero unless $\theta_0$ is integral, in which case it is
+\[
+     \frac{\Lambda_Q A_*\chi_*(r)}{Q}
+             \int_{\mathcal T} e(\lambda(x-b)/Q)\,dx .
+\]
+The constant-weight comparison follows by the same geometric
+sum or integral estimates as in \eqref{eq:bandscut}.
+This proves \eqref{eq:bscut}, and Fourier inversion with
+Parseval on the two rows gives \eqref{eq:bsreal}, adjusting
+the absolute multiplicative constant in $\epsilon_l$.
+For positive weights use \eqref{eq:bandsclasses} directly
+with the continuous density $l\,\one_{I_*}^{*l}$ in the
+indicated variable, or repeat the proof with the unweighted
+character bounds, which have no fixed exponential error.
+\end{proof}
+
+% Simplification worker, 2026-12-30 14:37 UTC.
+% Follows squares-shear-band.tex and squares-shear-density.tex.
+\subsection*{Encoding the quadratic characters in the smaller primes}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:shearband}]
+Choose an open neighbourhood $U_0$ with $U_0+U_0\subset U$.
+Take a nonnegative continuous $\phi$ supported on $U_0$,
+with nonnegative Fourier coefficients summing to one
+and with $c_0=\widehat\phi(0)>0$. The convolution of
+a small ball indicator with its reflection, normalized at
+zero, works. Fix a finite symmetric set $\mathcal H$ of
+nonzero frequencies such that the Fourier mass outside
+$\{0\}\cup\mathcal H$ is at most $c_0/4$.
+
+For $h\in\mathcal H$ apply \eqref{eq:bsremove} with
+$f_p(t)=e(h\cdot\theta_p(t))$. Its means $a_p$ are real
+by oddness. Lemma~\ref{lem:bsreal} gives numbers
+$A_h\in[0,1]$ and real characters $\chi_h$ of conductor
+dividing $J_0$, independent of the lists. Intersect the
+finitely many good-list events with the original good
+event, at vanishing cost in the independent law.
+
+Let $V_z$ be the original contribution of primes $j<p\le z$.
+Adjoin one scalar array at these primes for each of the
+characters $\chi_h$. It is zero for $\chi_h(p)=1$, and
+for $\chi_h(p)=-1$ take $F_p(t+p x)=A_p(t)x$ as at the
+start of the section, with
+\[
+ A_p(t)=\frac{\operatorname{sgn}(t)(p-1)}{4t}\pmod p
+               \qquad (t\ne0),
+\]
+using symmetric representatives, and zero at $t=0$.
+This is even in $t$. The local phase is within $1/(2p)$
+of $1/2$ modulo one outside the exceptional hits.
+If $Z_h$ is the sum for this extra array, then in the
+independent list experiment
+\[
+                  e(Z_h)=\chi_h(r)+o(1)\quad\text{in }L^1 ,
+\]
+because the expected sum of $1/p$ over hits and the
+probability of exceptional hits are $O(\sum_{p>j}p^{-2})$.
+
+Choose a continuous nonnegative function $\rho$ of the
+enlarged small-prime phase $(V_z,(Z_h)_h)$ with absolutely
+summable Fourier coefficients, bounded by one, positive
+near zero and supported where $V_z\in U_0$ and every
+$\|Z_h\|_{\mathbb T}<1/10$. Use the abbreviation
+\[
+                 G=\one_C(m)\one_C(n)\rho(V_z,(Z_h)_h).
+\]
+The expectation $M_G$ of $G$ in the independent list
+experiment has a positive lower limit $\ge\beta>0$ by
+the small-prime return theorem and Lemma~\ref{lem:thinmodel}.
+Here it is enough to apply the sequence version of
+Corollary~\ref{cor:thnadaptive} to arrays supported on
+$j<p\le z$, since their logarithmic weight divided by
+$\log N$ tends to zero. The constant $\beta$ depends
+only on the fixed targets, dimension and $\alpha$.
+In particular it can be fixed before $l$. Moreover
+$\E_{\rm ind}(G\chi_h(r))=M_G+o(1)$, since $\chi_h(r)=-1$
+on the support of $G$ costs $o(1)$ by the preceding
+$L^1$ estimate.
+
+Use the positive weight $\Omega$ in
+\eqref{eq:bandstransfer} with $W_1$ replacing $W$ and
+the common good lists above. Put
+\[
+       \kappa_N'=\frac{l c_l^*}{L}\prod_{p\le z}(1-1/p)^{-1}
+                                                 \asymp_l 1/s .
+\]
+Write $V_{\mathscr B}$ for the sum of the local phases in
+the large band. We have
+\begin{align*}
+   \E\Omega G &= \kappa_N'(M_G+o(1)),\\
+   \E\Omega G e(h\cdot V_{\mathscr B})
+      &=\kappa_N'\big(A_h M_G
+                       +O(\|\widehat\rho\|_1\epsilon_l)+o(1)\big)
+                                            \quad(h\in\mathcal H).
+\end{align*}
+Indeed use exactly the residue comparison in
+\eqref{eq:bandstransfer}. At each fixed paired residue
+class every Fourier test of the enlarged small-prime
+phase splits into two row functions. For the first line
+use \eqref{eq:bsreal} for positive weights. At frequency
+$h$ the weighted band sum is $W_{f(m)}$ except for the
+negligible repeated-prime event. Apply
+\eqref{eq:bsremove} and \eqref{eq:bsreal}. The ratio of
+$\Lambda_Q$ to the avoidance product $d_I$ is precisely
+$\kappa_N'$. Hence before summing the Fourier terms the
+error after this comparison is bounded by
+$\kappa_N'(\epsilon_l+o(1))$ per term. The sum is justified
+by absolute convergence and uniformity in the row functions.
+
+On the support of $\Omega$ every odd prime in $m+n$ is
+either small or in the band. Applying the finite Fourier
+truncation of $\phi$ in these two formulas gives
+\[
+ \frac{\E\Omega G\phi(V_{\mathscr B})}{\kappa_N'}
+    \ \ge\ \tfrac34 c_0 M_G-O(\|\widehat\rho\|_1\epsilon_l)-o(1).
+\]
+Crucially the omitted Fourier mass costs at most
+$(c_0/4)\E\Omega G$ before normalization, so the choice
+of $\mathcal H$ did not require a lower bound for $M_G$.
+Choose $l$ even and sufficiently large in terms of the
+fixed data. The last display is bounded below by a
+strictly positive constant. The integrand is supported
+on true returns and bounded in terms of $l$.
+This contradicts the counterexample probability $o(1/s)$
+and proves the theorem.
+\end{proof}
+
+As in Section~\ref{sec:primebands}, exceptions to the
+assumed local formulas are permitted where the corresponding
+sum of error probabilities weighted by $1/p$ on the band
+tends to zero. The argument bounding the discarded mass in
+that section uses only the positive upper bound on the
+prime weights, here $3/2$.
+
+% Verification worker, 2026-12-30 14:42 UTC.
+% Follows thin-primes.tex Section 8 and squares-shear-{band,density,return}.
+\section{Adding constant arrays on a prime interval}
+\label{sec:cbconstant}
+
+We allow the functions in Theorem~\ref{thm:shearband} to carry
+a further term. This term can depend on the entire sum $m+n$
+even though it uses only a constant label.
+
+\begin{theorem}\label{thm:cbconstant}
+In Theorem~\ref{thm:shearband} one may take the contribution
+at a prime $p\in\mathscr B$ to be
+\[
+      \theta_p(m\bmod p)+2\iota_p(c_p(m,n)A_p),\qquad
+                         A_p\in\mathbb F_p^k.
+\]
+The constants $A_p$ are arbitrary and may depend on $N,j$.
+In particular, without the odd functions, the original arrays
+may be constant on $C$ at each prime of the band, with no
+relation among those constants. Outside the band all arrays
+are unrestricted.
+\end{theorem}
+
+Use the counterexample sequence, weights $w_p$ and notation
+of Section~\ref{sec:shearband}. We take $l\ge 24$ fixed.
+On paired progressions write
+\[
+ m=m_0+2rQi,\quad n=n_0+2rQh,\qquad
+ t=(m+n)/(2r)=t_0+Q(i+h),\qquad H=X/(jQ),\quad X=N/r .
+\]
+Both lengths are $H/2+O(1)$ and $(t_0,Q)=1$.
+We consider a fixed scalar Fourier test. Write $A_p$ also
+for the scalar label at this test and $f_p(m\bmod p)$ for
+the exponential of the scalar odd part. Take $t$ squarefree,
+and let $T_t\bmod t$ agree with $A_p$ at each $p\mid t$.
+Then the scalar band exponential is
+\begin{equation}\label{eq:cbphase}
+   e\!\left(\frac{(m-n)\bar r T_t}{t}\right)
+                         \prod_{p\mid t}f_p(m\bmod p),
+\end{equation}
+where the bar on an integer means inverse in the indicated
+modulus. For $p\mid m,n$ the constant term also agrees with
+this formula, since $m-n=0\bmod p$. Repeated primes cost
+$o_N(1)$ in the normalized tests. For instance among the
+at most $O(H)$ possible sums $t$ on the paired progressions,
+the number divisible by a band prime square is
+$O_l(H N^{-1/(2l)}+N^{3/(2l)})$. Here and below the phase
+can always be tested against arbitrary one-bounded row
+weights $a(m)b(n)$.
+
+\subsection*{A trace bound at a fixed cofactor}
+
+Single out any prime position and write $t=dv$, with $d$
+the prime in that position. For a fixed squarefree product
+$v$ of the other $l-1$ primes set
+\[
+ D=X/v,\qquad M=D/(jQ)=H/v,\qquad
+                 \nu=\frac{Q}{\varphi(Q)L},\quad L=\log N.
+\]
+Only $D\in[N^{1/(2l)}/2,N^{3/(2l)}]$ can contribute.
+Take any subset of the primes $d$ in the band with
+$d\nmid v$, $D\le d\le(1+1/j)D$ and $dv=t_0\bmod Q$.
+Use additional scalar weights of modulus at most two.
+Let $Z_v$ be the unnormalized sum of \eqref{eq:cbphase}
+times these scalar and row weights over all $i,h$ with
+$t=dv$ for one of these $d$. For a quadruple of these primes
+write $\Delta u_d=u_{d_1}-u_{d_2}-u_{d_3}+u_{d_4}$ and
+$P=d_1d_2d_3d_4$. Then
+\begin{equation}\label{eq:cbtrace}
+ \left|\frac{Z_v}{H M\nu}\right|^4
+   \ll \frac1{M^3\nu^4}
+    \sum_{d_1+d_4=d_2+d_3}
+     \min\!\left(1,\frac{P}
+          {H\|4Q(T_v/v)\Delta(P/d)\|_{\mathbb T}}\right).
+\end{equation}
+At zero the minimum is interpreted as one.
+
+Indeed the matrix of the weighted phase, before insertion
+of the two row functions, splits into blocks by $i\bmod v$,
+since each such residue forces $h\bmod v$. With $K$ one
+block its bilinear sum is $O(M\|K\|_{\rm op})$.
+Use H\"older across the $v$ blocks and
+$\|K\|_{\rm op}^4\le\operatorname{tr}((KK^*)^2)$, where
+the trace is of the square. This bounds $|Z_v|^4$ by
+$O(v^3 M^4)$ times the sum of those traces. In the expansion
+all four sums $d_i v$ fix the four indices up to increasing
+both first indices and decreasing both second indices by
+the same integer. After summing the traces over all blocks
+this integer ranges in an interval of length $O(H)$.
+The $v$-prime functions cancel on the two first indices.
+The remaining $f_{d_i}$ form a product periodic modulo $P$.
+The exponential along the interval has frequency
+$4Q\Delta(T_{dv}/(dv))$, since the step of $m-n$ is $4rQ$.
+Multiplied by $P$, this frequency equals
+$4Q(T_v/v)\Delta(P/d)$ modulo one. Summing geometrically
+on the $P$ progressions gives \eqref{eq:cbtrace}, as
+$P=o(H)$ and $H=Mv$.
+
+\subsection*{A common rational label}
+
+Set $\eta=1/(10^5 l)$. Give a band prime $p$ the label
+$u=a/b$ if $A_p=a/b\bmod p$ for integers
+\[
+     (a,b)=1,\qquad |a|,\,b\le N^{10\eta},\qquad b>0.
+\]
+There is at most one such rational since
+$2N^{20\eta}<p$. A tuple is called constant if every prime
+in it has the same rational label. Primes with no rational
+label cannot form a constant tuple.
+
+We claim that the contribution from all other tuples to the
+$W_1$-weighted paired progression average of
+\eqref{eq:cbphase} is $o_N(\nu)$, uniformly in the row
+tests. First suppose that
+\begin{equation}\label{eq:cbsize}
+                         |Z_v|>N^{-\eta/8}H M\nu.
+\end{equation}
+By \eqref{eq:cbtrace}, at least $D^3N^{-\eta}$ quadruples
+of distinct primes then satisfy
+\begin{equation}\label{eq:cbsmall}
+       \|\beta B\|_{\mathbb T}\ll N^\eta D^4/H,\qquad
+       \beta=4Q T_v/v,\qquad B=\Delta(P/d).
+\end{equation}
+Indeed the other summands after increasing the implied
+constant are $O(N^{-\eta})$ each, $D/M=N^{o(1)}$,
+$\nu^{-1}=N^{o(1)}$, and coincidences cost $O(D^2)$.
+Up to sign,
+\[
+                 B=(d_1+d_4)(d_1-d_2)(d_1-d_3).
+\]
+These three linear forms determine the quadruple. Each
+nonzero integer $B$ of size $O(D^3)$ occurs $N^{o(1)}$
+times at most, by the divisor bound. This bound follows
+also by estimating the factors $e+1$ in the divisor function
+by $p^{\epsilon e}$ at sufficiently large primes and
+$O_\epsilon(p^{\epsilon e})$ at the finitely many others.
+
+Thus \eqref{eq:cbsmall} holds at a set of at least
+$D^3 N^{-2\eta}$ distinct integers $B$. Two have difference
+$0<h\le N^{3\eta}$, so with $\omega=N^\eta D^4/H$ we
+have $\|h\beta\|_{\mathbb T}\ll\omega$. As
+$D^3\omega=o(1)$, multiplication of this closest-to-zero
+representative by any of the $B$ makes no wrap around
+the circle. Choose $|B|\gg D^3N^{-2\eta}$ from the set.
+The bound $\|hB\beta\|_{\mathbb T}\ll h\omega$ gives
+\[
+      v\|h\beta\|_{\mathbb T}
+          \ll N^{6\eta}vD/H\le N^{7\eta}.
+\]
+Consequently $4Qh T_v$ equals an integer of absolute
+value at most $N^{7\eta}$ modulo $v$, and
+$4Qh\le N^{4\eta}$. All prime factors of $v$ have a
+common rational label.
+
+For a tuple which is not constant, omission of at least one
+prime position leaves a nonconstant tuple, since $l\ge3$.
+Partition these tuples by the first such position. For each
+fixed ordered choice of the other primes, membership in
+that part imposes just a subset restriction on $d$, and
+\eqref{eq:cbsize} fails. This proves the claim on summing
+over $v$, using
+\[
+      \sum_{p_2,\ldots,p_l\in\mathscr B} \frac1v
+              =\left(\sum_{p\in\mathscr B}\frac1p\right)^{l-1}
+                   \ll_l 1
+\]
+and $M=H/v$. All weights $w_p$ are bounded by $3/2$.
+The claim also holds if arbitrary subsets of the tuples
+are taken.
+% Verification worker, 2026-12-30 14:42 UTC. Follows 213.
+\subsection*{An upper bound for the four prime variables}
+
+The quadruples in \eqref{eq:cbtrace} number $O_l(M^3\nu^4)$.
+In this estimate a restriction
+\[
+       |d_1-d_i|\le\epsilon D/j\qquad(i=2\text{ or }3)
+\]
+gives an additional factor $O(\epsilon)$ for fixed
+$0<\epsilon<1$. Alternatively, imposing a linear congruence
+modulo a prime power $g\le N^{10\eta}$ in the three free
+progression indices gives a factor $O(1/g)$, provided one
+coefficient is a unit.
+
+Here are details. Write $d_i=d_0+Q n_i$ with a unit $d_0$
+and $n_4=n_2+n_3-n_1$. The first three indices run over
+intervals of length $M+O(1)$. Drop the interval restriction
+on the fourth. For the proximity bound partition into
+intervals of comparable length $\epsilon M$, retaining only
+$O(\epsilon^{-2})$ boxes. In the congruence case split into
+at most $g^2$ residue triples modulo $g$. Thus we use a box
+of three independent progressions with lengths comparable
+to $M$, $\epsilon M$ or $M/g$.
+
+For a prime $p\ge7$ not dividing $Qg$ (take $g=1$ without
+a congruence), the density $\beta_p$ of a zero of at least
+one of the four forms modulo $p$ is $4/p+O(p^{-2})$ by
+pairwise independence. For squarefree products $d$ of
+these primes the corresponding simultaneous density is
+$\beta_d=\prod_{p\mid d}\beta_p$. Its actual probability
+on the box differs from $\beta_d$ by $O(d/M_*)$, where
+$M_*$ is the shortest progression length, by counting
+residues. Put $Z=M^{1/100}$,
+$h_d=\prod_{p\mid d}\beta_p/(1-\beta_p)$ and
+$G=\sum_{d\le Z}h_d$, using only the indicated squarefree
+products, including one. Apply the upper sieve weight
+\[
+   \left(\sum_{\substack{d\le Z\\ d\mid d_1d_2d_3d_4}}
+                    \lambda_d\right)^2,\qquad
+   \lambda_d=\frac{\mu(d)}{\beta_d G}
+                     \sum_{\substack{s\le Z\\ d\mid s}} h_s ,
+\]
+where $\mu$ here is the M\"obius function. This equals one
+on the prime tuples since $D>Z$. The independent expectation
+is $1/G$. In fact
+\[
+    \sum_{d,e}\lambda_d\lambda_e\beta_{[d,e]}
+       =\sum_s h_s^{-1}
+                 \left(\sum_{s\mid d}\beta_d\lambda_d\right)^2
+       =1/G,
+\]
+using $\beta_{(d,e)}^{-1}=\sum_{s\mid(d,e)}h_s^{-1}$ and
+M\"obius inversion. Since $|\lambda_d|\le d$, the actual
+expectation differs by $O(Z^6/M_*)$, negligible here.
+
+Finally $G\gg (\log M)^4(\varphi(Q)/Q)^4$. Indeed take the
+Euler product of $(1-\beta_p)^{-1}$ up to $Z^c$ for a
+sufficiently small absolute $c>0$. Its normalized expansion
+selects primes independently with probabilities $\beta_p$,
+so the expected log of the product of selected primes is
+at most $(4c+o(1))\log Z$ by Mertens' estimate. At least
+half its mass survives the cutoff at $Z$. The stated lower
+bound follows from Mertens' product formula, omitting
+divisors of $Q$, at most one more prime at $g$ and the
+fixed small primes. Since $\log M\asymp_l L$, these are the
+claimed upper bounds.
+
+\subsection*{The allowable size of a common rational}
+
+Consider any one specified rational label $u=a/b$, depending
+on the grid but independent of the list, and the contribution
+where all prime positions have this label. After passing to
+a subsequence one of the following holds.
+\begin{enumerate}[label=(\roman*)]
+\item Its weighted test against any one-bounded rows is
+$o_N(\nu)$ uniformly on paired progressions, apart from a set
+of independent lists of probability $o_N(1)$.
+\item There is a constant $C_1$ such that
+\begin{equation}\label{eq:cbrange}
+            |u|\le C_1 j^3,\qquad b/(b,J_0^3)\le C_1 .
+\end{equation}
+\end{enumerate}
+
+To prove this, if $b$ has a prime factor $p>j$, fix one
+such factor and discard lists with $p\mid r$, at cost
+at most $1/p$. If (i) fails on the remaining lists, we
+may take a subsequence of paired progressions and cofactors
+with $|Z_v|\gg H M\nu$ by the summation over $v$ above.
+By \eqref{eq:cbtrace} and the upper sieve bound, at least
+$\gg M^3\nu^4$ quadruples satisfy
+\begin{equation}\label{eq:cbsharp}
+                   \|4Q(T_v/v)B\|_{\mathbb T}
+                                      \ll D^4/H .
+\end{equation}
+The constants now depend on the lower bound for the test.
+Write $bT_v=a+k v$, so $(b,k)=1$. The part
+$4Qu B/v$ has absolute value $o(1/b)$, using
+$|u|,b\le N^{10\eta}$ and $D^4/X\le N^{6/l-1+o(1)}$.
+Also $D^4/H=o(1/b)$. Hence \eqref{eq:cbsharp} implies
+\[
+       b\mid 4Q B,\qquad |4Qu B/v|\ll D^4/H .
+\]
+We can choose a quadruple with
+$|d_1-d_i|\gg D/j$ for both $i=2,3$ by the proximity
+estimate. Then $|B|\gg D^3/j^2$, giving $|u|\ll j^3$.
+
+For divisibility, all the selected quadruples satisfy
+\[
+  b/(b,4Q^3)\ \mid\
+        (d_1+d_4)(n_1-n_2)(n_1-n_3).
+\]
+If the left side is unbounded, pass to a subsequence
+with a prime power divisor $p^e\to\infty$.
+One factor on the right must be divisible by
+$g=p^{\lceil e/3\rceil}$. For the last two factors the
+congruence estimate of the sieve applies. For the first
+it also applies if $p\nmid Q$, since $d_1+d_4=d_2+d_3$.
+When $p\mid Q$ the first factor is a unit at odd $p$,
+and has valuation exactly one at two for large $j$.
+This contradicts the selected count as $g\to\infty$.
+Thus $b/(b,4Q^3)$ is bounded. The discarded-list convention
+rules out a prime $p>j$ in $b$ on this subsequence.
+Now $(r,b)=1$, proving \eqref{eq:cbrange}.
+
+% Verification worker, 2026-12-30 14:44 UTC. Follows 214.
+\subsection*{Discarding all but one rational class}
+
+Select a rational class $\mathcal A$ of maximal mass
+$\sum_{p\in\mathcal A} w_p/p$ on the band. If none exists
+all nonconstant terms have already been treated. We claim
+that for arbitrary one-bounded rows $a(m),b(n)$ the total
+absolute cost of tuples constant in any other rational
+class, in the paired progression average, is at most
+\begin{equation}\label{eq:cbother}
+      \Lambda_Q\left(
+          O(\sqrt l\,2^{-\lfloor l/10\rfloor})
+                \E |a|\,\E |b|+o_N(1)\right)
+\end{equation}
+on good lists. An absolute constant suffices in the big O
+for all sufficiently large $l$. The factor involving the
+two averages will allow subsequent restrictions to small
+subsets of the rows.
+
+Put $k_0=\lfloor l/10\rfloor$, $h=l-k_0$. Retain the first
+$k_0$ ordered primes with product $P$ in one of these
+other classes, and allow arbitrary band primes at the
+remaining positions. We can restrict the first primes to
+be distinct. Given $P\mid t$, the indices $i,h'$ of the
+two rows satisfy one relation $i+h'=b_P\bmod P$,
+since $(P,Q)=1$. Fix their individual residues modulo $P$.
+On the shortened progressions the remaining product $t/P$
+has step $Q$, a unit class modulo $Q$ and scale $X/P$.
+The proof of \eqref{eq:bandspair} with the positive weights
+of Section~\ref{sec:shearband} gives the conditional
+average of the remaining product weight against $|a|,|b|$
+as the product of their conditional means times
+\[
+       \frac{l Q}{\varphi(Q)L}
+       \one_{I_*}^{*h}\big(l\log(X/P)/L-h\big)
+\]
+up to an additive $o_N(\Lambda_Q)$ uniformly in $P$
+and these residues. To check the uniformity, the good-box
+estimate \eqref{eq:bandssieve} is unchanged, and
+\eqref{eq:bsclass} for positive weights uses $h$ factors
+with the same $x_p$ coordinate. The convolution is
+continuous, uniformly on the entire real line. The minor
+arc estimate in \eqref{eq:bandscut} still has both variables
+at least a fixed positive power of $N$, since
+$P\le N^{3/20}$ and the separated prime is at most
+$N^{3/(2l)}$. Hence the same additive estimate and Parseval
+argument apply. The displayed main coefficient is at most
+$\Lambda_Q/c_l^*$ since $\|\one_{I_*}^{*h}\|_\infty\le1$.
+
+After averaging the residues, it remains to bound
+$\sum_P w(P)\E |a b|\one_{P\mid t}$, where $w(P)$ counts
+the retained representations weighted by the $w_p$.
+The total cost of the additive errors just incurred is
+$o_N(\Lambda_Q)$, since
+$\sum_P w(P)\Pr(P\mid t)\ll_l 1$. We have
+\begin{equation}\label{eq:cbfew}
+ \sum_P w(P)\E |a b|\one_{P\mid t}
+       =\left(\sum_P\frac{w(P)}P\right)
+                          \E|a|\,\E|b|+o_N(1).
+\end{equation}
+Indeed expand the relation on $i+h'$ in additive
+characters modulo $P$. A nonzero frequency with reduced
+denominator $d$ has total absolute coefficient at most
+$\sum_{d\mid P}w(P)/P\ll_l 1/d=o_N(1)$ by summing the
+remaining primes and using $d\ge N^{1/(2l)}$. The row
+Fourier coefficients have bounded sum of squares over the
+distinct frequencies: the separation is at least
+$N^{-3/10}$, the number is $O(N^{3/10})$ and the row
+lengths are $N^{1-o(1)}$, so the Gram matrix estimate
+from \eqref{eq:bandsglobal} applies. This proves
+\eqref{eq:cbfew} by Cauchy--Schwarz.
+
+The total mass of the primes is $1+o_N(1)$ by the weights
+$w_p=l\log p/L$ and Mertens' estimate. Thus each other
+class has mass at most $(1+o_N(1))/2$. The sum
+$\sum_P w(P)/P$ is bounded by the sum of their
+$k_0$-th powers, at most $2^{1-k_0}+o_N(1)$.
+Since $c_l^*\gg l^{-1/2}$ this proves \eqref{eq:cbother}.
+
+
+We record a consequence for nonnegative weights $G(m,n)$
+bounded by one that are sums of products of one-bounded
+row functions with uniformly summable coefficients.
+The same bound \eqref{eq:cbother} holds with
+$\E G$ in place of $\E|a|\,\E|b|$, when $G$ is used on
+the left. Indeed first majorize by requiring only
+the first $k_0$ primes to lie in one of the other classes.
+Keep the convolution factor in the displayed main
+coefficient inside $w(P)$ in \eqref{eq:cbfew}; it lies
+in $[0,1]$. With that change the computation gives an
+equality up to $o_N(\Lambda_Q)$ for every one-bounded
+row product, without taking absolute values, with the
+same nonnegative main multiplier for each product.
+Sum these equalities and use nonnegativity of $G$ and
+the same upper bound for the multiplier.
+
+% Verification worker, 2026-12-30 14:44 UTC. Follows 215.
+\subsection*{A relative form of the estimate for real prime weights}
+
+In applying Lemma~\ref{lem:bsreal} we may have to make
+very small, fixed restrictions on the rows. We need an
+error relative to the mass on the restricted rows.
+
+\begin{lemma}\label{lem:cbrelative}
+Use the notation of Lemma~\ref{lem:bsreal} for any given
+real weights $a_p\in[-1,1]$. On each good pair of
+progressions there is a function $B(v)$ for $b+Qv$ in
+$\mathcal T$, satisfying
+\begin{align}
+ |B(v)-A_*\chi_*(r)|&\le \epsilon_l+o_N(1),
+                                      \label{eq:cbmodelpoint}\\
+ \sup_\theta\left|\sum_{v:\ b+Qv\in\mathcal T}
+   \big(W_a(b+Qv)-\Lambda_Q B(v)\big)e(\theta v)\right|
+                                   &=o_N(H\Lambda_Q) .
+                                      \label{eq:cbmodelcut}
+\end{align}
+Here $\epsilon_l\to0$ through even $l$ and the estimates
+are uniform in the progressions. One can restrict to
+further good-list events of independent probability
+$1-o_N(1)$.
+\end{lemma}
+
+\begin{proof}
+Apply the proof of Lemma~\ref{lem:bsreal} up through
+\eqref{eq:bsclass} and the discussion of the exceptional
+character. Discard the lists specified before
+\eqref{eq:bscut}. Choose $R_0\to\infty$ so slowly that
+$R_0<j$ and
+\[
+        D_0=\operatorname{lcm}(1,\ldots,R_0)\le L .
+\]
+Put $P_0=QD_0$, $M_0=Q^2D_0$, and
+$y(x)=l\log x/L-l$. Every $b+Qv$ is a unit modulo $M_0$.
+Let $K$ be the nonnegative real-line kernel with
+$\widehat K(\tau)=(1-|\tau|/L^6)_+$, the rescaled square
+of the sinc function of integral one. Use the model
+\[
+   B(v)=\frac1{c_l^*}\sum_{\chi\bmod M_0}
+          \overline{\chi(b+Qv)}
+     (g_\chi^{*l}*K)\big(y(b+Qv)\big).
+\]
+The box functions here and below use the same boxes as
+in \eqref{eq:bsclass}. For each modulus in that formula
+we have
+\begin{equation}\label{eq:cbfour}
+     \sum_\chi\int_\R|\widehat g_\chi(\tau)|^l\,d\tau
+         \le\sum_\chi\|g_\chi\|_2^2\le 2 .
+\end{equation}
+
+In particular the contribution of all but the exceptional
+character to the numerator is bounded in modulus by
+$2(9/10)^{l-2}$, also with the additional Fourier cutoff.
+For the exceptional character the same cosine estimate
+as in \eqref{eq:bspositive} bounds the integral over
+$|\tau|\ge1$ by $(9/10)^{l-2}$. On $|\tau|<1$ we may
+remove the cutoff and replace the argument by zero with
+error $o_N(1)$. An exceptional conductor not dividing
+$J_0$ is absent from $M_0$ on these lists. Otherwise
+its character on $b+Qv$ is $\chi_*(r)$. Thus the proof
+of \eqref{eq:bspositive} gives \eqref{eq:cbmodelpoint}.
+
+For \eqref{eq:cbmodelcut} choose $\theta_0=a'/(Qd)$,
+$\lambda=\theta-\theta_0$ as in \eqref{eq:bscut}, with
+$d\le X/(Q^2 L^{24})$. First note that on any residue
+class of $v$ modulo $P_0$ the model uses a function of
+$x=b+Qv$ bounded by $O_l(1)$, of total variation
+$O_l(L^6)$, by \eqref{eq:cbfour} and the cutoff.
+If $d>L^{24}$ then $\|P_0\theta\|_{\mathbb T}\ge1/(2d)$,
+since $d>D_0$, $(a',d)=1$ and
+$|P_0\lambda|\le2D_0 Q^2 L^{24}/(dX)=o(1/d)$.
+Partial summation bounds the model sum without $\Lambda_Q$
+by $O_l(P_0 d L^6)=o_N(H)$. The estimate for the actual
+weight follows by the minor arc proof of \eqref{eq:bscut}.
+This same geometric bound for the model applies if
+$d\le L^{24}$ but $d\nmid D_0$.
+
+For $d\le L^{24}$ the actual-weight sum divided by
+$H\Lambda_Q$ equals
+\begin{equation}\label{eq:cbmajor}
+ \frac1{c_l^*}\sum_{\chi\bmod Q^2d}\mathcal R_\chi
+        \frac jX\int_{\mathcal T}
+        g_\chi^{*l}(y(x))e(\lambda(x-b)/Q)\,dx+o_N(1),
+\end{equation}
+where $\mathcal R_\chi$ is the mean of
+$e(\theta_0 v)\overline{\chi(b+Qv)}$ over $v\bmod Qd$
+with $b+Qv$ a unit modulo $Q^2d$. This is
+\eqref{eq:bsclass} with the same partial summation
+as in \eqref{eq:bscut}.
+
+
+Uniformly in the character,
+$|\mathcal R_\chi|^2\le4^{\omega(d)}/d$, where $\omega(d)$
+counts distinct prime divisors. Indeed in the square take
+the second unit to be $(b+Qv)(1+Qw)$, with $w\bmod Qd$
+uniform subject to $1+Qw$ being a unit. This produces the
+independent second unit in the same fibre. The character
+quotient depends only on $w$. The part of the phase
+depending on $v$ is $e(\pm a' wv/d)$. Average first in
+$v$ and then bound in absolute value inside the $w$
+average. At $p^e\Vert d$ with $p\mid Q$ the local bound
+is $p^{-e}$ by orthogonality. If $p\nmid Q$, one residue
+modulo $p$ is excluded on each side. The inner mean is
+zero unless $p^{e-1}\mid w$, and has modulus $1/(p-1)$
+when $p^e\nmid w$ in that case. Together with $p^e\mid w$
+this costs at most $4p^{-e}$, since here $p>j$.
+The bound follows by the Chinese remainder theorem.
+Thus if $d\nmid D_0$, then $d>R_0$, so
+\eqref{eq:cbfour} makes \eqref{eq:cbmajor} $o_N(1)$.
+
+It remains to compare when $d\mid D_0$. On the model
+side split $v$ into classes modulo $P_0$ and replace
+each sum by an integral. The normalized error is
+$O_l(P_0(1+L^{24}+L^6)/H)=o_N(1)$ by the variation
+estimate above. In these integrals the character
+coefficients are the averages of
+$e(\theta_0 v)\overline{\chi(b+Qv)}$ over $v\bmod P_0$.
+Only characters induced from $Q^2d$ survive, since
+$e(\theta_0 v)$ is constant on each fibre of reduction
+from $M_0$ to $Q^2d$ and each fibre above $b\bmod Q$
+is complete. The surviving box functions are identical
+to those in \eqref{eq:cbmajor}. Thus the model gives
+the same expression, with $g_\chi^{*l}*K$ in place of
+$g_\chi^{*l}$.
+
+Finally the effect of this smoothing in the integrals is
+$o_N(1)$ uniformly in $\lambda$. Expand by real Fourier
+inversion. At $|\tau|\le L^4$ the multiplier differs
+from one by at most $L^{-2}$. At larger frequencies use
+\[
+ \frac jX\left|\int_{\mathcal T}
+   e\big(\tau y(x)+\lambda(x-b)/Q\big)\,dx\right|
+                       \ll_l j\sqrt{L/|\tau|}=o_N(1).
+\]
+Indeed the derivative is monotone with rate of change
+comparable to $|\tau|/(L X^2)$. Remove the interval
+where its magnitude is less than the square root of
+this quantity, then integrate by parts on the remaining
+intervals. Now \eqref{eq:cbfour} proves the assertion,
+completing \eqref{eq:cbmodelcut}.
+\end{proof}
+
+% Verification worker, 2026-12-30 14:46 UTC. Follows 216.
+\subsection*{Removing the rational terms and obtaining return}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cbconstant}]
+Choose the bump $\phi$ supported on $U$ and the finite
+frequency set $\mathcal H$ as in the proof of
+Theorem~\ref{thm:shearband}, with Fourier mass one,
+constant coefficient $c_0>0$ and omitted mass at most
+$c_0/4$. Take $l$ even and sufficiently large in terms
+of this choice. For each $h\in\mathcal H$ use the scalar
+label $h\cdot A_p$ and the prime functions
+$f_p(t)=e(h\cdot\theta_p(t))$. Apply the preceding
+estimates to that test.
+
+At this frequency the nonconstant tuples are negligible,
+and \eqref{eq:cbother} controls all but the largest
+rational class $\mathcal A_h$, selected before the list.
+Pass to subsequences at the finitely many frequencies.
+Unless the remaining class is empty or has negligible
+contribution by (i), call the frequency retained and write
+$u_h=a/b$ for the label in (ii). We need only handle the
+contribution from tuples all in $\mathcal A_h$ at those
+frequencies. Intersect the finitely many good-list events
+used above and below.
+
+For a retained frequency, write $V_{z,h}'$ for the
+small-prime array phase at $j<p\le z$ with scalar arrays
+$h\cdot F_p-u_h\bmod p$, well defined since $b$ has
+no prime factor larger than $j$ for large $j$.
+With $\xi=(m-n)/(m+n)$, the Chinese remainder theorem
+gives, whenever $t$ is squarefree with all prime factors
+in the selected class,
+\begin{equation}\label{eq:cbcorrection}
+ e(h\cdot V_z)\ e\!\left(\frac{(m-n)\bar r T_t}{t}\right)
+  = e(V_{z,h}')\
+      e\!\left(2u_h\xi-\frac{a(m-n)\overline{(m+n)/2}}b\right).
+\end{equation}
+Indeed split $a(m-n)/(brt)$ modulo one over the coprime
+factors $b,r,t$. The $r$ part equals the difference of
+the two small-prime phases. When using this formula on
+the full paired progressions, use the prescribed hit
+list only for both small-prime phases.
+
+We can restrict $C$ to a cell $C'$ of relative grid
+size bounded below independently of $N$, so that on
+$C'\times C'$ the last exponential in \eqref{eq:cbcorrection}
+is within any fixed $\delta>0$ of one simultaneously in
+the retained frequencies. To see this, choose a fixed
+integer $K_1$ so that all the denominators $b$ divide
+$(K_1 J_0)^3$, by \eqref{eq:cbrange}. Split the rows
+into classes modulo $2K_1 J_0$. On a class with representative
+$x_0$, the integer $x_0$ is a unit modulo $b$ since
+$x_0=1\bmod j!$. Modulo $b$ we have
+\[
+ (m-n)\overline{(m+n)/2}=D(m)-D(n),\qquad
+ D(m)=\bar x_0(m-x_0)-\bar x_0^2 (m-x_0)^2/2 .
+\]
+The division by two is integral before reduction. This
+follows by retaining the first two terms in the inverse
+of $x_0+(m+n-2x_0)/2$ since the next term, multiplied
+by $m-n$, is divisible by $(K_1 J_0)^3$.
+
+Also split the rows into $K_2$ nearly equal subintervals
+of the grid interval. On each,
+\[
+   |2u_h\xi-u_h(\log m-\log n)|
+           \ll |u_h|\,|\xi|^3\ll C_1/K_2^3 .
+\]
+Take $K_2$ sufficiently large. Partition also according
+to sufficiently short arcs containing the row values
+$e(u_h\log m-aD(m)/b)$ for the retained frequencies.
+The number of parts stays bounded along the subsequence.
+Choose the part capturing the most of $C$. This proves
+the assertion.
+
+For each retained $h$, apply Lemma~\ref{lem:cbrelative}
+to the real weights
+\[
+        a_p=\one_{\mathcal A_h}(p)\E_{x\in\mathbb F_p} f_p(x).
+\]
+These are real by oddness. Write $A_h^*,\chi_h$ for the
+resulting numbers and characters. As in the proof of
+Theorem~\ref{thm:shearband}, adjoin auxiliary small-prime
+phases $Z_h$ such that $e(Z_h)=\chi_h(r)+o_N(1)$ in
+$L^1$ in the independent experiment.
+
+Choose a continuous bump $\rho$ supported near zero in
+the variables $(V_{z,h}', Z_h)_{h\ \mathrm{retained}}$,
+with absolutely summable Fourier coefficients, values in
+$[0,1]$ and positive near zero. On its support require
+$|e(V_{z,h}')-1|\le\delta$ and $\|Z_h\|_{\mathbb T}<1/10$.
+Take $\rho=1$ if the list is empty. Set
+\[
+ G=\one_{C'}(m)\one_{C'}(n)\rho,\qquad
+ M_G=\E_{\rm ind} G .
+\]
+By the small-prime theorem and Lemma~\ref{lem:thinmodel}
+as in the proof of Theorem~\ref{thm:shearband},
+$\liminf M_G>0$. Also
+$\E_{\rm ind}G\chi_h(r)=M_G+o_N(1)$. The lower bound for
+$M_G$ may depend on $l$ and on the chosen subsequence.
+For each fixed pair of prescribed progressions $G$ is a
+sum of products of one-bounded row functions with uniformly
+summable coefficients, by Fourier expansion. The same is
+true upon multiplication by $e(h\cdot V_z)$.
+
+
+Use the positive weight $\Omega$ of the proof of
+Theorem~\ref{thm:shearband} with the common good lists,
+and its normalization
+$\kappa_N'=(l c_l^*/L)\prod_{p\le z}(1-1/p)^{-1}$.
+Let $V$ denote the full summed phase. We obtain
+\begin{align}
+   \E\Omega G/\kappa_N'&=M_G+o_N(1),\notag\\
+   \Re\E\Omega G e(h\cdot V)/\kappa_N'
+       &\ge-\big(2\delta+\epsilon_l+
+          O(\sqrt l\,2^{-\lfloor l/10\rfloor})\big)M_G-o_N(1)
+                                    \quad (h\in\mathcal H).
+                                          \label{eq:cbfinal}
+\end{align}
+To check this, use the comparison of paired progressions
+with independent lists in \eqref{eq:bandstransfer}.
+A multiplier $\Lambda_Q$ on each progression gives the
+common factor $\kappa_N'$ after this comparison.
+The positive weights give the first line. In the second,
+the nonconstant tuples and the case (i) cost $o_N(1)$
+after normalization, by expansion in row products.
+Apply the nonnegative version of \eqref{eq:cbother}
+with $G$ on each pair of progressions. This accounts
+for its error relative to $M_G$.
+
+For a retained frequency with all primes in $\mathcal A_h$,
+use \eqref{eq:cbcorrection}. The last exponential and
+$e(V_{z,h}')$ can be dropped at a total cost at most
+$2\delta\,\E\Omega G$ before normalization. We are left
+with $G$ times the odd factors on the selected primes.
+Apply \eqref{eq:bsremove} with the prime functions
+$\one_{\mathcal A_h}(p)f_p$, then
+\eqref{eq:cbmodelcut} by Fourier inversion and Parseval
+as in \eqref{eq:bandspair}. The row expansions justify
+both replacements with a total $o_N(1)$ normalized error.
+The resulting average uses $G\Lambda_Q B(v)$. Since
+$G\ge0$, \eqref{eq:cbmodelpoint} replaces $B(v)$ by
+$A_h^*\chi_h(r)$ with normalized error at most
+$\epsilon_l M_G+o_N(1)$. The remaining contribution is
+$A_h^*M_G+o_N(1)$, nonnegative in the limit.
+This proves \eqref{eq:cbfinal}.
+
+Take $\delta$ small and $l$ sufficiently large that the
+parenthesized expression in \eqref{eq:cbfinal} is less than
+$c_0/4$. The omitted Fourier mass costs at most
+$(c_0/4)\E\Omega G$. Consequently
+$\E\Omega G\phi(V)/\kappa_N'\ge(c_0/2)M_G-o_N(1)$.
+Since $\Omega$ is bounded in terms of $l$ and
+$\kappa_N'\asymp_l1/s$, this contradicts the assumed
+return probability $o(1/s)$.
+\end{proof}
+
+As in Section~\ref{sec:primebands}, the conclusion persists
+if the formulas on the band are allowed errors on sets of
+rows of total $1/p$-weighted mass tending to zero. Use the
+same estimate there on the discarded mass. The positive
+prime weights increase that bound by at most $(3/2)^l$.
+
+% Simplification worker, 2026-12-30 14:46 UTC.
+% Uses squares-shear-{band,density,return} and verification 213--215.
+\section{Arbitrary intercepts on each first residue}
+\label{sec:affinedigits}
+
+The argument on the prime interval also permits local terms
+\begin{equation}\label{eq:dglocal}
+ \theta_p(m\bmod p)+
+   \iota_p\!\left(\frac{b_p(m\bmod p)}{(m+n)/p}\right),
+\end{equation}
+where $\theta_p:\mathbb F_p\to\mathbb T^k$ and
+$b_p:\mathbb F_p\to\mathbb F_p^k$ are arbitrary odd functions.
+As before this formula need hold only on nonexceptional
+hits in the cell. Thus one may take
+$F_p(t+p x)=A_p(t)x+B_p(t)$, with symmetric representatives
+$t$, arbitrary $B_p$ and even $A_p$. Indeed take
+$\theta_p(t)=\iota_p(2tA_p(t))$ and
+$b_p(t)=2t(B_p(t)+B_p(-t))$.
+
+We prove the extension by reducing each fixed Fourier test
+to the constant-array argument of Section~\ref{sec:cbconstant}.
+Retain its notation, in particular $l\ge24$, $\eta=1/(10^5l)$,
+and put $\delta=\eta/(100l)$. All implied constants may depend
+on $l$ unless otherwise indicated. At the test in question
+write $a_p(t)$ for the exponential of the scalar component
+of $\theta_p(t)$ and abbreviate the component of $b_p(t)$
+by $b_p(t)$ again. Thus $a_p(-t)=\overline{a_p(t)}$.
+
+\subsection*{A criterion at the distinguished prime}
+
+On paired progressions, single out one prime position $d$
+in a squarefree ordered product $t=dv$. The remaining positions
+may contribute \emph{any} bounded function of the ordered
+tuple and $m\bmod v$. Write
+\[
+ e_p(x)=e(\iota_p(x)),\qquad
+ \widehat f_{p,\sigma}(\xi)=
+          \E_{x\in\mathbb F_p}f_{p,\sigma}(x)e_p(-\xi x).
+\]
+
+\begin{lemma}\label{lem:dgcut}
+Suppose $|f_{p,\sigma}|\le 2$ and
+\begin{equation}\label{eq:dgcut}
+ \max_{c\in\mathbb F_p}\ 
+    \E_{\sigma\in\mathbb F_p^\times}
+          |\widehat f_{p,\sigma}(c/\sigma)|^2\ll N^{-\delta}
+                           \qquad(p\in\mathscr B).
+\end{equation}
+Use $f_{d,2rv}(m)$ at $d$ and the arbitrary bounded terms
+above elsewhere, with any further bounded weights depending
+on the tuple. Then the whole normalized paired progression
+average against any one-bounded rows is $O_l(N^{-\delta/9})$.
+\end{lemma}
+
+\begin{proof}
+Use the block trace from \eqref{eq:cbtrace}, before geometric
+summation, with $Z_v$ now the unnormalized sum for the
+indicated terms at fixed $v$. One may sum the boundedly many
+orderings of the other positions into the bounded weight.
+Thus with $D=X/v$, $M=H/v$,
+\[
+  |Z_v/(HM)|^4 \ll_l M^{-3}
+       \sum_{d_1+d_4=d_2+d_3} |Y_{v,\mathbf d}|,
+\quad Y_{v,\mathbf d}=\frac1H\sum_{i\in J}
+   R(i\bmod v)
+     \prod_{a=1}^4\mathcal C_a
+       f_{d_a,2rv}(m_0+2rQ(i+u_a v)).
+\]
+Here $J$ is an interval of length $O(H)$, $R$ is bounded
+and may depend on the tuple, and $\mathcal C_a$ conjugates
+the second and third factors only. The $u_a$ are integers,
+since the two first indices in the trace differ by
+$(d_3-d_1)v/Q$. All $d_a$ lie in $[D,2D]$ and are
+coprime to $2rvQ$. Coincidences contribute $O(D^2/M^3)$.
+
+Take distinct $d_a$, put $P=\prod_a d_a$ and write
+$i=w+vy$ with $0\le w<v$. We may take a common interval
+for $y$ of length $O(M)$ at cost $O(1/M)$, as changing
+$w$ moves each endpoint by less than one. Apply Cauchy--Schwarz
+over $w$ to remove $R$. In the remaining square we may
+replace $w$ by a uniform residue modulo $P$, at cost
+$O(P/v)$. By Parseval on this residue, followed by geometric
+summation in $y$, we obtain, with $\sigma_a=2rv\bmod d_a$,
+\begin{align*}
+ |Y_{v,\mathbf d}|^2
+ &\ll_l M^{-1}+P/v+
+       \sum_{\xi_a\bmod d_a}
+          \prod_{a=1}^4|\widehat f_{d_a,\sigma_a}(\xi_a)|^2
+     \min\!\left(1,
+          \frac1{M^2\big\|Q\sum_a\pm\xi_a\sigma_a/d_a
+                   \big\|_{\mathbb T}^2}\right).
+\end{align*}
+Indeed the frequency in $w$ identifies all four $\xi_a$
+by the Chinese remainder theorem. The shifts $u_a$ and
+initial residue $m_0$ then contribute only unit factors.
+
+Group $v$ into dyadic intervals $[V,2V)$ and replace
+$M,D$ in upper bounds by comparable quantities
+$M_*=H/V$, $D_*=X/V$. To sum the last nonnegative expression
+at fixed $\mathbf d$, enlarge the set of $v$ to \emph{all}
+integers in this interval prime to $P$. Since
+$P\ll D_*^4=o(V)$, their unnormalized distribution divided
+by $V$ is bounded by a constant times product uniformity
+on the $\sigma_a\ne0$. Change variables to
+$c_a=\xi_a\sigma_a$. For the first prime the averaged
+spectral masses are $O(N^{-\delta})$ at every $c_1$.
+The sum over $c_1$ of the minimum in the last display is
+$O(1+d_1/M_*)=N^{o(1)}$, by spacing. Each other prime
+has total spectral mass at most four.
+Thus the average over $v$ of the squared inner sum,
+with noncontributing terms set to zero,
+is $O_l(N^{-\delta+o(1)})$. This also absorbs $P/v$ and
+$M^{-1}$ since $D_*\ll N^{3/(2l)}$, $V\gg N^{1-3/(2l)-o(1)}$
+and $M_*\gg N^{1/(2l)-o(1)}$.
+
+There are $O(D_*^3)$ quadruples and $D_*/M_*=N^{o(1)}$.
+Cauchy--Schwarz and then the fourth root show that
+$\sum_{V\le v<2V}|Z_v|/H^2\ll_l N^{-\delta/8+o(1)}$.
+Summing the dyadic intervals proves the lemma.
+\end{proof}
+
+
+\subsection*{A disjoint partition by affine lines}
+
+At each $p$ decompose the graph of $b_p$ into disjoint pieces.
+While some affine line $b_p(x)=4C x+B$ meets the unused
+part on at least $pN^{-\delta}$ residues, take all these
+unused residues, together with their reflections on
+$b_p(x)=4C x-B$, and mark them as used. Write
+$D_{p,C,B}$ for the pieces. Thus
+$-D_{p,C,B}=D_{p,C,-B}$ and there are at most $2N^\delta$
+nonempty pieces at each prime. If $B=0$ use just one piece.
+Write $E_p$ for the remaining residues.
+At this Fourier test the local factor is
+\[
+                 a_p(x)e_p\big(b_p(x)/\sigma\big).
+\]
+Its restriction to $E_p$ satisfies \eqref{eq:dgcut}. Indeed
+the left side there, for each $c$, is at most
+\[
+  \frac p{p-1}\sum_B
+      \left|\E_x\one_{E_p}(x)\one_{b_p(x)-cx=B}\,a_p(x)\right|^2
+                  \ll N^{-\delta}
+\]
+by orthogonality. Telescope to delete these remainders
+using Lemma~\ref{lem:dgcut}. At other primes in the tuple
+the local factors depend only on their first residues and
+on the tuple, as required.
+
+Put $k_{p,C,B}=\E_x\one_{D_{p,C,B}}(x)a_p(x)$.
+On a single piece we may then replace
+$\one_{D_{p,C,B}}a_p$ by $k_{p,C,B}$, leaving
+$e_p((4Cx+B)/\sigma)$ in place. In fact for a mean-zero
+one-bounded $g$ the function $g(x)e_p((4Cx+B)/\sigma)$
+has zero spectral mass at $c=4C$ in \eqref{eq:dgcut}
+and at most $1/(p-1)$ on average at any other $c$.
+This follows by the bijection
+$\sigma\mapsto(c-4C)/\sigma$ and Parseval. For the sum
+of the centered differences over all pieces use Cauchy--Schwarz
+over at most $2N^\delta$ terms. The spectral mass is
+$O(N^{2\delta}/p)\ll N^{-\delta}$ and the resulting
+sum of differences is bounded by two since the pieces
+are disjoint. Thus the same lemma, with another telescoping,
+proves this simultaneous replacement with a power saving.
+
+Consequently the entire scalar test is reduced to local factors
+\begin{equation}\label{eq:dgscalar}
+       \sum_C e_p(4Cx/\sigma) K_{p,C}(\sigma),
+ \quad K_{p,C}(\sigma)=\sum_B k_{p,C,B} e_p(B/\sigma),
+ \quad \sum_{C,B}|k_{p,C,B}|\le1 .
+\end{equation}
+Here $K_{p,C}$ is real by reflection. If
+$\rho_{p,C}=\sum_B|D_{p,C,B}|/p$ then
+$|K_{p,C}|\le\rho_{p,C}$ and $\sum_C\rho_{p,C}\le1$.
+
+\subsection*{Identifying a single rational}
+
+Expand the slopes $C$ in \eqref{eq:dgscalar}, ordering the
+at most $2N^\delta$ choices at each prime arbitrarily.
+For each fixed tuple of indices in this ordering the proof
+of \eqref{eq:cbsmall} applies with $A_p=C$ at the corresponding
+position. Indeed in a trace with distinguished position
+$d$, each of the other ordered prime positions has the
+same slope at all four corners. The coefficients $K_{p,C}$
+are scalar functions of the tuple of modulus at most one,
+so can be included in the scalar weights of that proof.
+As there, partition nonconstant choices by the first
+position whose omission still leaves a nonconstant choice.
+The error after summing the index tuples is
+\[
+       O_l\big((2N^\delta)^l N^{-\eta/8}\nu\big)=o_N(\nu).
+\]
+Only tuples where \emph{all} positions use the same rational
+$u=a/b$, $|a|,b\le N^{10\eta}$, remain.
+
+Select the rational of greatest mass
+$\sum_{p\in\mathscr B}w_p\rho_{p,u}/p$,
+using the slope $C=u\bmod p$ and zero mass when absent.
+Distinct allowed rationals give distinct residues at every
+band prime. The estimate \eqref{eq:cbother} and its
+nonnegative-weight version apply to all the other choices.
+Indeed replace class indicators by $\rho_{p,u}$ in the
+first $k_0$ prime positions of that proof, bounding the
+remaining factors by one. Summation over $u$ of the products
+of these $k_0$ weights is bounded by one for each tuple,
+and the total of the prime masses is at most $1+o_N(1)$.
+These are the only properties of the disjoint classes used
+in the majorant estimate.
+
+For the selected $u$, every local slope term agrees with
+the constant array $A_p=u\bmod p$, with scalar coefficients
+$K_{p,u}(\sigma)$. The argument giving \eqref{eq:cbrange}
+is again unaffected by these bounded tuple weights.
+We may therefore assume \eqref{eq:cbrange} unless the
+selected term is negligible. In particular $b=N^{o(1)}$,
+$|u|=N^{o(1)}$. It remains to remove the nonzero intercepts
+$B$ in $K_{p,u}(\sigma)$.
+
+
+\subsection*{A scalar estimate in the inverse of the cofactor}
+
+Write $K_p=K_{p,u}$ for the retained rational, with
+$k_p=k_{p,u,0}$. We prove the following estimate after
+the common slope has been removed. In this estimate
+$G\in[0,1]$ is a sum of products of one-bounded row
+functions with uniformly summable coefficients as in
+\eqref{eq:cbfinal}. On the good paired progressions,
+\begin{equation}\label{eq:dgcofactor}
+ \left|\E G
+   \sum_{p_1\cdots p_l=t}
+       \left(\prod_i w_{p_i}\right)
+       \left(\prod_i K_{p_i}(2rt/p_i)-\prod_i k_{p_i}\right)
+ \right|
+     \le \Lambda_Q\big(O(l^{-1/2})\E G+o_N(1)\big).
+\end{equation}
+Use squarefree products throughout. The constant in $O(l^{-1/2})$
+is absolute for large $l$.
+
+First consider a nonempty set of at most $l/100$ positions
+where the local factors are linear combinations of
+$e_p(B/\sigma)$, $B\ne0$, of coefficient absolute sum at
+most one. Suppose the other positions have scalar weights
+of modulus at most one depending only on their own prime.
+We claim a power saving in the normalized average against
+arbitrary one-bounded rows. By Fourier inversion on the sum
+index and Parseval on the rows, it suffices to prove a power
+saving relative to $X$ in the corresponding scalar sums
+over $t\in\mathcal T$, with twist $e(\lambda t)$ for
+arbitrary real $\lambda$. Indeed $X/H=N^{o(1)}$ and the
+progression restriction can be inserted by orthogonality
+modulo $Q$.
+
+Let $P$ be the product in the indicated positions and $v$
+the remaining product. Upon combining the indicated
+exponentials we get
+\[
+  e_P(c\bar v),\qquad (c,P)=1 .
+\]
+Here $e_P(z)=e(z/P)$ on integer representatives and the
+bar denotes inversion modulo $P$. For each $P$ the sum
+of absolute coefficients over all $c$ is bounded by a
+constant depending only on $l$, and independent of $v$.
+The remaining weights sum to a function $B(v)\ll_l1$.
+In a block $P\in[D,2D)$ we have
+$N^{1/(2l)}/2\le D\le N^{3/200}$.
+Cauchy--Schwarz in $v\asymp X/D$ removes $B(v)$. In the
+resulting square, terms with equal $P$ contribute
+$O_l(X^2/D)$, including the outer Cauchy--Schwarz factor.
+For distinct $P,P'$ the inner sum on an interval is
+\[
+ \sum_{(v,PP')=1}
+     e(\lambda(P-P')v)e_P(c\bar v)e_{P'}(-c'\bar v).
+\]
+The periodic part, extended by zero on nonunits, has all
+normalized Fourier coefficients modulo $[P,P']$ bounded by
+$O(p^{-1/4})$ for a prime $p$ dividing just one of the
+products. This follows by the Chinese remainder theorem
+and the elementary bound
+\[
+ \left|\sum_{x\in\mathbb F_p^\times} e_p(a x+b/x)\right|
+                      \ll p^{3/4}\qquad (b\ne0).
+\]
+In fact the fourth moment summed over $a,b\in\mathbb F_p$
+equals $p^2$ times the number of solutions to
+$x+y=z+w$, $1/x+1/y=1/z+1/w$ in nonzero residues.
+There are $O(p^2)$ solutions by treating the zero sum
+separately and otherwise recovering the product. Each
+indicated sum occurs at least $p-1$ times by scaling.
+
+Thus geometric summation of the completed series bounds
+the inner sum by
+$O(p^{-1/4}(X/D+D^2\log(2D)))$. Since
+$p\ge N^{1/(2l)}$, this is a power saving over $X/D$.
+The claim follows on summing the outer terms and the
+dyadic blocks. In particular a bounded absolute sum of
+row-product coefficients is harmless.
+
+
+Set $k_*=2\lfloor l/200\rfloor$ and write
+\[
+ K_p(\sigma)=k_p+\beta_p H_p(\sigma),
+ \qquad \beta_p=\sum_{B\ne0}|k_{p,u,B}|,
+ \qquad |k_p|+\beta_p\le1 .
+\]
+By reflection $H_p$ is a convex combination of
+$\cos(2\pi(\gamma+\iota_p(B/\sigma)))$ with $B\ne0$.
+Take $H_p=0$ if $\beta_p=0$. Expand the product. Terms
+with between one and $k_*-1$ nonconstant positions are
+covered by the preceding power saving. The total absolute
+contribution at each tuple of all terms with at least
+$k_*$ such positions is bounded, before the prime weights,
+by
+\[
+       \frac1{k_*}\sum_{i=1}^l
+                      |H_{p_i}(2rt/p_i)|^{k_*}.
+\]
+Indeed use the arithmetic--geometric mean on the chosen
+positions and sum the absolute coefficient products,
+whose total is at most one. Jensen's inequality bounds
+each power by the corresponding convex combination of
+$k_*$th powers of cosines. The constant term of any such
+power is $2^{-k_*}\binom{k_*}{k_*/2}\ll k_*^{-1/2}$
+and the other terms are covered by the one-position estimate,
+since $p>k_*$. As $G\ge0$, the positive-weight estimate
+for $W_1$ bounds the resulting average by
+\[
+ O(l k_*^{-3/2})\Lambda_Q\E G+o_N(\Lambda_Q).
+\]
+This proves \eqref{eq:dgcofactor}.
+
+\begin{theorem}\label{thm:dgreturn}
+Theorem~\ref{thm:cbconstant} holds with the general local
+terms \eqref{eq:dglocal} throughout the band.
+\end{theorem}
+
+\begin{proof}
+Run the proof of Theorem~\ref{thm:cbconstant} using the
+single rational selected above for each retained Fourier
+test $h$. Use a separate small tolerance in that proof,
+independent of our exponent $\delta$. The choice of rational
+is independent of the small hit list, and all the good-list
+conditions can be intersected over finitely many tests.
+Use $a_p=k_{p,u,0}\in[-1,1]$ in Lemma~\ref{lem:cbrelative}.
+The local expansions and removal of other rational choices
+apply to the same row weights $G e(h\cdot V_z)$ in that
+proof. For the selected slope use \eqref{eq:cbcorrection}
+and the restricted cell there to remove its exponential,
+together with the modified small-prime phase. The factors
+left over are precisely $K_{p,u}(2rt/p)$, bounded by one,
+so the tolerance error relative to $\E\Omega G$ is
+unchanged. Apply \eqref{eq:dgcofactor} in place of
+\eqref{eq:bsremove} and then use \eqref{eq:cbmodelcut}
+as before. The only additional error inside the parentheses
+of \eqref{eq:cbfinal} is $O(l^{-1/2})$, which tends to zero.
+Thus the same finite Fourier truncation proves return.
+\end{proof}
 
 \end{document}

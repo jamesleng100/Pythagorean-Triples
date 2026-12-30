@@ -1,0 +1,169 @@
+% Verification worker, 2026-12-30 14:42 UTC.
+% Follows thin-primes.tex Section 8 and squares-shear-{band,density,return}.
+\section{Adding constant arrays on a prime interval}
+\label{sec:cbconstant}
+
+We allow the functions in Theorem~\ref{thm:shearband} to carry
+a further term. This term can depend on the entire sum $m+n$
+even though it uses only a constant label.
+
+\begin{theorem}\label{thm:cbconstant}
+In Theorem~\ref{thm:shearband} one may take the contribution
+at a prime $p\in\mathscr B$ to be
+\[
+      \theta_p(m\bmod p)+2\iota_p(c_p(m,n)A_p),\qquad
+                         A_p\in\mathbb F_p^k.
+\]
+The constants $A_p$ are arbitrary and may depend on $N,j$.
+In particular, without the odd functions, the original arrays
+may be constant on $C$ at each prime of the band, with no
+relation among those constants. Outside the band all arrays
+are unrestricted.
+\end{theorem}
+
+Use the counterexample sequence, weights $w_p$ and notation
+of Section~\ref{sec:shearband}. We take $l\ge 24$ fixed.
+On paired progressions write
+\[
+ m=m_0+2rQi,\quad n=n_0+2rQh,\qquad
+ t=(m+n)/(2r)=t_0+Q(i+h),\qquad H=X/(jQ),\quad X=N/r .
+\]
+Both lengths are $H/2+O(1)$ and $(t_0,Q)=1$.
+We consider a fixed scalar Fourier test. Write $A_p$ also
+for the scalar label at this test and $f_p(m\bmod p)$ for
+the exponential of the scalar odd part. Take $t$ squarefree,
+and let $T_t\bmod t$ agree with $A_p$ at each $p\mid t$.
+Then the scalar band exponential is
+\begin{equation}\label{eq:cbphase}
+   e\!\left(\frac{(m-n)\bar r T_t}{t}\right)
+                         \prod_{p\mid t}f_p(m\bmod p),
+\end{equation}
+where the bar on an integer means inverse in the indicated
+modulus. For $p\mid m,n$ the constant term also agrees with
+this formula, since $m-n=0\bmod p$. Repeated primes cost
+$o_N(1)$ in the normalized tests. For instance among the
+at most $O(H)$ possible sums $t$ on the paired progressions,
+the number divisible by a band prime square is
+$O_l(H N^{-1/(2l)}+N^{3/(2l)})$. Here and below the phase
+can always be tested against arbitrary one-bounded row
+weights $a(m)b(n)$.
+
+\subsection*{A trace bound at a fixed cofactor}
+
+Single out any prime position and write $t=dv$, with $d$
+the prime in that position. For a fixed squarefree product
+$v$ of the other $l-1$ primes set
+\[
+ D=X/v,\qquad M=D/(jQ)=H/v,\qquad
+                 \nu=\frac{Q}{\varphi(Q)L},\quad L=\log N.
+\]
+Only $D\in[N^{1/(2l)}/2,N^{3/(2l)}]$ can contribute.
+Take any subset of the primes $d$ in the band with
+$d\nmid v$, $D\le d\le(1+1/j)D$ and $dv=t_0\bmod Q$.
+Use additional scalar weights of modulus at most two.
+Let $Z_v$ be the unnormalized sum of \eqref{eq:cbphase}
+times these scalar and row weights over all $i,h$ with
+$t=dv$ for one of these $d$. For a quadruple of these primes
+write $\Delta u_d=u_{d_1}-u_{d_2}-u_{d_3}+u_{d_4}$ and
+$P=d_1d_2d_3d_4$. Then
+\begin{equation}\label{eq:cbtrace}
+ \left|\frac{Z_v}{H M\nu}\right|^4
+   \ll \frac1{M^3\nu^4}
+    \sum_{d_1+d_4=d_2+d_3}
+     \min\!\left(1,\frac{P}
+          {H\|4Q(T_v/v)\Delta(P/d)\|_{\mathbb T}}\right).
+\end{equation}
+At zero the minimum is interpreted as one.
+
+Indeed the matrix of the weighted phase, before insertion
+of the two row functions, splits into blocks by $i\bmod v$,
+since each such residue forces $h\bmod v$. With $K$ one
+block its bilinear sum is $O(M\|K\|_{\rm op})$.
+Use H\"older across the $v$ blocks and
+$\|K\|_{\rm op}^4\le\operatorname{tr}((KK^*)^2)$, where
+the trace is of the square. This bounds $|Z_v|^4$ by
+$O(v^3 M^4)$ times the sum of those traces. In the expansion
+all four sums $d_i v$ fix the four indices up to increasing
+both first indices and decreasing both second indices by
+the same integer. After summing the traces over all blocks
+this integer ranges in an interval of length $O(H)$.
+The $v$-prime functions cancel on the two first indices.
+The remaining $f_{d_i}$ form a product periodic modulo $P$.
+The exponential along the interval has frequency
+$4Q\Delta(T_{dv}/(dv))$, since the step of $m-n$ is $4rQ$.
+Multiplied by $P$, this frequency equals
+$4Q(T_v/v)\Delta(P/d)$ modulo one. Summing geometrically
+on the $P$ progressions gives \eqref{eq:cbtrace}, as
+$P=o(H)$ and $H=Mv$.
+
+\subsection*{A common rational label}
+
+Set $\eta=1/(10^5 l)$. Give a band prime $p$ the label
+$u=a/b$ if $A_p=a/b\bmod p$ for integers
+\[
+     (a,b)=1,\qquad |a|,\,b\le N^{10\eta},\qquad b>0.
+\]
+There is at most one such rational since
+$2N^{20\eta}<p$. A tuple is called constant if every prime
+in it has the same rational label. Primes with no rational
+label cannot form a constant tuple.
+
+We claim that the contribution from all other tuples to the
+$W_1$-weighted paired progression average of
+\eqref{eq:cbphase} is $o_N(\nu)$, uniformly in the row
+tests. First suppose that
+\begin{equation}\label{eq:cbsize}
+                         |Z_v|>N^{-\eta/8}H M\nu.
+\end{equation}
+By \eqref{eq:cbtrace}, at least $D^3N^{-\eta}$ quadruples
+of distinct primes then satisfy
+\begin{equation}\label{eq:cbsmall}
+       \|\beta B\|_{\mathbb T}\ll N^\eta D^4/H,\qquad
+       \beta=4Q T_v/v,\qquad B=\Delta(P/d).
+\end{equation}
+Indeed the other summands after increasing the implied
+constant are $O(N^{-\eta})$ each, $D/M=N^{o(1)}$,
+$\nu^{-1}=N^{o(1)}$, and coincidences cost $O(D^2)$.
+Up to sign,
+\[
+                 B=(d_1+d_4)(d_1-d_2)(d_1-d_3).
+\]
+These three linear forms determine the quadruple. Each
+nonzero integer $B$ of size $O(D^3)$ occurs $N^{o(1)}$
+times at most, by the divisor bound. This bound follows
+also by estimating the factors $e+1$ in the divisor function
+by $p^{\epsilon e}$ at sufficiently large primes and
+$O_\epsilon(p^{\epsilon e})$ at the finitely many others.
+
+Thus \eqref{eq:cbsmall} holds at a set of at least
+$D^3 N^{-2\eta}$ distinct integers $B$. Two have difference
+$0<h\le N^{3\eta}$, so with $\omega=N^\eta D^4/H$ we
+have $\|h\beta\|_{\mathbb T}\ll\omega$. As
+$D^3\omega=o(1)$, multiplication of this closest-to-zero
+representative by any of the $B$ makes no wrap around
+the circle. Choose $|B|\gg D^3N^{-2\eta}$ from the set.
+The bound $\|hB\beta\|_{\mathbb T}\ll h\omega$ gives
+\[
+      v\|h\beta\|_{\mathbb T}
+          \ll N^{6\eta}vD/H\le N^{7\eta}.
+\]
+Consequently $4Qh T_v$ equals an integer of absolute
+value at most $N^{7\eta}$ modulo $v$, and
+$4Qh\le N^{4\eta}$. All prime factors of $v$ have a
+common rational label.
+
+For a tuple which is not constant, omission of at least one
+prime position leaves a nonconstant tuple, since $l\ge3$.
+Partition these tuples by the first such position. For each
+fixed ordered choice of the other primes, membership in
+that part imposes just a subset restriction on $d$, and
+\eqref{eq:cbsize} fails. This proves the claim on summing
+over $v$, using
+\[
+      \sum_{p_2,\ldots,p_l\in\mathscr B} \frac1v
+              =\left(\sum_{p\in\mathscr B}\frac1p\right)^{l-1}
+                   \ll_l 1
+\]
+and $M=H/v$. All weights $w_p$ are bounded by $3/2$.
+The claim also holds if arbitrary subsets of the tuples
+are taken.

@@ -1,0 +1,96 @@
+% Verification worker, 2026-12-30 14:44 UTC. Follows 214.
+\subsection*{Discarding all but one rational class}
+
+Select a rational class $\mathcal A$ of maximal mass
+$\sum_{p\in\mathcal A} w_p/p$ on the band. If none exists
+all nonconstant terms have already been treated. We claim
+that for arbitrary one-bounded rows $a(m),b(n)$ the total
+absolute cost of tuples constant in any other rational
+class, in the paired progression average, is at most
+\begin{equation}\label{eq:cbother}
+      \Lambda_Q\left(
+          O(\sqrt l\,2^{-\lfloor l/10\rfloor})
+                \E |a|\,\E |b|+o_N(1)\right)
+\end{equation}
+on good lists. An absolute constant suffices in the big O
+for all sufficiently large $l$. The factor involving the
+two averages will allow subsequent restrictions to small
+subsets of the rows.
+
+Put $k_0=\lfloor l/10\rfloor$, $h=l-k_0$. Retain the first
+$k_0$ ordered primes with product $P$ in one of these
+other classes, and allow arbitrary band primes at the
+remaining positions. We can restrict the first primes to
+be distinct. Given $P\mid t$, the indices $i,h'$ of the
+two rows satisfy one relation $i+h'=b_P\bmod P$,
+since $(P,Q)=1$. Fix their individual residues modulo $P$.
+On the shortened progressions the remaining product $t/P$
+has step $Q$, a unit class modulo $Q$ and scale $X/P$.
+The proof of \eqref{eq:bandspair} with the positive weights
+of Section~\ref{sec:shearband} gives the conditional
+average of the remaining product weight against $|a|,|b|$
+as the product of their conditional means times
+\[
+       \frac{l Q}{\varphi(Q)L}
+       \one_{I_*}^{*h}\big(l\log(X/P)/L-h\big)
+\]
+up to an additive $o_N(\Lambda_Q)$ uniformly in $P$
+and these residues. To check the uniformity, the good-box
+estimate \eqref{eq:bandssieve} is unchanged, and
+\eqref{eq:bsclass} for positive weights uses $h$ factors
+with the same $x_p$ coordinate. The convolution is
+continuous, uniformly on the entire real line. The minor
+arc estimate in \eqref{eq:bandscut} still has both variables
+at least a fixed positive power of $N$, since
+$P\le N^{3/20}$ and the separated prime is at most
+$N^{3/(2l)}$. Hence the same additive estimate and Parseval
+argument apply. The displayed main coefficient is at most
+$\Lambda_Q/c_l^*$ since $\|\one_{I_*}^{*h}\|_\infty\le1$.
+
+After averaging the residues, it remains to bound
+$\sum_P w(P)\E |a b|\one_{P\mid t}$, where $w(P)$ counts
+the retained representations weighted by the $w_p$.
+The total cost of the additive errors just incurred is
+$o_N(\Lambda_Q)$, since
+$\sum_P w(P)\Pr(P\mid t)\ll_l 1$. We have
+\begin{equation}\label{eq:cbfew}
+ \sum_P w(P)\E |a b|\one_{P\mid t}
+       =\left(\sum_P\frac{w(P)}P\right)
+                          \E|a|\,\E|b|+o_N(1).
+\end{equation}
+Indeed expand the relation on $i+h'$ in additive
+characters modulo $P$. A nonzero frequency with reduced
+denominator $d$ has total absolute coefficient at most
+$\sum_{d\mid P}w(P)/P\ll_l 1/d=o_N(1)$ by summing the
+remaining primes and using $d\ge N^{1/(2l)}$. The row
+Fourier coefficients have bounded sum of squares over the
+distinct frequencies: the separation is at least
+$N^{-3/10}$, the number is $O(N^{3/10})$ and the row
+lengths are $N^{1-o(1)}$, so the Gram matrix estimate
+from \eqref{eq:bandsglobal} applies. This proves
+\eqref{eq:cbfew} by Cauchy--Schwarz.
+
+The total mass of the primes is $1+o_N(1)$ by the weights
+$w_p=l\log p/L$ and Mertens' estimate. Thus each other
+class has mass at most $(1+o_N(1))/2$. The sum
+$\sum_P w(P)/P$ is bounded by the sum of their
+$k_0$-th powers, at most $2^{1-k_0}+o_N(1)$.
+Since $c_l^*\gg l^{-1/2}$ this proves \eqref{eq:cbother}.
+
+
+We record a consequence for nonnegative weights $G(m,n)$
+bounded by one that are sums of products of one-bounded
+row functions with uniformly summable coefficients.
+The same bound \eqref{eq:cbother} holds with
+$\E G$ in place of $\E|a|\,\E|b|$, when $G$ is used on
+the left. Indeed first majorize by requiring only
+the first $k_0$ primes to lie in one of the other classes.
+Keep the convolution factor in the displayed main
+coefficient inside $w(P)$ in \eqref{eq:cbfew}; it lies
+in $[0,1]$. With that change the computation gives an
+equality up to $o_N(\Lambda_Q)$ for every one-bounded
+row product, without taking absolute values, with the
+same nonnegative main multiplier for each product.
+Sum these equalities and use nonnegativity of $G$ and
+the same upper bound for the multiplier.
+

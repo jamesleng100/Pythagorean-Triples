@@ -1,0 +1,164 @@
+% Verification worker, 2026-12-30 14:46 UTC. Follows 216.
+\subsection*{Removing the rational terms and obtaining return}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cbconstant}]
+Choose the bump $\phi$ supported on $U$ and the finite
+frequency set $\mathcal H$ as in the proof of
+Theorem~\ref{thm:shearband}, with Fourier mass one,
+constant coefficient $c_0>0$ and omitted mass at most
+$c_0/4$. Take $l$ even and sufficiently large in terms
+of this choice. For each $h\in\mathcal H$ use the scalar
+label $h\cdot A_p$ and the prime functions
+$f_p(t)=e(h\cdot\theta_p(t))$. Apply the preceding
+estimates to that test.
+
+At this frequency the nonconstant tuples are negligible,
+and \eqref{eq:cbother} controls all but the largest
+rational class $\mathcal A_h$, selected before the list.
+Pass to subsequences at the finitely many frequencies.
+Unless the remaining class is empty or has negligible
+contribution by (i), call the frequency retained and write
+$u_h=a/b$ for the label in (ii). We need only handle the
+contribution from tuples all in $\mathcal A_h$ at those
+frequencies. Intersect the finitely many good-list events
+used above and below.
+
+For a retained frequency, write $V_{z,h}'$ for the
+small-prime array phase at $j<p\le z$ with scalar arrays
+$h\cdot F_p-u_h\bmod p$, well defined since $b$ has
+no prime factor larger than $j$ for large $j$.
+With $\xi=(m-n)/(m+n)$, the Chinese remainder theorem
+gives, whenever $t$ is squarefree with all prime factors
+in the selected class,
+\begin{equation}\label{eq:cbcorrection}
+ e(h\cdot V_z)\ e\!\left(\frac{(m-n)\bar r T_t}{t}\right)
+  = e(V_{z,h}')\
+      e\!\left(2u_h\xi-\frac{a(m-n)\overline{(m+n)/2}}b\right).
+\end{equation}
+Indeed split $a(m-n)/(brt)$ modulo one over the coprime
+factors $b,r,t$. The $r$ part equals the difference of
+the two small-prime phases. When using this formula on
+the full paired progressions, use the prescribed hit
+list only for both small-prime phases.
+
+We can restrict $C$ to a cell $C'$ of relative grid
+size bounded below independently of $N$, so that on
+$C'\times C'$ the last exponential in \eqref{eq:cbcorrection}
+is within any fixed $\delta>0$ of one simultaneously in
+the retained frequencies. To see this, choose a fixed
+integer $K_1$ so that all the denominators $b$ divide
+$(K_1 J_0)^3$, by \eqref{eq:cbrange}. Split the rows
+into classes modulo $2K_1 J_0$. On a class with representative
+$x_0$, the integer $x_0$ is a unit modulo $b$ since
+$x_0=1\bmod j!$. Modulo $b$ we have
+\[
+ (m-n)\overline{(m+n)/2}=D(m)-D(n),\qquad
+ D(m)=\bar x_0(m-x_0)-\bar x_0^2 (m-x_0)^2/2 .
+\]
+The division by two is integral before reduction. This
+follows by retaining the first two terms in the inverse
+of $x_0+(m+n-2x_0)/2$ since the next term, multiplied
+by $m-n$, is divisible by $(K_1 J_0)^3$.
+
+Also split the rows into $K_2$ nearly equal subintervals
+of the grid interval. On each,
+\[
+   |2u_h\xi-u_h(\log m-\log n)|
+           \ll |u_h|\,|\xi|^3\ll C_1/K_2^3 .
+\]
+Take $K_2$ sufficiently large. Partition also according
+to sufficiently short arcs containing the row values
+$e(u_h\log m-aD(m)/b)$ for the retained frequencies.
+The number of parts stays bounded along the subsequence.
+Choose the part capturing the most of $C$. This proves
+the assertion.
+
+For each retained $h$, apply Lemma~\ref{lem:cbrelative}
+to the real weights
+\[
+        a_p=\one_{\mathcal A_h}(p)\E_{x\in\mathbb F_p} f_p(x).
+\]
+These are real by oddness. Write $A_h^*,\chi_h$ for the
+resulting numbers and characters. As in the proof of
+Theorem~\ref{thm:shearband}, adjoin auxiliary small-prime
+phases $Z_h$ such that $e(Z_h)=\chi_h(r)+o_N(1)$ in
+$L^1$ in the independent experiment.
+
+Choose a continuous bump $\rho$ supported near zero in
+the variables $(V_{z,h}', Z_h)_{h\ \mathrm{retained}}$,
+with absolutely summable Fourier coefficients, values in
+$[0,1]$ and positive near zero. On its support require
+$|e(V_{z,h}')-1|\le\delta$ and $\|Z_h\|_{\mathbb T}<1/10$.
+Take $\rho=1$ if the list is empty. Set
+\[
+ G=\one_{C'}(m)\one_{C'}(n)\rho,\qquad
+ M_G=\E_{\rm ind} G .
+\]
+By the small-prime theorem and Lemma~\ref{lem:thinmodel}
+as in the proof of Theorem~\ref{thm:shearband},
+$\liminf M_G>0$. Also
+$\E_{\rm ind}G\chi_h(r)=M_G+o_N(1)$. The lower bound for
+$M_G$ may depend on $l$ and on the chosen subsequence.
+For each fixed pair of prescribed progressions $G$ is a
+sum of products of one-bounded row functions with uniformly
+summable coefficients, by Fourier expansion. The same is
+true upon multiplication by $e(h\cdot V_z)$.
+
+
+Use the positive weight $\Omega$ of the proof of
+Theorem~\ref{thm:shearband} with the common good lists,
+and its normalization
+$\kappa_N'=(l c_l^*/L)\prod_{p\le z}(1-1/p)^{-1}$.
+Let $V$ denote the full summed phase. We obtain
+\begin{align}
+   \E\Omega G/\kappa_N'&=M_G+o_N(1),\notag\\
+   \Re\E\Omega G e(h\cdot V)/\kappa_N'
+       &\ge-\big(2\delta+\epsilon_l+
+          O(\sqrt l\,2^{-\lfloor l/10\rfloor})\big)M_G-o_N(1)
+                                    \quad (h\in\mathcal H).
+                                          \label{eq:cbfinal}
+\end{align}
+To check this, use the comparison of paired progressions
+with independent lists in \eqref{eq:bandstransfer}.
+A multiplier $\Lambda_Q$ on each progression gives the
+common factor $\kappa_N'$ after this comparison.
+The positive weights give the first line. In the second,
+the nonconstant tuples and the case (i) cost $o_N(1)$
+after normalization, by expansion in row products.
+Apply the nonnegative version of \eqref{eq:cbother}
+with $G$ on each pair of progressions. This accounts
+for its error relative to $M_G$.
+
+For a retained frequency with all primes in $\mathcal A_h$,
+use \eqref{eq:cbcorrection}. The last exponential and
+$e(V_{z,h}')$ can be dropped at a total cost at most
+$2\delta\,\E\Omega G$ before normalization. We are left
+with $G$ times the odd factors on the selected primes.
+Apply \eqref{eq:bsremove} with the prime functions
+$\one_{\mathcal A_h}(p)f_p$, then
+\eqref{eq:cbmodelcut} by Fourier inversion and Parseval
+as in \eqref{eq:bandspair}. The row expansions justify
+both replacements with a total $o_N(1)$ normalized error.
+The resulting average uses $G\Lambda_Q B(v)$. Since
+$G\ge0$, \eqref{eq:cbmodelpoint} replaces $B(v)$ by
+$A_h^*\chi_h(r)$ with normalized error at most
+$\epsilon_l M_G+o_N(1)$. The remaining contribution is
+$A_h^*M_G+o_N(1)$, nonnegative in the limit.
+This proves \eqref{eq:cbfinal}.
+
+Take $\delta$ small and $l$ sufficiently large that the
+parenthesized expression in \eqref{eq:cbfinal} is less than
+$c_0/4$. The omitted Fourier mass costs at most
+$(c_0/4)\E\Omega G$. Consequently
+$\E\Omega G\phi(V)/\kappa_N'\ge(c_0/2)M_G-o_N(1)$.
+Since $\Omega$ is bounded in terms of $l$ and
+$\kappa_N'\asymp_l1/s$, this contradicts the assumed
+return probability $o(1/s)$.
+\end{proof}
+
+As in Section~\ref{sec:primebands}, the conclusion persists
+if the formulas on the band are allowed errors on sets of
+rows of total $1/p$-weighted mass tending to zero. Use the
+same estimate there on the discarded mass. The positive
+prime weights increase that bound by at most $(3/2)^l$.
+

@@ -1,0 +1,145 @@
+% Verification worker, 2026-12-30 14:44 UTC. Follows 215.
+\subsection*{A relative form of the estimate for real prime weights}
+
+In applying Lemma~\ref{lem:bsreal} we may have to make
+very small, fixed restrictions on the rows. We need an
+error relative to the mass on the restricted rows.
+
+\begin{lemma}\label{lem:cbrelative}
+Use the notation of Lemma~\ref{lem:bsreal} for any given
+real weights $a_p\in[-1,1]$. On each good pair of
+progressions there is a function $B(v)$ for $b+Qv$ in
+$\mathcal T$, satisfying
+\begin{align}
+ |B(v)-A_*\chi_*(r)|&\le \epsilon_l+o_N(1),
+                                      \label{eq:cbmodelpoint}\\
+ \sup_\theta\left|\sum_{v:\ b+Qv\in\mathcal T}
+   \big(W_a(b+Qv)-\Lambda_Q B(v)\big)e(\theta v)\right|
+                                   &=o_N(H\Lambda_Q) .
+                                      \label{eq:cbmodelcut}
+\end{align}
+Here $\epsilon_l\to0$ through even $l$ and the estimates
+are uniform in the progressions. One can restrict to
+further good-list events of independent probability
+$1-o_N(1)$.
+\end{lemma}
+
+\begin{proof}
+Apply the proof of Lemma~\ref{lem:bsreal} up through
+\eqref{eq:bsclass} and the discussion of the exceptional
+character. Discard the lists specified before
+\eqref{eq:bscut}. Choose $R_0\to\infty$ so slowly that
+$R_0<j$ and
+\[
+        D_0=\operatorname{lcm}(1,\ldots,R_0)\le L .
+\]
+Put $P_0=QD_0$, $M_0=Q^2D_0$, and
+$y(x)=l\log x/L-l$. Every $b+Qv$ is a unit modulo $M_0$.
+Let $K$ be the nonnegative real-line kernel with
+$\widehat K(\tau)=(1-|\tau|/L^6)_+$, the rescaled square
+of the sinc function of integral one. Use the model
+\[
+   B(v)=\frac1{c_l^*}\sum_{\chi\bmod M_0}
+          \overline{\chi(b+Qv)}
+     (g_\chi^{*l}*K)\big(y(b+Qv)\big).
+\]
+The box functions here and below use the same boxes as
+in \eqref{eq:bsclass}. For each modulus in that formula
+we have
+\begin{equation}\label{eq:cbfour}
+     \sum_\chi\int_\R|\widehat g_\chi(\tau)|^l\,d\tau
+         \le\sum_\chi\|g_\chi\|_2^2\le 2 .
+\end{equation}
+
+In particular the contribution of all but the exceptional
+character to the numerator is bounded in modulus by
+$2(9/10)^{l-2}$, also with the additional Fourier cutoff.
+For the exceptional character the same cosine estimate
+as in \eqref{eq:bspositive} bounds the integral over
+$|\tau|\ge1$ by $(9/10)^{l-2}$. On $|\tau|<1$ we may
+remove the cutoff and replace the argument by zero with
+error $o_N(1)$. An exceptional conductor not dividing
+$J_0$ is absent from $M_0$ on these lists. Otherwise
+its character on $b+Qv$ is $\chi_*(r)$. Thus the proof
+of \eqref{eq:bspositive} gives \eqref{eq:cbmodelpoint}.
+
+For \eqref{eq:cbmodelcut} choose $\theta_0=a'/(Qd)$,
+$\lambda=\theta-\theta_0$ as in \eqref{eq:bscut}, with
+$d\le X/(Q^2 L^{24})$. First note that on any residue
+class of $v$ modulo $P_0$ the model uses a function of
+$x=b+Qv$ bounded by $O_l(1)$, of total variation
+$O_l(L^6)$, by \eqref{eq:cbfour} and the cutoff.
+If $d>L^{24}$ then $\|P_0\theta\|_{\mathbb T}\ge1/(2d)$,
+since $d>D_0$, $(a',d)=1$ and
+$|P_0\lambda|\le2D_0 Q^2 L^{24}/(dX)=o(1/d)$.
+Partial summation bounds the model sum without $\Lambda_Q$
+by $O_l(P_0 d L^6)=o_N(H)$. The estimate for the actual
+weight follows by the minor arc proof of \eqref{eq:bscut}.
+This same geometric bound for the model applies if
+$d\le L^{24}$ but $d\nmid D_0$.
+
+For $d\le L^{24}$ the actual-weight sum divided by
+$H\Lambda_Q$ equals
+\begin{equation}\label{eq:cbmajor}
+ \frac1{c_l^*}\sum_{\chi\bmod Q^2d}\mathcal R_\chi
+        \frac jX\int_{\mathcal T}
+        g_\chi^{*l}(y(x))e(\lambda(x-b)/Q)\,dx+o_N(1),
+\end{equation}
+where $\mathcal R_\chi$ is the mean of
+$e(\theta_0 v)\overline{\chi(b+Qv)}$ over $v\bmod Qd$
+with $b+Qv$ a unit modulo $Q^2d$. This is
+\eqref{eq:bsclass} with the same partial summation
+as in \eqref{eq:bscut}.
+
+
+Uniformly in the character,
+$|\mathcal R_\chi|^2\le4^{\omega(d)}/d$, where $\omega(d)$
+counts distinct prime divisors. Indeed in the square take
+the second unit to be $(b+Qv)(1+Qw)$, with $w\bmod Qd$
+uniform subject to $1+Qw$ being a unit. This produces the
+independent second unit in the same fibre. The character
+quotient depends only on $w$. The part of the phase
+depending on $v$ is $e(\pm a' wv/d)$. Average first in
+$v$ and then bound in absolute value inside the $w$
+average. At $p^e\Vert d$ with $p\mid Q$ the local bound
+is $p^{-e}$ by orthogonality. If $p\nmid Q$, one residue
+modulo $p$ is excluded on each side. The inner mean is
+zero unless $p^{e-1}\mid w$, and has modulus $1/(p-1)$
+when $p^e\nmid w$ in that case. Together with $p^e\mid w$
+this costs at most $4p^{-e}$, since here $p>j$.
+The bound follows by the Chinese remainder theorem.
+Thus if $d\nmid D_0$, then $d>R_0$, so
+\eqref{eq:cbfour} makes \eqref{eq:cbmajor} $o_N(1)$.
+
+It remains to compare when $d\mid D_0$. On the model
+side split $v$ into classes modulo $P_0$ and replace
+each sum by an integral. The normalized error is
+$O_l(P_0(1+L^{24}+L^6)/H)=o_N(1)$ by the variation
+estimate above. In these integrals the character
+coefficients are the averages of
+$e(\theta_0 v)\overline{\chi(b+Qv)}$ over $v\bmod P_0$.
+Only characters induced from $Q^2d$ survive, since
+$e(\theta_0 v)$ is constant on each fibre of reduction
+from $M_0$ to $Q^2d$ and each fibre above $b\bmod Q$
+is complete. The surviving box functions are identical
+to those in \eqref{eq:cbmajor}. Thus the model gives
+the same expression, with $g_\chi^{*l}*K$ in place of
+$g_\chi^{*l}$.
+
+Finally the effect of this smoothing in the integrals is
+$o_N(1)$ uniformly in $\lambda$. Expand by real Fourier
+inversion. At $|\tau|\le L^4$ the multiplier differs
+from one by at most $L^{-2}$. At larger frequencies use
+\[
+ \frac jX\left|\int_{\mathcal T}
+   e\big(\tau y(x)+\lambda(x-b)/Q\big)\,dx\right|
+                       \ll_l j\sqrt{L/|\tau|}=o_N(1).
+\]
+Indeed the derivative is monotone with rate of change
+comparable to $|\tau|/(L X^2)$. Remove the interval
+where its magnitude is less than the square root of
+this quantity, then integrate by parts on the remaining
+intervals. Now \eqref{eq:cbfour} proves the assertion,
+completing \eqref{eq:cbmodelcut}.
+\end{proof}
+

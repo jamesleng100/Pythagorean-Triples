@@ -1,0 +1,124 @@
+% Verification worker, 2026-12-30 14:42 UTC. Follows 213.
+\subsection*{An upper bound for the four prime variables}
+
+The quadruples in \eqref{eq:cbtrace} number $O_l(M^3\nu^4)$.
+In this estimate a restriction
+\[
+       |d_1-d_i|\le\epsilon D/j\qquad(i=2\text{ or }3)
+\]
+gives an additional factor $O(\epsilon)$ for fixed
+$0<\epsilon<1$. Alternatively, imposing a linear congruence
+modulo a prime power $g\le N^{10\eta}$ in the three free
+progression indices gives a factor $O(1/g)$, provided one
+coefficient is a unit.
+
+Here are details. Write $d_i=d_0+Q n_i$ with a unit $d_0$
+and $n_4=n_2+n_3-n_1$. The first three indices run over
+intervals of length $M+O(1)$. Drop the interval restriction
+on the fourth. For the proximity bound partition into
+intervals of comparable length $\epsilon M$, retaining only
+$O(\epsilon^{-2})$ boxes. In the congruence case split into
+at most $g^2$ residue triples modulo $g$. Thus we use a box
+of three independent progressions with lengths comparable
+to $M$, $\epsilon M$ or $M/g$.
+
+For a prime $p\ge7$ not dividing $Qg$ (take $g=1$ without
+a congruence), the density $\beta_p$ of a zero of at least
+one of the four forms modulo $p$ is $4/p+O(p^{-2})$ by
+pairwise independence. For squarefree products $d$ of
+these primes the corresponding simultaneous density is
+$\beta_d=\prod_{p\mid d}\beta_p$. Its actual probability
+on the box differs from $\beta_d$ by $O(d/M_*)$, where
+$M_*$ is the shortest progression length, by counting
+residues. Put $Z=M^{1/100}$,
+$h_d=\prod_{p\mid d}\beta_p/(1-\beta_p)$ and
+$G=\sum_{d\le Z}h_d$, using only the indicated squarefree
+products, including one. Apply the upper sieve weight
+\[
+   \left(\sum_{\substack{d\le Z\\ d\mid d_1d_2d_3d_4}}
+                    \lambda_d\right)^2,\qquad
+   \lambda_d=\frac{\mu(d)}{\beta_d G}
+                     \sum_{\substack{s\le Z\\ d\mid s}} h_s ,
+\]
+where $\mu$ here is the M\"obius function. This equals one
+on the prime tuples since $D>Z$. The independent expectation
+is $1/G$. In fact
+\[
+    \sum_{d,e}\lambda_d\lambda_e\beta_{[d,e]}
+       =\sum_s h_s^{-1}
+                 \left(\sum_{s\mid d}\beta_d\lambda_d\right)^2
+       =1/G,
+\]
+using $\beta_{(d,e)}^{-1}=\sum_{s\mid(d,e)}h_s^{-1}$ and
+M\"obius inversion. Since $|\lambda_d|\le d$, the actual
+expectation differs by $O(Z^6/M_*)$, negligible here.
+
+Finally $G\gg (\log M)^4(\varphi(Q)/Q)^4$. Indeed take the
+Euler product of $(1-\beta_p)^{-1}$ up to $Z^c$ for a
+sufficiently small absolute $c>0$. Its normalized expansion
+selects primes independently with probabilities $\beta_p$,
+so the expected log of the product of selected primes is
+at most $(4c+o(1))\log Z$ by Mertens' estimate. At least
+half its mass survives the cutoff at $Z$. The stated lower
+bound follows from Mertens' product formula, omitting
+divisors of $Q$, at most one more prime at $g$ and the
+fixed small primes. Since $\log M\asymp_l L$, these are the
+claimed upper bounds.
+
+\subsection*{The allowable size of a common rational}
+
+Consider any one specified rational label $u=a/b$, depending
+on the grid but independent of the list, and the contribution
+where all prime positions have this label. After passing to
+a subsequence one of the following holds.
+\begin{enumerate}[label=(\roman*)]
+\item Its weighted test against any one-bounded rows is
+$o_N(\nu)$ uniformly on paired progressions, apart from a set
+of independent lists of probability $o_N(1)$.
+\item There is a constant $C_1$ such that
+\begin{equation}\label{eq:cbrange}
+            |u|\le C_1 j^3,\qquad b/(b,J_0^3)\le C_1 .
+\end{equation}
+\end{enumerate}
+
+To prove this, if $b$ has a prime factor $p>j$, fix one
+such factor and discard lists with $p\mid r$, at cost
+at most $1/p$. If (i) fails on the remaining lists, we
+may take a subsequence of paired progressions and cofactors
+with $|Z_v|\gg H M\nu$ by the summation over $v$ above.
+By \eqref{eq:cbtrace} and the upper sieve bound, at least
+$\gg M^3\nu^4$ quadruples satisfy
+\begin{equation}\label{eq:cbsharp}
+                   \|4Q(T_v/v)B\|_{\mathbb T}
+                                      \ll D^4/H .
+\end{equation}
+The constants now depend on the lower bound for the test.
+Write $bT_v=a+k v$, so $(b,k)=1$. The part
+$4Qu B/v$ has absolute value $o(1/b)$, using
+$|u|,b\le N^{10\eta}$ and $D^4/X\le N^{6/l-1+o(1)}$.
+Also $D^4/H=o(1/b)$. Hence \eqref{eq:cbsharp} implies
+\[
+       b\mid 4Q B,\qquad |4Qu B/v|\ll D^4/H .
+\]
+We can choose a quadruple with
+$|d_1-d_i|\gg D/j$ for both $i=2,3$ by the proximity
+estimate. Then $|B|\gg D^3/j^2$, giving $|u|\ll j^3$.
+
+For divisibility, all the selected quadruples satisfy
+\[
+  b/(b,4Q^3)\ \mid\
+        (d_1+d_4)(n_1-n_2)(n_1-n_3).
+\]
+If the left side is unbounded, pass to a subsequence
+with a prime power divisor $p^e\to\infty$.
+One factor on the right must be divisible by
+$g=p^{\lceil e/3\rceil}$. For the last two factors the
+congruence estimate of the sieve applies. For the first
+it also applies if $p\nmid Q$, since $d_1+d_4=d_2+d_3$.
+When $p\mid Q$ the first factor is a unit at odd $p$,
+and has valuation exactly one at two for large $j$.
+This contradicts the selected count as $g\to\infty$.
+Thus $b/(b,4Q^3)$ is bounded. The discarded-list convention
+rules out a prime $p>j$ in $b$ on this subsequence.
+Now $(r,b)=1$, proving \eqref{eq:cbrange}.
+
