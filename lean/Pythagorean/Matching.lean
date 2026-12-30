@@ -52,7 +52,9 @@ theorem mean_missed (h : Matching a b) (s : Finset J) (t : ℝ) :
     mean t (missed a b s) = (1 - t^2)^s.card * mean t (fun _ : Sample I => 1) := by
   classical
   induction s using Finset.induction_on with
-  | empty => simp [missed]
+  | empty =>
+    rw [show missed a b ∅ = (fun _ => 1) from funext fun _ => Finset.prod_empty]
+    simp
   | @insert j s hj ih =>
     have ha : ∀ i ∈ s, i ≠ j := fun i hi he => hj (he ▸ hi)
     let f := missed a b s

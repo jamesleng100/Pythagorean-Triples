@@ -345,3 +345,15 @@ run_cmd do
 #print axioms Pythagorean.Recovery.ProjectiveAction.translate_equation
 #print axioms Pythagorean.Recovery.ProjectiveAction.rows_at
 #print axioms Pythagorean.partitionRegular_of_fields
+#print axioms Pythagorean.Recovery.not_rare_lower
+#print axioms Pythagorean.Recovery.uniformOnFibres.large
+#print axioms Pythagorean.Recovery.UniformQuotients.slices
+#print axioms Pythagorean.Recovery.finite_characters
+#print axioms Pythagorean.Recovery.ProjectiveAction.eval_injective
+#print axioms Pythagorean.Recovery.ProjectiveAction.card_image
+#print axioms Pythagorean.Recovery.ProjectiveAction.lower
+#print axioms Pythagorean.Recovery.ProjectiveAction.rare
+#print axioms Pythagorean.Recovery.ProjectiveAction.infinite_quotient
+#print axioms Pythagorean.Recovery.ProjectiveAction.line_isotropic
+#print axioms Pythagorean.Recovery.ProjectiveAction.line_infinite
+#print axioms Pythagorean.Recovery.ProjectiveAction.line_coset

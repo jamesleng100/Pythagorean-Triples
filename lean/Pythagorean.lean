@@ -144,3 +144,8 @@ import Pythagorean.LocalRank
 import Pythagorean.ProjectiveAction
 import Pythagorean.ProjectiveRows
 import Pythagorean.FieldCriterion
+import Pythagorean.FibreSpread
+import Pythagorean.CharacterCount
+import Pythagorean.DimensionComparison
+import Pythagorean.Isotropic
+import Pythagorean.LineOrbit
