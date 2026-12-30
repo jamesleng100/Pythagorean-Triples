@@ -1,0 +1,135 @@
+% 2026-12-30. A weighted rectangle.
+\section{Cancellation with unrestricted labels on the observed primes}
+
+Retain \eqref{eq:cythin}. A measurable perturbation supported
+on $\mathcal P$ has the form
+\[
+       \zeta(x)(q)=\sum_{p\in\mathcal P}
+                         \{q B_p(x)\}_p,\qquad B_p(x)\in\Z_p .
+\]
+There is no independence assumption, and the functions may
+be defined on any dilation extension. In particular they can
+use all the solenoid coordinates.
+
+\begin{theorem}\label{thm:cycancel}
+In \eqref{eq:dicarrylabel}, suppose some
+$\xi_i=\pi(A_i)$ lies outside $E(\mathcal P)$. Then
+\[
+   \E_{m,n}w_{m,n}\int a_m(x)b_n(x)
+                         e(V_{m,n}(\eta+\zeta))\,d\mu(x)
+                   \longrightarrow0
+\]
+in successive limits, uniformly for one-bounded sample
+weights $w_{m,n}$ and row functions $a_m,b_n$. We may also
+add any fixed measurable $E_1$-valued term.
+\end{theorem}
+
+\begin{proof}
+Use \eqref{eq:digood} and invariance to discard an $E_1$
+term in successive mean, as in [F]. For the given grid
+record $I=\{p\in\mathscr P:p\mid m+n\}$ and the residues
+of both rows modulo $Q$. We may omit larger primes in
+$\mathcal P$ in the perturbation, at cost $o(1)$ for fixed
+$j$ by the choice of $z$ and counting. We may assume
+$Q\le Q_0$ with a suitable $Q_0=N^{o(1)}$ for the actual
+and independent lists. For the former this follows by the
+same first moment, using $O_j(1/p)$ for a hit. Discard
+samples with $p\mid m,n$ or $p^2\mid m+n$ at a hit, at a
+cost tending to zero in successive limits. Indeed at fixed
+$j$ count up to $2\sqrt N$ for squares and use
+$\sum_{p>j}(1/p+1/|I_{N,j}|)^2$ up to $4N$ for the other
+condition. On every remaining class the perturbation phase
+on the samples with precisely these hits is a product of
+row functions. At $p\in I$, the residue of $pu$ is already
+fixed. No prime through $j$ in $\mathcal P$ divides the sum.
+
+For each legal pair of residues, take $m,n$ independently
+uniform on the corresponding two progressions in the grid.
+Use the weight $w(s)=W(s)/d$ at $s=m+n$ to impose the exact
+hit list. The main phase is now that of the carries in
+Section 1, with modified row and sample weights. It suffices
+to show that the mean over independent lists $I$ of the
+supremum over the two legal residues of the absolute weighted
+average tends to zero, restricting always to $Q\le Q_0$.
+Indeed each pair of residues before the sieve has original
+weight $(1+o(1))\prod_{p\in I}p^{-4}$, uniformly. There
+are at most $\prod_{p\in I}p^3$ choices, since the sum
+vanishes modulo each $p\in I$. Multiplying by $d$ gives
+at most $(1+o(1))d\prod_{p\in I}1/p$, the required list
+probability up to uniform relative error.
+
+Use the rectangle argument of Section 1 on the two progressions,
+keeping the four weights $w$. Write
+$m_0=m,m_1=m',n_0=n,n_1=n'$ for the independent draws,
+$\E_{\rm rect}$ for their average and $w_{ab}=w(m_a+n_b)$.
+Fix the column $\xi$ outside $E(\mathcal P)$. The fourth
+power is bounded by
+\begin{equation}\label{eq:cyrect}
+  \E_{\rm rect}\prod_{a,b=0,1} w_{ab}\,
+  \min\left(1,\frac{D_0}{2m
+   \|2D_0\xi(1/(m+n)-1/(m+n'))\|_{\mathbb T}}\right),
+\end{equation}
+where $D_0$ is as in Section 1. The sieve does not involve
+the random solenoid coordinates. Cauchy--Schwarz removes the
+two row functions before integration in those coordinates.
+
+
+Here are the needed uniform bounds for \eqref{eq:cyrect}.
+The total mass with the four weights is $O(1)$ by the sieve
+of Section 2. For any fixed bipartite graph of at most six
+edges, with independent draws at its vertices from the
+respective progressions, the mean of the product of weights
+is $O(1)$ for $j$ sufficiently large. Indeed for $e$ edges
+the local avoidance probability is $1-e/p+O(1/p^2)$ by
+pairwise independence, so dividing by $(1-1/p)^e$ costs a
+bounded product.
+
+The gcds used to define $D_0$ are tight with these weights.
+For clarity, consider any two distinct draws and an integer
+$h\le N^{1/10}$ forced to divide both. If $(h,Q)>1$ this
+is impossible by legality of the residues. Otherwise
+the restriction costs $O(1/h^2)$ before putting in the
+weights. On the restricted progressions apply the same sieve,
+omitting the primes of $h$. This gives the weighted upper
+bound
+\[
+              O\left(h^{-2}\prod_{p\mid h}(1-1/p)^{-4}\right)
+                        \ll h^{-3/2}.
+\]
+For the last inequality bound each factor by $\sqrt p$ at
+large primes and absorb the remaining finite product.
+For $N^{1/10}<h\le2N$ coprime to $Q$ the unweighted
+probability is at most $O_j((1/h+Q/N)^2)$. Sum this and use
+the trivial upper bound $d^{-4}$ on the weight to obtain
+$o(1)$. Thus the pairwise gcds, and hence $D_0$, are tight.
+
+To bound the weighted probability of an event $E$ on the
+three variables $m,n,n'$ put
+$K(n,n')=\E_{m'}w_{10}w_{11}$. Cauchy--Schwarz gives
+\[
+ \left(\E_{\rm rect}\one_E\prod w_{ab}\right)^2
+     \le\big(\E_{m,n,n'}\one_E w_{00}w_{01}\big)
+                   \E_{n,n'} K(n,n')^3 .
+\]
+The last factor is bounded by the six-edge estimate. For
+fixed $D\ge1$ take
+\[
+ E=\{\|2D\xi(1/(m+n))-2D\xi(1/(m+n'))\|_{\mathbb T}
+                                              \le C/N\}.
+\]
+Fix $m,n'$ and average $\one_E w_{00}$ over $n$. The sum
+$m+n$ runs through a subinterval of $[1,4N]$ in one class
+modulo $Q$, of relative length bounded below in terms of $j$.
+Thus the result is at most $O_j(1)$ times the supremum in
+Lemma~\ref{lem:cyarc} for $2D\xi$. The remaining weight
+$w_{01}$ has bounded mean. By the lemma and
+Cauchy--Schwarz the four-weight probability tends to zero
+on average over the lists, uniformly in the residues.
+Use this for the finite list $D\le B$. Outside the union of
+these events and $D_0>B$, the minimum in \eqref{eq:cyrect}
+is at most $B/(2C)$. Take $B$ large and then $C$ large.
+This proves the required bound by taking fourth roots and
+averaging. The exceptional samples at the beginning have
+vanishing successive probability, as claimed.
+\end{proof}
+

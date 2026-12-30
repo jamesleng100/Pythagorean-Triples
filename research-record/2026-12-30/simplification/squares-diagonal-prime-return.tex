@@ -1,0 +1,204 @@
+% Simplification worker, 2026-12-30 13:55 UTC.
+% Follows squares-diagonal-prime-tails.tex.
+\section{The prime-supported cocycle return}
+\label{sec:ditailreturn}
+
+Here is the extension of Theorem~\ref{thm:dimon} to
+$\ell_{ij,p}\in\Z[1/p]$, with the log integrability
+assumptions at infinity and at each corresponding prime
+as in Section~\ref{sec:ditails}. In this generality we allow
+a dilation extension of $W$ by further Haar coordinates. The
+conclusion for two conditional overlaps remains unchanged.
+
+\begin{theorem}\label{thm:ditailreturn}
+Under the relaxed hypotheses just stated, $W$ has a dilation
+extension over $Z$ carrying an affine action extending that
+of $Z$ with the diagonal return \eqref{eq:diret} for every
+finite measurable colouring.
+\end{theorem}
+
+\subsection*{The remaining prime phases}
+
+We first give a cancellation estimate for coefficients in
+$E_1$ in the normalized model of Section~\ref{sec:ditails}.
+Write $\xi_i=\pi(A_i)$ and subtract diagonal rationals from
+the $A_i$ to arrange $A_{i,p}\in p\Z_p$ outside a sparse set.
+Here and below a sparse set of primes has finite reciprocal
+sum. Outside a finite set containing $2$, all $A_{i,p}$
+are integral. For these primes set
+\[
+       D_p(y)=\sum_i A_{i,p}\ell_{p,i}(y)\pmod{\Z_p}
+            =\sum_i A_{i,p}\big(r_{p,i}(y)
+                           -p r_{p,i}(S_p y)\big).
+\]
+The subscript $i$ in the residues now denotes vector coordinate.
+These are functions of the $p$ lists only. Under dilation by
+a $p$-unit $d$ the function $D_p$ changes to $d^{-1}D_p$.
+The event that the set of $p$ with $D_p(y)\ne0$ is sparse
+is therefore dilation invariant. Work on either invariant
+part, assuming it has positive measure.
+
+On the grids $I_{N,j}$ for large $j$, define a circle-valued
+phase in additive notation by
+\begin{equation}\label{eq:ditailres}
+ B_{m,n}=
+    -\sum_{\substack{p>j,\ p\Vert m\\p\nmid n}}
+        \frac{2D_p(y)}{m+n}
+    +\sum_{\substack{p>j,\ p\Vert n\\p\nmid m}}
+        \frac{2D_p(y)}{m+n}.
+\end{equation}
+Divide the residues by the indicated units in
+$\Q_p/\Z_p$ before taking their circle values.
+On the sparse part $B_{m,n}=0$ except on vanishing
+successive probability. Indeed at each fixed grid the
+limiting upper probability for a row to contain any prime
+in the given tail is at most the reciprocal sum of that
+tail, by summing $1/p+O_j(1/N)$ up to $2N$ and using
+$\#\{p\le2N\}=o(N)$. Integrate the bounded probability
+bounds and send $j$ to infinity.
+
+On the nonsparse part $e(B_{m,n})$ has vanishing successive
+mean against arbitrary one-bounded sample weights and row
+weights on any extension. For the proof use the rectangle
+estimate of Theorem~\ref{thm:dicarry} again, now averaging
+over independent unit multipliers on the prime lists.
+For each fixed $j$ a uniform $m$ almost surely in the limit
+contains a prime $p>j$ with $D_p(y)\ne0$. More precisely
+this has probability tending to one. Fix $y$, use the
+Chinese remainder theorem for finite sublists and then use
+bounded convergence. Except on probability tending to zero
+in successive limits, every $p>j$ dividing $m$ does so only
+once and avoids $m',n,n',n-n'$. For the squares use the
+bound from Section~\ref{sec:diangular}. For a common divisor
+with any of the four expressions the limiting cost at a
+fixed $p$ is $1/p^2$ and for fixed $j$ one has the summable
+bound $O_j(1/p^2)$ by conditioning on one index at a time.
+
+For any such prime its coefficient in the rectangle is
+$\pm2(n-n')/((m+n)(m+n'))$, a $p$-unit. The modulus of
+the average over the $p$-unit multipliers is at most
+$1/(p-1)$ there. The test for the existence of such a
+prime is invariant under the multipliers. Thus the mean
+absolute rectangle integral tends to zero, proving the claim.
+
+We compare this with the full phase
+\begin{equation}\label{eq:ditailfull}
+                 \sum_i\xi_i\left(
+                   \frac{2(\ell_{m,i}-\ell_{n,i})}{m+n}
+                                   \right).
+\end{equation}
+For any $\epsilon>0$ there is a countable partition of $Y$
+such that when $S_m y,S_n y$ belong to a fixed common cell,
+\eqref{eq:ditailfull} differs from \eqref{eq:ditailres} by
+at most $\epsilon$ modulo one outside an exceptional set
+of vanishing successive probability. The same statement
+holds if some primes in \eqref{eq:ditailres} are omitted
+from a fixed sparse set.
+
+Indeed at infinity the unweighted rational argument in
+\eqref{eq:ditailfull} has vector value
+$-2(m t(S_m y)-n t(S_n y))/(m+n)$. Partition the bounded
+real vectors $t$ into sufficiently small cells and use
+$m/n\to1$. At $2$ and the finitely many nonintegral
+coefficient primes partition the $b_p$ values into bounded
+small balls. Use the same formula with $b_p$ in place
+of $t$ and $m,n\to1$ at these primes to kill their terms
+exactly for each fixed cell. At the other $p\le j$ all
+$\ell_m,\ell_n$ and $1/(m+n)$ are integral. For $p>j$
+discard divisibility of $m n(m+n)$ by a sparse exceptional
+prime, squares of such large primes in any one form and
+simultaneous divisibility of two forms. These cost vanishing
+successive probability by the same bounds. If $p\mid m+n$
+the numerator is integral at $p$ and the coefficients
+are in $p\Z_p$, giving zero. If $p\Vert m$ then
+$\ell_m=\ell_p+p\,\ell_{m/p}\circ S_p$ and the second term
+is integral at $p$; the analogous calculation holds for $n$.
+This gives exactly \eqref{eq:ditailres}.
+
+\subsection*{The affine extension}
+
+For each circle coordinate of $W$ adjoin to $Y$ an independent
+Haar coordinate $\beta_i\in L$ with action
+\[
+       \beta_i(S_d y')=
+             d^{-1}\Big(\beta_i(y')+
+                          \sum_j\ell_{ij,d}(y)\xi_j\Big),
+\]
+where $y'$ is the enlarged base point. These are probability
+preserving maps with the dilation law by the cocycle identity.
+Make translations fix the enlarged base and act on the
+$i$-th circle coordinate by adding $\beta_i(y')(q)$ at
+time $q$. This gives the affine action as in the proof
+of Theorem~\ref{thm:dimon}. Its translation labels on the
+fibres are generated by the $\beta_i$ and rational multiples
+of the fixed elements $\xi_j$.
+
+Take any finite list of labels and a return set of positive
+measure on any dilation extension. Use the nonnegative
+Fourier cutoff and finite truncation of
+Theorem~\ref{thm:dicarry}. For each resulting combination
+write the label as $\eta_0+\beta$, with $\eta_0$ fixed
+and $\beta$ an integral combination of the new coordinates.
+Write $\ell_d$ for the corresponding $k$-component vector
+of combined exponents. We have
+\begin{align}
+ V_{m,n}(\eta_0+\beta)
+   &=2\eta_0(u)+\beta(S_n y')(1)-\beta(S_m y')(1)\notag\\
+   &\quad+\sum_i\xi_i\left(
+            \frac{2(\ell_{m,i}-\ell_{n,i})}{m+n}\right).
+                                           \label{eq:ditailphase}
+\end{align}
+This uses $m\beta(S_m y')-\beta(y')=\sum_i\ell_{m,i}\xi_i$.
+If no exponents occur, the last line is zero.
+
+For every combination refine by its invariant parts from
+Section~\ref{sec:ditails}, and choose its unimodular coordinates,
+transforming the coefficients by the inverse transpose.
+Refine all these countable partitions together and work on
+one invariant part meeting the prescribed return set in
+positive measure. The stated Haar and profile laws continue
+to hold on any such invariant refinement by their proofs.
+Normalizing the real transfers changes each original cocycle
+to $\ell_d-a+d\,a\circ S_d$. Restrict the return set to a
+positive-measure subcell where each of the finitely many
+integer corrections $a$ is fixed. When both row points
+belong to this cell the resulting correction to the last
+line of \eqref{eq:ditailphase} is a fixed character evaluated
+at $2u$, so absorb it into $\eta_0$. The final coordinates
+with diagonal rational transfers can likewise be removed
+by restricting to cells where those countably valued
+transfers are fixed. Indeed for transfer value $b_0$ on
+both rows their difference of exponents is $(n-m)b_0$.
+
+There remain the first $s$ coordinates of the strengthened
+carry law. If a coefficient lies outside $E_1$, the integral
+of this Fourier term against the two return indicators
+vanishes in successive limits by Corollary~\ref{cor:ditailrect}
+and its strengthening. The first line of
+\eqref{eq:ditailphase} only gives sample and row weights.
+Otherwise apply the comparison with \eqref{eq:ditailres}.
+Choose the sparse or nonsparse invariant part simultaneously
+for all such combinations before the subcell restrictions.
+Refine the subcell by the finitely many countable partitions
+in the comparison, keeping positive measure. The error in
+each exponential contributes at most $2\pi\epsilon$ times
+the probability of the two row returns plus $o(1)$.
+On a nonsparse part the residual term vanishes by the
+rectangle estimate just proved. On a sparse part it can be
+omitted. Only the first line of \eqref{eq:ditailphase}
+then remains. It gives a vanishing integral when the
+adjusted $\eta_0$ is outside $E_1$ by \eqref{eq:dibad},
+and a nonnegative squared modulus up to vanishing error
+otherwise by \eqref{eq:digood}.
+
+Take $\epsilon$ small in terms of the fixed Fourier sum
+and its positive constant coefficient before choosing the
+comparison cells. As in Theorem~\ref{thm:dicarry}, the
+constant contribution dominates all errors and the Fourier
+tail, giving \eqref{eq:dicell} on every extension. Apply
+Theorem~\ref{thm:dilocal} to finish
+Theorem~\ref{thm:ditailreturn}.\hfill$\square$
+
+The proof uses only an extension with the original
+$Z$ translations. Thus the conditional overlap consequence
+of Section~\ref{sec:dimon} holds without any change.

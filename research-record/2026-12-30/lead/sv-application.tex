@@ -1,0 +1,168 @@
+% 2026-12-30. Reciprocal phases on sieved cubes.
+\section{Reciprocal powers}
+
+Write $\mathbb T=\R/\Z$ and $\xi\in\widehat{(\Q,+)}$ additively.
+Use $c\in[0,1)$ and $a\in\widehat\Z$ such that
+\[
+       \xi(1/n)=(c+a_n)/n\bmod1,\qquad a_n=a\bmod n .
+\]
+These data are obtained by restricting first to $1$, then
+to $1/n$ for each $n$. For $b\ge1$ let $E_b(\mathcal P)$
+consist of characters admitting a rational $r$ with
+\[
+   a_{p^b}\equiv r\bmod p^b
+          \quad(p\notin\mathcal P\text{ except on a set of
+                    finite reciprocal sum}).
+\]
+Ignore denominator primes. In particular $E_b=E_b(\emptyset)$
+in the notation of \hs. As there, these are rational subspaces.
+Put $\alpha(t)=\xi(1/t^b)$.
+
+\begin{theorem}\label{thm:svrecip}
+Fix $b,J\ge1$, $k\ge2$ and $C>0$. For $z=M^{o(1)}\to\infty$,
+put
+\begin{equation}\label{eq:svrecip}
+ S_M=\frac1{M^{k+1}}\sum_{t,h}
+       \prod_{\omega}\nu_{J,z}(t_\omega)
+       \one_{\{\|\sum_{\omega}\epsilon_\omega\alpha(t_\omega)
+                                      \|_{\mathbb T}\le C M^{-b}\}},
+\end{equation}
+over integer cubes in $[M]$. If $\xi\notin E_b(\mathcal P)$
+then $S_M\to0$. Conversely, if $\xi\in E_b(\mathcal P)$ and
+\begin{equation}\label{eq:svtail}
+             \sum_{p\in\mathcal P,\ z<p\le M}1/p=o(1),
+\end{equation}
+then $\liminf S_M>0$.
+\end{theorem}
+
+\begin{proof}
+We give the details transferring the dilation argument in
+\hs, Lemma 3.2, since an agreement set here can have ordinary
+density zero. Suppose $S_M\gg1$ on a subsequence.
+For $f_M(t)=\lfloor M^b\{\alpha(t)\}\rfloor$, the alternating
+sum on every counted cube is within $C+2^k$ of $M^b$ times
+a bounded integer. Select one of the boundedly many values
+with a positive count. Lemma~\ref{lem:svsieve} verifies
+\eqref{eq:svapprox}, so Theorem~\ref{thm:svinv} gives
+\eqref{eq:svmodel} for $f_M$ on a set of positive $\nu$-mass.
+
+Apply [C], Lemma 3.1 and the coordinate formula (6) following
+it, with dilation one. We recall what is used. The group of
+polynomial curves through the identity carries the grading by
+powers of the argument. Its lattice consists of curves taking
+lattice values at all integers. Factoring the orbit gives a
+bounded smooth component polynomial in $t/M$, a component
+$\sigma_t h_M$ in a fixed rational graded subgroup with the
+equidistribution of Lemma~\ref{lem:svequid} on a fixed finite
+cover, and a component periodic modulo the original lattice.
+Fix one residue and one of the boundedly many final choices
+of lattice element in (6). The surviving set $A$ still has
+positive $\nu$-mass, and
+\[
+          f_M(t)=B_M(t/M,y_t)\quad(t\in A),\qquad
+          \exp y_t\in(\sigma_t h_M)\Lambda' ,
+\]
+where $\Lambda'$ is the lattice of the cover, $B_M$ is a
+polynomial of bounded degree and $y_t$ is in a fixed bounded
+logarithmic fundamental domain of null boundary. On the whole
+interval the law of $(t/M,y_t)$ under $\nu$ converges to a
+measure with density in these real coordinates by
+Lemma~\ref{lem:svequid}. A trivial group is allowed.
+
+For fixed $d\in\mathbb N$, $dt\le M$, one has
+\[
+  y_{dt}=W_{d,\lambda}(y_t),\qquad
+  W_{d,\lambda}(y)=\log((\sigma_d\exp y)\lambda)
+\]
+for one of finitely many $\lambda$. Indeed $\sigma_d$ sends
+the original curve lattice into itself, so $\lambda$ belongs
+to this discrete lattice and boundedness suffices. With
+weight one on the real variable and weight $i$ on grade $i$,
+the grade $i$ component equals $d^i y_i$ plus terms of lower
+weight by the group law.
+
+Suppose $\xi\notin E_b(\mathcal P)$. In particular primes
+outside $\mathcal P$ have divergent reciprocal sum. For a
+fixed finite set of such primes the count of its divisors
+of $t$ has limiting mean $L$ equal to their reciprocal sum
+and variance at most $L$ under $\nu$ by Lemma~\ref{lem:svsieve}.
+Choose $L$ large enough that the weighted integral of this
+count on $A$ exceeds two, with normalization $1/M$.
+For each such prime $d$, $\nu(dt)=\nu(t)$ when $dt\le M$.
+Changing variables therefore gives
+$\E_{t\in[M]}\nu(t)\sum_d\one_A(dt)>2$.
+Two fixed distinct primes $d,e$ satisfy $dt,et\in A$
+on a set of positive $\nu$-mass on a subsequence.
+
+Now $d^b\alpha(dt)=e^b\alpha(et)$ modulo one. Fix the two
+lattice choices and the bounded integer difference $\ell$
+on a further subset of positive mass. At $x=t/M$, $y=y_t$,
+\[
+ d^b B_M(dx,W_{d,\lambda}(y))-
+ e^b B_M(ex,W_{e,\lambda'}(y))-M^b\ell=O_{d,e,b}(1).
+\]
+All coefficients on the left are bounded. Otherwise divide
+by a diverging coefficient norm, pass to a nonzero polynomial
+limit, and apply the full weighted equidistribution to closed
+small sublevel sets. A nonzero polynomial has null zero set.
+The operator on $B_M$ is triangular by weight, with nonzero
+diagonal $d^{b+i}-e^{b+i}$ at weight $i$. On our fixed space
+of bounded weighted degree it is invertible. Thus
+$B_M=M^b\ell/(d^b-e^b)+O(1)$ coefficientwise. In particular
+for $q=d^b-e^b$ we have $\|q\alpha(t)\|\ll M^{-b}$ on $A$.
+
+It follows that $q a_{t^b}\equiv l\bmod t^b$ for a bounded
+integer $l$. Select one $l$ on positive mass. For $r=l/q$
+the primes outside $\mathcal P$ violating the defining
+congruence have divergent reciprocal sum. All these primes,
+apart from divisors of $q$, must be avoided by the selected
+integers. By Lemma~\ref{lem:svsieve} the limiting mass avoiding
+any fixed list of them is the product of their $1-1/p$.
+This is a contradiction.
+
+Conversely fix $r$ witnessing membership. With $a_p^{\rm loc}$
+the $p$-component of $a$, write by the Chinese remainder theorem
+\[
+       \alpha(t)=\frac{c+r}{t^b}
+            +\sum_p\left\{\frac{a_p^{\rm loc}-r}{t^b}\right\}_p
+                      \pmod1 ,
+\]
+where the braces denote the $p$-adic fractional part.
+On an interval of length $\gamma M$ inside $[M/2,M]$ the
+first term varies by at most $2^{-k}CM^{-b}$ for fixed small
+$\gamma>0$. On this interval discard integers divisible by
+a prime of $\mathcal P$ beyond $z$, by a sufficiently large
+exceptional prime outside $\mathcal P$, or by the square of
+any sufficiently large prime. The discarded $\nu$-mass can
+be made smaller than $\gamma/4$. Indeed for $p^a\le M^{1/2}$
+the mass of multiples is $O(1/p^a)$ by the single-form
+sieve on $[M/p^a]$ if $p$ is unsieved, and zero otherwise.
+For larger squares use $\nu\ll\log(3z)$ and the union
+bound. For primes above $M^{1/2}$ use the following
+additional observation. These primes need not be rare under
+the sieve solely by their ordinary reciprocal sum.
+
+Fix $\tau\in(0,1/2)$. Through $M^{1-\tau}$ the same
+single-form bound works for large $M$ at fixed $\tau$.
+For all primes $p>M^{1-\tau}$ together write $t=pa$.
+The prime number upper bound gives total mass
+\[
+         \ll\frac1{\log M}\sum_{a\le M^\tau}\frac{\nu(a)}a
+              \ll \tau .
+\]
+Indeed the Euler product up to $M^\tau$ for the last harmonic
+sum can omit all sieved primes, exactly cancelling their
+normalizing factors since $z\le M^\tau$. Use Mertens' estimate,
+then take $\tau$ small, and use \eqref{eq:svtail} and the
+summability of the other exceptional reciprocals.
+
+All remaining nontrivial local terms now lie at finitely many
+primes, including denominator primes and primes at most $J$.
+Discard high powers there at arbitrarily small additional cost
+and fix one residue class of positive mass modulo sufficiently
+high powers of those primes. The local terms are constant
+there. Thus every cube in the resulting set passes the test.
+The normalized weighted cube count in this set is bounded
+below by its positive mean to the power $2^k$ in the cyclic
+group, by the Gowers norm inequality. This proves the converse.
+\end{proof}

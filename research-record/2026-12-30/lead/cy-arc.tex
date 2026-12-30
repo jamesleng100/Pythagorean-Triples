@@ -1,0 +1,187 @@
+% 2026-12-30. Reciprocal phases conditional on a sieve.
+\section{Reciprocal phases after observing prime divisors}
+
+Fix a set $\mathcal P$ of odd primes with
+\begin{equation}\label{eq:cythin}
+  \sum_{p\in\mathcal P,\ p\le X}\frac{\log p}p=o(\log X).
+\end{equation}
+Let $E(\mathcal P)$ be the rational vector space obtained by
+allowing exceptions on $\mathcal P$ in the definition of
+$E_1$. Thus, writing $\xi(1/s)=(c+b_s)/s$ modulo one
+as in Lemma~\ref{lem:dicarryarc}, the condition is that
+$b_p$ agree with one rational modulo $p$ outside $\mathcal P$
+and a set of finite reciprocal sum. Write $b_p$ here for the
+residue of $b$ modulo $p$.
+
+Fix $j$ for this entire section. There exists a cutoff
+$z=N^{o(1)}$ tending to infinity with
+$\sum_{z<p\le4N,\ p\in\mathcal P}1/p=o(1)$, by
+\eqref{eq:cythin}. Write $\mathscr P=\mathcal P\cap(j,z]$.
+Take a random list $I\subset\mathscr P$ by independent
+inclusions of probabilities $1/p$, and put
+\[
+ Q=j!\prod_{p\in I}p^2,\qquad
+ W(s)=\prod_{p\in\mathscr P\setminus I}\one_{p\nmid s},
+ \qquad d=\prod_{p\in\mathscr P\setminus I}(1-1/p).
+\]
+The expectation of $\log Q$ is $o(\log N)$, so with probability
+$1-o(1)$ we can restrict to $Q\le Q_0=N^{o(1)}$ for a
+deterministic $Q_0$. For a residue $\rho$ modulo $Q$, let
+$\Pr_\rho$ be the uniform law on integers $s$ satisfying
+\[
+                    1\le s\le4N,\quad s\equiv\rho\bmod Q,
+                       \quad W(s)=1 .
+\]
+
+\begin{lemma}\label{lem:cyarc}
+For fixed $\xi\notin E(\mathcal P)$ and $C>0$,
+\[
+  \E_I\one_{\{Q\le Q_0\}}
+    \sup_{\rho\bmod Q,\ \alpha\in\mathbb T}
+        \Pr_\rho\{\|\xi(1/s)-\alpha\|_{\mathbb T}\le C/N\}=o(1).
+\]
+The supremum is over all residue classes $\rho$ modulo $Q$
+and all circle points $\alpha$.
+\end{lemma}
+
+\subsection*{Uniform sieving}
+
+We record explicitly the consequence of the sieve in [F],
+Lemma 1.2. In any progression of length at least $N^{1/5}$
+with no fixed obstruction, the average of $W$ is
+\[
+ (1+o(1))\prod_{\substack{p\in\mathscr P\setminus I\\
+                      p\nmid\text{step}}}(1-1/p).
+\]
+A fixed obstruction means that every term is divisible by
+one of the excluded primes. The same rule holds on any fixed
+number of progressions for sums at a fixed list of edges in
+a bipartite graph, using the product of the actual local
+avoidance probabilities. We use this version only with all
+steps invertible at the excluded primes. Indeed in the block
+inclusion-exclusion proof in [F] take $L$ fixed, so every
+modulus is at most $z^{O(L+1)}=N^{o(1)}$. Counting on
+progressions of the shorter length still gives total error
+$N^{-1/5+o(1)}$. The local probabilities of a prohibited
+equality are at most the number of edges divided by the prime.
+For a fixed number of edges and large $j$ the independent
+avoidance product is at least $\exp(-O(1+\log\log(3z)))$,
+by partial summation. This makes the error negligible even
+relatively. Increase $L$ after the limit. In particular
+$\Pr_\rho$ is well-defined for $Q\le Q_0$, and
+$d^{-1}\ll (\log(3N))^{O(1)}$.
+
+\subsection*{Proof of Lemma~\ref{lem:cyarc}}
+
+Suppose on some sequence a proportion at least $\delta>0$
+of lists with $Q\le Q_0$ admit a residue and a centre with
+arc probability at least $\delta$. All constants below may
+depend on $j,C,\delta$. We work first on any one such list.
+
+For each prime $q\le N^{1/10}$ outside $\mathcal P$ and
+not dividing $j!$ the probability of $q\mid s$ is
+$(1+o(1))/q$ under $\Pr_\rho$, uniformly. Two distinct
+such tests have joint probability $(1+o(1))/(qq')$.
+These assertions follow by uniform sieving, since the added
+moduli are coprime to $Q$ and the excluded primes.
+Consequently for any list of such primes of reciprocal
+sum $M$ the count has mean $(1+o(1))M$ and variance
+$O(M)+o(M^2)$. If an event of probability at least $\gamma$
+avoids every one, then $M\ll_\gamma1$.
+
+Take the primes outside $\mathcal P$ in
+$[N^\epsilon,N^{1/10}]$, with $\epsilon>0$ a sufficiently
+small fixed number. Their reciprocal sum is as large a
+constant as desired, by the prime number theorem and
+\eqref{eq:cythin}. By the variance estimate, for some such
+$q$ the conditional probability of the arc given $q\mid s$
+is at least $\delta/2$. Indeed on integrating the count
+against the arc indicator the main term is at least
+$(1+o(1))\delta M$ and the error is $O(\sqrt M)+o(M)$.
+
+Write $s=q(n_0+Q t)$ in the specified class, with $t$ running
+over an interval of length $H\asymp N/(qQ)$ before sieving.
+At an arc hit, multiplication of the arc inequality by $s/q$
+gives
+\begin{equation}\label{eq:cysmall}
+       \|\alpha(n_0+Qt)-(c+b_q)/q\|_{\mathbb T}\le4C/q ,
+\end{equation}
+because $b_s\equiv b_q\bmod q$. The conditional probability
+bound implies that this holds on at least a fixed positive
+fraction of the sieved $t$.
+
+We claim there is a bounded positive integer $k$ and an
+integer $a$ with
+\begin{equation}\label{eq:cymajor}
+                  |\alpha-a/(kQ)|\ll 1/N
+\end{equation}
+using a real lift of $\alpha$. By Dirichlet approximation
+take coprime $a,k$ with $k\le\sqrt H$ and
+$|\alpha Q-a/k|\le 2/(k\sqrt H)$. Partition the interval
+into blocks of lengths comparable to $\sqrt H$. In each
+block the drift over the rational phase is $O(1/k)$, so
+at most $O(1+k/q)$ classes modulo $k$ are possible in
+\eqref{eq:cysmall}. Without sieving this costs a proportion
+$O(1/k+1/q)$, giving $k\ll1/d$. Hence $k$ is at most a
+power of $\log N$ and only $O(1)$ classes occur in each block.
+The sieve on each such class has density at most
+\[
+          (1+o(1))d\prod_{p\mid k}(1-1/p)^{-1}
+                    \ll d\sqrt k ,
+\]
+using $p/(p-1)\le\sqrt p$ for $p\ge3$ and treating two
+separately. The lengths exceed $N^{1/5}$. The relative cost
+is now $O(1/\sqrt k)$, making $k$ bounded.
+
+Put $\Delta=|\alpha Q-a/k|$. If nonzero, in each residue
+modulo $k$ the drift condition selects at most
+$O(1+\Delta H)$ intervals of total length
+$O((1+\Delta H)/(q\Delta))$ in the real $t$ coordinate.
+Apply the sieve on intervals with at least $N^{1/5}$
+progression terms. All shorter pieces together cost at most
+$O((1+\sqrt H)N^{1/5})=o(dH)$ since $H\ge N^{4/5}$.
+The conditional proportion is thus
+$O(1/q+1/(q\Delta H))+o(1)$. This gives
+$\Delta\ll1/(qH)$, proving \eqref{eq:cymajor} also in this
+case.
+
+
+At any original arc hit (without the condition $q\mid s$)
+we now have
+\[
+                kQ b_s=h+a s+kQ s\,v,\qquad
+                       v\in\Z,\quad |h|\ll Q .
+\]
+Indeed multiply the arc estimate with \eqref{eq:cymajor}
+by $kQs$ and use $0\le c<1$. The integer $h$ is
+$-a\rho\bmod Q$, so it has only boundedly many possibilities.
+One of these works on a set of $\Pr_\rho$ probability
+bounded below. Such $s$ avoid every prime $p\le N^{1/10}$
+outside $\mathcal P$ and not dividing $j!k$ with
+$b_p\ne h/(kQ)\bmod p$. By the count estimate,
+\begin{equation}\label{eq:cyagreement}
+       \sum_{\substack{p\le N^{1/10},\ p\notin\mathcal P\\
+            p\nmid j!k,\ b_p\ne h/(kQ)\bmod p}}1/p=O(1).
+\end{equation}
+
+For every sufficiently large $N$ on this sequence the
+rational $h/(kQ)$ must be the same for \emph{all} the good
+lists, regardless of the choice of good residues and centres.
+Indeed take a second list. Choose a sufficiently small fixed
+$\epsilon'>0$ so that the primes outside $\mathcal P$ in
+$[N^{\epsilon'},N^{1/10}]$ have reciprocal sum larger than
+twice the bound in \eqref{eq:cyagreement}. The two rationals
+agree modulo some such prime. Their cross difference is an
+integer of absolute value $O(Q_0^2)=N^{o(1)}$, and so is zero.
+
+The common rational has bounded absolute value. It also has
+bounded reduced denominator. Indeed two independent good
+lists can be chosen with no common primes above a fixed
+threshold $B$, since $\sum_{p>B}p^{-2}<\delta^2$ for large
+enough $B$. The denominator divides the greatest common
+divisor of the two integers $kQ$, which is bounded in terms
+of $B,j$ and the bound for $k$. Pass to a subsequence with
+a single rational. Now \eqref{eq:cyagreement} puts
+$\xi\in E(\mathcal P)$, a contradiction.
+\hfill$\square$
+

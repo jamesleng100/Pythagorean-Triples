@@ -1,0 +1,232 @@
+% Verification worker, 2026-12-30 14:01 UTC.
+% Follows 201-scalar-sieve.tex and 202-scalar-concatenation.tex.
+\section{Grouping the prime divisors of a sum}
+\label{sec:fixedgroup}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fixedscalar}]
+Assume the absolute mean is at least $\delta>0$ along a
+sequence $N\to\infty$. Choose $z=N^{o(1)}$ tending to infinity
+with
+\[
+           \sum_{\substack{p\in\mathcal P\\z<p\le2N}}\frac1p=o(1).
+\]
+This follows by first taking $z=N^\epsilon$ for each fixed
+$\epsilon>0$. We may omit all larger primes at a cost $o(1)$
+by counting divisibilities of $m+n$. Put
+\[
+  d=\prod_{p\in\mathcal P,\ p\le z}(1-1/p),\qquad
+  \nu_0(t)=\nu_{1,z}(t).
+\]
+Write $m+n=Rt$, with $R$ the full part supported on
+$\mathcal P\cap[1,z]$, so that $d\nu_0(t)$ tests the
+required coprimality of $t$. On the possible $R$ use the
+probability law $\rho(R)=d/R$. Equivalently the exponents
+at the indicated primes are independent geometric variables,
+with $\Pr\{p^a\mid R\}=p^{-a}$. Under both this law and the
+original box sampling,
+\[
+          \E\log R\ll\sum_{p\in\mathcal P,\ p\le z}
+                       \frac{\log p}{p-1}=o(\log N).
+\]
+For box sampling use $\Pr(p^a\mid m+n)\le3/p^a$ whenever
+$p^a\le2N$. Thus $R\le R_0=N^{o(1)}$ outside sets of
+probability $o(1)$ for a suitable deterministic $R_0$.
+
+\subsection*{A full interval after two differences}
+
+For such $R$, put $T=N/R$. Separate $m=x+Ra$, $n=-x+Rb$
+with $0\le x<R$. Then $t=a+b$ and
+\[
+                    u=\frac{2a}{t}+\frac{2x}{Rt}-1 .
+\]
+The truncated average is the average under $\rho$ of
+\[
+  \E_{0\le x<R}\frac1{T^2}\sum_{a,b}
+        \nu_0(t)\ a_m b_n w_{Rt}\, e(\eta(u))\, L(m,n),
+\]
+up to the discarded samples. Here $m,n$ must be in $[1,N]$,
+and $L$ denotes the product of the corrections through $z$.
+This normalization follows from $\rho(R)=d/R$.
+Each such expression is $O(1)$ uniformly, since
+$\sum_{1\le t\le 2T}\nu_0(t)\ll T$ by the same single-form
+sieve count as in \eqref{eq:fixedlf}. For this count one may
+include the finitely many small primes by residue counting
+first. Hence a proportion $\gg_\delta1$ of the $R$ under
+$\rho$ admit a choice of $x$ giving absolute value
+$\gg_\delta1$ before averaging in $x$. We may also require
+\begin{equation}\label{eq:fixedRmass}
+                 \sum_{p\mid R}1/p\ll_\delta1
+\end{equation}
+since the expectation is bounded by $\sum_p1/p^2$.
+
+For such $R,x$, apply Cauchy--Schwarz in the two rows with
+increments $h,k$ divisible by $R$. To be explicit take $a,b$
+in a common integer interval of length comparable to $T$,
+a multiple of $R$, containing all the allowed values.
+Use zero extension for their range restrictions. Condition on
+$a,b$ modulo $R$, use the rectangular Cauchy--Schwarz bound
+on these two progressions, and average over the residue
+classes using Jensen's inequality. This produces the
+rectangular sum at $(a,b),(a+h,b),(a,b+k),(a+h,b+k)$ with
+normalizing factor comparable to $R^2/T^4$ and conjugation
+at opposite vertices. All four sums must pass the sieve.
+
+At each prime in $R$ the correction from the first endpoint
+is unchanged when $b$ changes by $k$. Indeed $n$ changes by
+a multiple of $R^2$ while both sums have exactly the valuation
+of $R$ at that prime. Thus the change in $u$ is $p$-adically
+integral. The same check using $a$ applies to the second
+endpoint. At every other correction prime $u$ is already
+integral. Hence all the corrections disappear, including at
+repeated prime factors. The separate row weights can be
+dropped in the two Cauchy--Schwarz steps.
+
+Now hold $t,h,k$ fixed and sum over $a$. This is a full
+interval of length $O(T)$ because the residue classes used
+in Cauchy--Schwarz have already been averaged. The four sum
+weights are constant in this interval. The remaining phase
+is linear in $a$ with coefficient
+\[
+        \partial_{h,k}\alpha(t),\qquad \alpha(t)=2\eta(1/t).
+\]
+By the geometric sum bound there exists a constant
+$C=C(\delta)$ such that
+\begin{equation}\label{eq:fixedrestricted}
+ \frac{R^2}{T^3}
+   \sum_{\substack{t\in\Z,\ h,k\in R\Z\\
+                    t,t+h,t+k,t+h+k\in[1,2T]}}
+       \prod_{\epsilon\in\{0,1\}^2}
+             \nu_0(t+\epsilon_1h+\epsilon_2k)
+   \ \one_{\{\|\partial_{h,k}\alpha(t)\|_{\mathbb T}\le C/T\}}
+                                                  \gg_\delta1 .
+\end{equation}
+Here $t$ runs over all integers. Indeed the same normalized
+sum without the last indicator is $O_\delta(1)$, so the
+complementary part costs $O_\delta(1/C)$ in the rectangular
+estimate. For that upper bound enlarge the ranges to
+$|t|,|h|,|k|\le2T$. Use the sieve count as in
+\eqref{eq:fixedlf}. At each prime outside $R$ the four
+forms are pairwise independent modulo the prime, giving
+a normalized local factor $1+O(1/p^2)$ for large primes.
+At a prime dividing $R$ the factor is $(1-1/p)^{-3}$,
+whose product is bounded by \eqref{eq:fixedRmass}. This
+also explains the use of the whole part $R$ rather than
+its radical.
+
+\subsection*{Comparable moduli with few common large factors}
+
+Choose $J$ large in terms of $\delta$, fixed for the
+$N$ limits. Write $R=G R'$ with $G$ supported on primes
+at most $J$ and $R'$ on larger primes. Outside an arbitrarily
+small fixed probability we have $G\le G_0(J,\delta)$ under
+$\rho$, since the head consists of finitely many geometric
+variables. We specify groups of values of $R$ by fixing
+$G$ and coarse bins for the logarithms of the prime factors
+of $R'$.
+
+For each integer $v\ge\lfloor\log J\rfloor$, divide $[v,v+1)$
+into $v^2$ bins of equal length. Use the primes of
+$\mathcal P\cap(J,z]$ in these bins according to $\log p$.
+Impose the following restrictions:
+\begin{enumerate}
+\item No prime above $J$ occurs to exponent greater than one.
+\item No bin with fewer than $e^{v/2}$ eligible primes is used,
+and at most one prime occurs in each bin.
+\item The sum of the widths of the occupied bins is at most one.
+\end{enumerate}
+The probability lost tends to zero as $J$ grows, uniformly
+for large $N$. The first cost is at most $\sum_{p>J}p^{-2}$.
+The small bins cost $O(\sum_v v^2e^{-v/2})$. In any bin
+the sum of reciprocals is $O(1/v^2)$ by counting integers.
+The chance of two or more distinct factors in that bin is
+$O(1/v^4)$ by independence. The expected sum of the widths
+of occupied bins is also $O(\sum_v v^{-2})$.
+
+Fixing the occupied bins now makes all values of $R$ within
+a factor $e$ of each other. Conditionally on this data and
+$G$, and the stated restrictions, choose a prime independently
+in each occupied bin with probabilities proportional to $1/p$.
+This is precisely the conditional law from $\rho$. Each
+individual probability in that bin is $O(e^{-v/2})$, so two
+independent choices of $R'$ have a common prime with probability
+\[
+                  O\left(\sum_v v^2 e^{-v/2}\right)
+                                                \ll J^{-1/3}.
+\]
+Also every choice has
+$\sum_{p\mid R'}1/p\le\sum_v v^2 e^{-v}\le J^{-1/2}$ for
+large $J$.
+
+Since a proportion $\gg_\delta1$ of $R$ were good, fix a
+group for which the good values, including $R\le R_0$,
+have conditional mass $\gg_\delta1$. Restrict to these
+values and let $\pi$ be the resulting distribution of $R'$.
+The probability of any common prime increases by at most a
+factor $O_\delta(1)$, so \eqref{eq:fixedgcd} holds for large
+$J$. The choices of groups may depend on $N$. The head $G$
+remains bounded at fixed $J,\delta$.
+
+\subsection*{A common frequency average}
+
+Take an integer $M$ comparable to all $T=N/R$ in this group,
+with $M\ge2T$ for every one. In \eqref{eq:fixedrestricted}
+replace the interval by $[1,M]$ and the tolerance by $C'/M$
+with $C'=O_\delta(1)$ large enough. Also replace $\nu_0$
+by $\nu_{J,z}$. The positive lower bound after normalizing
+by $R^2/M^3$ is now $\gg_\delta(\log(2J))^{-4}$,
+since $\nu_0\le O(\log(2J))\nu_{J,z}$ pointwise by the prime
+reciprocal sum estimate.
+
+For a sufficiently small fixed $c_\delta>0$ take independent
+uniform $b,b'$ in $[1,\lfloor c_\delta M\rfloor]$ and set
+\[
+       K_M(\theta)=\E_{b,b'} e((b-b')\theta).
+\]
+This function is nonnegative everywhere and at least $1/2$
+on $\|\theta\|_{\mathbb T}\le C'/M$. We can therefore replace
+the indicator by $K_M$ at cost of a factor two. Average the
+result over $\pi$. Now write $t=r+Gx$ with $1\le r\le G$.
+Both increments are divisible by $G$, and after dividing
+by $G$ their steps are $R'$. Put $X=\lceil M/G\rceil$.
+For at least one common $r$, setting
+\[
+       f_{b,b'}(x)=
+         \one_{[1,M]}(r+Gx)\nu_{J,z}(r+Gx)
+                  e\big((b-b')\alpha(r+Gx)\big)
+\]
+with value zero outside the indicated support, we obtain
+\[
+        \E_{b,b'}\E_{R'\sim\pi}
+                   \mathcal B_{R',R'}(f_{b,b'})
+                              \gg_\delta(\log(2J))^{-4}.
+\]
+Indeed $R^2/M^3$ differs from
+$G^{-1}(R')^2/X^3$ by a ratio tending to one. The
+preconditions of Lemma~\ref{lem:fixedconcat} hold with
+$X\asymp_{J,\delta}M=N^{1-o(1)}$.
+
+Choose $J$ so large that the negative power error in that
+lemma is smaller than half the last lower bound. By the
+lemma and Jensen's inequality, decreasing the absolute
+exponent there to at most one if needed, we have
+\[
+       \E_{b,b'}\mathcal B_{1,1,1}(f_{b,b'})\gg_{J,\delta}1 .
+\]
+After expanding the frequency average the summands are
+nonnegative. Return to $t=r+Gx$ and multiply the three
+increments by $G$. These cubes are a subset of all integer
+cubes in $[1,M]$, and $X^4/M^4$ is bounded below for the
+fixed $J,\delta$. Thus
+\[
+ \frac1{M^4}\sum_{t,\mathbf h}
+   \prod_{\epsilon\in\{0,1\}^3}\nu_{J,z}(t+\epsilon\cdot\mathbf h)
+         K_M(\partial_{\mathbf h}\alpha(t))\gg_{J,\delta}1 .
+\]
+But $K_M(\theta)\ll_\delta
+\min(1,(M\|\theta\|_{\mathbb T})^{-2})$, with the trivial
+bound one at zero. The normalized mass without $K_M$ is
+bounded by \eqref{eq:fixedlf}. Use \eqref{eq:fixedcube}
+at $\xi=2\eta\notin E(\mathcal P)$ with arbitrarily large
+fixed $C$, then let $C$ grow. This gives a contradiction
+and proves the theorem.
+\end{proof}

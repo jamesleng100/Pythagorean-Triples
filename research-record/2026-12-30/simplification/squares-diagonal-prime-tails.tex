@@ -1,0 +1,269 @@
+% Simplification worker, 2026-12-30 13:53 UTC.
+% Follows squares-diagonal-carries.tex and squares-diagonal-monomial.tex.
+\section{A carry law with infinitely many nonintegral components}
+\label{sec:ditails}
+
+Let $Y$ be a probability preserving dilation system. Consider
+a rational vector cocycle with $k$ coordinates,
+\[
+       \ell_{de}(y)=\ell_e(y)+e\,\ell_d(S_e y),
+                 \qquad \ell_p(y)\in\mathbb Z[1/p]^k
+                                   \quad\text{at each prime }p .
+\]
+The denominators may use arbitrarily high powers of the indicated
+prime. Suppose measurable transfers exist separately at all
+places $v$, so
+\begin{equation}\label{eq:ditailcoh}
+       b_v(y)-d\,b_v(S_d y)=\ell_d(y),\qquad b_v:Y\to\Q_v^k .
+\end{equation}
+Here $\Q_\infty=\mathbb R$. Sufficient conditions, by the
+series in Section~\ref{sec:dimon}, are log integrability of
+$\ell_2$ at infinity and of $\ell_p$ at $p$ for each $p$.
+No summability over the primes is assumed. Subtracting an
+integer vector $a(y)=\lfloor b_\infty(y)\rfloor$ from every
+transfer changes the cocycle by $-a+d\,a\circ S_d$.
+We use this normalization below unless stated otherwise,
+writing $t=b_\infty\in[0,1)^k$.
+
+For a prime $p$ consider the full list of residues
+\[
+       r_{p,j}(y)= b_p(S_{p^{-j}}y)\bmod\Z_p^k
+                         \quad(j\in\Z),\qquad r_p=r_{p,0}.
+\]
+Write $\mathfrak r$ for all these lists. Denote the standard
+fractional representative of $r_p$ in $[0,1)^k$ by $[r_p]$,
+so its coordinates are rationals of $p$-power denominator.
+Put $u_p=b_p-[r_p]\in\Z_p^k$.
+
+The sublattice
+\[
+        M(y)=\{h\in\Z^k:\ h\cdot r_p(y)=0
+                            \ \text{for all but finitely many }p\}
+\]
+is measurable, saturated and invariant under dilations.
+For saturation, dividing by an integer introduces only its
+prime divisors into the exceptional set. For invariance use
+$p$-integrality of $\ell_d$ whenever $v_p(d)=0$, a consequence
+of the assumption on prime data and the cocycle law. In fact,
+for a positive integer $n$ and $e=v_p(n)$,
+\begin{equation}\label{eq:ditailprofile}
+     r_{p,j}(S_{1/n}y)=(n/p^e)r_{p,j+e}(y).
+\end{equation}
+Thus there is a countable invariant partition according to
+$M$. On each part of positive measure choose integral
+unimodular coordinates with
+\[
+                   M=\{0\}^a\times\Z^{k-a},
+\]
+and normalize $t$ in these coordinates. We use the conditional
+probability on this part. Use superscripts $A,B$ for the
+first $a$ and last $k-a$ coordinates.
+
+\begin{theorem}\label{thm:ditailHaar}
+Conditionally on $(\mathfrak r,t^B,(u_p^B)_p)$ the tuple
+\[
+                        \big(t^A,(u_p^A)_p\big)
+\]
+has product Haar law on $\mathbb T^a\times\widehat\Z^a$.
+In the remaining coordinates $(b_v^B)_v$ is adelic almost
+surely.
+\end{theorem}
+
+\begin{proof}
+The adelic assertion follows by applying the definition of
+$M$ to the coordinate vectors in the second group. We treat
+the first group in two steps.
+
+\subsection*{The real coordinate}
+
+The joint law of the lists $\mathfrak r$ is invariant under
+multiplying each entire $p$ list by an arbitrary $p$-adic
+unit, independently at each prime. To see this for any finite
+number of primes and positions, first work with cylinder
+indicators specifying finitely many particular values.
+An integer $n$ coprime to those primes can induce all the
+desired multiplications on those values by the Chinese
+remainder theorem. Apply \eqref{eq:ditailprofile} and
+invariance of the law, then extend from the cylinders.
+
+Fix $h\in\Z^k$ with $h^A\ne0$. Let $\phi$ be the indicator of
+a cylinder specifying finitely many residue values. We prove
+\begin{equation}\label{eq:ditailreal}
+                       \E\phi(\mathfrak r)e(h\cdot t)=0 .
+\end{equation}
+There is $L\ge1$ such that $\phi$ is fixed under $S_{1/n}$
+for every $n\equiv1\bmod L$. Fix an integer $H\ge2$ and
+$\epsilon>0$. Take disjoint finite sets $P_1,\ldots,P_H$ of
+primes exceeding $\max(H,1+1/\epsilon)$ and avoiding $L$,
+with
+\[
+     \Pr\{h\cdot r_p=0\text{ for all }p\in P_i\}<\epsilon .
+\]
+They exist since almost surely $h\cdot r_p$ is nonzero at
+infinitely many primes. Take powers $e_p\ge1$ sufficiently large
+that for each $i$, except on probability below $\epsilon$,
+$p^{e_p} h\cdot r_p=0$ for all $p\in P_i$.
+
+Choose a positive integer $B\equiv1\bmod L$ so that
+$n_i=B+iL$ has $v_p(n_i)=e_p$ for every $p\in P_i$.
+This uses a single application of the Chinese remainder theorem.
+No prime in $P_i$ divides any other $n_j$ on the list.
+By \eqref{eq:ditailcoh}, for $n\ge1$
+\begin{equation}\label{eq:ditailgamma}
+ t(S_{1/n}y)\equiv nt(y)+\gamma_n(\mathfrak r)
+                                      \pmod{\Z^k},\qquad
+ \gamma_n=\sum_{p\mid n}\big(r_p(S_{1/n}y)-n r_p(y)\big)
+                                      \pmod{\Z^k}.
+\end{equation}
+We identify the $p$-primary residues with their images in
+$\mathbb T^k$. In fact the correction is the fractional
+part of the rational vector $\ell_n(S_{1/n}y)$, whose
+denominator has no prime outside those dividing $n$.
+Set $Z_i=e(h\cdot\gamma_{n_i})$.
+
+For any product of the $Z_j$ to integral powers in which
+one $Z_i$ has exponent $1$ or $-1$, the absolute expectation
+is at most $3\epsilon$. Indeed with probability at least
+$1-2\epsilon$ some $p\in P_i$ contributes nontrivially to
+$h\cdot\gamma_{n_i}$ by our two choices and measure
+preservation by $S_{1/n_i}$. Average over independent unit
+multipliers on the lists at $P_i$. The indicated event
+is invariant under these multipliers, and every other
+$Z_j$ is unchanged. The average of a nontrivial $p$-power
+phase over its unit multiples has modulus at most $1/(p-1)$,
+by subtraction of the multiples of $p$ from a complete sum.
+This proves the bound.
+
+Write $I$ for the expectation on the left of
+\eqref{eq:ditailreal}. Invariance lets us express it as the
+average over $i$ of $\E\phi\,e(n_i h\cdot t)Z_i$.
+By Cauchy--Schwarz, expanding with the arithmetic progression
+of indices and then grouping by the difference,
+\[
+ |I|^2\le \frac1H+
+     \frac2{H^2}\sum_{s=1}^{H-1}
+        \E\left|\sum_{i=1}^{H-s} Z_{i+s}\overline{Z_i}\right|.
+\]
+The second moment of each inner sum is at most
+$H+3\epsilon H^2$, since for distinct starting indices
+the two edges have an endpoint used only once.
+This proves \eqref{eq:ditailreal} by taking $H$ large and
+$\epsilon$ small. Varying $h$ and the cylinder, $t^A$ is
+Haar independent of $(\mathfrak r,t^B)$.
+
+\subsection*{The integral components}
+
+Fix finitely many primes and precisions $p^{d_p}$. Choose an
+integer $n$ divisible by all these powers, with the exponents
+so large that $n b_p(y)\in p^{d_p}\Z_p^k$ for all the
+indicated primes except on probability below $\epsilon$.
+This good event depends only on $\mathfrak r$.
+Use primes on symbols to denote evaluation at $S_{1/n}y$.
+With $\gamma_n$ represented in $[0,1)^k$, put
+$J=\lfloor nt+\gamma_n\rfloor$. Then
+\[
+          t'=nt+\gamma_n-J,\qquad
+          u'_p\equiv\gamma_n-[r'_p]-J\pmod{p^{d_p}\Z_p^k}
+\]
+on the good event, by \eqref{eq:ditailcoh} and
+\eqref{eq:ditailgamma}. The second expression uses the
+rational fractional representatives.
+Conditionally on $(\mathfrak r,t^B)$, the variable $t'^A$
+is Haar and $J^A$ modulo $n$ is independent and uniform.
+This follows by dividing the unit cube into $n^a$ equal
+subcubes, or by translating $t^A$ by $\gamma_n^A/n$ modulo
+one before division. Moreover the new residue lists are
+determined by the old ones. The displayed congruences and
+the Chinese remainder theorem therefore give the required
+independence and uniformity at the fixed precisions on the
+good event, even conditioning on $t'^B$ and the indicated
+residues of $u'^B_p$. Use invariance under $S_{1/n}$ and
+let $\epsilon$ decrease to zero. This gives the assertion
+at arbitrary finite precisions and proves the theorem.
+\end{proof}
+
+\begin{corollary}\label{cor:ditailrect}
+Let $\xi_1,\ldots,\xi_k\in L$ in the same coordinates, with at
+least one $\xi_j\notin E_1$ among the first $a$. For the
+normalized cocycle, on each fixed grid the phase
+\[
+              e\left(\sum_j \xi_j
+                      \left(\frac{2(\ell_{m,j}-\ell_{n,j})}{m+n}
+                      \right)\right)
+\]
+has vanishing mean against arbitrary one-bounded sample
+weights and row weights on any extension of this invariant
+part.
+\end{corollary}
+\begin{proof}
+Condition on $(\mathfrak r,t,(u_p^B)_p)$. In each of the
+first $a$ coordinates the fractional part $\gamma$ of
+$\ell_m$ is fixed, being the sum of $r_p-m r_p(S_m y)$
+over $p\mid m$. The latter profiles are determined by
+\eqref{eq:ditailprofile} and its inverse. Also the real
+value of $\ell_m$ lies in $(t-m,t]$, coordinatewise. At
+each $p^d\Vert m$,
+\[
+            \ell_m-\gamma \equiv
+             u_p+[r_p]-m[r_p(S_m y)]-\gamma
+                              \pmod{p^d\Z_p^k}.
+\]
+Thus the integer part of this coordinate is a fixed translate
+modulo $m$ of a Haar residue, taken in an interval of $m$
+consecutive integers. The last $k-a$ coordinates of
+$\ell_m$ are determined by the conditioning data by the same
+formula and range. For the selected first-group coordinate,
+condition further on all the other coordinates and its three
+carries at $m',n,n'$. The Chinese remainder theorem then gives
+a uniform progression of step
+$\gcd(m,\operatorname{lcm}(m',n,n'))$ for the remaining
+integer part. This is precisely the conditional estimate
+required in the rectangle proof of Theorem~\ref{thm:dicarry};
+the fixed fractional part has no effect on the absolute bound.
+Apply that proof to conclude.
+\end{proof}
+
+\subsection*{Including all the independent adelic coordinates}
+
+There is a useful strengthening. Refine the invariant partition
+by the rational relations among the entries of
+$v=\pi((b_v^B)_v)$, where the subscript in the argument ranges
+over the places. Use a further integral unimodular change
+among the last coordinates to put these relations in coordinate
+form, again normalizing the real components. This is possible
+since the relation lattice is saturated. The resulting
+coordinates consist of a first list of length $s\ge a$
+and a remaining list whose transfers are diagonal rational
+vectors. In the first list we include the previous first
+$a$ and all the independent entries of $v$. On each part,
+conditionally on the full residue profile, the real components
+and all integral components $u_p$ of the first list have
+product Haar law. In particular the rectangle assertion of
+Corollary~\ref{cor:ditailrect} applies to any non-$E_1$
+coefficient in this entire first list.
+
+To verify the strengthening, the independent entries of $v$
+have joint Haar law by the argument in the proof of
+Theorem~\ref{thm:dimon}. They are independent of the full
+residue profile. Indeed given a cylinder indicator $\phi$ as
+before, all $n\equiv1\bmod L$ for suitable $L$ preserve it
+under $S_{1/n}$. For a nonzero rational frequency $q$ of
+these independent entries $v_*$ we have
+\[
+       \E\phi\,e(v_*(q))=\E\phi\,e(n v_*(q)).
+\]
+Average over this progression. The right side tends to zero
+since the angle $v_*(q)$ has Haar law on the circle.
+Conditionally on the profile, the transfers in these entries
+are obtained from the canonical representatives of $v_*$
+by a diagonal rational correction. Its fractional part is
+fixed by the prescribed finitely supported list of residues
+at the primes, and its integer part is uniquely fixed by
+requiring the corrected real components to lie in $[0,1)$.
+Thus the corrected real components are still Haar, and
+conditionally on them and the profile the integral components
+are translates of independent Haar elements of $\Z_p$.
+The rational coordinates are determined by their profiles
+and real normalization. Apply Theorem~\ref{thm:ditailHaar}
+on this invariant refinement to include the remaining first
+$a$ coordinates. This proves the strengthening.

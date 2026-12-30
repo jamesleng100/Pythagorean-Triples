@@ -1,6 +1,6 @@
 # Files saved on 2026-12-30 UTC
 
-The 540 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
+The 558 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
 Each directory identifies the research role. The two retrospective notes concern the previous day.
 
 ## 02:00 UTC
@@ -602,4 +602,27 @@ Each directory identifies the research role. The two retrospective notes concern
 | 13:46:19 | [`lead/thn-intro.tex`](lead/thn-intro.tex) | 2875 |
 | 13:47:50 | [`lead/thn-adaptive.tex`](lead/thn-adaptive.tex) | 4579 |
 | 13:47:55 | [`simplification/squares-diagonal-carries.tex`](simplification/squares-diagonal-carries.tex) | 7516 |
+| 13:49:32 | [`simplification/squares-diagonal-monomial.tex`](simplification/squares-diagonal-monomial.tex) | 7250 |
+| 13:52:48 | [`lead/cy-carries.tex`](lead/cy-carries.tex) | 7509 |
+| 13:53:29 | [`lead/cy-arc.tex`](lead/cy-arc.tex) | 7988 |
+| 13:54:14 | [`lead/cy-rectangle.tex`](lead/cy-rectangle.tex) | 5925 |
+| 13:54:40 | [`simplification/squares-diagonal-prime-tails.tex`](simplification/squares-diagonal-prime-tails.tex) | 11767 |
+| 13:55:46 | [`simplification/squares-diagonal-prime-return.tex`](simplification/squares-diagonal-prime-return.tex) | 9530 |
+
+## 14:00 UTC
+
+| Last save | File | Bytes |
+| --- | --- | ---: |
+| 14:00:25 | [`verification/201-scalar-sieve.tex`](verification/201-scalar-sieve.tex) | 7685 |
+| 14:01:13 | [`verification/202-scalar-concatenation.tex`](verification/202-scalar-concatenation.tex) | 6177 |
+| 14:02:34 | [`verification/203-scalar-grouping.tex`](verification/203-scalar-grouping.tex) | 9940 |
+| 14:02:40 | [`lead/sv-inverse.tex`](lead/sv-inverse.tex) | 3687 |
+| 14:03:30 | [`lead/sv-equid.tex`](lead/sv-equid.tex) | 6439 |
+| 14:04:26 | [`simplification/squares-sieved-scalar.tex`](simplification/squares-sieved-scalar.tex) | 15010 |
+| 14:04:33 | [`lead/sv-application.tex`](lead/sv-application.tex) | 7557 |
+| 14:05:16 | [`lead/sv-intro.tex`](lead/sv-intro.tex) | 4805 |
+| 14:05:16 | [`lead/sv-scalar.tex`](lead/sv-scalar.tex) | 7440 |
+| 14:05:44 | [`simplification/squares-elementary-cubes.tex`](simplification/squares-elementary-cubes.tex) | 2785 |
+| 14:05:57 | [`lead/cy-intro.tex`](lead/cy-intro.tex) | 4131 |
+| 14:05:57 | [`lead/cy-return.tex`](lead/cy-return.tex) | 3254 |
 

@@ -1,0 +1,85 @@
+% 2026-12-30. Return phases from adelic lifts with dependent prime errors.
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype}
+\usepackage{enumitem,xcolor,hyperref}
+\definecolor{deepblue}{HTML}{184975}
+\hypersetup{colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+ pdftitle={Return phases from adelic lifts with dependent prime errors}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\one}{\mathbf1}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\PP}{\mathscr P}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\hs}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/e931a29c5871e5674fba208b291543d3196561d8/hyperbola.pdf}{[H]}}
+\newcommand{\mx}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/f8e0eabbcb809694cc5ad85e413e6ba87ebb6194/rational-mixing.pdf}{[M]}}
+\newcommand{\ff}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/5566715c72c76ea2b8f3b352e8149f54c7c5efaf/affine-four.pdf}{[A]}}
+\newcommand{\pp}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/d9cbd5af592c399781aa554046a8a640662b1352/relative-poles.pdf}{[P]}}
+\title{Return phases from adelic lifts with dependent prime errors}
+\author{Research draft prepared with OpenAI Codex}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+On a solenoid with inverse dilation action we consider
+labels obtained by multiplying a fundamental-domain lift by
+an adelic matrix. The integral carries of this lift provide
+randomness at the scale of the individual rows. We show that
+this randomness survives arbitrary perturbations at a set
+of primes of small logarithmic weight. The key estimate
+excludes concentration of a reciprocal phase on short arcs
+even after the prime divisors of a sum in that set and
+the corresponding residues have been revealed. Combining
+this with a scalar estimate on sieved cubes yields simultaneous
+recurrence with arbitrary constant terms.
+\end{abstract}
+
+Write [D] for
+\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/b7dfeade46c7e760ce09ed94cecfd10eaa58ef95/diagonal-returns.pdf}{Diagonal recurrence from relative squares}
+and [F] for
+\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/dcc041aa9544b49fe60b9da84dd0cfd854166138/thin-primes.pdf}{A finite inverse theorem for sums of prime phases}.
+We also use [S], Theorem 5.1 of
+\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/main/sieved-cubes.pdf}{A nil-polynomial inverse theorem on sieved sets}.
+Use independent uniform integers
+\[
+ m,n\in I_{N,j}=[N,(1+1/j)N]\cap(1+j!\Z),\qquad
+ u=(m-n)/(m+n),\qquad j\ge4 .
+\]
+Successive limits take $N\to\infty$ first and then $j\to\infty$.
+Write $S$ for a probability-preserving action of the positive
+rational dilations on a standard probability space $(X,\mu)$.
+Given a finite vector $\eta:X\to L^l$ of measurable labels,
+put
+\[
+   V_{m,n}(\eta)=\eta(S_m x)(u)+\eta(S_n x)(u).
+\]
+The sum-phase return means that for every measurable $C$ of
+positive probability and every neighbourhood $U$ of zero in
+the target torus,
+\begin{equation}\label{eq:dicell}
+ \liminf_j\liminf_N
+ \Pr_{m,n,x}\{S_mx,S_nx\in C,\ V_{m,n}(\eta)\in U\}>0 .
+\end{equation}
+Theorem~7.1 of [D] uses this conclusion on all dilation
+extensions to obtain simultaneous colour matches in an
+affine system. We recall two results of \hs, Corollary 3.3
+and Theorem 4.3, writing $e(t)=\exp(2\pi i t)$:
+\begin{align}
+ \xi\in E_1 &\implies \E_{m,n}|e(\xi(u))-1|\to0
+                       \quad\text{in successive limits},\label{eq:digood}\\
+ \xi\notin E_1 &\implies
+    \sup_{|a|,|b|\le1}|\E_{m,n}a_m b_n e(\xi(u))|\to0
+                       \quad\text{for each fixed }j.\label{eq:dibad}
+\end{align}

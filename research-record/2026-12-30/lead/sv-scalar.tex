@@ -1,0 +1,165 @@
+% Verification worker, 2026-12-30 14:00 UTC.
+% Standalone scalar reduction. Uses \E,\one,\Z,\Q,\R.
+\section{A fixed character and arbitrary prime corrections}
+\label{sec:fixedscalar}
+
+From now on suppose $\mathcal P$ consists of odd primes with
+$\sum_{p\in\mathcal P,\ p\le X}(\log p)/p=o(\log X)$.
+Write $E(\mathcal P)=E_1(\mathcal P)$ and $e(t)=\exp(2\pi i t)$.
+For $\alpha:\mathbb N\to\mathbb T$ use the additive difference
+$\partial_h\alpha(t)=\alpha(t)-\alpha(t+h)$, and abbreviate
+$\partial_{h_1}\cdots\partial_{h_k}$ by $\partial_{\mathbf h}$.
+We use the following instance of Theorem~\ref{thm:svrecip}.
+
+\medskip\noindent
+\textbf{Weighted cube estimate.}
+Let $\xi\notin E(\mathcal P)$ and $\alpha(t)=\xi(1/t)$.
+For fixed $J,C$ and $z=M^{o(1)}$ tending to infinity,
+\begin{equation}\label{eq:fixedcube}
+  \frac1{M^4}\sum_{t,\mathbf h}
+    \prod_{\epsilon\in\{0,1\}^3}\nu_{J,z}(t+\epsilon\cdot\mathbf h)
+  \ \one_{\{\|\partial_{\mathbf h}\alpha(t)\|_{\mathbb T}\le C/M\}}
+                                      \longrightarrow0 .
+\end{equation}
+The sum is over integer cubes with all vertices in $[1,M]$.
+
+\begin{theorem}\label{thm:fixedscalar}
+If $\eta\notin E(\mathcal P)$
+then, writing $u=(m-n)/(m+n)$, one has
+\[
+ \E_{m,n\le N}
+  a_m b_n w_{m+n}\,
+ e\left(\eta(u)+\sum_{p\in\mathcal P}
+     \big(\{u A_{p,m}\}_p+\{u B_{p,n}\}_p\big)\right)=o(1)
+\]
+uniformly for one-bounded weights and arbitrary arrays of
+$p$-adic integers $A_{p,m},B_{p,n}$. The same holds on each
+fixed grid by zero extension.
+\end{theorem}
+
+In particular one may use the estimate pointwise at the
+initial state of a dilation system. The two arrays need no
+relation to each other. The proof uses the argument of
+\href{https://arxiv.org/abs/2407.08636}{Kravitz, Kuca and Leng},
+Lemma 6.1, in a form adapted to a sieve weight and long
+arithmetic progressions. Two changes are important. A
+weighted Cauchy--Schwarz step requires removing a product
+of sieve weights before applying the box inequality. Also,
+the difference of increments from two coprime steps already
+has bounded density on the full interval. This gives dimension
+three in \eqref{eq:fixedcube}.
+
+\subsection*{A sieve estimate for linear forms}
+
+We give details to keep track of the losses as $J$ increases.
+In this subsection let $X\to\infty$ with $J$ fixed and large,
+$z=X^{o(1)}$. Set
+\[
+       \nu(x)=\nu_{J,z}(r+Gx),
+\]
+where $G\ge1$ has no prime factors above $J$ and $r$ is
+an integer. Consider finitely many distinct forms
+\[
+           L_i(x,\mathbf h)=x+\sum_{\ell}a_{i\ell}h_\ell
+\]
+of fixed bounded integer coefficients. Average independently
+over $x$ in an interval and each $h_\ell$ in the multiples
+of $d_\ell$ in an interval, with all interval lengths
+comparable to $X$. Suppose
+\begin{equation}\label{eq:fixedsteps}
+ d_\ell=X^{o(1)},\qquad
+       \sum_{\substack{p>J\\p\mid d_\ell}}\frac1p\le J^{-1/2}.
+\end{equation}
+For the indicated average one has
+\begin{equation}\label{eq:fixedlf}
+          \E\prod_i\nu(L_i)=1+O(J^{-1/2})+o(1).
+\end{equation}
+Here and below constants in powers of $J$ may depend on
+the fixed list of forms. The $o(1)$ terms may also depend
+on $J$. Intervals of lengths comparable to $X$ up to a
+factor depending only on $J$ are allowed in
+\eqref{eq:fixedlf}.
+
+Indeed away from primes dividing some step the probability
+under uniform residues of any prohibited equality is
+$k/p+O_k(p^{-2})$ for $k$ forms. Any two tests are independent
+for large $J$ since the coefficient of $x$ is one. At a prime
+dividing a step the probability is still at most $k/p$ by
+the $x$ variable. The normalized product of the local
+avoidance probabilities is therefore $1+O_k(J^{-1/2})$.
+It equals the desired average up to $o(1)$ by the block
+inclusion-exclusion proof of the sampling comparison in
+\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/dcc041aa9544b49fe60b9da84dd0cfd854166138/thin-primes.pdf}{the finite inverse theorem},
+Lemma 1.2. In detail, use the blocks
+$(z^{2^{-a-1}},z^{2^{-a}}]$ and truncate inclusion-exclusion
+above at degree $2(L+a)$ in each block, with the next term
+bounding the error. Each block has bounded reciprocal sum,
+so under independent residues the ratio of the error bound
+to the avoidance probability is at most
+$C^{2(L+a)+1}/(2(L+a)+1)!$. The products of the upper bounds
+and the terms with one upper bound replaced by its error use
+only squarefree moduli at most $z^{O(L+1)}$. For fixed $L$
+the number of terms is $X^{o(1)}$, and their probabilities
+are correct to absolute error $X^{-1+o(1)}$ by counting the
+integer parameters of the progressions modulo each modulus.
+This reasoning works even at primes dividing a step. The
+normalization is at most a power of $\log(3z)$ by the prime
+reciprocal sum estimate. Increase $L$ after the limit.
+
+We will also use \eqref{eq:fixedlf} when additional independent
+variables, with steps satisfying \eqref{eq:fixedsteps} up to
+a fixed multiplicative constant on its right side, enter
+the forms with fixed coefficients. The coefficient of the
+original variable $x$ remains one.
+
+\begin{lemma}\label{lem:fixeddisc}
+For such an average on intervals of lengths comparable to $X$
+with absolute comparison constants, suppose
+$|g_i|\le1+\nu$. For any distinguished form $L_0$ one has
+\[
+ \left|\E(\nu(L_0)-1)\prod_{i=1}^k g_i(L_i)\right|
+                                   \ll J^{-c}+o(1)
+\]
+where $c>0$ depends only on the fixed list of forms.
+\end{lemma}
+\begin{proof}
+The case of no other forms follows from \eqref{eq:fixedlf}.
+For each $i\ne0$ choose a fixed integer vector $w_i$
+with $L_i(w_i)=0$ and $L_j(w_i)\ne0$ for all $j\ne i$.
+Such a vector exists since the forms are pairwise linearly
+independent. Take $D$ to be the least common multiple of
+the steps, including one for $x$. Insert a common translation
+of the parameter vector by
+$\sum_i w_i u_i$, where the $u_i$ are independent uniform
+multiples of $D$ in $[0,X/J]$. This changes the average by
+$O(1/J)+o(1)$. Indeed for each fixed translation the
+symmetric difference is covered by a bounded number of
+boundary strips of thickness $O(X/J)$, on which the normalized
+sum is bounded in absolute value by using
+$\prod_i(1+\nu(L_i))$ and \eqref{eq:fixedlf} on slightly
+enlarged strips. The new step $D$ satisfies
+\eqref{eq:fixedsteps} with a fixed factor in the reciprocal
+sum bound.
+
+The factor at $L_i$ after translation is independent of $u_i$.
+Apply Cauchy--Schwarz successively, duplicating $u_i$ at step
+$i$. More explicitly, at this step the copies of $g_i$
+are outside the current $u_i$ average. Bound the square by
+the mean of their joint majorant times the mean of that
+majorant multiplied by the squared absolute value of the
+inner average. Use the product of the corresponding copies
+of $1+\nu$ as the majorant. Its mean is bounded by
+\eqref{eq:fixedlf} and the squared average introduces two
+independent draws of $u_i$. All copies of earlier majorants
+are kept in this duplication.
+
+The linear forms in these calculations are distinct. Copies
+of different original forms have different original coefficients,
+and copies of the same form differ on some duplicated variable
+because $L_j(w_i)\ne0$ for $j\ne i$. In particular the
+last expression is an average of a product of copies of
+$1+\nu$ and $2^k$ copies of $\nu-1$, at distinct forms.
+Expansion and \eqref{eq:fixedlf} give $O(J^{-1/2})+o(1)$,
+since replacing every $\nu$ by one gives zero. Taking the
+fixed number of square roots proves the assertion.
+\end{proof}

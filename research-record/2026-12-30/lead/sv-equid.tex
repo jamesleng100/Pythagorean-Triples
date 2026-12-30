@@ -1,0 +1,139 @@
+% 2026-12-30. Sieve weights and polynomial orbits.
+\section{The sieve and polynomial orbits}
+
+Fix a set of primes $\mathcal P$, an integer $J\ge1$,
+and $z=z(M)=M^{o(1)}$ tending to infinity. For now we make
+no sparsity assumption on $\mathcal P$. On the integers put
+\[
+    \nu_{J,z}(t)=\prod_{\substack{p\in\mathcal P\\J<p\le z}}
+                  \frac{\one_{p\nmid t}}{1-1/p}.
+\]
+Take $\nu=\one_{[M]}\nu_{J,z}$ and
+$\nu_B=\one_{[M]}\nu_{J,\min(z,B)}$.
+
+\begin{lemma}\label{lem:svsieve}
+For every fixed $s\ge2$ the $U^s(G_M)$ norms of $\nu$
+are bounded, and
+\[
+         \lim_{B\to\infty}\limsup_M
+                     \|\nu-\nu_B\|_{U^s(G_M)}=0.
+\]
+The mean of $\nu$ on $[M]$ is $1+o(1)$. The limiting law
+of an integer from $[M]$ under this weight modulo any fixed
+integer is the uniform law conditioned on not vanishing at
+each sieved prime dividing the modulus.
+\end{lemma}
+
+\begin{proof}
+In a mixed product on an $s$-cube assign either $\nu$ or
+$\nu_B$ to each vertex. The common support restricts the
+variables to the ordinary cube region in the integers.
+Its normalized volume is bounded. The average is this volume
+times the product of normalized local averages up to $o(1)$,
+using $|G_M|^{s+1}$ for normalization. Indeed for each prime
+let $r_p$ be the number of active tests. The forbidden union
+has probability
+$\beta_p=r_p/p+O_s(p^{-2})$ by pairwise independence, and
+the local factor is $(1-\beta_p)/(1-1/p)^{r_p}$.
+
+Here are details of the error estimate, following
+\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/dcc041aa9544b49fe60b9da84dd0cfd854166138/thin-primes.pdf}{the sampling comparison, Lemma 1.2}.
+One may handle a fixed initial segment by direct residue counting.
+For each remaining block $z^{2^{-a-1}}<p\le z^{2^{-a}}$
+the sum of $\beta_p$ is bounded uniformly in $a\ge0$ by
+partial summation. The product of the survival probabilities
+within the block is bounded below. Truncate inclusion-exclusion
+above at degree $2(L+a)$, with the next unsigned term bounding
+the error. The error for the product of these nonnegative
+upper bounds is at most the sum of the single-block errors
+multiplied by the other upper bounds. Under independent residues
+the relative single-block errors are
+$O_s(C_s^{2(L+a)+1}/(2(L+a)+1)!)$. For fixed $L$ each expansion
+involves only squarefree indices $q\le z^{O(L+1)}$, at most one
+term per index within each product. The residue law for each
+index is correct up to absolute error $O_s(q/M)$ by dividing
+the cube region into $q$-boxes and estimating the boundary.
+The sum of the errors even after normalization is
+$M^{-1+o(1)}$, since the sieve normalizers are bounded by a
+power of $\log(3z)$. Now let $L$ increase. The same proof
+on one interval with fixed congruences gives the last assertions.
+
+The normalized local factors differ from one by $O_s(p^{-2})$.
+In the expansion for the norm of the difference the factors
+through $B$ are common, and dropping larger primes costs
+$O_s(\sum_{p>B}p^{-2})$ per term. The main terms cancel.
+\end{proof}
+
+\begin{lemma}\label{lem:svequid}
+Consider a fixed connected simply connected graded nilpotent
+Lie group $H$, with rational grading for the lattice $\Lambda$.
+Let $\sigma_t$ act on grade $i\ge1$ by $t^i$ and $h_M\in H$.
+Suppose the ordinary law of
+\[
+                 (t/M,\sigma_t h_M\bmod\Lambda)
+\]
+on $[M]$ and every fixed progression therein converges to
+Lebesgue times Haar. Then the same limit holds on $[M]$ with
+weight $\nu$.
+\end{lemma}
+
+\begin{proof}
+Fix $s\ge2$ strictly greater than all grades. Include $t/(2M)$
+as an extra circle coordinate of grade one. On $[M]$ this
+allows any continuous test of the two displayed coordinates.
+We recall why a continuous test at the origin of a polynomial
+$s$-cube can be uniformly approximated by sums of products
+of continuous tests on the other vertices.
+
+In the enlarged group take tuples whose grade $i$ logarithmic
+coordinates are polynomials in the cube bits of degree at
+most $i$. They form a subgroup by the group law, and include
+all our integer cube evaluations. Such tuples can be written
+as ordered products of elements constant on a face
+$\{\omega_\ell=0:\ell\in S\}$ and identity elsewhere, in
+order of increasing $|S|$. The element for $S$ is in the
+subgroup of grades at least $|S|$. To see this, successively
+remove the value at the vertex with zero set $S$ by left
+multiplication. At that point all proper subsets have value
+identity, so the degree bounds in the variables $1-\omega_i$
+force the required vanishing in lower grades. The same
+elimination works from the right. The image modulo the product
+lattice is compact. Indeed successively right multiply by
+lattice faces to put each new vertex in a bounded set, without
+altering earlier vertices. At each step the value after removing
+the earlier bounded face factors lies in the indicated rational
+subgroup and its intersection with the lattice is cocompact.
+The tuples form a closed subgroup, so bounded representatives
+suffice. Two lifts agreeing modulo the lattice away from the
+origin have pointwise quotient in this subgroup of tuples,
+with lattice values there. Its proper face coefficients are
+then lattice elements by the elimination, and there is no
+coefficient on the face of codimension $s$. This proves
+uniqueness of the missing coset. Compactness gives continuity
+and Stone--Weierstrass gives the claimed approximation.
+
+For completeness, average over cyclic increments with all
+vertices in $[M]$. For fixed $t\in[M]$ the number of such
+choices divided by $M^s$ is $V_s(t/M)+O_s(1/M)$, where
+\[
+ V_s(x)=\operatorname{vol}\{u\in[-1,1]^s:
+                   0\le x+\omega\cdot u\le1\ \text{for all }\omega\}.
+\]
+This continuous function is bounded below by $(2s)^{-s}$ by
+taking all increments small and pointing towards the interior.
+Divide the continuous test by $V_s$ before using the preceding
+approximation. The average of the original test against
+$\nu-\nu_B$ is now bounded by
+\[
+       O_s(\epsilon)+O_{s,\epsilon}(\|\nu-\nu_B\|_{U^s(G_M)})
+            +o(1)
+\]
+for a uniform approximation of accuracy $\epsilon$, by
+Gowers--Cauchy--Schwarz with the other tests cut to $[M]$.
+Constants can also depend on the fixed test and manifold.
+The approximation error uses the bounded means of the weights.
+Take $M$, then $B$ to infinity and $\epsilon$ to zero.
+For fixed $B$, $\nu_B$ on $[M]$ is eventually periodic of
+mean one, so the hypothesis gives the desired limit.
+\end{proof}
+

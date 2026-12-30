@@ -1,0 +1,1041 @@
+% 2026-12-30. A nil-polynomial inverse theorem on sieved sets.
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype}
+\usepackage{enumitem,xcolor,hyperref}
+\definecolor{deepblue}{HTML}{184975}
+\hypersetup{colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+ pdftitle={A nil-polynomial inverse theorem on sieved sets}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\one}{\mathbf1}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\PP}{\mathscr P}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\hs}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/e931a29c5871e5674fba208b291543d3196561d8/hyperbola.pdf}{[H]}}
+\newcommand{\mx}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/f8e0eabbcb809694cc5ad85e413e6ba87ebb6194/rational-mixing.pdf}{[M]}}
+\newcommand{\ff}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/5566715c72c76ea2b8f3b352e8149f54c7c5efaf/affine-four.pdf}{[A]}}
+\newcommand{\pp}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/d9cbd5af592c399781aa554046a8a640662b1352/relative-poles.pdf}{[P]}}
+\title{A nil-polynomial inverse theorem on sieved sets}
+\author{Research draft prepared with OpenAI Codex}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Suppose an unbounded weight can be approximated in a fixed
+Gowers norm by bounded nonnegative weights. Many cubes of
+weighted points on which a real function has one prescribed
+alternating sum force exact agreement with a nil-polynomial
+on a set of positive weighted mass. We prove this by replacing
+one vertex at a time while preserving a lower bound for the
+number of solutions. As an application we obtain cancellation
+at the scale $M^{-b}$ for additive characters evaluated at
+$1/v^b$ on cubes of sifted integers in $[M]$. A concatenation
+argument then treats the phase at $(m-n)/(m+n)$ against
+weights on $m,n,m+n$ separately, with arbitrary corrections
+at a thin set of primes.
+\end{abstract}
+
+\section{The weighted inverse statement}
+
+Fix $k\ge2$. Work on a cyclic group $G_M$ of prime order between
+$8kM$ and $16kM$ and extend functions on $[M]=\{1,\ldots,M\}$
+by zero. Use normalized counting measure. Write
+$t_\omega=t+\omega\cdot h$, $\epsilon_\omega=(-1)^{|\omega|}$
+on a $k$-cube with $h\in G_M^k$. Let $\nu=\nu_M$ be a
+nonnegative weight supported on $[M]$ with the following property.
+For each $\eta>0$ there are weights $0\le \rho_M\le C_\eta$
+supported on $[M]$ with
+\begin{equation}\label{eq:svapprox}
+                \limsup_M\|\nu-\rho_M\|_{U^{3k}(G_M)}<\eta .
+\end{equation}
+In particular $\nu$ has bounded $U^{3k}$ norm and bounded mean.
+The support can have density tending to zero.
+
+\begin{theorem}\label{thm:svinv}
+At vertex $\omega$ take a set $D_\omega\subset[M]$, a function
+$f_\omega:D_\omega\to\R$ and $w_\omega=\nu\one_{D_\omega}$.
+All data may depend on $M$. Suppose along a subsequence that
+for some $c_M\in\R$
+\begin{equation}\label{eq:svcount}
+ \E_{t,h}\ \prod_\omega w_\omega(t_\omega)\,
+      \one_{\{\sum_\omega\epsilon_\omega f_\omega(t_\omega)=c_M\}}
+                        \ \gg 1 .
+\end{equation}
+Undefined labels have weight zero. For any specified vertex $\omega_*$
+there is, on a further subsequence, a subset $A\subset D_{\omega_*}$
+of mass $\E_{t\in [M]}\nu(t)\one_A(t)\gg1$ on which
+$f_{\omega_*}$ agrees exactly with a nil-polynomial of degree
+at most $k-1$ and bounded complexity in the sense of
+\href{https://arxiv.org/pdf/1811.00718\#page=5}{Manners,
+Definition 1.3.2}.
+\end{theorem}
+
+For clarity, the model on integers has the form
+\begin{equation}\label{eq:svmodel}
+     F_M(r_M(t)),\qquad r_M(t)\in K,\qquad
+              r_M(t)\Gamma=g_M(t)\Gamma .
+\end{equation}
+Here $G/\Gamma$ is a fixed filtered nilmanifold after passing
+to a subsequence, $K\subset G$ is compact, $g_M:\Z\to G$ is
+a polynomial sequence, and $F_M$ is a real polynomial of
+bounded weighted degree in Mal'cev coordinates. Its coefficients
+can be arbitrarily large. For this interpretation see the
+end of Section 2 of the
+\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/08dc8abd2d5e29ba8e22715ad55bd9e578575781/concentration.pdf}{concentration paper [C]}.
+One can read all the cubes with vertices in $[M]$ as integer
+cubes. Indeed all two-face identities lift to the integers since
+their errors are multiples of $|G_M|$ of absolute value at
+most $4M$.
+% 2026-12-30. Replacing a single corner.
+\section{Replacing one vertex}
+
+\begin{proof}[Proof of Theorem~\ref{thm:svinv}]
+We allow some weights $w_\omega$ to have already been replaced by
+$\one_{D_\omega}$ with new domains and labels. As long as
+\eqref{eq:svcount} holds we can make this replacement at
+any one of the remaining weighted vertices and have the new
+label given by a nil-polynomial on that domain. By reflections
+take the vertex to be $0$, changing the sign of $c_M$ if needed.
+For each $t$ put
+\[
+ \pi_t(a)=\E_h\prod_{\omega\ne0} w_\omega(t_\omega)\,
+   \one_{\{c_M-\sum_{\omega\ne0}\epsilon_\omega f_\omega(t_\omega)=a\}},
+ \qquad \psi(t)=\sum_a\pi_t(a).
+\]
+All sums over labels are finite. We have $\E_t\psi(t)^3=O(1)$.
+In fact three independent $k$-faces meeting at the origin fit
+inside a $3k$-cube, with constant functions one elsewhere.
+Apply the Gowers--Cauchy--Schwarz inequality. Every factor
+dominated by $\nu$ has bounded $U^s$ norm for $2\le s\le3k$
+by absolute values in the cube formula and monotonicity.
+
+Cauchy--Schwarz against $\nu$ in \eqref{eq:svcount} gives
+\[
+            \E_t\nu(t)\sum_a\pi_t(a)^2\gg1 .
+\]
+The cost of replacing $\nu$ here by $\rho_M$ from
+\eqref{eq:svapprox} is $O(\|\nu-\rho_M\|_{U^{2k}})$.
+To see this let $\chi$ be a Haar random character of the discrete
+additive group generated by all labels and $c_M$ for this $M$.
+Orthogonality writes the sum as
+$\E_\chi|\sum_a\pi_t(a)\chi(a)|^2$. For each $\chi$ this gives
+two faces of a $2k$-cube with bounded Gowers norms at the
+nonzero vertices, and the difference of weights at the origin.
+Thus Gowers--Cauchy--Schwarz applies before averaging in $\chi$.
+Choosing $\eta$ small enough, then bounding $\rho_M$ pointwise,
+gives
+\[
+               \E_t\one_{[M]}(t)\sum_a\pi_t(a)^2\gg1.
+\]
+The implicit constant can now depend on $C_\eta$.
+
+Keep entries only for $t\in[M]$, $\psi(t)\le K_0$ and
+$\pi_t(a)\ge\lambda$, calling the result $\pi'_t(a)$.
+The discarded contribution on $[M]$ is at most
+$\E\psi^3/K_0+\lambda\E\psi$. Fix $K_0$ large and $\lambda>0$
+small so that $\E_t\sum_a\pi'_t(a)\pi_t(a)\gg1$.
+With $P_\chi(t)=\sum_a\pi'_t(a)\chi(a)$ this last expression is
+\[
+ \E_{\chi,t,h}\overline{\chi(c_M)} P_\chi(t)
+   \prod_{\omega\ne0}
+   w_\omega(t_\omega)\chi(\epsilon_\omega f_\omega(t_\omega)).
+\]
+Applying Gowers--Cauchy--Schwarz on this $k$-cube followed by
+Hölder shows
+\[
+   1\ll \E_\chi\|P_\chi\|_{U^k}^{2^k}
+    =\E_{t,h}\sum_{\sum\epsilon_\omega a_\omega=0}
+                       \prod_\omega\pi'_{t_\omega}(a_\omega).
+\]
+Choose independently at each point one label $a$ with probability
+$\pi'_t(a)/K_0$, leaving the function undefined with the remaining
+probability. Cubes with repeated arguments cost $O_k(K_0^{2^k}/M)$
+in the last display. Hence some partial function $g$ has a positive
+proportion of all $k$-cubes defined with alternating sum zero,
+and $\pi_t(g(t))\ge\lambda$ wherever it is defined.
+
+Apply \href{https://arxiv.org/pdf/1811.00718\#page=5}{Manners,
+Theorem 1.3.3} with $s=k-1$ to $g$ on $G_M$. It agrees with
+a nil-polynomial on a subset $D$ of density bounded below.
+Use this subset with weight $\one_D$ and the new nil-polynomial
+label at the origin. The count in \eqref{eq:svcount} is at least
+$\lambda |D|/|G_M|$. This is the claimed replacement.
+
+Do this at every vertex except $\omega_*$. Make that vertex
+the origin and fix the increments by averaging. The original
+label at the origin must agree on positive $\nu$-mass with a
+constant plus a signed sum of translates of the new models.
+Their direct product gives the asserted nil-polynomial, since
+translations preserve polynomial orbits and we use only a
+bounded number of factors.
+\end{proof}
+
+% 2026-12-30. Sieve weights and polynomial orbits.
+\section{The sieve and polynomial orbits}
+
+Fix a set of primes $\mathcal P$, an integer $J\ge1$,
+and $z=z(M)=M^{o(1)}$ tending to infinity. For now we make
+no sparsity assumption on $\mathcal P$. On the integers put
+\[
+    \nu_{J,z}(t)=\prod_{\substack{p\in\mathcal P\\J<p\le z}}
+                  \frac{\one_{p\nmid t}}{1-1/p}.
+\]
+Take $\nu=\one_{[M]}\nu_{J,z}$ and
+$\nu_B=\one_{[M]}\nu_{J,\min(z,B)}$.
+
+\begin{lemma}\label{lem:svsieve}
+For every fixed $s\ge2$ the $U^s(G_M)$ norms of $\nu$
+are bounded, and
+\[
+         \lim_{B\to\infty}\limsup_M
+                     \|\nu-\nu_B\|_{U^s(G_M)}=0.
+\]
+The mean of $\nu$ on $[M]$ is $1+o(1)$. The limiting law
+of an integer from $[M]$ under this weight modulo any fixed
+integer is the uniform law conditioned on not vanishing at
+each sieved prime dividing the modulus.
+\end{lemma}
+
+\begin{proof}
+In a mixed product on an $s$-cube assign either $\nu$ or
+$\nu_B$ to each vertex. The common support restricts the
+variables to the ordinary cube region in the integers.
+Its normalized volume is bounded. The average is this volume
+times the product of normalized local averages up to $o(1)$,
+using $|G_M|^{s+1}$ for normalization. Indeed for each prime
+let $r_p$ be the number of active tests. The forbidden union
+has probability
+$\beta_p=r_p/p+O_s(p^{-2})$ by pairwise independence, and
+the local factor is $(1-\beta_p)/(1-1/p)^{r_p}$.
+
+Here are details of the error estimate, following
+\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/dcc041aa9544b49fe60b9da84dd0cfd854166138/thin-primes.pdf}{the sampling comparison, Lemma 1.2}.
+One may handle a fixed initial segment by direct residue counting.
+For each remaining block $z^{2^{-a-1}}<p\le z^{2^{-a}}$
+the sum of $\beta_p$ is bounded uniformly in $a\ge0$ by
+partial summation. The product of the survival probabilities
+within the block is bounded below. Truncate inclusion-exclusion
+above at degree $2(L+a)$, with the next unsigned term bounding
+the error. The error for the product of these nonnegative
+upper bounds is at most the sum of the single-block errors
+multiplied by the other upper bounds. Under independent residues
+the relative single-block errors are
+$O_s(C_s^{2(L+a)+1}/(2(L+a)+1)!)$. For fixed $L$ each expansion
+involves only squarefree indices $q\le z^{O(L+1)}$, at most one
+term per index within each product. The residue law for each
+index is correct up to absolute error $O_s(q/M)$ by dividing
+the cube region into $q$-boxes and estimating the boundary.
+The sum of the errors even after normalization is
+$M^{-1+o(1)}$, since the sieve normalizers are bounded by a
+power of $\log(3z)$. Now let $L$ increase. The same proof
+on one interval with fixed congruences gives the last assertions.
+
+The normalized local factors differ from one by $O_s(p^{-2})$.
+In the expansion for the norm of the difference the factors
+through $B$ are common, and dropping larger primes costs
+$O_s(\sum_{p>B}p^{-2})$ per term. The main terms cancel.
+\end{proof}
+
+\begin{lemma}\label{lem:svequid}
+Consider a fixed connected simply connected graded nilpotent
+Lie group $H$, with rational grading for the lattice $\Lambda$.
+Let $\sigma_t$ act on grade $i\ge1$ by $t^i$ and $h_M\in H$.
+Suppose the ordinary law of
+\[
+                 (t/M,\sigma_t h_M\bmod\Lambda)
+\]
+on $[M]$ and every fixed progression therein converges to
+Lebesgue times Haar. Then the same limit holds on $[M]$ with
+weight $\nu$.
+\end{lemma}
+
+\begin{proof}
+Fix $s\ge2$ strictly greater than all grades. Include $t/(2M)$
+as an extra circle coordinate of grade one. On $[M]$ this
+allows any continuous test of the two displayed coordinates.
+We recall why a continuous test at the origin of a polynomial
+$s$-cube can be uniformly approximated by sums of products
+of continuous tests on the other vertices.
+
+In the enlarged group take tuples whose grade $i$ logarithmic
+coordinates are polynomials in the cube bits of degree at
+most $i$. They form a subgroup by the group law, and include
+all our integer cube evaluations. Such tuples can be written
+as ordered products of elements constant on a face
+$\{\omega_\ell=0:\ell\in S\}$ and identity elsewhere, in
+order of increasing $|S|$. The element for $S$ is in the
+subgroup of grades at least $|S|$. To see this, successively
+remove the value at the vertex with zero set $S$ by left
+multiplication. At that point all proper subsets have value
+identity, so the degree bounds in the variables $1-\omega_i$
+force the required vanishing in lower grades. The same
+elimination works from the right. The image modulo the product
+lattice is compact. Indeed successively right multiply by
+lattice faces to put each new vertex in a bounded set, without
+altering earlier vertices. At each step the value after removing
+the earlier bounded face factors lies in the indicated rational
+subgroup and its intersection with the lattice is cocompact.
+The tuples form a closed subgroup, so bounded representatives
+suffice. Two lifts agreeing modulo the lattice away from the
+origin have pointwise quotient in this subgroup of tuples,
+with lattice values there. Its proper face coefficients are
+then lattice elements by the elimination, and there is no
+coefficient on the face of codimension $s$. This proves
+uniqueness of the missing coset. Compactness gives continuity
+and Stone--Weierstrass gives the claimed approximation.
+
+For completeness, average over cyclic increments with all
+vertices in $[M]$. For fixed $t\in[M]$ the number of such
+choices divided by $M^s$ is $V_s(t/M)+O_s(1/M)$, where
+\[
+ V_s(x)=\operatorname{vol}\{u\in[-1,1]^s:
+                   0\le x+\omega\cdot u\le1\ \text{for all }\omega\}.
+\]
+This continuous function is bounded below by $(2s)^{-s}$ by
+taking all increments small and pointing towards the interior.
+Divide the continuous test by $V_s$ before using the preceding
+approximation. The average of the original test against
+$\nu-\nu_B$ is now bounded by
+\[
+       O_s(\epsilon)+O_{s,\epsilon}(\|\nu-\nu_B\|_{U^s(G_M)})
+            +o(1)
+\]
+for a uniform approximation of accuracy $\epsilon$, by
+Gowers--Cauchy--Schwarz with the other tests cut to $[M]$.
+Constants can also depend on the fixed test and manifold.
+The approximation error uses the bounded means of the weights.
+Take $M$, then $B$ to infinity and $\epsilon$ to zero.
+For fixed $B$, $\nu_B$ on $[M]$ is eventually periodic of
+mean one, so the hypothesis gives the desired limit.
+\end{proof}
+
+% 2026-12-30. Reciprocal phases on sieved cubes.
+\section{Reciprocal powers}
+
+Write $\mathbb T=\R/\Z$ and $\xi\in\widehat{(\Q,+)}$ additively.
+Use $c\in[0,1)$ and $a\in\widehat\Z$ such that
+\[
+       \xi(1/n)=(c+a_n)/n\bmod1,\qquad a_n=a\bmod n .
+\]
+These data are obtained by restricting first to $1$, then
+to $1/n$ for each $n$. For $b\ge1$ let $E_b(\mathcal P)$
+consist of characters admitting a rational $r$ with
+\[
+   a_{p^b}\equiv r\bmod p^b
+          \quad(p\notin\mathcal P\text{ except on a set of
+                    finite reciprocal sum}).
+\]
+Ignore denominator primes. In particular $E_b=E_b(\emptyset)$
+in the notation of \hs. As there, these are rational subspaces.
+Put $\alpha(t)=\xi(1/t^b)$.
+
+\begin{theorem}\label{thm:svrecip}
+Fix $b,J\ge1$, $k\ge2$ and $C>0$. For $z=M^{o(1)}\to\infty$,
+put
+\begin{equation}\label{eq:svrecip}
+ S_M=\frac1{M^{k+1}}\sum_{t,h}
+       \prod_{\omega}\nu_{J,z}(t_\omega)
+       \one_{\{\|\sum_{\omega}\epsilon_\omega\alpha(t_\omega)
+                                      \|_{\mathbb T}\le C M^{-b}\}},
+\end{equation}
+over integer cubes in $[M]$. If $\xi\notin E_b(\mathcal P)$
+then $S_M\to0$. Conversely, if $\xi\in E_b(\mathcal P)$ and
+\begin{equation}\label{eq:svtail}
+             \sum_{p\in\mathcal P,\ z<p\le M}1/p=o(1),
+\end{equation}
+then $\liminf S_M>0$.
+\end{theorem}
+
+\begin{proof}
+We give the details transferring the dilation argument in
+\hs, Lemma 3.2, since an agreement set here can have ordinary
+density zero. Suppose $S_M\gg1$ on a subsequence.
+For $f_M(t)=\lfloor M^b\{\alpha(t)\}\rfloor$, the alternating
+sum on every counted cube is within $C+2^k$ of $M^b$ times
+a bounded integer. Select one of the boundedly many values
+with a positive count. Lemma~\ref{lem:svsieve} verifies
+\eqref{eq:svapprox}, so Theorem~\ref{thm:svinv} gives
+\eqref{eq:svmodel} for $f_M$ on a set of positive $\nu$-mass.
+
+Apply [C], Lemma 3.1 and the coordinate formula (6) following
+it, with dilation one. We recall what is used. The group of
+polynomial curves through the identity carries the grading by
+powers of the argument. Its lattice consists of curves taking
+lattice values at all integers. Factoring the orbit gives a
+bounded smooth component polynomial in $t/M$, a component
+$\sigma_t h_M$ in a fixed rational graded subgroup with the
+equidistribution of Lemma~\ref{lem:svequid} on a fixed finite
+cover, and a component periodic modulo the original lattice.
+Fix one residue and one of the boundedly many final choices
+of lattice element in (6). The surviving set $A$ still has
+positive $\nu$-mass, and
+\[
+          f_M(t)=B_M(t/M,y_t)\quad(t\in A),\qquad
+          \exp y_t\in(\sigma_t h_M)\Lambda' ,
+\]
+where $\Lambda'$ is the lattice of the cover, $B_M$ is a
+polynomial of bounded degree and $y_t$ is in a fixed bounded
+logarithmic fundamental domain of null boundary. On the whole
+interval the law of $(t/M,y_t)$ under $\nu$ converges to a
+measure with density in these real coordinates by
+Lemma~\ref{lem:svequid}. A trivial group is allowed.
+
+For fixed $d\in\mathbb N$, $dt\le M$, one has
+\[
+  y_{dt}=W_{d,\lambda}(y_t),\qquad
+  W_{d,\lambda}(y)=\log((\sigma_d\exp y)\lambda)
+\]
+for one of finitely many $\lambda$. Indeed $\sigma_d$ sends
+the original curve lattice into itself, so $\lambda$ belongs
+to this discrete lattice and boundedness suffices. With
+weight one on the real variable and weight $i$ on grade $i$,
+the grade $i$ component equals $d^i y_i$ plus terms of lower
+weight by the group law.
+
+Suppose $\xi\notin E_b(\mathcal P)$. In particular primes
+outside $\mathcal P$ have divergent reciprocal sum. For a
+fixed finite set of such primes the count of its divisors
+of $t$ has limiting mean $L$ equal to their reciprocal sum
+and variance at most $L$ under $\nu$ by Lemma~\ref{lem:svsieve}.
+Choose $L$ large enough that the weighted integral of this
+count on $A$ exceeds two, with normalization $1/M$.
+For each such prime $d$, $\nu(dt)=\nu(t)$ when $dt\le M$.
+Changing variables therefore gives
+$\E_{t\in[M]}\nu(t)\sum_d\one_A(dt)>2$.
+Two fixed distinct primes $d,e$ satisfy $dt,et\in A$
+on a set of positive $\nu$-mass on a subsequence.
+
+Now $d^b\alpha(dt)=e^b\alpha(et)$ modulo one. Fix the two
+lattice choices and the bounded integer difference $\ell$
+on a further subset of positive mass. At $x=t/M$, $y=y_t$,
+\[
+ d^b B_M(dx,W_{d,\lambda}(y))-
+ e^b B_M(ex,W_{e,\lambda'}(y))-M^b\ell=O_{d,e,b}(1).
+\]
+All coefficients on the left are bounded. Otherwise divide
+by a diverging coefficient norm, pass to a nonzero polynomial
+limit, and apply the full weighted equidistribution to closed
+small sublevel sets. A nonzero polynomial has null zero set.
+The operator on $B_M$ is triangular by weight, with nonzero
+diagonal $d^{b+i}-e^{b+i}$ at weight $i$. On our fixed space
+of bounded weighted degree it is invertible. Thus
+$B_M=M^b\ell/(d^b-e^b)+O(1)$ coefficientwise. In particular
+for $q=d^b-e^b$ we have $\|q\alpha(t)\|\ll M^{-b}$ on $A$.
+
+It follows that $q a_{t^b}\equiv l\bmod t^b$ for a bounded
+integer $l$. Select one $l$ on positive mass. For $r=l/q$
+the primes outside $\mathcal P$ violating the defining
+congruence have divergent reciprocal sum. All these primes,
+apart from divisors of $q$, must be avoided by the selected
+integers. By Lemma~\ref{lem:svsieve} the limiting mass avoiding
+any fixed list of them is the product of their $1-1/p$.
+This is a contradiction.
+
+Conversely fix $r$ witnessing membership. With $a_p^{\rm loc}$
+the $p$-component of $a$, write by the Chinese remainder theorem
+\[
+       \alpha(t)=\frac{c+r}{t^b}
+            +\sum_p\left\{\frac{a_p^{\rm loc}-r}{t^b}\right\}_p
+                      \pmod1 ,
+\]
+where the braces denote the $p$-adic fractional part.
+On an interval of length $\gamma M$ inside $[M/2,M]$ the
+first term varies by at most $2^{-k}CM^{-b}$ for fixed small
+$\gamma>0$. On this interval discard integers divisible by
+a prime of $\mathcal P$ beyond $z$, by a sufficiently large
+exceptional prime outside $\mathcal P$, or by the square of
+any sufficiently large prime. The discarded $\nu$-mass can
+be made smaller than $\gamma/4$. Indeed for $p^a\le M^{1/2}$
+the mass of multiples is $O(1/p^a)$ by the single-form
+sieve on $[M/p^a]$ if $p$ is unsieved, and zero otherwise.
+For larger squares use $\nu\ll\log(3z)$ and the union
+bound. For primes above $M^{1/2}$ use the following
+additional observation. These primes need not be rare under
+the sieve solely by their ordinary reciprocal sum.
+
+Fix $\tau\in(0,1/2)$. Through $M^{1-\tau}$ the same
+single-form bound works for large $M$ at fixed $\tau$.
+For all primes $p>M^{1-\tau}$ together write $t=pa$.
+The prime number upper bound gives total mass
+\[
+         \ll\frac1{\log M}\sum_{a\le M^\tau}\frac{\nu(a)}a
+              \ll \tau .
+\]
+Indeed the Euler product up to $M^\tau$ for the last harmonic
+sum can omit all sieved primes, exactly cancelling their
+normalizing factors since $z\le M^\tau$. Use Mertens' estimate,
+then take $\tau$ small, and use \eqref{eq:svtail} and the
+summability of the other exceptional reciprocals.
+
+All remaining nontrivial local terms now lie at finitely many
+primes, including denominator primes and primes at most $J$.
+Discard high powers there at arbitrarily small additional cost
+and fix one residue class of positive mass modulo sufficiently
+high powers of those primes. The local terms are constant
+there. Thus every cube in the resulting set passes the test.
+The normalized weighted cube count in this set is bounded
+below by its positive mean to the power $2^k$ in the cyclic
+group, by the Gowers norm inequality. This proves the converse.
+\end{proof}
+% Verification worker, 2026-12-30 14:00 UTC.
+% Standalone scalar reduction. Uses \E,\one,\Z,\Q,\R.
+\section{A fixed character and arbitrary prime corrections}
+\label{sec:fixedscalar}
+
+From now on suppose $\mathcal P$ consists of odd primes with
+$\sum_{p\in\mathcal P,\ p\le X}(\log p)/p=o(\log X)$.
+Write $E(\mathcal P)=E_1(\mathcal P)$ and $e(t)=\exp(2\pi i t)$.
+For $\alpha:\mathbb N\to\mathbb T$ use the additive difference
+$\partial_h\alpha(t)=\alpha(t)-\alpha(t+h)$, and abbreviate
+$\partial_{h_1}\cdots\partial_{h_k}$ by $\partial_{\mathbf h}$.
+We use the following instance of Theorem~\ref{thm:svrecip}.
+
+\medskip\noindent
+\textbf{Weighted cube estimate.}
+Let $\xi\notin E(\mathcal P)$ and $\alpha(t)=\xi(1/t)$.
+For fixed $J,C$ and $z=M^{o(1)}$ tending to infinity,
+\begin{equation}\label{eq:fixedcube}
+  \frac1{M^4}\sum_{t,\mathbf h}
+    \prod_{\epsilon\in\{0,1\}^3}\nu_{J,z}(t+\epsilon\cdot\mathbf h)
+  \ \one_{\{\|\partial_{\mathbf h}\alpha(t)\|_{\mathbb T}\le C/M\}}
+                                      \longrightarrow0 .
+\end{equation}
+The sum is over integer cubes with all vertices in $[1,M]$.
+
+\begin{theorem}\label{thm:fixedscalar}
+If $\eta\notin E(\mathcal P)$
+then, writing $u=(m-n)/(m+n)$, one has
+\[
+ \E_{m,n\le N}
+  a_m b_n w_{m+n}\,
+ e\left(\eta(u)+\sum_{p\in\mathcal P}
+     \big(\{u A_{p,m}\}_p+\{u B_{p,n}\}_p\big)\right)=o(1)
+\]
+uniformly for one-bounded weights and arbitrary arrays of
+$p$-adic integers $A_{p,m},B_{p,n}$. The same holds on each
+fixed grid by zero extension.
+\end{theorem}
+
+In particular one may use the estimate pointwise at the
+initial state of a dilation system. The two arrays need no
+relation to each other. The proof uses the argument of
+\href{https://arxiv.org/abs/2407.08636}{Kravitz, Kuca and Leng},
+Lemma 6.1, in a form adapted to a sieve weight and long
+arithmetic progressions. Two changes are important. A
+weighted Cauchy--Schwarz step requires removing a product
+of sieve weights before applying the box inequality. Also,
+the difference of increments from two coprime steps already
+has bounded density on the full interval. This gives dimension
+three in \eqref{eq:fixedcube}.
+
+\subsection*{A sieve estimate for linear forms}
+
+We give details to keep track of the losses as $J$ increases.
+In this subsection let $X\to\infty$ with $J$ fixed and large,
+$z=X^{o(1)}$. Set
+\[
+       \nu(x)=\nu_{J,z}(r+Gx),
+\]
+where $G\ge1$ has no prime factors above $J$ and $r$ is
+an integer. Consider finitely many distinct forms
+\[
+           L_i(x,\mathbf h)=x+\sum_{\ell}a_{i\ell}h_\ell
+\]
+of fixed bounded integer coefficients. Average independently
+over $x$ in an interval and each $h_\ell$ in the multiples
+of $d_\ell$ in an interval, with all interval lengths
+comparable to $X$. Suppose
+\begin{equation}\label{eq:fixedsteps}
+ d_\ell=X^{o(1)},\qquad
+       \sum_{\substack{p>J\\p\mid d_\ell}}\frac1p\le J^{-1/2}.
+\end{equation}
+For the indicated average one has
+\begin{equation}\label{eq:fixedlf}
+          \E\prod_i\nu(L_i)=1+O(J^{-1/2})+o(1).
+\end{equation}
+Here and below constants in powers of $J$ may depend on
+the fixed list of forms. The $o(1)$ terms may also depend
+on $J$. Intervals of lengths comparable to $X$ up to a
+factor depending only on $J$ are allowed in
+\eqref{eq:fixedlf}.
+
+Indeed away from primes dividing some step the probability
+under uniform residues of any prohibited equality is
+$k/p+O_k(p^{-2})$ for $k$ forms. Any two tests are independent
+for large $J$ since the coefficient of $x$ is one. At a prime
+dividing a step the probability is still at most $k/p$ by
+the $x$ variable. The normalized product of the local
+avoidance probabilities is therefore $1+O_k(J^{-1/2})$.
+It equals the desired average up to $o(1)$ by the block
+inclusion-exclusion proof of the sampling comparison in
+\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/dcc041aa9544b49fe60b9da84dd0cfd854166138/thin-primes.pdf}{the finite inverse theorem},
+Lemma 1.2. In detail, use the blocks
+$(z^{2^{-a-1}},z^{2^{-a}}]$ and truncate inclusion-exclusion
+above at degree $2(L+a)$ in each block, with the next term
+bounding the error. Each block has bounded reciprocal sum,
+so under independent residues the ratio of the error bound
+to the avoidance probability is at most
+$C^{2(L+a)+1}/(2(L+a)+1)!$. The products of the upper bounds
+and the terms with one upper bound replaced by its error use
+only squarefree moduli at most $z^{O(L+1)}$. For fixed $L$
+the number of terms is $X^{o(1)}$, and their probabilities
+are correct to absolute error $X^{-1+o(1)}$ by counting the
+integer parameters of the progressions modulo each modulus.
+This reasoning works even at primes dividing a step. The
+normalization is at most a power of $\log(3z)$ by the prime
+reciprocal sum estimate. Increase $L$ after the limit.
+
+We will also use \eqref{eq:fixedlf} when additional independent
+variables, with steps satisfying \eqref{eq:fixedsteps} up to
+a fixed multiplicative constant on its right side, enter
+the forms with fixed coefficients. The coefficient of the
+original variable $x$ remains one.
+
+\begin{lemma}\label{lem:fixeddisc}
+For such an average on intervals of lengths comparable to $X$
+with absolute comparison constants, suppose
+$|g_i|\le1+\nu$. For any distinguished form $L_0$ one has
+\[
+ \left|\E(\nu(L_0)-1)\prod_{i=1}^k g_i(L_i)\right|
+                                   \ll J^{-c}+o(1)
+\]
+where $c>0$ depends only on the fixed list of forms.
+\end{lemma}
+\begin{proof}
+The case of no other forms follows from \eqref{eq:fixedlf}.
+For each $i\ne0$ choose a fixed integer vector $w_i$
+with $L_i(w_i)=0$ and $L_j(w_i)\ne0$ for all $j\ne i$.
+Such a vector exists since the forms are pairwise linearly
+independent. Take $D$ to be the least common multiple of
+the steps, including one for $x$. Insert a common translation
+of the parameter vector by
+$\sum_i w_i u_i$, where the $u_i$ are independent uniform
+multiples of $D$ in $[0,X/J]$. This changes the average by
+$O(1/J)+o(1)$. Indeed for each fixed translation the
+symmetric difference is covered by a bounded number of
+boundary strips of thickness $O(X/J)$, on which the normalized
+sum is bounded in absolute value by using
+$\prod_i(1+\nu(L_i))$ and \eqref{eq:fixedlf} on slightly
+enlarged strips. The new step $D$ satisfies
+\eqref{eq:fixedsteps} with a fixed factor in the reciprocal
+sum bound.
+
+The factor at $L_i$ after translation is independent of $u_i$.
+Apply Cauchy--Schwarz successively, duplicating $u_i$ at step
+$i$. More explicitly, at this step the copies of $g_i$
+are outside the current $u_i$ average. Bound the square by
+the mean of their joint majorant times the mean of that
+majorant multiplied by the squared absolute value of the
+inner average. Use the product of the corresponding copies
+of $1+\nu$ as the majorant. Its mean is bounded by
+\eqref{eq:fixedlf} and the squared average introduces two
+independent draws of $u_i$. All copies of earlier majorants
+are kept in this duplication.
+
+The linear forms in these calculations are distinct. Copies
+of different original forms have different original coefficients,
+and copies of the same form differ on some duplicated variable
+because $L_j(w_i)\ne0$ for $j\ne i$. In particular the
+last expression is an average of a product of copies of
+$1+\nu$ and $2^k$ copies of $\nu-1$, at distinct forms.
+Expansion and \eqref{eq:fixedlf} give $O(J^{-1/2})+o(1)$,
+since replacing every $\nu$ by one gives zero. Taking the
+fixed number of square roots proves the assertion.
+\end{proof}
+% Verification worker, 2026-12-30 14:00 UTC.
+% Follows 201-scalar-sieve.tex.
+\section{Concatenation to dimension three}
+\label{sec:fixedconcat}
+
+Use $X,\nu,J$ as in the preceding subsection. For finite
+support $f$ on $\Z$ define
+\[
+ \Delta_{\mathbf h}f(x)=
+ \prod_{\epsilon\in\{0,1\}^s}
+         \mathcal C^{|\epsilon|} f(x+\epsilon\cdot\mathbf h),
+ \qquad
+ \mathcal B_{d_1,\ldots,d_s}(f)=
+      \frac{\prod_i d_i}{X^{s+1}}\sum_{x,\ h_i\in d_i\Z}
+                          \Delta_{\mathbf h} f(x),
+\]
+where $\mathcal C$ is complex conjugation and $x$ runs over
+all integers. These sums are nonnegative and satisfy the
+box Cauchy--Schwarz inequality. Namely replacing the functions
+at the vertices by $f_\epsilon$ gives absolute value at most
+$\prod_\epsilon\mathcal B_{\mathbf d}(f_\epsilon)^{1/2^s}$.
+For example, work in a cyclic group of order a sufficiently
+large multiple of all steps, using uniform shifts in the
+corresponding subgroups. Write each shift as a difference of
+two independent subgroup elements and translate the base
+variable. The usual successive Cauchy--Schwarz inequality
+in these pairs of variables gives the box inequality there.
+Returning to integer representatives of the finite supports
+introduces the same normalization on both sides, since the
+order can exceed any fixed multiple of their diameters and
+the steps divide the order.
+
+Let $\pi$ be a finite probability distribution on steps
+$R$ satisfying \eqref{eq:fixedsteps}. For independent draws
+$R,S$ suppose
+\begin{equation}\label{eq:fixedgcd}
+                       \Pr\{\gcd(R,S)>1\}\le J^{-1/4}.
+\end{equation}
+
+\begin{lemma}\label{lem:fixedconcat}
+For $|f|\le\nu$ supported in $[0,X]$ one has
+\[
+            \E_R\mathcal B_{R,R}(f)
+          \ll \mathcal B_{1,1,1}(f)^{c}+J^{-c}+o(1)
+\]
+for an absolute $c>0$ and an absolute implied constant.
+The $o(1)$ holds as $X\to\infty$ at fixed $J$, uniformly
+for all such functions and for step sizes uniformly $X^{o(1)}$.
+\end{lemma}
+
+\begin{proof}
+In formulas below write $\int_x$ for $X^{-1}\sum_x$,
+and $\int_h^{R}$ for $(R/X)\sum_{h\in R\Z}$, indicating any
+interval restriction in the text. Fix $J$ large. The errors
+denoted by $E$ may change from line to line, and are bounded
+by $O(J^{-c})+o(1)$ for some absolute $c>0$.
+
+\subsection*{Joining the first directions}
+
+Write $A=\E_R\mathcal B_{R,R}(f)$, expanding the two shifts
+as $h,k$. Restrict $|h|\le X$ and $|k|\le2X$, which loses
+nothing. Apply Cauchy--Schwarz in $x$ with weight $\nu(x)$
+on $[-4X,4X]$, using $|f|\le\nu$ at the base. Its weight
+has bounded mean by \eqref{eq:fixedlf}. On expanding, there
+are two independent steps $R,S$ and shifts $h,k$ of step
+$R$, $h',k'$ of step $S$. Replace the remaining factor
+$\nu(x)$ by one using Lemma~\ref{lem:fixeddisc}. The six
+other forms have offsets
+\[
+                    h,\ k,\ h+k,\ h',\ k',\ h'+k'.
+\]
+All are distinct as forms, even if $R=S$.
+We may drop the pairs of noncoprime steps at cost $E$, by
+\eqref{eq:fixedgcd} and the uniform absolute bound on this
+average from \eqref{eq:fixedlf}. Consequently
+\[
+ \begin{split}
+ A^2 \ll E+\E_{R,S}\one_{\{\gcd(R,S)=1\}}
+ \int_{|h|\le X}^{R}\int_{|h'|\le X}^{S}
+ \left|\int_x\int_k^{R}\int_{k'}^{S}
+  \overline{f(x+h)} f(x+h')
+      \overline{\Delta_h f(x+k)}\Delta_{h'}f(x+k')
+ \right|.
+ \end{split}
+\]
+The limits on $x,k,k'$ can now be omitted. The two shifted
+values of $f$ restrict $x$ to $[-X,2X]$, and the values at
+$x+k,x+k'$ restrict $|k|,|k'|$ to $2X$.
+
+Insert $\one_{[-6X,6X]}(x+k+k')$ in this inner sum. The
+box inequality for steps $R,S$ applies. The four corresponding
+fourth powers of the norms are
+\[
+ \mathcal B_{R,S}(\Delta_{h'-h} f),\qquad
+ \mathcal B_{R,S}(\Delta_h f),\qquad
+ \mathcal B_{R,S}(\Delta_{h'} f),\qquad
+ \mathcal B_{R,S}(\one_{[-6X,6X]}).
+\]
+The first uses translation invariance and conjugation.
+The last is bounded by counting. The middle two are bounded
+after averaging the shifts by \eqref{eq:fixedlf}, since
+the eight forms of a three-dimensional cube are distinct.
+Apply H\"older to these four factors.
+
+For the first factor use that the difference $h'-h$ has
+mass $O(1/X)$ at each integer under the two indicated sums.
+Indeed the number of representations of a given difference
+is $O(1+X/(RS))=O(X/(RS))$ by coprimality and the size bound
+on the steps. Since the inner box sum for each difference
+is nonnegative, we can use unrestricted shifts of step one
+as an upper bound up to a fixed factor. Thus
+\begin{equation}\label{eq:fixedfirst}
+             A^2\ll E+\left(\E_{R,S}
+                      \mathcal B_{R,S,1}(f)\right)^{1/4}.
+\end{equation}
+
+\subsection*{Joining one remaining direction at a time}
+
+Let $d_1,d_2$ be fixed steps satisfying \eqref{eq:fixedsteps}
+and put $B=\E_R\mathcal B_{R,d_1,d_2}(f)$. Write
+$g_{\mathbf k}=\Delta_{\mathbf k} f$ for the two shifts
+$\mathbf k=(k_1,k_2)$ of steps $d_1,d_2$. Then
+\[
+ B=\int_{\mathbf k}\int_x g_{\mathbf k}(x)
+                    \E_R\int_{|h|\le X}^{R}
+                               \overline{g_{\mathbf k}(x+h)} .
+\]
+Here $\int_{\mathbf k}$ uses the two indicated lattice sums,
+initially restricted to $|k_i|\le X$. Restrict $x$ to
+$[-4X,4X]$. Cauchy--Schwarz in $\mathbf k,x$ with the
+majorant $\prod_{\epsilon\in\{0,1\}^2}
+\nu(x+\epsilon\cdot\mathbf k)$ has bounded first factor
+by \eqref{eq:fixedlf}. Expand the square with independent
+steps $R,R'$ and shifts $h,h'$. Remove the four factors of
+the majorant one at a time by Lemma~\ref{lem:fixeddisc}.
+The twelve possible offsets
+$\epsilon\cdot\mathbf k$, $h+\epsilon\cdot\mathbf k$,
+$h'+\epsilon\cdot\mathbf k$ are distinct. Again discard
+noncoprime step pairs by \eqref{eq:fixedlf} and
+\eqref{eq:fixedgcd}. The restrictions on $x,\mathbf k$
+are now redundant by the support of the surviving factors.
+For fixed $h,h'$ their sum equals
+$\mathcal B_{d_1,d_2}(\Delta_{h'-h} f)$, up to conjugation,
+by translating $x$. This is nonnegative. The same difference
+count as above gives the uniform bound
+\[
+             B^2\ll E+\mathcal B_{d_1,d_2,1}(f).
+\]
+Apply this first for $d_1=S,d_2=1$, averaging over $S$ and
+using Cauchy--Schwarz, then for $d_1=d_2=1$.
+Together with \eqref{eq:fixedfirst} these bounds prove the lemma.
+\end{proof}
+% Verification worker, 2026-12-30 14:01 UTC.
+% Follows 201-scalar-sieve.tex and 202-scalar-concatenation.tex.
+\section{Grouping the prime divisors of a sum}
+\label{sec:fixedgroup}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fixedscalar}]
+Assume the absolute mean is at least $\delta>0$ along a
+sequence $N\to\infty$. Choose $z=N^{o(1)}$ tending to infinity
+with
+\[
+           \sum_{\substack{p\in\mathcal P\\z<p\le2N}}\frac1p=o(1).
+\]
+This follows by first taking $z=N^\epsilon$ for each fixed
+$\epsilon>0$. We may omit all larger primes at a cost $o(1)$
+by counting divisibilities of $m+n$. Put
+\[
+  d=\prod_{p\in\mathcal P,\ p\le z}(1-1/p),\qquad
+  \nu_0(t)=\nu_{1,z}(t).
+\]
+Write $m+n=Rt$, with $R$ the full part supported on
+$\mathcal P\cap[1,z]$, so that $d\nu_0(t)$ tests the
+required coprimality of $t$. On the possible $R$ use the
+probability law $\rho(R)=d/R$. Equivalently the exponents
+at the indicated primes are independent geometric variables,
+with $\Pr\{p^a\mid R\}=p^{-a}$. Under both this law and the
+original box sampling,
+\[
+          \E\log R\ll\sum_{p\in\mathcal P,\ p\le z}
+                       \frac{\log p}{p-1}=o(\log N).
+\]
+For box sampling use $\Pr(p^a\mid m+n)\le3/p^a$ whenever
+$p^a\le2N$. Thus $R\le R_0=N^{o(1)}$ outside sets of
+probability $o(1)$ for a suitable deterministic $R_0$.
+
+\subsection*{A full interval after two differences}
+
+For such $R$, put $T=N/R$. Separate $m=x+Ra$, $n=-x+Rb$
+with $0\le x<R$. Then $t=a+b$ and
+\[
+                    u=\frac{2a}{t}+\frac{2x}{Rt}-1 .
+\]
+The truncated average is the average under $\rho$ of
+\[
+  \E_{0\le x<R}\frac1{T^2}\sum_{a,b}
+        \nu_0(t)\ a_m b_n w_{Rt}\, e(\eta(u))\, L(m,n),
+\]
+up to the discarded samples. Here $m,n$ must be in $[1,N]$,
+and $L$ denotes the product of the corrections through $z$.
+This normalization follows from $\rho(R)=d/R$.
+Each such expression is $O(1)$ uniformly, since
+$\sum_{1\le t\le 2T}\nu_0(t)\ll T$ by the same single-form
+sieve count as in \eqref{eq:fixedlf}. For this count one may
+include the finitely many small primes by residue counting
+first. Hence a proportion $\gg_\delta1$ of the $R$ under
+$\rho$ admit a choice of $x$ giving absolute value
+$\gg_\delta1$ before averaging in $x$. We may also require
+\begin{equation}\label{eq:fixedRmass}
+                 \sum_{p\mid R}1/p\ll_\delta1
+\end{equation}
+since the expectation is bounded by $\sum_p1/p^2$.
+
+For such $R,x$, apply Cauchy--Schwarz in the two rows with
+increments $h,k$ divisible by $R$. To be explicit take $a,b$
+in a common integer interval of length comparable to $T$,
+a multiple of $R$, containing all the allowed values.
+Use zero extension for their range restrictions. Condition on
+$a,b$ modulo $R$, use the rectangular Cauchy--Schwarz bound
+on these two progressions, and average over the residue
+classes using Jensen's inequality. This produces the
+rectangular sum at $(a,b),(a+h,b),(a,b+k),(a+h,b+k)$ with
+normalizing factor comparable to $R^2/T^4$ and conjugation
+at opposite vertices. All four sums must pass the sieve.
+
+At each prime in $R$ the correction from the first endpoint
+is unchanged when $b$ changes by $k$. Indeed $n$ changes by
+a multiple of $R^2$ while both sums have exactly the valuation
+of $R$ at that prime. Thus the change in $u$ is $p$-adically
+integral. The same check using $a$ applies to the second
+endpoint. At every other correction prime $u$ is already
+integral. Hence all the corrections disappear, including at
+repeated prime factors. The separate row weights can be
+dropped in the two Cauchy--Schwarz steps.
+
+Now hold $t,h,k$ fixed and sum over $a$. This is a full
+interval of length $O(T)$ because the residue classes used
+in Cauchy--Schwarz have already been averaged. The four sum
+weights are constant in this interval. The remaining phase
+is linear in $a$ with coefficient
+\[
+        \partial_{h,k}\alpha(t),\qquad \alpha(t)=2\eta(1/t).
+\]
+By the geometric sum bound there exists a constant
+$C=C(\delta)$ such that
+\begin{equation}\label{eq:fixedrestricted}
+ \frac{R^2}{T^3}
+   \sum_{\substack{t\in\Z,\ h,k\in R\Z\\
+                    t,t+h,t+k,t+h+k\in[1,2T]}}
+       \prod_{\epsilon\in\{0,1\}^2}
+             \nu_0(t+\epsilon_1h+\epsilon_2k)
+   \ \one_{\{\|\partial_{h,k}\alpha(t)\|_{\mathbb T}\le C/T\}}
+                                                  \gg_\delta1 .
+\end{equation}
+Here $t$ runs over all integers. Indeed the same normalized
+sum without the last indicator is $O_\delta(1)$, so the
+complementary part costs $O_\delta(1/C)$ in the rectangular
+estimate. For that upper bound enlarge the ranges to
+$|t|,|h|,|k|\le2T$. Use the sieve count as in
+\eqref{eq:fixedlf}. At each prime outside $R$ the four
+forms are pairwise independent modulo the prime, giving
+a normalized local factor $1+O(1/p^2)$ for large primes.
+At a prime dividing $R$ the factor is $(1-1/p)^{-3}$,
+whose product is bounded by \eqref{eq:fixedRmass}. This
+also explains the use of the whole part $R$ rather than
+its radical.
+
+\subsection*{Comparable moduli with few common large factors}
+
+Choose $J$ large in terms of $\delta$, fixed for the
+$N$ limits. Write $R=G R'$ with $G$ supported on primes
+at most $J$ and $R'$ on larger primes. Outside an arbitrarily
+small fixed probability we have $G\le G_0(J,\delta)$ under
+$\rho$, since the head consists of finitely many geometric
+variables. We specify groups of values of $R$ by fixing
+$G$ and coarse bins for the logarithms of the prime factors
+of $R'$.
+
+For each integer $v\ge\lfloor\log J\rfloor$, divide $[v,v+1)$
+into $v^2$ bins of equal length. Use the primes of
+$\mathcal P\cap(J,z]$ in these bins according to $\log p$.
+Impose the following restrictions:
+\begin{enumerate}
+\item No prime above $J$ occurs to exponent greater than one.
+\item No bin with fewer than $e^{v/2}$ eligible primes is used,
+and at most one prime occurs in each bin.
+\item The sum of the widths of the occupied bins is at most one.
+\end{enumerate}
+The probability lost tends to zero as $J$ grows, uniformly
+for large $N$. The first cost is at most $\sum_{p>J}p^{-2}$.
+The small bins cost $O(\sum_v v^2e^{-v/2})$. In any bin
+the sum of reciprocals is $O(1/v^2)$ by counting integers.
+The chance of two or more distinct factors in that bin is
+$O(1/v^4)$ by independence. The expected sum of the widths
+of occupied bins is also $O(\sum_v v^{-2})$.
+
+Fixing the occupied bins now makes all values of $R$ within
+a factor $e$ of each other. Conditionally on this data and
+$G$, and the stated restrictions, choose a prime independently
+in each occupied bin with probabilities proportional to $1/p$.
+This is precisely the conditional law from $\rho$. Each
+individual probability in that bin is $O(e^{-v/2})$, so two
+independent choices of $R'$ have a common prime with probability
+\[
+                  O\left(\sum_v v^2 e^{-v/2}\right)
+                                                \ll J^{-1/3}.
+\]
+Also every choice has
+$\sum_{p\mid R'}1/p\le\sum_v v^2 e^{-v}\le J^{-1/2}$ for
+large $J$.
+
+Since a proportion $\gg_\delta1$ of $R$ were good, fix a
+group for which the good values, including $R\le R_0$,
+have conditional mass $\gg_\delta1$. Restrict to these
+values and let $\pi$ be the resulting distribution of $R'$.
+The probability of any common prime increases by at most a
+factor $O_\delta(1)$, so \eqref{eq:fixedgcd} holds for large
+$J$. The choices of groups may depend on $N$. The head $G$
+remains bounded at fixed $J,\delta$.
+
+\subsection*{A common frequency average}
+
+Take an integer $M$ comparable to all $T=N/R$ in this group,
+with $M\ge2T$ for every one. In \eqref{eq:fixedrestricted}
+replace the interval by $[1,M]$ and the tolerance by $C'/M$
+with $C'=O_\delta(1)$ large enough. Also replace $\nu_0$
+by $\nu_{J,z}$. The positive lower bound after normalizing
+by $R^2/M^3$ is now $\gg_\delta(\log(2J))^{-4}$,
+since $\nu_0\le O(\log(2J))\nu_{J,z}$ pointwise by the prime
+reciprocal sum estimate.
+
+For a sufficiently small fixed $c_\delta>0$ take independent
+uniform $b,b'$ in $[1,\lfloor c_\delta M\rfloor]$ and set
+\[
+       K_M(\theta)=\E_{b,b'} e((b-b')\theta).
+\]
+This function is nonnegative everywhere and at least $1/2$
+on $\|\theta\|_{\mathbb T}\le C'/M$. We can therefore replace
+the indicator by $K_M$ at cost of a factor two. Average the
+result over $\pi$. Now write $t=r+Gx$ with $1\le r\le G$.
+Both increments are divisible by $G$, and after dividing
+by $G$ their steps are $R'$. Put $X=\lceil M/G\rceil$.
+For at least one common $r$, setting
+\[
+       f_{b,b'}(x)=
+         \one_{[1,M]}(r+Gx)\nu_{J,z}(r+Gx)
+                  e\big((b-b')\alpha(r+Gx)\big)
+\]
+with value zero outside the indicated support, we obtain
+\[
+        \E_{b,b'}\E_{R'\sim\pi}
+                   \mathcal B_{R',R'}(f_{b,b'})
+                              \gg_\delta(\log(2J))^{-4}.
+\]
+Indeed $R^2/M^3$ differs from
+$G^{-1}(R')^2/X^3$ by a ratio tending to one. The
+preconditions of Lemma~\ref{lem:fixedconcat} hold with
+$X\asymp_{J,\delta}M=N^{1-o(1)}$.
+
+Choose $J$ so large that the negative power error in that
+lemma is smaller than half the last lower bound. By the
+lemma and Jensen's inequality, decreasing the absolute
+exponent there to at most one if needed, we have
+\[
+       \E_{b,b'}\mathcal B_{1,1,1}(f_{b,b'})\gg_{J,\delta}1 .
+\]
+After expanding the frequency average the summands are
+nonnegative. Return to $t=r+Gx$ and multiply the three
+increments by $G$. These cubes are a subset of all integer
+cubes in $[1,M]$, and $X^4/M^4$ is bounded below for the
+fixed $J,\delta$. Thus
+\[
+ \frac1{M^4}\sum_{t,\mathbf h}
+   \prod_{\epsilon\in\{0,1\}^3}\nu_{J,z}(t+\epsilon\cdot\mathbf h)
+         K_M(\partial_{\mathbf h}\alpha(t))\gg_{J,\delta}1 .
+\]
+But $K_M(\theta)\ll_\delta
+\min(1,(M\|\theta\|_{\mathbb T})^{-2})$, with the trivial
+bound one at zero. The normalized mass without $K_M$ is
+bounded by \eqref{eq:fixedlf}. Use \eqref{eq:fixedcube}
+at $\xi=2\eta\notin E(\mathcal P)$ with arbitrarily large
+fixed $C$, then let $C$ grow. This gives a contradiction
+and proves the theorem.
+\end{proof}
+\end{document}

@@ -1,0 +1,152 @@
+% Verification worker, 2026-12-30 14:00 UTC.
+% Follows 201-scalar-sieve.tex.
+\section{Concatenation to dimension three}
+\label{sec:fixedconcat}
+
+Use $X,\nu,J$ as in the preceding subsection. For finite
+support $f$ on $\Z$ define
+\[
+ \Delta_{\mathbf h}f(x)=
+ \prod_{\epsilon\in\{0,1\}^s}
+         \mathcal C^{|\epsilon|} f(x+\epsilon\cdot\mathbf h),
+ \qquad
+ \mathcal B_{d_1,\ldots,d_s}(f)=
+      \frac{\prod_i d_i}{X^{s+1}}\sum_{x,\ h_i\in d_i\Z}
+                          \Delta_{\mathbf h} f(x),
+\]
+where $\mathcal C$ is complex conjugation and $x$ runs over
+all integers. These sums are nonnegative and satisfy the
+box Cauchy--Schwarz inequality. Namely replacing the functions
+at the vertices by $f_\epsilon$ gives absolute value at most
+$\prod_\epsilon\mathcal B_{\mathbf d}(f_\epsilon)^{1/2^s}$.
+For example, work in a cyclic group of order a sufficiently
+large multiple of all steps, using uniform shifts in the
+corresponding subgroups. Write each shift as a difference of
+two independent subgroup elements and translate the base
+variable. The usual successive Cauchy--Schwarz inequality
+in these pairs of variables gives the box inequality there.
+Returning to integer representatives of the finite supports
+introduces the same normalization on both sides, since the
+order can exceed any fixed multiple of their diameters and
+the steps divide the order.
+
+Let $\pi$ be a finite probability distribution on steps
+$R$ satisfying \eqref{eq:fixedsteps}. For independent draws
+$R,S$ suppose
+\begin{equation}\label{eq:fixedgcd}
+                       \Pr\{\gcd(R,S)>1\}\le J^{-1/4}.
+\end{equation}
+
+\begin{lemma}\label{lem:fixedconcat}
+For $|f|\le\nu$ supported in $[0,X]$ one has
+\[
+            \E_R\mathcal B_{R,R}(f)
+          \ll \mathcal B_{1,1,1}(f)^{c}+J^{-c}+o(1)
+\]
+for an absolute $c>0$ and an absolute implied constant.
+The $o(1)$ holds as $X\to\infty$ at fixed $J$, uniformly
+for all such functions and for step sizes uniformly $X^{o(1)}$.
+\end{lemma}
+
+\begin{proof}
+In formulas below write $\int_x$ for $X^{-1}\sum_x$,
+and $\int_h^{R}$ for $(R/X)\sum_{h\in R\Z}$, indicating any
+interval restriction in the text. Fix $J$ large. The errors
+denoted by $E$ may change from line to line, and are bounded
+by $O(J^{-c})+o(1)$ for some absolute $c>0$.
+
+\subsection*{Joining the first directions}
+
+Write $A=\E_R\mathcal B_{R,R}(f)$, expanding the two shifts
+as $h,k$. Restrict $|h|\le X$ and $|k|\le2X$, which loses
+nothing. Apply Cauchy--Schwarz in $x$ with weight $\nu(x)$
+on $[-4X,4X]$, using $|f|\le\nu$ at the base. Its weight
+has bounded mean by \eqref{eq:fixedlf}. On expanding, there
+are two independent steps $R,S$ and shifts $h,k$ of step
+$R$, $h',k'$ of step $S$. Replace the remaining factor
+$\nu(x)$ by one using Lemma~\ref{lem:fixeddisc}. The six
+other forms have offsets
+\[
+                    h,\ k,\ h+k,\ h',\ k',\ h'+k'.
+\]
+All are distinct as forms, even if $R=S$.
+We may drop the pairs of noncoprime steps at cost $E$, by
+\eqref{eq:fixedgcd} and the uniform absolute bound on this
+average from \eqref{eq:fixedlf}. Consequently
+\[
+ \begin{split}
+ A^2 \ll E+\E_{R,S}\one_{\{\gcd(R,S)=1\}}
+ \int_{|h|\le X}^{R}\int_{|h'|\le X}^{S}
+ \left|\int_x\int_k^{R}\int_{k'}^{S}
+  \overline{f(x+h)} f(x+h')
+      \overline{\Delta_h f(x+k)}\Delta_{h'}f(x+k')
+ \right|.
+ \end{split}
+\]
+The limits on $x,k,k'$ can now be omitted. The two shifted
+values of $f$ restrict $x$ to $[-X,2X]$, and the values at
+$x+k,x+k'$ restrict $|k|,|k'|$ to $2X$.
+
+Insert $\one_{[-6X,6X]}(x+k+k')$ in this inner sum. The
+box inequality for steps $R,S$ applies. The four corresponding
+fourth powers of the norms are
+\[
+ \mathcal B_{R,S}(\Delta_{h'-h} f),\qquad
+ \mathcal B_{R,S}(\Delta_h f),\qquad
+ \mathcal B_{R,S}(\Delta_{h'} f),\qquad
+ \mathcal B_{R,S}(\one_{[-6X,6X]}).
+\]
+The first uses translation invariance and conjugation.
+The last is bounded by counting. The middle two are bounded
+after averaging the shifts by \eqref{eq:fixedlf}, since
+the eight forms of a three-dimensional cube are distinct.
+Apply H\"older to these four factors.
+
+For the first factor use that the difference $h'-h$ has
+mass $O(1/X)$ at each integer under the two indicated sums.
+Indeed the number of representations of a given difference
+is $O(1+X/(RS))=O(X/(RS))$ by coprimality and the size bound
+on the steps. Since the inner box sum for each difference
+is nonnegative, we can use unrestricted shifts of step one
+as an upper bound up to a fixed factor. Thus
+\begin{equation}\label{eq:fixedfirst}
+             A^2\ll E+\left(\E_{R,S}
+                      \mathcal B_{R,S,1}(f)\right)^{1/4}.
+\end{equation}
+
+\subsection*{Joining one remaining direction at a time}
+
+Let $d_1,d_2$ be fixed steps satisfying \eqref{eq:fixedsteps}
+and put $B=\E_R\mathcal B_{R,d_1,d_2}(f)$. Write
+$g_{\mathbf k}=\Delta_{\mathbf k} f$ for the two shifts
+$\mathbf k=(k_1,k_2)$ of steps $d_1,d_2$. Then
+\[
+ B=\int_{\mathbf k}\int_x g_{\mathbf k}(x)
+                    \E_R\int_{|h|\le X}^{R}
+                               \overline{g_{\mathbf k}(x+h)} .
+\]
+Here $\int_{\mathbf k}$ uses the two indicated lattice sums,
+initially restricted to $|k_i|\le X$. Restrict $x$ to
+$[-4X,4X]$. Cauchy--Schwarz in $\mathbf k,x$ with the
+majorant $\prod_{\epsilon\in\{0,1\}^2}
+\nu(x+\epsilon\cdot\mathbf k)$ has bounded first factor
+by \eqref{eq:fixedlf}. Expand the square with independent
+steps $R,R'$ and shifts $h,h'$. Remove the four factors of
+the majorant one at a time by Lemma~\ref{lem:fixeddisc}.
+The twelve possible offsets
+$\epsilon\cdot\mathbf k$, $h+\epsilon\cdot\mathbf k$,
+$h'+\epsilon\cdot\mathbf k$ are distinct. Again discard
+noncoprime step pairs by \eqref{eq:fixedlf} and
+\eqref{eq:fixedgcd}. The restrictions on $x,\mathbf k$
+are now redundant by the support of the surviving factors.
+For fixed $h,h'$ their sum equals
+$\mathcal B_{d_1,d_2}(\Delta_{h'-h} f)$, up to conjugation,
+by translating $x$. This is nonnegative. The same difference
+count as above gives the uniform bound
+\[
+             B^2\ll E+\mathcal B_{d_1,d_2,1}(f).
+\]
+Apply this first for $d_1=S,d_2=1$, averaging over $S$ and
+using Cauchy--Schwarz, then for $d_1=d_2=1$.
+Together with \eqref{eq:fixedfirst} these bounds prove the lemma.
+\end{proof}

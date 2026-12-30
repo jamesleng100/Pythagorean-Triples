@@ -1,0 +1,69 @@
+% Simplification worker, 2026-12-30 14:05 UTC.
+% Replaces the proof of Lemma hycubes in hyperbola.tex.
+\begin{proof}
+Suppose a positive proportion of cubes have the indicated
+property along a subsequence. We first pass to cubes all
+of whose vertices are multiples of a large common integer.
+The loss in this step is an increase in the dimension of
+the cube.
+
+Put $r=2^k-1$, $J=j(2^r-1)$, and choose $\tau>0$ with
+$\tau(2J+j)<j$. Write $h=(h_1,\ldots,h_k)$ and
+$h_I=\sum_{i\in I}h_i$ for $I\subseteq[k]$. For
+$U=\lfloor c_1N^j\rfloor$ with $c_1>0$ sufficiently
+small in terms of $C$, let $t$ be the difference of two
+independent uniform elements of $[U]$. Thus
+\[
+ 0\le K(\lambda)=\E_t e(t\lambda)
+     \le\min(1,(2U\|\lambda\|_{\R/\Z})^{-2}),\qquad
+ K(\lambda)\gg1\quad\text{if }\|\lambda\|_{\R/\Z}\le CN^{-j}.
+\]
+For a starting vertex $n\in[N]$ put
+\[
+ R(n)=\frac1{N^k}\sum_{\substack{h\in\Z^k\\ n+h_I\in[N]\ \forall I}}
+       K\Big(\sum_{I\subseteq[k]}(-1)^{|I|}
+                                      \alpha_{n+h_I}\Big).
+\]
+Then $0\le R(n)\ll1$ and $\sum_n R(n)\gg N$.
+
+\smallskip\noindent
+\emph{A common divisor.}
+There are $v,D$ with $D\to\infty$, $D\le N^\tau$ and
+$vD\le N$ such that
+\begin{equation}\label{eq:hydivisor}
+   \sum_{\substack{D\le d<2D\\ dv\le N}} R(dv)\gg D .
+\end{equation}
+Indeed take $y=N^\epsilon$ with $\epsilon>0$ sufficiently
+small and split $n=dv$ with $d$ its full part supported on
+primes up to $y$. The mean of $\log d$ is
+$\ll\sum_{p\le y}\log p/(p-1)\ll\epsilon\log N$, so the
+cost of $d>N^\tau$ can be made arbitrarily small.
+Bounded $d$ have vanishing probability, since then $n$
+avoids every prime between that bound and $y$. This follows
+also by keeping an arbitrarily long fixed list of these
+primes. Thus we can restrict to $d$ exceeding a threshold
+tending slowly to infinity.
+In each dyadic range $D\le d<2D$ the number of possible
+$v\le N/D$ is $O_\epsilon(N/(D\log N))$. To see this,
+$v>1$ has boundedly many prime factors all exceeding $y$.
+Count possibilities for the last by $\pi(X)\ll X/\log y$
+for $X\ge y$ and sum over the others using
+$\sum_{y<p\le N}1/p=O_\epsilon(1)$. Include $v=1$
+separately. Summing the bound times $D$ over the
+$O(\log N)$ ranges proves \eqref{eq:hydivisor},
+where we may drop smoothness since $R\ge0$.
+
+\smallskip\noindent
+\emph{Differencing along the other vertices.}
+Expand $K$ in \eqref{eq:hydivisor} as the expectation in
+$t$. There are $r$ factors of modulus at most one at the
+nonempty $I$, each depending only on $t$ and $dv+h_I$,
+and the remaining factor $e(t\alpha_{dv})$.
+For each nonempty $I$ choose $i\in I$ and take a difference
+with shift
+\[
+                   d\mapsto d+a_I,\qquad h_i\mapsto h_i-va_I.
+\]
+This removes the corresponding factor, including its copies
+from earlier differences.
+

@@ -1,0 +1,179 @@
+% Simplification worker, 2026-12-30 13:47 UTC.
+% Can follow diagonal-returns.tex.
+\section{Nonlinear labels from the integral carries of a solenoid}
+\label{sec:dicarry}
+
+Use $L=\widehat\Q=\mathbb A/\Q$ and the quotient map
+$\pi:\mathbb A\to L$ on the adeles, normalized so that
+\[
+   \pi(x)(q)=qx_\infty-\sum_p\{qx_p\}_p\pmod1 .
+\]
+Rationals in $\mathbb A$ are diagonal. Denote by $\widetilde v$
+the unique representative of $v\in L$ in
+$[0,1)\times\widehat\Z$. We use the criterion that a
+representative of a member of $E_1$ agrees with some fixed
+rational modulo $p$ outside a set of primes of finite
+reciprocal sum.
+
+\begin{lemma}\label{lem:dicarryarc}
+For every $\xi\in L\setminus E_1$ and fixed $C>0$,
+\[
+ \sup_{\alpha\in\mathbb T}
+   \#\{1\le s\le N:\|\xi(1/s)-\alpha\|_{\mathbb T}\le C/N\}
+                                      =o(N).
+\]
+\end{lemma}
+\begin{proof}
+Suppose that on a subsequence the fraction exceeds $\delta>0$
+with centres $\alpha_N\in[0,1)$. Write
+$\xi(1/s)=(c+b_s)/s$ modulo one, with $0\le c<1$ and
+$b_s$ the residue of some $b\in\widehat\Z$. At each hit
+\[
+          b_s\equiv\lfloor s\alpha_N\rfloor+h_s\pmod s,
+                                \qquad |h_s|\le C+2 .
+\]
+First suppose that $N\|k\alpha_N\|_{\mathbb T}$ stays bounded
+along a further subsequence for some positive integer $k$.
+Then at every hit $k b_s$ modulo $s$ has a representative
+in one fixed bounded integer interval. Some fixed integer $h$
+works on a positive fraction of the $s$ along a subsequence.
+Those $s$ avoid every prime with $kb_p\ne h\bmod p$. The
+excluded primes have finite reciprocal sum, by taking finite
+products of the densities $1-1/p$. This would put $\xi$ in
+$E_1$.
+
+Otherwise $N\|k\alpha_N\|_{\mathbb T}\to\infty$ for every
+$k\ge1$. For each fixed squarefree integer $H$, the pair
+$(s,\lfloor s\alpha_N\rfloor)$ is asymptotically uniform
+modulo $H$. Indeed on each residue class of $s$ the phases
+$s\alpha_N/H$ are equidistributed modulo one by the geometric
+sum bound at each fixed nonzero frequency.
+For a fixed possible $h_s=h$, the upper fraction of hits
+is therefore at most
+\[
+                 \prod_{p\mid H}(1-1/p+1/p^2),
+\]
+since $p\mid s$ requires the second residue to equal
+$b_p-h$ modulo $p$. Sum over the bounded list of $h$ and
+let $H$ run over longer initial prime products. The bound
+tends to zero, a contradiction.
+\end{proof}
+
+Let $v=(v_1,\ldots,v_k)$ be a Haar factor on $L^k$ of a
+probability preserving dilation system, with $v(S_dx)=v(x)/d$.
+For fixed $A_1,\ldots,A_k\in\mathbb A$ and $\eta_0\in L$ put
+\begin{equation}\label{eq:dicarrylabel}
+       \eta(v)=\eta_0+\pi\left(\sum_{i=1}^k
+                                      A_i\widetilde v_i\right).
+\end{equation}
+This need not be an affine character. For instance the
+$p$-components of a coefficient may prescribe arbitrary
+residue multipliers independently at each prime.
+
+\begin{theorem}\label{thm:dicarry}
+If some $\xi_i=\pi(A_i)$ lies outside $E_1$, the sum phase
+$V_{m,n}(\eta)$ satisfies
+\[
+ \E_{m,n}w_{m,n}\int a_m(x)b_n(x)e(V_{m,n}(\eta))\,d\mu(x)
+                                            \longrightarrow0
+\]
+for arbitrary one-bounded sample weights and row functions,
+on each fixed grid as $N\to\infty$. The same conclusion
+holds on any dilation extension.
+
+Every finite vector of labels \eqref{eq:dicarrylabel} on the
+same factor satisfies the sum-phase return \eqref{eq:dicell}
+on all extensions. One can change the labels by measurable
+$E_1$ terms and also use countably many such prescriptions
+on a measurable partition, choosing one prescription for
+each label on each part. Thus Theorem~7.1 of [D]
+applies to such labels.
+\end{theorem}
+
+\begin{proof}
+For each coordinate put
+\[
+        b_{m,i}=\widetilde v_i-m\widetilde{(v_i/m)}
+                       \ \in\{1-m,\ldots,0\}.
+\]
+The difference is diagonal rational, is integral at every
+prime, and the real components give the displayed range.
+It is the representative of the finite component of
+$\widetilde v_i$ modulo $m$ in this range. These finite
+components are independent Haar elements of $\widehat\Z$,
+as follows from the product fundamental domain for the
+adelic quotient. Writing $P(v)=\eta(v)-\eta_0$, we have
+\[
+  V_{m,n}(\eta)=
+  2\eta_0(u)+P(v/n)(1)-P(v/m)(1)
+    +\sum_i \xi_i\left(\frac{2(b_{n,i}-b_{m,i})}{m+n}\right).
+\]
+Indeed $u=2m/(m+n)-1=1-2n/(m+n)$.
+
+Absorb the first three terms into the sample and row weights.
+Apply Cauchy--Schwarz in the two rows, pointwise in $x$,
+and integrate using Jensen. The fourth power is at most
+the mean over $m,m',n,n'$ of the absolute value of the
+integral of the rectangle product of the remaining phases,
+conjugating off the diagonal. Here one can remove the sample
+weights after taking the absolute values. All remaining
+quantities in this integral are functions of $v$.
+
+Choose one column $\xi=\xi_i$ outside $E_1$ and condition on
+the carries at $m',n,n'$ in that column and on all other
+columns. By the Chinese remainder theorem $b_{m,i}$ is
+uniform in one residue class modulo
+\[
+           D_0=\gcd(m,\operatorname{lcm}(m',n,n'))
+\]
+in its interval of length $m$. The absolute conditional mean
+is therefore bounded by
+\[
+ \min\left(1,\frac{D_0}{2m
+   \|2D_0\xi(1/(m+n)-1/(m+n'))\|_{\mathbb T}}\right).
+\]
+We use the bound one when the denominator vanishes.
+At fixed grid the three pairwise gcds involving $m$ are
+tight, by summing $O_j(1/a^2)$ over common divisors $a$.
+Thus $D_0$, bounded by their product, is tight.
+For each fixed possible $D_0$ the character $2D_0\xi$ is
+still outside $E_1$. Lemma~\ref{lem:dicarryarc} shows,
+uniformly in $m,n'$, that the fraction of $n$ for which
+the norm is at most $C/N$ tends to zero. Sum over a fixed
+finite list of possible $D_0$, then increase $C$ and the
+list. This proves the cancellation.
+
+If every $\xi_i$ belongs to $E_1$, choose rationals $q_i$
+with $A_i-q_i\in p\Z_p$ in the $p$ component outside a
+sparse set. Thus $P(v)-\sum_i q_i v_i\in E_1$ for all $v$,
+by integrality of the lifts. Hence up to vanishing successive
+mean error in the exponential, the sum phase equals
+\[
+            2\eta_0(u)+\sum_i (q_i v_i)(1/n-1/m).
+\]
+The latter sum is a row difference. If $\eta_0\notin E_1$,
+\eqref{eq:dibad} gives cancellation with arbitrary row weights
+but without arbitrary sample weights. If $\eta_0\in E_1$,
+the first term can be omitted in mean by \eqref{eq:digood}.
+
+For a finite list and a prescribed return set of positive
+measure, first restrict that set to a positive-measure cell
+where all prescriptions are fixed. The measurable $E_1$
+modifications can be dropped in mean by \eqref{eq:digood}.
+Take a nonnegative continuous function supported in the target
+neighbourhood, with positive constant coefficient $\kappa$
+and nonnegative summable Fourier coefficients, by convolution
+of a nonnegative bump with its reflection. Approximate it by
+a finite Fourier truncation with uniform error below
+$\kappa/4$. Each integral combination in this finite list
+either has vanishing integral on both return indicators, or
+reduces to a row difference as above. In the second case its
+weighted integral is, up to vanishing errors, the integral
+of a squared modulus, using independence of $m,n$. The
+constant term contributes $\kappa$ times the simultaneous
+return probability of the two unshifted points to the cell,
+at least $\kappa$ times the squared measure of the cell.
+The truncation error is less than $\kappa/4$ times that same
+return probability. This proves the claimed positive lower
+bound and completes the proof.
+\end{proof}

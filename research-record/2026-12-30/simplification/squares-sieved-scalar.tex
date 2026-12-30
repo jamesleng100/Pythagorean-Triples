@@ -1,0 +1,361 @@
+% Simplification worker, 2026-12-30 14:01 UTC.
+% Follows cy-{intro,carries,arc,rectangle,return}.tex.
+\section{An elementary scalar estimate after observing the primes}
+\label{sec:cyscalar}
+
+We remove the additional condition on the constant term in
+Theorem~\ref{thm:cyreturn}. We use the same elementary sieve
+as in Section 2. Two points matter when the observed modulus
+grows. First we fix the sum one prime digit more precisely
+than the individual rows. Secondly we use two additive
+parallelograms sharing a corner inside the small-prime part
+of that sum. Their two integer constraints force the same
+rational approximation, with controlled denominator.
+
+\begin{theorem}\label{thm:cyscalar}
+Let $\xi\notin E(\mathcal P)$, with \eqref{eq:cythin}, and
+let $\zeta$ be any measurable perturbation supported on
+$\mathcal P$ as in Section 3. In successive limits,
+\[
+ \E_{m,n}\int a_m(x)b_n(x)\,w_{m+n}\,
+       e\big(\xi(u)+V_{m,n}(\zeta)\big)\,d\mu(x)
+                                        \longrightarrow0
+\]
+uniformly for arbitrary one-bounded row functions and
+one-bounded weights on the sum. The weight on the sum
+can also depend on $x$.
+\end{theorem}
+
+\subsection*{Reduction to an estimate on lines}
+
+Fix $j\ge 11$ and retain $z,\mathscr P,I,W$ from Section 2.
+Write
+\[
+    g=\prod_{p\in I}p,\qquad
+    \delta_0=\prod_{p\in\mathscr P\setminus I}(1-1/p),
+                  \qquad H=\lfloor 4N/g\rfloor .
+\]
+Thus $\delta_0$ is the $d$ of that section. In the independent
+list law each $p\in\mathscr P$ is chosen with probability
+$1/p$. As before we need only $g\le G_0=N^{o(1)}$, with
+$G_0$ chosen for both the actual and independent lists.
+The actual list consists of the $p\in\mathscr P$ dividing
+$m+n$. Discard larger primes in the perturbation and samples
+with $p^2\mid m+n$ or $p\mid m,n$ at a hit, at vanishing
+successive cost as in Section 3.
+
+Write $m=m_0+g x_1$ with $0\le m_0<g$, and $m+n=g w$.
+Fix $m_0$ and the unit class $w\equiv\rho\bmod g$.
+At each $p\in I$ this fixes $pu\bmod p$ because
+\[
+                        pu=\frac{2m-gw}{(g/p)w}.
+\]
+Thus the perturbation contributes a product of two row weights.
+For each fixed system point, the weights including all grid
+restrictions are functions of $x_1$ and $w-x_1$ separately.
+The scalar phase is a sum of a function of $w$ and
+$x_1\eta(1/w)$, where $\eta=2\xi$. The exact list further
+requires $W(w)=1$.
+
+For one-bounded $f_1,f_2$ supported on $[-H,H]\cap\Z$ write
+\[
+  T(w)=\frac1H\sum_{x_1\in\Z}
+        f_1(x_1)f_2(w-x_1)e(x_1\eta(1/w)).
+\]
+It suffices to prove, at each fixed $j$, that
+\begin{equation}\label{eq:cyscalargoal}
+ \E_I\one_{\{g\le G_0\}}
+    \sup_{\rho\ {\rm unit}\bmod g,\ f_1,f_2}
+     \frac{g}{H\delta_0}
+       \sum_{\substack{1\le w\le H\\ w\equiv\rho\bmod g}}
+                            W(w)|T(w)|=o(1).
+\end{equation}
+Indeed there are at most $g^2$ choices of the two residues,
+and after division by the original box mass the contribution
+for each list is bounded by $O_j(\delta_0/g)$ times its displayed
+supremum. Here $g^2H(H\delta_0/g)/N^2\ll\delta_0/g$, and
+$\delta_0/g$ is exactly the independent list probability.
+All estimates up to taking the supremum can be made at the
+fixed system point.
+
+\subsection*{Choosing a small divisor}
+
+Set $\nu=W/\delta_0$. We use the following form of the
+sieve in Section 2. On a box with all integer side lengths
+at least $N^\tau$, for any fixed $\tau>0$, a product of at
+most seven $\nu$ evaluated on affine linear forms has bounded
+mean if the gradients are nonzero and pairwise nonproportional
+at each excluded prime. Indeed the local probability of
+avoiding all the forms is $1-r/p+O(1/p^2)$ for $r$ forms,
+by pairwise independence. In the same block inclusion-exclusion
+proof, the sum of the counting errors is $N^{-\tau+o(1)}$
+at each fixed truncation. The local probability of at least
+one prohibited equality is at most $7/p$, and the product
+of the avoidance probabilities is bounded below by a
+negative power of $\log(3N)$. Thus the relative error tends
+to zero after increasing the truncation. For one form this
+also proves the asymptotic in Section 2 with this shorter
+length. Omitting the excluded primes dividing an auxiliary
+integer $a_0\ge 1$ from the sieve on the numerators $W$
+costs at most
+\begin{equation}\label{eq:cysievesmall}
+        \prod_{p\mid a_0}(1-1/p)^{-7}\ll a_0^{1/2}.
+\end{equation}
+Here each factor is at most $\sqrt p$ for large enough $p$.
+
+By the one-form estimate the supremum in
+\eqref{eq:cyscalargoal} is bounded. Suppose along a sequence
+a fixed positive proportion of lists with $g\le G_0$ have
+supremum bounded below by a fixed positive constant. Fix one
+such list and suitable $\rho,f_1,f_2$. All implied constants
+may depend on $j$ and these lower bounds, independently of
+the chosen list, residue and functions. Under the uniform law
+on the sieved progression in \eqref{eq:cyscalargoal}, we have
+$|T(w)|\gg1$ with probability bounded below.
+
+Write $w=dv$ with $d$ the full part supported on primes
+$\le y=N^\epsilon$. We can choose fixed
+$0<2\alpha<\epsilon<1/10$ such that the same assertion holds
+with the extra restriction
+\[
+                        N^{2\alpha}\le d\le N^{1/10}.
+\]
+Indeed $\E\log d\ll\epsilon\log N+O(1)$ with absolute implied
+constant. For primes $p\le y$ outside $\mathscr P$ each
+divisibility test $p^r\mid w$ with $p^r\le N^{1/3}$ has
+probability $(1+o(1))/p^r$ by the one-form estimate. Larger
+powers up to $H$ contribute negligibly by the trivial bound
+$O((1/p^r+g/H)/\delta_0)$ and the primes in $\mathscr P$
+are absent. This proves the expectation estimate and allows
+$\epsilon$ sufficiently small. For the lower bound, count
+the prime divisors of $w$ outside $\mathcal P$ in
+$[N^{2\alpha},N^\epsilon]$. The reciprocal sum is
+$M_0=\log(\epsilon/(2\alpha))+o(1)$ by \eqref{eq:cythin}
+and Mertens' theorem. One and two divisibility tests give
+mean $(1+o(1))M_0$ and variance $O(M_0)+o(M_0^2)$.
+Thus the probability of no such prime can be made as small
+as desired by taking $\alpha$ sufficiently small.
+
+Group the divisors in dyadic ranges $D\le d<2D$,
+$N^\alpha\le D\le N^{1/10}$. In each range there are
+$O_\epsilon(H/(D\log N))$ possibilities for $v\le H/D$.
+Indeed $v$ has boundedly many prime factors, all exceeding
+$y$. For $v>1$ sum over all but the last with reciprocal
+weights, using $\sum_{y<p\le 4N}1/p=O_\epsilon(1)$, and
+bound the number of possibilities for the last using
+$\pi(X)\ll X/\log y$ for $X\ge y$.
+For each $v$, the divisor $d$ lies in the unit class
+$a=\rho/v\bmod g$ as $z<y$, and $W(d)=1$.
+There are $O(\delta_0D/g)$ such choices even dropping
+smoothness. Summing these upper bounds over the
+$O(\log N)$ ranges gives $O(H\delta_0/g)$. Consequently
+for some single $D,v$ there is a set
+\begin{equation}\label{eq:cyscalarA}
+ \begin{split}
+ A&\subset\{D\le d<2D:\ d\equiv a\bmod g,\ W(d)=1,\ dv\le H\},\\
+ |A|&\gg \delta_0 D/g,\qquad |T(dv)|\gg1\quad(d\in A).
+ \end{split}
+\end{equation}
+
+
+\subsection*{Two parallelograms with a common corner}
+
+Put $M=D/g$, $\theta_d=\eta(1/(dv))$ and choose unit
+phases $c_d$ on $A$ with $c_d T(dv)=|T(dv)|$.
+Extend $c_d$ by zero off $A$. Then
+\[
+       \frac1M\sum_{d\in A}\nu(d)c_d T(dv)\gg1.
+\]
+Apply Cauchy--Schwarz in $x_1$ to eliminate $f_1$,
+extending the resulting sum of squares to all $\Z$ before
+expanding. Write the two divisors as $d,d+gh$, substitute
+$y_1=dv-x_1$, and put $r_d=\nu(d)c_d$. We get
+\[
+ 1\ll\frac1{M^2 H}\sum_{|h|\le M,\ |y_1|\le H}
+   f_2(y_1)\overline{f_2(y_1+ghv)}
+      \sum_{\substack{d,d+gh\in A}}
+        r_d\overline{r_{d+gh}}
+          e\big((dv-y_1)(\theta_d-\theta_{d+gh})\big).
+\]
+A second Cauchy--Schwarz in $(h,y_1)$ eliminates the two
+remaining row functions. Expand with starting divisors
+$d,d+gk$. The sum of the linear phase over $|y_1|\le H$
+is geometric, giving
+\[
+ 1\ll\frac1{M^3}\sum_{\substack{d,h,k\\ d_1,d_2,d_3,d_4\in A}}
+      \Big(\prod_{i=1}^4\nu(d_i)\Big)
+      \min\big(1,(H\|\Delta\theta\|_{\mathbb T})^{-1}\big),
+\]
+where
+\[
+ (d_1,d_2,d_3,d_4)=(d,d+gh,d+gk,d+g(h+k)),\qquad
+ \Delta\theta=\theta_{d_1}-\theta_{d_2}-\theta_{d_3}+\theta_{d_4}.
+\]
+
+In the variables $t,h,k$ with $d=a+gt$ the gradients
+after removing $g$ are distinct zero-one vectors starting
+with one. Thus the normalized sum of the product weights
+alone is $O(1)$, using the whole box $D\le d<2D$,
+$|h|,|k|\le M$. The part with $|h|<c_1M$ or $|k|<c_1M$
+is $O(c_1)$ for each fixed $c_1>0$ by the same bound.
+Consequently a set of normalized weight $\gg1$ satisfies
+\begin{equation}\label{eq:cysquares}
+ d_1,d_2,d_3,d_4\in A,\qquad |h|,|k|\gg M,\qquad
+                        \|\Delta\theta\|_{\mathbb T}\ll 1/H .
+\end{equation}
+Apply Cauchy--Schwarz in $d$ with measure $\nu(d)/M$
+on the progression. We obtain two such parallelograms,
+starting at the same $d$ with directions $(h,k)$ and
+$(h',k')$, of total weight $\gg1$ using the product of
+$\nu$ at the seven corners, divided by $M^5$.
+Here the shared corner occurs once.
+
+For some fixed integer $B$ this weight remains $\gg1$ if
+we impose both of the following restrictions.
+\begin{enumerate}[label=(\roman*)]
+\item $\gcd(d,d_i)\le B$ for $i=2,3,4$ in the first
+parallelogram.
+\item Every member of $\{h,k,2d+g(h+k)\}$ has greatest
+common divisor at most $B$ with every member of
+$\{h',k',2d+g(h'+k')\}$.
+\end{enumerate}
+To see this, fix any of the indicated pairs and require
+divisibility of both entries by $a_0$. In (i) this is
+impossible unless $(a_0,g)=1$, and then two variables
+are uniquely determined modulo $a_0$ given the rest.
+In (ii) fix $d$ and use one variable from each direction
+pair. A congruence on $2d+g(h+k)$ or its primed version
+is impossible if $(a_0,g)>1$ since $g$ is odd and $d$
+is a unit modulo $g$. Otherwise its coefficient $g$ is
+invertible. The plain direction entries always have
+coefficient one.
+
+For $a_0\le N^{\alpha/4}$ restrict all five variables to
+each permitted residue class. There are at most $a_0^3$
+such classes and each side length is at least
+$N^{\alpha/2}$ for large $N$. Omit the excluded primes
+dividing $a_0$ and apply the seven-form estimate, since
+the gradients in the five variables still satisfy the same
+independence at all remaining excluded primes. The cost
+in normalized weight is $O(a_0^{-3/2})$ by
+\eqref{eq:cysievesmall}. For $N^{\alpha/4}<a_0\le 6D$
+the two determined residues give the bound
+\[
+            O\big(\delta_0^{-7}(1/a_0+1/M)^2\big)
+\]
+directly, with sum $o(1)$ since $D/M^2=g^2/D$.
+This proves both assertions by summing over $a_0>B$.
+All the factors are nonzero and have absolute value
+at most $6D$.
+
+Finally for fixed $d$ the sum of the other six weights
+over the four directions is $O(M^4)$, since the gradients
+of $h,k,h+k,h',k',h'+k'$ are pairwise nonproportional.
+Hence $\gg\delta_0 M$ distinct $d$ admit at least one
+such pair of parallelograms.
+
+
+\subsection*{The two integer constraints}
+
+Put $\beta=\eta(1/v)$. For each parallelogram we have
+\[
+ (d_1d_2d_3d_4)\Delta\theta=P\beta\pmod1,\qquad
+               P=g^2 hk\big(2d+g(h+k)\big).
+\]
+As $|P|\asymp D^3$ and $\|P\beta\|_{\mathbb T}\ll D^4/H$,
+the point $\beta$ lies within $O(D/H)$ of a rational
+of denominator dividing $|P|$. All these approximations
+agree on the circle, because distinct ones have separation
+$\gg D^{-6}$ and $D^7/H=o(1)$. Write the common rational
+as $\beta_0=A_0/B_0$ in lowest terms. For the two
+parallelograms, restriction (ii) implies
+\[
+                            B_0\mid g^2(B!)^9.
+\]
+Indeed the greatest common divisor of two products divides
+the product of all cross greatest common divisors.
+
+Since $d_i\theta_{d_i}=\beta$ modulo one, there exist
+rationals $R_i=(\beta_0+b'_i)/d_i$ with $b'_i\in\Z$ and
+$\|\theta_{d_i}-R_i\|_{\mathbb T}\ll1/H$. Their alternating
+sum vanishes modulo one, since its denominator divides
+$B_0 d_1d_2d_3d_4\ll_B g^2 D^4=o(H)$. Clearing denominators
+and reducing modulo $d$ gives
+\[
+                  d\mid d_2d_3d_4(A_0+B_0b'_1).
+\]
+By (i), the denominator of $R_1$ therefore divides
+$B_0(B!)^3$, hence divides
+\[
+                         L_0=C_Bg^2,\qquad C_B=(B!)^{12}.
+\]
+We have this conclusion for $\gg\delta_0 D/g$ different
+$d$. There are at most $L_0/g$ classes $d\bmod L_0$
+compatible with $d\equiv a\bmod g$. In each class the
+equation $dR_1=\beta_0\bmod1$ has at most
+$\gcd(d,L_0)\le C_B$ possibilities for $R_1$ of denominator
+dividing $L_0$. Thus for one class and one rational
+$A_1/L_0$ there are $\gg\delta_0 D/L_0$ such $d$ with
+\[
+            \|\eta(1/(dv))-A_1/L_0\|_{\mathbb T}\ll 1/H.
+\]
+
+Use the representation $\eta(1/s)=(c+b_s)/s$ modulo one
+from Section 2. Since $dv\le H$,
+\[
+     L_0b_{dv}=A_1dv+h_0+L_0dv\,k_0,\qquad
+                       k_0,h_0\in\Z,\quad |h_0|\ll L_0 .
+\]
+The class of $h_0$ modulo $L_0$ is fixed, so a single
+$h_0$ still gives $\gg\delta_0D/L_0$ hits. These form
+a positive fraction of all $d$ in the class with $W(d)=1$,
+by the one-form sieve. Indeed any excluded prime dividing
+the step $L_0$ divides $C_B$, and the hits rule out a fixed
+obstruction.
+
+Every hit avoids divisibility of $d$ by every prime
+$p\le N^{\alpha/10}$ outside $\mathcal P$, not dividing
+$C_B$, with $b_p\ne h_0/L_0\bmod p$. One and two such
+divisibility tests on the sieved class again have probabilities
+$(1+o(1))/p$ and $(1+o(1))/(pp')$, since
+$D/(L_0pp')\ge N^{\alpha/2}$. The variance estimate gives
+\[
+  \sum_{\substack{p\le N^{\alpha/10},\ p\notin\mathcal P\\
+           p\nmid C_B,\ b_p\ne h_0/L_0\bmod p}}\frac1p=O(1).
+\]
+As at the end of Lemma~\ref{lem:cyarc}, the bounded rational
+$h_0/L_0$ is the same on all good lists at this $N$. In fact
+any two lists have a common agreement prime in
+$[N^{\alpha'},N^{\alpha/10}]$ for a sufficiently small fixed
+$\alpha'>0$, and the cross difference has absolute value
+$O_B(G_0^4)=N^{o(1)}$. Two good lists can be chosen with
+no common prime above a fixed threshold, by independence
+and the convergence of $\sum_p p^{-2}$. Hence the reduced
+denominator of the common rational is bounded. Passing to
+a subsequence with this rational fixed gives
+$\eta\in E(\mathcal P)$, contradicting $\eta=2\xi$ and
+$\xi\notin E(\mathcal P)$. This proves
+\eqref{eq:cyscalargoal} and Theorem~\ref{thm:cyscalar}.
+\hfill$\square$
+
+\begin{corollary}\label{cor:cyall}
+Theorem~\ref{thm:cyreturn} holds without the condition
+on $\eta_0$.
+\end{corollary}
+\begin{proof}
+Replace $\Lambda$ in that proof by
+$\Lambda'=\{h\in\Lambda:h\cdot\eta_0\in E(\mathcal P)\}$.
+The argument on a basis applies as before, and frequencies
+outside $\Lambda$ vanish by Theorem~\ref{thm:cycancel}.
+For $h\in\Lambda\setminus\Lambda'$ decompose $hA$ as in
+the same proof, keeping the constant term intact.
+The rational multiples of the inverse dilation coordinates
+give a product of row weights. The $E_1$ terms have
+vanishing successive error by \eqref{eq:digood}, invariance
+and bounded convergence. The remaining constant phase is
+$2(h\cdot\eta_0)(u)$, with perturbations supported on
+$\mathcal P$. Its coefficient vanishes by
+Theorem~\ref{thm:cyscalar}. The support argument for
+$(\Lambda')^\perp$ now gives the claim.
+\end{proof}
+

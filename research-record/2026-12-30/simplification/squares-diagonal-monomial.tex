@@ -1,0 +1,171 @@
+% Simplification worker, 2026-12-30 13:49 UTC.
+% Follows squares-diagonal-carries.tex.
+\section{Lifting through monomial dilation cocycles}
+\label{sec:dimon}
+
+Let $Y$ be any probability preserving dilation system. Consider
+an affine system on $Z=Y\times L^k$ with Haar fibres and
+\[
+ T_q(y,\theta)=(y,\theta+q\xi),\qquad
+ S_d(y,\theta)=(S_d y,d\theta+\delta_d(y)),
+             \qquad \xi\in L^k\ \text{fixed}.
+\]
+Let $W=Z\times\mathbb T^I$ have product Haar fibres for a
+finite or countable set $I$. Consider any dilation action on
+$W$ lifting that on $Z$ by
+\begin{equation}\label{eq:dimonlift}
+  (S_d w)_i=w_i+c_{i,d}(y)
+                    +\sum_{j=1}^k\theta_j(\ell_{ij,d}(y)),
+                \qquad \ell_{ij,d}:Y\to\Q .
+\end{equation}
+Here $w_i$ denotes a circle coordinate, and all data may be
+measurable. We assume for each $i,j$ that $\ell_{ij,p}$ is
+integer valued at primes $p$ and
+$\log(1+|\ell_{ij,2}|)$ is integrable. The proof gives weaker
+conditions below. No uniform bound over the circle coordinates
+is required.
+
+\begin{theorem}\label{thm:dimon}
+There is a translation action $\widehat T$ on $W$ extending
+the given translations on $Z$ such that $(\widehat T,S)$ is
+an affine action and every finite measurable colouring on
+$W$ has the diagonal return \eqref{eq:diret} for this action.
+\end{theorem}
+
+\begin{proof}
+By the dilation action identity and independence of Haar
+characters of $\theta$, every scalar family $\ell_d=\ell_{ij,d}$
+satisfies
+\[
+                \ell_{de}=\ell_e+e\,\ell_d\circ S_e .
+\]
+We solve
+\begin{equation}\label{eq:dimoncoh}
+                b-d\,b\circ S_d=\ell_d
+\end{equation}
+with an adelic transfer $b:Y\to\mathbb A$, where the right
+side is diagonal rational. Use
+\[
+  b_\infty=-\sum_{a\ge1}2^{-a}\ell_2\circ S_{2^{-a}},
+       \qquad b_p=\sum_{a\ge0}p^a\ell_p\circ S_{p^a}.
+\]
+The real series converges almost everywhere by log
+integrability and Borel--Cantelli, and the finite components
+converge in $\Z_p$. The real equation holds at $d=2$ and
+each $p$-adic one at $d=p$ by telescoping. For any fixed $d$
+the difference of the two sides in that component satisfies
+$h=e\,h\circ S_e$, by commutation, with $e=2$ or $p$
+respectively. Its absolute value has law invariant by a
+nontrivial dilation and hence is zero. This proves
+\eqref{eq:dimoncoh} at every place.
+
+The same proof works for rational prime data if the real
+condition still holds,
+$\log^+|\ell_p|_p$ is integrable for every $p$, and
+$\sum_p\E\max(0,-v_p(\ell_p))<\infty$. Indeed the terms
+then tend to zero in each $p$-adic series and the sum of
+the probabilities of nonintegral terms over $p,a$ is finite.
+Thus almost surely only finitely many components fail to be
+integral. Here zero contributes zero to all the conditions.
+
+Write $b_{ij}$ for the transfers so obtained and define
+\[
+       \beta_i(y)=-\pi\left(\sum_j\widetilde{\xi_j}\,b_{ij}(y)\right).
+\]
+By \eqref{eq:dimoncoh},
+\[
+             d\,\beta_i(S_d y)-\beta_i(y)
+                       =\sum_j\ell_{ij,d}(y)\xi_j .
+\]
+Consequently adjoining $w_i\mapsto w_i+\beta_i(y)(q)$ to
+$T_q$ on $Z$ gives the required affine action on $W$.
+To apply Theorem~\ref{thm:dilocal}, condition on $Y$.
+The fibre characters are a complete set of translation
+eigenfunctions. Their labels are the integral combinations
+of $\beta_i(y)$ and rational multiples of the fixed $\xi_j$.
+
+For any finite list of these labels put all $\pi b_{ij}$ in
+use in one vector $v$ of length $h$. Then $v(S_d y)=v(y)/d$.
+Partition $Y$ according to the rational linear relations
+between the entries of $v$. There are countably many possible
+relation subspaces of $\Q^h$ and these events are dilation
+invariant. On each positive-measure part the entries left
+after choosing a maximal independent sublist have joint
+Haar law on the corresponding power of $L$. Indeed any
+nonzero rational linear combination $V$ of those entries
+is nonzero almost surely, and its law is invariant under
+positive rational scaling. For each positive $q\in\Q$ the
+expectation of $e(V(q))$ is therefore the same. Average over
+a positive additive F{\o}lner sequence in $\Q$, for instance
+$\{a/j!:1\le a\le(j!)^2\}$. The character averages vanish at
+each $V\ne0$, so the common expectation is zero. Conjugation
+handles the negative frequencies. This proves joint Haar
+law by the Fourier criterion.
+
+Each $b_{ij}$ in use is now a rational linear combination of
+the canonical lifts of those independent entries up to a
+diagonal rational. These rational adjustments are measurable
+and countably valued. Hence the labels under consideration
+are given on countably many cells by \eqref{eq:dicarrylabel}.
+For any prescribed return set of positive measure on any
+dilation extension, first take a positive-measure intersection
+with one invariant part and work with its normalized law.
+Theorem~\ref{thm:dicarry} then gives the sum-phase conclusion
+there, also when the independent sublist is empty. This holds
+for every finite list, proving the theorem by
+Theorem~\ref{thm:dilocal}.
+\end{proof}
+
+\subsection*{Using a different translation action on a factor}
+
+Here is the precise consequence for two projected overlaps.
+Suppose a finite colouring in an affine system $X$ has
+projected probability vectors $g_b$ over a mixing base $Z$
+as in
+\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/main/conditional-overlaps.pdf}{the conditional overlap formula},
+Theorem 1.1 there. Suppose these vectors are carried by a
+dilation factor over $Z$ which is itself a dilation factor
+of a system $W$ as in Theorem~\ref{thm:dimon}, with the
+factor maps preserving $Z$. It suffices that the conditional
+overlap formula hold, regardless of the particular choice of
+the vectors. Write $G_b$ for the lifted probability vectors
+on $W$ and $\mu_z^W$ for its conditional measures.
+
+Choose colours $c_b(w)$ with $G_{b,c_b(w)}(w)>0$ and apply
+Theorem~\ref{thm:dimon} to
+\[
+             w\longmapsto
+       \big(c_+(\widehat T_{-1}w),c_-(\widehat T_1 w)\big).
+\]
+After the common change of variable from Section
+\ref{sec:distationary}, we have a positive successive lower
+bound for
+\[
+ \Pr\{c_+(S_m w)=c_+(S_n w),\
+           c_-(S_m\widehat T_{D_{m,n}}w)=
+                       c_-(S_n\widehat T_{D_{m,n}}w)\}.
+\]
+It follows that the product of the corresponding inner
+products of $G_b$ also has a positive lower mean. Indeed
+discard individual entries in $(0,\epsilon)$ at a cost
+tending uniformly to zero, and bound the product by
+$\epsilon^4$ from below on the remaining matches.
+
+For fixed $m,n,z$ the expected product of the two inner
+products in this coupling is at most each separate conditional
+mean, since the factors are in $[0,1]$. The two conditional
+means are exactly
+\[
+ \begin{split}
+       &\int\langle G_+(S_mw),G_+(S_nw)\rangle\,d\mu_z^W(w),\\
+       &\int\langle G_-(S_mw),G_-(S_nw)\rangle\,
+                                     d\mu_{T_{D_{m,n}}z}^W(w).
+ \end{split}
+\]
+Their product is at least the square of the conditional
+expected product. Jensen gives a positive lower mean of their
+product. This is precisely the conditional overlap expression
+for the original system after changing the base point by
+$S_n$. Thus the original diagonal return follows. Only the
+translation action on $Z$ was required to agree with that of
+$X$.

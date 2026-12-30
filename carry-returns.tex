@@ -1,0 +1,659 @@
+% 2026-12-30. Return phases from adelic lifts with dependent prime errors.
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype}
+\usepackage{enumitem,xcolor,hyperref}
+\definecolor{deepblue}{HTML}{184975}
+\hypersetup{colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+ pdftitle={Return phases from adelic lifts with dependent prime errors}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\one}{\mathbf1}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\PP}{\mathscr P}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\hs}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/e931a29c5871e5674fba208b291543d3196561d8/hyperbola.pdf}{[H]}}
+\newcommand{\mx}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/f8e0eabbcb809694cc5ad85e413e6ba87ebb6194/rational-mixing.pdf}{[M]}}
+\newcommand{\ff}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/5566715c72c76ea2b8f3b352e8149f54c7c5efaf/affine-four.pdf}{[A]}}
+\newcommand{\pp}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/d9cbd5af592c399781aa554046a8a640662b1352/relative-poles.pdf}{[P]}}
+\title{Return phases from adelic lifts with dependent prime errors}
+\author{Research draft prepared with OpenAI Codex}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+On a solenoid with inverse dilation action we consider
+labels obtained by multiplying a fundamental-domain lift by
+an adelic matrix. The integral carries of this lift provide
+randomness at the scale of the individual rows. We show that
+this randomness survives arbitrary perturbations at a set
+of primes of small logarithmic weight. The key estimate
+excludes concentration of a reciprocal phase on short arcs
+even after the prime divisors of a sum in that set and
+the corresponding residues have been revealed. Combining
+this with a scalar estimate on sieved cubes yields simultaneous
+recurrence with arbitrary constant terms.
+\end{abstract}
+
+Write [D] for
+\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/b7dfeade46c7e760ce09ed94cecfd10eaa58ef95/diagonal-returns.pdf}{Diagonal recurrence from relative squares}
+and [F] for
+\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/dcc041aa9544b49fe60b9da84dd0cfd854166138/thin-primes.pdf}{A finite inverse theorem for sums of prime phases}.
+We also use [S], Theorem 5.1 of
+\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/main/sieved-cubes.pdf}{A nil-polynomial inverse theorem on sieved sets}.
+Use independent uniform integers
+\[
+ m,n\in I_{N,j}=[N,(1+1/j)N]\cap(1+j!\Z),\qquad
+ u=(m-n)/(m+n),\qquad j\ge4 .
+\]
+Successive limits take $N\to\infty$ first and then $j\to\infty$.
+Write $S$ for a probability-preserving action of the positive
+rational dilations on a standard probability space $(X,\mu)$.
+Given a finite vector $\eta:X\to L^l$ of measurable labels,
+put
+\[
+   V_{m,n}(\eta)=\eta(S_m x)(u)+\eta(S_n x)(u).
+\]
+The sum-phase return means that for every measurable $C$ of
+positive probability and every neighbourhood $U$ of zero in
+the target torus,
+\begin{equation}\label{eq:dicell}
+ \liminf_j\liminf_N
+ \Pr_{m,n,x}\{S_mx,S_nx\in C,\ V_{m,n}(\eta)\in U\}>0 .
+\end{equation}
+Theorem~7.1 of [D] uses this conclusion on all dilation
+extensions to obtain simultaneous colour matches in an
+affine system. We recall two results of \hs, Corollary 3.3
+and Theorem 4.3, writing $e(t)=\exp(2\pi i t)$:
+\begin{align}
+ \xi\in E_1 &\implies \E_{m,n}|e(\xi(u))-1|\to0
+                       \quad\text{in successive limits},\label{eq:digood}\\
+ \xi\notin E_1 &\implies
+    \sup_{|a|,|b|\le1}|\E_{m,n}a_m b_n e(\xi(u))|\to0
+                       \quad\text{for each fixed }j.\label{eq:dibad}
+\end{align}
+% Simplification worker, 2026-12-30 13:47 UTC.
+% Can follow diagonal-returns.tex.
+\section{Nonlinear labels from the integral carries of a solenoid}
+\label{sec:dicarry}
+
+Use $L=\widehat\Q=\mathbb A/\Q$ and the quotient map
+$\pi:\mathbb A\to L$ on the adeles, normalized so that
+\[
+   \pi(x)(q)=qx_\infty-\sum_p\{qx_p\}_p\pmod1 .
+\]
+Rationals in $\mathbb A$ are diagonal. Denote by $\widetilde v$
+the unique representative of $v\in L$ in
+$[0,1)\times\widehat\Z$. We use the criterion that a
+representative of a member of $E_1$ agrees with some fixed
+rational modulo $p$ outside a set of primes of finite
+reciprocal sum.
+
+\begin{lemma}\label{lem:dicarryarc}
+For every $\xi\in L\setminus E_1$ and fixed $C>0$,
+\[
+ \sup_{\alpha\in\mathbb T}
+   \#\{1\le s\le N:\|\xi(1/s)-\alpha\|_{\mathbb T}\le C/N\}
+                                      =o(N).
+\]
+\end{lemma}
+\begin{proof}
+Suppose that on a subsequence the fraction exceeds $\delta>0$
+with centres $\alpha_N\in[0,1)$. Write
+$\xi(1/s)=(c+b_s)/s$ modulo one, with $0\le c<1$ and
+$b_s$ the residue of some $b\in\widehat\Z$. At each hit
+\[
+          b_s\equiv\lfloor s\alpha_N\rfloor+h_s\pmod s,
+                                \qquad |h_s|\le C+2 .
+\]
+First suppose that $N\|k\alpha_N\|_{\mathbb T}$ stays bounded
+along a further subsequence for some positive integer $k$.
+Then at every hit $k b_s$ modulo $s$ has a representative
+in one fixed bounded integer interval. Some fixed integer $h$
+works on a positive fraction of the $s$ along a subsequence.
+Those $s$ avoid every prime with $kb_p\ne h\bmod p$. The
+excluded primes have finite reciprocal sum, by taking finite
+products of the densities $1-1/p$. This would put $\xi$ in
+$E_1$.
+
+Otherwise $N\|k\alpha_N\|_{\mathbb T}\to\infty$ for every
+$k\ge1$. For each fixed squarefree integer $H$, the pair
+$(s,\lfloor s\alpha_N\rfloor)$ is asymptotically uniform
+modulo $H$. Indeed on each residue class of $s$ the phases
+$s\alpha_N/H$ are equidistributed modulo one by the geometric
+sum bound at each fixed nonzero frequency.
+For a fixed possible $h_s=h$, the upper fraction of hits
+is therefore at most
+\[
+                 \prod_{p\mid H}(1-1/p+1/p^2),
+\]
+since $p\mid s$ requires the second residue to equal
+$b_p-h$ modulo $p$. Sum over the bounded list of $h$ and
+let $H$ run over longer initial prime products. The bound
+tends to zero, a contradiction.
+\end{proof}
+
+Let $v=(v_1,\ldots,v_k)$ be a Haar factor on $L^k$ of a
+probability preserving dilation system, with $v(S_dx)=v(x)/d$.
+For fixed $A_1,\ldots,A_k\in\mathbb A$ and $\eta_0\in L$ put
+\begin{equation}\label{eq:dicarrylabel}
+       \eta(v)=\eta_0+\pi\left(\sum_{i=1}^k
+                                      A_i\widetilde v_i\right).
+\end{equation}
+This need not be an affine character. For instance the
+$p$-components of a coefficient may prescribe arbitrary
+residue multipliers independently at each prime.
+
+\begin{theorem}\label{thm:dicarry}
+If some $\xi_i=\pi(A_i)$ lies outside $E_1$, the sum phase
+$V_{m,n}(\eta)$ satisfies
+\[
+ \E_{m,n}w_{m,n}\int a_m(x)b_n(x)e(V_{m,n}(\eta))\,d\mu(x)
+                                            \longrightarrow0
+\]
+for arbitrary one-bounded sample weights and row functions,
+on each fixed grid as $N\to\infty$. The same conclusion
+holds on any dilation extension.
+
+Every finite vector of labels \eqref{eq:dicarrylabel} on the
+same factor satisfies the sum-phase return \eqref{eq:dicell}
+on all extensions. One can change the labels by measurable
+$E_1$ terms and also use countably many such prescriptions
+on a measurable partition, choosing one prescription for
+each label on each part. Thus Theorem~7.1 of [D]
+applies to such labels.
+\end{theorem}
+
+\begin{proof}
+For each coordinate put
+\[
+        b_{m,i}=\widetilde v_i-m\widetilde{(v_i/m)}
+                       \ \in\{1-m,\ldots,0\}.
+\]
+The difference is diagonal rational, is integral at every
+prime, and the real components give the displayed range.
+It is the representative of the finite component of
+$\widetilde v_i$ modulo $m$ in this range. These finite
+components are independent Haar elements of $\widehat\Z$,
+as follows from the product fundamental domain for the
+adelic quotient. Writing $P(v)=\eta(v)-\eta_0$, we have
+\[
+  V_{m,n}(\eta)=
+  2\eta_0(u)+P(v/n)(1)-P(v/m)(1)
+    +\sum_i \xi_i\left(\frac{2(b_{n,i}-b_{m,i})}{m+n}\right).
+\]
+Indeed $u=2m/(m+n)-1=1-2n/(m+n)$.
+
+Absorb the first three terms into the sample and row weights.
+Apply Cauchy--Schwarz in the two rows, pointwise in $x$,
+and integrate using Jensen. The fourth power is at most
+the mean over $m,m',n,n'$ of the absolute value of the
+integral of the rectangle product of the remaining phases,
+conjugating off the diagonal. Here one can remove the sample
+weights after taking the absolute values. All remaining
+quantities in this integral are functions of $v$.
+
+Choose one column $\xi=\xi_i$ outside $E_1$ and condition on
+the carries at $m',n,n'$ in that column and on all other
+columns. By the Chinese remainder theorem $b_{m,i}$ is
+uniform in one residue class modulo
+\[
+           D_0=\gcd(m,\operatorname{lcm}(m',n,n'))
+\]
+in its interval of length $m$. The absolute conditional mean
+is therefore bounded by
+\[
+ \min\left(1,\frac{D_0}{2m
+   \|2D_0\xi(1/(m+n)-1/(m+n'))\|_{\mathbb T}}\right).
+\]
+We use the bound one when the denominator vanishes.
+At fixed grid the three pairwise gcds involving $m$ are
+tight, by summing $O_j(1/a^2)$ over common divisors $a$.
+Thus $D_0$, bounded by their product, is tight.
+For each fixed possible $D_0$ the character $2D_0\xi$ is
+still outside $E_1$. Lemma~\ref{lem:dicarryarc} shows,
+uniformly in $m,n'$, that the fraction of $n$ for which
+the norm is at most $C/N$ tends to zero. Sum over a fixed
+finite list of possible $D_0$, then increase $C$ and the
+list. This proves the cancellation.
+
+If every $\xi_i$ belongs to $E_1$, choose rationals $q_i$
+with $A_i-q_i\in p\Z_p$ in the $p$ component outside a
+sparse set. Thus $P(v)-\sum_i q_i v_i\in E_1$ for all $v$,
+by integrality of the lifts. Hence up to vanishing successive
+mean error in the exponential, the sum phase equals
+\[
+            2\eta_0(u)+\sum_i (q_i v_i)(1/n-1/m).
+\]
+The latter sum is a row difference. If $\eta_0\notin E_1$,
+\eqref{eq:dibad} gives cancellation with arbitrary row weights
+but without arbitrary sample weights. If $\eta_0\in E_1$,
+the first term can be omitted in mean by \eqref{eq:digood}.
+
+For a finite list and a prescribed return set of positive
+measure, first restrict that set to a positive-measure cell
+where all prescriptions are fixed. The measurable $E_1$
+modifications can be dropped in mean by \eqref{eq:digood}.
+Take a nonnegative continuous function supported in the target
+neighbourhood, with positive constant coefficient $\kappa$
+and nonnegative summable Fourier coefficients, by convolution
+of a nonnegative bump with its reflection. Approximate it by
+a finite Fourier truncation with uniform error below
+$\kappa/4$. Each integral combination in this finite list
+either has vanishing integral on both return indicators, or
+reduces to a row difference as above. In the second case its
+weighted integral is, up to vanishing errors, the integral
+of a squared modulus, using independence of $m,n$. The
+constant term contributes $\kappa$ times the simultaneous
+return probability of the two unshifted points to the cell,
+at least $\kappa$ times the squared measure of the cell.
+The truncation error is less than $\kappa/4$ times that same
+return probability. This proves the claimed positive lower
+bound and completes the proof.
+\end{proof}
+% 2026-12-30. Reciprocal phases conditional on a sieve.
+\section{Reciprocal phases after observing prime divisors}
+
+Fix a set $\mathcal P$ of odd primes with
+\begin{equation}\label{eq:cythin}
+  \sum_{p\in\mathcal P,\ p\le X}\frac{\log p}p=o(\log X).
+\end{equation}
+Let $E(\mathcal P)$ be the rational vector space obtained by
+allowing exceptions on $\mathcal P$ in the definition of
+$E_1$. Thus, writing $\xi(1/s)=(c+b_s)/s$ modulo one
+as in Lemma~\ref{lem:dicarryarc}, the condition is that
+$b_p$ agree with one rational modulo $p$ outside $\mathcal P$
+and a set of finite reciprocal sum. Write $b_p$ here for the
+residue of $b$ modulo $p$.
+
+Fix $j$ for this entire section. There exists a cutoff
+$z=N^{o(1)}$ tending to infinity with
+$\sum_{z<p\le4N,\ p\in\mathcal P}1/p=o(1)$, by
+\eqref{eq:cythin}. Write $\mathscr P=\mathcal P\cap(j,z]$.
+Take a random list $I\subset\mathscr P$ by independent
+inclusions of probabilities $1/p$, and put
+\[
+ Q=j!\prod_{p\in I}p^2,\qquad
+ W(s)=\prod_{p\in\mathscr P\setminus I}\one_{p\nmid s},
+ \qquad d=\prod_{p\in\mathscr P\setminus I}(1-1/p).
+\]
+The expectation of $\log Q$ is $o(\log N)$, so with probability
+$1-o(1)$ we can restrict to $Q\le Q_0=N^{o(1)}$ for a
+deterministic $Q_0$. For a residue $\rho$ modulo $Q$, let
+$\Pr_\rho$ be the uniform law on integers $s$ satisfying
+\[
+                    1\le s\le4N,\quad s\equiv\rho\bmod Q,
+                       \quad W(s)=1 .
+\]
+
+\begin{lemma}\label{lem:cyarc}
+For fixed $\xi\notin E(\mathcal P)$ and $C>0$,
+\[
+  \E_I\one_{\{Q\le Q_0\}}
+    \sup_{\rho\bmod Q,\ \alpha\in\mathbb T}
+        \Pr_\rho\{\|\xi(1/s)-\alpha\|_{\mathbb T}\le C/N\}=o(1).
+\]
+The supremum is over all residue classes $\rho$ modulo $Q$
+and all circle points $\alpha$.
+\end{lemma}
+
+\subsection*{Uniform sieving}
+
+We record explicitly the consequence of the sieve in [F],
+Lemma 1.2. In any progression of length at least $N^{1/5}$
+with no fixed obstruction, the average of $W$ is
+\[
+ (1+o(1))\prod_{\substack{p\in\mathscr P\setminus I\\
+                      p\nmid\text{step}}}(1-1/p).
+\]
+A fixed obstruction means that every term is divisible by
+one of the excluded primes. The same rule holds on any fixed
+number of progressions for sums at a fixed list of edges in
+a bipartite graph, using the product of the actual local
+avoidance probabilities. We use this version only with all
+steps invertible at the excluded primes. Indeed in the block
+inclusion-exclusion proof in [F] take $L$ fixed, so every
+modulus is at most $z^{O(L+1)}=N^{o(1)}$. Counting on
+progressions of the shorter length still gives total error
+$N^{-1/5+o(1)}$. The local probabilities of a prohibited
+equality are at most the number of edges divided by the prime.
+For a fixed number of edges and large $j$ the independent
+avoidance product is at least $\exp(-O(1+\log\log(3z)))$,
+by partial summation. This makes the error negligible even
+relatively. Increase $L$ after the limit. In particular
+$\Pr_\rho$ is well-defined for $Q\le Q_0$, and
+$d^{-1}\ll (\log(3N))^{O(1)}$.
+
+\subsection*{Proof of Lemma~\ref{lem:cyarc}}
+
+Suppose on some sequence a proportion at least $\delta>0$
+of lists with $Q\le Q_0$ admit a residue and a centre with
+arc probability at least $\delta$. All constants below may
+depend on $j,C,\delta$. We work first on any one such list.
+
+For each prime $q\le N^{1/10}$ outside $\mathcal P$ and
+not dividing $j!$ the probability of $q\mid s$ is
+$(1+o(1))/q$ under $\Pr_\rho$, uniformly. Two distinct
+such tests have joint probability $(1+o(1))/(qq')$.
+These assertions follow by uniform sieving, since the added
+moduli are coprime to $Q$ and the excluded primes.
+Consequently for any list of such primes of reciprocal
+sum $M$ the count has mean $(1+o(1))M$ and variance
+$O(M)+o(M^2)$. If an event of probability at least $\gamma$
+avoids every one, then $M\ll_\gamma1$.
+
+Take the primes outside $\mathcal P$ in
+$[N^\epsilon,N^{1/10}]$, with $\epsilon>0$ a sufficiently
+small fixed number. Their reciprocal sum is as large a
+constant as desired, by the prime number theorem and
+\eqref{eq:cythin}. By the variance estimate, for some such
+$q$ the conditional probability of the arc given $q\mid s$
+is at least $\delta/2$. Indeed on integrating the count
+against the arc indicator the main term is at least
+$(1+o(1))\delta M$ and the error is $O(\sqrt M)+o(M)$.
+
+Write $s=q(n_0+Q t)$ in the specified class, with $t$ running
+over an interval of length $H\asymp N/(qQ)$ before sieving.
+At an arc hit, multiplication of the arc inequality by $s/q$
+gives
+\begin{equation}\label{eq:cysmall}
+       \|\alpha(n_0+Qt)-(c+b_q)/q\|_{\mathbb T}\le4C/q ,
+\end{equation}
+because $b_s\equiv b_q\bmod q$. The conditional probability
+bound implies that this holds on at least a fixed positive
+fraction of the sieved $t$.
+
+We claim there is a bounded positive integer $k$ and an
+integer $a$ with
+\begin{equation}\label{eq:cymajor}
+                  |\alpha-a/(kQ)|\ll 1/N
+\end{equation}
+using a real lift of $\alpha$. By Dirichlet approximation
+take coprime $a,k$ with $k\le\sqrt H$ and
+$|\alpha Q-a/k|\le 2/(k\sqrt H)$. Partition the interval
+into blocks of lengths comparable to $\sqrt H$. In each
+block the drift over the rational phase is $O(1/k)$, so
+at most $O(1+k/q)$ classes modulo $k$ are possible in
+\eqref{eq:cysmall}. Without sieving this costs a proportion
+$O(1/k+1/q)$, giving $k\ll1/d$. Hence $k$ is at most a
+power of $\log N$ and only $O(1)$ classes occur in each block.
+The sieve on each such class has density at most
+\[
+          (1+o(1))d\prod_{p\mid k}(1-1/p)^{-1}
+                    \ll d\sqrt k ,
+\]
+using $p/(p-1)\le\sqrt p$ for $p\ge3$ and treating two
+separately. The lengths exceed $N^{1/5}$. The relative cost
+is now $O(1/\sqrt k)$, making $k$ bounded.
+
+Put $\Delta=|\alpha Q-a/k|$. If nonzero, in each residue
+modulo $k$ the drift condition selects at most
+$O(1+\Delta H)$ intervals of total length
+$O((1+\Delta H)/(q\Delta))$ in the real $t$ coordinate.
+Apply the sieve on intervals with at least $N^{1/5}$
+progression terms. All shorter pieces together cost at most
+$O((1+\sqrt H)N^{1/5})=o(dH)$ since $H\ge N^{4/5}$.
+The conditional proportion is thus
+$O(1/q+1/(q\Delta H))+o(1)$. This gives
+$\Delta\ll1/(qH)$, proving \eqref{eq:cymajor} also in this
+case.
+
+
+At any original arc hit (without the condition $q\mid s$)
+we now have
+\[
+                kQ b_s=h+a s+kQ s\,v,\qquad
+                       v\in\Z,\quad |h|\ll Q .
+\]
+Indeed multiply the arc estimate with \eqref{eq:cymajor}
+by $kQs$ and use $0\le c<1$. The integer $h$ is
+$-a\rho\bmod Q$, so it has only boundedly many possibilities.
+One of these works on a set of $\Pr_\rho$ probability
+bounded below. Such $s$ avoid every prime $p\le N^{1/10}$
+outside $\mathcal P$ and not dividing $j!k$ with
+$b_p\ne h/(kQ)\bmod p$. By the count estimate,
+\begin{equation}\label{eq:cyagreement}
+       \sum_{\substack{p\le N^{1/10},\ p\notin\mathcal P\\
+            p\nmid j!k,\ b_p\ne h/(kQ)\bmod p}}1/p=O(1).
+\end{equation}
+
+For every sufficiently large $N$ on this sequence the
+rational $h/(kQ)$ must be the same for \emph{all} the good
+lists, regardless of the choice of good residues and centres.
+Indeed take a second list. Choose a sufficiently small fixed
+$\epsilon'>0$ so that the primes outside $\mathcal P$ in
+$[N^{\epsilon'},N^{1/10}]$ have reciprocal sum larger than
+twice the bound in \eqref{eq:cyagreement}. The two rationals
+agree modulo some such prime. Their cross difference is an
+integer of absolute value $O(Q_0^2)=N^{o(1)}$, and so is zero.
+
+The common rational has bounded absolute value. It also has
+bounded reduced denominator. Indeed two independent good
+lists can be chosen with no common primes above a fixed
+threshold $B$, since $\sum_{p>B}p^{-2}<\delta^2$ for large
+enough $B$. The denominator divides the greatest common
+divisor of the two integers $kQ$, which is bounded in terms
+of $B,j$ and the bound for $k$. Pass to a subsequence with
+a single rational. Now \eqref{eq:cyagreement} puts
+$\xi\in E(\mathcal P)$, a contradiction.
+\hfill$\square$
+
+% 2026-12-30. A weighted rectangle.
+\section{Cancellation with unrestricted labels on the observed primes}
+
+Retain \eqref{eq:cythin}. A measurable perturbation supported
+on $\mathcal P$ has the form
+\[
+       \zeta(x)(q)=\sum_{p\in\mathcal P}
+                         \{q B_p(x)\}_p,\qquad B_p(x)\in\Z_p .
+\]
+There is no independence assumption, and the functions may
+be defined on any dilation extension. In particular they can
+use all the solenoid coordinates.
+
+\begin{theorem}\label{thm:cycancel}
+In \eqref{eq:dicarrylabel}, suppose some
+$\xi_i=\pi(A_i)$ lies outside $E(\mathcal P)$. Then
+\[
+   \E_{m,n}w_{m,n}\int a_m(x)b_n(x)
+                         e(V_{m,n}(\eta+\zeta))\,d\mu(x)
+                   \longrightarrow0
+\]
+in successive limits, uniformly for one-bounded sample
+weights $w_{m,n}$ and row functions $a_m,b_n$. We may also
+add any fixed measurable $E_1$-valued term.
+\end{theorem}
+
+\begin{proof}
+Use \eqref{eq:digood} and invariance to discard an $E_1$
+term in successive mean, as in [F]. For the given grid
+record $I=\{p\in\mathscr P:p\mid m+n\}$ and the residues
+of both rows modulo $Q$. We may omit larger primes in
+$\mathcal P$ in the perturbation, at cost $o(1)$ for fixed
+$j$ by the choice of $z$ and counting. We may assume
+$Q\le Q_0$ with a suitable $Q_0=N^{o(1)}$ for the actual
+and independent lists. For the former this follows by the
+same first moment, using $O_j(1/p)$ for a hit. Discard
+samples with $p\mid m,n$ or $p^2\mid m+n$ at a hit, at a
+cost tending to zero in successive limits. Indeed at fixed
+$j$ count up to $2\sqrt N$ for squares and use
+$\sum_{p>j}(1/p+1/|I_{N,j}|)^2$ up to $4N$ for the other
+condition. On every remaining class the perturbation phase
+on the samples with precisely these hits is a product of
+row functions. At $p\in I$, the residue of $pu$ is already
+fixed. No prime through $j$ in $\mathcal P$ divides the sum.
+
+For each legal pair of residues, take $m,n$ independently
+uniform on the corresponding two progressions in the grid.
+Use the weight $w(s)=W(s)/d$ at $s=m+n$ to impose the exact
+hit list. The main phase is now that of the carries in
+Section 1, with modified row and sample weights. It suffices
+to show that the mean over independent lists $I$ of the
+supremum over the two legal residues of the absolute weighted
+average tends to zero, restricting always to $Q\le Q_0$.
+Indeed each pair of residues before the sieve has original
+weight $(1+o(1))\prod_{p\in I}p^{-4}$, uniformly. There
+are at most $\prod_{p\in I}p^3$ choices, since the sum
+vanishes modulo each $p\in I$. Multiplying by $d$ gives
+at most $(1+o(1))d\prod_{p\in I}1/p$, the required list
+probability up to uniform relative error.
+
+Use the rectangle argument of Section 1 on the two progressions,
+keeping the four weights $w$. Write
+$m_0=m,m_1=m',n_0=n,n_1=n'$ for the independent draws,
+$\E_{\rm rect}$ for their average and $w_{ab}=w(m_a+n_b)$.
+Fix the column $\xi$ outside $E(\mathcal P)$. The fourth
+power is bounded by
+\begin{equation}\label{eq:cyrect}
+  \E_{\rm rect}\prod_{a,b=0,1} w_{ab}\,
+  \min\left(1,\frac{D_0}{2m
+   \|2D_0\xi(1/(m+n)-1/(m+n'))\|_{\mathbb T}}\right),
+\end{equation}
+where $D_0$ is as in Section 1. The sieve does not involve
+the random solenoid coordinates. Cauchy--Schwarz removes the
+two row functions before integration in those coordinates.
+
+
+Here are the needed uniform bounds for \eqref{eq:cyrect}.
+The total mass with the four weights is $O(1)$ by the sieve
+of Section 2. For any fixed bipartite graph of at most six
+edges, with independent draws at its vertices from the
+respective progressions, the mean of the product of weights
+is $O(1)$ for $j$ sufficiently large. Indeed for $e$ edges
+the local avoidance probability is $1-e/p+O(1/p^2)$ by
+pairwise independence, so dividing by $(1-1/p)^e$ costs a
+bounded product.
+
+The gcds used to define $D_0$ are tight with these weights.
+For clarity, consider any two distinct draws and an integer
+$h\le N^{1/10}$ forced to divide both. If $(h,Q)>1$ this
+is impossible by legality of the residues. Otherwise
+the restriction costs $O(1/h^2)$ before putting in the
+weights. On the restricted progressions apply the same sieve,
+omitting the primes of $h$. This gives the weighted upper
+bound
+\[
+              O\left(h^{-2}\prod_{p\mid h}(1-1/p)^{-4}\right)
+                        \ll h^{-3/2}.
+\]
+For the last inequality bound each factor by $\sqrt p$ at
+large primes and absorb the remaining finite product.
+For $N^{1/10}<h\le2N$ coprime to $Q$ the unweighted
+probability is at most $O_j((1/h+Q/N)^2)$. Sum this and use
+the trivial upper bound $d^{-4}$ on the weight to obtain
+$o(1)$. Thus the pairwise gcds, and hence $D_0$, are tight.
+
+To bound the weighted probability of an event $E$ on the
+three variables $m,n,n'$ put
+$K(n,n')=\E_{m'}w_{10}w_{11}$. Cauchy--Schwarz gives
+\[
+ \left(\E_{\rm rect}\one_E\prod w_{ab}\right)^2
+     \le\big(\E_{m,n,n'}\one_E w_{00}w_{01}\big)
+                   \E_{n,n'} K(n,n')^3 .
+\]
+The last factor is bounded by the six-edge estimate. For
+fixed $D\ge1$ take
+\[
+ E=\{\|2D\xi(1/(m+n))-2D\xi(1/(m+n'))\|_{\mathbb T}
+                                              \le C/N\}.
+\]
+Fix $m,n'$ and average $\one_E w_{00}$ over $n$. The sum
+$m+n$ runs through a subinterval of $[1,4N]$ in one class
+modulo $Q$, of relative length bounded below in terms of $j$.
+Thus the result is at most $O_j(1)$ times the supremum in
+Lemma~\ref{lem:cyarc} for $2D\xi$. The remaining weight
+$w_{01}$ has bounded mean. By the lemma and
+Cauchy--Schwarz the four-weight probability tends to zero
+on average over the lists, uniformly in the residues.
+Use this for the finite list $D\le B$. Outside the union of
+these events and $D_0>B$, the minimum in \eqref{eq:cyrect}
+is at most $B/(2C)$. Take $B$ large and then $C$ large.
+This proves the required bound by taking fourth roots and
+averaging. The exceptional samples at the beginning have
+vanishing successive probability, as claimed.
+\end{proof}
+
+% 2026-12-30. Simultaneous phases.
+\section{Recurrence with perturbations}
+
+For a vector of $l$ labels write
+\[
+       \Psi(x)=\eta_0+\pi(A\widetilde v)+\zeta(x)+\epsilon(x),
+\]
+where $A$ is an $l$ by $k$ adelic matrix, $v$ has the law
+and action of Section 1, $\zeta$ is supported on $\mathcal P$
+as in Section 3 and $\epsilon$ takes values in $E_1^l$.
+Define the subgroup
+\[
+ \Lambda=\{h\in\Z^l:\pi((hA)_i)\in E(\mathcal P)
+         \text{ for every }i,\quad h\cdot\eta_0\in E(\mathcal P)\}.
+\]
+
+\begin{theorem}\label{thm:cyreturn}
+The label $\Psi$ has the sum-phase return \eqref{eq:dicell} on
+all dilation extensions. Countably many such prescriptions on a measurable
+partition are allowed.
+\end{theorem}
+
+\begin{proof}
+Take a basis $h_1,\ldots,h_b$ of the free abelian group
+$\Lambda$, allowing $b=0$. For each basis element we have
+\[
+   h_i\cdot\Psi(x)=\sum_t q_{it}v_t(x)+\beta_i(x)+\epsilon_i'(x)
+\]
+with $q_{it}\in\Q$, $\beta_i$ supported on $\mathcal P$
+and $\epsilon'_i$ taking values in $E_1$. Indeed subtract
+from each adelic coefficient a rational agreeing with it
+modulo $p$ outside $\mathcal P$ and a sparse set. Products
+with the canonical lifts are still divisible by $p$ there.
+Separate the integral components on $\mathcal P$, placing
+the finitely many nonintegral components in the $E_1$
+error. Use the same argument for the constant character.
+
+The first sum in this decomposition contributes the row
+difference of the evaluations at one on $S_n x,S_m x$,
+since $v$ transforms by inverse dilation. Restrict a given
+positive-measure set $C$ to a positive-measure subset on
+which these $b$ evaluations have arbitrarily small variation.
+Apply [F], Theorem 1.1 and its application at the end of
+Section 5, to the $\beta_i$ with the $E_1$ errors. We obtain
+a strictly positive successive lower bound for visits to
+$C$ by both points with all $h_i\cdot V_{m,n}(\Psi)$ in
+any prescribed neighbourhood of zero.
+
+To conclude, take any limiting finite measure $\nu$ on
+$\mathbb T^l$ of $V_{m,n}(\Psi)$ weighted by the two
+indicators of $C$, taking the inner weak limits first at
+fixed $j$ and then an outer weak limit. Its mass is at
+least $\mu(C)^2$. Every Fourier coefficient outside
+$\Lambda$ vanishes. If some column fails the test, this is
+Theorem~\ref{thm:cycancel}. If all columns pass, the preceding
+decomposition of the variable part applies at this frequency
+$h$. Absorb its rational row difference into the two weights
+and discard the $E_1$ error by \eqref{eq:digood} and invariance.
+The remaining constant phase has coefficient
+$2h\cdot\eta_0\notin E(\mathcal P)$, together with corrections
+on $\mathcal P$ at each endpoint. Theorem 5.1 of [S] applies
+pointwise in $x$ at fixed $j$, uniformly over the endpoint
+arrays, by zero extension from the grid. Thus $\nu$
+is invariant under the closed subgroup $H=\Lambda^\perp$.
+Its support meets $H$ by the preceding paragraph, using
+closed shrinking neighbourhoods of zero in the basis tests.
+It therefore contains zero. If \eqref{eq:dicell} failed,
+one could choose inner and outer subsequences with a
+limiting measure zero on an open neighbourhood of zero,
+a contradiction. For piecewise prescriptions first restrict
+$C$ to a positive-measure intersection with one part.
+\end{proof}
+\end{document}
