@@ -7,7 +7,7 @@ open Lean in
 set_option maxHeartbeats 0 in
 run_cmd do
   let env ← getEnv
-  let mut checked := 0
+  let mut checked : Nat := 0
   for mod in env.header.moduleNames, data in env.header.moduleData do
     if (`Pythagorean).isPrefixOf mod then
       for info in data.constants do
