@@ -136,7 +136,10 @@ frequency tests in the 28 December research draft
 \emph{Quadratic roots in short intervals} from the
 \href{https://github.com/jamesleng100/Prime-Correlations/blob/bb4979bc65bffcb9e4570ab8ae5d2f81ed2c8035/quadratic-forms/papers/spectrum.tex}{Prime-Correlations project}.
 The argument below gives the needed estimates in full.
-A centred sum over single primes suffices here.
+Proposition~\ref{prop:nrband} permits any interval of frequencies
+and any angular harmonic. It isolates one possible exceptional
+frequency for unrestricted centres by testing products of centred
+prime translations.
 A stronger cancellation problem for two irreducible forms
 is posed in
 \href{https://arxiv.org/pdf/2407.08360#page=2}{Frantzikinakis,
@@ -332,17 +335,33 @@ In particular the total mass stays bounded, and is bounded
 below if $W$ is not identically zero, by lattice counting
 and the coprimality sieve.
 
+Define the angular coordinate
+$\tau_w=\log|z/\bar z|/(2\log\varepsilon)\bmod1$.
+Let $b$ be any Hilbert unit-ball function of $Q(w)$ and
+$\operatorname{sgn} z(w)$, and let $a$ be any integer. Put
+\[
+ v(w)=b(Q(w),\operatorname{sgn}z(w))e^{2\pi i a\tau_w},
+ \qquad S_m=\sum_{\text{orbits }w}\rho_N(w)v(w)\ee_l(-m\beta_w).
+\]
+
 \begin{proposition}\label{prop:nrband}
-Let $b$ be any Hilbert unit-ball function of the absolute
-norm. For $2\le K\le N^2$ set
+There is an absolute $\delta>0$ such that, for $2\le K\le N^2$,
+in every interval $|m-m_0|\le N^2/K$ with $m_0\in\Z$ one can
+discard at most one frequency $m_*$ so that
 \[
-    S_m=\sum_{\text{orbits }w}\rho_N(w)b(|Q(w)|)\ee_l(-m\beta_w).
+  \sum_{\substack{|m-m_0|\le N^2/K\\m\ne m_*}}\|S_m\|^2
+              \ll_{W,l}(\log K)^{-\delta}.
 \]
-Then, uniformly in $N$ and $b$,
-\[
-             \sum_{0<|m|\le N^2/K}\|S_m\|^2=o_{K\to\infty}(1).
-\]
+The deletion depends only on $N,K,m_0$.
+If $|m_0|\le\exp(\exp((\log N)^{1/3}))$, it suffices to
+omit zero alone. All bounds are uniform in $a$ and $b$.
 \end{proposition}
+
+In particular, no deletion is needed on a polynomially
+bounded interval missing zero. For unrestricted centres the
+exception is necessary because the $\beta_w$ in a finite sum
+are rational. A nonzero frequency divisible by all their
+denominators and by $l$ gives exactly $S_0$.
 
 The elementary bound without decay holds on every interval
 of at most $O(N^2)$ frequencies. Indeed the number of primitive
@@ -366,7 +385,8 @@ a frequency interval, writing $JG(w)=G(\beta_w)$,
 Remove a common modulation, partition the circle into intervals
 of length comparable to $N^{-2}$ and use the fundamental
 theorem of calculus on $\|G\|^2$, with
-$\|G'\|_2\ll N^2\|G\|_2$. Duality proves the elementary bound.
+$\|G'\|_2\ll N^2\|G\|_2$ after first modulating the interval
+to be centred at zero, which leaves the pointwise norm unchanged. Duality proves the elementary bound.
 
 \subsection*{An involution at a split prime}
 Take $p\equiv1\bmod8$. Fix $\pi\in\Z[\sqrt2]$ of norm $p$.
@@ -409,7 +429,6 @@ the other a unit. Thus $Q(v)=Q(w)/p$ is uniform on nonzero
 residues for each orientation. Counting these choices gives
 \eqref{eq:nroffset}. In particular the shift is invariant
 under changing the representative by a power of $\varepsilon$.
-
 % 2026-12-30. A determinant count.
 \section{Counting a prescribed determinant}
 
@@ -642,102 +661,141 @@ $\ll\tau(D)\sum_{j\mid D,\,j>U^{10^{-11}}}1/j
  \ll U^{-10^{-11}+o(1)}$.
 \end{proof}
 
-% 2026-12-30. Testing by a second moment and passing to the next scale.
+% 2026-12-30. Products of centred prime tests.
 \section{The frequency estimate}
 
 \begin{proof}[Proof of Proposition~\ref{prop:nrband}]
-We use the primes $p\equiv1\bmod8$ with
-$e^L<p\le e^{L^{6/5}}$ for a large parameter $L$.
-Denote this block by $\mathcal P_L$ and put
+Use the primes $p\equiv1\bmod8$ with $e^L<p\le e^{L^{6/5}}$
+for a large parameter $L$. Denote the block by $\mathcal P_L$ and put
 \[
-       a_p=\frac{2}{p+1},\qquad M_L=\sum_{\mathcal P_L}a_p,
+ a_p=\alpha_p=\frac{2(p-1)}{p(p+1)},\qquad M_L=\sum_{\mathcal P_L}a_p,
  \qquad u_L(m)=M_L^{-1}\sum_{p\in\mathcal P_L,\,p\nmid m}a_p .
 \]
 Here $M_L\asymp\log L$ by the prime number theorem in the
 fixed progression and partial summation.
-Let $P_p G$ be the average of the $p$ translates of $G$
-by multiples of $l/p$, selecting frequencies divisible by $p$.
-Define
-\[
-  Z_pG(w)=JG(w)-JG(R_pw)-a_p J(I-P_p)G(w).
-\]
-At a fixed circle position $t$ in place of $\beta_w$ this
-has mean zero in a uniform primitive residue modulo $p^2$,
-by \eqref{eq:nroffset}. The factor is
-$a_p=\alpha_p p/(p-1)$. On the actual orbit space the first
-two terms cancel on pairing with $b(|Q|)$ since each $R_p$
-preserves the norm and the mass.
 
-\paragraph{The second moment.}
-Suppose $G$ is a sum of $b_0$ polynomials each of sup norm
-at most $C_0$, with all frequencies of absolute value
-$\le 2N^2/K$. For each pair of summands suppose all their
-frequency differences are divisible by an odd $D$, prime
-to every prime in the block, with
+\paragraph{Centred translations.}
+Write $\Delta_p(w)=\beta_{R_pw}-\beta_w$ and
+$c_p(w)=e^{2\pi i a(\tau_{R_pw}-\tau_w)}$. Then
+$v(R_pw)=c_p(w)v(w)$ since each prime rotation preserves the
+sign of both embeddings. For a circle polynomial $G$ let
+\[
+ D_{p,w}G(t)=G(t)-\overline{c_p(w)}G(t+\Delta_p(w)),\quad
+ L_p=\mathbb E_{\rm res}D_{p,w},\quad Z_{p,w}=D_{p,w}-L_p .
+\]
+Here the expectation uses the primitive residues modulo $p^2$.
+On the two active orientations the angular factors are conjugate
+constants, say with real part $\kappa_p$, and each orientation
+gives the uniform nonzero offsets in \eqref{eq:nroffset}. Hence
+$L_p$ has real, nonnegative multiplier
+\[
+ l_p(m)=a_p\left(1-\kappa_p
+             \frac{p{\bf1}_{p\mid m}-1}{p-1}\right)
+            \ \ge\ \frac{a_p}{2}{\bf1}_{p\nmid m}.
+\]
+All these operators commute as combinations of circle translations.
+Further, $\Delta_p,c_p$ are unchanged on replacing $w$ by $R_qw$
+at any distinct prime. Indeed $R_q$ multiplies by a unit at $p$
+preserving both the norm and the active orientation, which
+determine the offset by the calculation after \eqref{eq:nroffset}.
+
+For a finite set $I$ of block primes define
+$Z_I G(w)=(\prod_{p\in I}Z_{p,w}G)(\beta_w)$.
+Pairing with $v$ on the orbit space gives
+\begin{equation}\label{eq:nrtest}
+ \langle v,Z_I G\rangle_{\rho_N}
+  =(-1)^{|I|}\left\langle v,J\prod_{p\in I} L_p G\right\rangle_{\rho_N}.
+\end{equation}
+In fact every term containing $D_{p,w}$ cancels by the
+mass-preserving involution $R_p$ and the invariance of the other
+operators. This use of prime products follows the projection
+method in the Prime-Correlations draft cited in Section~1.
+
+
+\paragraph{A second moment for products.}
+Take $r=\lfloor c M_L\rfloor$ with a sufficiently small absolute
+$c>0$, taking $L$ large enough for $r\ge1$. Suppose $G$ is a sum
+of $b_0$ polynomials each of sup norm at most $C_0$, with frequencies
+in $|m-m_0|\le 2N^2/K$. For each pair of summands suppose all their
+frequency differences are divisible by an odd $D$, prime to every
+prime in the block, with
 \[
        D\le U^2\le KD,\qquad 2\le U\le N,\qquad
-              4L^{6/5}\le 10^{-12}\log U .
+              4r L^{6/5}\le 10^{-12}\log U .
 \]
-Allow $D,U$ to depend on the pair, writing $U_*$ for the
-least $U$ used. Then
+Allow $D,U$ to depend on the pair, writing $U_*$ for the least
+$U$ used. Then
 \begin{equation}\label{eq:nrsecond}
- \left\|\sum_{p\in\mathcal P_L}Z_pG\right\|_{L^2(\rho_N)}^2
-  \ll M_L\|G\|_2^2+
-       b_0^2 C_0^2 \exp(10 L^{6/5})U_*^{-10^{-14}} .
+ \left\|\sum_{|I|=r} Z_I G\right\|_{L^2(\rho_N)}^2
+  \ll \frac{(4M_L)^r}{r!}\|G\|_2^2+
+       b_0^2 C_0^2 \exp(12r L^{6/5})U_*^{-10^{-14}} .
 \end{equation}
-Indeed expand the square and use the smooth weight on all
-vectors described after \eqref{eq:nrweight}. At two primes
-$p,q$ expand the shifts into the possible multiples of
-$l/p,l/q$ with coefficients depending on residues modulo
-$p^2,q^2$. There are $O(pq)$ terms for each pair of
-summands. Each circle test is a scalar inner product of
-two translates, bounded by $C_0^2$ with spectrum in
-$D\Z$ of height at most $4N^2/K$. By Lemma~\ref{lem:nrsample}
-we can replace the residue coefficient by its primitive
-mean, with total error as displayed. After recombining,
-distinct primes give zero by the Chinese remainder theorem.
-For the diagonal the local variance at $t$ is bounded by
-\[
-      2\alpha_p\left(\|G(t)\|^2+
-             \frac{1}{p-1}\sum_{j=1}^{p-1}
-                            \|G(t+lj/p)\|^2\right).
-\]
-Apply \eqref{eq:nrbaseline} to these translates, proving
+To see this use the smooth weight on all representatives from
+\eqref{eq:nrweight}. For two sets $I,I'$ expand the translations
+in multiples of $l/p$, with coefficients depending on residues
+modulo $p^2$. Each local expansion has at most $p$ shifts and
+coefficients of modulus at most four. Each scalar product of
+two translated summands is bounded by $C_0^2$ and has spectrum
+in $D\Z$ of height at most $4N^2/K$, regardless of $m_0$.
+The residue modulus $\prod_{p\in I\cup I'}p^2$ is at most
+$U^{10^{-12}}$. Lemma~\ref{lem:nrsample} replaces each residue
+coefficient by its primitive mean. The error in \eqref{eq:nrsecond}
+allows for at most $\exp(2rL^{6/5})$ pairs of sets and as
+many pairs of shifts per pair of sets, as well as the coefficient
+bounds.
+
+After recombination, terms with $I\ne I'$ give zero by centring
+a prime in the symmetric difference and using independence
+of the residues. On the diagonal first apply \eqref{eq:nrbaseline}
+for each fixed realization of the translations, then integrate
+over the independent residues. At each frequency the second moment
+of the multiplier of $Z_{p,w}$ is at most that for $D_{p,w}$,
+hence at most $4a_p$. Parseval and summation over $I$ prove
 \eqref{eq:nrsecond}.
 
-\paragraph{Testing the spectrum.}
+
+\paragraph{Testing a frequency interval.}
 Take $K$ large and $\psi$ smooth with $0\le\psi\le1$,
 equal to one on $[-1,1]$ and supported in $[-2,2]$.
 Put $T=N^2/K$ and
 \[
-          F(t)=\sum_{m\ne0}\psi(m/T) S_m\ee_l(mt).
+      F(t)=\sum_{m\in\Z}\psi((m-m_0)/T) S_m\ee_l(mt).
 \]
-We have $\|F\|_\infty\ll1$. The full scalar convolution
-kernel is $O(T(1+T\dif(t,l\Z))^{-2})$ by two summations
-by parts, so apply the spacing bound in intervals of
-length $1/T$. The excluded term $S_0$ is bounded as well.
-For a subset $E$ of frequencies take $G$ to be the
-restriction of $F$ to $E$. If it admits the decomposition
-above with the second error in \eqref{eq:nrsecond} bounded
-by one, pair $\sum_p Z_p G$ with $b(|Q|)$.
-Since $\|G\|_2\ll1$, cancellation of the two actual
-translates and Cauchy--Schwarz give
+Then $\|F\|_\infty\ll1$ uniformly in $m_0$. The scalar convolution
+kernel is a modulation of a kernel bounded by
+$O(T(1+T\dif(t,l\Z))^{-2})$ by two summations by parts, so
+apply the spacing bound in intervals of length $1/T$.
+
+Take $G$ to be the restriction of $F$ to a subset $E$ of
+frequencies. Suppose it admits the decomposition above with
+the second term in \eqref{eq:nrsecond} at most one. Pair
+$\sum_{|I|=r}Z_I G$ with $v$. Use \eqref{eq:nrtest},
+Cauchy--Schwarz and $\|G\|_2\ll1$ to obtain
+\[
+ \sum_{m\in E}\psi((m-m_0)/T)\|S_m\|^2
+          \sum_{|I|=r}\prod_{p\in I} l_p(m)
+ \ll (4M_L)^{r/2}/\sqrt{r!}+1 .
+\]
+When $u_L(m)>1/8$ the inner sum on the left is at least
+$(M_L/32)^r/r!$. Indeed choose successive primes not
+dividing $m$. Even after removing $r$ primes, their remaining
+mass is at least $M_L/16$ since $\max a_p\ll e^{-L}$.
+Using $r!\le r^r$ and choosing $64\sqrt c<1/2$ gives an absolute
+$\delta_1>0$ such that
 \begin{equation}\label{eq:nrweighted}
- \sum_{0\ne m\in E}u_L(m)\psi(m/T)\|S_m\|^2
-                                    \ll M_L^{-1/2}.
+ \sum_{\substack{m\in E,\ |m-m_0|\le T\\u_L(m)>1/8}}
+                        \|S_m\|^2 \ll L^{-\delta_1}.
 \end{equation}
 
-\paragraph{Frequencies divisible by many primes.}
+
+\paragraph{Successive blocks.}
 Use $L_0=(\log K)^{1/2}$ and $L_{j+1}=L_j^{7/5}$,
-stopping at the first $L_j\ge2\log\log N$, including
-this last block. At the last block $u_{L_j}(m)>1/8$
-for every $0<|m|\le T$ since the weight of divisors in
-the block is $O((\log N)e^{-L_j}/L_j)$.
-We bound the mass at frequencies for which
+stopping at the first $L_j\ge2(\log N)^{1/3}$, including
+this last block. We bound the mass at frequencies for which
 $u_{L_j}(m)>1/8$ for the first time. At $j=0$ use
 all frequencies, $G=F$, $D=1$, $U=\sqrt K$.
 The hypotheses and error bound hold since
-$L_0^{6/5}=o(\log K)$.
+$(\log L_0)L_0^{6/5}=o(\log K)$.
 
 For $j>0$ write $H=L_{j-1}$. Sample
 $k=\lceil H^{9/10}\rceil$ primes from the preceding block
@@ -747,6 +805,8 @@ $3k/4$ selected primes divide it. Any frequency with
 $u_H(m)\le1/8$ is retained with probability at least
 $1/3$ by Markov's inequality before conditioning, since
 the chance of a repetition is $O(k^2 e^{-H}/M_H)$.
+Write $P_p$ for projection onto the frequencies divisible by
+$p$, averaging the $p$ translations by multiples of $l/p$.
 Split $G$ according to the exact selected divisors, by
 applying products of $P_p$ and $I-P_p$ to $F$.
 This gives $b_0\le 2^k$ and $C_0\ll 2^k$.
@@ -755,16 +815,27 @@ have product $D$ with
 \[
           kH/2\le\log D\le k H^{6/5}.
 \]
-Use $U=\sqrt D$. This is at most $N$ since $H<2\log\log N$.
+Use $U=\sqrt D$. This is at most $N$ since $H<2(\log N)^{1/3}$
+and $k H^{6/5}=O((\log N)^{7/10})$.
 The blocks are disjoint, and
-$k+L_j^{6/5}\ll H^{9/10}+H^{42/25}=o(kH)$.
+$k+rL_j^{6/5}\ll H^{9/10}+H^{42/25}\log H=o(kH)$.
 Hence \eqref{eq:nrweighted} applies uniformly, including
-the error requirement. Taking expectations bounds the
-mass of the frequencies under consideration by
-$O((\log L_j)^{-1/2})$. The sum over $j$ is
-$O((\log L_0)^{-1/2})$ since the logarithms increase
-geometrically. This proves the proposition.
+the error requirement. Taking expectations gives the bound
+$O(L_j^{-\delta_1})$ for the mass under consideration.
+The sum over $j$ is $O((\log K)^{-\delta_1/2})$.
+
+
+Let $L$ be the last parameter. For any nonzero $d\in\Z$ the
+block mass of primes dividing it is
+$O(e^{-L}\log(2|d|)/L)$. Thus two distinct exceptions in the
+interval are impossible. They would share at least $3M_L/4$
+of prime mass dividing their difference of size at most $2N^2$.
+For $|m_0|\le\exp(\exp((\log N)^{1/3}))$ the same argument
+applied to each nonzero $m$ itself leaves only zero as a
+possible exception. Bounded $K$ can be covered by the
+elementary estimate. This proves the proposition.
 \end{proof}
+
 
 % 2026-12-30. Short windows imply concentration.
 \section{Comparing points in a short interval}

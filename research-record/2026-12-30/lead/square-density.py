@@ -370,7 +370,27 @@ noncompact group $E$, which is impossible.''')
     s=s.replace(r'coefficient at $a\in R$:'+'\n'+'multiplication',r'coefficient at $a\in R$ since'+'\n'+'multiplication')
     s=s.replace('unchanged. Null sets in this pullback remain null almost surely:\naveraging','unchanged. To see that null sets pull back to null sets almost surely,\nobserve that averaging')
     s=s.replace(r'strongly to identity on $\F(U)$ uniformly over the boxes:'+'\n'+'the first',r'strongly to the identity on $\F(U)$ uniformly over the boxes,'+'\n'+'since the first')
-    s=s.replace(r'\begin{thebibliography}',r'\begin{thebibliography}')
+    s=between(s,'All estimates pass by bounded spectral integration, first replacing','These conditional expectations preserve',r'''All estimates pass by bounded spectral integration. More explicitly,
+condition each leg vector on the low data and its own random block,
+averaging the opposite block and the residual lattice sample as
+well. Use a fixed fine real sector partition in the low data.
+For each character in $\mathscr P$, after removing the common
+drift, the scalar value can be approximated by a function of that
+leg's data with mean square error tending to zero as the limits
+are taken and the real partition is refined. Since conditional
+expectation minimizes this error, the spectral theorem gives the
+same assertion for the leg vectors. ''')
+    s=repl(s,r'law of $\xi(s)$ is uniform on a coset of $F_0$ by the compact law.',r'''law of $\xi(s)$ is uniform on a coset of $F_0$. Indeed use
+Lemma~\ref{lem:ssmixed} for the translation action by $\xi$
+on $F$ with uniform measure. Its $W$ factor is $F/F_0$, since
+the characters of $F$ extending along $\xi$ to $H_j$ are exactly
+those trivial on $F_0$. Given the low slopes and the second and
+third states, the first is uniform on the prescribed coset,
+by \eqref{eq:ssbase}. Divide by the third state and restore the
+fixed factors $\xi(\alpha),\xi(\beta)$ to get the claim.''')
+    s=repl(s,'graph used in that lemma. The quotient by the kernel is an',r'''graph used in that lemma, by applying \eqref{eq:ssbase} to
+the finite translation system as in Lemma~\ref{lem:acuniform}.
+The quotient by the kernel is an''')
     return s
 if __name__=="__main__" and 'test' in sys.argv:
     write('build/density',full())

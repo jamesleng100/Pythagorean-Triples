@@ -1,0 +1,133 @@
+% Simplification worker, 2026-12-30 20:24 UTC.
+\section{Two independent blocks of primes}\label{sec:weighted}
+
+We randomize both the unit parts and the exponents in a
+variant of the weights of Leng~\cite{Leng}. Write
+$s=P_1/P_3$, $t=P_2/P_3$, $r=s/t$. Fix $6<R<K<Y$ and put
+$Q=\prod_{p\le Y} p^{4Y}$. On the grid $u=Qm+1,\ v=Qn+b$
+choose $0\le b<Q$ by independent residues at each prime.
+\begin{itemize}
+\item For $p\le R$, set $b=p^{e_p}w_p$ modulo $p^{4Y}$,
+using exponent $e_2-1$ at $p=2$ in place of $e_2$.
+Here $R<e_p\le2R$ is uniform integral and $w_p$ a uniform
+unit, independently.
+\item For $R<p\le K$, use $b=1+p^{e_p}w_p$ with
+$K<e_p\le2K$ and the same conventions.
+\item At the remaining primes avoid the roots of
+$b(b^2-1)(b^2+1)$ modulo $p$.
+\end{itemize}
+Give $[N]^2$ weights proportional to
+$(m/n){\bf1}_{[L,2L]}(\log(m/n))$, with $L\ge2$.
+The real log ratio is asymptotically uniform on this interval
+by changing variables at fixed $m/N$ in the limiting integral.
+The weight on each grid is approximable in normalized $L^1$
+by sector weights. Use $\mathbb E_*$ for these probabilities
+and take successive limits in the order $N,Y,K,R,L$.
+Convergence means vanishing successive upper limit of the
+absolute error. One may take a prescribed subsequence of
+sizes in the innermost limit.
+
+\begin{theorem}\label{thm:weighted}
+The spectral space of $\mathscr F$ defines a factor
+$\mathcal F$. For bounded $U,V,W$ at least one of which
+belongs to $\mathcal H$,
+\begin{equation}\label{eq:weighted}
+ \mathbb E_*\int T_s U\,T_t V\,W\,d\mu\longrightarrow
+             \int U_{\mathcal I}V_{\mathcal F}W_{\mathcal F}\,d\mu
+\end{equation}
+where $\mathcal I$ is the invariant factor.
+\end{theorem}
+
+\begin{proof}
+For a pretentious character $\xi$ of exponent $\tau$ and
+Dirichlet part $\chi=\prod\chi_p$ write
+\[
+ \xi_p(z)=\chi_p(p^{-v_p(z)}z)
+       \left(\xi(p)p^{-i\tau}
+                    \prod_{\ell\ne p}\overline{\chi_\ell(p)}\right)^{v_p(z)}.
+\]
+Together with the real power the local factors multiply to
+$\xi$ on $D$. For $Y$ beyond the conductor the tail of this
+product above $Y$ on either $s,t$ is, in mean square, the
+common scalar $\exp(i(D_1(Y,N)-D_3(Y,N)))$ up to the error
+of Lemma~\ref{lem:conc}. It is independent of the sampled
+residues. The estimate is used with $L$ fixed, allowing the
+constant for the weight. Each local value up to $Y$ is given
+by its residue data, for $Y$ sufficiently large. At primes
+beyond the conductor only the valuations matter.
+
+At each fixed prime in the first block the first ratio has
+valuation $e_p$ and asymptotically uniform unit part, whereas
+$t$ tends to one there. Thus a nontrivial unit character kills
+the first average. In the absence of one, any unramified
+discrepancy at a fixed prime kills it by geometric summation.
+For a pure real power the logarithm of $s$ is
+$\log 2-\log(m/n)+O(e^{-2L})+o(1)$ in probability, so its
+mean tends to zero unless the character is trivial. For the
+second ratio, once $R$ contains the conductor, any discrepant
+prime beyond $R$ gives zero by summation in its second-block
+exponent as $K\to\infty$. If the character lies in
+$\mathscr F$, eventually all discrepancies are in the first
+block and the tail drift vanishes. Its real power at $t$
+tends to one.
+
+
+Using \eqref{eq:scalar} for aperiodic characters gives the
+strong limits of the two operator averages, namely the
+invariant projection and the $\mathscr F$ projection. The
+latter preserves positivity, integrals and constants. By
+Jensen applied to squared moduli and integration, its bounded
+range is closed under squared moduli, hence under products.
+Bounded approximation therefore gives the factor assertion.
+
+By Theorem~\ref{thm:mixed} it remains to handle three pretentious
+tests. In mean squared $L^2$ norm we may replace $T_sU$ by its
+conditional expectation over the second prime block and
+$T_tV$ by its conditional expectation over the first block and
+the real sample. Indeed the preceding approximations at each
+character have these dependencies, after replacing the real
+power of $t$ by one, and the conditional variances pass by
+bounded spectral integration and successive reverse Fatou.
+The new vectors depend on independent variables. Their mean
+product is thus the product of their means, giving the theorem.
+\end{proof}
+
+We record the compact-group consequence. For any homomorphism
+$w:D\to G$ into a compact metrizable abelian group with dense
+image,
+\begin{equation}\label{eq:pccompact}
+     (w(s),w(t))\ \longrightarrow\ m_G\otimes m_{G_0},
+     \qquad G_0=\{\chi\in\widehat G:\chi w\in\mathscr F\}^\perp
+\end{equation}
+in law, with $m$ denoting Haar probability. Test characters
+in \eqref{eq:weighted} on rotations. In particular $w(r)$ is
+also asymptotically Haar.
+
+
+For $R,L$ fixed there is a further conclusion concerning the
+inner limits. Put
+\[
+ H_R=\mathbb R_{>0}\times\prod_{p\le R}\mathbb Q_p^\times,\qquad
+        G_R=\overline{\{(q_{[R]},w(q)):q\in D\}}\subset H_R\times G,
+\]
+where $q_{[R]}$ is the diagonal map. Then
+$(t_{[R]},w(t))$ tends in law to Haar measure on $G_R$
+weighted by a bounded density with compact support, depending
+only on the low coordinates. Use probability Haar on the
+compact kernel over $H_R$ and ordinary Haar on $H_R$.
+The projection is proper and onto by weak approximation.
+The low coordinates have such a density, by the real slope law
+and the images of the first-block unit annuli under
+$z\mapsto (1-z^2)/(1+z^2)$, with nonvanishing derivative on
+each of these compact domains. For a character of $G$ trivial
+on the compact kernel, its lifted value is prescribed
+continuously by the low coordinates. For any other character
+the average vanishes also against continuous low weights.
+This follows for aperiodic pullbacks by the fixed-grid
+estimate. For pretentious pullbacks some local factor outside
+$R$ must be nontrivial. A nontrivial unit character there dies
+by uniform unit sampling in the second block, and otherwise
+we use geometric summation at the discrepant prime. These
+tests prove the claim. In the full limits $t_{[i]}\to1$
+for each fixed $i$.
+

@@ -1,6 +1,6 @@
 # Files saved on 2026-12-30 UTC
 
-The 1030 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
+The 1039 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
 Each directory identifies the research role. The two retrospective notes concern the previous day.
 
 ## 02:00 UTC
@@ -1069,10 +1069,8 @@ Each directory identifies the research role. The two retrospective notes concern
 | 19:26:03 | [`verification/348-gaussian-projections.tex`](verification/348-gaussian-projections.tex) | 2766 |
 | 19:26:31 | [`verification/349-gaussian-evaluation.tex`](verification/349-gaussian-evaluation.tex) | 3538 |
 | 19:28:22 | [`lead/nr-common.tex`](lead/nr-common.tex) | 7057 |
-| 19:29:05 | [`lead/nr-root.tex`](lead/nr-root.tex) | 5116 |
 | 19:29:52 | [`lead/nr-count.tex`](lead/nr-count.tex) | 5342 |
 | 19:30:26 | [`lead/nr-sampling.tex`](lead/nr-sampling.tex) | 4092 |
-| 19:31:12 | [`lead/nr-frequency.tex`](lead/nr-frequency.tex) | 5073 |
 | 19:31:37 | [`lead/nr-proof.tex`](lead/nr-proof.tex) | 2929 |
 | 19:33:40 | [`verification/350-norm-ratios-audit.md`](verification/350-norm-ratios-audit.md) | 4710 |
 | 19:43:48 | [`verification/351-form-graph.tex`](verification/351-form-graph.tex) | 3471 |
@@ -1084,7 +1082,6 @@ Each directory identifies the research role. The two retrospective notes concern
 | 19:53:13 | [`verification/352-norm-phases.tex`](verification/352-norm-phases.tex) | 11735 |
 | 19:53:37 | [`simplification/rr-short-lift.tex`](simplification/rr-short-lift.tex) | 7797 |
 | 19:53:37 | [`simplification/rr-short-two.tex`](simplification/rr-short-two.tex) | 9462 |
-| 19:56:14 | [`lead/nr-intro.tex`](lead/nr-intro.tex) | 5594 |
 | 19:58:42 | [`lead/ac-atom.tex`](lead/ac-atom.tex) | 5830 |
 | 19:59:02 | [`simplification/rr-short-homogeneous.tex`](simplification/rr-short-homogeneous.tex) | 5422 |
 | 19:59:02 | [`simplification/rr-short-intro.tex`](simplification/rr-short-intro.tex) | 7008 |
@@ -1126,5 +1123,17 @@ Each directory identifies the research role. The two retrospective notes concern
 | 20:19:47 | [`simplification/README.md`](simplification/README.md) | 87868 |
 | 20:19:49 | [`lead/ac-close.tex`](lead/ac-close.tex) | 1347 |
 | 20:21:29 | [`verification/359-affine-inverse-and-density.md`](verification/359-affine-inverse-and-density.md) | 9643 |
-| 20:21:37 | [`lead/square-density.py`](lead/square-density.py) | 20633 |
+| 20:23:59 | [`lead/square-density.py`](lead/square-density.py) | 22137 |
+| 20:25:01 | [`simplification/pc-weight.tex`](simplification/pc-weight.tex) | 6073 |
+| 20:25:28 | [`simplification/pc-atom.tex`](simplification/pc-atom.tex) | 3859 |
+| 20:25:33 | [`verification/360-square-density-front.md`](verification/360-square-density-front.md) | 10895 |
+| 20:26:13 | [`simplification/pc-scalar.tex`](simplification/pc-scalar.tex) | 5960 |
+| 20:26:56 | [`simplification/pc-operators.tex`](simplification/pc-operators.tex) | 5715 |
+| 20:27:09 | [`lead/nr-root.tex`](lead/nr-root.tex) | 5983 |
+| 20:27:37 | [`verification/361-square-density-coefficients.md`](verification/361-square-density-coefficients.md) | 11096 |
+| 20:27:54 | [`simplification/pc-defect.tex`](simplification/pc-defect.tex) | 4216 |
+| 20:28:49 | [`lead/nr-frequency.tex`](lead/nr-frequency.tex) | 7560 |
+| 20:28:50 | [`lead/nr-intro.tex`](lead/nr-intro.tex) | 5761 |
+| 20:29:05 | [`simplification/pc-kernel.tex`](simplification/pc-kernel.tex) | 7095 |
+| 20:29:30 | [`simplification/pc-end.tex`](simplification/pc-end.tex) | 3361 |
 
