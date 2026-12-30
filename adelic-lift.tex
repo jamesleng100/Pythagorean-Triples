@@ -1,0 +1,2881 @@
+% 2026-12-30. An adelic inverse theorem.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype}
+\usepackage{enumitem,xcolor,hyperref}
+\definecolor{deepblue}{HTML}{184975}
+\hypersetup{colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+ pdftitle={An adelic inverse theorem for the ordinary Pythagorean correlation}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\moving}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/af25bbdd9ab1e387c81cb5b555e3d4f919b7e7a4/moving-labels.pdf}{[M]}}
+\title{An adelic inverse theorem for the ordinary\\Pythagorean correlation}
+\author{Research draft prepared with OpenAI Codex}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We characterize when a square cocycle gives a nonzero
+scalar correlation at some rational frequency. The
+multiplicative action underneath it may have spectrum
+on countably many cosets of the pretentious characters.
+We allow infinite invariant measure and arbitrary prime
+and real heights. A nonvanishing test forces a lift to
+the adeles whose cohomology class transforms by
+square dilation up to a compact error at the arrival
+state. The only remaining test for some frequency
+is joint return of the three states and the lifted
+displacement to finite measure and a compact set.
+For a fixed frequency the law on that compact part
+also matters. We give the arguments here using
+the short companion note on moving Fourier labels.
+\end{abstract}
+
+\section{Statement and notation}
+
+Use a standard $\sigma$-finite space $(Y,\beta)$ with
+a measure-preserving action $T$ of $D=\mathbb Q_{>0}$.
+We first assume the $L^2$ spectrum is carried by the pretentious
+characters $\mathscr P$, defined in equation (3) of
+\moving, \emph{Characteristic factors for Pythagorean
+correlations with moving Fourier labels}. We impose
+this on the system where the cocycle lives. In the
+affine application this is the normalized label
+bundle. Section~\ref{sec:verliftcover} proves the full
+result for a countable union of cosets as in \moving.
+
+Let $L=\widehat{\mathbb Q}$, with $e_r$ denoting
+evaluation at $r\in\mathbb Q$, and take a measurable
+cocycle $Z_q:Y\to L$ with $Z_{qr}=q^2Z_r+Z_q\circ T_r$.
+We write $\partial B$ for the coboundary
+$(\partial B)_q=B\circ T_q-q^2B$. Put
+\[
+        s=\frac{2mn}{m^2+n^2},\qquad
+        t=\frac{m^2-n^2}{m^2+n^2},\qquad
+        (u_1,u_2,u_3)=(T_su,T_tu,u).
+\]
+Take uniform averages $\mathbb E_N$ on $1\le n<m\le N$.
+For $r\in\mathbb Q^\times$ and $F_i\in L^2\cap L^\infty$
+consider
+\begin{equation}\label{eq:lifttest}
+ I_{s,t,r}(F)=\int e_r(Z_s(u)+Z_t(u))
+                         \prod_{i=1}^3 F_i(u_i)\,d\beta(u).
+\end{equation}
+
+
+Use the adeles $\mathbb A$, the map $\pi:\mathbb A\to L$
+with diagonal kernel $\mathbb Q$ from \moving, and
+\[
+  \mathbb I=\mathbb R_{>0}\times\prod_p'\mathbb Q_p^\times,
+       \qquad \mathbb H=\mathbb R_{>0}\times\prod_p\mathbb Z_p^\times.
+\]
+Here the restricted product uses the unit subgroups.
+Write $S_a$ for the continuous action of $\mathbb I$
+extending $T$ constructed in Section~\ref{sec:liftslopes}.
+On each ergodic component let $F$ denote the set of
+primes admitting a height and fix integer heights
+$h_p(T_q u)=h_p(u)+v_p(q)$ there. The choices can be
+measurable, as proved below.
+
+For each $p\in F$ take a constant $c_p\in\mathbb Z
+\cup\{+\infty\}$ on the component. We allow measurable
+dependence on the component. Call $c$ admissible if
+almost surely the depths $j_p(u)=2h_p(u)+c_p$ are
+nonnegative except at finitely many primes, and the
+primes with $j_p(u)<2$ are sparse, meaning their reciprocal
+sum is finite. Use the following compact subgroup, with
+zero elsewhere including at infinity and the convention
+$p^{+\infty}\mathbb Z_p=\{0\}$,
+\[
+                 K^c_u=\prod_{p\in F}p^{j_p(u)}\mathbb Z_p .
+\]
+We call these subgroups lattices for brevity.
+A representation on an invariant part means a measurable
+$Y_0:Y\to L$ and an adelic square cocycle $W$ there with
+\begin{equation}\label{eq:liftrep}
+ \begin{split}
+        Z&=\partial Y_0+\pi(W),\\
+        W_q(S_a u)-a^2W_q(u)-(\partial C_a)_q(u)
+                &\in K^c_{T_q u}\qquad(a\in\mathbb H,\ q\in D)
+ \end{split}
+\end{equation}
+for some admissible $c$ and an adelic transfer $C_a$
+for each fixed $a$. All equalities are modulo null sets.
+The bound is measured at $T_q u$, so that
+$K^c_{T_q u}=q^2K^c_u$.
+
+\begin{theorem}\label{thm:liftmain}
+There is a largest invariant part $Y_a$ with a
+representation. On its complement all tests
+\eqref{eq:lifttest} tend to zero in scalar mean square.
+With any representation on $Y_a$, put
+$\Delta(u)=W_s(u)+W_t(u)$. The following are equivalent.
+\begin{enumerate}
+\item Some $r,F_i$ have
+$\limsup_N\mathbb E_N|I_{s,t,r}(F)|^2>0$.
+\item Some $r,F_i$ have
+$\limsup_N|\mathbb E_N I_{s,t,r}(F)|>0$.
+\item For some finite-measure $E\subset Y_a$ and
+compact $K\subset\mathbb A$,
+\begin{equation}\label{eq:liftjoint}
+        \limsup_N\mathbb E_N
+        \beta\{u:u_1,u_2,u_3\in E,\ \Delta(u)\in K\}>0 .
+\end{equation}
+\end{enumerate}
+The test is independent of the representation. Any
+two such $W$ differ by an adelic coboundary plus a
+cocycle taking values in $K^{c'}_{T_q u}$ at each $q$
+for some admissible $c'$.
+\end{theorem}
+
+
+For countably many cosets, replace $\mathbb I$ by
+its extension by a compact group defined in
+Section~\ref{sec:verliftcover}. Use all lifts of $a$
+in the second line of \eqref{eq:liftrep}. The return
+condition \eqref{eq:liftjoint} is unchanged. See
+Corollary~\ref{cor:verliftcover}.
+
+In fact the conditional phase law in \moving\ has a
+precise decomposition. After correcting by $Y_0$, all
+mass at infinite adelic displacement is Haar in the
+solenoid coordinate, and all finite displacement is
+carried, conditionally on the states, by a single coset
+of the subgroup $\mathcal E$ of \moving. See
+Section~\ref{sec:liftescape} for the fixed-frequency
+test and its application to the rational Fourier factor.
+
+The proof takes three steps. First compare two slopes
+and derive a rational linear map from $\mathbb A$ into
+a quotient of cocycles. Second, lift that map to a
+single adelic cocycle, using uniform control of errors
+even at infinitely many prime heights. Third, average
+over small real and unit shifts to identify the escaping
+part. We will use the following facts from \moving.
+For a joining of finitely many states with dominated
+marginals and extra invariant parameters, let $F$ be the
+list of height primes present at a specified state. Put
+\[
+ A_F^{(2)}=\{y\in\mathbb A:y_p=0\ (p\notin F),\
+                    \{p:v_p(y_p)<2\}\text{ sparse}\},\quad
+ \mathcal E_F=\pi(A_F^{(2)}).
+\]
+Use $\mathcal E$ when all primes are allowed.
+By Lemma~4.1 of \moving, $\mathcal E$ is Borel and
+Haar null, and $\pi$ is injective on the displayed
+adelic group. Homogeneous kernels on $L$ are mixtures
+of Haar and probabilities carried by $\mathcal E_F$.
+On $\mathbb A$ they are supported on $A_F^{(2)}$.
+By Proposition~4.2 there, an affine kernel on $L$ is a
+mixture of Haar and a probability on one coset of
+$\mathcal E_F$. When the translation depends only
+on some of the states, a kernel supported on one coset
+retains this property on projection onto those states.
+We use the topology with marginal bounds of Section~2.2
+of \moving\ throughout.
+% 2026-12-30. Generating all ideles from good slopes directly.
+\section{From a positive set of slopes to all ideles}
+\label{sec:liftslopes}
+
+Write $\Theta$ for the product of the real interval
+$(0,1)$ and the projective lines $\mathbb P^1(\mathbb Q_p)$,
+with product law $\nu$. Take the uniform law at infinity
+and at $p$ the slope $n/m$ of independent Haar integers
+$m,n\in\mathbb Z_p$. This projective law has uniform
+residue in $\mathbb P^1(\mathbb F_p)$ and uniform
+higher digits in either integral chart, by removing the
+common power of $p$. Evaluate
+\[
+          s(x)=\frac{2x}{1+x^2},\qquad
+          t(x)=\frac{1-x^2}{1+x^2},\qquad
+          r(x)=\frac{s(x)}{t(x)}
+\]
+at each place. We exclude null sets of zeros and poles.
+Use multiplicative notation for
+$\mathcal C=\mathbb R_{>0}\times\prod_p\mathbb Q_p^\times$
+with no integrality requirement. Usually the tuple
+$r(\theta)\in\mathcal C$ is not an idele.
+
+\begin{lemma}\label{lem:liftgeneration}
+For every measurable $E\subset\Theta$ of positive
+measure, $\mathbb I$ is contained in the subgroup of
+$\mathcal C$ generated by the diagonal $D$ and all
+$r(\theta)$ for $\theta\in E$.
+\end{lemma}
+
+\begin{proof}
+Denote this subgroup by $G$. At each single place
+$v$, fix the other slopes so the good section has
+positive measure. The local map $r$ is nonsingular
+off finitely many points by its derivative. A compact
+subset of the good section has image of positive
+multiplicative Haar measure. Quotients of that image
+therefore contain a neighbourhood of one by Steinhaus.
+They belong to $G$ at that single place. In particular
+$G$ contains the entire positive real subgroup.
+
+For simultaneous variation take sufficiently large
+primes and put
+\[
+     D_p=\{s_p,t_p\ \text{both units}\},\qquad
+     E_p=\{v_p(s_p)=1,\ v_p(t_p)=0\}.
+\]
+One has $\Pr(D_p)=1-O(1/p)$ and
+$\Pr(E_p)=2(p-1)/(p(p+1))$ by the two simple zeros of
+$s$. Record the exceptional set $S$ where $D_p$ fails.
+It is sparse almost surely by summing expectations.
+Given $S$ and all data outside its complementary tail
+$I$, the slopes on $I$ are sampled independently with
+the individual laws conditioned on $D_p$. This follows
+by sampling the independent indicators first.
+
+
+At one such prime the law of $r$ conditional on $D_p$
+has uniform higher unit digits over each residue.
+Indeed its derivative $2(1+x^2)/(1-x^2)^2$ is a unit
+there. The absolute value of each nontrivial Fourier
+coefficient is $O(p^{-1/2})$. It suffices to consider
+a nontrivial multiplicative character $\psi$ modulo $p$.
+Odd characters cancel by $x\mapsto-x$. Otherwise
+$\psi(x)=\varphi(x^2)$ for a character $\varphi$.
+Ignoring the constant $\psi(2)$, substituting $y=x^2$
+gives the sum
+\[
+       \sum_{y\ne0,1}(1+\chi_2(y))\varphi(y)
+                                  \overline{\psi(1-y)}
+\]
+up to $O(1)$ omitted residues, with $\chi_2$ quadratic.
+The two Jacobi sums are $O(\sqrt p)$. For nontrivial
+characters with nontrivial product this follows by
+grouping the product of two Gauss sums by the sum of
+the arguments and using modulus $\sqrt p$ for each
+nontrivial Gauss sum, obtained by squaring and changing
+to a ratio. The cases of trivial product or a trivial
+factor follow by a fractional linear substitution or
+direct summation.
+
+Thus the law of the product of three independent copies
+has density with squared $L^2$ distance $O(p^{-2})$
+from one by Parseval, since only the $p-1$ residue
+characters can contribute. On $U_I=\prod_{p\in I}
+\mathbb Z_p^\times$ the threefold product law is
+absolutely continuous by the $L^2$ martingale theorem,
+since the squared norms of its finite densities are
+bounded by $\prod_{p\in I}(1+O(p^{-2}))$.
+Choose outside data for which $E$ has positive
+conditional measure and take a compact subset of this
+good fibre of positive measure. Its triple product of
+ratio images in $U_I$ has positive Haar measure, by
+the absolute continuity just proved. Taking quotients
+of two such products cancels all outside coordinates.
+Hence $G$ contains an open neighbourhood of one in
+$U_I$ by Steinhaus. For two independent choices of
+outside data the exceptional sets have finite intersection
+almost surely, since $\sum_p O(p^{-2})<\infty$ before
+restriction. Two such choices show that $G$ contains
+the entire simultaneous unit group outside a finite set.
+
+
+Together with the single-place argument this includes
+the full real subgroup and all units congruent to one
+modulo a fixed integer $M$. Condition on a finite
+cylinder, including the primes of $M$ among its
+coordinates, on which $E$ has relative probability
+above $0.99$. For primes outside this cylinder let
+$\alpha_p=\Pr(E_p)$. The standardized indicators of
+$E_p$ are orthonormal, so Bessel's inequality gives
+\[
+     \sum_p \frac{\alpha_p}{1-\alpha_p}
+           |\Pr(E\mid E_p)-\Pr(E)|^2\le 1
+\]
+in that conditional law. Thus outside a sparse set,
+including the omitted primes, both $\Pr(E\mid E_p)$
+and $\Pr(E\mid D_p)$ are greater than $0.9$. We can
+choose two good slopes identical off $p$ with the local
+data in $D_p,E_p$, respectively, by using common
+outside coordinates and redrawing independently at $p$.
+The quotient has valuation one there. After removing
+the unit, $G$ contains the single-place valuation
+generator at every prime off a sparse set $S_0$.
+
+For each reduced residue modulo $M$ there are arbitrarily
+large positive integers in it avoiding all primes of
+$S_0$. Indeed for any finite initial list the Chinese
+remainder theorem gives a density at least
+$M^{-1}\prod_{p\in S_0}(1-1/p)>0$, and the omitted
+tail costs at most its reciprocal sum in upper density
+by counting multiples. Take the corresponding diagonal
+integers and remove their real part and their individual
+valuation generators. The units left represent every
+class modulo $M$. Hence $G$ contains $\mathbb H$ and
+therefore $D\mathbb H=\mathbb I$.
+\end{proof}
+
+
+\subsection{Spectral shifts and the common drift}
+
+For $\xi\in\mathscr P$ write
+\[
+ \xi(q)=q^{it_0}\prod_p \psi_p(qp^{-v_p(q)})
+                              \prod_p \eta_p^{v_p(q)}
+                       \quad(q\in D).
+\]
+Here $\psi_p$ are continuous characters of the units,
+only finitely many nontrivial, obtained by factoring
+the Dirichlet character by the Chinese remainder theorem.
+Define $\eta_p$ at every prime by the equality at $q=p$.
+Then $\sum_p|\alpha_p|^2/p<\infty$ for
+$\alpha_p=\arg\eta_p\in(-\pi,\pi]$. We can make these
+choices Borel, by selecting the first compact sublevel
+test as in \moving\ and taking the least allowed real
+parameter on that compact interval.
+For an idele $a$, replacing the real, unit and valuation
+arguments by its respective coordinates gives a continuous
+character $\Phi_\xi(a)$ extending $\xi$. Let $S_a$ be
+the spectral multiplier $\Phi_\xi(a)$ on $L^2(Y)$.
+This is a strongly continuous unitary representation by
+dominated convergence. We next verify that it acts by
+measure-preserving transformations.
+
+Let $\theta_N$ be the slope $n/m$ at all places, adjoining
+the two real endpoints for compactness. Its limiting
+law is $\nu$ by the Chinese remainder theorem and the
+real limiting distribution, truncating the common
+$p$-power in each of finitely many coordinates. Write
+$l_1=s,l_2=t$. For odd primes let
+\[
+          d_p=(2-\rho_3(p))/p,\qquad
+          \rho_3(p)=1+\Big(\frac{-1}{p}\Big),\qquad d_2=0 .
+\]
+For $l_i(\theta)\in\mathcal C$ use the formula for
+$\Phi_\xi$ with $\exp(i\alpha_p(v_p(l_i)-d_p))$
+in the valuation factors, in increasing order of primes.
+Call the result $B_i(\theta,\xi)$. These products
+exist almost surely. Indeed the valuation means are
+$d_p+O(p^{-2})$ and second moments $O(1/p)$ by the
+simple zeros and poles at large primes, and the
+valuation terms are independent.
+
+
+Choose a finite maximal spectral measure $\sigma$ on
+$\widehat D$ and put
+\[
+       D_N(\xi)=\exp\Big(i\sum_{p\le N^{1/10}}\alpha_p d_p\Big).
+\]
+Jointly with $\theta_N$, the pair of random vectors
+$\overline{D_N(\xi)}\xi(l_i(n/m))$ in $L^2(\sigma)$
+converges in law to $B_i(\theta,\xi)$ with $\theta$.
+For each finite truncation in the units and valuations
+this follows by continuity at nonsingular slopes and
+dominated convergence. For a fixed $\xi$, once the
+cutoff includes all unit conductors, the tails in the
+finite samples are negligible in successive mean square
+for the products by the estimate in Section~2 of \moving.
+Indeed the two deterministic centres there agree for
+the legs and their differences with the norm are
+precisely the exponents used here. The limiting tails
+are negligible by the preceding series convergence.
+Integrate against $\sigma$ by boundedness and reverse
+Fatou to obtain the joint convergence.
+
+Use an almost surely converging coupling in these
+separable metric spaces. Take a typical realization as
+reference, with limiting slope $\theta^0$ and first leg
+$s_N^0$. The shifts at $l_i(n/m)/s_N^0$ converge strongly,
+including inverses, to commuting transformations denoted
+by $X(\theta),Y_1(\theta)$ for $i=1,2$. Indeed the
+multipliers converge in $L^2(\sigma)$ to
+$B_i(\theta,\xi)/B_1(\theta^0,\xi)$ and have modulus
+one. Strong limits with inverses preserve finite-measure
+indicators and their Boolean relations by $L^2$
+approximation. Exhaustion gives automorphisms of the
+measure algebra, measurable in $\theta$ by testing on
+a countable determining ring. We take joint versions
+of their action on points, as one can do on standard
+spaces by realizing those countably many image sets.
+
+On a single conull set of slopes the quotient $X/Y_1$
+has multiplier $\Phi_\xi(r(\theta))$ with convergent
+valuation product for $\sigma$-almost every $\xi$,
+since the centring cancels. Products at any finite list
+of such slopes, with either signs, obey the formula
+for the resulting tuple, by taking common finite
+truncations. In particular when a word of these ratios
+and diagonal rationals gives an idele $a$, the product
+is $S_a$. By Lemma~\ref{lem:liftgeneration} this
+proves the transformation assertion on all of
+$\mathbb I$. The same comparison works for the
+quotient of two $X$ shifts or two $Y_1$ shifts whenever
+the corresponding local ratios form an idele.
+
+
+By further subselection take a limit $J$ of the laws
+of $(T_{s_N^0}u,u)$ in the topology of \moving.
+It is invariant, with both marginals bounded by $\beta$.
+Then the averaged laws of $(u_1,u_2,u_3,\theta_N)$
+converge in that topology with compact slope mark to
+\begin{equation}\label{eq:liftdrift}
+       (X(\theta)w,Y_1(\theta)w,y,\theta),
+                   \qquad (w,y)\sim J,\quad\theta\sim\nu
+                             \quad\text{independently}.
+\end{equation}
+To see this, in a product test replace the two centred
+leg shifts by their strong limits in the coupling. Each
+error is bounded by its $L^2$ norm times the $L^2$ norm
+of the third test and the bound for the other leg.
+For a fixed realization the remaining factors on $w$
+give a single bounded $L^2$ function. Apply convergence
+to $J$ and integrate by dominated convergence.
+This argument allows loss of mass at infinity in $Y$.
+
+% 2026-12-30. Detecting the bounded class by compact kernels.
+\section{Recognition of the zero class and the slope equation}
+\label{sec:liftcentres}
+
+Assume $Y$ ergodic until the last section. Let
+$\mathcal Z$ be the closed group of $L$-valued square
+cocycles in $L^0(Y,L)^D$, with convergence locally
+in measure. Here and below this means convergence in
+probability for an equivalent probability. Write
+$\mathcal B^1$ for the adelic cocycles whose values at
+all $q$ belong almost surely to $K^c_{T_q u}$ for
+some single admissible $c$. Consider the quotient
+\begin{equation}\label{eq:liftquot}
+             M=\mathcal Z/
+       \left(\partial L^0(Y,L)+\pi(\mathcal B^1)\right).
+\end{equation}
+This is a rational vector space. Indeed taking the
+minimum of finitely many admissible vectors preserves
+admissibility, and a rational multiplier changes only
+finitely many coordinate depths by fixed integers.
+Every measure-preserving automorphism $S$ commuting with
+$D$ induces an action $\rho(S)$ by pullback. In fact
+$h_p\circ S-h_p$ is an invariant integer, thus constant.
+Pulling back a lattice just changes the vector $c$ by
+these doubled constants. Admissibility of the result
+follows by pulling back the two almost sure conditions,
+even when infinitely many constants change.
+
+\begin{lemma}\label{lem:liftclosed}
+A cocycle $A$ represents zero in $M$ if and only if
+there is a probability kernel on $L$ transforming by
+$z\mapsto q^2z+A_q$ which differs from Haar on a set of
+positive measure. The set of such $A$ is $F_\sigma$
+in $\mathcal Z$.
+\end{lemma}
+
+\begin{proof}
+For a zero class take the uniform probabilities on the
+cosets $B(u)+\pi(K^c_u)$ given by the transfer $B$.
+They are measurable by independent uniform local digits,
+equivariant by transport of the lattices, and singular
+by $\pi(K^c_u)\subset\mathcal E$.
+
+
+Conversely, by Proposition~4.2 of \moving\ and
+ergodicity we have an equivariant probability kernel
+supported on one coset of $\mathcal E_F$ at almost
+every state. Choose measurably a point $z_0(u)$ in
+that coset, for example by sampling from the kernel
+with a single typical uniform seed by Fubini. Take
+coordinates of $z-z_0(u)$ in $A_F^{(2)}$ using Borel
+inversion. For the real marginal use its lower median.
+For each $p\in F$ and each integer depth $j$, ask
+whether a ball of the form $a+p^j\mathbb Z_p$ has
+probability strictly above $1/2$. Such a ball is
+unique when it exists, the successful depths form a
+nonempty initial segment, and the balls are nested.
+Use the ball at the largest successful depth $j_p$,
+or the singleton intersection at depth $+\infty$ if
+all depths succeed. This procedure is measurable by
+enumerating rational centres for each depth. Take any
+measurable centre in the resulting ball, using the
+limit of these centres in the singleton case.
+
+The depth vector is nonnegative eventually since the
+probability that the $p$-coordinate is nonintegral
+tends to zero. Also $\sum_{p:j_p<2}1/p<\infty$.
+Indeed on a set of conditional probability above
+$3/4$ the reciprocal sum of the bad primes of a draw
+is bounded by some finite number. Each $p$ with
+$j_p<2$ contributes on a set of probability at least
+$1/4$ within that restriction. Integrate to prove the
+assertion. The chosen centres form an adele in
+$A_F^{(2)}$. For all sufficiently large $p$ the unit
+ball has mass above $1/2$, and the ball of depth two
+about zero has mass above $1/2$ off a sparse set by
+the same argument. The selected balls are contained
+in those balls whenever these latter tests succeed.
+
+
+Map the centres back by $\pi$ and add $z_0$ to get
+$B(u)$. Changing $z_0$ translates all coordinates before
+the construction. Under translation and positive rational
+square dilation the real median transforms exactly and
+each selected ball is transported to the selected ball.
+In particular $j_p(T_q u)=j_p(u)+2v_p(q)$. Subtract
+$2h_p$ and use ergodicity to get an admissible constant
+vector $c$. The difference $A_q-(\partial B)_q$ therefore
+lies in $\pi(K^c_{T_q u})$. Lifting that difference into
+the lattice gives an actual cocycle by injectivity of
+$\pi$ on $A_F^{(2)}$ and transport of lattices.
+This proves the equivalence.
+
+Finally give kernels the compact metrizable topology
+testing their integrals against $g(u)e_r(z)$ for $g\in L^1$
+and $r\in\mathbb Q$. Compactness follows as in Section~2.2
+of \moving\ with fixed single marginal, or by weak star
+compactness of the coefficient functions and the countable
+positive definiteness relations. The affine transformation
+rule is closed jointly in $A$ and the kernel. For fixed
+$q,r$ the extra factor $e_r(A_q)$ varies continuously as
+a multiplier on $L^1$ by local convergence in measure.
+Remove the constant Haar kernel by a countable union of
+closed conditions, then project each closed subset along
+the compact kernel space. This proves the $F_\sigma$ claim.
+\end{proof}
+
+\subsection{Subtracting at two slopes}
+
+Write $\xi=[Z]\in M$. Suppose some test
+\eqref{eq:lifttest} has nonvanishing scalar mean square.
+Take a subsequential limit of the averaged laws of
+\[
+      (\mathbf u,\theta_N,Z_s(u)+Z_t(u),
+                              \overline{I_{s,t,r}(F)}).
+\]
+The last mark is uniformly bounded by the two-norm
+estimate of \moving. We can arrange \eqref{eq:liftdrift}
+and a positive limit of the mean square, visible by
+integrating the three tests times $e_r$ and the last
+mark. The conditional solenoid kernel over the three
+states, slope and mark has the affine rule with
+translation $Z_q(u_1)+Z_q(u_2)-Z_q(u_3)$, and is
+non-Haar on a positive invariant set.
+
+
+Restrict to this set and the normalized coset part
+of the kernel. By Proposition~4.2 of \moving\ it
+projects over the three states and slope to a kernel
+still carried by one coset at each point of the projected
+domain, which has positive measure. Passing from a
+projected density to its positive set preserves
+equivariance. In \eqref{eq:liftdrift} this gives a
+positive set of slopes with domains of positive
+$J$-measure in $(w,y)$ and translation
+\[
+           Z_q(X(\theta)w)+Z_q(Y_1(\theta)w)-Z_q(y).
+\]
+Shrink the set of slopes so their domains overlap
+pairwise in positive measure. Indeed use the indicators
+in the separable $L^2$ space for a probability equivalent
+to $J$, first imposing a common positive lower bound
+on their norms and then using a sufficiently small ball.
+
+Subtract at a reference slope in this set, taking the
+law of the difference of independent samples on each
+overlap. It is carried by one coset of $\mathcal E_F$.
+The $Z_q(y)$ terms cancel. Project onto $w$, using the
+same proposition on the two-state joining on the overlap.
+The projected density is invariant and nonzero, hence
+a positive constant by ergodicity. The kernel therefore
+gives a non-Haar affine law on $Y$ itself. Applying
+Lemma~\ref{lem:liftclosed} proves, for some $\eta\in M$,
+\begin{equation}\label{eq:liftclasses}
+         \rho(X(\theta))\xi+\rho(Y_1(\theta))\xi
+                         =\eta\qquad(\theta\in E)
+\end{equation}
+on a positive-measure set $E$ of slopes.
+We can take $E$ Borel. We needed no uniform lattice
+comparison between different slopes.
+
+% 2026-12-30. Product lemma adapted to quotients with Borel equality.
+\section{An additive identity on a product of unit groups}
+\label{sec:scalarproductadditive}
+
+An additive identity in one prime coordinate need not
+pass by continuity to a countable product. The quotient
+$M$ in \eqref{eq:liftquot} is used only as an algebraic
+rational vector space with a Borel comparison on
+representatives. We give the simultaneous argument
+here, adapted from Section~125 of the longer research
+notes. It works in any quotient with the same Borel
+comparison, Borel operations on representatives and
+jointly Borel pullbacks for the actions used.
+
+For a finite or countable set $I$ of sufficiently large
+primes put
+\[
+        R=\prod_{p\in I}\mathbb Z_p,\quad
+        U=\prod_{p\in I}\mathbb Z_p^\times,\quad
+        Q=U^2,\quad D_0=\{x\in Q:1-x\in Q\}.
+\]
+Use product probabilities, in particular Haar on $R,U,Q$
+and the product of the local uniform measures on $D_0$.
+Here and below a uniform measure at a single prime on
+an open compact set is normalized additive Haar measure
+there. We sample $s,t\in U$ by taking $s^2$ with this
+law on $D_0$, $t^2=1-s^2$, with independent uniform
+choices of the two signs of each root at every prime.
+This is the product of the local slope laws conditioned
+\emph{at each prime} to have both ratios units. Indeed
+the projective conic has a unique parameter at each
+signed pair, and all these residual points are equally
+likely. On each such residue the map to $s^2$ has unit
+derivative, giving the higher uniform digits.
+
+\begin{theorem}\label{thm:scalarproductadditive}
+There exist absolute $\epsilon>0$ and $P_0$ such that if
+$I\subset\{p>P_0\}$, $\rho$ is an action of $U$ on $M$
+with jointly Borel representatives for pullbacks
+of each fixed class, and
+\begin{equation}\label{eq:scalarproducthyp}
+              \rho(s)\xi_1+\rho(t)\xi_2=\eta
+                   \quad\text{with probability }>1-\epsilon ,
+\end{equation}
+then there is an additive map $L_0:R\to M$ with
+\begin{align}
+  \rho(u)\xi_j&=\xi_j+L_0(u^2-1)
+                      &&(j=1,2,\ u\in U),\label{eq:scalarproductform}\\
+  \rho(u)L_0(h)&=L_0(u^2h)
+                        &&(h\in R,\ u\in U).\label{eq:scalarproductequiv}
+\end{align}
+It is unique in \eqref{eq:scalarproductform} even using
+just $j=1$, and it admits Borel representatives on $R$.
+\end{theorem}
+
+We allow the empty product, with the zero additive map.
+First the kernel of squaring in $U$ fixes each $\xi_j$.
+Indeed multiplying just one of $s,t$ by any fixed element
+of this kernel preserves the law, so the two successful
+events overlap. It also fixes $\eta$ by commutativity.
+Thus $F_j(x)=\rho(\sqrt x)\xi_j$, $F_3(x)=\rho(\sqrt x)\eta$
+on $Q$ are well defined independently of the roots.
+For $x,y,x+y\in Q$ we have
+\begin{equation}\label{eq:scalarproductpair}
+             F_1(x)+F_2(y)=F_3(x+y)
+\end{equation}
+whenever $x/(x+y)$ belongs to a set of probability
+$>1-\epsilon$ in $D_0$, by multiplying the original
+identity by $\rho(\sqrt{x+y})$.
+
+\subsection{A coupling for prescribed increments}
+
+For $h\in R$ use $\lambda_h$ for the product uniform law
+on $Q_h=\{x\in Q:x+h\in Q\}$. It exists since locally
+the intersection contains at least $p/4-O(1)$ residue
+classes. We construct for each $h$ a coupling of two
+variables $x,y$ with $x,y\in Q_h$, $z=x+y+h\in Q$.
+The $x,y$ marginal laws will be close in total variation
+to $\lambda_h$, and
+\[
+                       u=(x+h)/z,\qquad v=x/z
+\]
+will have marginals close to the prescribed law on $D_0$.
+The errors are uniform in $h$ and tend to zero as the
+minimum allowed prime increases. Moreover after four
+successive steps along this coupling, alternately using
+the two conditional laws starting from the first
+marginal, the joint law of the initial and final $x$ is
+close in total variation to two independent copies of
+that marginal, with the same uniformity.
+
+We prove these assertions by a finite-field estimate.
+Temporarily work at one $p$ modulo $p$, using the same
+letters for the residue sets and variables. Start with
+uniform probability on the edges
+\[
+                 x,y\in Q_h,\qquad x+y+h\in Q .
+\]
+If $h=0$ modulo $p$ then $x,y$ have uniform marginals
+on $Q$, and $u=v$ is uniform on $D_0$, since the sum
+in $Q$ and its two proportions give product coordinates.
+When $h\ne0$, the change to $u,v$ is a bijection onto
+the edges
+\[
+                u,v\in D_0,\qquad u-v\in hQ
+\]
+by taking $z=h/(u-v)$. Each of the four marginals has
+density $1+O(p^{-1/2})$ relative to its target uniform
+law. Indeed $|Q_h|,|D_0|=p/4+O(1)$ and all degrees
+in the two descriptions are $p/8+O(\sqrt p)$.
+For example at $x$ the conditions on $y$ are that
+$y,y+h,y+x+h$ are nonzero squares with three distinct
+roots, since $x,x+h\ne0$. In the second description
+one has the two conditions on $v,1-v$ and the specified
+square class of $u-v$, again with three distinct roots.
+These estimates follow by expanding with the quadratic
+character and using the two-root sum and the
+\href{https://math.mit.edu/classes/18.783/2021/LectureNotes7.pdf\#page=2}{Hasse bound}
+on the elliptic curve $w^2$ equal to a cubic with three
+distinct roots. The deviation from $p+1$ counts exactly
+the corresponding cubic character sum. For two
+distinct roots the character sum of the product is
+bounded by one, by changing to the ratio of the linear
+factors.
+
+For $h\ne0$, any two distinct variables among $x,y,u,v$
+give coordinates on a bipartite graph with the measure
+uniform on its edges. After injective reparametrizations
+of the two individual sides, the edge test in each case
+is that the difference belongs to a fixed nonzero
+square class. For example with $x,u$ given, the extra
+test is $1-xu/(x+h)\in Q$ since $v=xu/(x+h)$,
+and with $x,v$ given it is $1-(x+h)v/x\in Q$.
+The remaining two cases follow by interchanging $x,y$
+and simultaneously taking $(u,v)$ to $(1-v,1-u)$.
+For $h=0$ we need the assertion only for $x,y$.
+
+The conditional expectation from one side to the other
+on functions of mean zero therefore has operator norm
+$O(p^{-1/2})$ for the actual marginal laws. In detail,
+subtracting the all-ones matrix times $1/2$ from the
+edge matrix gives operator norm $O(\sqrt p)$ in counting
+measure, even after restriction to two subsets of
+$\mathbb F_p$. This follows for the full matrix from
+the row inner products of the quadratic character of
+a difference, and the zero-difference correction has
+norm at most one. Normalize the pairing by the number
+of edges, comparable to $p^2$. The constant matrix
+contributes $O(1/p)$ on centred unit vectors, since
+the two uniform means are $O(p^{-1/2})$ by the marginal
+bounds. The remaining contribution is $O(p^{-1/2})$
+as claimed. For $h=0$ the marginal means are exactly zero.
+
+For $h\ne0$ we correct the four marginals simultaneously.
+For each variable $a$ let $r_a$ be its initial marginal
+density minus one on its target set. Multiply the edge
+probabilities by
+\[
+                      1-\sum_{a=x,y,u,v}r_a(a)
+\]
+and renormalize. These weights are positive for large $p$,
+and the normalizing factor is $1+O(1/p)$ since each
+$r_a$ has expectation $O(1/p)$ for its initial marginal.
+The new marginal densities differ from one in $L^2$
+by $O(1/p)$. Indeed the term for the variable itself
+changes $1+r_a$ to $1-r_a^2$, and each other term
+has conditional expectation of $L^2$ norm $O(1/p)$
+by the preceding operator estimate and the mean bound.
+For $x,y$ the conditional operator still has norm
+$O(p^{-1/2})$ off constants since the joint and marginal
+weights change by relative $O(p^{-1/2})$. Its full
+Hilbert--Schmidt norm is bounded absolutely since the
+joint density relative to the two marginals is bounded.
+For $h=0$ these statements already hold without correction.
+
+Lift $x,y$ by independent uniform higher digits in the
+prescribed classes in $\mathbb Z_p$, using $h$ now at
+its actual local value. The two slope proportions have
+uniform higher digits marginally, since with $x$ fixed
+each is a nonzero unit numerator divided by a unit
+denominator varying uniformly in one residue class.
+The operator estimates are unchanged for the lifted
+pair. On four steps the nonconstant part has
+Hilbert--Schmidt norm $O(p^{-3/2})$, using the operator
+norm for three factors and the Hilbert--Schmidt norm for
+the fourth. Equivalently the joint density of the two
+ends with respect to independent marginal laws differs
+from one in $L^2$ by $O(p^{-3/2})$.
+
+Take the product over $I$. For densities on independent
+coordinates with squared $L^2$ errors $b_p$, the product
+has squared $L^2$ error $\prod_p(1+b_p)-1$ when the sum
+is finite, by the $L^2$ martingale theorem. All the
+marginal and four-step assertions now follow from
+$\sum_{p>P_0}p^{-2}\to0$ and the $L^1$ bound by $L^2$.
+
+Apply \eqref{eq:scalarproductpair} to $(x+h,y)$ and
+$(x,y+h)$. Except with probability $O(\epsilon)$, taking
+$P_0$ sufficiently large in terms of $\epsilon$, this
+gives
+\[
+            F_1(x+h)-F_1(x)=F_2(y+h)-F_2(y).
+\]
+Along four steps, equality of the corresponding increments
+at the two ends therefore fails with probability at most
+$O(\epsilon)$. The total variation assertions give the
+same bound for independent $\lambda_h$ samples at the
+ends. By Fubini some value of the first increment occurs
+with probability $1-O(\epsilon)$ under $\lambda_h$.
+The same value then works for the second by the one-step
+comparison. Write $D(h)$ for this unique majority value.
+All constants in the $O(\epsilon)$ estimates are absolute,
+and we take $\epsilon$ sufficiently small for the finitely
+many comparisons below. This use of independent ends
+requires only measurable equality of the classes.
+
+We may choose a Borel representative of $D(h)$ for almost
+every $h$ under additive Haar measure on $R$. Indeed
+use a countable independent list of uniform parameters
+to draw Borel samples from $\lambda_h$, a measurable
+probability kernel. With probability one for almost every
+$h$ some sampled first increment belongs to the majority
+class. Fix one such list by Fubini. For each sample the
+probability of agreeing with a fresh independent increment
+is Borel in $h$, so take the first with probability above
+$1/2$, defining the representative arbitrarily where
+necessary.
+
+\subsection{Adding two increments}
+
+Take independent Haar $h,k$ in $R$ and draw $x$ by the
+product uniform laws subject to $x,x+h,x+h+k\in Q$.
+We show that given $h$, the law of $x$ after averaging
+over $k$ is uniformly close to $\lambda_h$ in total
+variation. The same assertion applies to the other two
+steps, $k$ from $x+h$ and $h+k$ from $x$, by permuting
+the three points, using invariance of Haar under the
+corresponding invertible integral changes of the two
+steps.
+
+At one prime work again in the residue field. Put
+\[
+ N_h=|Q_h|,\qquad
+ N_{h,k}=\#\{x\in Q_h:x+h+k\in Q\},\qquad
+ M_h=N_h |Q|/p.
+\]
+For all $h,k$ both counts are comparable to $p$. Except
+for $k=0,-h$, $N_{h,k}=M_h+O(\sqrt p)$ by the same
+character sums, also when $h=0$. For $x\in Q_h$ the
+density in question relative to uniform on $Q_h$ is
+\[
+             \frac{N_h}{p}\sum_{k:x+h+k\in Q}
+                               \frac1{N_{h,k}} .
+\]
+It is $1+O(1/p)$ uniformly. To see this, expand the
+reciprocal around $M_h$. The summed quadratic error
+is $O(1/p)$ since the generic error per term is $O(p^{-2})$
+and the exceptional terms cost $O(1/p)$ each. For the
+linear term use
+\[
+   \sum_{k:x+h+k\in Q} N_{h,k}
+        =\sum_{x'\in Q_h}|Q\cap(Q+x-x')|
+        =N_h|Q|^2/p+O(p),
+\]
+using the two-root bound when $x'\ne x$. This proves the
+claim. The higher digits of $x$ are uniform and the product
+comparison now follows as above.
+
+By adding the three increment identities we obtain
+\begin{equation}\label{eq:scalaralmostadd}
+            \Pr_{h,k}\{D(h+k)=D(h)+D(k)\}
+                                       \ge1-O(\epsilon).
+\end{equation}
+For clarity we recall the correction argument. For each
+fixed $h$, the difference $D(t+h)-D(t)$ takes a single
+value $L_0(h)$ with probability $1-O(\epsilon)$ over
+Haar $t$. Indeed for independent $t,r$ apply
+\eqref{eq:scalaralmostadd} to $(t,r)$ and $(t+h,r)$.
+The differences at $t$ and $t+r$ agree with high
+probability, and these two points are independent.
+Use again the argument for a majority class. The map
+$L_0$ is additive everywhere by telescoping at $t,t+h,t+h+k$
+for arbitrary fixed $h,k$, choosing a common successful
+$t$. Moreover $L_0(h)=D(h)$ with probability $1-O(\epsilon)$
+by \eqref{eq:scalaralmostadd}.
+
+For every fixed $h$, the almost-everywhere Borel choice
+for $D$ suffices to evaluate the distribution of the
+difference, since $t,t+h$ each have Haar law. As above
+sample countably many $t$ to get a Borel representative
+for $L_0$ on a conull set of $h$. To extend to all $h$
+take a compact subset of this set of measure $>1/2$
+on which the representative is continuous, by Lusin's
+theorem. For every $h$ choose $t$ with $t,t+h$ in that
+compact set. The choices can be Borel since the relation
+is compact with nonempty sections, by successively
+selecting nested compact pieces of shrinking diameter
+whose projections contain $h$. Subtract the two known
+representatives.
+
+\subsection{Recovering the action on all units}
+
+Let $h$ be Haar on $R$ and $x$ have conditional law
+$\lambda_h$. Both $x$ and $x'=x+h$ are uniform on $Q$
+by simultaneous multiplication by square units. In one
+residue field their joint density relative to independent
+uniform square units is
+\[
+                    \frac{|Q|^2}{p N_{x'-x}} .
+\]
+This is $1+O(1/p)$ off the diagonal, and bounded everywhere.
+Given the residue pair the higher digits are independent
+uniform. Thus the conditional operator off constants has
+Hilbert--Schmidt norm $O(p^{-1/2})$ at one prime, and
+after two steps $O(p^{-1})$. Taking products, the two
+ends of a two-step path are within $\epsilon$ in total
+variation of independent uniform points if $P_0$ is
+sufficiently large.
+
+For $j=1,2$ the values of $F_j-L_0$ at $x,x'$ agree with
+probability $1-O(\epsilon)$ by the increment conclusions.
+Using two steps and the independent-end comparison shows
+that there are $B_j\in M$ with
+\[
+                F_j(x)=B_j+L_0(x)
+                  \quad\text{on a proportion }1-O(\epsilon)
+                         \text{ of }Q .
+\]
+For every fixed $u\in U$ compare at $x$ and $u^2x$,
+using $F_j(u^2x)=\rho(u)F_j(x)$. The additive map
+$h\mapsto L_0(u^2h)-\rho(u)L_0(h)$ therefore has a
+constant value on a proportion $1-O(\epsilon)$ of $Q$.
+Subtract its values at $x,x'$ using the same coupling.
+It vanishes on more than half of $R$ in Haar measure and
+hence everywhere, proving \eqref{eq:scalarproductequiv}.
+The constant is zero, so $\rho(u)B_j=B_j$ for all $u$.
+By transitivity on $Q$ the formula for $F_j$ now holds
+everywhere. Evaluation at one gives
+\eqref{eq:scalarproductform}. Finally every $h\in R$
+is a difference of two square units since $Q_h$ is
+nonempty. This proves uniqueness and completes the proof
+of Theorem~\ref{thm:scalarproductadditive}.
+\hfill$\square$
+
+The same proof of uniqueness shows that on passing to a
+smaller set of primes the corresponding additive map is
+the restriction to vectors supported there. Indeed in
+\eqref{eq:scalarproductform} one can set the unit at every
+omitted prime to one. The formula for the second vector
+gives the same derivative as for the first.
+% 2026-12-30. Application of the simultaneous derivative.
+\section{The additive map on the adeles}
+\label{sec:liftadditive}
+
+\begin{proposition}\label{prop:liftadditive}
+Equation \eqref{eq:liftclasses} implies that there is
+a rational linear map
+\begin{equation}\label{eq:liftadditive}
+       H:\mathbb A\to M,\qquad H(1)=\xi,\qquad
+             \rho(S_a)H(t)=H(a^2t)\quad(a\in\mathbb I)
+\end{equation}
+with Borel representatives in $\mathcal Z$.
+\end{proposition}
+
+\begin{proof}
+We use only Borel equality of classes and the commuting
+shift actions on them. In particular
+$\rho(T_q)=q^2$ on $M$ by cocycle commutation.
+Throughout, $X,Y_1$ denote the shifts in
+\eqref{eq:liftclasses}. Take $E$ inside the conull set
+of the spectral product formulas.
+
+\subsection*{Individual coordinates}
+
+Fix a place $v$ including possibly the real one. Write
+$D_v(z)=\rho(S_{\sqrt z})$ for $z\in\mathbb Q_v^\times$
+near one, using the local square root near one at
+that place and entries one elsewhere. This is a local
+homomorphism, including at $2$ on a small enough subgroup.
+Fix a typical $\theta_0\in E$ and vary just the $v$-slope.
+The local variable $a=s_v^2$ is an analytic coordinate
+away from finitely many exceptions, with local law
+equivalent to additive Haar. By Fubini and differentiation
+take $a_0=s_v(\theta_0)^2$ a density point in this chart.
+Put $b_0=1-a_0$, $U_0=\rho(X(\theta_0))\xi$ and
+$V_0=\rho(Y_1(\theta_0))\xi$. Both $a_0,b_0$ are nonzero.
+For nearby good values we obtain
+\[
+              D_v(a/a_0)U_0+
+              D_v((1-a)/b_0)V_0=\eta .
+\]
+Indeed the two ratios of spectral shifts are the
+single-place ratios of $s_v,t_v$ by Section~\ref{sec:liftslopes}.
+
+
+Write $F_1(x)=D_v(x/a_0)U_0$ near $a_0$ and
+$F_2(y)=D_v(y/b_0)V_0$ near $b_0$. Multiplying by
+$D_v(x+y)$ gives
+\[
+                     F_1(x)+F_2(y)=D_v(x+y)\eta
+\]
+whenever $x/(x+y)$ is good nearby. For $x$ within
+$2\epsilon$ of $a_0$, the fraction of bad $y$ within
+$2\epsilon$ of $b_0$ tends uniformly to zero as
+$\epsilon\to0$. Indeed the image lies within
+$O(\epsilon)$ of $a_0$ and the inverse $a\mapsto x/a-x$
+has uniformly bounded Jacobian. Interchange the roles
+to obtain the other estimate. For $x,x'$ within
+$\epsilon$ of $a_0$ and $|h|_v\le\epsilon$, take a
+common $y$ within $\epsilon$ of $b_0$ for which
+\[
+       (x+h,y),\quad (x,y+h),\quad
+       (x'+h,y),\quad (x',y+h)
+\]
+are good. Subtraction makes both first increments equal
+to the second increment at $y$. By symmetry all local
+increments in both slots coincide, and are locally
+additive by telescoping.
+
+Transporting the increment at $a_0$ back by $X(\theta_0)$
+shows that
+\[
+                    D_v(1+h)\xi=\xi+L_v(h)
+                                  \quad\text{near zero}
+\]
+for an additive map $L_v:\mathbb Q_v\to M$.
+Extend from small arguments by integer subdivision
+at infinity and by clearing powers of $p$ at a prime,
+using rational linearity of the target. This is unique
+and independent of the good point used. The countable
+extension formulas give Borel representatives.
+Comparing the two increments at $a_0,b_0$ and extending
+gives for almost every $\theta\in E$ simultaneously at
+all places
+\begin{equation}\label{eq:liftlocal}
+     \rho(X(\theta)Y_1(\theta)^{-1})L_v(h)
+                     =L_v(r_v(\theta)^2 h)
+                             \qquad(h\in\mathbb Q_v).
+\end{equation}
+
+
+\subsection*{Simultaneous increments}
+
+Choose a finite cylinder, including the real place
+and sufficiently small primes, on which $E$ has
+relative probability greater than $1-\epsilon/2$ for
+the constant of Theorem~\ref{thm:scalarproductadditive}.
+On the remaining tail use the exceptional set $S$
+from Lemma~\ref{lem:liftgeneration}. Condition on all
+coordinates in the initial list, the set $S$ and the
+slope entries in $S$. On its complementary tail $I$
+the conditional law is exactly the product used in
+Theorem~\ref{thm:scalarproductadditive}. There is a
+positive set of good slopes $E_*\subset E$ where
+$S$ is sparse, \eqref{eq:liftlocal} holds and the
+conditional probability of $E$ is above $1-\epsilon$.
+Use typical data in this disintegration.
+
+Fix such outside data and take a good reference on the
+fibre. The shifts $X,Y_1$ on it are $X_0 S_s,Y_0' S_t$,
+respectively, for fixed commuting $X_0,Y_0'$ and unit
+tuples $s,t$ on $I$ extended by one elsewhere. This
+follows by comparing with the reference, using the
+spectral product formulas. Apply
+Theorem~\ref{thm:scalarproductadditive} to
+$\rho(X_0)\xi,\rho(Y_0')\xi$ and transport the common
+derivative back by $X_0$. We obtain an additive map $L_I$
+on $R_I=\prod_{p\in I}\mathbb Z_p$ with Borel
+representatives such that
+\begin{equation}\label{eq:liftunit}
+       \rho(S_u)\xi=\xi+L_I(u^2-1),\qquad
+       \rho(S_u)L_I(h)=L_I(u^2 h)
+               \quad(u\in U_I,\ h\in R_I).
+\end{equation}
+Transport back by $Y_0'$ gives the same map by uniqueness.
+Consequently $\rho(X_0)L_I=\rho(Y_0')L_I$, giving
+\begin{equation}\label{eq:lifttail}
+       \rho(X(\theta)Y_1(\theta)^{-1})L_I(h)
+                  =L_I(r_I(\theta)^2 h)
+\end{equation}
+for good points on this fibre. Extend $L_I$ rationally
+to $\mathbb A_I$, the restricted product over $I$
+viewed by extension by zero, by clearing the finitely
+many denominators.
+
+
+All these maps agree on intersections by uniqueness
+in \eqref{eq:liftunit}, using units equal to one on
+the discarded coordinates. They agree on each single
+coordinate with $L_p$, since the formula for local
+increments agrees near zero. Two independently chosen
+favourable fibres almost surely have only finitely
+many exceptional primes in common. Split the union of
+their two sets $I$ disjointly between them. Use their
+maps on these pieces and the individual maps on all
+remaining places. This gives a rational linear $H$ on
+$\mathbb A$ with Borel representatives, by the finite
+sum and countable choices of denominators. It restricts
+to the indicated map on every favourable $I$, by
+splitting $I$ according to the same finite partition.
+
+\subsection*{Equivariance and normalization}
+
+For any fixed sparse set of places $J$ (allowing
+infinity), almost every $\theta\in E_*$ has only
+finitely many places of $J$ outside its good $I$,
+by summability of the exceptional probabilities on $J$.
+Thus $r_J(\theta)$ is an idele on $J$ and
+\[
+       \rho(X(\theta)Y_1(\theta)^{-1})H(t)
+                    =H(r_J(\theta)^2t)
+                            \quad(t\in\mathbb A_J)
+\]
+by \eqref{eq:liftlocal} and \eqref{eq:lifttail}.
+Use Lemma~\ref{lem:liftgeneration} on this positive set.
+The identity respects composition and inversion on this
+parameter group, and rational times obey it by rational
+linearity. The spectral product formula therefore gives
+$\rho(S_a)H(t)=H(a^2 t)$ for every idele $a$ and
+every $t$ supported on this $J$.
+
+Now take any idele $a$ and represent it by a finite
+word of ratios from $E_*$ and rational times. Exclude
+the initial places, primes in the rational terms and
+all exceptional sets of the finitely many slopes used.
+On the remaining coordinates compose \eqref{eq:lifttail}
+directly, and on the excluded sparse set apply the
+preceding conclusion. Thus equivariance holds on
+all of $\mathbb A$. No conull set common to all sparse
+sets was needed.
+
+
+It remains to prove $w=\xi-H(1)=0$. Equivariance
+and the two increment formulas show that $w$ is fixed
+by a neighbourhood in $\mathbb H$, using two favourable
+unit tails and the single-place formulas on the finite
+remainder. It is thus fixed by the real subgroup and
+by units congruent to one modulo some $M$.
+For every $p$ off a sparse set choose two slopes
+$\theta,\theta'$ in $E_*$ equal away from $p$ with
+$p$-coordinates in $D_p,E_p$, as in
+Lemma~\ref{lem:liftgeneration}. Set
+$a=s_p(\theta')/s_p(\theta)$, $b=t_p(\theta')/t_p(\theta)$
+as single-place ideles. Subtracting \eqref{eq:liftclasses}
+gives
+\[
+  \rho(X(\theta))(\rho(S_a)-1)\xi+
+  \rho(Y_1(\theta))(\rho(S_b)-1)\xi=0 .
+\]
+It also holds with $H(1)$ in place of $\xi$ by
+\eqref{eq:liftlocal}, since
+$r_p(\theta)^2(a_p^2-1)+(b_p^2-1)=0$ by the two conic
+identities. Therefore it holds for $w$. The second
+term vanishes since $b$ is a unit at an unrestricted
+prime. This makes $w$ fixed by the valuation generator
+at $p$. As before choose an integer $n>1$ congruent
+to one modulo $M$ avoiding the exceptional primes.
+The diagonal $n$ fixes $w$ but also multiplies it by
+$n^2$. Thus $w=0$.
+\end{proof}
+
+% Verification worker, 2026-12-30 08:18 UTC.
+\section{Uniform bounds in a countable family of transported lattices}
+\label{sec:verinfsm}
+
+We give a cochain lemma for a countable set $F$ of primes.
+Its purpose is to pass from bounds depending on the
+parameters of a cocycle to a single bound, while retaining
+the arithmetic restrictions at almost all primes.
+
+Fix integer functions $h_p$ on a standard $\sigma$-finite
+space $Y$, one for each $p\in F$. A vector
+$c=(c_p)_{p\in F}$ with $c_p\in\mathbb Z\cup\{+\infty\}$
+is called admissible here if for almost every $u\in Y$,
+writing $j_p(u)=2h_p(u)+c_p$, one has
+\begin{equation}\label{eq:verinftail}
+      j_p(u)\ge0\quad\text{eventually},\qquad
+                 \sum_{p:\ j_p(u)<2}\frac1p<\infty .
+\end{equation}
+This is a Borel condition by integration against an
+equivalent probability. Taking the minimum of finitely
+many admissible vectors preserves admissibility, as does
+increasing any coordinates. We use the compact lattice
+\[
+              K^c_u=\prod_{p\in F}p^{j_p(u)}\mathbb Z_p
+\]
+in the finite adeles, extended by zero elsewhere, where
+the factor at infinite depth is zero.
+
+\begin{lemma}\label{lem:verinfquantile}
+Suppose $c(x)$ is a measurable family of admissible
+vectors over a probability space, up to a null set.
+For any fixed $0<\epsilon<1$ the vector
+\[
+      b_p=\sup\{m\in\mathbb Z:\Pr_x(c_p(x)<m)
+                                        \le\epsilon\}
+\]
+is admissible, and $\Pr_x(c_p(x)<b_p)\le\epsilon$
+for every $p$. The construction is measurable also
+for families with extra parameters.
+\end{lemma}
+
+\begin{proof}
+The set defining the supremum contains a finite integer,
+and the probability bound follows by continuity from
+below. Fix a typical $u$, so \eqref{eq:verinftail} holds
+for almost every $x$. If $2h_p(u)+b_p<0$, the event
+$2h_p(u)+c_p(x)<0$ has probability greater than
+$\epsilon$. This occurs for only finitely many primes
+since these probabilities tend to zero. For the second
+condition restrict to a set of $x$ of probability
+$>1-\epsilon/2$ on which the sum in
+\eqref{eq:verinftail} is bounded by some $M$.
+For each $p$ with $2h_p(u)+b_p<2$, the part of
+that set where $2h_p(u)+c_p(x)<2$ has probability at
+least $\epsilon/2$. Integrating the sum bounds the
+desired reciprocal sum by $2M/\epsilon$. Measurability
+follows by the countable tests.
+\end{proof}
+
+For each $p$ let $A_p$ be an abelian Polish group with
+a Borel function $\nu_p$ to
+$\mathbb Z\cup\{-\infty,+\infty\}$ such that
+$\nu_p(0)=+\infty$ and
+\[
+            \nu_p(v-w)\ge\min(\nu_p(v),\nu_p(w)).
+\]
+Call $v\in\prod_{p\in F}A_p$ bounded if $\nu(v)$ is
+an admissible vector. Thus no depth is $-\infty$.
+These vectors form a Borel subgroup. A measurable
+function into this subgroup is uniformly bounded if
+there is a single admissible $c$ with $\nu_p(v)\ge c_p$
+for all $p$ almost everywhere. In the applications the
+depth is the largest integer lattice bound, measured
+relative to the specified heights.
+
+
+Let $G$ be a compact metrizable abelian group or the
+product of such a group with the additive real line.
+Suppose $G$ acts on each $A_p$ by measurable
+automorphisms $\rho_x$ preserving $\nu_p$, jointly
+measurable in the variables. Use additive notation,
+and write $G_R$ for all of $G$ in the compact case
+and for the product with $[-R,R]$ in the other case.
+For cochains use the usual inhomogeneous differential
+\[
+ \begin{split}
+  df(x_1,\ldots,x_{n+1})
+    &=\rho_{x_1}f(x_2,\ldots,x_{n+1})\\
+    &\quad+\sum_{i=1}^n(-1)^i f(x_1,\ldots,x_i+x_{i+1},
+                                              \ldots,x_{n+1})\\
+    &\quad+(-1)^{n+1} f(x_1,\ldots,x_n) .
+ \end{split}
+\]
+All cochains take bounded values almost everywhere and
+are measurable for completed Haar measure. We can and
+do use Borel representatives, with zero on exceptional
+sets. The following is a direct small-error argument
+inspired by the dimension shifting of
+\href{https://arxiv.org/pdf/1004.4937\#page=16}{Austin
+and Moore, pp.~16--17}. No separability in a metric
+of uniform lattice depth is needed.
+
+\begin{lemma}\label{lem:verinfsm}
+Suppose $df$ is uniformly bounded on $G_8^{n+1}$.
+\begin{enumerate}[label=(\roman*)]
+\item For $n=1$, $f$ is uniformly bounded on $G_1$.
+\item For $n=2$, there is a measurable cochain $b$
+with bounded values such that $f-db$ is uniformly
+bounded on $G_1^2$.
+\item For $n=3$ and $G$ compact the same conclusion holds
+on $G^3$, with $b$ of degree two.
+\end{enumerate}
+In the first two statements one may rescale both
+interval sizes by any common positive factor.
+\end{lemma}
+
+
+\begin{proof}
+Use normalized Haar measure on each displayed domain.
+Put $\epsilon=10^{-8}$. Take an admissible $c$ bounding
+$df$ on $G_8^{n+1}$ and decrease its coordinates by taking
+the minimum with the quantile from
+Lemma~\ref{lem:verinfquantile} for $\nu(f)$ over $G_8^n$.
+At a single prime, use $\equiv$ for equality modulo the
+subgroup $\{\nu_p\ge c_p\}$, and suppress the subscript
+$p$. Thus $df\equiv0$ almost everywhere and $f\equiv0$
+with failure probability at most $\epsilon$.
+All arguments with this relation apply separately at each
+prime. We explicitly check that every assembled cochain
+takes bounded values.
+
+Here is a measurable majority rule we will use. For any
+bounded-valued family $H(x,y)$, suppose that for almost
+every $x$ and every $p$ a class modulo $\equiv$ occurs
+with probability $>0.99$ in $y$. Take one value
+$H_p(x,y)$ in that class. This is possible measurably
+by testing whether its agreement probability with a new
+draw exceeds $0.99$. A fixed countable sequence of trial
+draws suffices for almost every $x$ by Fubini, taking
+the first success for each $p$. The resulting vector is
+bounded. Indeed with $j(x)$ the $\epsilon$ quantile
+of $\nu(H(x,y))$ in $y$, its $p$-entry has depth at
+least $\min(j_p(x),c_p)$, by intersecting two sets
+of probability greater than $0.99$. This is an
+admissible bound by Lemma~\ref{lem:verinfquantile}.
+
+
+For degree one fix a typical $x\in G_1$. For random
+$y\in G_1$ both $f(y)$ and $f(x+y)$ vanish modulo
+$\equiv$ with probability at least $1-16\epsilon$.
+The identity $df(x,y)\equiv0$ gives $f(x)\equiv0$.
+
+For degree two fix a typical $x\in G_2$ and use
+independent $y,w\in G_4$. The identity at $(x,y,w-y)$
+gives
+\[
+                  f(x,y)\equiv f(x,w)
+\]
+except with probability at most $8\epsilon$, since
+$(y,w-y)$ and $(x+y,w-y)$ have densities at most four
+relative to the probability on $G_8^2$. Thus a class
+of probability $>0.99$ exists by Fubini. Let $b(x)$
+be the majority choice, extended by zero beyond $G_2$.
+For almost every $x,y\in G_1$ use $df(x,y,z)\equiv0$
+with $z\in G_1$. There is positive probability that
+$f(y,z), f(x+y,z), f(x,y+z)$ all agree with the
+corresponding majority choices, since the three
+arguments $z,z,y+z$ have density at most four relative
+to uniform probability on $G_4$. This gives
+$f(x,y)\equiv db(x,y)$, as desired.
+
+
+For degree three take $G$ compact and put
+\[
+                  H_x(r,s)=f(x,r,s-r).
+\]
+For almost every fixed $x$ and independent uniform
+$r,s,t$, the identity for $df(x,r,s-r,t-s)$ gives
+\begin{equation}\label{eq:verinftriangle}
+           H_x(r,t)\equiv H_x(r,s)+H_x(s,t)
+\end{equation}
+except with probability at most $2\epsilon$. Indeed
+the first two terms of the differential have arguments
+distributed according to Haar probability on $G^3$.
+We construct a bounded-valued $b(x,s)$ for which
+\begin{equation}\label{eq:verinfanchor}
+  \Pr_{s,t}\{H_x(s,t)\not\equiv b(x,t)-b(x,s)\}<10^{-3}
+\end{equation}
+for almost every $x$, at each prime.
+
+For this, let $j(x)$ be the $\epsilon$ quantile of the
+depths of $H_x(r,s)$ over $(r,s)$, and $l(x,s)$ that
+of $H_x(s,t)$ over $t$. At each $p$ choose an anchor
+$r$ such that \eqref{eq:verinftriangle} has failure
+probability below $10^{-5}$ in $s,t$, and
+$B(s)=H_x(r,s)$ has depth at least $j_p(x)$ except on
+a set of probability below $10^{-5}$. Markov's
+inequality gives positive probability of such anchors.
+As for the majority rule we may choose measurably in
+$x$ by a fixed sequence of trials. Thus
+\[
+                 H_x(s,t)\equiv B(t)-B(s)
+\]
+except with probability below $10^{-5}$.
+
+
+Use $b_p(x,s)=B(s)$ if its depth is at least
+$\min(c_p,j_p(x),l_p(x,s))$, and zero otherwise.
+If this test fails, then for a proportion at least
+$1-10^{-5}-\epsilon$ of $t$ the preceding congruence
+fails, by the bounds on $B(t)$ and $H_x(s,t)$.
+The change therefore affects fewer than $2\cdot10^{-5}$
+of the $s$. This proves \eqref{eq:verinfanchor}, and
+the pointwise depth bound gives bounded values of $b$
+by the quantile lemma.
+
+Put $D=f-db$. We claim that for almost every $x,y$
+the two values $D(x,y,z)$ and $D(x,y,z+t)$ agree
+modulo $\equiv$ for independent uniform $z,t$ with
+probability $>0.99$. Indeed
+\[
+ \begin{split}
+     f(x,y,z+t)-f(x,y,z)&\equiv \rho_x f(y,z,t)\\
+                    &\quad-f(x+y,z,t)+f(x,y+z,t)
+ \end{split}
+\]
+by the cocycle identity. Each term on the right, before
+the sign or action, can be replaced by the corresponding
+difference $b(v,w+t)-b(v,w)$ by
+\eqref{eq:verinfanchor}, with total failure probability
+below $3\cdot10^{-3}$. The result is the difference of
+$db$ at the same two arguments, proving the claim.
+
+Since $z,z+t$ are independent, take $m(x,y)$ to be the
+majority choice for $D(x,y,z)$ in $z$. Finally in
+$dD(x,y,z,t)\equiv0$ choose $t$ so that the first four
+terms all take their majority classes. This gives
+$D(x,y,z)\equiv-dm(x,y,z)$ almost everywhere. Thus
+$f-d(b-m)$ is uniformly bounded as claimed.
+\end{proof}
+
+
+\begin{corollary}\label{cor:verinfreal}
+For compact metrizable abelian $G$ with trivial action
+on $\mathbb R$, every measurable real $2$- or $3$-cocycle
+has a measurable primitive.
+\end{corollary}
+\begin{proof}
+The preceding proof gives a bounded representative
+also in the ordinary real metric. Here are the error
+bounds. Choose $M\ge1$ with $\Pr(|f|>M)<10^{-8}$.
+In degree two the comparison of $f(x,y)$ and $f(x,w)$
+gives absolute difference at most $2M$ with probability
+$>0.99$ in $y,w$ for almost every $x$. Choose a value
+$b(x)$ with agreement within $2M$ for more than $0.99$
+of the $y$, by the same fixed sequence of trials.
+Choosing $z$ for the three simultaneous comparisons
+in $df=0$ gives $|f-db|\le6M$ almost everywhere.
+
+In degree three the identity \eqref{eq:verinftriangle}
+holds up to $2M$ except with probability $2\cdot10^{-8}$
+in $r,s,t$. At almost every $x$ choose $r$ with error
+at most $2M$ for a proportion $>1-10^{-5}$ of $s,t$.
+Use $b(x,s)=H_x(r,s)$ directly. Thus
+$H_x(s,t)$ agrees with $b(x,t)-b(x,s)$ to within $2M$
+on that set. For $D=f-db$ the three comparisons now
+give
+\[
+             |D(x,y,z)-D(x,y,z+t)|\le6M
+\]
+with probability $>0.99$ in $z,t$ for almost every
+$x,y$. Choosing $m(x,y)$ with agreement within $6M$
+on more than $0.99$ of the $z$ gives $|D+dm|\le24M$
+by $dD=0$. Thus again the cocycle is cohomologous
+to a bounded one.
+
+
+For a bounded representative $f_0$ of degree $n$ take
+$(-1)^n$ times its integral in the last argument
+against Haar probability. Integrating $df_0=0$ in
+the last argument gives that this is a primitive.
+\end{proof}
+% Verification worker, 2026-12-30 08:20 UTC.
+\section{The additive lift problem with infinitely many heights}
+\label{sec:verinfquot}
+
+Let $Y$ be an ergodic standard $\sigma$-finite system
+of pretentious spectrum and let $F$ be the set of all
+primes admitting heights. We impose no cardinality
+restriction on $F$. Use integer heights $h_p$ on $Y$
+and the continuous action $S_a$ of the ideles
+$\mathbb I$ extending the diagonal rational action.
+Write $\mathbb H=\mathbb R_{>0}\times
+\prod_p\mathbb Z_p^\times$. The formula
+\[
+                   h_p\circ S_a=h_p+v_p(a_p)
+\]
+holds for each $p$ separately. Indeed the difference
+is an invariant integer and hence constant. The map
+from $\mathbb I$ to these differences is a Borel
+homomorphism, hence continuous. It is zero on
+$\mathbb H$ by connectedness at infinity and compactness
+on the unit factor, and the formula then follows from
+the height identity and $\mathbb I=D\mathbb H$.
+In particular $K^c_{T_q u}=q^2 K^c_u$ and elements
+of $\mathbb H$ preserve these lattices.
+
+Use two instances of Section~\ref{sec:verinfsm}.
+For sections take $A_p=L^0(Y,\mathbb Q_p)$ with
+\[
+                 \nu_p(B)=\mathop{\rm ess\,inf}_u
+                              (v_p(B(u))-2h_p(u)).
+\]
+For cocycles take the closed group of square cocycles
+in $L^0(Y,\mathbb Q_p)^D$ with
+\[
+        \nu_p(V)=\inf_{q\in D}\mathop{\rm ess\,inf}_u
+                         (v_p(V_q(u))-2h_p(T_qu)).
+\]
+Use $v_p(0)=+\infty$. Write $\mathcal B^0,\mathcal B^1$
+for the two groups of bounded vectors of
+Section~\ref{sec:verinfsm}. Thus the bound for a cocycle
+is by one admissible lattice at the arrival state, for
+every $q$. These are Borel groups with their induced
+Borel structures. They give adelic sections and adelic
+cocycles, by adjoining zeros away from $F$. This
+is measurable by convergence of the finite truncations
+in the adeles almost everywhere. The map $\partial$ sends
+$\mathcal B^0$ into $\mathcal B^1$ with the same bound.
+
+
+Recall the rational quotient $M$ of square cocycles
+in $L$ modulo
+\begin{equation}\label{eq:verinfquot}
+          \partial L^0(Y,L)+\pi(\mathcal B^1).
+\end{equation}
+It is rational since any nonzero rational multiplier
+changes depths by constants at only finitely many primes.
+We will prove the following implication.
+
+\begin{theorem}\label{thm:verinflift}
+Suppose a square cocycle $Z$ in $L$ admits a rational
+linear map with Borel representatives
+\begin{equation}\label{eq:verinfadd}
+    H:\mathbb A\to M,\qquad H(1)=[Z],\qquad
+    \rho(S_a)H(t)=H(a^2t)\qquad(a\in\mathbb I).
+\end{equation}
+Here $\rho(S_a)$ is pullback.
+Then there is an actual adelic square cocycle $W$
+with
+\begin{equation}\label{eq:verinfrep}
+ \begin{split}
+   Z_q&=(\partial Y_0)_q+\pi(W_q),\\
+   W_q(S_a u)-a^2W_q(u)-(\partial C_a)_q(u)
+                &\in K^c_{T_q u}\qquad(a\in\mathbb H,\ q\in D),
+ \end{split}
+\end{equation}
+where $Y_0$ is $L$-valued and the $C_a$ are adelic.
+There is a single admissible $c$ for these inclusions.
+One may take $C_a\to0$ locally in measure as $a\to1$.
+Every such representation satisfies
+$[q\mapsto\pi(t W_q)]=H(t)$ for all $t\in\mathbb A$,
+and two choices of $W$ differ by an adelic coboundary
+plus a member of $\mathcal B^1$.
+\end{theorem}
+
+
+\subsection{The ambiguity of a transfer}
+
+Put
+\[
+       E_\infty=\{b\in L^0(Y,\mathbb R):
+                              b\circ T_q=q^2 b\ \ (q\in D)\}.
+\]
+This is zero or topologically a real line. Indeed a
+nonzero member is nonzero almost everywhere, and the
+ratio of any other member to it is invariant, hence
+constant. The continuous bijection from the constants
+has continuous inverse by automatic continuity. View this group in
+the real coordinate of the adeles.
+
+\begin{lemma}\label{lem:verinfkernel}
+If $B$ is an $L$-valued section and
+$\partial B\in\pi(\mathcal B^1)$, then
+\[
+                B=\pi(b+U),\qquad b\in E_\infty,\quad
+                                      U\in\mathcal B^0 .
+\]
+The corresponding assertion for an adelic section with
+$\partial B\in\mathcal B^1$ gives $B=b+U$. These
+decompositions are unique and Borel on their domains.
+\end{lemma}
+\begin{proof}
+For a bound $c$ on the cocycle, lift the section modulo
+its lattice to a probability kernel uniform on the
+corresponding coset of $\pi(K^c_u)$ or $K^c_u$,
+respectively. The kernel is measurable, for instance
+by independent uniform digits in the prime coordinates.
+It is homogeneous by the transport law. In $L$ the
+lattice cosets are Haar null, since their images under
+$e_1$ are finite by eventual nonnegativity of depths.
+Thus Lemma~4.1 of \moving gives in both cases a
+representation by a real coordinate $b$ and prime
+coordinates $U_p$ supported on $F$ with
+$v_p(U_p)\ge2$ outside a sparse set almost everywhere.
+
+Indeed the entire lattice lies in this subgroup.
+Projection by $\pi$ is injective there since a nonzero
+diagonal rational is a unit at almost all primes. Hence
+$b$ is homogeneous and $\partial U$ obeys the original
+lattice bound. Now
+\[
+                   \min(c_p,v_p(U_p(u))-2h_p(u))
+\]
+is invariant by the ultrametric inequality, hence
+constant almost everywhere for each $p$. These constants
+form an admissible vector since the two depths before
+taking the minimum both satisfy \eqref{eq:verinftail}.
+This proves $U\in\mathcal B^0$. The displayed
+descriptions are Borel injections of standard Borel
+parameter spaces, so use Borel inversion.
+\end{proof}
+
+We use measurable cochains modulo Haar null sets in
+the parameter variables throughout. For a family taking
+values in \eqref{eq:verinfquot} we may choose the
+transfer and the bounded cocycle measurably almost
+everywhere. The relation on the family and a proposed
+pair is Borel by the function spaces above. Apply
+the \href{https://pi.math.cornell.edu/~justin/Limited2Cornell/DST_lecture_notes.pdf\#page=47}{Jankov--von
+Neumann uniformization theorem, Theorem~49} and take
+Borel versions for the parameter law at hand.
+The corresponding assertion for adelic families modulo
+$\partial L^0(Y,\mathbb A)+\mathcal B^1$ is identical.
+
+\subsection{A fixed admissible lattice}
+
+Fix $c$ and abbreviate $K_u=K^c_u$,
+$L_u=L/\pi(K_u)$. These compact quotients may now have
+uncountably many types. In the Polish group of
+$L$-valued sections, those taking values in $\pi(K_u)$
+form a closed subgroup by almost everywhere convergence
+on subsequences. Take the quotient $\mathcal U_c$.
+There is a useful concrete model. Put $j_p(u)=+\infty$
+outside $F$ and use
+\[
+ R_u=\{r\in\mathbb Q:v_p(r)\ge-j_p(u)\ \text{for all }p\}
+                      =\widehat{L_u}.
+\]
+
+Record a coset by the characters $e_r$ for $r\in R_u$,
+with entry one at all other indices. These form a closed
+group of sections in $L^0(Y,\mathbb T^{\mathbb Q})$
+by the countable character identities, with circles
+written multiplicatively. The map from $L$-valued
+sections is continuous onto this group. Indeed each
+character on $R_u$ extends to one on $\mathbb Q$ by
+divisibility of the circle, and the choice is measurable
+almost everywhere by the same selection principle.
+This identifies the Polish quotient topologically by
+the open mapping theorem. The analogous quotient
+$\mathcal D_c$ for adelic sections modulo $K_u$ is
+Polish by the same closed subgroup argument.
+
+Use the arrival convention for all lists indexed by
+$q$, with $K_{T_q u}$ at $q$. The coboundary operator
+$\partial$ on either quotient is continuous by passage
+from the full section spaces. Cocycle identities give
+closed subgroups in the spaces of lists since all
+transport and evaluation maps between these quotients
+likewise descend continuously. We use $\mathcal Z_c$
+for the closed group of cocycles in $L_{T_q u}$.
+
+\subsection{Splitting in the quotient}
+
+We recall the elementary correction for an almost
+everywhere homomorphism $f$ from a locally compact
+second countable abelian group to a Polish group.
+For fixed $x$, the increment $f(x+t)f(t)^{-1}$ has
+the same value at $t+s$ and $t$ for almost every
+$(s,t)$, by the two product identities at $(x+t,s)$
+and $(t,s)$. Thus it is essentially constant. Its
+value is measurable in $x$ by integrating its point
+mass against a probability equivalent to Haar and
+inverting the point-mass map. Composition of increments
+gives an everywhere homomorphism agreeing with $f$
+almost everywhere. It is continuous by automatic
+continuity.
+
+For either $G=\mathbb R$ or $G=\widehat{\mathbb Z}$,
+every measurable $2$-cocycle for the additive parameter
+$G$ with trivial coefficients in $\mathcal U_c$ splits.
+Indeed take a jointly measurable representative using
+the concrete model. For almost every $u$, Fubini gives
+a cocycle $b(x,t)$ in $L_u$. We verify the pointwise
+splitting for this compact group.
+
+On $L^2(G\times R_u)$, using Haar and counting
+measure, put
+\[
+  (U_t f)(x,j)=e_j(b(x,t))f(x+t,j),\qquad
+  (D_z f)(x,j)=e_j(z)f(x,j)\quad(z\in L_u).
+\]
+These are unitaries, $t\mapsto U_t$ is measurable
+in the strong topology by testing on a countable
+dense set, and $D$ embeds $L_u$ as a compact group.
+The cocycle identity gives
+\[
+                  U_t U_r=D_{b(t,r)}U_{t+r}
+\]
+for almost all $t,r$. Use the group of unitaries
+commuting with every $D_z$ and quotient it by the
+central copy of $L_u$. The preceding correction gives
+a continuous homomorphism $\varphi$ into this quotient
+agreeing almost everywhere with the class of $U_t$.
+
+The group of pairs $(t,U)$ with $[U]=\varphi(t)$
+is a locally compact second countable central extension
+of $G$ by $L_u$. Indeed the preimage of a compact set
+in $G$ is compact. Given a sequence, pass to a convergent
+subsequence of the $t$ coordinates and choose convergent
+representatives for $\varphi(t)$ by openness of the
+quotient. The remaining factors have a convergent
+subsequence by compactness of $L_u$.
+The commutator induces a continuous alternating
+bicharacter on $G$. It vanishes by the dense cyclic
+subgroup when $G=\widehat{\mathbb Z}$. For $G=\mathbb R$
+its composition with each character has the form
+$e(\lambda st)$ by real self-duality, so alternation
+forces $\lambda=0$. The extension is therefore abelian.
+By \href{https://guests.mpim-bonn.mpg.de/dobbendebruyn/doc/LCA.pdf\#page=3}{exactness of Pontryagin duality}, in its dual the kernel over the discrete
+group $R_u$ is $\widehat G$, either $\mathbb Q/\mathbb Z$
+or $\mathbb R$. This kernel is divisible and has an
+algebraic retraction, automatically continuous since
+the kernel is open. Dualizing gives a continuous
+homomorphic section $t\mapsto(t,V_t)$. Writing
+$U_t=D_{a(t)}V_t$ almost everywhere gives $b=da$.
+
+To choose primitives jointly,
+use as candidates elements of $L^0(G,L)$ and test their
+cochain identity at all $r\in R_u$, using a probability
+equivalent to Haar on $G^2$. These are Borel tests by
+the countable character model.
+
+A solution in $L_u$ can be lifted measurably to $L$
+for fixed $u$, so selection and Fubini give the
+required primitive in $\mathcal U_c$.
+
+\begin{lemma}\label{lem:verinfcharacter}
+For $G_0=\mathbb R\times\widehat{\mathbb Z}$ every
+continuous additive map $G_0\to\mathcal U_c$ has the
+form
+\[
+                t\longmapsto
+                  [u\mapsto \pi(tV(u))\bmod\pi(K_u)]
+\]
+for a measurable adelic $V$, unique modulo $K_u$.
+The same holds at each arrival state.
+\end{lemma}
+\begin{proof}
+Consider first one $u$. After multiplying the adele
+lattice and its image by the same positive integer,
+we can assume all depths nonnegative, since this
+fails at only finitely many places. Thus $1\in R_u$.
+The dual description of an additive map $G_0\to L_u$
+is a homomorphism $R_u\to\mathbb R\times\mathbb Q/\mathbb Z$.
+The real projection is given by a real multiplier
+with the sign prescribed by $\pi$. At each $p$ the
+$p$-primary projection is determined by the images
+of $1/p^n$ for $0\le n\le j_p(u)$, since the remaining
+denominators act by automorphisms of the primary
+group. After lifting such an image from
+$\mathbb Q_p/\mathbb Z_p$ to $\mathbb Q_p$ and
+multiplying by $p^n$ we obtain compatible classes
+modulo $p^n\mathbb Z_p$. These specify exactly one
+local coordinate modulo $p^{j_p(u)}\mathbb Z_p$,
+also when the depth is infinite by completeness.
+The value at one guarantees integrality at all but
+finitely many primes. This proves the formula for
+each fixed lattice, including after undoing the
+initial scaling.
+
+
+For the given map into sections, Fubini yields a
+measurable almost everywhere homomorphism at almost
+every $u$. Correct it to a continuous one for fixed
+$u$ by the increment argument above.
+Choose $V(u)$ by testing the formula against the joint
+representative almost everywhere in $t$, again using
+the countable character model and measurable selection.
+Both maps into $\mathcal U_c$ are continuous additive,
+so equality holds everywhere. Uniqueness follows from
+the pointwise assertion and Fubini.
+\end{proof}
+% Verification worker, 2026-12-30 08:22 UTC.
+\section{Lifting the full additive class}
+\label{sec:verinfcorr}
+
+We prove the additive assertions needed for
+Theorem~\ref{thm:verinflift}. The role of the cochain
+lemma is to keep the bound at infinitely many primes
+inside one admissible lattice. A bound chosen separately
+for every parameter would not imply this.
+
+\subsection{Compact parameters and the integer carry}
+
+We work separately on the two additive summands of
+$G_0=\mathbb R\times\widehat{\mathbb Z}$.
+For $\widehat{\mathbb Z}$ take this same compact
+group as parameter $G$, put $\sigma x=x$ in the
+finite summand, and let $e=0$. For the real summand
+use $G=\mathbb R/\mathbb Z$, let $\sigma x$ be the
+representative in $[0,1)$ in the real summand and
+put $e=(1,0)$. In both cases
+\[
+           \sigma x+\sigma y-\sigma(x+y)=\gamma(x,y)e
+\]
+with $\gamma$ the usual integer carry in the second
+case, identically zero in the first. It is a measurable
+$2$-cocycle. The differential $d$ for $G$ throughout
+this section uses trivial coefficient actions.
+The symbol $\partial$ still denotes the square
+coboundary for $D$.
+
+Choose Borel cocycles $D_x$ representing $H(\sigma x)$
+and a fixed cocycle $D_e'$ representing $H(e)$, the
+latter zero when $e=0$. Then
+\begin{equation}\label{eq:verinfdefect}
+           dD-\gamma D_e'=\partial B+\pi U
+\end{equation}
+for measurable $2$-cochains $B$ in $L^0(Y,L)$ and
+$U$ in $\mathcal B^1$, by \eqref{eq:verinfquot} and
+measurable selection. Applying $d$ gives
+$\partial dB=-\pi dU$. By Lemma~\ref{lem:verinfkernel},
+\[
+                     dB=\pi(b+V)
+\]
+
+with measurable $3$-cocycles $b$ in $E_\infty$ and
+$V$ in $\mathcal B^0$, using uniqueness of decomposition.
+The first is $db_0$ by Corollary~\ref{cor:verinfreal}.
+By
+Lemma~\ref{lem:verinfsm}(iii) there is a $2$-cochain
+$V_0$ in $\mathcal B^0$ with $V-dV_0$ uniformly
+bounded. Replace
+\[
+         B\ \longleftarrow\ B-\pi(b_0+V_0),\qquad
+         U\ \longleftarrow\ U+\partial V_0 .
+\]
+Equation~\eqref{eq:verinfdefect} is preserved since
+$b_0$ is homogeneous at every parameter where defined.
+Now $dB=\pi V'$ for uniformly bounded $V'$ in
+$\mathcal B^0$. Consequently $dU=-\partial V'$ by
+injectivity of $\pi$ on the bounded subgroup.
+This is uniformly bounded in $\mathcal B^1$.
+
+Apply Lemma~\ref{lem:verinfsm}(ii) to $U$. It supplies
+a $1$-cochain $U_0$ in $\mathcal B^1$ such that
+$U-dU_0$ is uniformly bounded. Replace $D$ by
+$D-\pi U_0$ and $U$ by $U-dU_0$, preserving
+\eqref{eq:verinfdefect} and the required class of
+$D$ almost everywhere. Take one admissible $c$
+bounding both $V'$ and the new $U$. Modulo the
+corresponding lattices we then have
+\begin{equation}\label{eq:verinfmod}
+      d\bar D-\gamma\bar D_e'=\partial\bar B,\qquad
+                                        d\bar B=0 .
+\end{equation}
+Here and below a bar means projection to the
+corresponding quotient of sections or lists, with
+the arrival convention.
+
+
+In the real case extend these data back to the
+additive real group by
+\[
+     \bar D(t)=\bar D_{t\bmod1}+\lfloor t\rfloor\bar D_e',
+     \qquad
+     \bar B(t,t')=\bar B(t\bmod1,t'\bmod1).
+\]
+This removes the carry in \eqref{eq:verinfmod}, since
+$\lfloor t\rfloor+\lfloor t'\rfloor-\lfloor t+t'\rfloor
+=-\gamma(t\bmod1,t'\bmod1)$. Before projection the
+extended $D$ represents $H$ almost everywhere. In the
+finite summand use \eqref{eq:verinfmod} directly.
+In either case $\bar B$ splits in $\mathcal U_c$ by
+Section~\ref{sec:verinfquot}. Subtract the $\partial$
+of a splitting $1$-cochain from $\bar D$ and correct
+the resulting almost everywhere homomorphism to a
+continuous additive map into $\mathcal Z_c$.
+
+Use the minimum of the two admissible bounds to
+project both maps into one target, and add the lifts.
+We obtain a continuous homomorphism
+\[
+                          J:G_0\to\mathcal Z_c
+\]
+such that for almost every $t$ there is a cocycle $D(t)$
+in $L$ with
+\begin{equation}\label{eq:verinfjt}
+              [D(t)]=H(t),\qquad J(t)=\overline{D(t)} .
+\end{equation}
+Indeed at any given parameter where the corrections
+hold, lift the splitting section from the quotient to
+$L$ and subtract its $\partial$ before projection.
+Equation~\eqref{eq:verinfjt} holds for every $t$ by
+adding two typical arguments whose sum is $t$.
+This uses only existence of $D(t)$ separately at
+each parameter.
+
+
+\subsection{Recovering the adelic cocycle}
+
+Use Lemma~\ref{lem:verinfcharacter} to write
+\[
+                       J(t)_q=\overline{\pi(tV_q)}
+\]
+for measurable adelic $V_q$. The cocycle identities for
+$J(t)$ for all $t$ imply that $V$ is a cocycle modulo
+the arrival lattices. Indeed at time $qr$ the two
+terms $q^2 V_r$ and $V_q\circ T_r$ are compared
+modulo the same $K^c_{T_{qr}u}$, so the assertion is
+the uniqueness clause in the character lemma.
+
+At the diagonal $1\in G_0$ take $D(1)$ from
+\eqref{eq:verinfjt}. Add to $V_q$ the unique
+correction in $K^c_{T_q u}$ giving
+$\pi(V_q)=D(1)_q$ in $L$, using the Borel inverse
+on the lattice. This changes no value of $J(t)$,
+since multiplication by $t\in G_0$ preserves the
+lattice inclusion. The defect of the corrected list
+is still in the arrival lattice, and its image under
+$\pi$ vanishes. Thus the corrected $V$ is an actual
+adelic cocycle. Since $[D(1)]=[Z]$, we can write
+\[
+                      Z=\partial Y_0+\pi(V+U_1)
+                            \qquad(U_1\in\mathcal B^1).
+\]
+For $W=V+U_1$ and every $t\in G_0$,
+\[
+                           [\pi(tW)]=H(t).
+\]
+Indeed $\pi(tV)$ and $D(t)$ in \eqref{eq:verinfjt}
+differ by a cocycle in the lattice image. Its
+inverse image there is a bounded adelic cocycle by
+injectivity and transport. Also $tU_1\in\mathcal B^1$.
+Rational linearity extends the identity to all adeles,
+since each has an integer multiple in $G_0$.
+
+
+\subsection{Lifting a family of transfers}
+
+We prove that for any adelic square cocycle $V$,
+\begin{equation}\label{eq:verinftransfer}
+     [\pi(tV)]=0\ \text{ for all }t\in\mathbb A
+          \quad\Longrightarrow\quad
+     V\in\partial L^0(Y,\mathbb A)+\mathcal B^1 .
+\end{equation}
+Use the same two compact parameters as above, writing
+\[
+           \pi((\sigma x)V)=\partial B_x+\pi U_x,\qquad
+           \pi(eV)=\partial B_e'+\pi U_e'
+\]
+with measurable data of the same kind, now of degree
+one and zero. Take zero primed data if $e=0$. Then
+\[
+        \partial(dB-\gamma B_e')=-\pi(dU-\gamma U_e').
+\]
+By Lemma~\ref{lem:verinfkernel},
+$dB-\gamma B_e'=\pi(b+V')$ for $2$-cocycles in
+$E_\infty$ and $\mathcal B^0$ respectively.
+Split $b=db_0$ by Corollary~\ref{cor:verinfreal} and
+apply Lemma~\ref{lem:verinfsm}(ii)
+to $V'$, obtaining $V_0$ with $V'-dV_0$ uniformly
+bounded. Make the changes $B\leftarrow B-\pi(b_0+V_0)$
+and $U\leftarrow U+\partial V_0$ as before. Then
+$dU-\gamma U_e'$ is uniformly bounded. Since the carry
+takes only finitely many values, $dU$ itself is
+uniformly bounded. Lemma~\ref{lem:verinfsm}(i) gives
+a uniform bound on $U$. Take one admissible vector
+bounding all these errors and $U_e'$.
+
+
+Modulo the lattice we have
+$d\bar B=\gamma \bar B_e'$. Extend back to the real
+line with the integer term as above. This gives on
+each additive summand a measurable almost everywhere
+homomorphism with $\partial\bar B(t)=\overline{\pi(tV)}$
+almost everywhere. Correct to continuous homomorphisms
+and combine the two, enlarging the lattice by taking
+the minimum of the bounds. Then
+\[
+           \partial\bar B(t)=\overline{\pi(tV)}
+                                      \qquad(t\in G_0)
+\]
+by continuity. Lemma~\ref{lem:verinfcharacter} expresses
+$\bar B(t)$ as $\overline{\pi(tB_*)}$ for an adelic
+section $B_*$. Applying uniqueness at every arrival
+state gives $V-\partial B_*\in\mathcal B^1$, proving
+\eqref{eq:verinftransfer}.
+
+
+\subsection{Uniformity over real and unit shifts}
+
+For $a\in\mathbb H$ use the action
+\[
+                     \rho_a B=a^{-2}B\circ S_a
+\]
+on adelic sections and cocycles. This commutes with
+$\partial$, preserves each prime depth and preserves
+the real and finite decompositions. At each prime
+it is jointly continuous on the ambient Polish
+groups for local convergence in measure. Indeed a
+fixed finite-measure set differs from its translate
+by a set of vanishing measure near the identity,
+by strong continuity on $L^2$. Thus simple function
+approximation on each such set gives continuity,
+also for a varying section converging locally in
+measure. This works for adelic sections as well,
+using continuity of multiplication on compact sets.
+The action also preserves
+$\mathcal B^0,\mathcal B^1$. Write $d$ now for the
+differential on $\mathbb H$ with this action. Use
+the logarithm to identify its real factor with the
+additive line.
+
+For the $W$ just constructed, set $V_a=\rho_aW-W$.
+Then $dV=0$. By equivariance of $H$,
+\[
+          [\pi(t V_a)]=\rho(S_a)H(a^{-2}t)-H(t)=0
+                               \qquad(t\in\mathbb A).
+\]
+Hence by \eqref{eq:verinftransfer} and selection,
+\[
+                     V_a=\partial B_a+U_a
+\]
+with measurable $B$ in adelic sections and $U$ in
+$\mathcal B^1$, initially for almost every $a$.
+By the adelic version of Lemma~\ref{lem:verinfkernel},
+\[
+                 dB=b+V',\qquad
+             b\in E_\infty,\quad V'\in\mathcal B^0
+\]
+in the sense of cochain values. The two components
+are $2$-cocycles by equivariance of the decomposition.
+By Lemma~\ref{lem:verinfsm}(ii) take a $1$-cochain
+$V_0$ in $\mathcal B^0$ with $V'-dV_0$ uniformly
+bounded on the square of the window of radius one.
+
+Replace $B$ by $B-V_0$ and $U$ by $U+\partial V_0$.
+Now $dU=-\partial(V'-dV_0)$ on this window, since
+$\partial b=0$. Lemma~\ref{lem:verinfsm}(i) at scale
+$1/8$ gives a single admissible bound $c$ for $U$
+on the window of radius $1/8$.
+
+The set of $a$ for which $\bar V_a$ is a coboundary
+in the fixed quotient of adelic sections modulo $K^c$
+is a Borel subgroup. Indeed use Borel inversion
+through the closed kernel of $\partial$ and the
+invariance of the lattice under $\rho_a$. This
+subgroup contains almost every point of the last
+window and hence contains a neighbourhood of the
+identity and the entire compact unit subgroup by
+taking differences. Thus it is all of $\mathbb H$.
+The classes of the
+transfers in $\mathcal D_c/\ker\partial$ constitute
+a Borel crossed homomorphism, continuous by the
+semidirect product argument. Here the action on
+$\mathcal D_c$ is continuous directly by descending
+the continuous action on $L^0(Y,\mathbb A)$ through
+the open quotient map. The same holds for the next
+quotient. Take Borel lifts tending to zero at one
+through both quotients. For instance take a Borel
+section of each Polish group quotient and translate
+its values by elements of a countable dense subset of
+the kernel to achieve distance less than twice the
+infimum in the coset, using an invariant metric.
+Use zero for the zero class. Multiplying the
+lift at $a$ by $a^2$ gives $C_a$ in
+\eqref{eq:verinfrep} with the required continuity at
+one.
+
+
+Finally for any representation \eqref{eq:verinfrep}
+the class $t\mapsto[\pi(tW)]$ is rational linear,
+has the correct value at one, and is equivariant for
+$\mathbb H$. Indeed multiplication by any fixed adele
+preserves $\mathcal B^1$, since the multiplier is
+integral at almost every prime. For the diagonal
+rationals equivariance follows by the cocycle
+commutation identity, and $\mathbb I=D\mathbb H$.
+The class therefore agrees with $H$ everywhere, since
+idele squares span the adeles over $\mathbb Q$.
+Indeed on each individual coordinate differences of
+squares from one contain a neighbourhood of zero.
+After splitting off finitely many places it remains to
+handle a product of integral entries at large primes.
+Each is a difference of two unit squares. Modulo $p\ge7$
+one can write any residue as $(x-y)(x+y)$ with
+$x,y$ nonzero, by choosing the first factor nonzero
+with square different from the residue and its negative.
+Lift one root by simple root lifting with the other
+fixed. The differences at all remaining primes can
+therefore be realized together. Apply
+\eqref{eq:verinftransfer} to the difference of two
+choices to obtain the uniqueness assertion of
+Theorem~\ref{thm:verinflift}.
+\hfill$\square$
+% 2026-12-30. Infinite list version of escape and compact return.
+\section{What remains at finite displacement}
+\label{sec:liftescape}
+
+We can now prove Theorem~\ref{thm:liftmain}. In the
+ergodic case nonvanishing in any frequency implies
+\eqref{eq:liftclasses}, so Proposition~\ref{prop:liftadditive}
+and Theorem~\ref{thm:verinflift} give a representation.
+We first explain the assembly of these representations
+without ergodicity. All comparisons use the same scales
+for all components in the final test \eqref{eq:liftjoint}.
+
+\subsection{Measurable choices on components}
+
+Use an equivalent probability $\eta=w\beta$ for which
+each $T_q$ and its inverse have bounded density ratios.
+For example average any equivalent probability over
+translates by $q=\prod_j p_j^{n_j}$, with $p_j$ the
+primes in increasing order and weights proportional
+to $\prod_j 2^{-j|n_j|}$. These weights are summable
+by the product formula for geometric series, and each
+fixed translate changes them by bounded factors.
+Disintegrate $\eta$ over its invariant sigma-field,
+writing $\eta_z$ for the conditional probabilities
+and $\nu$ for the quotient law. We may use a standard
+Borel quotient since the sigma-field is countably
+generated modulo null sets. The measures
+$\beta_z=w^{-1}\eta_z$ are invariant and integrate to
+$\beta$, since the change of variables identities for
+$w$ disintegrate on a countable determining class.
+The same bounds on density ratios persist for $\eta_z$.
+
+These components are ergodic. For example on $L^2(\eta)$
+take the positive bounded operator
+\[
+     M_0=\sum_{q\in D} a_q(U_q-1)^*(U_q-1),
+                 \qquad U_q f=f\circ T_q,
+\]
+with $a_q>0$ chosen so the series of norm bounds is
+summable, also on all typical $\eta_z$. The operators
+and their adjoints disintegrate since the multiplier
+in the adjoint is the density ratio just considered.
+The projection to the kernel of $M_0$ therefore
+disintegrates to the analogous projections, by taking
+the strong limit of $(1+M_0)^{-n}$. Globally this is
+conditional expectation to the invariant sigma-field.
+Apply the equality to a countable family dense in each
+$L^2(\eta_z)$ to see that almost every component has
+only constant invariants. Likewise the spectral projection
+on $\mathscr P$ for the unitary representation on
+$L^2(\beta)$ disintegrates by spectral calculus, first
+for character polynomials on $\widehat D$ and then for
+bounded Borel functions. A countable determining ring
+cut by a fixed increasing finite-measure exhaustion
+gives a dense family on almost every component, now for
+$L^2(\beta_z)$. Thus these components have pretentious
+spectrum. At every fixed idele $a$ the spectral formula
+for $S_a$ also disintegrates to that for the components,
+by the same calculus. In particular $S_a$ preserves
+the invariant parameter on $Y$, even if its fibres
+have infinite measure. Indeed it commutes with invariant
+multipliers by spectral calculus, and one may test on
+a finite-measure exhaustion.
+
+For each $p$ we can test for an integer height on the
+component and choose such heights jointly measurably.
+For clarity, code measurable maps to a Polish space
+by sequences of simple functions from a countable
+list dense for convergence in measure for every
+$\eta_z$. Take a bounded complete metric and require
+the integrated distances of consecutive functions
+to be at most $2^{-j}$ at step $j$. The pointwise
+limit exists almost everywhere by summability, gives
+a joint Borel representative using a default off
+the convergence set, and every map up to null sets
+has such a code. All the conditions on a proposed
+height are Borel by integration against the component
+law. The projection and a choice on it are measurable
+for the completed parameter law by Jankov--von Neumann
+uniformization, as in Section~\ref{sec:verinfquot}.
+Use Borel versions. This gives the height lists $F(z)$
+and the heights simultaneously. They agree with
+the largest invariant domains of \moving\ by restricting
+to individual components in the reverse direction.
+
+To test for a representation use the same codes for
+$Y_0,W$ and a jointly measurable $(a,u)\mapsto C_a(u)$,
+in the latter case using the product with a fixed
+probability equivalent to Haar on $\mathbb H$. Encode
+$c$ by a sequence of integers or $+\infty$, using
+$+\infty$ off $F(z)$. For the last relation of
+\eqref{eq:liftrep} impose only almost every $a\in\mathbb H$.
+The tests are Borel, including admissibility and the
+lattice membership at each rational time. For these
+tests the global spectral shifts are the component
+shifts for almost all $z,a$ by the preceding
+disintegration and Fubini. Joint measurability of the
+component spectral formula follows by the same functional
+calculus with the parameter $a$, starting with simple
+tensors of Borel functions of $a$ and spectral
+polynomials. On each component the formula for the
+heights under $S_a$ in Section~\ref{sec:verinfquot}
+holds for each fixed $a$. In particular it holds
+globally modulo null sets for each fixed $a$.
+
+
+These tests suffice. For a fixed lattice the subgroup
+and transfer-continuity argument at the end of
+Section~\ref{sec:verinfcorr} applies on each component
+and also on the whole selected system. It uses only
+the closed subgroups of sections in the lattices,
+the continuity of the shifts, and preservation of
+the lattices under $\mathbb H$. Thus a conull set of
+successful $a$ gives all $a$, with Borel choices and
+$C_a\to0$ locally in measure at one. Conversely a
+representation gives jointly measurable choices by
+that same argument and joint representatives of
+measurable families in $L^0$. For instance approximate
+by simple functions summably fast as above. Therefore
+the component test selects the largest part $Y_a$ by
+uniformization on the solution relation. The uniqueness
+assertion for $W$ follows by Theorem~\ref{thm:verinflift}
+on the components, since either representation induces
+an equivariant additive map uniquely specified by its
+value at one. Apply the same selection to the difference
+relation to obtain the adelic transfer and admissible
+error vector jointly. Any two choices of heights on a
+component differ by constants, absorbed by changing $c$.
+
+On the complement each component test vanishes in
+scalar mean square. For fixed $F_i$ the absolute
+integrals on the components are bounded uniformly
+in $s,t$ by
+\[
+         \|F_1\|_{L^2(\beta_z)}\|F_2\|_{L^2(\beta_z)}
+                                                   \|F_3\|_\infty ,
+\]
+integrable in $z$. Apply the triangle inequality to the
+root mean square of the integral over components and
+use dominated convergence to obtain global vanishing
+there. This proves the first assertion of the theorem.
+
+
+\subsection{The conditional law at infinity}
+
+Restrict to $Y_a$, abbreviate $K_u=K^c_u$, and set
+$\psi(y)=e_1(\pi(y))$. Form the sample measures
+\[
+  \widetilde\lambda_{s,t}
+    =\operatorname{law}_\beta(\mathbf u,\Delta(u),\pi(\Delta(u)))
+       \quad\text{on }Y_a^3\times\mathbb A^\dagger\times L ,
+\]
+where $\mathbb A^\dagger$ is the one-point compactification.
+For any measure $\widetilde\lambda$ in their closed
+convex hull, write $(\mathbf u,y,z)$ for the coordinates
+and $\lambda$ for the projection forgetting $z$.
+Use superscripts $0,\infty$ to restrict to finite and
+infinite displacement, respectively. We claim
+\begin{equation}\label{eq:liftinfty}
+ \widetilde\lambda^0=(\mathbf u,y,\pi(y))_*\lambda^0,
+             \qquad
+ \widetilde\lambda^\infty=\lambda^\infty\otimes m_L .
+\end{equation}
+In this notation $m_L$ is Haar probability.
+
+The first identity follows by testing with continuous
+compact cutoffs in $y$. The measures are invariant
+under simultaneous $T_q$ shifts of the states and
+\[
+ (y,z)\longmapsto(q^2y+B_q,q^2z+\pi(B_q)),\qquad
+           B_q=W_q(u_1)+W_q(u_2)-W_q(u_3),
+\]
+with infinity fixed in the first coordinate. Indeed
+this follows at the samples by commutation. For closure
+under limits test by products on finite-measure supports,
+truncate the three fixed translations there to compact
+ranges at small cost by the marginal bounds, and
+approximate them by simple functions. The affine action
+on the compact mark is continuous in its point and
+translation. In particular over the three states on
+$\lambda^0$ the difference of two conditionally independent
+displacements has homogeneous law on $\mathbb A$.
+Lemma~4.1 of \moving\ puts that difference in $A_F^{(2)}$
+almost surely.
+
+Take a shrinking basis of compact neighbourhoods $U$ of
+one in $\mathbb H$, each a product of a real interval and open
+unit subgroups, unrestricted at all but finitely many
+primes. With normalized Haar measure on $U$ set
+\[
+                 k_U(y)=\int_U\psi(a^2y)\,da .
+\]
+For every fixed $U$ this is continuous and vanishes at
+infinity on $\mathbb A$. At each individual place the
+square map on the specified neighbourhood has absolutely
+continuous image for additive Haar measure by the local
+inverse theorem. Hence its transform vanishes at infinity
+by the Riemann--Lebesgue lemma, also at $2$. This can
+also be seen at a prime by approximating its density by
+finite combinations of indicators of additive balls.
+At a large unrestricted prime $p$ with $y_p$ nonintegral,
+the local factor is $O(p^{-1/2})$ uniformly. For conductor
+one the complete quadratic Gauss sum has modulus $\sqrt p$
+by squaring and changing variables to sum and difference,
+and omission of zero costs one. For conductor at least
+two, summation over the last digit of the unit gives zero.
+All other factors have modulus at most one, with factor
+one at every integral prime coordinate. Together these
+estimates give vanishing outside compact sets. Also
+$k_U(y)\to\psi(y)$ at every $y$ as $U$ shrinks.
+
+For a fixed $r\in\mathbb Q^\times$ take bounded tests
+$G_i$ of finite-measure support on
+\[
+               D_r=\{u:\psi(ry)=1\text{ for all }y\in K_u\}.
+\]
+For $a\in\mathbb H$ on the common test domain,
+\[
+   \psi(r\Delta(S_a u))=
+    \psi(ra^2\Delta(u))\,
+    \psi\big(r(C_a(u_1)+C_a(u_2)-C_a(u_3))\big)
+\]
+by \eqref{eq:liftrep} and $s^2+t^2=1$. The two errors
+belong to $K_{u_1}$ and $K_{u_2}$, so disappear at
+this frequency. In the sample integral of
+$\psi(r\Delta)\prod_i G_i(u_i)$ change variables by
+$S_a$, and replace $G_i\circ S_a$ by $G_i$. The cost
+tends to zero uniformly in $s,t$ as $a\to1$, by strong
+continuity and the two-norm bound. The last phase factor
+may now be dropped at a further cost tending uniformly
+to zero, by local convergence in measure of $C_a$ on
+the fixed finite supports and the marginal bounds.
+Averaging over $U$ therefore gives
+\[
+         \int (e_r(z)-k_U(ry))\prod_i G_i(u_i)
+                                \,d\widetilde\lambda=o_{U\to1}(1).
+\]
+Indeed this holds uniformly on the samples, so passes
+to the closed convex hull by continuity with
+$k_U(r\infty)=0$. Let $U$ shrink and use the finite
+part of \eqref{eq:liftinfty}. Thus on the infinite
+part the conditional coefficient at $r$ is zero for
+almost every triple of states in $D_r^3$ by product
+tests.
+
+
+Intersect these assertions over the countably many
+$r$. For almost every triple on the infinite part the
+conditional law projects to Haar on
+\[
+                      L/\pi(K_{u_1}+K_{u_2}+K_{u_3}),
+\]
+since precisely the nonzero characters of this quotient
+have just been tested at that triple. Its independent
+difference therefore projects to Haar as well. The
+subgroup divided out is contained in $\mathcal E$.
+Consequently the image of $\mathcal E$ in this quotient
+has Haar measure zero, as its full preimage is the
+Haar null group $\mathcal E$. The image is measurable,
+for example by pulling back $\mathcal E$ under a Borel
+section of this fixed compact quotient. Thus the
+conditional difference gives zero mass to $\mathcal E$.
+It is homogeneous, so Lemma~4.1 of \moving\ makes it
+Haar on $L$. Fourier uniqueness now gives the second
+identity of \eqref{eq:liftinfty}.
+
+\subsection{The compact part}
+
+Projection to $\lambda$ is a continuous bijection
+between the two compact convex hulls by
+\eqref{eq:liftinfty}, hence a homeomorphism. For any
+$r\in\mathbb Q^\times$ correct the profiles by
+\[
+ G_1=e_r(Y_0)F_1,\qquad G_2=e_r(Y_0)F_2,\qquad
+                          G_3=e_r(-Y_0)F_3 .
+\]
+Then the functional
+\[
+    J_{G,r}(\lambda)=\int\psi(ry)\prod_iG_i(u_i)\,d\lambda^0
+\]
+is continuous, being integration of $e_r(z)\prod_iG_i(u_i)$
+in the unique lift. It agrees with the corrected sample
+formula on $Y_a$. Thus the joint subsequential limits
+of the signed average and scalar mean square on all
+of $Y$ are
+\[
+           \int J_{G,r}\,d\mathcal Q,\qquad
+                       \int|J_{G,r}|^2\,d\mathcal Q ,
+\]
+over limits $\mathcal Q$ of the distributions of the
+projected sample measures.
+
+
+Condition \eqref{eq:liftjoint} is equivalent to the
+barycentre $\bar\lambda$ of some such $\mathcal Q$
+having $\bar\lambda^0\ne0$. This follows by finite-measure
+exhaustion and continuous compact cutoffs. In its
+absence every $\lambda^0$ vanishes almost surely under
+each limiting law, proving that item 1 implies item 3.
+Conversely on $\bar\lambda^0$ the conditional image
+of $y$ under $\pi$ over the three states is supported
+on a single coset of $\mathcal E$ by the difference
+assertion above. If $\bar\lambda^0\ne0$, some nonzero
+rational coefficient of these conditional laws is
+nonzero on a set of positive measure by countability,
+Haar nullity and Fourier uniqueness. Thus some product
+of three bounded tests of finite-measure support gives
+$J_{G,r}(\bar\lambda)\ne0$. Undo the corrections to get
+item 2. Cauchy--Schwarz gives item 1. This completes
+the proof of Theorem~\ref{thm:liftmain}.
+
+For the normalized moving-label system in \moving\ with
+pretentious spectrum, the set $D_*$ of Section~5 there is
+given by the following test. A measurable set of labels
+$H\subset Y$ meets $D_*$ in positive measure if and only
+if \eqref{eq:liftjoint} holds with the further restriction
+$u_i\in H$, using any specified slot. Indeed on the part
+outside $Y_a$ all rational frequencies vanish against
+all products, so the conditional solenoid law is Haar
+by the same product test. On $Y_a$, project the unique
+lift of $\bar\lambda$ to the states and solenoid and
+restore the correction by translation depending on the
+states. This gives exactly the averaged solenoid limits
+of \moving, since any sequence can be further restricted
+to obtain the joint limit. By \eqref{eq:liftinfty} and
+the coset assertion, the weight $\bar b$ of \moving\
+is the conditional probability of finite displacement
+given these states. The criterion now follows by the
+same compact cutoffs. Taking the rational span in
+each fibre gives the common least rational Fourier
+factor of Corollary~5.2 of \moving. For the finer
+fixed-frequency questions the displayed limit formulas
+retain the full conditional distribution of the finite
+displacement.
+
+% Verification worker, 2026-12-30 08:40 UTC.
+\section{Countably many spectral cosets}
+\label{sec:verliftcover}
+
+Suppose now that the spectrum on $Y$ is carried by
+$\bigcup_j\omega_j\mathscr P$ as in \moving. We first
+work on an ergodic system. The additional arithmetic
+input is the scalar cancellation theorem of
+Frantzikinakis, Klurman and Moreira. The idele action
+will be replaced by an action of a locally compact
+abelian group with compact kernel over $\mathbb I$.
+
+Let $\Omega\le\widehat D$ be the countable group
+generated by the $\omega_j$, with discrete topology,
+and put
+\[
+       \Omega_0=\Omega\cap\mathscr P,\qquad
+       K=\widehat{\Omega/\Omega_0}\ \le\ \widehat\Omega .
+\]
+For $q\in D$ write $\delta(q)(\omega)=\omega(q)$.
+Define a group of lifts
+\[
+ \widetilde{\mathbb I}=\{(a,l)\in\mathbb I\times
+       \widehat\Omega:\ l(\psi)=\Phi_\psi(a)
+                            \text{ for }\psi\in\Omega_0\}
+\]
+and let $\widetilde{\mathbb H}$ be its part over
+$\mathbb H$. Use the diagonal embedding
+$q\mapsto(q,\delta(q))$. The projection of a lift
+$g$ will be denoted by $a(g)$. We verify below that
+the projection is surjective. Its kernel is $K$.
+
+\begin{theorem}\label{thm:verliftcover}
+In this setting $\widetilde{\mathbb I}$ acts strongly
+continuously on $Y$, extending the rational action.
+If any test \eqref{eq:lifttest} has positive upper
+scalar mean square, then $K$ fixes $\xi=[Z]$ in $M$.
+In fact $Z$ has a representation \eqref{eq:liftrep}
+with the second line replaced by
+\begin{equation}\label{eq:verliftcompact}
+ W_q(S_g u)-a(g)^2 W_q(u)-(\partial C_g)_q(u)
+       \in K^c_{T_q u}\qquad(g\in\widetilde{\mathbb H},
+                                  \ q\in D).
+\end{equation}
+Here $S_g$ denotes the lifted action, $c$ is a single
+admissible vector, and $C_g\to0$ locally in measure
+as $g\to1$.
+\end{theorem}
+
+\subsection{Lifting the two slope shifts}
+
+Choose one representative $\omega\in\Omega$ of each coset
+of $\Omega_0$. Write a spectral character uniquely as
+$\omega\chi$ with $\chi\in\mathscr P$ using these choices.
+Repeat the coupling of Section~\ref{sec:liftslopes} for
+a finite measure on $\mathscr P$ dominating all the
+translated coset restrictions of a maximal spectral
+type. Include atoms at every $\psi\in\Omega_0$.
+Pass to a subsequence with joint convergence in law
+also of $\delta(s),\delta(t)\in\widehat\Omega$, which
+is possible by compactness. Use the almost surely
+converging coupling for all these variables together.
+
+Take a typical reference with first leg $s_N^0$ as
+before. Write
+\[
+       d_1(\theta)=s(\theta)/s(\theta^0),\qquad
+       d_2(\theta)=t(\theta)/s(\theta^0).
+\]
+For $i=1,2$ the corresponding limits $l_i^*$ of
+$\delta(l_i(n/m)/s_N^0)$ satisfy
+\[
+        l_i^*(\psi)=\Phi_\psi(d_i(\theta))
+                                \qquad(\psi\in\Omega_0),
+\]
+by cancellation of the centring in
+Section~\ref{sec:liftslopes}. The convergent products
+here and for almost every spectral $\chi$ use the
+same truncation order. On the coset indexed by
+$\omega$ the limiting multiplier is
+\begin{equation}\label{eq:verliftmult}
+                     l_i^*(\omega)\Phi_\chi(d_i(\theta)).
+\end{equation}
+
+Conditionally on $\theta$, the two $l_i^*$ are
+independent Haar draws on the indicated cosets of
+$K$. To check this, for $\omega,\omega'\in\Omega$,
+at least one outside $\Omega_0$, one has
+\[
+     \mathbb E_N f(\theta_N)\omega(s)\omega'(t)\to0
+\]
+for continuous $f$ on the compact slope space with
+the real endpoints included. Indeed it suffices to
+use real intervals and finitely many residue conditions
+on $m,n$, truncating the common prime powers as before.
+Use
+\href{https://arxiv.org/pdf/2407.08360\#page=12}{Frantzikinakis,
+Klurman and Moreira, Theorem 3.1}
+on the four linear forms $m,n,m-n,m+n$ with phases
+$\omega,\omega,\omega',\omega'$ and the norm with phase
+$\overline{\omega\omega'}$, taking out $\omega(2)$.
+A phase outside $\mathscr P$ is aperiodic by
+\href{https://arxiv.org/pdf/2503.15175\#page=15}{Frantzikinakis,
+Proposition 4.1}. The interval is a homogeneous convex
+sector and a fixed residue pair amounts to a common
+affine grid with $O(N)$ boundary terms. The reference
+only multiplies by a constant of modulus one at each
+scale. This proves the conditional Haar assertion by
+Fourier uniqueness and countability.
+
+
+By strong convergence with inverses as in
+Section~\ref{sec:liftslopes}, \eqref{eq:verliftmult}
+gives automorphisms for almost every $\theta$ and
+almost all lifts there. For each such $\theta$ it
+then gives automorphisms for \emph{all} lifts there,
+by strong continuity in the compact argument and
+closedness of the automorphism condition. Comparing
+two lifts over the same tuple gives the action of
+$K$ by the scalars $k(\omega)$ on the cosets.
+
+Fix a conull set of such slopes. For any word $d$
+of their $d_i$ and rational elements, the products
+for $\Phi_\chi(d)$ converge for almost every $\chi$
+of the chosen measure, by common truncation. For
+$\psi\in\Omega_0$ they are characters in $\psi$
+since the individual factors at the $d_i$ are
+restrictions of $l_i^*$. Thus lifts $(d,l)$ compose
+by multiplication in both coordinates, with the
+action given by $l(\omega)\Phi_\chi(d)$. This formula
+is independent of the word. Every such lift occurs,
+since all choices differ by $K$. In particular
+$r=d_1/d_2$, so Lemma~\ref{lem:liftgeneration}
+gives all of $\widetilde{\mathbb I}$ and proves
+surjectivity onto $\mathbb I$. The lifted action
+is strongly continuous there by dominated convergence.
+We use measurable choices of the two lifts, for example
+by a Borel section of the restriction
+$\widehat\Omega\to\widehat{\Omega_0}$ on its image.
+These choices act measurably by the multiplier formula.
+Write $X(\theta),Y_1(\theta)$ for the chosen lifts,
+using the same symbols for their actions.
+
+Take a subsequence witnessing positive upper scalar
+mean square and use this construction on it. By
+further subselection take a drift joining $J$ as
+in \eqref{eq:liftdrift}. The averaged limiting
+state law is now the law of
+\begin{equation}\label{eq:verliftdrift}
+       (X(\theta)k_1 w,\ Y_1(\theta)k_2 w,\ y),
+       \qquad (w,y)\sim J,\quad \theta\sim\nu,
+                            \quad k_1,k_2\sim m_K
+\end{equation}
+with independent parameters. Indeed the same
+strong-convergence argument applies under the joint
+coupling just used, and the conditional Haar law
+gives the new parameters.
+
+\subsection{The open stabilizer and the slope identity}
+
+The definitions of admissible lattices and $M$ apply
+without change, using Lemma~\ref{lem:liftclosed} and
+the homogeneous kernel results of \moving, valid under
+the countable coset hypothesis. Any commuting
+measure-preserving automorphism $g$ acts by pullback
+$\rho(g)$ on $M$. Indeed $h_p\circ g-h_p$ is an
+invariant integer, hence a constant $b_p$. The vector
+$c_p+2b_p$ is still admissible because its depths at
+$u$ are the old ones at $gu$. This also handles words
+with infinitely many nonunit entries. On $M$ one has
+$\rho(T_q)=q^2$ directly by the square cocycle identity.
+
+As for \eqref{eq:liftclasses}, there is a positive
+invariant domain of the law \eqref{eq:verliftdrift}
+with an affine kernel supported pointwise on one
+$\mathcal E$-coset, for translation
+$Z_q(u_1)+Z_q(u_2)-Z_q(u_3)$. Indeed apply the
+conditional kernel decomposition to the marked
+limit of \moving\ and project the positive coset
+part onto the states. The argument uses only that
+a nonzero Fourier coefficient of the mark has
+positive conditional magnitude on a set of positive
+measure.
+
+Rotating just the first state by $k\in K$ preserves
+this law. For all $k$ near one the domain and its
+translate have positive overlap. This follows by
+taking a subset of positive finite measure and using
+strong continuity of translation in $k_1$ on the
+parameter space of \eqref{eq:verliftdrift}. On the
+overlap subtract two independent conditional draws
+from the corresponding coset kernels. This gives an
+affine kernel supported on one $\mathcal E$-coset for
+translation $Z_q(ku_1)-Z_q(u_1)$. Project to $u_1$
+by Proposition~4.2 of \moving. The resulting marginal
+is a positive constant times $\beta$ by ergodicity
+and domination. Lemma~\ref{lem:liftclosed} therefore
+gives $\rho(k)\xi=\xi$. Hence the stabilizer $K_0$
+of $\xi$ in $K$ is open and the quotient $K/K_0$
+is finite.
+
+Finally fix $k_1,k_2$ giving a positive domain in
+\eqref{eq:verliftdrift}, and absorb them in the lifts.
+The domains in $J$ for two independent slopes overlap
+in positive measure for a positive set of pairs. This
+follows by integrating the square of the conditional
+probability of the domain given $(w,y)$. Fix one
+such reference slope with a positive set of partners.
+Subtracting the two kernels on each overlap cancels
+the term at $y$. Projecting to $w$ as before gives
+exactly
+\begin{equation}\label{eq:verliftclasses}
+          \rho(X(\theta))\xi+\rho(Y_1(\theta))\xi
+                       =\eta\qquad(\theta\in E)
+\end{equation}
+for some fixed $\eta$ and measurable $E$ of positive
+measure, with the indicated lifts.
+
+
+% Verification worker, 2026-12-30 08:37 UTC.
+\subsection{A character obstruction for a positive set of ratios}
+\label{sec:verobstruction}
+
+\begin{lemma}\label{lem:verobstruction}
+Let $E\subset\Theta$ have positive measure. Suppose a
+circle-valued homomorphism $\lambda$ on the subgroup
+of $\mathcal C$ generated by $D$ and $r(E)$ has
+$\theta\mapsto\lambda(r(\theta))$ measurable on $E$.
+Then $\lambda|_D\in\mathscr P$.
+\end{lemma}
+
+\begin{proof}
+By Lusin's theorem we may shrink $E$ to a compact set
+of positive measure on which the two maps $r$ and
+$\lambda\circ r$ are continuous. On the possibly
+smaller generated group $G$ the graph of $\lambda$
+is $\sigma$-compact, by taking finite products and
+inverses. Thus $G$ and $\lambda$ are Borel, for example
+by Borel inversion of the graph projection. By
+Lemma~\ref{lem:liftgeneration}, $\mathbb I\subset G$.
+On $\mathbb H$ the Borel character is continuous.
+Divide $\lambda$ by this character evaluated on the real
+and unit parts of the argument, using $p^{-v_p(x_p)}x_p$
+as unit part. On $D$ the divisor is an Archimedean
+character times a Dirichlet character away from finitely
+many primes. We can therefore assume
+$\lambda|_{\mathbb H}=1$.
+
+For $n\in\prod_p\mathbb Z$ put $b(n)=(1,(p^{n_p})_p)$.
+Set $f(n)=\lambda(b(n))$ if $b(n)\in G$, and zero
+otherwise. For the product law of
+$n=(v_p(r(\theta)))_p$, this Borel function is nonzero
+on a set of positive measure, using $\theta\in E$.
+For any finite block $J$ of primes,
+\[
+          f(n)=f(n^{(J)})\prod_{p\in J}\lambda(p)^{n_p},
+\]
+where $n^{(J)}$ is set to zero on $J$. Indeed
+$b(n)b(n^{(J)})^{-1}\in\mathbb I$ and removing its
+diagonal rational leaves an element of $\mathbb H$.
+Test against a bounded cylinder function supported on
+coordinates disjoint from $J$. By independence the
+absolute integral is at most the supremum norm of
+the test times
+\[
+      \prod_{p\in J}|\mathbb E\,\lambda(p)^{n_p}|
+        \le \exp\left(-c\sum_{p\in J}
+                             |1-\lambda(p)|^2/p\right)
+\]
+for sufficiently large primes in $J$. The inequality
+follows by comparing two independent copies, since
+$n_p=0$ has probability $1-O(1/p)$ and $n_p=1$ has
+probability $\gg1/p$. If the series diverged, every
+cylinder test would give zero, a contradiction.
+\end{proof}
+
+
+% Verification worker, 2026-12-30 08:42 UTC.
+\subsection{Eliminating the finite kernel on the derivatives}
+
+On $M^{K_0}$ let $P$ denote the identity minus averaging
+over $K/K_0$. We use the following consequence of
+Lemma~\ref{lem:verobstruction}. Suppose a map $L'$ into
+$M^{K_0}$ satisfies
+\begin{equation}\label{eq:verliftintertwine}
+ \rho(T_q)L'=L'\circ m_q,\qquad
+ \rho(X(\theta)Y_1(\theta)^{-1})L'=L'\circ m_{r(\theta)}
+                       \quad(q\in D,\ \theta\in E')
+\end{equation}
+where $E'\subset E$ has positive measure and $m_d$
+acts on the domain by a group action of
+$\langle D,r(E')\rangle$. Then $PL'=0$. Indeed
+let $K_L$ be the pointwise stabilizer of the image
+in $K$, containing $K_0$. If proper, take
+$\omega\in\Omega$ representing a nontrivial character
+of $K/K_L$, by duality for $K=\widehat{\Omega/\Omega_0}$.
+For each word $d$ in the generators form the same
+word in the indicated lifts, say $(d,l)$, and set
+$\lambda(d)=l(\omega)$. Two choices differ by an
+element of $K_L$ by \eqref{eq:verliftintertwine},
+so this is a homomorphism. It is measurable along
+the good slopes by the chosen lifts and equals
+$\omega$ on $D$. Lemma~\ref{lem:verobstruction}
+would give $\omega\in\mathscr P$, contrary to its
+nontrivial restriction to $K$.
+
+The open surjection $\widetilde{\mathbb H}/K_0\to
+\mathbb H$ has a continuous section $\ell$ near one,
+taking one to one and locally multiplicative. Indeed
+take a neighbourhood whose fourth power misses all
+nonidentity elements of the finite kernel. By shrinking
+$E$ to a positive subset we can require the compact
+coordinates of the $X(\theta)$ to be close to one
+another, and likewise for $Y_1(\theta)$. Consequently
+whenever the underlying ratio of two $X$ shifts or
+two $Y_1$ shifts lies sufficiently near one in
+$\mathbb H$, its lift modulo $K_0$ is $\ell$ of
+that ratio. This follows by uniqueness in the chosen
+neighbourhood, using the product topology with the
+compact coordinate in $\widehat\Omega/K_0$.
+
+Apply the first two steps of the proof of
+Proposition~\ref{prop:liftadditive} to
+\eqref{eq:verliftclasses} on $M^{K_0}$. Use $\ell$
+for the small shifts, including the entire unit group
+outside a finite set. These are the only shift
+comparisons used up to assembly of $H$. The
+simultaneous derivative proof of
+Theorem~\ref{thm:scalarproductadditive} uses only the
+group law on classes and Borel tests on representatives.
+Here one takes a Borel lift of $\ell$ into
+$\widetilde{\mathbb H}$ for those tests. All choices
+give the same action on $M^{K_0}$, and all increments
+stay in this subspace by commutation. This gives
+$H:\mathbb A\to M^{K_0}$, with Borel representatives,
+satisfying \eqref{eq:liftlocal} and \eqref{eq:lifttail}
+with the chosen lifts.
+
+For every fixed sparse set $J$ of places, the proof
+of Section~\ref{sec:liftadditive} now gives
+\eqref{eq:verliftintertwine} for the restriction of
+$H$ to $\mathbb A_J$, with $m_d$ multiplication by
+$d_J^2$. Indeed $d_J$ is an idele there for almost
+all good ratios, and one uses the individual increments
+at the finitely many exceptional places. Hence $PH$
+vanishes on every $\mathbb A_J$ separately. Now
+\eqref{eq:verliftintertwine} holds for $PH$ on
+\emph{all} of $\mathbb A$, taking $m_d$ to multiply
+by the squares of the unit parts and to leave the
+real coordinate fixed. For each favourable slope
+the omitted places form a sparse set, and at each
+rational time we may discard the real place and the
+finitely many primes in the numerator or denominator.
+Since $P$ is idempotent, we obtain $PH=0$. Thus the
+image of $H$ is fixed by $K$.
+
+
+Now $P\xi$ is fixed by all sufficiently small lifts
+$\ell(u)$ in $\mathbb H$ by the individual and
+simultaneous increment formulas, using two favourable
+tails as before. Repeat the comparison of $D_p,E_p$
+in Lemma~\ref{lem:liftgeneration}. For every $p$ off
+a sparse set take two good slopes agreeing off $p$
+with the indicated local events. The ratio of their
+$Y_1$ shifts is a small lift of a unit and fixes
+$P\xi$. Subtracting \eqref{eq:verliftclasses} after
+applying $P$ shows that the ratio of the $X$ shifts
+also fixes $P\xi$. Removing its unit lift gives a
+lift fixing $P\xi$ of the single-place valuation
+generator at $p$.
+
+Thus some lifts of all real shifts and of all units
+congruent to one modulo a fixed integer fix $P\xi$.
+Choose an integer $b>1$ in that class avoiding the
+sparse exceptional primes as in
+Lemma~\ref{lem:liftgeneration}. Combining the lifts
+just found gives a lift of $b$ fixing $P\xi$. For
+$n=|K/K_0|$ it follows that
+$b^{2n}P\xi=\rho(T_b)^nP\xi=P\xi$, whence $P\xi=0$.
+This proves the asserted invariance.
+
+\subsection{The lift on the original space}
+
+On $M^K$ the shifts over a word act independently of
+the lift. Thus equivariance and normalization in
+Section~\ref{sec:liftadditive} apply unchanged.
+In particular $H(1)=\xi$ and
+$\rho(S_g)H(t)=H(a(g)^2 t)$ for all lifted ideles.
+
+The lifted group is the direct product of diagonal
+$D$ and $\widetilde{\mathbb H}$ by projection.
+Also $\widetilde{\mathbb H}$ is the product of a
+real line and a compact metrizable abelian group.
+Indeed the real coordinates of the $\Phi_\psi$ give
+an additive map $\psi\mapsto t_0(\psi)$ on $\Omega_0$.
+Extend it to $\Omega$ by divisibility of $\mathbb R$,
+or by adjoining one generator at a time and solving
+the first integer relation when there is one.
+Exponentiating splits off the real subgroup continuously,
+leaving the compact preimage of the units. Hence
+$\widetilde{\mathbb H}$ preserves the heights by
+the same integer-valued homomorphism argument used
+for $\mathbb H$.
+
+The proof of Theorem~\ref{thm:verinflift} applies
+on $Y$, with $\widetilde{\mathbb H}$ in place of
+$\mathbb H$ and scalar multiplication through $a(g)$.
+The homogeneous kernel assertion is valid under
+the present spectral hypothesis by \moving. The
+smoothing lemma uses precisely the product with a
+compact group just proved. This gives
+\eqref{eq:verliftcompact}, including a single bound
+over the full group and local convergence of the
+transfers at one. This proves
+Theorem~\ref{thm:verliftcover}.
+\hfill$\square$
+
+
+% Verification worker, 2026-12-30 08:44 UTC.
+\subsection{Return and escape on the cover}
+
+\begin{corollary}\label{cor:verliftcover}
+Theorem~\ref{thm:liftmain}, including the conditional
+law \eqref{eq:liftinfty}, holds for spectrum carried by
+countably many cosets of $\mathscr P$, with
+\eqref{eq:verliftcompact} in place of the second line
+of \eqref{eq:liftrep}. No ergodicity is required.
+\end{corollary}
+
+\begin{proof}
+Keep the same countable group $\Omega$ on all
+components, even when some cosets have zero spectral
+mass there. The multiplier \eqref{eq:verliftmult}
+for each lifted idele disintegrates by spectral
+calculus exactly as in Section~\ref{sec:liftescape}.
+The subgroup $\widetilde{\mathbb H}$ is the same
+second countable locally compact group throughout.
+In the component tests use a probability equivalent
+to its Haar measure. The conull subgroup and
+continuous transfer arguments apply on it, so the
+same assembly works with one measurable choice of
+representation on the largest part. The uniqueness
+argument uses that the projected idele squares span
+$\mathbb A$ over $\mathbb Q$, unchanged by surjectivity.
+
+For the oscillatory estimate keep the averages
+$k_U(y)$ on $\mathbb H$ itself. For each $a$ near one
+choose a lift $g$ in $\widetilde{\mathbb H}$ tending
+to one as $a\to1$. This is possible by openness of
+the projection, using a decreasing neighbourhood
+basis upstairs. Use $S_g,C_g$ in the change of
+variables for that $a$. The error estimates are still
+uniform in $s,t$ and tend to zero as $a\to1$, by
+\eqref{eq:verliftcompact} and continuity at one.
+After the estimate only $\psi(ra^2\Delta)$ depends
+on $a$, so one can integrate the bound without
+choosing the lifts jointly. The proof of
+\eqref{eq:liftinfty} and the compact return criterion
+now give the assertions.
+\end{proof}
+
+The cover introduces no dependence on the chosen
+countable list in the representation test. Indeed
+enlarging $\Omega$ gives a surjection of covers
+by restriction. One can first prescribe the new
+character on the sum of $\Omega$ and the enlarged
+pretentious subgroup, using compatibility on their
+intersection, then extend it by divisibility of the
+circle. The lifted action factors through the original
+cover. To see independence of coset representatives,
+$\Phi_{\chi\psi}(a)=\Phi_\chi(a)\Phi_\psi(a)$ for
+$\chi,\psi\in\mathscr P$ and $a\in\mathbb I$ follows
+from the joint limiting calculation for these three
+characters on $s/t$, then Lemma~\ref{lem:liftgeneration}.
+Thus a representation works on one cover exactly
+when it works on the other. For two arbitrary lists
+use their common enlargement.
+
+
+\end{document}

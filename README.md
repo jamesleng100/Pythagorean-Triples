@@ -7,6 +7,8 @@ See the [work log](work-log.md) for progress and the [review record](research-re
 
 **Ordinary correlations.** The [13-page note](moving-labels.pdf) gives an independent proof of the least characteristic factor in scalar mean square for either leg in a class of affine systems. It includes the [one-input seminorm](ordinary-inverse.md#moving-fourier-labels-and-a-conditional-square) and a common rational Fourier factor in every slot for both scalar problems. It permits infinitely many prime heights and countably many cosets of pretentious characters on the normalized label bundle. See the [single-file source](moving-labels.tex).
 
+**Which translations contribute.** The [31-page companion](adelic-lift.pdf) and [source](adelic-lift.tex) give a criterion for nonvanishing at some rational frequency in the same class. Theorem 1.1 and Corollary 10.3 require an adelic lift of the translation cocycle and a positive probability of returning to a compact set. See the [statement and proof outline](ordinary-inverse.md#which-translations-contribute). The ordinary inverse problem on general systems remains open.
+
 **How to use the longer draft.** The [533-page research notebook](pythagorean-triples.pdf) retains earlier special cases and alternative proofs. The finite-colour argument concludes by page 144. Pages 144–179 cover weighted scalar averages and density. Pages 180–531 principally address inverse problems for ordinary averages. The shorter proofs linked above can be read independently.
 
 The notebook also proposes a sharp density result in [Section 43](sections/density.tex). A set of upper density strictly greater than $1/3$ along any multiplicative Følner sequence must contain a Pythagorean triple. The threshold is attained by triple-free sets.
@@ -17,7 +19,10 @@ The notebook also proposes a sharp density result in [Section 43](sections/densi
 - [Three squares in arithmetic progression](squares.pdf) and [LaTeX source](squares.tex) address a separate multiplicative-density question.
 - [Pairwise independence and symmetries of limiting correlations](layouts.pdf) and [LaTeX source](layouts.tex) develop an application of the ordered arrays from work on Rokhlin's problem.
 
-**New scalar inverse theorem draft.** [Theorem 117.1](sections/scalar-return.tex) proposes a bound on a single input for arbitrary actions. If the ordinary signed scalar average has upper absolute value $\delta$ with inputs bounded by one, every input has return seminorm at least $\delta^3$ over the pretentious factor. For scalar root mean square use the factor allowing countably many cosets. See the [test and proof outline](ordinary-inverse.md#direct-bounds-for-the-scalar-integral).
+<details>
+<summary>Guide to the earlier inverse results in the long notebook</summary>
+
+**Scalar inverse theorem draft.** [Theorem 117.1](sections/scalar-return.tex) proposes a bound on a single input for arbitrary actions. If the ordinary signed scalar average has upper absolute value $\delta$ with inputs bounded by one, every input has return seminorm at least $\delta^3$ over the pretentious factor. For scalar root mean square use the factor allowing countably many cosets. See the [test and proof outline](ordinary-inverse.md#direct-bounds-for-the-scalar-integral).
 
 **Exact test for fixed affine labels.** [Theorem 128.1](sections/scalar-escape.tex) proposes an equivalence on every ergodic stationary base. An affine label contributes precisely when its translation has an adelic lift over the pretentious factor whose two sampled translations have a sum retaining positive mass on a compact set. This also gives the least sufficient factor in scalar mean square for either leg. See [the test, assumptions and proof](ordinary-inverse.md#exactly-which-affine-labels-contribute).
 
@@ -40,6 +45,8 @@ The [prime sum in Theorem 129.1](sections/scalar-separated.tex) evaluates the te
 [Theorem 122.1](sections/scalar-local-stationary.tex) extends the criterion to ergodic stationary bases for which **only the pretentious factor** has local parameters. [Theorem 123.1](sections/local-signed.tex) treats the signed question with a kernel in that local action. The [descent argument](ordinary-inverse.md#only-the-pretentious-factor-needs-local-parameters) explains the different roles of the two spectral factors.
 
 **Conditional inverse theorem draft.** [A short guide to the test on one function](ordinary-inverse.md) covers the hypotheses, statement and proof dependencies. [Theorem 101.1 and Corollary 101.2](sections/ordinary-characteristic.tex) propose a characteristic factor for the ordinary triangle for every multiplicative action. The proof is under internal review. [The guide below](#a-quadratic-characteristic-factor-for-arbitrary-actions) explains the hypotheses and the distinction from a convergence theorem.
+
+</details>
 
 The [research record](research-record/README.md) contains the original prompt, a [timeline by research role](research-record/timeline.md), a [mathematical guide](research-record/mathematical-guide.md), dated referee reports, alternative proofs and search programs.
 
