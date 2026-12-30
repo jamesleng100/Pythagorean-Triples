@@ -81,7 +81,7 @@ theorem HasModels.of_linked {s : ℕ}
   have hk : Measurable[W, inferInstance] (code c ψ order) := by
     let _ : MeasurableSpace V := W
     exact code_measurable hc hψ ho'
-  letI : MetricSpace (Code s K G) := TopologicalSpace.metrizableSpaceMetric (Code s K G)
+  let _ : MetricSpace (Code s K G) := TopologicalSpace.metrizableSpaceMetric (Code s K G)
   refine HasModels.of_generated hd hn hW hZ hπ he hmeans hs hp hb hst hpr hk
     (ratio_measurable hφ hψ' ho) hl.power (hgen.trans ?_)
   let f : V → Code s K G × Tuple s G := fun v => (code c ψ order v, ratio φ ψ order v)

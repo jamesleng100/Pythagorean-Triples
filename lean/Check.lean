@@ -107,3 +107,7 @@ run_cmd do
 #print axioms Pythagorean.Projected.lift
 #print axioms Pythagorean.partitionRegular_iff_positive
 #print axioms Pythagorean.PartitionRegular.large
+#print axioms Pythagorean.Relative.joint_code
+#print axioms Pythagorean.HasModels.of_reference
+#print axioms Pythagorean.Centered.condExp_zero
+#print axioms Pythagorean.Centered.approximate

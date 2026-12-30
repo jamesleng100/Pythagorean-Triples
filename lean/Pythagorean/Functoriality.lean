@@ -55,6 +55,7 @@ theorem WeightedLimit.factor [F.NeBot] (h : WeightedLimit S u F J)
 
 variable [IsProbabilityMeasure ν] [IsProbabilityMeasure μ]
 
+omit [IsProbabilityMeasure ν] in
 theorem Relative.PreservesLaw.means {r : ℕ} {C : Y → Fin r} {d : Fin r → Y → ℝ}
     (h : Relative.PreservesLaw ν μ π W U)
     (hp : MeasurePreserving π ν μ) (hu : Measurable[W,U] π)

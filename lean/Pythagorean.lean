@@ -32,3 +32,5 @@ import Pythagorean.Lists
 import Pythagorean.Relative
 import Pythagorean.Functoriality
 import Pythagorean.Statement
+import Pythagorean.Extension
+import Pythagorean.Centered

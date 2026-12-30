@@ -72,6 +72,7 @@ variable {X V K G : Type} [MeasurableSpace X] {μ : Measure X} {r : ℕ}
   [MeasurableSpace G] [BorelSpace G]
 
 
+set_option synthInstance.maxSize 256 in
 theorem HasModels.of_lists {s : ℕ → ℕ}
     (hd : ∀ i, Measurable (d i)) (hn : ∀ᵐ x ∂μ, ∀ i, 0 ≤ d i x)
     (hW : W ≤ Z) (hZ : Z ≤ m)
@@ -97,13 +98,17 @@ theorem HasModels.of_lists {s : ℕ → ℕ}
   have hz : Measurable (ratios φ ψ o) :=
     measurable_pi_lambda _ fun i =>
       ratio_measurable (hφ i) ((hψ i).mono (hW.trans hZ) le_rfl) (ho i)
+  have hcodes (i : ℕ) : BorelSpace (Code (s i) Unit G) := by infer_instance
+  have htop (i : ℕ) : SecondCountableTopology (Code (s i) Unit G) := by infer_instance
+  have : BorelSpace (∀ i, Code (s i) Unit G) := Pi.borelSpace
+  have : BorelSpace (Codes s K G) := Prod.borelSpace
   have hsub : Z ≤ (inferInstance : MeasurableSpace (Codes s K G × Tuples s G)).comap
       (fun v => (codes c ψ o v, ratios φ ψ o v)) := by
     refine hgen.trans ?_
     rw [assemble_eq c φ ψ o, ← MeasurableSpace.comap_comp]
     exact MeasurableSpace.comap_mono continuous_assemble.measurable.comap_le
-  letI : MetricSpace (Codes s K G) := metrizableSpaceMetric (Codes s K G)
-  letI : MetricSpace (Tuples s G) := metrizableSpaceMetric (Tuples s G)
+  let _ : MetricSpace (Codes s K G) := metrizableSpaceMetric (Codes s K G)
+  let _ : MetricSpace (Tuples s G) := metrizableSpaceMetric (Tuples s G)
   exact HasModels.of_generated hd hn hW hZ hπ he hmeans hs hp hb hst hpr hk hz
     (power_lists hl) hsub
 
