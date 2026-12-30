@@ -1,0 +1,310 @@
+\section{A scale inequality for arbitrary scalar real translations}
+\label{sec:sqdriftscales}
+
+We extend the preceding argument by allowing the test primes
+to grow. Here $g:D\to\mathbb R$ is an arbitrary additive
+homomorphism. Put
+\[
+ V(T)=\inf_{c\in\mathbb R}
+    \left(\sum_{\substack{p\le e^T\\p\in S_*}}
+                    \frac{|g(p)-c\log p|^2}{p}\right)^{1/2}.
+\]
+Keep the open sector, $W,W_i,I_i$ of
+Section~\ref{sec:sqlogdrift}. Use $\delta=10^{-4}$ throughout.
+
+\begin{theorem}\label{thm:sqdriftscales}
+If $|\Delta_g|$ is bounded on that sector, then for all
+sufficiently large $T$
+\begin{equation}\label{eq:sqdriftscales}
+         V(\delta T)\ll 1+\frac{\sqrt{\log T}}{T} V(T).
+\end{equation}
+Consequently either $g(p)=c\log p$ for every $p\in S_*$ or,
+for every $\eta<1/(2\log(1/\delta))$,
+\begin{equation}\label{eq:sqdriftgrowth}
+                   V(T)\ge\exp(\eta(\log T)^2)
+                           \qquad(T\text{ sufficiently large}).
+\end{equation}
+In particular the scalar recurrence conclusion of
+Corollary~\ref{cor:sqlogdrift} holds if, along any unbounded
+sequence of cutoffs,
+\[
+      \log(2+V(T))=o((\log T)^2).
+\]
+This includes arbitrary fixed polynomial growth in $\log p$
+for $g(p)$ on $S_*$.
+\end{theorem}
+
+The test of the previous section sees a sliding sum over the
+largest primes of one form. A second test using a signed
+average controls the derivative of this sum. This is useful
+when no bounds for the individual large-prime values of $g$
+are available.
+
+\subsection{A uniform version of the prime-element estimate}
+
+For a finite set $\mathcal P\subset S_j$ of primes at most
+$e^{\delta T}$ use the test $H$ and the norm $\|h\|_*$ of
+Section~\ref{sec:sqlogdrift}. Put $X=e^t=N^2$ with
+$T/2<t<T$. For dyadic $1\le K\le e^{6\delta T}$ let
+$R=N/\sqrt K$. If $i\ne j$, using generators for $Q_i$,
+we claim
+\begin{equation}\label{eq:sqdriftuniform}
+  R^{-2}\sum_{\substack{R^2/2<q\le R^2\\q\in S_i}}
+       \sum_{\pi\mid q}(\log q)
+    \left|K^{-1}\sum_w W_i(M_\pi w/N)H(M_\pi w)\right|^2
+        \ll K^{-1/2}\|h\|_*^2 .
+\end{equation}
+The estimate is uniform over the allowed sets and coefficients.
+
+To prove this, majorize the angular region by a fixed
+nonnegative smooth cutoff in the coordinates $y=\pi/R$,
+equal to one on all the chosen generators after scaling
+and supported on a compact set where the multiplication
+matrices are invertible. Extend the sum to all integral
+elements $\pi$ using the upper sieve of
+Lemma~\ref{lem:sqlogprimes}, now without excluding any test
+primes from the available split primes. Replace $\log q$
+by $2\log R$. In the term of the inner sum for a test prime
+$p$, set that term to zero whenever $\pi\bmod p$ is not
+a unit. This does not change the original sum, since the
+primes $q$ there exceed all test primes.
+
+In the independent residue model condition on all marks
+of the upper sieve and on which test coordinates are
+units. On the unit coordinates the residue classes are
+then independent uniform units, and the other test terms
+are zero. For fixed archimedean $y$ the estimate
+\eqref{eq:sqlogline} with weight
+$W_i(M_y w/\sqrt K)$ therefore bounds the conditional
+second moment by $O(K^{-1/2}\|h\|_*^2)$, uniformly in the
+conditioning. The sieve upper weight is nonnegative,
+depends only on the marks and has expectation
+$O(1/\log R)$. Integrating over the fixed compact set
+and multiplying by $2\log R$ gives the proposed bound
+in the model.
+
+To compare with the lattice, expand the sieve over
+$d\le R^{1/4}$ as before and expand the square over pairs
+$p,p'$ of test primes. The joint residue condition uses
+a modulus at most $dpp'$, even in the case of overlap.
+For each residue the archimedean test, before multiplication
+by the coefficients, has bounded $C^1$ norm and fixed
+compact support. Indeed there are $O(K)$ summands over
+$w$ with $|w|\ll\sqrt K$, and division by $K$ absorbs
+their number also after differentiation in $y$. Thus the
+normalized grid error summed over residues is $O(dpp'/R)$.
+Using
+$\sum_p p|h_p|\ll e^{2\delta T}\|h\|_*$ by
+Cauchy--Schwarz, the total comparison cost is
+\[
+              O\big((\log R)R^{-1/2}e^{4\delta T}\|h\|_*^2\big).
+\]
+Since $R\ge e^{T/5}$ this is absorbed in
+\eqref{eq:sqdriftuniform}.
+
+\subsection{A signed scale average}
+
+Write $V=V(T)$, let $c_T$ be the minimizing coefficient,
+and put
+\[
+        G(p)=g(p)-c_T\log p\quad(p\in S_*),
+        \qquad G(p)=0\quad(p\notin S_*).
+\]
+Extend $G$ additively. By considering $p=7$ we have
+$|c_T|\ll_g 1+V$. For $j=1,3$ use the test primes
+$\mathcal P=S_j\cap[1,e^{\delta T}]$.
+Let $\psi\in C_c^\infty(1/2,1)$ be any fixed real
+function, allowing both signs. Write $m_\psi=\int\psi$,
+$D_T=1+V\sqrt{\log T}/T$, and
+\[
+   F_\psi(x)=\sum_{\substack{q\le e^T\\q\in S_j}}
+       \frac{G(q)}q\int_{\log q}^{\log q+x}
+                            \psi(t/T)\,\frac{dt}{T}
+             \quad(0\le x\le\delta T).
+\]
+The symbol $t$ in scale integrals denotes $\log X$. Define
+\[
+ \kappa_{j,p}=\frac{p}{2 I_j}\sum_i I_i
+       \operatorname{Cov}_{p}
+              ({\bf1}_{p\mid Q_j},v_p(Q_i)),
+\]
+where the covariance is taken on Haar probability on
+$\mathbb Z_p^2$. We claim
+\begin{equation}\label{eq:sqdriftweighted}
+ \left|\sum_{p\in\mathcal P}\frac{h_p}{p}
+   \left(m_\psi\kappa_{j,p}G(p)-p\omega_p F_\psi(\log p)\right)
+ \right|\ll_{\psi,g}D_T\|h\|_* .
+\end{equation}
+In fact the covariance for $i=j$ is $2(p-1)/p^2$,
+while for $i\ne j$ it is $-2/p^2$ at split primes of
+$Q_i$ and $2(p-1)/(p^2(p+1))$ at inert primes. For the
+latter two computations the valuation has expectation
+$2/(p-1)$ or $2/(p^2-1)$ respectively, and simultaneous
+divisibility requires both inputs to be divisible by $p$,
+increasing that expectation by two on conditioning.
+Using $\sum I_i=0$, $I_3=-2$ and $I_1>1$ we obtain
+\begin{align*}
+      \kappa_{j,p}&=1 &&(p\equiv1\bmod8),\\
+      \kappa_{1,p}&=1-4/((p+1)I_1) &&(p\equiv7\bmod8),\\
+      \kappa_{3,p}&=1-2/(p+1) &&(p\equiv5\bmod8).
+\end{align*}
+In particular $\kappa_{j,p}\ge1/2$ and
+$\kappa_{j,p}=1+O(1/p)$.
+
+For \eqref{eq:sqdriftweighted}, integrate the test of
+$\Delta_G$ under $W$ against $\psi(t/T)\,dt/T$.
+The test of $\Delta_g$ costs $O_\psi(\|h\|_*)$ by the
+boundedness hypothesis and the uniform second moment
+of $H$. Indeed the grid error when expanding $H^2$ is
+$O(N^{-1}(\sum_p p|h_p|)^2)$ and
+$\sum_p p|h_p|\ll e^{2\delta T}\|h\|_*$. The smooth
+function $\Delta_{\log}$ has test
+$O(N^{-1}\sum_p p|h_p|)$ since each term has residue
+mean zero. Thus the cost of subtracting $c_T\Delta_{\log}$
+is exponentially small times $(1+V)\|h\|_*$.
+
+Expand $G(Q_i)$ by valuations. For primes $q\le e^{3\delta T}$
+retain powers $q^a\le e^{6\delta T}$. The tails for each $q$
+are $O(T e^{-6\delta T})$ in mean by the norm lattice
+bound, and likewise in the residue model. Here
+$\sum_{q\le e^{3\delta T}}|G(q)|\ll e^{3\delta T}V$
+and $\|H\|_\infty\ll e^{\delta T}\|h\|_*$. The grid
+error for each pair of divisibility tests, before
+multiplication by $G(q)h_p$, is $O(pq^a/N)$ and there
+are $O(T)$ exponents for each $q$. Thus all comparison
+and truncation errors are exponentially small times
+$V\|h\|_*$. Only $q=p$ remains in the model, giving
+\[
+        2 I_j m_\psi \sum_p h_p\kappa_{j,p}G(p)/p .
+\]
+
+For $q>e^{3\delta T}$ the powers of order at least two,
+the inert primes and the intersections of the two split
+lattices cost
+\[
+      O\left(\|H\|_\infty
+           \sum_{e^{3\delta T}<q\le e^T}|G(q)|/q^2\right)
+               \ll e^{-2\delta T}V\|h\|_* .
+\]
+For the two split lattices use the dyadic blocks and
+$Z_\pi$ of the preceding section. When $K>e^{6\delta T}$
+we have
+$|Z_\pi|\ll K^{-1/2}\sum_p p|h_p|$, by residue averaging
+each test term separately. Since
+$\sum_{q\le e^T}|G(q)|/q\ll V\sqrt{\log T}$, these
+blocks too are negligible.
+
+For $K\le e^{6\delta T}$ define
+\[
+ B_K(t)=\left(\sum_{X/(2K)<q\le X/K}
+                      \frac{|G(q)|^2}{q\log q}\right)^{1/2}.
+\]
+The sum of $|G(q)|/q$ on this block is $O(B_K(t))$
+by Cauchy--Schwarz and the prime counting bound.
+Furthermore
+\[
+       \int_{T/2}^T B_K(t)|\psi(t/T)|\,\frac{dt}T
+                                           \ll_\psi V/T.
+\]
+Indeed each $q$ occurs over a range of length at most
+$\log2$ and $\log q\ge T/3$, so this follows by first
+integrating $B_K(t)^2$. For $i\ne j$ the block contribution
+is $O(K^{-1/4}B_K(t)\|h\|_*)$ by
+\eqref{eq:sqdriftuniform} and Cauchy--Schwarz, summable
+after integration with total $O_\psi(V\|h\|_*/T)$.
+
+For $i=j$, use the same-form lattice discrepancies of
+Section~\ref{sec:sqlogdrift}. For each $p$, after
+integration the errors before multiplication by $h_p$
+are bounded by a constant times
+\[
+    \frac VT\left(
+          \sum_{K\ge p/C}\left(\frac1K+\frac1{\sqrt{pK}}\right)
+                +\sum_{K<p/C}\frac1{p\sqrt K}\right)
+                \ll V/(pT).
+\]
+Replacing the cutoff $K<p/C$ by $q>X/p$ costs another
+$O_\psi(V/(pT))$ by the same bound for $B_K$. The latter
+range lies in the blocks under consideration. The main
+term after integration is therefore
+$-2 I_j\sum_p h_p\omega_p F_\psi(\log p)$.
+Since $\sum_p |h_p|/p\ll\sqrt{\log T}\|h\|_*$, the
+accumulated cost is $O_\psi(D_T\|h\|_*)$. Combining the
+estimates and dividing by $2I_j$ proves
+\eqref{eq:sqdriftweighted}.
+
+\subsection{Proof of Theorem~\ref{thm:sqdriftscales}}
+
+Fix $\psi$ with $m_\psi=1$ and write $F=F_\psi$. Only
+$q\ge e^{T/3}$ enter the integrals in its definition.
+On these primes up to $e^T$ the sum of $|G(q)|/q$ is
+$O(V)$ by Cauchy--Schwarz. Hence $F(0)=0$ and
+\[
+                 \|F^{(k)}\|_\infty\ll V/T^k
+                         \quad(k=1,2).
+\]
+Apply \eqref{eq:sqdriftweighted} with $\psi'$ in place
+of $\psi$. Its integral vanishes and
+$F_{\psi'}(x)=T(F'(x)-F'(0))$. Duality and
+$p\omega_p\ge1$ give
+\begin{equation}\label{eq:sqdriftslope}
+       \sum_{p\in\mathcal P}
+       \frac{|F'(\log p)-F'(0)|^2}{p}\ll D_T^2/T^2.
+\end{equation}
+It follows that
+\[
+              |F(x)-xF'(0)|\ll(1+x)D_T/T
+                         \quad(0\le x\le\delta T).
+\]
+Indeed on each full interval $[k,k+1]$ in this range
+for integers $k$ sufficiently large, the reciprocal
+sum of test primes with logarithms there is $\gg1/k$
+by the prime number theorem in progressions modulo eight.
+If $b_k$ is the corresponding partial sum in
+\eqref{eq:sqdriftslope}, then $|F'(y)-F'(0)|$ on this
+interval is $O(\sqrt{k b_k}+V/T^2)$, using the bound
+for $F''$. The same estimate extends one unit beyond
+the interval for the final incomplete block. The
+initial bounded range costs $O(V/T^2)$ by the same
+second derivative bound. Integrating and summing by
+Cauchy--Schwarz proves the assertion since
+$V/T^2\ll D_T/T$.
+
+Apply \eqref{eq:sqdriftweighted} now with $\psi$. Since
+$p\omega_p/\kappa_{j,p}=2+O(1/p)$ and
+$|F(x)|\ll x V/T$, duality gives
+\[
+       \left(\sum_{p\in\mathcal P}
+            \frac{|G(p)-2F'(0)\log p|^2}{p}\right)^{1/2}
+                    \ll D_T .
+\]
+Here the error with $1/p$ is square summable in the
+indicated norm at cost $O(V/T)$, and the error from
+linearization at zero costs $O(D_T)$ since
+$\sum_{p\le e^{\delta T}}(1+\log p)^2/p\ll T^2$.
+The slopes $2F'(0)$ for $j=1,3$ differ by $O(D_T/T)$,
+by restriction to their common primes $1\bmod8$ where
+$\sum (\log p)^2/p\gg T^2$. Taking either slope on
+the union and adding back $c_T$ proves
+\eqref{eq:sqdriftscales}.
+
+If $V(T)$ is bounded, a convergent subsequence of $c_T$
+gives $c$ with $\sum_{p\in S_*}|g(p)-c\log p|^2/p<\infty$.
+Thus \eqref{eq:sqlogdyadic} holds, and
+Theorem~\ref{thm:sqlogdrift} gives the logarithmic
+conclusion. Otherwise $V(T)$ tends monotonically to
+infinity. For $T$ above a fixed threshold,
+\eqref{eq:sqdriftscales} gives
+\[
+                V(T)\ge \frac{T}{C\sqrt{\log T}}V(\delta T)
+\]
+with a fixed $C$. Iterating until the scale is bounded
+and taking logarithms yields
+\[
+       \log V(T)\ge
+           \frac{(\log T)^2}{2\log(1/\delta)}
+                        -O((\log T)\log\log T).
+\]
+This proves \eqref{eq:sqdriftgrowth}. The recurrence
+claim follows from the two alternatives for $\Delta_g$
+in the proof of Corollary~\ref{cor:sqlogdrift}.

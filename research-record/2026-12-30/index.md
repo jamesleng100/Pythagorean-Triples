@@ -1,6 +1,6 @@
 # Files saved on 2026-12-30 UTC
 
-The 183 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
+The 186 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
 Each directory identifies the research role. The two retrospective notes concern the previous day.
 
 ## 02:00 UTC
@@ -189,7 +189,6 @@ Each directory identifies the research role. The two retrospective notes concern
 | 05:56:01 | [`lead/scalar-infinite.tex`](lead/scalar-infinite.tex) | 9127 |
 | 05:56:54 | [`verification/64-counting-extension.md`](verification/64-counting-extension.md) | 11026 |
 | 05:59:41 | [`lead/scalar-tower.tex`](lead/scalar-tower.tex) | 12437 |
-| 05:59:41 | [`simplification/README.md`](simplification/README.md) | 16831 |
 
 ## 06:00 UTC
 
@@ -210,4 +209,8 @@ Each directory identifies the research role. The two retrospective notes concern
 | 06:16:03 | [`lead/scalar-example.tex`](lead/scalar-example.tex) | 4768 |
 | 06:17:31 | [`verification/71-free-base-cocycles.tex`](verification/71-free-base-cocycles.tex) | 5216 |
 | 06:18:13 | [`verification/72-scalar-affine-audit.md`](verification/72-scalar-affine-audit.md) | 7390 |
+| 06:23:26 | [`simplification/squares-drift-scales.tex`](simplification/squares-drift-scales.tex) | 12066 |
+| 06:24:08 | [`simplification/README.md`](simplification/README.md) | 18267 |
+| 06:24:25 | [`verification/73-quadratic-supports.tex`](verification/73-quadratic-supports.tex) | 6832 |
+| 06:25:44 | [`verification/74-drift-scales.md`](verification/74-drift-scales.md) | 5799 |
 

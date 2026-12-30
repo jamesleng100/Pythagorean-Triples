@@ -215,6 +215,8 @@ The [separate note](squares.pdf) asks whether positive upper density along a mul
 - [Theorems 19.1](squares/height-application.tex) and [21.1](squares/height-product-application.tex) give recurrence on suspensions of shifts under compactness of the normalized affine translations on sparse auxiliary primes. In the second result the base maps at those primes must approach the identity strongly.
 - [Theorem 22.1](squares/compact-triangle.tex) treats simultaneous compact conditions on $xy/z^2$ that reduce to one sign on the endpoint primes in suitable sparse blocks, after subtracting a continuous homomorphism. It leaves general simultaneous congruences open.
 - [Theorem 23.1 and Corollary 23.3](squares/log-drift.tex) allow scalar real translations with logarithmic growth in quadratic mean on the relevant primes. Under this growth assumption, a bounded displacement on an open sector forces a constant multiple of the logarithm on those primes.
+- [Theorem 24.1](squares/drift-scales.tex) allows any fixed power of $\log p$ and some faster growth. The main estimate compares the distance from logarithms at two different prime cutoffs. It uses divisibility tests on a growing set of primes.
+- [Proposition 25.1](squares/quadratic-supports.tex) prescribes a quadratic residue condition at all endpoint primes and independently another one at all middle primes. A variant confines the endpoint primes to those at which 2, 3 and 5 are squares and the middle primes to those at which $-1$ and 3 are squares. The three terms have bounded total prime multiplicity.
 
 ## Commuting transformations
 
