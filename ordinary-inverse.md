@@ -246,3 +246,24 @@ Each contributing translation is cohomologous to $\pi(W_q)$, where $W$ is a cont
 
 The proof first assembles the additive derivatives on two overlapping products and the finitely many missing places. A typical slope ratio is an idele on any fixed $J$ as above. The equivariance of the derivative on that subset extends to almost every Euler parameter by nonsingular ergodicity. To treat one prescribed idele, express it as the difference of two sums of three ratios with rational corrections. Outside a set with finite reciprocal sum all six ratios are units. On the exceptional set use the result already proved for every such set. This permits a single continuous additive lift over the adeles.
 
+
+## Exactly which affine labels contribute
+
+[Theorem 128.1](sections/scalar-escape.tex) proposes a necessary and sufficient condition for the occurrence of a **single fixed Fourier label** in the affine model over an arbitrary ergodic stationary base $B$. It applies on the ordinary triangle and on fixed grids and sectors of positive asymptotic density. Use a fixed choice of sampling throughout.
+
+1. The translation in that label must be cohomologous on $B$ to $\pi(W_q)$ on $A=\mathcal P(B)$, with $W$ a continuous adelic cocycle in probability as in [Section 127](sections/scalar-adeles.tex).
+2. Set $s=P_1/P_3$, $t=P_2/P_3$ and sample $u$ from the law of $A$ independently of $m,n$. For some fixed compact set $K$ in the adeles one must have
+   $$
+     \limsup_N\Pr_{m,n,u}\big(W_s(u)+W_t(u)\in K\big)>0.
+   $$
+
+Both conditions together are equivalent to the existence of bounded coefficients in the three matched modes with nonvanishing scalar mean square. They are also equivalent to the existence of coefficients with a nonvanishing signed average, using an upper limit in absolute value. Different choices of $W$ give the same answer. Their displacements differ by a sum of three terms with fixed marginal laws.
+
+For the proof, average over small common real and prime-unit shifts of the base. Their effect on the displacement $y=W_s+W_t$ is multiplication by $a^2$ up to a uniformly small error in probability. The resulting transform of the phase tends to zero as $y$ escapes every compact set, by a real integral and local quadratic sums. Use the one-point compactification of the adeles in the limiting distribution. On the part that stays finite, $y$ is a function of the three base points. Two conditionally independent copies would differ by a variable whose law is invariant by every square dilation. Each coordinate has a contracting rational dilation, so this difference is zero. Positive mass on this graph can be detected by fixed products of bounded functions on the three states.
+
+Let $\mathcal V_*$ be the set of labels passing the test. In either leg, an individual input gives vanishing scalar mean square against **every** pair of partners if and only if all its corrected coefficients in $\mathcal V_*$ have zero projection to $\mathcal H(B)$. The least sufficient factor for either leg is therefore
+$$
+   \mathcal H(B)\vee\widehat{\operatorname{span}_{\mathbb Q}\mathcal V_*}.
+$$
+The proof uses the fact that, in almost every limiting law obtained by retaining the sample, each of the two leg states on $\mathcal H(B)$ determines the other. The rational span appears when generating a factor. We have not assumed the set of labels passing the test is closed under addition. [Corollary 128.2](sections/scalar-escape.tex) gives the separate cancellation tests for the hypotenuse and for individual inputs in the signed problem. The general scalar question with arbitrary moving labels remains open in this account.
+

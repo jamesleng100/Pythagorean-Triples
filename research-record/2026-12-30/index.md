@@ -1,6 +1,6 @@
 # Files saved on 2026-12-30 UTC
 
-The 223 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
+The 227 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
 Each directory identifies the research role. The two retrospective notes concern the previous day.
 
 ## 02:00 UTC
@@ -236,7 +236,6 @@ Each directory identifies the research role. The two retrospective notes concern
 | 06:54:17 | [`simplification/squares-height-bridge.tex`](simplification/squares-height-bridge.tex) | 16431 |
 | 06:55:45 | [`simplification/squares-height-bridge-application.tex`](simplification/squares-height-bridge-application.tex) | 5532 |
 | 06:56:01 | [`lead/torsion-plan.md`](lead/torsion-plan.md) | 9888 |
-| 06:56:51 | [`simplification/README.md`](simplification/README.md) | 21276 |
 | 06:59:11 | [`verification/87-torsion-plan-audit.md`](verification/87-torsion-plan-audit.md) | 8159 |
 
 ## 07:00 UTC
@@ -254,5 +253,10 @@ Each directory identifies the research role. The two retrospective notes concern
 | 07:10:58 | [`verification/92-height-bridge-audit.md`](verification/92-height-bridge-audit.md) | 7593 |
 | 07:11:36 | [`lead/scalar-adeles.tex`](lead/scalar-adeles.tex) | 14684 |
 | 07:12:50 | [`simplification/squares-height-local-samples.tex`](simplification/squares-height-local-samples.tex) | 11266 |
-| 07:13:24 | [`simplification/squares-height-local-inverse.tex`](simplification/squares-height-local-inverse.tex) | 4344 |
+| 07:14:33 | [`simplification/squares-height-local-inverse.tex`](simplification/squares-height-local-inverse.tex) | 13162 |
+| 07:15:35 | [`verification/94-moving-finite.tex`](verification/94-moving-finite.tex) | 13119 |
+| 07:15:46 | [`simplification/squares-height-local-application.tex`](simplification/squares-height-local-application.tex) | 10621 |
+| 07:16:14 | [`simplification/README.md`](simplification/README.md) | 22706 |
+| 07:16:33 | [`lead/scalar-escape.tex`](lead/scalar-escape.tex) | 18064 |
+| 07:17:36 | [`verification/95-moving-local.tex`](verification/95-moving-local.tex) | 13278 |
 
