@@ -9,240 +9,157 @@ Consequently $(C_{a,p}(w))_{p\in F}$ is adelic almost surely.
 
 The difficulty is that a coordinatewise identity such as
 \eqref{eq:sigamma} allows a different constant at every prime.
-We first separate the dependence on other primes and then
-handle a possible dependence on the same prime.
+We approximate all the unit components by homomorphisms on
+compact sets and then redraw the local slopes simultaneously.
 
-\subsection*{Disjoint prime sets}
+\subsection*{Approximating the homomorphism on compact windows}
 
-For $T$ a set of primes, let $U_T$ be the subgroup of $\mathbb H$
-supported on the units at $T$, with real component one. For
-$P\subseteq F$ write $\mathbf1_P\gamma$ for projection to $P$,
-extended by zero.
+Identify the real coordinate of $\mathbb H$ additively by the logarithm,
+and write $U=\prod_\ell\Z_\ell^\times$. Give
+$Q_r=[-r,r]\times U$ normalized Haar restriction.
+For $p\in F$ reduce $\gamma_p$ in
+$M_{p,w}=\Q_p/p^{-2h_p(w)}\Z_p$ and call the resulting map $f_{p,w}$.
 
-\begin{lemma}\label{lem:sidisjoint}
-For disjoint $P,T$ one has
-$\mathbf1_P\gamma(a)\in\mathcal I$ for every $a\in U_T$.
-The real subgroup alone also has image zero modulo $\mathcal I$.
-\end{lemma}
-\begin{proof}
-For the random slope record the set $I$ of primes above $19$
-where both legs are units. Conditional on $I$ the coordinates
-there are independent, with the individual laws conditioned on
-two units. This can be seen by drawing the independent indicators
-first. For large $p$ the chance of omission is $O(1/p)$.
-Restrict the reference measure to a finite-measure part with
-positive probability of good slopes. There is a positive
-probability set of $I$ for which goodness has positive conditional
-probability.
+For almost every $w$ the failure probability of
+$f(ab)=f(a)+f(b)$ on $Q_{10}^2$, with $f=f_{p,w}$, tends to zero
+as $p$ increases, by \eqref{eq:sihom}, Fubini and bounded convergence.
+For every $a\in Q_1$ the difference $f(ab)-f(b)$ for random $b\in Q_2$
+then has a unique majority value $J(a)$ of probability $1-o(1)$,
+uniformly in $a$. Indeed, take independent $b,b'\in Q_2$ and use the
+two tests at $(ab,b^{-1}b')$ and $(b,b^{-1}b')$. Their laws are
+dominated by a constant times the law on $Q_{10}^2$ by Haar invariance.
+These tests give agreement of the two differences with probability
+$1-o(1)$, bounding the largest atom below by the same quantity.
 
-Fix a typical such $I$. Treat first the target $P'=P\cap I$
-and sources $T'=T\cap I$. With the remaining slopes and the
-reference triple shared, draw three independent rows of the
-$P'$ coordinates and two independent columns of the $T'$
-coordinates. Use their six combinations. There is positive
-probability all six are good. Indeed in a product space any set
-of positive product measure contains such rectangles with
-positive probability, by Jensen's inequality first in the
-rows then in the columns, applied conditionally here.
-At every sufficiently large target prime at least two of the
-three squared $s_p$ residues differ almost surely. The chance
-of three agreeing is $O(1/p^2)$ since a given square has at
-most four preimages under the slope map modulo $p$, with
-$p-O(1)$ projective residues available.
-
-For each row apply \eqref{eq:sislope} to its two columns.
-The unit ratios $a,b\in U_{T'}$ are identical for all rows.
-At the target primes the first term vanishes. Two of the
-remaining linear equations have determinant a unit because
-$t_p^2=1-s_p^2$. Consequently, with positive probability in
-the columns, both $\mathbf1_{P'}\gamma(a)$ and
-$\mathbf1_{P'}\gamma(b)$ lie in $\mathcal I$. To justify the
-last inference, fix the rows and columns first. For almost
-every successful choice with positive conditional mass the
-eventual integrality holds on a positive-measure set of $w$
-by domination of its marginal. Ergodicity in the definition of
-$\mathcal I$ suffices. The case of finitely many target primes
-is automatic.
-
-The Borel subgroup of $U_{T'}$ mapping to zero on $P'$ modulo
-$\mathcal I$ therefore contains with positive probability the
-quotient $a/b$ of the two leg ratios. Three independent copies
-of a leg ratio on these coordinates have product law absolutely
-continuous with respect to Haar by \adelic, Section 2.
-For clarity, at two-unit primes the ratio has uniform higher
-digits and its nontrivial residue Fourier coefficients are
-$O(p^{-1/2})$ by the two Jacobi sums there. The triple product
-density has squared $L^2$ norm $1+O(p^{-2})$ by Parseval, which
-is summable in excess of one across the prime product.
-The same absolute continuity holds for a product of three
-independent quotients. Hence the subgroup has positive Haar
-measure and is open. It has finite index by compactness, so is
-the whole group by torsion-freeness of the quotient in
-\eqref{eq:sihom}.
-
-The argument also works for a single source place, including the
-real place, with all other coordinates except the target rows
-fixed. At a prime keep the two leg valuations fixed by conditioning
-on their countable values. The two-column quotient of ratios has
-an absolutely continuous law on the corresponding unit group
-since the local ratio map has nonzero derivative off a finite set.
-At the real place use connectedness after obtaining an open
-subgroup. This gives the same assertion on $P'$ for each fixed
-source outside $P$ and for the real place. Only countably many
-such arguments are needed.
-
-Choose three independent typical favourable sets $I$. Almost
-surely each sufficiently large prime belongs to at least two of
-them, by summability of the probabilities of double omission,
-also after conditioning on the positive probability event.
-Partition the source and target primes according to membership
-in these three sets. Any two membership patterns of size at least
-two have a common index. Applying the conclusion in that set and
-using \eqref{eq:sihom} gives the claim for the tails. The finite
-source exceptions follow from the single-place assertion and
-finite target exceptions have no effect. For the real subgroup
-use $P=F$.
-\end{proof}
-
-\subsection*{Localizing the homomorphism}
-
-Put $U=\prod_p\Z_p^\times$. Let
-$f_{p,w}(a)$ be the reduction of $\gamma_p(a)$ in the discrete
-group $M_{p,w}=\Q_p/p^{-2h_p(w)}\Z_p$. Use the fixed Borel
-representatives already chosen.
-
-\begin{lemma}\label{lem:silocalhom}
-There are continuous homomorphisms $J_{p,w}:\Z_p^\times\to M_{p,w}$,
-chosen measurably and depending on $w$ only through $h_p(w)$,
-such that for each fixed $a\in U$, almost surely in $w$,
+For $a,c,ac\in Q_1$ use $b\in Q_1$ and add the differences at
+$(a,cb)$ and $(c,b)$ to get $J(ac)=J(a)+J(c)$. The three majority
+events have positive intersection since the laws of $b,cb$ are
+dominated by twice the law on $Q_2$. Thus $J$ is a Borel local
+homomorphism. It is continuous at the identity by taking the
+difference set of a positive-measure fibre in $Q_{1/2}$.
+Its real restriction vanishes by subdivision of intervals.
+It therefore gives a continuous homomorphism
 \[
-                       f_{p,w}(a)=J_{p,w}(a_p)
-                    \qquad\text{for all sufficiently large }p\in F .
+                   J_{p,w}:U\longrightarrow M_{p,w}.
 \]
-\end{lemma}
-\begin{proof}
-For each pair $(p,h_p(w))$ the following construction uses just
-the displayed reduction $f=f_{p,w}$. By \eqref{eq:sihom} and
-Fubini, for almost every $w$ the failure probabilities
-$\epsilon=\Prb_{a,b}\{f(ab)\ne f(a)+f(b)\}$ under independent
-Haar inputs go to zero as $p$ increases. Use zero when
-$\epsilon\ge1/10$. Otherwise for each $a$ let $J(a)$ be the most
-frequent value of $f(ab)-f(b)$ over Haar $b$. It has probability
-at least $1-2\epsilon$. Indeed compare the values at $b$ and
-$bd$ for independent $b,d$, using additivity with $d$ at $ab$
-and at $b$. The two arguments $b,bd$ are independent. The
-collision probability is thus at least $1-2\epsilon$, so the
-largest atom has at least that mass. Adding two differences
-with a shared intermediate point and using the union bound
-gives $J(ac)=J(a)+J(c)$ for every $a,c$. This Borel homomorphism
-is continuous by automatic continuity.
+Use zero if the initial failure probability exceeds a fixed
+sufficiently small threshold. This construction depends on $w$
+only through $h_p(w)$, and is measurable by counting atoms.
 
-Write $J^*_{p,w}$ for these homomorphisms on $U$. For every fixed
-$a$, almost surely in $w$ we have $J^*_{p,w}(a)=f_{p,w}(a)$
-eventually. Indeed \eqref{eq:sihom} holds for the pair $(a,b)$
-for every $b$. After reduction the error is eventually zero
-almost surely over $w,b$. Fubini and dominated convergence in
-$b$ therefore give the required majority for large $p$.
-
-Partition the primes randomly into two parts by independent
-fair choices, and take a Haar unit on the first part, extended
-by ones. By Lemma~\ref{lem:sidisjoint} and the preceding
-agreement, almost surely $J^*_{p,w}$ vanishes on this input at
-all sufficiently large primes of the second part in $F$.
-Fix a typical $w$. If for infinitely many $p$ the homomorphism
-depends nontrivially on some prime other than $p$, choose one
-such prime for each. This is possible by continuity and density
-of the finite products. With probability $1/4$ the other prime
-is in the first part and $p$ is in the second. Given that
-partition the probability of a nonzero value is at least
-$1/2$ by Haar measure. This contradicts convergence of the
-individual failure probabilities to zero. Restricting $J^*_{p,w}$
-to the $p$-coordinate therefore gives the lemma.
-\end{proof}
-
-\subsection*{The same prime}
-
-We use one finite field estimate. For a prime $p$ write
+For each fixed $a\in Q_1$, \eqref{eq:sihom} gives
+$f_{p,w}(ab)-f_{p,w}(b)=f_{p,w}(a)$ eventually for almost every
+$(w,b)$. Taking the majority over $b$ by bounded convergence gives
 \[
-   L_p(X)=\sum_{i=1}^{p-1}\frac{X^i}i
-        \equiv\frac{1-X^p-(1-X)^p}{p}\pmod p ,
+        f_{p,w}(a)=J_{p,w}(a_{\rm fin})
+                  \quad\text{eventually for a.e. }w .
 \]
-using the integral polynomial before reduction for odd $p$.
-The number of $x\in\mathbb F_p$ with $L_p(x)=b$ is $O(p^{2/3})$
-uniformly in $b$ by the Mit'kin--Heath-Brown estimate
-(\href{https://people.math.ethz.ch/~kowalski/exponential-sums-elementary.pdf\#page=85}{Kowalski,
-Theorem 6.6}). If $x=s_p^2\bmod p$ from the two-unit slope
-law, every atom has mass $O(1/p)$ and the law is symmetric
-under $x\mapsto1-x$ by symmetry of the two coordinates of
-the unit circle over $\mathbb F_p$. The parametrization gives
-all pairs of nonzero residues on that circle exactly once.
-Consequently, uniformly in the affine function,
+The same holds for each $a\in\mathbb H$ by finite subdivision
+of its real coordinate and \eqref{eq:sihom}.
+
+\subsection*{A finite logarithm estimate}
+
+Uniformly in $A,B\in\mathbb F_p$, the equation
 \begin{equation}\label{eq:silog}
-       \Prb\{L_p(x)=A x+B\}\le 1/2+o(1).
+   L_p(x)=A x+B,\qquad
+   L_p(X)=\sum_{i=1}^{p-1}\frac{X^i}{i}
+      \equiv\frac{1-X^p-(1-X)^p}{p}\pmod p
 \end{equation}
-Indeed for $A\ne0$ use the symmetry of $L_p$ and the fact that
-a nonconstant affine function agrees with its reflection at
-at most one point. For $A=0$ use the cited bound.
+has $o(p)$ solutions. Here the last polynomial is divided in
+$\Z[X]$ before reduction for odd $p$.
+
+For completeness use the following elementary multiplicity argument.
+Fix an integer $R>1$, then a sufficiently large $L$ depending on $R$,
+and let $D_0=RL$. Choose a nonzero polynomial $P(X,Y,Z)$ of degree
+less than $L$ in each variable such that for $0\le j<D_0$,
+\[
+   (\mathcal D^jP)(X,X,AX+B)=0,\qquad
+   \mathcal D=X(1-X)\partial_X+(X-Y)\partial_Z.
+\]
+There are at most $D_0(3L+D_0)$ linear constraints on $L^3$ coefficients.
+The polynomial $P(X,X^p,L_p(X))$ is nonzero for sufficiently large $p$.
+In fact the polynomials $X^i L_p(X)^k$, $0\le i,k<L$, are independent
+modulo $X^p$. The corresponding series $X^i(-\log(1-X))^k$
+are linearly independent in characteristic zero by the infinitely
+many branches of the logarithm under continuation around $1$.
+A fixed nonzero rational minor of their Taylor coefficients remains
+nonzero for all sufficiently large primes. Taking the first nonzero
+coefficient of $P$ in powers of $Y$ proves the assertion.
+
+Now $X(1-X)L_p'(X)=X-X^p$, so $\mathcal D$ induces the derivative
+$X(1-X)\,d/dX$ after substitution. Each solution off $0,1$ is a root
+of multiplicity at least $D_0$ when $p>D_0$. The degree is at most $2Lp$.
+The bound $2+2p/R$ proves the claim by letting $R$ increase.
 
 \begin{proof}[Proof of Theorem~\ref{thm:siunit}]
-It suffices to show that almost surely $J_{p,w}$ is zero for all
-sufficiently large $p$. Indeed Lemma~\ref{lem:silocalhom} then
-gives the claim for every fixed unit. The real coordinate follows
-from Lemma~\ref{lem:sidisjoint}, and \eqref{eq:sigamma} proves
-the assertion on $C_a$.
+It suffices to prove that almost surely $J_{p,w}=0$ for all sufficiently
+large $p$. Otherwise infinitely many are nonzero almost surely by
+ergodicity, since a rational time changes only finitely many heights.
+For each such $p$ choose a prime $\ell(p)$ on which the restriction is
+nonzero, taking $p$ itself when possible. This is possible by continuity
+and density of finite products. If $\ell(p)\ne p$ then $p\mid\ell(p)-1$,
+since the principal units are pro-$\ell(p)$ and the image is a finite
+$p$-group. In particular $\ell(p)\ge p$ for large $p$.
 
-If the assertion on $J_{p,w}$ fails, infinitely many are nonzero
-almost surely by ergodicity, since each fixed rational time
-changes only finitely many heights. Draw the set $I$ as before
-and redraw all slopes on $I$ independently to get $\theta'$,
-keeping the complementary coordinates fixed. For almost every
-reference triple and original slope in the positive-measure good
-set, the new slope has positive conditional probability of also
-being good. Moreover infinitely many of the nontrivial $J_{p,w}$
-have $p\in I$ almost surely, by independence of the original
-slope and the triple. Fix such a typical realization of the
-triple and original slope.
+Record the set $I$ of primes above $19$ where both legs are units.
+Keep the real and complementary slopes fixed, and redraw the slopes
+on $I$ independently with their conditional two-unit laws.
+The new slope has the original marginal law. For almost every good
+original slope and reference triple the conditional probability of
+another good slope is positive. Moreover infinitely many of the chosen
+pairs $p,\ell(p)$ lie in $I$ almost surely, since the reference triple
+is independent of the slope and the probability of missing either
+prime of each pair is $O(1/p)$. Fix such an original slope and triple.
 
-On success, \eqref{eq:sislope} and Lemma~\ref{lem:silocalhom} give
-at all sufficiently large $p\in I\cap F$, in $M_{p,w}$,
-\begin{equation}\label{eq:sidiag}
-        (s_p'^2-s_p^2)B_p'
-         +s_p'^2 J_{p,w}(s'_p/s_p)
-         +t_p'^2 J_{p,w}(t'_p/t_p)=0
-\end{equation}
-with fixed $B_p'$ given by the difference of the two old
-translations in \eqref{eq:sislope}. The substitution is valid
-by first fixing the slope pair and using the dominated $w$
-marginal, then applying Fubini. For large $p$ the reduction of the
-translations is independent of representative by admissibility
-at the two leg states.
-
-For a nonzero local homomorphism its image has order $p^m$ for
-some $m\ge1$, by compactness and the structure of $M_{p,w}$.
-If $B_p'$ has larger order, \eqref{eq:sidiag} requires
-$s_p'^2=s_p^2\bmod p$, of probability $O(1/p)$. Otherwise multiply
-by $p^{m-1}$ and identify the order-$p$ subgroup with
-$\mathbb F_p$. The reduced homomorphism is a nonzero multiple
-of the Fermat quotient
+On success, \eqref{eq:sislope} gives eventually along this infinite list
 \[
-                    u\longmapsto (u^{p-1}-1)/p\bmod p .
+ (s_p'^2-s_p^2)B_p'
+      +s_p'^2 J_{p,w}(a)+t_p'^2 J_{p,w}(b)=0
+                                       \quad\text{in }M_{p,w},
 \]
-Indeed it kills the roots of unity of order $p-1$ and the group
-$1+p^2\Z_p$ of $p$-th powers of principal units, and the quotient
-on principal units has order $p$.
+where $a=s'/s$, $b=t'/t$, and $B_p'$ is the reduction of the old
+translation difference. Indeed the substitutions hold for each
+fixed slope pair almost surely in $w$, so Fubini and domination of
+the reference marginal suffice before fixing the original data.
+Admissibility permits the indicated reduction.
 
-The old denominators in the two unit ratios contribute an affine
-function of $x=s_p'^2\bmod p$. Writing $q_p$ for the Fermat quotient,
-the other terms, up to a nonzero scalar, are
+We show that the individual probabilities of these equations tend to
+zero. Condition on every redraw except the one at $p$. Writing $J_p$
+for the restriction of $J_{p,w}$ to $\Z_p^\times$, absorb the other
+coordinates and old denominators into fixed $A_p,B_p\in M_{p,w}$.
+The equation becomes
 \[
-     s_p'^2 q_p(s'_p)+t_p'^2 q_p(t'_p)=-\tfrac12 L_p(x)
-                              \quad\text{in }\mathbb F_p .
+     s_p'^2(A_p+J_p(s'_p))+t_p'^2(B_p+J_p(t'_p))=0.
 \]
-Here $q_p(u^2)=2q_p(u)$, and the squares sum to one even before
-reduction. By \eqref{eq:silog} the chance of the equation is at
-most $1/2+o(1)$. The redraws on $I$ are independent, so the
-probability of eventual success along the infinite list is zero.
-This contradicts the positive conditional probability above.
+The residue $x=s_p'^2\bmod p$ has maximum atom $O(1/p)$ by the
+degree of the slope parametrization on the projective line.
+
+If $J_p$ has image of order $p^m>1$ and one of $A_p,B_p$ has larger
+order, reducing from the highest order to order $p$ gives a nonzero
+affine polynomial in $x$. Otherwise, for $J_p\ne0$, multiply by
+$p^{m-1}$. The resulting homomorphism to $\mathbb F_p$ is a nonzero
+multiple of $q_p(u)=(u^{p-1}-1)/p\bmod p$, since it kills the roots
+of unity of order $p-1$ and the $p$-th powers of principal units.
+As the squares sum to one even before reduction,
+\[
+           s_p'^2q_p(s'_p)+t_p'^2q_p(t'_p)=-L_p(x)/2 .
+\]
+Thus \eqref{eq:silog} gives probability $o(1)$, uniformly in the
+other coordinates.
+
+If $J_p=0$ the affine bound still applies unless $A_p=B_p=0$.
+The chance of $A_p=0$ is $O(1/p)$ after averaging the redraw at
+$\ell=\ell(p)\ne p$. Indeed this coefficient includes the nonzero
+homomorphic image of $s'_\ell$, up to translation. The law of
+$s'_\ell$ is bounded by an absolute constant times unit Haar,
+since each nonzero residue has at most two preimages and its
+higher digits are uniform by the nonvanishing derivative on the
+two-unit set. The image of Haar is uniform on a group of order
+at least $p$.
+
+Thus the probability of eventual equality is zero, without
+any independence between equations at different target primes.
+This contradicts positive conditional success. The majority
+agreement and \eqref{eq:sigamma} now give the theorem.
 \end{proof}
 
 \subsection*{Weighted transfers for the ratio of the legs}
@@ -302,4 +219,3 @@ errors, by the coordinates
 Both multipliers are integral. The $w_2$ marginal is dominated
 at fixed slopes, so projection and ergodicity give the conclusion.
 \end{proof}
-

@@ -41,4 +41,7 @@ The ordinary inverse theorems are separate results, with their own internal repo
 | The last reduction to normalized quadratic phases | [Alignment](2026-12-30/verification/46-alignment-audit.md), [moving targets](2026-12-30/verification/47-moving-review.md), [general labels](2026-12-30/verification/48-all-labels.md) |
 | The test for a single function | [Relative square](2026-12-30/verification/51-ordinary-square.md), [one point](2026-12-30/verification/54-ordinary-one.md) |
 | The scalar average with one distal input | [Graph, local laws and coupling](2026-12-30/verification/58-scalar-graph-audit.md), [shifts and tensors](2026-12-30/verification/59-scalar-shifts-and-tensors.md), [finite-rank descent and scalar tests](2026-12-30/verification/61-scalar-distal-audit.md) |
-
+| Descent from the stationary tower | [Normalized orbits and relative square](2026-12-30/verification/134-station-orbits-bound-audit.md) |
+| Concentration on the Pythagorean conic | [Nine-page version through §6](2026-12-30/verification/148-concentration-review.md). The subsequent [extension to the adeles](2026-12-30/verification/151-adelic-criterion.tex) was written by the reviewer and checked by the lead. |
+| Signed profiles | [Review of the 21-page version](2026-12-30/verification/150-signed-review.md). The revised §5 uses the reviewer's [shorter simultaneous redraw](2026-12-30/verification/149-unit-redraw.tex). |
+| Single reference, individual inputs and pairs | [Review of §§1–4 and the new §5](2026-12-30/verification/152-individual-review.md). The invariant domain of a normalized character is distinguished from the varying congruence restriction in Lemma 2.1. |

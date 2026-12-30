@@ -1,0 +1,867 @@
+% 2026-12-30. One reference per scale.
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype}
+\usepackage{enumitem,xcolor,hyperref}
+\definecolor{deepblue}{HTML}{184975}
+\hypersetup{colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+ pdftitle={A spectral test for individual Pythagorean correlations}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\moving}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/af25bbdd9ab1e387c81cb5b555e3d4f919b7e7a4/moving-labels.pdf}{[M]}}
+\newcommand{\adelic}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/d2bcb39351217e84fbfbf494a804f9a681ab3a17/adelic-lift.pdf}{[A]}}
+\newcommand{\notebook}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/d2bcb39351217e84fbfbf494a804f9a681ab3a17/pythagorean-triples.pdf}{[N]}}
+\newcommand{\station}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/6a740375f6373079465855e4e2094a7b9c5c2636/stationary-descent.pdf}{[S]}}
+\newcommand{\HH}{\mathscr H}
+\newcommand{\PP}{\mathscr P}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\procyc}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/8a50318336d87898957d87e190bc1801e8780e78/procyclic.pdf}{[P]}}
+\newcommand{\concen}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/8e5c3d428fa18c74f5683e367e9b092baee6e1b3/concentration.pdf}{[C]}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\A}{\mathbb A}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\U}{\mathbb U}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\signed}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/346c7f251f9e8e9360125127ae6adfac10192700/signed-profiles.pdf}{[D]}}
+\newcommand{\HHc}{\mathscr H_c}
+\newcommand{\WW}{\mathcal W}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\expo}{\mathrm e}
+\title{A spectral test for individual Pythagorean correlations}
+\author{Research draft prepared with OpenAI Codex}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the scalar Pythagorean correlation of an arbitrary multiplicative
+action we propose a formula using a single sequence of weighted
+translations and fixed operators indexed by slopes. Only its
+weak operator cluster points are needed. Spectral cosets occurring
+diffusely over ergodic components disappear even in scalar mean
+square. For a fixed leg and the hypotenuse we give an exact
+mean-square test with the other leg free. Individually the two
+legs use a spectral projection restricted to one common set.
+The third input uses the adjoints of the weak cluster points. We give a construction with no limiting laws of
+sample measures. The proof relies on the earlier drafts, in particular
+\station\ and \signed, and awaits independent verification.
+\end{abstract}
+
+\section{The formula}
+
+Let $D=\Q_{>0}$ act by measure-preserving transformations on a
+standard probability space $(X,\mu)$, with $T_qf=f\circ T_q$. Put
+\[
+ C_{m,n}(f_1,f_2,f_3)=
+ \int_X T_{2mn}f_1\,T_{m^2-n^2}f_2\,T_{m^2+n^2}f_3\,d\mu,\qquad
+ (s,t)=\frac{(2mn,m^2-n^2)}{m^2+n^2}.
+\]
+Use the uniform average $\E_N$ on $1\le n<m\le N$ and bounded
+complex inputs. We can take the opposite sign of the difference
+by symmetry of the parameter domain when the absolute difference
+is intended. The upper limits in this paper do not require
+convergence of the signed average.
+
+Write $\PP\le\widehat D$ for the characters $\xi$ such that
+$\sum_p|\xi(p)-\chi(p)p^{iu}|^2/p<\infty$ for some Dirichlet
+character $\chi$ and real $u$. A coset below always means a
+coset of $\PP$. On an auxiliary $\sigma$-finite system
+$\widehat Y$ let $\HHc$ be the spectral subspace of a coset $c$,
+$P_c$ its orthogonal projection,
+$\HH=\bigoplus_c\HHc$ and $P_{\HH}$ the projection to this sum.
+We write the cosets multiplicatively with $1=\PP$.
+Only countably many global cosets have nonzero spaces.
+The sums need not include all vectors which lie in the analogous
+sums separately on almost every ergodic component.
+
+Section~\ref{sec:angmodel} constructs $\widehat Y$ and linear
+contractions $f_i\mapsto G_i$ for both $L^2$ and $L^\infty$.
+The system has a pretentious lower factor $\widehat W$ and an
+adelic square cocycle $\VV'$ there. Write
+$\expo_r(v)=e_r(\pi(v))$ for the character at $r\in\Q^\times$
+of the adelic quotient by diagonal rationals. One may use $r=1$
+throughout. The slope variable $\theta$ has law $\nu$, the
+product of Lebesgue probability on $[0,1]$ and the projective
+laws of the ratios of independent Haar $p$-adic integers.
+
+\begin{theorem}\label{thm:angformula}
+One can choose one reference sample $(s_N^0,t_N^0)$ at each
+scale $N\ge2$, independently of the inputs. Let $\MM$ be the
+weak operator cluster set on $\HH$ of the unitaries
+\begin{equation}\label{eq:angref}
+     M_N F=\expo_r(\VV'_{s_N^0}+\VV'_{t_N^0})\,T_{s_N^0} F .
+\end{equation}
+There are fixed measurable families of unitaries
+$S^c_{j,\theta}$ on $\HHc$ for $j=1,2$ and a modulus-one
+function $a_\theta$ on $\widehat W$, given in
+Section~\ref{sec:angcompare}. Put
+\begin{equation}\label{eq:angK}
+ K_{c,d}(M,\theta)=
+ \int_{\widehat Y}
+   M\!\left[a_\theta
+        (S^c_{1,\theta}P_cG_1)(S^d_{2,\theta}P_dG_2)\right]
+                              P_{(cd)^{-1}}G_3\,d\widehat\beta .
+\end{equation}
+Along every subsequence with $M_N\to M$ weakly,
+\begin{align}
+ \lim \E_N C_{m,n}&=\int K_{1,1}(M,\theta)\,d\nu(\theta),
+                                             \label{eq:angsigned}\\
+ \lim \E_N |C_{m,n}|^2&=\sum_{c,d}
+           \int|K_{c,d}(M,\theta)|^2\,d\nu(\theta).
+                                             \label{eq:angms}
+\end{align}
+Every $M\in\MM$ occurs in these formulas.
+\end{theorem}
+
+\begin{theorem}\label{thm:angleg}
+For either leg $i=1,2$ there is a measurable set $B_i$ on the
+pretentious factor $W$ of the original orbit bundle, constructed
+in Section~\ref{sec:anglegs} using \eqref{eq:angK}, such that
+\begin{equation}\label{eq:angleg}
+          \mathcal U_i(f_i)=
+             \|\ind_{B_i}P_{\HH}G_i\|_{L^2(\widehat Y)}
+\end{equation}
+vanishes exactly when $f_i$ gives vanishing scalar mean square
+against all bounded partners. For partners bounded by one,
+\[
+     \limsup_N(\E_N|C_{m,n}|^2)^{1/2}\le \mathcal U_i(f_i)
+                                              \le\|f_i\|_2 .
+\]
+In particular the same set works in every coset.
+\end{theorem}
+
+The set in this theorem may be computed as the support of
+countably many vectors obtained from the operators. There is no
+claim that it is always the full space. Theorem~\ref{thm:angpair}
+gives the two-input and third-slot tests. Section~\ref{sec:anglegs}
+also treats individual signed vanishing.
+No part of the finite-colour argument uses this paper.
+% 2026-12-30. Combine the two compact corrections at once.
+\section{The system and its spectral projections}
+\label{sec:angmodel}
+
+Use \station, Sections 7--8, with the same $r$. We list the
+inputs and specify how the two compact corrections are combined.
+All selections and restrictions are independent of the functions.
+
+\subsection*{The data from the descent theorem}
+
+Write $Y$ for the bundle of normalized phase orbits with
+counting measure over the stationary probability base. Its
+pretentious factor $W$ has full support. All the factor maps
+used here disintegrate with probability fibres. There are
+signs $\epsilon_1=\epsilon_2=1,\ \epsilon_3=-1$, an invariant
+positive integer $k$ and coefficient maps $P_{i,r}$, supported
+on a set $D_r\subset W$. Over a state $y$ the ambiguity in
+the solenoid phase is $H_y=\pi K_y^a$, where
+\[
+ K_y^a=\prod_{p\in F}p^{2h_p(y)+a_p}\Z_p,\qquad
+ h_p(T_qy)=h_p(y)+v_p(q),\qquad
+ D_r=\{y:\expo_r(K_y^a)=1\}.
+\]
+Coordinates off $F$, including the real one, are zero. The heights
+are functions of $W$ and $F$ is their prime list.
+Depth parameters such as $a_p$ are invariant integers or $+\infty$,
+with infinite depth giving zero. Admissibility means that the
+exponents are eventually nonnegative and are at least two
+outside a set of primes with finite reciprocal sum, almost surely.
+
+Retain the components of the representation in \station, (8)--(9),
+where the required representation exists and there is joint
+compact return on the component. Equivalently use the representation
+and return displays in Section 5 there with $U$ as in Section 7.
+Discarding the others costs $o(1)$ in scalar mean square.
+Indeed use the measurable representation selection in \station,
+Corollary 6.1 and Section 8, then discard components without
+return by the escape assertion in \procyc, Section 2 and dominated
+convergence. Return is measurable by countable exhaustions of
+the underlying space and the adeles. No common subsequence on
+all returning components is assumed.
+
+Thus, after multiplying the coefficients by their transfer phases,
+put
+\begin{equation}\label{eq:angFi}
+       F_i(y)=k(y)^{-1/6}P_{i,r}f_i(y)\,e_{\epsilon_i r}(B(y)).
+\end{equation}
+These contractions have dense range on $L^2(D_r)$ even for bounded
+inputs, by finite orbit sums on partial graphs and truncating $k$,
+as in \station, Theorem 7.1. There is an adelic square cocycle
+$\VV$ on $W$ and a residual square cocycle $R_q$ on $Y$ valued
+in $K^d_{T_qy}/K^a_{T_qy}$, with $d\le a$. Here the square law is
+$\VV_{qt}=q^2\VV_t+\VV_q\circ T_t$, and analogously modulo the
+arrival group. The transfer has already been removed. The
+approximation to $C_{m,n}$ in scalar mean square is
+\begin{equation}\label{eq:angres}
+ \int_Y (T_sF_1)(T_t F_2)F_3
+      \,\expo_r(\VV_s+\VV_t+R_s+R_t)\,d\beta .
+\end{equation}
+The support of the tests removes any ambiguity.
+
+\subsection*{One compact correction}
+
+Adjoin Haar unit variables $u_p$ for $p\in F$ as in \signed,
+Section 1, obtaining $Y_0,W_0$ with
+$\lambda_p=p^{2h_p}u_p$ and $\lambda_p\circ T_q=q^2\lambda_p$.
+The pretentious factor of $Y_0$ is exactly $W_0$ by spectral
+integration. Indeed the full product of units has a basis of
+characters with pretentious eigenvalues. One may add all primes
+and forget unused coordinates on each invariant part.
+In particular the invariant factors of $Y_0,W_0$ agree.
+
+Decrease $d$ to its minimum with the admissible vector of
+\signed, Section 4, at the prime heights. This enlarges the
+residual groups. The new vector can still be read on $W$.
+In fact the additional threshold for the group of good twists is
+measurable on the components of $W_0$ by the spectral test.
+A fixed rotation $u\mapsto bu$ of the unit variables transports
+each subgroup to its unit multiple, which is the same subgroup
+by openness. Haar integration therefore removes the unit dependence.
+This uses the threshold from \signed, Section 3 before the
+minimum with the equivariance bound from $W$. Each height of
+$W_0$ on its components is already a height of $W$ on its
+corresponding part. One can project from the component by
+probability fibres and take conditional medians as in \signed,
+Section 11. The same argument applies to subsequent compact
+extensions.
+
+Apply \signed, Proposition 11.1 with this $d$, adjoining circles
+to $W_0$ and obtaining $\widehat W$ and $\VV'$. This is still
+valid after decreasing the depth, since the required ball of
+good parameters only shrinks. Thus $\widehat W$ is pretentious,
+$\VV'-\VV$ belongs to the arrival $K^d$, and all normalized
+twists of $\VV'$ at genuine heights are pretentious on $\widehat W$.
+For the real height use \signed, Proposition 3.1.
+On the relatively independent product $Y_0\times_{W_0}\widehat W$
+adjoin Haar probability on $K^d_y/K^a_y$ with coordinate $b$.
+Use
+\begin{equation}\label{eq:angaff}
+    b\longmapsto q^2 b+\VV_q+R_q-\VV'_q .
+\end{equation}
+This gives $\widehat Y$. For $F\in L^2(D_r)$ write
+\[
+       J_iF=\expo_{\epsilon_i r}(b) F(y),\qquad G_i=J_iF_i ,
+\]
+extended by zero. These $J_i$ are isometries. In
+\eqref{eq:angres} we can now use exactly
+\begin{equation}\label{eq:angI}
+ I_{s,t}(G)=\int_{\widehat Y}
+       \expo_r(\VV'_s+\VV'_t)(T_sG_1)(T_tG_2)G_3\,d\widehat\beta
+\end{equation}
+since $s^2+t^2=1$. The stationary tower persists by the
+compact-coordinate argument of \station, Section 8.
+Thus the componentwise coset projection suffices for
+\eqref{eq:angI} in scalar mean square by \procyc,
+Theorem 1.1 and the last argument of \signed, Proposition 11.1.
+This works for arbitrary bounded $L^2$ profiles on $\widehat Y$.
+The use of one compact coordinate instead of two makes no
+difference to this argument. All twists on the lower system
+are pretentious and its equivariance holds modulo $K^d$.
+
+\subsection*{The projection on the original coefficients}
+
+\begin{lemma}\label{lem:anginter}
+For every global coset $c$ and slot $i$ there is an orthogonal
+projection $Q_{i,c}$ on $L^2(D_r)$ such that
+\begin{equation}\label{eq:anginter}
+               P_cJ_iF=J_i Q_{i,c}F .
+\end{equation}
+The same intertwining holds for $P_{\HH}$ and $Q_i=\sum_c Q_{i,c}$.
+All these projections preserve the unit ball of $L^\infty$
+and commute with bounded $W$-multipliers.
+If $f\in\operatorname{ran} Q_{i,c}$ and
+$g\in\operatorname{ran} Q_{i,d}$ are bounded,
+$f\bar g$ has spectrum on $cd^{-1}$ on $Y$. In particular
+$|f|$ is $W$-measurable.
+\end{lemma}
+
+\begin{proof}
+Use the product and module arguments of \procyc, Section 3.
+A single coset projection preserves the supremum bound by
+a circle extension. The sum does too as a factor projection.
+Both commute with all pretentious multipliers, in particular
+those from $W_0$. These facts use global spectral spaces.
+
+First allow $F$ on $Y_0$. Normalizing $b_p$ by $\lambda_p$ gives
+a rotation on the invariant group
+$\prod_{p\in F}p^{d_p}\Z_p/p^{a_p}\Z_p$. Partition $D_r$ on
+$W_0$ by a countable choice of parameter $\alpha$, with finitely
+many nonzero rational entries, such that
+\begin{equation}\label{eq:angparam}
+      \alpha_p\equiv\epsilon_i r\lambda_p
+                         \pmod{p^{-d_p}\Z_p},\qquad
+      \alpha_p\in p^{-a_p}\Z_p .
+\end{equation}
+At infinite depth the annihilator is all of $\Q_p$.
+Admissibility and local density of rationals give this choice.
+Take zero outside $F$. On each piece $\expo_{\epsilon_i r}(b)$
+is just the fixed normalized character with parameter $\alpha$.
+This character is defined throughout the invariant domain where
+the support is in $F$ and the second condition holds. The first
+congruence is a $W_0$-measurable cut. It need not be invariant,
+and its multiplier commutes with the projection.
+
+On that mode the projection is given by the twisted spectral
+projection at $c$ on $Y_0\times_{W_0}\widehat W$, with twist
+\[
+    \prod_{p:\alpha_p\ne0}
+       \psi_p\!\left(\alpha_p
+           \frac{\VV_{q,p}+R_{q,p}-\VV'_{q,p}}{q^2\lambda_p}\right),
+       \qquad \psi_p(x)=\exp(2\pi i\{x\}_p).
+\]
+The term from $-\VV'$ may be dropped. Indeed its twist and the
+inverse twist are pretentious on the lower system. Multiplying
+by lower vectors on an exhaustion shows equality of the two coset
+spaces in both directions by the product rule on two circles.
+The remaining twisted action is pulled back from $Y_0$, so the
+projection of a pulled-back function is pulled back too.
+This gives \eqref{eq:anginter} with the indicated spectral
+prescription on $Y_0$.
+
+Changing $\alpha$ by an allowed difference in
+\eqref{eq:angparam} preserves that projection, since $R$ is
+annihilated and the difference twists $\VV$ in its pretentious
+range. This applies on the invariant domain where the difference
+is allowed, and also to fixed local parameters in place of
+rationals. Under $u\mapsto bu$ for fixed units $b$ the parameter
+can therefore be changed to $b\alpha$, which leaves the
+normalized twist unchanged. Use countably many pieces before
+and after each fixed rotation. Hence the prescription commutes
+with these rotations and preserves functions from $Y$, as
+claimed. Finally the characters in $J_if\,\overline{J_ig}$
+cancel. The product rule on $\widehat Y$ gives the last assertion
+by pullback, including the modulus assertion since $W$ is the
+pretentious factor of $Y$.
+\end{proof}
+% 2026-12-30. The relative displacements have a strong limit.
+\section{One reference sample at each scale}
+\label{sec:angcompare}
+
+We first compare two independent samples. This step uses the
+simultaneous estimate at the large primes in \signed. The
+reference is chosen only at the end. Write $d_1=s,d_2=t$ and
+denote the independent sample by $s^0,t^0$, writing $q=s^0$.
+Let $\theta_N$ record the actual slope $n/m$ at all places.
+
+\subsection*{The spectral operators}
+
+Fix representatives $\omega_c\in c$ with $\omega_1=1$. On each
+$\HHc$ consider the pretentious representation
+$\overline{\omega_c(l)}T_l$, $l\in D$. Use the spectral coupling
+of \adelic, Section 2, simultaneously for these representations,
+the ordinary lower system $\widehat W$, and the countably many
+lower systems used below. This uses a sum of finite maximal
+spectral measures with suitable weights. On a common probability
+space we may suppose the slopes converge almost surely and, on
+two independent copies, the operators
+\begin{equation}\label{eq:angstrong}
+  \overline{\omega_c(d_j/q)} T_{d_j/q}\big|_{\HHc}
+\end{equation}
+converge strongly with inverses to unitaries
+$S^c_j(\theta,\vartheta)$, where $\vartheta$ is the second limiting
+slope. The same holds for $t^0/q$. In fact the centred multipliers
+for each $d_j$ converge before taking the quotient, and the
+limit multiplier for \eqref{eq:angstrong} is
+$B_j(\theta,\xi)/B_1(\vartheta,\xi)$ on the normalized spectrum,
+with the convergent products of \adelic, Section 2.
+The real and local values of the ratios converge almost surely
+as well. On bounded inputs the strong limits retain the
+supremum bound.
+
+\subsection*{A local convergence assertion}
+
+For each place $v$ the coordinate functions
+$\VV'_{d_j/q,v}$ and $\VV'_{t^0/q,v}$ on $\widehat W$ converge
+locally in measure in this coupling, to functions of the limiting
+slopes and the state. Here local convergence in measure refers
+to every fixed finite-measure window. To verify this, split the
+space according as the given place has a height or lacks one.
+Where necessary add the auxiliary height and units of
+\signed, Section 9. Denote the resulting lower system by $L_v$.
+There is now a nonzero $\lambda_v$ transforming by $l^2$, and
+\[
+       D'_{v,l}=\VV'_{l,v}/(l^2\lambda_v)
+\]
+is an additive cocycle. The action on $L_v\times\Q_v$ translating
+the last coordinate by $D'_{v,l}$ with additive Haar measure has
+pretentious spectrum. Here $\Q_\infty=\R$. Indeed Fourier
+transform in that coordinate gives the direct integral of
+the normalized twists. At genuine heights use the preceding
+construction. At other places use \signed, Lemma 9.1, since
+$\VV'$ there is unchanged. Adding the lower circles preserves
+the latter assertion by the product rule and exhaustion,
+or by expanding in their finite Fourier modes. Include all
+these systems and $L_v$ in the spectral coupling.
+
+Strong convergence on these systems proves the assertion.
+For clarity, the limiting maps on $L_v\times\Q_v$ are
+automorphisms covering the base limit and commuting with
+translations by every element in a countable dense subgroup.
+They are thus translations in the fibres by measurable functions
+of the base. This follows by subtracting the fibre coordinate and
+using continuity of translation in local measure. The translation
+functions converge locally in measure. Test a rectangle with
+a finite-measure base and a fixed compact ball or interval of
+positive Haar measure. The translated fibre indicators have
+squared distance bounded away from zero when their centres
+differ by more than any prescribed tolerance. The base
+indicators converge in $L^2$ and their limiting preimages
+exhaust. Multiplying back by the local square and $\lambda_v$
+gives the assertion, which descends from the auxiliary variables
+by restricting them to a window of mass one.
+Measurability in the limiting slopes follows by a countable
+determining family of rectangle tests, or by reading the limit
+in the separable space of functions modulo local convergence
+in measure.
+
+\subsection*{A difference with no common shift}
+
+Use the variable $z=T_q w$ on $\widehat W$ and put
+\begin{align}
+ \Gamma_N(z)&=(\VV'_s+\VV'_t-\VV'_{s^0}-\VV'_{t^0})(w)
+       \notag\\
+   &=\VV'_{s/q}(z)+\VV'_{t/q}(z)-\VV'_{t^0/q}(z).
+                                         \label{eq:angdiff}
+\end{align}
+The second line is exact by the two square identities.
+We claim that $\Gamma_N$ converges in measure jointly over the
+two copies and every fixed finite-measure $z$-window, with
+values in the adeles. Its limit $\Gamma(\theta,\vartheta,z)$
+is measurable in the indicated variables.
+
+We already have separate convergence at each place. We show
+that the mass of a nonintegral coordinate at \emph{any}
+prime $p>L$ tends to zero in the successive upper limits in
+$N$ and then $L$. On the given window, up to arbitrarily small
+mass, all four points $T_e w$, $e=s,t,s^0,t^0$, belong to some
+fixed finite-measure set in $\widehat W$. Indeed their shifts
+from $z$ converge strongly with inverses on the lower system
+in the coupling. Apply this to increasing finite-measure
+indicators, then use bounded convergence on the window.
+We may enlarge using an exhaustion pulled back from $W$.
+
+For two distinct positions $d,e$ of this list,
+\[
+       d^{-2}\VV'_d(w)-e^{-2}\VV'_e(w)
+                              =d^{-2}\VV'_{d/e}(T_e w).
+\]
+Apply \signed, Proposition 8.1, with the change of variable to
+$T_e w$. On the enlarged windows it gives, simultaneously for
+all such pairs and all $p>L$ except for a mass tending to zero,
+\begin{equation}\label{eq:angval}
+ v_p\big(d^{-2}\VV'_{d,p}(w)-e^{-2}\VV'_{e,p}(w)\big)
+                 \ge -2\max(v_p(d),v_p(e)).
+\end{equation}
+In fact the weight for $d/e$ there has valuation
+$2\max(0,v_p(e)-v_p(d))$. Either orientation gives the same
+bound. For $\VV'-\VV$ use integrality in the arrival lattice
+on the $T_dw$ window for every sufficiently large prime, with
+exceptional mass tending to zero. These estimates integrate
+over components by the finite window bound.
+
+At each prime take a leg $d$ of minimum valuation in the first
+sample and $e$ of minimum valuation in the second. These
+valuations are nonpositive. The sum of the translations of
+the first sample is congruent to $d^{-2}\VV'_{d,p}$ modulo
+$\Z_p$, since the difference in \eqref{eq:angval} within that
+sample is multiplied by the other leg's square. The analogous
+congruence holds for the second sample, and the two residues
+agree by the cross comparison. This proves the claim about the
+tail. Together with coordinate convergence it gives the Cauchy
+criterion in measure for the restricted product topology, hence
+the claimed adelic limit. The coordinate functions determine
+this limit measurably.
+
+\subsection*{A deterministic choice}
+
+View the second copy as randomizing two data at scale $N$.
+The first consists of the operators \eqref{eq:angstrong} on the
+first copy, including the analogous lower-system shifts. The
+second is the function \eqref{eq:angdiff} on the first copy
+and $z$.
+Use convergence in probability on the first copy with the strong
+operator topology for unitaries and local convergence in measure
+for the functions of $z$. These are separable metrizable data.
+For the operators include inverses throughout. By Fubini
+and the preceding convergence the random data converge in
+probability to the corresponding data at the second limiting
+slope $\vartheta$. Choose one such limiting value in the support
+of their law, at a typical $\vartheta=\theta^0$. For every
+neighbourhood of this value the data have positive probability
+of belonging to it for all sufficiently large $N$. Shrinking
+neighbourhoods slowly thus gives one actual sample per $N$ with
+convergence to this value. We use these samples in
+\eqref{eq:angref}, and set
+\[
+  S^c_{j,\theta}=S^c_j(\theta,\theta^0),\qquad
+  a_\theta(z)=\expo_r(\Gamma(\theta,\theta^0,z)).
+\]
+All convergence assertions needed now are in probability on
+the first copy, which keeps exactly the original sample law.
+In particular there is no conditioning of the sample on a
+return or a favourable value of any input.
+% 2026-12-30. Diagonalization of the scalar mean square.
+\section{Orthogonality of the cosets}
+\label{sec:angorth}
+
+First work on global cosets, without any ergodicity assumption.
+Apply \eqref{eq:angI} to bounded $L^2$ profiles. Write $G_{i,c}=P_cG_i$.
+Since all multipliers from $\widehat W$ are pretentious,
+\eqref{eq:angref} preserves every coset and the term with
+$G_{1,c},G_{2,d}$ may use $G_{3,(cd)^{-1}}$ exactly. On a
+subsequence with weak operator limit $M$ the term equals
+\begin{equation}\label{eq:angterm}
+      \omega_c(s/q)\omega_d(t/q)K_{c,d}(M,\theta)
+                              +o_{L^2(\Prb)}(1)
+\end{equation}
+on the coupling of Section~\ref{sec:angcompare}, with $q=s^0_N$.
+Indeed take out $T_q$ on the product of the two moving tests.
+Replace the normalized shifts by their strong limits.
+After separating off the reference phase by \eqref{eq:angdiff},
+the remaining multiplier on this product tends to $a_\theta$
+locally in measure, jointly in sample and state. This gives
+$L^2$ convergence on multiplying the fixed limiting product,
+by boundedness of the multiplier and square integrability of the
+product on this joint space. For each limiting slope the test
+of $M_N$ now has fixed vectors, so bounded convergence proves
+\eqref{eq:angterm}. The estimates use two $L^2$ bounds and one
+supremum bound.
+
+Distinct pairs $(c,d)$ are asymptotically orthogonal in
+\eqref{eq:angterm}, and every pair except $(1,1)$ is
+orthogonal to constants. Indeed
+\begin{equation}\label{eq:angFKM}
+          \E_N \xi(s)\eta(t)\,\varphi(\theta_N)\longrightarrow0
+\end{equation}
+for continuous $\varphi$ whenever $\xi$ or $\eta$ is
+nonpretentious, by the four-linear-form and one-norm estimate
+used in \station, Section 4
+(\href{https://arxiv.org/pdf/2407.08360}{Frantzikinakis,
+Klurman and Moreira}, Theorem 3.1). In fact the joint character
+has linear factors at $m,n,m-n,m+n$ with respective characters
+$\xi,\xi,\eta,\eta$, and norm factor at $m^2+n^2$.
+See the cell reduction there for the slope restriction.
+The same assertion holds in the coupling for any fixed
+$L^1(\nu)$ weight of $\theta$, by continuous approximation and
+$\theta_N\to\theta$. Apply this to products of the limiting
+coefficients. The extra scalars at $q$ have modulus one.
+This proves the two formulas for finite coset sums.
+
+The formulas extend to bounded inputs in $\HH$.
+Approximate one slot at a time by finite sums of bounded
+single-coset inputs in $L^2$, using a fixed bound on one of
+the other slots. In detail, first approximate slot one with
+the other inputs fixed, then slot two with slot three fixed,
+then slot three with either of the now fixed finite sums.
+The right hand side of \eqref{eq:angms} uses the squared norm
+in $\ell^2_{c,d}(L^2(\nu))$. On finite sums that norm satisfies
+the same trilinear bounds by the formula already proved.
+It extends in the indicated order, with the same bounds by
+first choosing the slot whose supremum is used to be the last
+one extended when possible. More explicitly, for a bound using
+a supremum in slot three, first fix a finite sum there and
+extend the other two by the $L^2$ estimate. For bounded slot
+three and finite first two, approximate the third in $L^2$
+using a supremum on the first. The identity so obtained gives
+the bound using the true supremum on the third, so the other
+two may now be extended. Each coordinate in this completion is
+\eqref{eq:angK} by continuity in the individual input. The
+signed formula follows in the same way.
+
+\subsection*{Removal of diffuse families of cosets}
+
+It remains to justify using only the global cosets even on a
+nonergodic system. Disintegrate $\widehat Y$ into components
+indexed by $a$. The componentwise projection is already sufficient
+in \eqref{eq:angI} by Section~\ref{sec:angmodel}. On two fixed
+typical components $a,b$ one can run the preceding comparison
+simultaneously, using the same reference and coupling. Indeed
+take the sum of the two finite spectral measures and impose
+the two local-in-measure tests in the reference choice. The
+lower data restrict to almost every component by disintegration.
+In more detail, the projections to the corresponding lower
+ergodic components are proportional to their measures by
+invariance and ergodicity, as in \procyc, Section 2. The countably
+many lower systems in the coupling restrict with pretentious
+spectrum by spectral calculus, since their fibres are taken over
+the lower system. The tail bound uses \signed, Proposition 8.1
+on the lower components. Thus the comparison applies on almost
+every pair, with no uniform choice over pairs required.
+
+Suppose a profile $G_i$ is orthogonal to $\HH$. If $\sigma_a$
+is its spectral measure on component $a$, then
+$\sigma=\int\sigma_a$ gives every coset measure zero. Hence
+\[
+          \iint(\sigma_a\otimes\sigma_b)
+             \{(\xi,\eta):\xi\bar\eta\in\PP\}\,da\,db=0
+\]
+by Fubini. Here $da,db$ denote the component law. Almost every
+pair therefore has disjoint lists of positive cosets for this
+profile. In the two expansions \eqref{eq:angterm} a common
+pair $(c,d)$ requires the same coset also in the third slot.
+Consequently the average of the scalar integral on $a$ times the
+conjugate of the scalar integral on $b$ tends to zero. To see
+this on the full sequence take an arbitrary subsequence and
+extract simultaneous weak limits, then apply the orthogonality
+and approximation just proved. The error from the componentwise
+projections tends to zero by Cauchy--Schwarz. A product of two
+component $L^2$ norms and one uniform bound dominates the
+integral on each component and is integrable in $a$.
+Dominated convergence over pairs now gives global mean-square
+vanishing.
+
+This proves sufficiency of $P_{\HH}$ by telescoping. The unit
+ball of operators on the separable Hilbert space is weak
+operator compact and metrizable. Combining the global formulas
+with the approximation \eqref{eq:angres} proves
+Theorem~\ref{thm:angformula}.
+% 2026-12-30. Holding a leg and the hypotenuse fixed.
+\section{An exact two-input test}
+\label{sec:anglegs}
+
+Write $\mathcal P$ for the pretentious factor of $\widehat Y$.
+The untwisted strong limit $S^1_{i,\theta}$ acts by a
+measure-preserving transformation on $\mathcal P$ and restricts
+to such a transformation $X_{i,\theta}$ on $W$. This follows
+from the coupling of Section~\ref{sec:angcompare} by the
+finite-measure indicator argument of \adelic, Section 2.
+In particular for $G_{i,c}=P_cG_i$ we have
+\begin{equation}\label{eq:angmodulus}
+   |S^c_{i,\theta}G_{i,c}|=|G_{i,c}|\circ X_{i,\theta}
+                            \qquad(i=1,2),
+\end{equation}
+since $|G_{i,c}|$ is a function on $W$ by
+Lemma~\ref{lem:anginter}.
+
+\begin{theorem}\label{thm:angpair}
+Fix a leg $i$ and the third slot. Define
+\[
+ u_i=\E(|P_{\HH}G_i|^2\mid\mathcal P),\qquad
+ v_{3,M}=\E(|M^*\overline{P_{\HH}G_3}|^2\mid\mathcal P).
+\]
+Both functions can be read on $W$. For $j$ the other leg
+and $|f_j|\le1$ we have
+\begin{equation}\label{eq:angpair}
+ \limsup_N \E_N|C_{m,n}|^2
+ \ \le\ \sup_{M\in\MM}\int\!\!\int
+        u_i(X_{i,\theta}w)\,v_{3,M}(w)\,d\beta_W(w)\,d\nu(\theta).
+\end{equation}
+The right side is zero exactly when the left side is zero for
+every such partner. With just $f_3$ fixed the seminorm
+\begin{equation}\label{eq:angthird}
+          \mathcal U_3(f_3)=\sup_{M\in\MM}
+                          \|M^*\overline{P_{\HH}G_3}\|_2
+\end{equation}
+has the corresponding exact null space and bounds the upper
+root mean square against two partners bounded by one.
+\end{theorem}
+
+\subsection*{The missing leg is realizable}
+
+We prove the key assertion for single cosets. Use bounded
+$G_{i,c}=J_i F$ and $G_{3,e}=J_3 H$ belonging to $c,e$,
+respectively, and put $b_0=(ce)^{-1}$. For any $M\in\MM$ set
+\[
+  L_\theta=\overline{a_\theta}
+            (M^*\overline{G_{3,e}})\,
+                       \overline{S^c_{i,\theta}G_{i,c}} .
+\]
+By the product rule $L_\theta\in\mathscr H_{b_0}$.
+In fact $M^*$ preserves cosets and the supremum norm bound,
+as a weak limit of the adjoints in \eqref{eq:angref}.
+Then
+\begin{equation}\label{eq:angmissing}
+      (S^{b_0}_{j,\theta})^*L_\theta
+                    \in J_j L^2(D_r)
+                        \qquad\text{for a.e. }\theta .
+\end{equation}
+If the coset space is zero this is automatic.
+
+Indeed take a subsequence with $M_N\to M$ weakly and refine so
+that the strong convergences of Section~\ref{sec:angcompare}
+and local convergence in measure of $\Gamma_N$ hold for almost
+every realization of the coupling. In the left side of
+\eqref{eq:angmissing} make the corresponding replacements by
+\eqref{eq:angstrong}, $M_N$ and $\expo_r(\Gamma_N)$.
+The vectors obtained converge weakly to that left side. This
+uses strong convergence of the bounded multiplication operators
+from local convergence in measure, paired with the single weakly
+convergent vector $M_N^*\overline{G_{3,e}}$.
+
+Up to a scalar of modulus one, the replaced vector is exactly
+\begin{equation}\label{eq:angcancel}
+ T_{1/d_j}\big[
+       \expo_{-r}(\VV'_s+\VV'_t)\,
+               \overline{G_{3,e}}\,\overline{T_{d_i}G_{i,c}}\big].
+\end{equation}
+To see this, the adjoint in \eqref{eq:angref} translates by
+$1/q$, and \eqref{eq:angdiff} supplies the missing phase.
+The last inverse relative shift changes $1/q$ to $1/d_j$.
+Write $b,b_i,b_j$ for the compact coordinates at the three
+corresponding times $1,d_i,d_j$ before this last change of
+variable. On the support we have $r\in I_y$ and
+$d_i^2r\in I_y$ with $I_y=H_y^\perp$ as in \station, Section 7.
+Thus $d_j^2r=r-d_i^2r\in I_y$, so $T_{d_j}y\in D_r$.
+The square law \eqref{eq:angaff} gives on that support
+\[
+   \expo_r(b-b_i-\VV'_s-\VV'_t)
+        =\expo_r(b_j)\,\expo_{-r}(\VV_s+\VV_t+R_s+R_t).
+\]
+The second factor on the right is on $Y$ itself. Hence
+\eqref{eq:angcancel} is a member of the closed subspace
+$J_j L^2(D_r)$. This proves \eqref{eq:angmissing}.
+
+In particular \eqref{eq:angmissing} is in the image under $J_j$
+of $\operatorname{ran}Q_{j,b_0}$ by Lemma~\ref{lem:anginter}.
+Pairing the test $P_{b_0}G_j$ against this vector gives the
+corresponding coefficient of \eqref{eq:angK}, with the inner
+product linear in the test. Consequently vanishing of that
+coefficient almost everywhere for every original partner is
+equivalent to $L_\theta=0$ almost everywhere. Use a countable
+dense family of realizable profiles from \eqref{eq:angFi} for
+a common full-measure set, then scale each original partner into
+the supremum unit ball. This step does not let a partner depend
+on the slope.
+
+\subsection*{A covering by slopes}
+
+Let $E=\{w:\expo_r(K_w^d)=1\}\subset D_r$ and choose a bounded
+$L^2(W)$ function $F_*$ positive precisely on $E$. Then
+$J_iF_*=F_*$ for either leg, in coset $1$. We have
+\begin{equation}\label{eq:angcover}
+        \nu\{\theta:X_{i,\theta}w\in E\}>0
+                               \quad\text{for a.e. }w .
+\end{equation}
+Indeed the height at $p$ changes by
+$v_p(d_i(\theta))-v_p(s(\theta^0))$ under $X_{i,\theta}$.
+This follows from the coupled strong limits tested on finite
+windows and single height levels, as in \signed, Section 3.
+Here the notation uses the $p$-component of the slopes. In
+selecting the reference include its slope and the corresponding
+multipliers of all height systems. Take $\theta^0$ typical.
+For every fixed $p$ the condition
+\[
+    2h_p(w)+d_p+v_p(r)
+             +2v_p(d_i(\theta))-2v_p(s(\theta^0))\ge0
+\]
+has positive probability, since either leg can have arbitrarily
+large positive valuation. These conditions are independent over
+$p$ with $w$ fixed. Almost surely only finitely many fail by
+admissibility at the shifted state, measure preservation and
+Fubini. Thus for almost every $w$ the failure probabilities
+are summable by the second Borel--Cantelli lemma, and the
+product of success probabilities is positive.
+
+Apply \eqref{eq:angmissing} with $G_{i,1}=F_*$. The modulus
+of its left side is $W$-measurable by
+Lemma~\ref{lem:anginter}, and the modulus of $L_\theta$
+is its translate by $X_{j,\theta}$ on $W$. In particular
+\[
+       |M^*\overline{G_{3,e}}|\,(F_*\circ X_{i,\theta})
+\]
+is $W$-measurable for almost every $\theta$. Integrate in
+$\theta$ and use \eqref{eq:angcover}. This proves that
+$|M^*\overline{G_{3,e}}|$ is itself $W$-measurable.
+
+\subsection*{Proof of the tests}
+
+The product and orthogonality rules give
+\[
+ u_i=\sum_c|G_{i,c}|^2,\qquad
+ v_{3,M}=\sum_e |M^*\overline{G_{3,e}}|^2 .
+\]
+In fact the cross terms integrate to zero against every bounded
+pretentious test by the product rule for distinct cosets.
+Approximation in $L^2$ gives the identities in $L^1$. The two
+functions are therefore on $W$. Each is bounded by one if its
+original input is bounded by one.
+
+For a partner bounded by one use Cauchy--Schwarz against its
+component $P_{b_0}G_j$ in \eqref{eq:angmissing}. The squared
+coefficient is bounded by $\|L_\theta\|_2^2$.
+Sum in $c,e$ and use \eqref{eq:angmodulus} to obtain
+\eqref{eq:angpair} by Theorem~\ref{thm:angformula}. The reverse
+implication for vanishing follows from \eqref{eq:angmissing}
+and the density argument after it. Thus there is no cancellation
+between distinct coset pairs in the test.
+
+If both leg partners are bounded by one, use $u_i\le1$ and
+integrate $v_{3,M}$ to obtain the bound \eqref{eq:angthird}.
+If the seminorm is positive, for some $M,e$ the function
+$|M^*\overline{G_{3,e}}|$ is nonzero. By \eqref{eq:angcover}
+one gets a positive contribution in the overlap integral using
+$G_{i,1}=F_*$. Approximate $F_*$ by \eqref{eq:angFi} in $L^2$,
+then project to coset $1$. The contribution persists by the
+supremum bound on the fixed third vector and the isometries.
+Scale the realizing input to the unit ball. The missing leg
+can now be realized as proved above. This finishes
+Theorem~\ref{thm:angpair}.
+
+\subsection*{The common set for the two legs}
+
+For a countable dense family of profiles $H_n$ from
+\eqref{eq:angFi} in the third position, and $M$ in a countable
+weakly dense subset of $\MM$, take
+\[
+   A=\bigcup_{n,M,e}
+      \{|M^*\overline{P_eJ_3H_n}|>0\}\subset W,\qquad
+   B_i=\left\{w:\int\ind_A(X_{i,\theta}^{-1}w)\,d\nu(\theta)>0\right\}.
+\]
+All the functions $v_{3,M}$ are supported on $A$, since the
+subspace of vectors vanishing off $A$ is weakly closed.
+Conversely, if $u_i$ is positive on a positive-measure part of
+$B_i$, some test in this countable list gives a positive overlap.
+Theorem~\ref{thm:angpair} proves the claimed equivalence in
+Theorem~\ref{thm:angleg}. For its bound use $v_{3,M}\le1$ on
+$A$, integrate over $\theta$ and use preservation of measure.
+This gives $\int_{B_i}u_i=\|\ind_{B_i}P_{\HH}G_i\|_2^2$
+as an upper bound.
+
+In fact $B_1=B_2$ modulo null sets. The change of slope
+$\theta\mapsto(1-\theta)/(1+\theta)$ in every coordinate
+interchanges $s,t$ and preserves the measure class of $\nu$.
+At every odd prime its matrix belongs to $\mathrm{GL}_2(\Z_p)$,
+so it preserves the projective probability exactly. At two
+it is an invertible projective transformation over $\Q_2$,
+preserving the class by local change of variables. On the real
+interval it is a diffeomorphism with derivative bounded away
+from zero. The spectral products in \adelic, Section 2 have
+the same centring for the two legs. Thus after this change
+$X_{1,\theta}$ is $X_{2,\theta}$ almost everywhere, proving
+the assertion.
+
+\subsection*{Individual signed tests}
+
+The signed formula need not separate slopes. There is still
+an exact linear test on one input. In each position take the
+Riesz vectors on $L^2(D_r)$ of
+\[
+       F_i\longmapsto\int K_{1,1}(M,\theta)\,d\nu(\theta)
+                   \qquad (G_i=J_iF_i).
+\]
+Use a countable weakly dense list of $M$ and two countable
+dense lists of opposite profiles from \eqref{eq:angFi}.
+This prescription is continuous for weak operator limits by
+dominated convergence. For a fixed bounded input one can
+approximate either opposite profile in $L^2$ using the
+supremum bound on the fixed input. By
+Theorem~\ref{thm:angformula}, projection of \eqref{eq:angFi}
+to the closed span of these vectors has norm zero exactly
+for individual signed vanishing. The norm bounds the upper
+absolute average against two partners bounded by one.
+There is no assertion that this signed span is a module over
+$W$. Evaluating the weak cluster set in \eqref{eq:angref}
+for general systems also remains a separate issue.
+\end{document}

@@ -44,3 +44,109 @@ $(w,b)$. Taking the majority over $b$ by bounded convergence gives
 \]
 The same holds for each $a\in\mathbb H$ by finite subdivision
 of its real coordinate and \eqref{eq:sihom}.
+
+\subsection*{A finite logarithm estimate}
+
+Uniformly in $A,B\in\mathbb F_p$, the equation
+\begin{equation}\label{eq:silog}
+   L_p(x)=A x+B,\qquad
+   L_p(X)=\sum_{i=1}^{p-1}\frac{X^i}{i}
+      \equiv\frac{1-X^p-(1-X)^p}{p}\pmod p
+\end{equation}
+has $o(p)$ solutions. Here the last polynomial is divided in
+$\Z[X]$ before reduction for odd $p$.
+
+For completeness use the following elementary multiplicity argument.
+Fix an integer $R>1$, then a sufficiently large $L$ depending on $R$,
+and let $D_0=RL$. Choose a nonzero polynomial $P(X,Y,Z)$ of degree
+less than $L$ in each variable such that for $0\le j<D_0$,
+\[
+   (\mathcal D^jP)(X,X,AX+B)=0,\qquad
+   \mathcal D=X(1-X)\partial_X+(X-Y)\partial_Z.
+\]
+There are at most $D_0(3L+D_0)$ linear constraints on $L^3$ coefficients.
+The polynomial $P(X,X^p,L_p(X))$ is nonzero for sufficiently large $p$.
+In fact the polynomials $X^i L_p(X)^k$, $0\le i,k<L$, are independent
+modulo $X^p$. The corresponding series $X^i(-\log(1-X))^k$
+are linearly independent in characteristic zero by the infinitely
+many branches of the logarithm under continuation around $1$.
+A fixed nonzero rational minor of their Taylor coefficients remains
+nonzero for all sufficiently large primes. Taking the first nonzero
+coefficient of $P$ in powers of $Y$ proves the assertion.
+
+Now $X(1-X)L_p'(X)=X-X^p$, so $\mathcal D$ induces the derivative
+$X(1-X)\,d/dX$ after substitution. Each solution off $0,1$ is a root
+of multiplicity at least $D_0$ when $p>D_0$. The degree is at most $2Lp$.
+The bound $2+2p/R$ proves the claim by letting $R$ increase.
+
+\begin{proof}[Proof of Theorem~\ref{thm:siunit}]
+It suffices to prove that almost surely $J_{p,w}=0$ for all sufficiently
+large $p$. Otherwise infinitely many are nonzero almost surely by
+ergodicity, since a rational time changes only finitely many heights.
+For each such $p$ choose a prime $\ell(p)$ on which the restriction is
+nonzero, taking $p$ itself when possible. This is possible by continuity
+and density of finite products. If $\ell(p)\ne p$ then $p\mid\ell(p)-1$,
+since the principal units are pro-$\ell(p)$ and the image is a finite
+$p$-group. In particular $\ell(p)\ge p$ for large $p$.
+
+Record the set $I$ of primes above $19$ where both legs are units.
+Keep the real and complementary slopes fixed, and redraw the slopes
+on $I$ independently with their conditional two-unit laws.
+The new slope has the original marginal law. For almost every good
+original slope and reference triple the conditional probability of
+another good slope is positive. Moreover infinitely many of the chosen
+pairs $p,\ell(p)$ lie in $I$ almost surely, since the reference triple
+is independent of the slope and the probability of missing either
+prime of each pair is $O(1/p)$. Fix such an original slope and triple.
+
+On success, \eqref{eq:sislope} gives eventually along this infinite list
+\[
+ (s_p'^2-s_p^2)B_p'
+      +s_p'^2 J_{p,w}(a)+t_p'^2 J_{p,w}(b)=0
+                                       \quad\text{in }M_{p,w},
+\]
+where $a=s'/s$, $b=t'/t$, and $B_p'$ is the reduction of the old
+translation difference. Indeed the substitutions hold for each
+fixed slope pair almost surely in $w$, so Fubini and domination of
+the reference marginal suffice before fixing the original data.
+Admissibility permits the indicated reduction.
+
+We show that the individual probabilities of these equations tend to
+zero. Condition on every redraw except the one at $p$. Writing $J_p$
+for the restriction of $J_{p,w}$ to $\Z_p^\times$, absorb the other
+coordinates and old denominators into fixed $A_p,B_p\in M_{p,w}$.
+The equation becomes
+\[
+     s_p'^2(A_p+J_p(s'_p))+t_p'^2(B_p+J_p(t'_p))=0.
+\]
+The residue $x=s_p'^2\bmod p$ has maximum atom $O(1/p)$ by the
+degree of the slope parametrization on the projective line.
+
+If $J_p$ has image of order $p^m>1$ and one of $A_p,B_p$ has larger
+order, reducing from the highest order to order $p$ gives a nonzero
+affine polynomial in $x$. Otherwise, for $J_p\ne0$, multiply by
+$p^{m-1}$. The resulting homomorphism to $\mathbb F_p$ is a nonzero
+multiple of $q_p(u)=(u^{p-1}-1)/p\bmod p$, since it kills the roots
+of unity of order $p-1$ and the $p$-th powers of principal units.
+As the squares sum to one even before reduction,
+\[
+           s_p'^2q_p(s'_p)+t_p'^2q_p(t'_p)=-L_p(x)/2 .
+\]
+Thus \eqref{eq:silog} gives probability $o(1)$, uniformly in the
+other coordinates.
+
+If $J_p=0$ the affine bound still applies unless $A_p=B_p=0$.
+The chance of $A_p=0$ is $O(1/p)$ after averaging the redraw at
+$\ell=\ell(p)\ne p$. Indeed this coefficient includes the nonzero
+homomorphic image of $s'_\ell$, up to translation. The law of
+$s'_\ell$ is bounded by an absolute constant times unit Haar,
+since each nonzero residue has at most two preimages and its
+higher digits are uniform by the nonvanishing derivative on the
+two-unit set. The image of Haar is uniform on a group of order
+at least $p$.
+
+Thus the probability of eventual equality is zero, without
+any independence between equations at different target primes.
+This contradicts positive conditional success. The majority
+agreement and \eqref{eq:sigamma} now give the theorem.
+\end{proof}

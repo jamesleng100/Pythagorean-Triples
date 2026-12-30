@@ -1,0 +1,134 @@
+% Simplification worker, 2026-12-30 10:15 UTC.
+\section{An operator inverse estimate on the conic}
+\label{sec:sqaffineconic}
+
+Write $\mathcal B=\mathbb Q\rtimes\mathbb Q^\times$, with
+$(s,r)(a,b)=(s+ra,rb)$. In any unitary representation $\pi$
+of this group write $U_g=\pi(g)$ and use $\nu_w$ for the
+additive spectral measure of $w$ on $\widehat{\mathbb Q}$.
+The next estimate has no dependence on a model for the
+representation or on a bound for its dimension.
+
+\begin{lemma}\label{lem:sqconicJensen}
+Let $\mu,\lambda$ be finitely supported probability measures
+on $\mathcal B$ and $Z_\mu=\mathbb E_\mu U_g$. For a unit
+vector $w$ one has
+\begin{align}
+ |\langle Z_\lambda^*w,Z_\mu^*w\rangle|^4
+  &\le \mathbb E_{i,k\sim\mu}
+     \int\left|\mathbb E_{(s,r)\sim\lambda}
+                 \psi\big(((1-R)s+Ar)/R\big)\right|^2
+                   d\nu_w(\psi), \label{eq:sqconicJensen}\\
+ &\hspace{30mm}(A,R)=i^{-1}k .\nonumber
+\end{align}
+Here $i,k$ are independent. The assertion holds also upon
+multiplying the operators in $Z_\mu,Z_\lambda$ by arbitrary
+scalar phases depending on $g$, separately in the two averages.
+\end{lemma}
+
+\begin{proof}
+By Jensen's inequality,
+\[
+ |\langle Z_\lambda^*w,Z_\mu^*w\rangle|^2
+ \le \|Z_\mu Z_\lambda^*w\|^2
+ \le \mathbb E_{g\sim\lambda}
+                   \|Z_\mu U_g^*w\|^2 .
+\]
+Expand the last square and apply Cauchy--Schwarz in $i,k$.
+The resulting upper bound on the fourth power is
+\[
+          \mathbb E_{i,k\sim\mu}
+            \left\|\mathbb E_{g\sim\lambda}
+                        U_{g i^{-1} k g^{-1}}w\right\|^2 .
+\]
+The scalar phases have disappeared in these two inequalities.
+The conjugate element equals $((1-R)s+Ar,R)$. Removing the
+common left dilation by $R$ and using the additive spectral
+theorem gives \eqref{eq:sqconicJensen}.
+\end{proof}
+
+In particular suppose $\lambda_n$ escapes each finite set
+and for every $(a,b)\in\mathbb Q^2\setminus\{(0,0)\}$ we have
+\begin{equation}\label{eq:sqconicadd}
+ \int\left|\mathbb E_{(s,r)\sim\lambda_n}
+                   \psi(a s+b r)\right|^2d\nu_w(\psi)\to0 .
+\end{equation}
+If $\max_g\lambda_n(g)\to0$, then $Z_{\lambda_n}^*w\to0$
+weakly, with arbitrary scalar weights of modulus at most one.
+In fact apply the lemma first with $\mu=\lambda_m$ fixed and
+let $n\to\infty$. Only the diagonal $i=k$ remains in the
+bound. On a weakly convergent subsequence send $m\to\infty$
+along the same subsequence to prove that its limit is zero.
+Weights of modulus at most one follow by averaging phases,
+or by the same inequalities. Thus the criterion controls
+averages of \emph{absolute} matrix coefficients.
+
+
+Here is the relevance to the original endpoint problem. For
+an affine-invariant mean $M$ take the representation
+\[
+        U_{(s,r)}F(x)=F((x-s)/r)
+                    \qquad\text{on }L^2(M).
+\]
+The set of labels is the conic
+\[
+             \mathcal C=\{(s,r):s^2-2r^2=2\}.
+\]
+Indeed the two forms $Q(x)$ and $r Q((x-s)/r)$ occur as
+endpoints, because
+\begin{equation}\label{eq:sqconicpair}
+ Q(x)^2+(r Q((x-s)/r))^2
+       =2\left(\frac{s(x^2+2)-4x}{2r}\right)^2 .
+\end{equation}
+This follows by expanding, using the conic equation. As
+$|x|_v\to\infty$ at any fixed place, dividing the forms by the
+displayed middle root gives limits $2r/s$ and $2/s$ respectively
+when $s\ne0$. Thus a fixed neighbourhood of $(2,1)$ at finitely
+many places suffices for corresponding prescribed endpoint
+neighbourhoods, since $|x|_v$ escapes bounded sets for $M$.
+After shrinking, both outer forms and the middle root are
+positive for large real $|x|$. The two endpoint forms agree
+up to sign on only finitely many $x$.
+
+For a finite tuple of signs $g$ let $J$ be its image and
+$F_\chi(x)=\chi(g(|Q(x)|))$ for $\chi\in\widehat J$.
+The mean coincidence probability on the two endpoints of
+\eqref{eq:sqconicpair} is
+\[
+  \frac1{|J|}\sum_{\chi\in\widehat J}
+    \chi(g(|r|))\,\langle U_{(s,r)}F_\chi,F_\chi\rangle .
+\]
+Hence if the arithmetic question has a negative answer,
+no such family $\lambda_n$ on $\mathcal C$ in the prescribed
+neighbourhood can satisfy \eqref{eq:sqconicadd} simultaneously
+for every nontrivial $\chi$ and $w=F_\chi$. More quantitatively,
+for every such $M$ there is a nonzero finite measure $\sigma$
+absolutely continuous with respect to the sum of the nontrivial
+spectral measures and there are finitely many nonzero rational
+linear forms $L_j$ such that
+\begin{equation}\label{eq:sqconicobstruction}
+            \sum_j\Re\widehat{\sigma_j}(L_j(s,r))
+                         \ge 1
+\end{equation}
+on all but finitely many labels in that neighbourhood, for
+suitable complex $\sigma_j\ll\sigma$.
+To prove this, consider the vectors
+$(\psi(L(s,r)))_L$ in a countable product of copies of
+$L^2(\sigma)$, using all nonzero rational linear forms and the
+sum of spectral measures as $\sigma$. If zero belongs to the
+closed convex hull on every cofinite tail, approximate zero
+on each initial list of forms, taking $n$ mutually disjoint
+finitely supported approximations and averaging them to ensure
+the maximal atom is at most $1/n$. This would give the excluded
+simultaneous family. Otherwise separate by a continuous real
+linear functional, which involves only finitely many coordinates.
+Normalization gives \eqref{eq:sqconicobstruction}.
+
+The estimate reduces a multiplicative pair obstruction to an
+additive one. It does not by itself rule out the latter. For
+example $v_2(s)=1$ for every label in $\mathcal C$ with $r$
+a $2$-adic unit. Thus the $2$-adic character evaluated at $s/4$
+equals $-1$ on that neighbourhood. Even dense orbits of
+individual additive frequencies need not give cancellation in
+a prescribed sequence of averages of a spectral measure.
+

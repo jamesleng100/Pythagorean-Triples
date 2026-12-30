@@ -1,0 +1,403 @@
+% Verification worker, 2026-12-30 10:11 UTC.
+% Proposed continuation of concentration.tex, after cor:crad.
+\section{A criterion in the finite adeles}
+\label{sec:crfull}
+
+The square condition of Corollary~\ref{cor:crad} accounts for the
+linear factors of the two legs. At a prime dividing the norm, both
+legs can have poles. We now give a criterion incorporating these
+primes as well. We obtain positive lower mass in a single compact
+set whenever there is positive upper mass in varying translates.
+
+Write $l=s/t=2mn/(m^2-n^2)$. A split prime means $p\equiv1\bmod4$.
+For $u\in\Z_p^\times$ at such a prime use the homomorphism
+\[
+       L_p(u)=\frac{\log_p(u^{p-1})}{p(p-1)}\in\Z_p ,
+\]
+where $\log_p$ is the power-series logarithm on $1+p\Z_p$.
+Only reduction modulo $p^2$ is needed. It is equivalently
+$(z-z^2/2)/(p(p-1))$ modulo $p^2$, where $z=u^{p-1}-1$.
+This last formula also follows directly by multiplying units.
+The map $L_p$ modulo $p^2$ identifies the principal units modulo
+$1+p^3\Z_p$ with $\Z/p^2\Z$, since it sends $1+p$ to a unit.
+
+\begin{theorem}\label{thm:crfull}
+Let $g:\Q_{>0}\to\mathbb A_f$ be completely additive. The following
+are equivalent.
+\begin{enumerate}
+\item For some compact set $K$ the probabilities of $Z_g\in a_N+K$
+      have positive upper limit for suitable $a_N\in\mathbb A_f$.
+\item For some compact set $K'$ one has
+      $\liminf_N\Prob(Z_g\in K')>0$.
+\item There is a positive integer $M$, a sparse set $S$ containing
+      $2,3$, a finitely supported integer vector $(b_\ell)_{\ell\in S}$
+      with $|b_2|\ge2$, $b_3\ne0$, and a coefficient
+      $\alpha_p\in\Z_p$ for each split $p\notin S$, satisfying
+      the following conditions for $G=Mg$.
+      First,
+      \begin{equation}\label{eq:crinteg}
+         \ell^2G(\ell)\in\widehat\Z \qquad(\ell\notin S).
+      \end{equation}
+      For split $p\notin S$ and $\ell\ne p$ put
+      $d_{p,\ell}=G_p(\ell)-\alpha_p L_p(\ell)$.
+      We require
+      \begin{equation}\label{eq:crdiag}
+        G_p(p)-\frac{\alpha_p}{2p}\in\Z_p,\qquad
+        \sum_{\ell\in S} b_\ell d_{p,\ell}\in p^2\Z_p
+                                  \quad(p\text{ split},\ p\notin S),
+      \end{equation}
+      and
+      \begin{equation}\label{eq:credges}
+        \sum_{\substack{p\ {\rm split},\ p\notin S,\ \ell\notin S\\
+                   \ell\ne p,\ d_{p,\ell}\notin p^2\Z_p}}
+                       \frac{1}{p\ell}<\infty ,
+      \end{equation}
+      the second index also running over primes.
+\end{enumerate}
+\end{theorem}
+
+For example, the homomorphism with prime values
+$g_p(\ell)=\mathbf1_{p=\ell}/\ell^2$ satisfies the square condition
+but fails the first condition of \eqref{eq:crdiag} at all but finitely many
+split primes, for any fixed $M$. The logarithmic term arises from
+an identity at simple poles. Write $s_p,t_p,l_p$ for the values
+of the parametrization at a local slope, and put
+\[
+       A_p=\{v_p(s_p)=v_p(t_p)=-1\},\qquad
+       X_p=(ps_p)^{-2}\quad\text{on }A_p .
+\]
+There $l_p$ is a unit, $1+l_p^2=t_p^{-2}$ has valuation two, and
+\begin{equation}\label{eq:crlogpole}
+          L_p(l_p)\equiv \frac{1}{2p s_p^2}
+                       =\frac p2 X_p \pmod{p^2\Z_p}.
+\end{equation}
+Indeed for $a=t_p^{-2}$ one has $-l_p^2=1-a$,
+$\log_p(1-a)\equiv-a\bmod p^4$ and $s_p^{-2}=a/(a-1)\equiv-a\bmod p^4$.
+The factor $1/2$ comes from taking the square of $l_p$.
+
+We use the product slope law from Section~5. At a split prime the
+two simple poles give
+$\Prob(A_p)=2(p-1)/(p(p+1))$. Conditional on $A_p$, the leading
+unit digit of $ps_p$ is uniform, so that an atom of $X_p\bmod p$
+has mass at most $2/(p-1)$. At every odd prime $\ell$ the two
+zeros and two poles of $l_\ell$ give
+\[
+ B_\ell=\{|v_\ell(l_\ell)|=1\},\qquad
+ \Prob(B_\ell)=4(\ell-1)/(\ell(\ell+1)).
+\]
+The two signs on $B_\ell$ are equiprobable and independent of all
+other places. At a single prime the events $A_p,B_p$ are disjoint.
+
+\subsection*{Extracting the local equations}
+
+Assume item 1. By Corollary~\ref{cor:crad} choose $M$ and an initial
+sparse set $S_0\supset\{2,3\}$ satisfying \eqref{eq:crinteg}, increasing
+$M$ so $MK\subseteq\widehat\Z$. Along a subsequence a proportion
+bounded below of the samples satisfies
+$Z_G-Ma_N\in\widehat\Z$. Discard samples where a prime
+$\ell\in S_0$ above a large fixed bound divides
+$mn(m-n)(m+n)(m^2+n^2)$. This costs arbitrarily little by the
+divisibility estimates of Section~5. All remaining prime values
+$G(\ell)$ from $S_0$ form a fixed finite list and are integral
+at every sufficiently large target $p$.
+
+For $p$ large, $Z_{G,p}$ is integral on the retained set unless
+$p\mid m^2+n^2$. Indeed the only possible nonintegral contribution
+to $G_p(s)$ or $G_p(t)$ is from $G_p(p)$ with $p\notin S_0$, and
+at a positive leg valuation its square multiplier clears it by
+\eqref{eq:crinteg}.
+Since $\Prob(p\mid m^2+n^2)\ll 1/p$ uniformly, for every sufficiently
+large $p$ the centre $Ma_{N,p}$ must itself be integral, uniformly
+along the subsequence. We thus have a fixed $P$ and positive lower
+mass along this subsequence of samples for which
+$Z_{G,p}\in\Z_p$ simultaneously at $p>P$, with the indicated
+discard in force.
+
+For every split $p>P$ outside $S_0$ take the additive map
+$Y_p:\Q_{>0}\to\Z/p^2\Z$ given by $Y_p(p)=0$ and by
+$G_p(\ell)\bmod p^2$ on other primes where it is integral.
+Use zero on any remaining prime generators. On the retained samples,
+\begin{equation}\label{eq:cractivelaw}
+     A_p\quad\Longrightarrow\quad
+     Y_p(l)=p^2G_p(p)X_p\pmod{p^2}.
+\end{equation}
+In fact $Z_{G,p}=G_p(t)+s^2G_p(l)$,
+$G_p(t)\equiv-G_p(p)\bmod\Z_p$, and $v_p(l)=0$ at this pole.
+
+Pass to a joint subsequential law of the slopes and all $Y_p(l)$.
+There is a positive probability event where \eqref{eq:cractivelaw}
+holds simultaneously. Each finite list of these requirements passes
+to the limit since valuations and the unit residues are locally
+constant away from null exceptional slopes. Then use continuity from
+above.
+
+We describe the conditional law of the $Y_p(l)$ given the slopes.
+For $a\in\Z/p^2\Z$ write $\chi_{p,a}(n)=\exp(2\pi i aY_p(n)/p^2)$.
+Let $H_p$ be the subgroup of $a$ for which $\chi_{p,a}$ agrees with
+a Dirichlet character off a sparse set of primes. For $a\in H_p$ the limiting
+value of $\chi_{p,a}(l)$ is a function of the slope, by the same
+finite-conductor and sparse-valuation approximation.
+
+For $a\notin H_p$ the finite-order argument of Section~5 shows
+that $\chi_{p,a}$ is aperiodic. The conditional expectation
+of $\chi_{p,a}(l)$ is therefore zero in the limit. Use the linear forms
+$m,n,m-n,m+n$ with the appropriate characters and a trivial norm
+character in the theorem of Frantzikinakis, Klurman and Moreira
+used in Section~5, including the same slope tests.
+Finite Fourier inversion gives the conditional law of $Y_p(l)$
+as uniform on the coset specified by the characters in $H_p$.
+No joint independence assumption on these variables is needed.
+
+If $H_p$ is proper, each atom has conditional probability at most
+$1/p$. Hence the probability that $A_p$ occurs and the equation in
+\eqref{eq:cractivelaw} succeeds is $O(1/p^2)$. The set of such primes
+must be sparse. Otherwise independent pole events occur infinitely
+often almost surely, whereas their successful occurrences are almost
+surely finite. This contradicts the positive simultaneous probability.
+
+At the remaining primes $H_p$ is full. Choose a Dirichlet comparison
+for $\chi_{p,1}$. Its order divides $p^2$ since its $p^2$th power
+is one off a sparse set, by divergence in each reduced progression.
+Using additive notation for its local characters, the limiting value
+of $Y_p(l)$ is
+\begin{equation}\label{eq:crresidues}
+       \sum_u \chi_{p,u}^*([l_u]_u)
+               +\sum_\ell D_{p,\ell}v_\ell(l_\ell)
+                                \quad\text{in }\Z/p^2\Z .
+\end{equation}
+Here $[z]_u=u^{-v_u(z)}z$, $u$ ranges over primes, and only finitely
+many unit characters $\chi^*_{p,u}$ are nonzero.
+The coefficients
+$D_{p,\ell}=Y_p(\ell)-\sum_u\chi_{p,u}^*([\ell]_u)$
+have sparse support for each $p$. Thus the second sum is almost
+surely finite, and the formula follows by first applying it to
+rational arguments and then truncating as in Section~5.
+
+If some $\chi_{p,u}^*$ with $u\ne p$ is nonzero, then $p\mid u-1$
+since the character kills the pro-$u$ group of principal units.
+In particular $u>p$. Condition on the other places. Except with
+probability $O(1/u)$, $l_u$ is a unit and $D_{p,u}v_u(l_u)=0$.
+Each nonzero residue of $l_u$ has probability $O(1/u)$, by the
+degree-two parametrization. Thus the chance of the required value
+of the $u$-term is $O(1/p)$, uniformly in the other places.
+Again the chance of a successful occurrence of $A_p$ is $O(1/p^2)$.
+These target primes too are sparse.
+
+At the remaining primes $\chi^*_{p,p}$ has the form
+$\alpha_p L_p\bmod p^2$. Indeed its order divides $p^2$, it kills
+the roots of unity of order $p-1$ and the $p^2$th powers of principal
+units, and $1+p$ generates the principal units modulo $1+p^3\Z_p$.
+On $A_p$ the term $D_{p,p}v_p(l_p)$ vanishes. Equations
+\eqref{eq:cractivelaw} and \eqref{eq:crlogpole} give
+\begin{equation}\label{eq:crrest}
+      \sum_{\ell\ne p} D_{p,\ell}v_\ell(l_\ell)
+           =\big(p^2G_p(p)-p\alpha_p/2\big)X_p
+                                   \quad\text{in }\Z/p^2\Z .
+\end{equation}
+If the coefficient of $X_p$ is nonzero, fixing the left side either
+precludes a solution or prescribes $X_p\bmod p$, after dividing by
+the common power of $p$. Thus conditional success on $A_p$ has
+probability $O(1/p)$ by the leading-digit law. These exceptional
+targets are sparse by the same argument. We have proved the first
+condition of \eqref{eq:crdiag} away from a sparse set. At every
+remaining target the left side of \eqref{eq:crrest} is required to
+vanish when $A_p$ occurs, simultaneously on an event of positive
+probability.
+
+\subsection*{A weighted graph of the remaining obstructions}
+
+Draw a directed edge $(p,\ell)$ whenever $p$ is a remaining target,
+$\ell\ne p$ and $D_{p,\ell}\ne0$. We show that removing a sparse
+set of vertices leaves a finite sum of $1/(p\ell)$ over the edges.
+
+For $H$ large the probability of some edge with $p,\ell>H$ and
+both $A_p,B_\ell$ occurring is arbitrarily small. Indeed let $E$
+be the simultaneous vanishing event just obtained. By martingale
+convergence there is a positive-measure head event using coordinates
+through $H$ on which the conditional probability of $E$ is greater
+than $1-\epsilon$. If there is such an edge choose the first in a
+fixed enumeration using only $A_p,B_\ell$ above $H$. Its existence
+is independent of the head. The sign at the selected $\ell$ is
+still fair when the other coordinates and the selection indicators
+are fixed, since $A_\ell$ is false on $B_\ell$. Swapping that sign
+changes the sum at the selected $p$ by $\pm 2D_{p,\ell}\ne0$.
+Thus the probability of existence is at most $2\epsilon$.
+
+Take $H$ large enough that this probability is below $1/100$ and all
+individual probabilities above $H$ are below $1/100$. Retain only
+edges with both indices above $H$. Write $a_p=\Prob(A_p)$ for a
+target and zero elsewhere, and $b'_\ell=\Prob(B_\ell)$. In particular
+$b'_p=2a_p$ at targets. Remove each row $p$ with
+$\sum_{\ell:(p,\ell)\ {\rm edge}} b'_\ell>1$. Their total $a_p$
+mass is at most $1/10$. Otherwise choose finitely many such rows
+with mass between $1/10$ and $11/100$. With probability at least
+$1-\exp(-1/10)$ at least one is active. Select the first active
+one. Its neighbours outside the selected finite list have total
+$b'_\ell$ mass greater than $1-22/100$, and are independent of the
+selection. Thus the probability of an active edge is at least
+$(1-\exp(-1/10))(1-\exp(-78/100))>1/100$, a contradiction.
+The same argument removes the columns of total neighbouring
+$a_p$ mass greater than one at a cost of at most $1/10$ in
+$b'_\ell$ mass, using $a_\ell\le b'_\ell/2$. Remove all these
+vertices on both sides. They form a sparse set.
+
+For any finite set of remaining edges, the count of active edges
+has mean $m=\sum a_pb'_\ell$ and variance at most $3m$.
+Disjoint edges give independent events, and sharing a vertex
+in opposite roles gives a nonpositive covariance. Ordered pairs
+sharing a row contribute at most
+$\sum_p a_p(\sum_{\ell\sim p}b'_\ell)^2\le m$, and similarly for
+columns. The diagonal contributes at most $m$. Were the total
+mean infinite, Chebyshev's inequality on finite lists would give
+active edges with probability arbitrarily close to one. Hence the
+remaining sum of $1/(p\ell)$ is finite.
+
+Include in $S$ all removed vertices, the initial segment through
+$H$, $S_0$ and the sparse exceptional targets. At a remaining
+edge, activation of $A_p$ together with \emph{any} nonzero
+$v_\ell(l_\ell)$ has probability $O(1/(p\ell))$. Almost surely only
+finitely many such edges occur. The valuation vector on $S$ has
+almost surely finite support by sparsity, so takes countably many
+values. Choose one such vector $b$ on which $E$ has positive
+conditional probability. Necessarily $|b_2|\ge2$ and $b_3\ne0$
+by reducing a primitive pair modulo $8$ and $3$.
+Except at finitely many active targets, the equation on $E$ is now
+\[
+                   \sum_{\ell\in S}b_\ell D_{p,\ell}=0 .
+\]
+The primes outside $S$ where this deterministic equation fails
+must be sparse, since otherwise infinitely many would be active
+almost surely independently of the fixed vector on $S$.
+Enlarge $S$ by these primes and by the finitely many primes where
+$G_p(\ell)$ is nonintegral for some $\ell$ in the support of $b$,
+extending $b$ by zero. For $\ell$ in that support and for
+$\ell\notin S$, $\ell\ne p$, the coefficient $D_{p,\ell}$ at
+each remaining target is $d_{p,\ell}\bmod p^2$. This gives the
+second part of \eqref{eq:crdiag} and \eqref{eq:credges}, completing
+the proof of necessity.
+
+\subsection*{Keeping the norm free of very large prime factors}
+
+We prove sufficiency in the actual samples. We first record two
+elementary counting estimates. For any fixed union of residue classes
+of $(m,n)$ modulo $Q$ with uniform density $\delta_Q$, one has
+\begin{equation}\label{eq:crsmooth}
+  \liminf_N\Prob\{(m,n)\text{ in the classes},\
+              p\mid m^2+n^2\Longrightarrow p\le N\}
+                    \ \ge\ (1-\log 2)\delta_Q .
+\end{equation}
+Here and below the divisibility condition quantifies over primes.
+Indeed a prime $p>N$ dividing the norm is split, and one of the two
+Gaussian primes above it divides $m+in$. For a fixed such divisor,
+divide the triangle by the Gaussian prime. This rotates and scales
+the triangle by a factor $p^{-1/2}$. Multiplication by the prime is
+invertible on the residue grid once $N>Q$. Thus the number of
+possibilities for this divisor in the classes is
+\[
+           \delta_Q\,\frac{N^2}{2p}
+                    +O_Q(N/\sqrt p+1)
+\]
+by tiling. The errors summed over $N<p\le 2N^2$ are $o(N^2)$ by
+the elementary prime bound and partial summation, and
+$\sum_{N<p\le2N^2,\ p\ {\rm split}}2/p\to\log 2$
+by Mertens' theorem in the progression. The union bound proves
+\eqref{eq:crsmooth}.
+
+Second, for distinct primes $p\le N$, $\ell\le2N$, with $p$ split,
+\begin{equation}\label{eq:crprimitive}
+ \Prob\{\gcd(m,n)=1,\ p\mid m^2+n^2,\
+               \ell\mid mn(m-n)(m+n)\}\ll\frac1{p\ell}.
+\end{equation}
+There are at most eight lattices to count, using the two linear
+factors of the norm modulo $p$ and four choices at $\ell$.
+Each lattice has determinant $p\ell$. If all points in a disk of
+radius $2N$ are collinear there are at most two primitive ones,
+which suffices since $p\ell\le2N^2$. Otherwise let $\lambda$ be
+the length of a shortest nonzero lattice vector. The lattice lines
+parallel to it have spacing $p\ell/\lambda$, since this vector is
+primitive in the lattice and extends to a basis. Both $\lambda$
+and $p\ell/\lambda$ are $O(N)$ in the noncollinear case.
+Counting the lines and points on each gives
+$O((N\lambda/(p\ell))(N/\lambda))$ as required.
+
+\subsection*{Sufficiency}
+
+Assume item 3. Take a large fixed $H$ above the support of $b$.
+Require primitivity at every prime through $H$ and
+$v_\ell(l)=b_\ell$ at $\ell\in S$ through $H$. These are finite
+residue conditions whose uniform density is bounded below by a
+positive constant independent of large $H$. Indeed primitivity
+costs a factor $\prod_{\ell\le H}(1-\ell^{-2})$, and conditionally
+the local projective slopes have their usual laws. Every specified
+valuation has positive probability. For the slope $a=n/m$ one may
+take $a=2^{j-1}$ or $1+2^j$ for valuations $j$ or $-j$ at $2$,
+$j\ge2$, and $a=\ell^j$ or $1+\ell^j$ at odd primes for $j\ge1$.
+At $\ell\ge5$ the probability of valuation zero is $1-4/(\ell+1)$.
+The product of these latter probabilities over the sparse set
+converges to a positive number.
+
+By \eqref{eq:crsmooth} we can also require that no prime above $N$
+divide the norm, retaining positive lower mass uniformly in large
+fixed $H$. Discard the following events.
+\begin{enumerate}[nosep]
+\item Some prime above $H$ divides both $m,n$, or its square divides
+      the norm.
+\item A prime of $S$ above $H$ divides
+      $mn(m-n)(m+n)(m^2+n^2)$.
+\item On the primitive pairs, some pair $(p,\ell)$ in
+      \eqref{eq:credges} with $p>H$ satisfies
+      $p\mid m^2+n^2$ and $\ell\mid mn(m-n)(m+n)$.
+\end{enumerate}
+The first two costs tend to zero with $H$ by Section~5 and sparsity.
+The last cost on the retained norm range tends to zero by
+\eqref{eq:crprimitive} and summability in \eqref{eq:credges}.
+Consequently a fixed sufficiently large $H$ leaves a positive
+lower proportion.
+
+Choose $P\ge H$ so that every $G(\ell)$ for $\ell\in S$ through
+$H$ is integral outside the primes through $P$. For $p>P$ not
+dividing the norm, \eqref{eq:crinteg} gives $Z_{G,p}\in\Z_p$ as
+in the necessity argument. For $p>P$ dividing the norm, $p$ is
+split outside $S$, and the pole is simple by primitivity and
+the first discard. The only nonintegral contribution to $G_p(t)$
+can be $-G_p(p)$. Since $v_p(l)=0$, the second condition of
+\eqref{eq:crdiag} and the third discard give
+\[
+          G_p(l)\equiv \alpha_p L_p(l)\pmod{p^2\Z_p}.
+\]
+By \eqref{eq:crlogpole} we obtain
+\[
+    Z_{G,p}=G_p(t)+s^2G_p(l)
+            \equiv -G_p(p)+\alpha_p/(2p)
+            \equiv 0\pmod{\Z_p}.
+\]
+Hence all coordinates outside the fixed initial list are integral.
+For each $p\le P$ the values of $G_p(s),G_p(t)$ on our samples
+are bounded in $\Q_p$, since the contributing prime values are
+integral except for a fixed finite list and the coefficients are
+integers. The local leg values themselves are tight by Section~5.
+A further discard of arbitrarily small mass therefore gives one
+compact set containing $Z_G$ on a positive lower proportion.
+Dividing by $M$ proves item 2, which implies item 1. This proves
+Theorem~\ref{thm:crfull}.
+\hfill$\square$
+
+\begin{corollary}\label{cor:crcomplete}
+For an adelic additive homomorphism $g:\Q_{>0}\to\mathbb A$,
+positive upper mass for $Z_g$ in translates of a fixed compact
+set is equivalent to \eqref{eq:crreal} at infinity and item 3
+of Theorem~\ref{thm:crfull} at the finite places. Under these
+conditions there is positive lower mass in translates by the real
+centre \eqref{eq:crcentre} alone. Positive upper mass in one fixed
+compact set is equivalent to these conditions and boundedness of
+the real centre along some subsequence.
+\end{corollary}
+\begin{proof}
+Necessity follows by projection. For sufficiency the finite-place
+lower bound is uniform for all large $N$, and the real coordinate
+centred by \eqref{eq:crcentre} is tight by
+Theorem~\ref{thm:crmain}. Thus the two requirements hold jointly
+on a positive lower proportion upon enlarging the real interval.
+Restricting to a subsequence with bounded real centre gives the
+last assertion.
+\end{proof}

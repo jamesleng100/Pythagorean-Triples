@@ -2,6 +2,25 @@
 
 **Research draft, 30 December 2026.** These are proposed results from short papers and the [full manuscript](pythagorean-triples.pdf). The [work log](work-log.md) records internal checks. Independent verification is still needed. The [short finite-colour proof](finite-colours.pdf) uses a different, weighted average and does not rely on these new claims.
 
+## Individual inputs and pairs
+
+The [nine-page paper](individual-inputs.pdf) ([TeX](individual-inputs.tex)) is the most direct statement of the proposed spectral tests. The proofs depend on the earlier reductions listed below. They concern the ordinary scalar correlation $C_{m,n}$ on the triangle $1\le n<m\le N$, with the legs in slots 1 and 2. The scalar mean square is the average of $|C_{m,n}|^2$.
+
+**A single reference at each scale.** Extract phase-orbit coefficients as in [the descent paper](stationary-descent.pdf) and use the compact extension in §2 of the new paper. This gives three corrected profiles $G_i$. Let $P$ project onto the sum of the spectral subspaces for individual cosets of the pretentious characters. Use global cosets, even on a nonergodic space. A single reference sample $(s_N^0,t_N^0)$ for each $N$ suffices. Write $\mathcal M$ for the weak operator cluster points on the range of $P$ of
+
+$$
+          M_N F=e_r(\pi(\mathcal V'_{s_N^0}+\mathcal V'_{t_N^0}))\,
+                         T_{s_N^0}F .
+$$
+
+The references can be chosen independently of all three inputs. For two independent samples the common part of the displacement cancels. The difference has a strong limit in local measure, using §8 of the [signed draft](signed-profiles.pdf) at the large primes. This gives fixed operators depending on a slope variable $\theta$. By Theorem 1.1 the signed average uses just the pretentious spectral subspace in the angular formula (2). Scalar mean square adds the squared contributions from the separate pairs of cosets.
+
+**A leg and the hypotenuse held fixed.** In Theorem 5.1 on page 7 take the conditional squares of $PG_i$ and $M^*\overline{PG_3}$ over the pretentious factor, for $i=1$ or $2$. Both can be read on the lower factor $W$ of the original orbit bundle. Shift the first square by the corresponding relative slope transformation and integrate its product with the second over the state and slope. This is positive for some $M\in\mathcal M$ exactly when a bounded partner in the other leg can give positive upper scalar mean square.
+
+The converse uses an identity before taking limits. Admissibility means membership of a frequency in an additive subgroup. If $r$ and $s^2r$ are admissible at the initial orbit, then so is $t^2r=r-s^2r$. Formula (21) uses this to put the adjoint vector in the space of coefficients coming from the missing leg. A countable dense list of actual partners then detects every nonzero overlap.
+
+**Individual inputs.** For the hypotenuse the seminorm is $\sup_{M\in\mathcal M}\|M^*\overline{PG_3}\|_2$. For either leg it is $\|\mathbf1_B PG_i\|_2$ for the same set $B\subset W$ constructed on page 9. Each seminorm vanishes precisely when the corresponding input gives cancellation against all bounded partners in scalar mean square. The final paragraph gives the signed projection test. Evaluating $\mathcal M$ in general is still open. None of these statements assumes convergence of the original averages.
+
 ## Signed averages after changing coordinates
 
 In the [signed averages draft](signed-profiles.pdf) ([TeX](signed-profiles.tex)), start with the profiles $G_i$ and translation $\mathcal V$ of the [descent paper](stationary-descent.pdf), with auxiliary prime units as in the [procyclic note](procyclic.pdf). Work on an ergodic component where the three states and the displacement $\Delta=\mathcal V_s+\mathcal V_t$ have joint compact return.
@@ -19,7 +38,8 @@ The [arithmetic paper](concentration.pdf) ([TeX](concentration.tex)) can be chec
 
 - For real values the proposed criterion is that for some $c\in\mathbb R$, the sum of $\min(1,|g(\ell)-c\log\ell|^2)/\ell$ over primes $\ell$ converges. Both legs then have the same deterministic centring given in (3).
 - For $\mathbb Q_p$ the proposed criterion is that $g(\ell)$ stays bounded off a set of primes of finite reciprocal sum. No centring is needed.
-- In either case the single difference $g(s/t)$ is tight on the full sequence. Theorem 6.1 and Corollary 6.2 also give simultaneous control for torsion and finite adele values, with a square multiplier at the prime itself.
+- In either case the single difference $g(s/t)$ is tight on the full sequence. Theorem 6.1 characterizes exact cubes for the torsion-valued function $n^2g(n)$ by the condition $M\ell^2g(\ell)=0$ outside a sparse set, for some fixed $M$.
+- Theorem 7.1 gives a criterion at all finite places together. At primes $p\equiv1\bmod4$, both legs can have poles. The local condition at those primes includes a logarithm of the unit part and a summable series of defects indexed by pairs of primes. For the full adeles, Corollary 7.2 combines this with the real criterion and distinguishes translated from fixed compact sets.
 
 Norm-preserving rotations remove the common denominator and the unknown centre. Directional differences give many additive cubes for $n^2g(n)$, scaled by $N^{-2}$ in the real case. The argument uses [Manners’ Theorem 1.3.3](https://arxiv.org/pdf/1811.00718#page=5) and the [one-variable Green–Tao quantitative Leibman theorem](https://arxiv.org/pdf/0709.3562#page=13). Section 3 treats all fixed integer dilations in one nilmanifold. This gives a uniform estimate for coincidences at two dilations even when the coefficients of the approximating polynomial grow with $N$.
 

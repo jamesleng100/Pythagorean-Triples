@@ -15,6 +15,9 @@ for $n\mapsto n^2g(n)$. Then for some integer $M\ge1$,
              M\ell^2 g(\ell)=0
                          \quad\text{outside a sparse set of primes } \ell .
 \end{equation}
+Conversely \eqref{eq:crtorsion} implies the cube condition at
+every fixed $k$ for all sufficiently large $N$, with some
+$\delta>0$ depending on $k$ and $g$.
 \end{theorem}
 
 \begin{proof}
@@ -48,27 +51,24 @@ the notation $g$. For independent uniform $d,e\in[U]$ we now have
 \end{equation}
 
 Write $g_p$ for the $p$-primary component in $\Q_p/\Z_p$.
-For each $p$ the support $\{\ell:g_p(\ell)\ne0\}$ is sparse
-after multiplying by a power of $p$. Indeed lift the original
-values on the prime generators to $\Q_p$ and use
-Theorem~\ref{thm:crcubes} with bound one.
-For all sufficiently large $p$ no new multiplier is necessary.
-To see this, discard $p\mid de$ from \eqref{eq:crpairevent},
-at cost at most $2/p$. The event $g_p(d)=g_p(e)$ has probability
+Fix $L>4/\eta$ and $J=\operatorname{lcm}(1,\ldots,L)$.
+For any fixed prime $p$, the valuations of $d,e$ are at most
+$v_p(J)$ except at cost at most $2/(L+1)$. Hence
+$J^4g_p(d)=J^4g_p(e)$ with probability at least $\eta/2$ by
+\eqref{eq:crpairevent}. This probability is
 \[
           \int_{\Z_p}
-             \left|\E_{d\le U}\exp(2\pi i\{zg_p(d)\}_p)\right|^2 dz
+             \left|\E_{d\le U}\exp(2\pi i\{zJ^4g_p(d)\}_p)\right|^2 dz
 \]
-for probability Haar measure. If $3/p<\eta$, a positive measure
-set of unit frequencies has nonvanishing upper mean. As in the
-mean-value argument of Section 4 the frequencies satisfying
-\eqref{eq:crhal} form an open subgroup of $\Z_p$ with continuous
-exponent. Containing a unit, this subgroup is all of $\Z_p$, and
-the exponent is zero by compactness. The sum in \eqref{eq:crhal}
-is then uniformly bounded on $\Z_p$ by the neighbourhood argument
-and finite covering. Integrating proves sparsity of the support.
-Thus a single further integer multiplier makes every individual
-support sparse, preserving \eqref{eq:crpairevent}.
+with probability Haar measure. As in the mean-value argument
+of Section 4, the frequencies satisfying \eqref{eq:crhal} for
+$J^4 g_p$ form a subgroup of measure at least $\eta/2$, by
+reverse Fatou and Hal\'asz's theorem. It is open, contains
+$J\Z_p$ by the index bound and has zero exponent by compactness.
+The sum in \eqref{eq:crhal} is uniformly bounded on $J\Z_p$ by
+the neighbourhood argument and finite covering. Integrating
+there proves sparsity of the primes where $J^5g_p(\ell)\ne0$.
+Replace $g$ by $J^5g$, preserving \eqref{eq:crpairevent}.
 
 Now let all $V_\ell,W_\ell$ be independent with
 $\Prob(V_\ell\ge j)=\Prob(W_\ell\ge j)=\ell^{-j}$ for $j\ge0$.
@@ -97,14 +97,12 @@ Take a finite collection of these bad primes with
 \[
            L=\sum_{\ell\ {\rm chosen}}\Prob(V_\ell+W_\ell=1)
 \]
-arbitrarily large, possible by divergence of the reciprocal sum.
-The number with $V_\ell+W_\ell=1$ has mean $L$ and variance at
-most $L$, also under the conditioning. Among them the expected
-number with $p(\ell)\ne\ell$ and
-$V_{p(\ell)}+W_{p(\ell)}>0$ is at most $2L/100$ by independence
-at two distinct primes. Chebyshev and Markov therefore give,
-with probability at least $4/5$, a chosen $\ell$ with sum one
-whose witness is either $\ell$ or has valuation sum zero.
+in $[1,2]$ by divergence. Under the conditioning, the chance
+of no such occurrence is at most $\exp(-1)$. The chance of any
+occurrence with $p(\ell)\ne\ell$ and $V_{p(\ell)}+W_{p(\ell)}>0$
+is at most $2L/100$ by independence at distinct primes. Hence
+with probability greater than $1/2$ some chosen $\ell$ has
+sum one and its witness is either $\ell$ or has sum zero.
 
 Select the first such $\ell$ using only the sums. Conditional on
 the sums and every other ordered pair, its two orders are equally
@@ -113,8 +111,20 @@ likely. Swapping them changes the left side at the witness in
 this change is $\pm2\ell^2 g_\ell(\ell)$, otherwise it is
 $\pm2g_{p(\ell)}(\ell)$, and the witness prime is odd.
 Thus the conditional success probability given the initial segment
-is at most $1-(4/5)/2$, a contradiction. This proves
+is at most $1-(1/2)/2$, a contradiction. This proves
 \eqref{eq:crtorsion} on restoring the fixed multipliers.
+
+Conversely take $n=Mv$ with $v$ having no prime divisor in the
+sparse exceptional set. These $n$ have positive lower density by
+the Euler product and the union bound for the large primes.
+For each prime dividing $v$ the term $n^2 g(\ell)$ vanishes by
+\eqref{eq:crtorsion}. Hence $n^2g(n)=n^2g(M)$ takes finitely many
+values on this set. One level has density bounded below in $[N]$.
+Embed $[N]$ in a cyclic group of order between $4N$ and $5N$.
+Repeated Cauchy--Schwarz bounds the normalized cube count of
+that level below by its density to the power $2^k$. Every
+two-face identity lifts to an integer identity since the modulus
+exceeds $2N$, so all counted cubes lift. This proves the converse.
 \end{proof}
 
 \begin{corollary}\label{cor:crad}

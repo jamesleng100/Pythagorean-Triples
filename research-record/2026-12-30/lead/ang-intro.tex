@@ -1,0 +1,151 @@
+% 2026-12-30. One reference per scale.
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype}
+\usepackage{enumitem,xcolor,hyperref}
+\definecolor{deepblue}{HTML}{184975}
+\hypersetup{colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+ pdftitle={A spectral test for individual Pythagorean correlations}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\moving}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/af25bbdd9ab1e387c81cb5b555e3d4f919b7e7a4/moving-labels.pdf}{[M]}}
+\newcommand{\adelic}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/d2bcb39351217e84fbfbf494a804f9a681ab3a17/adelic-lift.pdf}{[A]}}
+\newcommand{\notebook}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/d2bcb39351217e84fbfbf494a804f9a681ab3a17/pythagorean-triples.pdf}{[N]}}
+\newcommand{\station}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/6a740375f6373079465855e4e2094a7b9c5c2636/stationary-descent.pdf}{[S]}}
+\newcommand{\HH}{\mathscr H}
+\newcommand{\PP}{\mathscr P}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\procyc}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/8a50318336d87898957d87e190bc1801e8780e78/procyclic.pdf}{[P]}}
+\newcommand{\concen}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/8e5c3d428fa18c74f5683e367e9b092baee6e1b3/concentration.pdf}{[C]}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\A}{\mathbb A}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\U}{\mathbb U}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\signed}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/346c7f251f9e8e9360125127ae6adfac10192700/signed-profiles.pdf}{[D]}}
+\newcommand{\HHc}{\mathscr H_c}
+\newcommand{\WW}{\mathcal W}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\expo}{\mathrm e}
+\title{A spectral test for individual Pythagorean correlations}
+\author{Research draft prepared with OpenAI Codex}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the scalar Pythagorean correlation of an arbitrary multiplicative
+action we propose a formula using a single sequence of weighted
+translations and fixed operators indexed by slopes. Only its
+weak operator cluster points are needed. Spectral cosets occurring
+diffusely over ergodic components disappear even in scalar mean
+square. For a fixed leg and the hypotenuse we give an exact
+mean-square test with the other leg free. Individually the two
+legs use a spectral projection restricted to one common set.
+The third input uses the adjoints of the weak cluster points. We give a construction with no limiting laws of
+sample measures. The proof relies on the earlier drafts, in particular
+\station\ and \signed, and awaits independent verification.
+\end{abstract}
+
+\section{The formula}
+
+Let $D=\Q_{>0}$ act by measure-preserving transformations on a
+standard probability space $(X,\mu)$, with $T_qf=f\circ T_q$. Put
+\[
+ C_{m,n}(f_1,f_2,f_3)=
+ \int_X T_{2mn}f_1\,T_{m^2-n^2}f_2\,T_{m^2+n^2}f_3\,d\mu,\qquad
+ (s,t)=\frac{(2mn,m^2-n^2)}{m^2+n^2}.
+\]
+Use the uniform average $\E_N$ on $1\le n<m\le N$ and bounded
+complex inputs. We can take the opposite sign of the difference
+by symmetry of the parameter domain when the absolute difference
+is intended. The upper limits in this paper do not require
+convergence of the signed average.
+
+Write $\PP\le\widehat D$ for the characters $\xi$ such that
+$\sum_p|\xi(p)-\chi(p)p^{iu}|^2/p<\infty$ for some Dirichlet
+character $\chi$ and real $u$. A coset below always means a
+coset of $\PP$. On an auxiliary $\sigma$-finite system
+$\widehat Y$ let $\HHc$ be the spectral subspace of a coset $c$,
+$P_c$ its orthogonal projection,
+$\HH=\bigoplus_c\HHc$ and $P_{\HH}$ the projection to this sum.
+We write the cosets multiplicatively with $1=\PP$.
+Only countably many global cosets have nonzero spaces.
+The sums need not include all vectors which lie in the analogous
+sums separately on almost every ergodic component.
+
+Section~\ref{sec:angmodel} constructs $\widehat Y$ and linear
+contractions $f_i\mapsto G_i$ for both $L^2$ and $L^\infty$.
+The system has a pretentious lower factor $\widehat W$ and an
+adelic square cocycle $\VV'$ there. Write
+$\expo_r(v)=e_r(\pi(v))$ for the character at $r\in\Q^\times$
+of the adelic quotient by diagonal rationals. One may use $r=1$
+throughout. The slope variable $\theta$ has law $\nu$, the
+product of Lebesgue probability on $[0,1]$ and the projective
+laws of the ratios of independent Haar $p$-adic integers.
+
+\begin{theorem}\label{thm:angformula}
+One can choose one reference sample $(s_N^0,t_N^0)$ at each
+scale $N\ge2$, independently of the inputs. Let $\MM$ be the
+weak operator cluster set on $\HH$ of the unitaries
+\begin{equation}\label{eq:angref}
+     M_N F=\expo_r(\VV'_{s_N^0}+\VV'_{t_N^0})\,T_{s_N^0} F .
+\end{equation}
+There are fixed measurable families of unitaries
+$S^c_{j,\theta}$ on $\HHc$ for $j=1,2$ and a modulus-one
+function $a_\theta$ on $\widehat W$, given in
+Section~\ref{sec:angcompare}. Put
+\begin{equation}\label{eq:angK}
+ K_{c,d}(M,\theta)=
+ \int_{\widehat Y}
+   M\!\left[a_\theta
+        (S^c_{1,\theta}P_cG_1)(S^d_{2,\theta}P_dG_2)\right]
+                              P_{(cd)^{-1}}G_3\,d\widehat\beta .
+\end{equation}
+Along every subsequence with $M_N\to M$ weakly,
+\begin{align}
+ \lim \E_N C_{m,n}&=\int K_{1,1}(M,\theta)\,d\nu(\theta),
+                                             \label{eq:angsigned}\\
+ \lim \E_N |C_{m,n}|^2&=\sum_{c,d}
+           \int|K_{c,d}(M,\theta)|^2\,d\nu(\theta).
+                                             \label{eq:angms}
+\end{align}
+Every $M\in\MM$ occurs in these formulas.
+\end{theorem}
+
+\begin{theorem}\label{thm:angleg}
+For either leg $i=1,2$ there is a measurable set $B_i$ on the
+pretentious factor $W$ of the original orbit bundle, constructed
+in Section~\ref{sec:anglegs} using \eqref{eq:angK}, such that
+\begin{equation}\label{eq:angleg}
+          \mathcal U_i(f_i)=
+             \|\ind_{B_i}P_{\HH}G_i\|_{L^2(\widehat Y)}
+\end{equation}
+vanishes exactly when $f_i$ gives vanishing scalar mean square
+against all bounded partners. For partners bounded by one,
+\[
+     \limsup_N(\E_N|C_{m,n}|^2)^{1/2}\le \mathcal U_i(f_i)
+                                              \le\|f_i\|_2 .
+\]
+In particular the same set works in every coset.
+\end{theorem}
+
+The set in this theorem may be computed as the support of
+countably many vectors obtained from the operators. There is no
+claim that it is always the full space. Theorem~\ref{thm:angpair}
+gives the two-input and third-slot tests. Section~\ref{sec:anglegs}
+also treats individual signed vanishing.
+No part of the finite-colour argument uses this paper.

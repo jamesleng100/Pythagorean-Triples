@@ -1,6 +1,6 @@
 # Files saved on 2026-12-30 UTC
 
-The 375 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
+The 389 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
 Each directory identifies the research role. The two retrospective notes concern the previous day.
 
 ## 02:00 UTC
@@ -390,12 +390,9 @@ Each directory identifies the research role. The two retrospective notes concern
 | 09:40:56 | [`lead/con-converse.tex`](lead/con-converse.tex) | 6010 |
 | 09:41:52 | [`lead/con-cubes.tex`](lead/con-cubes.tex) | 7032 |
 | 09:43:01 | [`simplification/squares-metabelian-profiles.tex`](simplification/squares-metabelian-profiles.tex) | 13889 |
-| 09:45:04 | [`lead/con-intro.tex`](lead/con-intro.tex) | 3854 |
-| 09:45:04 | [`lead/con-torsion.tex`](lead/con-torsion.tex) | 6999 |
 | 09:45:05 | [`lead/con-dilations.tex`](lead/con-dilations.tex) | 7360 |
 | 09:45:31 | [`verification/140-signed-tail.tex`](verification/140-signed-tail.tex) | 8254 |
 | 09:46:50 | [`verification/141-signed-bridge.tex`](verification/141-signed-bridge.tex) | 11147 |
-| 09:47:39 | [`simplification/README.md`](simplification/README.md) | 35351 |
 | 09:47:56 | [`verification/142-signed-auxiliary.tex`](verification/142-signed-auxiliary.tex) | 5508 |
 | 09:49:32 | [`verification/143-signed-tail-proof.tex`](verification/143-signed-tail-proof.tex) | 11341 |
 | 09:53:34 | [`verification/144-all-bridge-assumptions.tex`](verification/144-all-bridge-assumptions.tex) | 5479 |
@@ -404,14 +401,12 @@ Each directory identifies the research role. The two retrospective notes concern
 | 09:54:12 | [`verification/146-all-tail-proof.tex`](verification/146-all-tail-proof.tex) | 10934 |
 | 09:55:02 | [`lead/sig-lattice.tex`](lead/sig-lattice.tex) | 6184 |
 | 09:56:27 | [`lead/sig-drifts.tex`](lead/sig-drifts.tex) | 10492 |
-| 09:58:44 | [`lead/sig-units.tex`](lead/sig-units.tex) | 14218 |
 | 09:59:25 | [`lead/sig-aux.tex`](lead/sig-aux.tex) | 5516 |
 
 ## 10:00 UTC
 
 | Last save | File | Bytes |
 | --- | --- | ---: |
-| 10:00:17 | [`simplification/signed-optimized-lift.tex`](simplification/signed-optimized-lift.tex) | 5877 |
 | 10:00:20 | [`lead/sig-bridge.tex`](lead/sig-bridge.tex) | 11443 |
 | 10:00:20 | [`lead/sig-tight.tex`](lead/sig-tight.tex) | 4518 |
 | 10:00:21 | [`lead/sig-off.tex`](lead/sig-off.tex) | 7374 |
@@ -419,7 +414,26 @@ Each directory identifies the research role. The two retrospective notes concern
 | 10:00:32 | [`lead/sig-intro.tex`](lead/sig-intro.tex) | 7402 |
 | 10:00:32 | [`lead/sig-opt.tex`](lead/sig-opt.tex) | 4521 |
 | 10:00:33 | [`verification/148-concentration-review.md`](verification/148-concentration-review.md) | 12496 |
-| 10:03:03 | [`simplification/procyclic-full-sharp.tex`](simplification/procyclic-full-sharp.tex) | 10710 |
 | 10:03:29 | [`lead/sig-conclusion.tex`](lead/sig-conclusion.tex) | 11195 |
-| 10:03:52 | [`verification/149-unit-redraw.tex`](verification/149-unit-redraw.tex) | 2263 |
+| 10:04:31 | [`verification/149-unit-redraw.tex`](verification/149-unit-redraw.tex) | 7397 |
+| 10:07:26 | [`verification/150-signed-review.md`](verification/150-signed-review.md) | 19713 |
+| 10:12:10 | [`simplification/README.md`](simplification/README.md) | 36720 |
+| 10:12:10 | [`simplification/procyclic-full-sharp.tex`](simplification/procyclic-full-sharp.tex) | 10789 |
+| 10:12:10 | [`simplification/signed-optimized-lift.tex`](simplification/signed-optimized-lift.tex) | 5889 |
+| 10:12:43 | [`lead/ang-formula.tex`](lead/ang-formula.tex) | 5924 |
+| 10:13:29 | [`lead/ang-legs.tex`](lead/ang-legs.tex) | 5751 |
+| 10:14:15 | [`verification/151-adelic-criterion.tex`](verification/151-adelic-criterion.tex) | 19695 |
+| 10:14:53 | [`simplification/squares-affine-four.tex`](simplification/squares-affine-four.tex) | 4249 |
+| 10:15:51 | [`simplification/squares-affine-conic.tex`](simplification/squares-affine-conic.tex) | 5667 |
+| 10:18:20 | [`lead/ang-compare.tex`](lead/ang-compare.tex) | 8101 |
+| 10:18:20 | [`lead/ang-intro.tex`](lead/ang-intro.tex) | 7157 |
+| 10:18:20 | [`lead/ang-model.tex`](lead/ang-model.tex) | 9196 |
+| 10:18:20 | [`lead/ang-pair.tex`](lead/ang-pair.tex) | 10340 |
+| 10:18:58 | [`verification/152-individual-review.md`](verification/152-individual-review.md) | 13550 |
+| 10:19:14 | [`lead/con-full.tex`](lead/con-full.tex) | 19696 |
+| 10:19:14 | [`lead/con-intro.tex`](lead/con-intro.tex) | 3951 |
+| 10:19:34 | [`lead/sig-units.tex`](lead/sig-units.tex) | 10252 |
+| 10:19:49 | [`lead/con-torsion.tex`](lead/con-torsion.tex) | 7543 |
+| 10:20:03 | [`verification/153-affine-conic-review.md`](verification/153-affine-conic-review.md) | 3230 |
+| 10:20:52 | [`verification/154-norm-one-review.md`](verification/154-norm-one-review.md) | 4207 |
 
