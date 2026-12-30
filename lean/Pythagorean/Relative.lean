@@ -19,7 +19,7 @@ variable {V Y : Type*}
 def rectangles (W : MeasurableSpace V) (Z : MeasurableSpace Y) (π : V → Y) :
     Set (Set V) := {D | ∃ A B, MeasurableSet[W] A ∧ MeasurableSet[Z] B ∧ D = A ∩ π ⁻¹' B}
 
-def joint (W : MeasurableSpace V) (Z : MeasurableSpace Y) (π : V → Y) :=
+abbrev joint (W : MeasurableSpace V) (Z : MeasurableSpace Y) (π : V → Y) :=
   generateFrom (rectangles W Z π)
 
 theorem pi (W : MeasurableSpace V) (Z : MeasurableSpace Y) (π : V → Y) :
@@ -50,6 +50,8 @@ theorem joint_le (hW : W ≤ m) (hZ : Z ≤ n) (hπ : Measurable π) : joint W Z
 
 def PreservesLaw (ν : Measure V) (μ : Measure Y) (π : V → Y)
     (W : MeasurableSpace V) (U : MeasurableSpace Y) : Prop :=
+  letI : MeasurableSpace V := m
+  letI : MeasurableSpace Y := n
   ∀ f : Y → ℝ, Integrable f μ → Centered μ U f → Centered ν W (f ∘ π)
 
 
@@ -80,7 +82,7 @@ theorem PreservesLaw.centered_joint (h : PreservesLaw ν μ π W U)
     rw [setIntegral_compl (hm E he) hi, huniv, ih, sub_self]
   · intro s hd hs ih
     rw [integral_iUnion (fun i => hm _ (hs i)) hd hi.integrableOn]
-    simp [ih]
+    simp only [ih, tsum_zero]
 
 theorem PreservesLaw.projection [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
     (h : PreservesLaw ν μ π W U) (hW : W ≤ m) (hU : U ≤ Z) (hZ : Z ≤ n)

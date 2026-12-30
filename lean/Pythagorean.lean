@@ -30,3 +30,5 @@ import Pythagorean.Characteristic
 import Pythagorean.Analytic
 import Pythagorean.Lists
 import Pythagorean.Relative
+import Pythagorean.Functoriality
+import Pythagorean.Statement

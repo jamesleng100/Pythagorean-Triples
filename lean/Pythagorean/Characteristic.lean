@@ -69,7 +69,7 @@ theorem WeightedLimit.projected [F.NeBot] (h : WeightedLimit S u F J)
     J.snd.integrable_comp_of_integrable hp
   simp only [Pi.sub_apply] at heq
   rw [integral_sub hif.integrableOn hip.integrableOn] at heq
-  have hbox : (sameBox c a).indicator (fun _ => (1:ℝ)) =
+  have hbox : (sameBox c a).indicator (1 : Three V → ℝ) =
       E.indicator (fun t => f (Pythagorean.mid t)) := by
     funext t
     by_cases h₁ : c t.1 = a <;> by_cases h₂ : c t.2.1 = a <;>
@@ -95,6 +95,7 @@ def PairLimit (S : Action ν) (u : ι → Weights) (F : Filter ι) (M : Measurab
     Tendsto (fun i => ((u i).law S).real (block univ B)) F
       (𝓝 (∫ v, ((ν[B.indicator (fun _ => (1:ℝ)) | M]) v)^2 ∂ν))
 
+omit [IsProbabilityMeasure ν] in
 theorem WeightedLimit.real_block (h : WeightedLimit S u F J)
     {A B : Set V} (ha : MeasurableSet A) (hb : MeasurableSet B) :
     Tendsto (fun i => ((u i).law S).real (block A B)) F
@@ -123,7 +124,8 @@ theorem WeightedLimit.pairBound [F.NeBot] (h : WeightedLimit S u F J)
     exact hv'
   have hm : ν.real B * ν.real univ ≤ ∫ v, p v ∂ν := by
     unfold p f
-    rw [integral_condExp hZ, integral_indicator_one hb, probReal_univ, mul_one]
+    rw [integral_condExp hZ, integral_indicator hb, setIntegral_const, smul_eq_mul,
+      probReal_univ, mul_one]
   have hm' := second_moment measureReal_nonneg hi hi2 hm
   have heq := tendsto_nhds_unique (h.real_block MeasurableSet.univ hb) (hp B hb)
   rw [probReal_univ, mul_one] at hm'

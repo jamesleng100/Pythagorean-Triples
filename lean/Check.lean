@@ -1,4 +1,26 @@
 import Pythagorean
+import Lean.Util.CollectAxioms
+
+/- Fail on a new axiom in any project module, including an indirect
+   dependency of a theorem which is not printed individually below. -/
+open Lean in
+set_option maxHeartbeats 0 in
+run_cmd do
+  let env ← getEnv
+  let mut checked := 0
+  for mod in env.header.moduleNames, data in env.header.moduleData do
+    if (`Pythagorean).isPrefixOf mod then
+      for info in data.constants do
+        match info with
+        | .axiomInfo d => throwError "Project axiom {d.name}"
+        | .thmInfo d =>
+          checked := checked + 1
+          for ax in ← collectAxioms d.name do
+            unless [`propext, `Classical.choice, `Quot.sound].contains ax do
+              throwError "Unexpected axiom {ax} used by {d.name}"
+        | _ => pure ()
+  if checked == 0 then throwError "No project theorems found"
+  logInfo m!"Audited {checked} imported theorem declarations, including generated lemmas."
 
 #print axioms Pythagorean.Param.identity
 #print axioms Pythagorean.hasTriple_of_param
@@ -80,3 +102,8 @@ import Pythagorean
 #print axioms Pythagorean.HasModels.of_lists
 #print axioms Pythagorean.Relative.PreservesLaw.centered_joint
 #print axioms Pythagorean.Relative.PreservesLaw.projection
+#print axioms Pythagorean.WeightedLimit.factor
+#print axioms Pythagorean.Relative.PreservesLaw.means
+#print axioms Pythagorean.Projected.lift
+#print axioms Pythagorean.partitionRegular_iff_positive
+#print axioms Pythagorean.PartitionRegular.large

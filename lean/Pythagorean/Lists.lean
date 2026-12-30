@@ -91,7 +91,7 @@ theorem HasModels.of_lists {s : ℕ → ℕ}
     (hgen : Z ≤ (inferInstance : MeasurableSpace (K × Tuples s G)).comap
       (fun v => (c v, fun i => φ i v))) : HasModels S C := by
   have hk : Measurable[W, inferInstance] (codes c ψ o) := by
-    letI : MeasurableSpace V := W
+    let _ : MeasurableSpace V := W
     exact hc.prodMk (measurable_pi_lambda _ fun i =>
       code_measurable measurable_const (hψ i) (ho' i))
   have hz : Measurable (ratios φ ψ o) :=
