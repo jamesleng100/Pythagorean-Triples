@@ -64,3 +64,7 @@ import Pythagorean.SelectorEstimate
 import Pythagorean.TranslateError
 import Pythagorean.Orthogonal
 import Pythagorean.TestCriterion
+import Pythagorean.LiftTest
+import Pythagorean.Opposite
+import Pythagorean.Independence
+import Pythagorean.Uniform

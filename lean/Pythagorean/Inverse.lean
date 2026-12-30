@@ -99,8 +99,9 @@ def SquareFactorProperty (u : ι → Weights) (P : Ultrafilter ι) : Prop :=
 
 theorem SquareFactorProperty.models (h : SquareFactorProperty u P)
     (hu : RespectsTriangles u P) (hp : PairProperty u P) : WeightedModelTheorem := by
-  intro X _ _ _ _ _ μ _ S hs he r C hc
+  intro X _ _ _ n _ μ _ S hs he r C hc
   obtain ⟨B,hB,hb,⟨e⟩⟩ := h μ S hs he
+  let _ : MeasurableSpace X := n
   exact e.models hu hp hB hb hc.measurable
 
 theorem partitionRegular_of_squares (hu : RespectsTriangles u P)

@@ -171,3 +171,13 @@ run_cmd do
 #print axioms Pythagorean.Relative.Approximable.orthogonal
 #print axioms Pythagorean.Relative.Separated.uncorrelated
 #print axioms Pythagorean.Relative.Decomposition.separated
+#print axioms Pythagorean.Relative.MixingTest.pull
+#print axioms Pythagorean.Relative.MixingTest.products_in
+#print axioms Pythagorean.Joining.first_of_separated
+#print axioms Pythagorean.WeightedLimit.first_of_decomposition
+#print axioms Pythagorean.OppositeProperty.first
+#print axioms Pythagorean.LeastSquareProperty.square
+#print axioms Pythagorean.partitionRegular_of_least
+#print axioms Pythagorean.Weights.uniform_mean
+#print axioms Pythagorean.triangle_card_lower
+#print axioms Pythagorean.ordinary_respects

@@ -20,6 +20,7 @@ def WeightedLimit.action (h : WeightedLimit S u F J) : Action J.law where
   preserves q := h.factor h (S.preserves q) (fun a =>
     Eventually.of_forall fun v => by rw [← S.mul, ← S.mul,mul_comm])
 
+omit [F.NeBot] in
 theorem WeightedLimit.firstLimit (h : WeightedLimit S u F J)
     {A : Set V} (ha : MeasurableSet A) (hi : J.FirstIndependent A) :
     FirstLimit S u F A := by

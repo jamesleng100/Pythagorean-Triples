@@ -40,7 +40,8 @@ theorem translated_difference (hp : MeasurePreserving π ρ μ)
   have ha' : MeasurableSet A' := (S.preserves q).measurable ha
   have eq : T.T q ⁻¹' (π ⁻¹' A) =ᵐ[ρ] π ⁻¹' A' := by
     filter_upwards [he q] with x hx
-    simp only [A',mem_preimage,hx]
+    change (π (T.T q x) ∈ A) = (S.T q (π x) ∈ A)
+    rw [hx]
   have h₁ : (∫ x in π ⁻¹' A, g x ∂ρ) = ∫ x in π ⁻¹' A', g (T.T q x) ∂ρ := by
     rw [← (T.preserves q).setIntegral_preimage_emb (T.embedding q)]
     exact setIntegral_congr_set eq
