@@ -68,3 +68,7 @@ import Pythagorean.LiftTest
 import Pythagorean.Opposite
 import Pythagorean.Independence
 import Pythagorean.Uniform
+import Pythagorean.StationarySize
+import Pythagorean.FiniteFamily
+import Pythagorean.Enumerate
+import Pythagorean.Induced

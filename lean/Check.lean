@@ -181,3 +181,14 @@ run_cmd do
 #print axioms Pythagorean.Weights.uniform_mean
 #print axioms Pythagorean.triangle_card_lower
 #print axioms Pythagorean.ordinary_respects
+#print axioms Pythagorean.denominator
+#print axioms Pythagorean.Action.rational_size
+#print axioms Pythagorean.Action.constant_size
+#print axioms Pythagorean.Labels.Family.integer
+#print axioms Pythagorean.Labels.Family.move
+#print axioms Pythagorean.Labels.enumerates
+#print axioms Pythagorean.Labels.matchPerm_spec
+#print axioms Pythagorean.Labels.measurable_matchPerm
+#print axioms Pythagorean.Labels.Family.index
+#print axioms Pythagorean.Labels.Indexed.one
+#print axioms Pythagorean.Labels.Indexed.mul

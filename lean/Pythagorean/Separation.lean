@@ -64,6 +64,7 @@ theorem maximal_separated (S : Action μ) (hp : Measurable π)
       apply Measurable.of_le_map
       apply generateFrom_le
       rintro A ⟨W,hW,ha⟩
+      let _ : MeasurableSpace X := m
       change MeasurableSet[generateFrom D] (S.T q ⁻¹' A)
       exact measurableSet_generateFrom ⟨W,hW,(hc hW).2.1 q A ha⟩
     exact fun _ ha => ht ha

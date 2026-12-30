@@ -24,7 +24,7 @@ def Weights.uniform (s : Finset Param) (h : s.Nonempty) : Weights where
 theorem Weights.uniform_mean (s : Finset Param) (h : s.Nonempty) (f : Param → ℝ) :
     (Weights.uniform s h).mean f = (∑ p ∈ s, f p) / s.card := by
   simp only [Weights.mean,Weights.uniform, ENNReal.toReal_inv, ENNReal.toReal_natCast,
-    ← Finset.mul_sum,div_eq_mul_inv,mul_comm]
+    div_eq_mul_inv,mul_comm,← Finset.sum_mul]
 
 theorem triangle_card_lower (N : ℕ) : (N+1)^2 ≤ (triangle (2*(N+1))).card := by
   let j : Fin (N+1) × Fin (N+1) → ↥(triangle (2*(N+1))) := fun a =>
@@ -48,7 +48,7 @@ def ordinary (N : ℕ) := Weights.uniform _ (triangle_nonempty N)
 
 theorem ordinary_bound : GridBound ordinary atTop := by
   refine ⟨fun N => 2*(N+1), 4, tendsto_atTop.2 (fun b =>
-    (eventually_ge_atTop b).mono (fun N hN => by dsimp; omega)), by norm_num, ?_⟩
+    (eventually_ge_atTop b).mono (fun N hN => by omega)), by norm_num, ?_⟩
   refine Eventually.of_forall fun N => ⟨fun p hp => (mem_triangle _ _).mp hp, fun p _ => ?_⟩
   change ((((triangle (2*(N+1))).card : ℝ≥0∞))⁻¹).toReal ≤ _
   rw [ENNReal.toReal_inv,ENNReal.toReal_natCast]
