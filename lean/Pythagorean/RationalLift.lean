@@ -17,7 +17,7 @@ theorem ratio_exists (q : D) : ∃ a b : ℕ, 0 < a ∧ 0 < b ∧ q = posNat a /
   obtain ⟨d,hd,h⟩ := clear_denominators ({q} : Finset D) (fun v => v.val) (fun v => v.2)
   obtain ⟨a,ha,he⟩ := h q (Finset.mem_singleton_self _)
   refine ⟨a,d,ha,hd,?_⟩
-  apply (eq_div_iff_mul_eq).mpr
+  suffices heq : q * posNat d = posNat a by rw [← heq,mul_div_cancel_right]
   rw [mul_comm]
   apply Subtype.ext
   change (posNat d).val * q.val = (posNat a).val

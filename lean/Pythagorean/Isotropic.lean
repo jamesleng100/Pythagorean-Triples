@@ -50,6 +50,7 @@ theorem infinite_quotient [Infinite H] (J : Subgroup H)
     obtain ⟨a,ha⟩ := S.separates _ _ hn
     exact ha (DFunLike.congr_fun he (QuotientGroup.mk' J a))
   have : Finite J := Finite.of_injective _ hi
-  exact (not_finite H) (finite_of_subgroup J)
+  have : Finite H := finite_of_subgroup J
+  exact not_finite H
 
 end Pythagorean.Recovery.ProjectiveAction

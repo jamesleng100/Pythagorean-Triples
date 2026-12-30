@@ -152,3 +152,7 @@ import Pythagorean.LineOrbit
 import Pythagorean.ProjectiveExclusion
 import Pythagorean.CentralPowers
 import Pythagorean.RationalLift
+import Pythagorean.CorrectHom
+import Pythagorean.CentralDefect
+import Pythagorean.GeneratedLifts
+import Pythagorean.Proportional

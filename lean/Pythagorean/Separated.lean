@@ -39,7 +39,7 @@ theorem Diffuse.select (hd : Diffuse η u P) (he : ¬ Rare u P E) (n : ℕ) :
     have hne (j) (hj : j ∈ s) : η (legOne p) ≠ η (legOne j) ∧
         η (legTwo p) ≠ η (legTwo j) ∧ η (legRatio p) ≠ η (legRatio j) := by
       have h₀ : p ∉ bad j := fun hh => hn (mem_iUnion₂.mpr ⟨j,hj,hh⟩)
-      simp only [bad,mem_union,mem_setOf_eq] at h₀
+      simp only [bad,mem_union,mem_ofPred_eq] at h₀
       tauto
     have h₀ : p ∉ s := fun h => (hne _ h).1 rfl
     refine ⟨insert p s,by rw [Finset.card_insert_of_notMem h₀,hs],?_,?_⟩
@@ -48,12 +48,12 @@ theorem Diffuse.select (hd : Diffuse η u P) (he : ¬ Rare u P E) (n : ℕ) :
       · exact hp
       · exact hE hj
     · intro a ha b hb h
-      rcases Finset.mem_insert.mp ha with rfl | ha <;>
-        rcases Finset.mem_insert.mp hb with rfl | hb
+      rcases Finset.mem_insert.mp ha with rfl | ha' <;>
+        rcases Finset.mem_insert.mp hb with rfl | hb'
       · exact (h rfl).elim
-      · exact hne _ hb
-      · exact ⟨(hne _ ha).1.symm,(hne _ ha).2.1.symm,(hne _ ha).2.2.symm⟩
-      · exact hsep _ ha _ hb h
+      · exact hne _ hb'
+      · exact ⟨(hne _ ha').1.symm,(hne _ ha').2.1.symm,(hne _ ha').2.2.symm⟩
+      · exact hsep _ ha' _ hb' h
 
 theorem sepOn.separated {s : Finset Param} (h : sepOn η s) :
     Separated (fun p : s => η (legOne p.val)) (fun p : s => η (legTwo p.val)) := by

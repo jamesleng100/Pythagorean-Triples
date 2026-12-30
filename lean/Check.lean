@@ -364,3 +364,14 @@ run_cmd do
 #print axioms Pythagorean.ratio_exists
 #print axioms Pythagorean.extend_multiplicative
 #print axioms Pythagorean.lift_rationals
+#print axioms Pythagorean.Labels.FiniteDefect.correct
+#print axioms Pythagorean.Labels.FiniteDefect.factor
+#print axioms Pythagorean.Labels.CentralKernel.quotient_central
+#print axioms Pythagorean.Labels.CentralSystem.central_defect
+#print axioms Pythagorean.Labels.Adjusts.congr_quotient
+#print axioms Pythagorean.Labels.Generates.onto
+#print axioms Pythagorean.Labels.generates_lifts
+#print axioms Pythagorean.Labels.CentralKernel.subgroup
+#print axioms Pythagorean.Projective.Scales.unique
+#print axioms Pythagorean.Projective.Proportional.mul
+#print axioms Pythagorean.Projective.Proportional.commutes

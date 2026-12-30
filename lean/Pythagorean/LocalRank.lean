@@ -1,3 +1,4 @@
+import Pythagorean.Exponent
 import Pythagorean.SmallRank
 import Pythagorean.Separated
 
@@ -13,16 +14,6 @@ open Set Module Submodule
 
 variable {H K V ι : Type} [CommGroup H] [Field K] [AddCommGroup V] [Module K V]
   {η : D →* H} {u : ι → Weights} {P : Ultrafilter ι} {E : Set Param}
-
-def BoundedExponent (H : Type) [Group H] : Prop :=
-  ∃ n : ℕ, 0 < n ∧ ∀ x : H, x^n = 1
-
-theorem BoundedExponent.finite (h : BoundedExponent H) (s : Finset H) :
-    Finite (Subgroup.closure (s : Set H)) := by
-  obtain ⟨n,hn,he⟩ := h
-  apply CommGroup.finite_of_fg_isMulTorsion
-  intro x
-  exact isOfFinOrder_iff_pow_eq_one.mpr ⟨n,hn,Subtype.ext (he x.val)⟩
 
 def restrictFamily (L : Subgroup H) (f : H → V) : L → V := fun x => f x.val
 
