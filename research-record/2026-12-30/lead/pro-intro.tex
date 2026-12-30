@@ -1,0 +1,132 @@
+% 2026-12-30. A procyclic relative factor.
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype}
+\usepackage{enumitem,xcolor,hyperref}
+\definecolor{deepblue}{HTML}{184975}
+\hypersetup{colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+ pdftitle={A procyclic extension in the inverse problem for Pythagorean correlations}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\moving}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/af25bbdd9ab1e387c81cb5b555e3d4f919b7e7a4/moving-labels.pdf}{[M]}}
+\newcommand{\adelic}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/d2bcb39351217e84fbfbf494a804f9a681ab3a17/adelic-lift.pdf}{[A]}}
+\newcommand{\notebook}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/d2bcb39351217e84fbfbf494a804f9a681ab3a17/pythagorean-triples.pdf}{[N]}}
+\newcommand{\station}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/6a740375f6373079465855e4e2094a7b9c5c2636/stationary-descent.pdf}{[S]}}
+\newcommand{\HH}{\mathscr H}
+\newcommand{\PP}{\mathscr P}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\FF}{\mathcal F}
+\title{A procyclic extension in the inverse problem\\for Pythagorean correlations}
+\author{Research draft prepared with OpenAI Codex}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the ordinary average over the Pythagorean parametrization, we
+sharpen the relative-square bound of \station\ to a sufficient factor
+on the corrected profiles. Starting with the spectral cosets of the
+pretentious characters, it suffices on each ergodic component to add
+a compact abelian extension whose dual embeds in $\mathbb Q/\mathbb Z$.
+Changing one prime coordinate of the slope forces a family of
+spectral constraints near frequency zero. For a fixed representative,
+one signed test can require the full group $\mathbb Z_3$. The
+statement is conditional on the earlier research drafts.
+\end{abstract}
+
+\section{The factor}
+
+Let $D=\mathbb Q_{>0}$ act by measure-preserving transformations.
+We use the reduction in \station, Sections 7--8. For an arbitrary
+probability-preserving action, write $C_{m,n}$ for the integral of
+three bounded inputs translated by $2mn,m^2-n^2,m^2+n^2$, respectively.
+Work with the uniform average $\mathbb E_N$ on $0<n<m\le N$ and put
+\[
+        s=\frac{2mn}{m^2+n^2},\qquad t=\frac{m^2-n^2}{m^2+n^2}.
+\]
+After the reduction, $C_{m,n}$ equals, up to an error tending to
+zero in scalar mean square, the expression
+\begin{equation}\label{eq:stcorrected}
+ I_{s,t}(G)=\int e_r\big(\pi(\mathcal V_s(w)+\mathcal V_t(w))\big)
+                      (T_s G_1)(T_t G_2)G_3\,d\beta .
+\end{equation}
+Here $T_qG=G\circ T_q$, $r\in\mathbb Q^\times$ is fixed, the
+profiles are those in \station, (17), and the measure space is the
+$\sigma$-finite corrected system $\widetilde Y$ there. The result below
+also treats arbitrary $L^\infty\cap L^2$ profiles in \eqref{eq:stcorrected}.
+
+For clarity we list the hypotheses used from \station. The system
+admits the stationary tower of \station, (1), over its pretentious factor.
+In particular this allows compact extensions. The factor $W$ carrying
+$\mathcal V$ is pretentious, possibly smaller than that full factor,
+with probability conditional measures. Here $\PP$ denotes the subgroup
+of characters $\xi$ of $D$ for which
+$\sum_p|\xi(p)-\chi(p)p^{it_0}|^2/p<\infty$
+for some Dirichlet character $\chi$ and $t_0\in\mathbb R$.
+Pretentious means that the spectrum is supported on $\PP$.
+The adelic cocycle satisfies
+\[
+       \mathcal V_{qa}=a^2\mathcal V_q+\mathcal V_a\circ T_q
+                      \quad(a,q\in D)
+\]
+with the equivariance and lattice bounds of \adelic, Theorem 1.1.
+We use $\pi:\mathbb A\to L=\widehat{\mathbb Q}$ for the quotient
+by diagonal rationals and $e_r$ for evaluation. All spectral factors
+below are taken on ergodic components. The set $F$ consists of primes
+with an integer height $h_p(T_qw)=h_p(w)+v_p(q)$ on the component of $W$.
+
+Adjoin independent Haar units $u_p\in\mathbb Z_p^\times$ for $p\in F$,
+with $u_p\mapsto[q]_p^2u_p$ for $[q]_p=p^{-v_p(q)}q$. Denote the
+enlarged system by $X$. Profiles pulled up from $\widetilde Y$ give
+exactly the same integral. With $\lambda_p=p^{2h_p(w)}u_p$ put
+\begin{equation}\label{eq:prnorm}
+             D_{p,q}=\frac{\mathcal V_{q,p}(w)}{q^2\lambda_p}.
+\end{equation}
+Since $\lambda_p$ transforms by $q^2$, this is an ordinary additive
+cocycle. Let $\iota_p:\mathbb Q_p\to L$ insert a single coordinate
+and apply $\pi$, and put $\psi_p=e_1\circ\iota_p$.
+
+On an ergodic component of $X$, for a finitely supported tuple
+$\alpha\in\bigoplus_{p\in F}\mathbb Q_p$ use the unitary representation
+\begin{equation}\label{eq:prtwist}
+        U^\alpha_q f=\prod_p\psi_p(\alpha_p D_{p,q})\, T_q f.
+\end{equation}
+Let $\HH_\alpha$ be the closed sum of its spectral subspaces on
+individual cosets $\omega\PP$. In particular $\HH_0=L^2(\CC)$
+for the coset factor $\CC$ of $X$. For each $p$ write
+\[
+     A_p=\{a\in\mathbb Q_p:\HH_{a\mathbf e_p}\ne0\},
+ \qquad B_p=\{a\in\mathbb Q_p:\HH_{a\mathbf e_p}=\HH_0\}.
+\]
+Use $F_*=\{p\in F:B_p\text{ is open}\}$.
+
+\begin{theorem}\label{thm:prmain}
+There is a factor $\FF$ of $X$ given on each component by
+\begin{equation}\label{eq:prfactor}
+ L^2(\FF)=\overline{\sum_{\alpha\in\bigoplus_{p\in F_*}A_p}
+                                      \HH_\alpha}.
+\end{equation}
+Over $\CC$ it is a compact abelian extension by rotations with dual
+$\bigoplus_{p\in F_*} A_p/B_p\le\mathbb Q/\mathbb Z$.
+Thus the compact group is procyclic. On any component with
+positive mass of finite adelic displacement along some limiting
+sample joining, $F_*=F$. Each summand in
+\eqref{eq:prfactor} is one rank-one module over $\CC$, and two
+summands are identical or orthogonal.
+Replacing any or all profiles on $X$ in \eqref{eq:stcorrected} by
+their conditional expectations onto $\FF$ costs $o(1)$ in scalar
+mean square. For original inputs of modulus at most one,
+\[
+      \limsup_N(\mathbb E_N |C_{m,n}|^2)^{1/2}
+       \le \min_i\|\mathbb E(G_i\mid\FF)\|_2 .
+\]
+\end{theorem}
+
+The theorem is a sufficient factor statement. It does not assert
+that every function in that factor is detected. In particular
+it leaves the arithmetic of the adelic phase on $W$ in place.

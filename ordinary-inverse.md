@@ -2,6 +2,18 @@
 
 **Research draft, 30 December 2026.** These are proposed results from three short papers and the [full manuscript](pythagorean-triples.pdf). The [work log](work-log.md) records internal checks. Independent verification is still needed. The [short finite-colour proof](finite-colours.pdf) uses a different, weighted average and does not rely on these new claims.
 
+## The procyclic factor
+
+The [eight-page note](procyclic.pdf) ([TeX](procyclic.tex)) starts from the corrected profiles in [Section 8 of the descent paper](stationary-descent.pdf). It proposes a sufficient factor that can be described by ordinary unitary representations. All statements on arbitrary systems depend on the earlier reductions listed below.
+
+On each ergodic component adjoin the unit coordinates at the primes with a height. The resulting system is called $X$ in the note. Divide the local component of the adelic cocycle by the transported square scale to get an additive cocycle $D_{p,q}$. For finitely supported $p$-adic frequencies $\alpha$, twist the action by $\prod_p\psi_p(\alpha_p D_{p,q})$. Let $\mathscr H_\alpha$ denote the closed sum of the individual pretentious coset spaces for this representation.
+
+- Each nonzero $\mathscr H_\alpha$ consists of the functions in $\mathscr H_0$ multiplied by a single modulus-one function. Two such spaces are equal or orthogonal.
+- On every component with finite displacement mass, at each prime all sufficiently small frequencies give the original space. This follows by changing just the local slope, then applying the invariant-function theorem to a circle extension.
+- The contributing spaces together add a compact rotation extension to the coset factor. Its dual embeds in $\mathbb Q/\mathbb Z$. Theorem 1.1 permits projection onto this factor in any one slot with vanishing scalar mean-square error. It does not prove that every input with nonzero projection contributes.
+
+Section 4 constructs a single signed average of value $1/80$ for which preserving the average by projecting the first corrected input requires the whole extension by $\mathbb Z_3$. This is for a **fixed choice** of adelic lift and lattice. The original system also admits the zero lift with no enlargement.
+
 ## Descent and a one-input bound for arbitrary actions
 
 The [new draft](stationary-descent.pdf) and [source](stationary-descent.tex) propose three different conclusions. The companion notes below supply two inputs. The general case also depends on the canonical quadratic model in [Theorems 84.1](sections/universal-power.tex) and [101.1](sections/ordinary-characteristic.tex), the [alignment theorem](sections/partial-division.tex) and the [tensor contraction in Theorem 114.2](sections/scalar-infinite.tex). These dependencies matter for checking the claim.

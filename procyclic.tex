@@ -1,0 +1,738 @@
+% 2026-12-30. A procyclic relative factor.
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype}
+\usepackage{enumitem,xcolor,hyperref}
+\definecolor{deepblue}{HTML}{184975}
+\hypersetup{colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+ pdftitle={A procyclic extension in the inverse problem for Pythagorean correlations}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\moving}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/af25bbdd9ab1e387c81cb5b555e3d4f919b7e7a4/moving-labels.pdf}{[M]}}
+\newcommand{\adelic}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/d2bcb39351217e84fbfbf494a804f9a681ab3a17/adelic-lift.pdf}{[A]}}
+\newcommand{\notebook}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/d2bcb39351217e84fbfbf494a804f9a681ab3a17/pythagorean-triples.pdf}{[N]}}
+\newcommand{\station}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/6a740375f6373079465855e4e2094a7b9c5c2636/stationary-descent.pdf}{[S]}}
+\newcommand{\HH}{\mathscr H}
+\newcommand{\PP}{\mathscr P}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\FF}{\mathcal F}
+\title{A procyclic extension in the inverse problem\\for Pythagorean correlations}
+\author{Research draft prepared with OpenAI Codex}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the ordinary average over the Pythagorean parametrization, we
+sharpen the relative-square bound of \station\ to a sufficient factor
+on the corrected profiles. Starting with the spectral cosets of the
+pretentious characters, it suffices on each ergodic component to add
+a compact abelian extension whose dual embeds in $\mathbb Q/\mathbb Z$.
+Changing one prime coordinate of the slope forces a family of
+spectral constraints near frequency zero. For a fixed representative,
+one signed test can require the full group $\mathbb Z_3$. The
+statement is conditional on the earlier research drafts.
+\end{abstract}
+
+\section{The factor}
+
+Let $D=\mathbb Q_{>0}$ act by measure-preserving transformations.
+We use the reduction in \station, Sections 7--8. For an arbitrary
+probability-preserving action, write $C_{m,n}$ for the integral of
+three bounded inputs translated by $2mn,m^2-n^2,m^2+n^2$, respectively.
+Work with the uniform average $\mathbb E_N$ on $0<n<m\le N$ and put
+\[
+        s=\frac{2mn}{m^2+n^2},\qquad t=\frac{m^2-n^2}{m^2+n^2}.
+\]
+After the reduction, $C_{m,n}$ equals, up to an error tending to
+zero in scalar mean square, the expression
+\begin{equation}\label{eq:stcorrected}
+ I_{s,t}(G)=\int e_r\big(\pi(\mathcal V_s(w)+\mathcal V_t(w))\big)
+                      (T_s G_1)(T_t G_2)G_3\,d\beta .
+\end{equation}
+Here $T_qG=G\circ T_q$, $r\in\mathbb Q^\times$ is fixed, the
+profiles are those in \station, (17), and the measure space is the
+$\sigma$-finite corrected system $\widetilde Y$ there. The result below
+also treats arbitrary $L^\infty\cap L^2$ profiles in \eqref{eq:stcorrected}.
+
+For clarity we list the hypotheses used from \station. The system
+admits the stationary tower of \station, (1), over its pretentious factor.
+In particular this allows compact extensions. The factor $W$ carrying
+$\mathcal V$ is pretentious, possibly smaller than that full factor,
+with probability conditional measures. Here $\PP$ denotes the subgroup
+of characters $\xi$ of $D$ for which
+$\sum_p|\xi(p)-\chi(p)p^{it_0}|^2/p<\infty$
+for some Dirichlet character $\chi$ and $t_0\in\mathbb R$.
+Pretentious means that the spectrum is supported on $\PP$.
+The adelic cocycle satisfies
+\[
+       \mathcal V_{qa}=a^2\mathcal V_q+\mathcal V_a\circ T_q
+                      \quad(a,q\in D)
+\]
+with the equivariance and lattice bounds of \adelic, Theorem 1.1.
+We use $\pi:\mathbb A\to L=\widehat{\mathbb Q}$ for the quotient
+by diagonal rationals and $e_r$ for evaluation. All spectral factors
+below are taken on ergodic components. The set $F$ consists of primes
+with an integer height $h_p(T_qw)=h_p(w)+v_p(q)$ on the component of $W$.
+
+Adjoin independent Haar units $u_p\in\mathbb Z_p^\times$ for $p\in F$,
+with $u_p\mapsto[q]_p^2u_p$ for $[q]_p=p^{-v_p(q)}q$. Denote the
+enlarged system by $X$. Profiles pulled up from $\widetilde Y$ give
+exactly the same integral. With $\lambda_p=p^{2h_p(w)}u_p$ put
+\begin{equation}\label{eq:prnorm}
+             D_{p,q}=\frac{\mathcal V_{q,p}(w)}{q^2\lambda_p}.
+\end{equation}
+Since $\lambda_p$ transforms by $q^2$, this is an ordinary additive
+cocycle. Let $\iota_p:\mathbb Q_p\to L$ insert a single coordinate
+and apply $\pi$, and put $\psi_p=e_1\circ\iota_p$.
+
+On an ergodic component of $X$, for a finitely supported tuple
+$\alpha\in\bigoplus_{p\in F}\mathbb Q_p$ use the unitary representation
+\begin{equation}\label{eq:prtwist}
+        U^\alpha_q f=\prod_p\psi_p(\alpha_p D_{p,q})\, T_q f.
+\end{equation}
+Let $\HH_\alpha$ be the closed sum of its spectral subspaces on
+individual cosets $\omega\PP$. In particular $\HH_0=L^2(\CC)$
+for the coset factor $\CC$ of $X$. For each $p$ write
+\[
+     A_p=\{a\in\mathbb Q_p:\HH_{a\mathbf e_p}\ne0\},
+ \qquad B_p=\{a\in\mathbb Q_p:\HH_{a\mathbf e_p}=\HH_0\}.
+\]
+Use $F_*=\{p\in F:B_p\text{ is open}\}$.
+
+\begin{theorem}\label{thm:prmain}
+There is a factor $\FF$ of $X$ given on each component by
+\begin{equation}\label{eq:prfactor}
+ L^2(\FF)=\overline{\sum_{\alpha\in\bigoplus_{p\in F_*}A_p}
+                                      \HH_\alpha}.
+\end{equation}
+Over $\CC$ it is a compact abelian extension by rotations with dual
+$\bigoplus_{p\in F_*} A_p/B_p\le\mathbb Q/\mathbb Z$.
+Thus the compact group is procyclic. On any component with
+positive mass of finite adelic displacement along some limiting
+sample joining, $F_*=F$. Each summand in
+\eqref{eq:prfactor} is one rank-one module over $\CC$, and two
+summands are identical or orthogonal.
+Replacing any or all profiles on $X$ in \eqref{eq:stcorrected} by
+their conditional expectations onto $\FF$ costs $o(1)$ in scalar
+mean square. For original inputs of modulus at most one,
+\[
+      \limsup_N(\mathbb E_N |C_{m,n}|^2)^{1/2}
+       \le \min_i\|\mathbb E(G_i\mid\FF)\|_2 .
+\]
+\end{theorem}
+
+The theorem is a sufficient factor statement. It does not assert
+that every function in that factor is detected. In particular
+it leaves the arithmetic of the adelic phase on $W$ in place.
+% 2026-12-30. Adapted from the verification worker's note 137.
+\section{An auxiliary compact extension}
+
+Work on an ergodic component of $X$. Componentwise arguments
+apply as explained below.
+Adjoin independent Haar coordinates $z_p\in L$ and write $Y^+$ for
+this extension of $X$, with action
+\[
+             z_p\mapsto z_p+\iota_p(D_{p,q}).
+\]
+Write $W^+$ for the factor consisting of $W$, the units and the
+solenoids. Both steps preserve the tower hypothesis. For the first
+use finite digits of the units, and for the second use finite sums
+of characters, whose translates multiply them by bounded functions
+of the preceding layer. Localize over finite-measure subsets of $W$
+and use density. One may join the full pretentious factor to all
+layers as in \station, Section 8. In particular $W$ and the units
+are in that factor since each finite-digit multiplicative character
+of the units transforms by a pretentious character.
+Let $C^+$ denote the coset factor on each ergodic component of
+$Y^+$ and put $\mathcal D^+=C^+\vee W^+$.
+
+\begin{lemma}\label{thm:stcoordinates}
+In \eqref{eq:stcorrected} on $Y^+$, replacing any of the profiles
+by its conditional expectation onto $\mathcal D^+$ costs $o(1)$
+in scalar mean square.
+\end{lemma}
+
+We use successive ergodic decompositions over $W$, $X$ and $Y^+$.
+Almost every component above a fixed ergodic system projects to a
+constant multiple of the underlying measure. Indeed, the projection
+of the measure restricted to any invariant event is dominated and
+invariant, hence proportional by ergodicity. Disintegrate on a
+countable determining ring to get the assertion, normalizing the
+component measures to have proportionality constant one. The tower
+disintegrates by \station, Corollary 6.1, and equivariance by
+\adelic, Section 9. The product of two component $L^2$ norms and one
+uniform bound is integrable, so Minkowski and dominated convergence
+combine the vanishing assertions. We work below on ergodic systems.
+
+
+\subsection*{The limiting displacement}
+
+Pass to a limiting joining with the slope $\theta$,
+the three states $x_i$ of $Y^+$, the displacement
+\[
+               \Delta=\mathcal V_s(w)+\mathcal V_t(w)
+                       \in\mathbb A^\dagger
+\]
+and $\pi(\Delta)\in L$ as in \adelic, Section~9.
+Here $\mathbb A^\dagger$ denotes the one-point
+compactification. Keep also any bounded invariant
+sample mark $M$, for example the conjugate of the
+corrected integral. Write $\Gamma$ for the unmarked
+law of $(\theta,\mathbf x)$ and $\Gamma_W$ for its
+projection to the slope and $W$-points $w_i$. By
+commutation the limiting law transforms by the
+simultaneous time $q$ on the three states and by
+\begin{equation}\label{eq:stcoordaff}
+  \Delta\longmapsto q^2\Delta+
+       \mathcal V_q(w_1)+\mathcal V_q(w_2)-\mathcal V_q(w_3)
+\end{equation}
+with infinity fixed, and analogously on the solenoid.
+These identities pass to the limit by the marginal
+bounds as in \adelic. At infinite displacement the
+conditional solenoid law given all states, $\theta$
+and $M$ is Haar. Indeed its projection retaining only
+the three $W$-points is Haar by \adelic, Section~9.
+A nonzero coset part before projection would remain
+a coset part by \station, Proposition 3.1, since
+the solenoid translation is a function of the retained
+states. Thus infinity gives zero at every nonzero
+frequency.
+
+On the finite part the solenoid coordinate is
+$\pi(\Delta)$. Let $b$ be the conditional mass of
+the finite part over $\Gamma_W$ and $\nu$ the conditional
+probability of its displacement there, on $b>0$.
+Then $b$ is invariant. Given the same data, the
+difference of two independent draws of $\nu$ is
+homogeneous by \eqref{eq:stcoordaff}. Thus $\Delta_p$
+for $p\notin F$ is a function of these data by \moving,
+Lemma~4.1. The real coordinate has a conditional lower
+median $m$ transforming by the real part of
+\eqref{eq:stcoordaff}. If $|\Delta_\infty-m|$ can be
+positive, divide $\Delta_\infty-m$ by the conditional
+lower median of its absolute value restricted to the
+positive part. The quotient is invariant. Where
+the difference is zero almost surely, use zero for
+the quotient. Thus $\Delta_\infty$ is measurable from
+the $W$-data and an invariant mark.
+
+
+\subsection*{Varying one prime coordinate of the slope}
+
+Fix $p\in F$ and suppress it when writing
+$\lambda_i=\lambda_p(x_i)$ and $D_{i,q}=D_{p,q}(x_i)$.
+Use $s_p,t_p$ for the rational parametrization evaluated
+at the $p$-component of $\theta$. Almost surely
+\begin{equation}\label{eq:stcoordlambda}
+          \lambda_1=s_p^2\lambda_3,\qquad
+          \lambda_2=t_p^2\lambda_3 .
+\end{equation}
+Indeed these hold at every sample. One may first test
+on bounded valuation ranges and compact slope sets
+away from the finitely many zeros and poles, then
+exhaust. There the identities pass by product
+approximation and the marginal bounds.
+
+We claim that, on $b>0$, there is a measurable $J^{\rm tr}_p$
+depending just on $\theta,\mathbf w,\lambda_3$ and an
+invariant finite integer $J_p$ depending just on
+$\theta,\mathbf w$ such that, for every $q\in D$,
+\begin{equation}\label{eq:stcoordpair}
+           D_{1,q}-D_{2,q}-(J^{\rm tr}_p\circ T_q-J^{\rm tr}_p)
+                                  \in p^{-J_p}\mathbb Z_p .
+\end{equation}
+Here $T_q$ denotes simultaneous translation of the
+states with the slope unchanged. We give the details
+since the compact bound is needed simultaneously for
+all times.
+
+Take the nested balls of \adelic, Lemma~3.1, for the
+$p$-coordinate of $\nu$, with a centre $B$ at the
+largest depth of a ball of mass greater than half,
+including the singleton convention at infinite depth.
+The ball transforms by \eqref{eq:stcoordaff}. After
+dividing the centre by $\lambda_3$, its depth is
+invariant, since the centre coordinate and $\lambda_3$
+have the same linear multiplier. Thus with $B_0=B/\lambda_3$,
+\begin{equation}\label{eq:stcoordthree}
+    s_p^2D_{1,q}+t_p^2D_{2,q}-D_{3,q}
+         -(B_0\circ T_q-B_0)\in p^{-J}\mathbb Z_p
+\end{equation}
+for an invariant finite $J$ depending just on
+$\theta,\mathbf w$, increasing it if the depth is
+infinite. The depth uses $v_p(\lambda_3)=2h_p(w_3)$.
+
+Use \station, (7), on $W$ to write the three
+states as $X(\theta)w,Y_1(\theta)w,v$ over
+$d\nu_{\rm sl}(\theta)\,dJ_{\rm dr}(w,v)$, where
+$\nu_{\rm sl}$ is the product slope law and $J_{\rm dr}$
+the drift joining. Fix $(w,v)$ and all slope coordinates
+except $p$. Choose another $p$-slope giving
+$b>0$ and the same two valuations of $s_p,t_p$, but
+$s_p'^2\ne s_p^2$. Almost surely on $b>0$ the set of
+choices has positive local measure, by Fubini, the
+countable valuation partition and the nonatomic law
+of $s_p^2$. We can make this choice measurably and
+invariantly. Use the first successful trial in a fixed
+sequence of independent local draws, chosen typical by
+Fubini. The data used in accepting a draw are invariant
+in $(w,v)$, and all countable time identities hold
+simultaneously for accepted trials almost everywhere.
+For clarity, the two-slope identities below first
+hold for independent old and trial $p$-coordinates,
+and one fixes the trial sequence only afterwards.
+
+On the primed triple the first two $W$-points are
+$S_{a_i}w_i$, where $a_i$ is the idele equal to one
+off $p$ and with $p$-coordinate $s'_p/s_p$ or
+$t'_p/t_p$ respectively. This follows by the
+single-place comparison of spectral multipliers in
+\adelic, Section~2. Use the same $\lambda_3$ and set
+$\lambda_i'=a_{i,p}^2\lambda_i$. In the primed version
+of \eqref{eq:stcoordthree} no other unit data are
+needed. The equivariance of $\mathcal V$ gives
+\[
+       D'_{i,q}=D_{i,q}+L_i\circ T_q-L_i+E_{i,q},
+       \qquad L_i=\frac{C_{a_i,p}(w_i)}
+                           {a_{i,p}^2\lambda_i},
+       \qquad E_{i,q}\in p^{d'_p}\mathbb Z_p ,
+\]
+where $d'$ is the depth vector of the equivariance.
+If transfers are required jointly, choose them for
+almost every $a_i$ in the single-place unit group by
+the Borel tests and measurable selection of \adelic,
+Section~9. The two unit ratios have absolutely continuous
+individual laws there on the valuation restriction, by
+the local inverse theorem off finitely many critical
+points. At fixed old and trial slopes the original
+$W$-state marginals are dominated, so all identities
+used in the comparison hold by Fubini.
+
+Subtract \eqref{eq:stcoordthree} from its primed
+version. The coefficients of $D_{1,q},D_{2,q}$
+are respectively $\delta=s_p'^2-s_p^2$ and
+$-\delta$, and the third term cancels. Division by
+$\delta\ne0$ proves \eqref{eq:stcoordpair}, with
+\[
+   J^{\rm tr}_p=(B'_0-B_0-s_p'^2L_1-t_p'^2L_2)/\delta .
+\]
+The original and primed depths, the equivariance
+bound and the valuations of $s_p',t_p',\delta$
+give one invariant finite bound for the resulting
+errors. All data in the choice of primed slope
+and of $J^{\rm tr}_p$ have the claimed measurability since
+$w=X(\theta)^{-1}w_1$ and $v=w_3$.
+
+
+\subsection*{Converting the phase into invariant marks}
+
+For each rational $\eta$ choose a rational $\eta_1$
+such that $v_p(\eta s_p^2-\eta_1)\ge J_p$, and put
+$\eta_2=\eta-\eta_1$. The choice can be the first in
+a fixed enumeration. It is invariant and depends only
+on $\theta,\mathbf w$. On the finite part the following
+mark is invariant:
+\begin{equation}\label{eq:stcoordinv}
+ \psi_p\left(\eta\frac{\Delta_p}{\lambda_3}
+                -(\eta s_p^2-\eta_1) J^{\rm tr}_p\right)
+            e_{-\eta_1}(z_{p,1})\, e_{-\eta_2}(z_{p,2})\,
+                                         e_{\eta}(z_{p,3}).
+\end{equation}
+Indeed by \eqref{eq:stcoordaff} and
+\eqref{eq:stcoordlambda} the first term of the
+additive argument changes by
+$\eta(s_p^2D_{1,q}+t_p^2D_{2,q}-D_{3,q})$.
+After the three solenoid translations, the remaining
+change is
+$(\eta s_p^2-\eta_1)(D_{1,q}-D_{2,q})$ before the
+correction by $J^{\rm tr}_p$. Equation~\eqref{eq:stcoordpair}
+puts the corrected change in $\mathbb Z_p$, as required.
+
+The displacement coordinate $\Delta_p$ can now be
+read from invariant marks, the slope and the three
+$W^+$-points. Indeed \eqref{eq:stcoordinv} for
+countably many $\eta\in\mathbb Q$ gives all the
+characters $\psi_p(\eta\Delta_p/\lambda_3)$.
+These separate $\mathbb Q_p$ by density of the
+rationals, and Borel inversion gives the assertion.
+The same assertion holds for all other coordinates
+by the real median and the result off $F$ above.
+The product coordinate maps determine the finite
+adele as a measurable point by injective Borel
+inversion. Extend the auxiliary invariant marks by
+constants at infinity and include the finite-part
+indicator among them.
+
+\begin{proof}[Proof of Lemma~\ref{thm:stcoordinates}]
+In the limiting joining, conditional expectations of
+bounded functions of the invariant marks, including
+$M$, given $(\theta,\mathbf x)$ are invariant on
+$\Gamma$. \station, Proposition 4.1, makes each
+such expectation measurable over $\theta$ and the
+three $C^+$-points. By the preceding reconstruction
+and the monotone class theorem, the conditional
+expectation of
+\[
+                      M\mathbf1_{\Delta\ne\infty}
+                                    e_r(\pi(\Delta))
+\]
+is measurable over the slope and the three
+$\mathcal D^+$-points. The infinite part contributes
+zero as already proved. The same proposition gives
+conditional independence of the three states over
+their pretentious coordinates and the slope, with
+the original individual conditional laws. Since
+$\mathcal D^+$ contains the pretentious factor,
+conditioning further on the three $\mathcal D^+$-points
+still gives a product of the corresponding individual
+laws. A test centred over $\mathcal D^+$ in any one
+slot therefore makes the limiting integral zero.
+Taking $M$ to be the conjugate of the sampled integral
+proves scalar mean-square vanishing. Telescoping gives
+the replacement assertion.
+\end{proof}
+% 2026-12-30. Twisted relative lines and the open subgroup.
+\section{Returning to the system with just the units}
+
+The following consequence of Lemma~\ref{thm:stcoordinates}
+uses no solenoid extension in its statement. On an ergodic
+component of $X$, a profile orthogonal to
+\begin{equation}\label{eq:prrho}
+          \overline{\sum_{a\in\bigoplus_{p\in F}\mathbb Q}
+                           \HH_a}
+\end{equation}
+in any one slot makes the scalar mean square tend to zero.
+
+
+Indeed, on almost every ergodic component of $Y^+$ the spectral
+measure of $G\prod_p e_{a_p}(z_p)$ is the spectral measure of
+$G$ for \eqref{eq:prtwist} with $\alpha=a$.
+For every time $q$, the two copies of each initial $z_p$ cancel in
+the inner product and the component projects to the original
+measure on $X$. Thus the indicated orthogonality makes
+$G\prod_p e_{a_p}(z_p)$ orthogonal to $C^+$ for every $a$.
+The products of $C^+$-measurable functions with these characters
+span $L^2(\mathcal D^+)$ densely, by localization on $W$ and the
+monotone class theorem. Apply Lemma~\ref{thm:stcoordinates}.
+
+\subsection*{The relative lines}
+
+For any component of $X$ the bounded elements satisfy
+\begin{equation}\label{eq:prproducts}
+       \HH_\alpha\HH_\gamma\subseteq\HH_{\alpha+\gamma},
+               \qquad \overline{\HH_\alpha}^{\,{\rm conj}}=\HH_{-\alpha}.
+\end{equation}
+For the product rule, adjoin two independent Haar circles moved
+by the two multipliers in \eqref{eq:prtwist}. Multiplying by the
+corresponding circle coordinate realizes each twisted spectrum as
+an ordinary spectrum. The closed sum of individual coset subspaces
+is the $L^2$ of a factor, using the global spectral projections
+even if this circle extension is not ergodic. To recall the
+argument, the pretentious subspace is a factor by the cell
+criterion, with full support from $W$. A further scalar rotation
+by $\overline{\omega(q)}$ turns one coset $\omega\PP$ into the
+pretentious space in that mode. Using two such rotations gives
+the product rule for individual cosets. Projection to one coset
+preserves supremum bounds, so bounded finite sums are dense and
+form a self-adjoint algebra. Exhaustion on $W$ gives the factor
+assertion. This is the circle argument of \notebook, Section 4,
+with the $\sigma$-finite cell criterion used in \station, Section 4.
+Removing the first two circle coordinates now gives
+\eqref{eq:prproducts}. The same argument gives density of bounded
+vectors in each $\HH_\alpha$.
+
+If $\HH_\alpha\ne0$, take a nonzero bounded vector $f$ there.
+Its modulus is $\CC$-measurable. On its support we can normalize
+it to have modulus one, by bounded truncations of the reciprocal.
+The translates of this support cover the component by ergodicity.
+Pasting the twisted translates on the successive new pieces gives
+a modulus-one function $v_\alpha$, locally in $\HH_\alpha$ on
+every finite-measure $\CC$-set. Indeed all support sets are in
+$\CC$, and \eqref{eq:prproducts} allows bounded $\CC$-multipliers
+by exhaustion. Multiplying by the conjugate and using the same
+rule gives
+\begin{equation}\label{eq:prline}
+            \HH_\alpha=v_\alpha L^2(\CC),\qquad
+              T_qv_\alpha/v_\alpha\ \text{is }\CC\text{-measurable}.
+\end{equation}
+The second assertion uses that the twisting multipliers are already
+$\CC$-measurable. For two such lines set $v=v_\alpha\bar v_\gamma$.
+Then $T_q v/v$ is $\CC$-measurable. If $\mathbb E(v\mid\CC)$
+is nonzero, its modulus is a positive invariant constant and
+$v/\mathbb E(v\mid\CC)$ is invariant. Thus $v$ belongs to $\CC$.
+Otherwise the two lines are orthogonal. In particular there are
+only countably many distinct nonzero lines by separability.
+
+\subsection*{Which frequencies are needed}
+
+For finite $S\subset F$ put $Q_S=\prod_{p\in S}\mathbb Q_p$, and
+let $A(S),B(S)$ be the subgroups of $Q_S$ defined by the tests
+$\HH_\alpha\ne0$ and $\HH_\alpha=\HH_0$, respectively.
+They are groups by \eqref{eq:prproducts}--\eqref{eq:prline},
+and two elements of $A(S)$ give the same line precisely when
+their difference belongs to $B(S)$. Thus $[A(S):B(S)]$
+is countable.
+
+All these groups are Borel. Indeed take a countable dense family
+in the component Hilbert space. The matrix coefficients in
+\eqref{eq:prtwist} are measurable in the parameter, so the
+spectral measures are measurable by trigonometric approximation.
+Form a maximal spectral probability $\sigma_\alpha$ by a positive
+summable combination on normalized vectors. Projection to
+$\HH_\alpha$ is spectral projection to
+\[
+           \{\xi:\sigma_\alpha(\xi\PP)>0\}.
+\]
+This Borel test counts exactly the cosets of positive maximal
+measure. Integration of the indicator against the polarized
+measures gives a measurable field of projections. The argument
+also works with the ergodic component as an additional variable.
+
+\subsection*{Every prime has an open subgroup on a returning component}
+
+We claim that $F_*=F$ on any component for which some limiting
+joining on $W$ gives positive mass to finite displacement. If
+this fails for every subsequence, all the tests on that
+component vanish in scalar mean square by the argument at
+infinity in Section 2.
+
+To see the claim, choose a subsequence giving such a joining.
+Fix $p\in F$. By \eqref{eq:stcoordpair} there is an invariant
+set $E$ of positive measure over the slope and the $W$-points
+where $b>0$ and $J_p\le j$ for a fixed integer $j$.
+For any $\eta\in p^j\mathbb Z_p$ adjoin a Haar circle
+$\zeta$ to $X$ with multiplier $\psi_p(\eta D_{p,q})$.
+Take an ergodic component projecting to $X$ and a further
+subsequence giving its unmarked state joining. This projects
+to the same slope and $W$-joining because the projection holds
+for each sample. On this joining
+\[
+   \mathbf 1_E\,\zeta_1\overline{\zeta_2}
+                          \psi_p(-\eta J^{\rm tr}_p)
+\]
+is invariant. Here $J^{\rm tr}_p$ is evaluated with the original
+$\lambda_3$ of the unit extension.
+Indeed the remaining change has additive argument in
+$p^{j-J_p}\mathbb Z_p$ by \eqref{eq:stcoordpair}.
+By \station, Proposition 4.1, it is measurable over the slope
+and the three coset factors of the enlarged system. The
+correction is already measurable there. Conditional independence
+as in Lemma~\ref{thm:stcoordinates} now gives
+$|\mathbb E(\zeta\mid C^{\rm circ})|=1$ on a positive measure
+set in the first state, where $C^{\rm circ}$ denotes the enlarged
+coset factor. Indeed the conditional expectation of
+$\zeta_1\overline{\zeta_2}$ is the product of the respective
+conditional expectations and has modulus one on $E$.
+The modulus on one state is invariant because the multiplier
+is measurable over $W$ and the units. By ergodicity $\zeta$ is
+$C^{\rm circ}$-measurable.
+
+For $f\in L^2(\CC)$, both $f$ and $\zeta f$ thus have spectrum
+in countably many cosets on that component. As above, the latter
+spectrum is precisely the one for $U^{\eta\mathbf e_p}$ on $f$.
+So $\HH_0\subseteq\HH_{\eta\mathbf e_p}$ and the relative lines
+are equal. This proves $p^j\mathbb Z_p\subseteq B_p$.
+In fact the twist on the factor generated by $W$ and the units
+has spectrum in one coset for each such $\eta$. Its spectrum
+lies in countably many cosets by the inclusion just proved.
+Each individual coset subspace is a module over this whole
+pretentious base, by the product argument above. If nonzero,
+its support is invariant and therefore full, proving the assertion.
+
+For $S\subset F_*$ finite, both $A(S)$ and $B(S)$ contain
+the open subgroup $\prod_{p\in S} B_p$. An open subgroup of
+$Q_S$ is closed and splits into coordinate subgroups since by
+the Chinese remainder theorem projection to one coordinate
+is a limit of integer multiples. Thus $A(S)=\prod_{p\in S} A_p$
+and $B(S)=\prod_{p\in S} B_p$. Every coset modulo $B(S)$ in
+$A(S)$ is met by rational tuples. In particular on returning
+components \eqref{eq:prrho} equals \eqref{eq:prfactor}.
+This proves vanishing for a centred profile. To see measurability
+on all components, openness of $B_p$ is equivalent to positive
+measure on some compact ball. Indeed a finite positive measure
+subset meets all sufficiently small translates by continuity in
+$L^1$. Only the countable rational tuples supported on $F_*$
+are needed in \eqref{eq:prfactor}, so the preceding spectral
+test gives a measurable field of subspaces. Integrate the component
+bounds as in Section 2.
+
+\subsection*{The group}
+
+By \eqref{eq:prproducts}--\eqref{eq:prline} and the monotone class
+theorem the space in \eqref{eq:prfactor} defines an invariant
+factor. Its distinct lines are indexed by
+$\Lambda=\bigoplus_{p\in F_*} A_p/B_p$. An open subgroup of
+$\mathbb Q_p$ is either $p^j\mathbb Z_p$ for some integer $j$ or
+the whole group, by closure under integral multiples and limits.
+Thus each quotient embeds in $\mathbb Q_p/\mathbb Z_p$, identified
+with the $p$-primary subgroup of $\mathbb Q/\mathbb Z$.
+In particular $\Lambda$ embeds in $\mathbb Q/\mathbb Z$.
+
+For an explicit realization take increasing cyclic groups of
+orders $m_j$ exhausting $\Lambda$, with $m_0=1$, and use the
+generators $1/m_j$ in that embedding. Start with $v_0=1$.
+If $v_j$ is a modulus-one generator of the corresponding line
+and $v$ generates the next one, then $v^{m_{j+1}/m_j}/v_j$ is
+$\CC$-measurable. Divide $v$ by a measurable $(m_{j+1}/m_j)$-th
+root of this quotient to get $v_{j+1}$. Thus $v_j$ takes values
+in the $m_j$-th roots of unity. Its nontrivial powers below
+$m_j$ have zero conditional expectation given $\CC$ by
+orthogonality. The compatible list has conditional Haar law on
+the inverse limit of these cyclic groups. It generates $\FF$
+over $\CC$, and the action is by rotations over $\CC$ by
+\eqref{eq:prline}. This is a componentwise description, so no
+uniform choice of orders is required.
+
+Telescoping gives the simultaneous replacement in
+Theorem~\ref{thm:prmain}. For the inequality, project just slot
+$i$ and bound the remaining slots by an $L^2$ norm and a supremum
+norm. Both are at most one by \station, (17). This finishes the
+proof.
+% 2026-12-30 09:26 UTC. One signed test detecting an infinite extension.
+\section{A fixed lift requiring the whole 3-adic extension}
+\label{sec:prsharp}
+
+For a fixed representative in \eqref{eq:stcorrected}, even one
+signed test at $r=1$ may require the entire group $\mathbb Z_3$.
+We use $\psi_3(y)=\exp(2\pi i\{y\}_3)$. Give
+\[
+ W=\mathbb Z\times(1+3\mathbb Z_3)\times
+      \prod_{\ell\ {\rm prime},\ \ell\ne3}\mathbb Z/2
+\]
+counting times Haar measure, with
+$T_q(h,u,x)=(h+v_3(q),[q]_3^2 u,x+v(q))$ and
+$v(q)_\ell=v_\ell(q)\bmod 2$. Define the ordinary integer cocycle
+\[
+ d_q(x)=\sum_{\ell\ne3}
+     \big([x_\ell+v_\ell(q)]_2-x_\ell\big)
+\]
+using representatives in $\{0,1\}$ in this finite sum.
+On $\widetilde Y=W\times\mathbb Z_3$ take Haar conditional measures
+and $T_q z=z+d_q(x)$. Take $\mathcal V$ zero away from $3$, with
+\[
+           \mathcal V_{q,3}=q^2 3^{2h}u d_q(x).
+\]
+Indeed $3^{2h}u$ transforms by $q^2$, giving the square cocycle law.
+The lift takes values in $3^{2h(T_q w)}\mathbb Z_3$ at the target.
+It thus satisfies equivariance modulo that lattice with zero transfer,
+since the idele unit action preserves the height.
+This is a correction as in \station, Section 8. Start with $U=B=0$,
+trivial original annihilators and this enlarged lattice. Its coordinate
+$-3^{2h}u z$ transforms by multiplication by $q^2$ followed by addition
+of $-\mathcal V_{q,3}$.
+
+\paragraph{The coset factor.}
+The entire spectrum of $W$ belongs to $\PP$. Off the prime $3$,
+characters of the compact coordinates give Dirichlet characters times
+twists at finitely many primes. The shift of $h$ permits arbitrary
+characters at $3$. The action on $W$ is ergodic. On $h=0$, the
+subgroup $v_3(q)=0$ acts by a dense group of translations. Indeed
+one can prescribe the parities at finitely many primes by first taking
+their indicated product and then multiplying by an integer with chosen
+unit residue at $3$ and residue one at these primes. Squares of
+$3$-adic units fill $1+3\mathbb Z_3$.
+
+For a nontrivial fibre character $\psi_3(kz/3^j)$, $3\nmid k$,
+$j\ge1$, consider its spectral law on $h=0$ under that subgroup.
+The law has independent sign coordinates at primes $\ell\ne3$ with
+$\mathbb P(-1)=\sin^2(\pi k/3^j)\in(0,1)$, since the correlation
+at $q$ is the product of $\cos(2\pi k/3^j)$ over odd valuations.
+It gives zero mass to every pretentious coset. Indeed the quotient
+of two independent draws has independent signs with both probabilities
+positive and constant. If pretentious, it would have finite weighted
+squared distance from $\chi(\ell)\ell^{it}$ for a Dirichlet character
+$\chi$. Squaring forces $t=0$ by the prime number theorem in
+progressions and partial summation. For each of the countably many
+$\chi$ the expected squared distances are bounded below away from
+zero off the conductor, and the centred series weighted by $1/\ell$
+converges almost surely by summability of $1/\ell^2$. Thus two
+independent draws almost surely lie in distinct cosets.
+
+Multiplying by compact base characters merely translates this law.
+The products span the fibre mode. Hence all nonzero modes are
+orthogonal to the coset subspaces, also on every other level and for
+the full action by restriction. The same argument excludes invariants
+in these modes on $h=0$, giving ergodicity of $\widetilde Y$.
+Its coset factor is exactly $W$. The only prime admitting a height
+is $3$, since all other prime generators preserve the probability
+slice $h=0$. The extra Haar unit of Section~1 has constant ratio
+$\rho$ to $u$ on each ergodic component. There $D_{3,q}=d_q/\rho$.
+Multiplication by $\psi_3(\alpha z/\rho)$ intertwines $U^\alpha$
+with the ordinary action. Hence
+$\HH_\alpha=\psi_3(-\alpha z/\rho)L^2(W)$, $A_3=\mathbb Q_3$
+and $B_3=\mathbb Z_3$.
+
+\paragraph{One signed test.}
+For $a\ge1$ put
+\[
+ F_a=\mathbf1_{h=-a}\psi_3(-3^{-2a}u z),\qquad
+ G_1=\sum_{a\ge1}3^{-2a} F_a,\quad
+ G_2=\mathbf1_{h=0},\quad
+ G_3=\sum_{a\ge1}3^{-a}\overline{F_a}.
+\]
+The tests have supremum and $L^2$ norms at most one.
+For every $G\in L^\infty\cap L^2$,
+\[
+ I_{s,t}(G,G_2,\overline{F_a})=
+                  \mathbf1_{v_3(t)=a}\langle G,F_a\rangle.
+\]
+Indeed the support forces $v_3(t)=a$, hence $v_3(s)=0$. On $h=-a$,
+multiplying the phase by $(T_s F_a)\overline{F_a}$ gives
+$\psi_3(3^{-2a}u t^2(z+d_t))=1$. Change variables by $T_s$.
+
+The limiting frequency of $v_3(t)=a$ is $3^{-a}$. Removing a common
+power of $3$ from $m,n$ gives in the limit Haar measure conditioned
+on primitivity at $3$, by counting residue classes and bounding the
+geometric tail. Exactly half of these pairs have both coordinates
+units. Conditional on this, $m/n$ is a Haar unit and agrees with
+$1$ or $-1$ modulo $3^a$ but not modulo $3^{a+1}$ with probability
+$2\cdot 3^{-a}$. Consequently
+\[
+        \lim_N\mathbb E_N I_{s,t}(G,G_2,G_3)
+                     =\langle G,G_1\rangle.
+\]
+The signed value at $G=G_1$ is $1/80$. Replacing just $G_1$ by
+its projection onto any invariant factor preserves this value only
+if that factor contains $G_1$.
+
+In fact $G_1$ generates the entire system under translation. Its
+distinct nonzero moduli separate the levels $h=-a$ and recover each
+$F_a$. Translation by powers of $3$ now recovers $h$ and $u z$,
+since the indicated characters determine a $3$-adic integer.
+Translating $u z$ by $\ell\ne3$, dividing by $\ell^2$ in $\mathbb Z_3$
+and subtracting $u z$ recovers $u(1-2x_\ell)$. Its residue modulo
+$3$ determines the sign, hence also $u$ and then $x,z$. Thus no
+proper invariant factor suffices on any component.
+
+\paragraph{An affine realization.}
+On the probability system given by the compact coordinates $(u,x)$
+of $W$ times an independent Haar $\vartheta\in\widehat{\mathbb Q}$,
+act on $\vartheta$ by multiplication by $[q]_3^2$. The normalized
+orbit of label one has labels $3^{2h}$, all rational multiples
+available and zero cocycle. At $r=1$ the inputs
+\[
+       \sum_{a\ge1}3^{-2a}e_{3^{-2a}}(\vartheta),\qquad
+       e_1(\vartheta),\qquad
+       \sum_{b\ge1}3^{-b}e_{-3^{-2b}}(\vartheta)
+\]
+give the displayed corrected profiles. Indeed the original orbit
+coefficients depend only on $h$, and the correction multiplies them
+by the indicated characters of $-3^{2h}uz$. Directly the Haar
+integral for indices $a,b$ requires
+\[
+       3^{-2(a+v_3(s))}s^2+3^{-2v_3(t)}t^2=3^{-2b}.
+\]
+Unless $a+v_3(s)=v_3(t)=b$, fixing the two valuations gives at
+most one slope $n/m$, hence $O(N\log^2 N)$ exceptional samples in
+total per pair $a,b$. In the aligned case $v_3(s)=0$ and $a=b$.
+Absolute summability gives the same limiting signed test.
+
+This concerns a fixed representative. The same initial data $U=0$
+also admit the zero lift and no enlargement.
+\end{document}

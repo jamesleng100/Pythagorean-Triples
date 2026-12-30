@@ -1,6 +1,6 @@
 # Files saved on 2026-12-30 UTC
 
-The 332 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
+The 342 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
 Each directory identifies the research role. The two retrospective notes concern the previous day.
 
 ## 02:00 UTC
@@ -356,7 +356,6 @@ Each directory identifies the research role. The two retrospective notes concern
 | 08:57:26 | [`verification/130-station-descent-audit.md`](verification/130-station-descent-audit.md) | 3869 |
 | 08:58:29 | [`verification/131-station-witness.tex`](verification/131-station-witness.tex) | 8695 |
 | 08:59:08 | [`lead/station-witness.tex`](lead/station-witness.tex) | 8696 |
-| 08:59:26 | [`simplification/README.md`](simplification/README.md) | 31385 |
 
 ## 09:00 UTC
 
@@ -374,4 +373,15 @@ Each directory identifies the research role. The two retrospective notes concern
 | 09:10:40 | [`lead/station-application.tex`](lead/station-application.tex) | 8980 |
 | 09:11:00 | [`verification/134-station-orbits-bound-audit.md`](verification/134-station-orbits-bound-audit.md) | 7920 |
 | 09:11:31 | [`verification/135-prime-three-residual.tex`](verification/135-prime-three-residual.tex) | 4524 |
+| 09:12:29 | [`verification/136-thin-profiles-audit.md`](verification/136-thin-profiles-audit.md) | 7926 |
+| 09:18:11 | [`simplification/squares-quadratic-unit-laws.tex`](simplification/squares-quadratic-unit-laws.tex) | 6578 |
+| 09:18:34 | [`verification/137-compact-coordinate.tex`](verification/137-compact-coordinate.tex) | 14272 |
+| 09:20:04 | [`simplification/squares-quadratic-unit-orbits.tex`](simplification/squares-quadratic-unit-orbits.tex) | 5414 |
+| 09:27:17 | [`lead/pro-intro.tex`](lead/pro-intro.tex) | 6558 |
+| 09:27:17 | [`lead/pro-lines.tex`](lead/pro-lines.tex) | 9956 |
+| 09:27:18 | [`lead/pro-compact.tex`](lead/pro-compact.tex) | 11737 |
+| 09:27:34 | [`simplification/procyclic-sharp.tex`](simplification/procyclic-sharp.tex) | 6646 |
+| 09:28:00 | [`simplification/README.md`](simplification/README.md) | 33095 |
+| 09:28:04 | [`lead/pro-sharp.tex`](lead/pro-sharp.tex) | 6655 |
+| 09:28:33 | [`verification/138-normalized-spectral.tex`](verification/138-normalized-spectral.tex) | 16440 |
 

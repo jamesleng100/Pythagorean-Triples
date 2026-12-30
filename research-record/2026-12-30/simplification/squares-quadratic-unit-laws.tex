@@ -1,0 +1,146 @@
+% Simplification worker, 2026-12-30 09:17 UTC.
+\section{Invariant laws for the two rational norm-one groups}
+\label{sec:sqquadraticunitlaws}
+
+The two groups acting on the parameters by preserving a single
+norm are naturally associated with $\mathbb Q(i)$ and
+$\mathbb Q(\sqrt2)$. We record a rigidity fact for averaging
+additive phases under these groups. It does not require any
+entropy hypothesis. The zero entropy argument below uses the
+quantitative recurrence idea in
+\href{https://arxiv.org/pdf/2307.04163}{Einsiedler and Lindenstrauss,
+Section~8}.
+
+Let $K$ be either of these quadratic fields, with involution
+$u\mapsto\bar u$, ring of integers $\mathcal O$ and
+$G=\{u\in K^\times:u\bar u=1\}$. Put
+$X=\widehat{(K,+)}=\mathbb A_K/K$, using the trace pairing.
+For this section a rational place $v$ is split if
+$K\otimes\mathbb Q_v\simeq\mathbb Q_v^2$, including
+$v=\infty$ in the real quadratic case. Let $L$ be the
+subgroup of adeles vanishing at every split place.
+The quotient map $\pi:\mathbb A_K\to X$ is injective on $L$,
+so $\pi(L)$ is Borel.
+
+\begin{theorem}\label{thm:sqquadraticunitlaws}
+Every ergodic $G$-invariant probability on $X$ is Haar on $X$
+or is the image under $\pi$ of the uniform probability on
+a single compact orbit in $L$. In the latter case the orbit
+consists of all componentwise rotations by local norm-one
+elements.
+\end{theorem}
+
+\begin{proof}
+\emph{Positive entropy.}
+Fix a split prime $p$ and choose a prime element $\varpi_p$
+of norm $\pm p$ using the two Euclidean rings. Put
+$u_p=\varpi_p/\bar\varpi_p$. If a given invariant probability
+$\mu$ has positive entropy for multiplication by $u_p$,
+adjoin $u_q$ for another split prime $q$ and use the
+ergodic decomposition for these two transformations.
+On each component of positive entropy the measure is Haar by
+\href{https://arxiv.org/pdf/2101.11120}{Einsiedler and
+Lindenstrauss, Theorem~4.1}. Indeed this is an adelic action by
+two rational matrices on the two-dimensional adelic solenoid.
+There is no virtually cyclic factor since on the dual each
+nonzero element has trivial stabilizer for this $\mathbb Z^2$
+action, by the valuations at $p,q$. Every nonzero power of
+$u_p$ is irrational by its unequal valuations above $p$.
+Thus the only rational subspaces invariant under any subgroup
+of finite index are zero and the entire space. This gives
+both the invariant adelic subgroup hypothesis and the
+claimed conclusion of that theorem.
+Entropy decomposes over the ergodic components, so $\mu$
+dominates a positive multiple of Haar measure. Ergodicity
+under $G$ gives equality.
+
+\emph{Zero entropy and small cells.}
+It is therefore enough to assume zero entropy at one
+fixed split prime $p$. Choose representatives for $X$
+with finite coordinates integral and real-place coordinate
+in a fixed bounded fundamental domain for $\mathcal O$.
+Fix a sufficiently fine finite partition recording this last
+coordinate to small fixed accuracy and the two $p$-coordinates
+modulo $p$. Two points $x,y$ having the same partition names
+for the times $-n,\ldots,n$ under $u_p$ have
+\begin{equation}\label{eq:squnitcell}
+                     |x_p-y_p|_p\le p^{-n}
+\end{equation}
+in the maximum norm, using those representatives.
+
+Indeed write $z_j$ for the difference of the two representatives
+at time $j$. Then $u_p z_j-z_{j+1}\in K$ is integral at
+every finite place, since $u_p$ has at worst a simple pole
+above $p$ and $z_j$ is zero modulo $p$ there. Its archimedean
+size is arbitrarily small for sufficiently fine fixed
+partition, so this algebraic integer vanishes. The two
+eigenvalues at $p$ have norms $p,p^{-1}$, giving
+\eqref{eq:squnitcell} from the two ends of the name.
+
+For any fixed $\kappa>0$, almost every point eventually
+belongs to cells of these names of measure at least
+$\exp(-\kappa n)$. This follows from the two-sided
+Shannon--McMillan--Breiman theorem for finite partitions,
+using zero entropy also on almost every ergodic component
+of the individual transformation. There are at most
+$\exp(\kappa n)$ such cells.
+
+\emph{Many short returns.}
+Fix $\kappa>0$ small enough that $8\kappa<\log p$ and set
+$N=\lfloor e^{2\kappa n}\rfloor$. Write $\tau=i$ or
+$\sqrt2$ according to the field. Use the $N$ distinct elements
+\[
+                g_j=\frac{j+\tau}{j-\tau}\in G,\qquad
+                                        1\le j\le N .
+\]
+For any cell $E$ the set of $x\in E$ with no return to $E$
+under any $g_i^{-1}g_j$, $i\ne j$, has measure at most
+$1/N$, because its $N$ translates are disjoint.
+Summing over the large cells costs $O(e^{-\kappa n})$.
+Thus almost surely, for every sufficiently large $n$ there
+is $y=g_i^{-1}g_j x$ in the same cell for some $i\ne j$.
+
+Write $g_i^{-1}g_j=a_n/\bar a_n$, where
+$a_n=(i-\tau)(j+\tau)\in\mathcal O$. Then for the chosen
+representatives
+\[
+          b_n=a_n x-\bar a_n y\in\mathcal O ,
+\]
+because this is a diagonal element of $K$ and is integral
+at every finite place. With $e_n=a_n-\bar a_n\ne0$ we have
+\[
+       |b_n-e_n x_p|_p\le p^{-n},\qquad
+        \|b_n\|_\infty+\|e_n\|_\infty\ll N^2
+\]
+by \eqref{eq:squnitcell}. Consequently
+$b_n e_{n+1}-b_{n+1}e_n$ is divisible by $p^n$ in
+$\mathcal O$ and has maximum archimedean size
+$O(e^{8\kappa n})=o(p^n)$. It vanishes for all large $n$.
+Thus $b_n/e_n$ is eventually a fixed element $b\in K$.
+The norm product bound for the nonzero algebraic integer
+$e_n$ gives $\|e_n^{-1}\|_p\ll N^4$, so $x_p=b$
+in both components.
+
+\emph{The lift.}
+Subtracting this diagonal $b$ gives a representative with
+$p$-coordinate zero. This representative is unique and Borel
+on its domain by injectivity on that closed adelic subgroup.
+The lift is $G$-equivariant. At every other split rational
+place there is an element of $G$ with absolute values strictly
+above and strictly below one on the two factors. At finite
+places use $u_q$ as above and at a split real place use
+$3+2\sqrt2$. An invariant probability on either local
+coordinate is therefore supported at zero, as is seen by
+translating annuli. Thus the lifted measure is on $L$.
+
+At each remaining place the norm-one group is compact, acting
+on $L$ by rotations, and $G$ is dense in their product.
+Indeed the parametrization $(t+\tau)/(t-\tau)$ covers each
+local group with the identity included at infinity in the
+parameter. Approximate finitely many local arguments by a
+single rational $t$ by weak approximation. The product action
+on $L$ is continuous, since all finite rotations are units.
+Hence our measure is invariant under this whole compact group,
+and by ergodicity is uniform on a single orbit. This proves
+the theorem.
+\end{proof}
