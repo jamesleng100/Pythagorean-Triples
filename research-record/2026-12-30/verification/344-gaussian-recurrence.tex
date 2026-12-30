@@ -1,0 +1,148 @@
+% Verification worker, 30 December 2026, 19:20 UTC.
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathrsfs,microtype,hyperref}
+\usepackage[a4paper,margin=28mm]{geometry}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\one}{\mathbf1}
+\newcommand{\Nrm}{\operatorname{N}}
+\newcommand{\PS}{\mathscr P(S)}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Id}{\mathbb I}
+\newcommand{\normf}{\mathcal N}
+\newcommand{\sqa}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/12e66783745fd26f8592c0b4d6cc90e75db5cd8a/squares.pdf}{[Sq]}}
+\title{Gaussian changes of slope and two projections\\for recurrence of three squares}
+\author{Research note prepared with OpenAI Codex}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a conditional density theorem for $x^2+y^2=2z^2$
+in affine systems with moving rational Fourier labels. We impose
+a spectral condition on the normalized action and on the local
+additive actions of a finite-place translation lift. In all
+these conditions the prime values at $5\bmod 8$ are unrestricted.
+The proof shifts the two endpoints and the middle separately
+using rational Gaussian multipliers on a logarithmic sample.
+It yields a progression law with two different conditional
+expectations.
+\end{abstract}
+\section{Hypotheses and result}
+Put $D=\Q_{>0}^\times$ and
+\[
+ S=\{p:p\equiv1,7\bmod8\},\qquad
+ J=\{p:p\equiv1,5\bmod8\}.
+\]
+Write $\PS$ for the characters $\xi$ of $D$ satisfying
+\[
+     \sum_{p\in S,\ p\nmid d}|\xi(p)-\chi(p)p^{it}|^2/p<\infty
+\]
+for some Dirichlet character $\chi$ of modulus $d$ and real $t$.
+Let $Y=U\times V$ with a standard probability on $U$ and
+counting on a countable rational vector space $V$. Its measure
+is denoted by $\beta$. Let $K=\widehat V$ with Haar probability
+and $X=U\times K$ with the product law. Suppose that
+\[
+       T_q(u,v)=(T_qu,R_q(u)^{-1}v)
+\]
+is a measure-preserving action on $Y$ by fibrewise linear
+bijections. Write $e_v(x)=x(v)$ in circle notation.
+Use a finite set $F$ of places of $\Q$ and put
+$E=\prod_{\lambda\in F}\Q_\lambda$, with $\Q_\infty=\R$.
+Fix a continuous additive character $\psi:E\to\TT$.
+Suppose $C_q:Y\to E$ is measurable, additive in $v$ and
+\begin{equation}\label{eq:gausscocycle}
+       C_{qr}=C_q\circ T_r+q^2 C_r .
+\end{equation}
+Use the affine action $A_q$ on $X$ over $T_q$ given by
+\[
+     A_q e_{v'}(u,x)
+        =\psi(C_q(u,v))e_{q^2v}(x),\qquad v=R_q(u)v'.
+\]
+Here $A_q f=f\circ A_q$ and similarly for $T_q$.
+These formulas give a probability-preserving action.
+
+\begin{theorem}\label{thm:gauprime}
+Suppose the spectrum on $L^2(Y)$ is carried by $\PS$.
+For each $\lambda\in F$ suppose the same on
+$Y\times\Q_\lambda^\times\times\Q_\lambda$ with multiplicative
+and additive Haar measures, for the action
+\begin{equation}\label{eq:gauaux}
+   (y,a,b)\longmapsto
+   \left(T_q y,q^2a,b+C_{q,\lambda}(y)/(q^2a)\right).
+\end{equation}
+For any bounded $f\ge0$ of positive integral there exist
+positive rationals $s,t$ arbitrarily close to $1$ in
+any prescribed finite list of real and prime topologies, with
+$s>1>t$, $s^2+t^2=2$ and
+\[
+                  \int (A_s f)(A_t f) f>0.
+\]
+In fact the correlations have a positive ordinary and logarithmic lower
+mean on every fixed sector $0<n/m<\epsilon<1/4$, with
+any fixed congruence neighbourhoods of the parameter zero,
+using the sampling below.
+\end{theorem}
+
+The normalized system of \sqa, Section 13, is unitarily
+equivalent to the counting action on $Y$ by Fourier expansion.
+The extra hypothesis \eqref{eq:gauaux} concerns only spectra
+on $S$. In particular it does not require convergence of
+the individual normalized shifts at the endpoint-to-middle
+ratios. No conclusion is claimed for arbitrary affine
+translations or all multiplicative systems.
+
+\section{A logarithmic sample}
+Write $z=m+in$ for a Gaussian point and put
+\[
+ Q_\pm(z)=m^2\pm2mn-n^2,\quad N(z)=m^2+n^2,\quad
+ (d_1,d_2,d_3)=(|Q_+|/N,|Q_-|/N,1).
+\]
+Then $d_1^2+d_2^2=2$ and $d_1>1>d_2$ in the indicated
+sector. Give $0<|z|\le X_0$ in $\Z[i]$ probability proportional
+to $|z|^{-2}$ and let $X_0\to\infty$. Its projective slope
+$\theta(z)$ in
+\[
+    \Theta=\PP^1(\R)\times\prod_p\PP^1(\Q_p)
+\]
+has limiting law $\nu$, the product of uniform angle
+and the projective laws of two independent Haar integers
+at each prime. Indeed this holds in the ordinary disk by
+residue counting, truncating simultaneous divisibility at
+the test primes, then by partial summation. Use the coordinate
+$n/m$ near zero.
+
+\begin{lemma}\label{lem:gaubias}
+For any bounded observable $H(z)$ on nonzero Gaussian
+rational points invariant by rational scalar multiplication,
+suppose the limiting signed slope law along a subsequence
+has density $h$ with respect to $\nu$. Then for any fixed
+$\rho\in\Q(i)^\times$ the observable $H(\rho z)$ has
+limiting density $h(\rho\theta)$ on that subsequence.
+\end{lemma}
+\begin{proof}
+We can use primitive $z$ only. Indeed summing over the
+positive common divisor replaces the weight by
+$\zeta(2)|z|^{-2}$ with bounded total error before
+normalization for homogeneous observables, since the error at $z$ is
+$O(1/(X_0 |z|))$. Clear $\rho$ to a Gaussian integer and
+write $D_0=N(\rho)$. On primitive points the map
+$z\mapsto z'=\rho z/g$ with $g$ the gcd of the coordinates
+of $\rho z$ is a bijection with inverse from $\bar\rho$.
+Here $g\mid D_0$ and is locally constant on the projective
+coordinates at its prime factors. The old weight is the
+new one times $D_0/g^2$. The changed outer radii cost
+bounded error since $\rho$ is fixed. Thus the new limit is
+obtained by change of variables with this bounded continuous
+density in the slope. For $H=1$ this change gives precisely
+$\nu$ again in the original variables, so the asserted
+formula follows. In particular the projective map is nonsingular.
+\end{proof}

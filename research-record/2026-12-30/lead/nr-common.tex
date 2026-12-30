@@ -1,0 +1,156 @@
+% 2026-12-30. From norms to shears.
+\section{From a pair to one real norm}
+
+Write $|w|_\infty=\max(|m|,|n|)$,
+$\mathcal D_N=\{0<|w|_\infty\le N\}$ on the integer lattice,
+and $\Gamma(l)=\{R\in\SL_2(\Z):R\equiv I\bmod l\}$.
+
+\begin{lemma}\label{lem:nrflatten}
+Fix $l=2$ or $4$. Let $a_N(w)=b_N(|Q(w)|)$ take values
+in a Hilbert unit ball. Suppose that for every fixed
+$R\in\Gamma(l)$
+\begin{equation}\label{eq:nrflat}
+    N^{-2}\sum_{w,Rw\in\mathcal D_N}
+                 \|a_N(Rw)-a_N(w)\|^2\longrightarrow0 .
+\end{equation}
+There are $c_0>0$ absolute and vectors $h_N$ of norm at most
+one such that
+\begin{equation}\label{eq:nrband}
+     N^{-2}\sum_{\substack{w\text{ primitive},\ w\equiv e_1\bmod l\\
+              |w|_\infty\le c_0 N}}
+             \|a_N(w)-h_N\|^2\longrightarrow0 ,
+       \qquad e_1=(1,0)^t .
+\end{equation}
+\end{lemma}
+
+We prove the lemma below. We first give the rest of the argument.
+Put
+\[
+ X=\begin{pmatrix}1&2\\0&1\end{pmatrix},
+ \qquad Y=\begin{pmatrix}1&0\\2&1\end{pmatrix},\qquad
+ R_0=\begin{pmatrix}0&-1\\1&0\end{pmatrix},
+ \qquad D=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+\]
+We have $Q(DXw)=Q(w)$ and $Q(R_0 w)=-Q(w)$.
+
+\begin{lemma}\label{lem:nrsign}
+For unit vectors $v_N$ put $a_N(w)=U_{A(w)}v_N$.
+If for $\sigma\in\{1,-1\}$
+\begin{equation}\label{eq:nrsign}
+ \E_{w\in[N]^2}\|a_N(Dw)-\sigma a_N(w)\|^2\to0 ,
+\end{equation}
+then $\sigma=1$ and $a_N$ is asymptotically constant in
+mean square on $\W_N$.
+\end{lemma}
+\begin{proof}
+By the symmetries $D$ and $-I$ the same estimate holds
+on $\mathcal D_N$, disregarding the axes. Hence for $w,Xw$
+in this box we have $a_N(Xw)\simeq \sigma a_N(w)$ by
+applying the estimate at $Xw$. Here $\simeq$ means the sum of
+squared errors divided by $N^2$ tends to zero.
+The same holds for $X^{-1},Y,Y^{-1}$ by change of variables
+and conjugation by $R_0$.
+
+The matrices $X,Y,-I$ generate $\Gamma(2)$. Apply nearest
+even quotient reduction to the first column. Subtract
+an even multiple of the smaller entry from the larger in
+absolute value, obtaining absolute value at most that of the
+smaller entry. Equality is excluded by parity, and the process
+ends with $\pm e_1$. One final even shear suffices.
+For a word reduced by cancellation of adjacent inverse letters,
+every intermediate vector has maximum norm at most the larger
+of the two endpoint norms. Indeed, once a step strictly
+increases the maximum, a further shear in the same direction
+and sense increases it again. A shear in the transverse
+direction also increases it since the coordinate just produced
+has strictly larger absolute value. The central sign can
+be put last. Thus the errors for each fixed word can be
+summed on the domain of pairs in the box.
+Modulo four, the parity of the number of shear letters in a
+word for $R$ is $(R_{12}+R_{21})/2\bmod 2$, by multiplication.
+Consequently \eqref{eq:nrflat} holds with $l=4$ in either
+case, and with $l=2$ when $\sigma=1$.
+
+When $\sigma=-1$, apply Lemma~\ref{lem:nrflatten} with $l=4$.
+The reflection $D$ preserves the small box and the primitive
+class $e_1\bmod4$, which has positive density by the ordinary
+coprimality sieve. On it the two unit vectors are asymptotically
+equal and also asymptotically opposite, an impossibility.
+
+For $\sigma=1$ apply the lemma with $l=2$. Rotation by $R_0$
+gives the same constant on the other mixed parity class.
+To reach the full box, reduce any real vector of irrational slope
+by the same nearest even algorithm. The larger absolute value
+tends to zero. Otherwise successive absolute values converge
+to the same positive limit, and eventually each quotient is
+two in absolute value. Thereafter the positive difference
+between consecutive absolute values would be constant, a
+contradiction. Thus a countable family of fixed words brings
+almost every point of the real unit square into the interior
+of the small box. All steps are nonincreasing. A finite family
+suffices outside arbitrarily small area, using the domains
+with both endpoints in the prescribed boxes. Their boundaries
+have area zero. Apply the fixed-word estimates and
+\eqref{eq:nrband} to that family, then let the omitted area
+tend to zero. This proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{thm:nrunif} and \ref{thm:nrmain},
+subject to Lemma~\ref{lem:nrflatten}]
+Swapping $m,n$ interchanges the endpoints and fixes $C$.
+It suffices to take $F=A$. The negative case of
+Lemma~\ref{lem:nrsign} implies
+\[
+       \E_{[N]^2}\|(U_A+U_B)v\|^2\ge 4c\|v\|^2
+\]
+for an absolute $c>0$ and sufficiently large $N$,
+by contradiction and normalization. Adding $U_A f-U_B g$
+to its swap and using the triangle inequality proves
+\eqref{eq:nrantigap}. If the endpoint distance tends to zero,
+then $f-g\to0$. If the second form is $C$, subtraction of
+the swapped equation instead gives
+$\E\|U_A f-U_B f\|^2\to0$. Thus in both cases the positive
+case of Lemma~\ref{lem:nrsign} gives \eqref{eq:nrcenter},
+by restriction to the positive-density set $\W_N$.
+For varying norms one may pass to subsequences on which
+$\|f\|$ tends to zero or is bounded away from zero.
+
+Conversely extend \eqref{eq:nrcenter} to the signed mixed
+parity box by the above symmetries. For primitive odd-odd
+vectors $w$ use $w'=Lw/2$ with
+$L=\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)$.
+Then $w'$ is primitive of mixed parity in the same box and
+$w=Lw'$. All three absolute forms double under $L$.
+The common unitary $U_2$ does not affect a distance.
+Removing any fixed common divisor also preserves the distance,
+and the proportion with greatest common divisor greater than
+$H$ is $O(1/H)$. This gives the converse.
+
+For $p\in S$, multiplication in $\Z[\sqrt2]$ on
+$m+n+n\sqrt2$ by an element of norm $\pm p$ multiplies
+$A$ by $p$. Choose the norm congruent to $1\bmod8$ using
+the unit $1+\sqrt2$. The coefficient of $\sqrt2$ is then
+even and the constant coefficient odd. For $C$ and $p\in J$
+use a Gaussian integer of norm $p$ with odd real part.
+Existence follows from splitting and the Euclidean algorithm
+in the two rings. For the real ring, rounding the two
+rational coefficients to nearest integers makes the absolute
+norm of the remainder after division at most half the divisor
+norm. For $B$ conjugate the corresponding map for $A$ by $D$.
+These integer matrices are the identity modulo two.
+On a fixed positive proportion of primitive mixed parity
+vectors the image is still primitive and remains in the
+signed box. Indeed restrict to a smaller box and avoid the
+kernel line modulo $p$, the only possible new divisor.
+Comparing both vectors to $h_N$ by \eqref{eq:nrcenter} gives
+the asserted prime invariance in the limit.
+
+For a fixed representation and fixed vectors these invariances
+hold exactly. On primitive mixed parity vectors the endpoint
+prime divisors lie in $S$ and those of $C$ in $J$, by reduction
+of the norm modulo each odd prime. Thus on $\W_N$ the vectors
+are $f,g$ themselves and must agree. They are invariant under
+the union of the corresponding primes, which also proves
+the converse at every sample using $L$ and common divisors.
+\end{proof}
+

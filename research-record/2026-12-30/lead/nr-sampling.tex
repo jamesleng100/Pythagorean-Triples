@@ -1,0 +1,102 @@
+% 2026-12-30. Local sampling with a period divisor.
+\section{Residues in the inverse coordinate}
+
+In this section sum over all primitive $w\equiv e_1\bmod l$
+with weight $N^{-2}\Phi(w/N)$, for a fixed smooth test
+supported in a compact region off $Q=0$.
+
+\begin{lemma}\label{lem:nrsample}
+Let $2\le U\le N$, $1\le D\le U^2$ integral and odd,
+$m\le U^{10^{-12}}$ coprime to $lD$. Suppose $c$ on
+primitive residue vectors modulo $m$ has mean zero and
+modulus at most one. If $g$ has supremum at most one
+and frequencies divisible by $D$ and of absolute value
+at most $C N^2D/U^2$, then
+\[
+ N^{-2}\sum_w\Phi(w/N)c(w\bmod m)g(\beta_w)
+          \ll_{\Phi,C} U^{-10^{-14}} .
+\]
+\end{lemma}
+\begin{proof}
+Set $\xi=10^{-12}$ and $Y=N/U$. Write $g(t)=g_0(Dt)$.
+Bernstein's inequality gives $\|g_0'\|_\infty\ll N^2/U^2$.
+Smooth $g_0$ by a periodized smooth probability kernel
+of width $\Delta=U^{2-\xi}/N^2$, at a cost $O(U^{-\xi})$.
+We bound the sums with kernel centred at $\theta\bmod l$,
+integrating absolute values in $\theta$.
+
+Except for a set of centres of measure $O(U^{-2\xi})$
+one can choose $P_0=(v_0,b_0)\in\Gamma(l)$ such that
+\[
+ V_0=(v_0/Y,\,Y(b_0-\theta v_0)),\qquad
+           \|V_0\|+\|V_0^{-1}\|\ll U^\xi .
+\]
+In fact a short vector of length $<U^{-\xi}$ for the
+lattice with matrix
+$C_Y=(\begin{smallmatrix}Y&Y\theta\\0&1/Y\end{smallmatrix})$
+requires $1\le b\le YU^{-\xi}$ and
+$\dif(b\theta,\Z)\le U^{-\xi}/Y$. Outside these events
+extend a shortest vector to a positively oriented basis
+and reduce the second vector along it. The shortest length
+is bounded above absolutely by area, so the basis has
+norm $O(U^\xi)$. Right multiply by one of a fixed finite
+set of integral determinant-one matrices to put this basis
+in the form $C_Y P_0^{-1}$, by finite index.
+Then $V_0$ is its inverse.
+At omitted centres the kernel sum in absolute value is
+$O(1+D/(N^2\Delta))=O(U^\xi)$ by the spacing estimate
+applied to $D$ intervals of length $O(\Delta/D)$.
+Their integrated contribution is acceptable.
+
+At a remaining centre count matrices
+\[
+        (w,b')=M P_0,\qquad \det M=D,\qquad
+          (w,b')\equiv (e_1,D e_2)\pmod l
+\]
+with $w$ primitive. The possible second columns are exactly
+$D u+j l w$, $j\in\Z$, using the completion from Section 3.
+They give all the lifts of $D\beta_w$. Write
+\[
+ (u_1,u_2)=(M/U)V_0=(w/N,N(b'-\theta w)/U^2).
+\]
+For a fixed smooth compact kernel $K_0$, the weight with its
+normalization, up to a fixed constant, is
+\[
+ U^{-2+\xi}\Phi(u_1)
+       K_0\!\left(U^\xi\langle u_1,u_2\rangle_Q/Q(u_1)\right).
+\]
+One may insert a fixed compact cutoff in $u_2$, since its
+projection along $u_1$ is bounded and
+$\det(u_1,u_2)=D/U^2\le1$.
+
+Extend $c$ by zero on nonprimitive residues. Insert
+$\sum_{d\mid D,\ d\mid w}\mu(d)$ to enforce primitivity.
+For $d\le U^{10^{-11}}$ choose $B\in\SL_2(\Z)$ of size
+$O(d^2)$ taking $v_0$ to a unit multiple of $e_1$ modulo
+$d$. Two shears suffice, making the first coordinate a
+unit and killing the second. Use $B=I$ at $d=1$.
+The condition on $M$ becomes
+$M=M'\operatorname{diag}(d,1)B$, $\det M'=D/d$.
+Apply Lemma~\ref{lem:nrcount} at modulus $lm$ to $M'$.
+The scaled support radius is $O(d^3 U^\xi)$ and eight
+derivatives cost at most $O((1+d^3 U^{2\xi})^8)$.
+Modulo $lm$ the substitution from $M'$ to $M P_0$ is
+bijective between the corresponding determinant classes.
+The first column at $m$ is uniform on primitive vectors
+because each admits exactly $m$ completions. Thus the
+common term cancels by the mean of $c$. Even summed over
+$d$ in this range and $(lm)^4$ possible classes, the
+error after multiplication by $U^{-2+\xi}$ is
+$O(U^{-10^{-6}})$.
+
+Finally integrate the larger $d$ terms in absolute value,
+using the original columns $(w,b')$. A vector of content
+$j\mid D$ has $O_l(j)$ possible complements in the kernel
+support over one period of centres. Their projections are
+spaced by at least $1/j$. Each complement costs $O(N^{-2})$
+on integration. There are $O((N/j)^2)$ such nonzero vectors.
+The total cost is therefore
+$\ll\tau(D)\sum_{j\mid D,\,j>U^{10^{-11}}}1/j
+ \ll U^{-10^{-11}+o(1)}$.
+\end{proof}
+

@@ -1,0 +1,113 @@
+% 2026-12-30. The real quadratic inverse coordinate.
+\section{The inverse coordinate for a real norm}
+
+Identify $w$ with $z(w)=m+n+n\sqrt2$. The two embeddings
+are $z,\bar z$, and $Q=z\bar z$. Let $\langle w,u\rangle_Q$
+be the symmetric bilinear form of $Q$. For primitive
+$w\equiv e_1\bmod l$ choose $u$ with
+$P_w=(w,u)\in\Gamma(l)$. This is possible by B\'ezout and
+adding a multiple of $w$. Define
+\[
+  \beta_w=\frac{\langle w,u\rangle_Q}{Q(w)}
+                      \pmod l,\qquad
+  \ee_l(t)=\exp(2\pi i t/l).
+\]
+Different completions change the quotient by multiples of $l$.
+Our circle $\R/l\Z$ has probability Haar measure.
+Let $\varepsilon=17+12\sqrt2$. Its norm is one and it is
+one modulo four. On multiplying $w$ and $u$ by $\varepsilon$
+the inverse coordinate is unchanged. We work on the set of
+orbits of these primitive vectors under $\varepsilon^\Z$.
+Fix a smooth nonnegative $W$ compactly supported in $(0,\infty)$,
+and use the orbit masses
+\begin{equation}\label{eq:nrweight}
+      \rho_N(w)=N^{-2}W(|Q(w)|/N^2).
+\end{equation}
+For computations one can instead sum over all vectors with
+the extra factor $\gamma(\log|z/\bar z|)$, where $\gamma$ is a
+nonnegative smooth compactly supported partition of unity under
+translations by $2\log\varepsilon$. Thus the full weight has
+the form $N^{-2}\Phi(w/N)$ for a fixed smooth compactly supported
+function $\Phi$ off the two null lines and the origin.
+In particular the total mass stays bounded, and is bounded
+below if $W$ is not identically zero, by lattice counting
+and the coprimality sieve.
+
+\begin{proposition}\label{prop:nrband}
+Let $b$ be any Hilbert unit-ball function of the absolute
+norm. For $2\le K\le N^2$ set
+\[
+    S_m=\sum_{\text{orbits }w}\rho_N(w)b(|Q(w)|)\ee_l(-m\beta_w).
+\]
+Then, uniformly in $N$ and $b$,
+\[
+             \sum_{0<|m|\le N^2/K}\|S_m\|^2=o_{K\to\infty}(1).
+\]
+\end{proposition}
+
+The elementary bound without decay holds on every interval
+of at most $O(N^2)$ frequencies. Indeed the number of primitive
+vectors in a fixed scaled compact region as above with $\beta_w$
+in an interval of length $\Delta$ is $O(1+N^2\Delta)$.
+Writing
+\[
+      u=\beta_w w+r_Q(w),\qquad \det(w,r_Q(w))=1,
+             \qquad \langle w,r_Q(w)\rangle_Q=0
+\]
+with a real lift gives $|r_Q(w)|\ll1/N$. For the larger
+coordinate $w_i$ we have $\beta_w=u_i/w_i+O(N^{-2})$.
+These reduced fractions have spacing $\gg N^{-2}$ modulo
+one unless equal, and bounded multiplicity there because
+the determinant specifies the other coordinate modulo $|w_i|$.
+Consequently for a trigonometric polynomial $G$ on such
+a frequency interval, writing $JG(w)=G(\beta_w)$,
+\begin{equation}\label{eq:nrbaseline}
+             \|JG\|_{L^2(\rho_N)}\ll \|G\|_2 .
+\end{equation}
+Remove a common modulation, partition the circle into intervals
+of length comparable to $N^{-2}$ and use the fundamental
+theorem of calculus on $\|G\|^2$, with
+$\|G'\|_2\ll N^2\|G\|_2$. Duality proves the elementary bound.
+
+\subsection*{An involution at a split prime}
+Take $p\equiv1\bmod8$. Fix $\pi\in\Z[\sqrt2]$ of norm $p$.
+Its second coefficient is even, so $\pi/\bar\pi$ is one
+modulo four at 2. A primitive $w$ is called active at $p$
+if $p\parallel Q(w)$. At such $w$, replace the unique
+factor $\pi$ or $\bar\pi$ of $z(w)$ over $p$ by its conjugate,
+leaving the other factors unchanged. This means multiplication
+by $\bar\pi/\pi$ if $\pi\mid z(w)$ and by its inverse in the
+other case. Elsewhere do nothing. The map $R_p$ is an
+involution on the orbit space and preserves \eqref{eq:nrweight},
+primitivity and the class modulo $l$.
+
+For active $w$, the change of $\beta_w$ is
+$l j_p(w)/p$ modulo $l$, where $j_p(w)\ne0\bmod p$ is
+determined by $w\bmod p^2$. For the uniform primitive residue
+law modulo $p^2$,
+\begin{equation}\label{eq:nroffset}
+    \Pr(\text{active})=\frac{2(p-1)}{p(p+1)}=:\alpha_p,
+    \qquad j_p\mid\text{active}\ \text{is uniform on }\mathbb F_p^\times .
+\end{equation}
+To check this, write $z(w)=\pi z(v)$ in the first case,
+and let $u_v$ complete $v$ to determinant one.
+For $w$ a completion is given by multiplying
+$u_v-kv$ by $\pi$ and dividing by $p$, with $k$ making the
+result integral. In the split algebra modulo $p$ this fixes
+$k$ as the ratio of the coordinates of $u_v$ and $v$
+on the surviving component. For the conjugate choice use
+the other ratio $k'$. Since the two multiplication matrices
+agree modulo $l$ and are invertible there, $k,k'$ can
+be chosen equal modulo $l$ so that both completions have
+second column $e_2\bmod l$. The projection coordinates
+are $(\beta_v-k)/p$ and $(\beta_v-k')/p$ for the same
+real lift determined by $u_v$, with no level condition needed
+on $v$. The difference $k-k'$ modulo $p$ is a fixed nonzero
+scalar times $1/Q(v)$ by the determinant. For the other
+orientation the sign reverses. In split coordinates of $w$,
+one component is a nonzero multiple of $p\bmod p^2$ and
+the other a unit. Thus $Q(v)=Q(w)/p$ is uniform on nonzero
+residues for each orientation. Counting these choices gives
+\eqref{eq:nroffset}. In particular the shift is invariant
+under changing the representative by a power of $\varepsilon$.
+

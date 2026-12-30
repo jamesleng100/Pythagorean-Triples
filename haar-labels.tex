@@ -502,4 +502,839 @@ law, by first fixing the cutoffs and then removing
 them. Any odd integer exponent at least three gives
 the analogous example with the obvious adjustment
 of the root bound.
+% Simplification worker, 2026-12-30 19:00 UTC.
+\section{A finite inverse theorem including torsion}
+
+There is a replacement for the connected classification
+on \emph{every} compact metrizable abelian group $Y$
+with Haar probability. It even allows arbitrary
+arrays of continuous homomorphisms
+$X_m,Y_n:Y\to L$ without a stationarity hypothesis.
+Write
+\[
+                  W_{mn}=\frac{m-n}{m+n}(X_m+Y_n),
+                       \qquad m,n\in[N] .
+\]
+Equality of characters below always means equality
+as functions on $Y$. For example $X_m(1)$ denotes
+the element of $\widehat Y$ obtained by evaluation
+at $1\in\Q$.
+
+The structured sets are defined as follows. Choose
+two sets $I,J\subseteq[N]$, a positive integer $D$
+and three continuous homomorphisms $A,B,C:Y\to L$.
+Form the endpoint labels
+\begin{equation}\label{eq:haartorsionrows}
+       E_m=DmX_m-m^2B-mA-C,\qquad
+       F_n=DnY_n-n^2B+nA-C .
+\end{equation}
+Require
+\[
+                  E_m(1)=0\ (m\in I),\qquad
+                  F_n(1)=0\ (n\in J).
+\]
+These two labels therefore take values in the copy
+of $\widehat\Z$ in $L$ consisting of characters
+vanishing at one. For a positive cutoff $K$, let
+$\mathcal S$ be the subset of $I\times J$ on which
+\begin{equation}\label{eq:haartorsionactive}
+      p^2\nmid m+n,\qquad
+      p\mid m+n\ \Longrightarrow\
+                      E_m(1/p)=F_n(1/p)
+                                      \quad\text{for every prime }p>K.
+\end{equation}
+The first condition is also required only for $p>K$.
+On this set, and in fact on the full rectangle,
+\begin{equation}\label{eq:haartorsionexact}
+  W_{mn}=-X_m+Y_n+\frac2D\big(A+(m-n)B\big)
+                           +\frac{2(E_m-F_n)}{D(m+n)} .
+\end{equation}
+This follows by subtracting the two defining
+identities in \eqref{eq:haartorsionrows}.
+
+\begin{theorem}\label{thm:haartorsion}
+Fix a finite set $\mathcal Q\subset\Q\setminus\{0\}$
+and $\epsilon>0$. For all sufficiently large $N$
+there exist boundedly many sets $\mathcal S$ as
+above, with $D,K$ bounded in terms of
+$\mathcal Q,\epsilon$, such that off their union
+$\mathcal S_*$ one has, for each $q\in\mathcal Q$,
+\begin{equation}\label{eq:haartorsionerror}
+ \sup_{f_m,g_n}
+        \E_{m,n}\one_{\{(m,n)\notin\mathcal S_*\}}
+         \left|\int f_m(y)g_n(y)e(W_{mn}(y)(q))\,dy\right|
+                                                    \le\epsilon .
+\end{equation}
+The tests are arbitrary one-bounded measurable
+functions, including on a probability extension.
+On each selected set and for every $q\in\mathcal Q$,
+up to a set of pairs of arbitrarily small relative
+ambient size, the last term of \eqref{eq:haartorsionexact}
+at $q$ uses only bounded prime powers. It is determined
+by finitely many residues of $m+n$ and by the two
+endpoint labels. In particular the exponential of
+$W_{mn}(q)$ there is a bounded sum of products of
+individual endpoint functions with arithmetic masks.
+All these bounds are uniform in the group and the
+input homomorphisms.
+\end{theorem}
+
+% Simplification worker, 2026-12-30 19:14 UTC.
+\subsection*{A rectangle with a bounded denominator}
+
+Suppose the bound \eqref{eq:haartorsionerror}
+fails at $q=a/b$ in lowest terms, $b>0$, with
+the current family of sets. As in the proof of
+Theorem~\ref{thm:haarmain}, the box inequality
+followed by Haar orthogonality gives at least
+$\epsilon^4N^4$ quadruples with the alternating
+sum of the four $W_{mn}(q)$ zero and the four
+edges outside the current union. Fix two opposite
+reference indices $m',n'$ by averaging. The resulting
+successful edges form a graph $\mathcal G$ outside
+the union of density at least $\delta=\epsilon^4$,
+with
+\begin{equation}\label{eq:haartorsiongraph}
+             W_{mn}(q)+a_m+b_n=0 .
+\end{equation}
+Here the row and column characters $a_m,b_n$
+are evaluations at $1$ of continuous homomorphisms
+into $L$, since they are sums of signed evaluations
+of $W$ at $q$.
+
+We may choose distinct references $n_0,n_1$ and
+distinct references $m_0,m_1$ with both differences
+bounded in terms of $\delta$, so that their respective
+common neighbour sets $I,J$ retain a graph
+$\mathcal G'=\mathcal G\cap(I\times J)$ of density
+bounded below in $[N]^2$. Indeed discard from
+consideration edges incident to a vertex of degree
+below $\delta N/4$, leaving at least half the edges.
+Partition $[N]$ into consecutive blocks of lengths
+between $L_1$ and $2L_1$ for a large fixed $L_1$.
+Choose a block with probability proportional to
+its length, then choose two references independently
+uniformly in that block. By Jensen the chance of
+both falling in the neighbourhood of a retained
+endpoint and being distinct is at least
+$(\delta/4)^2-1/L_1$, using degrees in the original
+graph. Make the two choices independently and average.
+
+Put $u_m=X_m(q)$, $v_n=Y_n(q)$, and
+$D_0=|(m_1-m_0)(n_1-n_0)|$. Multiplying
+\eqref{eq:haartorsiongraph} by $m+n$ gives
+\[
+ m(a_m+u_m)+n(a_m-u_m)+
+ m(b_n+v_n)+n(b_n-v_n)=0.
+\]
+Subtract the equations at the two reference
+columns and substitute into either of them.
+Repeat for the reference rows. This gives
+\[
+\begin{aligned}
+ D_0(a_m-u_m)&=m d+e_0,&
+ D_0m(a_m+u_m)&=m f+g &&(m\in I),\\
+ D_0(b_n+v_n)&=n h+j,&
+ D_0n(b_n-v_n)&=n k+l &&(n\in J).
+\end{aligned}
+\]
+All eight coefficients are integral combinations
+of the input and reference characters. The
+factor $D_0$ avoids every division in $\widehat Y$.
+For $(m,n)\in\mathcal G'$ we obtain
+\[
+               mn(d+h)+m(f+j)+n(e_0+k)+g+l=0.
+\]
+There is a complete rectangle of distinct rows
+$u,u'$ and distinct columns $v,v'$ in this graph
+with both differences bounded in terms of $\delta$.
+Indeed partition into sufficiently large fixed
+blocks as before and use a block pair with density
+at least that of $\mathcal G'$. The fourth power
+of its density lower bounds the rectangle density
+by Cauchy--Schwarz. Repeated rows or columns
+cost at most twice the reciprocal of the minimum
+block length.
+
+Multiplying the bilinear evaluation matrix on
+this rectangle by the two adjugates shows that
+\[
+ D_1=|(u-u')(v-v')|
+\]
+annihilates all four displayed coefficients.
+Consequently, writing
+$B'=-D_1 d$, $A'=D_1(f-e_0)$, $C'=D_1g$,
+\[
+\begin{aligned}
+ 2D_0D_1 m u_m&=m^2 B'+m A'+C' &&(m\in I),\\
+ 2D_0D_1 n v_n&=n^2 B'-n A'+C' &&(n\in J).
+\end{aligned}
+\]
+Multiply both equations by $b\,\operatorname{sgn}(a)$.
+This gives \eqref{eq:haartorsionrows} with
+$E_m(1)=F_n(1)=0$ on their respective sets and
+$D=2D_0D_1|a|$. The required $A,B,C$ exist by
+taking the same integral combinations of lifts
+into $L$ as for the characters on the right.
+
+% Simplification worker, 2026-12-30 19:14 UTC.
+\subsection*{Eliminating the large prime powers}
+
+Take $K$ larger than $D$ and all prime divisors
+of the numerators and denominators of $2q'$ for
+$q'\in\mathcal Q$. Call an edge $(m,n)$ of
+$\mathcal G'$ active if for some $p>K$ we have
+$p\Vert m+n$ and $E_m(1/p)\ne F_n(1/p)$.
+The last term of \eqref{eq:haartorsionexact}
+at $q$ is a character $Z_{mn}$ annihilated by
+$bD(m+n)$, and
+\[
+   \frac{bD(m+n)}p Z_{mn}
+                   =2a\big(E_m(1/p)-F_n(1/p)\big)\ne0
+\]
+for such a prime. Thus its $p$-primary component
+is nonzero. On every complete rectangle of
+$\mathcal G'$ the alternating sum of these $Z$
+is zero. Indeed the other terms of
+\eqref{eq:haartorsionexact} are sums of row
+and column functions, and \eqref{eq:haartorsiongraph}
+holds on every edge. Hence an active prime at
+one corner must divide another corner sum too.
+
+If the active edges have density $\rho$ in
+$[N]^2$, their complete rectangles have density
+at least $\rho^4$. A prime $p\le 2N$ divides two
+specified corner sums with probability at most
+$9/p^2$, by independent sampling, conditioning
+on the shared index if necessary. Larger primes
+do not occur. Therefore
+\[
+       \rho^4\le 27\sum_{p>K}p^{-2}.
+\]
+The fraction of pairs with $p^2\mid m+n$ for
+some $p>K$ is at most $2\sum_{p>K}p^{-2}$
+by the distribution of the sum. Taking $K$
+sufficiently large in terms of the original data
+leaves a positive density of $\mathcal G'$ in
+$\mathcal S$. This density is bounded below in
+terms of $\epsilon$ alone. Add this $\mathcal S$
+to the current union and repeat while any $q$
+fails the bound. Each addition increases the
+covered proportion by a fixed amount, proving
+\eqref{eq:haartorsionerror} after boundedly many
+steps.
+
+Finally take any $q'=a'/b'\in\mathcal Q$.
+On $\mathcal S$ every component at $p>K$
+of the last term of \eqref{eq:haartorsionexact}
+vanishes at $q'$. At the primes through $K$ we
+may discard pairs with $v_p(m+n)\ge H$ at a
+total cost at most $2\sum_{p\le K}p^{-H}$.
+For $p^j\Vert b'D(m+n)$ the $p$-part of the
+argument $2a'/(b'D(m+n))$ modulo one is
+\[
+       \frac{2a'}{p^j}
+                 \left(\frac{b'D(m+n)}{p^j}\right)^{-1}
+                    \pmod{1},
+\]
+with the inverse read modulo $p^j$. Thus at the
+remaining primes these arguments are determined by
+fixed finite residues of $m+n$. Modulo one suffices
+since $E_m(1)=F_n(1)=0$. The resulting finite sum
+of local arguments is tested on $E_m-F_n$, whose
+exponential separates into two endpoint factors.
+The other terms separate directly. Partitioning
+by the residues proves the last assertion of
+Theorem~\ref{thm:haartorsion}.\qed
+
+% Simplification worker, 2026-12-30 19:18 UTC.
+\section{A uniform return theorem for arbitrary homomorphism lists}
+
+In this section there is no action assumption and
+the group itself may vary with $N$. For a vector
+in $L^k$ use coordinatewise evaluation at one.
+
+\begin{theorem}\label{thm:haarreturn}
+Fix $k\ge1$, a neighbourhood $U$ of zero in $\T^k$
+and $\delta>0$. There are $c>0$ and $N_0$ such
+that for $N\ge N_0$ the following holds. On any
+compact metrizable abelian group $Y$ with Haar law
+take any list of continuous homomorphisms
+$\xi_m:Y\to L^k$, $m\in[N]$. On any probability
+extension $X$ of $Y$ take events $C_m$ with
+$\E_m\Pr(C_m)\ge\delta$. Then
+\[
+ \E_{m,n}\Pr\!\left(
+ C_m\cap C_n,\
+ \left[\frac{m-n}{m+n}(\xi_m+\xi_n)\right](1)\in U
+                                         \right)\ge c.
+\]
+The same constants work in the successive lower
+limit on any fixed positive arithmetic progression
+of indices of length tending to infinity.
+More precisely, one can use
+$m,n\in\{a+d i:1\le i\le N\}$ for fixed integers
+$a,d$ with $d>0$ and $a+d>0$, allowing $N_0$
+to depend also on $a,d$.
+\end{theorem}
+
+We first give the argument on $[N]$.
+Suppose the claimed average tends to zero along
+a sequence of examples. Choose a nonnegative
+continuous function $\rho$ supported in $U$ with
+nonnegative summable Fourier coefficients and
+$\widehat\rho(0)=\kappa>0$, by convolving a
+nonnegative bump with its reflection. Retain
+a finite list of nonconstant terms so the
+uniform truncation error is at most $\kappa/4$.
+For any one frequency $\nu\in\Z^k$ on the list
+put
+\[
+       X_m=\nu\cdot\xi_m,\qquad
+       Z_{mn}=\left[\frac{m-n}{m+n}(X_m+X_n)\right](1).
+\]
+
+\subsection*{A symmetric reduction}
+
+Pass to the rows with $\Pr(C_m)\ge\delta/2$,
+a set of density at least $\delta/2$.
+Going through the finite frequency list, we may
+pass successively to subsequences and to smaller
+sets of rows, still of density bounded below.
+On the final set $J$ every frequency has one
+of the following two descriptions.
+\begin{enumerate}[nosep]
+\item Its contribution vanishes, meaning
+\begin{equation}\label{eq:haarreturnvanish}
+ \sup_{f_m,g_n}\E_{m,n}
+    \one_{\{m,n\in J\}}
+         \left|\int_X f_mg_n e(Z_{mn})\right|=o(1)
+\end{equation}
+for one-bounded tests.
+\item For a bounded positive integer $D$ and
+continuous homomorphisms $B,C:Y\to L$ we have
+\begin{equation}\label{eq:haarsymmetric}
+           E_m=DmX_m-m^2B-C,\qquad
+           E_m(1)=0\qquad(m\in J).
+\end{equation}
+The parameters may vary with the frequency and scale.
+\end{enumerate}
+
+Indeed if the first alternative fails, use
+the bounded-denominator rectangle argument of
+Theorem~\ref{thm:haartorsion} at $q=1$, inside
+the current set of rows. It gives a positive
+density subset of rows on which
+\[
+       E'_m=DmX_m-m^2B-mA-C,\qquad E'_m(1)=0.
+\]
+If $A(1)$ has bounded order along some subsequence,
+multiply by this order, absorbing the linear term
+into $E_m$. This gives \eqref{eq:haarsymmetric}.
+Otherwise pass to a subsequence with the order
+tending to infinity, allowing infinite order.
+We claim \eqref{eq:haarreturnvanish} on the new rows.
+
+For this claim use the symmetric identity
+\[
+ \frac{m-n}{m+n}(X_m+X_n)
+ =-X_m+X_n+\frac2D\left((m-n)B+
+                    \frac{m-n}{m+n}A+
+                         \frac{E'_m-E'_n}{m+n}\right).
+\]
+If the alternating rectangle sum of the evaluations
+at one vanishes, multiply by $D$ times the product
+of the four corner sums. The row and column
+terms cancel, and the $E'$ terms vanish.
+The remaining condition is
+\[
+           4(m-m')(n-n')(mm'-nn')\,A(1)=0 .
+\]
+Its probability is $o(1)$. Indeed in the infinite
+order case a fixed nonzero polynomial vanishes
+with probability $O(1/N)$. If the orders have
+prime factors tending to infinity, reduce modulo
+one such prime $p$. The probability is
+$O(1/p+1/N)$ by the polynomial root bound applied
+successively in the variables, since no residue
+has mass greater than $1/p+1/N$. Otherwise on
+a subsequence some fixed prime divides the
+orders to powers tending to infinity. Use
+equidistribution modulo each fixed power and
+that a nonzero polynomial has zero set of Haar
+measure zero on $\Z_p^4$, by Fubini.
+These alternatives on subsequences suffice.
+The box inequality proves the claim. Both
+descriptions persist under further restrictions.
+
+% Simplification worker, 2026-12-30 19:18 UTC.
+\subsection*{A cell where the low prime contributions separate}
+
+Write $\sigma>0$ for a common lower bound
+on $|J|/N$. In the second alternative,
+\[
+       Z_{mn}=-X_m(1)+X_n(1)+
+               B\left(\frac{2(m-n)}D\right)
+                  +(E_m-E_n)\left(\frac2{D(m+n)}\right).
+\]
+Take $K$ large, exceeding $2$ and the bounds on
+all $D$. We may pass to one residue class modulo
+an integer $M$ supported on the primes through $K$,
+keeping relative density of $J$ at least $\sigma/2$,
+such that at those primes the last argument is
+constant modulo $\Z_p$. Here $M$ is fixed before
+taking the limit in $N$. Indeed discard rows with
+$v_p(m)\ge H$ for any $p\le K$, taking $H$ so
+large that the total loss is below $\sigma/4$.
+Choose a common residue class of density at least
+$\sigma/2$ of the remaining rows modulo
+$M=\prod_{p\le K}p^L$, with $L$ larger than
+$2H+2+\max_{p,D}v_p(D)$. On this class the
+valuation of $m+n$ is $v_p(2m)\le H$ and the
+desired congruence follows by subtraction.
+We henceforth average on that whole class.
+
+The density of pairs with $p^2\mid m+n$ at any
+$p>K$ is $O(1/K)+o_M(1)$. Indeed each fixed
+such test costs at most $1/p^2+O(M/N)$ and
+only $p\le\sqrt{2N}$ can occur. Outside these
+pairs, call a pair active at a given frequency
+if the last summand has a nonzero primary component
+at some $p>K$. On the inactive pairs in $J^2$
+one has exactly
+\[
+                       Z_{mn}=V_m-V_n ,
+\]
+for circle characters $V_m$ on $Y$. This follows
+from the low-prime congruence and $E_m(1)=0$,
+using the same argument as at the end of
+Theorem~\ref{thm:haartorsion}. On active pairs
+the analogue of \eqref{eq:haarreturnvanish}
+has upper bound $O(K^{-1/4})+o_M(1)$ on the
+class, by the box inequality. In fact an active
+prime at the first corner must divide another
+corner sum for the alternating test to vanish,
+and this costs at most
+\[
+                 3\sum_{K<p\le 2N}(1/p+O(M/N))^2
+                               =O(1/K)+o_M(1).
+\]
+These estimates have absolute leading constants.
+For the first alternative \eqref{eq:haarreturnvanish}
+still holds on the class because $M$ is fixed.
+
+Partition the circle into sixteen equal arcs.
+Weight the test on the class by
+\[
+  \one_J(m)\one_J(n)\one_{C_m}(x)\one_{C_n}(x)
+       \prod_{\nu\ {\rm in\ the\ second\ alternative}}
+       \one_{\{V_m^\nu(y),V_n^\nu(y)\ {\rm in\ the\ same\ arc}\}} .
+\]
+This is a sum of at most $16^s$ products of
+one-bounded endpoint tests if $s$ frequencies
+were retained. By Cauchy--Schwarz its mean
+is at least $16^{-s}(\sigma\delta/4)^2$.
+On the inactive pairs the corresponding Fourier
+term has nonnegative real part under this weight.
+The other terms cost $O_{\rho,s}(K^{-1/4})+o_M(1)$
+in total by the preceding estimates. The constant
+term less the truncation error contributes at least
+$3\kappa/4$ times the weight mean. Thus choosing
+$K$ sufficiently large before fixing the class gives
+a positive lower bound for the weighted mean of
+$\rho$ of the vector phase. The class itself has
+positive limiting proportion, contradicting the
+assumed failure. This proves the assertion on $[N]$.
+
+% Simplification worker, 2026-12-30 19:19 UTC.
+\subsection*{Uniformity in the progression}
+
+In fact the assertion holds uniformly for all
+$a+d i$, $1\le i\le N$, with $1\le d\le N^{1/2}$,
+$a+d>0$ and $a\le N^{3/2}$. Divide out $\gcd(a,d)$
+first, reindexing the labels and events, since
+the ratio is unchanged. Suppose a sequence of
+counterexamples with varying $a,d$ exists and
+write $m=a+d i$, $n=a+d j$. We give the changes
+to the proof. All row densities are now in $[N]$
+in the index variable.
+
+If \eqref{eq:haarreturnvanish} fails on the present
+rows, form the graph \eqref{eq:haartorsiongraph}
+and choose only the two reference columns with
+bounded difference of their indices and a positive
+density of common neighbours, by the same block
+argument. Their actual difference is $d$ times a
+bounded integer. Subtracting and substituting in
+the two equations gives
+\begin{equation}\label{eq:haarprogressionrow}
+ E'_m=dD_0m X_m-m^2B-mA-C,\qquad E'_m(1)=0,
+\end{equation}
+where $D_0$ is twice the absolute difference of
+the reference indices. Indeed one needs only
+the first pair of identities after
+\eqref{eq:haartorsiongraph}, using the absolute
+difference of the columns in place of the
+product of two differences there.
+
+The vanishing argument now uses the order of
+$d^2 A(1)$. Multiply the alternating test by
+$D_0$ times the product of the corner sums.
+The $E'$ terms still vanish, since the coefficient
+of each of them contains a difference of two
+opposite-row or opposite-column indices in the
+original progression, divisible by $d$.
+Thus the zero test forces
+\[
+    4(i-i')(j-j')
+        \big(a(i+i'-j-j')+d(ii'-jj')\big)\, d^2 A(1)=0 .
+\]
+The preceding polynomial root argument applies
+unchanged. For large primes the bracket is
+a nonzero polynomial modulo the prime since
+$(a,d)=1$. At any fixed prime pass to a
+subsequence on which $a,d$ converge $p$-adically.
+The limiting bracket is still a nonzero polynomial
+since at least one coefficient remains a unit.
+
+In the bounded-order case multiply
+\eqref{eq:haarprogressionrow} by that order,
+absorbing it in $D_0,B,A,C,E'$.
+Put $A'=d^2 A$, so that $A'(1)=0$. The only
+part of $Z_{mn}$ beyond an endpoint difference
+is now
+\begin{equation}\label{eq:haarprogressiontail}
+    (E'_m-E'_n)\left(\frac{2}{D_0d(m+n)}\right)
+       + A'\left(\frac{2(i-j)}{D_0d^2(m+n)}\right).
+\end{equation}
+Take $K$ exceeding all bounds on $D_0$ and
+exceeding two. At primes $p\le K$ not dividing $d$,
+repeat the previous choice of a class, now in
+the index variable, with exactly the same bound on
+the discarded fraction. The first argument is
+constant modulo $\Z_p$, and the second integral.
+We check all primes dividing $d$ separately.
+
+Choose any index $i_0$ of the selected class
+and set $m_0=a+d i_0$. For $p\mid d$ put
+$e=v_p(d)$ and $L_p=L$ if $p\le K$, zero otherwise.
+Then $m_0$ is a unit and
+\[
+        m+n=2m_0+z,\qquad
+        z=d(i+j-2i_0),\qquad
+        v_p(z)\ge e+L_p>v_p(2).
+\]
+Consequently the first argument in
+\eqref{eq:haarprogressiontail} is again constant
+modulo $\Z_p$, since the difference from the value
+at $2m_0$ has valuation at least
+$L_p-v_p(2)-v_p(D_0)\ge0$. In the second argument
+we may replace
+\[
+      \frac1{2m_0+z}\quad\text{by}\quad
+               \frac1{2m_0}-\frac z{(2m_0)^2}.
+\]
+The error after including the other factors has
+valuation at least $3L_p-v_p(D_0)-2v_p(2)\ge0$.
+Both remaining terms separate as differences of
+index functions, since
+$(i-j)(i+j-2i_0)=(i-i_0)^2-(j-i_0)^2$.
+This proves the required exact separation at all
+primes dividing $d$, even if their number grows.
+
+At primes $p>K$ not dividing $d$ the active-prime
+argument is unchanged. Now the sum cutoffs are
+$4N^{3/2}$ in the double-hit bound and $2N^{3/4}$
+in the square-divisor bound. Their errors are
+still $o_M(1)$ since $M$ is fixed. This gives
+the same positive lower bound by the weighted
+argument, a contradiction. The theorem follows.\qed
+
+% Simplification worker, 2026-12-30 19:20 UTC.
+\section{Polynomial lists on compact groups}
+
+The last two theorems extend beyond abelian groups
+and homomorphisms. Let $Y$ be any compact metrizable
+group. For a map $P$ to an additive abelian group
+use the differences
+$\Delta_h P(y)=P(yh)-P(y)$.
+Degree at most $s$ means that every iterated
+difference of order $s+1$ vanishes. A normalized
+map has $P(1_Y)=0$.
+
+\begin{lemma}\label{lem:haarpoly}
+For every $s\ge0$ and $\delta>0$ there is a
+positive integer $T=T(s,\delta)$ such that
+every continuous map $P:Y\to\T$ of degree
+at most $s$ satisfying
+\[
+                       \left|\int_Y e(P)\right|\ge\delta
+\]
+has $TP$ constant.
+\end{lemma}
+\begin{proof}
+Induct on $s$, with degree zero immediate.
+By averaging in $h$ the integral of $e(\Delta_hP)$,
+a set of $h$ of measure at least $\delta^2/2$
+has this integral of modulus at least $\delta^2/2$.
+Put $M=T(s-1,\delta^2/2)$. By induction the
+closed subgroup
+\[
+                H=\{h:\Delta_h(MP)\text{ is constant}\}
+\]
+therefore has index at most $2/\delta^2$.
+The subgroup assertion follows by composing
+translations, and closeness follows by continuity.
+
+For $h\in H$ set $t=s!M$. The binomial expansion
+of the translation gives
+\[
+       P(yh^t)-P(y)=\sum_{j=1}^s
+                   \binom tj \Delta_h^jP(y)=t\Delta_hP(y).
+\]
+Indeed every coefficient is divisible by $M$,
+and $M\Delta_h^jP=0$ for $j\ge2$.
+The right side is constant, hence zero by the
+nonzero integral. In particular
+$t(P(h)-P(1_Y))=0$ throughout $H$.
+
+Take $r=\lceil 2/\delta^2\rceil!$, so that
+$g^r\in H$ for every $g\in Y$ by the coset action.
+For $i=1,\ldots,s$ we have
+\[
+  0=t(P(g^{ir})-P(1_Y))
+           =\sum_{j=1}^s\binom{ir}{j}\,t\Delta_g^jP(1_Y).
+\]
+The determinant of this coefficient matrix is
+$r^{s(s+1)/2}$ by the polynomial change of basis
+from $\binom{i}{j}$ to $\binom{ir}{j}$,
+triangular with diagonal $r^j$.
+Multiplying by its adjugate kills the first
+unknown by this determinant. Thus
+$T=t r^{s(s+1)/2}$ suffices.
+\end{proof}
+
+\begin{corollary}\label{cor:haarpolyreturn}
+Theorems~\ref{thm:haartorsion} and
+\ref{thm:haarreturn} hold on every compact
+metrizable group with the homomorphisms in
+their statements replaced throughout by
+normalized continuous maps of degree at most
+a fixed $s$. Bounds may depend also on $s$.
+In particular the uniform return holds for
+these lists on all the progressions of the
+preceding subsection.
+\end{corollary}
+
+\begin{proof}
+Take the additive group of normalized continuous
+maps of degree at most $s$ into $\T$ in place
+of the character group. The same class for maps
+into $L$ is closed under addition and rational
+scaling. Every identity in the rectangle argument
+is an identity in these groups.
+
+In place of orthogonality, a lower bound
+$\epsilon^4$ for the integrated box expression
+gives a positive density of rectangles with
+\[
+          T(s,\epsilon^4/2)\,\Delta Z=0 ,
+\]
+where $\Delta Z$ denotes the alternating sum
+of the four circle-valued maps. Indeed outside
+these rectangles the absolute integral is
+less than $\epsilon^4/2$ by the lemma and
+normalization. For the finite inverse theorem
+run the graph argument on the labels multiplied
+by this bounded integer. Absorb the multiplier
+in $D$ on returning to the original labels.
+In the active-prime argument all primes exceed
+this multiplier, so the same primary component
+obstruction holds.
+
+For the return theorem the graph extraction again
+just multiplies $D$ or $D_0$ by a bounded integer.
+In the unbounded-order branch the polynomial
+root bound still gives $o(1)$ for a rectangle
+annihilated by any fixed multiplier, proving
+\eqref{eq:haarreturnvanish} by the lemma with
+arbitrarily small fixed tolerance. In the
+active-prime estimate, fix the tolerance
+$\tau>0$ before choosing $K$, and take
+$K>T(s,\tau)$. The integrated box expression
+is then bounded by $\tau+O(1/K)+o_M(1)$, since
+on every rectangle with no second hit of the
+active prime the alternating sum survives
+multiplication by $T(s,\tau)$. Choose $\tau$
+small enough in terms of the weight lower bound,
+then take $K$ large as before. The separated
+low-prime terms require only equality of maps.
+This proves the corollary.
+\end{proof}
+% Simplification worker, 2026-12-30 19:23 UTC.
+\section{Which offsets can be added?}
+
+Here is a relative version of the preceding argument.
+Consider a sequence of arrays indexed by $1\le i,j\le N$
+with $N\to\infty$, and write $m_i=a+d i$ for positive
+integer progressions with $d>0$, $d=o(N)$,
+$|a|=o(N^2)$. The spaces below may vary along the sequence.
+All are standard probability spaces. On a base $B$ let
+$b_{ij}:B\to\T^k$ be given measurable offsets.
+
+Say that these offsets have the following return property.
+For every $\delta>0$ and neighbourhood $U$ of zero there
+is $c>0$ such that for every fixed modulus $P$ and
+residue $r$ the following holds. Let
+$J=\{1\le i\le N:i\equiv r\bmod P\}$.
+Then
+\begin{equation}\label{eq:haaroffsets}
+ \liminf\ \inf_{X,C_i}
+      \E_{i,j\in J}\Pr_X(C_i\cap C_j,\ b_{ij}\in U)\ \ge c .
+\end{equation}
+The infimum is over probability extensions $X$ of $B$
+and events $C_i$ with $\E_{i\in J}\Pr_X(C_i)\ge\delta$.
+The lower bound $c$ must be independent of the fixed
+progression. The zero offsets have this property by
+Cauchy--Schwarz.
+
+\begin{theorem}\label{thm:haaroffsets}
+Assume \eqref{eq:haaroffsets}. Over $B$ adjoin an independent
+Haar coordinate on any compact metrizable group $Y$.
+Let $P_i(w,y)$ be measurable maps to $L^k$ such that for
+almost every $w\in B$ the maps $y\mapsto P_i(w,y)$
+are normalized continuous polynomials of uniformly bounded
+degree. The new offsets
+\[
+        b_{ij}(w)+
+     \left[\frac{m_i-m_j}{m_i+m_j}
+                          (P_i(w,y)+P_j(w,y))\right](1)
+\]
+satisfy \eqref{eq:haaroffsets} over $B\times Y$.
+In particular one may repeat this operation a fixed
+finite number of times, allowing arbitrary dependence
+of the new polynomials on all earlier coordinates.
+\end{theorem}
+
+\begin{proof}
+First reduce to a sequence witnessing failure
+on the full index interval for the new offsets,
+while \eqref{eq:haaroffsets} continues to hold for
+the old offsets. Indeed if no uniform lower bound
+holds, for each $l$ choose a fixed class whose
+lower limit is below $1/l$ for the enlarged problem.
+Pass sufficiently far along the sequence that on
+that class the enlarged problem admits value below
+$2/l$. At the same time impose the old lower bounds
+with half their constants on all its refinements
+by index moduli through $l$, using density thresholds
+$1/j$, $1\le j\le l$, and a countable basis of
+neighbourhoods through the $l$th member. Require also
+that after reindexing the length exceeds $l$ and
+the two progression growth ratios are below $1/l$.
+There are only finitely many conditions and the
+chosen class is fixed while taking this limit.
+These reindexed examples have the desired properties.
+
+Fix a neighbourhood $U'$ of zero with $U'+U'\subset U$.
+Use the Fourier truncation of the proof of
+Theorem~\ref{thm:haarreturn} for $U'$ and the polynomial
+part alone, inserting the extra weight
+$\one_{\{b_{ij}(w)\in U'\}}$. This weight is independent
+of $y$ for each fixed $w,i,j$.
+
+We detail the uniformity of the selection on the fibres.
+Use conditional probabilities given $w$. On a subset
+of $B$ of positive measure bounded below, the set $J_w$
+of rows with $\Pr(C_i\mid w)\ge\delta/4$ has density
+at least $\delta/4$, by the average density bound.
+At each of the finitely many frequencies retain such
+sets of base points and rows with uniform positive lower
+bounds, decreasing these bounds as necessary. We obtain
+the two alternatives of the previous proof on these
+sets, with the following precise interpretation.
+In the vanishing alternative the left side of
+\eqref{eq:haarreturnvanish} is small in mean over $w$,
+using conditional tests and the rows $J_w$.
+In the second alternative the parameters $D_0$ and
+degree bounds in the progression argument are uniform,
+and the other coefficients can depend measurably on $w$.
+
+Indeed use as an upper bound on the fourth power in
+the conditional test the quantity
+\[
+ \E_{i,i',j,j'\in[N]}
+   \one_{\{i,i',j,j'\in J_w\}}
+           \left|\int_Y e(\Delta Z(w,y))\,dy\right|,
+\]
+where $\Delta Z$ is the alternating rectangle sum.
+This bound is measurable and applies also on the
+conditional extension. If its integral tends to zero,
+we have the first alternative. Otherwise, passing to
+a subsequence, restrict to a positive-measure set
+where it is bounded below. Lemma~\ref{lem:haarpoly}
+and the two reference columns give
+\eqref{eq:haarprogressionrow} on a subset of rows
+of uniformly positive density, with $D_0$ bounded.
+At this stage divide out the common divisor of $a,d$
+as before. If the order of $d^2A(1)$ is bounded on
+sets of uniformly positive measure along a subsequence,
+restrict to those sets and use the second alternative.
+Otherwise this order tends to infinity in measure
+on the retained base sets. The polynomial root bound
+of the progression proof, for any fixed multiple of
+the test, then gives the first alternative in mean.
+Indeed the bound tends to zero along every sequence
+of orders tending to infinity, uniformly over
+primitive $a,d$ by the same compactness in $\Z_p$.
+All finite choices of indices can be made by
+enumeration. Equalities of the continuous maps may
+be tested almost everywhere in Haar measure, hence
+measurably. This proves the asserted selection
+throughout the finite list.
+
+Let $\sigma>0$ bound the final row densities and
+$\gamma>0$ the final base masses from below.
+Choose the large prime cutoff $K$ and the class
+modulus $M$ as in the progression proof.
+The small-prime valuation discard costs less than
+$\sigma/2$ on every retained set of rows. Restrict
+$C_i$ to the retained base set, the retained rows
+and the remaining indices. On each class split
+these events further by the simultaneous arc
+indices of the separated endpoint terms in the
+second alternatives. If $s$ frequencies were
+retained, averaging gives one class and one
+pattern of arcs on which the resulting events
+$C'_i$ have mean probability at least
+\[
+                      \delta'=\gamma\sigma\delta/(8\cdot16^s).
+\]
+This is one common class and pattern on the full
+probability space. Crucially the density threshold
+does not depend on $K$ or $M$.
+
+Therefore on that class the weight
+$\one_{C'_i\cap C'_j}\one_{\{b_{ij}\in U'\}}$
+has lower mean at least $c(\delta',U')$ by
+\eqref{eq:haaroffsets}, using the current space as
+an extension of $B$. There are only finitely many
+classes for fixed $M$. The vanishing alternatives
+still have vanishing integrated error after restriction
+to one class at a cost $O(M^2)$, including the inserted
+weight by the conditional bound. The square-divisor
+and active-prime estimates hold uniformly on the
+fibres. The progression growth conditions suffice,
+since the maximum value of $m_i+m_j$ is $o(N^2)$,
+and the class length is comparable to $N$ at fixed
+$M$. Choose the polynomial bias tolerance and then
+$K$ so that the total errors are less than
+$\kappa c(\delta',U')/4$ in the upper limit.
+The constant term less truncation contributes at
+least $3\kappa c(\delta',U')/4$, and the other
+retained real parts are nonnegative on the inactive
+samples. This gives the contradiction as the selected
+class has positive relative size at fixed $M$.
+\end{proof}
+
 \end{document}

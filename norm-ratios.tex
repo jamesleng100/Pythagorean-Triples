@@ -1,0 +1,836 @@
+% 2026-12-30. Perfect dependence for two quadratic norms.
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype}
+\usepackage{enumitem,xcolor,hyperref}
+\definecolor{deepblue}{HTML}{184975}
+\hypersetup{colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+ pdftitle={Perfect dependence for two quadratic norms}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\one}{\mathbf1}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\PP}{\mathscr P}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\norm}{\mathrm N}
+\newcommand{\dif}{\operatorname{dist}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\W}{\mathcal W}
+\newcommand{\M}{\mathrm M}
+\newcommand{\Nu}{\mathcal N}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\supp}{\operatorname{supp}}
+\title{Perfect dependence for two quadratic norms}
+\author{Research draft prepared with OpenAI Codex}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The two endpoints and the middle of three squares in arithmetic
+progression are values of three irreducible quadratic forms.
+For each pair we identify the common factor of any limiting
+joining in an arbitrary multiplicative action. For the two
+endpoints it consists of the invariants of the primes
+$1,7\bmod8$. For an endpoint and the middle one must add
+the primes $5\bmod8$. We prove an inverse statement at
+correlation of modulus tending to one, uniform even in the
+action. The proof uses an estimate for roots of $2$ in short
+intervals, obtained with a second moment over split primes.
+This is a research draft for independent checking.
+\end{abstract}
+\section{The common information}
+
+For $w=(m,n)^t$ put
+\[
+ Q(w)=m^2+2mn-n^2,\qquad
+ A(w)=|Q(w)|,\quad B(w)=|Q(m,-n)|,\quad C(w)=m^2+n^2.
+\]
+Thus $A^2+B^2=2C^2$. Let $U$ be a unitary representation
+of the positive rationals under multiplication. Write
+\[
+ S=\{p\text{ prime}:p\equiv 1,7\bmod8\},
+ \qquad J=\{p\text{ prime}:p\equiv 1,5\bmod8\}.
+\]
+For two different forms $F,G$ among $A,B,C$ put
+\[
+ D_N(F,G;f,g)=\E_{w\in[N]^2}\|U_{F(w)}f-U_{G(w)}g\|^2 .
+\]
+
+\begin{theorem}\label{thm:nrmain}
+For fixed $U,f,g$, the lower limit of $D_N(F,G;f,g)$
+is zero exactly when
+\[
+       f=g,\qquad U_p f=f\quad(p\in S_{FG}),\qquad
+    S_{AB}=S,\qquad S_{AC}=S_{BC}=S\cup J
+\]
+with the same rule in the reverse order. In this case the
+two vectors coincide at every sample.
+\end{theorem}
+
+For a probability-preserving action, take the joining obtained by
+sampling the two translates of a common random point and
+passing to a subsequential limit on product tests.
+The intersection of its two completed coordinate
+$\sigma$-algebras is precisely the common copy of the factor
+invariant under the indicated primes. Indeed equality between
+a function of one coordinate and a function of the other
+is exactly vanishing of the limiting squared distance.
+In particular the assertion does not say that the coordinates
+are conditionally independent given this factor.
+
+\begin{corollary}\label{cor:normunit}
+For a completely multiplicative phase $\chi$, if
+\[
+    \limsup_N\left|\E_{w\in[N]^2}
+                        \chi(F(w))\overline{\chi(G(w))}\right|=1 ,
+\]
+then $\chi$ is one on $S_{FG}$ and the integrand is identically one.
+\end{corollary}
+\begin{proof}
+Take a limit $\lambda$ of modulus one of these averages.
+Use $U_q=\chi(q)$ on $\mathbb C$, $f=1$, $g=\lambda$.
+\end{proof}
+
+The next statement permits a different representation and
+different unit-ball vectors at every $N$. Use
+$\W_N=\{(m,n)^t\in[N]^2:\gcd(m,n)=1,\ m+n\text{ odd}\}$.
+All limits are along any sequence with $N\to\infty$.
+
+\begin{theorem}\label{thm:nrunif}
+For an endpoint $F$ and either other form $G$,
+$D_N(F,G;f,g)\to0$ if and only if there are vectors $h_N$ with
+\begin{equation}\label{eq:nrcenter}
+ \E_{w\in\W_N}
+    \big(\|U_{F(w)}f-h_N\|^2+\|U_{G(w)}g-h_N\|^2\big)
+           \longrightarrow0 .
+\end{equation}
+In particular $\|U_p f-f\|\to0$ for each fixed $p\in S$,
+and $\|U_p g-g\|\to0$ for each fixed $p$ in $S$ if $G$
+is an endpoint, or in $J$ if $G=C$. For the two endpoints
+there is an absolute $c>0$ such that for all sufficiently large $N$
+and all $U,f,g$ one has
+\begin{equation}\label{eq:nrantigap}
+                 D_N(A,B;f,g)\ \ge\ c\|f-g\|^2 .
+\end{equation}
+\end{theorem}
+
+The proof treats the real norm $Q$ using a fundamental domain
+for its units. We adapt the inverse coordinate and successive
+frequency tests in the 28 December research draft
+\emph{Quadratic roots in short intervals} from the
+\href{https://github.com/jamesleng100/Prime-Correlations/blob/bb4979bc65bffcb9e4570ab8ae5d2f81ed2c8035/quadratic-forms/papers/spectrum.tex}{Prime-Correlations project}.
+The argument below gives the needed estimates in full.
+A centred sum over single primes suffices here.
+A stronger cancellation problem for two irreducible forms
+is posed in
+\href{https://arxiv.org/pdf/2407.08360#page=2}{Frantzikinakis,
+Klurman and Moreira, Conjecture 2}.
+
+% 2026-12-30. From norms to shears.
+\section{From a pair to one real norm}
+
+Write $|w|_\infty=\max(|m|,|n|)$,
+$\mathcal D_N=\{0<|w|_\infty\le N\}$ on the integer lattice,
+and $\Gamma(l)=\{R\in\SL_2(\Z):R\equiv I\bmod l\}$.
+
+\begin{lemma}\label{lem:nrflatten}
+Fix $l=2$ or $4$. Let $a_N(w)=b_N(|Q(w)|)$ take values
+in a Hilbert unit ball. Suppose that for every fixed
+$R\in\Gamma(l)$
+\begin{equation}\label{eq:nrflat}
+    N^{-2}\sum_{w,Rw\in\mathcal D_N}
+                 \|a_N(Rw)-a_N(w)\|^2\longrightarrow0 .
+\end{equation}
+There are $c_0>0$ absolute and vectors $h_N$ of norm at most
+one such that
+\begin{equation}\label{eq:nrband}
+     N^{-2}\sum_{\substack{w\text{ primitive},\ w\equiv e_1\bmod l\\
+              |w|_\infty\le c_0 N}}
+             \|a_N(w)-h_N\|^2\longrightarrow0 ,
+       \qquad e_1=(1,0)^t .
+\end{equation}
+\end{lemma}
+
+We prove the lemma below. We first give the rest of the argument.
+Put
+\[
+ X=\begin{pmatrix}1&2\\0&1\end{pmatrix},
+ \qquad Y=\begin{pmatrix}1&0\\2&1\end{pmatrix},\qquad
+ R_0=\begin{pmatrix}0&-1\\1&0\end{pmatrix},
+ \qquad D=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+\]
+We have $Q(DXw)=Q(w)$ and $Q(R_0 w)=-Q(w)$.
+
+\begin{lemma}\label{lem:nrsign}
+For unit vectors $v_N$ put $a_N(w)=U_{A(w)}v_N$.
+If for $\sigma\in\{1,-1\}$
+\begin{equation}\label{eq:nrsign}
+ \E_{w\in[N]^2}\|a_N(Dw)-\sigma a_N(w)\|^2\to0 ,
+\end{equation}
+then $\sigma=1$ and $a_N$ is asymptotically constant in
+mean square on $\W_N$.
+\end{lemma}
+\begin{proof}
+By the symmetries $D$ and $-I$ the same estimate holds
+on $\mathcal D_N$, disregarding the axes. Hence for $w,Xw$
+in this box we have $a_N(Xw)\simeq \sigma a_N(w)$ by
+applying the estimate at $Xw$. Here $\simeq$ means the sum of
+squared errors divided by $N^2$ tends to zero.
+The same holds for $X^{-1},Y,Y^{-1}$ by change of variables
+and conjugation by $R_0$.
+
+The matrices $X,Y,-I$ generate $\Gamma(2)$. Apply nearest
+even quotient reduction to the first column. Subtract
+an even multiple of the smaller entry from the larger in
+absolute value, obtaining absolute value at most that of the
+smaller entry. Equality is excluded by parity, and the process
+ends with $\pm e_1$. One final even shear suffices.
+For a word reduced by cancellation of adjacent inverse letters,
+every intermediate vector has maximum norm at most the larger
+of the two endpoint norms. Indeed, once a step strictly
+increases the maximum, a further shear in the same direction
+and sense increases it again. A shear in the transverse
+direction also increases it since the coordinate just produced
+has strictly larger absolute value. The central sign can
+be put last. Thus the errors for each fixed word can be
+summed on the domain of pairs in the box.
+Modulo four, the parity of the number of shear letters in a
+word for $R$ is $(R_{12}+R_{21})/2\bmod 2$, by multiplication.
+Consequently \eqref{eq:nrflat} holds with $l=4$ in either
+case, and with $l=2$ when $\sigma=1$.
+
+When $\sigma=-1$, apply Lemma~\ref{lem:nrflatten} with $l=4$.
+The reflection $D$ preserves the small box and the primitive
+class $e_1\bmod4$, which has positive density by the ordinary
+coprimality sieve. On it the two unit vectors are asymptotically
+equal and also asymptotically opposite, an impossibility.
+
+For $\sigma=1$ apply the lemma with $l=2$. Rotation by $R_0$
+gives the same constant on the other mixed parity class.
+To reach the full box, reduce any real vector of irrational slope
+by the same nearest even algorithm. The larger absolute value
+tends to zero. Otherwise successive absolute values converge
+to the same positive limit, and eventually each quotient is
+two in absolute value. Thereafter the positive difference
+between consecutive absolute values would be constant, a
+contradiction. Thus a countable family of fixed words brings
+almost every point of the real unit square into the interior
+of the small box. All steps are nonincreasing. A finite family
+suffices outside arbitrarily small area, using the domains
+with both endpoints in the prescribed boxes. Their boundaries
+have area zero. Apply the fixed-word estimates and
+\eqref{eq:nrband} to that family, then let the omitted area
+tend to zero. This proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{thm:nrunif} and \ref{thm:nrmain},
+subject to Lemma~\ref{lem:nrflatten}]
+Swapping $m,n$ interchanges the endpoints and fixes $C$.
+It suffices to take $F=A$. The negative case of
+Lemma~\ref{lem:nrsign} implies
+\[
+       \E_{[N]^2}\|(U_A+U_B)v\|^2\ge 4c\|v\|^2
+\]
+for an absolute $c>0$ and sufficiently large $N$,
+by contradiction and normalization. Adding $U_A f-U_B g$
+to its swap and using the triangle inequality proves
+\eqref{eq:nrantigap}. If the endpoint distance tends to zero,
+then $f-g\to0$. If the second form is $C$, subtraction of
+the swapped equation instead gives
+$\E\|U_A f-U_B f\|^2\to0$. Thus in both cases the positive
+case of Lemma~\ref{lem:nrsign} gives \eqref{eq:nrcenter},
+by restriction to the positive-density set $\W_N$.
+For varying norms one may pass to subsequences on which
+$\|f\|$ tends to zero or is bounded away from zero.
+
+Conversely extend \eqref{eq:nrcenter} to the signed mixed
+parity box by the above symmetries. For primitive odd-odd
+vectors $w$ use $w'=Lw/2$ with
+$L=\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)$.
+Then $w'$ is primitive of mixed parity in the same box and
+$w=Lw'$. All three absolute forms double under $L$.
+The common unitary $U_2$ does not affect a distance.
+Removing any fixed common divisor also preserves the distance,
+and the proportion with greatest common divisor greater than
+$H$ is $O(1/H)$. This gives the converse.
+
+For $p\in S$, multiplication in $\Z[\sqrt2]$ on
+$m+n+n\sqrt2$ by an element of norm $\pm p$ multiplies
+$A$ by $p$. Choose the norm congruent to $1\bmod8$ using
+the unit $1+\sqrt2$. The coefficient of $\sqrt2$ is then
+even and the constant coefficient odd. For $C$ and $p\in J$
+use a Gaussian integer of norm $p$ with odd real part.
+Existence follows from splitting and the Euclidean algorithm
+in the two rings. For the real ring, rounding the two
+rational coefficients to nearest integers makes the absolute
+norm of the remainder after division at most half the divisor
+norm. For $B$ conjugate the corresponding map for $A$ by $D$.
+These integer matrices are the identity modulo two.
+On a fixed positive proportion of primitive mixed parity
+vectors the image is still primitive and remains in the
+signed box. Indeed restrict to a smaller box and avoid the
+kernel line modulo $p$, the only possible new divisor.
+Comparing both vectors to $h_N$ by \eqref{eq:nrcenter} gives
+the asserted prime invariance in the limit.
+
+For a fixed representation and fixed vectors these invariances
+hold exactly. On primitive mixed parity vectors the endpoint
+prime divisors lie in $S$ and those of $C$ in $J$, by reduction
+of the norm modulo each odd prime. Thus on $\W_N$ the vectors
+are $f,g$ themselves and must agree. They are invariant under
+the union of the corresponding primes, which also proves
+the converse at every sample using $L$ and common divisors.
+\end{proof}
+
+% 2026-12-30. The real quadratic inverse coordinate.
+\section{The inverse coordinate for a real norm}
+
+Identify $w$ with $z(w)=m+n+n\sqrt2$. The two embeddings
+are $z,\bar z$, and $Q=z\bar z$. Let $\langle w,u\rangle_Q$
+be the symmetric bilinear form of $Q$. For primitive
+$w\equiv e_1\bmod l$ choose $u$ with
+$P_w=(w,u)\in\Gamma(l)$. This is possible by B\'ezout and
+adding a multiple of $w$. Define
+\[
+  \beta_w=\frac{\langle w,u\rangle_Q}{Q(w)}
+                      \pmod l,\qquad
+  \ee_l(t)=\exp(2\pi i t/l).
+\]
+Different completions change the quotient by multiples of $l$.
+Our circle $\R/l\Z$ has probability Haar measure.
+Let $\varepsilon=17+12\sqrt2$. Its norm is one and it is
+one modulo four. On multiplying $w$ and $u$ by $\varepsilon$
+the inverse coordinate is unchanged. We work on the set of
+orbits of these primitive vectors under $\varepsilon^\Z$.
+Fix a smooth nonnegative $W$ compactly supported in $(0,\infty)$,
+and use the orbit masses
+\begin{equation}\label{eq:nrweight}
+      \rho_N(w)=N^{-2}W(|Q(w)|/N^2).
+\end{equation}
+For computations one can instead sum over all vectors with
+the extra factor $\gamma(\log|z/\bar z|)$, where $\gamma$ is a
+nonnegative smooth compactly supported partition of unity under
+translations by $2\log\varepsilon$. Thus the full weight has
+the form $N^{-2}\Phi(w/N)$ for a fixed smooth compactly supported
+function $\Phi$ off the two null lines and the origin.
+In particular the total mass stays bounded, and is bounded
+below if $W$ is not identically zero, by lattice counting
+and the coprimality sieve.
+
+\begin{proposition}\label{prop:nrband}
+Let $b$ be any Hilbert unit-ball function of the absolute
+norm. For $2\le K\le N^2$ set
+\[
+    S_m=\sum_{\text{orbits }w}\rho_N(w)b(|Q(w)|)\ee_l(-m\beta_w).
+\]
+Then, uniformly in $N$ and $b$,
+\[
+             \sum_{0<|m|\le N^2/K}\|S_m\|^2=o_{K\to\infty}(1).
+\]
+\end{proposition}
+
+The elementary bound without decay holds on every interval
+of at most $O(N^2)$ frequencies. Indeed the number of primitive
+vectors in a fixed scaled compact region as above with $\beta_w$
+in an interval of length $\Delta$ is $O(1+N^2\Delta)$.
+Writing
+\[
+      u=\beta_w w+r_Q(w),\qquad \det(w,r_Q(w))=1,
+             \qquad \langle w,r_Q(w)\rangle_Q=0
+\]
+with a real lift gives $|r_Q(w)|\ll1/N$. For the larger
+coordinate $w_i$ we have $\beta_w=u_i/w_i+O(N^{-2})$.
+These reduced fractions have spacing $\gg N^{-2}$ modulo
+one unless equal, and bounded multiplicity there because
+the determinant specifies the other coordinate modulo $|w_i|$.
+Consequently for a trigonometric polynomial $G$ on such
+a frequency interval, writing $JG(w)=G(\beta_w)$,
+\begin{equation}\label{eq:nrbaseline}
+             \|JG\|_{L^2(\rho_N)}\ll \|G\|_2 .
+\end{equation}
+Remove a common modulation, partition the circle into intervals
+of length comparable to $N^{-2}$ and use the fundamental
+theorem of calculus on $\|G\|^2$, with
+$\|G'\|_2\ll N^2\|G\|_2$. Duality proves the elementary bound.
+
+\subsection*{An involution at a split prime}
+Take $p\equiv1\bmod8$. Fix $\pi\in\Z[\sqrt2]$ of norm $p$.
+Its second coefficient is even, so $\pi/\bar\pi$ is one
+modulo four at 2. A primitive $w$ is called active at $p$
+if $p\parallel Q(w)$. At such $w$, replace the unique
+factor $\pi$ or $\bar\pi$ of $z(w)$ over $p$ by its conjugate,
+leaving the other factors unchanged. This means multiplication
+by $\bar\pi/\pi$ if $\pi\mid z(w)$ and by its inverse in the
+other case. Elsewhere do nothing. The map $R_p$ is an
+involution on the orbit space and preserves \eqref{eq:nrweight},
+primitivity and the class modulo $l$.
+
+For active $w$, the change of $\beta_w$ is
+$l j_p(w)/p$ modulo $l$, where $j_p(w)\ne0\bmod p$ is
+determined by $w\bmod p^2$. For the uniform primitive residue
+law modulo $p^2$,
+\begin{equation}\label{eq:nroffset}
+    \Pr(\text{active})=\frac{2(p-1)}{p(p+1)}=:\alpha_p,
+    \qquad j_p\mid\text{active}\ \text{is uniform on }\mathbb F_p^\times .
+\end{equation}
+To check this, write $z(w)=\pi z(v)$ in the first case,
+and let $u_v$ complete $v$ to determinant one.
+For $w$ a completion is given by multiplying
+$u_v-kv$ by $\pi$ and dividing by $p$, with $k$ making the
+result integral. In the split algebra modulo $p$ this fixes
+$k$ as the ratio of the coordinates of $u_v$ and $v$
+on the surviving component. For the conjugate choice use
+the other ratio $k'$. Since the two multiplication matrices
+agree modulo $l$ and are invertible there, $k,k'$ can
+be chosen equal modulo $l$ so that both completions have
+second column $e_2\bmod l$. The projection coordinates
+are $(\beta_v-k)/p$ and $(\beta_v-k')/p$ for the same
+real lift determined by $u_v$, with no level condition needed
+on $v$. The difference $k-k'$ modulo $p$ is a fixed nonzero
+scalar times $1/Q(v)$ by the determinant. For the other
+orientation the sign reverses. In split coordinates of $w$,
+one component is a nonzero multiple of $p\bmod p^2$ and
+the other a unit. Thus $Q(v)=Q(w)/p$ is uniform on nonzero
+residues for each orientation. Counting these choices gives
+\eqref{eq:nroffset}. In particular the shift is invariant
+under changing the representative by a power of $\varepsilon$.
+
+% 2026-12-30. A determinant count.
+\section{Counting a prescribed determinant}
+
+We include the uniform residue estimate for the inverse
+coordinate, beginning with its lattice input.
+Write $\tau(n)$ for the divisor count. The small exponents
+in the next two sections only serve to separate errors.
+
+\begin{lemma}\label{lem:nrcount}
+Let $U\ge2$, $1\le X\le U^2$ integral, $h\le U^{10^{-10}}$
+coprime to $X$, and let $\Psi$ be smooth on four real entries,
+supported on $\|M\|\le U^{10^{-8}}$, with derivatives through
+order eight bounded by $U^{10^{-6}}$, including order zero.
+For each matrix class $C_0\bmod h$ of determinant $X\bmod h$,
+\[
+ \sum_{\substack{M\in\M_2(\Z),\ \det M=X\\ M\equiv C_0\bmod h}}
+       \Psi(M/U)
+\]
+has a common value up to $O(U^{2-10^{-5}})$, independent of
+the class. Fixed factors in the support and derivative
+bounds are allowed.
+\end{lemma}
+\begin{proof}
+We give the estimates to make uniformity in $X$ clear.
+By a determinant-one row shear of size $O(h)$ we may make
+the upper left entry a unit modulo $h$. Choose the shear
+prime by prime. The transformed test $\Psi'$ is supported
+in a box of radius $O(U^{2\cdot10^{-8}})$ and has derivatives
+through order eight $O(U^{2\cdot10^{-6}})$.
+Write $M=(\begin{smallmatrix}a&b\\c&d\end{smallmatrix})$.
+Put $\kappa=10^{-4}$, $x=X/U^2$. Cut away $|a|\le U^{1-\kappa}$
+smoothly, using a cutoff equal to one for
+$|a|\ge2U^{1-\kappa}$. The error is
+$O(U^{2-\kappa+4\cdot10^{-6}+o(1)})$, by fixing $a,d$
+and counting divisors of $ad-X$ when nonzero. When zero
+there are $U^{o(1)}$ pairs $a,d$ and $bc=0$.
+
+For fixed remaining $a$ put $r=|a|$. We sum over $b,c$
+with $bc\equiv-X\bmod r$ and the specified classes modulo $h$.
+The residue of $d$ is automatic. With $s=a/U$ the scaled
+test, including the cutoff $\omega$, is
+\[
+     H(s,v,w)=\omega(s)\Psi'(s,v,w,(x+vw)/s).
+\]
+Its derivatives of order at most eight are $O(U^{100\kappa})$
+on their support. Apply two-dimensional Poisson summation
+to classes modulo $rh$. The constant term is
+\[
+    \frac{U^2}{r^2h^2}\sum_{t\mid(r,X)}t\varphi(r/t)
+                 \int H(s,v,w)\,dv\,dw .
+\]
+Indeed $t=(b,r)$ fixes the number of $c$ lifts at $t$.
+At dual integers $i,j$ the complete sum up to a common
+factor of modulus one is
+\[
+   \sum_{t\mid(r,X,j)}t
+       K\big(\bar h i,-\bar h(j/t)(X/t);r/t\big),\qquad
+ K(u,v;q)=\sum_{b\bmod q}^{*}
+      \exp(2\pi i(ub+v\bar b)/q).
+\]
+This follows by summing the $t$ lifts of $c$ first.
+
+Here $|K(u,v;q)|\ll_\delta q^{3/4+\delta}(q,u,v)^{1/4}$
+for each $\delta>0$. For a prime modulus the sum of fourth
+powers over both frequencies is $O(p^4)$ by orthogonality.
+Two ordered pairs with equal sums and inverse sums have equal
+products if the common sum is nonzero, and the zero-sum case
+also gives $O(p^2)$ quadruples. A nonzero frequency pair
+has $p-1$ translates $(tu,v/t)$ with the same sum value.
+At prime powers $p^a$ remove common factors by lifting,
+using the trivial bound at the zero pair. If $a\ge2$ and
+at least one frequency is a unit, summing lifts from
+$p^{\lceil a/2\rceil}$ imposes
+$u b^2\equiv v\bmod p^{\lfloor a/2\rfloor}$.
+Either there are no solutions or both coefficients are
+units and there are at most four roots at that modulus
+by factoring a difference of squares. The resulting bound
+is $4p^{\lceil a/2\rceil}$. Multiplication over prime powers
+proves the estimate.
+
+For $(i,j)\ne(0,0)$ this bounds the complete sum by
+\[
+       U^{o(1)}r^{3/4}(r,X)^{1/2}(1+|i|+|j|).
+\]
+For $i\ne0$ use the gcd bound by $|i|$ inside each term.
+For $i=0$ use $(r/t,(j/t)(X/t))\le |j|(r,X)/t^2$.
+The Fourier transform bound is
+$O(U^{101\kappa}(1+(|i|+|j|)U/(rh))^{-8})$.
+Together with the prefactor $U^2/(rh)^2$ this gives total
+nonconstant error $O(U^{7/4+110\kappa+o(1)})$, using
+$\sum_{r\le R}(r,X)^{1/2}\le R\tau(X)$.
+
+To sum the constant term put
+$\mathcal J(s)=|s|^{-1}\int H(s,v,w)\,dv\,dw$.
+It has supremum and total variation $O(U^{105\kappa})$.
+The term is $U h^{-2}\mathcal J(a/U)$ times
+$\sum_{t\mid(r,X)}\sum_{e\mid r/t}\mu(e)/e$,
+where $\mu$ is the M\"obius function. For each $t,e$
+with $(te,h)=1$ sum over the single class of step $hte$,
+using the integral with error bounded by the total variation.
+There are no other terms. We may first take
+$te\ll U^{1+2\cdot10^{-8}}$ and extend the integrated
+main term by the $e^{-2}$ tail. The combined error is
+$O(U^{1+110\kappa+o(1)})$ and the main term is
+\[
+    \frac{U^2}{h^3}
+         \sum_{t\mid X}\frac1t
+         \sum_{(e,h)=1}\frac{\mu(e)}{e^2}
+                              \int\mathcal J(s)\,ds .
+\]
+On removing the cutoff, the last integral is unchanged
+by the row shear. It is the density at $x$ of the pushforward
+of $\Psi'$ times ambient volume by the determinant, by solving
+for the last entry. The discarded part of that integral is
+$O(U^{-\kappa+5\cdot10^{-6}}\log(2U))$. Indeed, solving
+instead for $w$ with lower right entry $t'$ fixed gives
+the density $1/|v|$ and $w=(s t'-x)/v$. With
+$R=O(U^{2\cdot10^{-8}})$ one bounds the integral by a
+constant times
+\[
+ U^{2\cdot10^{-6}}\!
+ \int_{|s|\le2U^{-\kappa},\,|t'|\le R}
+          \log^+\!\big(R^2/|s t'-x|\big)\,ds\,dt'.
+\]
+Factor out $|t'|$ and integrate the logarithmic singularity
+on the indicated interval. The exceptional coordinate planes
+in the charts have surface measure zero since $x>0$.
+All the errors are within the assertion.
+\end{proof}
+
+% 2026-12-30. Local sampling with a period divisor.
+\section{Residues in the inverse coordinate}
+
+In this section sum over all primitive $w\equiv e_1\bmod l$
+with weight $N^{-2}\Phi(w/N)$, for a fixed smooth test
+supported in a compact region off $Q=0$.
+
+\begin{lemma}\label{lem:nrsample}
+Let $2\le U\le N$, $1\le D\le U^2$ integral and odd,
+$m\le U^{10^{-12}}$ coprime to $lD$. Suppose $c$ on
+primitive residue vectors modulo $m$ has mean zero and
+modulus at most one. If $g$ has supremum at most one
+and frequencies divisible by $D$ and of absolute value
+at most $C N^2D/U^2$, then
+\[
+ N^{-2}\sum_w\Phi(w/N)c(w\bmod m)g(\beta_w)
+          \ll_{\Phi,C} U^{-10^{-14}} .
+\]
+\end{lemma}
+\begin{proof}
+Set $\xi=10^{-12}$ and $Y=N/U$. Write $g(t)=g_0(Dt)$.
+Bernstein's inequality gives $\|g_0'\|_\infty\ll N^2/U^2$.
+Smooth $g_0$ by a periodized smooth probability kernel
+of width $\Delta=U^{2-\xi}/N^2$, at a cost $O(U^{-\xi})$.
+We bound the sums with kernel centred at $\theta\bmod l$,
+integrating absolute values in $\theta$.
+
+Except for a set of centres of measure $O(U^{-2\xi})$
+one can choose $P_0=(v_0,b_0)\in\Gamma(l)$ such that
+\[
+ V_0=(v_0/Y,\,Y(b_0-\theta v_0)),\qquad
+           \|V_0\|+\|V_0^{-1}\|\ll U^\xi .
+\]
+In fact a short vector of length $<U^{-\xi}$ for the
+lattice with matrix
+$C_Y=(\begin{smallmatrix}Y&Y\theta\\0&1/Y\end{smallmatrix})$
+requires $1\le b\le YU^{-\xi}$ and
+$\dif(b\theta,\Z)\le U^{-\xi}/Y$. Outside these events
+extend a shortest vector to a positively oriented basis
+and reduce the second vector along it. The shortest length
+is bounded above absolutely by area, so the basis has
+norm $O(U^\xi)$. Right multiply by one of a fixed finite
+set of integral determinant-one matrices to put this basis
+in the form $C_Y P_0^{-1}$, by finite index.
+Then $V_0$ is its inverse.
+At omitted centres the kernel sum in absolute value is
+$O(1+D/(N^2\Delta))=O(U^\xi)$ by the spacing estimate
+applied to $D$ intervals of length $O(\Delta/D)$.
+Their integrated contribution is acceptable.
+
+At a remaining centre count matrices
+\[
+        (w,b')=M P_0,\qquad \det M=D,\qquad
+          (w,b')\equiv (e_1,D e_2)\pmod l
+\]
+with $w$ primitive. The possible second columns are exactly
+$D u+j l w$, $j\in\Z$, using the completion from Section 3.
+They give all the lifts of $D\beta_w$. Write
+\[
+ (u_1,u_2)=(M/U)V_0=(w/N,N(b'-\theta w)/U^2).
+\]
+For a fixed smooth compact kernel $K_0$, the weight with its
+normalization, up to a fixed constant, is
+\[
+ U^{-2+\xi}\Phi(u_1)
+       K_0\!\left(U^\xi\langle u_1,u_2\rangle_Q/Q(u_1)\right).
+\]
+One may insert a fixed compact cutoff in $u_2$, since its
+projection along $u_1$ is bounded and
+$\det(u_1,u_2)=D/U^2\le1$.
+
+Extend $c$ by zero on nonprimitive residues. Insert
+$\sum_{d\mid D,\ d\mid w}\mu(d)$ to enforce primitivity.
+For $d\le U^{10^{-11}}$ choose $B\in\SL_2(\Z)$ of size
+$O(d^2)$ taking $v_0$ to a unit multiple of $e_1$ modulo
+$d$. Two shears suffice, making the first coordinate a
+unit and killing the second. Use $B=I$ at $d=1$.
+The condition on $M$ becomes
+$M=M'\operatorname{diag}(d,1)B$, $\det M'=D/d$.
+Apply Lemma~\ref{lem:nrcount} at modulus $lm$ to $M'$.
+The scaled support radius is $O(d^3 U^\xi)$ and eight
+derivatives cost at most $O((1+d^3 U^{2\xi})^8)$.
+Modulo $lm$ the substitution from $M'$ to $M P_0$ is
+bijective between the corresponding determinant classes.
+The first column at $m$ is uniform on primitive vectors
+because each admits exactly $m$ completions. Thus the
+common term cancels by the mean of $c$. Even summed over
+$d$ in this range and $(lm)^4$ possible classes, the
+error after multiplication by $U^{-2+\xi}$ is
+$O(U^{-10^{-6}})$.
+
+Finally integrate the larger $d$ terms in absolute value,
+using the original columns $(w,b')$. A vector of content
+$j\mid D$ has $O_l(j)$ possible complements in the kernel
+support over one period of centres. Their projections are
+spaced by at least $1/j$. Each complement costs $O(N^{-2})$
+on integration. There are $O((N/j)^2)$ such nonzero vectors.
+The total cost is therefore
+$\ll\tau(D)\sum_{j\mid D,\,j>U^{10^{-11}}}1/j
+ \ll U^{-10^{-11}+o(1)}$.
+\end{proof}
+
+% 2026-12-30. Testing by a second moment and passing to the next scale.
+\section{The frequency estimate}
+
+\begin{proof}[Proof of Proposition~\ref{prop:nrband}]
+We use the primes $p\equiv1\bmod8$ with
+$e^L<p\le e^{L^{6/5}}$ for a large parameter $L$.
+Denote this block by $\mathcal P_L$ and put
+\[
+       a_p=\frac{2}{p+1},\qquad M_L=\sum_{\mathcal P_L}a_p,
+ \qquad u_L(m)=M_L^{-1}\sum_{p\in\mathcal P_L,\,p\nmid m}a_p .
+\]
+Here $M_L\asymp\log L$ by the prime number theorem in the
+fixed progression and partial summation.
+Let $P_p G$ be the average of the $p$ translates of $G$
+by multiples of $l/p$, selecting frequencies divisible by $p$.
+Define
+\[
+  Z_pG(w)=JG(w)-JG(R_pw)-a_p J(I-P_p)G(w).
+\]
+At a fixed circle position $t$ in place of $\beta_w$ this
+has mean zero in a uniform primitive residue modulo $p^2$,
+by \eqref{eq:nroffset}. The factor is
+$a_p=\alpha_p p/(p-1)$. On the actual orbit space the first
+two terms cancel on pairing with $b(|Q|)$ since each $R_p$
+preserves the norm and the mass.
+
+\paragraph{The second moment.}
+Suppose $G$ is a sum of $b_0$ polynomials each of sup norm
+at most $C_0$, with all frequencies of absolute value
+$\le 2N^2/K$. For each pair of summands suppose all their
+frequency differences are divisible by an odd $D$, prime
+to every prime in the block, with
+\[
+       D\le U^2\le KD,\qquad 2\le U\le N,\qquad
+              4L^{6/5}\le 10^{-12}\log U .
+\]
+Allow $D,U$ to depend on the pair, writing $U_*$ for the
+least $U$ used. Then
+\begin{equation}\label{eq:nrsecond}
+ \left\|\sum_{p\in\mathcal P_L}Z_pG\right\|_{L^2(\rho_N)}^2
+  \ll M_L\|G\|_2^2+
+       b_0^2 C_0^2 \exp(10 L^{6/5})U_*^{-10^{-14}} .
+\end{equation}
+Indeed expand the square and use the smooth weight on all
+vectors described after \eqref{eq:nrweight}. At two primes
+$p,q$ expand the shifts into the possible multiples of
+$l/p,l/q$ with coefficients depending on residues modulo
+$p^2,q^2$. There are $O(pq)$ terms for each pair of
+summands. Each circle test is a scalar inner product of
+two translates, bounded by $C_0^2$ with spectrum in
+$D\Z$ of height at most $4N^2/K$. By Lemma~\ref{lem:nrsample}
+we can replace the residue coefficient by its primitive
+mean, with total error as displayed. After recombining,
+distinct primes give zero by the Chinese remainder theorem.
+For the diagonal the local variance at $t$ is bounded by
+\[
+      2\alpha_p\left(\|G(t)\|^2+
+             \frac{1}{p-1}\sum_{j=1}^{p-1}
+                            \|G(t+lj/p)\|^2\right).
+\]
+Apply \eqref{eq:nrbaseline} to these translates, proving
+\eqref{eq:nrsecond}.
+
+\paragraph{Testing the spectrum.}
+Take $K$ large and $\psi$ smooth with $0\le\psi\le1$,
+equal to one on $[-1,1]$ and supported in $[-2,2]$.
+Put $T=N^2/K$ and
+\[
+          F(t)=\sum_{m\ne0}\psi(m/T) S_m\ee_l(mt).
+\]
+We have $\|F\|_\infty\ll1$. The full scalar convolution
+kernel is $O(T(1+T\dif(t,l\Z))^{-2})$ by two summations
+by parts, so apply the spacing bound in intervals of
+length $1/T$. The excluded term $S_0$ is bounded as well.
+For a subset $E$ of frequencies take $G$ to be the
+restriction of $F$ to $E$. If it admits the decomposition
+above with the second error in \eqref{eq:nrsecond} bounded
+by one, pair $\sum_p Z_p G$ with $b(|Q|)$.
+Since $\|G\|_2\ll1$, cancellation of the two actual
+translates and Cauchy--Schwarz give
+\begin{equation}\label{eq:nrweighted}
+ \sum_{0\ne m\in E}u_L(m)\psi(m/T)\|S_m\|^2
+                                    \ll M_L^{-1/2}.
+\end{equation}
+
+\paragraph{Frequencies divisible by many primes.}
+Use $L_0=(\log K)^{1/2}$ and $L_{j+1}=L_j^{7/5}$,
+stopping at the first $L_j\ge2\log\log N$, including
+this last block. At the last block $u_{L_j}(m)>1/8$
+for every $0<|m|\le T$ since the weight of divisors in
+the block is $O((\log N)e^{-L_j}/L_j)$.
+We bound the mass at frequencies for which
+$u_{L_j}(m)>1/8$ for the first time. At $j=0$ use
+all frequencies, $G=F$, $D=1$, $U=\sqrt K$.
+The hypotheses and error bound hold since
+$L_0^{6/5}=o(\log K)$.
+
+For $j>0$ write $H=L_{j-1}$. Sample
+$k=\lceil H^{9/10}\rceil$ primes from the preceding block
+independently with probabilities $a_p/M_H$, conditioned on
+no repetitions. Retain a frequency in $E$ when at least
+$3k/4$ selected primes divide it. Any frequency with
+$u_H(m)\le1/8$ is retained with probability at least
+$1/3$ by Markov's inequality before conditioning, since
+the chance of a repetition is $O(k^2 e^{-H}/M_H)$.
+Split $G$ according to the exact selected divisors, by
+applying products of $P_p$ and $I-P_p$ to $F$.
+This gives $b_0\le 2^k$ and $C_0\ll 2^k$.
+For any two retained summands the common selected primes
+have product $D$ with
+\[
+          kH/2\le\log D\le k H^{6/5}.
+\]
+Use $U=\sqrt D$. This is at most $N$ since $H<2\log\log N$.
+The blocks are disjoint, and
+$k+L_j^{6/5}\ll H^{9/10}+H^{42/25}=o(kH)$.
+Hence \eqref{eq:nrweighted} applies uniformly, including
+the error requirement. Taking expectations bounds the
+mass of the frequencies under consideration by
+$O((\log L_j)^{-1/2})$. The sum over $j$ is
+$O((\log L_0)^{-1/2})$ since the logarithms increase
+geometrically. This proves the proposition.
+\end{proof}
+
+% 2026-12-30. Short windows imply concentration.
+\section{Comparing points in a short interval}
+
+\begin{proof}[Proof of Lemma~\ref{lem:nrflatten}]
+Choose $c_0>0$ small enough that for every
+$0<|Q(w)|\le 8c_0^2 N^2$ there is a representative of
+its unit orbit in $\mathcal D_N$. Indeed one can keep
+$1\le |z/\bar z|<\varepsilon^2$ and then
+$|w|_\infty\ll_\varepsilon\sqrt{|Q(w)|}$.
+For $0<\eta<c_0^2$ use an orbit weight as in
+\eqref{eq:nrweight}, supported in $(\eta/2,8c_0^2)$
+in the scaled argument, and equal to one on
+$[\eta,4c_0^2]$ there. Use the indicated representatives.
+They lie in a fixed compact region after scaling, away
+from the null lines.
+
+Write $K_\Delta$ for the indicator of an interval of length
+$\Delta=K/N^2$ on the circle divided by its Haar mass, and
+\[
+     H_b(t)=\sum_{\text{orbits }w}\rho_N(w)b(|Q(w)|)
+                                        K_\Delta(t-\beta_w).
+\]
+For any unit-ball input the $L^2$ norm of $H_b$ minus its
+mean tends to zero in the successive limits $N\to\infty$,
+$K\to\infty$ (upper limits suffice). In fact take
+Proposition~\ref{prop:nrband} with $\sqrt K$ for the
+frequencies up to $N^2/\sqrt K$. Above this the multipliers
+are $O_l(N^2/(K|m|))$. Use the elementary bound in successive
+intervals of length $N^2$, giving $O(1/K)$ total squared
+error there.
+
+Fix $K$ first. If two representatives $w,w'$ contribute to the
+same interval, take lifts differing by at most $\Delta$.
+Writing $P_w=(w,r_Q(w))(\begin{smallmatrix}1&\beta_w\\0&1\end{smallmatrix})$
+and similarly for $w'$, we obtain
+\[
+             P_{w'}P_w^{-1}\in\Gamma(l),\qquad
+             \|P_{w'}P_w^{-1}\|\ll_\eta 1+K .
+\]
+Here the products involving the two long columns are
+multiplied by the difference of the lifts. Thus each pair
+is related by one of a finite set of fixed matrices with
+both endpoints in the original box. By \eqref{eq:nrflat},
+\[
+     \int \big(H_1 H_{\|b_N\|^2}-\|H_{b_N}\|^2\big)\longrightarrow0 .
+\]
+Indeed the integral is half the sum over pairs of their
+squared differences times the two masses and the integral
+of the two kernels. This coefficient is $O_{\eta,K}(N^{-2})$
+and each matrix has at most one partner for each $w$.
+Now let $K$ grow. Replacing all three functions by their
+means proves vanishing of the variance of $b_N(|Q|)$
+under the normalized orbit weights. The total weight
+is bounded below for the chosen $\eta$.
+
+Each orbit meeting the small box with $|Q|\ge\eta N^2$
+has at most $O_\eta(1)$ representatives there, by the
+bound on the ratio of the two embeddings. Its scaled
+absolute norm is at most $4c_0^2$.
+Thus on that part of the small box we have concentration
+about the orbit mean. The omitted points have upper
+proportion tending to zero with $\eta$, since the two
+real null lines have area zero. Minimizing squared error
+on the full primitive residue class in the small box
+by its own mean, then letting $\eta$ decrease, proves
+\eqref{eq:nrband}.
+\end{proof}
+
+\end{document}

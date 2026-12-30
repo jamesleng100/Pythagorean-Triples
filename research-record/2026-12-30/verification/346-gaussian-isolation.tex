@@ -1,0 +1,120 @@
+% Verification worker, 30 December 2026, 19:22 UTC.
+\section{Isolating local changes}
+
+Call $p^{e_p}$ at each prime, with nonnegative exponents
+of finite support and real coordinate one, a positive
+valuation id\`ele. We use two lists, always away from
+$F$ and $2$. In the first list the support is in $S$.
+In the second it is in $J$, with
+\begin{equation}\label{eq:gauparity}
+                 \sum_{p\equiv5\bmod 8} e_p\equiv0\pmod2 .
+\end{equation}
+The parity condition permits approximation by norm ratios
+which are one at the place $2$ in the limit.
+
+For a slope $\theta$ let $I(\theta)$ consist of the odd
+primes where at least one of $Q_+,Q_-,N$ fails to be a
+unit on a primitive representative. These events are
+independent with probabilities $O(1/p)$. For an id\`ele $z_0$
+in either list, with support $P$, work on $I(\theta)\cap
+P=\varnothing$. Consider the following changes in the three
+\emph{unnormalized} coordinates $(Q_+,Q_-,N)$.
+\begin{itemize}
+\item For an id\`ele in the first list, choose one endpoint.
+At $p\in P$ prescribe a Gaussian local unit $\gamma_p$ so
+the selected form at the changed vector has valuation $e_p$
+and the other two forms are units. This is possible since
+the selected form has a simple projective zero, disjoint
+from the other zeros for odd $p$. Lift to valuation exactly
+$e_p$ and divide the chosen vector by the original one in
+$\Z_p[i]^\times$. For fixed $P$ and exponents we may
+partition the eligible slopes into finitely many residue
+cells and use a constant $\gamma_p$ on each cell.
+\item For the second list impose $\gamma_p=(p^{e_p},1)$
+in the two split Gaussian coordinates. The changed vector
+is primitive, its norm has valuation $e_p$, and both
+endpoints are units.
+\end{itemize}
+At every other place, including the real place, prescribe
+$\gamma=1$. Write $b_1,b_2,b_3$ for the ratios after and
+before the change evaluated place by place, using real
+coordinate one. Thus the $b_i$ are id\`eles, trivial
+outside $P$, with valuation part $z_0$ in one slot and
+trivial in the others.
+
+\begin{lemma}\label{lem:gauisolation}
+On each of the above cells there exist rational Gaussian
+multipliers $\rho_j$ tending to the prescribed local
+parameters at every place. The limiting shifts for
+$w_+,w_-$ of Lemma~\ref{lem:gaufield} for these $\rho_j$,
+together with the shifts at $N(\rho_j)$, converge in slope
+probability on the cell to the realized shifts at
+$b_1,b_2,b_3$. Every $z_0$ of both lists is realized.
+\end{lemma}
+
+\begin{proof}
+Put $\varpi=1$ for the first operation. For the second
+choose $\varpi$ a product of Gaussian prime powers with
+the prescribed valuations, so $N(\varpi)\equiv1\bmod 8$
+by \eqref{eq:gauparity}. In either case $\gamma_p/\varpi$
+is a Gaussian unit at every finite place. Seek
+\[
+                    \rho_j=\varpi\,\pi_j/\pi'_j
+\]
+with $\pi_j,\pi'_j$ Gaussian primes of distinct rational
+prime norms $l_j,l'_j\equiv1\bmod8$, escaping all fixed
+primes. Require $\pi'_j\to1$ and
+$\pi_j\to\gamma_p/\varpi$ locally at all finite places,
+and $\pi_j/\pi'_j\to1/\varpi$ at the complex place.
+We may require also $\alpha_{l_j},\alpha_{l'_j}\to1$
+in $\sigma$-measure.
+
+For detail, at any fixed accuracy the primes must lie in
+fixed unit congruence classes and in small complex disks
+dilated by the same large positive parameter. These disks
+avoid zero, and the congruences include modulus $8$.
+Both classes thus have norm one modulo $8$.
+By \href{https://arxiv.org/pdf/2209.11816}{Mitsui's theorem,
+as stated by Kai, Theorem 1.2.1}, each choice offers
+$\gg X_1^2/\log X_1$ primes for dilation $X_1$.
+Discard inert elements on the axes at cost $O(X_1)$.
+For any fixed tolerance the bad rational primes have
+finite reciprocal sum. Indeed the spectral mass on which
+the discrepancy sum exceeds $M$ tends to zero as
+$M\to\infty$, and on the remaining set this follows by
+integrating the sum. Along arbitrarily large dyadic
+$X_1$ the number of these bad primes in the fixed annulus
+of norms $[c X_1^2,C X_1^2]$ is
+$o(X_1^2/\log X_1)$, by summability and bounded overlap.
+Each excludes at most eight elements. Refine the accuracy
+and tolerance successively.
+
+The local parameter convergence gives convergence of the
+real and conductor factors. For $N(\rho_j)$ the only
+extra valuation factors are at $l_j,l'_j$, already
+controlled. At either of these primes each quotient $w_\pm$
+has bounded valuation up to probability $O(1/l_j)$ or
+$O(1/l'_j)$. Indeed after clearing the one possible
+denominator locally, one Gaussian component is a unit
+and the other divisible by the prime, except for a
+single projective residue class of inputs. Neither
+endpoint form vanishes at this output modulo the prime,
+since its norm is zero modulo that prime. The original
+forms are units except at boundedly many classes. At all
+ordinary primes outside $P$ the centred variance estimate
+in Lemma~\ref{lem:gaufield} applies uniformly in $j$
+for the slope law, since the local matrices are invertible
+over $\Z_p$. Conditioning on the fixed cells at $P$
+does not affect these other coordinates. Taking finite
+truncations and then their limit proves the convergence
+in slope probability with values in $L^2(\sigma)$. The
+closure is closed also for convergence with inverses,
+so these id\`eles are realized almost surely.
+
+For the second list $b_3=z_0$ exactly. For the first list
+one can additionally require, at any finite precision,
+$Q_{\pm}(\gamma_p z)/Q_{\pm}(z)$ arbitrarily close to
+$p^{e_p}$ by the same simple-root lifting on a positive
+cell. Taking increasing precisions and using continuity
+of the id\`ele multipliers proves realization of $z_0$.
+\end{proof}

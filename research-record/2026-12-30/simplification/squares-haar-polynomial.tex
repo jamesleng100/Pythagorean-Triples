@@ -1,0 +1,122 @@
+% Simplification worker, 2026-12-30 19:20 UTC.
+\section{Polynomial lists on compact groups}
+
+The last two theorems extend beyond abelian groups
+and homomorphisms. Let $Y$ be any compact metrizable
+group. For a map $P$ to an additive abelian group
+use the differences
+$\Delta_h P(y)=P(yh)-P(y)$.
+Degree at most $s$ means that every iterated
+difference of order $s+1$ vanishes. A normalized
+map has $P(1_Y)=0$.
+
+\begin{lemma}\label{lem:haarpoly}
+For every $s\ge0$ and $\delta>0$ there is a
+positive integer $T=T(s,\delta)$ such that
+every continuous map $P:Y\to\T$ of degree
+at most $s$ satisfying
+\[
+                       \left|\int_Y e(P)\right|\ge\delta
+\]
+has $TP$ constant.
+\end{lemma}
+\begin{proof}
+Induct on $s$, with degree zero immediate.
+By averaging in $h$ the integral of $e(\Delta_hP)$,
+a set of $h$ of measure at least $\delta^2/2$
+has this integral of modulus at least $\delta^2/2$.
+Put $M=T(s-1,\delta^2/2)$. By induction the
+closed subgroup
+\[
+                H=\{h:\Delta_h(MP)\text{ is constant}\}
+\]
+therefore has index at most $2/\delta^2$.
+The subgroup assertion follows by composing
+translations, and closeness follows by continuity.
+
+For $h\in H$ set $t=s!M$. The binomial expansion
+of the translation gives
+\[
+       P(yh^t)-P(y)=\sum_{j=1}^s
+                   \binom tj \Delta_h^jP(y)=t\Delta_hP(y).
+\]
+Indeed every coefficient is divisible by $M$,
+and $M\Delta_h^jP=0$ for $j\ge2$.
+The right side is constant, hence zero by the
+nonzero integral. In particular
+$t(P(h)-P(1_Y))=0$ throughout $H$.
+
+Take $r=\lceil 2/\delta^2\rceil!$, so that
+$g^r\in H$ for every $g\in Y$ by the coset action.
+For $i=1,\ldots,s$ we have
+\[
+  0=t(P(g^{ir})-P(1_Y))
+           =\sum_{j=1}^s\binom{ir}{j}\,t\Delta_g^jP(1_Y).
+\]
+The determinant of this coefficient matrix is
+$r^{s(s+1)/2}$ by the polynomial change of basis
+from $\binom{i}{j}$ to $\binom{ir}{j}$,
+triangular with diagonal $r^j$.
+Multiplying by its adjugate kills the first
+unknown by this determinant. Thus
+$T=t r^{s(s+1)/2}$ suffices.
+\end{proof}
+
+\begin{corollary}\label{cor:haarpolyreturn}
+Theorems~\ref{thm:haartorsion} and
+\ref{thm:haarreturn} hold on every compact
+metrizable group with the homomorphisms in
+their statements replaced throughout by
+normalized continuous maps of degree at most
+a fixed $s$. Bounds may depend also on $s$.
+In particular the uniform return holds for
+these lists on all the progressions of the
+preceding subsection.
+\end{corollary}
+
+\begin{proof}
+Take the additive group of normalized continuous
+maps of degree at most $s$ into $\T$ in place
+of the character group. The same class for maps
+into $L$ is closed under addition and rational
+scaling. Every identity in the rectangle argument
+is an identity in these groups.
+
+In place of orthogonality, a lower bound
+$\epsilon^4$ for the integrated box expression
+gives a positive density of rectangles with
+\[
+          T(s,\epsilon^4/2)\,\Delta Z=0 ,
+\]
+where $\Delta Z$ denotes the alternating sum
+of the four circle-valued maps. Indeed outside
+these rectangles the absolute integral is
+less than $\epsilon^4/2$ by the lemma and
+normalization. For the finite inverse theorem
+run the graph argument on the labels multiplied
+by this bounded integer. Absorb the multiplier
+in $D$ on returning to the original labels.
+In the active-prime argument all primes exceed
+this multiplier, so the same primary component
+obstruction holds.
+
+For the return theorem the graph extraction again
+just multiplies $D$ or $D_0$ by a bounded integer.
+In the unbounded-order branch the polynomial
+root bound still gives $o(1)$ for a rectangle
+annihilated by any fixed multiplier, proving
+\eqref{eq:haarreturnvanish} by the lemma with
+arbitrarily small fixed tolerance. In the
+active-prime estimate, fix the tolerance
+$\tau>0$ before choosing $K$, and take
+$K>T(s,\tau)$. The integrated box expression
+is then bounded by $\tau+O(1/K)+o_M(1)$, since
+on every rectangle with no second hit of the
+active prime the alternating sum survives
+multiplication by $T(s,\tau)$. Choose $\tau$
+small enough in terms of the weight lower bound,
+then take $K$ large as before. The separated
+low-prime terms require only equality of maps.
+This proves the corollary.
+\end{proof}
+\end{document}

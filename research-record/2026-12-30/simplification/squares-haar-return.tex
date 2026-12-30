@@ -1,0 +1,120 @@
+% Simplification worker, 2026-12-30 19:18 UTC.
+\section{A uniform return theorem for arbitrary homomorphism lists}
+
+In this section there is no action assumption and
+the group itself may vary with $N$. For a vector
+in $L^k$ use coordinatewise evaluation at one.
+
+\begin{theorem}\label{thm:haarreturn}
+Fix $k\ge1$, a neighbourhood $U$ of zero in $\T^k$
+and $\delta>0$. There are $c>0$ and $N_0$ such
+that for $N\ge N_0$ the following holds. On any
+compact metrizable abelian group $Y$ with Haar law
+take any list of continuous homomorphisms
+$\xi_m:Y\to L^k$, $m\in[N]$. On any probability
+extension $X$ of $Y$ take events $C_m$ with
+$\E_m\Pr(C_m)\ge\delta$. Then
+\[
+ \E_{m,n}\Pr\!\left(
+ C_m\cap C_n,\
+ \left[\frac{m-n}{m+n}(\xi_m+\xi_n)\right](1)\in U
+                                         \right)\ge c.
+\]
+The same constants work in the successive lower
+limit on any fixed positive arithmetic progression
+of indices of length tending to infinity.
+More precisely, one can use
+$m,n\in\{a+d i:1\le i\le N\}$ for fixed integers
+$a,d$ with $d>0$ and $a+d>0$, allowing $N_0$
+to depend also on $a,d$.
+\end{theorem}
+
+We first give the argument on $[N]$.
+Suppose the claimed average tends to zero along
+a sequence of examples. Choose a nonnegative
+continuous function $\rho$ supported in $U$ with
+nonnegative summable Fourier coefficients and
+$\widehat\rho(0)=\kappa>0$, by convolving a
+nonnegative bump with its reflection. Retain
+a finite list of nonconstant terms so the
+uniform truncation error is at most $\kappa/4$.
+For any one frequency $\nu\in\Z^k$ on the list
+put
+\[
+       X_m=\nu\cdot\xi_m,\qquad
+       Z_{mn}=\left[\frac{m-n}{m+n}(X_m+X_n)\right](1).
+\]
+
+\subsection*{A symmetric reduction}
+
+Pass to the rows with $\Pr(C_m)\ge\delta/2$,
+a set of density at least $\delta/2$.
+Going through the finite frequency list, we may
+pass successively to subsequences and to smaller
+sets of rows, still of density bounded below.
+On the final set $J$ every frequency has one
+of the following two descriptions.
+\begin{enumerate}[nosep]
+\item Its contribution vanishes, meaning
+\begin{equation}\label{eq:haarreturnvanish}
+ \sup_{f_m,g_n}\E_{m,n}
+    \one_{\{m,n\in J\}}
+         \left|\int_X f_mg_n e(Z_{mn})\right|=o(1)
+\end{equation}
+for one-bounded tests.
+\item For a bounded positive integer $D$ and
+continuous homomorphisms $B,C:Y\to L$ we have
+\begin{equation}\label{eq:haarsymmetric}
+           E_m=DmX_m-m^2B-C,\qquad
+           E_m(1)=0\qquad(m\in J).
+\end{equation}
+The parameters may vary with the frequency and scale.
+\end{enumerate}
+
+Indeed if the first alternative fails, use
+the bounded-denominator rectangle argument of
+Theorem~\ref{thm:haartorsion} at $q=1$, inside
+the current set of rows. It gives a positive
+density subset of rows on which
+\[
+       E'_m=DmX_m-m^2B-mA-C,\qquad E'_m(1)=0.
+\]
+If $A(1)$ has bounded order along some subsequence,
+multiply by this order, absorbing the linear term
+into $E_m$. This gives \eqref{eq:haarsymmetric}.
+Otherwise pass to a subsequence with the order
+tending to infinity, allowing infinite order.
+We claim \eqref{eq:haarreturnvanish} on the new rows.
+
+For this claim use the symmetric identity
+\[
+ \frac{m-n}{m+n}(X_m+X_n)
+ =-X_m+X_n+\frac2D\left((m-n)B+
+                    \frac{m-n}{m+n}A+
+                         \frac{E'_m-E'_n}{m+n}\right).
+\]
+If the alternating rectangle sum of the evaluations
+at one vanishes, multiply by $D$ times the product
+of the four corner sums. The row and column
+terms cancel, and the $E'$ terms vanish.
+The remaining condition is
+\[
+           4(m-m')(n-n')(mm'-nn')\,A(1)=0 .
+\]
+Its probability is $o(1)$. Indeed in the infinite
+order case a fixed nonzero polynomial vanishes
+with probability $O(1/N)$. If the orders have
+prime factors tending to infinity, reduce modulo
+one such prime $p$. The probability is
+$O(1/p+1/N)$ by the polynomial root bound applied
+successively in the variables, since no residue
+has mass greater than $1/p+1/N$. Otherwise on
+a subsequence some fixed prime divides the
+orders to powers tending to infinity. Use
+equidistribution modulo each fixed power and
+that a nonzero polynomial has zero set of Haar
+measure zero on $\Z_p^4$, by Fubini.
+These alternatives on subsequences suffice.
+The box inequality proves the claim. Both
+descriptions persist under further restrictions.
+

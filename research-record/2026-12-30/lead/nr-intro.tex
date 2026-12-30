@@ -1,0 +1,142 @@
+% 2026-12-30. Perfect dependence for two quadratic norms.
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype}
+\usepackage{enumitem,xcolor,hyperref}
+\definecolor{deepblue}{HTML}{184975}
+\hypersetup{colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+ pdftitle={Perfect dependence for two quadratic norms}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\one}{\mathbf1}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\PP}{\mathscr P}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\norm}{\mathrm N}
+\newcommand{\dif}{\operatorname{dist}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\W}{\mathcal W}
+\newcommand{\M}{\mathrm M}
+\newcommand{\Nu}{\mathcal N}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\supp}{\operatorname{supp}}
+\title{Perfect dependence for two quadratic norms}
+\author{Research draft prepared with OpenAI Codex}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The two endpoints and the middle of three squares in arithmetic
+progression are values of three irreducible quadratic forms.
+For each pair we identify the common factor of any limiting
+joining in an arbitrary multiplicative action. For the two
+endpoints it consists of the invariants of the primes
+$1,7\bmod8$. For an endpoint and the middle one must add
+the primes $5\bmod8$. We prove an inverse statement at
+correlation of modulus tending to one, uniform even in the
+action. The proof uses an estimate for roots of $2$ in short
+intervals, obtained with a second moment over split primes.
+This is a research draft for independent checking.
+\end{abstract}
+\section{The common information}
+
+For $w=(m,n)^t$ put
+\[
+ Q(w)=m^2+2mn-n^2,\qquad
+ A(w)=|Q(w)|,\quad B(w)=|Q(m,-n)|,\quad C(w)=m^2+n^2.
+\]
+Thus $A^2+B^2=2C^2$. Let $U$ be a unitary representation
+of the positive rationals under multiplication. Write
+\[
+ S=\{p\text{ prime}:p\equiv 1,7\bmod8\},
+ \qquad J=\{p\text{ prime}:p\equiv 1,5\bmod8\}.
+\]
+For two different forms $F,G$ among $A,B,C$ put
+\[
+ D_N(F,G;f,g)=\E_{w\in[N]^2}\|U_{F(w)}f-U_{G(w)}g\|^2 .
+\]
+
+\begin{theorem}\label{thm:nrmain}
+For fixed $U,f,g$, the lower limit of $D_N(F,G;f,g)$
+is zero exactly when
+\[
+       f=g,\qquad U_p f=f\quad(p\in S_{FG}),\qquad
+    S_{AB}=S,\qquad S_{AC}=S_{BC}=S\cup J
+\]
+with the same rule in the reverse order. In this case the
+two vectors coincide at every sample.
+\end{theorem}
+
+For a probability-preserving action, take the joining obtained by
+sampling the two translates of a common random point and
+passing to a subsequential limit on product tests.
+The intersection of its two completed coordinate
+$\sigma$-algebras is precisely the common copy of the factor
+invariant under the indicated primes. Indeed equality between
+a function of one coordinate and a function of the other
+is exactly vanishing of the limiting squared distance.
+In particular the assertion does not say that the coordinates
+are conditionally independent given this factor.
+
+\begin{corollary}\label{cor:normunit}
+For a completely multiplicative phase $\chi$, if
+\[
+    \limsup_N\left|\E_{w\in[N]^2}
+                        \chi(F(w))\overline{\chi(G(w))}\right|=1 ,
+\]
+then $\chi$ is one on $S_{FG}$ and the integrand is identically one.
+\end{corollary}
+\begin{proof}
+Take a limit $\lambda$ of modulus one of these averages.
+Use $U_q=\chi(q)$ on $\mathbb C$, $f=1$, $g=\lambda$.
+\end{proof}
+
+The next statement permits a different representation and
+different unit-ball vectors at every $N$. Use
+$\W_N=\{(m,n)^t\in[N]^2:\gcd(m,n)=1,\ m+n\text{ odd}\}$.
+All limits are along any sequence with $N\to\infty$.
+
+\begin{theorem}\label{thm:nrunif}
+For an endpoint $F$ and either other form $G$,
+$D_N(F,G;f,g)\to0$ if and only if there are vectors $h_N$ with
+\begin{equation}\label{eq:nrcenter}
+ \E_{w\in\W_N}
+    \big(\|U_{F(w)}f-h_N\|^2+\|U_{G(w)}g-h_N\|^2\big)
+           \longrightarrow0 .
+\end{equation}
+In particular $\|U_p f-f\|\to0$ for each fixed $p\in S$,
+and $\|U_p g-g\|\to0$ for each fixed $p$ in $S$ if $G$
+is an endpoint, or in $J$ if $G=C$. For the two endpoints
+there is an absolute $c>0$ such that for all sufficiently large $N$
+and all $U,f,g$ one has
+\begin{equation}\label{eq:nrantigap}
+                 D_N(A,B;f,g)\ \ge\ c\|f-g\|^2 .
+\end{equation}
+\end{theorem}
+
+The proof treats the real norm $Q$ using a fundamental domain
+for its units. We adapt the inverse coordinate and successive
+frequency tests in the 28 December research draft
+\emph{Quadratic roots in short intervals} from the
+\href{https://github.com/jamesleng100/Prime-Correlations/blob/bb4979bc65bffcb9e4570ab8ae5d2f81ed2c8035/quadratic-forms/papers/spectrum.tex}{Prime-Correlations project}.
+The argument below gives the needed estimates in full.
+A centred sum over single primes suffices here.
+A stronger cancellation problem for two irreducible forms
+is posed in
+\href{https://arxiv.org/pdf/2407.08360#page=2}{Frantzikinakis,
+Klurman and Moreira, Conjecture 2}.
+

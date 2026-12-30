@@ -1,0 +1,166 @@
+% Simplification worker, 2026-12-30 19:23 UTC.
+\section{Which offsets can be added?}
+
+Here is a relative version of the preceding argument.
+Consider a sequence of arrays indexed by $1\le i,j\le N$
+with $N\to\infty$, and write $m_i=a+d i$ for positive
+integer progressions with $d>0$, $d=o(N)$,
+$|a|=o(N^2)$. The spaces below may vary along the sequence.
+All are standard probability spaces. On a base $B$ let
+$b_{ij}:B\to\T^k$ be given measurable offsets.
+
+Say that these offsets have the following return property.
+For every $\delta>0$ and neighbourhood $U$ of zero there
+is $c>0$ such that for every fixed modulus $P$ and
+residue $r$ the following holds. Let
+$J=\{1\le i\le N:i\equiv r\bmod P\}$.
+Then
+\begin{equation}\label{eq:haaroffsets}
+ \liminf\ \inf_{X,C_i}
+      \E_{i,j\in J}\Pr_X(C_i\cap C_j,\ b_{ij}\in U)\ \ge c .
+\end{equation}
+The infimum is over probability extensions $X$ of $B$
+and events $C_i$ with $\E_{i\in J}\Pr_X(C_i)\ge\delta$.
+The lower bound $c$ must be independent of the fixed
+progression. The zero offsets have this property by
+Cauchy--Schwarz.
+
+\begin{theorem}\label{thm:haaroffsets}
+Assume \eqref{eq:haaroffsets}. Over $B$ adjoin an independent
+Haar coordinate on any compact metrizable group $Y$.
+Let $P_i(w,y)$ be measurable maps to $L^k$ such that for
+almost every $w\in B$ the maps $y\mapsto P_i(w,y)$
+are normalized continuous polynomials of uniformly bounded
+degree. The new offsets
+\[
+        b_{ij}(w)+
+     \left[\frac{m_i-m_j}{m_i+m_j}
+                          (P_i(w,y)+P_j(w,y))\right](1)
+\]
+satisfy \eqref{eq:haaroffsets} over $B\times Y$.
+In particular one may repeat this operation a fixed
+finite number of times, allowing arbitrary dependence
+of the new polynomials on all earlier coordinates.
+\end{theorem}
+
+\begin{proof}
+First reduce to a sequence witnessing failure
+on the full index interval for the new offsets,
+while \eqref{eq:haaroffsets} continues to hold for
+the old offsets. Indeed if no uniform lower bound
+holds, for each $l$ choose a fixed class whose
+lower limit is below $1/l$ for the enlarged problem.
+Pass sufficiently far along the sequence that on
+that class the enlarged problem admits value below
+$2/l$. At the same time impose the old lower bounds
+with half their constants on all its refinements
+by index moduli through $l$, using density thresholds
+$1/j$, $1\le j\le l$, and a countable basis of
+neighbourhoods through the $l$th member. Require also
+that after reindexing the length exceeds $l$ and
+the two progression growth ratios are below $1/l$.
+There are only finitely many conditions and the
+chosen class is fixed while taking this limit.
+These reindexed examples have the desired properties.
+
+Fix a neighbourhood $U'$ of zero with $U'+U'\subset U$.
+Use the Fourier truncation of the proof of
+Theorem~\ref{thm:haarreturn} for $U'$ and the polynomial
+part alone, inserting the extra weight
+$\one_{\{b_{ij}(w)\in U'\}}$. This weight is independent
+of $y$ for each fixed $w,i,j$.
+
+We detail the uniformity of the selection on the fibres.
+Use conditional probabilities given $w$. On a subset
+of $B$ of positive measure bounded below, the set $J_w$
+of rows with $\Pr(C_i\mid w)\ge\delta/4$ has density
+at least $\delta/4$, by the average density bound.
+At each of the finitely many frequencies retain such
+sets of base points and rows with uniform positive lower
+bounds, decreasing these bounds as necessary. We obtain
+the two alternatives of the previous proof on these
+sets, with the following precise interpretation.
+In the vanishing alternative the left side of
+\eqref{eq:haarreturnvanish} is small in mean over $w$,
+using conditional tests and the rows $J_w$.
+In the second alternative the parameters $D_0$ and
+degree bounds in the progression argument are uniform,
+and the other coefficients can depend measurably on $w$.
+
+Indeed use as an upper bound on the fourth power in
+the conditional test the quantity
+\[
+ \E_{i,i',j,j'\in[N]}
+   \one_{\{i,i',j,j'\in J_w\}}
+           \left|\int_Y e(\Delta Z(w,y))\,dy\right|,
+\]
+where $\Delta Z$ is the alternating rectangle sum.
+This bound is measurable and applies also on the
+conditional extension. If its integral tends to zero,
+we have the first alternative. Otherwise, passing to
+a subsequence, restrict to a positive-measure set
+where it is bounded below. Lemma~\ref{lem:haarpoly}
+and the two reference columns give
+\eqref{eq:haarprogressionrow} on a subset of rows
+of uniformly positive density, with $D_0$ bounded.
+At this stage divide out the common divisor of $a,d$
+as before. If the order of $d^2A(1)$ is bounded on
+sets of uniformly positive measure along a subsequence,
+restrict to those sets and use the second alternative.
+Otherwise this order tends to infinity in measure
+on the retained base sets. The polynomial root bound
+of the progression proof, for any fixed multiple of
+the test, then gives the first alternative in mean.
+Indeed the bound tends to zero along every sequence
+of orders tending to infinity, uniformly over
+primitive $a,d$ by the same compactness in $\Z_p$.
+All finite choices of indices can be made by
+enumeration. Equalities of the continuous maps may
+be tested almost everywhere in Haar measure, hence
+measurably. This proves the asserted selection
+throughout the finite list.
+
+Let $\sigma>0$ bound the final row densities and
+$\gamma>0$ the final base masses from below.
+Choose the large prime cutoff $K$ and the class
+modulus $M$ as in the progression proof.
+The small-prime valuation discard costs less than
+$\sigma/2$ on every retained set of rows. Restrict
+$C_i$ to the retained base set, the retained rows
+and the remaining indices. On each class split
+these events further by the simultaneous arc
+indices of the separated endpoint terms in the
+second alternatives. If $s$ frequencies were
+retained, averaging gives one class and one
+pattern of arcs on which the resulting events
+$C'_i$ have mean probability at least
+\[
+                      \delta'=\gamma\sigma\delta/(8\cdot16^s).
+\]
+This is one common class and pattern on the full
+probability space. Crucially the density threshold
+does not depend on $K$ or $M$.
+
+Therefore on that class the weight
+$\one_{C'_i\cap C'_j}\one_{\{b_{ij}\in U'\}}$
+has lower mean at least $c(\delta',U')$ by
+\eqref{eq:haaroffsets}, using the current space as
+an extension of $B$. There are only finitely many
+classes for fixed $M$. The vanishing alternatives
+still have vanishing integrated error after restriction
+to one class at a cost $O(M^2)$, including the inserted
+weight by the conditional bound. The square-divisor
+and active-prime estimates hold uniformly on the
+fibres. The progression growth conditions suffice,
+since the maximum value of $m_i+m_j$ is $o(N^2)$,
+and the class length is comparable to $N$ at fixed
+$M$. Choose the polynomial bias tolerance and then
+$K$ so that the total errors are less than
+$\kappa c(\delta',U')/4$ in the upper limit.
+The constant term less truncation contributes at
+least $3\kappa c(\delta',U')/4$, and the other
+retained real parts are nonnegative on the inactive
+samples. This gives the contradiction as the selected
+class has positive relative size at fixed $M$.
+\end{proof}
+

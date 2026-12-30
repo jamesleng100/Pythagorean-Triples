@@ -1,6 +1,6 @@
 # Files saved on 2026-12-30 UTC
 
-The 964 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
+The 985 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
 Each directory identifies the research role. The two retrospective notes concern the previous day.
 
 ## 02:00 UTC
@@ -1006,7 +1006,6 @@ Each directory identifies the research role. The two retrospective notes concern
 | 18:45:09 | [`lead/kb-endpoint.tex`](lead/kb-endpoint.tex) | 4455 |
 | 18:45:35 | [`simplification/squares-grid-critical-split.tex`](simplification/squares-grid-critical-split.tex) | 6318 |
 | 18:45:55 | [`lead/kb-far.tex`](lead/kb-far.tex) | 5187 |
-| 18:45:59 | [`simplification/README.md`](simplification/README.md) | 80506 |
 | 18:46:05 | [`verification/330-spectral-threshold.tex`](verification/330-spectral-threshold.tex) | 2349 |
 | 18:46:35 | [`lead/kb-intro.tex`](lead/kb-intro.tex) | 3833 |
 | 18:46:35 | [`lead/kb-near.tex`](lead/kb-near.tex) | 3751 |
@@ -1056,4 +1055,26 @@ Each directory identifies the research role. The two retrospective notes concern
 | 19:11:34 | [`lead/rr-semigroup.tex`](lead/rr-semigroup.tex) | 5151 |
 | 19:11:34 | [`lead/rr-setup.tex`](lead/rr-setup.tex) | 6906 |
 | 19:12:01 | [`simplification/rr-audit.md`](simplification/rr-audit.md) | 5621 |
+| 19:13:39 | [`simplification/squares-haar-torsion-rectangle.tex`](simplification/squares-haar-torsion-rectangle.tex) | 3522 |
+| 19:14:01 | [`simplification/squares-haar-torsion-active.tex`](simplification/squares-haar-torsion-active.tex) | 2653 |
+| 19:16:26 | [`simplification/squares-haar-return.tex`](simplification/squares-haar-return.tex) | 4294 |
+| 19:18:25 | [`simplification/squares-haar-return-weights.tex`](simplification/squares-haar-return-weights.tex) | 3135 |
+| 19:18:53 | [`simplification/squares-haar-return-progressions.tex`](simplification/squares-haar-return-progressions.tex) | 3903 |
+| 19:19:41 | [`simplification/squares-haar-polynomial.tex`](simplification/squares-haar-polynomial.tex) | 4204 |
+| 19:22:36 | [`verification/346-gaussian-isolation.tex`](verification/346-gaussian-isolation.tex) | 5609 |
+| 19:23:09 | [`simplification/squares-haar-offsets.tex`](simplification/squares-haar-offsets.tex) | 7127 |
+| 19:25:21 | [`verification/344-gaussian-recurrence.tex`](verification/344-gaussian-recurrence.tex) | 6085 |
+| 19:25:21 | [`verification/345-gaussian-spectral.tex`](verification/345-gaussian-spectral.tex) | 6615 |
+| 19:25:35 | [`verification/347-gaussian-comparison.tex`](verification/347-gaussian-comparison.tex) | 5071 |
+| 19:26:03 | [`verification/348-gaussian-projections.tex`](verification/348-gaussian-projections.tex) | 2766 |
+| 19:26:31 | [`verification/349-gaussian-evaluation.tex`](verification/349-gaussian-evaluation.tex) | 3538 |
+| 19:27:35 | [`lead/nr-intro.tex`](lead/nr-intro.tex) | 5444 |
+| 19:28:22 | [`lead/nr-common.tex`](lead/nr-common.tex) | 7057 |
+| 19:29:05 | [`lead/nr-root.tex`](lead/nr-root.tex) | 5116 |
+| 19:29:33 | [`simplification/README.md`](simplification/README.md) | 83797 |
+| 19:29:52 | [`lead/nr-count.tex`](lead/nr-count.tex) | 5342 |
+| 19:30:26 | [`lead/nr-sampling.tex`](lead/nr-sampling.tex) | 4092 |
+| 19:31:12 | [`lead/nr-frequency.tex`](lead/nr-frequency.tex) | 5073 |
+| 19:31:37 | [`lead/nr-proof.tex`](lead/nr-proof.tex) | 2929 |
+| 19:33:40 | [`verification/350-norm-ratios-audit.md`](verification/350-norm-ratios-audit.md) | 4710 |
 
