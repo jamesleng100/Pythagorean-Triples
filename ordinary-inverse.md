@@ -89,3 +89,23 @@ Suppose the latter excess has upper root mean square $\delta>0$. [Theorem 105.1]
 | Return to the original space | [Theorem 101.1](sections/ordinary-characteristic.tex) gives the sufficient quadratic factor. [Sections 103–104](sections/ordinary-square.tex) distinguish the coefficients that actually contribute via their normalized returns. |
 
 The claimed criterion pertains to conditional mean square. It does not assert that every nonzero seminorm produces a nonzero **signed** scalar limit, or that every set of positive multiplicative density contains a Pythagorean triple.
+
+## What survives integration over the base?
+
+There is a separate result in [Theorem 111.1 and Corollary 111.2](sections/scalar-distal.tex). Suppose **at least one** bounded input belongs to the tower obtained from the pretentious factor $\mathcal P$ by successively adjoining finite-rank invariant modules and taking increasing joins. This includes every input of a distal system. The other two inputs can be arbitrary.
+
+- The signed average changes by $o(1)$ upon projecting all three tests onto $\mathcal P$.
+- The mean square of the error **after integration over the state space** tends to zero upon projecting all three tests onto $\mathcal H$. This factor permits spectrum carried by countably many cosets of the pretentious characters.
+
+For a bounded $f$ in this tower, vanishing in scalar mean square against all pairs of partners is equivalent to
+
+$$
+   \mathbb E_{m,n}\big|\langle T_{\rho_i}f,g\rangle\big|^2
+                 \longrightarrow0\quad\text{for all }g\in L^2(X),
+   \qquad (\rho_1,\rho_2,\rho_3)=(P_1/P_2,P_2/P_1,P_3/P_1).
+$$
+
+For either leg this says exactly that $f$ is orthogonal to $\mathcal H$. For the hypotenuse the last display in [Section 111](sections/scalar-distal.tex) gives a spectral test for the remaining drift. This result uses actual finite-rank invariant modules. The approximations in Step 1 allow the approximating functions to vary with the scale.
+
+Here is the main idea of the proof. At a first failing stage of the tower, a conditional expectation defines a tensor of bounded Hilbert–Schmidt norm. Tracing out two entries gives compact operators on the opposite spaces. Their spectral projections reduce all the inputs to finite-dimensional modules over $\mathcal P$. A surviving tensor would give nonzero contractions on a [bipartite graph](sections/scalar-graphs.tex) with one edge cut open. [Sections 107](sections/scalar-local.tex) and [108](sections/scalar-coupling.tex) put local Pythagorean triples at the vertices, with every slope inside a prescribed positive-measure set. The ratio at the two free ends then varies sufficiently to invoke the spectral criterion of [Section 109](sections/scalar-shifts.tex). The [tensor argument](sections/scalar-tensors.tex) explains how the two extra unitary matrices can be moved to the free end. This forces the first leg into a single coset, contradicting the initial reduction.
+

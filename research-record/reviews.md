@@ -29,3 +29,16 @@ The [66-page manuscript](../finite-colours.pdf) uses the numbering of the review
 The fresh checks used [this source](https://github.com/jamesleng100/Pythagorean-Triples/blob/e189b7fb1bcd6a04f6a014f0220c8353ea2495fa/finite-colours.tex) with SHA-256 beginning `66778d03`. The text after the two clarifications in §§10 and 17 has digest `0aa84e6ee77197d05e7daf7e77a744f31508987812b3a9119ed3d03c09fb6747`.
 
 For an external review, the points with the most interdependent hypotheses are the two conditional laws at the crossing in §6, the passage from labels to actual equations in §15, and the independence and uniform field-degree comparisons in §17. The computational checks in the [repository](../checks) address only specific finite assertions.
+
+## Follow-up checks on 30 December
+
+The [second arithmetic audit](2026-12-30/verification/55-finite-colours-stress.md) rechecks the main arithmetic steps of the 66-page proof, including the final field-degree comparison, the lifting argument and the uses of uniform estimates. The manuscript under review has the second digest above.
+
+The ordinary inverse theorems are separate results, with their own internal reports.
+
+| Scope | Internal reports |
+| --- | --- |
+| The last reduction to normalized quadratic phases | [Alignment](2026-12-30/verification/46-alignment-audit.md), [moving targets](2026-12-30/verification/47-moving-review.md), [general labels](2026-12-30/verification/48-all-labels.md) |
+| The test for a single function | [Relative square](2026-12-30/verification/51-ordinary-square.md), [one point](2026-12-30/verification/54-ordinary-one.md) |
+| The scalar average with one distal input | [Graph, local laws and coupling](2026-12-30/verification/58-scalar-graph-audit.md), [shifts and tensors](2026-12-30/verification/59-scalar-shifts-and-tensors.md), [finite-rank descent and scalar tests](2026-12-30/verification/61-scalar-distal-audit.md) |
+

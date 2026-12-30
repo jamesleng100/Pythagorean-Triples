@@ -147,6 +147,12 @@ See the [guide to the ordinary inverse theorem](ordinary-inverse.md) for the ful
 - [Theorem 103.2](sections/ordinary-square.tex) identifies the conditional null space and least sufficient factor by a seminorm on the original relative square. [Theorem 104.1](sections/ordinary-one.tex) gives an equivalent test using a single point. The only ratios in the two steps are the leg ratio and the first leg divided by the hypotenuse.
 - [Theorem 105.1](sections/ordinary-large-phase.tex) gives three fixed quadratic phases on a common extension. If the excess over the base term has upper root mean square $\delta$, the phases match simultaneously on a set of upper probability at least $\delta^4$, with all three fibre coefficients at least $\sqrt2\,\delta/3$ in modulus.
 
+### Cancellation in the scalar average
+
+[Theorem 111.1](sections/scalar-distal.tex) gives a new reduction when **one input** belongs to a tower of relatively compact extensions of the pretentious factor. Projecting all three tests onto the pretentious factor then preserves the ordinary signed average up to an error tending to zero. For scalar mean square one uses the factor allowing countably many cosets of the pretentious characters. [Corollary 111.2](sections/scalar-distal.tex) tests an individual function in this tower against all partners using only one ratio of two entries. See the [statement and outline](ordinary-inverse.md#what-survives-integration-over-the-base).
+
+The proof uses a [graph with nonzero contraction](sections/scalar-graphs.tex), [local distributions](sections/scalar-local.tex), [a simultaneous coupling of the slopes](sections/scalar-coupling.tex), [lifts of the local shifts](sections/scalar-shifts.tex) and [an argument with invariant tensors](sections/scalar-tensors.tex). This argument requires finite-rank invariant modules. The approximation in Section 7 allows more general lists.
+
 These proposed inverse results are undergoing internal checks. The finite-colour argument uses the earlier weighted construction and is independent of these sections.
 
 ## Inverse results for the weighted average

@@ -1,6 +1,6 @@
 # Files saved on 2026-12-30 UTC
 
-The 142 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
+The 159 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
 Each directory identifies the research role. The two retrospective notes concern the previous day.
 
 ## 02:00 UTC
@@ -156,7 +156,6 @@ Each directory identifies the research role. The two retrospective notes concern
 | 05:10:49 | [`lead/ordinary-one.tex`](lead/ordinary-one.tex) | 4606 |
 | 05:10:55 | [`simplification/squares-affine-obstruction.tex`](simplification/squares-affine-obstruction.tex) | 16633 |
 | 05:11:00 | [`verification/52-exact-seminorm.tex`](verification/52-exact-seminorm.tex) | 6453 |
-| 05:11:28 | [`simplification/README.md`](simplification/README.md) | 13824 |
 | 05:11:38 | [`lead/ordinary-large-phase.tex`](lead/ordinary-large-phase.tex) | 9043 |
 | 05:11:40 | [`verification/51-ordinary-square.md`](verification/51-ordinary-square.md) | 5679 |
 | 05:11:55 | [`lead/ordinary-square.tex`](lead/ordinary-square.tex) | 18217 |
@@ -164,4 +163,22 @@ Each directory identifies the research role. The two retrospective notes concern
 | 05:14:10 | [`verification/53-squares-review.md`](verification/53-squares-review.md) | 10734 |
 | 05:14:38 | [`verification/54-ordinary-one.md`](verification/54-ordinary-one.md) | 3098 |
 | 05:16:59 | [`simplification/squares-prime-height.tex`](simplification/squares-prime-height.tex) | 9308 |
+| 05:28:46 | [`verification/55-finite-colours-stress.md`](verification/55-finite-colours-stress.md) | 43808 |
+| 05:30:25 | [`verification/56-prime-height.md`](verification/56-prime-height.md) | 6135 |
+| 05:32:00 | [`simplification/squares-real-height.tex`](simplification/squares-real-height.tex) | 8779 |
+| 05:32:20 | [`lead/scalar-graphs.tex`](lead/scalar-graphs.tex) | 12487 |
+| 05:34:00 | [`verification/57-phase-return.md`](verification/57-phase-return.md) | 4042 |
+| 05:36:22 | [`simplification/squares-height-cocycle.tex`](simplification/squares-height-cocycle.tex) | 13065 |
+| 05:36:44 | [`lead/scalar-coupling.tex`](lead/scalar-coupling.tex) | 8927 |
+| 05:37:17 | [`simplification/squares-height-application.tex`](simplification/squares-height-application.tex) | 6171 |
+| 05:37:53 | [`simplification/README.md`](simplification/README.md) | 15627 |
+| 05:38:55 | [`lead/scalar-shifts.tex`](lead/scalar-shifts.tex) | 13652 |
+| 05:39:05 | [`lead/scalar-local.tex`](lead/scalar-local.tex) | 12201 |
+| 05:39:13 | [`verification/58-scalar-graph-audit.md`](verification/58-scalar-graph-audit.md) | 17413 |
+| 05:40:31 | [`lead/scalar-tensors.tex`](lead/scalar-tensors.tex) | 7628 |
+| 05:42:29 | [`verification/59-scalar-shifts-and-tensors.md`](verification/59-scalar-shifts-and-tensors.md) | 13914 |
+| 05:43:31 | [`verification/60-distal-opening.tex`](verification/60-distal-opening.tex) | 4824 |
+| 05:43:53 | [`lead/scalar-distal.tex`](lead/scalar-distal.tex) | 16251 |
+| 05:45:18 | [`verification/61-scalar-distal-audit.md`](verification/61-scalar-distal-audit.md) | 11236 |
+| 05:47:14 | [`verification/62-height-cocycle-audit.md`](verification/62-height-cocycle-audit.md) | 9250 |
 

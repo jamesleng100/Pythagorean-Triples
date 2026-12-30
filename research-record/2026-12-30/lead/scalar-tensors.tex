@@ -1,0 +1,180 @@
+% 2026-12-30 05:39 UTC. Removing the two special unitary matrices.
+\section{Invariant tensors on the local slope space}
+\label{sec:scalartensors}
+
+\begin{theorem}\label{thm:scalartensor}
+In the setting of Lemma~\ref{lem:scalardensity}, suppose the
+invariant unit tensors $a_\theta$ exist on a set of slopes
+of positive measure. Then the unshifted first-leg
+representation $U_X$ has spectrum in a single coset of
+$\mathscr P$.
+\end{theorem}
+
+\subsection{Moving a unitary through a tensor}
+
+For a unit tensor $a$ write $P_{ij}(a)$ for its two-slot
+partial traces. If a unitary $M$ on the second space $E_Y$
+commutes, in its own slot, with both $P_{XY}(a)$ and
+$P_{YZ}(a)$, there are unitaries $M_X,M_Z$ such that,
+writing $M_Y=M$,
+\begin{equation}\label{eq:slidetensor}
+                      M_X a=M_Y a=M_Z a ,
+\end{equation}
+with action on the indicated slots. Indeed $M_Ya$ and
+$a$ have the same reduced density on $X,Y$. Diagonalize
+this density. The two lists of partners of its positive
+eigenvectors, after dividing by the square roots of the
+eigenvalues, are orthonormal in $E_Z$. A unitary between
+the lists gives $M_Z$. The same proof gives $M_X$.
+The adjoints have the same property, since operators on
+different slots commute.
+
+In a graph as in Section~\ref{sec:scalargraphs} cut $e_X$,
+leaving a tensor in $E_X\otimes\bar E_X$ with its
+Hilbert--Schmidt norm. Insert arbitrary unitaries on the
+two special edges, using the pairing of $M$ applied at the
+positive end with the vector at the negative end. If all
+vertices have tensor $a$ or its conjugate according to sign,
+and each insertion has \eqref{eq:slidetensor}, the norm of
+the open contraction is unchanged. To see this, move one
+insertion along a path to the positive free end by
+\eqref{eq:slidetensor}. Passing a pairing moves the adjoint
+to the other end, so the conjugate identity is available
+there. The insertion ends as a unitary on the open space.
+The path may avoid the two special edges, since the graph
+with these and $e_X$ deleted is connected. Indeed a cut
+of size at most three could only isolate a tree with one
+vertex by Lemma~\ref{lem:scalargraph}, whereas the deleted
+edges have disjoint endpoints. Do the same for the second
+insertion. The norm is therefore at least
+$|[G,a]|/\sqrt{\dim E_X}$, by taking the trace of the
+unmodified open contraction.
+
+
+For any fixed $\gamma>0$, the open contraction is consequently
+nonzero if $|[G,a]|\ge\gamma$, every vertex tensor is
+sufficiently close to $a$ before conjugating, and each
+insertion commutes up to sufficiently small error with the
+two partial traces at its negative vertex. This follows by
+compactness of the unit spheres and the two unitary groups,
+passing to an exact limiting configuration if the assertion
+were false. The tolerances are uniform in $a$.
+
+\subsection{Coupling and contracting}
+
+\begin{proof}[Proof of Theorem~\ref{thm:scalartensor}]
+Write $\omega$ for probability on $\Omega$. Take a point
+$a^0$ of the support of the distribution of
+$\theta\mapsto a_\theta$ in the separable space
+$L^2(\omega;E_X\otimes E_Y\otimes E_Z)$. Its pointwise
+norm is one almost surely. By Lemma~\ref{lem:scalargraph}
+and countability there are a graph $G$ and $\gamma>0$
+such that
+\[
+               \omega\{w:|[G,a^0(w)]|\ge\gamma\}>0 .
+\]
+Fix the cut and the two special edges. All the $L^2$ errors
+below can be made as small as desired after this choice.
+
+Choose a small tolerance $\epsilon>0$. There is a positive
+set $F$ of slopes with $\|a_\theta-a^0\|_2<\epsilon$ and
+such that the two functions
+\[
+                a^0\circ S_{d_i(\theta)},\qquad i=X,Y,
+\]
+each vary by less than $\epsilon$ in $L^2$ on $F$.
+This is again separability. Remove null sets in the individual
+slope conclusions above.
+
+Take a measurable orthonormal frame $B_l(w)$ for the
+endomorphism subbundle $H_Y$ in
+Lemma~\ref{lem:scalardensity}, using the Hilbert--Schmidt
+inner product. Apply Theorem~\ref{thm:graphcouple} with
+this $F$. Require $q=a/b$ to act within $\epsilon$ of the
+identity on the following finite list:
+\begin{enumerate}
+\item the coordinates of $a^0$ and of $B_l$ as ordinary
+functions on $\Omega$,
+\item the $B_l$ in the adjoint representation on
+endomorphism sections.
+\end{enumerate}
+The first list has pretentious spectrum since $\Omega$
+is almost surely pretentious. Indeed the joining of two
+copies of $A$ is pretentious by the factor property, and
+the same holds on almost every ergodic component by
+integrating the spectral measures of a countable dense
+set of tests. The second list has the required spectral
+support by choice of $H_Y$. Combining the two estimates gives
+\begin{equation}\label{eq:scalarcommutator}
+        \|A_Y(q,\cdot)B_l-B_l A_Y(q,\cdot)\|_2<2\epsilon .
+\end{equation}
+
+
+For a realization of the coupled slopes $\theta_v$ let
+$z_v$ be the local middle value at vertex $v$, that is,
+the root on its $Z$ edge. Fix a vertex $v_0$ and write
+$\lambda_v\in\mathcal C$ for the element of local ratios
+$z_v/z_{v_0}$. Each $\lambda_v$ is a sum of differences
+$d_i(\theta_{v'})-d_i(\theta_{v''})$ and signed copies of
+$j(q)$ along a bounded path from $v_0$. Indeed, on a shared
+$Z$ edge the two middle values agree. On a shared leg the
+leg values agree except for a ratio $q$ on a special edge.
+All the resulting transformations are consequently defined
+and compose as claimed in Lemma~\ref{lem:scalardrift}.
+
+At each vertex take the tensor
+\[
+        a_v(w)=a_{\theta_v}(S_{\lambda_v}w),\qquad
+        b_{i,v}=\lambda_v+d_i(\theta_v).
+\]
+Use the conjugate at a negative vertex. These tensors are
+invariant for the fibre representations shifted by $b_{i,v}$.
+Also
+\[
+                       \|a_v-a^0\|_2\ll_G\epsilon
+\]
+since each step in the path moves $a^0$ by at most
+$\epsilon$ in $L^2$. Across each paired ordinary edge the
+two respective shifts $b_{i,v}$ agree. On a special edge
+with endpoints $v_+,v_-$ one has
+$b_{Y,v_+}=b_{Y,v_-}+j(q)$. Thus for this edge we insert
+\[
+                  M(w)=A_Y(q,S_{b_{Y,v_-}}w)
+\]
+on the positive side of the contraction. The cocycle identity
+gives, for all $r\in D$,
+\[
+ M(w)A_Y(r,S_{b_{Y,v_+}}w)=
+          A_Y(r,S_{b_{Y,v_-}}w)M(T_r w).
+\]
+Hence this pairing is equivariant as well.
+
+By \eqref{eq:scalarpartialtrace} the two partial traces
+involving $Y$ at the negative endpoint have their $Y$ factors
+in the span of $B_l(S_{b_{Y,v_-}}w)$. Their Hilbert--Schmidt
+norms are bounded by one. Expanding in this frame and applying
+\eqref{eq:scalarcommutator}, each commutator with $M(w)$
+in that slot is $O(\epsilon)$ in $L^2$, with fixed dimension
+constants. It follows by Chebyshev's inequality that for
+$\epsilon$ sufficiently small the pointwise hypotheses for
+nonzero open contraction hold on a subset of positive measure
+of the displayed set for $a^0$. This works for almost every
+coupled configuration, since all the error bounds use only
+the individual good slopes, the fixed $q$, and preservation
+of $\omega$.
+
+
+The open contraction is therefore a nonzero invariant tensor
+on the two free spaces. Its Hilbert--Schmidt norm is invariant
+and thus constant almost surely. Since these two representations
+are shifted copies, with one conjugated, of the same irreducible,
+the contraction gives a fibrewise unitary intertwiner after
+scalar normalization. Shifting back as in
+Lemma~\ref{lem:scalardensity} gives a lift of the difference
+of the two free shifts, taking the inverse if needed. Their
+difference is precisely the coordinate of $x_-/x_+$ because
+the common reference cancels. All contractions, shifts and
+normalizations are measurable. Apply item 1 of
+Lemma~\ref{lem:scalarprojective} to complete the proof.
+\end{proof}
+

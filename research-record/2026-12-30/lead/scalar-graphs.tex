@@ -1,0 +1,244 @@
+% 2026-12-30 05:30 UTC. Graphs for the scalar problem.
+\section{Graphs for testing scalar correlations}
+\label{sec:scalargraphs}
+
+The conditional estimate of Theorem~\ref{thm:ordinarysquare}
+allows the entire base term. We now examine cancellation in the
+ordinary \emph{scalar} average. We shall show that if even one
+input belongs to a tower of relatively compact extensions of
+$\mathcal P$, the projections of all three inputs onto $\mathcal P$
+suffice for the signed average. For the mean of the absolute
+error we shall obtain a corresponding result with $\mathcal H$.
+The compactness here is the usual finite-rank module condition.
+We discuss its relation to Section~\ref{sec:tower} below.
+
+Here is the plan. A nonvanishing term will give a field of
+invariant tensors depending on the local slopes. We want to
+contract copies with their conjugates so that two legs remain
+free. A graph with one edge cut open prescribes the contractions.
+The two free ends must carry different local multipliers.
+To arrange this we insert one rational factor elsewhere in the
+graph. A rational factor is harmless for isomorphism of the
+representations. The main issue is to couple the slopes so that
+the given tensors exist at \emph{all} vertices.
+
+\subsection{A graph with nonzero contraction}
+
+Take a finite bipartite graph with one edge of each of three
+colours $X,Y,Z$ at every vertex. The two parts have signs $+,-$.
+For a tensor $a\in E_X\otimes E_Y\otimes E_Z$ on three
+finite-dimensional complex Hilbert spaces write $[G,a]$ for the
+complete contraction with $a$ at every positive vertex and
+$\bar a$ at every negative one. Thus there is one orthonormal
+basis index per edge, and one sums the product of the indicated
+entries over all the indices.
+
+\begin{lemma}\label{lem:scalargraph}
+For every $a\ne0$ one can choose such a connected graph with
+$[G,a]\ne0$, girth greater than $1000$, and the following
+additional property. On removing any at most $20$ edges, all
+vertices except at most $20$ are in one component. The graph
+can be taken arbitrarily large.
+\end{lemma}
+\begin{proof}
+Start with the two vertices joined in all three colours, with
+value $\|a\|^2$. On any current graph orient the edges. Give an
+arbitrary subset of them voltage one and the others voltage zero.
+In the cyclic cover with $L$ sheets a directed edge from $u$ to
+$v$ with voltage $b$ joins $(u,i)$ to $(v,i+b)$, modulo $L$.
+The contraction is $\operatorname{tr}(A^L)$ for a fixed square
+matrix $A$. Indeed cut all the voltage-one edges, use the head
+and tail indices as the two sets of boundary indices and contract
+the internal edges in one sheet. At $L=1$ the trace is nonzero.
+Thus there are arbitrarily large $L$ with nonzero contraction.
+To see this, group equal nonzero eigenvalues with their positive
+multiplicities. Vanishing at all sufficiently large consecutive
+integers contradicts the Vandermonde determinant. This argument
+also works when an intermediate graph is disconnected.
+
+One can increase the girth by taking successive cyclic covers
+in one new coordinate for each edge, giving voltage one on
+all the copies of that edge and zero elsewhere. In such a
+combined cover a cycle of the old girth would project to a
+cyclically reduced closed walk of that length, necessarily a
+simple cycle. Its displacement in a coordinate of an edge of
+the cycle is $\pm1$, impossible with all orders greater than
+one. We can keep any connected component, since the full
+contraction factors. This gives a connected graph $G_0$ of
+the required girth and nonzero contraction.
+
+Take once more a combined cover of $G_0$ with every order
+greater than $10^5$, choosing it to have nonzero contraction.
+We prove the assertion on deletion in each connected component
+of this cover. Denote the group of sheet coordinates by $A_0$.
+It is abelian. Delete at most $20$ edges in the cover and
+mark their projections in $G_0$. Call a vertex of $G_0$ good
+if its component off the marked edges contains a cycle.
+The remaining components are trees, with a total of at most
+$40$ vertices, since a tree of $v$ vertices has $v+2$ unused
+incidences and each marked edge supplies two. Even with the
+marked edges restored, the subgraph on these remaining vertices
+is a forest by girth.
+
+All lifts of good vertices in a given connected component of
+the cover remain connected. It suffices to bypass deleted
+edges on any segment $W$ joining two such lifts with only
+lifts of remaining vertices in between. Take a simple path,
+so the segment has length at most $41$ by the forest property.
+At both end vertices downstairs there are closed walks avoiding
+the marks and having displacement $d,e$ respectively of order
+greater than $10^5$ in $A_0$. Use a path to a simple cycle,
+the cycle and the reverse path. Traversing these walks or their
+inverses any number of times is safe on every sheet.
+
+Use the following detour. Start with $i$ copies of the walk
+at the first end and traverse $W$ translated by $id$. Use
+$j$ copies at the second end and traverse $W$ backwards
+translated by $id+je$. Undo the first walk $i$ times, traverse
+$W$ translated by $je$, then undo the second walk $j$ times.
+The total displacement is correct by commutativity. For
+$i,j$ chosen independently and uniformly modulo the respective
+orders, the probability of meeting a deletion on the three
+segments is at most $3\cdot41\cdot20/10^5<1$. This proves
+the connectivity assertion. All other components in the cover
+after deletion are trees. In fact their union induces a
+forest even before deletion, by projection to the forest
+downstairs. Its boundary therefore has at least as many edges
+as it has vertices, and all boundary edges have been deleted.
+This gives the bound $20$. Each connected component of the
+original cover has at least the order of a cycle displacement
+in its number of sheets, permitting arbitrarily large choices.
+\end{proof}
+
+\subsection{Linear equations on the graph}
+Fix such a graph. Choose three edges $e_X,e_Y,e'_Y$ of the
+indicated colours at pairwise distances greater than $100$, possible by girth
+and cubic regularity. Split $e_X$ into two ends $X_+,X_-$,
+and denote the variables of $e_Y,e'_Y$ by $Y_*,Y_{**}$. For now all
+variables are \emph{squared} values. Every vertex has
+equation
+\begin{equation}\label{eq:graphflow}
+                        X+Y=Z
+\end{equation}
+in the incident variables. For each $W=Y_*,Y_{**}$ use
+$a^2W$ and $b^2W$ at its positive and negative ends respectively.
+Here $a,b$ are nonzero integers. Summing with vertex signs
+gives
+\begin{equation}\label{eq:graphout}
+                  X_--X_+=(a^2-b^2)(Y_*+Y_{**}) .
+\end{equation}
+Regard this last equation as a vertex $o$ inserted at
+$e_X$, called the extra vertex. The equation is redundant.
+Use signs on the rows so they sum to zero. Each ordinary
+column now has two opposite entries. Each special column $Y_*,Y_{**}$ has
+three entries summing to zero. The use of two columns is
+important. With only one, setting either $X_+$ or $X_-$ to
+zero could require a prescribed nonsquare to be a square.
+
+
+Work over a field of characteristic zero or odd characteristic
+where at most one of $a,b$ vanishes. Call the case
+$ab(a^2-b^2)\ne0$ regular. Otherwise each special column loses
+one entry. At the resulting one or two rows of length two,
+identify the two variables set equal and remove the row.
+In the resulting system every row has three distinct variables
+with nonzero coefficients except that $o$, when retained,
+has four.
+
+\begin{lemma}\label{lem:graphlocal}
+On the space of solutions of the resulting system every
+coordinate is nonzero as a linear form and any two distinct
+ones are independent. The following operations have the
+indicated effects.
+\begin{enumerate}
+\item At one or two distinct rows of length three one can prescribe a ratio
+of the three incident variables with all entries nonzero,
+consistent with the row equation. This imposes one independent
+linear condition per row. After identifying variables made
+proportional by these prescriptions, all remaining coordinates
+are nonzero and pairwise nonproportional as forms.
+\item One can set a single variable to zero. At each incident
+three-term row the other two entries are then proportional. Optionally
+one can prescribe a ratio as above at one further three-term row not
+incident to the zero. These impose one independent condition
+each for the zero and the optional prescription. The same
+conclusion on the remaining forms holds, after dropping the
+zero and making all prescribed identifications.
+\item In the regular case one can impose the single relation
+$X_-=cX_+$ for any $c\ne0,1$. This has rank one, with the
+same conclusion after identifying the two forms.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+In the incidence graph use a node for each row, a node for
+each variable, and an edge for each nonzero incidence. We
+first record a local fact about the row space. Every relation
+on at most $16$ variables in the original system, before
+removing a row of length two, is a linear combination of at
+most $21$ rows. Indeed give the rows their multipliers in any
+expression of the relation. All multipliers agree along
+ordinary columns outside the support of the relation.
+In the original graph $G$ discard $e_X,e_Y,e'_Y$ and the ordinary
+edges in this support. On the large component the multipliers
+are equal, so by the zero row sum we may take them all zero
+there. At most $20$ old rows and the extra row remain.
+This argument also applies to a relation on the shortened
+system by using just one representative of each variable
+identified in shortening.
+
+Any union of stars of at most $30$ rows, with their incident
+variable nodes, is a forest. Indeed with $Y_*,Y_{**}$ omitted
+one just subdivides edges, inserting also the extra row
+on $e_X$. The four endpoints of $e_Y,e'_Y$ and $o$ are
+mutually at distance greater than $100$ in this graph by girth
+and the separation of the three edges. Reinstating the two
+variables, which have only $o$ as a common neighbour, gives
+no short cycle. Shortening each row of length two amounts to
+contracting its two edges, so the same forest assertion for
+at most $28$ rows holds after shortening. A short representation of a relation descends
+by the same identification, the short row itself vanishing.
+
+
+For a relation involving one or two of the remaining forms
+after prescriptions, move the prescription equations to
+the other side. Only the stars of at most four prescribed
+or zero-incident rows and at most two further variables
+are involved. Thus we may perform the test in the forest
+consisting of the at most $21$ representing rows together
+with these at most four rows. For a prescribed star merge
+its variable nodes using the given nonzero proportions.
+For a zero variable first remove its node and do the same
+with the remaining variables at each incident three-term row.
+An incident four-term row retains three neighbours. In item 3
+merge the two $X$ variables at $o$, leaving three terms there
+since $c\ne1$. This also preserves the forest property since
+the two merged nodes had the common neighbour $o$ and one
+retains only one edge to it. All remaining stars have degree
+at least three with nonzero entries.
+A nonempty combination on $k$ such stars has at least $k+2$
+leaf variables in its forest, all with nonzero coefficient.
+It cannot give a relation on at most two variables.
+
+This proves the assertion about forms. For the ranks,
+apply the assertion before making each prescription.
+A ratio consistent with the three-term equation is one
+linear condition on two nonproportional variables. The two
+can still be taken nonproportional at the second step since
+the next star has no two nodes already identified, by the
+same forest property. The zero condition has rank one by
+the initial assertion.
+\end{proof}
+
+We also use the equations over $\mathbb Z_p$. With $e_Y,e'_Y$
+removed, the ordinary edges including the two sections of
+$e_X$ connect all the rows. Indeed a cut of size at most two in $G$ would cut
+off a connected piece of at most $20$ vertices, a tree by
+girth, impossible with so few boundary edges. A spanning tree
+of the ordinary edges therefore solves the equations integrally
+in terms of the remaining variables, by successive removal
+of leaves and the zero row sum. In particular the solution
+space modulo $p$ is the full reduction of that over
+$\mathbb Z_p$, even at a short row. Any pair of coordinates
+independent modulo $p$ lifts with independent uniform digits
+under Haar measure on this linear space.

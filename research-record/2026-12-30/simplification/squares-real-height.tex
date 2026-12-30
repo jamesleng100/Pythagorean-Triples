@@ -1,0 +1,217 @@
+% Simplification worker, 2026-12-30 05:31 UTC.
+\section{Real translations over the Archimedean height}
+\label{sec:sqrealheight}
+
+The analogue of Proposition~\ref{prop:sqprimeheight} over
+the real place admits an additional mechanism for recurrence.
+A large real displacement can remove a Fourier term by
+oscillation in the height coordinate. We give a criterion which
+only tests the translations on a predetermined sparse set of
+primes. The translations on each of its successive blocks can
+have arbitrarily large common offsets.
+
+Use $L_+$ from Section~\ref{sec:apbrun}. We first refine
+the choice of auxiliary blocks in that section. For ratios
+$s=A/C$ and $t=B/C$ write
+\[
+            \delta=s^2-1=1-t^2
+              =\frac{4r(1-r^2)}{(1+r^2)^2},\qquad r=n/m .
+\]
+\begin{lemma}\label{lem:sqrealblocks}
+The blocks $S_j$ of Proposition~\ref{prop:apbrun} for
+$L=L_+$ can be chosen with the following extra property.
+For each fixed finite list of prescriptions and each
+positive integer $l$, for all sufficiently large $j$ each
+prescription has $l$ realizations in that block, all with
+$0<r<1/j$, whose positive values of $\delta$ are separated
+pairwise by a factor at least two.
+\end{lemma}
+\begin{proof}
+For a fixed prescription use the fixed auxiliary parameters,
+including the integer denoted by $t$ in the lower sieve of
+Proposition~\ref{prop:apbrun}. If $v$ denotes the free
+integer there, then $r\sim 2t/v$, so $\delta\sim8t/v$.
+In the construction of the $j$th block repeat that sieve
+for the first $j$ prescriptions, on each of the intervals
+\[
+            8^a N<v\le 2\cdot8^a N,\qquad 0\le a<j .
+\]
+The estimates hold for all sufficiently large $N$ at each
+of these finitely many choices. The separation now follows
+from the asymptotics. All auxiliary primes exceed $N^\theta$
+and their product in each realization is at most $N^{D+1}$
+for sufficiently large $N$, since $j$ is fixed. Thus the
+same absolute bounds work. Include all these primes in
+$S_j$. For the counting constraint on the whole set,
+choose $N$ so large that the given counting majorant
+at $N^\theta$ exceeds the number of earlier primes
+plus $B_0 j^2+j$. After adjoining up to $j$ extra primes
+this still meets the constraint.
+\end{proof}
+
+Fix these blocks, a positive integer $d$, and any additive
+homomorphism $g:D\to\mathbb R^d$. Use the following hypothesis
+for some $c\in\mathbb R^d$ and $K_0<\infty$:
+\begin{equation}\label{eq:sqrealcover}
+ \begin{gathered}
+  h(q)=g(q)-c\log q,\qquad
+  h(S_j)\text{ is covered by }K_0\text{ unit balls}\\
+  \text{on each of infinitely many blocks }S_j .
+ \end{gathered}
+\end{equation}
+The centres may vary with the block. There is no bound on
+their sizes.
+
+\begin{lemma}\label{lem:sqrealdrift}
+Under \eqref{eq:sqrealcover}, given any countable set of
+real linear functionals $\lambda$ on $\mathbb R^d$ there
+are samples with $0<r<1/4$, $r\to0$, all prime factors of
+$ABC$ in $L_+$, such that
+\[
+ \lambda\big(s^2g(s)+t^2g(t)\big)
+ \begin{cases}
+   \longrightarrow0
+       &\text{if $\lambda h$ vanishes on $L_+$},\\
+   \longrightarrow\infty\text{ in absolute value}
+       &\text{otherwise}.
+ \end{cases}
+\]
+\end{lemma}
+\begin{proof}
+The logarithmic term always tends to zero. The first
+alternative for $h$ holds identically. It suffices to handle
+a fixed finite set $\Lambda$ of functionals in the second
+case with a prescribed lower bound $M\ge1$ for the absolute
+values. We may require $j$ arbitrarily large. An empty
+$\Lambda$ needs only the trivial prescription.
+
+Choose an integer $a$ supported on $L_+$ with
+$\lambda h(a)\ne0$ for all $\lambda\in\Lambda$. Indeed,
+choose primes $p_1,\ldots,p_k$ witnessing nonvanishing
+for every functional on the list, and take
+$a=\prod_i p_i^{b^i}$ for a positive integer $b$ avoiding
+finitely many polynomial roots. Use prescriptions
+\[
+                   (d_1,d_2,d_3)=(a^{J n},1,1),
+                             \qquad 1\le n\le N_0 ,
+\]
+where $J$ and $N_0$ will be fixed before taking the block.
+Here $n$ indexes prescriptions only.
+
+For a realization $(A,B,C)=(a^{Jn}u_1,u_2,u_3)$ let $z_i$
+be the sum with multiplicity of the chosen centres for the
+prime factors of $u_i$. There are at most $K_1$ triples
+of possible sums throughout the block, where $K_1$ depends
+only on $B_0,K_0$. Each $\|h(u_i)-z_i\|\le B_0$.
+Consequently
+\[
+ \lambda\big(s^2h(s)+t^2h(t)\big)=U+\delta W+E ,
+\]
+where
+\[
+ \begin{aligned}
+ U &=\lambda(Jn h(a)+z_1+z_2-2z_3),\\
+ W &=\lambda(Jn h(a)+z_1-z_2),\qquad
+             |E|\le4B_0\|\lambda\|.
+ \end{aligned}
+\]
+Put $M_1=M+4B_0\max_{\lambda\in\Lambda}\|\lambda\|$.
+Choose $J$ so that $J|\lambda h(a)|>8M_1$ for every
+$\lambda\in\Lambda$. Choose both $N_0$ and the number
+$l$ of separated scales to exceed $K_1|\Lambda|$.
+Apply Lemma~\ref{lem:sqrealblocks} and
+\eqref{eq:sqrealcover} in a common sufficiently late block.
+
+For each functional and each possible triple of centres,
+at most one $n$ has $|U|\le4M_1$. Choose $n$ avoiding
+all those exceptions. For this $n$, again for each
+functional and each possible triple, at most one of the
+$l$ scales can have $|U+\delta W|\le M_1$. Indeed at
+such a scale $|\delta W|$ is between $|U|-M_1$ and
+$|U|+M_1$, whose ratio is less than two. Choose a scale
+avoiding all these exceptions. This proves the required
+bound, independently of how the actual centres depend on
+the prescription and the scale. Diagonal selection gives
+the assertion.
+\end{proof}
+
+Put $U=\mathbb R/\mathbb Z$ with representatives $0\le u<1$,
+$L=\widehat{\mathbb Q}$, and $K=(L^d)^{\mathbb Z}$.
+Write $\iota_\infty:\mathbb R\to L$ for the map
+$e_a(\iota_\infty(y))=e(ay)$, also used coordinatewise.
+With independent Haar coordinates $u,x$ consider the action
+\begin{equation}\label{eq:sqrealaction}
+ \begin{aligned}
+ b_q(u)&=\lfloor u+\log q\rfloor,\qquad T_qu=\{u+\log q\},\\
+ x'_j&=q^2 x_{j+b_q(u)}
+           +\iota_\infty\big(e^{2(T_qu-j)}g(q)\big).
+ \end{aligned}
+\end{equation}
+Indeed $q^2 e^{2(u-j-b_q(u))}=e^{2(T_qu-j)}$,
+so the homomorphism rule for $g$ gives composition.
+All affine maps here preserve Haar probability on $K$.
+The normalized action is the suspension of the shift
+by $\log q$ and its spectrum is carried by the Archimedean
+characters. To see this, replacing $\log q$ by a real
+time gives a strongly continuous action on $L^2$ by
+testing finite products of coordinate characters and
+continuous base functions. Apply the spectral theorem
+for the real action. On each orbit of single-coordinate
+labels the height in \eqref{eq:sqnormalizedheight} is $u-j$.
+
+\begin{theorem}\label{thm:sqrealheight}
+For the action \eqref{eq:sqrealaction} under
+\eqref{eq:sqrealcover}, every event of positive measure
+has triple recurrence for progressions of squares, with
+$0<r<1/4$ arbitrarily small and all prime factors of
+$ABC$ in $L_+$.
+\end{theorem}
+\begin{proof}
+Use the rational space $V=\bigoplus_{j\in\mathbb Z}\mathbb Q^d$
+of characters of $K$. For $v\in V$ define
+\[
+         \lambda_v(y)=\sum_j e^{-2j}v_j\cdot y,
+        \qquad W=\{v:\lambda_v h(p)=0\text{ for all }p\in L_+\}.
+\]
+Take the sequence of Lemma~\ref{lem:sqrealdrift} for these
+countably many functionals. At times $s,t,1$ the three base
+points approach one another, and outside a set of measure
+tending to zero the shifts $b_s,b_t$ vanish. For each fixed
+triple of characters, Haar integration in $x$ requires
+\[
+                 s^2v_1+t^2v_2+v_3=0.
+\]
+Since $s^2=1+\delta$, $t^2=1-\delta$ and $\delta\to0$
+through positive values, the surviving triples are
+$(v,v,-2v)$. Their phase is
+\[
+           e\big(e^{2u}\lambda_v(s^2g(s)+t^2g(t))\big).
+\]
+For $v\in W$ this tends to one. For every other $v$ it
+tends weakly to zero on $U$, by the change of variable
+$w=e^{2u}$ and the Riemann--Lebesgue lemma.
+
+Thus the limiting law at the three times is
+\[
+                  (u,x+y),\qquad (u,x-y+z),\qquad (u,x),
+\]
+where $y$ is Haar on $K$, $z$ is Haar on the annihilator
+$W^\perp\subset K$, and all four variables $u,x,y,z$
+are independent. This follows first for character tests
+times continuous base functions, then for bounded measurable
+tests by approximation and the fixed marginals. The law
+gives positive triple mass to every event of positive
+measure. Indeed the intersection integral over $u,x$ is
+continuous in $y,z$ at zero by translation continuity
+in $L^1$, and is positive there. Every neighbourhood of
+zero has positive probability under the indicated Haar
+laws. This proves the theorem.
+\end{proof}
+
+The hypothesis allows, for instance, arbitrary real
+translations off the sparse auxiliary set and bounded
+$g(p)-c\log p$ on that set. It also allows quite different
+growth rates on the blocks. The separation of scales in
+Lemma~\ref{lem:sqrealblocks} is used precisely to handle
+large displacements for which replacing $s^2,t^2$ by one
+in the phase might incur an unbounded error.

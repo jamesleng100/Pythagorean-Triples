@@ -1,0 +1,191 @@
+\section{Coupling the local slopes on a positive set}
+\label{sec:scalarcoupling}
+
+Let $\Theta$ have law $\mu_\Theta$, the independent product
+of the real and prime slopes in Section~\ref{sec:scalarlocal}.
+For each old vertex we want the slope to belong to the same
+measurable subset $F\subset\Theta$ of positive measure. We can
+also require the ratio $q=a/b$ to act nearly trivially on a
+prescribed finite list of vectors whose spectral measures are
+carried by countably many cosets of $\mathscr P$.
+
+\begin{lemma}\label{lem:graphprimes}
+Fix $\epsilon>0$ and a finite list of vectors of a unitary
+$D$-representation $R$ as above. There are constants $P_0,M_0$
+such that for any $P\ge P_0$, any multiple $M$ of $M_0$ supported
+at primes up to $P$ and divisible by all of them, and any
+$\delta>0$, there is a finitely supported law of
+pairs of distinct primes $a,b>P$, both $1$ modulo $M$,
+satisfying
+\begin{align}
+  |a/b-1|&<\delta,\qquad
+      \|R_{a/b}v-v\|<\epsilon \quad\text{on the list},\label{eq:graphprimes}\\
+  \sum_{p>P,\ p\,\mid\, a^2-b^2}\frac1p&\le 1,\qquad
+       \Pr(a=p)+\Pr(b=p)\ll 1/p\quad\text{for each prime }p .
+                                                     \label{eq:graphprimelaw}
+\end{align}
+The last constant is absolute.
+\end{lemma}
+
+\begin{proof}
+Outside a set of arbitrarily small mass for the sum of
+the vector measures, the spectral characters can be written
+$\gamma\chi$ with $\gamma$ in a fixed finite list and
+$\chi\in\mathscr P$ with bounded real exponent, bounded
+conductor and bounded weighted sum of squared residual
+angles. Use countable exhaustion. Take $M_0$ a multiple of
+the conductors. By integration of the bounded square sum
+we may discard primes of finite reciprocal sum so that
+at each remaining prime the integrated squared residual
+angle on this part is as small as desired. Partition the
+remaining primes into a fixed number $J$ of classes
+according to small arcs for the finitely many $\gamma(p)$.
+For two primes $1\bmod M$ from one class with $a/b$ close
+enough to one the vector conclusion follows by the spectral
+theorem. All thresholds here, including $J$, are chosen
+before $P,M,\delta$.
+
+Use disjoint consecutive intervals $[X,(1+c)X)$ with
+$0<c<1$ fixed small enough for both required real bounds.
+In all sufficiently large such intervals there are
+$\sim cX/(\phi(M)\log X)$ primes $1\bmod M$ by the prime
+number theorem in fixed progressions. Retain the intervals
+where at least half remain after discarding primes, and
+in each take a largest of the $J$ classes among those
+remaining. The resulting sets of primes $B_X$ have divergent
+total reciprocal sum. Indeed the discarded primes have finite
+reciprocal sum, the interval endpoints have ratio at most two,
+and the whole progression has divergent reciprocal sum.
+
+Within one retained interval draw two uniform primes from
+$B_X$ with replacement. For $P<p\le X^{1/2}$ the probability
+of $a\equiv\pm b\bmod p$ is $O(J/p)$ uniformly in the first
+choice. Indeed the Brun--Titchmarsh inequality
+\href{https://www.cambridge.org/core/journals/mathematika/article/abs/large-sieve/2B0269C6D6662EED351C6C06AA8D62ED}{of Montgomery and Vaughan,
+Theorem 2} gives an upper bound
+$2cX/(\phi(Mp)\log(cX/(Mp)))$ for each admissible class
+in the interval, up to harmless endpoints. Take $X$ large
+in terms of $c,M$ and use the lower bound for $|B_X|$.
+Thus the expected reciprocal sum on this range is
+$O(J/P)$. For $a\ne b$ the larger prime divisors cost
+$O(X^{-1/2})$ by the size of $a^2-b^2$. Choosing $P_0$
+large and then the intervals sufficiently far out ensures
+that distinctness and the sum bound hold together with
+probability at least $1/2$. Condition on this success.
+Mix a finite number of the intervals with weights proportional
+to $|B_X|/X$ and sum of unnormalized weights at least one.
+Each marginal now assigns $O(1/p)$ to each prime, with an
+absolute constant.
+\end{proof}
+
+
+\begin{theorem}\label{thm:graphcouple}
+For a graph as in Section~\ref{sec:scalargraphs}, any
+$\mu_\Theta(F)>0$ and any finite list and tolerance as in
+Lemma~\ref{lem:graphprimes}, one can choose fixed $a,b$
+with the vector conclusion of \eqref{eq:graphprimes} and
+a probability on the solutions at all places such that
+\begin{enumerate}
+\item every real edge value is positive, all local values
+are nonzero and $u_v\in F$ at every old vertex almost
+surely, with individual slope laws absolutely continuous
+relative to $\mu_\Theta$,
+\item if $\rho$ is the law of the output ratio $h$ in
+$\mathcal C$ then $\rho*\rho*\rho\ll m_0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let $\eta>0$ be small in terms of the graph. Take $P$ large,
+in particular above $P_0$ and the threshold for the local
+construction. There is a cylinder $B$ restricting the real
+variable to an interval compactly inside $(0,1)$ and the
+variables up to $P$ to individual balls, with
+$\Pr(F\mid B)>1-\eta$. This follows from increasing finite
+partitions generating the slope space. We can take the balls
+inside finite charts avoiding poles and zeros of $s,t$
+and critical points of $t^2/s^2$, by countable subdivision
+away from these null sets.
+
+First prescribe the laws inside this cylinder. Write $q=a/b$
+and absorb $b$ in both special roots so their two multipliers
+are $q,1$. Work at each of these finitely many places with
+one slope $u$ distributed conditionally in the specified
+interval or ball. At $q=1$ take all the roots of the three
+types to be $s(u),t(u),1$ respectively. The following
+construction works for $q$ sufficiently close to one at
+each of the places. In the spanning tree solution fix the
+non-tree values and the two special squared variables as
+at $q=1$. Thus every squared entry is its original value
+plus a fixed multiple of $(q^2-1)t(u)^2$, by linearity.
+Use the branches of the square roots close to the original
+ones. This gives positive roots at the real place. By
+\eqref{eq:graphout}
+\[
+   h^2=1+\frac{2(q^2-1)t(u)^2}
+                    {s(u)^2+c_0(q^2-1)t(u)^2}
+\]
+for a fixed integer $c_0$. Thus the ratio has absolutely
+continuous law when $q\ne1$, by the local inverse theorem.
+
+
+Every resulting slope map is analytically close to the
+identity. At a finite place it preserves normalized measure
+on its ball. Indeed the displacement from the identity maps
+into the ball of differences and has Lipschitz constant
+less than one, by the local power series with parameter
+$q$ on sufficiently small balls. Equivalently, the rational
+maps and square-root branches used above have differences
+from their $q=1$ values with Lipschitz constants $O(|q-1|_p)$
+on this compact set, by subdivision into finitely many
+balls of convergence. The displacement criterion gives a
+bijective isometry by contraction. At the real place take
+the input uniform on the middle half of the interval. The
+maps send it inside the interval with derivative at least
+$1/2$, hence have density at most four relative to the
+specified conditional law.
+
+Choose $M$ sufficiently divisible and $\delta$ sufficiently
+small, and take the prime mixture of Lemma~\ref{lem:graphprimes}
+to ensure all these requirements. Independently at the
+remaining primes use Lemma~\ref{lem:graphlocalprob} for each
+fixed pair $a,b$. We claim that the marginal of any fixed
+old vertex after this mixing has bounded $L^2$ density
+relative to $\mu_\Theta(\cdot\mid B)$, by a constant depending
+only on the graph.
+
+For a fixed pair, the product of the squared $L^2$ norms of
+the local densities, omitting a possible exceptional prime
+with multiplier $p$ at that vertex, is bounded uniformly by
+\[
+          C_G\exp\left(C_G\sum_{p>P}p^{-2}
+                      +C_G\sum_{p>P,\ p\mid a^2-b^2}p^{-1}\right)
+                         \ll_G1
+\]
+by \eqref{eq:graphprimelaw}. Thus the densities exist by
+the finite-product martingale argument. At every prime
+other than that possible exception they are locally
+$O_G(1)$ as well. Take two independent choices of the pair
+of primes and integrate the product of their marginal
+densities. The bound is $O_G(1)$ if the exceptions are
+different or missing, by Cauchy--Schwarz off the exceptional
+places and the local supremum bound on the other density
+at an exception. If both exceptions are the same prime $p$
+the bound becomes $O_G(p)$. Its effect is bounded since
+for the law $w_p$ of the exception we have
+\[
+                 \sum_p p w_p^2\ll\sum_p w_p\le 1
+\]
+up to an absolute factor. This proves the claim.
+
+
+By Cauchy--Schwarz the probability that some old vertex
+misses $F$ is $O_G(\sqrt\eta)$. Choose $\eta$ small enough
+and keep one fixed prime pair with positive probability
+of complete success. Condition its law on success.
+The individual absolute continuities persist. Before
+conditioning, the output satisfied the convolution conclusion
+by Lemma~\ref{lem:graphac}, and this conclusion passes to an
+absolutely continuous change of law. This proves the theorem.
+\end{proof}
+
