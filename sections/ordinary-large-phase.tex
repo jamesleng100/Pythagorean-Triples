@@ -1,0 +1,209 @@
+\section{Three fixed phases from a large correlation}
+\label{sec:ordinarylargephase}
+
+The preceding sections give criteria for each individual
+input. We now find one triple of phases with simultaneous
+coefficient bounds and an exact relation at a positive
+proportion of the sampled times. This result is on the
+common extension of the original system.
+
+Use $P_1=2mn,\ P_2=m^2-n^2,\ P_3=m^2+n^2$ for $1\le n<m\le N$
+with uniform average $\mathbb E_N$. Write $M(X\mid B)$ for the relative
+pair estimates of Section~\ref{sec:tower}. For any action on a standard
+probability space one can take its stationary base
+$B=\mathsf C(X\mid{\bf0})$. Use the common extension
+$Y\mid U$ of Theorem~\ref{thm:universalpower}, with base law $\nu$,
+fibre laws $\eta_u$ and order-two groups $\mathcal L_{2,u}$ of fibre
+phases modulo constants. A phase $F$ on $Y$ passes the quadratic
+test if for each $\epsilon>0$ there is a finite fixed list of
+phases $G_j$ on $Y$ such that, for $r=P_1/P_2=a/d$ in lowest terms,
+\[
+ \limsup_N \mathbb E_N\nu\{u:\ [(T_r F)^{d^2}]_u
+                   \ne [G_j^{a^2}]_u\ \text{for every }j\}<\epsilon .
+\]
+Square brackets denote equality of classes modulo constants on
+the indicated fibre. By Theorem~\ref{thm:powercriterion} this is equivalent to
+$[F]_u\in\mathcal L_{2,u}$ almost surely.
+
+\begin{theorem}\label{thm:largephase}
+Let $M(X\mid B)$ and $|f_i|\le1$. Put
+\[
+  D_{m,n}=\mathbb E\left(\prod_iT_{P_i}f_i\,\middle|\,B\right)
+          -\prod_i T_{P_i}\mathbb E(f_i\mid B),\qquad
+  \delta=\limsup_N\left(\mathbb E_N\|D_{m,n}\|_2^2\right)^{1/2}.
+\]
+Suppose $\delta>0$. Then $\delta\le1$. The following statements
+hold on the same extension $Y\mid U$.
+\begin{enumerate}
+\item For each $i$ there is a passing phase $F$ with
+\[
+ \int\left|\mathbb E\big((f_i-\mathbb E(f_i\mid B))\overline F\mid U\big)
+      \right|^2\,d\nu\ \ge\ \delta^2 .
+\]
+It can be oriented so the global correlation with the centred
+test is real and at least $\delta^2$.
+\item There are \emph{three fixed} passing phases $F_i$, nonconstant
+on the fibres over measurable sets $E_i\subset U$ and equal to one
+off them, such that
+\[
+  \int f_i\,\overline{F_i}\,d\eta_u\ \ge\ \sqrt2\,\delta/3
+                   \qquad (u\in E_i)
+\]
+with real coefficients, and
+\begin{equation}\label{eq:largephasemain}
+  \limsup_N\mathbb E_N\nu\left\{u:\ T_{P_i}u\in E_i\ (1\le i\le3),
+    \quad\left[\prod_iT_{P_i}F_i\right]_u=0\right\}
+      \ \ge\ \delta^4 .
+\end{equation}
+Here $0$ is the constant class in additive notation. In particular
+each $E_i$ has measure at least $\delta^4$. At each $u$ the
+choices come from at most $9/(2\delta^2)$ nonconstant lines for
+each slot.
+\end{enumerate}
+The choices in the two assertions can differ.
+\end{theorem}
+
+\begin{proof}
+For each label $l\in\mathcal L_{2,u}$ choose a measurable unit
+representative $\chi_{u,l}$, taking the constant $1$ at $0$.
+Put
+\[
+  a_i(u,l)=\int f_i\overline{\chi_{u,l}}\,d\eta_u .
+\]
+These are also the coefficients of the canonical projections
+$f_i^+=\mathbb E(f_i\mid Z_2(X\mid B))$ because these projections equal
+the conditional expectations on the power factor upstairs. The
+constant coefficient is $\mathbb E(f_i\mid B)$, and
+$\sum_l |a_i(u,l)|^2\le1$.
+
+At a sample $(m,n,u)$ set $u_i=T_{P_i}u$. Write $v_i$ for
+the pullback of $l_i\in\mathcal L_{2,u_i}$ to $\mathcal L_{2,u}$ by $P_i$.
+Let $\mathcal A$ be the set of triples of nonzero labels with
+\begin{equation}\label{eq:largephasealign}
+   P_1^{-2}v_1=P_2^{-2}v_2=-P_3^{-2}v_3
+                                  \quad\text{in }\mathcal L_{2,u}\otimes\mathbb Q .
+\end{equation}
+The groups are torsion-free. Consequently each label in one slot
+determines the other two in $\mathcal A$. Every such triple
+also has constant product on the fibre by $P_1^2+P_2^2=P_3^2$.
+Denote that constant for the chosen representatives by
+$c(l_1,l_2,l_3)$. Write
+\[
+  A_{m,n}(u)=\sum_{\mathcal A}
+                  c(l_1,l_2,l_3)\prod_i a_i(u_i,l_i).
+\]
+This is an absolutely convergent sum of modulus at most one,
+by Bessel and uniqueness in each slot.
+
+We verify that
+\begin{equation}\label{eq:largephaseapprox}
+          \lim_N\mathbb E_N\|D_{m,n}-A_{m,n}\|_{L^2(U)}^2=0 .
+\end{equation}
+Theorem~\ref{thm:ordinarycharacteristic} allows all three
+$f_i$ to be replaced by $f_i^+$. Their conditional product over
+$U$ is the pullback of that over $B$ by preservation of the
+conditional law of $X$. Truncate the three Fourier expansions
+of $f_i^+$ to fixed finite initial segments, including the
+constants. These partial sums are bounded. For every error
+tolerance approximate first one test, with the other two
+bounded by one, then the second with the first truncation
+fixed, then the third with the previous two fixed. Conditional
+contraction and invariance give this product approximation in
+$L^2$ uniformly over $m,n$.
+
+In the finite sums the conditional integral is zero unless the
+labels sum to zero after pullback, by the conditional Haar law.
+Theorem~\ref{thm:partialdivision} applies to the label groups with
+trivial ambiguity. Indeed the leg escape assertion follows from
+the relative pair estimate for partial centred characters.
+Every section is in the tight subgroup by Theorem~\ref{thm:powercriterion},
+or by maximality and tightness of the entire normalized
+rationalization. Hence outside probability tending to zero
+every relation among the finite lists is aligned as in
+\eqref{eq:largephasealign}, or consists of three constant labels. For the
+fixed truncations the cost of the exceptional set tends to
+zero in mean square. The all-constant term cancels exactly.
+Finally the part of the absolute sum omitted by truncating
+one slot $i$ is bounded by
+\[
+   \left(\sum_{l\text{ omitted at }u_i}|a_i(u_i,l)|^2\right)^{1/2}
+\]
+by uniqueness, Cauchy--Schwarz and Bessel. Its norm tends to
+zero uniformly by the fixed marginal at $u_i$. These estimates
+prove \eqref{eq:largephaseapprox}.
+
+It follows that $\delta\le1$. For any slot $i$ one has
+\[
+ |A_{m,n}(u)|\le\sup_{l\ne0}|a_i(u_i,l)|
+\]
+by bounding this coefficient by its supremum and summing
+over the other two slots by Cauchy--Schwarz. The squared
+integral of this supremum is therefore at least $\delta^2$.
+By square summability a positive supremum is attained. Choose
+the first maximizing index measurably and orient its phase to
+make the coefficient nonnegative. Continue by one where the
+supremum is zero, including on empty lists. This phase passes
+the test by Theorem~\ref{thm:powercriterion}. Since the coefficient is at
+most one, its first moment dominates its second moment.
+This proves the first assertion.
+
+For the second assertion put $\epsilon=\sqrt2\,\delta/3$.
+For each triple in $\mathcal A$ put $x_i=|a_i(u_i,l_i)|$ and
+\[
+       w=x_1x_2x_3,\qquad t=(x_1^2+x_2^2+x_3^2)/3 .
+\]
+Then $\sum_{\mathcal A}t\le1$ by uniqueness. Let $\mathcal H$
+be the subset of $\mathcal A$ where all three $x_i$ are at
+least $\epsilon$ and set
+\[
+         T=\sum_{\mathcal H}t,\qquad S=\sum_{\mathcal H}w^2 .
+\]
+On the complement of $\mathcal H$, one has
+$w\le(3\epsilon/2)t=\delta t/\sqrt2$, by using the smallest
+factor and the arithmetic-geometric mean inequality on the
+other two. On $\mathcal H$, we have $w^{2/3}\le t$, so
+H\"older gives
+\[
+       \sum_{\mathcal H}w
+          \le\left(\sum_{\mathcal H}w^{2/3}\right)^{3/4}
+                         \left(\sum_{\mathcal H}w^2\right)^{1/4}
+          \le T^{3/4} S^{1/4}.
+\]
+
+Consequently
+\begin{align*}
+ |A_{m,n}(u)|^2
+ &\le \left(\frac{\delta}{\sqrt2}(1-T)
+                                     +T^{3/4}S^{1/4}\right)^2 \\
+ &\le \tfrac12\delta^2(1-T)+\sqrt{TS}
+ \ \le\ \tfrac12\delta^2+\frac{S}{2\delta^2}.
+\end{align*}
+In the second inequality use Cauchy--Schwarz with the unit
+vector $(\sqrt{1-T},\sqrt T)$. Integrating and taking a
+limit superior, \eqref{eq:largephaseapprox} gives
+\[
+              \limsup_N\mathbb E_N\int S\,d\nu\ \ge\ \delta^4 .
+\]
+
+Choose one independent uniform seed $\omega_i\in[0,1)$ for
+each slot, fixed across \emph{all} inputs, times and scales.
+At each fibre $u$ allot consecutive intervals of lengths
+$|a_i(u,l)|^2$ in that slot to the nonzero labels with
+$|a_i(u,l)|\ge\epsilon$, in their measurable order.
+Bessel ensures these intervals fit in $[0,1)$ and that
+there are at most $\epsilon^{-2}$ labels. If the seed lies
+in such an interval, put $u\in E_i$ and take the indicated
+phase, oriented to give coefficient $|a_i(u,l)|$. Otherwise
+put $u\notin E_i$ and use the constant phase. These are
+measurable choices and the resulting phases pass the quadratic
+test for every seed.
+
+For each sample the probability over the three seeds of
+selecting a triple in $\mathcal H$ is exactly $S$. A selected
+triple there satisfies the event in \eqref{eq:largephasemain}, since
+the extra orientations are base constants. The reverse
+Fatou inequality gives a deterministic choice of the three
+seeds for which the upper probability in \eqref{eq:largephasemain}
+is at least $\delta^4$. Invariance of the input marginals
+gives the final measure bounds.
+\end{proof}

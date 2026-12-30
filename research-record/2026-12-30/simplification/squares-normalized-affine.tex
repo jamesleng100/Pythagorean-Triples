@@ -1,0 +1,274 @@
+% Simplification worker, 2026-12-30 05:04 UTC.
+% Suggested location after squares-normalized.tex.
+\section{Affine translations on moving labels}
+\label{sec:sqnormalizedaffine}
+
+We relax the power assumption on the labels of $W$ in
+Theorem~\ref{thm:sqnormalized}. The condition below also
+applies with $P$ the identity, in which case all the
+translations of the original affine action are allowed.
+As before let $L=\widehat{\mathbb Q}$.
+
+\begin{theorem}\label{thm:sqnormalizedaffine}
+In Theorem~\ref{thm:sqnormalized} one may replace hypothesis
+2 by the following condition. For each fixed $w\in W$ there
+exist probability laws $\lambda_j$ on $D$, allowed to depend
+on $w$, with
+\begin{align}
+ \mathbb E_{\lambda_j}\nu\{u:R'_q(u)w\ne w\}&\to0,
+                    \label{eq:sqnormalizedlabel}\\
+ \mathbb E_{\lambda_j}e_{q^2}(z)&\to0\qquad
+                         (z\in L\setminus\{0\}).
+                    \label{eq:sqnormalizedweyl}
+\end{align}
+In particular, for $P$ the identity this holds under the
+following spectral condition on the normalized system $S^0$.
+For each $v\in V$, write $\sigma_v$ for the spectral measure
+of $(u,x)\mapsto e_v(x)$ and $\tau(\xi)$ for the exponent
+in \eqref{sqan:pret} on $S$. Suppose that under $\sigma_v$
+the exponent $\tau(\xi)$ and each individual value $\xi(p)$,
+$p$ prime, have countable essential ranges. No joint
+countability of the prime values is required.
+\end{theorem}
+
+We first prove the implication from
+\eqref{eq:sqnormalizedlabel}--\eqref{eq:sqnormalizedweyl}.
+The spectral condition will follow from a more general
+sufficient condition below.
+
+\subsection{Homogeneous laws with exceptional sets}
+
+Keep the normalized vertex joining $\sigma$ of the preceding
+section, including the rigidity sequence $r_l$. Write $a$
+for a sample of this joining or of any of its marginals
+on finitely many vertices and $\mathcal S_q$ for its
+action. For fixed $w$ and $q$ call a point good if
+$R'_q(u_i)w=w$ at every vertex in use. The probability of
+the complement tends to zero in $\lambda_j$-mean and along
+$r_l$. For the latter assertion, take $v$ with $Pv=w$ and
+use
+\[
+   \nu\{R'_{r_l}(u)w\ne w\}
+       \le \nu\{R_{r_l}(u)v\ne v\}
+       =\tfrac12\|S^0_{r_l} e_v-e_v\|_2^2.
+\]
+
+\begin{lemma}\label{lem:sqnormalizedhomogeneous}
+Suppose a conditional law $\kappa_a$ on $L$ satisfies
+\[
+               \kappa_{\mathcal S_q a}=(q^2)_*\kappa_a
+\]
+for almost every point good for $q$, for each $q$. Then almost
+every $\kappa_a$ is a convex combination of Haar measure and
+the point mass at 0.
+\end{lemma}
+\begin{proof}
+Draw $z$ with law $\kappa_a$. For any nonzero rational $b$,
+invariance of the base and \eqref{eq:sqnormalizedlabel} give
+\[
+ \mathbb E e_b(z)
+    =\lim_j \mathbb E_z\mathbb E_{\lambda_j} e_{q^2}(bz)
+    =\Pr\{z=0\}.
+\]
+The last step uses \eqref{eq:sqnormalizedweyl}, since
+multiplication by $b$ is invertible on $L$. Thus the marginal
+law is the asserted mixture by Fourier uniqueness. For a
+bounded function $h$ on the joining, invariance at $r_l$,
+the good-point assertion and rigidity give
+\[
+          \mathbb E h(a)e_b(z)
+             =\lim_l\mathbb E h(a)e_{b r_l^2}(z)
+             =\mathbb E h(a){\bf1}_{z=0}.
+\]
+Indeed on the part with Haar law the distinct characters in
+this last sequence are orthogonal. Testing all $b$ gives the
+conditional conclusion.
+\end{proof}
+
+\begin{proof}[Proof of the recurrence assertion in
+Theorem~\ref{thm:sqnormalizedaffine}]
+The proof through \eqref{eq:sqnormalizednegative} used only
+hypothesis 1 of the affine statement. For the selected $w$
+consider the conditional law of $\pi_w(y_1+y_2-2y_3)$ on
+the edge $i<j$ given its two normalized vertices. At points
+good for $q$ it transforms by $q^2$ with translation
+\[
+                   2\pi_w(b(q,u_j))-2\pi_w(b(q,u_i)).
+\]
+Subtract two conditionally independent copies and apply
+Lemma~\ref{lem:sqnormalizedhomogeneous}. The law has an atom
+exactly when its first Fourier coefficient is nonzero, and
+there is at most one atom since the difference has no
+nonzero atom. On good points, existence of the atom is
+preserved by the transformation and the atom transforms by
+the displayed affine law. Subtract this atom where it exists,
+using the point mass at zero elsewhere. The resulting law
+satisfies the lemma again, so the nonzero coefficient is a
+positive multiple of $e_1$ at the atom.
+
+For each triangle use the alternating sum of its three atoms
+where all exist and set it to zero elsewhere. The resulting
+deterministic function on the three normalized vertices
+transforms homogeneously on good points, since the three
+translations cancel. Lemma~\ref{lem:sqnormalizedhomogeneous}
+forces this function to vanish. The same
+Ramsey argument as in Theorem~\ref{thm:sqnormalized} now
+proves recurrence.
+\end{proof}
+
+\subsection{Producing the probability laws}
+
+Here is the elementary inverse estimate for polynomial sums
+that we will use. We write $e(t)=\exp(2\pi i t)$ and denote
+distance to the nearest integer by $\|\cdot\|_{\mathbb R/\mathbb Z}$.
+
+\begin{lemma}\label{lem:sqnormalizedweylinverse}
+Given $\delta>0$ and $k\ge1$ there is $C=C(k,\delta)$ such
+that if a real polynomial $P$ of degree at most $k$ with
+degree-$k$ coefficient $\alpha$ satisfies
+\[
+           \left|N^{-1}\sum_{n=1}^N e(P(n))\right|\ge\delta,
+\]
+then some $1\le h\le C$ has
+$\|h\alpha\|_{\mathbb R/\mathbb Z}\le C/N^k$.
+\end{lemma}
+\begin{proof}
+For $k=1$ use the geometric sum. For the induction step,
+expanding the squared sum gives $\gg_\delta N$ shifts
+$1\le t<N$ where the sum of $e(P(n+t)-P(n))$ for
+$1\le n\le N-t$ has modulus $\gg_\delta N$, when $N$ is
+large. Apply induction and fix one of the bounded
+multipliers on a positive fraction of these shifts. Thus
+$\|t\beta\|_{\mathbb R/\mathbb Z}\ll N^{1-k}$ for
+$\gg N$ distinct $t$, with $\beta$ a bounded positive
+integer multiple of $k\alpha$. Constants may depend on
+$k,\delta$. Two such $t$ differ by a bounded $d>0$, so
+$d\beta=l+\gamma$ with $l\in\mathbb Z$ and
+$|\gamma|\ll N^{1-k}$. For all the good $t$,
+$t\gamma$ is within $O(N^{1-k})$ of an integer from a
+bounded set, since $k\ge2$. Two good $t$ at distance
+$\gg N$ therefore use the same integer. Subtraction gives
+$|\gamma|\ll N^{-k}$, as required. Bounded $N$ are covered
+by increasing the constant.
+\end{proof}
+
+\begin{proposition}\label{prop:sqnormalizedscalar}
+Fix $v\in V$ with $Pv=w$. Suppose there are positive integers
+$D_j$ and positive real numbers $H_j$ such that
+\begin{equation}\label{eq:sqnormalizedscalar}
+ (j!)^3\mid D_j,\qquad H_j/D_j\ge j^3,\qquad
+ \int|\xi(D_j)-H_j^{i\tau(\xi)}|^2\,d\sigma_v(\xi)
+                                  \longrightarrow0 .
+\end{equation}
+Then \eqref{eq:sqnormalizedlabel}--\eqref{eq:sqnormalizedweyl}
+hold for $w$.
+\end{proposition}
+\begin{proof}
+Write $Q(m,n)=m^2+2mn-n^2$, $M=j!$, and for fixed $j\ge5$
+use the box
+\[
+ \mathcal R_j(B)=\{(m,n)\in\mathbb Z^2:
+ B<m<(1+1/j)B,\quad 0<n<B/j,\quad
+ (m,n)\equiv(1,0)\pmod M\}.
+\]
+Draw $z,z'$ independently and uniformly from
+$\mathcal R_j(B\sqrt{H_j})$ and $\mathcal R_j(B)$.
+We will take $\lambda_j$ to be the law of
+\[
+                   q=\frac{Q(z)}{D_j Q(z')}
+\]
+at a sufficiently large $B=B_j$.
+
+For each $\xi\in\mathscr P(S)$ the concentration calculation of
+\eqref{sqan:conc} gives
+\begin{equation}\label{eq:sqnormalizedboxes}
+ \lim_{j\to\infty}\limsup_{B\to\infty}
+ \mathbb E\left|\xi\left(Q(z)/Q(z')\right)
+                      -H_j^{i\tau(\xi)}\right|^2=0 .
+\end{equation}
+We justify the change of scales and regions. At a fixed
+large $j$ including the witness modulus, the character
+factors equal one by the congruences. In a box of size
+$B_0$ the calculation up to $B_0^{1/10}$ for primes above
+$j$ is the same as in \eqref{sqan:conc}. The residue errors
+at moduli $d$ prime to $M$ are $O_j(d/B_0)$ and the main
+terms are unchanged. The contribution from larger primes
+is $o_j(1)$ by the same packing estimate, with constants
+depending on the box. Thus the upper mean square error on
+each box after removal of the real power and the phase of
+the centred prime sum is bounded by
+\[
+           O\left(j^{-1}+\sum_{p>j,\,p\in S}
+                                  |\theta(p)|^2/p\right)
+\]
+with an absolute constant, using the notation of that
+calculation. The two centering phases differ by $o_j(1)$
+as $B\to\infty$. Indeed $H_j$ is fixed in this limit, so
+the reciprocal prime sum between the two cutoffs is
+bounded and the square tail tends to zero. Finally
+$Q(z)/Q(z')=H_j(1+O(1/j))$ uniformly. This proves
+\eqref{eq:sqnormalizedboxes}.
+
+By reverse Fatou the same double limit holds integrated
+against $\sigma_v$. Choose $B_j\to\infty$ so large that the
+integrated error tends to zero and the number of admissible
+$m$ in either box is at least half its interval length
+divided by $M$. By \eqref{eq:sqnormalizedscalar} the
+$\lambda_j$-average of
+\[
+               \|S^0_q e_v-e_v\|_2^2
+                      =\int|\xi(q)-1|^2\,d\sigma_v(\xi)
+\]
+tends to zero. Since this norm squared is twice the probability
+that $R_q(u)v\ne v$, this proves \eqref{eq:sqnormalizedlabel}.
+
+For \eqref{eq:sqnormalizedweyl} fix $\eta\in L$ and write
+$\eta(b)=e(\alpha_b)$ for $b\in\mathbb Q$. Suppose the
+expectation of $e_{q^2}(\eta)$ has modulus bounded below by
+some $\delta>0$ along a subsequence. At each such scale fix
+$z'$ and the second coordinate of $z$ by averaging, retaining
+this lower bound. With $b=Q(z')\ll B_j^2$, the exponent as
+a function of the first coordinate $m$ of $z$ is
+$Q(m,n)^2\alpha_{1/(D_j^2 b^2)}$ modulo one. The progression
+in $m$ has step $M$, so the leading coefficient in its
+integer parameter is $M^4\alpha_{1/(D_j^2 b^2)}$. By
+Lemma~\ref{lem:sqnormalizedweylinverse} some
+$1\le h\ll_\delta1$ satisfies
+\[
+ \big\|hM^4\alpha_{1/(D_j^2 b^2)}\big\|_{\mathbb R/\mathbb Z}
+           \ll_\delta \frac{j^4 M^4}{B_j^4 H_j^2}.
+\]
+For any fixed positive integer $d$ and all sufficiently
+large $j$ the number $D_j^2 b^2/(hM^4 d)$ is integral by
+\eqref{eq:sqnormalizedscalar}. Multiplying by it yields
+\[
+             \|\alpha_{1/d}\|_{\mathbb R/\mathbb Z}
+                   \ll_\delta j^4 D_j^2/H_j^2\to0 .
+\]
+Hence $\eta$ is zero on all of $\mathbb Q$. This proves
+\eqref{eq:sqnormalizedweyl}.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{thm:sqnormalizedaffine}]
+Under the countability hypotheses, for each $j$ the random
+value $\xi((j!)^3)$ has countable essential range under
+$\sigma_v$. Take $D_j$ to be a power of $(j!)^3$ so that
+$\|\xi(D_j)-1\|_{L^2(\sigma_v)}<1/j$, by truncating to a
+finite subset and using simultaneous recurrence on the
+finite-dimensional torus. Likewise choose $H_j$ arbitrarily large with
+$\|H_j^{i\tau(\xi)}-1\|_{L^2(\sigma_v)}<1/j$, by taking
+$\log H_j$ to be a simultaneous return time on a finite
+torus after truncating the exponent. This gives
+\eqref{eq:sqnormalizedscalar} for $P$ the identity, as
+required.
+\end{proof}
+
+For instance let $V$ be the free rational vector space on
+$\bigoplus_{p\in E}\mathbb Z/d_p\mathbb Z$, for an infinite
+summable set of primes $E$ and unbounded integers $d_p$.
+Take the base to be a point and let $R_q$ translate the
+basis indices by the valuations modulo the $d_p$ on $E$.
+The normalized action has spectrum supported on characters
+trivial off $E$, with $\xi(p)^{d_p}=1$ on $E$, so it
+satisfies the spectral hypotheses. A single basis vector is
+not fixed by the $d$th powers of all $q$ for any $d$.

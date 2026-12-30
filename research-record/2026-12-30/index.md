@@ -1,6 +1,6 @@
 # Files saved on 2026-12-30 UTC
 
-The 126 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
+The 140 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
 Each directory identifies the research role. The two retrospective notes concern the previous day.
 
 ## 02:00 UTC
@@ -123,7 +123,6 @@ Each directory identifies the research role. The two retrospective notes concern
 | 04:39:47 | [`lead/relative-positions.tex`](lead/relative-positions.tex) | 6913 |
 | 04:40:46 | [`lead/centre-lift.tex`](lead/centre-lift.tex) | 13900 |
 | 04:41:53 | [`verification/38-polish-marks.tex`](verification/38-polish-marks.tex) | 8881 |
-| 04:42:31 | [`simplification/README.md`](simplification/README.md) | 11541 |
 | 04:42:31 | [`simplification/equivariant-loop-extension.md`](simplification/equivariant-loop-extension.md) | 2237 |
 | 04:42:56 | [`verification/39-centres-review.md`](verification/39-centres-review.md) | 7021 |
 | 04:44:41 | [`verification/40-leg-split.tex`](verification/40-leg-split.tex) | 7825 |
@@ -142,5 +141,25 @@ Each directory identifies the research role. The two retrospective notes concern
 | 04:54:44 | [`simplification/squares-hk-summary.md`](simplification/squares-hk-summary.md) | 3818 |
 | 04:54:45 | [`lead/type-alignment.tex`](lead/type-alignment.tex) | 17130 |
 | 04:56:43 | [`verification/45-types-audit.md`](verification/45-types-audit.md) | 15049 |
-| 04:57:27 | [`simplification/squares-normalized.tex`](simplification/squares-normalized.tex) | 6731 |
+| 04:58:46 | [`verification/46-alignment-audit.md`](verification/46-alignment-audit.md) | 15046 |
+| 04:59:16 | [`simplification/squares-normalized.tex`](simplification/squares-normalized.tex) | 21463 |
+
+## 05:00 UTC
+
+| Last save | File | Bytes |
+| --- | --- | ---: |
+| 05:03:40 | [`verification/47-moving-review.md`](verification/47-moving-review.md) | 21410 |
+| 05:03:40 | [`verification/48-all-labels.md`](verification/48-all-labels.md) | 6007 |
+| 05:05:07 | [`lead/ordinary-all-labels.tex`](lead/ordinary-all-labels.tex) | 7132 |
+| 05:06:12 | [`simplification/squares-normalized-affine.tex`](simplification/squares-normalized-affine.tex) | 11342 |
+| 05:07:19 | [`verification/50-large-phase.tex`](verification/50-large-phase.tex) | 9192 |
+| 05:10:49 | [`lead/ordinary-one.tex`](lead/ordinary-one.tex) | 4606 |
+| 05:10:55 | [`simplification/squares-affine-obstruction.tex`](simplification/squares-affine-obstruction.tex) | 16633 |
+| 05:11:00 | [`verification/52-exact-seminorm.tex`](verification/52-exact-seminorm.tex) | 6453 |
+| 05:11:28 | [`simplification/README.md`](simplification/README.md) | 13824 |
+| 05:11:38 | [`lead/ordinary-large-phase.tex`](lead/ordinary-large-phase.tex) | 9043 |
+| 05:11:40 | [`verification/51-ordinary-square.md`](verification/51-ordinary-square.md) | 5679 |
+| 05:11:55 | [`lead/ordinary-square.tex`](lead/ordinary-square.tex) | 18217 |
+| 05:12:32 | [`verification/49-Euler-review.md`](verification/49-Euler-review.md) | 6769 |
+| 05:13:57 | [`verification/53-squares-review.md`](verification/53-squares-review.md) | 8197 |
 

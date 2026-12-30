@@ -1,0 +1,443 @@
+\section{An intrinsic seminorm for the ordinary triangle}
+\label{sec:ordinarysquare}
+
+We give a version of the inverse theorem whose test uses
+only the original relative square. There are no auxiliary
+extensions in its definition. The key change from
+Section~\ref{sec:intrinsic} is to require a return at a
+positive proportion of sampled times, allowing a fixed
+rational rescaling. Exact equivariance at all times would
+miss the example of Section~\ref{sec:suspension}.
+
+Let $M(X\mid B)$ with base law $\beta$ and conditional
+probabilities $\mu_b$. By Lemma~\ref{lem:onlyleg} this
+hypothesis can be tested with the leg ratio alone.
+For an arbitrary system we can take
+$B=\mathsf C(X\mid{\bf0})$. Write
+\[
+   X^{[2]}=X\times_B X,\quad
+   \mu^{[2]}=\int\mu_b\otimes\mu_b\,d\beta(b),\quad
+   L=\widehat{\mathbb Q},\qquad s=P_1/P_3 .
+\]
+For $t\in\mathbb Q$ write $e_t$ for evaluation on $L$,
+with values in the unit circle. Consider a probability
+kernel
+\[
+                     (x,x')\longmapsto\kappa(x,x')
+                                 \quad\text{on }L
+\]
+on the relative square. For $d\in D$ say it returns at $b$
+if
+\begin{equation}\label{eq:squarereturn}
+        \kappa(T_dx,T_dx')=(d^2)_*\kappa(x,x')
+                      \quad\text{for }\mu_b\otimes\mu_b
+                                  \text{-almost all }(x,x').
+\end{equation}
+Multiplication by $d^2$ is the automorphism of $L$ dual
+to multiplication by $d^2$ on $\mathbb Q$. This is a
+measurable test using the countably many Fourier coefficients
+on the two sides.
+
+\begin{definition}\label{def:squarereturn}
+Call $\kappa$ recurrent if for every measurable
+$E\subset B$ of positive measure there exists a fixed
+$q\in D$ such that, with $d=s/q$,
+\begin{equation}\label{eq:squarerecurrent}
+  \limsup_N\mathbb E_N\beta\{ b\in E:T_d b\in E,\
+                   \text{\eqref{eq:squarereturn} holds at }b\}>0 .
+\end{equation}
+Write $k(x,x')=\int e_1\,d\kappa(x,x')$. For the seminorm
+use those recurrent kernels whose $k$ is positive
+semidefinite on almost every fibre, meaning that
+\[
+     \iint f(x)\overline{f(x')k(x,x')}\,d\mu_b(x)d\mu_b(x')
+                                                \ge0
+\]
+for all $f\in L^2(\mu_b)$. Put
+\begin{equation}\label{eq:ordinaryseminorm}
+       \|f\|_{\rm ret}^2=\sup_{\kappa}
+        \int f(x)\overline{f(x')k(x,x')}\,d\mu^{[2]}(x,x').
+\end{equation}
+\end{definition}
+
+The supremum of the square roots is a seminorm bounded
+by $\|f\|_2$, by positivity and $|k|\le1$. Define
+$Z_{\rm ret}$ over $B$ by all functions
+\begin{equation}\label{eq:ordinaryretfactor}
+          x\longmapsto\int k(x,x')g(x')\,d\mu_{b(x)}(x')
+                         \qquad(g\in L^\infty(X))
+\end{equation}
+with $\kappa$ as in \eqref{eq:ordinaryseminorm}.
+This is an invariant factor by translation of the kernels.
+
+\begin{theorem}\label{thm:ordinarysquare}
+For $|f_i|\le1$ put
+\[
+   C=\mathbb E\left(\prod_i T_{P_i}f_i\mid B\right),
+          \qquad C^0=\prod_i T_{P_i}\mathbb E(f_i\mid B).
+\]
+Then
+\begin{align}
+ \limsup_N(\mathbb E_N\|C\|_2^2)^{1/2}
+     &\le \min_i\|f_i\|_{\rm ret},\label{eq:ordinaryretbound}\\
+ \limsup_N(\mathbb E_N\|C-C^0\|_2^2)^{1/2}
+     &\le \min_i\|f_i-\mathbb E(f_i\mid B)\|_{\rm ret}.
+                         \label{eq:ordinaryretcentred}
+\end{align}
+For bounded $f$ the following are equivalent.
+\begin{enumerate}
+\item $\|f\|_{\rm ret}=0$.
+\item For every recurrent $\kappa$, even without the positivity
+requirement, and every bounded $g$,
+\[
+           \int f(x)\overline{g(x')k(x,x')}\,d\mu^{[2]}=0.
+\]
+\item In one specified position $f$ gives vanishing ordinary
+conditional mean square against every pair of bounded partners.
+\item The same holds in all three positions.
+\end{enumerate}
+For all $f,g\in L^2(X)$ and every recurrent $\kappa$ we have
+\begin{equation}\label{eq:retbilinear}
+       \left|\int f(x)\overline{g(x')k(x,x')}\,d\mu^{[2]}\right|
+                              \le\|f\|_{\rm ret}\|g\|_{\rm ret}.
+\end{equation}
+In the canonical model, using the active orbits defined
+just below, the exact value is
+\begin{equation}\label{eq:retexact}
+       \|f\|_{\rm ret}^2=
+       \int\max_{O\ {\rm active\ at}\ b}
+            \frac{|\langle f,\Phi_O\rangle_{L^2(\mu_b)}|^2}
+                 {|O|}\,d\beta(b).
+\end{equation}
+The supremum is attained. The least sufficient factor
+over $B$ in every position is
+$Z_{\rm ret}$. In particular the seminorm detects the
+individual null space even when that space is larger than
+$L^2(Z_{\rm ret})^\perp$.
+\end{theorem}
+
+\subsection{Return of a graph}
+
+We use counting bundles over $B$ with genuine normalized
+pullback, denoting the induced unitaries on graph indicators
+by $R_d$. For a partial section with graph $\Gamma$ the
+condition that for some $q\in D$
+\[
+       \limsup_N\mathbb E_N\langle
+                R_{s/q}{\bf1}_\Gamma,{\bf1}_\Gamma\rangle>0
+\]
+is equivalent to the failure of
+$\mathbb E_N R_s{\bf1}_\Gamma\rightharpoonup0$.
+Indeed a nonzero weak limit along a subsequence is
+nonnegative and supported on the countable union of all
+translates of $\Gamma$. It pairs positively with some
+$R_q{\bf1}_\Gamma$. The converse is immediate. Applied to
+the base alone, every positive-measure set has this return
+since its averaged indicators have fixed positive integral.
+Thus the kernel concentrated at the zero point of $L$ is
+recurrent and detects the $B$-projection.
+
+Use the canonical monomial model of
+Theorem~\ref{thm:universalpower} at order two. Write $M_b$
+for its group of labels, $K_b$ for the compact ambiguity,
+$V_b=M_b\otimes\mathbb Q$, and $R_d$ for the normalized
+action on $V_b/K_b$. Let $\mathcal D_b$ be the set of
+orbits of Section~\ref{sec:orbittest} in this model.
+Call the admissible orbits of $M_b$ in $\mathcal D_b$
+active, including the zero orbit. For each section of
+$\mathcal D$ every positive-measure restriction of its
+graph has the return just described, by the proof of
+Theorem~\ref{thm:orbitcriterion}. Off $\mathcal D$ the
+normalized transports of a fixed partial graph under $s$
+hit any fixed target graph with probability tending to
+zero. The same holds for $s/q$ for each fixed $q$.
+
+\subsection{Kernels from active orbits}
+
+For a measurable section $O$ of active orbits choose
+$v\in O$. On each base fibre take the monomial model over
+$x$ and over $x'$ independently, given $x,x'$. Thus the
+two samples have marginals with the conditional laws of
+the coordinates given the respective original points.
+Use multiplicative representatives of the monomials,
+obtained by the affine description of
+Theorem~\ref{thm:universalpower}. Their ratios between the
+two samples give a character of $M_b$ independent of any
+choice of representative scalars. Extend this character to
+$V_b$ by Haar probability on the coset of all its extensions.
+Such extensions exist by duality, since $M_b$ embeds in
+$V_b$. Evaluating at $tv$ for $t\in\mathbb Q$ gives a point
+of $L$. Take its conditional law $\kappa(x,x')$.
+
+Equivalently the Fourier coefficient at $t$ is zero if
+$tv\notin M_b$, and otherwise equals
+\begin{equation}\label{eq:retorbit}
+    \mathbb E(\chi_{tv}\mid x)\,
+               \overline{\mathbb E(\chi_{tv}\mid x')},
+\end{equation}
+where $\chi_{tv}$ is a representative in the coordinate
+model. This also gives measurability by countable tests.
+The coefficient is independent of the choice in $O$.
+Indeed the conditional law over $x$ is uniform on one
+$K_b$-orbit, and the scalar from any change of representatives
+cancels. In particular
+\[
+              k(x,x')=|O|^{-1}\Phi_O(x)\overline{\Phi_O(x')},
+\]
+by the normalized sum in \eqref{eq:actualorbitsum}, so
+$k$ is positive semidefinite.
+
+Whenever $R_d O(T_d b)=O(b)$, in the convention of
+transporting a label from $T_d b$ to $b$, the unnormalized
+transport gives $d^2 O(b)$. Formula \eqref{eq:retorbit}
+at $t$ on the translated pair then equals the original
+formula at $d^2 t$. The two membership tests in $M$ also
+agree, by transport of the actual groups. Hence the graph
+return on every restriction of $O$ gives
+\eqref{eq:squarerecurrent}.
+
+Consequently
+\begin{equation}\label{eq:retlower}
+ \|f\|_{\rm ret}^2\ \ge\
+  \int\sup_{O\ {\rm active\ at}\ b}
+         \frac{|\langle f,\Phi_O\rangle_{L^2(\mu_b)}|^2}{|O|}
+                                                     \,d\beta(b).
+\end{equation}
+Indeed we may select the orbit at each $b$ using the
+countable list, up to an arbitrary error. The orbit at
+zero has $\Phi_O=1$. On the canonical model, vanishing
+of the right side is equivalent to the drift condition
+\eqref{eq:orbitdrift} by Theorem~\ref{thm:orbitcriterion}
+as applied in Theorem~\ref{thm:canonicalsplit}. By
+Theorem~\ref{thm:ordinarycharacteristic} this gives the
+implication from item 1 to items 3 and 4.
+
+The inequalities \eqref{eq:ordinaryretbound} and
+\eqref{eq:ordinaryretcentred} follow from the same formula.
+In detail, first project all inputs onto the canonical
+$Z_2$, at vanishing cost by
+\eqref{eq:ordinarycharacteristic}. Apply the matching
+formula \eqref{eq:greedymatch} to its complete basis of
+admissible orbits, as in Theorem~\ref{thm:canonicalsplit}.
+We may keep only active orbits. Include the constant term
+as a match of size one for \eqref{eq:ordinaryretbound},
+and omit it for \eqref{eq:ordinaryretcentred}. In slot
+$i$ bound each coefficient divided by $\sqrt{|O|}$ by
+the corresponding supremum in \eqref{eq:retlower} to
+the power $1/2$. In the other two slots use Cauchy--Schwarz
+and Bessel, since each orbit occurs at most once. The
+two fibre norms are at most one. Square, integrate and
+use invariance of the $i$th marginal. In the centred case
+the nonconstant coefficients have not changed.
+
+\subsection{Realizing any recurrent kernel}
+
+Let $\kappa$ be recurrent, with no positivity assumption
+on $k$. Form the countable bundle over $B$ of the distinct
+kernels on the respective fibre squares obtained by the
+normalized translates
+\[
+        (R_d\kappa)_b(x,x')
+               =(d^{-2})_* \kappa(T_dx,T_dx'),\qquad d\in D.
+\]
+Two entries are identified when equal almost everywhere
+on the fibre square. The bundle and its genuine normalized
+action are measurable by countable Fourier tests. Use
+counting over $\beta$. Denote the graph of $\kappa$ by
+$\Gamma$. Every positive restriction of $\Gamma$ has
+the graph return by \eqref{eq:squarerecurrent}. Thus
+$\Gamma$ lies in the essential union of supports of
+vectors of pretentious spectrum. Indeed on the complement
+$\mathbb E_N R_s$ tends strongly to zero by
+\eqref{eq:sepscalar}, contradicting the graph return for
+any positive part there. By invariance, the union covers
+all translates and hence the whole bundle. In particular
+$R_r\Gamma$ is tight along the leg laws by
+Lemma~\ref{lem:tightmaps}.
+
+Above a point $(x,x')$ of $X^{[2]}$, draw independently
+one solenoid point $z_\lambda$ with law $\lambda(x,x')$
+for every distinct kernel label $\lambda$ in this bundle
+at $b$. Use representatives by the first translate giving
+the label. Null sets can be removed for all the countable
+comparisons simultaneously. Over $(T_dx,T_dx')$ set
+\[
+         (z')_{\lambda'}=d^2 z_{R_d\lambda'}
+\]
+for every kernel label $\lambda'$ at $T_db$. This is a
+measure-preserving action on the resulting system $Y$ by
+the definition of the normalized maps, since they permute
+the labels bijectively between the fibres. Regard $Y$ as
+an admissible extension of $X$ with base the second point
+$x'$. The conditional law of $x$ is $\mu_b$. Put
+$\chi=e_1(z_\kappa)$. Then
+\[
+               \mathbb E(\chi\mid x,x')=k(x,x').
+\]
+This phase passes \eqref{eq:powertest} at order two.
+In fact for $r=a/d$ the phase $(T_r\chi)^{d^2}$ equals
+$e_1(z_{R_r\kappa})^{a^2}$, and by tightness a fixed
+finite list of sections supplies $R_r\kappa$ outside
+arbitrarily small probability. These are full equalities
+of functions over the indicated base domains.
+
+\subsection{The coefficient matrix of a recurrent kernel}
+
+We show that for any recurrent kernel, without a positivity
+requirement, the first coefficient has the fibrewise expansion
+\begin{equation}\label{eq:retmatrix}
+ k(x,x')=\sum_{O,O'} a_{O,O'}(b)\Phi_O(x)
+                                   \overline{\Phi_{O'}(x')},
+ \qquad
+ \sum_{O,O'}\sqrt{|O|\,|O'|}\,|a_{O,O'}(b)|\le1
+\end{equation}
+almost surely, with both sums over active orbits at $b$.
+
+First consider all admissible orbits of the canonical
+model, including the inactive ones. To see that their
+products span $k$ in the fibre $L^2$ spaces, let $f$ be a
+bounded function on $X$ orthogonal to $Z_2(X\mid B)$. By
+Theorem~\ref{thm:universalpower}, on the system $Y$ just
+constructed with base $x'$,
+\[
+ \mathbb E\big(f(x)\bar\chi\mid x'\big)=0 .
+\]
+Here $\chi$ passes the power test on this extension, which
+is admissible since $\operatorname{Law}(x\mid x')=\mu_b$.
+Thus $k(\cdot,x')$ is orthogonal to $f$ on almost every
+corresponding fibre. Use a countable list of bounded functions
+dense on almost every $X$-fibre, subtracting their
+$Z_2$-projections to obtain dense tests in the orthogonal
+complement there. The same argument with the two variables
+exchanged applies to the recurrent kernel
+$(x,x')\mapsto(-1)_*\kappa(x',x)$. This places $k$ in the
+product of the two canonical spaces on almost every fibre.
+Its coefficients are
+\[
+ a_{O,O'}(b)=\mathbb E\big(\chi\,\overline{\Phi_O(x)}
+                                   \Phi_{O'}(x')\mid B\big).
+\]
+All statements using partial orbit sections are taken on
+their base domains.
+
+Let $Y_0\mid U_0$ be the sated extension used to form
+the canonical model in Theorem~\ref{thm:universalpower}.
+Take two copies independently over $B$, giving
+\[
+ \widetilde Y_0=Y_0\times_B Y_0,\qquad
+ \widetilde U_0=U_0\times_B U_0.
+\]
+By Lemma~\ref{lem:stab}, $M(\widetilde Y_0\mid\widetilde U_0)$
+holds, since given the two base coordinates the samples are
+independent with the old conditional laws. Form
+\[
+ W=Y\times_{X^{[2]}}\widetilde Y_0,\qquad
+ U=\mathsf C(W\mid\widetilde U_0)
+\]
+with conditional product over $(x,x')$. By
+Lemma~\ref{lem:preserve} the conditional law of the
+\emph{whole} pair in $\widetilde Y_0$ given $U$ is still
+its law given $\widetilde U_0$. We have $M(W\mid U)$.
+The phase $\chi$ passes the power test over $U$, since its
+comparison identities in the preceding subsection hold
+over $B$ itself. Each model phase from either copy also
+passes by pullback.
+
+Use the two orderings at $\widetilde U_0$ to read the
+embedded monomial group as $M_b\oplus M_b$. Its classes
+are distinct and orthogonal on the fibres over $U$ by
+the preserved product law. The products of representatives
+in the expansions of $\Phi_O(x)\overline{\Phi_{O'}(x')}$
+have precisely the classes in $O\times(-O')$. By
+Theorem~\ref{thm:powercriterion}, on almost every $U$-fibre
+the class of $\chi$ is orthogonal to all these lines except
+possibly one, with which it agrees up to a scalar.
+Consequently, writing
+\[
+ H_{O,O'}=\{u:[\chi]_u\in O(b)\times(-O'(b))\},
+\]
+we have
+\[
+ \sqrt{|O|\,|O'|}\,|a_{O,O'}(b)|
+         \le \mathbb P(H_{O,O'}\mid b).
+\]
+The events are disjoint as the two orbits vary, proving
+the sum bound even with inactive indices included.
+
+We next exclude inactive indices. Suppose that for two
+fixed measurable orbit sections $O,O'$ the event
+$H=H_{O,O'}$ has positive measure on a base domain
+where one specified orbit is off $\mathcal D$. Choose
+a positive-measure subset $E$ of that domain on which
+$\mathbb P(H\mid b)\ge\delta>0$. Use its $q$ in
+\eqref{eq:squarerecurrent}, writing $d=s/q=a/c$ in lowest
+terms. On the return event impose the additional restriction
+$T_d u\in H$. The upper probability is still positive by
+equivariance of the conditional laws of $U$ over $B$.
+At a return the normalized translate of the kernel label
+is the original label. Thus on the fibre at $u$,
+\[
+                    (T_d\chi)^{c^2}=\chi^{a^2}.
+\]
+
+Seek the least $j\ge1$ with $[\chi^j]_u$ in the embedded
+$M_b\oplus M_b$. When it exists put
+\[
+          (w_1(u),w_2(u))=[\chi^j]_u/j\in V_b\oplus V_b .
+\]
+This is a fixed measurable partial choice by countable
+tests. On the event the left side of the phase identity
+belongs to the embedded group by the input restriction.
+Thus $j$ exists and divides $a^2$. Reading the identity
+in the rationalization of this torsion-free group gives
+\[
+ R_d O(T_d b)=K_b w_1(u),\qquad
+ R_d O'(T_d b)=K_b(-w_2(u)).
+\]
+Indeed the transport on the two actual groups is a pair
+of allowed transports, and division by $d^2$ gives the
+normalized transports. Truncate each right side to
+finitely many partial orbit sections over $B$ at
+arbitrarily small cost under the fixed $U$ marginal.
+This contradicts escape of the specified inactive orbit
+for $s/q$ against every such list. It proves that only
+active indices occur in \eqref{eq:retmatrix}. The sum
+there converges absolutely almost everywhere since
+$|\Phi_O|\le\sqrt{|O|}$.
+
+Write
+\[
+ m_f(b)=
+ \max_{O\ {\rm active\ at}\ b}
+       \frac{|\langle f,\Phi_O\rangle_{L^2(\mu_b)}|}
+            {\sqrt{|O|}} .
+\]
+The maximum exists by Bessel and the presence of the
+constant. We can choose a maximizing section measurably
+by enumeration. For any $f,g\in L^2(X)$, the matrix bound
+gives
+\[
+ \left|\iint f(x)\overline{g(x')k(x,x')}\,
+                   d\mu_b(x)d\mu_b(x')\right|
+                                  \le m_f(b)m_g(b).
+\]
+Integrate and apply Cauchy--Schwarz. With $g=f$ this gives
+the reverse of \eqref{eq:retlower}, proving
+\eqref{eq:retexact}. The kernel from the maximizing section
+attains the supremum. For general $g$ this proves
+\eqref{eq:retbilinear}.
+
+If item 3 holds, all active coefficients of $f$ vanish,
+including the constant, by
+Theorem~\ref{thm:ordinarycharacteristic} and the drift
+criterion on the canonical model. Thus $m_f=0$, giving
+item 2 by the matrix bound. Item 2 implies item 1 by taking
+$g=f$. Finally if $f$ is orthogonal to $Z_{\rm ret}$, it
+has zero seminorm by \eqref{eq:ordinaryretfactor}, hence
+the factor suffices by multilinearity. For any other
+sufficient factor over $B$, every bounded $f$ orthogonal
+to it satisfies item 3. Item 2 then places all generators
+\eqref{eq:ordinaryretfactor} in that factor, by density of
+bounded centred tests in the orthogonal complement.
+This proves minimality and completes the proof of
+Theorem~\ref{thm:ordinarysquare}.
