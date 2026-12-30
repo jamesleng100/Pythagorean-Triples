@@ -1,0 +1,202 @@
+% Verification worker, 2026-12-30 06:40 UTC. Alternative to #78, use only one.
+\subsection{Continuous cocycles with values in the individual local fields}
+
+One can strengthen the conclusion of the lifting lemma.
+Write $\iota_\ell:\mathbb Q_\ell\to L$ for the map of
+Section~\ref{sec:scalarplaces} at finite places, and put
+$e_c(\iota_\infty(y))=e(cy)$ at the real place. Let
+\[
+   K_0=\{a\in G:R_a\text{ acts trivially on }L^2(B)\},
+   \qquad
+   \mathcal L_0=\{\ell\in\mathcal L:
+                     a_\ell=1\text{ for all }a\in K_0\}.
+\]
+
+The following description of the continuous extensions
+does not require ergodicity.
+
+The map
+\[
+                \iota:H\to L,\qquad
+                \iota(y)=\sum_\ell\iota_\ell(y_\ell)
+\]
+is injective. Indeed the associated continuous character
+$t\mapsto e_1(\iota(ty))$ on $H$ is known on the dense
+diagonal rationals from the evaluations of $\iota(y)$.
+These determine $y$ by self-duality.
+
+\begin{lemma}\label{lem:scalarlocaltransfer}
+Let $Y\in L^0(B,L)$. If $(r^2-1)Y\to0$ in probability
+as $\tau(r)\to1$ for $r\in D$, then $Y=\iota(Y_*)$
+for a unique $Y_*\in L^0(B,H)$. This applies in particular
+if $\tau(r)\mapsto (\partial Y)_r$ extends continuously to
+$G$ in probability.
+\end{lemma}
+\begin{proof}
+For the assertion about coboundaries use strong continuity
+of the action and $(r^2-1)Y=Y\circ T_r-Y-(\partial Y)_r$.
+In the general case take positive rationals $h\to0$ in
+$H$ and apply the hypothesis with $r=1+h$ and $r=1+2h$.
+Use
+\[
+       4\big((1+h)^2-1\big)-\big((1+2h)^2-1\big)=4h
+\]
+and the continuous inverse of multiplication by four on
+$L$. We get $hY\to0$. By changing signs this holds for all
+rational $h\to0$ in $H$, also when there is no real place.
+Thus the additive map $h\mapsto hY$ on the diagonal
+rationals is continuous and extends to $H$ by completeness
+of $L^0(B,L)$. Write $C$ for this extension.
+By taking jointly measurable representatives and applying
+Fubini, for almost every base point this gives a measurable
+map $H\to L$ satisfying the homomorphism law almost
+everywhere, hence agreeing almost everywhere with a continuous
+homomorphism by the correction argument above.
+For a deterministic continuous homomorphism $H\to L$,
+the first character determines the map since evaluation
+at $c\in\mathbb Q$ is evaluation at $1$ on the argument
+$ct$, by unique divisibility. By the usual self-duality
+of the additive real and $p$-adic fields its first character
+is $t\mapsto e_1(\iota(ty))$ with a unique $y\in H$.
+For the finite place this self-duality follows also by
+restricting a continuous character to $p^{-n}\mathbb Z_p$.
+It is trivial on $p^m\mathbb Z_p$ for some $m\ge0$ since
+a small arc in the circle contains no nontrivial subgroup.
+Its restrictions give compatible coefficients in
+$p^{-m}\mathbb Z_p$ modulo $p^n\mathbb Z_p$, hence a unique
+coefficient in $\mathbb Q_p$.
+
+The parameter $y$ depends measurably on the base point
+by Borel inversion of the continuous injection
+$H\to L^0(H,L)$ given by $y\mapsto[t\mapsto\iota(ty)]$.
+Writing $Y_*$ for this random parameter, Fubini gives
+$C(t)=\iota(tY_*)$ for almost every $t$ in $L^0(B,L)$,
+hence for every $t$ by continuity. Evaluate at $t=1$.
+\end{proof}
+
+Now let $Z:G\to L^0(B,L)$ be a continuous extension in
+\eqref{eq:scalarplacecontinuity}. For fixed $r\in D$
+we have by the cocycle law and density
+\[
+       Z(a\tau(r))= Z(\tau(r))\circ R_a+r^2 Z(a)
+                        \qquad(a\in G).
+\]
+Sending $\tau(r)$ to one gives $(r^2-1)Z(a)\to0$,
+since $Z(1)=0$. Thus $Z(a)=\iota(W(a))$ for
+$W(a)\in L^0(B,H)$, Borel in $a$ by inversion of the
+continuous injective map between the two function spaces.
+Now let $\tau(r)$ tend to any $d\in G$. The last term
+converges to $\iota(dW(a))$, so injectivity gives
+\[
+                W(ad)=W(d)\circ R_a+dW(a).
+\]
+In particular $W$ is continuous in probability with
+values in the local fields. Indeed $a\mapsto a^{-1}W(a)$
+is a Borel cocycle for the continuous action
+$Y\mapsto a^{-1}Y\circ R_a$ on $L^0(B,H)$, so use automatic
+continuity in the semidirect product.
+
+
+\begin{corollary}\label{cor:scalarlocalfields}
+Under the assumptions of Theorem~\ref{thm:scalarlocalconverse},
+$v\in V_{\rm loc}$ if and only if $Z^v$ is cohomologous to
+\[
+        q\longmapsto \sum_{\ell\in\mathcal L_0}
+                          \iota_\ell(W_\ell(\tau(q)))
+\]
+where $W_\ell:G\to L^0(B,\mathbb Q_\ell)$ is continuous
+in probability, constant on cosets of $K_0$, and satisfies
+\[
+           W_\ell(ad)=W_\ell(d)\circ R_a+d_\ell W_\ell(a)
+                                \qquad(a,d\in G).
+\]
+In particular when $\mathcal L_0$ is empty, $V_{\rm loc}=V_0$.
+This includes a single local place with nontrivial kernel.
+\end{corollary}
+\begin{proof}
+The displayed local cocycles supply a continuous extension
+directly. In the other direction apply the preceding argument
+after making the measurable correction in
+\eqref{eq:scalarlocalcorrection}. Commuting each $a\in G$
+with $k\in K_0$ gives
+\[
+        (1-k_\ell)W_\ell(a)
+               =W_\ell(k)\circ R_a-a_\ell W_\ell(k).
+\]
+For $\ell\notin\mathcal L_0$ choose $k$ with $k_\ell\ne1$
+to remove $W_\ell$ by a local coboundary. For
+$\ell\in\mathcal L_0$ this identity forces $W_\ell(k)=0$
+for each $k\in K_0$, since choosing $a$ with $|a_\ell|_\ell<1$
+makes its law invariant under contraction. The cocycle law
+now gives constancy on cosets.
+\end{proof}
+
+By Lemma~\ref{lem:scalarlocaltransfer}, two continuously
+extended solenoid cocycles are cohomologous at rational
+times exactly when the corresponding local cocycles are
+cohomologous in their own fields. For the forward implication
+lift the transfer by the lemma. The local coboundary identities
+hold on $\tau(D)$ by injectivity and extend to $G$ by
+continuity.
+
+\begin{proposition}\label{prop:scalarlocaltightness}
+For a continuous local cocycle $W_\ell$ as above choose
+$d=p$ at a finite place $\ell=p$, or $d=1/2$ at the
+real place. Then $W_\ell$ is a coboundary if and only if
+the laws of $W_\ell(\tau(d^n))$, $n\ge1$, are tight in
+$\mathbb Q_\ell$. Thus for $v\in V_{\rm loc}$, membership
+in $V_0$ is equivalent to these tests at all the places
+of $\mathcal L_0$ in Corollary~\ref{cor:scalarlocalfields}.
+\end{proposition}
+\begin{proof}
+A coboundary has tight laws by invariance of the base
+probability and $|d|_\ell<1$. Conversely let
+\[
+       U_n=W_\ell(\tau(d^n))\circ T_{d^{-n}}.
+\]
+The cocycle identity gives
+$U_{n+m}=U_n+d^{2n}U_m\circ T_{d^{-n}}$.
+Tightness gives the Cauchy criterion in probability,
+hence a limit $Y$ in $L^0(B,\mathbb Q_\ell)$. Using
+$U_{n+1}\circ T_d=W_\ell(\tau(d))+d^2U_n$ yields
+$W_\ell(\tau(d))=Y\circ T_d-d^2Y$.
+
+Subtract $Y\circ R_a-a_\ell Y$ from the cocycle at every
+$a$ and call the remainder $W'_\ell$. Commutation with
+$\tau(d)$ gives $W'_\ell(a)\circ T_d=d^2W'_\ell(a)$.
+A probability law invariant under the contractive scalar
+$d^2$ is supported on zero. This finishes the proof.
+\end{proof}
+
+In particular a sufficient condition is
+$\mathbb E\log(1+|W_\ell(\tau(d))|_\ell)<\infty$.
+Indeed
+\[
+       U_n=\sum_{j=0}^{n-1}d^{2j}
+                W_\ell(\tau(d))\circ T_{d^{-j-1}}
+\]
+then converges absolutely almost surely. By the first
+Borel--Cantelli lemma, for each fixed $\epsilon>0$
+the unweighted terms eventually have absolute values
+at most $\exp(\epsilon j)$ almost surely.
+
+In the Bernoulli construction of
+Proposition~\ref{prop:scalarpnoise} with arbitrary common
+law of the nonnegative integers $M_i$, a transfer exists
+exactly when $\mathbb E M_i<\infty$. Finiteness implies
+the displayed logarithmic moment. For infinite expectation
+the conditional Haar law of the $n$th translation at $p$
+is on a ball of radius
+$p^{\max_{0\le j<n}(M_{n-1-j}-2j)}$,
+since the sum of independent Haar variables on nested
+additive balls has the law on the largest ball.
+For any fixed $k\ge0$ the probability that this maximum
+is at most $k$ is at most
+\[
+                 \exp\left(-\sum_{j=0}^{n-1}
+                       \Pr(M_0>k+2j)\right)\longrightarrow0.
+\]
+The laws thus escape every fixed ball, violating the
+tightness criterion.
+
+

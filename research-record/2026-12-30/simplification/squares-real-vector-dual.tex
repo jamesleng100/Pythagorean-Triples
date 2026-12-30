@@ -1,0 +1,196 @@
+% Simplification worker, 2026-12-30 06:44 UTC.
+\section{The scale estimate on prescribed classes}
+\label{sec:sqrealvectordual}
+
+Continue under the failure of \eqref{eq:sqvectorjoint}.
+Fix $\delta=10^{-4}$ and let $0<\beta<\delta/100$
+be arbitrary and $0<\epsilon<10^{-6}\beta$.
+Keep $a$ from \eqref{eq:sqvsup} fixed independently of
+these new parameters. We prove
+\begin{equation}\label{eq:sqvscale}
+              V(\delta T)=o(T+V(aT)).
+\end{equation}
+The fact that $\delta$ is independent of the arbitrarily
+small $\beta$ will be important. Write
+\[
+       M_T=T+V(aT),\qquad G=G_T,\qquad
+             X=e^t,\quad T/2<t<T,\quad N=\sqrt X.
+\]
+Thus $\sup_p|G(p)|\ll M_T$ by \eqref{eq:sqvsup}.
+Implicit constants below do not depend on $\beta,\epsilon$.
+The $o(1)$ errors can depend on them and tend to zero
+as $T\to\infty$ for the fixed choices.
+
+\subsection{A displacement bound outside a small set}
+
+Choose $u$ satisfying the first part of
+\eqref{eq:sqvforce}, and take the class modulo $P$
+of \eqref{eq:sqvmodulus} at each $t$. The choices of
+representatives may be fixed in advance for each integer
+vector of prescribed powers. Write
+\[
+       A_i=\sum_{p\nmid P,\,p\le X^{1-\beta}}
+                                 G(p)v_p(Q_i(z)),
+                        \qquad Z=\sum_i a_i A_i .
+\]
+We have
+\begin{equation}\label{eq:sqvZ}
+    |Z|\le C\epsilon T+o(M_T)
+       \quad\text{off a set of $\mathbb E_P$ mass }
+                                        O(\beta)+o(1),
+       \qquad \|Z\|_{L^2(\mathbb E_P)}\ll M_T .
+\end{equation}
+Indeed \eqref{eq:sqvsmallestimate} with $U=T$ rules out
+every $\lambda\in\Lambda_0$ and gives
+$\|\Delta_f\|\ll\epsilon T+o(T)$ outside the exceptional
+set. Hence $|\Delta_h|\le C\epsilon T+o(T)$ there.
+The large-prime events are already excluded, and
+\eqref{eq:sqvdelete} with \eqref{eq:sqvgrid} allows us
+to exclude all remaining nonprescribed primes with
+$w(p)>T$ at cost $o(1)$. Subtracting the logarithm
+and the prescribed contribution of $G$ costs at most
+$O(\epsilon T+1+|d_T|)$, by balance, and
+\eqref{eq:sqvcoefficient} gives the first assertion.
+For the second, \eqref{eq:sqvsecond} bounds the
+$L^2$ distance of $Z$ from a function affine in $s^2$
+by $O(V(T))$. As in the proof of \eqref{eq:sqvsup},
+the bound on a set of positive mass bounds this affine
+function uniformly by $O(M_T)$.
+
+For $j=1,3$ use the test of
+Section~\ref{sec:sqlogdrift} with
+\[
+             \mathcal P=(S_j\setminus F)\cap[1,e^{\delta T}],
+       \quad H=\sum_{p\in\mathcal P}
+                    h_p({\bf1}_{p\mid Q_j}-\omega_p).
+\]
+It suffices to use coefficients satisfying
+\begin{equation}\label{eq:sqvtestbounds}
+                  \|h\|_*+\max_p |h_p|\ll M_T
+\end{equation}
+with a fixed constant. Then $\|H\|_{L^4(\mathbb E_P)}
+\ll M_T$. In the independent residue model expand the
+fourth moment, where only paired terms or single-prime
+fourth moments contribute. The latter cost
+$O(\sum_p h_p^4/p)=O(M_T^4)$. The normalized grid error
+is $O((P/N)(\sum_p p|h_p|)^4)=o(M_T^4)$ since
+$\sum_p p|h_p|\ll X^{4\delta}M_T$.
+H\"older's inequality on the exceptional set in
+\eqref{eq:sqvZ} now gives
+\begin{equation}\label{eq:sqvZH}
+             |\mathbb E_P ZH|\ll
+                             (\beta^{1/4}+o(1))M_T^2 .
+\end{equation}
+
+\subsection{The mixed test at nonprescribed primes}
+
+We claim that, up to an error
+$O((\beta^{1/4}+o(1))M_T^2)$,
+\begin{equation}\label{eq:sqvmixed}
+  \mathbb E_P ZH =
+     2 I_j\sum_{p\in\mathcal P}\frac{h_p}{p}
+          \left(\kappa_{j,p}G(p)-
+                  p\omega_p
+                   \sum_{\substack{X/p<q\le X\\q\in S_j}}
+                             \frac{G(q)}q\right)
+       + O\big((\beta^{1/4}+o(1))M_T^2\big),
+\end{equation}
+where $\kappa_{j,p}$ are the covariances of
+Section~\ref{sec:sqdriftscales}. We give the details
+since the modulus of the prescribed class grows, and
+the actual $Z$ omits primes above $X^{1-\beta}$.
+
+First expand $A_i$ at primes $q\le X^{6\delta}$ retaining
+powers $q^b\le X^{12\delta}$. The discarded powers cost
+$o(M_T^2)$ in the test by \eqref{eq:sqvgrid} and
+$\|H\|_\infty\ll X^{2\delta}M_T$. In fact for each $q$
+their total mass is $O(t^2 X^{-12\delta})$ and the
+same bound holds in the residue model. The grid errors
+in the retained terms are $O(P p q^b/N)$ before the
+coefficients, with sum $o(M_T^2)$ after multiplication
+by $G(q)h_p$. Only $q=p$ survives by the Chinese
+remainder theorem since all primes used are outside $P$.
+These terms give exactly the local covariance part of
+\eqref{eq:sqvmixed}.
+
+At the larger $q$ the higher powers, inert primes and
+intersections of the two split lattices cost $o(M_T^2)$.
+Indeed the sum over $q>X^{6\delta}$ of the mean counts
+of powers of order at least two is
+$O(t^2(X^{-6\delta}+P^2/\sqrt X))$ by
+\eqref{eq:sqvgrid}, since such primes are at most
+$\sqrt X$. This also controls the inert primes and the
+intersections. We use $\sup|G|\ll M_T$ throughout.
+For the remaining terms put $z=M_\pi w'$ using either
+generator of a split prime $q$ for $Q_i$, with
+$w'\equiv b\bmod P$ the corresponding prescribed class.
+
+Consider first $i\ne j$. For
+$q\le X^{1-10\delta}$ the mean of every test summand
+in the residue model on $w'$ is zero modulo $p$. In
+the normalization $P^2/(X/q)$ the sum with weight
+$W_i(M_\pi w'/N)$ over $w'$ against $H(M_\pi w')$
+is bounded by
+\[
+       O\left(\frac P{\sqrt{X/q}}\sum_p p|h_p|\right)
+                                    \ll P X^{-\delta} M_T .
+\]
+Thus the contribution at these $q$, including the
+factor $G(q)/q$, is negligible.
+
+For $X^{1-10\delta}<q\le X^{1-\beta}$ take dyadic
+blocks $R^2/2<q\le R^2$, $K=X/R^2$, as before. In
+particular $K\gg X^\beta$. Write
+\[
+      Z_{\pi,b}=\frac{P^2}{K}\sum_{w'\equiv b\bmod P}
+                 W_i(M_\pi w'/N) H(M_\pi w').
+\]
+For any choice $b(\pi)$ we have
+\begin{equation}\label{eq:sqvcross}
+      R^{-2}\sum_{\pi}|Z_{\pi,b(\pi)}|^2
+            \ll (P^6 K^{-1/2}+P^2 X^{8\delta}/R)M_T^2,
+\end{equation}
+the sum being over the selected generators in the block.
+Here is the adjustment of \eqref{eq:sqlogline} for the
+extra residue. For an archimedean parameter $y=\pi/R$
+in a fixed compact set of invertible multiplication
+matrices, take the weight $W_i(M_y w'/\sqrt K)$ and
+replace $\pi$ in $H$ by independent local uniform units.
+For a single test prime $p$ let $X_p$ denote its normalized
+sum without the coefficient $h_p$. For a line $\ell$
+modulo $p$, the additional class modulo $P$ cuts out
+a translate of its inverse-image lattice multiplied
+by $P$. Thus the unnormalized discrepancy against
+the integral divided by $pP^2$ is
+$O(1+\sqrt K/(P\lambda_\ell))$ by the proof of
+\eqref{eq:sqloglattice}. If $\lambda_\ell>C\sqrt K$
+the sum still vanishes since the original line lattice
+has no nonzero vectors there. The analogous assertions
+for the overlap use $p\mathbb Z^2$ in place of the
+line lattice. The dyadic argument of \eqref{eq:sqlogline}
+therefore gives
+\[
+        \mathbb E|X_p|^2\ll P^4\log(2K)/(pK),
+                 \qquad |\mathbb E X_p|\ll P^2/p^2 .
+\]
+For the latter estimate one may drop the extra class
+in the absolute bounds for the number of singular
+vectors and zero residues. The ordinary-grid term
+multiplied by $\omega_p$ is also covered by the first
+estimate. Independence over $p$ and the same split
+at $K^{1/4}$ as there give second moment
+$O(P^4 K^{-1/2} M_T^2)$ for the whole sum.
+
+For comparison with the actual $\pi$ use a fixed smooth
+majorant of the archimedean support and replace only
+nonunit coordinates by independent units, as in
+\eqref{eq:sqrealvariance}. For each fixed $b$ and each
+residue the normalized archimedean sums before the
+coefficients have bounded $C^1$ norm in $y$, because
+there are $O(K/P^2)$ terms. The grid error for a pair
+$p,p'$ is $O(pp'/R)$, hence the total is
+$O(X^{8\delta}M_T^2/R)$ for that $b$. Sum over the
+$P^2$ possible classes. This proves \eqref{eq:sqvcross}.
+Both terms in the parentheses are power savings, so
+Cauchy--Schwarz and the bound for $\sup|G|$ show that
+all these blocks together contribute $o(M_T^2)$.

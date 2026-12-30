@@ -201,3 +201,23 @@ Three facts give the criterion.
 [Proposition 120.3](sections/scalar-places.tex) gives an example for every prime $p$. A Bernoulli shift controls the valuation, and the square units rotate the second base coordinate. The translation uses independent Haar variables on $p$-adic balls of random radii. Its sums escape every fixed ball, which prevents a transfer. Every coefficient nevertheless survives, even for the signed average.
 
 The local theorem uses an affine action with a fixed rational space of labels and a base parametrized by finitely many places. The general return factor permits moving labels and does not impose this local form on the base.
+
+## Only the pretentious factor needs local parameters
+
+[Theorem 122.1](sections/scalar-local-stationary.tex) relaxes the base hypothesis. Let $B$ be ergodic and stationary in the sense of Step 1. Suppose only the action on $A=\mathcal P(B)$ is parametrized by the local group $G$ above. The action on $B$ need not have such a parametrization. Keep the affine extension with arbitrary measurable translations on $B$.
+
+Let $V_A$ be the Fourier labels whose translations can be changed by a measurable transfer **on $B$** to a continuous family in probability **on $A$**. Make the corrections for a basis simultaneously. The least sufficient factor for scalar mean square in each position is
+
+$$
+                \mathcal H(B)\vee\widehat{V_A}.
+$$
+
+For the signed average $A\vee\widehat{V_A}$ suffices. It is least sufficient if the local action on $A$ is free. Both the signed average and the scalar mean square converge. These statements concern the ordinary uniform triangle.
+
+The key descent uses the [invariant-tensor theorem](sections/scalar-tensors.tex). A nonzero matched term gives a transfer on a positive invariant domain of a limiting triple. The domain can see the first leg only through $\mathcal H(B)$. Comparing two independent copies of that leg over $\mathcal H(B)$ gives a transfer for the difference of their translations. On the relative cube this difference is additive, so the original translation descends to $\mathcal H(B)$ after a change of coordinates.
+
+The closure of rational times on this larger factor, recorded together with their local parameters, covers $G$ with compact kernel. The kernel acts by scalars on the different spectral cosets. A positive-measure relation among the translations implies that the stabilizer of their class in this kernel has finite index. The four-slope argument on the resulting finite cover forces the entire kernel to fix the class, giving descent to $A$. For mean square the extra cosets cancel by comparing two ergodic components of the independent square.
+
+[Theorem 123.1](sections/local-signed.tex) also treats the signed test in the presence of a kernel in the local action on $A$. It tests the remaining coefficient using the spectral measure for a unitary action twisted by its translation. The multiplier is the norm of a conditional character average of the local parameters. This describes possible further cancellation after projecting to the signed factor.
+
+[Proposition 121.6](sections/scalar-local-converse.tex) gives a separate test for when a surviving translation can be removed entirely. After decomposing it into local fields, test tightness at powers of one contracting time in each field. For the random-ball construction, this occurs exactly when the mean of the integer exponent of the ball radius is finite.

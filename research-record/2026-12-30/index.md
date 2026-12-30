@@ -1,6 +1,6 @@
 # Files saved on 2026-12-30 UTC
 
-The 193 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
+The 201 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
 Each directory identifies the research role. The two retrospective notes concern the previous day.
 
 ## 02:00 UTC
@@ -210,7 +210,6 @@ Each directory identifies the research role. The two retrospective notes concern
 | 06:17:31 | [`verification/71-free-base-cocycles.tex`](verification/71-free-base-cocycles.tex) | 5216 |
 | 06:18:13 | [`verification/72-scalar-affine-audit.md`](verification/72-scalar-affine-audit.md) | 7390 |
 | 06:23:26 | [`simplification/squares-drift-scales.tex`](simplification/squares-drift-scales.tex) | 12066 |
-| 06:24:08 | [`simplification/README.md`](simplification/README.md) | 18267 |
 | 06:24:25 | [`verification/73-quadratic-supports.tex`](verification/73-quadratic-supports.tex) | 6832 |
 | 06:25:44 | [`verification/74-drift-scales.md`](verification/74-drift-scales.md) | 5799 |
 | 06:30:17 | [`verification/75-generic-endpoint-primes.tex`](verification/75-generic-endpoint-primes.tex) | 5754 |
@@ -219,5 +218,14 @@ Each directory identifies the research role. The two retrospective notes concern
 | 06:32:46 | [`verification/76-scalar-places.md`](verification/76-scalar-places.md) | 5478 |
 | 06:33:50 | [`verification/77-unrestricted-scalar-real.md`](verification/77-unrestricted-scalar-real.md) | 8212 |
 | 06:34:05 | [`lead/scalar-local-converse.tex`](lead/scalar-local-converse.tex) | 18254 |
-| 06:38:46 | [`verification/78-local-cocycles.tex`](verification/78-local-cocycles.tex) | 7458 |
+| 06:39:03 | [`verification/78-local-cocycles.tex`](verification/78-local-cocycles.tex) | 8892 |
+| 06:40:20 | [`simplification/README.md`](simplification/README.md) | 19458 |
+| 06:40:23 | [`verification/79-local-converse-audit.md`](verification/79-local-converse-audit.md) | 6177 |
+| 06:41:01 | [`simplification/squares-real-vectors.tex`](simplification/squares-real-vectors.tex) | 12606 |
+| 06:41:08 | [`verification/80-local-cocycles-direct.tex`](verification/80-local-cocycles-direct.tex) | 8036 |
+| 06:42:28 | [`simplification/squares-real-vector-growth.tex`](simplification/squares-real-vector-growth.tex) | 11720 |
+| 06:44:07 | [`lead/scalar-local-stationary.tex`](lead/scalar-local-stationary.tex) | 24577 |
+| 06:44:09 | [`simplification/squares-real-vector-dual.tex`](simplification/squares-real-vector-dual.tex) | 8009 |
+| 06:44:31 | [`verification/81-local-signed.tex`](verification/81-local-signed.tex) | 6283 |
+| 06:45:19 | [`verification/82-stationary-local-audit.md`](verification/82-stationary-local-audit.md) | 6462 |
 

@@ -1,0 +1,303 @@
+% Simplification worker, 2026-12-30 06:40 UTC.
+\section{Simultaneous real displacements with one unrestricted direction}
+\label{sec:sqrealvectors}
+
+For an additive homomorphism $f:D\to\mathbb R^m$ put
+\[
+ d_f(U)=\inf_{c\in\mathbb R^m}
+     \left(\sum_{\substack{p\le e^U\\p\in S_*}}
+             \frac{\|f(p)-c\log p\|^2}{p}\right)^{1/2}.
+\]
+Allow the minimizing vector to depend on $U$. Define
+\[
+ \mathcal H(g)=\{\lambda\in(\mathbb R^d)^*:
+                                    d_{\lambda g}(U)=o(U)\}.
+\]
+This is a real subspace. For example it contains every
+$\lambda$ for which $\lambda g(p)=c\log p+o(\log p)$ on
+$S_*$ for a fixed $c$.
+
+\begin{theorem}\label{thm:sqrealvectors}
+Suppose $\mathcal H(g)$ has codimension at most one.
+Then the real suspension \eqref{eq:sqrealaction} with
+$g:D\to\mathbb R^d$ has triple recurrence for every
+positive-measure event with $0<n/m<1/4$ arbitrarily small.
+\end{theorem}
+
+The proof will give the following simultaneous escape
+statement. Let $\Lambda$ be a finite set of real linear
+functionals such that none of $\lambda g$,
+$\lambda\in\Lambda$, equals a constant times the logarithm
+on $S_*$. In any open subinterval of $0<n/m<1/4$ we have
+\begin{equation}\label{eq:sqvectorjoint}
+                 \sup_z\ \min_{\lambda\in\Lambda}
+                                   |\Delta_{\lambda g}(z)|=\infty
+\end{equation}
+for nonempty $\Lambda$, with $z$ ranging over integer
+inputs in that sector. Indeed once this is proved we can
+apply it to successive finite lists of the functionals
+$\lambda_v$ from the proof of Theorem~\ref{thm:sqrealheight}
+while shrinking the sector towards zero. Functionals
+logarithmic on $S_*$ give displacements tending to zero,
+since both ratios have support there. The resulting
+limiting law and positivity are as in that theorem, taking
+$W$ there to be the characters whose functionals are
+logarithmic on $S_*$. This is a subgroup. If the list
+is empty any sequence approaching the diagonal suffices.
+
+\subsection{Estimates for the small directions}
+
+Write $g=f+v h$ where $v\in\mathbb R^d$, $h:D\to\mathbb R$
+is additive and $d_f(U)=o(U)$. Such a decomposition follows
+by taking a basis of $\mathcal H(g)$ and extending it to
+a basis of the dual. We can take $v=0$ when all directions
+are small. Set all maps on the primes outside $S_*$
+equal to zero, which leaves all displacements unchanged.
+Write $c_U$ for the minimizing vector for $f$ and put
+\[
+    f_U(p)=f(p)-c_U\log p,\qquad
+    e(p)=\|f_{\log p}(p)\|,\qquad w(p)=\log p+e(p)
+                        \quad (p\in S_*).
+\]
+The estimates we need are
+\begin{align}
+      &\sup_{U/2\le V\le U}\|c_V-c_U\|=o(1),\qquad
+                                    \|c_U\|=o(\log U),\label{eq:sqvc}\\
+      &\sum_{p\le e^U,\ p\in S_*} e(p)^2/p=o(U^2),
+          \qquad \sum_{p\le e^U,\ p\in S_*}
+                   \frac{e(p)+\|f_U(p)\|}{p}=o(U).\label{eq:sqve}
+\end{align}
+For the first assertion compare the two approximations
+on primes up to $e^{U/2}$, using
+$\sum_{p\in S_*,\,p\le e^{U/2}}(\log p)^2/p\gg U^2$.
+Iteration gives the second. On $V/2<\log p\le V$
+the reciprocal sum of primes is bounded, so the sum of
+$e(p)^2/p$ is $o(V^2)$ and the sum of $e(p)/p$ is
+$o(V)$. Sum over $V=U, U/2,\ldots$. For the term
+with $f_U$ use on this block
+\[
+ \|f_U(p)\|\le e(p)+\|c_U-c_{\log p}\|\log p.
+\]
+The last coefficient is $O(1+\log(U/V))$ uniformly,
+tending to zero for fixed $V/U$. Geometric summation
+gives \eqref{eq:sqve}. In particular
+\begin{equation}\label{eq:sqvdelete}
+               \sum_{\substack{p\le e^U,\,p\in S_*\\w(p)>U}}
+                                      1/p=o(1).
+\end{equation}
+Indeed below $e^{(1-\alpha)U}$ use $e(p)>\alpha U$,
+and the remaining reciprocal sum is $O(\alpha)+o(1)$
+for any fixed small $\alpha>0$.
+
+\subsection{Balanced prime powers}
+
+Put $a_1=s^2,a_2=t^2,a_3=-2$ as functions of the slope.
+Let $\Lambda_0=\{\lambda\in\Lambda:\lambda(v)=0\}$.
+Choose pairwise disjoint finite nonempty sets
+$F_i\subset S_i$, write $F=\bigcup_i F_i$, and choose
+a finite list of vectors $u=(u_p)_{p\in F}$ with
+positive coordinates such that
+\begin{equation}\label{eq:sqvbalance}
+                     \sum_{p\in F_i}u_p\log p=1
+                       \qquad (1\le i\le3).
+\end{equation}
+We require the following property after narrowing the
+prescribed sector to a fixed open interval. Write
+\[
+                 L_u=\sum_i a_i\sum_{p\in F_i}u_p f(p).
+\]
+For every slot $j$ and every vector $y\in\mathbb R^d$
+some $u$ on the list satisfies, throughout the narrowed
+sector,
+\begin{equation}\label{eq:sqvforce}
+              |\lambda(L_u)|\ge c,\qquad
+              |\lambda(L_u+a_j y)|\ge c
+                           \qquad(\lambda\in\Lambda_0)
+\end{equation}
+with a fixed $c>0$.
+
+We arrange that for each functional in $\Lambda_0$ the
+values $\lambda f(p)/\log p$ vary within at least one
+slot. For each functional constant outside a finite set
+on the common primes $1\bmod8$, choose a witness in $S_*$
+where its value differs from that eventual constant.
+Assign each distinct witness once to an admissible slot.
+For every remaining functional, choose two unused common primes
+at which its values differ and put them in the first slot.
+Complete any empty slots with unused common primes, adding
+also an eventual-value prime to each slot containing a
+witness. Thus for each functional at least one slot
+permits nonconstant variation.
+
+At a fixed interior slope choose a line segment inside
+the positive product of simplices \eqref{eq:sqvbalance}
+along which $\lambda(L_u)$ is nonconstant for every
+$\lambda\in\Lambda_0$. The forbidden directions are
+finitely many proper hyperplanes. Take $2|\Lambda_0|+1$
+distinct points on the segment. For a sufficiently small
+fixed margin, each functional excludes at most one point
+by each test in \eqref{eq:sqvforce} at the interior slope.
+Divide the second expression by $a_j$ when testing and
+shrink the interval using continuity of $L_u/a_j$ for
+the finite list. This gives a uniform margin independent
+of $y$. For empty $\Lambda_0$ only one balanced choice
+is needed.
+
+For a small fixed $\epsilon>0$, at $X=N^2$ and $t=\log X$
+prescribe
+\[
+        k_p=\lfloor\epsilon t u_p\rfloor,\qquad
+        v_p(Q_i(z))=k_p\quad(p\in F_i)
+\]
+with the other two forms units there. Choose one primitive
+residue class modulo $p^{k_p+1}$ realizing each condition
+by simple root lifting. Also fix $z\equiv(1,0)\bmod2$.
+Together these give a single class $z\equiv z_0\bmod P$
+where
+\begin{equation}\label{eq:sqvmodulus}
+               P=2\prod_{p\in F}p^{k_p+1}\le X^{4\epsilon}
+\end{equation}
+for large $X$. In the weighted vector displacement of
+$f_U$, where $t\le U\le 2t$, the forced primes contribute
+\[
+                      \epsilon t L_u+O(1+\|c_U\|)
+                            =\epsilon t L_u+o(t).
+\]
+Indeed the main logarithms cancel by \eqref{eq:sqvbalance}
+and $\sum a_i=0$. A similar formula with error $O(1+|c|)$
+holds for any fixed scalar map after subtraction of
+$c\log p$, with $c$ allowed to vary.
+
+\subsection{Conditional lattice estimates}
+
+Keep a smooth weight $W$ as in Section~\ref{sec:sqlogdrift}
+in the narrowed sector. We use the notation
+\[
+       \mathbb E_m B=\frac{m^2}X
+               \sum_{z\equiv z_0\bmod m} W(z/N)B(z)
+\]
+for a single residue class of modulus $m$. This is a
+positive measure of mass $1+O(m/N)$ and the residue
+will always be specified by the conditions. We use $m=P$
+or $Pq^2$, with $q\notin F$ an odd prime and, in the
+latter case, a fixed primitive class modulo $q^2$ giving
+valuation one in a chosen slot $i$ with $q\in S_i$.
+Call the odd primes of $m$ the prescribed primes.
+
+Fix $0<\beta<10^{-3}$ and take $m\le X^{\beta/10}$.
+We record three estimates uniform in these classes.
+Constants are independent of $\beta$ unless otherwise
+indicated. First, for $p\nmid m$,
+\begin{equation}\label{eq:sqvgrid}
+     \mathbb E_m {\bf1}_{p^b\mid Q_i(z)}
+              \ll (b+1)(p^{-b}+m^2/X).
+\end{equation}
+Indeed use the at most $b+1$ norm lattices with shortest
+length $\gg p^{b/2}$. In each the intersection with the
+class is a translate of the lattice multiplied by $m$.
+Packing proves \eqref{eq:sqvgrid}. In particular for
+$p\le X^{1-\beta}$ we have
+\[
+                      \mathbb E_m v_p(Q_i)\ll 1/p ,
+\]
+by summing over $b\le \log X/\log p$.
+
+Second, for a prime $r\nmid m$ in slot $i$,
+\begin{equation}\label{eq:sqvupper}
+ \mathbb E_m {\bf1}_{\{\exists\,r>X^{1-\beta}: r\mid Q_i(z)\}}
+                           \ll\beta+o(1).
+\end{equation}
+The prime on the left ranges over primes outside $m$.
+We will also use a variant in which a prime $p\le X^{.01}$
+outside $P$ has been prescribed once in slot $i$ modulo
+$p^2$, so $m=Pp^2\le X^{.03}$. In this variant one can
+replace the lower bound on $r$ by $X^{1-\beta}/p$
+with the same estimate.
+
+For both assertions write $z=kz'$ with $z'$ primitive.
+Then $(k,m)=1$, and a large prime as above cannot divide
+$k$ since $k\ll\sqrt X$. The odd primitive value
+$Q_i(z')$ divided by the prescribed prime powers and by
+$r$ has a cofactor $d\le X^\beta/k^2$ supported on
+$S_i$ outside $m$. In particular $k\le X^{\beta/2}$.
+Apply the upper sieve \eqref{eq:sqrealupper} to $z'$
+in the slot $i$ with primes of $m$ removed from the marks
+and from $d$. No primitivity need be imposed after
+majorization. In the first model of
+\eqref{eq:sqrealmean} omission of the fixed primes of
+$P$ and at most one extra prime costs a bounded factor.
+For fixed $k$, in the class $z'\equiv k^{-1}z_0\bmod m$
+the normalized lattice errors sum to
+\[
+              O\left((m k/N) X^{4\sigma}\right)=o(1),
+                     \qquad \sigma=10^{-3},
+\]
+since the period $de$ is prime to $m$. The weight for
+this $k$ in the original normalization has an extra
+factor $k^{-2}$. Summing proves \eqref{eq:sqvupper} and
+its variant.
+
+Third, let $0<\xi\le10^{-3}$ be fixed independently of
+$\beta$. For real coefficients $G(p)$ put
+$V^2=\sum_{p\le X}|G(p)|^2/p$, extending by zero outside
+$S_*$. The sum
+\[
+      A_i=\sum_{p\nmid m,\,p\le X^{1-\beta}}
+                              G(p)v_p(Q_i(z))
+\]
+satisfies
+\begin{equation}\label{eq:sqvsecond}
+       \|A_i-\mu_i\|_{L^2(\mathbb E_m)}\ll_\xi V,\qquad
+       \mu_i=\sum_{p\nmid m,\,p\le X^\xi}
+                      G(p)\int_{\mathbb Z_p^2}v_p(Q_i).
+\end{equation}
+For primes larger than $X^\xi$ at most $1/\xi$ factors
+occur, with multiplicity. Cauchy--Schwarz and
+\eqref{eq:sqvgrid} give the bound. At the smaller primes
+retain powers $p^b\le X^{3\xi}$. In the independent residue
+model the variance is $O(V^2)$ since the second moments
+of the local valuations are $O(1/p)$. For the lattice
+comparison, each pair of divisibility conditions has grid
+error $O(m X^{6\xi}/N)$. The sum of the absolute coefficients
+including multiplicities is $O(t X^\xi V)$, so the
+comparison cost is $o(V^2)$. The tail of deleted powers
+has second moment $o(V^2)$, both on the lattice and in
+the model. Indeed on the lattice its squared contribution
+is bounded by $t/\log2$ times the sum of the squared
+coefficients with their indicators. Use
+\eqref{eq:sqvgrid}, $|G(p)|^2\le p V^2$ and
+$\sum_{p\le X^\xi}p\le X^{2\xi}$ to obtain
+$O(t^3 X^{-\xi}V^2)$. For the model one may instead sum
+the $L^2$ norms of the tails prime by prime and use
+Cauchy--Schwarz with
+$\sum_{p\le X^\xi}p X^{-3\xi}\le X^{-\xi}$, allowing
+a factor polynomial in $t$. This proves
+\eqref{eq:sqvsecond}.
+
+By \eqref{eq:sqve} and \eqref{eq:sqvgrid}, for $t\le U\le2t$
+the total absolute contribution of $f_U$ at nonprescribed
+primes up to $X^{1-\beta}$ is $o(t)$ in $L^1(\mathbb E_m)$.
+Consequently, off a set of mass $o(1)$ and the large-prime
+events in \eqref{eq:sqvupper}, we have
+\begin{equation}\label{eq:sqvsmallestimate}
+  \Delta_f(z)=\epsilon t L_u+
+          {\bf1}_{m=Pq^2}\,a_i f_U(q)+o(t),
+\end{equation}
+with the extra term omitted for $m=P$. Here the notation
+with an indicator means that the displayed second term
+is used only when the extra prime $q$ is prescribed.
+The contribution from the subtracted logarithm is
+$O(\|c_U\|)=o(t)$ since $\Delta_{\log}$ is bounded.
+All errors are uniform over the allowed extra prime and
+residue, with the sector, $\epsilon,\beta$ fixed.
+
+If $v=0$, choose $\beta$ sufficiently small and then
+$0<\epsilon<\beta/100$ fixed. Use \eqref{eq:sqvforce}
+with $y=0$ and \eqref{eq:sqvsmallestimate} with $m=P$.
+For large $X$ a set of positive weight has all the
+displacements of $\Lambda=\Lambda_0$ of size at least
+$c\epsilon t/2$ in absolute value. This proves
+\eqref{eq:sqvectorjoint} when $\mathcal H(g)$ is the
+whole dual. We next show that failure of
+\eqref{eq:sqvectorjoint} in codimension one would put
+$h$ in the same small class.
