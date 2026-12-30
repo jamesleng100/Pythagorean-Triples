@@ -18,14 +18,16 @@ variable {ι X : Type} {B : MeasurableSpace X} [m : MeasurableSpace X]
   {μ : Measure X} {S : Action μ} {u : ι → Weights} {F : Filter ι}
 
 def PairProperty (u : ι → Weights) (F : Filter ι) : Prop :=
-  ∀ {V : Type} [n : MeasurableSpace V] [StandardBorelSpace V]
+  ∀ {V : Type} [TopologicalSpace V] [CompactSpace V] [TopologicalSpace.MetrizableSpace V]
+    [n : MeasurableSpace V] [BorelSpace V]
     (ν : Measure V) [IsProbabilityMeasure ν] (T : Action ν),
-    ∃ M : MeasurableSpace V, M ≤ n ∧ PairLimit T u F M
+    ∃ M : MeasurableSpace V, M ≤ n ∧ PairLimit (m := n) T u F M
 
 def FirstProperty (S : Action μ) (u : ι → Weights) (F : Filter ι)
     (B : MeasurableSpace X) : Prop :=
   letI : MeasurableSpace X := m
-  ∀ {V : Type} [MeasurableSpace V] [StandardBorelSpace V]
+  ∀ {V : Type} [TopologicalSpace V] [CompactSpace V] [TopologicalSpace.MetrizableSpace V]
+    [MeasurableSpace V] [BorelSpace V]
     (ν : Measure V) [IsProbabilityMeasure ν] (T : Action ν) (π : V → X),
     MeasurePreserving π ν μ →
     (∀ q, ∀ᵐ v ∂ν, π (T.T q v) = S.T q (π v)) →
@@ -50,14 +52,13 @@ theorem Reference.colourMeans_nonneg (hB : B ≤ m) (hc : Measurable C) :
 
 omit [IsProbabilityMeasure μ] in
 theorem FirstProperty.palette (h : FirstProperty S u F B)
-    {V : Type} [MeasurableSpace V] [StandardBorelSpace V] {ν : Measure V}
+    {V : Type} [TopologicalSpace V] [CompactSpace V] [TopologicalSpace.MetrizableSpace V]
+    [MeasurableSpace V] [BorelSpace V] {ν : Measure V}
     [IsProbabilityMeasure ν] {T : Action ν} {π : V → X}
     (hp : MeasurePreserving π ν μ) (he : ∀ q, ∀ᵐ v ∂ν, π (T.T q v) = S.T q (π v))
     {d : Fin r → X → ℝ} (hd : Means μ B C d) (I : Set (Fin r)) (δ : ℝ) :
     FirstLimit T u F (Reference.palette (fun i => d i ∘ π) I δ) :=
   h ν T π hp he (Reference.palette d I δ)
-    (by
-      let _ : MeasurableSpace X := B
-      exact measurable_palette hd.measurable I δ)
+    (@measurable_palette X (Fin r) B _ d hd.measurable I δ)
 
 end Pythagorean

@@ -152,3 +152,13 @@ run_cmd do
 #print axioms Pythagorean.SquareExtension.models
 #print axioms Pythagorean.SquareFactorProperty.models
 #print axioms Pythagorean.partitionRegular_of_squares
+#print axioms Pythagorean.WeightedLimit.action
+#print axioms Pythagorean.WeightedLimit.firstLimit
+#print axioms Pythagorean.WeightedLimit.pairAction
+#print axioms Pythagorean.Relative.Approximable.of_base
+#print axioms Pythagorean.Relative.Approximable.inter
+#print axioms Pythagorean.Relative.Approximable.translate
+#print axioms Pythagorean.Relative.least_closed
+#print axioms Pythagorean.Relative.enlarge_invariant
+#print axioms Pythagorean.Relative.maximal_separated
+#print axioms Pythagorean.Relative.separated_least

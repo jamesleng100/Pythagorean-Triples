@@ -55,3 +55,7 @@ import Pythagorean.Strictify
 import Pythagorean.Universal
 import Pythagorean.SquareCriterion
 import Pythagorean.Inverse
+import Pythagorean.JoiningAction
+import Pythagorean.ApproximateSets
+import Pythagorean.Least
+import Pythagorean.Separation

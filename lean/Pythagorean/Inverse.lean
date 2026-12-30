@@ -30,6 +30,7 @@ structure SquareExtension (B : MeasurableSpace X) [m : MeasurableSpace X]
   [compact : CompactSpace Y]
   [metr : MetrizableSpace Y]
   [borel : BorelSpace Y]
+  [standard : StandardBorelSpace Y]
   ρ : Measure Y
   [prob : IsProbabilityMeasure ρ]
   T : Action ρ
@@ -71,7 +72,7 @@ structure SquareExtension (B : MeasurableSpace X) [m : MeasurableSpace X]
     (fun y i => φ i y)
 
 attribute [instance] SquareExtension.n SquareExtension.top SquareExtension.compact
-  SquareExtension.metr SquareExtension.borel SquareExtension.prob
+  SquareExtension.metr SquareExtension.borel SquareExtension.standard SquareExtension.prob
   SquareExtension.metricK SquareExtension.compactK SquareExtension.measK SquareExtension.borelK
   SquareExtension.comm SquareExtension.metricG SquareExtension.topGroup SquareExtension.compactG
   SquareExtension.measG SquareExtension.borelG
@@ -94,7 +95,7 @@ def SquareFactorProperty (u : ι → Weights) (P : Ultrafilter ι) : Prop :=
   ∀ {X : Type} [TopologicalSpace X] [CompactSpace X] [MetrizableSpace X]
     [n : MeasurableSpace X] [BorelSpace X] (μ : Measure X) [IsProbabilityMeasure μ]
     (S : Action μ), (∀ a, Continuous (S.T a)) → Invariant.JointlyErgodic S.T μ →
-    ∃ B : MeasurableSpace X, B ≤ n ∧ FirstProperty S u P B ∧ Nonempty (SquareExtension B S u P)
+    ∃ B : MeasurableSpace X, B ≤ n ∧ FirstProperty (m := n) S u P B ∧ Nonempty (SquareExtension B (m := n) S u P)
 
 theorem SquareFactorProperty.models (h : SquareFactorProperty u P)
     (hu : RespectsTriangles u P) (hp : PairProperty u P) : WeightedModelTheorem := by

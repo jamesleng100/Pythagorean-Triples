@@ -20,6 +20,7 @@ variable {X Y R K G ι : Type} [MeasurableSpace X] {μ : Measure X} {r : ℕ}
   {U Z : MeasurableSpace Y} [n : MeasurableSpace Y] {ρ : Measure Y}
   [IsProbabilityMeasure ρ] {T : Action ρ} {σ : Y → X}
   [TopologicalSpace Y] [CompactSpace Y] [MetrizableSpace Y] [BorelSpace Y]
+  [StandardBorelSpace Y]
   {M : MeasurableSpace (R × Y)} [m : MeasurableSpace R] {η : Measure R}
   [IsProbabilityMeasure η] {L : Action η} {π : R → Y}
   [TopologicalSpace R] [CompactSpace R] [MetrizableSpace R] [BorelSpace R]
@@ -27,6 +28,7 @@ variable {X Y R K G ι : Type} [MeasurableSpace X] {μ : Measure X} {r : ℕ}
   [CommGroup G] [MetricSpace G] [IsTopologicalGroup G] [CompactSpace G]
   [MeasurableSpace G] [BorelSpace G]
 
+set_option maxHeartbeats 900000 in
 theorem HasModels.of_copy {s : ℕ → ℕ} (u : ι → Weights) (P : Ultrafilter ι)
     (hd : ∀ i, Measurable (d i)) (hn : ∀ᵐ x ∂μ, ∀ i, 0 ≤ d i x)
     (hc : Measurable C) (hU : U ≤ Z) (hZ : Z ≤ n) (hM : M ≤ Prod.instMeasurableSpace)
@@ -36,8 +38,8 @@ theorem HasModels.of_copy {s : ℕ → ℕ} (u : ι → Weights) (P : Ultrafilte
     (p : Copy.Base η ρ π U) (hi : T.Invariant U)
     (he : ∀ q, ∀ᵐ w ∂η, π (L.T q w) = T.T q (π w))
     (hm : RatioMixing T u P U)
-    (hp : PairLimit (p.action hi he) u P M)
-    (hb : ∀ I δ, FirstLimit (p.action hi he) u P
+    (hp : PairLimit (m := Prod.instMeasurableSpace) (p.action hi he) u P M)
+    (hb : ∀ I δ, FirstLimit (m := Prod.instMeasurableSpace) (p.action hi he) u P
       (palette (fun i => d i ∘ σ ∘ Prod.snd) I δ))
     (hslot : SlotCancellation T u P Z)
     {k : Y → K} (hk : Measurable[U, ‹MeasurableSpace K›] k)
@@ -52,6 +54,7 @@ theorem HasModels.of_copy {s : ℕ → ℕ} (u : ι → Weights) (P : Ultrafilte
       o i (L.T (posNat k) w) j = τ i k (π w) (o i w j))
     (hgen : Z ≤ U ⊔ (inferInstance : MeasurableSpace (Tuples s G)).comap
       (fun y i => φ i y)) : HasModels S C := by
+  let _ : MeasurableSpace (R × Y) := Prod.instMeasurableSpace
   let _ : MetricSpace (R × K) := metrizableSpaceMetric (R × K)
   have hcode : Measurable[Copy.factor R U,inferInstance]
       (fun v : R × Y => (v.1, k v.2)) :=

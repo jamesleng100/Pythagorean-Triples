@@ -24,6 +24,7 @@ variable {X Y K G ι : Type} {B : MeasurableSpace X} [m : MeasurableSpace X]
   {U Z : MeasurableSpace Y} [n : MeasurableSpace Y] {ρ : Measure Y}
   [IsProbabilityMeasure ρ] {T : Action ρ} {σ : Y → X}
   [TopologicalSpace Y] [CompactSpace Y] [MetrizableSpace Y] [BorelSpace Y]
+  [StandardBorelSpace Y]
   [MetricSpace K] [CompactSpace K] [MeasurableSpace K] [BorelSpace K]
   [CommGroup G] [MetricSpace G] [IsTopologicalGroup G] [CompactSpace G]
   [MeasurableSpace G] [BorelSpace G]
