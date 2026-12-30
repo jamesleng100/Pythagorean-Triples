@@ -1,0 +1,103 @@
+% 2026-12-30. No uniform support.
+\section{The primes can depend on the integer}\label{sec:thnadapt}
+
+The initial truncation may be chosen using only a mean
+condition on the labels. In particular the union of their
+prime supports may be all odd primes.
+
+\begin{corollary}\label{cor:thnadaptive}
+In Theorem~\ref{thm:thinarray} allow all odd primes and
+arrays depending on $N,j$. In place of \eqref{eq:thinsupp}
+assume
+\begin{equation}\label{eq:thnadaptive}
+  \limsup_{j\to\infty}\limsup_{N\to\infty}
+  \frac{1}{\log N}\sum_{j<p\le4N}\frac{\log p}{p}\,
+              \Pr_m\{m\in C,\ F_p(m)\ne0\}=0 .
+\end{equation}
+Then the same positive successive lower bound holds.
+In particular the conclusion holds for arbitrary measurable
+labels in Section~\ref{sec:thinreturn} on an arbitrary dilation
+system if
+\begin{equation}\label{eq:thnadaptlaw}
+   \frac1{\log X}\sum_{2<p\le X}\frac{\log p}{p}
+               \mu\{x\in C:F_p(x)\ne0\}\longrightarrow0 .
+\end{equation}
+One can again add arbitrary measurable $E_1$ errors.
+\end{corollary}
+\begin{proof}
+In the contrary case take a sequence as in Section 1
+with the expression inside the two limits of
+\eqref{eq:thnadaptive} tending to zero. For $z=N^\eta$
+the probability that $m,n\in C$ and a prime $p>z$ contributes
+a nonzero term is bounded by
+\[
+ 2\sum_{\max(j,z)<p\le4N}
+       \left(\frac1p+\frac1H\right)
+                  \Pr_m\{m\in C,\ F_p(m)\ne0\}.
+\]
+Indeed fix the endpoint with the nonzero label and count
+the other endpoint in one residue class. The $1/H$ part
+is $o(1)$ since $j\,j!=o(\log N)$, and the rest is at most
+$2/\eta$ times the quantity tending to zero. Let $\eta$
+tend to zero slowly enough, keeping $z>j$. Now include
+\emph{all} primes $j<p\le z$ in $\mathscr P$. The required
+estimate \eqref{eq:thinmod} holds because
+$\sum_{p\le z}(\log p)/p=O(\log z)$. The entire proof from
+Lemma~\ref{lem:thinmodel} onward applies to these lists.
+
+In the dynamical application the expected value over $x$ of
+the expression in \eqref{eq:thnadaptive}, using the row
+labels $F_p(S_m x)$ and the cell of visits to $C$, tends
+to zero by invariance and \eqref{eq:thnadaptlaw}. If the
+return fails, along a sequence of grids the conditional
+return probability given $x$ also has expectation tending to
+zero. On each grid the set of $x$ with cell density at least
+$\mu(C)/2$ has measure at least $\mu(C)/2$. By Markov's
+inequality one can choose such an $x$ on every grid so
+that both nonnegative quantities tend to zero along the
+sequence. Here we work first with the array phases, as the
+exceptional samples and $E_1$ errors have vanishing successive
+probability after shrinking the target. This contradicts
+the preceding argument on sequences.
+\end{proof}
+
+For example at each sufficiently large $p$ allow any residue
+on a set of measure at most $1/\log\log p$ and require zero
+elsewhere. These sets and residues can use all the information
+on the system. The hypothesis follows by splitting off
+finitely many primes. For an example with divergent reciprocal
+sum of active primes almost surely, use independent events
+of these probabilities and nonzero residues there. The sum
+of the expectations of their indicators weighted by $1/p$
+diverges by partial summation for primes, and the sum of the
+variances converges. Chebyshev's inequality therefore makes
+the probability of a bounded total sum zero by taking
+arbitrarily long initial segments.
+
+At unrestricted primes the first truncation is a substantial
+issue. Typically a large part of the size of $m+n$ can lie in
+prime factors above $N^\eta$ for small $\eta$. Revealing the
+entire list of hits can even specify the sum, leaving no
+analogue of the independent progression sampling of Section 1.
+
+
+\subsection*{A fixed positive tolerance}
+
+There is a useful strengthening by diagonal selection.
+For each fixed $\alpha,k,U$ there exist $\delta>0$, $j_0$
+and thresholds $N_0(j)$ such that for $j\ge j_0$ and
+$N\ge N_0(j)$ the return probability in Theorem~\ref{thm:thinarray}
+is at least $\delta$ for all arrays and cells of mass at
+least $\alpha$ satisfying
+\[
+            \sum_{j<p\le4N}\frac{\log p}p
+            \Pr_m\{m\in C,\ F_p(m)\ne0\}\le\delta\log N .
+\]
+Otherwise take $\delta=1/i$ and successively choose increasing
+$j_i$ admitting arbitrarily large counterexamples. Choose
+$N_i$ also satisfying $j_i j_i!\le i^{-1}\log N_i$.
+The sequence argument of Corollary~\ref{cor:thnadaptive}
+is a contradiction. Thus a fixed sufficiently small positive
+logarithmic weight suffices for each fixed neighbourhood.
+This argument does not yield an explicit value of $\delta$.
+

@@ -1,0 +1,1013 @@
+% 2026-12-30. A finite inverse theorem for sums of prime phases.
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype}
+\usepackage{enumitem,xcolor,hyperref}
+\definecolor{deepblue}{HTML}{184975}
+\hypersetup{colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+ pdftitle={A finite inverse theorem for sums of prime phases}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\one}{\mathbf1}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\PP}{\mathscr P}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\hs}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/e931a29c5871e5674fba208b291543d3196561d8/hyperbola.pdf}{[H]}}
+\newcommand{\mx}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/f8e0eabbcb809694cc5ad85e413e6ba87ebb6194/rational-mixing.pdf}{[M]}}
+\newcommand{\ff}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/5566715c72c76ea2b8f3b352e8149f54c7c5efaf/affine-four.pdf}{[A]}}
+\newcommand{\pp}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/d9cbd5af592c399781aa554046a8a640662b1352/relative-poles.pdf}{[P]}}
+\title{A finite inverse theorem for sums of prime phases}
+\author{Research draft prepared with OpenAI Codex}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study a recurrence problem from the diagonal pairing of
+four affine maps. Its finite form permits a different function
+at every integer and every prime. A prime contributes only
+when it divides the sum of the two sampled integers. If the
+primes used have small total logarithmic weight, we obtain
+a positive lower bound for simultaneous return on every
+dense cell. No product assumptions are made on the functions.
+A nonvanishing correlation forces prediction from the residue
+modulo $p^2$ on a positive fraction of the integers, with
+bounded total error in the weights $1/p$. The proof uses
+random congruences, a large sieve estimate and a restriction
+excluding the prediction errors. Section 6 allows each
+integer to use its own set of primes.
+\end{abstract}
+
+For the motivation see
+\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/b7dfeade46c7e760ce09ed94cecfd10eaa58ef95/diagonal-returns.pdf}{the diagonal recurrence draft},
+Theorem 7.1. The finite result does not require any
+measure-preserving action. Its proof through Section 5
+does not use the arithmetic of additive characters of
+the rationals until the application at the end.
+
+% Verification worker, 2026-12-30 13:40 UTC.
+% Uses \E, \one, \Z, \Q, \R and \newtheorem{...} as in prime-coordinates.tex.
+\section{A return theorem on a restricted set of primes}
+\label{sec:thinintro}
+
+Write $\mathbb T=\R/\Z$, $e(t)=\exp(2\pi i t)$ and
+$\iota_p(a)=a/p\bmod1$ on $\mathbb F_p$, also applied to
+vectors. Consider the grid
+\[
+     I_{N,j}=[N,(1+1/j)N]\cap(1+j!\Z)
+\]
+and independent uniform $m,n$ in it. A hit means
+$p\mid m+n$. If $p^2\nmid m+n$ and $p\nmid mn$, define
+\[
+      c_p(m,n)=\frac{m-n}{(m+n)/p}\bmod p ,
+\]
+and at other hits set $c_p=0$.
+
+\begin{theorem}\label{thm:thinarray}
+Let $\mathcal P$ be a set of odd primes with
+\begin{equation}\label{eq:thinsupp}
+          \sum_{p\le X,\ p\in\mathcal P}\frac{\log p}p=o(\log X).
+\end{equation}
+Fix $k\ge1$, a neighbourhood $U$ of zero in $\mathbb T^k$
+and $\alpha>0$. For each grid choose arbitrary arrays
+$F_p:I_{N,j}\to\mathbb F_p^k$ and a subset $C$ of relative
+size at least $\alpha$. Then, uniformly over the choices,
+\[
+ \liminf_{j\to\infty}\liminf_{N\to\infty}
+ \Pr\left\{m,n\in C,\
+        \sum_{\substack{p\in\mathcal P\\ p\mid m+n}}
+          \iota_p\big(c_p(m,n)(F_p(m)+F_p(n))\big)\in U\right\}>0.
+\]
+\end{theorem}
+
+In particular the arrays can use all the information at their
+own integer. The restriction \eqref{eq:thinsupp} permits an
+infinite sum of $1/p$ on $\mathcal P$. We prove the theorem
+by first separating the small prime congruences at hits,
+then obtaining a finite inverse estimate for tests with
+nonvanishing correlations. The inverse estimate gives
+single-residue predictions with bounded total error in the
+weights $1/p$. We finally restrict to samples on which there
+is no hit at a prediction error.
+
+\subsection*{The limiting convention}
+
+Assume the claimed uniform positive bound fails. Choose a
+sequence $j\to\infty$ and sufficiently large $N$ at each
+step, together with counterexamples on which the indicated
+probability tends to zero. We may require
+\[
+              j\,j!=o(\log N).
+\]
+Write $H=|I_{N,j}|=N^{1-o(1)}$. Constants implicit in
+$o(1)$ below are along this sequence and subsequent
+subsequences. By \eqref{eq:thinsupp}, for suitable $z=N^{o(1)}$
+we have $\sum_{z<p\le4N,\ p\in\mathcal P}1/p=o(1)$.
+Indeed apply the hypothesis for each fixed bound $z=N^\eta$
+and let $\eta$ go sufficiently slowly to zero. A hit at
+$p>j$ costs at most $1/p+1/H$ in probability, and the prime
+number bound $\pi(4N)=O(N/\log N)$ absorbs the sum of the
+endpoint errors. Thus we need only consider the finite list
+\[
+        \mathscr P=\{p\in\mathcal P:j<p\le z\},\qquad
+                        \theta_p=1/p .
+\]
+For $J\subset\mathscr P$ put $Q_J=\prod_{p\in J}p^2$,
+$\theta_J=\prod_{p\in J}\theta_p$. Empty products are one.
+Use $\mu$ for the uniform probability on the grid, and
+$r_p(m)=m\bmod p^2$, $r_J=(r_p)_{p\in J}$. For independent
+random membership in $I\subset\mathscr P$ with probabilities
+$\theta_p$, we have
+\begin{equation}\label{eq:thinmod}
+     \E\log Q_I=2\sum_{p\in\mathscr P}\frac{\log p}p=o(\log N).
+\end{equation}
+In particular for any fixed $\delta>0$ the test
+$Q_I\le N^\delta$ fails with probability $o(1)$. It also
+fails with probability $o(1)$ for the actual hit set, by
+the divisibility bounds, and for a union of a bounded number
+of independent lists.
+
+\subsection*{A sampling comparison}
+
+The following auxiliary experiment will be used only for
+computing averages. Choose $I$ with independent membership
+as above. For each $p\in I$ draw a uniform pair $x_p,y_p$
+modulo $p^2$ subject to $x_p+y_p=0\bmod p$, independently
+over $p$. Then choose $m,n$ independently from the grid
+conditioned on $r_I(m)=x_I,r_I(n)=y_I$. If a conditioning
+event is empty, use arbitrary values. This convention costs
+$o(1)$ by \eqref{eq:thinmod} and residue counting.
+
+\begin{lemma}\label{lem:thinmodel}
+Compare the actual experiment, with $I$ its hit list and
+$(x_I,y_I)$ the corresponding residues, to the auxiliary
+experiment. The difference in averages is $o(1)$ uniformly
+for products
+\[
+                    a_{I,x_I,y_I}(m)\ b_{I,x_I,y_I}(n)
+\]
+of arbitrary one-bounded functions.
+\end{lemma}
+
+\begin{proof}
+Restrict to $Q_I\le N^{1/10}$. At fixed $I,x_I,y_I$ the
+two grid progressions have lengths at least $N^{4/5}$ for
+large $N$. In the actual experiment there is the additional
+indicator
+\[
+       W(m,n)=\prod_{p\in\mathscr P\setminus I}\one_{p\nmid m+n}.
+\]
+Put $d=\prod_{p\in\mathscr P\setminus I}(1-1/p)$.
+We show that on the two progressions
+\begin{equation}\label{eq:thinbox}
+          \sup_{|a|,|b|\le1}
+          \left|\E_{m,n}a(m)b(n)(W(m,n)/d-1)\right|=o(1)
+\end{equation}
+uniformly. By two applications of Cauchy--Schwarz the fourth
+power is bounded by the rectangular average of the product
+of four copies of $W/d-1$ for independent $m_0,m_1,n_0,n_1$
+in the indicated progressions. For any subcollection of
+$r$ edges the average of the product of $W$ over these edges
+is
+\[
+       (1+o(1))\prod_{p\in\mathscr P\setminus I}(1-\beta_p)
+                  =(1+o(1))d^r ,
+\]
+where $\beta_p$ is the probability under independent residues
+of at least one prohibited equality modulo $p$ at these edges.
+Indeed $\beta_p=r/p+O(1/p^2)$ by pairwise independence, and
+$\sum_{p>j}p^{-2}\to0$. Expanding the rectangle then proves
+\eqref{eq:thinbox}.
+
+Here are details for the simultaneous avoidance estimate used
+in that expansion. Partition the primes to be avoided into
+blocks
+\[
+           z^{2^{-h-1}}<p\le z^{2^{-h}},\qquad h\ge0 .
+\]
+There are at most $O(1+\log\log(3z))$ relevant blocks and
+$\sum\beta_p=O(1)$ in each by the prime number bound and
+partial summation. In each block use the inclusion-exclusion
+upper polynomial $U_h$ through degree $2(L+h)$, and let
+$D_h$ be the unsigned next term. If $W_h$ denotes avoidance
+in that block, then
+\[
+    0\le U_h-W_h\le D_h,\qquad
+    0\le\prod_h U_h-\prod_h W_h
+                 \le\sum_h D_h\prod_{a\ne h}U_a.
+\]
+Under independent residue laws the probability of avoidance
+in a block is bounded below by an absolute positive constant,
+and $\E D_h\le C^{2(L+h)+1}/(2(L+h)+1)!$ with fixed $C$.
+Thus the polynomial averages bound the desired independent
+product to relative error tending to zero as $L\to\infty$.
+
+For fixed $L$ all monomials have squarefree index
+$b\le z^{O(L+1)}=N^{o(1)}$, since
+$\sum_h(1+L+h)2^{-h}=O(1+L)$. Within each expanded polynomial
+there is at most one term of each index. For each index the
+conditions are a residue test modulo $b$ on four variables,
+with step invertible at every tested prime. The difference
+from independent residue averaging is $O(bN^{-4/5})$ by
+counting in the four progressions. Summing over all terms
+and blocks costs $N^{-4/5+o(1)}$, negligible even relatively
+since the independent product is at least
+$\exp(-O(1+\log\log(3z)))$. Taking $L$ arbitrarily large
+proves the estimate.
+
+Finally each prescribed pair of residues at $I$ has original
+probability $(1+o(1))Q_I^{-2}$, before requiring $W=1$.
+There are $\prod_{p\in I}p^3$ eligible pairs, giving total
+weight $(1+o(1))\theta_I d$ after \eqref{eq:thinbox}.
+These are exactly the weights in the auxiliary law up to
+uniform relative errors, and their sum is at most $1+o(1)$.
+This proves the lemma.
+\end{proof}
+
+\subsection*{A random congruence estimate}
+
+We record an elementary form of the large sieve. For a
+function $G$ on an integer progression of length $M\ge N^{4/5}$
+and step coprime to the primes used, taking values in a
+finite-dimensional Hilbert space, write $\|G\|_2$ with
+normalized counting measure. In the applications the
+step is coprime to every denominator below. Write $\Pi_J G$
+for the function on the uniform residues modulo $Q_J$ whose
+Fourier coefficients are
+\[
+        \E_m G(m)e(-\lambda m),\qquad
+        \lambda\in\mathbb T,\quad
+        \operatorname{den}(\lambda)\mid Q_J,\quad
+        \{p:p\mid\operatorname{den}(\lambda)\}=J ,
+\]
+and zero at other frequencies. Here only rational frequencies
+are used and $\operatorname{den}$ is the reduced denominator.
+For $J=\varnothing$ use the constant mean. Then
+\begin{equation}\label{eq:thinls}
+       \sum_{J:\ Q_J\le N^{1/10}}\|\Pi_J G\|_2^2
+                                        \le2\|G\|_2^2 .
+\end{equation}
+Indeed the exponentials in progression coordinates have
+distinct frequencies separated by at least $N^{-1/5}$.
+Their normalized Gram matrix has diagonal one and each
+off-diagonal entry $O(N^{1/5}/M)$. There are $O(N^{1/5})$
+frequencies, so the bound follows by duality and Parseval,
+also coordinatewise for vector values.
+
+For $Q_I\le N^{1/10}$ the density on the uniform residues
+of the image of $G\,d\mu$ under $r_I$ is exactly
+\[
+                   \sum_{J\subset I} \Pi_J G .
+\]
+Here $\mu$ means the uniform measure on the current
+progression. When $\|G\|_\infty\le1$, this differs from
+the conditional expectation given the residues by
+$O(Q_I/M)$ pointwise, by residue counting. In particular,
+if a random $I$ is chosen independently on an allowed
+list with all probabilities at most $\theta$, then
+\begin{equation}\label{eq:thinreveal}
+ \E_I\one_{\{Q_I\le N^{1/10}\}}
+       \big\|\E(G\mid r_I)-\E G\big\|_2^2
+                       \ll \theta+N^{-1/2}
+            \qquad(\|G\|_\infty\le1).
+\end{equation}
+Indeed a nonempty $J$ is included with probability at
+most $\theta$. Use orthogonality on the uniform residues,
+\eqref{eq:thinls} and the same residue counting bound to
+pass back to the progression measure.
+% Verification worker, 2026-12-30 13:41 UTC.
+% Follows 196-thin-intro.tex.
+\section{A finite inverse estimate}
+\label{sec:thininverse}
+
+Work along the sequence and with the notation of
+Section~\ref{sec:thinintro}. Fix any arrays
+$f_p:I_{N,j}\to\mathbb F_p$. Write
+\[
+    R(m,n)=\prod_{p\in I}
+       e\big(\iota_p(c_p(m,n)(f_p(m)+f_p(n)))\big).
+\]
+The next estimate allows deletions depending on all the hits
+and on each row separately, together with an arbitrary
+weight on their joint residues.
+
+\begin{proposition}\label{prop:thininverse}
+Suppose $C$ is a subset of the grid and for some fixed
+$\delta>0$ along a subsequence
+\begin{equation}\label{eq:thincorr}
+ \left|\E_{m,n}\one_C(m)a_I(m)b_I(n)
+                     w_I(r_I(m),r_I(n))R(m,n)\right|\ge\delta
+\end{equation}
+where $I$ is the actual hit list and all the weights are
+one-bounded. Then for some $B<\infty,\ \beta>0$ depending
+only on $\delta$, on every sufficiently late grid in this
+subsequence there are functions $h_p:\Z/p^2\Z\to\mathbb F_p$
+and a subset $C'\subset C$ of relative grid size at least
+$\beta$ such that
+\begin{equation}\label{eq:thinprediction}
+             \sum_p\theta_p\one_{\{f_p(m)\ne h_p(r_p(m))\}}
+                                       \le B\qquad(m\in C').
+\end{equation}
+\end{proposition}
+
+\subsection*{A copied list}
+
+Use Lemma~\ref{lem:thinmodel}. At fixed $I,x_I,y_I$ in the
+auxiliary experiment the phase is a product of separate
+functions of $m,n$. Bound the $n$ integral and $w_I$ by one
+and apply Cauchy--Schwarz in $I,x_I,y_I$. The resulting
+upper bound for the squared absolute average is
+\[
+  \E_{I,x_I,y_I}\left|
+   \E_{m\mid x_I}\one_C(m)a_I(m)
+        \prod_{p\in I} e\big(\iota_p(c_p f_p(m))\big)
+                                            \right|^2 .
+\]
+We may first discard $Q_I>N^{1/10}$. With probability
+$1-o(1)$ all $x_p$ at hits are units and no $x_p+y_p$
+vanishes modulo $p^2$, since the expected number of
+exceptions is at most $2\sum_p\theta_p^2=o(1)$.
+For unit $x_p$ the remaining $y_p$ give a uniform nonzero
+$c_p$ independently over hits. Thus up to a cost $o(1)$
+we can use independent uniform nonzero $c_p$ for all $x_I$.
+Expanding the square, an inequality $f_p(m)\ne f_p(m')$
+at a single hit produces a factor of modulus $1/(p-1)$.
+The weights $a_I$ do not use $y_I$ and are unchanged in
+this calculation.
+
+The uniform $x_I$ may now be replaced by $r_I(m)$ for a
+uniform $m$ independent of $I$, up to $o(1)$ by
+\eqref{eq:thinmod} and counting residues. We obtain
+\begin{equation}\label{eq:thincopy}
+     \Pr\{m\in C,\ f_I(m)=f_I(m')\}\ge\delta^2-o(1)
+\end{equation}
+where $m'$ is an independent uniform grid draw conditional
+on agreeing with $m$ modulo $Q_I$. Here $f_I$ denotes
+the whole vector of labels at the listed primes.
+
+\subsection*{A prediction in increasing order}
+
+Let $I_{\le p}$ and $I_{<p}$ denote initial segments, and
+use the analogous notation for larger primes. For $p\in I$
+consider the conditional distributions of the vector
+$f_{I_{\le p}}$, evaluated at the observed residues of $m$.
+Let $\nu_p$ use all residues $r_I$, and $\nu'_p$ only the
+residues $r_{I_{\le p}}$. Use $\lambda_p,\lambda'_p$ for
+the analogous distributions of the shorter vector $f_{I_{<p}}$
+with the \emph{same} conditioning residues. In particular
+these last two distributions are the respective marginals.
+Then on $Q_I\le N^{1/10}$,
+\begin{equation}\label{eq:thinchain}
+ \sum_{p\in I}\big(
+   \|\nu_p-\nu'_p\|_\infty+
+   \|\lambda_p-\lambda'_p\|_\infty\big)=o(1)
+                                     \quad\text{in probability}.
+\end{equation}
+To prove this, hold fixed $I_{\le p}$ containing $p$ with
+$Q_{I_{\le p}}\le N^{1/10}$ and condition on its residues.
+The grid is then a progression of length at least $N^{4/5}$
+whose step is coprime to every later prime. Apply
+\eqref{eq:thinreveal} to the two vectors of singleton
+indicators of the indicated label vectors, each of Euclidean
+norm one. The later list is still independent with each
+membership probability at most $\theta_p$. The resulting
+mean of the displayed discrepancies at $p$, restricted to
+the modulus bound, is $O(\sqrt{\theta_p}+N^{-1/4})$ by the
+Euclidean norm bound. Multiply by $\theta_p$ for the occurrence
+of $p$ and sum. The result tends to zero since
+$\sum_{p>j}p^{-3/2}=o(1)$ and $z=N^{o(1)}$. This proves
+\eqref{eq:thinchain}.
+
+We construct a random family $H_p(s)$ of predictions, using
+independent uniform auxiliary numbers $U_p\in[0,1]$.
+Process the primes in order. At $p$, take the law of $f_p$
+conditional on
+\[
+         r_{I_{<p}}\text{ as observed},\qquad r_p=s,\qquad
+         f_{I_{<p}}\text{ equal to the previous predictions}.
+\]
+Sample from it using $U_p$, in a fixed order of the alphabet,
+to obtain $H_p(s)$. Use arbitrary values for null conditions.
+Only if $p\in I$ do we store the observed $r_p(m)$ and the
+prediction $H_p(r_p(m))$ for future steps. The entire family
+of functions is determined by the data $(I,r_I(m),(U_p)_p)$.
+Importantly $H_p$ itself does not use the decision whether
+$p\in I$.
+
+For a given $m,I$ let $b$ be the conditional mass of the
+actual label vector $f_I(m)$ given all its observed residues.
+By \eqref{eq:thincopy} the event $m\in C,\ b\ge\delta^2/2$
+has probability bounded below in terms of $\delta$. On this
+event the mass of every actual prefix under its full-residue
+conditional distribution is at least $\delta^2/2$. The chain
+rule writes $b$ as the product of the successive ratios
+$\nu_p/\lambda_p$ at these actual prefixes. The probability
+over the auxiliary numbers of predicting the whole actual
+list equals the product of the corresponding ratios
+$\nu'_p/\lambda'_p$ when the denominators are positive.
+By \eqref{eq:thinchain} the denominators there are at least
+$\delta^2/4$ and the two products differ by $o(1)$ outside an
+event of probability $o(1)$, by telescoping between numbers
+in $[0,1]$. Consequently
+\[
+         \Pr\{m\in C,\ H_p(r_p(m))=f_p(m)\ (p\in I)\}
+                                          \ge c(\delta)>0 .
+\]
+With $m$ and all auxiliary numbers fixed, a prospective error
+at any prime is decided before its independent membership
+test. The probability of no tested error while the total
+weighted error exceeds $B$ is at most $e^{-B}$. Indeed multiply
+the indicator of no error so far on tested primes by the
+exponential of the accumulated weighted error on all primes
+so far. Its expectation cannot increase at the next decision,
+by $(1-t)e^t\le1$. Taking $B$ large gives
+\begin{equation}\label{eq:thinrandompred}
+ \Pr\left\{m\in C,\
+      \sum_p\theta_p\one_{\{f_p(m)\ne H_p(r_p(m))\}}
+                                    \le B\right\}\ge c(\delta)/2 .
+\end{equation}
+
+\subsection*{Removing the dependence on the observed residues}
+
+Generate two independent prediction data sets conditionally
+on $m$, with lists $I,I'$ and functions $H,H'$. By
+Cauchy--Schwarz both conclusions inside
+\eqref{eq:thinrandompred} hold simultaneously with probability
+at least $c(\delta)^2/4$. We show that the second data set
+may be replaced by one completely independent of $m$.
+
+For deterministic families $h,h'$ define
+\[
+ d(h,h')=\sum_p\theta_p\Pr_s\{h_p(s)\ne h'_p(s)\},\qquad
+ d_m(h,h')=\sum_p\theta_p\one_{\{h_p(r_p(m))\ne h'_p(r_p(m))\}},
+\]
+where $s$ is uniform modulo $p^2$ in its term. Then
+\[
+                 d_m(H,H')=d(H,H')+o(1)
+                               \quad\text{in probability}.
+\]
+Indeed with probability $1-o(1)$ the union $J=I\cup I'$
+has $Q_J\le N^{1/10}$ and $\sum_{p\in J}\theta_p=o(1)$
+by \eqref{eq:thinmod} and $\sum_p\theta_p^2=o(1)$. Condition
+on the lists, their residues and both auxiliary sequences.
+The two families are fixed and $m$ runs over the corresponding
+progression. At primes outside $J$ each single or double
+residue test has error at most $N^{-4/5+o(1)}$ against the
+independent uniform law, since $z=N^{o(1)}$. Thus the
+difference in question tends to zero by the first two
+moments, with variance at most $\sum_p\theta_p^2+o(1)$.
+
+It follows that with probability bounded below, the first
+prediction satisfies the event in \eqref{eq:thinrandompred}
+and $d(H,H')\le2B+1$. We need to preserve the first event
+when making the second data independent. Conditional on
+$m,I,(U_p)_p$, the second list remains random and sees the
+residues of this same $m$. Instead condition only on
+$I,r_I(m),(U_p)_p$. The first success event is now a fixed
+one-bounded test of $m$ on the progression. By
+\eqref{eq:thinreveal}, revealing $r_{I'}(m)$ changes its
+conditional probability by $o(1)$ in mean, since the chance
+that the two lists intersect is at most $\sum_p\theta_p^2$,
+and failures of the two modulus bounds cost $o(1)$. More
+precisely one first drops $I'\cap I$ from the reveal and
+uses independent probabilities at most $1/j$ on the remaining
+primes. By residue counting, conditional on disjoint lists of
+small joint modulus these new residues differ in total
+variation by $o(1)$ from independent uniform draws.
+Consequently the event of first success and $d(H,H')\le2B+1$
+still has probability bounded below when $H'$ is generated
+from independent uniform residues and its own independent
+list and auxiliary numbers.
+
+Fix such a deterministic realization $h'$ of the second
+family with positive lower bound in terms of $\delta$.
+The same first and second moment argument, now conditioning
+only on the first data, gives $d_m(H,h')=d(H,h')+o(1)$ in
+probability, uniformly in this choice. The triangle inequality
+on the indicated event proves \eqref{eq:thinprediction} with
+$h=h'$ and with the bound enlarged to $3B+2$. This proves
+Proposition~\ref{prop:thininverse}.\hfill$\square$
+% Verification worker, 2026-12-30 13:43 UTC.
+% Follows 196-thin-intro.tex.
+\section{Avoiding all prediction errors}
+\label{sec:thinmasks}
+
+Consider indicators $D_p(m)$ on the grid with
+\begin{equation}\label{eq:thinbudget}
+                   \sum_p\theta_pD_p(m)\le B
+\end{equation}
+uniformly in $m$. In the application it suffices to set them
+to zero off a given cell $C$. They can be arbitrarily
+dependent. The goal is to require
+$D_p(m)=D_p(n)=0$ for every hit, without losing the
+positivity of the useful terms.
+
+Use the auxiliary sampling experiment of
+Lemma~\ref{lem:thinmodel}, with all notation as there.
+Put
+\[
+  D_J=\prod_{p\in J}D_p,\qquad G_J=\one_C D_J,\qquad
+  u_J(x_J)=Q_J\,\E_m G_J(m)\one_{\{r_J(m)=x_J\}}.
+\]
+Thus $u_J$ is a density relative to uniform residues, and
+$u_\varnothing=\mu(C)$. For fixed $r$ and $|J|\le r$ we
+have $0\le u_J\le2$ on all sufficiently late grids. For a
+random $I$ write
+\[
+ \begin{split}
+ A_I(x_I)&=\E_m\left[\one_C(m)\prod_{p\in I}
+                     (1-D_p(m))\ \middle|\ r_I(m)=x_I\right],\\
+ A_I^{(r)}(x_I)&=\sum_{J\subseteq I,\ |J|\le r}(-1)^{|J|}u_J(x_J).
+ \end{split}
+\]
+For empty conditioning events put $A_I=0$.
+
+\begin{lemma}\label{lem:thinmasks}
+With $x_I$ uniform and $I$ chosen with independent probabilities
+$\theta_p$,
+\[
+       \lim_{r\to\infty}\limsup\|A_I-A_I^{(r)}\|_2=0 .
+\]
+The inner upper limit uses the sequence of grids and is uniform
+over the masks in \eqref{eq:thinbudget} and the cell.
+\end{lemma}
+
+\begin{proof}
+For fixed $r$, the unsigned sum in $A_I^{(r)}$ has bounded
+fourth moment in terms of $r,B$. Indeed expand with four
+subsets of size at most $r$, each union contributing its
+membership weight $\theta_{\rm union}$. Sum last over a
+subset $J$ with the previous union $K$ fixed. For fixed
+$L=J\cap K$, average the coordinates at $T=J\setminus K$,
+then sum over $T$ of size $d$. Uniformly in $x_L$ we have
+\begin{equation}\label{eq:thinrowsum}
+  \sum_{\substack{|T|=d\\T\cap K=\varnothing}}
+    \theta_T\E_{x_T}u_{L\cup T}(x_L,x_T)
+         \le \frac{B^d}{d!}u_L(x_L),
+\end{equation}
+by \eqref{eq:thinbudget} in the defining density. There are
+at most $2^{3r}$ choices of $L$ and the right side is bounded.
+Repeating the procedure proves the moment bound. Hence
+$Q_I>N^{1/10}$ costs $o(1)$ in squared mean for fixed $r$.
+
+On the remaining lists we may replace $A_I$ by its density
+relative to uniform residues at cost $o(1)$, by counting.
+Truncate inclusion-exclusion in that density through order
+$r$. The absolute error is bounded by the density of
+$\binom{Z_I}{r+1}$ with $Z_I(m)=\sum_{p\in I}D_p(m)$.
+The squared norm of this error, averaged over the remaining
+lists, is at most
+\[
+        2\E_{I,m}\binom{Z_I(m)}{r+1}^2
+                      \le 2\cdot 9^{-r-1}e^{15B}.
+\]
+Here Jensen's inequality and the upper bound two on the
+density of the progression give the first bound. For the
+second use $(1+3)^{Z_I}$ and independence of $I$ given $m$.
+
+It remains to prove that for each fixed degree $d$ replacing
+the density of $G_J$ on $x_I$ by the one on $x_J$ costs
+$o(1)$ in squared mean \emph{after summing} over $J\subseteq I$
+of size $d$. Use the projections $\Pi_S$ of
+\eqref{eq:thinls} on the original grid. By orthogonality the
+squared error averaged over $I$ with the modulus restriction
+is bounded by
+\begin{equation}\label{eq:thinsum}
+ \sum_{\substack{S\ne\varnothing\\Q_S\le N^{1/10}}}
+ \theta_S\,\E_{I\setminus S}
+ \left\|\sum_{\substack{|J|=d\\ S\not\subseteq J}}
+       \one_{\{J\setminus S\subseteq I\}}\Pi_S G_J\right\|_2^2 .
+\end{equation}
+Indeed for each $S\subseteq I$ we condition on its inclusion,
+then drop the modulus restriction on the rest of $I$.
+
+Expand the random membership factors outside $S$ into their
+means and centred parts. Orthogonality of the centred products
+bounds the expectation in \eqref{eq:thinsum} by the sum over
+$T$ disjoint from $S$ of
+\[
+    \theta_T
+     \left\|\Pi_S
+          \sum_{\substack{J\supseteq T,\ |J|=d\\ S\not\subseteq J}}
+                \theta_{J\setminus(S\cup T)}G_J
+                                              \right\|_2^2 .
+\]
+Only $|T|\le d$ occurs. We detail how to sum the displayed
+norms without a loss growing like the total reciprocal sum
+of the primes.
+
+Put $U=J\cap S$, so $U\subsetneq S$, and
+$b=d-|U|-|T|$. For $b\ge0$ the sum for this $U$ before
+projection equals
+\[
+        G_{U\cup T}\,[t^b]\,
+             \prod_{p\notin S\cup T}(1+t\theta_pD_p).
+\]
+Write $E_i=[t^i]\prod_p(1+t\theta_pD_p)$, so
+$0\le E_i\le B^i/i!$. Multiply this full product by the
+inverse factors at $S\cup T$, expanding only to degree $b$.
+The terms are indexed by multisets $R$ of at most $b$ elements
+of $S\cup T$, and are
+\[
+       (-1)^{|R|}\theta_R\,G_{U\cup T\cup V} E_{b-|R|},
+           \qquad V=\operatorname{supp} R\setminus T,
+\]
+where $\theta_R$ uses multiplicities. For given $S,T$ there
+are $O_d((1+|S|)^{2d})$ terms, including the choices of $U$.
+Use this factor in Cauchy--Schwarz to bound the norm squared
+by the sum of the individual squares times that factor.
+
+Now fix $T,U,R$, hence $V$, and sum first over $S$. We have
+$S\supseteq U\cup V$ and $U\ne S$. Therefore
+\[
+ (1+|S|)^{2d}\theta_S\theta_T\theta_R^2
+                        \ll_d j^{-1}\theta_{U\cup T\cup V}.
+\]
+In fact, with $w=|S\setminus(U\cup V)|$ the additional factor
+is at most $(1+2d+w)^{2d}j^{-w}\theta_R^2$. For $w=0$ the
+multiset $R$ must be nonempty. Apply \eqref{eq:thinls} to
+sum the squared projections over $S$ of the fixed function
+$G_{U\cup T\cup V} E_{b-|R|}$. This costs at most
+$O_{d,B}(\E G_{U\cup T\cup V})$. Each union $W=U\cup T\cup V$
+has size at most $d$ and arises from $O_d(1)$ choices of
+$U,T,R$. Finally
+\[
+           \sum_{|W|\le d}\theta_W\E G_W\le e^B
+\]
+by \eqref{eq:thinbudget}. This bounds \eqref{eq:thinsum}
+by $O_{d,B}(1/j)$ and proves the lemma.
+\end{proof}
+% Verification worker, 2026-12-30 13:44 UTC.
+% Follows 198-thin-masks.tex.
+\section{Positivity after excluding errors}
+\label{sec:thinpositive}
+
+Keep \eqref{eq:thinbudget} and the preceding notation. On
+the local hit pairs $(x_p,y_p)$ take a complex function
+$\Phi_p$ of modulus at most one, with
+$\Phi_p(y_p,x_p)=\overline{\Phi_p(x_p,y_p)}$. Write $\E_*$ for
+independent uniform hit pairs at any indicated primes. Define
+\[
+ \lambda_p=1-\theta_p+\theta_p\E_*\Phi_p,\qquad
+ \Lambda=\prod_p\lambda_p,\qquad
+ \Phi_I=\prod_{p\in I}\Phi_p .
+\]
+Each $\lambda_p$ is real in $[1-2\theta_p,1]$. The quantity
+of interest is
+\[
+             M=\E_{I}\E_*
+                  \Phi_I A_I(x_I) A_I(y_I).
+\]
+It is real, by exchange of the two lists.
+
+\begin{lemma}\label{lem:thinpositive}
+If $\Lambda\to0$, then $M\to0$. Suppose instead
+$\liminf\Lambda>0$, and there are symmetric functions
+$0\le W_p\le1$ on the local hit pairs with
+$|\Phi_p-W_p|\le\epsilon$ everywhere. Then
+\[
+       \liminf M/\Lambda\ \ge\
+           e^{-4B}\liminf\mu(C)^2-O_B(\epsilon).
+\]
+The implied constant is independent of the lower bound on
+$\Lambda$.
+\end{lemma}
+
+\begin{proof}
+Replace each $A_I$ by $A_I^{(r)}$. The absolute error in
+$M$ tends to zero as $r$ grows after the grid limits, by
+Lemma~\ref{lem:thinmasks} and Cauchy--Schwarz, using the
+uniform marginals of the hit pair law. Write $M_r$ for the
+result. Independence of the hit decisions gives exactly
+\[
+ \frac{M_r}{\Lambda}
+ =\sum_{|J|,|K|\le r}
+    (-1)^{|J|+|K|}\theta_{J\cup K}
+   \E_*\left[
+     \frac{\Phi_{J\cup K}}{\prod_{p\in J\cup K}\lambda_p}
+                   u_J(x_J)u_K(y_K)\right].
+\]
+We need a bound uniform as the fixed truncation degree grows.
+Set $L=J\cap K$, $A=J\setminus L$, $A'=K\setminus L$.
+For fixed sizes $l,a,a'$ of these three disjoint sets, the
+sum of
+$\theta_{J\cup K}\E_*u_J(x_J)u_K(y_K)$ is bounded by
+\begin{equation}\label{eq:thintails}
+                    \frac{2B^{l+a+a'}}{l!\,a!\,a'!}.
+\end{equation}
+Indeed fix the hit pairs at $L$ and sum separately over
+$A,A'$, dropping their disjointness for the upper bound after
+integrating their own independent coordinates. Use
+\eqref{eq:thinrowsum} twice, then
+$\E_*u_L(x_L)u_L(y_L)\le2\E G_L$ and
+$\sum_{|L|=l}\theta_L\E G_L\le B^l/l!$. Here $u_L\le2$
+holds eventually for each fixed $r$.
+
+For each fixed $r$ the denominators in the formula for
+$M_r/\Lambda$ can thus be dropped at cost $o(1)$.
+In particular $M_r/\Lambda$ is bounded, proving the first
+assertion after letting $r$ increase. For the second assertion
+replace $\Phi_{J\cup K}$ in that formula by $W_{J\cup K}$,
+where $W_T=\prod_{p\in T} W_p$. The cost is $O_B(\epsilon)$
+by \eqref{eq:thintails}, since each individual change is at most
+$(l+a+a')\epsilon$ times the same nonnegative majorant.
+This estimate is in the normalized formula, without changing
+the prefactor $\Lambda$.
+
+Let $w_p(x_p)$ be the conditional expectation of $W_p$ given
+its first coordinate under the local hit law. By symmetry
+the same function works at the second coordinate. Integrate
+the hit pairs outside $L$. Each $A$ contributes factors
+$w_p(x_p)$ and each $A'$ contributes $w_p(y_p)$, with
+independent uniform residues on the respective sides.
+One can now allow $A,A'$ to intersect, still drawing these
+extra residues independently on the two sides. The newly
+added terms cost $o(1)$ for fixed $r$. Indeed specify a prime
+$q$ in the intersection. Remove it from each set, first
+averaging its separate coordinate and using $D_q\le1$.
+The proof of \eqref{eq:thintails} then applies to the smaller
+sets with an additional weight $\theta_q^2$. Sum over $q$
+and use $\sum_p\theta_p^2=o(1)$.
+
+After these operations the expression becomes
+\[
+     \sum_{|L|\le r}\theta_L\E_*
+                   W_L B_L^{(r)}(x_L)B_L^{(r)}(y_L),
+\]
+where
+\[
+ B_L^{(r)}(x_L)=Q_L\E_m G_L(m)\one_{\{r_L(m)=x_L\}}
+       \sum_{\substack{A\cap L=\varnothing\\ |A|\le r-|L|}}
+       (-1)^{|A|}\theta_A D_A(m)\prod_{p\in A}w_p(r_p(m)).
+\]
+This follows directly from the definition of the densities
+$u_{L\cup A}$. Extend the inner sums to all subsets disjoint
+from $L$. The total error tends to zero as $r\to\infty$
+after the grid limits. In fact the error in each
+$B_L^{(r)}$ is bounded by
+$u_L\sum_{a>r-|L|}B^a/a!$, and both the original and the
+extended expression are bounded by $e^B u_L$. Sum first
+over $|L|=l$ as in \eqref{eq:thintails}, then use the
+summability of the resulting double series.
+
+The extended inner sum is
+\[
+             \prod_{p\notin L}
+              (1-\theta_pD_p(m) w_p(r_p(m)))\ge e^{-2B}
+\]
+by \eqref{eq:thinbudget}. Thus all the terms indexed by $L$
+are nonnegative, and the term $L=\varnothing$ alone is at least
+$e^{-4B}\mu(C)^2$. The error in passing from $M_r$ back to
+$M$ vanishes after division by $\Lambda$ by its assumed
+positive lower limit. This proves the lemma.
+\end{proof}
+% Verification worker, 2026-12-30 13:45 UTC.
+% Follows 196--199.
+\section{Combining the finite inverse estimates}
+\label{sec:thinreturn}
+
+\begin{proof}[Proof of Theorem~\ref{thm:thinarray}]
+Work on the sequence chosen in Section~\ref{sec:thinintro}.
+Use a continuous function $0\le\rho\le1$ supported in $U$,
+with nonnegative summable Fourier coefficients and constant
+coefficient $\kappa>0$. As usual take a small nonnegative
+continuous bump convolved with its reflection. Take a finite
+truncation with uniform error at most $\kappa/2$, including
+the constant coefficient. Write $\mathcal F$ for the
+nonzero integral frequencies used.
+
+We restrict the cell $C$ to a subset of relative grid size
+bounded below by a positive constant, passing to subsequences
+as needed. For each $l\in\mathcal F$ in turn use
+$f_p=l\cdot F_p$ and consider the supremum of the left side
+of \eqref{eq:thincorr} with the current cell. If this tends
+to zero, call this test a vanishing test. Its supremum can
+only decrease if we restrict the cell. Otherwise pass to a
+subsequence on which the supremum is bounded below, then
+apply Proposition~\ref{prop:thininverse} and restrict the
+cell accordingly. After this finite procedure, keep the
+name $C$ for the final cell and write $\mu(C)\ge\beta>0$.
+
+For the tests not declared vanishing we have predictions
+$h_{l,p}$ satisfying \eqref{eq:thinprediction} simultaneously.
+Set $D_p(m)$ equal to one at $m\in C$ if any of these
+predictions fails at $p$, and zero otherwise. They satisfy
+\eqref{eq:thinbudget} for some fixed $B<\infty$. We will
+impose the conditions $D_p(m)=D_p(n)=0$ at every hit. On
+these samples the tests with predictions are exactly products
+of the local phases
+\[
+ L_{l,p}(x,y)=
+   e\left(\iota_p\big(c_p(x,y)(h_{l,p}(x)+h_{l,p}(y))\big)\right).
+\]
+These phases conjugate on exchange of the two residues. We
+also use $L_{0,p}=1$ for the constant test.
+
+Pass to a further subsequence so that for each predicted
+test the sum
+\[
+               \sum_p \theta_p\E_* |1-L_{l,p}|^2
+\]
+is either bounded or tends to infinity. Denote the bounded
+list by $\mathcal B$, including the constant test. Fix
+$\epsilon>0$ sufficiently small in terms of $B,\beta$ only,
+as specified below. At each hit also impose the symmetric
+local condition
+\[
+             W_p(x,y)=\one_{\{
+                   |1-L_{l,p}(x,y)|\le\epsilon
+                              \text{ for all }l\in\mathcal B\}}=1.
+\]
+Then
+$\sum_p\theta_p\E_*(1-W_p)$ is bounded for this fixed choice
+by Markov's inequality.
+
+Test the Fourier truncation on the actual grids, restricting
+both integers to $C$ and imposing all these conditions.
+Every vanishing test contributes $o(1)$ since the extra
+weights have precisely the allowed form in \eqref{eq:thincorr}.
+For the other tests use Lemma~\ref{lem:thinmodel} and
+Lemma~\ref{lem:thinpositive} with $\Phi_p=W_pL_{l,p}$.
+For a test with divergent sum we have $\Lambda\to0$ since
+\[
+    1-\E_*(W_p\Re L_{l,p})
+       \ge \tfrac12\E_*|1-L_{l,p}|^2-\E_*(1-W_p).
+\]
+For a bounded test use the reverse bound with the plus sign
+in place of the minus. It gives $\liminf\Lambda>0$ since
+$\lambda_p\ge1-2/p$. Also $|\Phi_p-W_p|\le\epsilon$ everywhere.
+Choose $\epsilon$ to make the error in
+Lemma~\ref{lem:thinpositive} less than $e^{-4B}\beta^2/2$.
+Consequently all bounded tests have nonnegative lower limit
+for their real contributions, and the constant test has
+strictly positive lower limit. There is no dependence of the
+choice of $\epsilon$ on how small the resulting products
+$\Lambda$ may be.
+
+The constant test is exactly the mass of the retained
+samples. Thus the Fourier truncation cost is at most half
+the contribution from the constant coefficient. We have
+proved a strictly positive lower bound for the mean of
+$\rho$ on the retained samples, with their original weight.
+Restoring the other samples preserves the lower bound by
+nonnegativity. Primes omitted in Section~\ref{sec:thinintro}
+cost $o(1)$ in probability. This contradicts the chosen
+sequence.
+\end{proof}
+
+\subsection*{An application to measurable labels}
+
+Let $S_d$ be an arbitrary probability-preserving action of
+$D=\Q_{>0}^\times$ on $(X,\mu)$. For $F_p:X\to\mathbb F_p^k$
+arbitrary measurable functions and integral lifts $\widetilde F_p$,
+take the labels
+\[
+         \xi(x)(q)=\sum_{p\in\mathcal P}
+                     \{q\widetilde F_p(x)\}_p
+                 \qquad(q\in\Q)
+\]
+with $\mathcal P$ as in \eqref{eq:thinsupp}. Here the braces
+denote the $p$-adic fractional part modulo one. For every
+measurable $C$ of positive probability and neighbourhood $U$
+of zero, with $u=(m-n)/(m+n)$,
+\[
+ \liminf_j\liminf_N \Pr_{m,n,x}\{
+    S_m x,S_n x\in C,\quad
+    \xi(S_m x)(u)+\xi(S_n x)(u)\in U\}>0 .
+\]
+Indeed for a fixed $x$ use the arrays $F_p(S_m x)$.
+The proportion of grid integers with $S_m x\in C$ has
+mean $\mu(C)$ in $x$, so it is at least $\mu(C)/2$ on a
+set of $x$ of measure at least $\mu(C)/2$ on every grid.
+Apply Theorem~\ref{thm:thinarray} there, using uniformity.
+The discrepancy between the label expression and the array
+phase can occur only if some $p>j$ divides both inputs or
+$p^2\mid m+n$, of vanishing successive probability. For the
+first event use the squared single-residue bound. For the
+second use $1/p^2+1/H$ summed up to $2\sqrt N$ at fixed $j$.
+Odd primes through $j$ do not divide $m+n$.
+
+One may add any measurable labels in the group $E_1$ of
+\hs, using its Theorem 4.3 as in the sum-phase problem.
+For completeness, for any fixed $\eta\in E_1$ the mean
+distance of $e(\eta(u))$ from one tends to zero in successive
+limits. The evaluations at $\eta(S_m x)$ have the same mean
+after integrating this fixed-label estimate against the law
+of $\eta(x)$ by invariance. Bounded reverse Fatou at the
+inner upper limit and bounded convergence at the outer
+limit justify the passage, and the same holds at the other
+integer. First shrink $U$ to absorb these errors.
+% 2026-12-30. No uniform support.
+\section{The primes can depend on the integer}\label{sec:thnadapt}
+
+The initial truncation may be chosen using only a mean
+condition on the labels. In particular the union of their
+prime supports may be all odd primes.
+
+\begin{corollary}\label{cor:thnadaptive}
+In Theorem~\ref{thm:thinarray} allow all odd primes and
+arrays depending on $N,j$. In place of \eqref{eq:thinsupp}
+assume
+\begin{equation}\label{eq:thnadaptive}
+  \limsup_{j\to\infty}\limsup_{N\to\infty}
+  \frac{1}{\log N}\sum_{j<p\le4N}\frac{\log p}{p}\,
+              \Pr_m\{m\in C,\ F_p(m)\ne0\}=0 .
+\end{equation}
+Then the same positive successive lower bound holds.
+In particular the conclusion holds for arbitrary measurable
+labels in Section~\ref{sec:thinreturn} on an arbitrary dilation
+system if
+\begin{equation}\label{eq:thnadaptlaw}
+   \frac1{\log X}\sum_{2<p\le X}\frac{\log p}{p}
+               \mu\{x\in C:F_p(x)\ne0\}\longrightarrow0 .
+\end{equation}
+One can again add arbitrary measurable $E_1$ errors.
+\end{corollary}
+\begin{proof}
+In the contrary case take a sequence as in Section 1
+with the expression inside the two limits of
+\eqref{eq:thnadaptive} tending to zero. For $z=N^\eta$
+the probability that $m,n\in C$ and a prime $p>z$ contributes
+a nonzero term is bounded by
+\[
+ 2\sum_{\max(j,z)<p\le4N}
+       \left(\frac1p+\frac1H\right)
+                  \Pr_m\{m\in C,\ F_p(m)\ne0\}.
+\]
+Indeed fix the endpoint with the nonzero label and count
+the other endpoint in one residue class. The $1/H$ part
+is $o(1)$ since $j\,j!=o(\log N)$, and the rest is at most
+$2/\eta$ times the quantity tending to zero. Let $\eta$
+tend to zero slowly enough, keeping $z>j$. Now include
+\emph{all} primes $j<p\le z$ in $\mathscr P$. The required
+estimate \eqref{eq:thinmod} holds because
+$\sum_{p\le z}(\log p)/p=O(\log z)$. The entire proof from
+Lemma~\ref{lem:thinmodel} onward applies to these lists.
+
+In the dynamical application the expected value over $x$ of
+the expression in \eqref{eq:thnadaptive}, using the row
+labels $F_p(S_m x)$ and the cell of visits to $C$, tends
+to zero by invariance and \eqref{eq:thnadaptlaw}. If the
+return fails, along a sequence of grids the conditional
+return probability given $x$ also has expectation tending to
+zero. On each grid the set of $x$ with cell density at least
+$\mu(C)/2$ has measure at least $\mu(C)/2$. By Markov's
+inequality one can choose such an $x$ on every grid so
+that both nonnegative quantities tend to zero along the
+sequence. Here we work first with the array phases, as the
+exceptional samples and $E_1$ errors have vanishing successive
+probability after shrinking the target. This contradicts
+the preceding argument on sequences.
+\end{proof}
+
+For example at each sufficiently large $p$ allow any residue
+on a set of measure at most $1/\log\log p$ and require zero
+elsewhere. These sets and residues can use all the information
+on the system. The hypothesis follows by splitting off
+finitely many primes. For an example with divergent reciprocal
+sum of active primes almost surely, use independent events
+of these probabilities and nonzero residues there. The sum
+of the expectations of their indicators weighted by $1/p$
+diverges by partial summation for primes, and the sum of the
+variances converges. Chebyshev's inequality therefore makes
+the probability of a bounded total sum zero by taking
+arbitrarily long initial segments.
+
+At unrestricted primes the first truncation is a substantial
+issue. Typically a large part of the size of $m+n$ can lie in
+prime factors above $N^\eta$ for small $\eta$. Revealing the
+entire list of hits can even specify the sum, leaving no
+analogue of the independent progression sampling of Section 1.
+
+
+\subsection*{A fixed positive tolerance}
+
+There is a useful strengthening by diagonal selection.
+For each fixed $\alpha,k,U$ there exist $\delta>0$, $j_0$
+and thresholds $N_0(j)$ such that for $j\ge j_0$ and
+$N\ge N_0(j)$ the return probability in Theorem~\ref{thm:thinarray}
+is at least $\delta$ for all arrays and cells of mass at
+least $\alpha$ satisfying
+\[
+            \sum_{j<p\le4N}\frac{\log p}p
+            \Pr_m\{m\in C,\ F_p(m)\ne0\}\le\delta\log N .
+\]
+Otherwise take $\delta=1/i$ and successively choose increasing
+$j_i$ admitting arbitrarily large counterexamples. Choose
+$N_i$ also satisfying $j_i j_i!\le i^{-1}\log N_i$.
+The sequence argument of Corollary~\ref{cor:thnadaptive}
+is a contradiction. Thus a fixed sufficiently small positive
+logarithmic weight suffices for each fixed neighbourhood.
+This argument does not yield an explicit value of $\delta$.
+
+\end{document}

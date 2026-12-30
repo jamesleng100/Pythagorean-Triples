@@ -1,0 +1,230 @@
+% Verification worker, 2026-12-30 13:40 UTC.
+% Uses \E, \one, \Z, \Q, \R and \newtheorem{...} as in prime-coordinates.tex.
+\section{A return theorem on a restricted set of primes}
+\label{sec:thinintro}
+
+Write $\mathbb T=\R/\Z$, $e(t)=\exp(2\pi i t)$ and
+$\iota_p(a)=a/p\bmod1$ on $\mathbb F_p$, also applied to
+vectors. Consider the grid
+\[
+     I_{N,j}=[N,(1+1/j)N]\cap(1+j!\Z)
+\]
+and independent uniform $m,n$ in it. A hit means
+$p\mid m+n$. If $p^2\nmid m+n$ and $p\nmid mn$, define
+\[
+      c_p(m,n)=\frac{m-n}{(m+n)/p}\bmod p ,
+\]
+and at other hits set $c_p=0$.
+
+\begin{theorem}\label{thm:thinarray}
+Let $\mathcal P$ be a set of odd primes with
+\begin{equation}\label{eq:thinsupp}
+          \sum_{p\le X,\ p\in\mathcal P}\frac{\log p}p=o(\log X).
+\end{equation}
+Fix $k\ge1$, a neighbourhood $U$ of zero in $\mathbb T^k$
+and $\alpha>0$. For each grid choose arbitrary arrays
+$F_p:I_{N,j}\to\mathbb F_p^k$ and a subset $C$ of relative
+size at least $\alpha$. Then, uniformly over the choices,
+\[
+ \liminf_{j\to\infty}\liminf_{N\to\infty}
+ \Pr\left\{m,n\in C,\
+        \sum_{\substack{p\in\mathcal P\\ p\mid m+n}}
+          \iota_p\big(c_p(m,n)(F_p(m)+F_p(n))\big)\in U\right\}>0.
+\]
+\end{theorem}
+
+In particular the arrays can use all the information at their
+own integer. The restriction \eqref{eq:thinsupp} permits an
+infinite sum of $1/p$ on $\mathcal P$. We prove the theorem
+by first separating the small prime congruences at hits,
+then obtaining a finite inverse estimate for tests with
+nonvanishing correlations. The inverse estimate gives
+single-residue predictions with bounded total error in the
+weights $1/p$. We finally restrict to samples on which there
+is no hit at a prediction error.
+
+\subsection*{The limiting convention}
+
+Assume the claimed uniform positive bound fails. Choose a
+sequence $j\to\infty$ and sufficiently large $N$ at each
+step, together with counterexamples on which the indicated
+probability tends to zero. We may require
+\[
+              j\,j!=o(\log N).
+\]
+Write $H=|I_{N,j}|=N^{1-o(1)}$. Constants implicit in
+$o(1)$ below are along this sequence and subsequent
+subsequences. By \eqref{eq:thinsupp}, for suitable $z=N^{o(1)}$
+we have $\sum_{z<p\le4N,\ p\in\mathcal P}1/p=o(1)$.
+Indeed apply the hypothesis for each fixed bound $z=N^\eta$
+and let $\eta$ go sufficiently slowly to zero. A hit at
+$p>j$ costs at most $1/p+1/H$ in probability, and the prime
+number bound $\pi(4N)=O(N/\log N)$ absorbs the sum of the
+endpoint errors. Thus we need only consider the finite list
+\[
+        \mathscr P=\{p\in\mathcal P:j<p\le z\},\qquad
+                        \theta_p=1/p .
+\]
+For $J\subset\mathscr P$ put $Q_J=\prod_{p\in J}p^2$,
+$\theta_J=\prod_{p\in J}\theta_p$. Empty products are one.
+Use $\mu$ for the uniform probability on the grid, and
+$r_p(m)=m\bmod p^2$, $r_J=(r_p)_{p\in J}$. For independent
+random membership in $I\subset\mathscr P$ with probabilities
+$\theta_p$, we have
+\begin{equation}\label{eq:thinmod}
+     \E\log Q_I=2\sum_{p\in\mathscr P}\frac{\log p}p=o(\log N).
+\end{equation}
+In particular for any fixed $\delta>0$ the test
+$Q_I\le N^\delta$ fails with probability $o(1)$. It also
+fails with probability $o(1)$ for the actual hit set, by
+the divisibility bounds, and for a union of a bounded number
+of independent lists.
+
+\subsection*{A sampling comparison}
+
+The following auxiliary experiment will be used only for
+computing averages. Choose $I$ with independent membership
+as above. For each $p\in I$ draw a uniform pair $x_p,y_p$
+modulo $p^2$ subject to $x_p+y_p=0\bmod p$, independently
+over $p$. Then choose $m,n$ independently from the grid
+conditioned on $r_I(m)=x_I,r_I(n)=y_I$. If a conditioning
+event is empty, use arbitrary values. This convention costs
+$o(1)$ by \eqref{eq:thinmod} and residue counting.
+
+\begin{lemma}\label{lem:thinmodel}
+Compare the actual experiment, with $I$ its hit list and
+$(x_I,y_I)$ the corresponding residues, to the auxiliary
+experiment. The difference in averages is $o(1)$ uniformly
+for products
+\[
+                    a_{I,x_I,y_I}(m)\ b_{I,x_I,y_I}(n)
+\]
+of arbitrary one-bounded functions.
+\end{lemma}
+
+\begin{proof}
+Restrict to $Q_I\le N^{1/10}$. At fixed $I,x_I,y_I$ the
+two grid progressions have lengths at least $N^{4/5}$ for
+large $N$. In the actual experiment there is the additional
+indicator
+\[
+       W(m,n)=\prod_{p\in\mathscr P\setminus I}\one_{p\nmid m+n}.
+\]
+Put $d=\prod_{p\in\mathscr P\setminus I}(1-1/p)$.
+We show that on the two progressions
+\begin{equation}\label{eq:thinbox}
+          \sup_{|a|,|b|\le1}
+          \left|\E_{m,n}a(m)b(n)(W(m,n)/d-1)\right|=o(1)
+\end{equation}
+uniformly. By two applications of Cauchy--Schwarz the fourth
+power is bounded by the rectangular average of the product
+of four copies of $W/d-1$ for independent $m_0,m_1,n_0,n_1$
+in the indicated progressions. For any subcollection of
+$r$ edges the average of the product of $W$ over these edges
+is
+\[
+       (1+o(1))\prod_{p\in\mathscr P\setminus I}(1-\beta_p)
+                  =(1+o(1))d^r ,
+\]
+where $\beta_p$ is the probability under independent residues
+of at least one prohibited equality modulo $p$ at these edges.
+Indeed $\beta_p=r/p+O(1/p^2)$ by pairwise independence, and
+$\sum_{p>j}p^{-2}\to0$. Expanding the rectangle then proves
+\eqref{eq:thinbox}.
+
+Here are details for the simultaneous avoidance estimate used
+in that expansion. Partition the primes to be avoided into
+blocks
+\[
+           z^{2^{-h-1}}<p\le z^{2^{-h}},\qquad h\ge0 .
+\]
+There are at most $O(1+\log\log(3z))$ relevant blocks and
+$\sum\beta_p=O(1)$ in each by the prime number bound and
+partial summation. In each block use the inclusion-exclusion
+upper polynomial $U_h$ through degree $2(L+h)$, and let
+$D_h$ be the unsigned next term. If $W_h$ denotes avoidance
+in that block, then
+\[
+    0\le U_h-W_h\le D_h,\qquad
+    0\le\prod_h U_h-\prod_h W_h
+                 \le\sum_h D_h\prod_{a\ne h}U_a.
+\]
+Under independent residue laws the probability of avoidance
+in a block is bounded below by an absolute positive constant,
+and $\E D_h\le C^{2(L+h)+1}/(2(L+h)+1)!$ with fixed $C$.
+Thus the polynomial averages bound the desired independent
+product to relative error tending to zero as $L\to\infty$.
+
+For fixed $L$ all monomials have squarefree index
+$b\le z^{O(L+1)}=N^{o(1)}$, since
+$\sum_h(1+L+h)2^{-h}=O(1+L)$. Within each expanded polynomial
+there is at most one term of each index. For each index the
+conditions are a residue test modulo $b$ on four variables,
+with step invertible at every tested prime. The difference
+from independent residue averaging is $O(bN^{-4/5})$ by
+counting in the four progressions. Summing over all terms
+and blocks costs $N^{-4/5+o(1)}$, negligible even relatively
+since the independent product is at least
+$\exp(-O(1+\log\log(3z)))$. Taking $L$ arbitrarily large
+proves the estimate.
+
+Finally each prescribed pair of residues at $I$ has original
+probability $(1+o(1))Q_I^{-2}$, before requiring $W=1$.
+There are $\prod_{p\in I}p^3$ eligible pairs, giving total
+weight $(1+o(1))\theta_I d$ after \eqref{eq:thinbox}.
+These are exactly the weights in the auxiliary law up to
+uniform relative errors, and their sum is at most $1+o(1)$.
+This proves the lemma.
+\end{proof}
+
+\subsection*{A random congruence estimate}
+
+We record an elementary form of the large sieve. For a
+function $G$ on an integer progression of length $M\ge N^{4/5}$
+and step coprime to the primes used, taking values in a
+finite-dimensional Hilbert space, write $\|G\|_2$ with
+normalized counting measure. In the applications the
+step is coprime to every denominator below. Write $\Pi_J G$
+for the function on the uniform residues modulo $Q_J$ whose
+Fourier coefficients are
+\[
+        \E_m G(m)e(-\lambda m),\qquad
+        \lambda\in\mathbb T,\quad
+        \operatorname{den}(\lambda)\mid Q_J,\quad
+        \{p:p\mid\operatorname{den}(\lambda)\}=J ,
+\]
+and zero at other frequencies. Here only rational frequencies
+are used and $\operatorname{den}$ is the reduced denominator.
+For $J=\varnothing$ use the constant mean. Then
+\begin{equation}\label{eq:thinls}
+       \sum_{J:\ Q_J\le N^{1/10}}\|\Pi_J G\|_2^2
+                                        \le2\|G\|_2^2 .
+\end{equation}
+Indeed the exponentials in progression coordinates have
+distinct frequencies separated by at least $N^{-1/5}$.
+Their normalized Gram matrix has diagonal one and each
+off-diagonal entry $O(N^{1/5}/M)$. There are $O(N^{1/5})$
+frequencies, so the bound follows by duality and Parseval,
+also coordinatewise for vector values.
+
+For $Q_I\le N^{1/10}$ the density on the uniform residues
+of the image of $G\,d\mu$ under $r_I$ is exactly
+\[
+                   \sum_{J\subset I} \Pi_J G .
+\]
+Here $\mu$ means the uniform measure on the current
+progression. When $\|G\|_\infty\le1$, this differs from
+the conditional expectation given the residues by
+$O(Q_I/M)$ pointwise, by residue counting. In particular,
+if a random $I$ is chosen independently on an allowed
+list with all probabilities at most $\theta$, then
+\begin{equation}\label{eq:thinreveal}
+ \E_I\one_{\{Q_I\le N^{1/10}\}}
+       \big\|\E(G\mid r_I)-\E G\big\|_2^2
+                       \ll \theta+N^{-1/2}
+            \qquad(\|G\|_\infty\le1).
+\end{equation}
+Indeed a nonempty $J$ is included with probability at
+most $\theta$. Use orthogonality on the uniform residues,
+\eqref{eq:thinls} and the same residue counting bound to
+pass back to the progression measure.

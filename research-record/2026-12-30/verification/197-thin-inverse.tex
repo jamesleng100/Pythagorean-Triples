@@ -1,0 +1,212 @@
+% Verification worker, 2026-12-30 13:41 UTC.
+% Follows 196-thin-intro.tex.
+\section{A finite inverse estimate}
+\label{sec:thininverse}
+
+Work along the sequence and with the notation of
+Section~\ref{sec:thinintro}. Fix any arrays
+$f_p:I_{N,j}\to\mathbb F_p$. Write
+\[
+    R(m,n)=\prod_{p\in I}
+       e\big(\iota_p(c_p(m,n)(f_p(m)+f_p(n)))\big).
+\]
+The next estimate allows deletions depending on all the hits
+and on each row separately, together with an arbitrary
+weight on their joint residues.
+
+\begin{proposition}\label{prop:thininverse}
+Suppose $C$ is a subset of the grid and for some fixed
+$\delta>0$ along a subsequence
+\begin{equation}\label{eq:thincorr}
+ \left|\E_{m,n}\one_C(m)a_I(m)b_I(n)
+                     w_I(r_I(m),r_I(n))R(m,n)\right|\ge\delta
+\end{equation}
+where $I$ is the actual hit list and all the weights are
+one-bounded. Then for some $B<\infty,\ \beta>0$ depending
+only on $\delta$, on every sufficiently late grid in this
+subsequence there are functions $h_p:\Z/p^2\Z\to\mathbb F_p$
+and a subset $C'\subset C$ of relative grid size at least
+$\beta$ such that
+\begin{equation}\label{eq:thinprediction}
+             \sum_p\theta_p\one_{\{f_p(m)\ne h_p(r_p(m))\}}
+                                       \le B\qquad(m\in C').
+\end{equation}
+\end{proposition}
+
+\subsection*{A copied list}
+
+Use Lemma~\ref{lem:thinmodel}. At fixed $I,x_I,y_I$ in the
+auxiliary experiment the phase is a product of separate
+functions of $m,n$. Bound the $n$ integral and $w_I$ by one
+and apply Cauchy--Schwarz in $I,x_I,y_I$. The resulting
+upper bound for the squared absolute average is
+\[
+  \E_{I,x_I,y_I}\left|
+   \E_{m\mid x_I}\one_C(m)a_I(m)
+        \prod_{p\in I} e\big(\iota_p(c_p f_p(m))\big)
+                                            \right|^2 .
+\]
+We may first discard $Q_I>N^{1/10}$. With probability
+$1-o(1)$ all $x_p$ at hits are units and no $x_p+y_p$
+vanishes modulo $p^2$, since the expected number of
+exceptions is at most $2\sum_p\theta_p^2=o(1)$.
+For unit $x_p$ the remaining $y_p$ give a uniform nonzero
+$c_p$ independently over hits. Thus up to a cost $o(1)$
+we can use independent uniform nonzero $c_p$ for all $x_I$.
+Expanding the square, an inequality $f_p(m)\ne f_p(m')$
+at a single hit produces a factor of modulus $1/(p-1)$.
+The weights $a_I$ do not use $y_I$ and are unchanged in
+this calculation.
+
+The uniform $x_I$ may now be replaced by $r_I(m)$ for a
+uniform $m$ independent of $I$, up to $o(1)$ by
+\eqref{eq:thinmod} and counting residues. We obtain
+\begin{equation}\label{eq:thincopy}
+     \Pr\{m\in C,\ f_I(m)=f_I(m')\}\ge\delta^2-o(1)
+\end{equation}
+where $m'$ is an independent uniform grid draw conditional
+on agreeing with $m$ modulo $Q_I$. Here $f_I$ denotes
+the whole vector of labels at the listed primes.
+
+\subsection*{A prediction in increasing order}
+
+Let $I_{\le p}$ and $I_{<p}$ denote initial segments, and
+use the analogous notation for larger primes. For $p\in I$
+consider the conditional distributions of the vector
+$f_{I_{\le p}}$, evaluated at the observed residues of $m$.
+Let $\nu_p$ use all residues $r_I$, and $\nu'_p$ only the
+residues $r_{I_{\le p}}$. Use $\lambda_p,\lambda'_p$ for
+the analogous distributions of the shorter vector $f_{I_{<p}}$
+with the \emph{same} conditioning residues. In particular
+these last two distributions are the respective marginals.
+Then on $Q_I\le N^{1/10}$,
+\begin{equation}\label{eq:thinchain}
+ \sum_{p\in I}\big(
+   \|\nu_p-\nu'_p\|_\infty+
+   \|\lambda_p-\lambda'_p\|_\infty\big)=o(1)
+                                     \quad\text{in probability}.
+\end{equation}
+To prove this, hold fixed $I_{\le p}$ containing $p$ with
+$Q_{I_{\le p}}\le N^{1/10}$ and condition on its residues.
+The grid is then a progression of length at least $N^{4/5}$
+whose step is coprime to every later prime. Apply
+\eqref{eq:thinreveal} to the two vectors of singleton
+indicators of the indicated label vectors, each of Euclidean
+norm one. The later list is still independent with each
+membership probability at most $\theta_p$. The resulting
+mean of the displayed discrepancies at $p$, restricted to
+the modulus bound, is $O(\sqrt{\theta_p}+N^{-1/4})$ by the
+Euclidean norm bound. Multiply by $\theta_p$ for the occurrence
+of $p$ and sum. The result tends to zero since
+$\sum_{p>j}p^{-3/2}=o(1)$ and $z=N^{o(1)}$. This proves
+\eqref{eq:thinchain}.
+
+We construct a random family $H_p(s)$ of predictions, using
+independent uniform auxiliary numbers $U_p\in[0,1]$.
+Process the primes in order. At $p$, take the law of $f_p$
+conditional on
+\[
+         r_{I_{<p}}\text{ as observed},\qquad r_p=s,\qquad
+         f_{I_{<p}}\text{ equal to the previous predictions}.
+\]
+Sample from it using $U_p$, in a fixed order of the alphabet,
+to obtain $H_p(s)$. Use arbitrary values for null conditions.
+Only if $p\in I$ do we store the observed $r_p(m)$ and the
+prediction $H_p(r_p(m))$ for future steps. The entire family
+of functions is determined by the data $(I,r_I(m),(U_p)_p)$.
+Importantly $H_p$ itself does not use the decision whether
+$p\in I$.
+
+For a given $m,I$ let $b$ be the conditional mass of the
+actual label vector $f_I(m)$ given all its observed residues.
+By \eqref{eq:thincopy} the event $m\in C,\ b\ge\delta^2/2$
+has probability bounded below in terms of $\delta$. On this
+event the mass of every actual prefix under its full-residue
+conditional distribution is at least $\delta^2/2$. The chain
+rule writes $b$ as the product of the successive ratios
+$\nu_p/\lambda_p$ at these actual prefixes. The probability
+over the auxiliary numbers of predicting the whole actual
+list equals the product of the corresponding ratios
+$\nu'_p/\lambda'_p$ when the denominators are positive.
+By \eqref{eq:thinchain} the denominators there are at least
+$\delta^2/4$ and the two products differ by $o(1)$ outside an
+event of probability $o(1)$, by telescoping between numbers
+in $[0,1]$. Consequently
+\[
+         \Pr\{m\in C,\ H_p(r_p(m))=f_p(m)\ (p\in I)\}
+                                          \ge c(\delta)>0 .
+\]
+With $m$ and all auxiliary numbers fixed, a prospective error
+at any prime is decided before its independent membership
+test. The probability of no tested error while the total
+weighted error exceeds $B$ is at most $e^{-B}$. Indeed multiply
+the indicator of no error so far on tested primes by the
+exponential of the accumulated weighted error on all primes
+so far. Its expectation cannot increase at the next decision,
+by $(1-t)e^t\le1$. Taking $B$ large gives
+\begin{equation}\label{eq:thinrandompred}
+ \Pr\left\{m\in C,\
+      \sum_p\theta_p\one_{\{f_p(m)\ne H_p(r_p(m))\}}
+                                    \le B\right\}\ge c(\delta)/2 .
+\end{equation}
+
+\subsection*{Removing the dependence on the observed residues}
+
+Generate two independent prediction data sets conditionally
+on $m$, with lists $I,I'$ and functions $H,H'$. By
+Cauchy--Schwarz both conclusions inside
+\eqref{eq:thinrandompred} hold simultaneously with probability
+at least $c(\delta)^2/4$. We show that the second data set
+may be replaced by one completely independent of $m$.
+
+For deterministic families $h,h'$ define
+\[
+ d(h,h')=\sum_p\theta_p\Pr_s\{h_p(s)\ne h'_p(s)\},\qquad
+ d_m(h,h')=\sum_p\theta_p\one_{\{h_p(r_p(m))\ne h'_p(r_p(m))\}},
+\]
+where $s$ is uniform modulo $p^2$ in its term. Then
+\[
+                 d_m(H,H')=d(H,H')+o(1)
+                               \quad\text{in probability}.
+\]
+Indeed with probability $1-o(1)$ the union $J=I\cup I'$
+has $Q_J\le N^{1/10}$ and $\sum_{p\in J}\theta_p=o(1)$
+by \eqref{eq:thinmod} and $\sum_p\theta_p^2=o(1)$. Condition
+on the lists, their residues and both auxiliary sequences.
+The two families are fixed and $m$ runs over the corresponding
+progression. At primes outside $J$ each single or double
+residue test has error at most $N^{-4/5+o(1)}$ against the
+independent uniform law, since $z=N^{o(1)}$. Thus the
+difference in question tends to zero by the first two
+moments, with variance at most $\sum_p\theta_p^2+o(1)$.
+
+It follows that with probability bounded below, the first
+prediction satisfies the event in \eqref{eq:thinrandompred}
+and $d(H,H')\le2B+1$. We need to preserve the first event
+when making the second data independent. Conditional on
+$m,I,(U_p)_p$, the second list remains random and sees the
+residues of this same $m$. Instead condition only on
+$I,r_I(m),(U_p)_p$. The first success event is now a fixed
+one-bounded test of $m$ on the progression. By
+\eqref{eq:thinreveal}, revealing $r_{I'}(m)$ changes its
+conditional probability by $o(1)$ in mean, since the chance
+that the two lists intersect is at most $\sum_p\theta_p^2$,
+and failures of the two modulus bounds cost $o(1)$. More
+precisely one first drops $I'\cap I$ from the reveal and
+uses independent probabilities at most $1/j$ on the remaining
+primes. By residue counting, conditional on disjoint lists of
+small joint modulus these new residues differ in total
+variation by $o(1)$ from independent uniform draws.
+Consequently the event of first success and $d(H,H')\le2B+1$
+still has probability bounded below when $H'$ is generated
+from independent uniform residues and its own independent
+list and auxiliary numbers.
+
+Fix such a deterministic realization $h'$ of the second
+family with positive lower bound in terms of $\delta$.
+The same first and second moment argument, now conditioning
+only on the first data, gives $d_m(H,h')=d(H,h')+o(1)$ in
+probability, uniformly in this choice. The triangle inequality
+on the indicated event proves \eqref{eq:thinprediction} with
+$h=h'$ and with the bound enlarged to $3B+2$. This proves
+Proposition~\ref{prop:thininverse}.\hfill$\square$

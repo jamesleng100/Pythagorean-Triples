@@ -4,7 +4,7 @@ THIRDS_FLAGS ?= -O3 -std=c++17
 SOURCES := main.tex $(wildcard sections/*.tex)
 
 .PHONY: all check check-thirds check-two-maps check-cover check-frequency check-energy
-all: pythagorean-triples.pdf three-colours.pdf finite-colours.pdf Pythagorean.pdf squares.pdf layouts.pdf moving-labels.pdf adelic-lift.pdf stationary-descent.pdf procyclic.pdf concentration.pdf signed-profiles.pdf individual-inputs.pdf hyperbola.pdf rational-fields.pdf rational-mixing.pdf affine-four.pdf relative-poles.pdf conditional-overlaps.pdf matching-translates.pdf cocycle-rigidity.pdf commuting-sequences.pdf no-exact-factor.pdf entropy-returns.pdf diagonal-returns.pdf prime-coordinates.pdf
+all: pythagorean-triples.pdf three-colours.pdf finite-colours.pdf Pythagorean.pdf squares.pdf layouts.pdf moving-labels.pdf adelic-lift.pdf stationary-descent.pdf procyclic.pdf concentration.pdf signed-profiles.pdf individual-inputs.pdf hyperbola.pdf rational-fields.pdf rational-mixing.pdf affine-four.pdf relative-poles.pdf conditional-overlaps.pdf matching-translates.pdf cocycle-rigidity.pdf commuting-sequences.pdf no-exact-factor.pdf entropy-returns.pdf diagonal-returns.pdf prime-coordinates.pdf thin-primes.pdf
 
 Pythagorean.pdf: Pythagorean.tex
 	$(MAKE) --no-print-directory build/Pythagorean.pdf
@@ -21,6 +21,10 @@ diagonal-returns.pdf: diagonal-returns.tex
 prime-coordinates.pdf: prime-coordinates.tex
 	$(MAKE) --no-print-directory build/prime-coordinates.pdf
 	cp build/prime-coordinates.pdf $@
+
+thin-primes.pdf: thin-primes.tex
+	$(MAKE) --no-print-directory build/thin-primes.pdf
+	cp build/thin-primes.pdf $@
 
 no-exact-factor.pdf: no-exact-factor.tex
 	$(MAKE) --no-print-directory build/no-exact-factor.pdf

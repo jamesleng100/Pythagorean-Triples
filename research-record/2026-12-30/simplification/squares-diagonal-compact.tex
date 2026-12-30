@@ -1,0 +1,267 @@
+% Simplification worker, 2026-12-30 13:33 UTC.
+% Can follow squares-diagonal-lift.tex and squares-diagonal-collision.tex.
+\section{An alternative projection for the whole box}
+\label{sec:dicompact}
+
+This reduction uses no square tests on the labels. Let $Z$ be
+an affine factor satisfying the additive relative mixing
+hypothesis of \ff, (1), and let $Y\subseteq Z$ be an affine
+factor fixed pointwise by translations. Fix any infinite
+subgroup $\Lambda$ of $D$. For $B=Y,Z$ denote by
+$\mathcal C(B)$ the ordinary compact factor of the
+$\Lambda$ action relative to $B$. More precisely take the
+factor generated over $B$ by the ranges of all invariant
+kernels on $X\times_B X$, with invariance under simultaneous
+$S_d$ for $d\in\Lambda$. These factors are invariant under
+all $S_d$, by commutation and equivariance of disintegration.
+For $B=Y$ also use the factor $\mathcal R_\Lambda(Y)$ defined
+by the same construction with the additional requirement
+that the invariant kernels have pretentious spectrum under
+all diagonal dilations. For $\Lambda=D$ this makes no change.
+
+Let $g_+,g_-$ be finite probability vectors on $X$. Write
+\[
+ p_b=\E(g_b\mid\mathcal C(Z)),\qquad
+ A_b(x)=\{i:p_{b,i}(x)>0\},\qquad b\in\{+,-\}.
+\]
+Use $J_b(x,x')=\langle g_b(x),g_b(x')\rangle$ as in Section
+\ref{sec:distationary}. In this section the unqualified mean
+is over $m,n\in[N]$, and we assume
+\begin{equation}\label{eq:dicompactfail}
+ \liminf_N\E_{m,n\in[N]}\int
+ J_+(S_mx,S_nx)
+ J_-(S_m T_{D_{m,n}}x,S_n T_{D_{m,n}}x)\,d\mu(x)=0.
+\end{equation}
+
+\begin{theorem}\label{thm:dicompact}
+Under \eqref{eq:dicompactfail} there exists a stationary pair
+process $(x_a,x'_a)_{a\in\Q}$ with one-index law
+$\mu\times_{\mathcal R_\Lambda(Y)}\mu$. Almost surely for every
+$a\in\Q$ and $l\in D$ at least one of
+\begin{align*}
+ A_+(S_{1/l}x_a)\cap A_+(S_{1/l}x'_a),\\
+ A_-(S_{1/l}x_{a+l})\cap A_-(S_{1/l}x'_{a+l})
+\end{align*}
+is empty.
+\end{theorem}
+
+Thus the collision criterion of Corollary~\ref{cor:dicollision}
+also applies with $\mathcal R=\mathcal R_\Lambda(Y)$ and with the
+two vectors projected onto $\mathcal C(Z)$, for the ordinary
+lower mean. In particular, writing
+\[
+ t_b=\Pr_{(x,x')\sim\mu\times_{\mathcal R_\Lambda(Y)}\mu}
+                   \{ A_b(x)\cap A_b(x')\ne\varnothing\},
+\]
+failure requires $t_++t_-\le1$. Each $t_b$ is strictly positive
+by a finite partition into support types. So if even one
+support contains a $\mathcal R_\Lambda(Y)$-measurable choice of colour
+almost everywhere, the ordinary lower mean is positive. These
+tests apply directly to $g_b$ given by the colour of $T_b x$.
+
+\subsection*{Two compact factor estimates}
+
+Let $F_s$ be a sequence of finite F{\o}lner sets in $\Lambda$,
+with $|F_s|\to\infty$. For a bounded $f$ perpendicular to
+$\mathcal C(B)$ one has
+\begin{equation}\label{eq:dicoGram}
+ \sup_{r,t\in D,\ |g|\le1}
+  \E_{c,d\in F_s}
+  \|\E((f\circ S_{cr})(g\circ S_{dt})\mid B)\|_2^2
+                                        \longrightarrow0 .
+\end{equation}
+Indeed $f\otimes\bar f$ is perpendicular to invariant kernels
+on the relative square by the definition of their ranges.
+The mean ergodic theorem makes its average of simultaneous
+$S_c$ translates tend to zero in norm there. Pair this average,
+after translation by $S_r$, with the corresponding average
+of $\bar g\otimes g$ translated by $S_t$ to obtain the display.
+
+For $B=Y$ and $f\perp\mathcal R_\Lambda(Y)$, the expectation
+on the left tends to zero after averaging $r,t$ independently
+over a grid $I_{M,j}$, keeping $g$ fixed during the averaging,
+and taking limits first in $M$, then $j$, then $s$.
+Indeed on the relative square let $h=f\otimes\bar f$.
+The squared norm of the average of the translates of $h$
+by $cr$ tends for fixed $s$ to the squared norm of the
+$F_s$ average of the pretentious projection of $h$, by \hs,
+Theorem 4.3 applied to the ratios $r/t$. As $s$ grows this
+last norm tends to zero by the mean ergodic theorem, since
+the invariant and spectral projections commute and their
+product kills $h$. Use the same pairing as before.
+
+We also use a finite approximation over $Y$. Given finitely
+many bounded functions $H_i$ on $\mathcal R_\Lambda(Y)$ and
+$\epsilon>0$, there is $K<\infty$ such that on any sufficiently
+late grid of indices $q=cm$, $c\in F_s$, $m\in I_{M,j}$,
+one can mark each index measurably over the $Y$ point $y$
+with a label from $0,\ldots,K$. The bound $K$ is independent
+of $s,j,M$.
+The joint probability of label zero is below $\epsilon$.
+For any two indices $q,q'$ with the same nonzero label,
+\begin{equation}\label{eq:dicolabel}
+      \| H_i\circ S_q-H_i\circ S_{q'}\|_{L^1(\mu_y)}<\epsilon
+                                               \quad\text{for all }i .
+\end{equation}
+Here the indices may have repetitions.
+
+To prove this, approximate by polynomials in bounded base
+functions and bounded invariant spectral kernel images $Kf$
+with bounded inputs. Bounded kernels suffice by truncating,
+since invariance and membership in the pretentious factor
+are preserved. For each kernel its diagonal translate under
+$cm$ equals the one under $m$, by $\Lambda$ invariance.
+Over the grid the latter is close in mean squared norm to
+one common translate $K_0$ by a reference $m_0$, simultaneously
+for the finite list by \hs, Theorem 4.3 and averaging.
+Approximate each $K_0$ in $L^2$ by a finite sum of products
+transported from a fixed approximation to $K$, keeping the
+supremum bound by conditional expectations on product
+partitions before transport. In the translate of $Kf$ use
+this approximation with input $f\circ S_q$ by equivariance
+of disintegration. Cauchy--Schwarz controls the error, and
+the fixed polynomial uses bounded inputs. This gives
+approximations to $H_i\circ S_q$ to arbitrary joint $L^1$
+accuracy by a bounded number of common bounded functions
+with bounded coefficients depending on $y,q$. Label zero
+records fibre errors at least $\epsilon/3$ for some $i$.
+Choose the errors small enough for the asserted bound by
+Markov's inequality, then quantize the coefficient lists
+for \eqref{eq:dicolabel}.
+
+\subsection*{Projection using the two independent lists of scales}
+
+Fix $l\in D$. For now take $m,n$ independent on $I_{M,j}$,
+$c,d$ independent on $F_s$, and write
+\[
+             h_{cd}=4/(cm+dn),\qquad y=Y(x).
+\]
+Consider a product of four bounded tests at
+\begin{equation}\label{eq:dicopos}
+        S_{cm}x,\quad S_{dn}x,\quad
+        S_{cm}T_{l h_{cd}}x,\quad S_{dn}T_{l h_{cd}}x
+\end{equation}
+with an arbitrary weight bounded by one depending on
+$(y,c,d,m,n)$. Replacing all four tests by their projections
+onto $\mathcal C(Z)$ changes the mean integral by an error
+tending to zero first in $M$, then $j$, then $s$, with upper
+limits on the absolute errors. It suffices by telescoping
+and symmetry to suppose that either the first or third
+test is perpendicular to $\mathcal C(Z)$ and to prove
+vanishing. We give the cube argument because the freedom
+in the scale lists is used twice.
+
+Hold $d$ fixed and enumerate the $c$ list as $c_1,\ldots,c_L$,
+where $L=|F_s|$. On the binary cube $v\in\{0,1\}^L$ set
+\[
+  \theta_v=l\sum_i v_i h_{c_i d},\qquad
+  X_v=S_m T_{\theta_v}x,\qquad X'_v=S_{dn} T_{\theta_v}x .
+\]
+Use edges $v\to v+e_i$ with $v_i=0$ and $v$ of even parity.
+Along such an edge the four positions are
+\[
+    S_{c_i}X_v,\quad X'_v,\quad
+             S_{c_i}X_{v+e_i},\quad X'_{v+e_i}
+\]
+after changing $x$ by $T_{\theta_v}$. This does not change
+the weight because translations fix $Y$. Each $i$ occurs on
+$2^{L-2}$ such edges for $L\ge2$. In the sum over edges
+take a supremum over the second and fourth test values, one
+scalar per appropriate vertex. The resulting bound is four
+times the normalized supremum of \ff, Lemma 2.1, restricted
+to these edges by zero weights elsewhere.
+
+Conditionally on $(Z(x),m,n)$, replace the $X_v$ in this
+supremum by independent samples in their indicated $Z$ fibres.
+The cost tends to zero for fixed $s,j$ as $M$ grows. Indeed
+the translations from $S_m x$ are
+\[
+      m\theta_v=4l\sum_i v_i\,\frac{r}{c_i r+d},
+                              \qquad r=m/n .
+\]
+The shifts at distinct vertices have nonconstant differences
+by their pole sets. Thus additive relative mixing applies
+by domination on each fixed grid. For uniformity in the weights
+first round all the fixed tests at the vertices to a finite
+alphabet. Sum absolute conditional errors for the indicators
+of the possible tuples and then remove the rounding.
+
+After replacement the vectors of first tests at the even
+vertices and of third tests at the odd vertices are independent
+given the environment. Put zero vectors at unused vertices.
+For the test $f$ perpendicular to $\mathcal C(Z)$ the required
+bound on the mean absolute conditional covariances is
+\[
+       \frac1{L^2}\sum_{i,k=1}^L
+       \|\E((f\circ S_{c_i})\overline{(f\circ S_{c_k})}
+                                      \mid Z)\|_1=o(1)
+\]
+by \eqref{eq:dicoGram}, since each vertex base point has its
+original law. This is independent of the held value $d$.
+The edge bound of \ff, Lemma 2.1, proves vanishing.
+For the second and fourth tests interchange the two lists.
+This proves the projection assertion.
+
+\subsection*{Choice of weights and conclusion}
+
+Take the box sizes from a sequence witnessing
+\eqref{eq:dicompactfail}. For each $s$ choose an integer $B_s$
+clearing denominators of $F_s$. At box size $N$ set
+$M=\lfloor N/(2B_s\max F_s)\rfloor$. At fixed $s,j$ and
+any fixed $c,d$ in the list, the pair $(B_s cm,B_s dn)$
+lies in $[N]^2$ and its law is dominated by a fixed multiple
+of the box law for large $N$. Thus for any fixed $l>0$
+rational the mean integral of the original product of overlaps
+at \eqref{eq:dicopos}, using $g_b\circ S_{1/l}$ in place of
+$g_b$, tends to zero. This follows by applying the box
+failure to those integer rows with starting point
+$S_{1/(lB_s)}x$. Multiplication by any nonnegative bounded
+weight preserves this conclusion.
+
+Use the labels of \eqref{eq:dicolabel} for a finite list of
+tests on $\mathcal R_\Lambda(Y)$ and a tolerance $\epsilon$.
+Let $b_i(y,q)$ be the indicators of nonzero labels and
+$\pi_i(y)=\E_{c,m} b_i(y,cm)$. Use the weight
+\[
+    W=\sum_{i=1}^K
+       \frac{b_i(y,cm)b_i(y,dn)}{\pi_i(y)+\epsilon/K}.
+\]
+It is bounded for this list and tolerance, independently of
+$s,j,M$. For each $x$ averaging in the opposite pair of
+indices gives at most one. Its total mass is at least
+$1-2\epsilon$, since $p^2/(p+\delta)\ge p-\delta$.
+This weight is invariant under translation of $x$.
+
+Pass to limits with this weight on the process
+\[
+       \big(S_{cm}T_{a h_{cd}}x,\ S_{dn}T_{a h_{cd}}x\big)_{a\in\Q}
+\]
+first in $M$, then $j$, then $s$. The process is stationary
+at every stage, with both point marginals dominated by $\mu$.
+By the projection assertion, applied after expansion in
+colours and using dilation invariance of $\mathcal C(Z)$,
+the product of the two overlaps with the projected vectors
+$p_b$ has zero integral for every fixed distance $l$
+in this limit. The same is true at every starting index.
+Nonnegativity gives the required emptiness of an intersection.
+
+At index zero the integral of a bounded product $f\otimes g$
+with $f\perp\mathcal R_\Lambda(Y)$ vanishes in this limit.
+Indeed first condition on $Y$, bound by the fixed bound
+for $W$, then apply the grid-averaged version of
+\eqref{eq:dicoGram}. The same applies to $g$ in the opposite
+slot. Thus one may project both tests there onto
+$\mathcal R_\Lambda(Y)$. For any one of the finite list
+$H_i$ the weighted mean of
+$|H_i(S_{cm}x)-H_i(S_{dn}x)|$ is at most $\epsilon$ by
+\eqref{eq:dicolabel}, conditioning on $Y$ and the indices.
+
+Finally increase the list along a countable dense family and
+send $\epsilon$ to zero. Use the compact models and product
+test approximation of Section~\ref{sec:distationary}, taking
+diagonal subsequences for all fixed tests and indices.
+The final stationary law has full mass and the original
+point marginals. At each index the two points agree on
+$\mathcal R_\Lambda(Y)$ and the projection statement on
+products still holds. This proves the prescribed relative
+square law and Theorem~\ref{thm:dicompact}.\hfill$\square$

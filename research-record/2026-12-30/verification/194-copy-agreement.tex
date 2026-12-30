@@ -1,0 +1,212 @@
+% Verification worker, 2026-12-30 13:33 UTC.
+% Independent note. Uses standard amsthm environments and \E, \one, \Z.
+\section{An inverse statement for a random list of copied coordinates}
+\label{sec:copyagr}
+
+Let $(X_n)_{n\ge1}$ be independent finite-valued coordinates with
+laws $\mu_n$, and let $X_0$ be an arbitrary independent random
+element of a standard probability space. Write $X$ for the
+whole list and $\mu$ for its law. Let $1>\theta_n>0$ decrease
+to zero, with
+\[
+             \sum_n\theta_n=\infty,\qquad
+             \sum_n\theta_n^2<\infty .
+\]
+Independently choose a random set $I$ by including $n\ge1$
+with probability $\theta_n$, independently over $n$. Make a
+second list $Y$ by setting $Y_n=X_n$ for $n\in I$ and using
+fresh independent coordinates everywhere else, including
+at zero. In particular $I$ is independent of $X$ and also of
+$Y$ separately. For each $n$ let $f_n(X)$ be an arbitrary
+measurable function with values in a finite set $B_n$. It can
+use all the coordinates, with no restriction on the amount of
+overlap between the functions.
+
+A family of functions $h_n:X_n\mapsto B_n$ will mean that its
+$n$th value uses just the $n$th coordinate. Put
+\[
+ A(h)=
+  \left\{x:\sum_n\theta_n
+             \one_{\{f_n(x)\ne h_n(x_n)\}}<\infty\right\},
+ \qquad
+ d(h,h')=\sum_n\theta_n\Pr\{h_n(X_n)\ne h'_n(X_n)\}.
+\]
+The sets $A(h),A(h')$ are equal modulo null sets when $d$
+is finite, by taking expectations. They are disjoint modulo
+null sets when $d$ is infinite. Indeed the independent weighted
+indicators of disagreement have summable variances and divergent
+sum of means in this case. Thus the classes of $h$ modulo finite
+$d$ having $\mu(A(h))>0$ are at most countable. Fix one
+representative $h^r$ from each, and put $A_r=A(h^r)$.
+
+\begin{theorem}\label{thm:copyagr}
+Almost surely,
+\[
+ \#\{n\in I:f_n(X)\ne f_n(Y)\}<\infty
+       \quad\Longleftrightarrow\quad
+                 (X,Y)\in\bigcup_r A_r\times A_r.
+\]
+\end{theorem}
+
+The quantifier on the right is over a fixed countable family
+computed from the distribution of a single list. In particular
+a positive probability of agreement everywhere in $I$ forces
+a fixed family of single-coordinate functions on a set of
+positive measure.
+
+\subsection*{Prediction from a prefix}
+
+Write $Y_{<n}$ for the coordinates from zero through $n-1$.
+Let $g_n(Y_{<n},Y_n)$ be a most probable value of $f_n(Y)$
+given this prefix through $n$, with ties broken in a fixed
+order. Let $E$ denote the event on the left of
+Theorem~\ref{thm:copyagr}. We first prove that on $E$ almost
+surely
+\begin{equation}\label{eq:copypredict}
+      \sum_n\theta_n\one_{\{f_n(X)\ne g_n(Y_{<n},X_n)\}}
+                                                      <\infty .
+\end{equation}
+
+The correlation operator between $X_{>n}$ and $Y_{>n}$ has
+norm at most $\theta_{n+1}$ on mean-zero functions. Indeed on
+a single coordinate the operator is identity on constants
+and multiplication by $\theta_i$ on mean-zero functions.
+Tensor products on finite sets and then density prove the
+bound. The same estimate holds conditionally on all the
+prefix data of $X,Y,I$ through $n$.
+
+Fix $k$ and let $B$ be the event that there are no copied
+disagreements after $k$ and that the series in
+\eqref{eq:copypredict} diverges. If $B$ has positive probability,
+for arbitrarily large $m\ge k$ there are prefix data through
+$m$ given which $B$ has conditional probability above $9/10$.
+This follows by martingale convergence, and we work under
+one such conditioning, leaving independent tails. A prefix
+event of positive probability suffices in place of fixed
+data if the zero coordinates have no atoms.
+
+For $n>m$ let $D_n$ be the event that $n$ is the first index
+after $m$ with
+\[
+                n\in I,\qquad f_n(X)\ne g_n(Y_{<n},X_n).
+\]
+On $B$ such an index exists almost surely. In fact reveal all
+of $X$ first, then the successive $Y_i,I_i$. At step $i$ the
+conditional probability of the two requirements is $\theta_i$
+times the indicated discrepancy. The conditional Borel--Cantelli
+lemma gives the assertion. Equivalently, up to the first such
+success the indicator of no success times the exponential of
+the accumulated conditional probabilities is a nonnegative
+supermartingale, using $(1-t)e^t\le1$.
+
+Now condition only on the data of $X,Y,I$ through $n$. On
+$n\in I$, the event $D_n$ depends on the remaining $X$ tail
+alone. For each $b\in B_n$ put $a_b=\Pr(D_n,f_n(X)=b)$ and
+$c_b=\Pr(f_n(Y)=b)$ conditionally on these data. Whenever
+$a_b>0$ we have $c_b\le1/2$, since $b$ differs from the
+chosen most probable value. The tail correlation bound gives
+\[
+ \Pr(D_n,\ f_n(X)=f_n(Y))
+   \le \sum_b a_b c_b+\theta_{n+1}\sum_b\sqrt{a_b c_b}
+   \le \tfrac12\Pr(D_n)+\theta_{n+1}.
+\]
+Outside $n\in I$ the left side and $\Pr(D_n)$ vanish.
+Undoing the conditioning through $n$, but keeping the data
+through $m$, the last error is at most
+$\theta_n\theta_{n+1}$. The events $D_n$ are disjoint, so
+\[
+                 \Pr(B\mid\text{prefix through }m)
+             \le\tfrac12+\sum_{n>m}\theta_n\theta_{n+1}.
+\]
+This is a contradiction for large $m$. Taking all $k$ proves
+\eqref{eq:copypredict}.
+
+\subsection*{Removing the prefix}
+
+For a fixed $y$ write $h^y_n(s)=g_n(y_{<n},s)$.
+Given $X$, generate two independent copies $Y',Y''$ of the
+second list. Let $R(X,Y)$ be the event
+\eqref{eq:copypredict}. On $R(X,Y')\cap R(X,Y'')$ we have
+almost surely
+\begin{equation}\label{eq:copyrep}
+                         d(h^{Y'},h^{Y''})<\infty .
+\end{equation}
+Indeed the series
+\[
+ \sum_n\theta_n\left(
+   \one_{\{h_n^{Y'}(X_n)\ne h_n^{Y''}(X_n)\}}
+       - \int\one_{\{h_n^{Y'}(s)\ne h_n^{Y''}(s)\}}\,d\mu_n(s)
+                      \right)
+\]
+converges almost surely. Its terms are martingale differences
+with summable second moments for the filtration of the three
+prefixes. The first indicators have finite weighted sum on
+the designated event by the triangle inequality.
+
+The joint law of $Y',Y''$ is absolutely continuous with
+respect to $\mu\times\mu$. Their $n$th coordinates have the
+law of independent draws except when both lists copy $X_n$.
+This has probability $\theta_n^2$, so only a finite set of
+coordinates is copied in common almost surely. Given that
+finite set, all pairs have product law there across indices,
+with the diagonal law at the selected indices and independent
+draws elsewhere. Finiteness of the alphabets gives absolute
+continuity. The two zero coordinates are independent.
+
+On the original list space consider the Borel equivalence
+relation $y\sim y'$ when $d(h^y,h^{y'})<\infty$. All but a
+null subset of related pairs under independent draws belong
+to one of its countably many positive-measure classes, by
+Fubini. By absolute continuity and \eqref{eq:copyrep},
+on $R(X,Y')\cap R(X,Y'')$ the list $Y'$ belongs to such a
+class almost surely. This remains true on $R(X,Y)$ alone.
+Indeed if $r(X)$ is the conditional probability of $R$ given
+$X$, the preceding assertion says that the integral of $r(X)$
+times the conditional probability of $R$ with $Y$ outside
+these classes is zero. The latter probability is bounded by
+$r(X)$ and therefore vanishes almost surely.
+
+Choose fixed representatives $y^i$ of these classes. If $Y$
+belongs to the class of $y^i$, then
+\[
+       \sum_n\theta_n
+        \one_{\{h_n^Y(X_n)\ne h_n^{y^i}(X_n)\}}<\infty
+                        \quad\text{almost surely}.
+\]
+Use the same martingale difference argument, replacing the
+second list by the fixed $y^i$. Consequently on $R$ the
+first list lies in the countable union of the $A(h^{y^i})$.
+Discarding null sets and identifying equivalent representatives
+places it in the union of the $A_r$ of the theorem.
+
+Apply this conclusion to $E$ in both orders, using symmetry.
+On $A_r$ the first list has only finitely many copied errors
+against $h^r$, because $I$ is independent of $X$ and the
+conditional expected number is finite. The same holds for
+the second list. If their two classes are different, their
+single-coordinate representatives disagree at infinitely many
+copied coordinates almost surely, by independence over indices
+and divergence of $d$. If their two classes are the same
+they agree at every copied coordinate. This proves both
+implications of Theorem~\ref{thm:copyagr}.
+\hfill$\square$
+
+\subsection*{A tail version}
+
+Let $A_*$ be the complement of the union of all $A_r$. The
+same conclusion about this complement holds if copying is
+disabled through any fixed index $m$. Indeed the resulting
+joint law together with its copy list is the original law
+conditioned on including no indices through $m$, an event of
+positive probability. In particular
+\[
+ \Pr\{X\in A_*,\ f_n(X)=f_n(Y)\text{ at all copied indices}\}=0
+\]
+also in that model. This remains true as a limiting upper
+bound if copying is enabled only for $m<n\le M$ and then
+$M\to\infty$. For the upper bound first test the equations
+only through a fixed $M_0$. Their probabilities, including
+$X\in A_*$, converge because one may approximate the finitely
+many functions and the event by finite-prefix data in
+probability, uniformly in the coupling by the fixed marginals.
+Then let $M_0$ increase.

@@ -1,0 +1,124 @@
+% Verification worker, 2026-12-30 13:44 UTC.
+% Follows 198-thin-masks.tex.
+\section{Positivity after excluding errors}
+\label{sec:thinpositive}
+
+Keep \eqref{eq:thinbudget} and the preceding notation. On
+the local hit pairs $(x_p,y_p)$ take a complex function
+$\Phi_p$ of modulus at most one, with
+$\Phi_p(y_p,x_p)=\overline{\Phi_p(x_p,y_p)}$. Write $\E_*$ for
+independent uniform hit pairs at any indicated primes. Define
+\[
+ \lambda_p=1-\theta_p+\theta_p\E_*\Phi_p,\qquad
+ \Lambda=\prod_p\lambda_p,\qquad
+ \Phi_I=\prod_{p\in I}\Phi_p .
+\]
+Each $\lambda_p$ is real in $[1-2\theta_p,1]$. The quantity
+of interest is
+\[
+             M=\E_{I}\E_*
+                  \Phi_I A_I(x_I) A_I(y_I).
+\]
+It is real, by exchange of the two lists.
+
+\begin{lemma}\label{lem:thinpositive}
+If $\Lambda\to0$, then $M\to0$. Suppose instead
+$\liminf\Lambda>0$, and there are symmetric functions
+$0\le W_p\le1$ on the local hit pairs with
+$|\Phi_p-W_p|\le\epsilon$ everywhere. Then
+\[
+       \liminf M/\Lambda\ \ge\
+           e^{-4B}\liminf\mu(C)^2-O_B(\epsilon).
+\]
+The implied constant is independent of the lower bound on
+$\Lambda$.
+\end{lemma}
+
+\begin{proof}
+Replace each $A_I$ by $A_I^{(r)}$. The absolute error in
+$M$ tends to zero as $r$ grows after the grid limits, by
+Lemma~\ref{lem:thinmasks} and Cauchy--Schwarz, using the
+uniform marginals of the hit pair law. Write $M_r$ for the
+result. Independence of the hit decisions gives exactly
+\[
+ \frac{M_r}{\Lambda}
+ =\sum_{|J|,|K|\le r}
+    (-1)^{|J|+|K|}\theta_{J\cup K}
+   \E_*\left[
+     \frac{\Phi_{J\cup K}}{\prod_{p\in J\cup K}\lambda_p}
+                   u_J(x_J)u_K(y_K)\right].
+\]
+We need a bound uniform as the fixed truncation degree grows.
+Set $L=J\cap K$, $A=J\setminus L$, $A'=K\setminus L$.
+For fixed sizes $l,a,a'$ of these three disjoint sets, the
+sum of
+$\theta_{J\cup K}\E_*u_J(x_J)u_K(y_K)$ is bounded by
+\begin{equation}\label{eq:thintails}
+                    \frac{2B^{l+a+a'}}{l!\,a!\,a'!}.
+\end{equation}
+Indeed fix the hit pairs at $L$ and sum separately over
+$A,A'$, dropping their disjointness for the upper bound after
+integrating their own independent coordinates. Use
+\eqref{eq:thinrowsum} twice, then
+$\E_*u_L(x_L)u_L(y_L)\le2\E G_L$ and
+$\sum_{|L|=l}\theta_L\E G_L\le B^l/l!$. Here $u_L\le2$
+holds eventually for each fixed $r$.
+
+For each fixed $r$ the denominators in the formula for
+$M_r/\Lambda$ can thus be dropped at cost $o(1)$.
+In particular $M_r/\Lambda$ is bounded, proving the first
+assertion after letting $r$ increase. For the second assertion
+replace $\Phi_{J\cup K}$ in that formula by $W_{J\cup K}$,
+where $W_T=\prod_{p\in T} W_p$. The cost is $O_B(\epsilon)$
+by \eqref{eq:thintails}, since each individual change is at most
+$(l+a+a')\epsilon$ times the same nonnegative majorant.
+This estimate is in the normalized formula, without changing
+the prefactor $\Lambda$.
+
+Let $w_p(x_p)$ be the conditional expectation of $W_p$ given
+its first coordinate under the local hit law. By symmetry
+the same function works at the second coordinate. Integrate
+the hit pairs outside $L$. Each $A$ contributes factors
+$w_p(x_p)$ and each $A'$ contributes $w_p(y_p)$, with
+independent uniform residues on the respective sides.
+One can now allow $A,A'$ to intersect, still drawing these
+extra residues independently on the two sides. The newly
+added terms cost $o(1)$ for fixed $r$. Indeed specify a prime
+$q$ in the intersection. Remove it from each set, first
+averaging its separate coordinate and using $D_q\le1$.
+The proof of \eqref{eq:thintails} then applies to the smaller
+sets with an additional weight $\theta_q^2$. Sum over $q$
+and use $\sum_p\theta_p^2=o(1)$.
+
+After these operations the expression becomes
+\[
+     \sum_{|L|\le r}\theta_L\E_*
+                   W_L B_L^{(r)}(x_L)B_L^{(r)}(y_L),
+\]
+where
+\[
+ B_L^{(r)}(x_L)=Q_L\E_m G_L(m)\one_{\{r_L(m)=x_L\}}
+       \sum_{\substack{A\cap L=\varnothing\\ |A|\le r-|L|}}
+       (-1)^{|A|}\theta_A D_A(m)\prod_{p\in A}w_p(r_p(m)).
+\]
+This follows directly from the definition of the densities
+$u_{L\cup A}$. Extend the inner sums to all subsets disjoint
+from $L$. The total error tends to zero as $r\to\infty$
+after the grid limits. In fact the error in each
+$B_L^{(r)}$ is bounded by
+$u_L\sum_{a>r-|L|}B^a/a!$, and both the original and the
+extended expression are bounded by $e^B u_L$. Sum first
+over $|L|=l$ as in \eqref{eq:thintails}, then use the
+summability of the resulting double series.
+
+The extended inner sum is
+\[
+             \prod_{p\notin L}
+              (1-\theta_pD_p(m) w_p(r_p(m)))\ge e^{-2B}
+\]
+by \eqref{eq:thinbudget}. Thus all the terms indexed by $L$
+are nonnegative, and the term $L=\varnothing$ alone is at least
+$e^{-4B}\mu(C)^2$. The error in passing from $M_r$ back to
+$M$ vanishes after division by $\Lambda$ by its assumed
+positive lower limit. This proves the lemma.
+\end{proof}

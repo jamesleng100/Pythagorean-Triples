@@ -1,0 +1,150 @@
+% Verification worker, 2026-12-30 13:43 UTC.
+% Follows 196-thin-intro.tex.
+\section{Avoiding all prediction errors}
+\label{sec:thinmasks}
+
+Consider indicators $D_p(m)$ on the grid with
+\begin{equation}\label{eq:thinbudget}
+                   \sum_p\theta_pD_p(m)\le B
+\end{equation}
+uniformly in $m$. In the application it suffices to set them
+to zero off a given cell $C$. They can be arbitrarily
+dependent. The goal is to require
+$D_p(m)=D_p(n)=0$ for every hit, without losing the
+positivity of the useful terms.
+
+Use the auxiliary sampling experiment of
+Lemma~\ref{lem:thinmodel}, with all notation as there.
+Put
+\[
+  D_J=\prod_{p\in J}D_p,\qquad G_J=\one_C D_J,\qquad
+  u_J(x_J)=Q_J\,\E_m G_J(m)\one_{\{r_J(m)=x_J\}}.
+\]
+Thus $u_J$ is a density relative to uniform residues, and
+$u_\varnothing=\mu(C)$. For fixed $r$ and $|J|\le r$ we
+have $0\le u_J\le2$ on all sufficiently late grids. For a
+random $I$ write
+\[
+ \begin{split}
+ A_I(x_I)&=\E_m\left[\one_C(m)\prod_{p\in I}
+                     (1-D_p(m))\ \middle|\ r_I(m)=x_I\right],\\
+ A_I^{(r)}(x_I)&=\sum_{J\subseteq I,\ |J|\le r}(-1)^{|J|}u_J(x_J).
+ \end{split}
+\]
+For empty conditioning events put $A_I=0$.
+
+\begin{lemma}\label{lem:thinmasks}
+With $x_I$ uniform and $I$ chosen with independent probabilities
+$\theta_p$,
+\[
+       \lim_{r\to\infty}\limsup\|A_I-A_I^{(r)}\|_2=0 .
+\]
+The inner upper limit uses the sequence of grids and is uniform
+over the masks in \eqref{eq:thinbudget} and the cell.
+\end{lemma}
+
+\begin{proof}
+For fixed $r$, the unsigned sum in $A_I^{(r)}$ has bounded
+fourth moment in terms of $r,B$. Indeed expand with four
+subsets of size at most $r$, each union contributing its
+membership weight $\theta_{\rm union}$. Sum last over a
+subset $J$ with the previous union $K$ fixed. For fixed
+$L=J\cap K$, average the coordinates at $T=J\setminus K$,
+then sum over $T$ of size $d$. Uniformly in $x_L$ we have
+\begin{equation}\label{eq:thinrowsum}
+  \sum_{\substack{|T|=d\\T\cap K=\varnothing}}
+    \theta_T\E_{x_T}u_{L\cup T}(x_L,x_T)
+         \le \frac{B^d}{d!}u_L(x_L),
+\end{equation}
+by \eqref{eq:thinbudget} in the defining density. There are
+at most $2^{3r}$ choices of $L$ and the right side is bounded.
+Repeating the procedure proves the moment bound. Hence
+$Q_I>N^{1/10}$ costs $o(1)$ in squared mean for fixed $r$.
+
+On the remaining lists we may replace $A_I$ by its density
+relative to uniform residues at cost $o(1)$, by counting.
+Truncate inclusion-exclusion in that density through order
+$r$. The absolute error is bounded by the density of
+$\binom{Z_I}{r+1}$ with $Z_I(m)=\sum_{p\in I}D_p(m)$.
+The squared norm of this error, averaged over the remaining
+lists, is at most
+\[
+        2\E_{I,m}\binom{Z_I(m)}{r+1}^2
+                      \le 2\cdot 9^{-r-1}e^{15B}.
+\]
+Here Jensen's inequality and the upper bound two on the
+density of the progression give the first bound. For the
+second use $(1+3)^{Z_I}$ and independence of $I$ given $m$.
+
+It remains to prove that for each fixed degree $d$ replacing
+the density of $G_J$ on $x_I$ by the one on $x_J$ costs
+$o(1)$ in squared mean \emph{after summing} over $J\subseteq I$
+of size $d$. Use the projections $\Pi_S$ of
+\eqref{eq:thinls} on the original grid. By orthogonality the
+squared error averaged over $I$ with the modulus restriction
+is bounded by
+\begin{equation}\label{eq:thinsum}
+ \sum_{\substack{S\ne\varnothing\\Q_S\le N^{1/10}}}
+ \theta_S\,\E_{I\setminus S}
+ \left\|\sum_{\substack{|J|=d\\ S\not\subseteq J}}
+       \one_{\{J\setminus S\subseteq I\}}\Pi_S G_J\right\|_2^2 .
+\end{equation}
+Indeed for each $S\subseteq I$ we condition on its inclusion,
+then drop the modulus restriction on the rest of $I$.
+
+Expand the random membership factors outside $S$ into their
+means and centred parts. Orthogonality of the centred products
+bounds the expectation in \eqref{eq:thinsum} by the sum over
+$T$ disjoint from $S$ of
+\[
+    \theta_T
+     \left\|\Pi_S
+          \sum_{\substack{J\supseteq T,\ |J|=d\\ S\not\subseteq J}}
+                \theta_{J\setminus(S\cup T)}G_J
+                                              \right\|_2^2 .
+\]
+Only $|T|\le d$ occurs. We detail how to sum the displayed
+norms without a loss growing like the total reciprocal sum
+of the primes.
+
+Put $U=J\cap S$, so $U\subsetneq S$, and
+$b=d-|U|-|T|$. For $b\ge0$ the sum for this $U$ before
+projection equals
+\[
+        G_{U\cup T}\,[t^b]\,
+             \prod_{p\notin S\cup T}(1+t\theta_pD_p).
+\]
+Write $E_i=[t^i]\prod_p(1+t\theta_pD_p)$, so
+$0\le E_i\le B^i/i!$. Multiply this full product by the
+inverse factors at $S\cup T$, expanding only to degree $b$.
+The terms are indexed by multisets $R$ of at most $b$ elements
+of $S\cup T$, and are
+\[
+       (-1)^{|R|}\theta_R\,G_{U\cup T\cup V} E_{b-|R|},
+           \qquad V=\operatorname{supp} R\setminus T,
+\]
+where $\theta_R$ uses multiplicities. For given $S,T$ there
+are $O_d((1+|S|)^{2d})$ terms, including the choices of $U$.
+Use this factor in Cauchy--Schwarz to bound the norm squared
+by the sum of the individual squares times that factor.
+
+Now fix $T,U,R$, hence $V$, and sum first over $S$. We have
+$S\supseteq U\cup V$ and $U\ne S$. Therefore
+\[
+ (1+|S|)^{2d}\theta_S\theta_T\theta_R^2
+                        \ll_d j^{-1}\theta_{U\cup T\cup V}.
+\]
+In fact, with $w=|S\setminus(U\cup V)|$ the additional factor
+is at most $(1+2d+w)^{2d}j^{-w}\theta_R^2$. For $w=0$ the
+multiset $R$ must be nonempty. Apply \eqref{eq:thinls} to
+sum the squared projections over $S$ of the fixed function
+$G_{U\cup T\cup V} E_{b-|R|}$. This costs at most
+$O_{d,B}(\E G_{U\cup T\cup V})$. Each union $W=U\cup T\cup V$
+has size at most $d$ and arises from $O_d(1)$ choices of
+$U,T,R$. Finally
+\[
+           \sum_{|W|\le d}\theta_W\E G_W\le e^B
+\]
+by \eqref{eq:thinbudget}. This bounds \eqref{eq:thinsum}
+by $O_{d,B}(1/j)$ and proves the lemma.
+\end{proof}

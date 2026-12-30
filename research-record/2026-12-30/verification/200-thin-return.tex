@@ -1,0 +1,136 @@
+% Verification worker, 2026-12-30 13:45 UTC.
+% Follows 196--199.
+\section{Combining the finite inverse estimates}
+\label{sec:thinreturn}
+
+\begin{proof}[Proof of Theorem~\ref{thm:thinarray}]
+Work on the sequence chosen in Section~\ref{sec:thinintro}.
+Use a continuous function $0\le\rho\le1$ supported in $U$,
+with nonnegative summable Fourier coefficients and constant
+coefficient $\kappa>0$. As usual take a small nonnegative
+continuous bump convolved with its reflection. Take a finite
+truncation with uniform error at most $\kappa/2$, including
+the constant coefficient. Write $\mathcal F$ for the
+nonzero integral frequencies used.
+
+We restrict the cell $C$ to a subset of relative grid size
+bounded below by a positive constant, passing to subsequences
+as needed. For each $l\in\mathcal F$ in turn use
+$f_p=l\cdot F_p$ and consider the supremum of the left side
+of \eqref{eq:thincorr} with the current cell. If this tends
+to zero, call this test a vanishing test. Its supremum can
+only decrease if we restrict the cell. Otherwise pass to a
+subsequence on which the supremum is bounded below, then
+apply Proposition~\ref{prop:thininverse} and restrict the
+cell accordingly. After this finite procedure, keep the
+name $C$ for the final cell and write $\mu(C)\ge\beta>0$.
+
+For the tests not declared vanishing we have predictions
+$h_{l,p}$ satisfying \eqref{eq:thinprediction} simultaneously.
+Set $D_p(m)$ equal to one at $m\in C$ if any of these
+predictions fails at $p$, and zero otherwise. They satisfy
+\eqref{eq:thinbudget} for some fixed $B<\infty$. We will
+impose the conditions $D_p(m)=D_p(n)=0$ at every hit. On
+these samples the tests with predictions are exactly products
+of the local phases
+\[
+ L_{l,p}(x,y)=
+   e\left(\iota_p\big(c_p(x,y)(h_{l,p}(x)+h_{l,p}(y))\big)\right).
+\]
+These phases conjugate on exchange of the two residues. We
+also use $L_{0,p}=1$ for the constant test.
+
+Pass to a further subsequence so that for each predicted
+test the sum
+\[
+               \sum_p \theta_p\E_* |1-L_{l,p}|^2
+\]
+is either bounded or tends to infinity. Denote the bounded
+list by $\mathcal B$, including the constant test. Fix
+$\epsilon>0$ sufficiently small in terms of $B,\beta$ only,
+as specified below. At each hit also impose the symmetric
+local condition
+\[
+             W_p(x,y)=\one_{\{
+                   |1-L_{l,p}(x,y)|\le\epsilon
+                              \text{ for all }l\in\mathcal B\}}=1.
+\]
+Then
+$\sum_p\theta_p\E_*(1-W_p)$ is bounded for this fixed choice
+by Markov's inequality.
+
+Test the Fourier truncation on the actual grids, restricting
+both integers to $C$ and imposing all these conditions.
+Every vanishing test contributes $o(1)$ since the extra
+weights have precisely the allowed form in \eqref{eq:thincorr}.
+For the other tests use Lemma~\ref{lem:thinmodel} and
+Lemma~\ref{lem:thinpositive} with $\Phi_p=W_pL_{l,p}$.
+For a test with divergent sum we have $\Lambda\to0$ since
+\[
+    1-\E_*(W_p\Re L_{l,p})
+       \ge \tfrac12\E_*|1-L_{l,p}|^2-\E_*(1-W_p).
+\]
+For a bounded test use the reverse bound with the plus sign
+in place of the minus. It gives $\liminf\Lambda>0$ since
+$\lambda_p\ge1-2/p$. Also $|\Phi_p-W_p|\le\epsilon$ everywhere.
+Choose $\epsilon$ to make the error in
+Lemma~\ref{lem:thinpositive} less than $e^{-4B}\beta^2/2$.
+Consequently all bounded tests have nonnegative lower limit
+for their real contributions, and the constant test has
+strictly positive lower limit. There is no dependence of the
+choice of $\epsilon$ on how small the resulting products
+$\Lambda$ may be.
+
+The constant test is exactly the mass of the retained
+samples. Thus the Fourier truncation cost is at most half
+the contribution from the constant coefficient. We have
+proved a strictly positive lower bound for the mean of
+$\rho$ on the retained samples, with their original weight.
+Restoring the other samples preserves the lower bound by
+nonnegativity. Primes omitted in Section~\ref{sec:thinintro}
+cost $o(1)$ in probability. This contradicts the chosen
+sequence.
+\end{proof}
+
+\subsection*{An application to measurable labels}
+
+Let $S_d$ be an arbitrary probability-preserving action of
+$D=\Q_{>0}^\times$ on $(X,\mu)$. For $F_p:X\to\mathbb F_p^k$
+arbitrary measurable functions and integral lifts $\widetilde F_p$,
+take the labels
+\[
+         \xi(x)(q)=\sum_{p\in\mathcal P}
+                     \{q\widetilde F_p(x)\}_p
+                 \qquad(q\in\Q)
+\]
+with $\mathcal P$ as in \eqref{eq:thinsupp}. Here the braces
+denote the $p$-adic fractional part modulo one. For every
+measurable $C$ of positive probability and neighbourhood $U$
+of zero, with $u=(m-n)/(m+n)$,
+\[
+ \liminf_j\liminf_N \Pr_{m,n,x}\{
+    S_m x,S_n x\in C,\quad
+    \xi(S_m x)(u)+\xi(S_n x)(u)\in U\}>0 .
+\]
+Indeed for a fixed $x$ use the arrays $F_p(S_m x)$.
+The proportion of grid integers with $S_m x\in C$ has
+mean $\mu(C)$ in $x$, so it is at least $\mu(C)/2$ on a
+set of $x$ of measure at least $\mu(C)/2$ on every grid.
+Apply Theorem~\ref{thm:thinarray} there, using uniformity.
+The discrepancy between the label expression and the array
+phase can occur only if some $p>j$ divides both inputs or
+$p^2\mid m+n$, of vanishing successive probability. For the
+first event use the squared single-residue bound. For the
+second use $1/p^2+1/H$ summed up to $2\sqrt N$ at fixed $j$.
+Odd primes through $j$ do not divide $m+n$.
+
+One may add any measurable labels in the group $E_1$ of
+\hs, using its Theorem 4.3 as in the sum-phase problem.
+For completeness, for any fixed $\eta\in E_1$ the mean
+distance of $e(\eta(u))$ from one tends to zero in successive
+limits. The evaluations at $\eta(S_m x)$ have the same mean
+after integrating this fixed-label estimate against the law
+of $\eta(x)$ by invariance. Bounded reverse Fatou at the
+inner upper limit and bounded convergence at the outer
+limit justify the passage, and the same holds at the other
+integer. First shrink $U$ to absorb these errors.

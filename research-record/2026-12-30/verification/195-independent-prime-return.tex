@@ -1,0 +1,143 @@
+% Verification worker, 2026-12-30 13:34 UTC.
+% Follows 194-copy-agreement.tex, using standard macros \E,\Z,\one.
+\section{Sum phases with independent prime residues}
+\label{sec:indprime}
+
+For each odd prime $p$ let $X_p$ be uniform on
+$(\Z/p^2\Z)^\times$, independently over $p$. Include an
+arbitrary independent random element $X_0$ as in
+Section~\ref{sec:copyagr}. Let $X,Y$ now be \emph{independent}
+lists of this law $\mu$. For fixed $k$ choose arbitrary
+measurable
+\[
+                  F_p:X\longmapsto\mathbb F_p^k .
+\]
+For $j<p\le P$, call $p$ a hit if $p\mid X_p+Y_p$ and
+$p^2\nmid X_p+Y_p$. At such a prime put
+\[
+        c_p(X_p,Y_p)=
+        \frac{X_p-Y_p}{(X_p+Y_p)/p}\bmod p .
+\]
+Write $\iota_p(a)=a/p\bmod 1$ on $\mathbb F_p$, applied
+coordinatewise to vectors. Consider the phase
+\[
+       V_{j,P}(X,Y)=\sum_{\substack{j<p\le P\\p\ \mathrm{hits}}}
+            \iota_p\!\left(c_p(X_p,Y_p)(F_p(X)+F_p(Y))\right).
+\]
+
+\begin{theorem}\label{thm:indprimereturn}
+For any event $C$ of positive probability and neighbourhood
+$U$ of zero in $(\mathbb R/\Z)^k$,
+\[
+     \liminf_{j\to\infty}\liminf_{P\to\infty}
+        \Pr\{X,Y\in C,\ V_{j,P}(X,Y)\in U\}>0 .
+\]
+\end{theorem}
+
+The theorem imposes no overlap restriction on the arguments
+of the $F_p$. It concerns the independent product law. The
+prime residues of integers on long grids have this law on
+fixed finite lists after the unit restrictions, which by
+itself gives no estimate for the entire list of prime factors
+of a moving integer sum.
+
+\subsection*{An inverse estimate}
+
+Take an integral test $l\in\Z^k$, put $f_p=l\cdot F_p$, and
+form the sets $A_r,A_*$ of Theorem~\ref{thm:copyagr} with
+$\theta_p=1/p$ in order of increasing odd primes. Put
+$e(t)=\exp(2\pi i t)$. Then
+\begin{equation}\label{eq:indprimecut}
+     \lim_{j\to\infty}\limsup_{P\to\infty}
+       \sup_{|a|,|b|\le1}
+       \left|\E\one_{A_*}(X)a(X)b(Y)e(l\cdot V_{j,P}(X,Y))\right|=0 .
+\end{equation}
+
+Indeed let $I$ be the list of hits in the given range. The
+one-prime hit probability conditional on either endpoint
+is $1/p$. Also conditional on the hit and $X_p$, the value
+$c_p$ is uniform nonzero. There are $p-1$ eligible residues
+of $Y_p$, with distinct values of $(X_p+Y_p)/p$, and the
+numerator modulo $p$ is always $2X_p$. All these statements
+apply independently across the primes.
+
+Condition on $I$ and both lists of residues at the hits. The
+other pairs of coordinates are independent across indices.
+At every tested prime outside $I$, the operator of their
+conditional joint law on mean-zero functions has norm at most
+$1/(p-1)$. Indeed the original product law, the mixture of
+the hit and nonhit laws with weights $1/p,1-1/p$, has zero
+operator there. Both component laws preserve the marginals,
+so the hit operator has norm at most one. The untested
+coordinates are independent across the two lists. The tensor
+product bound from Section~\ref{sec:copyagr} therefore allows
+replacement of the two remaining lists by independent draws
+at a cost at most $1/j$ in the displayed average. This step
+applies because, given the residues at hits, the entire phase
+is a product of separate functions of $X$ and $Y$.
+
+After the replacement bound the $Y$ expectation by one and
+apply Cauchy--Schwarz in the hit data. With
+$A(X)=\one_{A_*}(X)a(X)$ the resulting squared bound is
+\[
+      \E_{I,X_I,Y_I}
+       \left|\E_{X\mid X_I} A(X)
+                  \prod_{p\in I} e(\iota_p(c_p f_p(X)))\right|^2.
+\]
+Expanding and integrating each $c_p$ gives
+\[
+  \E\left[
+       A(X)\overline{A(X')}
+       \prod_{p\in I}
+       \left(\one_{\{f_p(X)=f_p(X')\}}
+            -\frac1{p-1}\one_{\{f_p(X)\ne f_p(X')\}}\right)\right].
+\]
+Here $X'$ is precisely the copy experiment from
+Section~\ref{sec:copyagr} applied to $X$ with probabilities
+$1/p$ on $j<p\le P$, and with no other copies.
+The modulus is bounded by
+\[
+        1/j+\Pr\{X\in A_*,\ f_p(X)=f_p(X')
+                                      \text{ for every }p\in I\}.
+\]
+The probability tends to zero for each fixed $j$ by the tail
+version of Theorem~\ref{thm:copyagr}. This proves
+\eqref{eq:indprimecut}.
+
+\subsection*{Proof of Theorem~\ref{thm:indprimereturn}}
+
+Choose a continuous function $0\le\rho\le1$ supported in
+$U$, with nonnegative summable Fourier coefficients and
+constant coefficient $\kappa>0$. Use a small nonnegative
+continuous bump convolved with its reflection. Truncate to
+a finite Fourier polynomial of uniform error below $\kappa/2$.
+For each of its integral tests use the corresponding partition
+$A_r,A_*$. Restrict $C$ to one common cell $C'$ of positive
+probability, possible by countability. For a test on whose
+remainder $A_*$ the cell lies, \eqref{eq:indprimecut} gives
+cancellation in successive limits.
+
+For a remaining test use its single-coordinate representative
+$h_p$ on $C'$. Replacing $f_p(X)$ by $h_p(X_p)$ when
+$X\in C'$ changes the phase with probability tending to zero
+uniformly in $P$ as $j\to\infty$. Indeed conditional on $X$
+the probability of any hit at a disagreement is at most
+\[
+        \min\left(1,\sum_{p>j}
+                  \frac1p\one_{\{f_p(X)\ne h_p(X_p)\}}\right),
+\]
+which tends to zero on $C'$ by its defining property. The
+same holds for $Y$. With these replacements the unconditional
+average of the phase is a product of nonnegative real numbers.
+Each local mean is real by exchanging the two residues and at
+least $1-2/p$ by the hit probability. The same nonnegativity
+holds with the restriction to $C'$ up to an error tending
+to zero, uniformly in $P$, by approximating $C'$ in measure
+by events depending on the zero coordinate and finitely
+many primes and then taking $j$ above those primes.
+
+The constant term of the polynomial contributes
+$\kappa\mu(C')^2$ and the truncation costs at most half
+that. Taking the lower limits and then removing the cell
+restriction by nonnegativity proves the theorem.
+\hfill$\square$

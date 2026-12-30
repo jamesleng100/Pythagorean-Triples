@@ -1,6 +1,6 @@
 # Files saved on 2026-12-30 UTC
 
-The 526 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
+The 540 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
 Each directory identifies the research role. The two retrospective notes concern the previous day.
 
 ## 02:00 UTC
@@ -551,7 +551,6 @@ Each directory identifies the research role. The two retrospective notes concern
 | 12:33:20 | [`lead/nf-shifts.tex`](lead/nf-shifts.tex) | 4507 |
 | 12:33:28 | [`simplification/squares-horizontal-frame.tex`](simplification/squares-horizontal-frame.tex) | 8146 |
 | 12:34:33 | [`simplification/squares-horizontal-frame-spectrum.tex`](simplification/squares-horizontal-frame-spectrum.tex) | 5067 |
-| 12:34:58 | [`simplification/README.md`](simplification/README.md) | 46139 |
 | 12:36:02 | [`verification/184-joint-return.tex`](verification/184-joint-return.tex) | 7551 |
 | 12:37:46 | [`verification/185-kernel-entropy.tex`](verification/185-kernel-entropy.tex) | 5499 |
 | 12:38:54 | [`verification/186-independent-events-and-entropy-review.md`](verification/186-independent-events-and-entropy-review.md) | 8985 |
@@ -578,7 +577,6 @@ Each directory identifies the research role. The two retrospective notes concern
 | 13:13:26 | [`verification/190-antipodal.tex`](verification/190-antipodal.tex) | 6557 |
 | 13:15:05 | [`lead/pc-even.tex`](lead/pc-even.tex) | 1198 |
 | 13:17:41 | [`verification/191-sign-reduction.tex`](verification/191-sign-reduction.tex) | 22131 |
-| 13:25:21 | [`simplification/squares-diagonal-lift.tex`](simplification/squares-diagonal-lift.tex) | 9741 |
 | 13:26:13 | [`simplification/squares-diagonal-collision.tex`](simplification/squares-diagonal-collision.tex) | 5152 |
 | 13:26:38 | [`lead/pc-harmonic.tex`](lead/pc-harmonic.tex) | 4860 |
 | 13:26:44 | [`verification/192-legendre-products.tex`](verification/192-legendre-products.tex) | 11736 |
@@ -588,4 +586,20 @@ Each directory identifies the research role. The two retrospective notes concern
 | 13:29:22 | [`lead/pc-return.tex`](lead/pc-return.tex) | 8844 |
 | 13:29:22 | [`lead/pc-triangle.tex`](lead/pc-triangle.tex) | 6725 |
 | 13:29:41 | [`lead/pc-characters.tex`](lead/pc-characters.tex) | 8011 |
+| 13:30:34 | [`simplification/squares-affine-parallelogram.tex`](simplification/squares-affine-parallelogram.tex) | 1539 |
+| 13:30:55 | [`simplification/README.md`](simplification/README.md) | 49596 |
+| 13:33:46 | [`verification/194-copy-agreement.tex`](verification/194-copy-agreement.tex) | 9108 |
+| 13:34:32 | [`verification/195-independent-prime-return.tex`](verification/195-independent-prime-return.tex) | 5866 |
+| 13:39:12 | [`simplification/squares-diagonal-compact.tex`](simplification/squares-diagonal-compact.tex) | 12117 |
+| 13:39:13 | [`simplification/squares-diagonal-lift.tex`](simplification/squares-diagonal-lift.tex) | 9908 |
+| 13:39:18 | [`lead/moving-centres.tex`](lead/moving-centres.tex) | 4044 |
+| 13:40:25 | [`simplification/squares-diagonal-angular.tex`](simplification/squares-diagonal-angular.tex) | 7665 |
+| 13:41:34 | [`verification/196-thin-intro.tex`](verification/196-thin-intro.tex) | 9380 |
+| 13:42:39 | [`verification/197-thin-inverse.tex`](verification/197-thin-inverse.tex) | 9579 |
+| 13:43:49 | [`verification/198-thin-masks.tex`](verification/198-thin-masks.tex) | 5817 |
+| 13:44:37 | [`verification/199-thin-positive.tex`](verification/199-thin-positive.tex) | 4839 |
+| 13:45:15 | [`verification/200-thin-return.tex`](verification/200-thin-return.tex) | 5900 |
+| 13:46:19 | [`lead/thn-intro.tex`](lead/thn-intro.tex) | 2875 |
+| 13:47:50 | [`lead/thn-adaptive.tex`](lead/thn-adaptive.tex) | 4579 |
+| 13:47:55 | [`simplification/squares-diagonal-carries.tex`](simplification/squares-diagonal-carries.tex) | 7516 |
 
