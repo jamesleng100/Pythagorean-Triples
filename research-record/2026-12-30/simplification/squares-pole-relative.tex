@@ -1,0 +1,263 @@
+% Simplification worker, 2026-12-30 11:13 UTC.
+\section{Relative mixing for simple rational poles}
+\label{sec:sqpolerelative}
+
+Use all finite lists of rational functions with only simple
+rational poles, including infinity, having pairwise nonconstant
+differences. The sampling is $t=m/n$ on $[N]^2$ as before.
+Use $\calR_j$ in the sense of Section 2 for this family.
+
+\begin{theorem}\label{thm:sqpolerelative}
+Let $X|B$ be any extension of probability-preserving
+$(\Q,+)$-systems. If $\calR_2(X|B)$ holds then
+$\calR_k(X|B)$ holds for every $k$. To check the hypothesis
+it suffices to test, for bounded $f,g$ on $X$ with
+$\E(f\mid B)=0$,
+\[
+           \lim_N\E_{m,n\le N}
+                 \|\E((T_{m/n} f)g\mid B)\|_1=0 .
+\]
+\end{theorem}
+
+First consider the assertion about the hypothesis. For
+$F=f\otimes\bar f$ on $X\times_B X$, the test gives
+$\E_{m,n\le N}|\langle T_{m/n}F,G\rangle|\to0$ for all
+$G\in L^2$, first on products by conditional independence,
+then by density. This implies that $F$ has zero spectral
+mass on $E_1$. Otherwise project to that subspace and use
+the compact approximation of Corollary~\ref{cor:sqpolemaps}.
+The translated projection has constant nonzero norm and
+can be approximated by a finite list of tests outside a set
+of small probability. Its correlations with those tests
+cannot all vanish in absolute mean. Taking the tests in the
+subspace gives a contradiction. Now for every nonconstant
+difference of the indicated type the average of the translates
+of $F$ tends to zero in $L^2$ by scalar cancellation. Pairing
+with $\bar g\otimes g$ and using Cauchy--Schwarz gives the
+full pair estimate, hence $\calR_2$ by Section 2.
+
+We assume a first failure at $k\ge3$. The argument will use
+the sated objects of Sections 3--5 before descending the
+lines to the original factor. This keeps the exact matching
+groups available at all positions. We give the relative
+construction and the changes to the counting-measure arguments
+of \nb, Sections 85, 87 and 94--100.
+
+\subsection*{Marking an actual match}
+
+As in the proof of Theorem~\ref{thm:mxinv}, choose a failing
+sampling $q_i=P_i(t)$ and pass to a sated object over a
+failing admissible extension with the original weight marked.
+A nonzero integral and the conditional expansion provide
+fixed measurable sections $\chi_i$ of nonconstant phase lines
+in the common lists for which
+\[
+             \limsup_N \E_N\int
+               \mathbf1_{\rm defined}
+                \left|\int\prod_i T_{q_i}\chi_i\,d\eta_u\right|
+                                                      \,d\nu_U(u)>0 .
+\]
+Indeed the distinguished input is centred over the base,
+so the constant match contributes zero. It suffices to use
+one tuple of the countable summands with all their single-state
+coefficients retained, and then bound these coefficients by
+their suprema. Here the indicator means that all sections
+are defined at the sampled base points.
+
+By \eqref{eq:mxactual} we can retain positive mass on a
+subsequence with all sections defined and the inner product
+of phases constant on the fibre. Mark on the starting base
+the indicator of this event and the corresponding constant.
+Take a fresh sated extension for this marked procedure as in
+Section 4, with the preceding system as starting object.
+Call it $Y|U$, writing $\eta_u$ for the fibres and $\nu_U$
+for the base law. It has $\calR_{k-1}(Y|U)$.
+The actual equalities persist on the marked samples, since
+the new base preserves the old conditional law. In the new
+joining the pulled-back sections form a match almost surely
+on the event. Indeed the integral there of the squared
+difference of the product and the marked value is zero.
+The mark lies in the joining parameter and the conditional
+single-state laws are the prescribed ones. The sections
+are still centred on their domains, so these are nonconstant
+exact lines in the new lists. We use the resulting positive
+weighted mass on the actual samples throughout.
+
+\subsection*{Types on the spectral factor}
+
+Write $W$ for the new marked joining, $p$ for its parameter
+and $\mathcal P$ for the $E_1$ factor. Set
+\[
+                  A=\mathcal P(U),\qquad Z=\mathcal P(W),
+\]
+with laws $\alpha,\zeta$ and factor maps $a:U\to A$,
+$a_i:Z\to A$ for the projections at the $k$ positions.
+Write $\zeta^i_a$ for disintegration via $a_i$.
+Then $\mathcal P(Y)=A$ and $Z$ is contained in the parameter,
+by the pair estimate off the respective bases as in the
+compact approximation above. The joint law of $u_i,z$ is
+\[
+                    \nu_U(du)\,\zeta^i_{a(u)}(dz).
+\]
+In fact a test on $U$ orthogonal to $A$ remains orthogonal
+to $Z$ by the spectral theorem. The same holds for a full
+state in place of $u_i$.
+
+Take just the listed lines occurring with positive conditional
+probability at some position of this procedure. For such a
+line $l$ at $u$ define
+\[
+ \theta_i(u,l;z)=\Prob(l\text{ exact at }i\mid u_i=u,Z=z),
+ \qquad
+ \theta(u,l)=(\theta_i(u,l;\cdot))_{i=1}^k
+                       \in\bigoplus_{i=1}^k L^2(\zeta^i_{a(u)}).
+\]
+The versions are measurable by using the countable line lists
+and measurable Hilbert coordinates, and equivariant under
+actual times. We record the facts needed from the argument
+of \nb, Section 85.
+
+\begin{lemma}\label{lem:sqpoletypes}
+Every component of each occurring type $\theta$ is an indicator,
+and its integral is positive. The occurring types form a
+measurable countable list $\mathscr T_a$ over $A$, up to
+conditional null sets. On each match the partner type at
+any other position is determined by the given type and the
+pair of $A$-coordinates. Matching gives bijections of the
+corresponding whole classes of lines. The bundle
+\[
+             B_*=\{(a,\theta):\theta\in\mathscr T_a\},
+\]
+with counting measure over $\alpha$, has spectrum in $E_1$.
+For the marked samples, outside mass tending to zero along
+the procedure, all $k$ types are carried to each other by
+the actual differences of times.
+\end{lemma}
+
+\begin{proof}
+Fix positions $j\ne l$. In the pair law of translates of
+$W$ by $q_j,q_l$, the two states are independent given their
+two $Z$-coordinates, by Corollary~\ref{cor:sqpolemaps} for
+$P_j-P_l$. Let $\lambda_i^{jl}(a',a)$ be the law of those
+two coordinates conditioned on their images $a',a$ by
+$a_i$. Its marginals are $\zeta^i_{a'},\zeta^i_a$ because
+the pair operator commutes with projection to the factor
+$a_i$, as does each translation.
+
+In the square of Section 4 use this procedure on both axes.
+Given the parameter $p$ of row $i$, the two columns $j,l$
+have the following joint law of their parameters. First take
+$(z_j,z_l)$ with law $\lambda_i^{jl}(a(u_j),a(u_l))$, then
+sample the two column parameters independently from their
+respective laws given $(u_i,z)$ at the shared positions.
+Indeed satedness for $\mathcal O_{\{j,l\}}$ makes the row
+and the two columns conditionally independent given the two
+shared states. In the pair law just described, the shared
+states depend conditionally on the two $Z$-coordinates only
+through their $A$-coordinates. The column parameter given
+one shared state and its $Z$-coordinate uses that state
+only through its $U$-coordinate. This proves the formula
+by conditioning down to $p$.
+
+Take any row match $(l_j)_j$, measurably in $p$. Its
+membership indicators in the exact groups of the respective
+columns at position $i$ agree, by the intertwining argument
+of Section 5. For each pair, group those two row slots
+as singletons and the remaining slots together, keeping
+position $i$ a singleton on the other axis. The edge operator
+takes one phase to the conjugate partner times a unit
+scalar and intertwines the column-active projections.
+The preceding conditional law makes these membership
+indicators independent given $p,z_j,z_l$. Thus they are
+deterministic there and
+\begin{equation}\label{eq:sqpoletypes}
+           \theta_i(u_j,l_j;z_j)=\theta_i(u_l,l_l;z_l)
+                \quad\lambda_i^{jl}(a(u_j),a(u_l))
+                                      \text{-almost surely}.
+\end{equation}
+Since the marginals are prescribed, the indicator property
+holds for each occurring line by conditioning on a positive
+occurrence. The integrals in \eqref{eq:sqpoletypes} also
+agree. At slot $i$ its own integral is positive almost surely
+on a match by countability and conditioning on $u_i$.
+Varying $i$ gives all the positivity assertions.
+
+At fixed $a',a$ the identities determine at most one partner
+type in either direction by the two full marginals.
+The comparisons are measurable by integrating the squared
+differences. The two $U$-points are independent over their
+$A$-points by the pair law. Thus matches occur only at
+conditional atoms of the type distributions over $A$, obtained
+by giving every listed line positive probability. Indeed
+two independent draws in a partial bijection are almost
+surely atoms there. Use countable enumeration of these atoms
+for $\mathscr T_a$. The indicator property determines the
+entire exact group given $u_i,z$. Consequently a type class
+occurring in a match is matched in full, bijectively to its
+partner classes by uniqueness.
+
+Use now $P=P_1-P_2$ as reference in
+Section~\ref{sec:sqpoleeuler}. In the pair law on $Z$ the
+coordinates are $(S_c z,z)$ for independent $c\sim\nu,z\sim\zeta$.
+These shifts respect each $a_i$, by the spectral formula.
+Disintegrate $c,a$ over $(S_ca,a)$ and use this conditional
+law of $c$ to augment the parameter $p$ of the row, using its
+two $A$-points. The conditional law of $c$ is the same for
+each $a_i$. Thus on any match the first type is
+\[
+             S_c\theta=(\theta_i\circ S_c^{-1})_{i=1}^k
+\]
+for the second type $\theta$, by \eqref{eq:sqpoletypes}.
+The marginal of $(u_2,c)$ is $\nu_U\otimes\nu$, by the pair
+law of $U$. Consequently almost every $(a,\theta)$ of $B_*$
+has positive probability of $S_c\theta\in\mathscr T_{S_ca}$
+by positive occurrence at slot two.
+
+Take the partial bijections $(a,\theta)\mapsto(S_ca,S_c\theta)$
+where defined on the lists. They preserve measure on their
+domains. Three independent successive steps have positive
+probability of success from almost every point, by the last
+assertion and Fubini, and are included in the map for their
+sum. Use now $m_0$ with the three positive signs. The pullbacks
+$V_c$ of the partial bijections, extended by zero, satisfy
+$V_{c+j(q)}=T_q V_c$ by equivariance of the lists.
+Lemma~\ref{lem:sqpoleeigen} puts their ranges in the $E_1$
+spectral subspace for almost every $c$ of law $m_0$. This
+holds also at the three-step sum by
+Lemma~\ref{lem:sqpoleac}. The range is the full space
+supported on the domain, so the positive probabilities prove
+the spectral assertion by Fubini.
+
+Finally fix the two type indices at $j,l$ on the marked
+event, after truncating to finite lists using the fixed
+single-state marginals. This is legitimate since membership
+in the occurring lists holds in the marked limit and is
+a single-state test for each section. At a sampled pair
+$a'=T_{q_j-q_l}a,a$ with chosen types $\theta',\theta$, form
+\[
+         D_N=\sum_{i=1}^k\int
+         |\theta'_i(T_{q_j-q_l} z)-\theta_i(z)|^2\,d\zeta^i_a(z),
+\]
+taking $k$ if either index is undefined. The unweighted
+pair measure times $D_N$ converges on rectangles to the
+pair measure times the corresponding function computed
+using $\lambda_i^{jl}$, by expanding the squares and using
+the pair law on $Z$. It is zero on the set of compatible
+types by \eqref{eq:sqpoletypes}. Any limit with the event
+weight is dominated by this measure and also by $k$ times
+the weighted pair limit supported on that set. Thus the
+weighted mean of $D_N$ tends to zero. Domination on rectangles
+suffices by taking finite disjoint unions and using compact
+models with fixed dominating marginals.
+
+Since $B_*$ has $E_1$ spectrum, the index of the transported
+second type is tight at the first point by the tightness
+criterion of Section~\ref{sec:sqpolecentres} applied to its
+graph. For any fixed finite segment of indices the minimum
+positive distance to the chosen first type is pointwise
+positive, taking one if there are no distinct competitors.
+By the fixed first marginal, small mean distance now gives
+exact agreement outside vanishing mass. This is the
+argument of \nb, Section 87. Apply it to every pair.
+\end{proof}
+

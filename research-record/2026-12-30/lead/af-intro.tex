@@ -1,0 +1,109 @@
+% 2026-12-30. A characteristic factor for four affine maps.
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype}
+\usepackage{enumitem,xcolor,hyperref}
+\definecolor{deepblue}{HTML}{184975}
+\hypersetup{colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+ pdftitle={A characteristic factor for four affine maps}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\one}{\mathbf1}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\PP}{\mathscr P}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\hs}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/e931a29c5871e5674fba208b291543d3196561d8/hyperbola.pdf}{[H]}}
+\newcommand{\mx}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/f8e0eabbcb809694cc5ad85e413e6ba87ebb6194/rational-mixing.pdf}{[M]}}
+\title{A characteristic factor for four affine maps}
+\author{Research draft prepared with OpenAI Codex}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study two translates of each of two dilates in an
+affine action of the rationals. Under an additive relative mixing
+hypothesis, a single step of the relative kernel construction
+for dilations suffices, with a different centre for the two
+diagonals. The proof uses an estimate for weights on the
+oriented edges of a cube. We give an application to the
+endpoint ratio in progressions of three squares.
+\end{abstract}
+
+\section{The four positions}
+
+On a standard probability space $(X,\mu)$ let $T_a$ and $S_d$
+be the measure-preserving point maps for translations by
+$a\in\Q$ and positive rational dilations by $d$, with
+$S_dT_a=T_{da}S_d$. Fix an affine-invariant factor $\BB$,
+whose points are $z$ with law $\beta$ and conditional
+probabilities $\mu_z$. Write $P_{\BB}F=\E(F\mid\BB)$.
+With $m,n$ independent uniform in $[N]$ put
+\[
+    r=m/n,\qquad u=(r-1)/(r+1),\qquad
+    X_{\sigma,\tau}(x)=T_{\tau u} S_{1+\sigma u}x,
+                     \qquad \sigma,\tau\in\{-1,1\}.
+\]
+Use the following additive mixing hypothesis. For all fixed
+finite lists of rational functions $R_j$ with only simple
+rational poles, possibly including infinity, and with pairwise
+nonconstant differences, and all bounded $g_j$,
+\begin{equation}\label{eq:afmix}
+  \E_{m,n\le N}
+    \left\|P_{\BB}\left(\prod_j g_j\circ T_{R_j(r)}\right)
+             -\prod_j(P_{\BB}g_j)\circ T_{R_j(r)}\right\|_1
+                     \longrightarrow0 .
+\end{equation}
+Omit poles. By \mx, Theorem 1.1, this holds for the additive
+invariant factor if on almost every additive ergodic component
+the centred spectral measures give zero mass to every coset
+of $E_1$ of \hs, (1). Apply the theorem on each component
+then use dominated convergence. We allow any $\BB$ satisfying
+\eqref{eq:afmix}.
+
+Let $\PP$ be the subgroup of multiplicative characters $\chi$
+for which $\sum_p|\chi(p)-\chi_0(p)p^{it}|^2/p<\infty$
+for some Dirichlet character $\chi_0$ and $t\in\R$. For a
+rational centre $b$ use the dilation action
+$H^b_d=T_{(1-d)b}S_d$. Define $\KK_b$ to be generated over
+$\BB$ by the functions
+\[
+         x\longmapsto \int K(x,x')g(x')\,d\mu_z(x'),
+                       \qquad z=\BB(x),
+\]
+for bounded $g$ and $L^2$ kernels on the relative square
+$X\times_{\BB}X$ with spectrum in $\PP$ under diagonal
+$H^b$. The square has law $\int\mu_z\otimes\mu_z\,d\beta(z)$.
+These are factors for the corresponding dilation actions by
+equivariance of disintegration. Write $\KK=\KK_0$.
+Thus $f\in L^2(\KK_b)$ exactly when $f\circ T_b\in L^2(\KK)$.
+
+\begin{theorem}\label{thm:affactor}
+Assume \eqref{eq:afmix}. For any bounded $F_{\sigma,\tau}$
+put $G_{\sigma,\tau}=\E(F_{\sigma,\tau}\mid\KK_{-\sigma\tau})$.
+Then
+\[
+ \lim_{N\to\infty}\E_{m,n\le N}
+  \left\|P_{\BB}\left(
+         \prod_{\sigma,\tau} F_{\sigma,\tau}(X_{\sigma,\tau})
+        -\prod_{\sigma,\tau} G_{\sigma,\tau}(X_{\sigma,\tau})
+                                      \right)\right\|_1=0 .
+\]
+\end{theorem}
+
+The same conclusion holds on any fixed positive-density
+subsample by domination. In particular one can take shrinking
+local grids after the ordinary limit. The additive hypothesis is
+used only for a specific family of $2^{l+1}$ functions at a time.
+The proof builds on the
+\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/6b4d1510a1044b06bc35e2671b61378ef3d55336/research-record/2026-12-30/simplification/squares-affine-cube.tex}{affine cube construction}.

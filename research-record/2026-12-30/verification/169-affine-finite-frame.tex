@@ -1,0 +1,141 @@
+% Verification worker. 2026-12-30 11:19 UTC.
+% Intended to follow Theorem thm:affactor.
+\section{A return criterion for finite-dimensional dilation modules}
+\label{sec:afreturnframe}
+
+This section allows the translations to act nontrivially on
+$\BB$. Assume the additive spectral measures on $\BB$ are
+supported on $E_1$ and assume \eqref{eq:afmix}.
+Consider a measurable colouring $F$ of $X$ with $k$ colours.
+For $b=\pm1$ let
+\[
+ g_{b,c}=\E(\one_{\{F=c\}}\mid\KK_b)\circ T_b,\qquad
+                        1\le c\le k .
+\]
+The two vector functions $g_b$ are probability vectors.
+
+\begin{theorem}\label{thm:afframe}
+Suppose all the $g_{b,c}$ lie in a common finite-rank
+$\BB$-module invariant under positive rational dilations.
+More explicitly, it suffices that there are $D<\infty$ and
+$H_1,\ldots,H_D\in L^2(X)$, conditionally orthonormal or zero
+at each base point, such that for every positive integer $l$
+\begin{equation}\label{eq:afframe}
+        g_{b,c}(S_{1/l}x)
+           =\sum_{i=1}^D A_{l,b,c,i}(z) H_i(x),
+             \qquad |A_{l,b,c,i}|\le1 .
+\end{equation}
+Then the simultaneous coincidences
+\begin{equation}\label{eq:afframehit}
+ F(X_{-,+})=F(X_{+,-}),\qquad F(X_{-,-})=F(X_{+,+})
+\end{equation}
+have probability bounded below by a positive constant on the
+grids $m,n\in I_{N,j}$ in successive lower limits, first
+$N\to\infty$ and then $j\to\infty$.
+\end{theorem}
+
+The proof uses a weight on the pair of base points. Its positive
+semidefiniteness preserves a pigeonhole estimate for the frame
+values. Its approximate invariance under one translation then permits
+an ordinary two-point recurrence argument. The length of that
+argument is fixed before the base partition is chosen.
+
+\begin{proof}
+Use $r=n$, $s=m$ and $D_{rs}=4/(r+s)$, so that
+$u=(s-r)/(s+r)$. The common change of point
+\[
+           x\longmapsto S_{(r+s)/2} T_{D_{rs}/2}x
+\]
+in the four maps identifies the two pairs of projected
+probability vectors with
+\[
+       g_+(S_r x),\quad g_+(S_s x),\qquad
+       g_-(S_r T_{D_{rs}}x),\quad g_-(S_s T_{D_{rs}}x),
+\]
+respectively, where signs stand for $\pm1$. Indeed
+the translation at the initial point for the pair with centre
+$b$ is $-2b/(r+s)$ before the common $T_{D_{rs}/2}$.
+Write $J_{rs}(x)$ for the product of the two inner products of
+these pairs. It is nonnegative. By Theorem~\ref{thm:affactor}
+the mean of $J_{rs}$ differs from the coincidence probability
+by a quantity tending to zero for every fixed $j$, using the
+positive density of the grid and summation over the two colours.
+It suffices to bound this mean from below.
+
+\subsection*{Weights on the dilation images of the base}
+
+Write $y_1=S_r z$, $y_2=S_s z$. On products of bounded tests their
+law tends in successive limits to
+\[
+         \lambda=\int \beta_w\otimes\beta_w\,d\omega(w)
+\]
+where $\omega$ is the law of the absolute $\PP$ factor on the
+base for $S$, and $\beta_w$ are the corresponding conditional
+probabilities. In fact this is the pair assertion
+of \hs, Theorem 4.3, applied to $S_{r/s}$ after a common
+change of point. All fixed product tests converge in the sense
+of vanishing successive upper error. The law $\lambda$ is
+invariant under $T_2\times T_2$. Indeed replacing $z$ by
+$T_{D_{rs}} z$ preserves the original law, while on the images
+it acts by $T_{rD_{rs}},T_{sD_{rs}}$. Their differences from
+$T_2$ correspond to times $-2u,2u$. Since the spectrum of
+the base is in $E_1$, these give strong convergence to the
+identity in successive mean by the additive pair rigidity in
+\hs, Theorem 4.3, also after multiplication of the times by
+any fixed integer.
+
+For each finite base partition $\mathcal H$, integer $L\ge1$
+and $\epsilon>0$ we can choose a bounded nonnegative finite
+sum
+\[
+             W(y_1,y_2)=\sum_\alpha c_\alpha
+                         h_\alpha(y_1)h_\alpha(y_2),
+                 \qquad c_\alpha\ge0,\quad h_\alpha\ge0 ,
+\]
+with bounded tests, having the following properties under
+$\lambda$:
+\begin{enumerate}[nosep]
+\item $W$ vanishes unless both points lie in the same cell of
+$\mathcal H$.
+\item Each marginal of $W\lambda$ is dominated by $\beta$
+and its total mass is at least $1-\epsilon$.
+\item For $0\le a\le L$,
+$\|W\circ(T_{2a}\times T_{2a})-W\|_{L^1(\lambda)}<\epsilon$.
+\end{enumerate}
+Indeed choose $M>2L/\epsilon$ and let $\mathcal H'$ refine all
+$T_{2a}\mathcal H$, $0\le a<M$. First form the diagonal weight
+for this refinement using
+\[
+ W_0(y_1,y_2)=
+       \sum_{C\in\mathcal H'}
+       \frac{\one_C(y_1)\one_C(y_2)}
+                  {\max(\beta_w(C),\gamma)}
+\]
+on pairs with common $w$, for small $\gamma>0$. This is a
+finite sum of the displayed type on taking the inverse square
+root of the denominator on each argument using its own $w$.
+Each marginal is dominated by $\beta$ and the missing mass is
+at most $\gamma|\mathcal H'|$. Now average
+$W_0\circ(T_{2a}\times T_{2a})$ over $0\le a<M$. The refinement
+gives the support assertion even for the finite sum defined
+on all pairs. Invariance of $\lambda$ gives the remaining
+properties, choosing $\gamma$ sufficiently small.
+
+With the same $W$, for all large $j$ and sufficiently large
+$N$ at that $j$ the finite measure
+\[
+              d\zeta=W(S_r z,S_s z)\,d\Prob(r,s)\,d\mu(x)
+\]
+has mass at least $1-2\epsilon$. Its pushforwards under
+$(r,s,x)\mapsto(r,s,T_{aD_{rs}}x)$ differ from $\zeta$ in
+total variation norm by at most $2\epsilon$ for $0\le a\le L$.
+This follows from the preceding rigidity on every fixed
+factor of the finite sum and convergence on bounded product
+tests. For the absolute value of a difference of finite sums
+one can use uniform polynomial approximation on the bounded
+range. Likewise either marginal $S_r x,S_s x$ gives to any
+fixed measurable event at most its $\mu$-measure plus
+$\epsilon$ for these large grids. Indeed first condition its
+indicator on the corresponding base coordinate to use
+convergence on products.
+

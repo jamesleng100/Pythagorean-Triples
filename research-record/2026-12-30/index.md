@@ -1,6 +1,6 @@
 # Files saved on 2026-12-30 UTC
 
-The 434 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
+The 443 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
 Each directory identifies the research role. The two retrospective notes concern the previous day.
 
 ## 02:00 UTC
@@ -481,9 +481,18 @@ Each directory identifies the research role. The two retrospective notes concern
 | 11:06:42 | [`lead/mx-transfer.tex`](lead/mx-transfer.tex) | 4814 |
 | 11:06:56 | [`simplification/squares-pole-euler.tex`](simplification/squares-pole-euler.tex) | 16807 |
 | 11:07:17 | [`lead/mx-groups.tex`](lead/mx-groups.tex) | 6268 |
-| 11:07:53 | [`simplification/squares-pole-bridge.tex`](simplification/squares-pole-bridge.tex) | 5522 |
 | 11:07:56 | [`verification/165-grid-overlap.tex`](verification/165-grid-overlap.tex) | 1599 |
 | 11:09:37 | [`verification/166-rational-mixing-review.md`](verification/166-rational-mixing-review.md) | 9538 |
 | 11:09:59 | [`simplification/squares-pole-lift.tex`](simplification/squares-pole-lift.tex) | 8903 |
 | 11:10:17 | [`verification/167-defect-review.md`](verification/167-defect-review.md) | 3436 |
+| 11:12:15 | [`lead/af-discrepancy.tex`](lead/af-discrepancy.tex) | 2724 |
+| 11:12:15 | [`lead/af-intro.tex`](lead/af-intro.tex) | 4810 |
+| 11:12:24 | [`simplification/squares-pole-bridge.tex`](simplification/squares-pole-bridge.tex) | 5697 |
+| 11:12:44 | [`simplification/squares-pole-centres.tex`](simplification/squares-pole-centres.tex) | 8108 |
+| 11:14:11 | [`simplification/squares-pole-relative.tex`](simplification/squares-pole-relative.tex) | 12215 |
+| 11:15:57 | [`simplification/squares-pole-marks.tex`](simplification/squares-pole-marks.tex) | 14766 |
+| 11:16:36 | [`simplification/squares-pole-closure.tex`](simplification/squares-pole-closure.tex) | 5297 |
+| 11:19:37 | [`verification/169-affine-finite-frame.tex`](verification/169-affine-finite-frame.tex) | 5871 |
+| 11:19:55 | [`lead/af-application.tex`](lead/af-application.tex) | 7375 |
+| 11:19:55 | [`lead/af-proof.tex`](lead/af-proof.tex) | 4500 |
 

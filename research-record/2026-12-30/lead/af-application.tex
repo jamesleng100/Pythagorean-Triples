@@ -1,0 +1,175 @@
+% 2026-12-30. Positive fourfold returns.
+\section{An application to recurrence}
+
+For now assume $\BB$ is fixed pointwise by translations.
+Thus all the actions $H^b_d$ induce the same dilation $S_d$
+on $\BB$. Put
+\[
+    I_{N,j}=\{d\in\Z:N\le d\le(1+1/j)N,\ d\equiv1\bmod j!\}.
+\]
+Here and below the successive limits use $N\to\infty$ first.
+
+\begin{lemma}\label{lem:afgroups}
+For a fixed finite tuple of bounded $G_b\in L^\infty(\KK_b)$,
+and any $\epsilon,\eta>0$, there exists $L$ with the following
+property for all large $j$ and all sufficiently large $N$ at
+that $j$. For each $z$ one can assign measurable labels
+$0,\ldots,L$ to $d\in I_{N,j}$ with
+\[
+ \Prob_{z,d}(\text{label }0)<\epsilon .
+\]
+If $m,n$ have the same nonzero label at $z$, then for each $b$
+\[
+     \| G_b\circ H_m^b-G_b\circ H_n^b \|_{L^1(\mu_z)}<\eta .
+\]
+\end{lemma}
+
+\begin{proof}
+For each bounded $\PP$ kernel $K$ write $K_d$ for its diagonal
+translate by $H_d^b$. By the strong assertion in the proof of
+\hs, Theorem 4.3, applied on the relative square,
+\[
+      \E_{m,n\in I_{N,j}}\|K_m-K_n\|_2^2\longrightarrow0
+\]
+in successive limits. The $\PP$ spectral space on that square
+is a factor, as in \hs, Section 5. Thus bounded kernels suffice
+by truncation and the operator norm bound from Cauchy--Schwarz.
+
+Approximate each $G_b$ in $L^1$ by a finite sum of products of
+bounded base functions and generators $Kg$ with both inputs
+bounded. This algebra is closed under complex conjugation and
+generates the indicated factor. Choose the error so small that
+after translation the fibre errors are below $\eta/8$ except
+on a set of $(z,d)$ of probability below $\epsilon/3$, jointly
+for the list. This uses invariance. The translate of $Kg$ is
+$K_d(g\circ H_d^b)$ in fibre operator notation. By averaging
+choose a single $d_0$ for which $K_d$ can be replaced by $K_{d_0}$
+for every generator with vanishing mean squared errors.
+The total cost in fibre $L^1$ is below $\eta/8$ outside a
+further exceptional set of probability below $\epsilon/3$,
+by boundedness and Markov's inequality.
+
+Approximate each $K$ by a fixed finite sum of products of bounded
+functions of the two points, with uniform bound $\|K\|_\infty$
+on the sum, using finite product partitions. Transport by
+$d_0$ preserves the approximation error. Choose this error
+small enough to give the same $\eta/8,\epsilon/3$ bounds for
+this last step. Now all the expressions on each fibre are
+linear combinations of a fixed number of uniformly bounded
+functions, with uniformly bounded coefficients. The functions
+may depend on $d_0$ but are common to all $d$. Quantize the
+coefficient tuples so that within one cell the fibre distances
+are below $\eta/8$. Label all exceptions zero and use the finite
+list of cells otherwise.
+\end{proof}
+
+
+\begin{theorem}\label{thm:afreturns}
+Assume \eqref{eq:afmix} and suppose translations act trivially on
+$\BB$. For every measurable $W$ with $\mu(W)>0$ we have
+\[
+  \liminf_{j\to\infty}\liminf_{N\to\infty}
+  \E_{m,n\in I_{N,j}}
+       \mu\{x:X_{\sigma,\tau}(x)\in W
+                     \text{ for every }\sigma,\tau\}>0 .
+\]
+\end{theorem}
+\begin{proof}
+Put $G_b=\E(\one_W\mid\KK_b)$ for $b=\pm1$.
+Theorem~\ref{thm:affactor} allows us to use these functions
+in the four positions with the indicated centres. In each
+sample take $y=X_{-,-}(x)$. Then the four points can be paired
+as
+\[
+   y,\ H^{-1}_r y,\qquad T_{2u}y,\ H^{1}_r T_{2u}y ,
+\]
+where the superscript denotes the centre. Take the base point
+of $y$ to be $S_n z$, with $z$ sampled from $\beta$. This
+leaves the law of $y$ unchanged.
+
+Fix $\delta>0$ so that $V=\{z:\mu_z(W)\ge\delta\}$ has
+positive measure $\gamma$. Use Lemma~\ref{lem:afgroups} with
+$\epsilon=\gamma/2$ and $\eta=\delta^4/8$. Keep only nonzero
+labels with $S_d z\in V$. The probability that $m,n$ both
+survive and have equal labels is at least $\gamma^2/(4L)$ by
+Cauchy--Schwarz. For such a triple $(m,n,z)$,
+\[
+    \|G_b\circ H^b_r-G_b\|_{L^1(\mu_{S_n z})}<\eta
+                       \qquad(b=\pm1).
+\]
+Since translation preserves this same fibre measure, the
+conditional fourfold product integral differs by at most
+$2\eta$ from
+\[
+                \int G_{-1}^2(y)G_1^2(T_{2u}y)
+                                       \,d\mu_{S_n z}(y).
+\]
+By \eqref{eq:afmix} at $0,2u$, for fixed $j$ this last
+quantity differs in mean absolute value by $o_{N\to\infty}(1)$
+from the product of the two conditional second moments at
+$S_n z$. Indeed the grid has positive density and $S_n$ preserves
+$\beta$. This error bound applies even on the selected triples.
+On them the product is at least $\delta^4$ by Jensen's inequality.
+On discarded triples the original projected integrand is
+nonnegative. Thus the successive lower limit is at least
+$(\delta^4-2\eta)\gamma^2/(4L)>0$.
+\end{proof}
+
+
+\section{The endpoint quotient}
+
+Here is the precise scope for progressions of squares. Take
+a compact metrizable abelian group $J$ in additive notation
+and a homomorphism $g:\Q_{>0}^\times\to J$. Put
+\[
+             Q(c)=c^2-2,\qquad F(c)=g(|Q(c)|).
+\]
+Choose a mean on $\Q$ invariant under positive affine maps.
+Such means exist by amenability of the solvable affine group.
+Use the law of $(F(Ac))_A$ for all these maps $A$, defined
+by integrating continuous functions of these coordinates
+against the mean. This gives a probability action on a compact
+metric space by right composition on the index. Write $F$
+also for the identity coordinate.
+
+\begin{corollary}\label{cor:afsigns}
+Suppose that for some such mean the induced system satisfies
+\eqref{eq:afmix} over the additive invariant factor. Then
+there are positive distinct $s,t\in\Q$ with $s^2+t^2=2$
+approaching one at all places and $g(s/t)\to0$.
+For $2J=0$ the same sequence satisfies $g(st)\to0$.
+\end{corollary}
+\begin{proof}
+Choose a ball in $J$ of arbitrarily small radius with positive
+probability for $F$, using a translation-invariant compatible
+metric. By Theorem~\ref{thm:afreturns} all four values fall in
+this open ball with positive probability for a fixed nonzero
+$u\ne\pm1$, since $m=n$ has vanishing probability. By testing a
+continuous nonnegative function supported there with positive
+integral, the four conditions on $c$ have positive mean.
+They can be met with $|c|_v$ arbitrarily large at any finite
+list of places, since each bounded ball there has infinitely
+many disjoint translates.
+
+Use the
+\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/f8e0eabbcb809694cc5ad85e413e6ba87ebb6194/research-record/2026-12-30/simplification/squares-affine-four.tex}{affine identity}
+\[
+      w=\frac{(c^2-2)-(c^2-1)u^2}{2cu},\qquad
+      4c^2u^2 Q(w+\tau)
+          =\prod_{\sigma=\pm1} Q\big((1+\sigma u)c+\tau u\big),
+\]
+which follows by expansion. Put $s=Q(w+1)/(w^2+1)$ and
+$t=Q(w-1)/(w^2+1)$. Then $s^2+t^2=2$ and $s-t=4w/(w^2+1)$.
+At the chosen places $|w|_v$ can be arbitrarily large.
+Include the real place to ensure positivity. Now $g(s/t)$
+is the sum of the four values with signs $\tau$, so its
+distance to zero is at most four times the radius. Exhaust the
+places and let the radius tend to zero. The last claim uses
+$g(t^2)=0$.
+\end{proof}
+
+The additive hypothesis has not been verified for general $g$.
+Even with that hypothesis, a quotient test alone need not give a
+product test for groups of higher exponent. This argument does
+not establish the full positive multiplicative density assertion.
+

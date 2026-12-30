@@ -1,0 +1,111 @@
+% 2026-12-30. The four-term factor.
+\section{Proof of Theorem~\ref{thm:affactor}}
+
+Telescope and rescale to one-bounded functions with one input
+perpendicular to its indicated factor. Interchanging $m,n$ reverses
+both signs. We may assume that one of
+\[
+             f=F_{+,+}\circ T_{-1},\qquad
+             g=F_{+,-}\circ T_1
+\]
+is perpendicular to $\KK$. If the conclusion fails, for some
+$\delta>0$ a positive upper proportion of pairs have
+\begin{equation}\label{eq:afbad}
+  \left\|P_{\BB}\left(\prod F_{\sigma,\tau}
+                                 (X_{\sigma,\tau})\right)\right\|_1
+                                  >\delta.
+\end{equation}
+
+\subsection*{Simultaneous slopes}
+
+By
+\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/6b4d1510a1044b06bc35e2671b61378ef3d55336/rational-fields.pdf}{Lemma 2.2 of the field argument},
+there is $\eta>0$ such that for arbitrarily large fixed $D$
+a fixed subset $\mathcal S\subset[D,2D)$ of at least
+$\eta D$ integers has the following property. On a set
+$E_N$ of pairs $(v,n)\in[N]^2$ of positive density along a
+subsequence, \eqref{eq:afbad} holds at $(dv,n)$ simultaneously
+for every $d\in\mathcal S$. The density can depend on $D$.
+
+For any large $l$ choose such a $D$ sufficiently large and
+distinct $d_1,\ldots,d_l\in\mathcal S$ with
+\begin{equation}\label{eq:afgram}
+ \frac1{l^2}\sum_{i,j}
+ \left\|P_{\BB}\big((f\circ S_{d_i})
+                       \overline{(f\circ S_{d_j})}\big)\right\|_1=o(1)
+                   \qquad(l\to\infty)
+\end{equation}
+if $f\perp\KK$, using $g$ throughout if $g\perp\KK$.
+Indeed average over ordered lists without replacement. For
+$i\ne j$ first fix $d_j$ and apply Lemma~\ref{lem:afdilation}
+and Cauchy--Schwarz, losing at most a fixed factor depending
+on $\eta$. The diagonal costs $1/l$.
+
+\subsection*{An edge identity}
+
+Take $(v,n)$ uniform on $E_N$, and set
+\[
+  \lambda=v/n,\quad r_i=d_i\lambda,\quad
+  u_i=(r_i-1)/(r_i+1),\quad
+  \theta_a=2\sum_{j=1}^l a_j u_j\quad(a\in\mathcal V).
+\]
+For $x$ of law $\mu$ write affine formulas in point notation.
+Put $y_{a,\pm}=\lambda(x+\theta_a\pm1)$ and
+\[
+ A_a=F_{-,-}(x+\theta_a),\quad B_a=F_{-,+}(x+\theta_a),
+ \qquad
+ Y_{a,i}=f(d_i y_{a,+}),\quad
+ Z_{a,i}=g(d_i y_{a,-}).
+\]
+For each edge $a\to a'=a+e_i$ evaluate the original configuration
+with $u=u_i$ at the point
+\[
+                 c=(x+\theta_a+u_i)/(1-u_i).
+\]
+The two minus positions are $x+\theta_a$ and $x+\theta_{a'}$.
+The two plus positions are
+\[
+ (1+u_i)c+u_i=d_i y_{a,+}-1,\qquad
+ (1+u_i)c-u_i=d_i y_{a',-}+1.
+\]
+Thus the product is $A_a B_{a'} Y_{a,i}Z_{a',i}$. The map
+$x\mapsto c$ preserves the probability and the factor.
+By \eqref{eq:afbad} choose weights $w_{a,i}$, of absolute
+value at most one and depending only on $v,n,z=\BB(x)$, so
+that each weighted product has integral greater than $\delta$.
+Sum over the $lM/2$ edges and take the supremum in the
+definition of $\Delta$. This gives $\E\Delta\ge\delta/2$.
+
+\subsection*{Independent replacements}
+
+Keep $l,D,d_i$ fixed. Conditional on $(v,n,z)$, replace the
+$2M$ points $y_{a,\pm}$ by independent draws in the fibres
+over $\lambda(z+\theta_a\pm1)$. This changes $\E\Delta$ by
+$o_{N\to\infty}(1)$. In fact the translations from $S_\lambda x$
+are the rational functions
+\[
+                \lambda(\theta_a\pm1).
+\]
+They have only simple rational poles, including at most a
+simple pole at infinity. When two vertices differ, their
+difference has a pole at $-1/d_i$ for each differing index.
+At the same vertex the difference is $\pm2\lambda$.
+After the measure-preserving change $x\mapsto S_\lambda x$,
+apply \eqref{eq:afmix} and use domination by the full box for
+$(v,n)$. To see uniformity in the weights, round each of the
+fixed functions $f\circ S_{d_i},g\circ S_{d_i}$ to a finite
+alphabet within $\epsilon$. Apply the mixing assertion to
+the indicators of every tuple of rounded vectors. The sum of
+the conditional absolute errors tends to zero in mean, and
+the error from rounding in either supremum is $O(\epsilon)$
+uniformly.
+
+After replacement the environment is $(v,n,z)$. For every
+vertex the mean absolute conditional correlations in
+Lemma~\ref{lem:afedges} are exactly those in \eqref{eq:afgram}
+for $Y$ or the corresponding expression for $Z$. This follows
+from invariance of $\beta$ under the map to each indicated base
+point for every $(v,n)$. Choose $N$ large enough for each $l$
+to make the replacement error less than $1/l$.
+Lemma~\ref{lem:afedges} contradicts the lower bound as
+$l\to\infty$.\hfill$\square$

@@ -1,0 +1,70 @@
+% 2026-12-30. Weighted edges of a cube.
+\section{A bound uniform in the vertex variables}
+
+Write $\mathcal V=\{0,1\}^l$, $M=2^l$ and take the oriented
+edges $v\to v+e_i$ with $v_i=0$. All variables and weights
+below have absolute value at most one. For each vertex take
+two random vectors $(Y_{v,i})_{i\le l}$ and $(Z_{v,i})_{i\le l}$.
+Conditional on an environment, all $2M$ vectors are independent.
+Entries of the same vector need not be independent. Let
+$w_{v,i}$ be environment-measurable. Define
+\[
+ \Delta=\frac1{lM}\sup_{|a_v|,|b_v|\le1}
+ \left|\sum_{v,i:v_i=0}
+    a_v b_{v+e_i} w_{v,i}Y_{v,i} Z_{v+e_i,i}\right|.
+\]
+
+\begin{lemma}\label{lem:afedges}
+Suppose, as $l\to\infty$, that
+\[
+ \frac1{Ml^2}\sum_{v,i,j}
+       \E\left|\E(Y_{v,i}\overline{Y_{v,j}}\mid
+                                \text{environment})\right|
+                            \longrightarrow0 .
+\]
+Then $\E\Delta\to0$. The same is true with $Z$ in place of $Y$.
+\end{lemma}
+\begin{proof}
+Condition on the environment and all $Z$ vectors. For fixed
+$b$ put
+\[
+         D_v=l^{-1}\sum_{i:v_i=0}
+                 b_{v+e_i}w_{v,i}Y_{v,i}Z_{v+e_i,i}.
+\]
+The $D_v$ are conditionally independent, and the conditional
+second moment is at most
+$A_v=l^{-2}\sum_{i,j}|\E(Y_{v,i}\overline Y_{v,j}
+\mid\text{environment})|$. The maximum in $a$ is the average
+of $|D_v|$ over the vertices. For fixed $0<\epsilon<1$ use
+an $\epsilon$-net of $L$ points in the unit disc for each
+$b_v$, at cost at most $\epsilon$ in $\Delta$. Take $\rho>0$
+so small that $2L\rho^\epsilon<1$.
+The expected fraction of vertices with
+$A_v>\rho\epsilon^2$ tends to zero. At every other vertex the
+conditional probability of $|D_v|>\epsilon$ is at most $\rho$.
+The probability that some net assignment has at least
+$\epsilon M$ such violations among the latter vertices is
+at most $L^M2^M\rho^{\epsilon M}$ by independence. Thus
+$\limsup \E\Delta\le3\epsilon$. Reverse the edges for the
+other assertion.
+\end{proof}
+
+\begin{lemma}\label{lem:afdilation}
+If $f$ is bounded and perpendicular to $\KK$ then
+\[
+ \lim_{D\to\infty}\sup_{|g|\le1}
+       \E_{D\le d<2D}\left\|P_{\BB}((f\circ S_d)g)\right\|_2^2=0 .
+\]
+\end{lemma}
+\begin{proof}
+On the relative square $f\otimes\bar f$ is perpendicular to
+the spectral space of $\PP$: pairing with any such kernel
+uses the defining projection of $f$ onto a kernel range.
+By the
+\href{https://encyclopediaofmath.org/wiki/Hal\%C3\%A1sz_mean_value_theorem}{Hal\'asz mean value theorem}
+a character outside $\PP$ averages to zero on these intervals.
+The spectral theorem gives convergence to zero in $L^2$ of
+the corresponding average of the diagonal dilates of
+$f\otimes\bar f$. Pair with $\bar g\otimes g$, which has
+norm at most one.
+\end{proof}
