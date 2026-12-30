@@ -58,7 +58,7 @@ variable {X Y V K G ι : Type} [MeasurableSpace X] {μ : Measure X} {r : ℕ}
   [CommGroup G] [MetricSpace G] [IsTopologicalGroup G] [CompactSpace G]
   [MeasurableSpace G] [BorelSpace G]
 
-theorem HasModels.of_reference {s : ℕ → ℕ} (u : ι → Weights) (P : Ultrafilter ι)
+theorem HasModels.of_stable_reference {s : ℕ → ℕ} (u : ι → Weights) (P : Ultrafilter ι)
     (hd : ∀ i, Measurable (d i)) (hn : ∀ᵐ x ∂μ, ∀ i, 0 ≤ d i x)
     (hc : Measurable C) (hU : U ≤ Z) (hZ : Z ≤ n) (hW : W ≤ m) (hM : M ≤ m)
     (hσ : MeasurePreserving σ ρ μ)
@@ -67,7 +67,8 @@ theorem HasModels.of_reference {s : ℕ → ℕ} (u : ι → Weights) (P : Ultra
     (heπ : ∀ q, ∀ᵐ v ∂ν, π (T.T q v) = R.T q (π v))
     (hπU : Measurable[W,U] π) (hlaw : Relative.PreservesLaw ν ρ π W U)
     (hmeans : Means ρ U (C ∘ σ) (fun i => d i ∘ σ))
-    (hinv : T.Invariant W) (hmix : RatioMixing T u P W) (hp : PairLimit T u P M)
+    (hstable : ∀ J : Joining ν, WeightedLimit T u (P : Filter ι) J → J.Stable W)
+    (hp : PairLimit T u P M)
     (hb : ∀ I δ, FirstLimit T u P (palette (fun i => d i ∘ σ ∘ π) I δ))
     (hslot : SlotCancellation R u P Z)
     {c : V → K} (hcode : Measurable[W, ‹MeasurableSpace K›] c)
@@ -94,8 +95,33 @@ theorem HasModels.of_reference {s : ℕ → ℕ} (u : ι → Weights) (P : Ultra
     hJ.firstIndependent (measurable_palette (fun i => (hd i).comp hμ.measurable) I δ) (hb I δ)
   exact HasModels.of_lists hd hn (Relative.base_le W Z π) (Relative.joint_le hW hZ hπ.measurable)
     hμ he (hlaw.means hπ hπU hC hmeans) hS (hJ.pairBound hM hp) hi
-    (hJ.stable hW hinv hmix) hpr' hcode (fun i => (hφ i).comp hπ.measurable) hψ ho ho' hl
+    (hstable J hJ) hpr' hcode (fun i => (hφ i).comp hπ.measurable) hψ ho ho' hl
     (Relative.joint_code hfull hπU hgen)
+
+theorem HasModels.of_reference {s : ℕ → ℕ} (u : ι → Weights) (P : Ultrafilter ι)
+    (hd : ∀ i, Measurable (d i)) (hn : ∀ᵐ x ∂μ, ∀ i, 0 ≤ d i x)
+    (hc : Measurable C) (hU : U ≤ Z) (hZ : Z ≤ n) (hW : W ≤ m) (hM : M ≤ m)
+    (hσ : MeasurePreserving σ ρ μ)
+    (heσ : ∀ q, ∀ᵐ y ∂ρ, σ (R.T q y) = S.T q (σ y))
+    (hπ : MeasurePreserving π ν ρ)
+    (heπ : ∀ q, ∀ᵐ v ∂ν, π (T.T q v) = R.T q (π v))
+    (hπU : Measurable[W,U] π) (hlaw : Relative.PreservesLaw ν ρ π W U)
+    (hmeans : Means ρ U (C ∘ σ) (fun i => d i ∘ σ))
+    (hinv : T.Invariant W) (hmix : RatioMixing T u P W) (hp : PairLimit T u P M)
+    (hb : ∀ I δ, FirstLimit T u P (palette (fun i => d i ∘ σ ∘ π) I δ))
+    (hslot : SlotCancellation R u P Z)
+    {c : V → K} (hcode : Measurable[W, ‹MeasurableSpace K›] c)
+    (hfull : W ≤ (inferInstance : MeasurableSpace K).comap c)
+    {φ : ∀ i, Y → Tuple (s i) G} {ψ : ∀ i, V → Tuple (s i) G}
+    {o : ∀ i, V → Equiv.Perm (Fin (s i))}
+    (hφ : ∀ i, Measurable (φ i)) (hψ : ∀ i, Measurable[W, inferInstance] (ψ i))
+    (ho : ∀ i, Measurable (fun v j => o i v j))
+    (ho' : ∀ i, Measurable[W, inferInstance] (fun v j => (o i v).symm j))
+    (hl : ∀ i, Linked T (φ i ∘ π) (ψ i) (o i))
+    (hgen : Z ≤ U ⊔ (inferInstance : MeasurableSpace (Tuples s G)).comap
+      (fun y i => φ i y)) : HasModels S C := by
+  exact HasModels.of_stable_reference u P hd hn hc hU hZ hW hM hσ heσ hπ heπ hπU hlaw
+    hmeans (fun _ hJ => hJ.stable hW hinv hmix) hp hb hslot hcode hfull hφ hψ ho ho' hl hgen
 
 end Pythagorean
 

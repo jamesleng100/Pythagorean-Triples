@@ -24,7 +24,7 @@ theorem Relative.measurable_joint {V Y E : Type*} {W : MeasurableSpace V}
     apply Measurable.of_comap_le
     rw [← comap_le_iff_le_map, comap_comp]
     exact hp.comap_le
-  exact joint_le hg.le_map le_rfl hp'
+  exact joint_le (m := m.map g) (n := Z) hg.le_map le_rfl hp'
 
 namespace Copy
 
@@ -35,10 +35,12 @@ variable {R Y : Type*} {U : MeasurableSpace Y} [m : MeasurableSpace R]
 abbrev factor (R : Type*) [MeasurableSpace R] (U : MeasurableSpace Y) :
     MeasurableSpace (R × Y) := Relative.joint (firstFactor R Y) U Prod.snd
 
+omit n in
 theorem first_measurable :
     Measurable[factor R U,m] Prod.fst :=
   Measurable.of_comap_le (Relative.base_le (firstFactor R Y) U Prod.snd)
 
+omit n in
 theorem second_measurable :
     Measurable[factor R U,U] Prod.snd :=
   Relative.measurable_proj (firstFactor R Y) U Prod.snd
@@ -46,6 +48,7 @@ theorem second_measurable :
 theorem factor_le (hu : U ≤ n) : factor R U ≤ (inferInstance : MeasurableSpace (R × Y)) :=
   Relative.joint_le measurable_fst.comap_le hu measurable_snd
 
+omit n in
 theorem code_factor {K : Type*} [k : MeasurableSpace K] {c : Y → K}
     (hc : U ≤ k.comap c) :
     factor R U ≤ (inferInstance : MeasurableSpace (R × K)).comap
@@ -57,7 +60,7 @@ theorem code_factor {K : Type*} [k : MeasurableSpace K] {c : Y → K}
     refine Measurable.of_comap_le ((comap_mono hc).trans ?_)
     rw [comap_comp]
     exact (measurable_snd.comp hm).comap_le
-  exact Relative.joint_le (measurable_fst.comp hm).comap_le le_rfl h2
+  exact Relative.joint_le (m := M) (n := U) (measurable_fst.comp hm).comap_le le_rfl h2
 
 variable [StandardBorelSpace Y] [IsProbabilityMeasure η] [IsProbabilityMeasure μ]
 

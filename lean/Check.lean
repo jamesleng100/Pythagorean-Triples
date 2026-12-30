@@ -135,3 +135,14 @@ run_cmd do
 #print axioms Pythagorean.Copy.Base.test_all
 #print axioms Pythagorean.zero_on_prod
 #print axioms Pythagorean.zero_on_block
+#print axioms Pythagorean.Copy.Base.tensor_bound
+#print axioms Pythagorean.Copy.Base.tensor_limit
+#print axioms Pythagorean.Copy.Base.slot_zero
+#print axioms Pythagorean.Copy.Base.stable
+#print axioms Pythagorean.HasModels.of_stable_reference
+#print axioms Pythagorean.HasModels.of_copy
+#print axioms Pythagorean.Ordering.measurable_perm
+#print axioms Pythagorean.Ordering.orders_preserved
+#print axioms Pythagorean.Ordering.transported
+#print axioms Pythagorean.Action.invariant_core
+#print axioms Pythagorean.Cocycle.repair

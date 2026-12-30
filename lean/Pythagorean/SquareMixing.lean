@@ -22,6 +22,7 @@ theorem pairNorm_nonneg (S : Action ν) (A : Set V) (f : V → ℝ) (q : D) :
     0 ≤ pairNorm S A f q W :=
   integral_nonneg fun _ => norm_nonneg _
 
+omit [IsProbabilityMeasure ν] in
 theorem pairNorm_bound (S : Action ν) (ha : MeasurableSet A) (hf : Integrable f ν) (q : D) :
     pairNorm S A f q W ≤ ∫ x, ‖f x‖ ∂ν := by
   have hi : Integrable (fun x => f (S.T q x)) ν :=
@@ -32,6 +33,7 @@ theorem pairNorm_bound (S : Action ν) (ha : MeasurableSet A) (hf : Integrable f
     by_cases hx : x ∈ A <;> simp [pairTest,hx]
   exact hle.trans_eq ((S.preserves q).integral_comp (S.embedding q) (fun x => ‖f x‖))
 
+omit [IsProbabilityMeasure ν] in
 theorem pairNorm_approx (S : Action ν) (ha : MeasurableSet A)
     (hf : Integrable f ν) (hg : Integrable g ν) (q : D) :
     pairNorm S A f q W ≤ pairNorm S A g q W + (∫ x, ‖f x - g x‖ ∂ν) := by

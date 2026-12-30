@@ -28,6 +28,7 @@ structure Base (η : Measure R) (μ : Measure Y) (π : R → Y) (U : MeasurableS
 
 variable (h : Base η μ π U)
 
+omit [StandardBorelSpace Y] [IsProbabilityMeasure η] [IsProbabilityMeasure μ] in
 theorem Base.measurable (h : Base η μ π U) : Measurable[m,U] π :=
   h.proj.measurable.mono le_rfl h.le
 

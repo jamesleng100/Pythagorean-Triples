@@ -47,3 +47,8 @@ import Pythagorean.CopyFactor
 import Pythagorean.HaarOrder
 import Pythagorean.RestrictedCopy
 import Pythagorean.RectangleTest
+import Pythagorean.CopyMixing
+import Pythagorean.CopyStable
+import Pythagorean.CopyCriterion
+import Pythagorean.Orders
+import Pythagorean.Strictify

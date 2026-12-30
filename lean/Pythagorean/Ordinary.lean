@@ -24,6 +24,7 @@ def OrdinaryMixing (S : Action ν) (W : MeasurableSpace V) : Prop :=
     ∀ A : Set V, MeasurableSet A → ∀ j : Param → ℕ, (j = Param.second ∨ j = Param.third) →
       Tendsto (area fun p => pairEnergy S A f (ratio j p) W) atTop (𝓝 0)
 
+omit [IsProbabilityMeasure ν] in
 theorem OrdinaryMixing.weighted (h : OrdinaryMixing S W) (hu : RespectsTriangles u F) :
     SquareMixing S u F W := by
   intro f hf hc hb A ha j hj
