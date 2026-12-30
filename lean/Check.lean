@@ -65,3 +65,11 @@ import Pythagorean
 #print axioms Pythagorean.Joining.test_slot
 #print axioms Pythagorean.Joining.Boxes.mid_integral
 #print axioms Pythagorean.Joining.Boxes.right_integral
+#print axioms Pythagorean.Weights.setIntegral
+#print axioms Pythagorean.WeightedLimit.mid
+#print axioms Pythagorean.WeightedLimit.last
+#print axioms Pythagorean.relative_bound
+#print axioms Pythagorean.WeightedLimit.stable
+#print axioms Pythagorean.WeightedLimit.cancel
+#print axioms Pythagorean.WeightedLimit.projected
+#print axioms Pythagorean.WeightedLimit.pairBound

@@ -89,8 +89,8 @@ theorem tendsto_boxes [IsFiniteMeasure ν] {u : ι → Joining ν} {J : Joining 
       prod_mono hU (prod_mono hW hZ)
     have hl := hlim.trans (measure_mono (μ := J.law) hsub)
     filter_upwards [eventually_lt_of_limsup_lt (hl.trans_lt hc')] with i hi
-    exact (((u i).box_le (ha.inter (hu.measurable.compl)Set) (hb.inter (hw.measurable.compl)Set)
-      (hc.inter (hz.measurable.compl)Set)).trans
+    exact (((u i).box_le (ha.inter (hu.measurableSet.compl)) (hb.inter (hw.measurableSet.compl))
+      (hc.inter (hz.measurableSet.compl))).trans
         (add_le_add (add_le_add (add_le_add hi.le hu'.le) hw'.le) hz'.le)).trans_lt hcl
 
 

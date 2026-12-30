@@ -65,9 +65,8 @@ theorem positive_diagonal (hW : W ≤ Z) (hZ : Z ≤ m) (hs : J.Stable W)
   have hr : Integrable R ν := discrepancy_integrable hint
   have hn : 0 ≤ᵐ[ν] R := Eventually.of_forall (discrepancy_nonneg p u)
   change (∫ v, R v ∂ν) < ε * ν.real D at hsmall
-  have hmD : MeasurableSet[W] D := by
-    letI : MeasurableSpace V := W
-    exact measurable_palette hd.measurable I δ
+  have hmD : MeasurableSet[W] D :=
+    @measurable_palette V (Fin r) W _ d hd.measurable I δ
   have hpos : 0 < ν D := by
     by_contra! h
     have hz' : ν.real D = 0 := by rw [Measure.real, nonpos_iff_eq_zero.mp h]; simp

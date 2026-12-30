@@ -21,7 +21,7 @@ theorem simple_approximation {f : V → ℝ} (hf : Integrable f ν)
     {ε : ℝ} (he : 0 < ε) :
     ∃ g : SimpleFunc V ℝ, Integrable g ν ∧ (∫ v, ‖f v - g v‖ ∂ν) < ε := by
   obtain ⟨g,hg,hg'⟩ := (memLp_one_iff_integrable.mpr hf).exists_simpleFunc_eLpNorm_sub_lt
-    one_ne_top (ENNReal.ofReal_pos.mpr he).ne'
+    ENNReal.one_ne_top (ENNReal.ofReal_pos.mpr he).ne'
   have hi := memLp_one_iff_integrable.mp hg'
   refine ⟨g,hi,?_⟩
   rw [eLpNorm_one_eq_lintegral_enorm, ← ofReal_integral_norm_eq_lintegral_enorm

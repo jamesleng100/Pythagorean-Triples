@@ -24,3 +24,6 @@ import Pythagorean.Approximation
 import Pythagorean.Factor
 import Pythagorean.Setwise
 import Pythagorean.Slot
+import Pythagorean.Averages
+import Pythagorean.Mixing
+import Pythagorean.Characteristic
