@@ -1,0 +1,225 @@
+\section{A maximal scalar return test can miss complete cancellation}
+\label{sec:scalarexample}
+
+\begin{proposition}\label{prop:scalarexample}
+There is an ergodic standard system $X$ with
+$\mathcal P(X)=\mathcal H(X)=B$ and a unit phase $f$ such
+that
+\[
+ \mathbb E(f\mid B)=0,\qquad \|f\|_{{\rm ret},B}=1,
+ \qquad
+ \lim_{N\to\infty}\mathbb E_N
+       \left|\int\prod_{i=1}^3 T_{P_i}f_i\,d\mu\right|^2=0
+\]
+whenever one $f_i=f$ and the other two inputs are arbitrary
+bounded functions. Yet for suitable fixed partners the
+conditional correlation over $B$ has modulus one at
+\emph{every} sample. In particular there is no converse to
+the scalar inverse bound using nonvanishing of the indicated
+seminorm alone.
+\end{proposition}
+
+\begin{proof}
+Take $B=\prod_p\mathbb Z_2$ with Haar probability, one
+copy of the additive $2$-adic integers for each prime.
+Let $T_q$ add $v_p(q)$ in the $p$th coordinate. The
+subgroup of translations is dense, so this is ergodic.
+Every character of $B$ uses only finitely many coordinates
+and gives a pretentious eigenvalue with only valuation
+parameters. Thus $B=\mathcal P(B)$ is stationary and
+satisfies \eqref{eq:scalaroneprime}.
+
+We first construct a measurable $L$-valued cocycle on $B$
+which has no transfer, for $L=\widehat{\mathbb Q}$.
+Let $\mathcal U=L^0(B,L)$ with the topology of convergence
+in probability. This is a separable complete metrizable
+abelian group, using the integral of a bounded invariant
+complete metric on $L$. Consider the continuous homomorphism
+\[
+   \partial:\mathcal U\to\mathcal U^D,\qquad
+                (\partial Y)_q(b)=Y(T_q b)-q^2Y(b).
+\]
+Its kernel is zero, since a homogeneous coordinate on a
+stationary probability system vanishes by
+Section~\ref{sec:splitting}. The closure of its image
+consists of cocycles since each cocycle identity is closed.
+
+Enumerate the primes $p_1,p_2,\ldots$. For each $j$ let
+$n_i(b)$ be the representative in $[0,2^j)$ of the
+coordinate at $p_i$ modulo $2^j$, and put
+\[
+        Y_j(b)=\left(\prod_{i=1}^j p_i^{n_i(b)}\right)^2 z_j .
+\]
+Choose $z_j\in L$ so that
+$\Pr_b(|e_1(Y_j(b))-1|\ge1)\ge1/2$. Indeed averaging
+$z_j$ with Haar law makes the evaluation uniform on the
+circle for every $b$. For each fixed $q$ and all large $j$,
+$(\partial Y_j)_q$ vanishes outside wrap-around events of
+total probability at most $2^{-j}\sum_p|v_p(q)|$.
+Thus $\partial Y_j\to0$ although $Y_j$ does not tend
+to zero.
+
+
+It follows that the image is not closed. For completeness,
+if it were closed it would be a complete metrizable group.
+For any neighbourhood $U$ of zero in $\mathcal U$, take
+a smaller open $V$ with $V-V\subset U$. Countably many
+translates of $\partial V$ cover the image, so by Baire
+the closure of $\partial V$ there has interior. Subtracting
+shows that the closure of $\partial U$ contains a
+neighbourhood of zero. To remove the closure, take in the
+domain balls about zero of radii $2^{-n}\epsilon$,
+$n\ge1$. In the image choose neighbourhoods $W_n$ of zero
+inside the respective closures, shrinking to zero. Starting
+at a point in $W_1$, subtract an image of a point of the
+first ball leaving a remainder in $W_2$, then continue
+successively. The sum of the chosen preimages converges
+and has distance at most $\epsilon$ from zero. Thus the
+inverse would be continuous, a contradiction.
+
+Take $Z\in\overline{\partial\mathcal U}\setminus
+\partial\mathcal U$ and use \eqref{eq:scalaraffine} on
+$X=B\times L$ with $V=\mathbb Q$. Then $V_0=\{0\}$
+since multiplication by a nonzero rational is invertible
+on $L$. For each nonzero $v$ the translates of
+$g(b)e_v(x)$ at distinct times are orthogonal by their
+distinct vertical frequencies. Thus this vector has
+spectral measure proportional to Haar measure on
+$\widehat D$, which gives zero mass to every coset of
+$\mathscr P$ as in Section~\ref{sec:square}. These vectors
+span densely off $B$, so $\mathcal H(X)=\mathcal P(X)=B$,
+and the system is ergodic.
+
+Take $f(b,x)=e_1(x)$. Theorem~\ref{thm:scalaraffine}
+gives the asserted scalar vanishing in all positions.
+On $X\times_B X$ take the point mass at $x-x'$. This
+kernel returns under every $d$ and has first coefficient
+$f(b,x)\overline{f(b,x')}$. It gives value one in
+\eqref{eq:ordinaryseminorm}. Finally take the triple of
+frequencies $(1,1,-1)$, or $(-1,-1,1)$ to put $f$ at the
+hypotenuse. At each sample the product is a function of
+$b$ of modulus one, by the square identity.
+\end{proof}
+
+For comparison the untwisted system on the same base has
+the same return witness, and the product for these three
+frequencies is identically one. The obstruction is the
+failure of the translation cocycle to admit a transfer,
+even when it is a limit of cocycles that do admit one.
+
+\subsection{Prescribing the subspace of coboundaries}
+
+The construction of cocycles without transfers in Proposition~\ref{prop:scalarexample} extends
+to every essentially free ergodic stationary base. Here
+essential freeness means that each $q\ne1$ fixes a null set.
+
+\begin{proposition}\label{prop:freebasecocycles}
+Let $B$ be an ergodic stationary standard probability system
+and let $V$ be a countable rational vector space. If the
+action on $B$ is essentially free, every prescribed rational
+subspace of $V$ occurs as $V_0$ in \eqref{eq:scalaraffine},
+even with $Z$ a limit in probability at each fixed time
+of affine coboundaries. Otherwise every such cocycle has
+$V_0=V$.
+\end{proposition}
+
+\begin{proof}
+In the second case some $d\ne1$ fixes a set of positive
+measure. Its fixed set is invariant since $D$ is abelian,
+so $T_d$ is the identity almost surely. Comparing the
+cocycle identities at $dq$ and $qd$ gives a transfer
+$Z_d/(1-d^2)$ on the whole base.
+
+For the first case use $\mathcal U=L^0(B,L)$ and
+$\partial$ as in the preceding proof. We give the details
+of a replacement for the odometer functions $Y_j$. Fix
+a finite set $F\subset D$ and $\epsilon>0$. Choose a
+finite nonempty $K_1\subset D$ with
+\[
+       \sum_{q\in F}
+       \frac{|K_1\triangle K_1q|}{|K_1\cup K_1q|}
+                      <\epsilon/2 .
+\]
+For example take a sufficiently large box of exponents
+at the finitely many primes occurring in $F$.
+By essential freeness and a countable separating family
+on the standard base, there is a finite measurable
+partition such that, except on a set of measure less
+than $\epsilon/2$, the points $T_d b$ for
+$d\in K_1\cup K_1 F$ are all in distinct atoms. Indeed
+use a sufficiently long initial segment of the family.
+
+Assign independent uniform marks in $[0,1]$ to the
+partition atoms. Let $d(b)\in K_1$ minimize the mark of
+the atom at $T_d b$, breaking ties by a fixed ordering.
+For each good $b$ and $q\in F$, the minimum over
+$K_1\cup K_1 q$ occurs in the intersection except with
+probability $|K_1\triangle K_1q|/|K_1\cup K_1q|$. On
+this success event $d(T_q b)=d(b)/q$. Integrating and
+taking the union bound, some deterministic assignment
+of marks gives this identity simultaneously for $q\in F$
+outside a set of measure at most $\epsilon$.
+
+Now set $Y(b)=d(b)^{-2}z$ with $z\in L$ fixed. As in the
+preceding proof, Haar averaging permits choosing $z$
+so that $|e_1(Y)-1|\ge1$ with probability at least $1/2$.
+For each $q\in F$ we have $(\partial Y)_q=0$ outside the
+same exceptional set. Exhausting $D$ by the $F$ and taking
+$\epsilon\to0$ proves that the inverse of $\partial$ on
+its image is discontinuous. Injectivity again follows
+from stationarity.
+
+Write $C=\overline{\partial\mathcal U}$ in $\mathcal U^D$.
+Both $C$ and $\partial\mathcal U$ are rational vector
+spaces, since multiplication by each nonzero rational
+is an automorphism on $L$ and commutes with $\partial$.
+In fact $C/\partial\mathcal U$ has uncountable rational
+dimension. Otherwise choose a rational linear complement
+$E\subset C$ of $\partial\mathcal U$. It is countable,
+so with the discrete topology it is a separable complete
+metrizable group. The map
+\[
+       \mathcal U\times E\longrightarrow C,\qquad
+                         (Y,c)\longmapsto\partial Y+c
+\]
+is a continuous bijective homomorphism of separable
+complete metrizable groups with invariant complete metrics.
+By the same Baire argument as above its inverse is continuous,
+contradicting the sequence just constructed.
+
+For a prescribed subspace $V'\subset V$ choose a basis
+of a complement, and assign to its elements members of
+$C$ whose classes modulo $\partial\mathcal U$ are rationally
+independent. Assign zero to $V'$ and extend rationally
+to get a map $v\mapsto Z^v$ from $V$ to $C$. Define
+$Z_q(b)\in\widehat V$ by
+\[
+                 e_v(Z_q(b))=e_1(Z^v_q(b)).
+\]
+All relations may be imposed simultaneously by countability.
+Rational linearity gives the character property and the
+required restrictions at every rational frequency. The
+cocycle identity follows by evaluation since every
+element of $C$ is a cocycle. Thus $V_0=V'$. Finally
+approximate each chosen scalar cocycle by a sequence of
+coboundaries. At each step use their transfers on the
+complementary basis, zero on $V'$, and the same rational
+extension to obtain a transfer into $\widehat V$.
+Convergence in probability at every time follows by
+testing the countably many characters, each involving
+only finitely many basis elements.
+\end{proof}
+
+When the additional spectral hypothesis of
+Theorem~\ref{thm:scalaraffine} holds, this realizes every
+one of its possible surviving rational subspaces over the
+same essentially free base. Indeed every nonzero Fourier
+label outside the chosen subspace has zero scalar mean
+square against every pair of bounded partners, and the
+difference of the two fibre points on $X\times_B X$
+still gives a return witness of norm one on that label.
+For this last assertion restrict the difference to its
+rational line. The same orthogonality of distinct translated
+frequencies as in Proposition~\ref{prop:scalarexample}
+gives $\mathcal P(X)=\mathcal P(B)$ and
+$\mathcal H(X)=\mathcal H(B)$.

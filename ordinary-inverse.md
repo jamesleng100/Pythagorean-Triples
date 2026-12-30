@@ -29,7 +29,7 @@ $$
        d\mu_u(x)d\mu_u(x')d\xi(u)\ \ge\ \delta_F^6 .
 $$
 
-Taking the square root of the supremum gives $\|f\|_{\mathrm{ret},F}\ge\delta_F^3$. Equivalently a small seminorm in one slot bounds the scalar correlation for every pair of bounded partners. The factor generated over $F$ by the ranges of these kernels suffices in every position. The theorem is a one-way inverse estimate. The equivalence below concerns a different quantity, the conditional mean square over the stationary base.
+Taking the square root of the supremum gives $\|f\|_{\mathrm{ret},F}\ge\delta_F^3$. Equivalently a small seminorm in one slot bounds the scalar correlation for every pair of bounded partners. The factor generated over $F$ by the ranges of these kernels suffices in every position. The bound is one-sided. [Proposition 119.1](sections/scalar-example.tex) gives a **maximal seminorm with zero scalar mean square** against every pair of partners, including when $A=H$. The equivalence below concerns conditional mean square over the stationary base.
 
 The proof first [groups the quadratic orbits over the pretentious factor](sections/scalar-orbits.tex). In a scalar limit, the stationary coordinate at one vertex and the opposite two states are independent over the spectral coordinate, by [Theorem 115.1](sections/scalar-tower.tex). One can therefore compare a phase at $x$ with a sample of that phase conditioned on the stationary coordinate and the opposite pair. The common translation disappears in their difference. Repeat at $x'$ using the **same** opposite pair, then average over that pair. This gives positivity, exact dilation on returns and the quantitative lower bound.
 
@@ -156,3 +156,22 @@ $$
 $$
 
 For $|f_i|\le1$ the upper absolute signed error after removing the $\mathcal P$ term, and the upper root mean square after removing the $\mathcal H$ term, are each bounded by $\min_i\|f_i-\mathbb E(f_i\mid B)\|_{\rm ret}$. The remaining issue for a scalar inverse criterion is to decide when the matched phases in the second term cancel upon integration over $B$.
+
+## A concrete obstruction to the scalar converse
+
+Let the base $B$ be the product of one copy of the additive $2$-adic integers per prime, with time $q$ adding $v_p(q)$ in coordinate $p$. It is ergodic with $B=\mathcal P(B)$. Consider a system on $B\times L$,
+
+$$
+ T_q(b,x)=(T_qb,q^2 x+Z_q(b)),\qquad
+ Z_{qr}(b)=q^2 Z_r(b)+Z_q(T_r b).
+$$
+
+For $f(b,x)=e_1(x)$ the difference $x-x'$ on the relative square over $B$ always transforms by $q^2$. The point mass there gives $\|f\|_{\mathrm{ret},B}=1$. The triple $f,f,\bar f$ has conditional correlation of modulus one at every sample. But after integration in $b$ the phases $e_1(Z_s+Z_t)$ can cancel, where $s=P_1/P_3$ and $t=P_2/P_3$.
+
+[Theorem 118.1](sections/scalar-affine.tex) shows for this base and a larger class that a frequency contributing to scalar mean square must have a measurable transfer, which in this example means
+$$
+                    Z_q(b)=Y(T_q b)-q^2Y(b).
+$$
+A surviving coefficient gives a transfer on a limiting joining. Two changes of a single prime coordinate, at distinct primes, then give a transfer on the original base by subtraction. For mean square the argument must account for the extra pretentious spectrum on the independent square.
+
+[Proposition 119.1](sections/scalar-example.tex) constructs a cocycle without a transfer, even in the closure of those admitting one. Every scalar mean square with $f$ in one slot and arbitrary bounded partners then vanishes. [Proposition 119.2](sections/scalar-example.tex) extends the construction to prescribe the rational subspace of frequencies admitting transfers on every essentially free ergodic stationary base. The scalar criterion itself retains the spectral hypotheses of Theorem 118.1.

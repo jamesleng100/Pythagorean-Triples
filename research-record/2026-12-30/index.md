@@ -1,6 +1,6 @@
 # Files saved on 2026-12-30 UTC
 
-The 178 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
+The 183 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
 Each directory identifies the research role. The two retrospective notes concern the previous day.
 
 ## 02:00 UTC
@@ -205,4 +205,9 @@ Each directory identifies the research role. The two retrospective notes concern
 | 06:11:31 | [`lead/scalar-orbits.tex`](lead/scalar-orbits.tex) | 9392 |
 | 06:11:34 | [`verification/69-scalar-return.md`](verification/69-scalar-return.md) | 9655 |
 | 06:12:09 | [`simplification/squares-log-drift.tex`](simplification/squares-log-drift.tex) | 19302 |
+| 06:13:31 | [`verification/70-logarithmic-drift.md`](verification/70-logarithmic-drift.md) | 7807 |
+| 06:15:18 | [`lead/scalar-affine.tex`](lead/scalar-affine.tex) | 14042 |
+| 06:16:03 | [`lead/scalar-example.tex`](lead/scalar-example.tex) | 4768 |
+| 06:17:31 | [`verification/71-free-base-cocycles.tex`](verification/71-free-base-cocycles.tex) | 5216 |
+| 06:18:13 | [`verification/72-scalar-affine-audit.md`](verification/72-scalar-affine-audit.md) | 7390 |
 

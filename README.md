@@ -155,7 +155,7 @@ See the [guide to the ordinary inverse theorem](ordinary-inverse.md) for the ful
 
 The proof uses a [graph with nonzero contraction](sections/scalar-graphs.tex), [local distributions](sections/scalar-local.tex), [a simultaneous coupling of the slopes](sections/scalar-coupling.tex), [lifts of the local shifts](sections/scalar-shifts.tex) and [an argument with invariant tensors](sections/scalar-tensors.tex). [Sections 112](sections/scalar-kernels.tex), [113](sections/scalar-labels.tex) and [114](sections/scalar-infinite.tex) extend the tensor argument from finite-rank invariant modules to moving families by decomposing them into finite-dimensional blocks and using the counting measure on the block labels.
 
-[Sections 116](sections/scalar-orbits.tex) and [117](sections/scalar-return.tex) use this cancellation to descend the quadratic test to a relative square over the spectral factor alone. The resulting scalar bound is one-sided.
+[Sections 116](sections/scalar-orbits.tex) and [117](sections/scalar-return.tex) use this cancellation to descend the quadratic test to a relative square over the spectral factor alone. The resulting scalar bound is one-sided. [Theorem 118.1](sections/scalar-affine.tex) gives an exact criterion on a class of affine systems. In [Proposition 119.1](sections/scalar-example.tex) the return seminorm is one and the conditional product has modulus one for every sample, yet the scalar mean square vanishes against all partners. The [guide](ordinary-inverse.md#a-concrete-obstruction-to-the-scalar-converse) explains this obstruction.
 
 These proposed inverse results are undergoing internal checks. The finite-colour argument uses the earlier weighted construction and is independent of these sections.
 
@@ -214,6 +214,7 @@ The [separate note](squares.pdf) asks whether positive upper density along a mul
 - [Theorem 18.1](squares/height-cocycle.tex) proves a mean-square inverse result for solenoid-valued cocycles over the real height. [Theorem 20.1](squares/height-products.tex) allows a moving test on another probability base under a rigidity hypothesis. The latter conclusion detects a transfer on an invariant domain, initially in a quotient of the solenoid.
 - [Theorems 19.1](squares/height-application.tex) and [21.1](squares/height-product-application.tex) give recurrence on suspensions of shifts under compactness of the normalized affine translations on sparse auxiliary primes. In the second result the base maps at those primes must approach the identity strongly.
 - [Theorem 22.1](squares/compact-triangle.tex) treats simultaneous compact conditions on $xy/z^2$ that reduce to one sign on the endpoint primes in suitable sparse blocks, after subtracting a continuous homomorphism. It leaves general simultaneous congruences open.
+- [Theorem 23.1 and Corollary 23.3](squares/log-drift.tex) allow scalar real translations with logarithmic growth in quadratic mean on the relevant primes. Under this growth assumption, a bounded displacement on an open sector forces a constant multiple of the logarithm on those primes.
 
 ## Commuting transformations
 
