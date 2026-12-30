@@ -1,0 +1,95 @@
+% Simplification worker, 2026-12-30 18:35 UTC.
+\paragraph{Phase constraint.}
+For an atom from the second step take the essential
+union of the supports allowed by
+\eqref{eq:gridmatrixphase}, over all internal choices
+and fixed bounds. On this union the atom belongs to
+the final span by countable disjointification.
+On the complement it is orthogonal to that span.
+Indeed a nonzero pairing with an atom of frequency
+$\theta'_{pq}$ would give, on a set of positive
+pair mass,
+\[
+             \theta_{pq}-\theta'_{pq}=k_p/p+l_q/q
+                                                        \pmod1 .
+\]
+Here $k_p,l_q$ may be chosen in the bounded lists
+of large Fourier coefficients of the two vertex
+inner products, independently of the opposite
+modulus, by pigeonholing their ranks in the lists.
+This would put positive mass back in the union.
+
+On the complement the sampled cycle also vanishes.
+Otherwise replace the other three edges by atoms
+from the second step as before. The vertex inner
+products, after extracting the four edge characters,
+depend only on the individual modulus and residue.
+Apply \eqref{eq:gridvertexarc} to the four vertex
+functions including their respective character
+factors. As each edge character is the product of
+two residue characters, this yields
+\[
+ \left\|\pm\theta_{pq}\pm\theta'_{rq}
+      \pm\theta''_{rs}\pm\theta'''_{ps}
+              +k_p/p+l_q/q+k'_r/r+l'_s/s\right\|_{\T}\ll1/M
+\]
+on a positive measure of quadruples with the first
+edge in the complement. Signs reflect adjoints.
+Again the single-vertex frequencies can be selected
+by their ranks in fixed bounded lists. Fix $r,s$
+by averaging. The remaining inequality has the form
+\eqref{eq:gridmatrixphase}, contrary to the definition
+of the complement. This proves the proposition.
+\end{proof}
+
+Let $m$ be uniform in an interval of length $M$,
+and put $T_p=m\bmod p$. For vector labels $g_p(m)$
+define
+\[
+  \Gamma(g)=\sup_{u_p,\alpha_p}
+        \left\|\E_p u_p(T_p)^*g_p(m)e(\alpha_p m)\right\|_{L^2(m)},
+\]
+where the vector tests have pointwise norm at most
+one and $\alpha_p\in\T$ is arbitrary.
+
+\begin{theorem}\label{thm:gridoperatorcritical}
+Use the two laws on $p,q$ as in
+Proposition~\ref{prop:gridmatrixcritical}, with
+independent copies $r,s$. Suppose $g_p(m),W_q(m)$
+are uniformly bounded vector labels and
+$\Gamma(g)=o(1)$. Then
+\[
+ \E_{p,q,m}\one_{(p,q)=1}
+        \left\|\E(g_p W_q^*\mid T_p,T_q)\right\|_{\rm HS}^2=o(1).
+\]
+\end{theorem}
+
+\begin{proof}
+Normalize both labels to be one-bounded and write
+$K$ for the conditional mean, set to zero in the
+noncoprime case. If the conclusion fails, the
+argument of Lemma~\ref{lem:cycletwo} up to the
+sampled trace implies a nonvanishing sampled trace
+four-cycle of $K,K^*,K,K^*$, with noncoprime
+quadruples discarded at $o(1)$ cost. By
+Proposition~\ref{prop:gridmatrixcritical}, $K$ has
+a nonzero pairing with an atom
+\eqref{eq:gridmatrixatom} satisfying
+\eqref{eq:gridmatrixphase}. Replace the independent
+uniform residue average in this pairing by sampling
+$m$, at cost $o(1)$, then remove the conditional
+expectation in $K$.
+
+If $m_0$ is the left endpoint, the factor
+$e((\theta_{pq}-\alpha_p-\beta_q)m)$ on the mask
+support is uniformly approximated by a fixed
+polynomial in $(m-m_0)/M$ with bounded coefficients
+depending on $p,q$. Absorb each coefficient into
+the mask. For each term and fixed $q$, the mean
+over $p$ including the mask and phase $e(\pm\alpha_p m)$
+has $L^2(m)$ norm $O(\Gamma(g))$ by definition.
+The remaining factors, independent of $p$, are
+bounded. This contradicts the nonzero pairing and
+proves the assertion.
+\end{proof}
+\end{document}

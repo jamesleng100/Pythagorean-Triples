@@ -1,0 +1,155 @@
+% Simplification worker, 2026-12-30 18:37 UTC.
+\section{The full list of labels on a prescribed product class}
+
+Fix $\ell\ge2$, $\alpha>0$, and use integers $M,X,R$
+with
+\[
+      X=N^{1+o(1)},\quad M\asymp R X,\qquad
+             (\log N)^A=o(R)=N^{o(1)}
+                                \quad\text{for each fixed }A>0.
+\]
+Take $m$ uniform on any integer interval of length $M$.
+Use distinct primes $p_i\ge N^\alpha$ and write
+$t=\prod_i p_i$. Assign nonnegative mass at most
+$C\varphi(R)(\log N)/X$ to each ordered tuple with
+\[
+             X\le t\le 2X,\qquad t\equiv c\bmod R
+\]
+for a fixed reduced class, and zero to all other
+tuples. Write $\E_{\mathbf p}$ for integration
+with these weights, without renormalizing. For a
+prime $p$ put
+\[
+         D(p)=(\lfloor\log_2 p\rfloor,p\bmod R).
+\]
+Constants here may depend on all the fixed bounds
+just given. In particular the result applies to the
+shorter product intervals of Section 13 at each
+fixed $j,H$.
+
+\begin{theorem}\label{thm:gridcriticalband}
+For any fixed $\epsilon>0$ and one-bounded vector
+labels $\phi_{i,p}(m)$ there are predictors
+\begin{equation}\label{eq:gridcriticalband}
+ B_{i,p}(m,a)=\sum_{j\le J}f_{i,D(p),j}(m)
+                      e(\alpha_{i,p,j}m)\,U_{i,p,j}(a)
+\end{equation}
+of pointwise norm at most one. All the functions
+and vectors on the right are one-bounded,
+$\alpha_{i,p,j}\in\T$, and $J$ is bounded in terms
+of $\epsilon$ and the fixed parameters. Uniformly
+for every one-bounded scalar $f(m)$,
+\[
+ \E_{\mathbf p,a\bmod t}
+ \left\|\E_m\left(
+   f(m)\left(\bigotimes_i\phi_{i,p_i}(m)
+              -\bigotimes_i B_{i,p_i}(m,a\bmod p_i)\right)
+                                 \,\middle|\,m=a\bmod t\right)\right\|^2
+                                                    \le\epsilon^2 .
+\]
+\end{theorem}
+
+\begin{proof}
+We first give the elementary energy argument for
+a single probability law on $p$ and a single
+label $\phi_p$. For every $\eta>0$ there is a
+one-bounded predictor with the form on the right
+of \eqref{eq:gridcriticalband}, using a common
+function at each summand for the whole law, and
+with
+\[
+              \Gamma\big(\phi_p(m)-B_p(m,T_p)\big)\le\eta.
+\]
+Start with the partition of $(p,m)$ by $p,T_p$.
+Keep the conditional mean of $\phi_p$ and let
+$g_p$ be its remainder. If $\Gamma(g)>\eta/2$,
+choose witnesses $u_p,\alpha_p$ and put
+$h(m)=\tfrac12\E_p u_p(T_p)^*g_p(m)e(\alpha_p m)$.
+This is one-bounded. Its pairing with the mean
+without the factor $1/2$ is $>\eta^2/8$. Refine
+by a rounding of $h$ on a fixed sufficiently fine
+mesh and by a partition of $\alpha_p m\bmod1$
+into arcs of small fixed length. The latter
+partition can be translated separately for every
+$p$. The pairings using rounded values change by
+at most $\eta^2/16$. Thus the energy increases
+by at least $(\eta^2/16)^2$, by conditional
+orthogonality and Cauchy--Schwarz. This takes
+boundedly many steps since the energy is at most
+one.
+
+Use equal arcs and choose each translation so that
+the set within distance $\delta$ of their endpoints
+has $m$ probability $O_\eta(\delta)$ at the given
+$p$. This is possible by averaging the translation.
+In the final partition replace the arc indicators by
+their Fej\'er averages of sufficiently high fixed
+order. These preserve nonnegativity and the partition
+of unity. They approximate to arbitrary accuracy
+away from the endpoints, uniformly in the translations.
+Thus the predictor remains one-bounded even at
+residue and row combinations not originally observed,
+assigning zero on empty cells. Its $L^2$ change
+can be made $<\eta/2$ by taking $\delta$ small
+first, which also bounds the change of $\Gamma$.
+Expansion gives the stated form, absorbing all
+translation phases and Fourier coefficients in
+the vectors.
+
+Now at one selected position use modulus $p=p_i$
+and at the other use the entire complementary
+product $q=t/p$. Split $p$ into blocks $D(p)$
+with lower endpoint $P$, and split $q$ into a
+bounded number of dyadic intervals of scales
+$S\asymp X/P$. Its class modulo $R$ is fixed by
+the block. In these two ranges take the measures
+assigning
+\[
+       \frac{\varphi(R)\log N}{P}\quad\text{per prime }p,
+   \qquad
+       \frac{\varphi(R)\log N}{S}\quad\text{per integer }q
+\]
+of the prescribed classes, restricting $q$ to
+products of $\ell-1$ primes $\ge N^\alpha$.
+These measures have bounded mass by the one-forbidden-
+residue sieve of Lemma~\ref{lem:gridrough}. In each
+block their product dominates the actual weights,
+up to a factor $O(1/(\varphi(R)\log N))$ for each
+ordering of the factors of $q$. There are
+$O(\varphi(R)\log N)$ block choices in total.
+This also proves the uniform bound on the total
+tuple mass.
+
+
+Discard blocks in which either measure has mass
+less than a small fixed $\delta$, with total cost
+$O(\delta)$ in squared error. Normalize the remaining
+measures. Choose the predictor just constructed
+independently for each position and each block of
+$p$, with a small fixed $\eta$. This choice does
+not require the scale of $q$. On unused blocks use
+zero.
+
+Telescope the difference in the theorem. At the
+term for $i$, the other factors evaluated at their
+actual row residues, times $f$, form a vector of
+norm at most one depending only on the row, $q$
+and the ordering of its prime factors. It can
+therefore serve, after conjugation and permuting
+coordinates, as $W_q$ in Theorem~\ref{thm:gridoperatorcritical}.
+All hypotheses hold with constants depending on
+$\delta$, since $M\asymp RPS$ and the two scales
+each exceed a fixed power of the other. One may
+exchange the vertex classes in that theorem. Thus
+the squared norm for each term can be made uniformly
+small in all retained blocks by taking $\eta$
+sufficiently small and then $N$ sufficiently large.
+Indeed otherwise a sequence with $\eta\to0$ would
+contradict the theorem. The actual two-residue
+distribution differs relatively from uniform by
+$O(1/R)$, and for coprime $p,q$ the two residues
+are exactly the residue modulo $t$. Summing with
+the domination just proved and using the triangle
+inequality finishes the proof.
+\end{proof}
+\end{document}

@@ -1,6 +1,6 @@
 # Files saved on 2026-12-30 UTC
 
-The 906 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
+The 920 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
 Each directory identifies the research role. The two retrospective notes concern the previous day.
 
 ## 02:00 UTC
@@ -926,7 +926,6 @@ Each directory identifies the research role. The two retrospective notes concern
 | 17:51:22 | [`simplification/squares-grid-endpoint-full.tex`](simplification/squares-grid-endpoint-full.tex) | 4204 |
 | 17:51:31 | [`verification/308-power-return.tex`](verification/308-power-return.tex) | 5003 |
 | 17:52:52 | [`verification/309-local-dilation-audit.md`](verification/309-local-dilation-audit.md) | 5201 |
-| 17:55:54 | [`lead/ll-intro.tex`](lead/ll-intro.tex) | 4639 |
 | 17:56:36 | [`lead/ll-resample.tex`](lead/ll-resample.tex) | 4821 |
 | 17:57:00 | [`lead/ll-graph.tex`](lead/ll-graph.tex) | 2894 |
 | 17:57:21 | [`simplification/squares-grid-fermat.tex`](simplification/squares-grid-fermat.tex) | 3374 |
@@ -981,16 +980,31 @@ Each directory identifies the research role. The two retrospective notes concern
 | 18:24:28 | [`simplification/squares-grid-bilinear-incidence.tex`](simplification/squares-grid-bilinear-incidence.tex) | 4577 |
 | 18:24:52 | [`simplification/squares-grid-bilinear-phase.tex`](simplification/squares-grid-bilinear-phase.tex) | 3332 |
 | 18:25:38 | [`verification/323-empirical-law.tex`](verification/323-empirical-law.tex) | 6133 |
-| 18:26:37 | [`lead/ic-density.tex`](lead/ic-density.tex) | 9235 |
 | 18:26:43 | [`simplification/squares-grid-cycle-match.tex`](simplification/squares-grid-cycle-match.tex) | 2880 |
 | 18:26:45 | [`lead/ic-intro.tex`](lead/ic-intro.tex) | 886 |
-| 18:26:50 | [`lead/inverse-colours.py`](lead/inverse-colours.py) | 2809 |
 | 18:29:12 | [`simplification/squares-grid-cycle-project.tex`](simplification/squares-grid-cycle-project.tex) | 4785 |
 | 18:29:50 | [`simplification/squares-grid-cycle-ordinary.tex`](simplification/squares-grid-cycle-ordinary.tex) | 5595 |
-| 18:29:54 | [`lead/kb-lower.tex`](lead/kb-lower.tex) | 1919 |
 | 18:30:20 | [`simplification/README.md`](simplification/README.md) | 77826 |
-| 18:30:56 | [`lead/kb-example.tex`](lead/kb-example.tex) | 3906 |
 | 18:31:16 | [`lead/kb-dimension.tex`](lead/kb-dimension.tex) | 2415 |
-| 18:31:32 | [`lead/kb-intro.tex`](lead/kb-intro.tex) | 3742 |
-| 18:31:32 | [`lead/kb-sharp.tex`](lead/kb-sharp.tex) | 2490 |
+| 18:32:35 | [`verification/324-list-lifts.tex`](verification/324-list-lifts.tex) | 4340 |
+| 18:33:07 | [`verification/325-pair-shapes.tex`](verification/325-pair-shapes.tex) | 4904 |
+| 18:33:36 | [`verification/326-direct-formula.tex`](verification/326-direct-formula.tex) | 3533 |
+| 18:33:57 | [`simplification/squares-grid-critical-rough.tex`](simplification/squares-grid-critical-rough.tex) | 4733 |
+| 18:34:07 | [`verification/327-direct-covers.tex`](verification/327-direct-covers.tex) | 1359 |
+| 18:34:15 | [`lead/kb-poly.tex`](lead/kb-poly.tex) | 3719 |
+| 18:34:48 | [`simplification/squares-grid-critical-matrix.tex`](simplification/squares-grid-critical-matrix.tex) | 6027 |
+| 18:34:49 | [`lead/kb-example.tex`](lead/kb-example.tex) | 4087 |
+| 18:34:49 | [`lead/kb-small.tex`](lead/kb-small.tex) | 1565 |
+| 18:35:13 | [`simplification/squares-grid-critical-operator.tex`](simplification/squares-grid-critical-operator.tex) | 3615 |
+| 18:35:55 | [`simplification/squares-grid-critical-fourier.tex`](simplification/squares-grid-critical-fourier.tex) | 3849 |
+| 18:36:03 | [`lead/ll-intro.tex`](lead/ll-intro.tex) | 5246 |
+| 18:36:48 | [`verification/328-cover-audit.md`](verification/328-cover-audit.md) | 2582 |
+| 18:37:33 | [`simplification/squares-grid-critical-band.tex`](simplification/squares-grid-critical-band.tex) | 6064 |
+| 18:38:08 | [`lead/kb-sharp.tex`](lead/kb-sharp.tex) | 2793 |
+| 18:38:22 | [`lead/ic-density.tex`](lead/ic-density.tex) | 9635 |
+| 18:38:40 | [`lead/ic-profile.tex`](lead/ic-profile.tex) | 975 |
+| 18:38:41 | [`lead/inverse-colours.py`](lead/inverse-colours.py) | 3343 |
+| 18:39:00 | [`lead/kb-intro.tex`](lead/kb-intro.tex) | 3821 |
+| 18:39:00 | [`lead/kb-lower.tex`](lead/kb-lower.tex) | 1842 |
+| 18:40:31 | [`simplification/squares-grid-critical-projection.tex`](simplification/squares-grid-critical-projection.tex) | 6516 |
 

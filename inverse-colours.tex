@@ -5001,7 +5001,7 @@ projection contributes an atom of mass at least $a^2$.
 For all such systems and sets,
 \begin{equation}\label{eq:setbounds}
              J(A)\ \ge\
-       \max\left\{\frac{(3a-1)_+^2}{4},\ a^3-\frac{s(A)}2\right\}.
+       \max\left\{\frac{(3a-1)_+^2}{4},\ a^3-\frac{s(A)}{\pi}\right\}.
 \end{equation}
 The first bound is sharp at every $a$. If the spectral measure
 of $1_A$ is singular, then
@@ -5065,17 +5065,22 @@ contradicts the restriction. The absolute summability in
 The constant-line term is the integral of $\prod_i d(b_i)$.
 By Proposition~\ref{prop:independentB} and Theorem~\ref{thm:weighted}
 it equals $a\|\mathbb E(1_A\mid\mathcal F)\|_2^2$ since
-$\mathcal F\subset B$. By conditional Bessel and uniqueness of
-partners the absolute error is at most
+$\mathcal F\subset B$. Each selected phase is uniform on the
+circle in its fibre. Indeed all its nonzero integer powers are
+nonconstant lines of its torsion-free group and have mean zero.
+Thus at the first position each selected Fourier coefficient has
+modulus at most $\sin(\pi d(b_1))/\pi$. Rotate to make the
+coefficient nonnegative and maximize the integral of the cosine
+over an arc of the prescribed measure. By uniqueness of partners
+and conditional Cauchy--Schwarz the absolute error is at most
 \[
- \mathbb E_{J_*(Y)}D_0(u_1)D_0(u_2)D_0(u_3)
-       \le \frac12\int D_0^2\,d\nu\le\frac12s(A).
+ \mathbb E_{J_*(Y)}\frac{\sin(\pi d(b_1))}{\pi}D_0(u_2)D_0(u_3)
+       \le \frac{\sin(\pi a)}{\pi}\int D_0^2\,d\nu
+       \le \frac{\sin(\pi a)}{\pi}s(A).
 \]
-Here $D_0(u_1)\le1/2$ and we used Cauchy--Schwarz on the other two
-positions. In fact in the ergodic case one may replace $1/2$ by
-$\sqrt{a(1-a)}$, bounding $D_0(u_1)$ by
-$\sqrt{d(b_1)(1-d(b_1))}$ and using independence of $b_1$ from
-the other pair in $J_*(Y)$.
+Here we used independence of $b_1$ from the other pair in $J_*(Y)$,
+concavity of the sine on $[0,\pi]$ and Cauchy--Schwarz on the
+last two positions. In particular the error is at most $s(A)/\pi$.
 
 \subsection{The sharp density bound}
 For this part we need only the representation and the exclusion
@@ -5169,6 +5174,380 @@ $\mathcal F$ also disintegrates by spectral calculus. The supremum
 dominates every weighted limit. Finally the choice of inner sizes
 in Section~\ref{sec:conclusion} would give weighted limit zero if
 the ordinary lower limit vanished. This proves the remaining claim.
+
+% Verification worker. 30 December 2026, 18:33 UTC.
+% For insertion after the proof of thm:squarefactor.
+\section{A compact group formula from the finite lists}
+\label{sec:shortsplit}
+
+For each fixed weighted procedure the following gives a common
+description of all its scalar correlations. The earlier recurrence
+argument in Section~\ref{sec:reference} does not require this result.
+
+\begin{theorem}\label{thm:commonformula}
+Let $X$ be ergodic. On an ergodic extension there are independent
+coordinates $u,s$, where $u$ is a factor of law $\nu$ and $s$
+has Haar law on the compact dual $K$ of a countable rational vector
+space, with $s(T_qy)=q^2s(y)$. For every three bounded tests on $X$
+write $p_i(u,s)=\mathbb E(f_i\mid u,s)$ and
+$f_i^\circ(s)=\mathbb E(f_i\mid s)$. Then
+\begin{equation}\label{eq:commonformula}
+   \int \prod_{i=1}^3 f_i(x_i)\,dJ_*(X)
+       =\int f_1^\circ(s)p_2(u,t)p_3(u,s+t)\,ds\,dt\,d\nu(u).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Here is a direct proof starting with
+Theorem~\ref{thm:squarefactor}. We record the shapes of pairs
+of finite sets up to a common translation to obtain the necessary
+finite extensions of the base.
+
+Call a system $R$ stationary if $\mathsf C(R|\mathbf0)=R$.
+The factor $\mathsf C(R|\mathbf0)$ is stationary as
+a system in its own right. Indeed $M$ is transitive
+in a tower. Split the first test over the intermediate
+factor in \eqref{eq:M2}. Use contraction for the
+centred part and project the second test to the
+intermediate factor in the remaining term. This proves
+transitivity, hence the assertion by minimality.
+Joinings and increasing joins of stationary systems
+are stationary by functoriality. Finite extensions of
+stationary systems are stationary by \eqref{eq:module},
+using fibre indicators. Restriction to an invariant
+set of positive measure preserves stationarity as well.
+A proper factor with $M$ on the restriction would
+extend to one on the whole space by retaining the
+full complement.
+
+Write $L=\widehat{(\mathbb Q,+)}$ additively, with
+characters $e_a$, $a\in\mathbb Q$. A coordinate $Z$
+is homogeneous if $Z(T_q y)=q^2Z(y)$. On any
+probability system it then has law a mixture of
+$\delta_0$ and Haar measure, with every nontrivial
+Fourier coefficient equal to the mass at zero.
+For a quick proof, in the coefficient at $a\ne0$
+average after the changes $q=n/j!$, first in $n$
+then in $j$. At each nonzero point $z\in L$,
+if $e_{a/(j!)^2}(z)$ has infinite order use Weyl's
+quadratic equidistribution theorem. Otherwise the
+orders tend to infinity unless $z=0$, since the
+frequencies generate the rationals and a finite
+image is impossible. The squared modulus of the
+quadratic average modulo an order $d$ is at most
+$2/d$ by differencing. This proves the assertion
+by bounded convergence. On an ergodic system the
+law is pure by invariance of the zero event.
+
+In particular every homogeneous coordinate on a
+stationary system is zero. Otherwise restrict off
+zero. The Haar square action on $L$ satisfies $M$
+over the trivial factor by testing characters. For
+fixed $r'$ and first frequency nonzero, cancellation
+requires at most one value of $r$. Its maximal
+probability tends to zero since the slope determines
+$r$ injectively on the triangle. Lemma~\ref{lem:preserve}
+rules out the resulting nonconstant Haar factor.
+
+Use $Y,U,X,B$ from Theorem~\ref{thm:squarefactor}.
+Order all the lists at once over $U$ by taking an
+ergodic component of the extension by independent
+uniform orders. Pull back $Y$ relatively independently
+over $U$, and continue to call the new spaces $Y,U$.
+As in Proposition~\ref{prop:reference}, $M(Y|U)$,
+ergodicity and the conditional law of $X$ over $U$
+are preserved. Projecting a test from $X$ onto the
+factor of the new base and ordered phases gives its
+old list projection by conditional independence.
+
+Each ordered phase $\phi$ can be lifted to a coordinate
+$Z:Y\to L$ with $e_1(Z)=\phi$ and
+\begin{equation}\label{eq:shortaffine}
+          Z(T_q y)=q^2 Z(y)+c(q,u).
+\end{equation}
+Indeed, inductively use for $e_{1/j!}(Z)$ a base
+multiple of $\phi(T_{1/j!}y)^{j!}$. The power $j+1$
+of the next choice agrees with this one up to a base
+multiple by \eqref{eq:squarelist}, so choose a
+measurable root on the base to correct it.
+The character identities at the frequencies $1/j!$
+give \eqref{eq:shortaffine} for positive integer
+times by \eqref{eq:squarelist}, hence at all rational
+times by composition and inversion. The new coordinates
+belong to the list factor since the original list
+factor is invariant.
+
+Take all finite rational combinations $Z$ of the
+lifts. Their characters $e_1(Z)$ form, after removing
+duplicates up to base phases, an orthonormal basis
+over $U$ of the list factor. Indeed on $Y\times_U Y$
+the difference of the two copies of any such $Z$
+is homogeneous. This square is ergodic by $M(Y|U)$
+and Lemmas~\ref{lem:stationary}, \ref{lem:stab}.
+Thus the squared norm of the conditional mean of
+$e_1(Z)$ is zero or one. In the second case $Z$
+itself is base measurable. Apply this test to every
+difference and use character approximation.
+
+% Verification worker. 30 December 2026, 18:33 UTC.
+\par\smallskip\noindent\emph{The shape of two finite sets.}
+
+Keep a mode $Z$ for which
+\[
+          g(x,u)=\mathbb E(e_1(Z)\mid X,U)
+\]
+is nonzero in $L^2$. Only these modes contribute to
+projections of tests on $X$. We claim there is a
+finite extension $B'$ of $B$ inside $U$ and a
+decomposition
+\begin{equation}\label{eq:shortsplit}
+       Z=G+\beta(u),\qquad
+       G(T_q y)=q^2G(y)+a(q,b')
+\end{equation}
+such that the conditional law of $G$ given $x,u$
+is uniform on a finite set $A^*(x,b')$.
+
+We use two finite sets. First, the conditional law
+of $Z$ given $x,u$ is uniform on a set $A(x,u)$
+of fixed finite size. Indeed the difference of two
+conditionally independent copies is homogeneous
+and its coefficient at $1$ is $\|g\|_2^2>0$.
+Thus the mass of the atom at the realized $Z$ is
+positive with positive probability. This mass is
+invariant and therefore constant by ergodicity.
+The argument works for any ergodic system and
+conditioning factor over which the coordinate
+has an affine rule.
+
+Second, on $Y\times_U Y$, the difference $Z-Z'$
+given $x,x'$ is uniform on a set $D(x,x')$ of
+fixed finite size. In fact its conditional coefficient
+at $1$ is
+\[
+      \int g(x,u)\overline{g(x',u)}\,d\nu_b(u),
+\]
+where $\nu_b$ is the law of $U$ given $B$.
+Here $x,x'$ and $u$ are independent over $b$.
+This coefficient is nonzero in $L^2$ since for
+each $b$ it is the kernel of the operator with
+kernel $g$ times its adjoint, nonzero whenever
+that operator is nonzero. Apply the same argument
+on the ergodic relative square. In particular
+\begin{equation}\label{eq:shortD}
+       A(x,u)-A(x',u)\ \subseteq\ D(x,x')
+\end{equation}
+almost surely for these three conditionally
+independent points. The sets used here are
+measurable by conditional atom enumeration.
+
+For a finite nonempty subset $A\subset L$ let
+$m(A)$ denote its barycentre, using unique rational
+division. Record the pair
+\[
+     \mathcal S(x,x';u)=
+       \big(A(x,u)-m(A(x',u)),\
+                        A(x',u)-m(A(x',u))\big).
+\]
+This is a complete invariant of the two sets up to
+a common translation. For almost every $x,x'$
+there are boundedly many possible records as $u$
+varies over $b$, up to null sets, with a uniform
+bound. Indeed after subtracting any element of
+the second set, the first is contained in $D(x,x')$
+and the second in $D(x,x')-D(x,x')$ by
+\eqref{eq:shortD}.
+
+Given $b$ take $x,x',u,u'$ independently. Equality
+of the records for $u,u'$ is invariant, since
+under transport both records are multiplied by
+$q^2$. It therefore depends only on $u,u'$.
+Indeed $M(X\times_B X|B)$ by Lemma~\ref{lem:stab},
+so its independent extension over the pair $u,u'$
+has $M$ over that pair by the same product-test
+argument. Apply Lemma~\ref{lem:stationary}.
+
+Consequently two sections $(x,x')\mapsto\mathcal S(x,x';u)$
+and $(x,x')\mapsto\mathcal S(x,x';u')$ almost surely
+agree almost everywhere or differ almost everywhere.
+Their distribution over $b$ has uniformly finite
+support. Otherwise one could sample more distinct
+sections than the uniform bound on records, giving
+that many distinct values at almost every $x,x'$.
+Adjoin the section as a finite record $b'$ over
+$b$. It is measurable, for example by the joint
+law of $x,x'$ and the record given $u$, and the
+transformation rule makes this a factor.
+
+Within this finite record the sets $A(x,u)$ and
+$A(x,u')$ are translates of each other by a difference
+independent of $x$. Indeed their barycentre
+difference is the same at independent $x,x'$, by
+the common-translation test. Conditioning two copies
+to have the same record is legitimate since it
+takes finitely many values at each $b$. Choose
+one reference $u_0$ per record valid almost surely,
+by realizing the conditional distribution with
+a uniform real variable and fixing it by Fubini.
+Thus
+\[
+           A(x,u)=A^*(x,b')+\beta(u),\qquad
+                  A^*(x,b')=A(x,u_0).
+\]
+The translation is measurable by integrating the
+point mass at the barycentre difference over $x$.
+Set $G=Z-\beta(u)$. Its translation term in
+\eqref{eq:shortaffine} after this change depends
+only on $u$. It is also the difference of the
+transported and $q^2$-scaled barycentres of $A^*$,
+hence measurable in $x,b'$. Conditional independence
+over $B'$ proves \eqref{eq:shortsplit}.
+
+Let $R=\mathsf C(U|\mathbf0)$. This stationary
+factor contains $B$ by functoriality and every
+such $B'$ by finite extension. For any bounded
+$f$ on $X$ the projection associated to this mode
+is
+\[
+     \mathbb E(f\overline{e_1(Z)}\mid U)e_1(Z)
+       =\mathbb E(f\overline{e_1(G)}\mid U)e_1(G).
+\]
+The coefficient on the right belongs to $B'$
+by the uniform conditional law on $A^*(x,b')$.
+Thus the projection onto the list factor belongs
+to the factor generated over $R$ by the countable
+family of $G$. This smaller factor is contained
+in the list factor, so gives exactly the same
+projection for every test on $X$.
+
+% Verification worker. 30 December 2026, 18:34 UTC.
+\par\smallskip\noindent\emph{The resulting formula.}
+
+For any finite rational combination $H$ of the
+$G$, the difference on $Y\times_U Y$ is again
+homogeneous. Hence either $H$ is $U$-measurable
+or its law given $U$ is Haar, by testing every
+nonzero frequency. In the first case $H$ already
+belongs to $R$. Indeed, given $R$ and $x$, the
+value of $H$ lies in a finite set of bounded size
+by \eqref{eq:shortsplit}. The conditional law
+given $R,x$ equals that given $R$, since $H$
+belongs to $U$ and $x$ is independent of $U$
+over $R$. Thus $H$ generates a finite extension
+of $R$ in $U$, contained in $R$ by stationarity
+and functoriality.
+
+Use the rational vector space of these combinations
+modulo $R$-measurable ones, and choose a linear
+section $v\mapsto H_v$. The joint law over $R$
+of the $H_v$ on a basis is product Haar by the
+preceding dichotomy and Fourier uniqueness.
+Each transforms by an affine rule with translation
+$a_v(q,r)$ linear in $v$. In a weighted triple the
+only possibly contributing frequency tuples are
+$(v,v,-v)$, since integration on the starting
+fibre requires $\sum_i P_i^2v_i=0$. For every
+other tuple this holds only at finitely many
+slopes, negligible by fixed-grid comparison.
+This also holds conditionally on the three
+$R$-points, by testing products of base functions.
+
+Suppose the coefficient of $(v,v,-v)$ given these
+three base points is nonzero on a set of positive
+probability. Then
+$H_v(y_1)+H_v(y_2)-H_v(y_3)$ has a conditional
+atom with positive probability by the homogeneous
+difference calculation. Take the barycentre of
+all atoms of maximal mass. This gives, on an
+invariant domain of positive probability, a function
+$D$ of $r=r_1$ and $w=(r_2,r_3)$ satisfying
+\[
+ D(T_qr,T_qw)=q^2D(r,w)+a_v(q,r)+a_v(q,r_2)-a_v(q,r_3).
+\]
+The law of $r,w$ is a product by stationarity and
+Proposition~\ref{prop:independentB}. Hence by
+recurrence there is a power $e>1$ of $2$ such
+that the domain overlaps its translate by
+$(T_e,\mathrm{id})$ in positive measure. On that
+overlap put
+\[
+       A(r,w)=\frac{D(T_er,w)-D(r,w)-a_v(e,r)}{e^2-1}.
+\]
+Commutativity and the affine cocycle identity give
+$A(T_qr,T_qw)=q^2A(r,w)+a_v(q,r)$.
+The difference for two independent $w,w'$,
+extended by zero where either is undefined,
+is homogeneous on a joining of stationary systems,
+hence zero. Thus $A$ is a function $A_v(r)$
+there. The set of $r$ with positive conditional
+domain has full measure by ergodicity, so
+$H_v-A_v$ is homogeneous. This correction is
+unique by homogeneous vanishing on $R$.
+
+The modes admitting such a correction form a
+rational subspace $V_0$ and the corrections are
+linear by uniqueness. They give a Haar coordinate
+$s$ in $K=\widehat{V_0}$ with
+$s(T_qy)=q^2s(y)$. Its triple law is $(s,t,s+t)$
+for independent Haar $s,t$, independently of
+the three base points, by the same frequency
+calculation. All other modes give zero, so
+projection onto $R,s$ suffices by approximation.
+Finally in the base triple the first point is
+independent of the other two, which are independent
+copies conditionally on $\mathcal F(R)$ by
+Theorem~\ref{thm:weighted}. With $u$ this last
+coordinate and
+\[
+       p_i(u,s)=\mathbb E(f_i\mid u,s),\qquad
+       f_i^\circ(s)=\mathbb E(f_i\mid s),
+\]
+the weighted integral on $X$ therefore equals
+\[
+           \int f_1^\circ(s)\,p_2(u,t)\,p_3(u,s+t)
+                              \,ds\,dt\,d\nu(u).
+\]
+Here $\nu$ is the law of $u$. The same extension
+and coordinates work for all bounded inputs on
+the original ergodic system.
+
+\end{proof}
+
+% Verification worker. 30 December 2026, 18:34 UTC.
+\begin{corollary}\label{cor:shortcover}
+For an ergodic action and measurable sets $E_1,\ldots,E_k$
+of positive measures $a_i$, let $J(E_i)$ denote the
+weighted triple probability and $d$ the measure missed
+by their union. Then
+\[
+            d+\sum_i \frac{J(E_i)}{a_i}
+                            \ \ge\ \prod_i a_i .
+\]
+In particular if $k$ translates of one set $E$ of
+measure $a$ cover almost surely, then
+$J(E)\ge a^{k+1}/k$. The last bound holds without
+ergodicity as well.
+\end{corollary}
+\begin{proof}
+Use the common group formula just proved with the
+indicator of each $E_i$, writing $p_i(u,t)$ for
+its conditional probability. On $K$ put
+\[
+ W_i(s)=a_i^{-1}\int p_i(u,t)p_i(u,t+s)\,dt\,d\nu(u).
+\]
+These functions take values in $[0,1]$ and have
+nonnegative summable Fourier coefficients by
+Parseval. The constant terms are at least $a_i$ by
+Jensen. Thus the integral of their product is at
+least $\prod_i a_i$. On the lift of $E_i$ the
+integral of the product is at most the integral
+there of $W_i$, which is $J(E_i)/a_i$. This proves
+the first claim. For translates use invariance
+and commutation. For arbitrary systems use the
+standard factor generated by the translates,
+ergodic decomposition, successive lower limits
+as in Section~\ref{sec:setbounds}, and convexity
+of $a^{k+1}$.
+\end{proof}
 
 \addcontentsline{toc}{section}{References}
 \begin{thebibliography}{99}

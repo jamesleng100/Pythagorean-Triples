@@ -1,0 +1,93 @@
+\section{A polynomial bound above one sixth}
+
+\begin{theorem}\label{thm:kbpoly}
+For every $a_0>1/6$ there are $c>0$ and $C<\infty$ depending
+only on $a_0$ such that the cover by $q_j=j$, $1\le j\le k$,
+and $a\ge a_0$ imply $J(A)\ge c k^{-C}$.
+\end{theorem}
+
+\begin{proof}
+Take an ergodic system first. Use the profiles of Section 2.
+For every $\rho>0$, if $J(A)$ is sufficiently small in terms
+of $\rho$, we claim that for some finite set of characters
+$\Lambda$ of $K$ and some $r>0$,
+\begin{equation}\label{eq:kbbohr}
+ \gamma(s)\ge 2a-\tfrac13-\rho
+ \quad\text{if }\max_{\lambda\in\Lambda}\|\lambda(s)\|_\T\le r,
+             \qquad |\Lambda|+1/r\ll_\rho 1 .
+\end{equation}
+We use the continuous version of $\gamma$ throughout.
+
+Choose a small $\delta>0$ to be specified in terms of $\rho$.
+Let $\Lambda=\{\lambda:|\widehat f(\lambda)|\ge\delta\}$,
+of size $m\le\delta^{-2}$. For $0<t<1/2$ put
+$B_t=\{s:\max_{\lambda\in\Lambda}\|\lambda(s)\|_\T\le t\}$.
+We have $|B_t|\ge(t/2)^m$. Partition each circle into at most
+$2/t$ intervals of length at most $t$. The probability that two
+independent Haar points have all coordinates in the same boxes
+is at least $(t/2)^m$ and their difference lies in $B_t$.
+Set
+\[
+ \beta(s)=c_\delta\left(1-\delta^{-1}
+            \max_{\lambda\in\Lambda}\|\lambda(s)\|_\T\right)_+ ,
+                \qquad \int\beta=1 ,
+\]
+taking the empty maximum to be zero. Evaluation on $B_{\delta/2}$
+bounds $c_\delta$ in terms of $\delta$. Write $G_u=g_u*\beta$,
+$F=f*\beta=\int G_u\,d\nu$. We have
+\begin{equation}\label{eq:kbsm}
+ \int F(s)G_u(t)G_u(t+s)\,ds\,dt\,d\nu(u)
+                                  \le J(A)+O(\delta).
+\end{equation}
+Indeed each Fourier summand of $\int f\gamma$ is multiplied
+by $\widehat\beta(\lambda)|\widehat\beta(\lambda)|^2$. This is
+$1+O(\delta)$ for $\lambda\in\Lambda$. Off $\Lambda$ use the
+bound $\delta$ for $|\widehat f|$ and
+$\sum\widehat\gamma\le1$.
+
+Let $0<\tau<1$ and put $H_u=\{G_u\ge\tau\}$.
+For any $\eta>0$ the average measure of $H_u\cap\{F<\eta\}$
+is at most $\eta/\tau$. Hence the average of
+\[
+         \int\one_{H_u}(s)\one_{H_u}(t)\one_{H_u}(s+t)\,ds\,dt
+\]
+is at most $\eta/\tau+(J(A)+O(\delta))/(\eta\tau^2)$ by
+\eqref{eq:kbsm}. On a compact connected abelian group this
+integral is at least $(3|H_u|-1)_+^2/4$. Indeed apply
+\href{https://arxiv.org/pdf/1808.08368\#page=5}{Christ and
+Iliopoulou, Theorem 1.5} with two copies of $\one_{H_u}$ and
+its complement and subtract from $|H_u|^2$. On the circle
+the centered intervals for this upper estimate leave exactly
+the two triangles of total area $(3|H_u|-1)_+^2/4$ in the
+lower estimate. Thus for fixed $\tau$ we can ensure
+$\int |H_u|\,d\nu\le1/3+\rho/3$ by first taking $\eta$ small,
+then $\delta$ and $J(A)$ small enough.
+
+Take $\tau\le\rho/6$. For $s\in B_r$ with $r>0$ sufficiently
+small in terms of $\rho$, we have uniformly
+$|G_u(t+s)-G_u(t)|\le\rho/3$ since
+$\|\beta(\cdot+s)-\beta\|_1\le c_\delta r/\delta$.
+Using $xy\ge x+y-1$ for $x,y\in[0,1]$ and convolving in $t$
+gives
+\[
+ \begin{split}
+ \gamma(s)&\ge
+     \int\!\!\int_{H_u}(G_u(t)+G_u(t+s)-1)\,dt\,d\nu(u)\\
+          &\ge 2a-2\tau-\int |H_u|\,d\nu-\rho/3 .
+ \end{split}
+\]
+This proves \eqref{eq:kbbohr}.
+
+Choose $\rho=a_0-1/6$. If $a\ge a_0$ the lower bound in
+\eqref{eq:kbbohr} is at least $\rho$. For $s\in B_{r/k^2}$
+it holds at all $j^2s$, $1\le j\le k$. The cover gives
+\[
+       kJ(A)\ge \rho\int_{B_{r/k^2}}\sum_{j=1}^k f(j^2s)\,ds
+                       \ge \rho (r/(2k^2))^m.
+\]
+The alternative where $J(A)$ is bounded below already suffices.
+For general systems use the ergodic bound at threshold
+$(a_0+1/6)/2$ on the components meeting that threshold. Their
+total mass is bounded below in terms of $a_0$.
+\end{proof}
+

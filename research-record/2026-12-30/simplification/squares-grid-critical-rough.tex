@@ -1,0 +1,116 @@
+% Simplification worker, 2026-12-30 18:33 UTC.
+\section{Composite moduli and separated vertices}
+
+The relevant moduli can include a product of all but
+one of the selected primes. We spell out the minor
+adjustments this requires.
+
+\begin{lemma}\label{lem:gridrough}
+Fix $\kappa>0$. In Theorems~\ref{thm:gridcritical}
+and~\ref{thm:gridcriticalordinary} one can replace
+the primes throughout by integers with no prime
+factor smaller than the corresponding scale raised
+to the power $\kappa$. Keep the class and mass bounds
+of the theorems. In the second theorem omit tuples
+which are not pairwise coprime, of probability $o(1)$.
+\end{lemma}
+
+\begin{proof}
+The auxiliary primes $d$ in Section 21 remain prime,
+as do the enlarged lengths used to embed the two
+intervals in cyclic groups. In the sieve on the
+second coordinate use only sieving primes below
+$S^{\kappa/2}$, shortening the level by a fixed
+power if necessary. The same argument applies
+to the two-prime sieve of \eqref{eq:gridpaird}.
+All bounds change by fixed factors, since the
+sieving levels remain fixed powers of the scale.
+For the uses of Brun--Titchmarsh in
+\eqref{eq:gridcriticalrec} and Section 24 use the
+same upper-bound sieve with one forbidden residue,
+on the progression restricted modulo $Rk$ for
+$k$ at most a fixed power of the logarithm.
+Omitting the primes dividing $Rk$ costs at most
+$Rk/\varphi(Rk)$, so an index class modulo $k$
+has probability $O(1/\varphi(k))$. An interval
+of fixed relative length $\delta>0$ has probability
+$O(\delta)$ for all sufficiently large scales, with
+constant independent of $\delta$.
+
+The probability of a shared divisor at two vertices
+is $o(1)$. Indeed after fixing one modulus it has
+boundedly many prime factors, all of size at least
+a fixed power of the larger scale. Counting multiples
+in the other range and applying its point-mass bound
+suffices. On the coprime tuples every modular inverse
+used in Sections 25--28 exists. The Fourier sums
+and the permutations of the residues used there work
+in exactly the same way on these cyclic groups.
+This proves the extension.
+\end{proof}
+
+\begin{lemma}\label{lem:gridvertex}
+Assume the hypotheses of Theorem~\ref{thm:gridcriticalordinary},
+with the extension of Lemma~\ref{lem:gridrough}.
+At each vertex, say $s$, take a one-bounded function
+$f_s$ on $\Z/s\Z$ which can depend arbitrarily on
+$s,p,r$ but is independent of $q$. If
+\[
+                  \E_{p,r,s}\sup_{\lambda\bmod s}
+                             |\widehat f_s(\lambda)|=o(1),
+\]
+then
+\[
+           \E_{p,q,r,s}\left|\E_m
+                    f_p(m)f_q(m)f_r(m)f_s(m)\right|=o(1).
+\]
+The assertion is symmetric in the four vertices.
+\end{lemma}
+
+\begin{proof}
+Use the translation to $m+px+ry$ as in Section 22.
+For any fixed sufficiently small translation scale,
+the two integer ranges for $x,y$ have lengths
+comparable to $RS$. The endpoint cost is bounded by
+a constant times that scale. The factors $f_p,f_r$
+use $y,x$ respectively, and $f_q$ uses only the two
+residues modulo $q$. Thus it suffices by
+Theorem~\ref{thm:gridcritical} to show
+\eqref{eq:gridcritical} for the matrix
+$f_s(m+px+ry)$ in probability over $p,r,s,m$.
+Use $x=su+Rd$, $y=sv+Rl$ as before. At fixed $u,v$
+the alternating phase $e(\theta(dv-lu))$ is a
+product of coordinate factors, while $f_s$ uses
+$m+Rp d+Rr l$ modulo $s$. Each range of $d,l$
+is an interval of length comparable to $S$, so
+after reducing modulo $s$ their individual point
+masses are $O(1/s)$. The convolution matrix has
+operator norm $\sup|\widehat f_s|$ for uniform
+residues, since $Rp,Rr$ are invertible. This bounds
+the required averages by a constant times that
+supremum, independently of $\theta,u,v$. Send the
+translation scale to zero to conclude.
+\end{proof}
+
+In particular, if the last sampled mean stays
+bounded below in mean absolute value, a positive
+proportion of quadruples have some frequencies with
+\begin{equation}\label{eq:gridvertexarc}
+     \left\|\sum_{i=p,q,r,s}\lambda_i/i\right\|_{\T}\ll1/M,
+          \qquad |\widehat f_i(\lambda_i)|\gg1
+                                \quad(i=p,q,r,s).
+\end{equation}
+Indeed by the normalized convolution with a Bohr set
+in Section 9 we can assume all four Fourier $\ell^1$
+norms are bounded, to any fixed accuracy. Keep a
+sufficiently large fixed multiple of the arc $1/M$,
+using the geometric sum bound. At fixed frequencies
+in three positions the arc determines at most one
+frequency in the fourth, since $i/M=o(1)$. Thus
+frequencies with small individual coefficients
+contribute little, and the convolution never enlarges
+a coefficient. The conclusion holds also for a
+restriction to any set of quadruples carrying a
+fixed positive contribution, by the same argument
+with a mask on the four moduli.
+

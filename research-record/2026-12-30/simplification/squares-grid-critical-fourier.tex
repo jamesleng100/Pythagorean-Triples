@@ -1,0 +1,100 @@
+% Simplification worker, 2026-12-30 18:35 UTC.
+\section{One-position Fourier transfer with an arbitrary moving frequency}
+
+Take $q$ of size $S$ as in Theorem~\ref{thm:gridcritical}
+with the extension of Lemma~\ref{lem:gridrough}.
+Let $m$ be uniform on an integer interval of length
+$M\asymp RS$. The following comparison allows
+arbitrary moving frequencies even on the short grids.
+
+\begin{theorem}\label{thm:gridfouriercritical}
+For uniformly bounded $F(m)$ with
+$\sup_{\alpha\in\T}|\E_m F(m)e(\alpha m)|=o(1)$,
+\[
+      \E_{q,a\bmod q}\sup_{\theta\in\T}
+        \left|\E_m\big(F(m)e(\theta m)\mid m=a\bmod q\big)\right|
+                                                              =o(1).
+\]
+\end{theorem}
+
+\begin{proof}
+Translate the interval to $[0,M)$ and extend by zero.
+Use the matrix $F(x+y)$ for $x\in[0,\epsilon M)$,
+$y\in[0,M)$ and fixed small $\epsilon>0$.
+At fixed residues of $x,y$ modulo $q$, test by
+$e(\theta x)e(\theta y)$ with $\theta$ chosen
+for their sum residue. The mean differs from the
+one-position conditional coefficient by
+$O(\epsilon)+o(1)$, by shifting the interval of $y$
+at fixed $x$. Thus if the assertion fails, choose
+$\epsilon$ sufficiently small and apply
+Theorem~\ref{thm:gridcritical}. Its necessary
+alternating test gives
+\begin{equation}\label{eq:gridtwistedconvolution}
+ \left|\E_{X,Y}U(X)V(Y)G(X+Y)e(B(X,Y))\right|\gg1,
+\end{equation}
+where $X=(u,a),Y=(v,b)$ are the digit pairs,
+$G(u,a)=F(cu+Ra)$ and
+$B(X,Y)=\theta(av-bu)$ for some $\theta$.
+All weights are one-bounded after normalization.
+We use zero extensions of $U,V$ from the allowed
+digits and average over full integer boxes of sides
+comparable to $R,S$ containing their supports.
+
+Here the alternating form must be negligible modulo
+a bounded denominator at its natural scale. Indeed
+apply Cauchy--Schwarz in $X$ to remove $U$, extend
+the nonnegative second moment over $X$ to include
+all differences $Z-Y$ in the relevant boxes, and
+set $Z=X+Y$, $H=Y'-Y$. We may cut $G$ to the sum
+of the original boxes before making the extension.
+The resulting expression is a sum over $H$ of
+products of two twisted autocorrelations, because
+\[
+           B(X,Y)-B(X,Y+H)=B(Y,H)-B(Z,H).
+\]
+The boxes can all be enlarged by fixed factors with
+zero extensions and all normalization factors are
+bounded. Bounding the $G$ autocorrelation trivially
+and applying Cauchy--Schwarz in $H$ gives
+\[
+ \left|\E_{Y,H,K} V(Y)\overline{V(Y+H)V(Y+K)}
+                        V(Y+H+K)e(-B(K,H))\right|\gg1 .
+\]
+This average can be taken over a containing product
+box enlarged by another fixed factor, using the
+four supports of $V$.
+
+Average the last expression over translations
+\[
+          (Y,H,K)\longmapsto(Y+t,H+w-t,K-w-t)
+\]
+with $w,t$ independent in boxes of sides $R,S$.
+There is no endpoint error if the containing box
+was taken large enough, since the integrand has
+bounded support. The first and last $V$ factors
+are independent of $w$, the middle two independent
+of $t$. The box inequality now gives a large box
+average for $e(-B(K-w-t,H+w-t))$ in $w,t$.
+The mixed difference is, up to sign,
+$2B(w-w',t-t')$, independent of $Y,H,K$.
+By \GT, Proposition 2.2, we obtain a bounded
+positive integer $l$ with
+\[
+                            \|l\theta\|_{\T}\ll 1/(RS).
+\]
+
+The alternating phase in \eqref{eq:gridtwistedconvolution}
+is therefore uniformly approximable by a bounded
+sum of products of bounded functions of the two
+digit pairs. For the rational part split into
+classes modulo $l$ and for the small remainder
+approximate on the normalized boxes by polynomials.
+Returning to the original integer intervals gives
+a positive ordinary cut norm for $F(x+y)$.
+By Fourier expansion on a cyclic group of size
+$4M$ and zero extension, this norm is
+$O_\epsilon(\sup_\alpha|\E_m F(m)e(\alpha m)|)$.
+This contradiction proves the theorem.
+\end{proof}
+\end{document}

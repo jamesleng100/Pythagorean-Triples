@@ -1,0 +1,172 @@
+% Simplification worker, 2026-12-30 18:38 UTC.
+\section{Scalar frequencies remaining after the full replacement}
+
+We refine Theorem~\ref{thm:gridcriticalband}. The
+coefficients of the individual linear phases in
+\eqref{eq:gridcriticalband} can be arbitrary. We
+will show that to survive conditioning they must
+satisfy a simultaneous arithmetic condition.
+
+Fix blocks $D(p_i)$ at every position, with dyadic
+scales $P_i$ and prescribed reduced classes $c_i$.
+Assume $\prod_i P_i\asymp X$. First take the primes
+independently with point masses bounded by
+$C\varphi(R)(\log N)/P_i$, allowing a change of
+the fixed constant.
+
+\begin{lemma}\label{lem:gridproductrec}
+For $\delta\in\T$ suppose
+$\|t\delta\|_{\T}\le C/R$ on a fixed positive
+probability of tuples. Then $\delta$ lies in one
+of boundedly many arcs of length $O(1/M)$, where
+the list of arcs is determined by the block data,
+the fixed bounds and the probability lower bound.
+\end{lemma}
+
+\begin{proof}
+Fix all but $p_1$ retaining a fixed positive
+conditional probability, and apply
+\eqref{eq:gridcriticalrec} in the progression
+index of $p_1$. Thus for some bounded positive
+integer $d$,
+\[
+              \|d R p_2\cdots p_\ell\delta\|_{\T}
+                                                      \ll 1/P_1
+\]
+on a positive proportion of the remaining tuples,
+by pigeonholing $d$. At this stage one can remove
+the remaining primes successively without losing
+a further factor of $R$. Indeed on any fixed
+positive probability of $p_i$, a bound
+$\|p_i x\|_{\T}\le C_1/Y$ with $Y\ge N^\alpha$
+gives $\|x\|_{\T}\ll1/(Y P_i)$. This follows
+directly from \eqref{eq:gridrecout} with
+$L=YP_i$ and a fixed $D$, since the point-mass
+bound gives $P_i^{1-o(1)}$ tested primes. Apply
+this observation conditionally, keeping a positive
+probability at each step.
+
+We have proved $\|dR\delta\|_{\T}\ll1/X$. If
+$h$ is the corresponding nearest integer for a
+real lift of $\delta$, using one successful tuple
+gives
+\[
+          \left\|\frac{h\prod_i c_i}{R}\right\|_{\T}\ll1/R .
+\]
+There are boundedly many such $h$ modulo $R$
+and therefore modulo $dR$. The arcs of radius
+$O(1/M)$ about $h/(dR)$ suffice.
+\end{proof}
+
+\begin{lemma}\label{lem:gridproductprojection}
+Let $F$ be a scalar function on the row interval
+with
+\[
+    \|F\|_{L^2(m)}\le1,\qquad
+    \sup_{\xi\in\T}|\E_m F(m)e(\xi m)|=o(1).
+\]
+Then for arbitrary frequencies $\lambda_{\mathbf p}$
+depending on the tuple,
+\[
+       \E_{\mathbf p,a\bmod t}
+          \left|\E_m\big(F(m)e(\lambda_{\mathbf p}m)
+                                         \mid m=a\bmod t\big)\right|^2
+                                                       =o(1).
+\]
+\end{lemma}
+
+\begin{proof}
+Write $\widehat F(\xi)=\E_m F(m)e(\xi m)$.
+On partitioning the circle into $M$ equal arcs,
+put at each midpoint mass the supremum of
+$|\widehat F|^2$ on its arc. The resulting measure
+$\nu$ has bounded mass by the derivative estimate
+of Section 11, after translation of the row interval,
+and maximal point mass $o(1)$. By Parseval and the
+uniform relative $O(1/R)$ discrepancy of residue
+weights, the quantity to bound is at most
+\[
+          (1+o(1))\E_{\mathbf p}
+              \sum_{k\bmod t}|\widehat F(\lambda_{\mathbf p}-k/t)|^2 .
+\]
+At most one point of this grid occurs per arc.
+Thus failure would give a fixed positive lower
+bound on the mean $\nu$ mass of the corresponding
+midpoints. Squaring this mass and averaging, there
+would be a set of pairs $(x,y)$ of fixed positive
+$\nu\times\nu$ mass for which
+$\|t(x-y)\|_{\T}\ll1/R$ with probability bounded
+below. Lemma~\ref{lem:gridproductrec} makes this
+impossible, since for each $x$ only boundedly many
+midpoints $y$ are allowed. This proves the lemma.
+\end{proof}
+
+\begin{corollary}\label{cor:gridproductprojection}
+For every fixed accuracy, in the setting of
+Theorem~\ref{thm:gridcriticalband} with $f$ now
+fixed, the full conditional tensor mean has a
+bounded-sum approximation in root mean square by
+terms
+\begin{equation}\label{eq:gridproductatom}
+        z_{\mathbf p}\,e_t(k_{\mathbf p}a)
+           \bigotimes_{i=1}^{\ell}U_{i,p_i}(a\bmod p_i).
+\end{equation}
+Here all vectors and masks are bounded, and on
+each list of blocks $D(p_i)$ one has, on the
+support of the corresponding mask,
+\begin{equation}\label{eq:gridproductphase}
+ k_{\mathbf p}\in\Z,\qquad
+   \left| t\left(\gamma+\sum_i\alpha_{i,p_i}\right)
+                                        -k_{\mathbf p}\right|\le C/R .
+\end{equation}
+The real $\gamma$ may depend on that list, while
+the individual frequencies and vectors depend on
+their own prime only.
+\end{corollary}
+
+\begin{proof}
+Apply Theorem~\ref{thm:gridcriticalband} and expand
+the predictors. To a fixed term and fixed block list
+associate $F=f\prod_i f_{i,D(p_i),j_i}$, a one-bounded
+function common to the whole list.
+
+The actual weights on each list are dominated by
+the product of the indicated prime measures, without
+normalization, times $O((\varphi(R)\log N)^{1-\ell})$.
+There are $O((\varphi(R)\log N)^{\ell-1})$ lists
+because the last prime class is determined and its
+scale has boundedly many choices. Each prime measure
+has bounded mass. As in Section 32 discard lists
+with any very small individual mass, at arbitrarily
+small total cost, then use normalized independent
+measures.
+
+Subtract successively a character times its Fourier
+coefficient whenever the current Fourier supremum of
+$F$ exceeds $\eta$. There are at most $1/\eta^2$
+steps by energy decrease, all coefficients have
+modulus at most one and the remainder has $L^2$
+norm at most one. The remainder after multiplication
+by $e((\sum_i\alpha_{i,p_i})m)$ and conditioning
+is small by Lemma~\ref{lem:gridproductprojection},
+taking $\eta$ sufficiently small and then $N$
+large. For each retained character $e(\gamma m)$,
+the conditional mean is a geometric sum of length
+comparable to $R$. Off \eqref{eq:gridproductphase}
+it is $O(1/C)$, taking $k_{\mathbf p}$ the nearest
+integer. On that set extract $e_t(k_{\mathbf p}a)$.
+The remaining exponential has frequency at most
+$C/(Rt)$. Its conditional mean differs from its
+unconditional mean by $O_C(1/R)$ by comparing
+the two meshes throughout the row interval.
+Absorb the latter mean into $z_{\mathbf p}$.
+
+All list-wise bounds are uniform, so the original
+domination and the triangle inequality give the
+required accuracy. The list-dependent characters
+use only the mask and frequency in
+\eqref{eq:gridproductatom}, padding by zero terms
+where needed. This proves the stated dependence
+of the other parameters.
+\end{proof}
+\end{document}

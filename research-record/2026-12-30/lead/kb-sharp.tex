@@ -1,22 +1,33 @@
 \section{Initial translates at the threshold}
 
-In the ergodic case there exist $\epsilon_0,c_0>0$ such that
-if $|a-1/3|<\epsilon_0$ and $J(A)<c_0$, some nonzero character
-$\phi:K\to\T=\R/\Z$ satisfies
+First take an ergodic action with $8/25\le a\le1/2$.
+Suppose $J(A)<10^{-4}$. Put $b=\widehat\gamma(0)\ge a^2$.
+Since $\sum_\lambda\widehat\gamma(\lambda)=\gamma(0)\le a$,
+some nonzero character $\phi$ satisfies
+\[
+       |\widehat f(\phi)|\ge-\Re\widehat f(\phi)
+       \ge\frac{ab-J(A)}{a-b}
+       \ge\frac{a^3-10^{-4}}{a(1-a)}>0.149 .
+\]
+Indeed $b=a$ is impossible, and the Fourier coefficients of
+$f$ tend to zero outside finite sets. For any $s$, put
+$h(t)=f(t)+f(t+s)$ and $e_s=\int(h-1)_+$. We have
+$e_s\le\gamma(s)$ since $g_u(t)g_u(t+s)\ge g_u(t)+g_u(t+s)-1$
+and the product is nonnegative. Clip $h$ at one. A function with
+values in $[0,1]$ and mean $v$ has Fourier coefficient at $\phi$
+of modulus at most $\sin(\pi v)/\pi$. This follows by taking
+the real part after a rotation and maximizing against the cosine
+on the circle, where $\phi$ has uniform law. Thus
+\[
+ 2|\cos(\pi\phi(s))|\,|\widehat f(\phi)|
+      \le \sin(\pi(2a-e_s))/\pi+e_s
+      \le \sin(2\pi a)/\pi+2\gamma(s).
+\]
+Since $\sin(16\pi/25)/\pi<0.29$, we obtain
 \begin{equation}\label{eq:kblarge}
-             \gamma(s)\ge 1/10
-                  \qquad\text{for a.e. }\|\phi(s)\|_{\T}\le 1/8 .
+           \gamma(s)\ge 1/500
+                   \qquad (\|\phi(s)\|_\T\le 1/32).
 \end{equation}
-Indeed the threshold stability argument in \nb, Section 43,
-in the paragraph on vanishing error, shows that along any sequence
-$a\to1/3$, $J(A)\to0$ the function $f$ is at distance $o(1)$
-in $L^1$ from $h=\one_{(1/3,2/3)}\circ\phi$ for a suitable
-nonzero $\phi$. This is the step before descent there, using
-\href{https://arxiv.org/pdf/1711.04337}{Tao's inverse theorem for
-Kneser's inequality, Theorem 1.5}. Since $h$ is an indicator,
-$\int\|g_u-h\|_1\,d\nu=\|f-h\|_1$. Thus $\gamma$ differs uniformly,
-up to null sets, from $(1/3-\|\phi(s)\|_{\T})_+$ by at most
-$2\|f-h\|_1$. This proves \eqref{eq:kblarge}.
 
 The map $s\mapsto w_s$ with $w_s(r)=\phi(rs)$ for $r\in\Q$
 takes Haar probability to Haar probability on $L$. Indeed its
@@ -28,11 +39,11 @@ $t\in[-1/2,1/2)$ and $b\in\widehat\Z$ by
 The coordinates are independent uniform, as follows by testing
 each $1/l$. Consider the set $B$ of $s$ with
 \[
-          \frac1{12k^2}<t<\frac1{8k^2},
+          \frac1{64k^2}<t<\frac1{32k^2},
                \qquad b_p\notin p^2\Z_p\quad\text{for every prime }p,
 \]
 where in the second condition $b_p$ denotes the full $p$-adic
-component. Its probability is $(24k^2)^{-1}\prod_p(1-p^{-2})$.
+component. Its probability is $(64k^2)^{-1}\prod_p(1-p^{-2})$.
 The sets $j^2 B$, $1\le j\le k$, are disjoint. Indeed on $B$ there
 is no carry when multiplying $t$ by $j^2$, so the finite component
 becomes $j^2 b$. Its valuation at every prime determines
@@ -40,14 +51,17 @@ $v_p(j)$ by division by two and rounding down.
 
 Now use \eqref{eq:kblarge} on each of these disjoint images. Then
 \[
-      J(A)\ \ge\ \frac1{10}\int_B \sum_{j=1}^k f(j^2s)\,ds
-                       \ \ge\ \frac1{240k^2}\prod_p(1-p^{-2}).
+      J(A)\ \ge\ \frac1{500}\int_B \sum_{j=1}^k f(j^2s)\,ds
+                       \ \ge\ \frac1{32000k^2}\prod_p(1-p^{-2}).
 \]
-If $J(A)\ge c_0$ the assertion already holds with a smaller
-constant, and if $a\ge1/3+\epsilon_0$ use the density bound.
-Thus there is an absolute lower bound of order $k^{-2}$
-on each ergodic component with measure of $A$ at least
-$1/3-\epsilon_0/2$. When $a\ge1/3-\epsilon_0/4$, the fraction
-of such components is bounded below by a positive absolute
-constant. Integration proves part 2. The same proof applies to
-any sublist of $\{1,\ldots,k\}$.
+The same lower bound is immediate if $J(A)\ge10^{-4}$ or
+$a>1/2$ by the density bound in the latter case. For a general
+system the components with density at least $8/25$ have total
+measure at least $(a-8/25)_+/(1-8/25)$. Since
+$\prod_p(1-p^{-2})=6/\pi^2$, this gives
+\[
+             J(A)\ge\frac{6}{32000\pi^2 k^2}
+                       \frac{(a-8/25)_+}{1-8/25}.
+\]
+In particular at $a=1/3$ the bound is $1/(272000\pi^2 k^2)$.
+The same proof works for any sublist of $\{1,\ldots,k\}$.

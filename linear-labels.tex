@@ -51,7 +51,11 @@ system. In particular the relation cannot involve a
 nonzero class transforming by a rational power of
 weight other than zero or one. We separate the small
 prime factors of one input, and use an additive
-graph on a one-dimensional interval.
+graph on a one-dimensional interval. As an application
+we identify exactly when the limiting sum phase at
+$(m-n)/(m+n)$ has a local lift. On classes with
+positive empirical mass the complementary conditional
+law is Haar.
 \end{abstract}
 
 \section{The three forms}
@@ -61,7 +65,18 @@ maps $S_d$ on a standard space $Y$. Write
 $L=\operatorname{Hom}(\Q,\mathbb T)$, with
 $(d\xi)(q)=\xi(dq)$, and let $G\le L$ be any Borel
 rational vector subspace. Our main example is the
-subspace $E_1$ of \hs. In a quotient such as $L/G$
+subspace $E_1$ of \hs. For the adeles $\A$ of $\Q$
+use the notation
+\[
+ \pi(C)(q)=qC_\infty+\sum_p\{q C_p\}_p\bmod1,\qquad
+ \loc=\{C\in\A:\sum_{p:\ C_p\notin p\Z_p}1/p<\infty\},
+                 \qquad E_1=\pi(\loc).
+\]
+The braces denote the $p$-adic fractional part.
+The lift in $\loc$ is unique when it exists and is
+Borel since the kernel is the signed diagonal
+$\{(r,-r):r\in\Q\}$. We call elements of $E_1$ local
+and take $e(t)=\exp(2\pi i t)$. In a quotient such as $L/G$
 we use only algebra and Borel tests of equality of
 classes. No measurable system of representatives
 is assumed.
@@ -91,7 +106,7 @@ that
                    \quad\text{almost surely for each }d\in H .
 \]
 For any nonzero rational $c_1,c_2,c_3$ and any limit
-as above, the following event has measure zero:
+as above, the event below has measure zero.
 \[
      x_1\in C,\qquad X_1\notin G,\qquad
                        c_1 X_1+c_2 X_2+c_3 X_3\in G .
@@ -792,5 +807,1085 @@ original law, so the argument applies on extensions
 of any given limiting law by these fixed tests.
 The full-square conclusion implies the assertion
 for bounded subsampling by domination.
+\end{proof}
+% Verification worker. 30 December 2026, 18:06 UTC.
+% Append after the general inverse in linear-labels.tex.
+\section{A refinement with compact errors}
+\label{sec:llcompact}
+
+Use the counting bundle of distinct classes generated
+by all translates of $[\xi_1]$, optionally enlarged by
+other countably many labels and their translates.
+Under $S_d$ move the base point and keep the class
+unchanged. Let $U_0$ be the support of the pretentious
+spectral subspace for this action on the bundle, taken
+up to null sets for the integrated counting measure.
+Thus $[\xi_1]\in U_0$ at $y$ means that its graph point
+lies in this support.
+
+\begin{theorem}\label{thm:llcompact}
+Assume the positive-mass hypothesis of
+Theorem~\ref{thm:llinverse}, with $[\xi_1]\in U_0$
+on the marked cell $C$. There exists a compact set
+$K_*\subset G$ such that
+\[
+ \limsup_{M\to\infty}\E_{u,v\in[M]}\Pr_x
+ \{ S_u x,S_v x\in C,\quad
+       \xi_1(S_u x)-\xi_1(S_v x)\in K_*\}>0 .
+\]
+\end{theorem}
+
+Start by restricting the limiting relation to a fixed
+compact symmetric $K\subset G$ containing zero, after
+dividing by its first coefficient. This retains positive
+mass by regularity. Section 2 then gives, for arbitrarily
+large $M$ and a set of $x$ of probability bounded below,
+lists in $L$ satisfying
+\[
+     S_u x\in C,\qquad A_u+B_v-D_{u+v}\in K,
+                 \qquad A_u=\xi_1(S_u x),
+\]
+on $\gg M^2$ pairs. All bounds below are uniform in
+these $M,x$. Write $aK$ for iterated sums when $a$
+is a positive integer.
+
+Use the common-neighbour argument of Section 3 to
+take $I=I_M(x)\subset[M]$ of size $\gg M$ inside
+the marked indices, with $\gg M^3$ walks of length
+four between every pair. For $|h|\le M$ there are
+finite lists $F_h\subset L$ with
+\begin{equation}\label{eq:llpacks}
+  A_{z+h}-A_z\in F_h+8K\quad(z,z+h\in I),
+                   \qquad \sum_h|F_h|\ll M .
+\end{equation}
+Indeed take a maximal list of such differences at
+each $h$ with pairwise differences outside $8K$.
+Each member lies within $4K$ of the alternating
+sums of $\gg M^3$ quadruples of $D$ entries with
+alternating index sum $h$. These quadruple sets
+are disjoint, out of $O(M^4)$ possibilities.
+This is the walk count of Section 3. One can
+choose $I$ measurably by checking
+\eqref{eq:llpacks} with greedy lists in a fixed
+order, and set $I=\varnothing$ elsewhere.
+
+\begin{lemma}\label{lem:llcompactvertical}
+Suppose \eqref{eq:llpacks} holds with $|I|\gg M$.
+Fix distinct positive integers $p,q$, and let
+$T\subset[M]$, $|T|\gg M$, with $pt,qt\in I$
+for $t\in T$. For all sufficiently large $M$,
+on a subset of $T$ of size $\gg M$ all the
+\[
+                  V_t=q A_{pt}-p A_{qt}
+\]
+belong to a single translate of $80(p+q)K$.
+The implicit constants may depend on $p,q$ and
+the given bounds.
+\end{lemma}
+
+\begin{proof}
+For every $\epsilon>0$ there is a list $D'$ of
+bounded size depending on $\epsilon$ and the
+constant in \eqref{eq:llpacks}, such that for
+all but $\epsilon M^3$ triples with the four
+indices in $I$,
+\begin{equation}\label{eq:lldouble}
+       A_{z+h+k}-A_{z+k}-A_{z+h}+A_z\in D'+80K .
+\end{equation}
+Indeed discard steps $h,k$ with list size above
+a sufficiently large $L_0$, at cost at most
+$\epsilon M^3/2$. For retained steps put
+$E_h=F_h-F_h$. The difference belongs to both
+$E_h+16K$ and $E_k+16K$. Call an entry $e$ frequent
+if $e\in E_k+32K$ for at least $\delta M$ retained
+$k$. The triples using an infrequent entry from
+$E_h$ cost at most $(2M+1)L_0^2\delta M^2$,
+which suffices for small $\delta$. Take a maximal
+list $D'$ of frequent entries with differences
+outside $64K$. Each uses at least $\delta M$
+distinct incidences $(k,e')$, $e'\in E_k$, and
+the lists of incidences are disjoint. Thus
+$|D'|\le (2M+1)L_0^2/(\delta M)$, proving
+\eqref{eq:lldouble}.
+
+There are $\gg M^3$ triples $t,t',z$ with
+$t,t'\in T$, $a=t-t'>0$, and
+$z,z+a,\ldots,z+pq a\in I$. Indeed $T\times I$
+has positive density on $\gg M$ lines of slope
+one. On each such line use the Varnavides form
+of Szemer\'edi's theorem for progressions of
+length $pq+1$, starting at $(t',z)$.
+For each triple subtract the two telescoping
+sums from $z$ to $z+pq a$ with steps $pa,qa$.
+This gives
+\[
+ \begin{split}
+ V_t-V_{t'}={}&
+ \sum_{i<q}\big(A_{pt}-A_{pt'}
+                -A_{z+(i+1)pa}+A_{z+ipa}\big)\\
+ &-\sum_{i<p}\big(A_{qt}-A_{qt'}
+                -A_{z+(i+1)qa}+A_{z+iqa}\big),
+ \end{split}
+\]
+starting each sum at zero. Each bracket uses an
+injective linear substitution in \eqref{eq:lldouble},
+up to sign. For the first use
+$(pt',pa,z+ipa-pt')$ in place of $(z,h,k)$.
+Take $\epsilon$ small enough that $\gg M^3$ triples
+survive all $p+q$ tests. Thus for $\gg M^2$ pairs,
+$V_t-V_{t'}$ lies in a bounded number of translates
+of $80(p+q)K$. Fixing $t'$ and a translate proves
+the lemma.
+\end{proof}
+% Verification worker. 30 December 2026, 18:07 UTC.
+\subsection*{Finding a repeated class}
+
+We record a consequence of pretentious spectral
+support in any unitary representation $\tau$.
+For every vector $f$ in that subspace and
+$\epsilon>0$, for all large $L'$ one can partition
+$[L']$ into at most $J=J(f,\epsilon)$ sets $P_i$
+with representatives $a_i\in P_i$ such that
+\begin{equation}\label{eq:llpartition}
+     \frac1{L'}\sum_i\sum_{a\in P_i}
+          \|\tau_a f-\tau_{a_i} f\|_2^2\le\epsilon .
+\end{equation}
+To see this take nested partitions by dyadic
+intervals of $a/L'$ and residues of $a$ modulo
+factorials. For each pretentious character $\chi$,
+the mean conditional variance of $\chi(a)$ tends
+to zero, taking first the upper limit in $L'$ then
+refining the partition. In the representation of
+\wds, Section 2, omit the phases at primes beyond
+a fixed bound up to an overall scalar. The mean
+square cost is bounded by a constant times the tail
+of $\sum\theta_p^2/p$, by the variance bound used
+there. The remaining function is, up to another
+scalar, continuous in the normalized real and finite
+variables except on a Haar null set. Its conditional
+variance therefore vanishes in the indicated limits.
+Integrate over the spectral measure using bounded
+convergence, and choose representatives by averaging
+the squared pair distances in each cell.
+
+By separability and restriction of the marked cell
+we may assume that its graph lies in a set $B$
+of finite bundle measure with $f=\one_B$ in the
+pretentious subspace. Indeed that support is covered
+by countably many positive level sets of moduli of
+vectors in a dense list. Such indicators are in
+the subspace by the mean square rigidity criterion
+and Lipschitz approximation. The cell restriction
+is made before selecting $K$ and the lists in the
+preceding argument. It preserves positive limiting
+mass for some set in the cover, by recording these
+indicators with the first endpoint and using its
+dominated marginal.
+
+\begin{proof}[Proof of Theorem~\ref{thm:llcompact}]
+Use the integrated overlap argument of
+Theorem~\ref{thm:llinverse} on the sets $I_M(x)$.
+Thus for every sufficiently large fixed smoothness
+bound $H'$ and then all sufficiently large $M$ in
+a subsequence we have
+\[
+       \sum_A\int\#\{a\in[L_A]:Aa\in I_M(x)\}\,d\mu(x)
+                                                       \ge c M ,
+\]
+with $c>0$ independent of $H'$. Here $A$ ranges
+over the rough cofactors in that window,
+$L_A=\lfloor M/A\rfloor\in[(H')^{1/4}-1,(H')^{1/2}]$
+and $\sum_A L_A\le M$.
+Use \eqref{eq:llpartition} on $[L_A]$ with
+$\epsilon=c/2$ and the bundle action. We can
+restrict to entries of class
+\[
+                   [A_{Aa}]\in B_{S_{A a_i}x}
+                                   \quad (a\in P_i)
+\]
+at cost at most $cM/2$, where $B_y$ denotes the
+set of classes at $y$ in $B$. Indeed each counted
+class belongs to $B_{S_{Aa}x}$ and the integral of
+the symmetric difference of the two lists is the
+squared norm in \eqref{eq:llpartition}.
+
+Let $n_{A,i,b}(x)$ count the retained entries of
+class $b$ in that cell. By Cauchy--Schwarz,
+\[
+ \sum_{A,i}\int\sum_{b\in B_{S_{A a_i}x}}
+       \frac{n_{A,i,b}(x)^2}{L_A}\,d\mu(x)
+                      \ \ge\ \frac{c^2 M}{4J\|f\|_2^2}.
+\]
+Indeed the sum of the complementary weights $L_A$
+over these lists is at most $JM\|f\|_2^2$. Choose
+$H'$ large enough that the diagonal, of size at
+most $M/\min L_A$, costs less than half this bound.
+There are only finitely many possible pairs of
+distinct indices in the cells. Along a further
+subsequence fix $p\ne q$ with
+\[
+ \int\#\{t\le M:pt,qt\in I_M(x),\
+                    A_{pt}-A_{qt}\in G\}\,d\mu(x)\gg M .
+\]
+We have simply taken $t=A$ and dropped the weight
+$1/L_A$ and the remaining restrictions on $t$.
+
+In this formula one may replace $G$ by a fixed
+compact $K_1\subset G$. Indeed the unrestricted
+difference at every $t$ has the same law as
+$\xi_1\circ S_p-\xi_1\circ S_q$. For a set of
+$x$ of probability bounded below we thus have a
+set $T$ of $\gg M$ such indices. Apply
+Lemma~\ref{lem:llcompactvertical} and write
+\[
+         (q-p) A_{qt}= V_t-q(A_{pt}-A_{qt}).
+\]
+For $\gg M$ of the indices the right side lies
+in a single translate of the fixed compact
+$K_2=80(p+q)K-qK_1\subset G$. Taking pairs of
+these indices proves the theorem with
+$K_*=(q-p)^{-1}(K_2-K_2)$, where the last
+multiplication denotes rational scaling in $L$.
+\end{proof}
+
+When $G=E_1$ the compact set $K_*$ may be chosen
+with compact adelic lifts having uniformly summable
+exceptional tails in the sense
+\[
+       \sup_{z\in K_*}\sum_{\substack{p>J\\
+             (\pi|_{\loc})^{-1}(z)_p\notin p\Z_p}}\frac1p
+                       \longrightarrow0 .
+\]
+Indeed, at both initial compact restrictions for
+$K,K_1$ take compact sets of lifts by tightness and
+impose the uniform tail estimate by Egorov's theorem
+and inner regularity. The only operations producing
+$K_*$ are bounded sums, differences and fixed rational
+scalings, which preserve both properties.
+% Verification worker. 30 December 2026, 18:13 UTC.
+% Append after the two compact sections, with G=E_1.
+\section{Independent reference indices}
+\label{sec:llanchors}
+
+Take $G=E_1$. For compact restrictions of the local
+lifts we require compactness in $\A$ and uniform
+decay of the tails of the exceptional reciprocal
+sums as at the end of Section~\ref{sec:llcompact}.
+
+\begin{lemma}\label{lem:llanchor}
+For any $\xi$ there is a countable family of measurable
+cells $C_i$, each with a fixed compact restriction $K_i$
+of the local lifts, with the following properties.
+\begin{enumerate}
+\item For any fixed $\alpha$, on $\{W\in\alpha+E_1\}$
+in any full-square limiting law of
+Theorem~\ref{thm:llboth}, the first endpoint belongs to
+$\bigcup_i C_i$ almost surely.
+\item For each $i$ and $\epsilon>0$ there is a
+$\delta>0$ such that, on all sufficiently large
+$[N]$, outside probability $\epsilon$ in uniform
+$m$ and the original point $y$, we have
+\[
+ S_m y\in C_i\quad\Longrightarrow\quad
+    \Pr_{k\in[N]}\{\xi_m(y)-\xi_k(y)\in\pi(K_i)\}\ge\delta .
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Work with positive definite functions $\phi$ on
+$L$ supported on $E_1$. Require $0\le\phi\le1$,
+$\phi(0)=1$, Borel measurability, and compact
+restrictions for all positive level sets as above.
+They may be chosen bounded below on any one fixed
+compact restriction. In fact write $z=\pi(A)$ and use
+\[
+     \phi(\pi(A))=\one_{B}(A_f)\exp\left(
+            -|A_\infty|-\sum_p \frac{c_p}p
+                            \one_{A_p\notin p\Z_p}\right).
+\]
+Here $B$ is a compact open additive subgroup of
+the finite adeles containing the prescribed finite
+projections, and $c_p\to\infty$ sufficiently slowly
+that the sum is bounded on the compact restriction.
+The exponential of minus infinity is zero. Each
+prime factor is a convex combination of the constant
+one and a subgroup indicator. The Archimedean factor
+is positive definite by its elementary Fourier
+transform. Products, pointwise limits, and extension
+by zero from a subgroup preserve positive definiteness.
+The positive level sets in $\A$ are closed in compact
+boxes and have the required tails by $c_p\to\infty$.
+
+Use the Hilbert field at $y$ generated by unit vectors
+$v_a(y)$, $a\in D$, with Gram matrix
+\[
+           \langle v_a(y),v_b(y)\rangle=
+                    \phi(\xi_a(y)-\xi_b(y)).
+\]
+This uses just countably many Borel entries. Quotient
+the rational complex span by zero norm and complete,
+or use measurable Gram--Schmidt. On square integrable
+sections the representation $\tau_d$ pulls back from
+$S_d y$ to $y$ by sending $v_a(S_d y)$ to $v_{ad}(y)$.
+Let $v=v_1$ and let $P$ denote the pretentious spectral
+projection for this representation. Put
+\[
+          a_\phi(y)=\langle Pv(y),v(y)\rangle .
+\]
+This is nonnegative almost everywhere. Indeed $P$ is
+the strong successive grid limit of
+$\E_{m,k}\tau_{k/m}$ by the spectral theorem.
+Pair against $\one_C v$ for any measurable $C$ and
+use nonnegativity of the entries.
+
+Take the essential union of the sets
+$\{a_\phi\ge b\}$ over these functions and rational
+$b>0$. It is realized by countably many sets $C_i$.
+If the first conclusion fails, restrict the first
+endpoint to the complementary cell $C$, also requiring
+$[\xi]\in U_0$ by Theorem~\ref{thm:llboth}. If
+$[\xi]\ne0$ there, repeat the two-row, three-column
+proof with this column mark. The resulting positive
+three-form relation on $C$ gives a compact return
+by Theorem~\ref{thm:llcompact}. On $[\xi]=0$ this
+follows directly by restricting $\xi$ to a compact
+part of $E_1$ and using the squared frequency bound. Take $\phi$ bounded below on the
+corresponding compact. Then
+\[
+       \limsup_M\left\|\E_{m\in[M]}
+                         \tau_m(\one_C v)\right\|^2>0,
+\]
+so $P(\one_C v)\ne0$ by Hal\'asz's theorem.
+But $\int_C a_\phi\ge\|P(\one_C v)\|^2$ by grid
+averaging and nonnegativity, a contradiction.
+
+Fix such a cell with function $\phi$ and threshold
+$b$. Use the partition \eqref{eq:llpartition} for
+$Pv$ with small tolerance, on $[N]$. As in its proof
+we can take the cells to be dyadic intervals and
+residue classes, of proportions bounded below at
+fixed tolerance. For each cell $J$ put
+$A_J=|J|^{-1}\sum_{k\in J}\tau_k$. Then
+$\|A_J(v-Pv)\|\to0$ for each fixed partition by
+the progression form of Hal\'asz's theorem.
+Together with \eqref{eq:llpartition} this makes
+\[
+         \frac1N\sum_J\sum_{m\in J}
+                   \|\tau_{1/m}A_J v-Pv\|^2
+\]
+arbitrarily small for all large $N$.
+
+Evaluate at $S_m y$ and pair with the unit vector
+$v(S_m y)$. By Markov's inequality, outside the
+specified exception, on $S_m y\in C_i$ one has
+\[
+       \E_{k\in J}\phi(\xi_m(y)-\xi_k(y))\ge b/2 .
+\]
+Thus at least proportion $b/4$ in $J$ meet the fixed
+compact restriction $\phi\ge b/4$. Taking the minimum
+cell proportion gives the desired $\delta$. The
+compact restriction is independent of the tolerance.
+\end{proof}
+% Verification worker. 30 December 2026, 18:14 UTC.
+\subsection*{A moving input independent of the sampled integers}
+
+Write $U_m=(m/N,(m)_p)$, $U_n=(n/N,(n)_p)$, and
+$r=(m-n)/(m+n)$. In a limit call the two base points
+$U,V$ and write $R=(U-V)/(U+V)$ componentwise.
+For fixed $A\in\loc$, $RA\in\loc$ almost surely
+by the same prime truncation as in
+Corollary~\ref{cor:linslope}. Put
+\[
+       \Psi(U,V,z)=\pi\big(R(\pi|_{\loc})^{-1}(z)\big)
+                                      \quad(z\in E_1)
+\]
+whenever defined.
+
+\begin{lemma}\label{lem:llmoving}
+Let $Z_N$ be any random label independent of the
+uniform $m,n\in[N]$. In any limiting law of
+$(U_m,U_n,Z_N,rZ_N)$ write the last two coordinates
+as $Z,H$. Given $U,V,Z$, the law of $H$ is Haar
+if $Z\notin E_1$. If $Z\in E_1$ it is a mixture
+of Haar and the point mass at $\Psi(U,V,Z)$.
+\end{lemma}
+
+\begin{proof}
+Pass to a further subsequence and couple $Z_N\to Z$
+almost surely on an auxiliary space, still independent
+of $m,n$, by the representation theorem for weak
+convergence on a compact metric space. Work at a
+fixed convergent sequence $z_N\to z$. At any fixed
+nonzero rational frequency first suppose $z\notin E_1$.
+Use an adelic representative $(c_N,b_N)$ of the
+frequency multiple of $z_N$ with $c_N\in[-1,1]$
+and $b_N\in\whZ$. Pass further to convergent
+representatives with limit $(c,b)$.
+
+Test the base on fixed real intervals and residue
+classes modulo an integer $l$. For fixed $d=m+n$
+the phase is
+\[
+           e\left(\frac{2m}{d}(c_N+b_{N,d})-c_N\right),
+\]
+where $b_{N,d}$ is the integer residue modulo $d$.
+This follows from the adelic formula or Chinese
+remaindering. The $m$ sum on its progression has
+size at most $\epsilon N$ unless
+$2l b_{N,d}\equiv t\bmod d$ for some bounded
+integer $t$, by the geometric sum estimate and
+$d\le2N$. For each candidate the primes not
+dividing $2l$ where $2l b_p\not\equiv t\bmod p$
+have divergent reciprocal sum, since otherwise
+subtracting $t/(2l)$ from the finite coordinates
+would give a local lift. Thus only $o(N)$ such
+$d$ occur, by avoiding successively longer fixed
+lists of these primes. This proves the vanishing
+for $z\notin E_1$.
+
+If $z\in E_1$, subtract $z$ and use the representative
+$(c_N,b_N)$ of $z_N-z$ with real part in $[-1/2,1/2)$.
+Then $c_N\to0$, $b_N\to0$ in $\whZ$, by testing
+at one and each $1/k$. At any fixed rational
+frequency $q\ne0$ we may eventually use
+$(q c_N,q b_N)$ with integral finite part.
+The previous argument applies to all $t\ne0$
+since now $b=0$. The condition at $t=0$ is
+$d\mid 2lq b_N$ in $\whZ$, equivalent to
+$d\mid b_N$ up to $o(N)$ exceptional $d$. Indeed
+only fixed primes occur in $2lq$, with tight
+valuations in $d$ and divergent valuations in $b_N$.
+
+On $d\mid b_N$, dropping another $o(N)$ values
+for the denominator of $q$, the phase tends to
+one uniformly since $m/d\le1$. Thus, after
+$\epsilon\downarrow0$, each nonzero Fourier test
+of $r(z_N-z)$ may be replaced in these averages
+by the \emph{same} indicator $\one_{d\mid b_N}$.
+The fixed local term $rz$ can be restored by the
+base approximation in Corollary~\ref{cor:linslope},
+at each frequency and with any bounded additional
+weight on the approximation error.
+
+To spell out the last limit for random inputs,
+keep $Z$ in the coupling. On $Z\in E_1$ record
+$R_N'=r(Z_N-Z)$ and the indicated binary mark.
+The preceding estimates against base rectangles
+hold almost surely in the auxiliary space, hence
+in mean with any fixed bounded weight there. In
+particular they hold with tests of $Z$. Pass to
+a joint limit, keeping also the indicator of
+$Z\in E_1$. Its graph over $Z$ is preserved by
+the fixed marginal. The term $rZ$ on this event
+has limiting value $\Psi(U,V,Z)$ almost surely,
+by conditioning on $Z$ and the fixed-input
+truncation. Each nonzero Fourier coefficient of
+$R_N'$ in the limiting conditional law given
+$U,V,Z$ is the conditional mean of the binary
+mark. Fourier uniqueness, and the vanishing
+already proved on the complementary event, give
+the assertion.
+\end{proof}
+% Verification worker. 30 December 2026, 18:15 UTC.
+\subsection*{Identification on every local coset}
+
+\begin{theorem}\label{thm:lllocalgraph}
+Use arbitrary measurable labels $\xi,\eta$. In any
+full-square limiting joint law of
+\[
+       (U_m,U_n,\xi_m,\eta_n,W)
+              \quad\text{with}\quad W=r(\xi_m+\eta_n)
+\]
+write $X,Y'$ for the limiting endpoint labels.
+For every fixed $\alpha\in L$, almost surely on
+$\{W\in\alpha+E_1\}$ one has
+\[
+       \alpha\in E_1,\qquad X+Y'\in E_1,\qquad
+                  W=\Psi(U,V,X+Y').
+\]
+This conclusion persists under any uniformly
+bounded nonnegative sample weights.
+\end{theorem}
+
+\begin{proof}
+Add two independent uniform indices $k,l\in[N]$,
+independent also of the original samples and point.
+Take one cell from Lemma~\ref{lem:llanchor} for each
+endpoint, using the swapped law with sign reversed
+for the second. Record their visits and choose an
+arbitrary $\epsilon>0$ in the lemma. On these visits
+outside a set of probability at most $2\epsilon$,
+the two tests
+\[
+      \xi_m-\xi_k\in\pi(K_1),\qquad
+                        \eta_n-\eta_l\in\pi(K_2)
+\]
+hold together with conditional probability at least
+some $\delta^2>0$. Here $K_1,K_2$ are the prescribed
+compact restrictions. Record the success indicators,
+the corresponding lifts $A_1,A_2$ with dummy zeros
+on failure, and $Z_N=\xi_k+\eta_l$, $rZ_N$, $r\pi(A_i)$.
+Pass to a further joint limit. The resulting measure
+on the original coordinates restricted by double
+success dominates $\delta^2$ times the original
+two-cell measure less an exceptional submeasure of
+mass at most $2\epsilon$ inside the parentheses.
+Indeed this inequality holds before the limit,
+so one may keep the exceptional indicator and test
+by nonnegative continuous functions.
+
+Each $r\pi(A_i)$ has limiting value $\pi(RA_i)$
+with $RA_i\in\loc$. For instance the first lift
+depends only on $m,k,y$. Conditional on these,
+$n$ remains uniform. For $p\le 2N$ the probability
+of $p\mid m+n$ is at most $3/p$, and the analogous
+bound for $p^2\mid m+n$ is $3/p^2$. Apply the
+uniform tail condition to the exceptional primes
+and sum the square costs elsewhere, after omitting
+the fixed finite places of possible nonintegrality.
+This permits passage to the limit by truncation,
+since fixed place denominators are nonzero almost
+surely. In the limit $V$ is independent of $U,A_1$,
+so almost surely the same exceptional hits are
+finite in number and all hits have finite reciprocal
+sum. The second case exchanges the variables.
+
+On double success, in the limit
+\[
+       X+Y'=Z+\pi(A_1+A_2),\qquad
+                W=H+\pi(R(A_1+A_2)),
+\]
+where $Z,H$ are the limits of $Z_N,rZ_N$.
+For $W\in\alpha+E_1$ one needs $H\in\alpha+E_1$.
+Apply Lemma~\ref{lem:llmoving} to the unrestricted
+marginal before imposing the success indicators.
+The Haar part gives this coset zero mass. Thus
+$\alpha\in E_1$, $Z\in E_1$ and $H=\Psi(U,V,Z)$
+almost surely on the event. The two identities
+and injectivity of $\pi$ on $\loc$ give the result
+on double success. By the domination just proved,
+any failure on the two-cell event has mass at most
+$2\epsilon$. Let $\epsilon\downarrow0$ and take
+the countable union over the cells. Bounded sample
+weights preserve the conclusion by domination.
+\end{proof}
+% Verification worker. 30 December 2026, 18:20 UTC.
+\begin{corollary}\label{cor:llatoms}
+In Theorem~\ref{thm:lllocalgraph}, zero is the
+only possible atom of $W$, and $X+Y'=0$ there.
+More generally, restrict to $W\in E_1$. The lift
+of $W$ at any single place has no nonzero atom.
+These conclusions persist under uniformly bounded
+nonnegative sample weights.
+\end{corollary}
+\begin{proof}
+It suffices to use unweighted samples by domination.
+Nonlocal atoms are excluded by
+Theorem~\ref{thm:lllocalgraph}. At a fixed place
+write $u,v$ for the coordinates of $U,V$ and let
+$a\ne0$ be a prescribed value of the lifted output.
+On the event in question one must have
+\[
+       X+Y'\in E_1,\qquad
+       \big((\pi|_{\loc})^{-1}(X+Y')\big)_{\text{place}}
+                        =a\frac{u+v}{u-v}.
+\]
+Here $u-v$ and $u+v$ are nonzero almost surely.
+If this relation has positive probability, it
+also has positive probability for all four edges
+of a rectangle with independent continuous base
+coordinates. Indeed adjoin the two empirical
+measures of $(U_m,\xi_m)$ and $(U_n,\eta_n)$ at
+the original point $y$ to the joint limit. Given
+these measures the two displayed endpoint pairs
+are independent with the indicated laws, by
+testing against continuous products before the
+limit. Each base marginal is the deterministic
+uniform law. Now duplicate each endpoint
+independently given the two measures and apply
+Cauchy--Schwarz twice to the relation.
+
+Taking the alternating sum over this rectangle
+gives zero on the left by additivity of the lift.
+On the right, the rectangular difference of
+$(u+v)/(u-v)$ is a nonzero rational function of
+the four variables in characteristic zero. For
+example it has a pole on $u_1=v_1$ at a generic
+point of this hyperplane. Its numerator has zero
+set of measure zero by successive one-variable
+root counts. This contradiction proves the
+single-place assertion. Finally every nonzero
+lift is nonzero somewhere, and $R$ has nonzero
+coordinates at every place almost surely. The
+graph identity gives the claim at zero.
+\end{proof}
+% Verification worker. 30 December 2026, 18:17 UTC.
+\section{A conditional law on the cells with reference indices}
+\label{sec:llweightedanchors}
+
+The compact graph argument also gives the scalar
+cancellation needed when one conditions on the
+endpoints. Here only the elementary two-difference
+case is needed.
+
+\begin{lemma}\label{lem:llweightedmoving}
+Let $z_N\to z$ in $L$ and fix $q\in\Q^\times$.
+Uniformly over one-bounded $f,g,w$, the averages
+\[
+       \E_{m,n\in[N]} f(m)g(n)w(m+n)\,
+                              e\big(z_N(qr)\big)
+\]
+tend to zero if $z\notin E_1$. If $z=0$, the
+same holds with $w$ supported on $d\nmid b_N$,
+using the representatives of $z_N$ tending to
+zero in the proof of Lemma~\ref{lem:llmoving}.
+\end{lemma}
+
+\begin{proof}
+Write $\beta_d=z_N(2q/d)$, so the varying part
+of the exponential is $e(m\beta_{m+n})$. If
+cancellation fails, there are $\gg N^3$ triples
+$d,h,k$ with all four corners in the support of
+$w$ and
+\[
+   \|\beta_d-\beta_{d+h}-\beta_{d+k}
+                      +\beta_{d+h+k}\|_{\mathbb T}\ll1/N .
+\]
+Indeed square by Cauchy--Schwarz in $m$, removing
+$f$, and expand with $n'=n+h$. Then square by
+Cauchy--Schwarz in $n,h$, removing the two $g$
+factors, and expand with $m'=m+k$. Fix $d=m+n,h,k$.
+The remaining $m$ sum on an interval has linear
+phase with the displayed slope, times a constant
+depending only on $d,h,k$. The geometric sum
+estimate proves the assertion.
+
+Group the four indices as two decompositions
+$i+j=i'+j'=s$. For $\gg N$ values of $s$ there
+are $\gg N^2$ such quadruples. Fixing a suitable
+$i',j'$ for each $s$ retains $\gg N$ pairs $i,j$.
+Put $\gamma_i=\lfloor N\beta_i\rfloor$ in
+$\Z/N\Z$. Thus $\gamma_i+\gamma_j$ takes boundedly
+many possible values for these pairs with sum $s$.
+Keeping the most popular one at each $s$ gives
+\[
+          \gamma_i+\gamma_j=D_{i+j}
+\]
+on $\gg N^2$ pairs from the support.
+
+The proof of Lemma~\ref{lem:llgraph} uses only
+the abelian group law, so applies here with
+$M=2N$. On a positive density subset $I$ of
+the support, each fixed $a,b$ gives boundedly
+many values of $b\gamma_{at}-a\gamma_{bt}$ when
+$at,bt\in I$. Choose distinct fixed positive $a,b$
+with $\gg N$ such $t$ on a subsequence by
+Lemma~\ref{lem:lloverlaps}. Keep one of the values
+on $\gg N$ indices. Since $a\beta_{at}=b\beta_{bt}$,
+\[
+         (b^2-a^2)\beta_{at}=
+                         b(b\beta_{at}-a\beta_{bt})
+\]
+lies in one arc of length $O(1/N)$ on these indices.
+Apply Lemma~\ref{lem:lloverlaps} again to the
+resulting set of $d=at$. It contains two indices
+$cu,eu$ for fixed distinct positive integers $c,e$.
+Since $c\beta_{cu}=e\beta_{eu}$, the center of
+the arc multiplied by $c-e$ is within $O(1/N)$
+of zero. We have found a fixed nonzero integer
+$l$ such that
+\[
+          \|l\beta_d\|_{\mathbb T}\ll 1/N
+\]
+on $\gg N$ indices $d$ in the support of $w$.
+
+For $z\notin E_1$, use convergent representatives
+of $qz_N$ as in Lemma~\ref{lem:llmoving}. This
+inequality requires $2lb_{N,d}\equiv t\bmod d$
+there for one of boundedly many integers $t$,
+impossible by that proof. For $z=0$ use the
+representatives $(qc_N,qb_N)$ from the second
+part of the same proof. Now all nonzero $t$ cost
+$o(N)$ values of $d$, and $d\mid 2lq b_N$ differs
+from $d\mid b_N$ on at most $o(N)$ values. This
+contradicts the support restriction. All choices
+of weights were arbitrary along the sequence,
+including the choice of support.
+\end{proof}
+% Verification worker. 30 December 2026, 18:19 UTC.
+\begin{theorem}\label{thm:llanchorlaw}
+In Theorem~\ref{thm:lllocalgraph} retain also the
+endpoint points $x=S_m y$, $x'=S_n y$ in a compact
+model, with any countable family of endpoint
+observations. Write $C_\xi,C_\eta$ for the respective
+unions in Lemma~\ref{lem:llanchor}. On
+$x\in C_\xi,\ x'\in C_\eta$ the conditional law
+of $W$ given $U,V,x,x'$ is Haar except for a
+possible mass at $\Psi(U,V,X+Y')$. This mass is
+possible only for $X+Y'\in E_1$ where the indicated
+product belongs to $\loc$.
+\end{theorem}
+
+\begin{proof}
+All endpoint observations with a fixed marginal
+are read in a common compact model, or adjoined
+and identified by the fixed marginal. It suffices
+by Theorem~\ref{thm:lllocalgraph} and Fourier
+uniqueness to show vanishing at nonzero frequencies
+on $\{W\notin E_1\}$, tested against products of
+bounded continuous endpoint tests in $(U,x)$ and
+$(V,x')$, on any pair of cells. Take the visits to
+these cells as part of the observations.
+
+Use the notation and successes of the proof of
+Theorem~\ref{thm:lllocalgraph}. For example set
+\[
+       P_1(m,y)=\Pr_k\{\xi_m-\xi_k\in\pi(K_1)\},
+\]
+and use $P_2(n,y)$ at the second endpoint. Restrict
+to visits with $P_i\ge\delta$ in both coordinates.
+This loses at most $2\epsilon$ in probability. Insert
+the two independent auxiliary indices, weighting by
+double success divided by $P_1 P_2$. This gives
+exactly the restricted law on the original variables.
+Given $y,k,l$, these weights together with the
+restrictions factor over $m,n$ and are bounded by
+$\delta^{-2}$.
+
+In the unrestricted law couple $Z_N=\xi_k+\eta_l$
+to $Z$ with almost sure convergence as in
+Lemma~\ref{lem:llmoving}, using conditional sampling
+of the auxiliary data $y,k,l$ given $Z_N$. These
+auxiliary data remain independent of $m,n$. For
+$Z\in E_1$ mark as good the event $d\mid b_N$ for
+the representatives of $Z_N-Z$ there. All other
+cases are marked bad. On the good part the same
+proof gives $r(Z_N-Z)\to0$ in probability restricted
+to that event. Indeed for each fixed frequency
+only a negligible fraction of $d$ are exceptional,
+and countably many frequencies determine the
+topology. Also $rZ$ has limiting value
+$\Psi(U,V,Z)$ there. Bounded weighting preserves
+these conclusions by domination, keeping the mark
+and the auxiliary limiting label in joint limits.
+The fixed law of $(U,V,Z)$ before weighting
+identifies all the needed Borel graphs. As in
+Theorem~\ref{thm:lllocalgraph}, on double success
+\[
+                  W=rZ_N+r\pi(A_1+A_2).
+\]
+Consequently the good weighted sublaw in the
+limit is supported on $W\in E_1$.
+
+On the bad part fix a nonzero frequency $q$ and
+condition on all the auxiliary data. For $Z\notin E_1$
+apply Lemma~\ref{lem:llweightedmoving} to $Z_N$,
+and for $Z\in E_1$ apply it to $Z_N-Z$ with the
+indicator of the bad part as $w(d)$. To justify
+this application it remains to approximate, at
+frequency $q$, the factors from $r\pi(A_i)$ and,
+in the second case, $rZ$, by bounded finite sums
+of products of functions of $m$ and of $n$.
+
+For each fixed convergent auxiliary realization
+truncate the places as in
+Theorem~\ref{thm:lllocalgraph}. The tail estimates
+for $A_1$ use only the compact restriction and
+independence of $n$ before weighting, and likewise
+for $A_2$. For fixed local $Z$ the analogous
+estimate uses its single lift. These errors can
+thus be made arbitrarily small in unweighted
+mean at fixed auxiliary data. At finitely many
+places discard small neighborhoods of the zeros
+of the denominators, of arbitrarily small limiting
+cost by the base law. On the remaining compact
+set the factors are continuous functions of the
+two groups of variables $(U_m,A_1)$ and $(U_n,A_2)$,
+with $Z$ fixed. Uniform approximation by finite
+sums of separated continuous functions follows
+by extension with bound one and Stone--Weierstrass.
+The number and bounds of the terms may depend
+on the limiting label, yet are fixed along this
+realization. This proves the required vanishing
+by Lemma~\ref{lem:llweightedmoving}, since all the
+remaining weights also separate or depend only
+on $d$. Integrate by bounded convergence.
+
+The bad weighted sublaw therefore has Haar
+conditional distributions, hence gives $W\in E_1$
+zero mass. In any original limit keep a further
+joint limit of the two weighted parts and of the
+discarded submeasure, whose mass is at most
+$2\epsilon$. This controls each indicated Fourier
+test on $\{W\notin E_1\}$ by $2\epsilon$ times
+its bound, without needing this set to be a
+continuity set. Let $\epsilon\to0$ and use the
+countable union of pairs of cells.
+\end{proof}
+% Verification worker. 30 December 2026, 18:23 UTC.
+\section{Stability of the local relation under two-point limits}
+\label{sec:llstablepairs}
+
+In fact the possible point mass in
+Theorem~\ref{thm:llanchorlaw} has mass one whenever
+$X+Y'\in E_1$. This follows from a two-point
+semicontinuity argument.
+
+\begin{lemma}\label{lem:llusc}
+For characters $\chi$ of $D$ the limit
+\[
+      h(\chi)=\lim_{N\to\infty}
+                    \left|\E_{m\in[N]}\chi(m)\right|^2
+\]
+exists and is upper semicontinuous on the compact
+dual.
+\end{lemma}
+\begin{proof}
+The formula is
+\[
+      h(\chi)=\sup_{t\in\R}\frac1{1+t^2}
+         \prod_p \frac{(1-1/p)^2}
+                          {|1-\chi(p)p^{-1-it}|^2}.
+\]
+Indeed, if for some $t$ the product is positive,
+write $\chi(p)p^{-it}=e^{i\theta_p}$ with principal
+arguments, so $\sum_p\theta_p^2/p<\infty$. For
+$\chi(m/n)$ the contributions of the angles beyond
+any cutoff have mean square error tending to zero
+as the cutoff tends to infinity, by the variance
+estimate used in \wds, Section 2. For finitely many
+primes the geometric valuations and the uniform
+real coordinate are independent in the limit.
+Taking the squared modulus of their averages
+gives the formula. If every product vanishes, apply
+Hal\'asz's theorem. Each product factor is at most
+one. The expression before taking the supremum is
+therefore jointly upper semicontinuous in $\chi,t$,
+including the one-point compactification in $t$ by
+putting zero at infinity. Maximizing over a compact
+space gives the result.
+\end{proof}
+
+\begin{lemma}\label{lem:llpairmark}
+Let $\phi$ be the explicit kernel in the proof of
+Lemma~\ref{lem:llanchor}. In any full-square limit
+with endpoint labels $X,Y'$ from arbitrary $\xi,\eta$,
+the extra mark $\phi(\xi_m-\eta_n)$ converges jointly
+to $\phi(X-Y')$ in the sense that every limiting
+law with the mark is supported on this graph.
+\end{lemma}
+\begin{proof}
+First $\phi$ is a decreasing limit of continuous
+positive definite functions on $L$. Take its
+displayed adelic formula on all of $\A$, retaining
+only $p\le J$ inside the exponential, and call the
+result $\Phi_J$. Periodize over the kernel of $\pi$,
+\[
+     \phi_J(\pi(A))=\sum_{a\in\Q}
+                       \Phi_J(A+(a,-a)).
+\]
+Here the sign is for the convention of adding
+the real and finite parts in the character.
+The fixed compact open restriction on the finite
+part confines the possible $a$ on each compact
+box to a fixed lattice in $\R$. Exponential decay
+therefore gives local uniform convergence and
+continuity. The periodization is positive definite.
+Indeed replace the sum by
+\[
+      |F|^{-1}\sum_{s,t\in F}
+                  \Phi_J(A+(s-t,t-s))
+\]
+for finite F{\o}lner sets $F$ in $\Q$. These kernels
+are positive definite by summing the Gram matrices
+over the duplicated indices. Absolute convergence
+gives the asserted sum in the limit. By uniqueness
+of a lift in $\loc$, the functions $\phi_J$ decrease
+to $\phi$.
+
+To compare the averages, take a list of one or two
+labels $\zeta_i$ and the positive definite function
+on $D$ given by
+\[
+       b_J(d)=\sum_{i,k}\int
+                \phi_J(\zeta_i(S_d y)-\zeta_k(y))\,d\mu(y).
+\]
+Positive definiteness follows by invariance and the
+Gram inequality. The spectral measures $\sigma_J$
+converge weakly to the measure $\sigma$ defined in
+the same way with $\phi$, by convergence of all
+Fourier coefficients. The mean of $b_J(m/n)$
+tends to $\int h\,d\sigma_J$ by bounded convergence,
+and similarly for $b$ and $\sigma$. Thus
+\[
+ \int h\,d\sigma\ \ge\ \limsup_J\int h\,d\sigma_J
+                       \ \ge\ \int h\,d\sigma
+\]
+by Lemma~\ref{lem:llusc} and $\phi_J\ge\phi$.
+
+Use the list $\xi,\eta$, retaining the four marks
+for $(i,k)$ in a further joint limit. Each limiting
+mark is at most $\phi$ of the corresponding limiting
+difference by the continuous majorants. Their
+expectations sum to $\int h\,d\sigma$, which is
+also the sum of the expectations at the limiting
+differences by the equality just proved and bounded
+convergence in $J$. Thus all four inequalities are
+equalities almost surely.
+\end{proof}
+% Verification worker. 30 December 2026, 18:25 UTC.
+% This stronger formulation can replace the proof using weights
+% on reference cells, requiring only the nonlocal case of #318.
+\subsection*{The conditional law on classes of positive empirical mass}
+
+In an unweighted full-square limit adjoin the limits
+$\lambda,\kappa$ of the empirical distributions
+\[
+        \lambda_N=\E_{m\in[N]}\delta_{\xi_m(y)},
+        \qquad \kappa_N=\E_{n\in[N]}\delta_{\eta_n(y)} .
+\]
+Conditionally on these, $X,Y'$ are independent with
+the indicated laws, by testing continuous products
+before taking limits. Use
+\[
+     D_0=\{\lambda(X+E_1)>0,\ \kappa(Y'+E_1)>0\}.
+\]
+These are Borel tests, since membership in a common
+class is Borel on $L^2$.
+
+\begin{theorem}\label{thm:llempiric}
+In the above law retain $U,V,x,x'$ and also any
+compact-valued observation depending on $N,y$
+alone, passing to a subsequence. The following hold.
+\begin{enumerate}
+\item On $X+Y'\in E_1$ one has $D_0$ and
+$W=\Psi(U,V,X+Y')$ almost surely.
+\item On $D_0$ with $X+Y'\notin E_1$, the law of
+$W$ conditional on all the retained data is Haar.
+\item For every fixed $\alpha$ the event
+$W\in\alpha+E_1$ lies in $D_0$ up to null sets.
+\end{enumerate}
+In particular $W\in E_1$ if and only if $X+Y'\in E_1$
+almost surely. Both this equivalence and the graph
+identity in the first assertion persist under
+bounded nonnegative weights.
+\end{theorem}
+
+\begin{proof}
+Adjoin independent uniform indices $k,l$ and call
+the limits of $\xi_k,\eta_l$ respectively $X',Y''$.
+Given all original limiting coordinates including
+$W$, these two extra labels are independent with
+laws $\lambda,\kappa$. Indeed this identity is exact
+at finite $N$ using the empirical distributions.
+The event $X+Y'\in E_1$ implies $D_0$ by conditioning
+on the empirical measures and either endpoint,
+since the other endpoint must lie in a prescribed
+class. On $D_0$ the event
+\[
+      B=\{X-X'\in E_1,\ Y'-Y''\in E_1\}
+\]
+has strictly positive conditional probability, even
+given $W$.
+
+For each of the three expressions
+\[
+       \xi_m-\xi_k,\qquad\eta_n-\eta_l,\qquad
+                         \xi_k+\eta_l
+\]
+the mark lemma applies to its two independent indices,
+changing the sign of one label when needed. We spell
+out the consequence. Up to null sets the local part
+of each limiting expression is covered by countably
+many compact restrictions of its lift with uniform
+exceptional tails. This follows by tightness and
+Egorov's theorem for those tails. For each restriction
+choose a kernel $\phi$ bounded below on it. For each
+positive rational threshold $b$ record the indicator
+that the actual mark is at least $b$, and the actual
+lift there with a dummy zero otherwise. This lift
+is confined to a compact restriction by construction.
+By Lemma~\ref{lem:llpairmark}, wherever the limiting
+mark exceeds $b$ the retained indicator is one,
+and continuity and injectivity identify the limiting
+lift there. Countably many such records suffice.
+
+Multiplication of each expression by $r$ therefore
+gives in the limit, on its local part, the prescribed
+value under $\Psi$. Indeed the first lift record
+is independent of $n$, the second of $m$ and the
+third of both. The prime truncation in the proof
+of Theorem~\ref{thm:lllocalgraph} applies to each
+compact restriction separately, without conditioning
+on any other record. On $B$ with $X+Y'\in E_1$
+all three expressions are local in the limit.
+Addition proves the graph assertion there, hence
+on the original event by the positive conditional
+probability.
+
+For the second assertion take any two of the
+kernels chosen for the first two differences, say
+$\phi,\psi$. We show that at each nonzero frequency
+the output has zero integral against bounded
+continuous tests of all the retained data, weighted by
+\[
+ \phi(X-X')\psi(Y'-Y'')\one_{\{X'+Y''\notin E_1\}} .
+\]
+For the indicator pass to a coupling with
+$\xi_k+\eta_l\to Z=X'+Y''$ almost surely as in
+Lemma~\ref{lem:llmoving}. Sample the remaining
+auxiliary variables $y,k,l$ conditionally on the
+actual sum. They are independent of $m,n$ before
+weighting. The indicator of $Z\notin E_1$ may be
+retained since $Z$ has fixed law. The other two
+marks are retained by Lemma~\ref{lem:llpairmark}.
+
+By uniform approximation take products of tests in
+the two endpoint groups and in the data depending
+on $N,y$ alone. At a fixed auxiliary realization
+with $Z\notin E_1$, the marks separate over $m,n$.
+Discarding terms with either mark below $\epsilon$
+costs at most $2\epsilon$ times the test bound.
+The remaining two lifted differences have compact
+restrictions. Their phases after multiplication
+by $r$ can be approximated in mean by finite
+sums of separated tests by truncating places and
+using continuous approximation on the remaining
+compact boxes away from zero denominators, as
+above. The error bounds are uniform since $n$
+is independent of the first lift before weighting
+and $m$ of the second. Apply the nonlocal case of
+Lemma~\ref{lem:llweightedmoving} to $\xi_k+\eta_l$
+with $w=1$. Integrate by bounded convergence and
+let $\epsilon\downarrow0$.
+
+Condition the displayed weight on the original
+limiting coordinates including $W$. By the support
+of the kernels it becomes
+\[
+ \one_{\{X+Y'\notin E_1\}}
+ \left(\int\phi(X-a)\,d\lambda(a)\right)
+ \left(\int\psi(Y'-b)\,d\kappa(b)\right).
+\]
+The positivity sets of these weights cover
+$D_0\cap\{X+Y'\notin E_1\}$ modulo null sets as
+the kernels vary over the countable choices. This
+follows from the compact covers of the limiting
+differences and the conditional law of the two
+extra labels. Fourier uniqueness proves the claim.
+
+The third assertion follows from
+Theorem~\ref{thm:lllocalgraph} and the first.
+Alternatively, Lemma~\ref{lem:llanchor} alone
+puts each endpoint on a class of positive empirical
+mass on any fixed coset event. Indeed for fixed
+cell and tolerance the condition
+$\lambda(X-\pi(K_i))\ge\delta$ is closed in
+$(\lambda,X)$ by compactness. Thus the bound on
+its failure on the cell passes to the limit, and
+the tolerance can be sent to zero. Bounded sample
+weights preserve the stated graph and support
+claims by domination.
 \end{proof}
 \end{document}
