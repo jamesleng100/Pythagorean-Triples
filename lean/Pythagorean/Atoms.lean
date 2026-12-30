@@ -70,6 +70,8 @@ theorem Surviving.core_finite [Countable Λ] (hs : Surviving σ γ R u P L x z t
     ∃ C : Finset (Λ ⧸ stabilizerImage σ (fixedBy σ R x)),
       ∀ q, coreMap σ R x (γ q) ∈ C := by
   obtain ⟨B,hB⟩ := hs.core_atom he hk
+  let _ : Countable (Λ ⧸ stabilizerImage σ (fixedBy σ R x)) :=
+    (QuotientGroup.mk'_surjective _).countable
   exact ha _ (he.defect.map (coreMap σ R x)) B hB
 
 end Pythagorean.Labels

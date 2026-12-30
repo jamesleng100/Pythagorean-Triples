@@ -70,7 +70,7 @@ theorem SmallKernel.cyclic_transfer (hk : SmallKernel σ R) (x z t : A) :
   refine ⟨R (g⁻¹*k*g) x,hX _ (by simp [h₀,mul_comm (σ g)⁻¹ (σ d)]),R k t,hW _ h₀,?_⟩
   change (R g * R (g⁻¹*k*g)) x + (R j * R d) z + R k t = 0
   have hk' : j*d = k*j := by simp [k]
-  rw [← map_mul,← map_mul,← mul_assoc g, mul_inv_cancel_left,hk',map_mul,map_mul]
+  rw [← map_mul,← map_mul,← mul_assoc g, mul_inv_cancel_left,hk',map_mul R k g,map_mul R k j]
   change R k (R g x) + R k (R j z) + R k t = 0
   rw [← map_add,← map_add,h,map_zero]
 
