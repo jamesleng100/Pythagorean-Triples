@@ -1,0 +1,105 @@
+% Verification worker, 2026-12-30 15:42 UTC.
+\subsection*{Conditional flags and convolution}
+
+Use Theorem~\ref{thm:rmain} separately on both rows, for
+$D_p=p$, the normalized weights $\nu_p$, the binary labels
+$B_p,B'_p$ and up to $\lfloor l/40\rfloor$ positions.
+The size condition \eqref{eq:rsmall} holds for large fixed
+$l$. Write $\mathcal R,\mathcal R'$ for the partitions.
+Use $b_{p,R}(u)$ now for the conditional probability of
+the flag one on cell $R$ given $m=u\bmod p$, and similarly
+$b'_{p,R'}(-u)$. Put
+\[
+   d_p(R,R')=1-\E_{u\bmod p}
+                    (1-b_{p,R}(u))(1-b'_{p,R'}(-u)),\qquad
+   a_{R,R'}=\E F\one_R(m)\one_{R'}(n).
+\]
+Then \eqref{eq:rpartial} becomes
+\begin{align}
+     \frac{M_k}{\Lambda_Q}
+      =\frac1{c_l^*}\sum_{R,R'} a_{R,R'}
+               \sum_{\mathbf p}
+                    &\left(\prod_{i=1}^k \nu_{p_i}d_{p_i}(R,R')\right)
+                    c_{l-k}\left(-\sum_{i=1}^k x_{p_i}\right)
+                    \nonumber\\
+                    &\hspace{6mm}+O_l(\sqrt{\delta})+o_N(1).
+                                                         \label{eq:rcell}
+\end{align}
+Indeed expand $F$ into row products and use
+\eqref{eq:rreg} first on one row, then the other.
+The two conditional laws are independent before
+replacement. For binary flags the cost of conversion to the
+sum of absolute errors on $k$ positions is at most
+$2^{k/2}$. Each approximating row measure has total
+variation at most one. The conditional tests
+$\prod C_{p_i}$ are bounded by one and the uniform residue
+average factors by the Chinese remainder theorem. We
+restored repeated primes at cost $o_N(1)$.
+
+All but $o_N(1)$ of the mass $a_{R,R'}$ lies on pairs
+with $\sum_p\nu_p d_p(R,R')\le(5/2)c$. In fact the
+conditional flag on the first row satisfies
+\[
+ \sum_R \Pr(R)\sum_p\nu_p
+ \left|\E_{u\bmod p} b_{p,R}(u)-\E(B_p\mid R)\right|
+                       =o_N(1).
+\]
+After multiplying each summand by $\Pr(R)$ the
+difference is bounded by the mean absolute deviation
+of $\Pr(R\mid m\bmod p)$ from $\Pr(R)$, plus the
+uniform error in the residue law. Use \eqref{eq:rsieve}
+on $\one_R$ and the bounded number of cells. Similarly
+for the other row. The allowance on each row, the union
+bound and $0\le a_{R,R'}\le\Pr(R)\Pr(R')$ now give the
+assertion by Markov's inequality. We may discard the
+exceptional pairs in all the terms of \eqref{eq:rcell}.
+
+For each remaining pair let $D(x)$ be a density on $I$
+taking values in $[0,1]$, with $\int D\le(5/2)c+o_N(1)$,
+approximating $\sum_p\nu_p d_p(R,R')\delta_{x_p}$ weakly
+with uniform errors. To construct it, use equal intervals
+partitioning $I$ with mesh tending to zero so slowly that
+the total absolute difference of their $\sum_p\nu_p$
+masses from their lengths tends to zero. Take the weighted
+average of $d_p$ on each interval, zero on empty ones.
+Then for all $0\le k\le k_0$ the inner sum in
+\eqref{eq:rcell} differs by $o_N(1)$ from
+\[
+                     (D^{*k}*\one_I^{*(l-k)})(0)
+\]
+by uniform continuity of $c_{l-k}$, with exponent zero
+denoting the unit point mass at zero. We extend $D$ by
+zero outside $I$.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:rbudget}]
+Complete the alternating sum of these convolution terms to
+all $l+1$ terms. The result is $(\one_I-D)^{*l}(0)$.
+Put
+\[
+          G(x)=\one_I(x)(1-D(x)-D(-x))_+.
+\]
+Then $G$ is even, $0\le G\le \one_I-D$ and
+$\int G\ge 1-5c-o_N(1)$. Since $l$ is even and the
+support of $G^{*(l/2)}$ has length at most $l/2$,
+\[
+      (\one_I-D)^{*l}(0)\ge \|G^{*(l/2)}\|_2^2
+                 \ge \frac2l(1-5c)^l-o_N(1).
+\]
+The absolute cost of the omitted terms is bounded by
+\[
+       \sum_{k=k_0+1}^{l-1}\binom lk(5c/2)^k
+                  +(5c/2)^{l-1}+o_N(1).
+\]
+Here we used $\|c_h\|_\infty\le1$ for $h\ge1$ and
+$\|D\|_\infty\le1$ for the last term. For $k>k_0$ and
+$l$ sufficiently large we have $k\ge l/101$.
+Thus $\binom lk(5c/2)^k\le(101 e\cdot5c/2)^k$.
+For $c=10^{-5}$ the total bound is less than
+$(1-5c)^l/l+o_N(1)$ for large fixed $l$.
+
+The lower bound follows upon summing against the
+nonnegative $a_{R,R'}$, using $c_l^*\le1$, then
+taking $\delta$ arbitrarily small after fixing $l$.
+All limiting estimates were uniform for fixed $l,\delta$.
+\end{proof}
+

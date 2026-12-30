@@ -1,0 +1,211 @@
+% 2026-12-30. Arbitrary weights on a finite square.
+\section{Free weights on the rows and columns}
+
+Here we allow a separate function at each integer and
+each scale. Define a number for the finite square by
+\begin{equation}\label{eq:psfree}
+ M_N(\xi)=\sup_{|a_m|,|b_n|\le1}\,
+   \E_{m,n\in[N]}
+     \left|\int a_m(y)b_n(y)e(V_{m,n}(y))\,d\mu(y)\right|^2 .
+\end{equation}
+The functions in this supremum are arbitrary measurable
+functions on $Y$, with no translation condition.
+
+\begin{theorem}\label{thm:psfree}
+For any action and a fixed measurable label $\xi$,
+the following are equivalent.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item $\limsup_N M_N(\xi)=1$.
+\item There is one measurable circle-valued $H$ such that
+$V_{m,n}-H_m+H_n$ is constant almost surely for every
+pair $m,n$ of positive integers.
+\item The label has form \eqref{eq:pslabel} with
+\eqref{eq:psscale} and \eqref{eq:psodd}.
+\end{enumerate}
+Thus the return conclusion in Theorem~\ref{thm:psreturn}
+also holds with (i) here as hypothesis on each label.
+\end{theorem}
+
+Only (i) to (ii) needs proof, since (ii) to (iii) is
+Theorem~\ref{thm:psinv} and the converse follows from
+\eqref{eq:psexact}. For the return assertion simply apply Theorem~\ref{thm:psreturn}
+with the weights from (ii).
+
+Work on the ordinary product $Y^2$ and set
+\[
+       \Phi_{m,n}=\delta(V_{m,n}+\xi_m(1)-\xi_n(1)).
+\]
+In particular $R_d\Phi_{m,n}=\Phi_{dm,dn}$ for every
+$d\in D$. In the next lemma use
+$\|X\|_*=\|e(X)-1\|_{L^2(Y^2)}$ for a circle variable.
+
+\begin{lemma}\label{lem:psfinite}
+Suppose the chosen arrays in \eqref{eq:psfree} give
+a value at least $1-\epsilon^2$. There is a circle
+variable $K_*$ on $Y^2$ with $\|2K_*\|_*\ll\epsilon$
+such that, for each fixed integer $h\ge2$,
+\begin{equation}\label{eq:psfinarr}
+ \left(\E_{m,n\le c_h N}
+     \|(R_h-h)\Phi_{m,n}-(1-h)K_*\|_*^2\right)^{1/2}
+                                     \ll_h\epsilon
+\end{equation}
+for a constant $c_h>0$ and all sufficiently large $N$
+depending only on $h$. The estimates are uniform in the
+action, label and arrays.
+\end{lemma}
+
+
+\begin{proof}
+The two arrays can be normalized to modulus one at cost
+$O(\epsilon)$ in averaged $L^2$ distance. Indeed each
+array has mean squared norm at least $1-\epsilon^2$.
+More explicitly, on the square multiply the original
+integrand by the conjugate at the other point. Its mean
+real part is at least $1-\epsilon^2$, so its distance
+from one in $L^2$ is $O(\epsilon)$, also after the four
+normalizations. Write the normalized arrays as
+$e(-H[m])$, $e(H[n]+K[n])$, with brackets denoting
+indexing only. As in Section 2 write $\simeq$ for
+error $O(\epsilon)$ in the exponential $L^2$ metric,
+allowing constants depending on $h$ below. Swapping
+the indices gives $\delta K[m]+\delta K[n]\simeq0$.
+Thus there is $K_0$ with
+$\delta K[n]\simeq K_0$ on $[N]$ and $2K_0\simeq0$.
+Take the negative of $\delta K[m]$ at one good fixed row,
+then use the two-index relation once more.
+
+Set $A[i]=\delta(\xi_i(1)+H[i])$. We have
+\begin{equation}\label{eq:psplastic}
+                \Phi_{i,j}\simeq A[i]-A[j]-K_0 .
+\end{equation}
+This holds on $[N]^2$ and for any fixed pair of independent
+integer forms in $m,n$ taking values there on a square
+$[c_hN]^2$, by injectivity. The one-index replacement
+of $\delta K[j]$ also holds by counting fibres, or by
+the same two-index domination.
+
+We detail the uniform use of the four-edge identity, since
+the arrays cannot be rescaled by an action. For a rational
+form $B$ below put $a_B=A[4B]$. Equation
+\eqref{eq:psrect} holds with this convention, applying
+\eqref{eq:psplastic} to the edges at four times the forms.
+The common term $K_0$ cancels after multiplication by
+$i+j$ and alternating summation, just as in Section 2.
+For any two positive integer forms $B,E$ needed below,
+\begin{equation}\label{eq:psjensen}
+                        a_B+a_E\simeq 2a_{(B+E)/2}.
+\end{equation}
+Indeed use the two comparisons with the auxiliary form
+$Z$ in the proof in Section 2, even for independent $B,E$.
+Take $Z$ an integer linear form with sufficiently large
+positive coefficients, avoiding the finitely many directions
+making any compared pair dependent. The four pairs used
+are $(B,Z),(M,Z+B-M),(E,Z+B-M),(M,Z)$ where $M=(B+E)/2$.
+Each pair has its second entry greater than four times
+its first throughout the positive quadrant. For such a
+pair use the four-edge proof with columns $1,2$, both
+positive since $\Delta$ exceeds the first entry. All row
+and column forms have coefficients in $\frac14\Z$ before
+the factor four. Hence a single sufficiently small $c_h$
+works for the whole square.
+
+
+Take $L_i=im+(h-i)n$ for $0\le i\le h$ and use
+\eqref{eq:psjensen} with $L_i+n=L_{i-1}+m$ to get
+\[
+             a_{hm}-a_{hn}\simeq h(a_m-a_n)
+\]
+by telescoping. Now \eqref{eq:psplastic} gives
+$(R_h-h)\Phi_{4m,4n}\simeq(h-1)K_0$. Translating by
+$R_{1/4}$ gives \eqref{eq:psfinarr} with
+$K_*=-R_{1/4}K_0$.
+\end{proof}
+
+\subsection*{Recovering one fixed weight}
+
+\begin{proof}[Proof of Theorem~\ref{thm:psfree}, (i) to (ii)]
+Take arrays with $\epsilon\to0$ in the lemma. Apply
+\eqref{eq:psfinarr} first with multiplier two and then
+after applying $R_d-1$ for any fixed positive integer $d$.
+For the latter use the estimate with $(dm,dn)$ in place
+of $(m,n)$ on a smaller fixed square to cancel the same
+$K_*$, without assuming any invariance of this variable.
+We get, in the averaged metric,
+\[
+        2(R_h-h)\Phi_{m,n}\simeq0,\qquad
+        (R_d-1)(R_h-h)\Phi_{m,n}\simeq0 .
+\]
+Each relation concerns the original $\Phi$ for a
+\emph{fixed} modified label, respectively $2(R_h-h)\xi$
+and $(R_d-1)(R_h-h)\xi$. For any modified label $\eta$
+the endpoint weights here are $e(\eta(1))$ and
+$e(-\eta(1))$. Hence Theorem~\ref{thm:psinv}, (i) to (ii),
+makes both identities exact at every $m,n$. It is enough
+that the corresponding errors tend to zero on one sequence
+of full squares with side tending to infinity, as proved
+above.
+
+
+Call a circle variable on the square linear if
+$R_h X=hX$ for all positive integers $h$. Such variables
+form a group without torsion, since $hX=0$ implies
+$R_h X=0$. Each $2\Phi_{m,n}$ is linear. Set
+\[
+               W=2\delta(\xi(1)),\qquad Q=2\Phi_{2,1}.
+\]
+From the definition,
+\begin{equation}\label{eq:pscob}
+         (m+n)\Phi_{m,n}=(mR_m-nR_n)W .
+\end{equation}
+In particular $(aR_a-1)2W=(a+1)2\Phi_{a,1}$ is
+linear for each positive integer $a$. Apply $2R_2-1$
+to this equality and commute on the left. Since
+$(2R_2-1)2W=3Q$, we obtain
+\[
+        3(a+1)2\Phi_{a,1}=3(a^2-1)Q.
+\]
+Cancel in the group of linear variables. Using
+\eqref{eq:pscob} for general $m,n$ and cancelling $m+n$
+in that group gives $2\Phi_{m,n}=(m-n)Q$.
+
+Put $P=R_{1/2}Q$, so $P$ is linear and $2P=Q$. The
+remainders $B_{m,n}=\Phi_{m,n}-(m-n)P$ have order
+dividing two. They are invariant, since
+\[
+       (R_d-1)(R_2-2)B_{m,n}=0,\qquad
+                    (R_2-2)B_{m,n}=R_2 B_{m,n}.
+\]
+Here $R_2$ is invertible and all the integer maps commute.
+For every pair with $m+n$ odd one has
+\begin{equation}\label{eq:psbit}
+                         B_{m,n}=B_{2,1}.
+\end{equation}
+Indeed put $W'=W-P$. Subtracting the linear part from
+\eqref{eq:pscob} gives
+$(aR_a-1)W'=(a+1)B_{a,1}$ for every integer $a\ge1$.
+For odd $a$ this is zero. For even $a$ it equals $B_{2,1}$
+by writing $a=2b$ and using
+\[
+     (aR_a-1)W'=(2R_2-1)W'+2R_2(bR_b-1)W'.
+\]
+Subtract the identities for $m,n$ to get \eqref{eq:psbit}.
+
+
+By \eqref{eq:psfinarr} at $h=2$,
+$B_{m,n}\simeq-K_*$ on the indicated smaller square.
+Thus $B_{m,n}\simeq B_{2,1}$ there by \eqref{eq:psbit},
+since opposite parities have probability bounded below.
+Write $P=\delta p$ and $B_{2,1}=\delta k$ with fixed
+circle functions $p,k$ on $Y$. These exist by their
+definitions as sums of translates of differences.
+Set $H=p-\xi(1)$. Then
+\[
+ B_{m,n}-B_{2,1}
+     =\delta(V_{m,n}-H_m+H_n-k_n)
+\]
+by linearity of $P$ and invariance of $B_{2,1}$.
+Apply Theorem~\ref{thm:psinv} once more, with weights
+$e(-H),e(H-k)$. Its conclusion (iii) makes $k$ constant,
+since the product of the weights must be constant.
+Conclusion (ii) now gives precisely the required statement.
+\end{proof}

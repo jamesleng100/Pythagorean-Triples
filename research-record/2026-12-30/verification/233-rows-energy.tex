@@ -1,0 +1,86 @@
+% Verification worker, 2026-12-30 15:31 UTC.
+\section{A partition for the one-coordinate operators}
+
+We use an elementary form of the large sieve. For fixed
+distinct primes $\mathbf p$ and additional random distinct
+primes $\mathbf q$ avoiding them as above, of total count
+at most $n+1$, and any Hilbert-valued $F(m)$ of norm at
+most one independent of $\mathbf q$,
+\begin{equation}\label{eq:rsieve}
+ \E_{\mathbf q}\left\|
+     \E(F\mid T_{\mathbf p},T_{\mathbf q})
+         -\E(F\mid T_{\mathbf p})\right\|_{L^2(m)}^2=o_N(1).
+\end{equation}
+Indeed for any one combined modulus $D$ here each
+residue has probability $(1+O(N^{-9/10+o(1)}))/D$.
+Thus the squared projection norm agrees to $o_N(1)$ with
+the sum of squared norms of
+$\E_m F(m)\exp(2\pi i am/D)$ over $a\bmod D$, by Parseval
+applied to the unnormalized class means. The squared
+difference of the projections uses only frequencies with
+a denominator divisible by at least one of the new primes.
+Each reduced frequency occurs with probability at most
+$O_n(\max_p\nu(p))$. Over all reduced frequencies with
+denominator at most $N^{1/10}$ coprime to the progression
+step the sum of the squared norms is bounded by $1+o_N(1)$.
+Indeed after multiplication by the step these frequencies
+remain distinct, separated by at least $N^{-1/5}$, and
+number $O(N^{1/5})$. The normalized Gram matrix is the
+identity up to row sums of errors $O(N^{-3/5+o(1)})$
+by geometric summation. This proves \eqref{eq:rsieve}.
+
+Write $\pi_p$ for the exact law of $T_p$. Given a partition
+$\mathcal R$, use
+\[
+       b_p(m)=b_{p,\mathcal R(m)}(T_p(m)),
+               \qquad g_p(m)=\phi_p(m)-b_p(m).
+\]
+Thus $\|g_p(m)\|\le2$. Define an operator from real
+$L^2(m)$ to the Hilbert space of vector fields on
+$(p,t)$ with law $\nu(p)\pi_p(t)$ by
+\[
+           (Lf)(p,t)=\E_m(f(m)g_p(m)\mid T_p=t).
+\]
+We may choose $\mathcal R$ with the specified cardinality
+bound so that
+\begin{equation}\label{eq:rop}
+                        \|LL^*\|_{\op}\le\delta .
+\end{equation}
+
+
+To see this, start with the trivial partition. If
+\eqref{eq:rop} fails, choose a unit field $u$ with
+$\|L^*u\|_2>\sqrt\delta$. We have
+\[
+        |L^*u(m)|\le 2\sum_p \nu(p)\|u(p,T_p(m))\| .
+\]
+The sum on the right without the factor two has mean at
+most one and variance $o_N(1)$ uniformly in $u$, by
+the pointwise relative equidistribution of each pair of
+distinct residues, with diagonal second moments costing
+at most $\max_p\nu(p)$. Hence clipping $L^*u$ at height
+two costs $o_N(1)$ in $L^2$. Refine $\mathcal R$ by
+the values of this clipped function rounded to a mesh
+of step $\sqrt\delta/4$. Write $f$ for the rounded function normalized
+to have $L^2$ norm one. Before normalization the error from
+$L^*u$ is at most $\sqrt\delta/3$ for large $N$.
+Hence $\|f\|_\infty\le 6/\sqrt\delta$ and
+$\langle f,L^*u\rangle\ge\|L^*u\|_2/2$.
+For the fields $b'_p$ on the new partition $\mathcal R'$
+we have
+\[
+     \delta/4\le\|Lf\|^2
+       =\E_p\left\|\E_m(f(b'_p-b_p)\mid T_p)\right\|_2^2 .
+\]
+The conditional means of $|f|^2$ given $T_p$ differ
+from one by $o_N(1)$ in mean absolute value over $p,m$
+by \eqref{eq:rsieve}. Use conditional Cauchy--Schwarz and
+$\|b'_p-b_p\|\le2$ to obtain
+\[
+           \delta/4\le\E_{p,m}\|b'_p-b_p\|^2+o_N(1).
+\]
+This is an increment of at least $\delta/8$ in
+$\E_{p,m}\|b_p\|^2\le1$ for all large $N$, by conditional
+orthogonality. Each refinement uses $O(1/\sqrt\delta)$
+values. Iteration proves \eqref{eq:rop}.
+

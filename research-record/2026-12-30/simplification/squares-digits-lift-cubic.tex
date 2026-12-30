@@ -1,0 +1,112 @@
+% Simplification worker, 2026-12-30 15:41 UTC.
+% Follows squares-digits-lift-return.tex.
+\subsection*{Using a fractional linear coordinate}
+
+\begin{corollary}\label{cor:dglcubic}
+Theorem~\ref{thm:dglifts} remains valid with both lift
+bounds enlarged to
+\[
+           2b\mid K J_0^3,\qquad
+                  |Y_m/b|_\infty\le K j^3 N .
+\]
+\end{corollary}
+
+\begin{proof}
+Here are the changes to the proof. In the localization
+divide the $x_m$ interval into $j^3$ parts, replacing the
+width parameter by $j^4$, and still use the residue modulo
+$2b$ of $s_m$. The slope estimates now give
+\[
+           |u|\ll j^{12},\qquad B\mid K' J_0^{12}
+\]
+since $B/(B,(2bJ_0)^3)$ stays bounded. The finer real
+intervals for the coefficient comparison and the rounding
+for Lemma~\ref{lem:dgllists} can use step $j^{-16}$,
+and $B$ divides $(j!)^{13}$ for large $j$.
+Use the bounded coordinates $y_m=Z_m/(bNj^3)$ rounded
+to step $j^{-5}$ in the label table. Freezing the real
+denominator of the lift alone on the initial rectangles
+costs $O(j^3 j^{-4})$. Thus only the kernel assertion
+of Lemma~\ref{lem:dglkernel} needs a new argument.
+
+For the congruence terms change from $s_m$ to
+$S_m=s_m/(1+J_0s_m)$. This is a permutation modulo every
+modulus here, by inversion with denominator $1-J_0 S_m$.
+Write $a_m=1-J_0 S_m$. We have
+\[
+ (1+w)^{-1}
+   =\frac{a_m a_n}{1-J_0^2 S_m S_n}
+   =a_m-J_0 a_m^2 S_n-
+       \frac{J_0^3 a_m^2 S_m S_n^2}{1-J_0^2 S_m S_n}.
+\]
+The last term in the modulus $2b$ factor disappears after
+antisymmetrizing and fixing $S_m,Z_m\bmod K$. Thus up to
+row differences this factor is
+$e_D(X_m S_n-X_n S_m)$ with
+\[
+ D=2b/(2b,J_0)\mid KJ_0^2,\qquad
+ X_m=J_0 a_m^2 Z_m/(2b,J_0)\bmod D .
+\]
+The modulus $B$ factor now uses
+\[
+                \Psi(X,Y)=\frac{-2A J_0(X-Y)}{1-J_0^2 XY}
+\]
+at $S_m,S_n$. The double Cauchy--Schwarz estimate is
+unchanged since the residues are still uniform.
+Indeed the mixed triple difference there is now
+$4 A J_0^3 t h' k'(1+(J_0^2/2)P)$, by the series in
+$J_0^2 XY$. This gives the same vanishing criterion.
+In the remaining case $D_1\mid CD$ we get
+$B\mid 4CKJ_0^5$. The terms beyond the cubic now have
+a factor $J_0^5(X-Y)$, hence vanish after fixing
+$S_m\bmod 4CK$. The mixed cubic term is absorbed as
+before using $S_m$ in place of $s_m$.
+
+For the real coordinate take
+\[
+        z_m=j\frac{m-N}{m+N}
+              =\frac{x_m}{2+x_m/j},\qquad
+        a_m'=1-z_m/j .
+\]
+The corresponding identities are
+\begin{align*}
+ \frac{2N}{m+n}
+     &=a_m'-\frac{(a_m')^2 z_n}{j}
+         -\frac{(a_m')^2 z_m z_n^2}
+                         {j^3(1-z_m z_n/j^2)},\\
+ 2u\frac{m-n}{m+n}
+     &=\Phi(z_m,z_n)=\frac{2u}{j}
+                              \frac{z_m-z_n}{1-z_m z_n/j^2}.
+\end{align*}
+Up to row differences and an equicontinuous remainder
+the real lift term becomes $V_m z_n-V_n z_m$ with
+$V_m=-j^2(a'_m)^2 y_m/2$. If $|u|\ll j^5$, expand
+$\Phi$ through the cubic, with an equicontinuous
+remainder. This adds $2u z_m^2/j^3$ to $V_m$, leaving
+$|V_m|\ll j^2$. Apply Lemma~\ref{lem:dglalt} with
+$q=j^2$, using $\lfloor q z_m\rfloor$ and
+$\lfloor V_m\rfloor$ for the first pair of coordinates.
+The mass bound follows by the same progression counts
+since $x\mapsto x/(2+x/j)$ has derivative bounded
+above and below by positive constants.
+
+If $|u|/j^5\to\infty$, use the real double
+Cauchy--Schwarz estimate for the function $\Phi$ in
+the new variables. To justify grouping by exact
+differences despite the nonlinear change, first round
+each $z_m$ to mesh $N^{-1/3}$, at a uniform cost $o(1)$
+since $|u|\ll j^{12}$. On fixing the two congruence
+coordinates separately as in Lemma~\ref{lem:dglkernel},
+the resulting marginal on each mesh point is at most a
+constant times uniform mass on the mesh of $[0,1]$.
+Use uniform mesh points with their conditional row laws,
+absorbing the bounded densities into the row multipliers.
+Now $M=|u|/j^3\gg j^2$ with $j^2=o(M)$, $M=O(j^9)$,
+and $|W|\ll j^2$ in the final integral estimate.
+The mixed third derivative is
+$-4u/j^3+O(|u|/j^5)$ by the series for $\Phi$.
+Thus the integration by parts and the approximation by
+the mesh still give vanishing. These changes prove the
+kernel assertion, and the rest of the proof of
+Theorem~\ref{thm:dglifts} applies.
+\end{proof}

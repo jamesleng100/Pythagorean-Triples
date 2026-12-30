@@ -1,0 +1,98 @@
+% Verification worker, 2026-12-30 15:33 UTC.
+\section{The reciprocal cofactor phase}
+
+Suppose $D_p=p^J$ with $J\ge2$ fixed, and let
+$\mathcal A_p=\mathbb F_p$. Take two independent row
+variables $m,m'$ on the same progression. Use the same
+labels on both sides. For distinct sampled primes
+$\mathbf p$ take the hit event
+\[
+        \mathcal E_{\mathbf p}=
+                  \{p\Vert m+m'\text{ for all }p\in\mathbf p\}.
+\]
+On it write $\sigma_p=(m+m')/p\bmod p$,
+$e_p(a)=\exp(2\pi i a/p)$ and define
+\[
+            \Phi_p(m,m')=
+               e_p\big((A_p(m)-A_p(m'))/\sigma_p\big).
+\]
+For the sum test of \TP, use $A_p(m)=2m F_p(m)$ in
+$\mathbb F_p$ after taking any fixed scalar component.
+For a cell $R$ write
+\[
+              B_{p,R}(t;c)=\sum_a b_{p,R}(t)(a)e_p(ca).
+\]
+Define
+\[
+       K_p(R,R')=\E_{t,u}
+             B_{p,R}(t;1/(u\bmod p))
+             \overline{B_{p,R'}(pu-t;1/(u\bmod p))},
+\]
+where $t$ is uniform modulo $p^J$ and $u$ independently
+uniform on the units modulo $p^{J-1}$.
+
+\begin{corollary}\label{cor:rphase}
+Assume additionally $\min\mathcal P\to\infty$. For any
+one-bounded row multipliers $f,g$ and $1\le k\le n$ we
+have
+\begin{align*}
+  \E_{\mathbf p}\bigg|
+      &\E\left(f(m)g(m')\prod_{p\in\mathbf p}
+                                \Phi_p(m,m')
+                                  \ \middle|\ \mathcal E_{\mathbf p}\right)\\
+      &\quad-\sum_{R,R'\in\mathcal R}
+                \E(f\one_R)\E(g\one_{R'})
+                         \prod_{p\in\mathbf p}K_p(R,R')\bigg|
+                   \le 2k\sqrt\delta+o_N(1).
+\end{align*}
+In particular one may insert arbitrary bounded weights
+depending on the chosen primes after taking the difference.
+\end{corollary}
+
+
+\begin{proof}
+The residues on both sides are independently uniform
+up to a relative $1+o_N(1)$ by length. Conditioned on
+the hit event they can thus be sampled to the same
+accuracy, independently at each prime, as $(t,pu-t)$
+for the indicated law of $t,u$. Either residue is
+separately independent of $u$. At fixed residue tuples
+the rows are independent with their exact conditional
+laws.
+
+Write $D(\mathbf p,\mathbf t)$ for the vector difference
+in \eqref{eq:rreg} for the first row. Its contribution
+to the phase at these residues is the unnormalized
+Fourier transform of this vector at the frequencies
+$1/(u_p\bmod p)$ for the independent $u_p$. The second
+row factor is bounded by one, so by Cauchy--Schwarz the
+mean absolute error in replacing the first vector is
+bounded by
+\[
+       \left(\E_{\mathbf p,\mathbf t}
+                    \|D(\mathbf p,\mathbf t)\|_2^2
+                         \prod_{p\in\mathbf p}\frac p{p-1}
+                                                     \right)^{1/2}.
+\]
+Indeed extending the uniform nonzero frequencies to
+all frequencies in the mean square gives this bound
+by Parseval. It is at most $k\sqrt\delta+o_N(1)$.
+The replaced first-row factor is still one-bounded
+by the triangle inequality. The second-row replacement
+has the same cost since its own residue tuple is
+independent of the frequency tuple. The expression now
+factors over the primes, giving the result.
+\end{proof}
+
+Each $K_p$ is Hermitian by exchanging the two residues.
+For example, averaging over the unconditioned prime
+weights and taking even $k$, the diagonal terms become
+nonnegative up to $o_N(1)$, since
+$\E_{\mathbf p}\prod_{p\in\mathbf p} K_p(R,R)$ then
+differs by $o_N(1)$ from $(\E_{p\sim\nu}K_p(R,R))^k$.
+The estimate does not assert positivity of the full
+product on a band whose product is of order $N$.
+At that scale the prime residues have more information
+than a row, and the conditioning argument above does
+not apply.
+

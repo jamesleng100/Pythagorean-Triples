@@ -1,0 +1,124 @@
+% Verification worker, 2026-12-30 15:41 UTC.
+\section{Avoidance with an absolute allowance}
+\label{sec:rbudget}
+
+We now use the short tests to obtain a lower bound at the
+full product scale. In the prime array problem of \TP,
+Section 8, we can allow a fixed proportion of errors,
+independent of the density, target, dimension and even
+the number of prime factors used.
+
+Fix a sufficiently large even integer $l$. Put
+\[
+ L=\log N,\quad I=[-1/2,1/2],\quad
+ x_p=\frac{l\log p}L-1,\quad w_p=1+x_p,\quad
+ \nu_p=\frac{w_p}p,\qquad
+ \mathscr B=\{p:-1/2<x_p<1/2\}.
+\]
+Here and below sums weighted by $\nu_p$ run over
+$\mathscr B$. The measure $\sum_p\nu_p\delta_{x_p}$ tends
+weakly to Lebesgue measure on $I$ by Mertens' theorem.
+Use the functions
+\[
+      c_h=\one_I^{*h},\qquad c_l^*=c_l(0)>0,\qquad
+      W_h(t)=
+         \sum_{\substack{p_1,\ldots,p_h\in\mathscr B\\p_1\cdots p_h=t}}
+                                      w_{p_1}\cdots w_{p_h}.
+\]
+In particular $W_h(t)\le h!(3/2)^h$.
+
+We use the paired progressions of \TP, Section 8.
+Take $j\to\infty$ with $j\,j!=o(L)$ and $s\to\infty$
+with $s\le j$. Draw the independent list on $j<p\le z=N^{1/s}$
+with probabilities $1/p$ and put $r$ equal to its product.
+Keep the good lists for the positive weights in \TP,
+Sections 8--10, including $r\le N^{1/\sqrt{s}}$.
+These have total probability $1-o_N(1)$. Write
+\[
+       Q=(j!/2)r,\quad X=N/r,\quad H=X/(jQ),\quad
+       \Lambda_Q=\frac{l c_l^*Q}{\varphi(Q)L}.
+\]
+In the grid $[N,(1+1/j)N]\cap(1+j!\Z)$ fix any residues
+for $m,n$ modulo $r^2$ such that $t=(m+n)/(2r)$ is
+integral in a unit class modulo $Q$. Thus each variable
+ranges on a progression of step $2rQ$ and length
+$H/2+O(1)$. Use independent uniform averages on these
+two progressions.
+
+\begin{theorem}\label{thm:rbudget}
+Put $c=10^{-5}$. For each $p\in\mathscr B$ let
+$B_p(m),B'_p(n)\in\{0,1\}$ be arbitrary flags such that
+\[
+            \sum_p\nu_p B_p(m)\le c,\qquad
+            \sum_p\nu_p B'_p(n)\le c
+\]
+on every row. Let $F\ge0$ have an expansion
+$\sum_a \lambda_a f_a(m)g_a(n)$ with one-bounded factors
+and $\sum_a|\lambda_a|\le1$. Then uniformly in these
+choices and the paired progressions,
+\begin{align*}
+ &\E F(m,n) W_l(t)
+      \prod_{\substack{p\in\mathscr B\\p\mid t}}
+                        (1-B_p(m))(1-B'_p(n))\\
+ &\hspace{18mm}\ge \Lambda_Q
+          \left(\frac{(1-5c)^l}{l}\E F(m,n)-o_N(1)\right).
+\end{align*}
+\end{theorem}
+
+Let $k_0$ be the largest odd integer at most $l/100$.
+Write $C_p(m,n)=1-(1-B_p(m))(1-B'_p(n))$. Define $M_k$
+to be the expectation $\E F W_l(t)$ with an extra factor
+$\prod_{i=1}^k C_{p_i}$ inside the sum defining $W_l$.
+By symmetry of the positions and the lower Bonferroni
+inequality the left side in Theorem~\ref{thm:rbudget}
+is at least
+\[
+                     \sum_{k=0}^{k_0}(-1)^k\binom lk M_k.
+\]
+This holds also for repeated primes.
+
+For $k\le k_0$, fix the first $k$ primes, taken distinct,
+and put $P=p_1\cdots p_k\le N^{3/200}$. The case when
+any two of them agree contributes $o_N(\Lambda_Q)$,
+since the overall weight is bounded in terms of $l$ and
+$\sum_{p\in\mathscr B}(p^{-2}+H^{-1})=o_N(L^{-1})$.
+To impose $P\mid t$ fix residues of $m,n$ equal
+to $u,-u\bmod P$ respectively. Each residue pair
+has probability $(1+O(P/H))/P^2$ before imposing this
+condition. On the shorter progressions $t/P$ now has
+step $Q$, a unit class modulo $Q$ and scale $X/P$.
+
+The positive-weight estimate of \TP, Section 10, for a
+fixed partial product $P$ replaces $W_{l-k}(t/P)$ by
+\[
+  \frac{lQ}{\varphi(Q)L}\, c_{l-k}(l\log(X/P)/L-(l-k))
+       = \frac{\Lambda_Q}{c_l^*}\,
+             c_{l-k}(-x_{p_1}-\cdots-x_{p_k})+o_N(\Lambda_Q)
+\]
+in this conditional mean against any product of
+one-bounded row functions, at cost $o_N(\Lambda_Q)$.
+Indeed the positive-prime box estimate uses just the
+original good moduli $Q^2d$ with $d\le L^{24}$. The
+power saving needed in the minor arc proof still
+holds since each of a remaining prime and its complementary
+factor is at least a fixed positive power of $N$. The
+two shorter progression lengths are $H/(2P)+O(1)$.
+Thus the same additive Fourier bound and Parseval
+apply uniformly in $P,u$. The final shift
+$l\log r/L$ tends uniformly to zero. The multiplier
+$F\prod_{i\le k} C_{p_i}$ costs at most $2^k$ by expansion.
+
+Identifying $u$ with its tuple $(u_i\bmod p_i)$, we get
+\begin{align}
+  \frac{M_k}{\Lambda_Q}
+      =\frac1{c_l^*}\sum_{\mathbf p\ \mathrm{distinct}}
+         &\left(\prod_{i=1}^k\nu_{p_i}\right)
+                c_{l-k}\left(-\sum_{i=1}^k x_{p_i}\right)\nonumber\\
+       {}\cdot &\E_{u\bmod P}
+                     \E\left(F\prod_{i\le k} C_{p_i}\,\middle|\,
+                                  m\equiv u,\ n\equiv-u\bmod P\right)
+                +o_N(1).                                       \label{eq:rpartial}
+\end{align}
+The errors sum as claimed since $\sum_p\nu_p=1+o_N(1)$.
+This also covers $k=0$.
+

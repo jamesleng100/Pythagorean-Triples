@@ -1,6 +1,6 @@
 # Files saved on 2026-12-30 UTC
 
-The 620 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
+The 648 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
 Each directory identifies the research role. The two retrospective notes concern the previous day.
 
 ## 02:00 UTC
@@ -653,7 +653,6 @@ Each directory identifies the research role. The two retrospective notes concern
 | 14:54:23 | [`lead/yr-masks.tex`](lead/yr-masks.tex) | 4270 |
 | 14:55:00 | [`lead/yr-pivot.tex`](lead/yr-pivot.tex) | 4280 |
 | 14:55:15 | [`lead/yr-successor.tex`](lead/yr-successor.tex) | 1804 |
-| 14:55:36 | [`simplification/squares-digits-u3.tex`](simplification/squares-digits-u3.tex) | 12170 |
 | 14:55:52 | [`lead/yr-diffuse.tex`](lead/yr-diffuse.tex) | 3067 |
 | 14:55:52 | [`lead/yr-finish.tex`](lead/yr-finish.tex) | 1075 |
 | 14:56:49 | [`simplification/squares-digits-linear.tex`](simplification/squares-digits-linear.tex) | 6213 |
@@ -690,6 +689,35 @@ Each directory identifies the research role. The two retrospective notes concern
 | 15:19:09 | [`verification/229-local-conclusion.tex`](verification/229-local-conclusion.tex) | 2284 |
 | 15:21:17 | [`simplification/squares-digits-higher-local.tex`](simplification/squares-digits-higher-local.tex) | 11606 |
 | 15:21:33 | [`verification/230-two-digits-review.md`](verification/230-two-digits-review.md) | 8228 |
-| 15:22:05 | [`simplification/README.md`](simplification/README.md) | 56562 |
 | 15:23:07 | [`lead/thn-intro.tex`](lead/thn-intro.tex) | 3734 |
+| 15:23:54 | [`simplification/squares-digits-higher-test.tex`](simplification/squares-digits-higher-test.tex) | 5049 |
+| 15:24:50 | [`simplification/squares-digits-higher-few.tex`](simplification/squares-digits-higher-few.tex) | 8161 |
+| 15:25:45 | [`simplification/squares-digits-higher-project.tex`](simplification/squares-digits-higher-project.tex) | 7109 |
+| 15:26:16 | [`simplification/squares-digits-higher-return.tex`](simplification/squares-digits-higher-return.tex) | 4491 |
+| 15:26:44 | [`simplification/squares-digits-u3.tex`](simplification/squares-digits-u3.tex) | 12242 |
+| 15:28:06 | [`verification/231-higher-digits-review.md`](verification/231-higher-digits-review.md) | 4917 |
+| 15:31:51 | [`lead/ps-linear.tex`](lead/ps-linear.tex) | 6029 |
+| 15:32:46 | [`verification/233-rows-energy.tex`](verification/233-rows-energy.tex) | 3447 |
+| 15:33:12 | [`verification/234-rows-gram.tex`](verification/234-rows-gram.tex) | 3484 |
+| 15:33:41 | [`simplification/squares-digits-lifts.tex`](simplification/squares-digits-lifts.tex) | 5880 |
+| 15:34:43 | [`simplification/squares-digits-lift-lists.tex`](simplification/squares-digits-lift-lists.tex) | 3516 |
+| 15:35:55 | [`verification/236-perfect-nonergodic.tex`](verification/236-perfect-nonergodic.tex) | 4417 |
+| 15:35:56 | [`simplification/squares-digits-lift-kernel.tex`](simplification/squares-digits-lift-kernel.tex) | 7884 |
+| 15:36:49 | [`verification/237-perfect-interpolate.tex`](verification/237-perfect-interpolate.tex) | 2801 |
+| 15:36:51 | [`simplification/squares-digits-lift-local.tex`](simplification/squares-digits-lift-local.tex) | 6366 |
+| 15:37:08 | [`verification/238-perfect-edits.md`](verification/238-perfect-edits.md) | 4111 |
+| 15:37:31 | [`simplification/squares-digits-lift-return.tex`](simplification/squares-digits-lift-return.tex) | 6192 |
+| 15:38:03 | [`simplification/README.md`](simplification/README.md) | 58352 |
+| 15:38:09 | [`lead/ps-local.tex`](lead/ps-local.tex) | 8360 |
+| 15:38:18 | [`lead/ps-conclusion.tex`](lead/ps-conclusion.tex) | 1503 |
+| 15:38:18 | [`lead/ps-return.tex`](lead/ps-return.tex) | 3208 |
+| 15:38:19 | [`lead/ps-arrays.tex`](lead/ps-arrays.tex) | 8126 |
+| 15:40:54 | [`verification/239-free-weights-review.md`](verification/239-free-weights-review.md) | 2803 |
+| 15:41:15 | [`simplification/squares-digits-lift-cubic.tex`](simplification/squares-digits-lift-cubic.tex) | 4232 |
+| 15:41:20 | [`verification/232-rows-intro.tex`](verification/232-rows-intro.tex) | 4562 |
+| 15:41:20 | [`verification/235-rows-phases.tex`](verification/235-rows-phases.tex) | 3640 |
+| 15:41:46 | [`lead/ps-poles.tex`](lead/ps-poles.tex) | 4238 |
+| 15:41:47 | [`verification/240-rows-budget.tex`](verification/240-rows-budget.tex) | 4874 |
+| 15:41:55 | [`lead/ps-intro.tex`](lead/ps-intro.tex) | 5375 |
+| 15:42:26 | [`verification/241-rows-avoidance.tex`](verification/241-rows-avoidance.tex) | 4205 |
 

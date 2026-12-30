@@ -1,0 +1,120 @@
+% 2026-12-30. An inverse theorem at full correlation for two moving labels.
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype}
+\usepackage{enumitem,xcolor,hyperref}
+\definecolor{deepblue}{HTML}{184975}
+\hypersetup{colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+ pdftitle={An inverse theorem at full correlation for two moving labels}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\one}{\mathbf1}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\PP}{\mathscr P}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\hs}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/e931a29c5871e5674fba208b291543d3196561d8/hyperbola.pdf}{[H]}}
+\newcommand{\mx}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/f8e0eabbcb809694cc5ad85e413e6ba87ebb6194/rational-mixing.pdf}{[M]}}
+\newcommand{\ff}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/5566715c72c76ea2b8f3b352e8149f54c7c5efaf/affine-four.pdf}{[A]}}
+\newcommand{\pp}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/d9cbd5af592c399781aa554046a8a640662b1352/relative-poles.pdf}{[P]}}
+\title{An inverse theorem at full correlation for two moving labels}
+\author{Research draft prepared with OpenAI Codex}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a multiplicative system and a measurable additive
+character at each point, evaluate the sum of two translated
+labels at $(m-n)/(m+n)$. Allow two fixed bounded endpoint
+weights. We classify, for arbitrary systems, the case in which
+the average squared modulus of the weighted correlation
+approaches one on a subsequence of squares. The modulus
+then equals one for every ratio. The label is the sum of
+a constant, terms of dilation weights $1$ and $-1$, and
+a profinite correction with a prescribed reflection law.
+We also allow arbitrary weights at each row and column
+of each finite square. When the system and label are
+fixed and the optimum tends to one along a subsequence,
+a single fixed pair of weights attains equality at every
+ratio. We also give finite error bounds for two of the
+inverse steps.
+We derive a simultaneous return for such labels on every
+positive-measure cell. The result does not require a
+mixing theorem. We leave open the analogous inverse
+problem for correlations merely bounded away from zero.
+\end{abstract}
+
+\section{The classification}
+
+Let $(Y,\mu,S)$ be a probability-preserving action of
+$D=\Q_{>0}^\times$ on a standard probability space. For
+functions write $F_d=F\circ S_d$. Let
+\[
+ L=\operatorname{Hom}((\Q,+),\mathbb T),\qquad
+ \mathbb T=\R/\Z,\qquad e(t)=\exp(2\pi i t).
+\]
+The rational scalar action is $(q\xi)(t)=\xi(qt)$.
+Identify $\widehat\Z=\prod_p\Z_p$ with the subgroup
+annihilating $1$ in $L$, by
+$A(q)=\sum_p\{q A_p^{\rm loc}\}_p\bmod1$. Here $\{\cdot\}_p$
+denotes the $p$-adic fractional part and $A_p^{\rm loc}$ the
+$p$-coordinate, to distinguish it from a translate.
+This identification follows by restriction to the primary
+components of $\Q/\Z$.
+
+For measurable $\xi:Y\to L$, one-bounded complex $f,g$,
+and $r=m/n$ put
+\begin{align*}
+       u&=(r-1)/(r+1),\\
+       V_{m,n}&=(\xi_m+\xi_n)(u),\\
+       b(r)&=\int f_m g_n e(V_{m,n})\,d\mu .
+\end{align*}
+The last number depends only on $r$ by invariance.
+The weights and label are fixed throughout.
+
+\begin{theorem}\label{thm:psinv}
+The following are equivalent.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item $\limsup_{N\to\infty}\E_{m,n\in[N]}|b(m/n)|^2=1$.
+\item $|b(r)|=1$ for every $r\in D$.
+\item There are measurable labels $\zeta^+,\zeta^-:Y\to L$,
+a constant $C\in L$, a measurable $A:Y\to\widehat\Z$,
+a circle-valued $J$ with $e(J)$ a multiplicative
+eigenfunction, and $c'\in\mathbb T$ with
+\begin{align}
+    \zeta^+_d&=d\zeta^+,\qquad
+    \zeta^-_d=d^{-1}\zeta^-\qquad(d\in D),             \label{eq:psscale}\\
+    2\xi&=\zeta^++\zeta^-+C+A,                         \label{eq:pslabel}\\
+    f&=e(-H),\qquad g=e(H+c'),\qquad
+    H=(\zeta^+-\zeta^--A)(1/2)+J .                    \label{eq:psweight}
+\end{align}
+For every prime $p$, $k\ge1$ and $r\equiv-1\bmod p^k$,
+\begin{equation}\label{eq:psodd}
+       (A_r+A)_p^{\rm loc}\bmod p^k
+                    \quad\text{is constant almost surely.}
+\end{equation}
+Congruences here are for rational $p$-adic units.
+\end{enumerate}
+\end{theorem}
+
+For example both weights in \eqref{eq:psscale} occur, by
+taking the dilation or inverse dilation action on $L$ with
+Haar law. If $f=g=1$, the theorem still includes the
+constraint on $H$ in \eqref{eq:psweight}.
+The argument uses an identity on four linear forms and a
+change of rational parameter from
+\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/f796180780b228cce03eecb22eb7467870591494/cocycle-rigidity.pdf}{the cocycle draft [C]},
+Sections 2 and 3. Here the mixed difference has a different
+sign, so the linear part survives. We apply the identity
+both to the action and to its inverse.

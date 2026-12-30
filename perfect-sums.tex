@@ -1,0 +1,927 @@
+% 2026-12-30. An inverse theorem at full correlation for two moving labels.
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype}
+\usepackage{enumitem,xcolor,hyperref}
+\definecolor{deepblue}{HTML}{184975}
+\hypersetup{colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+ pdftitle={An inverse theorem at full correlation for two moving labels}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\one}{\mathbf1}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\PP}{\mathscr P}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\hs}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/e931a29c5871e5674fba208b291543d3196561d8/hyperbola.pdf}{[H]}}
+\newcommand{\mx}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/f8e0eabbcb809694cc5ad85e413e6ba87ebb6194/rational-mixing.pdf}{[M]}}
+\newcommand{\ff}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/5566715c72c76ea2b8f3b352e8149f54c7c5efaf/affine-four.pdf}{[A]}}
+\newcommand{\pp}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/d9cbd5af592c399781aa554046a8a640662b1352/relative-poles.pdf}{[P]}}
+\title{An inverse theorem at full correlation for two moving labels}
+\author{Research draft prepared with OpenAI Codex}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a multiplicative system and a measurable additive
+character at each point, evaluate the sum of two translated
+labels at $(m-n)/(m+n)$. Allow two fixed bounded endpoint
+weights. We classify, for arbitrary systems, the case in which
+the average squared modulus of the weighted correlation
+approaches one on a subsequence of squares. The modulus
+then equals one for every ratio. The label is the sum of
+a constant, terms of dilation weights $1$ and $-1$, and
+a profinite correction with a prescribed reflection law.
+We also allow arbitrary weights at each row and column
+of each finite square. When the system and label are
+fixed and the optimum tends to one along a subsequence,
+a single fixed pair of weights attains equality at every
+ratio. We also give finite error bounds for two of the
+inverse steps.
+We derive a simultaneous return for such labels on every
+positive-measure cell. The result does not require a
+mixing theorem. We leave open the analogous inverse
+problem for correlations merely bounded away from zero.
+\end{abstract}
+
+\section{The classification}
+
+Let $(Y,\mu,S)$ be a probability-preserving action of
+$D=\Q_{>0}^\times$ on a standard probability space. For
+functions write $F_d=F\circ S_d$. Let
+\[
+ L=\operatorname{Hom}((\Q,+),\mathbb T),\qquad
+ \mathbb T=\R/\Z,\qquad e(t)=\exp(2\pi i t).
+\]
+The rational scalar action is $(q\xi)(t)=\xi(qt)$.
+Identify $\widehat\Z=\prod_p\Z_p$ with the subgroup
+annihilating $1$ in $L$, by
+$A(q)=\sum_p\{q A_p^{\rm loc}\}_p\bmod1$. Here $\{\cdot\}_p$
+denotes the $p$-adic fractional part and $A_p^{\rm loc}$ the
+$p$-coordinate, to distinguish it from a translate.
+This identification follows by restriction to the primary
+components of $\Q/\Z$.
+
+For measurable $\xi:Y\to L$, one-bounded complex $f,g$,
+and $r=m/n$ put
+\begin{align*}
+       u&=(r-1)/(r+1),\\
+       V_{m,n}&=(\xi_m+\xi_n)(u),\\
+       b(r)&=\int f_m g_n e(V_{m,n})\,d\mu .
+\end{align*}
+The last number depends only on $r$ by invariance.
+The weights and label are fixed throughout.
+
+\begin{theorem}\label{thm:psinv}
+The following are equivalent.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item $\limsup_{N\to\infty}\E_{m,n\in[N]}|b(m/n)|^2=1$.
+\item $|b(r)|=1$ for every $r\in D$.
+\item There are measurable labels $\zeta^+,\zeta^-:Y\to L$,
+a constant $C\in L$, a measurable $A:Y\to\widehat\Z$,
+a circle-valued $J$ with $e(J)$ a multiplicative
+eigenfunction, and $c'\in\mathbb T$ with
+\begin{align}
+    \zeta^+_d&=d\zeta^+,\qquad
+    \zeta^-_d=d^{-1}\zeta^-\qquad(d\in D),             \label{eq:psscale}\\
+    2\xi&=\zeta^++\zeta^-+C+A,                         \label{eq:pslabel}\\
+    f&=e(-H),\qquad g=e(H+c'),\qquad
+    H=(\zeta^+-\zeta^--A)(1/2)+J .                    \label{eq:psweight}
+\end{align}
+For every prime $p$, $k\ge1$ and $r\equiv-1\bmod p^k$,
+\begin{equation}\label{eq:psodd}
+       (A_r+A)_p^{\rm loc}\bmod p^k
+                    \quad\text{is constant almost surely.}
+\end{equation}
+Congruences here are for rational $p$-adic units.
+\end{enumerate}
+\end{theorem}
+
+For example both weights in \eqref{eq:psscale} occur, by
+taking the dilation or inverse dilation action on $L$ with
+Haar law. If $f=g=1$, the theorem still includes the
+constraint on $H$ in \eqref{eq:psweight}.
+The argument uses an identity on four linear forms and a
+change of rational parameter from
+\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/f796180780b228cce03eecb22eb7467870591494/cocycle-rigidity.pdf}{the cocycle draft [C]},
+Sections 2 and 3. Here the mixed difference has a different
+sign, so the linear part survives. We apply the identity
+both to the action and to its inverse.
+% 2026-12-30. Two scale relations from four edges.
+\section{The linear part of the two labels}
+
+Assume (i) along a subsequence, and put
+$\varepsilon_N^2=1-\E_{m,n}|b(m/n)|^2$. Both weights
+have modulus one almost surely by the triangle inequality.
+Write
+\[
+             f=e(-H),\qquad g=e(H+K).
+\]
+On $Y^2$ use the diagonal action and write
+$\delta F(y,y')=F(y)-F(y')$. With $m,n$ uniform on
+$[N]$, write $a\simeq b$ when the $L^2$ norm of
+$e(a-b)-1$ over all variables is $O(\varepsilon_N)$.
+We can add such estimates and take fixed integer multiples.
+The definition gives
+\begin{equation}\label{eq:psinput}
+       \delta\big(V_{m,n}-H_m+H_n+K_n\big)\simeq0
+\end{equation}
+with norm $\sqrt{2}\varepsilon_N$.
+
+We specify the sampling convention for finite changes of
+variables. Any finite list of rational linear forms positive
+near a point in the positive quadrant can be sampled on
+integer points of a fixed small rectangle dilated by
+$\kappa N$. Choose $\kappa>0$ small enough. For any two
+independent forms $L,R$ in the list, \eqref{eq:psinput}
+holds with $m=L,n=R$, with constants depending only on
+the fixed choices. Indeed after common denominator clearing
+their pair ranges injectively in $[N]^2$ on $\gg N^2$
+points and a common rescaling preserves the law. We will
+choose the initial point with irrational slope and shrink
+the rectangle as needed. We may also apply any simultaneous
+$S_d$ to the two points of $Y$ with $d$ depending on the
+integer variables.
+
+Adding \eqref{eq:psinput} at the two orders gives
+$\delta K_m+\delta K_n\simeq0$. Use $(hm,n)$ as well,
+for any fixed $h\in D$, on a smaller rectangle as above.
+Subtracting gives $\delta K_{hm}-\delta K_m\simeq0$,
+whose law is fixed. Thus $\kappa_0=\delta K$ is invariant
+and $2\kappa_0=0$ almost surely. This still permits an
+eigenfunction of order two at this point.
+
+\subsection*{Four edges}
+
+Put $X_L=\delta\xi_L$, $P_L=\delta H_L$ and
+$a_L=X_L(1)+P_L$. Take independent forms $L,\Delta$ and
+$L_i=L+i\Delta$, $R_j=-L+j\Delta$. Use those integer
+indices for which the forms are positive at the specified
+point. Multiplying \eqref{eq:psinput} at this edge by
+$i+j$ gives
+\[
+     (X_{L_i}+X_{R_j})(2L/\Delta+i-j)
+            +(i+j)(-P_{L_i}+P_{R_j}+\kappa_0)\simeq0 .
+\]
+Taking the alternating sum on rows $i,i'$ and columns
+$j,j'$ cancels the moving arguments and the last term,
+giving
+\begin{equation}\label{eq:psrect}
+       (j'-j)(a_{L_i}-a_{L_{i'}})
+          +(i-i')(a_{R_j}-a_{R_{j'}})\simeq0 .
+\end{equation}
+For independent positive forms $B,E$ take
+$L=B$, $\Delta=(E-B)/2$. The two column indices can be
+consecutive integers of sufficiently large magnitude with
+the appropriate sign. Comparing the increments for rows
+$(1,0)$ and $(2,1)$ shows that
+\[
+                  a_B+a_E\simeq2a_{(B+E)/2}.
+\]
+This identity holds also for proportional forms. Indeed
+choose $Z$ independent of them. Compare the pairs
+$(B,Z)$ and $(M,Z+B-M)$ of the same sum, and then
+$(E,Z+B-M)$ and $(M,Z)$, where $M=(B+E)/2$.
+Take $Z$ large enough to ensure positivity and add the
+two identities.
+
+
+Thus along $L,2L,\ldots,hL$ each consecutive increment
+agrees up to $\simeq$ for every fixed positive integer $h$.
+Removing the common translate gives for $F=\xi(1)+H$ and
+$W=F_2-2F$
+\begin{equation}\label{eq:psfinite}
+         \|e(\delta(F_h-hF-(h-1)W))-1\|_{L^2(Y^2)}
+                                       \ll_h \varepsilon_N .
+\end{equation}
+This is a finite bound, using only the cylinder identity
+\eqref{eq:psinput} and the indicated integer combinations.
+In fact in the four-edge calculation the term involving
+$\kappa_0$ can initially be $\delta K_{R_j}$. It differs
+from $\delta K_{R_{j'}}$ by $O(\varepsilon_N)$ in the
+same metric by comparing each to an auxiliary independent
+row in the swapped identities. Thus \eqref{eq:psfinite}
+holds for all sufficiently large $N$ for any unimodular
+weights, without first taking limits.
+
+\subsection*{Extracting an equivariant label}
+
+The fixed law on the left of \eqref{eq:psfinite} gives
+\[
+         F_h=hF+(h-1)W+c_h,\qquad c_h\in\mathbb T ,
+                 \quad c_2=0 .
+\]
+Comparing the formulas for $F_{2h}$ and $2F_h+W_h$
+shows that $b_h=W_h-W$ is constant. Comparing the latter
+expression with $hF_2+(h-1)W_2+c_h$ gives
+\[
+                    b_h+c_h=(h-1)b_2 .
+\]
+Consequently $P=F+W+b_2$ satisfies $P_h=hP$ for every
+positive integer $h$. Define
+$\zeta^+(y)(a/b)=a P(S_{1/b}y)$ for integers $a,b$, $b>0$.
+Common denominators prove that this is well-defined,
+additive and obeys \eqref{eq:psscale}. The difference
+$F-\zeta^+(1)$ changes by a constant under every $S_d$,
+first for integers and then for rationals.
+
+Use the same proof for the inverse action $S_{1/d}$ and
+weights $\bar f,\bar g$. The correlation at $r$ is then
+$\overline{b(1/r)}$, by a common change of variable.
+This gives $\zeta^-$ in \eqref{eq:psscale} such that
+$\xi(1)-H-\zeta^-(1)$ also changes by constants.
+No ergodicity is needed so far.
+
+\subsection*{The residual identity}
+
+Subtract $(\zeta^++\zeta^-)/2$ from $\xi$ and
+$(\zeta^+-\zeta^-)(1/2)$ from $H$, calling the results
+$\xi',H'$. This leaves $V_{m,n}-H_m+H_n$ unchanged
+since $(m+n)u=m-n$ and $(1/m+1/n)u=1/n-1/m$.
+On the square put
+\[
+               Z=\delta(2\xi'),\qquad z=Z(1).
+\]
+Both $z$ and $\delta(\xi'(1)+H')$ are invariant. Put
+$t_r=1/(1+r)$ and use $R_r$ for composition by $S_r$,
+including on the square. After a common change by $S_n$,
+\eqref{eq:psinput} becomes
+\begin{equation}\label{eq:psres}
+          z+\kappa_0-(1+R_r)Z(t_r)\simeq0 .
+\end{equation}
+Indeed $u=1-2t_r$, and the terms evaluated at one after
+subtracting the weight difference give $Z_r(1)=z$.
+For any fixed $d$ we can subtract the same relation
+translated by $S_d$, giving
+\begin{equation}\label{eq:psdiff}
+            (1+R_r)(R_d-1)Z(t_r)\simeq0 .
+\end{equation}
+The label $(R_d-1)Z$ is $\delta B$ for a measurable
+$B:Y\to\widehat\Z$. Indeed $(R_d-1)(2\xi')$ evaluates
+to a constant at one and we can subtract any fixed
+character having that evaluation. We now treat exactly
+this profinite problem.
+
+% 2026-12-30. Reflection of profinite labels.
+\section{The profinite calculation}
+
+\begin{lemma}\label{lem:psinterpolate}
+On any probability-preserving $D$-system let $Z$ be an
+$L$-valued random variable with $Z(1)$ invariant. Suppose
+that $(1+R_r)Z(t_r)$ is invariant for each $r\in D$.
+Let $\kappa$ be any circle-valued random variable. If
+\[
+               \Phi(r)=\kappa-(1+R_r)Z(t_r)
+\]
+converges to zero in probability on the joint sample
+space along a subsequence of squares, then $\Phi(r)=0$
+almost surely for every $r$.
+\end{lemma}
+\begin{proof}
+Subtract an invariant character $C$ with $C(1)=Z(1)$,
+for instance using the real representative in $[0,1)$.
+Then $X=Z-C$ is profinite and $(1+R_r)X(t_r)$ remains
+invariant for every $r$. For $r\equiv-1\bmod p^k$ the
+reduced denominator of $t_r$ is divisible by $p^k$, so
+integer multiplication gives invariance of
+$(1+R_r)X(1/p^k)$. For $h\equiv1\bmod p^k$, subtract
+the identities of invariance at $hr,r$ and remove $R_r$.
+This gives invariance of $(R_h-1)X(1/p^k)$. Applying
+$R_h-1$ to $(1+R_r)X(1/p^k)$ now gives
+\[
+                     2(R_h-1)X(1/p^k)=0 .
+\]
+Thus for odd $p$ the sum $(1+R_r)X(1/p^k)$ is the same
+random variable at all $r\equiv-1\bmod p^k$. These values
+are compatible as $k$ increases, so the odd part of
+$(1+R_r)X(t_r)$ equals $A(t_r)$ for one random profinite
+character $A$ with zero dyadic coordinate.
+At two we have $(R_h-1)X(1/2^k)=0$ whenever
+$h\equiv1\bmod 2^{k+1}$, using the preceding display
+at the next precision. The dyadic contribution is
+therefore locally constant in $r$ in the $2$-adic
+topology. Indeed, near any $r_0$ we can fix the class of
+$t_r$ modulo $\Z_2$ and, when this class has order $2^k$,
+also require $r/r_0\equiv1\bmod2^{k+1}$.
+
+
+Fix $r_0\in D$ and use the linear fractional substitution
+$t_{r'}=2t_r-t_{r_0}$, taking $r$ sufficiently close
+to $r_0$ in both the real and dyadic topologies.
+Both ratios are then positive and their dyadic contributions
+agree with the one at $r_0$. Since the remaining expression
+is $\kappa-(2C+A)(t_r)$ we have
+\[
+                         2\Phi(r)-\Phi(r')=\Phi(r_0).
+\]
+Both terms on the left tend to zero in probability on
+a common sample of fixed positive density. Indeed write
+$r'$ as a ratio of independent rational linear forms in
+$m,n$, positive near $r_0$, and clear their denominators.
+Use a fixed small rectangle in a sufficiently small dilate
+of $[N]^2$ to keep both pairs in the square. Prescribing
+$m,n$ congruent to a numerator and denominator of $r_0$
+modulo a sufficiently large power of two imposes the
+dyadic condition at a fixed positive cost. Both maps
+to integer pairs are injective there. The right side has
+fixed law and hence vanishes almost surely.
+\end{proof}
+
+\begin{lemma}\label{lem:psprof}
+Let $B:Y\to\widehat\Z$ be measurable, $X=\delta B$.
+Suppose on a subsequence of squares
+\[
+                 (1+R_r) X(t_r)\longrightarrow0
+                      \quad\text{in probability}
+\]
+on the product of the sample space and $Y^2$, where
+$r=m/n$ and $t_r=1/(1+r)$. Then $(1+R_r)X$ annihilates
+$1/p^k$ almost surely for every $r\equiv-1\bmod p^k$,
+at every prime and every $k\ge1$.
+\end{lemma}
+\begin{proof}
+In this proof $\simeq0$ means convergence to zero in
+probability. For a nonconstant rational linear fractional
+function $r$ of a sampled ratio, the hypothesis persists
+on any small open interval on which $r$ is positive.
+Use a fixed compact subinterval with interior, sample in
+a sufficiently small fixed dilate of the integer box,
+and clear denominators as in Section 2. This convention
+allows any finite number of further linear fractional
+substitutions after shrinking the interval and box.
+Relations are unchanged by simultaneous translations
+$R_d$ even for $d$ depending on the sample.
+
+\subsection*{Two reflections give an invariance}
+
+Write $t=1/(1+r)$ and take
+$s=(t-a)/(b-t)$ with $t$ strictly between rational
+$a,b$. Suppose
+\[
+            v_p(a)=v_p(b)=-k,\qquad v_p(a-b)\ge0.
+\]
+In what follows $t$ is a nonconstant linear fractional
+parameter in $(0,1)$. Then
+\begin{equation}\label{eq:psanti}
+                   (1+R_s)(1+R_r)X(1/p^k)\simeq0 .
+\end{equation}
+Indeed the character on the left before evaluation
+is approximately zero at both $t$ and
+$t_s=(b-t)/(b-a)$ by commutation and the two given tests.
+Take an integer $l$ prime to $p$ with $l(b-a)$ integral.
+An integer combination gives the estimate at $lb$.
+Since $v_p(lb)=-k$, an integer multiple is $1/p^k$
+modulo the integers, which $X$ annihilates.
+
+Here are the details of the parameter change adapted from
+[C], Section 3. Let $h\ne1$ be positive rational with
+$h\equiv1\bmod p^{k+1}$ and put
+\[
+       T=\frac{h}{h-1},\qquad
+       w(t)=\frac{t}{h+(1-h)t}=\frac1{1+hr}.
+\]
+Then $T$ is outside $[0,1]$ and $v_p(T)<-k$.
+Choose $0<a<c<d'<b<1$ so that all four are congruent to
+$p^{-k}$ modulo $\Z_p$ and
+\[
+                   (T-a)(T-b)=(T-c)(T-d').
+\]
+Indeed choose $a,b$ in that dense class, take $c>a$
+sufficiently close in the same class and use
+$b-d'=(c-a)(T-b)/(T-c)$. The ratio here is positive
+and a $p$-adic unit. The four images under the increasing
+function $w$ still have valuation $-k$ and pairwise
+integral differences at $p$, by the displayed formula
+for $w$.
+
+For $c<t<d'$ put
+\[
+            P_c(t)=\frac{(t-a)(t-b)}{(t-d')(t-c)}.
+\]
+This is the product of the two positive arguments $s$
+in \eqref{eq:psanti} from $(a,d')$ and $(b,c)$.
+The same product results on replacing all five inputs
+by their images under $w$, by the balanced product
+identity. Two approximate negations give approximate
+invariance under the product. Hence both $(1+R_r)X(1/p^k)$
+and $(1+R_{hr})X(1/p^k)$ are approximately invariant
+under $R_{P_c(t)}$. Subtracting and removing $R_r$ gives
+\begin{equation}\label{eq:psfixed}
+     (R_{P_c(t)}-1)F\simeq0,\qquad F=(R_h-1)X(1/p^k).
+\end{equation}
+
+
+Vary $c$ slightly within the allowed choices to $c'$,
+keeping $a,b$ fixed. Use the linear fractional map $g$
+fixing $a,b$ and carrying $c$ to $c'$. It is close to
+the identity on an interior subinterval. The quotient
+$U(t)=P_c(t)/P_{c'}(g(t))$ is linear fractional since
+two zeros and a pole cancel. It is nonconstant since the
+remaining poles cannot correspond. Indeed the cross ratio
+\[
+       \frac{(a-c)(b-d')}{(a-d')(b-c)}
+               =\frac{T-b}{T-a}\left(\frac{c-a}{b-c}\right)^2
+\]
+changes strictly with $c$. Thus $(R_{U(t)}-1)F\simeq0$
+on a smaller interval where both tests apply. For fixed
+rational $j$ sufficiently close to one, substitute
+$U^{-1}(jU(t))$ to obtain the same assertion for $jU(t)$.
+Taking the quotient proves $R_j F=F$ since its law is
+fixed. Such rationals generate $D$, by subdividing real
+intervals with rational endpoints.
+
+We have proved invariance of $F$. Apply $R_h-1$ to
+\eqref{eq:psanti}. The result is $4F\simeq0$, so $4F=0$.
+Using precision $k+2$ and reducing proves the exact relation
+\begin{equation}\label{eq:pslocal}
+         R_h X(1/p^k)=X(1/p^k)
+                   \qquad (h\equiv1\bmod p^{k+3}) .
+\end{equation}
+
+\subsection*{Isolating one prime}
+
+Fix $p,k,d$ and first take $r$ such that the reduced
+denominator of $t_r$ is divisible exactly by $p^k$ at $p$.
+At each such sample choose $l=l(r)\in D$ with
+$l/d\equiv1\bmod p^{k+3}$ and $l\equiv1\bmod q^{j+3}$
+at every other prime power $q^j$ exactly dividing that
+denominator. Weak approximation, or the Chinese remainder
+theorem after clearing denominators, gives this choice.
+Apply $R_l-1$ to the tested expression. By
+\eqref{eq:pslocal} it gives an integer multiple, prime
+to $p$, of
+\[
+                    (R_d-1)(1+R_r)X(1/p^k).
+\]
+This follows by the primary decomposition of $t_r\bmod1$.
+The result converges to zero in probability and takes
+values in a fixed finite group. By \eqref{eq:pslocal}
+the last display depends only on the residue of $r$
+modulo $p^{k+3}$, since $r$ is a unit. Each such prescribed
+residue occurs on a fixed positive fraction of the square
+by taking $n$ a unit. Thus the display is zero for every
+such $r$. Using the argument at the exact denominator
+precision shows that for every $r$,
+\[
+                       (1+R_r)X(t_r)
+                  \quad\text{is invariant under all }R_d .
+\]
+
+Apply Lemma~\ref{lem:psinterpolate} with $Z=X$ and
+$\kappa=0$ to get $(1+R_r)X(t_r)=0$ for every $r$.
+Multiplication by an integer gives the assertion at
+$1/p^k$ whenever $r\equiv-1\bmod p^k$.
+
+\end{proof}
+% 2026-12-30. Interpolating in the slope.
+\section{From invariance to exact equality}
+
+\begin{proof}[Proof of Theorem~\ref{thm:psinv}]
+Continue to assume (i). Apply Lemma~\ref{lem:psprof}
+to \eqref{eq:psdiff} for each fixed $d$. By primary
+decomposition this gives
+\[
+               (R_d-1)(1+R_r)Z(t_r)=0\qquad(d,r\in D).
+\]
+Apply Lemma~\ref{lem:psinterpolate} to \eqref{eq:psres}
+with $\kappa=z+\kappa_0$. We obtain
+\[
+             (1+R_r)Z(t_r)=z+\kappa_0
+                       \qquad\text{for every }r\in D .
+\]
+At $r=1$ this gives $\kappa_0=0$, since $2Z(1/2)=z$.
+At $r=2$, multiply by three to get $2z=3z$ by invariance
+of $z$, hence $z=0$.
+
+We conclude that $K$ and $2\xi'(1)$ are constant. Choose
+a constant character $C$ with $C(1)=2\xi'(1)$ and set
+$A=2\xi'-C$, so $A$ takes values in $\widehat\Z$.
+Since $\delta(\xi'(1)+H')$ is invariant,
+$J=H'+A(1/2)$ has $J_d-J$ constant for every $d$.
+This is precisely the eigenfunction allowed in
+\eqref{eq:psweight}. Now $\delta A=Z$, so
+\eqref{eq:psres} and Lemma~\ref{lem:psprof} for $A$
+itself prove \eqref{eq:psodd}. This proves (iii).
+
+Conversely, (iii) gives the identity
+\begin{equation}\label{eq:psexact}
+ V_{m,n}-H_m+H_n
+   = C(u) -(A_m+A_n)(t_r) -J_m+J_n .
+\end{equation}
+Indeed the two scaling labels cancel as in Section 2,
+and $A_m(1)=0$. The right side is constant by
+\eqref{eq:psodd} applied at the prime powers in the
+reduced denominator of $t_r$ and by the eigenfunction
+property. This proves (ii), and (ii) implies (i).
+\end{proof}
+
+% 2026-12-30. The remaining constant phase and a simultaneous return.
+\section{The remaining phase on the local grids}
+
+\begin{corollary}\label{cor:pslocal}
+Under the equivalent conditions, there are a measurable
+$P:Y\to\mathbb T$ and a constant label $\lambda\in L$
+such that whenever $r=m/n\equiv1\bmod4$,
+\begin{equation}\label{eq:psnormal}
+                      V_{m,n}=P_m-P_n+\lambda(u).
+\end{equation}
+\end{corollary}
+\begin{proof}
+Take $P=H-J$. Fix a prime power $p^k$ and abbreviate
+$A_p^{\rm loc}\bmod p^k$ by $a$. For $h\equiv1\bmod p^k$,
+$a_h-a$ is constant by subtracting the two identities
+\eqref{eq:psodd} at $r$ and $hr$ for some
+$r\equiv-1\bmod p^k$, then removing the common translate.
+Applying $R_h-1$ to $a_r+a$ shows that twice this
+constant is zero.
+
+For odd $p$ it follows that $a_r+a$ has the same constant
+value for all $r\equiv-1\bmod p^k$. These values are
+compatible as $k$ increases, using the same $r$ at both
+levels. Denote the resulting element of $\Z_p$ by $c_p$.
+At $p=2$ use $k=2$ to get $a_h=a\bmod 2$ for every
+$h\equiv1\bmod4$. Thus for such $r$ the factor at two
+contributes nothing, since $v_2(1+r)=1$. Set $c_2=0$
+and write $c=(c_p)_p\in\widehat\Z$. For these ratios
+\[
+          (A_m+A_n)(t_r)=c(t_r)=-c(u/2)
+\]
+since $c(1/2)=0$. Use \eqref{eq:psexact} with
+$\lambda=C+c/2$.
+\end{proof}
+
+\begin{theorem}\label{thm:psreturn}
+Let $\xi^1,\ldots,\xi^s$ be labels on a possibly
+nonergodic system. Suppose each satisfies condition (i)
+with its own two fixed weights and subsequence. For every
+measurable event $E$ of positive probability and every
+neighbourhood $O$ of zero in $\mathbb T^s$,
+\[
+  \liminf_{j\to\infty}\liminf_{N\to\infty}
+    \Pr_{m,n,y}\{S_m y,S_n y\in E,\
+                  (V^1_{m,n},\ldots,V^s_{m,n})\in O\}>0
+\]
+for independent uniform $m,n$ in
+$[N,(1+1/j)N]\cap(1+j!\Z)$.
+\end{theorem}
+\begin{proof}
+
+
+We use the following two scalar inputs from
+\hs, Corollary 3.3 and Theorem 4.3. For a fixed character
+$\theta\in L$ in the subgroup $E_1$ of that paper,
+$e(\theta(u))$ tends to one in successive mean square.
+Outside $E_1$ its grid average tends to zero as $N\to\infty$
+for fixed $j$ even with arbitrary one-bounded weights on
+$m,n$ separately. These are arithmetic inputs only to
+this return assertion.
+
+
+Choose a positive-measure subset $E'$ of $E$ where
+the tuple of functions $P$ from \eqref{eq:psnormal}
+has sufficiently small oscillation. By that identity it
+suffices to put the two points in $E'$ and the vector of
+constant phases $\lambda(u)$ in a sufficiently small
+neighbourhood of zero. Test the latter by a nonnegative
+continuous function $\rho\le1$ supported there with
+nonnegative summable Fourier coefficients and positive
+constant coefficient, obtained by convolving the indicator
+of a small ball with its reflection and normalizing.
+For the weight $\one_{E'}(S_m y)\one_{E'}(S_n y)$ the
+scalar inputs show that each Fourier term either tends
+to zero in the weighted mean or can be replaced by one,
+in successive limits. This is uniform in $y$. Summing
+the coefficients, the successive lower mean after integration
+is at least $\widehat\rho(0)\mu(E')^2$, by the constant
+term and Cauchy--Schwarz. This proves the result.
+\end{proof}
+% 2026-12-30. Arbitrary weights on a finite square.
+\section{Free weights on the rows and columns}
+
+Here we allow a separate function at each integer and
+each scale. Define a number for the finite square by
+\begin{equation}\label{eq:psfree}
+ M_N(\xi)=\sup_{|a_m|,|b_n|\le1}\,
+   \E_{m,n\in[N]}
+     \left|\int a_m(y)b_n(y)e(V_{m,n}(y))\,d\mu(y)\right|^2 .
+\end{equation}
+The functions in this supremum are arbitrary measurable
+functions on $Y$, with no translation condition.
+
+\begin{theorem}\label{thm:psfree}
+For any action and a fixed measurable label $\xi$,
+the following are equivalent.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item $\limsup_N M_N(\xi)=1$.
+\item There is one measurable circle-valued $H$ such that
+$V_{m,n}-H_m+H_n$ is constant almost surely for every
+pair $m,n$ of positive integers.
+\item The label has form \eqref{eq:pslabel} with
+\eqref{eq:psscale} and \eqref{eq:psodd}.
+\end{enumerate}
+Thus the return conclusion in Theorem~\ref{thm:psreturn}
+also holds with (i) here as hypothesis on each label.
+\end{theorem}
+
+Only (i) to (ii) needs proof, since (ii) to (iii) is
+Theorem~\ref{thm:psinv} and the converse follows from
+\eqref{eq:psexact}. For the return assertion simply apply Theorem~\ref{thm:psreturn}
+with the weights from (ii).
+
+Work on the ordinary product $Y^2$ and set
+\[
+       \Phi_{m,n}=\delta(V_{m,n}+\xi_m(1)-\xi_n(1)).
+\]
+In particular $R_d\Phi_{m,n}=\Phi_{dm,dn}$ for every
+$d\in D$. In the next lemma use
+$\|X\|_*=\|e(X)-1\|_{L^2(Y^2)}$ for a circle variable.
+
+\begin{lemma}\label{lem:psfinite}
+Suppose the chosen arrays in \eqref{eq:psfree} give
+a value at least $1-\epsilon^2$. There is a circle
+variable $K_*$ on $Y^2$ with $\|2K_*\|_*\ll\epsilon$
+such that, for each fixed integer $h\ge2$,
+\begin{equation}\label{eq:psfinarr}
+ \left(\E_{m,n\le c_h N}
+     \|(R_h-h)\Phi_{m,n}-(1-h)K_*\|_*^2\right)^{1/2}
+                                     \ll_h\epsilon
+\end{equation}
+for a constant $c_h>0$ and all sufficiently large $N$
+depending only on $h$. The estimates are uniform in the
+action, label and arrays.
+\end{lemma}
+
+
+\begin{proof}
+The two arrays can be normalized to modulus one at cost
+$O(\epsilon)$ in averaged $L^2$ distance. Indeed each
+array has mean squared norm at least $1-\epsilon^2$.
+More explicitly, on the square multiply the original
+integrand by the conjugate at the other point. Its mean
+real part is at least $1-\epsilon^2$, so its distance
+from one in $L^2$ is $O(\epsilon)$, also after the four
+normalizations. Write the normalized arrays as
+$e(-H[m])$, $e(H[n]+K[n])$, with brackets denoting
+indexing only. As in Section 2 write $\simeq$ for
+error $O(\epsilon)$ in the exponential $L^2$ metric,
+allowing constants depending on $h$ below. Swapping
+the indices gives $\delta K[m]+\delta K[n]\simeq0$.
+Thus there is $K_0$ with
+$\delta K[n]\simeq K_0$ on $[N]$ and $2K_0\simeq0$.
+Take the negative of $\delta K[m]$ at one good fixed row,
+then use the two-index relation once more.
+
+Set $A[i]=\delta(\xi_i(1)+H[i])$. We have
+\begin{equation}\label{eq:psplastic}
+                \Phi_{i,j}\simeq A[i]-A[j]-K_0 .
+\end{equation}
+This holds on $[N]^2$ and for any fixed pair of independent
+integer forms in $m,n$ taking values there on a square
+$[c_hN]^2$, by injectivity. The one-index replacement
+of $\delta K[j]$ also holds by counting fibres, or by
+the same two-index domination.
+
+We detail the uniform use of the four-edge identity, since
+the arrays cannot be rescaled by an action. For a rational
+form $B$ below put $a_B=A[4B]$. Equation
+\eqref{eq:psrect} holds with this convention, applying
+\eqref{eq:psplastic} to the edges at four times the forms.
+The common term $K_0$ cancels after multiplication by
+$i+j$ and alternating summation, just as in Section 2.
+For any two positive integer forms $B,E$ needed below,
+\begin{equation}\label{eq:psjensen}
+                        a_B+a_E\simeq 2a_{(B+E)/2}.
+\end{equation}
+Indeed use the two comparisons with the auxiliary form
+$Z$ in the proof in Section 2, even for independent $B,E$.
+Take $Z$ an integer linear form with sufficiently large
+positive coefficients, avoiding the finitely many directions
+making any compared pair dependent. The four pairs used
+are $(B,Z),(M,Z+B-M),(E,Z+B-M),(M,Z)$ where $M=(B+E)/2$.
+Each pair has its second entry greater than four times
+its first throughout the positive quadrant. For such a
+pair use the four-edge proof with columns $1,2$, both
+positive since $\Delta$ exceeds the first entry. All row
+and column forms have coefficients in $\frac14\Z$ before
+the factor four. Hence a single sufficiently small $c_h$
+works for the whole square.
+
+
+Take $L_i=im+(h-i)n$ for $0\le i\le h$ and use
+\eqref{eq:psjensen} with $L_i+n=L_{i-1}+m$ to get
+\[
+             a_{hm}-a_{hn}\simeq h(a_m-a_n)
+\]
+by telescoping. Now \eqref{eq:psplastic} gives
+$(R_h-h)\Phi_{4m,4n}\simeq(h-1)K_0$. Translating by
+$R_{1/4}$ gives \eqref{eq:psfinarr} with
+$K_*=-R_{1/4}K_0$.
+\end{proof}
+
+\subsection*{Recovering one fixed weight}
+
+\begin{proof}[Proof of Theorem~\ref{thm:psfree}, (i) to (ii)]
+Take arrays with $\epsilon\to0$ in the lemma. Apply
+\eqref{eq:psfinarr} first with multiplier two and then
+after applying $R_d-1$ for any fixed positive integer $d$.
+For the latter use the estimate with $(dm,dn)$ in place
+of $(m,n)$ on a smaller fixed square to cancel the same
+$K_*$, without assuming any invariance of this variable.
+We get, in the averaged metric,
+\[
+        2(R_h-h)\Phi_{m,n}\simeq0,\qquad
+        (R_d-1)(R_h-h)\Phi_{m,n}\simeq0 .
+\]
+Each relation concerns the original $\Phi$ for a
+\emph{fixed} modified label, respectively $2(R_h-h)\xi$
+and $(R_d-1)(R_h-h)\xi$. For any modified label $\eta$
+the endpoint weights here are $e(\eta(1))$ and
+$e(-\eta(1))$. Hence Theorem~\ref{thm:psinv}, (i) to (ii),
+makes both identities exact at every $m,n$. It is enough
+that the corresponding errors tend to zero on one sequence
+of full squares with side tending to infinity, as proved
+above.
+
+
+Call a circle variable on the square linear if
+$R_h X=hX$ for all positive integers $h$. Such variables
+form a group without torsion, since $hX=0$ implies
+$R_h X=0$. Each $2\Phi_{m,n}$ is linear. Set
+\[
+               W=2\delta(\xi(1)),\qquad Q=2\Phi_{2,1}.
+\]
+From the definition,
+\begin{equation}\label{eq:pscob}
+         (m+n)\Phi_{m,n}=(mR_m-nR_n)W .
+\end{equation}
+In particular $(aR_a-1)2W=(a+1)2\Phi_{a,1}$ is
+linear for each positive integer $a$. Apply $2R_2-1$
+to this equality and commute on the left. Since
+$(2R_2-1)2W=3Q$, we obtain
+\[
+        3(a+1)2\Phi_{a,1}=3(a^2-1)Q.
+\]
+Cancel in the group of linear variables. Using
+\eqref{eq:pscob} for general $m,n$ and cancelling $m+n$
+in that group gives $2\Phi_{m,n}=(m-n)Q$.
+
+Put $P=R_{1/2}Q$, so $P$ is linear and $2P=Q$. The
+remainders $B_{m,n}=\Phi_{m,n}-(m-n)P$ have order
+dividing two. They are invariant, since
+\[
+       (R_d-1)(R_2-2)B_{m,n}=0,\qquad
+                    (R_2-2)B_{m,n}=R_2 B_{m,n}.
+\]
+Here $R_2$ is invertible and all the integer maps commute.
+For every pair with $m+n$ odd one has
+\begin{equation}\label{eq:psbit}
+                         B_{m,n}=B_{2,1}.
+\end{equation}
+Indeed put $W'=W-P$. Subtracting the linear part from
+\eqref{eq:pscob} gives
+$(aR_a-1)W'=(a+1)B_{a,1}$ for every integer $a\ge1$.
+For odd $a$ this is zero. For even $a$ it equals $B_{2,1}$
+by writing $a=2b$ and using
+\[
+     (aR_a-1)W'=(2R_2-1)W'+2R_2(bR_b-1)W'.
+\]
+Subtract the identities for $m,n$ to get \eqref{eq:psbit}.
+
+
+By \eqref{eq:psfinarr} at $h=2$,
+$B_{m,n}\simeq-K_*$ on the indicated smaller square.
+Thus $B_{m,n}\simeq B_{2,1}$ there by \eqref{eq:psbit},
+since opposite parities have probability bounded below.
+Write $P=\delta p$ and $B_{2,1}=\delta k$ with fixed
+circle functions $p,k$ on $Y$. These exist by their
+definitions as sums of translates of differences.
+Set $H=p-\xi(1)$. Then
+\[
+ B_{m,n}-B_{2,1}
+     =\delta(V_{m,n}-H_m+H_n-k_n)
+\]
+by linearity of $P$ and invariance of $B_{2,1}$.
+Apply Theorem~\ref{thm:psinv} once more, with weights
+$e(-H),e(H-k)$. Its conclusion (iii) makes $k$ constant,
+since the product of the weights must be constant.
+Conclusion (ii) now gives precisely the required statement.
+\end{proof}
+% 2026-12-30. Two clusters at a common pole.
+\section{A uniform finite bound at deeper congruences}
+\label{sec:psclusters}
+
+Here is a finite estimate for a weaker conclusion of
+Lemma~\ref{lem:psprof}. Keep its notation and measure
+errors by the $L^2$ distance of the exponentials. If the
+original distance from one is $\epsilon$ on
+$[N]^2$ times the probability space, then for each fixed
+$p,k,r_0$ with $r_0\equiv-1\bmod p^{k+4}$ the distance from
+one for $(1+R_{r_0})X(1/p^k)$ is $O_{p,k,r_0}(\epsilon)$
+for every sufficiently large $N$. Here the system and
+the profinite label may vary with $N$. Indeed the preceding
+proof of \eqref{eq:pslocal} uses only finitely many fixed
+substitutions of positive density and integer combinations
+for each fixed argument. To treat a prescribed rational
+as a product of rationals near one takes a fixed finite
+number of factors. Use $\simeq$ also for these bounds.
+
+Fix a precision $b\ge1$, put $F=X(1/p^b)$ and choose
+a positive rational $\nu\equiv-1\bmod p^{b+3}$.
+Write $J=R_\nu$. By \eqref{eq:pslocal},
+$J^2 F\simeq F$ and $R_a F\simeq JF$ for every fixed
+$a\equiv-1\bmod p^{b+3}$. All these estimates remain
+valid after applying arbitrary translations depending
+on the sample.
+
+Choose nine distinct rational numbers $\alpha_i$ whose
+zeros $x_i=-1/\alpha_i$ lie in $(0,1)$ and are ordered
+as follows:
+\[
+    x_1<x_2<x_3<x_4<x_5<x_6<x_7<x_8<x_9 .
+\]
+Take $\alpha_i\equiv0\bmod p^b$ at
+$i=2,3,4,6,7,8$ and $\alpha_i\equiv1\bmod p^b$ at
+$i=1,5,9$. These conditions can be imposed together
+by weak approximation. Denote the two sets of indices
+by $\mathcal A,\mathcal B'$ respectively. Use a variable
+$y$ in a fixed small real neighbourhood of zero where
+all $L_i(y)=1+\alpha_i y$ are positive. Put
+$U_i=R_{L_i(y)}$, with $y$ sampled by a nonconstant
+linear fractional function of the original ratio.
+
+For a pair $i,j$ in $\mathcal A$ and a pair $l,m$ in
+$\mathcal B'$ suppose that the two corresponding open
+intervals between the $x$'s intersect. Choose a rational
+$p$-adically small $c$ in the intersection, with
+$v_p(c)\ge b+3$. Put
+\[
+ L_i^*(y)=\frac{L_i(y)}{L_i(c)}=1+\beta_i(y-c),
+           \qquad \beta_i=\frac{\alpha_i}{1+c\alpha_i},
+ \qquad r=-\frac{L_j^*(y)}{L_i^*(y)},\quad
+        s=-\frac{L_m^*(y)}{L_l^*(y)}.
+\]
+Both ratios are positive near zero and nonconstant.
+At this pole one has
+\[
+    t_r=\frac{(y-c)^{-1}+\beta_i}{\beta_i-\beta_j},
+        \qquad
+    t_s=\frac{(y-c)^{-1}+\beta_l}{\beta_l-\beta_m}.
+\]
+
+
+The character $(1+R_s)(1+R_r)X$ is approximately
+zero at both arguments. Since $\beta_i-\beta_j$ and
+$\beta_l-\beta_m$ belong to $p^b\Z_p$ while
+$\beta_i-\beta_l$ is a unit, the same follows at
+$1/p^b$. Indeed multiply the two formulas by their
+respective denominators divided by $p^b$, clearing any
+remaining denominators by a common integer prime to $p$,
+and subtract. The resulting fixed rational has valuation
+$-b$, so an integer multiple is $1/p^b$ modulo $\Z$.
+Now $R_r$ is $U_j U_i^{-1}$ times the action at
+$-L_i(c)/L_j(c)\equiv-1\bmod p^{b+3}$, and similarly
+for $s$. Using \eqref{eq:pslocal} and commutation gives
+\begin{equation}\label{eq:pstwo}
+               (U_i+J U_j)(U_l+J U_m)F\simeq0 .
+\end{equation}
+Only finitely many pairs are used. Thus one can keep a
+common rectangle and a common small box dilation for all
+the estimates.
+
+For $(l,m)=(1,5),(1,9)$ take all three pairs in
+$\{2,3,4\}$, and for $(l,m)=(5,9)$ take all three in
+$\{6,7,8\}$. For any ordered triple $a<b'<d$ the combination
+\[
+      (U_a+JU_{b'})-(U_a+JU_d)+(U_{b'}+JU_d)
+                                     =(1+J)U_{b'}
+\]
+removes two of its indices. Use this identity in
+\eqref{eq:pstwo} and remove the invertible middle
+translation. Apply the same identity on $\{1,5,9\}$.
+It follows that $(1+J)^2 F\simeq0$, so
+$2(1+J)F\simeq0$ by $J^2 F\simeq F$. Consequently
+\[
+             (1+J)X(1/p^k)\simeq0
+\]
+by this computation at $b=k+1$ for $p=2$, and at $b=k$
+for odd $p$ by inverting two modulo $p^k$.
+
+In both cases $R_{r_0}X(1/p^k)\simeq J X(1/p^k)$
+by \eqref{eq:pslocal}. This proves the asserted estimate.
+The extra congruence precision here is the cost of
+replacing the fixed normalizing constants by $J$. In the
+fixed-system theorem the argument in Section 3 avoids
+this loss.
+
+\end{document}

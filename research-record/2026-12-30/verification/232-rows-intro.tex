@@ -1,0 +1,112 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype}
+\usepackage{enumitem,xcolor,hyperref}
+\definecolor{deepblue}{HTML}{184975}
+\hypersetup{colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+ pdftitle={Conditional laws of arbitrary labels on a few prime positions}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\one}{\mathbf1}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\TP}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/main/thin-primes.pdf}{[T]}}
+% Verification worker, 2026-12-30 15:30 UTC.
+% Concatenate 232--235 and 240--242 in order.
+\title{Conditional laws of arbitrary labels on a few prime positions}
+\author{Research draft prepared with OpenAI Codex}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a regularity estimate for labels $A_p(m)$ depending
+arbitrarily on an entire row $m$. At a bounded number of
+independently sampled primes the law of the labels conditional
+on the row residues can be replaced by a bounded mixture of
+independent laws in the Euclidean norm on probability vectors.
+The approximation also allows any bounded row multiplier.
+The argument uses the stability of a Gram operator
+after conditioning on additional random residues. It applies to the phase with a reciprocal
+cofactor by Parseval in the opposite row. The estimate
+requires many more available residue coordinates than
+the number tested simultaneously.
+Combining this with a truncated inclusion--exclusion yields
+a positive absolute allowance for arbitrary errors on a
+prime interval in a return theorem of \TP.
+\end{abstract}
+
+\section{The estimate}
+
+Let $m$ be uniform on a progression of length at least
+$N^{1-o(1)}$. Use a finite set of primes $\mathcal P$
+coprime to its step, a probability $\nu$ on those primes
+with $\max_p \nu(p)=o(1)$, and prime powers
+$D_p=p^{j_p}$. Fix an integer $n\ge1$, and suppose that
+\begin{equation}\label{eq:rsmall}
+                     \max_p D_p^{n+1}\le N^{1/10}.
+\end{equation}
+Write $T_p(m)=m\bmod D_p$.
+Let $A_p(m)$ be arbitrary functions with finite, possibly
+growing, alphabets $\mathcal A_p$. Represent their values
+by the coordinate unit vectors $\phi_p(m)=e_{A_p(m)}$
+in the respective Euclidean spaces.
+
+For a fixed list $\mathbf p$ of distinct primes write
+$T_{\mathbf p}$ for the combined residues and
+$\mathbf t$ for their values, sampled uniformly on the
+product of the residue spaces. Let
+$\mathbf p=(p_1,\ldots,p_k)$ have the law of independent
+$\nu$ draws conditioned to be distinct. This conditioning
+costs $o(1)$ for every fixed $k$.
+
+
+\begin{theorem}\label{thm:rmain}
+For every $0<\delta<1$ there is a partition $\mathcal R$
+of the rows into at most $(C/\delta)^{C/\delta}$ cells
+such that for every $1\le k\le n$ and every complex
+one-bounded $f(m)$,
+\begin{align}
+ \bigg(\E_{\mathbf p,\mathbf t}
+   \bigg\|
+     &\E_m\left(f(m)\bigotimes_{i=1}^k\phi_{p_i}(m)
+                    \,\middle|\,T_{\mathbf p}=\mathbf t\right)
+       \nonumber\\
+     &{}-\sum_{R\in\mathcal R}\E_m(f\one_R)
+                    \bigotimes_{i=1}^k b_{p_i,R}(t_i)
+                \bigg\|_2^2\bigg)^{1/2}
+      \ \le\ k\sqrt\delta+o_N(1),
+                                               \label{eq:rreg}
+\end{align}
+where $b_{p,R}(t)=\E_m(\phi_p\mid m\in R,T_p=t)$,
+with any probability vector used at empty cells.
+The constant $C$ is absolute. The small error is uniform
+in the labels and the row multiplier, with $n,\delta$
+fixed.
+\end{theorem}
+
+The norm inside is the ordinary Euclidean norm of the
+vector on the product of the alphabets. Thus the error
+does not scale with their sizes. This norm gives control
+of the particular phases treated below. General tests
+of modulus one would require a different estimate.
+
+For example in the band $\mathcal P\subset
+(N^{1/(2l)},N^{3/(2l)})$ of \TP, use $D_p=p^J$ and
+$n=\lfloor l/(40J)\rfloor$. Condition \eqref{eq:rsmall}
+holds. For a fixed number of positions the error can
+be made arbitrarily small for that $l$ by first taking
+$\delta$ small, then $N$ large. This does not allow
+$k=l$.
+

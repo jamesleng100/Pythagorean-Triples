@@ -1,0 +1,83 @@
+% Simplification worker, 2026-12-30 15:34 UTC.
+% Follows squares-digits-lift-kernel.tex.
+\subsection*{Restriction of a small cut norm to random progressions}
+
+Use the independent list of hits $I$ among $j<p\le z$
+with $z=N^{o(1)}$, and the paired residue law of
+Lemma~\ref{lem:thinmodel}. In choosing a counterexample
+sequence we may require $(j!)^j\le\log N$.
+
+\begin{lemma}\label{lem:dgllists}
+Suppose $R$ is a one-bounded grid kernel that can be
+approximated uniformly up to $o(1)$ by a table on row
+labels, with at most $(j!)^{C_2}$ distinct labels for a
+fixed $C_2$. If $\|R\|_{\rm cut}=o(1)$, then the expected
+cut norm on the paired progressions is $o(1)$, using
+their own probability normalization and allowing the row
+weights to depend on the list and on both residue vectors.
+\end{lemma}
+
+\begin{proof}
+We show that for a single row label $V$ the distribution
+on a random progression converges in expected total
+variation to the full-grid distribution. The marginal
+residue law for each row is uniform on each list. At
+$Q_I\le N^{1/10}$ it can equivalently be drawn by sampling
+a uniform grid row and recording its residues, up to a
+negligible error by counting. The other lists have
+probability $o(1)$ by \eqref{eq:thinmod}.
+
+Discard hits up to $j(\log j)^3$ at cost $o(1)$ by the
+prime number theorem. First consider the remaining primes
+up to $U_0=(j!)^{C_2+2}$. The full product of their
+squares is $N^{o(1)}$. Thus the joint residue law differs
+in total variation by $o(1)$ from independent uniforms by
+the Chinese remainder theorem. In making this replacement
+keep the conditional law of $V$ given all these residues.
+This changes both the marginal law and the expected
+total variation under every partial reveal by $o(1)$,
+as follows by writing the latter as the distance between
+a joint law and the product of its marginals.
+
+For independent residues $R_p$ and random subset $I_0$
+of this range the chain rule for mutual information gives
+\[
+  \E_{I_0} \operatorname{I}(V;(R_p)_{p\in I_0})
+       \le \frac{1}{j(\log j)^3}
+           \operatorname{H}(V)=o(1).
+\]
+Indeed in the chain rule for the selected coordinates,
+conditioning each summand on all earlier coordinates
+only increases it, by independence of the coordinates.
+Bound the inclusion probabilities and use
+$\operatorname{H}(V)\le C_2\log(j!)$. This gives the
+desired total variation estimate by Pinsker's inequality
+and Cauchy--Schwarz.
+
+To reveal the larger primes condition on the progression
+just chosen, of length $N^{1-o(1)}$. The vector of label
+indicators has pointwise Euclidean norm one. Apply
+\eqref{eq:thinreveal} to this vector with
+$\theta=1/U_0$. The expected $\ell^1$ error on good
+lists is at most
+\[
+           O\!\left(((j!)^{C_2}(1/U_0+N^{-1/2}))^{1/2}\right)
+                      =o(1).
+\]
+This proves the assertion about each marginal.
+
+Finally for a table the cut norm is exactly that on the
+two label distributions, since we can integrate the
+one-bounded rows conditionally on each label. Its change
+under perturbations of those distributions is bounded by
+a constant times their total variation distances. Averaging
+and allowing the uniform approximation error proves the
+lemma.
+\end{proof}
+
+For \eqref{eq:dglkernel} this table approximation holds
+even after inserting arbitrary row indicators. Indeed
+record $s_m,Z_m$ modulo $2bB$, $x_m$ to accuracy $j^{-12}$
+and $y_m$ to accuracy $j^{-4}$. Since $|u|\ll j^9$,
+the first factor changes by $o(1)$ and the others are
+determined. This uses $(j!)^{O(1)}$ labels.

@@ -1,0 +1,172 @@
+% Simplification worker, 2026-12-30 15:25 UTC.
+% Follows squares-digits-higher-few.tex.
+\subsection*{Allowing arbitrary exceptional digits in the slope test}
+
+Use the same Taylor argument as in \eqref{eq:dgtaylor},
+now with the baseline functions of
+Proposition~\ref{prop:dghigher}.
+Reflection fixes just one residue modulo $p^J$ at each
+step and hence all odd moments can again be made zero.
+Use Lemma~\ref{lem:dghfew} with the other coefficients
+one to replace each monomial of the even moment by its
+independent mean. Thus for any target accuracy at a fixed
+strength $\gamma$ we can choose $M_0$ in terms of
+$J,\gamma$ and the accuracy and then $l$ sufficiently
+large, with $2M_0\le m_0$, so that the actual and the
+independent Taylor errors are as small as required relative
+to $\Lambda_Q$. The terms of the Taylor polynomial times
+the baseline product have at most $2M_0-1$ exceptional
+positions. Their number and the sum of their coefficient
+bounds after normalizing the exceptional functions to be
+one-bounded are $O_{M_0}(l^{2M_0})$.
+
+On each term use \eqref{eq:dghsimple} and discard terms
+having a baseline position of type (i), by the trace
+estimate above. We now have only the simple slopes
+$\alpha_p$ with scalar weights $c_p$ on the baseline
+positions and arbitrary bounded functions on the
+exceptional positions. Let
+\[
+    \mathcal U_J=\{u=A/B:\ (A,B)=1,\quad
+                       |A|,B\le N^{\eta_J},\ B>0\}.
+\]
+At each type (ii) prime define agreement with $u$ to
+mean $p\nmid B$ and $\alpha_p=u\bmod p$.
+
+We claim that tuples for which the baseline positions
+do not all agree with a common $u\in\mathcal U_J$ have
+negligible contribution, uniformly against row products.
+In fact single out a baseline prime $d$, fix the ordered
+exceptional product $P$, and put $v=P V$ for the product
+of all remaining positions. Here $P=1$ is permitted.
+Take $D=X/v$, $M=H/v$ as before. Let $T_V$ have the
+prescribed slopes on the primes of $V$. For any subset
+of the allowed $d$, apply the trace proof of
+\eqref{eq:cbtrace}. The new bound for $Z_v$ is
+\begin{equation}\label{eq:dghtrace}
+ \left|\frac{Z_v}{HM\nu}\right|^4
+ \ll_J \frac1{M^3\nu^4}
+  \sum_{d_1+d_4=d_2+d_3}
+     \min\!\left(1,\frac{P^J P_d}
+          {H\|4Q P^{J-1}(T_V/V)R_d\|_{\mathbb T}}\right),
+\end{equation}
+where $\nu=Q/(\varphi(Q)L)$, $P_d=d_1d_2d_3d_4$ and
+$R_d=\Delta(P_d/d)$.
+Indeed the exceptional factors in the trace are periodic
+modulo $P^J$ in the free first index. The slope frequency
+at a corner is $4Q\overline P T_{Vd}/(Vd)$ since the
+primes of $P$ are omitted from the slope product.
+Multiplication by $P^J P_d$ gives the frequency in
+\eqref{eq:dghtrace} upon alternating the corners.
+
+If $|Z_v|>N^{-\eta/8}HM\nu$ with
+$\eta=1/(10^5l)$, the argument of \eqref{eq:cbsmall}
+gives $D^3 N^{-2\eta}$ distinct nonzero integers $R_d$
+of size $O(D^3)$ with
+\[
+    \|\beta R_d\|_{\mathbb T}\ll N^\eta P^J D^4/H,
+              \qquad \beta=4Q P^{J-1} T_V/V .
+\]
+The same close-pair and large-value argument gives an
+integer $1\le h_0\le N^{3\eta}$ with
+\[
+            V\|h_0\beta\|_{\mathbb T}
+                      \ll N^{6\eta}P^J VD/H
+                      \le N^{7\eta}P^{J-1}.
+\]
+There is no wrap-around in the argument because
+$N^\eta P^J D^7/H=o(1)$. Thus the slopes on all
+positions of $V$ are given by one rational with
+numerator bounded by $N^{7\eta}P^{J-1}$ and denominator
+at most $4Q h_0 P^{J-1}$. This denominator is prime
+to $V$, and the rational belongs to $\mathcal U_J$
+since $P^J\le N^{3Jm_0/(2l)}$ and $l$ is sufficiently
+large.
+
+Two rationals in $\mathcal U_J$ agreeing on at least
+$\lceil 5\eta_J l\rceil$ band primes coincide, since the
+product of those primes exceeds $2N^{2\eta_J}$. Thus
+if no rational fits all baseline positions, some
+omission of a baseline position still leaves no fitting
+rational. Partition by the first such omission. For
+fixed other positions this merely restricts the allowed
+$d$, so \eqref{eq:dghtrace} gives the desired negligible
+bound upon summing over $v$ as after \eqref{eq:cbsmall}.
+
+
+Select $u_*\in\mathcal U_J$ maximizing
+$\sum_{p\ {\rm agreeing}} w_p/p$. Use the same choice
+for every Taylor term and for all accuracies. The sets
+of agreeing primes for distinct rationals intersect in
+$O_{J,l}(1)$ primes, so any other rational has mass
+at most $(1+o_N(1))/2$. For an upper bound on the other
+tuples, retain the first $\lceil 5\eta_J l\rceil$
+baseline positions to determine the rational, then
+require another $\lfloor l/200\rfloor$ positions to
+agree with that same rational. These are together fewer
+than $l/100$ positions. By \eqref{eq:dgmarginal} the
+weighted cost is
+\[
+          O(\Lambda_Q)
+                  \big(2^{-\lfloor l/200\rfloor}+o_N(1)\big).
+\]
+Indeed sum the initial positions with no restriction,
+then use the bound for the mass of their determined
+rational, ignoring initial positions giving no such
+choice. This error stays negligible as $l$ increases,
+even after multiplication by $O_{M_0}(l^{2M_0})$.
+For the selected slope $u_*=A/B$, tuples with $p\mid B$
+at any exceptional prime $p$ are also negligible by
+\eqref{eq:dgmarginal}, since there are only $O_{J,l}(1)$
+band primes dividing $B$.
+
+\subsection*{A preliminary bound for the selected slope}
+
+At a fixed strength $\gamma$, first take the Taylor and
+discard errors small in terms of $\gamma$, then $l$
+sufficiently large. At least one remaining Taylor term
+has a paired average of modulus
+$\gg_{\gamma,J,l}\Lambda_Q$ on some good list, with all
+baseline primes agreeing with $u_*$. As in the proof
+of \eqref{eq:dgrange}, if $B$ has a prime divisor larger
+than $j$, we may first exclude all lists containing one
+fixed such divisor.
+
+Group $k_1$ of the agreeing positions into $d$ and keep
+$v=P V$ as above. The proof of \eqref{eq:dgsharp} applies
+with the minimum of \eqref{eq:dghtrace}, with the positive
+weights $W_{k_1}(d_i)$ and with
+$T_V=u_*\bmod V$. Indeed the exceptional factors are
+unchanged by reordering the selected $k_1$ positions
+and the baseline masks can be included in the bounded
+scalar prime weights. We can choose the other ordered
+prime positions at fixed $v$ by the triangle inequality
+and $\sum_v W_{l-k_1}(v)/v=1+o_N(1)$.
+Consequently quadruples of weight
+$\gg_{\gamma,J,l} M^3\Lambda_Q^4$ satisfy
+\[
+ |R_d|\gg_{\gamma,J,l}D^3/j^2,\qquad
+ \|4Q P^{J-1}(T_V/V) R_d\|_{\mathbb T}
+                \ll_{\gamma,J,l} P^J D^4/H.
+\]
+On writing $BT_V=A+k V$ this forces
+\[
+    B\mid 4Q R_d,\qquad
+     |4Q P^{J-1}u_* R_d/V|
+                      \ll_{\gamma,J,l} P^J D^4/H .
+\]
+Indeed $(P,B)=1$ by the exceptional-prime deletion,
+and both $P^J D^4/H$ and $Q P^{J-1}|u_*|D^3/V$ are
+$o(1/B)$ by the chosen exponents. Since $P V=X/D$
+the second bound gives $|u_*|\ll_{\gamma,J,l}j^3$.
+Use the congruence estimate after \eqref{eq:dgsharp}
+on the first bound to obtain
+\begin{equation}\label{eq:dghpre}
+         |u_*|+ B = O_{\gamma,J,l}(j^3+J_0^3),\qquad
+         |u_*|\ll_{\gamma,J,l} j^3,\qquad
+         B/(B,J_0^3)\ll_{\gamma,J,l}1 .
+\end{equation}
+In particular $(B,r)=1$ on all lists for sufficiently
+large $j$. Only this preliminary estimate is allowed
+to depend on $l$.
+

@@ -1,0 +1,192 @@
+% Simplification worker, 2026-12-30 15:34 UTC.
+% Follows squares-digits-lifts.tex.
+\subsection*{The real and congruence terms}
+
+Fix one of finitely many frequency vectors $h\in\Z^k$ and
+write $Z_m=h\cdot Y_m$. Let $u=A/B$ be any reduced rational
+with
+\[
+           |u|\ll j^9,\qquad B\mid K' J_0^9
+\]
+for a fixed integer $K'\ge1$. Put $s_m=(m-1)/(2J_0)$,
+$x_m=j(m/N-1)$ and $w=J_0(s_m+s_n)$. Thus
+$(m+n)/2=1+w$ is a unit at $2bB$ for large $j$.
+Define the following kernel on the grid:
+\begin{align}
+ R_{h,u}(m,n)
+ &= e\!\left(\frac{(Z_m-Z_n)/b+2u(m-n)}{m+n}\right)
+   \nonumber\\
+ &\quad{}\cdot
+ e_{2b}\big(-(Z_m-Z_n)\overline{1+w}\big)
+ e_B\big(-A(m-n)\overline{1+w}\big).                \label{eq:dglkernel}
+\end{align}
+Here $e_d(a)=e(a/d)$, bars denote inverses at the
+corresponding modulus and values at modulus one are one.
+
+\begin{lemma}\label{lem:dglkernel}
+On every positive-density cell and for every fixed
+$\epsilon>0$, the alternative of Lemma~\ref{lem:dglalt}
+holds for $R_{h,u}$, along a subsequence with $j\to\infty$
+and $j\,j!=o(\log N)$.
+\end{lemma}
+
+\begin{proof}
+We repeatedly use the following elementary observation.
+Multiplying a kernel by a difference of row phases
+$e(H(m)-H(n))$ preserves cut norms, and costs only a
+bounded partition for the near-one conclusion. The same
+alternative is preserved under multiplication by phases
+$e(F(v_m,v_n))$ where the $v_m$ are in a fixed compact
+metric space and $F$ are uniformly equicontinuous with
+$F(v,v)=0$. Indeed such multipliers can be uniformly
+approximated, at any fixed accuracy, by sums of boundedly
+many row products. In the near-one case restrict to a
+small cell for $v_m$ and use the alternative at half the
+desired tolerance. Finite classes can also be fixed at
+the outset.
+
+Use $\overline{1+w}=1-w+w^2\overline{1+w}$ in the
+modulus $2b$ factor, fixing $Z_m\bmod K$ to dispose of
+the last term. Apart from row differences this gives
+\[
+      e_D(X_m s_n-X_n s_m),\qquad
+      D=\frac{2b}{(2b,J_0)},\qquad
+      X_m=\frac{J_0}{(2b,J_0)} Z_m\bmod D .
+\]
+Here $D\mid K J_0$. We first control the modulus $B$ in
+the remaining congruence term
+\[
+ e_B(\Psi(s_m,s_n)),\qquad
+ \Psi(X,Y)=-2 A J_0\frac{X-Y}{1+J_0(X+Y)} .
+\]
+Put $D_1=B/(B,4J_0^3)$. If $D_1/(D_1,D)$ tends to
+infinity, we claim the full cut norm tends to zero.
+Partition both real $x$ coordinates into intervals of
+length $j^{-12}$. On each rectangle the real exponential
+in \eqref{eq:dglkernel} is a product of row phases up
+to $o(1)$, by freezing the denominator at the central
+coordinates. On each of the resulting two progressions
+$s_m,s_n$ are uniformly distributed modulo $L_0=DB$
+up to $o(1)$ in total variation by counting, and the
+conditional distributions of $X_m,X_n$ can be arbitrary.
+
+Apply Cauchy--Schwarz in the first row, group the second-row
+pairs by their residue difference $h'\bmod L_0$, and apply
+Cauchy--Schwarz again over $h'$ and the first row, removing
+$e_D(h'X_m)$. The fourth power of the cut estimate is
+bounded up to $o(1)$ by the mean over independent uniform
+$h',k',Y\bmod L_0$ of
+\[
+ \sup_{a\bmod D}\left|\E_{X\bmod L_0}
+        e_D(a X)e_B(\Delta_{2,h'}\Delta_{2,k'}\Psi(X,Y))\right|.
+\]
+Here the differences are additive in the second variable.
+Indeed the second Cauchy--Schwarz step uses two independent
+pairs of second rows with difference $h'$, their initial
+residues being $Y$ and $Y+k'$. Their four auxiliary labels
+only affect $a$.
+
+The inner sum is zero unless $D_1\mid D h'k'$. To see
+this expand the inverse by a terminating geometric series
+modulo $B$, since $B\mid K'J_0^9$ and $K'\mid J_0$ for
+large $j$. For any step $t$ the first-variable difference
+of the double difference is
+\[
+           4A J_0^3 t h' k'\,(1+(J_0/2)P)
+                                    \pmod B
+\]
+for an integer polynomial $P$ in the variables and steps.
+The cubic term gives the leading coefficient and every
+higher mixed difference contains $t h' k'$.
+If $p$ is a prime with
+$a_0=v_p(D_1)-v_p(h'k')>v_p(D)$, shift $X$ by
+$t=(L_0/p^{v_p(L_0)})p^{a_0-1}$. This preserves the
+linear exponential and multiplies the other one by a
+fixed nontrivial $p$th root, since $p\mid J_0/2$.
+This proves the vanishing. The probability of the
+necessary divisibility goes to zero, by taking the
+largest prime power $p^a$ dividing $D_1/(D_1,D)$ and
+bounding the probability by $2p^{-\lceil a/2\rceil}$.
+
+We may now assume $D_1\mid C D$ for a fixed integer $C$,
+after a subsequence. Thus $B\mid 4CKJ_0^4$. In $\Psi$
+the terms of degree at least four vanish after fixing
+$s_m\bmod 4CK$ in the two rows, because they contain
+$J_0^4(s_m-s_n)$. The linear and quadratic terms are
+row differences. The mixed cubic term is
+$-2A J_0^3(s_m^2s_n-s_n^2s_m)$.
+Absorb it into the displayed alternating form by replacing
+$D$ by $2CD$ and $X_m$ by
+$2C X_m-(2CD)(2A J_0^3/B)s_m^2$ at this new modulus.
+This is integral by $D_1\mid C D$. Continue to write
+$D,X_m$ for the resulting modulus and labels.
+
+Put $y_m=Z_m/(bNj^2)$, a bounded real number, and
+write $x=x_m$, $x'=x_n$. In the real factor the lift term is
+\[
+      \frac{j^2(y_m-y_n)}{2+(x+x')/j}
+        =\tfrac12 j^2(y_m-y_n)
+           -\tfrac j4(y_m-y_n)(x+x')+O(1).
+\]
+The exact remainder is an equicontinuous function of the
+displayed compact coordinates, zero on the diagonal.
+Apart from row differences this leaves $V_m x'-V_n x$
+with $V_m=-j y_m/4$. The other real term is
+\[
+               \Phi(x,x')=2u\frac{x-x'}{2j+x+x'} .
+\]
+If $|u|\ll j^4$, expand through the cubic term in $x,x'$.
+The first two terms split as differences of row phases,
+and the mixed cubic term is
+$u(x^2x'-x(x')^2)/(4j^3)$. The remainder is again
+equicontinuous and zero on the diagonal. Thus we may add
+$u x_m^2/(4j^3)$ to $V_m$, still with $|V_m|\ll j$.
+
+Choose $q=j$, $d_m=\lfloor q x_m\rfloor$ and
+$t_m=\lfloor V_m\rfloor$. Replacing $V_m x_n$ by
+$t_m d_n/q$ and antisymmetrizing costs another
+equicontinuous remainder, using the additional bounded
+coordinates $\{V_m\},\{q x_m\},V_m/q$. Apply
+Lemma~\ref{lem:dglalt} to the pair of alternating forms
+on $(t_m,d_m)\bmod q$ and $(X_m,s_m)\bmod D$.
+The mass hypothesis follows from the coordinates
+$d_m\bmod q,s_m\bmod D$ alone, by progression counting
+since $qD=N^{o(1)}$. This proves the result in this case.
+
+It remains to treat a subsequence with $|u|/j^4\to\infty$.
+We prove a vanishing cut norm. For this estimate we may
+condition on $s_m,s_n\bmod D$ separately, since the
+congruence term then splits and the estimate below is
+uniform on all pairs of the resulting progressions.
+Their $x$ coordinates have common mesh $N^{-1+o(1)}$.
+We need only estimate
+\[
+ \E_{m,n} a(m)b'(n)
+       e\big(V_m x_n-V_n x_m+\Phi(x_m,x_n)\big),
+                     \qquad |V_m|\ll j ,
+\]
+for arbitrary one-bounded rows. Put $M=|u|/j^3$, so that
+$j=o(M)$ and $M=O(j^6)$. Cauchy--Schwarz in $m$ gives
+a sum over pairs of second rows. Group them by the
+difference $\eta$ of their $x$ coordinates. Apply
+Cauchy--Schwarz again over $m,\eta$, removing the phase
+$e(\eta V_m)$. This bounds the fourth power by a constant
+times the normalized sum over $\eta,y,z$, where
+$y,y+\eta,z,z+\eta$ are second-row coordinates, of
+\[
+    \left|\E_m e\big(W x_m+\Phi(x_m,y+\eta)-\Phi(x_m,y)
+                  -\Phi(x_m,z+\eta)+\Phi(x_m,z)\big)\right|,
+                           \qquad |W|\ll j .
+\]
+The normalization is the cube of the second-row length.
+For fixed $\delta>0$ the terms with $|\eta|<\delta$ or
+$|y-z|<\delta$ cost $O(\delta)+o(1)$. Elsewhere the first
+derivative of the phase in the real first coordinate has
+absolute value $\gg_\delta M$, since
+$\partial_1\partial_2^2\Phi$ has constant sign and
+magnitude $\asymp M$ throughout the unit square.
+The second derivative is $O(M)$ by the same double
+difference. Replacing the fine mesh by the integral costs
+$o(1)$, and integration by parts gives $O_\delta(1/M)$.
+Letting $\delta$ decrease to zero proves the cut estimate.
+\end{proof}

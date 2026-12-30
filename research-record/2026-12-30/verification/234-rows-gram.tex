@@ -1,0 +1,78 @@
+% Verification worker, 2026-12-30 15:33 UTC.
+\section{Stability after conditioning}
+
+Take $k-1$ additional random primes $\mathbf q$ with
+$1\le k\le n$ and residues $\mathbf s$. Use the conditional
+row law given $T_{\mathbf q}=\mathbf s$. Define
+$L_{\mathbf q,\mathbf s}$ as $L$ on this new row space
+with the \emph{same} fields $g_p$. Remove the primes of
+$\mathbf q$ from its target, keeping $\nu$ unnormalized
+there, and use the new residue laws. We claim that
+\begin{equation}\label{eq:rstable}
+     \E_{\mathbf q,\mathbf s}
+              \|L_{\mathbf q,\mathbf s}\|_{\op}^2
+                         \le \delta+o_N(1).
+\end{equation}
+
+For the proof consider first $LL^*$. On two distinct
+prime coordinates $(p,t),(p',t')$ its kernel is
+\[
+       \E_m\big(g_p(m)g_{p'}(m)^*\mid T_p=t,T_{p'}=t'\big)
+\]
+times the density of the joint residue law relative
+to its product of marginals. This density is uniformly
+$1+o_N(1)$ by \eqref{eq:rsmall}. The matrices have
+Hilbert--Schmidt norm at most four before this multiplier.
+The diagonal prime blocks act by multiplication at $(p,t)$
+by $\nu(p)\E(g_p g_p^*\mid T_p=t)$, hence have operator
+norm at most $4\max_p\nu(p)=o_N(1)$.
+
+The same descriptions hold for
+$L_{\mathbf q,\mathbf s}L_{\mathbf q,\mathbf s}^*$,
+with the additional condition $T_{\mathbf q}=\mathbf s$.
+Indeed at most $k+1$ distinct prime residues occur, and
+all have joint density uniformly $1+o_N(1)$ relative to
+the uniform product. Identify the target Hilbert spaces
+with those using uniform residue laws by multiplying by
+the square roots of the respective densities. This changes
+the off-diagonal kernels by $o_N(1)$ in Hilbert--Schmidt
+norm. Compare the new Gram matrix with the compression
+of the old one omitting the coordinates $\mathbf q$.
+By \eqref{eq:rsieve} with fixed $p,p'$ and matrix-valued
+function $g_p g_{p'}^*$, the mean squared Hilbert--Schmidt
+norm of the difference off the diagonal prime blocks is
+$o_N(1)$. Indeed one sums that estimate with weights
+$\nu(p)\nu(p')$, retaining only the extra primes disjoint
+from these two. The small operator norms of the diagonal
+blocks and \eqref{eq:rop} now give \eqref{eq:rstable}.
+
+
+\begin{proof}[Proof of Theorem~\ref{thm:rmain}]
+For any vector $W(m)$ of norm at most one, allowed to
+depend on $\mathbf q$ but independent of the further
+choice of $p\notin\mathbf q$, \eqref{eq:rstable} implies
+\[
+     \E_{\mathbf q,p,\mathbf s,t}\left\|
+         \E_m(g_p\otimes W\mid T_{\mathbf q}=\mathbf s,
+                                     T_p=t)\right\|_2^2
+                                    \le\delta+o_N(1).
+\]
+Apply the operator bound to all the entries of $W$ and
+sum, using complexification if needed. Conditioning all
+sampled primes to be distinct and changing from exact
+to uniform residue laws costs a relative $1+o_N(1)$.
+
+Telescope the product of the $\phi_{p_i}$ into the product
+of the $b_{p_i}$, one position at a time. Each error is a
+tensor of one $g_p$ with the product of the other factors
+and $f$, an allowed $W$ in the preceding estimate. By
+the triangle inequality in mean square the total cost
+is at most $k\sqrt\delta+o_N(1)$. In the remaining expression
+the products of $b_{p_i}$ are fixed given $\mathbf t$ and
+the cell $R$. For each cell apply \eqref{eq:rsieve} to
+$f\one_R$ with no initially fixed primes, to remove
+the conditioning on $\mathbf t$ at a further cost $o_N(1)$
+in mean square. The number of cells is bounded independently
+of $N$. This yields \eqref{eq:rreg}.
+\end{proof}
+

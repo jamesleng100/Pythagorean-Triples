@@ -1,0 +1,121 @@
+% Simplification worker, 2026-12-30 15:23 UTC.
+% Follows squares-digits-higher-local.tex.
+\section{Return with an arbitrary fixed number of digits}
+\label{sec:dghreturn}
+
+\begin{theorem}\label{thm:dghreturn}
+Fix an integer $J\ge3$. Theorem~\ref{thm:digitsreturn}
+remains valid with arbitrary dependence on the residue
+modulo $p^J$ in place of $p^2$, with the lower threshold
+for $l$ now allowed to depend on $J$.
+\end{theorem}
+
+We give the changes to the proof of
+Theorem~\ref{thm:digitsreturn}. Throughout this section
+$J$ is fixed and leading constants can depend on $J$.
+We use the same primes $3\bmod4$ and the same positive
+prime weights. For sufficiently large even $l$ take
+\[
+       k_1=\left\lfloor\frac{l}{10^4J^2}\right\rfloor,
+       \qquad \eta_J=\frac1{10^7J^2},
+       \qquad m_0=\left\lfloor\frac{l}{10^{10}J^4}\right\rfloor .
+\]
+The letter $m_0$ here bounds the number of exceptional
+prime positions. At each prime write
+$h_p=2rt/p\bmod p^{J-1}$, an element of $H_p$ on squarefree
+products. A scalar Fourier test uses the functions of
+Section~\ref{sec:dghigher} with $A(m)=2(m\bmod p)F_p(m)$.
+
+\subsection*{The higher-order test}
+
+Use Theorem~\ref{thm:dgu3} with $U^{J+1}(\Z/p^J\Z)$
+and uniform $h\in H_p$ in the definition of $\omega_p$,
+and with the present $k_1$. The right side is now
+$\Lambda_Q(C_J\omega^{k_1/4}+o_N(1))$. Here are the
+details justifying this change.
+
+In \eqref{eq:dgu3three} the ratio
+$\sqrt{l/k_1}$ is bounded in terms of $J$.
+In \eqref{eq:dgu3co} the distribution is now needed on
+units modulo $Qd^{J-1}$. The proof there is unchanged
+with conductor cutoff $Q N^{3(J-1)k_1/(2l)}$.
+Its fourth power is still $o(T)$ for the product $T$
+of either group of boxes. A conductor not dividing $Q$
+still forces a band prime into $d$, and the unit
+restriction removes exactly the same integers.
+Product uniformity modulo $d^{J-1}$ gives the required
+independent law on the $h_p$ at $p\mid d$.
+
+In the trace, partition the remaining product $v$ into
+$J+1$ groups $v_i$ by the same greedy rule. Use $J+1$
+Cauchy--Schwarz steps with translations $v_i^J n$,
+$1\le n\le P^J$, where $P$ is the product of the four
+distinguished products $d_a$. The endpoint error is
+power-saving, since
+\[
+     v_i^J P^J/H
+       \ll_J N^{J/(J+1)+3J/(2l)+6Jk_1/l-1+o(1)} .
+\]
+For pairwise coprime $d_a$ the last average is exactly
+the product of the local $U^{J+1}$ norms raised to
+$2^{J+1}$, apart from the same interval normalization
+and a power-saving error. This proves the assertion by
+the same fourth-root argument.
+
+In particular for a test of strength at least $\gamma$,
+Proposition~\ref{prop:dghigher} gives baseline factors
+$g_{p,h}$ obeying \eqref{eq:dgenergy}, now with
+$K_{\gamma,J}$ and independent local variables
+$h\in H_p,\ m\bmod p^J$. In all subsequent uses, the
+baseline at a prime has a fixed choice of alternative
+(i) or (ii) in that proposition.
+
+\subsection*{A trace with exceptions}
+
+Consider a product having arbitrary one-bounded local
+functions of $(m\bmod p^J,h_p)$ on at most $m_0$
+exceptional positions and the baseline factors elsewhere.
+In the paired average against one-bounded rows one may,
+at every baseline position, replace the factors of type
+(i) by zero and those of type (ii) by
+\begin{equation}\label{eq:dghsimple}
+       c_p e_p(4\alpha_p m/h_p),
+          \qquad c_p=s_p\E_{x\in\mathbb F_p} e_p(Q_p(x)).
+\end{equation}
+The denominator uses $h_p\bmod p$. The error is
+$O_{J,l}(N^{-c_{J,l}})$ for some $c_{J,l}>0$.
+
+Indeed telescope as in Lemma~\ref{lem:dgsecond}.
+For a distinguished baseline position the difference
+$g^\circ$ in this replacement satisfies
+\[
+   \sup_{c\in G^\times,\,\lambda\in G}
+      \E_{v\in G^\times}
+                 |\widehat g^\circ_{cv}(\lambda/v)|^2\ll_J1/p
+                         \quad(G=\Z/p^J\Z).
+\]
+This is the definition for type (i). For type (ii)
+the factor on the first residue other than the linear
+exponential is centered, so the assertion follows by
+Parseval and inversion in the first residue of $v$,
+as in the argument for \eqref{eq:dgscalar}.
+Group the distinguished and exceptional positions into
+$d$ with $k_1$ prime factors. The complementary $v$
+positions at fixed ordering are products of a function
+of the first row alone and a function periodic modulo
+$v$ in that row, at fixed corner products. The row-only
+factors shared across corners cancel in the trace, or
+can be absorbed in the row weight at fixed $v$.
+Thus the proof of Lemma~\ref{lem:dgsecond} applies with
+$P^J$ in place of $P^2$. In the spectral sum use
+$\xi_p\bmod p^J$. Since the interval of $v$ greatly
+exceeds $P^J$, we may average the nonnegative upper bound
+over all unit $v\bmod P^J$. Change the frequency at the
+distinguished prime to $\lambda=v\xi_p$. Its averaged
+spectral mass at every $\lambda$ is $O_J(1/p)$ by the
+display, since $h_p=2r(d_a/p)v$. The other spectral
+masses are independent and bounded in sum. The sum of
+the geometric minimum over $\lambda$ is
+$O(1+p^J/M)=O_J(1)$ by $M=H/v\gg N^{k_1/(2l)-o(1)}$
+and sufficiently large $l$. This yields the power saving.
+

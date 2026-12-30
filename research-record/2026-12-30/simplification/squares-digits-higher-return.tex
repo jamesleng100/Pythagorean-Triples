@@ -1,0 +1,105 @@
+% Simplification worker, 2026-12-30 15:26 UTC.
+% Follows squares-digits-higher-project.tex.
+\subsection*{Recovering the full independent coefficient}
+
+We now show that \eqref{eq:dgmain} holds at any fixed
+strength and accuracy, with $u_*$ chosen above and
+\[
+     \lambda_{p,u_*}
+        =\E_{h\in H_p,\,m\bmod p^J}
+             f_{p,h}(m)e_p(-4u_*m/h).
+\]
+The reality and bound by one again follow from reflection.
+All uses of Lemma~\ref{lem:dghfew} will require only
+finitely many additional good-list conditions at fixed
+$J,l$.
+
+First, on paired progressions the common phase
+$\mathcal C_{u_*}$ can be uniformly approximated to any
+fixed accuracy by sums of products of one-bounded rows
+with a sum of coefficient bounds independent of $N$.
+The bounds here may depend on $\gamma,J,l$ and the
+accuracy. Indeed by the Chinese remainder theorem that
+phase is
+\[
+ e\!\left(\frac{2u_*(m-n)}{m+n}\right)
+ e_B(-A(m-n)\overline{(m+n)/2})
+ e_r(-A(m-n)\overline{B t}) .
+\]
+The last factor splits on a fixed pair of progressions,
+since $t\bmod r$ is fixed. For the first factor extract
+the row phase $e(u_*(\log m-\log n))$. The remaining
+phase has bounded Lipschitz constant in the coordinates
+$j(m/N-1),j(n/N-1)$, by $|u_*|\ll_{\gamma,J,l}j^3$
+and the cubic remainder in
+$2\xi-\log((1+\xi)/(1-\xi))$, $\xi=(m-n)/(m+n)$.
+It can be approximated by a bounded number of rectangles.
+For the second factor write $w=(m+n-2)/2$. Modulo $B$
+we have
+\[
+   (m-n)\overline{1+w}=(m-n)-(m-n)w
+                             +(m-n)w^2\overline{1+w}.
+\]
+The first two terms are differences of functions of
+individual rows. The last is determined by the two row
+classes modulo $2K J_0$ for a bounded $K$ such that
+$B\mid K J_0^3$, by \eqref{eq:dghpre}. Indeed both $m-n$
+and $w$ are multiples of $J_0$, so after division by
+$J_0^3$ the expression is determined modulo $K$,
+and $1+w$ is a unit modulo $K$ for large $j$.
+This proves the approximation.
+
+In each surviving Taylor term insert $\mathcal C_{u_*}$
+at all positions, compensating at the exceptional positions
+by multiplying the exceptional functions by
+$e_p(-4u_* m/h_p)$. Outside these positions the remaining
+weight is $c_p$ times the indicator of agreement with
+$u_*$ in case (ii), and zero otherwise. It is real by
+the oddness of $Q_p$. Lemma~\ref{lem:dghfew} now replaces
+all the compensated exceptional functions by their
+independent means, at cost $o_N(\Lambda_Q)$.
+Indeed first approximate $\mathcal C_{u_*}$ by the
+row products just established, then let the fixed
+approximation error tend to zero, using the positive
+upper bound for $W_l$.
+
+At each baseline prime the scalar coefficient just used
+agrees up to $O_J(p^{-1/2})$ with the independent
+coefficient of the original baseline at $u_*$.
+For (i) this follows by Cauchy--Schwarz in the estimate
+of Proposition~\ref{prop:dghigher}, taking $c=1$ and
+$\lambda=4u_*p^{J-1}\bmod p^J$. For (ii) it follows
+from \eqref{eq:dghsimple} if the slope agrees. Otherwise
+average $e_p(4(\alpha_p-u_*)t/a)$ in $a$, using the
+trivial bound on the single residue $t=0$. This gives
+$O(1/p)$. Thus we recover the independent coefficient
+of the entire Taylor expression at the selected rational,
+up to $o_N(\Lambda_Q)$ in the weighted average.
+The independent Taylor error then recovers precisely
+$\prod_{p\mid t}\lambda_{p,u_*}$.
+Together with the actual Taylor error and the discarded
+rational classes this proves \eqref{eq:dgmain}.
+The accuracy can be made arbitrarily small by first
+choosing $M_0$ sufficiently large and then $l$ sufficiently
+large in terms of $M_0,J,\gamma$. For the preliminary
+bound it suffices to choose the accuracy smaller than
+$\gamma/10$.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:dghreturn}]
+Apply the proof of \eqref{eq:dgrange} again, this time
+to the projected test \eqref{eq:dgmain}. There are no
+exceptional factors in this test, so the constants
+$C_{\gamma,J}$ in \eqref{eq:dgrange} are now independent
+of $l$. The three-factor estimate \eqref{eq:dgu3three}
+and the positive interval estimates it uses have leading
+constants depending at most on $J$, as checked above.
+Use these constants in the choice of thresholds in the
+proof of Theorem~\ref{thm:digitsreturn}. The rest of that
+proof uses only \eqref{eq:dgmain}, \eqref{eq:dgrange}
+and the scalar positive and signed estimates
+\eqref{eq:dgbsreal}, so it proves the present theorem
+without further changes. The same conclusion for
+a vanishing $1/p$-weighted mass of row errors follows
+as before.
+\end{proof}
+

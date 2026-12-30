@@ -1,0 +1,139 @@
+% Simplification worker, 2026-12-30 15:37 UTC.
+% Follows squares-digits-lift-local.tex.
+\subsection*{Combining the comparisons}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dglifts}]
+Suppose the theorem fails for arbitrarily large even $l$.
+Choose the bump $\phi$, its constant coefficient $c_0>0$
+and the finite set $\mathcal H$ of frequencies as in
+the proof of Theorem~\ref{thm:digitsreturn}.
+We use a diagonal sequence with $l\to\infty$.
+For each fixed failing $l$ take counterexamples as in
+Section~\ref{sec:primebands}, requiring $(j!)^j\le\log N$.
+On this sequence $s\to\infty$ is taken slowly enough that
+the return probability is $o(1/s)$.
+
+For clarity about the diagonal, at step $i$ take the failing
+$l$ so large that all preceding projection statements apply
+for the finitely many thresholds $\gamma=1/d$,
+$2\le d\le i$, with accuracy $\tau=1/i$.
+For this $l$ choose the counterexample sufficiently late
+that $s\ge i$, the actual return probability times
+$3^l l!/\kappa''_N$ is at most $1/i$, and all $o_N(1)$
+errors needed for these tests after normalization, including
+the probabilities of discarded lists, are at most $1/i$.
+Here
+\[
+      \kappa''_N=\frac{2l c_l^*}{L}
+                      \prod_{p\le z}(1-1/p)^{-1}\asymp_l 1/s.
+\]
+If a bound depending on fixed $l$ is used before such an
+error, choose the grid late enough to absorb it as well.
+The prior estimates are uniform in the row products and
+in the subcells used below.
+
+Use the positive weight $\Omega$ of the conclusion of
+Theorem~\ref{thm:digitsreturn}, on the common good lists
+with $r=1\bmod4$. We can ignore any hit with $p\mid mn$,
+at normalized cost $o(1)$. For the small primes its
+independent probability is at most $\sum_{p>j}p^{-2}$,
+and the positive comparison applies on every paired
+residue class. For band primes use the sum of
+$O_l((1/p+1/H)^2)$ on the original paired progressions.
+Divide by $\Lambda_Q$ there, still leaving a power saving
+at fixed $l$. The same negligible exceptions can be
+ignored in the comparisons with the independent law.
+Extend all arrays off $C$ for the tests, respecting the
+lift identity where $p\nmid m$ at band primes.
+
+Pass to limits of the localized strengths of all the tests
+in $\mathcal H$. For each positive limit use one fixed
+threshold $1/d$ smaller than that limit. The resulting
+selected slopes $u_h$ satisfy \eqref{eq:dglrange} with
+a common fixed $K'$ and implied constant. For tests with
+zero limiting strength put $u_h=0$. Write
+\[
+       V'_{z,h}\quad\text{for the small-prime phase with arrays}
+       \quad h\cdot F_p(m)-\frac{Z_m}{2mb}-u_h
+                        \qquad(j<p\le z)
+\]
+in scalar notation, taking arbitrary values when $p\mid m$.
+The Chinese remainder theorem gives the following rule on
+the weighted support, where $m+n=2rt$.
+Removing the lift at the band primes and inserting the
+common slope phase $\mathcal C_{u_h}$ leaves the multiplier
+\[
+                  e(V'_{z,h}) R_{h,u_h}(m,n).           \tag{*}
+\]
+More explicitly, this is the product of the original
+small-prime exponential, the band exponential for the
+lift alone, and $\mathcal C_{u_h}$. Indeed split
+$(Z_m-Z_n)/(2brt)$ over the coprime factors $2b,r,t$.
+The $t$ part is precisely the band exponential for the
+lift. Move the $2b,r$ parts to the other side and use
+\eqref{eq:cbcorrection} for the common slope.
+The formula for $u_h=0$ gives the multiplier before
+projecting the local test, and it extends to the whole
+paired progressions with the prescribed small hits only.
+On each original rectangle this last multiplier is a
+row product up to $o(1)$. The modulus $2b$ factor is fixed,
+and the real exponential separates on freezing its
+denominator, with error $O(j^2 j^{-3})$.
+
+Fix $\epsilon>0$ sufficiently small compared with $c_0$.
+Successively apply Lemma~\ref{lem:dglkernel} for every
+positive-limit test. We obtain a subcell $C'\subset C$
+on which each such kernel is within $\epsilon$ of one
+or has restricted cut norm $o(1)$. Further restriction
+preserves both conclusions with full-grid normalization.
+For the latter kernels use Lemma~\ref{lem:dgllists} also
+on the restricted kernels.
+
+Take
+$G=\one_{C'}(m)\one_{C'}(n)\rho$ as in the proof of
+Theorem~\ref{thm:digitsreturn}, using the small-prime
+coordinates $V'_{z,h}$ for the positive-limit tests and
+the same auxiliary coordinates for $\chi_h(r)$ and
+$\chi_4(r)$. Choose the bump supported where all the
+specified small-prime exponentials differ from one by
+less than $\epsilon$. Thus $M_G=\E_{\rm ind}G$ has
+positive lower limit, and insertion of
+$\one_{r=1\bmod4}$ or of this indicator times $\chi_h(r)$
+in this expectation costs $o(1)$. This uses the sequence
+form of the small-prime theorem since $1/s\to0$ on the
+diagonal. The row product expansion at fixed list and
+residues again has sum of coefficient bounds at most one.
+
+Let $V$ denote the complete phase. The positive comparison
+gives $\E\Omega G/\kappa''_N=M_G+o(1)$. For zero-limit
+tests, $\E\Omega G e(h\cdot V)/\kappa''_N=o(1)$ by the
+localized strength and the row product observation following
+$(*)$. For every positive-limit test, apply the localized
+projection followed by its signed comparison, using $(*)$
+to combine the phases. The result is
+\[
+ \frac{\E\Omega G e(h\cdot V)}{\kappa''_N}
+   = A_h^*\E_{\rm ind}\big[
+     \one_{r=1\bmod4}\chi_h(r) G
+              e(V'_{z,h}) R_{h,u_h}(m,n)\big]+o(1).
+\]
+Indeed the paired residues have exactly the relative
+normalizations used in \eqref{eq:bandstransfer}; averaging
+over the rectangles inside each pair leaves the same
+normalization. In the small cut case the right side is
+$o(1)$ by Lemma~\ref{lem:dgllists} and the row expansions.
+In the near-one case its real part is at least
+$-2\epsilon M_G-o(1)$ since $0\le A_h^*\le1$.
+Summing against the nonnegative Fourier coefficients of
+$\phi$ and allowing the omitted mass gives
+\[
+          \E\Omega G\phi(V)/\kappa''_N
+                         \ge (c_0/2)M_G-o(1).
+\]
+This contradicts the diagonal choice since
+$\Omega\le3^l l!$. The proof is complete.
+\end{proof}
+
+As before, the hypothesis at the band can be imposed
+up to errors on row sets of vanishing total $1/p$-weighted
+mass, by the last estimate in Section~\ref{sec:primebands}.

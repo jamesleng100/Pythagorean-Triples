@@ -1,0 +1,188 @@
+% Simplification worker, 2026-12-30 15:24 UTC.
+% Follows squares-digits-higher-test.tex.
+\subsection*{Sampling a few local variables independently}
+
+We need a replacement for Lemma~\ref{lem:dgfew} when the
+cofactor is used to more than one digit. The following
+statement also permits arbitrary dependence on the digits
+of the row itself.
+
+\begin{lemma}\label{lem:dghfew}
+At $s_0\le m_0$ specified positions use arbitrary
+one-bounded functions of $(m\bmod p^J,h_p)$, and elsewhere
+use real coefficients $\lambda_p$ of modulus at most one
+depending only on the prime. Then on paired progressions
+one may replace the functions at the specified positions
+by their independent uniform means with error
+$o_N(\Lambda_Q)$ in the weighted average against any
+one-bounded rows. One may remove an additional set of
+lists of independent probability $o_N(1)$.
+\end{lemma}
+
+\begin{proof}
+We can suppose $s_0\ge1$. Write $P$ for the ordered
+product at the specified positions, $t=Pv$, $h=l-s_0$.
+The positive weight $w(P)$ of each ordering is the product
+of its $w_p$. Keep $P$ squarefree throughout, and use
+$(P,v)=1$. Repeated primes within $v$ can be restored at
+negligible cost in the total average. Set
+\[
+       X'=X/P,\quad Q'=Q P^{J-1},\quad
+       H'=X'/(jQ')=H/P^J,\qquad
+       \mathcal T'=[X',(1+1/j)X'].
+\]
+Except on a set of $P$ of $w(P)/P$ mass $o_N(1)$, we claim
+that on every unit class $b'\bmod Q'$ we have
+\begin{align}
+ \sup_\theta\left|
+   \sum_{v=b'+Q'n\in\mathcal T'}
+       \left(W_{h,\lambda}(v)-\Lambda_Q
+         \mathcal B(v,l\log v/L-h)\right)e(\theta n)\right|
+                  &=o_N(H'\Lambda_Q).               \label{eq:dghmodelcut}
+\end{align}
+Here $\mathcal B(v,y)$ is periodic in its first argument
+with period $Q^2 D_0=N^{o(1)}$ for a number $D_0$ supported
+on primes at most $j$, and on each residue it is bounded
+by $O_l(1)$ and Lipschitz in $y$ with constant $O_l(L^6)$.
+The model need only be used on units modulo $Q$.
+
+We justify this assertion using the proof of
+Lemma~\ref{lem:cbrelative}. For clarity, at every modulus
+\[
+              M=(Q')^2 d,\qquad d\le L^{24},
+\]
+we first remove, in the product-box character formula,
+all characters whose conductors do not divide $Q^2d$.
+For every tuple of $h$ boxes the sum of the absolute
+products of the corresponding normalized prime sums,
+with the coefficients $\lambda_p$ included, is
+$O_l(N^{-1/(5l)})$ outside an exceptional set of $P$ of
+$w(P)/P$ mass $O_l(N^{-1/(5l)})$. These bounds can hold
+simultaneously over all the boxes and $d$.
+In fact split the $h$ boxes into two nearly equal groups
+and repeat the large sieve proof of \eqref{eq:dgu3co},
+with $P$ in place of the distinguished product, using
+conductor cutoff
+\[
+          Q^2 N^{3(J-1)m_0/l} L^{24}.
+\]
+Its fourth power is $o(T)$ for the lower bound $N^{1/5}$
+on either group scale. Every new conductor still forces
+one band prime into $P$. Removing from the group law
+the products divisible by primes of $P$ has the same
+power-saving squared-norm bound as there, and the signed
+coefficients are dominated by the positive ones. Thus
+the averaged bound before the exceptional set is
+$O_l(N^{-1/(2l)} L^{O_l(1)})$. This proves the assertion
+by Markov's inequality and a union bound. For characters
+induced from $Q^2d$ one can restore the omitted primes
+of $P$ at a power saving by direct counting, as there
+are only $N^{o(1)}$ such characters.
+
+It follows that on any unit class $b''\bmod M$ and any
+subinterval of $\mathcal T'$, the class formula
+\eqref{eq:bsclass} holds with prefactor
+$l/(\varphi(M)L)$, scale $X'$ in its error, and integrand
+\[
+           \sum_{\chi\bmod Q^2d}
+                    \overline{\chi(b'')}\,
+                      g_\chi^{*h}(l\log x/L-h).
+\]
+The box functions $g_\chi$ now use the restricted prime
+class and the coefficients $\lambda_p$. No extra factor
+two is needed because both characters in each pair are
+included. For boundary boxes use the same estimates with
+positive coefficients. For the remaining characters the
+bound in \eqref{eq:cbfour} holds with an absolute constant,
+since $\sum_\chi |g_\chi|^2\le 2+o_N(1)$ on the original
+good lists. In particular the class formula has the
+same $O_l(X'L^{-40})$ error inside the prefactor.
+
+
+Take $D_0$ and the smoothing kernel $K$ as in
+Lemma~\ref{lem:cbrelative}, and set
+\[
+     \mathcal B(v,y)=
+       (c_l^*)^{-1}\sum_{\chi\bmod Q^2D_0}
+               \overline{\chi(v)}(g_\chi^{*h}*K)(y).
+\]
+The boundedness and Lipschitz estimates follow by
+\eqref{eq:cbfour} and the cutoff. We spell out the
+applicability of the additive comparison in that proof.
+For denominators larger than $L^{24}$ in the Dirichlet
+approximation to $Q'\theta$, use the bilinear estimate
+at scale $X'$ with modulus $Q'$. Split the $h$ prime
+positions into \emph{two nearly equal groups}, so that
+both variables exceed $N^{1/5}$ whereas
+$Q'\le N^{3(J-1)m_0/(2l)+o(1)}$. Both group weights
+are bounded in terms of $l$. The model is periodic in
+the index $n$ modulo $Q'D_0$ apart from its smooth
+argument, so its geometric estimate applies as well.
+For smaller denominators $d$, use the class formula just
+proved, with the unit fibre over $b'\bmod Q'$.
+The character mean in \eqref{eq:cbmajor} is bounded by
+$(4^{\omega(d)}/d)^{1/2}$ with $Q'$ in place of $Q$,
+unchanged for the induced characters. Hence $d\nmid D_0$
+is negligible. For $d\mid D_0$, lift the model characters
+to $(Q')^2D_0$ and average on the same residue fibre.
+The surviving characters are precisely those induced
+from $Q^2d$, since $(P,QD_0)=1$. Thus the comparison
+requires just the smoothing error from
+Lemma~\ref{lem:cbrelative}, valid also with $X'$ and
+with $h$ in place of $l$ in the convolution exponent.
+Finally $Q'/\varphi(Q')=(1+o_N(1))Q/\varphi(Q)$ uniformly.
+This proves \eqref{eq:dghmodelcut}.
+
+Fix the two row residues modulo $P^J$, subject to
+$p\mid m+n$ and $p^2\nmid m+n$ for every $p\mid P$.
+Then $v$ runs on a unit class modulo $Q'$ with index a
+fixed shift of the sum of the two shortened row indices.
+The specified functions are constants there.
+Fourier inversion in \eqref{eq:dghmodelcut} replaces the
+product weight of the remaining positions by
+$\Lambda_Q\mathcal B(v,l\log v/L-h)$, at cost
+$o_N(\Lambda_Q)$ on the shortened progressions.
+The original probability of $P\mid t$ is $O(1/P)$ and
+$\sum_P w(P)/P=O_l(1)$, so the total error has the same
+order. Exceptional $P$ can be omitted by \eqref{eq:dgmarginal}.
+
+Partition both rows further, now on the original paired
+progressions before fixing their residues modulo $P^J$,
+by their index classes modulo $Q^2D_0$ and by $L^{10}$
+nearly equal intervals, rounded to integers. On each
+pair of parts the model, when $P\mid t$, is constant
+up to $o_N(1)$ for fixed $P$: the class of $t/P$ modulo
+$Q^2D_0$ is determined since $P$ is a unit there, and
+the Lipschitz bound controls the logarithmic variation.
+The new progression lengths are $N^{1-o(1)}$ and the
+steps are units at all band primes.
+
+On each part a one-bounded row $a$ satisfies
+\[
+       \sum_P \frac{w(P)}P
+         \|\E(a\mid m\bmod P^J)-\E a\|_2^2=o_N(1).
+\]
+Indeed use \eqref{eq:thinls} on this progression with
+prime powers $p^J$ instead of $p^2$. All moduli satisfy
+$P^J\le N^{3Jm_0/(2l)}<N^{1/10}$, so the same spacing
+and residue counts apply. Every nonconstant Fourier
+component is counted with weight at most
+$\sum_{P:\,p\mid P} w(P)/P\ll_l 1/p$ for one of its
+band primes. The estimate is uniform in the parts.
+
+For independent uniform row residues modulo $P^J$
+conditioned on the indicated hit events, both marginal
+residues are uniform. Moreover $m\bmod p^J$ and
+$(m+n)/p\bmod p^{J-1}$ have exactly the independent
+local law at every $p\mid P$, with independence across
+primes. The conditional row means given the individual
+residues can therefore be replaced by the unrestricted
+means on their parts, at cost $o_N(1)$ after summing
+with weights $w(P)/P$, by Cauchy--Schwarz and the last
+estimate. Using uniform residues here has negligible
+relative error by the progression lengths. This leaves
+exactly the independent local means and gives the same
+result whether those means were inserted initially or
+not. This proves the lemma.
+\end{proof}
+

@@ -1,0 +1,146 @@
+% Simplification worker, 2026-12-30 15:33 UTC.
+% Follows squares-digits-higher-return.tex.
+\section{A common rational lift depending on the whole row}
+\label{sec:dglifts}
+
+The preceding theorem has a variant allowing dependence on
+the row beyond every fixed number of digits. The dependence
+can be arbitrary subject to a common lift of controlled
+size at the primes in the band.
+
+\begin{theorem}\label{thm:dglifts}
+Fix $J\ge2$, $K\ge1$ an integer, and $\alpha,k,U$ as in
+Theorem~\ref{thm:thinarray}. Let $l$ be sufficiently large
+and even in terms of these data. The same uniform positive
+successive lower bound holds with all odd primes under
+the following hypothesis. There are integer vectors $Y_m$
+and a positive integer $b$ with
+\[
+       2b\mid K J_0^2,\qquad
+       |Y_m/b|_\infty\le K j^2 N,\qquad J_0=j!/2,
+\]
+such that on $C$, for $p=3\bmod4$ with
+$N^{1/(2l)}<p<N^{3/(2l)}$ and $p\nmid m$,
+\[
+          2m F_p(m)=A_p(m\bmod p^J)+Y_m/b\pmod p .
+\]
+Here the $A_p$ are arbitrary. No other primes are restricted.
+\end{theorem}
+
+The grid is taken sufficiently late that all band primes
+are coprime to $b$. We can increase $J$ to at least three.
+The theorem permits, for instance, $b=1$ with a completely
+arbitrary map from the grid to the integer box of side
+$2Kj^2N$. The scale $j^2$ allows an unbounded oscillation in
+a term jointly depending on both rows. We first prove a
+lemma for the resulting alternating form.
+
+For a one-bounded kernel $R$ on two grid rows put
+\[
+      \|R\|_{\rm cut}
+         =\sup_{|a|,|b'|\le1}
+                    |\E_{m,n}a(m)b'(n)R(m,n)|.
+\]
+This uses full-grid normalization also when indicators are
+included. Below, a subcell has density bounded below along
+a subsequence.
+
+\subsection*{A finite alternating form}
+
+\begin{lemma}\label{lem:dglalt}
+Suppose a finite probability space of rows is mapped by
+$m\mapsto z_m$ into
+\[
+       G=(\Z/q\Z)^2\times(\Z/D\Z)^2,\qquad T=qD,
+\]
+with every atom of the image of mass at most $C_1/T$.
+Use a nondegenerate alternating biadditive pairing
+$\beta:G\times G\to\mathbb T$. For any sequence of such
+data, any positive-density cell and any fixed $\epsilon>0$,
+one can pass to a subsequence and a subcell $E$ on which
+one of the following holds for $R(m,n)=e(\beta(z_m,z_n))$:
+\[
+   \|\one_E R\one_E\|_{\rm cut}=o(1)
+  \quad\text{or}\quad
+   \sup_{m,n\in E}|R(m,n)-1|<\epsilon .
+\]
+Here and below the two indicators mean restriction of the
+two rows separately.
+\end{lemma}
+
+\begin{proof}
+We may assume the initial restricted cut norm is bounded
+below by a positive constant $\gamma$. Write $\mu$ for
+the subprobability on $G$ coming from the initial cell.
+Combining the first row weights at each point gives
+complex masses $\nu$ with $|\nu|\le\mu$. By H\"older and
+orthogonality,
+\[
+ \gamma^4\le\sum_w\mu(w)\left|\sum_z\nu(z)e(\beta(z,w))\right|^4
+      \le C_1 T \sum_{z_1+z_2=z_3+z_4}\prod_i\mu(z_i).
+\]
+In this last sum tuples with $\mu(z_i)<c/T$ at a specified
+position contribute at most $c/T$, by summing out that
+position. For sufficiently small fixed $c>0$, the set of
+points with $\mu(z)\ge c/T$ thus has size $\asymp T$ and
+$\gg T^3$ additive quadruples. The same holds for its
+lift to the integer box in $\Z^4$, since each pair sum
+modulo $G$ has at most $16$ possible integer sums and we
+can use Cauchy--Schwarz on their representation counts.
+
+By Balog--Szemer\'edi--Gowers and Freiman's theorem in
+torsion-free groups (for both statements see
+\href{https://arxiv.org/pdf/1308.2247}{Shao, Theorems 1.4
+and 1.2}), a subset of $\gg T$ of these lifts lies in
+a proper progression of bounded rank and size $O(T)$.
+Restrict to the rows giving this subset. This is a subcell.
+Pass to a subsequence so that its cut norm tends to zero
+or stays bounded below. The former proves the lemma.
+
+In the latter case write the progression as
+$z_0+\sum_a n_a g_a$, with $0\le n_a<L_a$,
+reducing to $G$ when evaluating the pairing.
+The induced masses at the index tuples are bounded by
+a constant times uniform mass on the box, so the pairing
+has cut norm bounded below on the whole box. In this
+statement use zero weights at unused tuples, even if
+their reductions agree with a used point.
+Pass to fixed rank and lengths $L_a$ each constant or
+tending to infinity. For each pair $a,b'$ of distinct
+indices with both lengths tending to infinity, fix all
+but $n_a$ in the first row and $n'_{b'}$ in the second.
+For some such choice, absorbing separate linear phases
+into the weights, we obtain
+\[
+   \left|\E_{r<L_a,\,s<L_{b'}}
+                 c_r d_s e(\theta rs)\right|\gg1,\qquad
+   \theta=\beta(g_a,g_{b'}),\qquad |c_r|,|d_s|\le1 .
+\]
+Consequently $\|g\theta\|_{\mathbb T}\ll1/(L_a L_{b'})$
+for some integer $1\le g\ll1$. Indeed Cauchy--Schwarz
+in $r$ and a geometric sum give $\gg L_{b'}$ differences
+$h$ with $\|h\theta\|_{\mathbb T}\ll1/L_a$. Two such
+differences have bounded positive gap $g$. Write
+$\delta=\|g\theta\|_{\mathbb T}\ll1/L_a$. If $\delta>0$,
+counting in each residue modulo $g$ gives at most
+\[
+      O\big((1+L_{b'}\delta)(1+1/(L_a\delta))\big)
+\]
+such differences per residue, by counting crossings of
+an arc of length $O(1/L_a)$ with step $\delta$. This
+proves the bound.
+
+Fix the bounded coordinates and restrict each remaining
+coordinate modulo all the bounded denominators $g$.
+The rational parts of the alternating products then
+vanish modulo one, pairing the terms for $(a,b')$ and
+$(b',a)$. The other parts are bounded multiples of products
+of the normalized coordinates $n_a/L_a,n'_{b'}/L_{b'}$.
+Restrict these normalized coordinates to sufficiently
+short fixed intervals and the separate linear phase
+from the origin and the fixed coordinates to a short
+arc, using the same cell in both rows. The phase is
+then uniformly close to zero modulo one by alternation.
+All restrictions use a bounded number of classes, so we
+can retain a subcell. This proves the lemma.
+\end{proof}
