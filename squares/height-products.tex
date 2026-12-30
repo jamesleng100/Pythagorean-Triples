@@ -1,0 +1,210 @@
+\section{An inverse statement with a moving base test}
+\label{sec:sqheightproducts}
+
+We allow an arbitrary probability action with a rigidity
+sequence at small real shifts. No ergodicity or relative
+mixing hypothesis is needed. The first transfer obtained is
+local and takes values in the smaller compact group $L_S$.
+In the next section a sieve hypothesis on the base action
+will restore the transfer to $L$.
+
+Use $S,D_S,L,L_S,\rho$ from Section~\ref{sec:sqheightcocycle}.
+Let $(B,\nu,P_q)$ be a standard probability action of $D$,
+and put
+\[
+ X=\mathbb R\times B,\qquad
+ A_q(u,b)=(u+\log q,P_q b).
+\]
+Use Lebesgue measure times $\nu$ on $X$. Our rigidity
+assumption is that there are distinct $w_i\in D_S$ with
+\begin{equation}\label{eq:sqheightbaserigid}
+        w_i\to1,\qquad P_{w_i}\to I
+                              \text{ strongly on }L^2(B).
+\end{equation}
+For example this follows if the spectrum of $P$ is carried
+by $\mathscr P(S)$. Indeed the independent real norm ratios
+in \eqref{eq:sqnormalizedrigid} are uniformly close to one
+in the real topology. Condition both inputs to be primitive,
+at vanishing cost as in Lemma~\ref{lem:sqheightrestricted},
+so that the ratios belong to $D_S$. For fixed $j$ the
+probability of any one ratio tends to zero, by fixing the
+denominator input and the second numerator coordinate and
+using the quadratic equation in the first. Rigidity on
+a countable dense list gives the required sequence.
+
+Suppose $Z_q:X\to L$ is measurable with
+\[
+            Z_{qt}(x)=q^2Z_t(x)+Z_q(A_t x)
+                               \qquad(q,t\in D).
+\]
+Call a measurable $A_{D_S}$-invariant domain $E\subset X$
+admissible for $Z$ if for some positive integer $M$ and
+measurable $F:E\to L_S$,
+\begin{equation}\label{eq:sqheightprojected}
+             M\rho Z_q(x)=F(A_q x)-q^2 F(x)
+                           \qquad(q\in D_S)
+\end{equation}
+almost everywhere on $E$. Write $\mathcal E_Z$ for the
+essential union of all these domains. Since the space is
+$\sigma$-finite, countably many suffice modulo null sets.
+The multiplier may differ on different domains.
+
+\begin{theorem}\label{thm:sqheightweighted}
+Under \eqref{eq:sqheightbaserigid}, if $f\in L^1(X)$ vanishes
+on $\mathcal E_Z$, then for every $g\in L^\infty(B)$ and
+every F\o lner sequence $\Phi_i$ of $D_S$,
+\[
+ \lim_{i\to\infty}\mathbb E_{d\in\Phi_i}
+  \left|\int_X f(u,b)g(P_db)e_1(d^{-2}Z_d(u,b))\,d(u,b)\right|^2=0.
+\]
+\end{theorem}
+
+\subsection{Homogeneous and affine laws on products}
+
+Use finite powers $X^l$ with diagonal $A_q$. Give the
+first real coordinate the name $u$ and write the other
+real coordinates as $u+a_j$. The offsets $a_j$ are
+invariant. In these variables the measure is Lebesgue
+in $u$ and the offsets times the product probability on
+$B^l$.
+
+\begin{lemma}\label{lem:sqheightproductlaw}
+On each $X^l$ a homogeneous probability kernel on $L_S$
+for $D_S$ is a multiple of Haar measure off the subgroup
+$G$ of Lemma~\ref{lem:sqheightrestricted}. In particular
+a deterministic homogeneous function takes values in
+$G$ almost everywhere. The assertions apply also on
+invariant domains.
+\end{lemma}
+\begin{proof}
+For almost every choice of the offsets average the kernel
+over $B^l$ at each $u$ and apply
+Lemma~\ref{lem:sqheightrestricted}. This proves the Haar
+assertion for the restriction $\eta_x$ to $L_S\setminus G$
+after the averaging. For $0\ne b\in \mathbb Z[1/p:p\in S]$
+put $f_b(x)=\int e_b\,d\eta_x$. On each bounded box of
+real coordinates,
+\[
+                f_{b w_i^2}=f_b\circ A_{w_i}\to f_b
+                                                \quad\text{in }L^2
+\]
+by \eqref{eq:sqheightbaserigid}, which persists on finite
+powers by tensor testing. To apply it locally, truncate
+$f_b$ to a slightly larger box and use also translation
+continuity in the real coordinates.
+But the characters $e_{b w_i^2}(z)$ are orthogonal on the
+finite measure $d\eta_x(z)\,dx$ on the box, by the averaged
+assertion and distinctness. Testing against functions of
+$x$ shows $f_{b w_i^2}\to0$ weakly there, giving $f_b=0$.
+This proves the first claim by Fourier uniqueness and
+hence the second. An invariant domain can be handled by
+extension by the point mass at zero.
+\end{proof}
+
+\begin{lemma}\label{lem:sqheightproductcentre}
+Let $Z$ be such a cocycle on $X^l$. Suppose that over an
+invariant domain of positive measure there is a measurable
+probability kernel on $L_S$ transforming at time $q\in D_S$
+by $y\mapsto q^2y+\rho Z_q(x)$. If two independent copies
+at the same point have positive probability of difference
+in $G$ on a set of positive measure, some positive-measure
+invariant subdomain is admissible for $Z$. This applies
+in particular if the first Fourier coefficient is nonzero
+on a set of positive measure.
+\end{lemma}
+\begin{proof}
+The final sufficient condition follows from the preceding
+lemma on the homogeneous difference law, whose first Fourier
+coefficient is the squared modulus of the given one. For
+the main assertion use the real coset and median argument
+of Lemma~\ref{lem:sqheightcentre} through
+\eqref{eq:sqheightrestrictedcentre}, now with
+Lemma~\ref{lem:sqheightproductlaw}. At the step with $N$
+keep a positive-measure invariant domain on which two copies
+after that multiplication have positive probability of being
+in one real coset. At the step with $N'$ the required least
+common multiple is integer valued and invariant. Restrict
+again to a positive-measure invariant set with one fixed
+value, in place of using ergodicity. The median gives
+\eqref{eq:sqheightprojected} there with $M=NN'$.
+\end{proof}
+
+\subsection{Removing the extra copy}
+
+\begin{lemma}\label{lem:sqheightproductdescent}
+Let $C\subset X$ be an invariant domain for $D_S$. If a
+positive-measure invariant subset of $C^2$ is admissible
+for $Z_q(x')-Z_q(x)$, then some positive-measure invariant
+subset of $C$ is admissible for $Z$.
+\end{lemma}
+\begin{proof}
+Let $E$ be the given subset and $M$ its multiplier. Take
+$p\in D_S$, $p\ne1$, for which
+\[
+           E_1=E\cap (I\times A_p)^{-1}E
+\]
+has positive measure. Indeed apply rigidity at $w_i$ to a
+finite positive-measure part of $E$ in $X^2$. The set $E_1$
+is still invariant under the diagonal action. On it subtract
+the two transfer identities, using
+\[
+ Z_q(A_p x')-Z_q(x')
+       =(p^2-1)Z_q(x')+Z_p(A_qx')-q^2Z_p(x').
+\]
+Clearing the denominator of the nonzero rational $p^2-1$
+and changing sign if necessary gives a positive integer $m$
+and measurable $F:E_1\to L_S$ with
+\[
+             F(A_qx,A_qx')-q^2 F(x,x')=m\rho Z_q(x')
+                                        \qquad(q\in D_S).
+\]
+
+Restrict $E_1$ further by bounding the difference of the
+real coordinates in absolute value, retaining positive
+measure. Every section in $x$ now has bounded measure.
+Over the invariant positive-measure domain of $x'$ with
+section of positive measure, sample $x$ in that section
+according to normalized restriction. The law of $F(x,x')$
+is an affine kernel for $m Z$ on the second copy. For two
+independent samples in the same section the difference of
+the values is in $G$ almost surely. Indeed it is a
+deterministic homogeneous function on the invariant subset
+of $X^3$ specified by the two pairs lying in $E_1$, so we
+can use Lemma~\ref{lem:sqheightproductlaw}. The conditional
+sampling only reweights the restriction of product measure
+on this subset, preserving all null sets.
+Lemma~\ref{lem:sqheightproductcentre} now gives a local
+transfer for an integer multiple of $m Z$ on a
+positive-measure subset of $C$.
+\end{proof}
+
+\subsection{The weighted average}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sqheightweighted}]
+Write $C=X\setminus\mathcal E_Z$. Expand the squared
+modulus on $C^2$ and put
+$\Delta_q(x,x')=Z_q(x')-Z_q(x)$. The moving weight is
+a bounded measurable function of $(P_d b,P_d b')$.
+By linearity we can use any fixed such function $G_0$
+with $0\le G_0\le1$. As in the proof of
+Theorem~\ref{thm:sqheightmean}, take subsequential limits
+of the kernels
+\[
+  \mathbb E_{d\in\Phi_i}G_0(P_db,P_db')
+           \delta_{-\rho(d^{-2}\Delta_d(x,x'))}
+\]
+on $C^2$, in duality with $L^1(C^2;C(L_S))$.
+The limit transforms by $y\mapsto q^2y+\rho\Delta_q(x,x')$.
+Indeed the normalized cocycle identity applies as before,
+and replacing $d$ by $qd$ shifts the base input of the
+weight by the same diagonal transformation. The total mass
+is invariant. Where it is positive divide by this mass.
+
+If the first Fourier coefficient were nonzero on a set
+of positive measure, Lemma~\ref{lem:sqheightproductcentre}
+would give an admissible positive-measure subset of $C^2$
+for $\Delta$. Lemma~\ref{lem:sqheightproductdescent} would
+then contradict the definition of $C$. Thus the coefficient
+vanishes in every limit. Testing against
+$f(x)\overline{f(x')}$ proves the assertion.
+\end{proof}

@@ -184,7 +184,6 @@ Each directory identifies the research role. The two retrospective notes concern
 | 05:52:21 | [`simplification/squares-height-products-initial.tex`](simplification/squares-height-products-initial.tex) | 8643 |
 | 05:53:19 | [`simplification/squares-height-products.tex`](simplification/squares-height-products.tex) | 8794 |
 | 05:53:25 | [`lead/scalar-kernels.tex`](lead/scalar-kernels.tex) | 10850 |
-| 05:54:37 | [`simplification/squares-height-product-application.tex`](simplification/squares-height-product-application.tex) | 11999 |
 | 05:54:54 | [`lead/scalar-labels.tex`](lead/scalar-labels.tex) | 9822 |
 | 05:55:14 | [`verification/63-kernel-blocks.md`](verification/63-kernel-blocks.md) | 7283 |
 | 05:56:01 | [`lead/scalar-infinite.tex`](lead/scalar-infinite.tex) | 9127 |
@@ -198,5 +197,6 @@ Each directory identifies the research role. The two retrospective notes concern
 | --- | --- | ---: |
 | 06:00:14 | [`verification/65-scalar-tower.md`](verification/65-scalar-tower.md) | 9254 |
 | 06:00:32 | [`simplification/squares-compact-triangle.tex`](simplification/squares-compact-triangle.tex) | 5033 |
-| 06:00:39 | [`verification/66-height-products-audit.md`](verification/66-height-products-audit.md) | 9982 |
+| 06:00:50 | [`verification/66-height-products-audit.md`](verification/66-height-products-audit.md) | 11334 |
+| 06:01:54 | [`simplification/squares-height-product-application.tex`](simplification/squares-height-product-application.tex) | 12331 |
 

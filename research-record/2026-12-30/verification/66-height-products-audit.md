@@ -42,3 +42,14 @@ For a fixed Fourier triple the exceptional wrap-around base interval has vanishi
 
 The first residual expansion term for fixed $a$ tends to $Z^v_a(u-\log a,b)=-a^2Z^v_{1/a}(u,P_a b)$. This uses $P_{r_1}\to I$ and $r_1\to1/a$ simultaneously. The change of variable $b'=P_a b$ converts the other dependence on $b$ into the required test at $P_{1/a}b'$. Each fixed residual net member can be approximated by a finite sum of bounded functions of separate real and base coordinates on $[0,1]\times B$. The complement indicator can be kept in $f$ by invariance. The weighted theorem on reciprocal boxes and Cauchy–Schwarz bound the average of the absolute integrals for every net member, hence any selection from the fixed finite net. This justifies the order of choices in the application.
 
+The conditional ergodic mean gives the two independent base points over their common invariant coordinate. On this coordinate the annihilator law for $z$ has precisely the measurable coefficients $1_{E_v}$. Subtracting $\Psi$ at each vertex removes the sole displayed nonconstant translation in the indicated limit law and preserves the Haar law for the initial compact point. At $y=z=0$, the last two inputs coincide and the first base point is conditionally independent. The intersection integral is the integral of a squared conditional probability. On each component with positive event mass this is positive. Translation continuity near zero and the positive Haar mass of each neighbourhood give positivity after averaging in $y,z$ as claimed.
+
+**Conclusion.** I find no failing implication in the two product-height chapters. In the recurrence application the rigidity hypothesis follows from the separate auxiliary-prime convergence, but the assumption on compactness of the normalized affine translations remains an additional restriction.
+
+
+## Sources at 06:00 UTC
+
+```text
+7ea9566ac08a1fbbf570fc3b0d149c1a4ae79b7a407af634cc38e2386bc07cca  exploration/simplification-dec30/squares-height-products.tex
+9173d869a0f33f8c295fe5c8dd10a05b03e5bc523f14466b270bfcbc94cf9794  exploration/simplification-dec30/squares-height-product-application.tex
+```
