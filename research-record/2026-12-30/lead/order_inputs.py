@@ -8,11 +8,19 @@ from functools import lru_cache
 import subprocess
 import numpy as np
 from scipy.optimize import linprog
-from both_directions import factors
 
 @lru_cache(None)
 def fac(x):
-    return {p:sum(a%p==0 for a in factors(x) if len(factors(a))==sum(y==1 or y%p==0 for y in factors(a))) for p in factors(x) if len(factors(p))==2}
+    ans = Counter()
+    p = 2
+    while p*p <= x:
+        while x % p == 0:
+            ans[p] += 1
+            x //= p
+        p += 1
+    if x > 1:
+        ans[x] += 1
+    return dict(ans)
 
 def load():
     res=[]

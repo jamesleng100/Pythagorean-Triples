@@ -9,7 +9,7 @@ template<int K> struct Solver {
  long long steps[128]={},limit,solutions=0,nodes=0;
  int target;bool minimize,output;
  int cost(int a,int b){
-  if(K==3)return (a==0)+(b==0)+(a==b);
+  if(K==3)return (!a&&!b)?9:(!a||!b||a==b)?4:0;
   if(K==4)return a==2||b==2||(a+2)%4==b?0:1+(!a&&!b);
   if(K==6){
     static const int c[]={2,1,-1,-2,-1,1};

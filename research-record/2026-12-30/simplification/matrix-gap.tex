@@ -1,0 +1,232 @@
+% 2026-12-30 02:57 UTC. Insert after quasi-pair.tex.
+\section{A spectral gap criterion for arbitrary matrix cocycles}
+\label{sec:dec30gap}
+
+The compactness hypothesis in the matrix result can be replaced
+by a weaker obstruction at the trivial character. Here and below
+$\xi$ is the limiting base joining for $r=P_1/P_2$.
+
+\begin{theorem}\label{thm:dec30gap}
+The conclusion of Theorem~\ref{thm:dec30matrix} holds under
+\eqref{eq:dec30quasi}. More generally it suffices, for some
+admissible $J$, that there be no sequence of unit vectors
+$f_n\perp L^2(B^J)$ satisfying
+\begin{equation}\label{eq:dec30gap}
+ \|T_q f_n-f_n\|_2\to0\quad(q\in D),\qquad
+                 \Re\langle L f_n,f_n\rangle\to1 .
+\end{equation}
+The same weakening applies to Theorem~\ref{thm:dec30quasi}.
+In the nonergodic setting assume this condition separately
+on almost every ergodic component.
+\end{theorem}
+
+Indeed \eqref{eq:dec30quasi} excludes such a sequence by weak
+convergence to zero and compact approximation. In the abelian
+cocycle argument the same exclusion holds for Hilbert-valued
+vectors. The failure of \eqref{eq:dec30gap} for scalar vectors
+means that a fixed finite sum of the squared displacements and
+the nonnegative form $1-\Re L$ dominates a positive multiple of
+the squared norm on the complement. Sum over coordinates and
+apply to $F_j-\mathbb E(F_j\mid B^J)$ in the proof of
+Theorem~\ref{thm:dec30quasi}.
+
+For matrices we first transfer the condition to individual
+fibres. Then we replace the compact-operator argument of
+Lemma~\ref{lem:dec30smooth} by a Fourier calculation.
+
+\subsection{The times on each invariant fibre}
+
+As in Section~\ref{sec:dec30relative} take $J$ of finite
+index in $D(S^c)$ and put $Y=B^J$. We assume $B$ ergodic.
+Let $H\supset J$ consist of the elements acting trivially on
+$Y$. The countable group $A=D/H$ acts freely on a conull
+subset of $Y$. Indeed for every element its fixed set is
+invariant by commutativity. Also $B^H=Y$, so the $H$-action
+on $B_y$ is ergodic. Fix representatives $s(u)$ in $D$ for
+$u\in A$, taking $s(1)=1$. Write
+\[
+          [q]=qH,\qquad q^\circ=q/s([q])\in H.
+\]
+For $\alpha\in\widehat H$ define
+\[
+ \ell_u(\alpha)=\lim_N\mathbb E_N
+          1_{[r]=u}\alpha(r^\circ),\qquad
+ p_u=\ell_u(1),\qquad
+ \ell^\circ(\alpha)=\sum_{u\in A}\ell_u(\alpha).
+\]
+These limits exist by the finite quotient approximation on
+$D/J$ in Lemma~\ref{lem:dec30fibercompact}. Namely the law of
+$rJ$ is tight, and each fixed finite set of its values can
+be separated on a finite quotient. Thus any coset test on
+$D/H$ can be approximated in mean by such tests. Extend
+$\alpha$ to $D$ and use the multiplier $\ell$.
+In particular $\sum_u p_u=1$. Denote the associated operators
+on $B_y$ by $L_{u,y},L_y^\circ$. They are the strong limits
+of the indicated averages on $H$.
+
+\begin{lemma}\label{lem:dec30fibre-gap}
+Under the exclusion in Theorem~\ref{thm:dec30gap}, for almost
+every $y$ there is no sequence of centred unit vectors on
+$B_y$ approximately invariant under every $q\in H$ and with
+$\Re\langle L_y^\circ f_n,f_n\rangle\to1$.
+\end{lemma}
+\begin{proof}
+Otherwise there is a positive-measure set of bad $y$.
+This test is measurable by taking a countable dense family on
+the fibres, centring and normalizing, then imposing finitely
+many inequalities at a time with arbitrarily small tolerances.
+
+Fix a finite set $Q\subset D$ and $\epsilon>0$. Take a finite
+$U\subset A$ containing $[Q]$ with $\sum_{u\in U}p_u>1-\epsilon$,
+and a finite nonempty $E\subset A$ with
+$|uE\triangle E|<\epsilon|E|$ for each $u\in U$.
+Take a positive-measure subset $W$ of the bad set with the
+translates $s(e)W$, $e\in E$, disjoint. This is possible by
+freeness, using a finite or countable separating partition on
+which the finitely many translates of a point are in distinct
+cells, and fixing their distinct cell assignments on a subset.
+For $y\in W$ take measurably a centred unit $f_y$ with
+$2-2\Re\langle L_y^\circ f_y,f_y\rangle<\epsilon$
+and squared displacements below $\epsilon$ for the finite list
+\[
+  q s(e)/s([q]e)\quad(q\in Q,\ e\in E),\qquad
+  s(u)s(e)/s(ue)\quad(u\in U,\ e\in E).
+\]
+All these times are in $H$.
+
+Place the function $f_y$ on each translate of $B_y$ by
+$T_{s(e)}$, using that translation for identification.
+Extend by zero off the indicated union and normalize by
+$(|E|\eta(W))^{-1/2}$. The resulting unit vector is orthogonal
+to $Y$. For a time $q\in Q$ the squared displacement is
+$O(\epsilon)$ by the first finite list and the boundary estimate.
+For $r$ with $[r]=u\in U$, within the overlap of the tower
+the displacement of $f_y$ uses time
+\[
+              r^\circ\, s(u)s(e)/s(ue).
+\]
+The inequality for a sum of two squared displacements, followed
+by the estimate for $L_y^\circ$ and bounded convergence in $y$,
+gives average squared displacement $O(\epsilon)$ there.
+The boundary and discarded cosets cost $O(\epsilon)$ as well.
+Letting $Q$ exhaust $D$ and $\epsilon$ decrease to zero gives
+\eqref{eq:dec30gap}, a contradiction.
+\end{proof}
+
+\subsection{The spectral form of the conditional pair}
+
+Write $\mathscr P_H$ for the restrictions of $\mathscr P$
+to $H$. It is a countable union of compact sets, since this
+holds before restriction. For $p_u>0$, the multiplier
+$\ell_u(\alpha)/p_u$ vanishes off $\mathscr P_H$.
+Indeed the finite quotient tests for $[r]=u$ use characters
+trivial on $J$, but they need not be trivial on $H$.
+To see the required assertion directly, approximate the
+indicator by a finite linear combination of characters of
+$D/H$. This is possible in mean since the coset law on
+$D/H$ is tight and characters separate points. More precisely,
+on the closure of the image of $D/H$ under a countable
+separating list of characters, choose a continuous function
+bounded by one taking the desired values at any fixed finite
+set of cosets. Approximate uniformly by trigonometric
+polynomials. Each character in this second approximation
+is trivial on $H$, so any nonvanishing term supplies a
+pretentious extension of $\alpha$.
+
+For $\alpha_j\to1$ in $\widehat H$, take extensions
+$\chi_j\to1$ in $\widehat D$. This is possible because the
+restriction is a continuous surjective homomorphism of compact
+metrizable groups, hence open. For any fixed $\alpha\in\widehat H$
+we have
+\begin{equation}\label{eq:dec30relmult}
+ \ell_u(\alpha\alpha_j)-\ell_u(\alpha)\ell(\chi_j)\to0,\qquad
+ \ell^\circ(\alpha\alpha_j)-\ell^\circ(\alpha)\ell(\chi_j)\to0 .
+\end{equation}
+To see this, use the same character approximation and
+\eqref{eq:dec30mult} for each term, observing that
+$\chi_j(s(u))\to1$. The latter formula
+\eqref{eq:dec30mult} holds even for a fixed phase outside
+$\mathscr P$ by \eqref{eq:dec30support}. Sum with the
+tail bound $|\ell_u|\le p_u$.
+
+Fix a typical $y$ as in Lemma~\ref{lem:dec30fibre-gap} and
+omit $y$ in the operators. The spectral space for
+$\mathscr P_H$ is spanned by eigenfunctions.
+Indeed equip $\mathscr P_H$ with the sum of a compatible
+bounded metric for pointwise convergence and the pseudometric
+\[
+     d(\alpha,\alpha')^2=2-2\Re\ell^\circ(\alpha\overline{\alpha'}).
+\]
+This is separable. Use the corresponding separability on
+$\mathscr P$ from Lemma~\ref{lem:dec30factor}, also requiring
+pointwise approximation, and note that replacing $r$ by
+$r^\circ$ requires only the evaluations at the fixed $s(u)$
+after a small tail is omitted.
+
+Each sufficiently small ball in this metric has spectral rank
+at most one. To see this, for a unit $f$ localized in a ball
+about $\alpha$ consider
+\[
+ \mathbb E_N\|T_{r^\circ} f-\alpha(r^\circ) f\|_2^2
+ \quad\text{and}\quad
+ \|T_q f-\alpha(q)f\|_2^2
+\]
+for fixed $q\in H$. The first expression in the limit and
+the second are small as the radius tends to zero, uniformly
+in the centre, using a translation-invariant pointwise metric.
+The displacements of $|f|$ satisfy the same bounds without
+the phases. Lemma~\ref{lem:dec30fibre-gap} forces
+$\||f|-1\|_2\to0$, by centring and normalizing if the variance
+does not tend to zero. If some arbitrarily small balls
+admitted orthonormal $f,g$, apply this assertion to $f,g$
+and $(f+g)/\sqrt2,(f+ig)/\sqrt2$. It would imply both
+$\|f\overline g\|_1\to1$ and $\|f\overline g\|_1\to0$,
+by expanding the squares. This proves the rank bound.
+A countable covering now proves the spanning assertion.
+
+Let $\Lambda\subset\mathscr P_H$ be the group of these
+eigencharacters. By ergodicity their factor is a rotation
+on a compact metrizable abelian group $Z$ with dual $\Lambda$.
+For each $u$ with $p_u>0$, the probability pair law for
+$L_u/p_u$ on $B_y$ has independent points conditionally
+on the two $Z$-coordinates, since both the multiplier and its
+adjoint vanish on the complement of that factor. The coordinates
+are $z+t,z$ for independent Haar $z$ and $t$ of some law
+$\nu_u$ with
+\[
+                  \int \alpha(t)\,d\nu_u(t)=\ell_u(\alpha)/p_u
+                           \qquad(\alpha\in\Lambda).
+\]
+
+\begin{lemma}\label{lem:dec30high}
+There is a $\rho<1$, for the fixed fibre, such that for each
+$u$ with $p_u>0$, every weak star limit of $\alpha_j(t)$ in
+$L^\infty(\nu_u)$, where $\alpha_j$ leaves finite subsets of
+$\Lambda$, has modulus at most $\rho$ almost everywhere.
+\end{lemma}
+\begin{proof}
+Pass to a subsequence with $\alpha_j\to\alpha_*$ pointwise
+on $H$. Write $\alpha_j=\alpha_*\tau_j$ and take extensions
+$\chi_j\to1$ of $\tau_j$ with $\ell(\chi_j)\to c$.
+By \eqref{eq:dec30relmult}, for every $\alpha\in\Lambda$
+the limit of the integrals against $\alpha(t)$ is
+$c\ell_u(\alpha\alpha_*)/p_u$.
+The functional on trigonometric polynomials given by the
+second factor is dominated by the $L^1(\nu_u)$ norm.
+Indeed it amounts to inserting the phase $\alpha_*(r^\circ)$
+in the restricted average. By density the weak star limit
+has modulus at most $|c|$.
+
+The numbers $|c|$ are bounded strictly below one in the sense
+that their supremum is less than one. For fixed $j$,
+\[
+ \lim_{k\to\infty}\ell^\circ(\alpha_k\overline{\alpha_j})
+       =c\,\ell^\circ(\overline{\tau_j}).
+\]
+As $j\to\infty$ the right side tends to $|c|^2$.
+If these values could approach one, a diagonal choice
+would give nonidentity eigencharacters tending pointwise
+to one with $\ell^\circ$ tending to one. Their normalized
+eigenfunctions would contradict Lemma~\ref{lem:dec30fibre-gap}.
+This proves the result.
+\end{proof}

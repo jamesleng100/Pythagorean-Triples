@@ -1,6 +1,6 @@
 # Files saved on 2026-12-30 UTC
 
-The 29 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
+The 34 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
 Each directory identifies the research role. The two retrospective notes concern the previous day.
 
 ## 02:00 UTC
@@ -27,13 +27,18 @@ Each directory identifies the research role. The two retrospective notes concern
 | 02:39:39 | [`verification/09-moving-targets.md`](verification/09-moving-targets.md) | 15436 |
 | 02:40:53 | [`verification/10-ordinary-norm.md`](verification/10-ordinary-norm.md) | 10742 |
 | 02:41:11 | [`simplification/compact-pair.tex`](simplification/compact-pair.tex) | 10898 |
-| 02:41:32 | [`lead/order_search.cpp`](lead/order_search.cpp) | 3480 |
-| 02:42:04 | [`lead/order_inputs.py`](lead/order_inputs.py) | 2137 |
 | 02:43:19 | [`simplification/splitting.tex`](simplification/splitting.tex) | 2446 |
 | 02:43:19 | [`simplification/unit-alignment.tex`](simplification/unit-alignment.tex) | 20247 |
-| 02:44:27 | [`lead/order_weights.py`](lead/order_weights.py) | 2157 |
 | 02:45:30 | [`verification/11-cocycle-criteria.md`](verification/11-cocycle-criteria.md) | 9364 |
 | 02:46:56 | [`simplification/matrix-cocycle.tex`](simplification/matrix-cocycle.tex) | 18581 |
-| 02:48:00 | [`lead/finite-orders.md`](lead/finite-orders.md) | 2592 |
-| 02:48:16 | [`verification/12-bounded-sums.md`](verification/12-bounded-sums.md) | 6223 |
+| 02:48:52 | [`verification/12-bounded-sums.md`](verification/12-bounded-sums.md) | 12622 |
+| 02:50:42 | [`verification/13-matrix-audit.md`](verification/13-matrix-audit.md) | 12580 |
+| 02:52:16 | [`simplification/relative-pair.tex`](simplification/relative-pair.tex) | 8345 |
+| 02:54:07 | [`simplification/quasi-pair.tex`](simplification/quasi-pair.tex) | 12380 |
+| 02:57:40 | [`simplification/matrix-gap.tex`](simplification/matrix-gap.tex) | 10278 |
+| 02:57:41 | [`lead/order_inputs.py`](lead/order_inputs.py) | 2142 |
+| 02:57:41 | [`lead/order_search.cpp`](lead/order_search.cpp) | 3489 |
+| 02:57:41 | [`lead/order_weights.py`](lead/order_weights.py) | 2126 |
+| 02:57:52 | [`verification/14-prime-exponent.tex`](verification/14-prime-exponent.tex) | 21169 |
+| 02:58:15 | [`lead/finite-orders.md`](lead/finite-orders.md) | 3494 |
 

@@ -1,0 +1,470 @@
+% 2026-12-30 UTC. Conditional on the ordinary list theorem for M(X|0).
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\setlength{\emergencystretch}{2em}
+\title{Excluding locally finite labels over a base with mixing pair averages}
+\author{Research note}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+An affine geometry over a finite field cannot be represented by
+bounded lists in a rational vector space with its full symmetry and
+a parallelogram relation, in sufficiently high dimension. This
+excludes a nontrivial square power list on a relatively mixing
+extension with prime-exponent compact abelian fibres. Applying the
+ordinary inverse theorem of the full manuscript gives an exclusion
+of locally finite abelian label groups of arbitrary rank, assuming
+the base has mixing pair averages. The geometric argument and the
+power-list assertion are independent of that inverse theorem.
+\end{abstract}
+
+\section{A finite geometry obstruction}
+
+Write $p$ for a fixed prime. In $\F_p^d$ consider ordered
+quadruples
+\[
+                   x,\quad x+u+v,\quad x+u,\quad x+v
+\]
+where $u,v$ are linearly independent. This includes $p=2$.
+
+\begin{lemma}\label{lem:geometry}
+Fix $k\ge1$. For each $x\in\F_p^d$ let $A_x$ be a set of
+at most $k$ nonzero vectors in a rational vector space. Assume
+these sets are pairwise disjoint and every affine automorphism
+of $\F_p^d$ lifts to a linear automorphism of their span
+carrying the sets to the corresponding sets. For sufficiently
+large $d$ depending only on $p,k$, there can be no relation
+\[
+             a_x+a_{x+u+v}=a_{x+u}+a_{x+v},
+                    \qquad a_y\in A_y
+\]
+on any such quadruple.
+\end{lemma}
+
+\begin{proof}
+Suppose a relation exists. Keep just the vectors in at least
+one such relation. Every lift preserves the retained family,
+and every retained set is nonempty by transitivity. Denote
+the retained sets by $B_x$ and their total span by $E$.
+The group $G$ of all lifts on $E$ permuting these sets over
+affine transformations is finite since the vectors form a
+finite spanning set. Disjointness and nonemptiness give an
+unambiguous surjection onto the affine group.
+
+For any retained $a_x$, the stabilizer of $a_x$ inside the
+preimage of the point stabilizer of $x$ has index at most $k$.
+Its image in $\mathrm{GL}_d(\F_p)$ thus has index at most $k$.
+For large $d$ every such subgroup contains $\mathrm{SL}_d(\F_p)$.
+Indeed act on its cosets, with image of size at most $k!$.
+The elementary abelian subgroup of matrices equal to the
+identity except for the off-diagonal entries of the first
+row has order $p^{d-1}$. If this exceeds $k!$ some nonidentity
+transvection is in the kernel. Its conjugates include every
+elementary transvection, and these generate the special linear
+group by row operations. For $d\ge3$ that group is transitive
+on ordered independent pairs, by completing bases with prescribed
+determinant.
+
+Any participating vector may be put in the first position,
+by changing the chosen vertex and signs of the two directions.
+Consequently for any retained $a_x$ and any independent $u,v$
+there is such a relation with that vector and with all partners
+retained. This implies
+\[
+                      \dim E\le k(1+d(p-1)).
+\]
+Indeed use the origin and the coordinate axes. If $x$ has at
+least two nonzero coordinates, take $u,v$ to erase two of them
+separately. The three partners have smaller support, so induction
+on its size proves the bound.
+
+On the other hand use a $G$-invariant real inner product on
+$E\otimes_{\Q}\mathbb R$ by averaging. Choose a single $G$-orbit
+of vectors, meeting every $B_x$, and rescale it uniformly to
+unit length. Among vectors in that orbit from distinct sets,
+there are at most $k^2$ possible inner products, by double
+transitivity on the points. None equals one by disjointness.
+Choose one unit vector $z_x$ per set and denote these possible
+inner products by $S$. The real polynomials on $E\otimes\mathbb R$
+\[
+                 \prod_{\alpha\in S}
+                         (\langle z_x,z\rangle-\alpha)
+\]
+are linearly independent by evaluation at the $z_y$. Counting
+monomials gives
+\[
+         p^d\le \binom{\dim E+k^2}{k^2}=O_{p,k}((1+d)^{k^2}),
+\]
+a contradiction for large $d$.
+\end{proof}
+
+\section{Power lists over a measurable base}
+
+Let $D=\Q_{>0}^{\times}$ and let $B$ be a standard probability
+$D$-system. Take a measurable family of compact metrizable abelian
+groups $K_b$ killed by $p$. Write $X$ for the extension with
+conditional Haar measure, in which $D$ acts by measurable
+group isomorphisms between the fibres. The argument below also
+applies to affine maps between the fibres, since the affine
+combinations used have coefficients summing to one.
+Write $X^m_B$ for $m$ relatively independent copies over $B$.
+A subgroup $J$ used below has finite index in $D(S^c)$, the
+rationals supported off a set $S$ of primes of summable reciprocals.
+Write $J_+=J\cap\mathbb N$.
+
+\begin{theorem}\label{thm:list}
+Assume for every $m\ge1$ and every such $J$ that each
+$J$-invariant bounded function on $X^m_B$ is measurable over $B$.
+Let $\Phi(x)$ be a measurable unordered list of
+at most $k$ elements of $\T=\mathbb R/\Z$, with
+\[
+     \Phi(T_qx)=\alpha(q)+q^2\Phi(x)\qquad(q\in J_+)
+\]
+for one such $J$, where $\alpha(q)\in\T$ is independent of $x$.
+Then the entire unordered list, with multiplicities, is measurable
+over $B$.
+\end{theorem}
+
+\begin{proof}
+Let $\nu_b$ be the conditional expected counting measure of the
+list on the fibre. Denote its countable atom set by $D_b$.
+These atoms can be listed measurably by imposing successively
+smaller positive mass thresholds. For independent $x,x'$ over $b$
+the number of exact coincidences between the lists, counted with
+multiplicity, is
+\[
+              \sum_{z\in D_b} m_x(z)m_{x'}(z)
+\]
+almost surely, where $m_x(z)$ is the multiplicity at $z$.
+Indeed independent nonatomic entries do not coincide.
+Under simultaneous $T_q$ for $q\in J_+$ the number of coincidences
+can only increase, and its expectation stays fixed. Thus it is
+invariant almost surely for each $q$, hence under $J$ since $J_+$
+generates $J$. To see generation, multiply by a positive power
+of the denominator lying in $J_+$ using the finite index.
+The hypothesis on $X^2_B$ makes this number constant given $b$.
+
+For almost every $b$, the vector $(m_x(z))_{z\in D_b}$ has
+countably many possible values and finite support. Any two values
+of positive probability have inner product equal to this same
+constant, also when the two values are equal. Their difference
+therefore has zero squared norm. Thus the atomic portion of the
+list is determined by $b$.
+
+
+Remove the atomic portion, leaving a list $\Psi$ with diffuse
+conditional expected counting measure. The map
+$z\mapsto\alpha(q)+q^2z$ has finite fibres. Hence it sends
+the diffuse part of $\nu_b$ to the diffuse part of
+$\nu_{T_qb}$ and the atomic part to the atomic part. The list
+$\Psi$ thus obeys the same transformation rule almost surely.
+If it is nonempty with positive probability, there is some
+$l\in\{1,\dots,k\}$ for which
+\[
+                   F(x)=\sum_{z\in\Psi(x)} e^{2\pi i lz}
+\]
+is nonzero in $L^2(X)$. Indeed for a nonempty list of $j\le k$
+unit numbers the first $j$ power sums cannot all vanish,
+by Newton's identities and the nonzero product.
+
+For large $d$ take independent $x_0,x_1,\ldots,x_d$ in one
+Haar fibre. For $a\in\F_p^d$ form
+\[
+     X_a=x_0+\sum_{i=1}^d a_i(x_i-x_0).
+\]
+These are affine combinations, so the group or affine action
+on the fibre commutes with the construction. For $a\ne b'$
+the two samples $X_a,X_{b'}$ are independent uniform given
+the base, since the two coefficient vectors are independent
+over $\F_p$. More generally the joint law given the base
+is invariant under affine permutations of the indices,
+by the invertible change of variables on $K_b^{d+1}$.
+
+In the rational vector space $(\mathbb R/\Q)\oplus\Q$ take
+the finite set
+\[
+             A_a=\{(\bar z,1): z\in\Psi(X_a)\},
+\]
+where $\bar z$ denotes reduction modulo rational angles.
+Duplicates are discarded. The sets are pairwise disjoint
+almost surely since the conditional measures are diffuse,
+the two samples are conditionally independent and the torsion
+subgroup of $\T$ is countable.
+
+We verify the symmetry hypothesis of Lemma~\ref{lem:geometry}.
+Record all rational linear relations among the vectors in
+the sets, up to permutations within each set. These countable
+tests are measurable since membership in $\Q/\Z$ is Borel.
+For precision, choose any measurable order on the entries of
+the original finite lists, discard duplicates modulo rationals
+and record the cardinalities and the lexicographically least
+binary relation table over the finitely many reorderings.
+A relation table records, for each tuple of rational coefficients,
+whether its vector sum is zero. Under $T_q$ the vectors change
+by the common invertible rational-linear map
+\[
+             (z,t)\longmapsto(q^2z+t\overline{\alpha(q)},t)
+                       \qquad(q\in J_+).
+\]
+Thus each bit of the record is $J$-invariant on $X_B^{d+1}$
+and is determined by $b$. Given $b$, the joint law is invariant
+under every affine permutation of the indices. The record and
+that of every permuted family must therefore agree almost surely.
+Equality of the tables gives bijections of the sets preserving
+all linear relations in both directions. They extend to a
+linear automorphism of the span. This proves the required
+symmetry.
+
+Choose independent directions $u,v$. Under the conditional law,
+$X_0,X_u,X_v$ are three independent Haar points and
+$X_{u+v}=X_u+X_v-X_0$. The Fourier identity on each fibre gives
+\[
+ \int F(X_0)F(X_{u+v})\overline{F(X_u)F(X_v)}
+       \,d\mu^{d+1}_B
+       =\int_B\sum_{\chi\in\widehat K_b}
+                |\widehat F_b(\chi)|^4\,d\beta(b)>0.
+\]
+Here $\mu_B^{d+1}$ is the relatively independent law, $\beta$
+is the base law and $\widehat F_b$ is the Fourier transform on
+$K_b$. The identity follows also by integrating the square
+of the autocorrelation on each fibre and applying Parseval.
+
+Take the expected counting measure $\rho$ on $\T$ of the sums
+$z_0+z_{u+v}-z_u-z_v$ from the four residual lists. It is finite.
+It is invariant under multiplication by $q^2$ for $q\in J_+$,
+since the common added scalar cancels. Its Fourier coefficient
+at $l$ is nonzero by the preceding identity. Hence $\rho$
+gives positive mass to torsion. Indeed otherwise it is nonatomic,
+since the successive powers of any one $q>1$ in $J_+$ give
+infinitely many distinct images of a nontorsion atom, each with
+at least its mass. The difference of two independent samples
+is then almost surely irrational. Weyl's theorem and dominated
+convergence give
+\[
+              \lim_{R\to\infty}\frac1R
+                 \sum_{n\le R}|\widehat\rho(ln^2)|^2=0 .
+\]
+But $J_+$ has positive lower natural density. Integers with no
+prime divisor in $S$ have positive density by summability,
+and multiplying each of the finitely many cosets by a fixed
+positive integer taking it into $J$ costs bounded multiplicity
+and a bounded size factor. The displayed limit is impossible
+by invariance and $\widehat\rho(l)\ne0$.
+
+A torsion sum gives a genuine parallelogram relation in
+$(\mathbb R/\Q)\oplus\Q$ among the four sets $A_a$.
+This contradicts Lemma~\ref{lem:geometry} for large $d$.
+Hence $\Psi$ is empty almost surely, as desired.
+\end{proof}
+
+
+\begin{remark}\label{rem:onegroup}
+The proof for a given list only requires the action of its
+own $J$ and the relative invariant-function hypothesis for
+that $J$. It requires no choice of order or of a distinguished
+entry in the list. In particular it allows repetitions and
+the empty list.
+\end{remark}
+
+\section{Application to locally finite random groups}
+
+Use the full manuscript's notation for the ordinary triangle,
+$P_1=2mn$, $P_2=m^2-n^2$, $P_3=m^2+n^2$ and $r=P_1/P_2$.
+For an extension $Y\to A$ write $M(Y\mid A)$ for the two
+relative estimates of the manuscript. These are vanishing
+averages of squared conditional correlations with a centred
+bounded test, against each separated ratio and against two
+independent samples of $r$. The theorem below uses the
+manuscript's ordinary scalar inverse theorem, and uses its
+relative version for the extension in the second paragraph.
+
+\begin{theorem}\label{thm:local}
+Let $B$ be a standard probability $D$-system with $M(B\mid\mathbf0)$.
+Let $M_b$ be a measurable field of countable locally finite
+abelian groups and
+$h(q,b):M_{T_q b}\to M_b$ a genuine measurable pullback
+cocycle of isomorphisms. Assume that for every pair of
+measurable sections $v,w$,
+\begin{equation}\label{eq:noatom}
+      \E_N\beta\{h(r,b)v(T_r b)=w(b)\ne0\}\longrightarrow0 .
+\end{equation}
+Then for any three measurable sections $v_1,v_2,v_3$ the
+probability of the event
+\[
+ \sum_{j=1}^3h(P_j,b)v_j(T_{P_j}b)=0,
+ \qquad \text{some }v_j(T_{P_j}b)\ne0
+\]
+tends to zero, averaging over both the base and the triangle.
+
+The same conclusion holds if $B$ instead has a factor $A$
+such that $M(B\mid A)$ and, for almost every $y\in A$,
+the stabilizer of $y$ in $D$ contains a finite-index subgroup
+of $D(S^c)$ for some summable prime set $S$ depending on $y$.
+\end{theorem}
+
+\begin{proof}
+By fixed marginals truncate the orders of the three inputs
+at an arbitrarily small cost in probability. A nonzero tuple
+of bounded orders has a common positive multiple carrying
+every entry into some $M_b[p]$ and retaining a nonzero entry.
+Indeed take its joint exponent divided by one prime factor
+of that exponent. There are only finitely many such choices.
+The new sections can be set to zero off the domains where
+the resulting entries are killed by the prescribed prime.
+Thus it suffices to treat $M_b[p]$, a countable vector space
+over $\F_p$ of possibly infinite dimension.
+
+Take $K_b=\widehat{M_b[p]}$ with conditional Haar probability
+and form $X$ with linear action dual to $h$. This is a measurable
+construction, for example by recording the values of a character
+on a countable enumeration of the labels. The Haar integrals of
+finite products of these coordinates are determined by the
+measurable group tables. The probability extension $X\to B$
+has $M(X\mid B)$. We detail this step to clarify use of the
+hypothesis on the single ratio.
+
+On the counting bundle of nonzero labels averaged over $\beta$,
+the pullback actions give unitary operators $U_q$ taking graph
+indicators to transported graph indicators. The subspace with
+spectrum supported on pretentious characters is zero. Otherwise
+a nonzero vector in this subspace has a level set $\{|F|>\eta\}$
+of positive finite measure, containing a partial graph of positive
+measure. The finite-cell concentration result and the equality
+of the two leg drifts in the manuscript imply that $U_rF$ is
+approximable in mean square by fixed finitely many vectors.
+Indeed on each positive-mass residue and slope cell its mean has
+a norm limit by the spectral theorem since the two drifts cancel,
+and the remaining variance can be made arbitrarily small.
+It follows that the transported graph meets a fixed finite
+union of level sets at threshold $\eta/2$ with probability bounded
+below. Truncate these finite-measure sets to fixed finite lists
+of graphs. This contradicts \eqref{eq:noatom} by a finite union
+bound. This is also the graph criterion proved in the companion
+note on tight cocycles.
+
+The separated-ratio scalar estimate therefore gives
+$\|\E_N U_s\mathbf1_v\|_2\to0$ for every separated ratio $s$
+and every partial nonzero graph $v$. For the independent
+sample test use
+\[
+ \E_{r,r'}\langle U_r\mathbf1_v,U_{r'}\mathbf1_w\rangle
+             =\langle \E_r U_r\mathbf1_v,\E_{r'} U_{r'}\mathbf1_w\rangle
+             \longrightarrow0 .
+\]
+By conditional Haar orthogonality these bounds are precisely
+the required estimates for character tests, allowing signs
+and bounded base coefficients. Approximate bounded tests in
+$L^2$ one at a time by finite character sums. Each finite sum
+is bounded, and the error is controlled by the $L^2$ norm
+times the fixed bound in the other position. This proves
+$M(X\mid B)$ and also $M(X_B^m\mid B)$ for every finite $m$,
+by independence or by using the first nonzero coordinate
+of a tuple of labels. Expanding each test into its conditional
+expectation over $B$ and centered part, and using contraction
+under further conditioning, gives $M(X\mid A)$ from
+$M(B\mid A)$. This includes $A=\mathbf0$.
+
+First let $A=\mathbf0$. Every $J$-invariant bounded function
+on $X_B^m$ is measurable over $B$. Indeed its centered part
+over $B$ is still invariant. The cosets of $r$ modulo $J$
+are tight by the fixed-prime valuation estimates and summability
+of the exceptional primes. If the centered part is nonzero,
+one fixed coset $dJ$ of positive upper probability gives
+a nonvanishing correlation of this function with its translate
+by $d$, contradicting the first pair estimate. By
+Theorem~\ref{thm:list}, the ordinary list factor on $X$
+is contained in $B$. By the ordinary scalar inverse theorem
+of the manuscript (Theorem 53.1), every test centered over $B$
+has vanishing mean-square correlation against any bounded
+partners.
+
+To detect the original event use at each position the
+character on its fibre specified by the input section there.
+At one chosen slot include the indicator that its label is
+nonzero, a base weight making this test centered over $B$.
+The scalar correlation at fixed parameters equals exactly the
+probability over $b$ of the equation with that slot nonzero,
+by Haar orthogonality. The actions here are linear and introduce
+no phases. Its triangular mean tends to zero by Cauchy--Schwarz.
+A union over the three slots proves the first assertion.
+
+
+For the extension to $A$ as in the statement, write $X_y$
+and $B_y$ for the conditional spaces over $y\in A$.
+On each relative power $Y=X_B^m$, take a countable bounded
+generating algebra of tests, and center the first tests over
+$B$. For every fixed $d\in D$ and pair $F,G$ of these tests
+with $F$ centered, the first pair estimate on $Y\mid B$ gives
+\[
+  \int_A \E_N
+       \left|\int_Y T_{r/d}F\cdot G\,d\mu_{Y,y}\right|^2d\eta(y)
+        \longrightarrow0 ,
+\]
+where $\eta$ is the law of $A$ and $\mu_{Y,y}$ the conditional
+law over $y$. Use $T_{1/d}F$ in the estimate and Jensen's
+inequality over $A$. Choose a common subsequence so the
+inner means tend to zero pointwise almost everywhere for
+every $m,d,F,G$ on these lists.
+
+Fix such a typical $y$. For any $J$ as in
+Theorem~\ref{thm:list} fixing $y$, choose a coset $dJ$
+with positive upper probability along that subsequence,
+by tightness. On $r\in dJ$, $T_{r/d}$ acts on the conditional
+space by measure-preserving transformations. The countable
+tests restrict to dense sets for its $L^2$ norm and after
+centering for its subspace orthogonal to $B_y$. This follows
+by the monotone class theorem and uniqueness of disintegration,
+simultaneously on the countable lists. Consequently the last
+vanishing estimate with the indicator of $r\in dJ$ inserted
+applies to any pair of bounded tests there with the first
+centered over $B_y$. A centered $J$-invariant bounded
+function paired with its conjugate would violate this
+estimate unless it vanishes. We have proved the relative
+invariant-function condition simultaneously for every such
+$J$ at the chosen $y$, without taking an uncountable intersection
+of conull sets.
+
+Apply the relative scalar theorem of the manuscript
+(Theorem 56.1) to $X\to A$. It uses finite components $c$
+of the base consisting of a finite orbit under the primes
+outside a summable set. Each of its generating lists
+on $X_c$ restricts to each $X_y$, $y\in c$, with the same
+power rule on the further intersection with the common
+stabilizer of that orbit. This intersection still contains a
+finite-index subgroup of $D(S^c)$ for a summable set $S$.
+Almost every $c$ consists entirely of typical points $y$
+by the uniform conditional probability on the finite orbit.
+By Remark~\ref{rem:onegroup} each restricted list is measurable
+over $B_y$. Thus the join of the specified list fields on
+$X_c$ is contained in $B$ restricted to $X_c$. Every test
+centered over $B$ satisfies the scalar vanishing criterion
+of that theorem. The same three character tests finish the
+proof.
+\end{proof}
+
+\begin{remark}
+The use of a prime-exponent group enters only after taking
+an integer multiple of the labels. Hence the same argument
+applies to the portion of the event on which all three
+sampled labels have finite order, in any countable abelian
+group bundle. It does not address nonzero rational labels.
+The assumption $M(B\mid A)$ in Theorem~\ref{thm:local} is an
+assumption on the base, distinct from compactness of the
+limiting leg-pair operator on the base. No implication from
+that compactness to this assumption is used.
+\end{remark}
+\end{document}

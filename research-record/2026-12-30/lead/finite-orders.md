@@ -14,3 +14,17 @@ The programs in this directory test two different consequences.
 The early fourth-root test used 61 smooth progressions and recovered a strictly positive lower bound. Later searches use the rows already present in the prime-colouring certificates, with the primes ordered to close constraints early. A list of 98 progressions on 27 primes gives a minimum total of at least 8 for the fourth-root score $(|1+\chi(u)+\chi(v)|^2-1)/4$. A separate cube score gives 9 for a constant triple, 4 for exactly one agreement, and 0 for three different values. This score also has a density interpretation on a three by three array of translates. The search code is exploratory. The final arithmetic for the paper should be run through dedicated independent checkers.
 
 The general spectral problem is to find weights with the mean of $|1+\chi(u)+\chi(v)|^2$ uniformly greater than 1 on every multiplicative character. The computations here for small orders leave this question open.
+
+## Reproducing the data
+
+In the source repository, run the following from the root with NumPy and SciPy available. The linear program optimizes against character assignments found in successive rounds. Different versions of the optimizer may produce different weights.
+
+```sh
+src=research-record/2026-12-30/lead
+g++ -std=c++17 -O3 "$src/order_search.cpp" -o /tmp/order-search
+OPENBLAS_NUM_THREADS=1 python3 "$src/order_weights.py" 25 3 2.001 .3
+python3 "$src/order_inputs.py"
+/tmp/order-search 4 8 1 < /tmp/c27-4-0
+```
+
+The final lists in the repository already include the weights and targets. The independent exact check `make check-energy` needs neither the optimizer nor this search program. The two runs gave scores at least $160080/80000$ and $8/98$, respectively. Theorem 3.8 derives both single-set recurrence bounds and two-colour statements from the local arrays and these arithmetic facts.

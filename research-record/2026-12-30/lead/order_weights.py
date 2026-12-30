@@ -4,7 +4,7 @@ from time import time
 import os
 def optimize(n,k,goal,power=.33,cycles=20,save=None,extra=0):
     P,E=make(n,k)
-    fn='/tmp/cube-score' if k==3 else '/tmp/order-search'
+    fn='/tmp/order-search'
     design=np.array([[[fac(v).get(p,0) for p in P] for v in t] for t in E],np.int16)
     D=design[:,:2]-design[:,2:3]
     m=len(E)
