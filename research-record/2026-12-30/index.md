@@ -1,6 +1,6 @@
 # Files saved on 2026-12-30 UTC
 
-The 218 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
+The 223 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
 Each directory identifies the research role. The two retrospective notes concern the previous day.
 
 ## 02:00 UTC
@@ -250,4 +250,9 @@ Each directory identifies the research role. The two retrospective notes concern
 | 07:04:28 | [`verification/90-torsion-coupling.tex`](verification/90-torsion-coupling.tex) | 12167 |
 | 07:04:54 | [`verification/91-torsion-conclusion.tex`](verification/91-torsion-conclusion.tex) | 2747 |
 | 07:06:13 | [`lead/scalar-kernel-descent.tex`](lead/scalar-kernel-descent.tex) | 20120 |
+| 07:09:42 | [`verification/93-product-descent-audit.md`](verification/93-product-descent-audit.md) | 10935 |
+| 07:10:58 | [`verification/92-height-bridge-audit.md`](verification/92-height-bridge-audit.md) | 7593 |
+| 07:11:36 | [`lead/scalar-adeles.tex`](lead/scalar-adeles.tex) | 14684 |
+| 07:12:50 | [`simplification/squares-height-local-samples.tex`](simplification/squares-height-local-samples.tex) | 11266 |
+| 07:13:24 | [`simplification/squares-height-local-inverse.tex`](simplification/squares-height-local-inverse.tex) | 4344 |
 
