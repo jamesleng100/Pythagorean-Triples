@@ -1,0 +1,265 @@
+% Verification worker, 2026-12-30 09:54 UTC.
+\section{Comparing actual legs}
+\label{sec:prbridge}
+
+We need tightness in the restricted product of the
+places in $J_*$. For such adeles this means tightness
+at each fixed place together with a uniformly small
+probability of any nonintegral prime coordinate beyond
+a sufficiently large bound. This follows by taking
+compacts at the first finitely many places and the
+unit balls elsewhere. For a real place set
+$H_\infty=1$.
+
+\begin{proposition}\label{prop:prbridge}
+Use either $x=s/t$ at one sample, or $x=d/e$ with
+$d\in\{s,t\}$ from one sample and $e\in\{s',t'\}$
+from an independent sample at the same scale. Then
+\begin{equation}\label{eq:prbridge}
+            (H_v(x)\mathcal V_{x,v}(w))_{v\in J_*}
+\end{equation}
+is tight under the sample law times the measure on
+any fixed finite-measure set in $W_0$.
+\end{proposition}
+
+The following argument can be run separately for $F$ and
+$J_0$, each time calling the current set of places $J_*$.
+Use Corollary~\ref{cor:siratio} or Lemma~\ref{lem:prtailC}
+for that set. The two tightness conclusions combine by the
+union bound. This avoids any need for their positive slope
+sets to intersect.
+
+We extend the splitting of a leg ratio in \notebook.
+In the present application we need the law of one
+Euler leg at each endpoint, even before convolution.
+In particular the construction must keep track of
+common poles.
+
+\subsection*{The valuation laws}
+
+Discard events of arbitrarily small total probability,
+using a small fixed $\kappa>0$ and a large fixed $K$,
+in that order. The integer factors of the legs are
+$2,m,n,m-n,m+n,m^2+n^2$. Apart from the factor $2$
+we group the two linear factors in each numerator,
+and the norm when present, into corresponding ratios
+of a numerator integer to a denominator integer.
+For $s/t$ use $m/(m-n)$ and $n/(m+n)$. For independent
+samples pair the two linear factors in any order,
+and use the primed norm over the unprimed one.
+Each linear pair has joint law bounded by a constant
+times the law of two independent uniforms on
+$[2N]$. For one sample this uses the two injective
+maps to the square. The norms in the last case are
+independent.
+
+For $p>K$ we may suppose all valuations in the factors
+are zero or one, and at most one factor has nonzero
+valuation at any such prime. The cost is $O(1/K)$.
+For a linear factor use counting of multiples. Two
+different forms in one sample share an odd prime only
+if both parameters are divisible by it. For the norm,
+at a split prime use unique factorization of Gaussian
+integers. Repeated divisibility requires divisibility
+of $m+in$ by the square of one of the two primes above
+$p$ or by $p$ itself. At an inert prime divisibility
+requires divisibility of both parameters by $p$. A
+specified Gaussian divisor of norm $b$ has probability
+$O(1/b)$ by counting nonzero points in a disk scaled by
+$1/\sqrt b$. Between samples use the marginal
+$O(1/p)$ bounds and independence.
+
+
+Split the primes above $K$ at $z=N^\kappa$, using
+the ranges $(K,z]$ and $(z,2N^2]$. On the first
+range discard, for each integer, the event that
+the product of the primes present exceeds $\sqrt N$.
+Its cost is $O(\kappa)$ by the marginal bounds and
+$\sum_{p\le z}(\log p)/p\ll\log z$. In either range
+the remaining vector of valuations of one integer
+has law bounded by $C_\kappa$ times independent
+Bernoulli variables with probabilities
+\[
+          a_p=1/p\ \text{for a linear factor},
+       \qquad a_p=2\mathbf1_{p=1\bmod 4}/p
+                                \ \text{for a norm}.
+\]
+The constants are uniform in large $K$, with $N$
+sufficiently large depending on $K,\kappa$.
+
+For the second range a prescribed support of product
+$b$ costs $O(1/b)$ for a linear factor, and
+$O(2^{\#\mathrm{supp}}/b)$ for a norm by allowing
+the two Gaussian orientations. The product of all
+$1-a_p$ on this range is bounded below in terms of
+$\kappa$. On the first range we need in addition an
+upper saving of order $\log K/\log z$. For a linear
+factor divide by $b$ and count integers through
+$T=2N/b$ with no prime factor in $(K,z]$. For the
+Gaussian case fix orientations, divide by their
+product and count Gaussian integers of norm through
+$T=2N^2/b$ with no prime factor above a split prime
+in $(K,z]$. Overcounting after division suffices.
+
+Here are the sieve details for both counts. In the
+integer case use size equal to the positive integer,
+and in the Gaussian case use the norm, counting up to
+the bounded unit multiplicity. The number of prime
+elements of size at most $u$ is $O(u/\log u)$ by
+the elementary rational prime bound, and the product
+of $(1-1/\mathrm{size})^{-1}$ over prime elements
+of sizes in $(z,2N^2]$ is bounded in terms of $\kappa$.
+Consequently the number of nonunits of size at most
+$U\le T$ supported only above $z$ is $O_\kappa(U/\log z)$.
+Indeed remove one prime element above $z$ and sum
+the prime bound over the possible remaining cofactors,
+using the product bound for their reciprocal sum.
+
+
+The reciprocal sum for factors supported at the
+remaining allowed small primes is $O(\log K)$ by
+Mertens' estimates, using the fixed progressions
+modulo $4$ in the Gaussian case and convergence
+of the sum of reciprocal inert norms. Numbers with
+only such small factors contribute $O_K(T^{3/4})$
+by summing reciprocal sizes to the power $3/4$.
+Since $T\gg\sqrt N$, both counts are therefore
+$O_\kappa(T\log K/\log z)$ for large $N$. This is
+the required saving since $\prod_{K<p\le z}(1-a_p)$
+is comparable to $\log K/\log z$ in both cases.
+
+For each ratio and each range take the difference of
+the two valuation vectors. It is dominated by
+$C'_\kappa$ times the product of the laws of differences
+of two independent Bernoulli variables at each prime,
+by the pair comparisons above. In particular the
+comparison is separate for each piece and requires
+no joint independence of the pieces.
+
+\subsection*{Auxiliary slopes}
+
+Use a head cylinder on which the positive set $E$
+of good Euler slopes has relative measure close to one,
+with failure probability small compared with
+$1/C'_\kappa$. This is possible with arbitrarily large
+head bound $K$ by martingale convergence. Use that $K$ in the
+preceding estimates. Each valuation piece specifies an
+idele $b$ with the given valuations and trivial real
+and unit coordinates. We now produce two Euler leg
+ratios $L,R$ such that
+\[
+                       R=Lbu,\qquad u\in\prod_p\mathbb Z_p^\times
+\]
+where the real coordinate of $u$ is one. Each
+corresponding slope has marginal law bounded by
+$C'_\kappa$ times the slope law conditioned on the
+chosen cylinder.
+
+
+For $p>K$ the valuation law $\rho_p$ of a single
+Euler leg ratio has
+$\rho_p(j)=2(p-1)/((p+1)p^{|j|})$ for $j\ne0$
+by the two simple zeros and two simple poles.
+At a prime in the piece with nonzero difference $e$,
+use the pair of valuations $(-e,0)$ or $(0,e)$ with
+equal probabilities. Under the comparison product
+law the nonzero contributions to each endpoint at
+$1$ and $-1$ are each $a_p(1-a_p)/2$, less than
+$\rho_p(1)$. At zero the contribution is $a_p(1-a_p)$,
+also less than $\rho_p(0)$. On a zero difference draw
+the two equal values from the normalized remainder of
+$\rho_p$. This gives the prescribed marginal laws
+under the comparison model. Use independent draws
+over these primes and common Euler valuations elsewhere.
+Draw local slopes conditional on these valuations and
+use one common draw on the head from the cylinder law.
+This proves the asserted comparison of marginals.
+Moreover at every $p>K$ of zero difference the
+conditional chance of a common pole given the
+original sample is $O(1/p)$. At a prime of nonzero
+difference the only possible pole is the single one
+just specified.
+
+Apply the construction to all at most six pieces,
+using additional randomness. Failure of either slope
+to belong to $E$ in any piece now costs arbitrarily
+little in total by our choice of the cylinder.
+In particular on the retained subprobability the
+transfers $C_L,C_R$ exist, with the weighted tightness
+bounds of Section~\ref{sec:prallbridgeassumptions} on each fixed
+finite-measure window. These are uniform bounds by
+the marginal comparisons. At each fixed place we
+also have tightness without the weights since the
+parameter there is tight in the multiplicative local group.
+
+
+\subsection*{Removing common poles}
+
+For a fixed finite-measure window take $y$ in that
+window independently of the parameters. Write
+$y=S_u S_L w$. Equation~\eqref{eq:prallcompose},
+used at each place of $J_*$, gives
+\begin{equation}\label{eq:prbridgepiece}
+ C_b(y)=C_R(w)-b^2 C_u(S_Lw)-b^2u^2 C_L(w)
+                                     \pmod{K_{S_Rw}}.
+\end{equation}
+The shift laws for $S_L,S_R$ are tight in the group
+of measure-preserving automorphisms with its strong
+topology, by the fixed marginal dominations and
+measurability. Those of $S_u$ are supported on a
+compact set. Thus we may use the enlarged-window argument
+of Section~\ref{sec:prallbridgeassumptions}. In particular
+the lattice error at $S_R w$ is uniformly tight, and
+the same holds for $C_u$ on each finite-measure window.
+Consequently \eqref{eq:prbridgepiece} gives local
+tightness at every fixed place for $H_v(b)C_{b,v}(y)$.
+
+At all sufficiently large primes in $J_*$, outside
+an event of arbitrarily small mass, the weighted
+transfers for $R,L$, the transfer for $u$ and the
+lattice error at arrival are integral simultaneously. Multiplying
+\eqref{eq:prbridgepiece} by $H_p(b)$ gives integrality
+there unless both $L,R$ have a pole. In fact if the
+difference is $1$, only $L$ can have a pole and $b^2$
+compensates. At $-1$ only $R$ can have a pole and
+$H_p(b)$ compensates. At zero difference both are
+units or have positive valuations unless there is a
+common pole.
+
+
+Now select the first $p>P>K$ of nonintegrality for
+$H_p(b)C_{b,p}(y)$, if any, \emph{before} the auxiliary
+draws. This index depends only on the original sample
+and $y$, since $b$ was fixed by the original valuations.
+The conditional probability of a common pole there
+is at most $O(1/P)$ even before the restriction to
+successful slopes. This rules out the remaining
+exception with arbitrarily small cost. We have proved
+tightness of the weighted transfer for each piece.
+
+Finally $x$ is the product of the at most six pieces
+times an idele with arbitrary units and the remaining
+real and head coordinates. These remaining coordinates
+can be restricted to compact sets at arbitrarily small
+cost by the slope laws. For this last idele the
+transfers are uniformly tight by
+Section~\ref{sec:prallbridgeassumptions},
+since only finitely many valuation vectors occur.
+The shift law of each piece $S_b=S_R S_L^{-1}S_u^{-1}$
+is tight. Compose the transfers using
+\eqref{eq:prallcompose} and the enlarged-window argument.
+At a prime above $K$ at most one factor has nonzero
+valuation. In each summand the multiplier is the
+square of the preceding partial product, so that
+$H_p(x)$ compensates every possible denominator.
+The lattice error for the resulting identity at
+$S_xw$ is uniformly tight, since $S_x$ is a bounded
+product of shifts with tight laws.
+Thus the weighted expression is tight at the tail and
+at every fixed place. The parameter $x$ is rational,
+so \eqref{eq:prallrat} identifies the result with
+\eqref{eq:prbridge} up to another uniformly tight
+lattice error at the same arrival state.
+Since all initial discards can have arbitrarily small
+total probability, this proves Proposition~\ref{prop:prbridge}.
+\hfill$\square$

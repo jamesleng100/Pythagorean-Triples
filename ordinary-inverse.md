@@ -2,6 +2,17 @@
 
 **Research draft, 30 December 2026.** These are proposed results from short papers and the [full manuscript](pythagorean-triples.pdf). The [work log](work-log.md) records internal checks. Independent verification is still needed. The [short finite-colour proof](finite-colours.pdf) uses a different, weighted average and does not rely on these new claims.
 
+## Signed averages after changing coordinates
+
+In the [signed averages draft](signed-profiles.pdf) ([TeX](signed-profiles.tex)), start with the profiles $G_i$ and translation $\mathcal V$ of the [descent paper](stationary-descent.pdf), with auxiliary prime units as in the [procyclic note](procyclic.pdf). Work on an ergodic component where the three states and the displacement $\Delta=\mathcal V_s+\mathcal V_t$ have joint compact return.
+
+* **For fixed coordinates**, Theorem 1.1 retains the pretentious subspace of the action twisted by each finite list of local frequencies. Take their closed sum. The factor this gives for the signed average is an extension of the pretentious factor by a procyclic group.
+* **If the coordinates can change**, Proposition 11.1 adjoins at most one circle per prime height to the pretentious base and changes the translation by a compact correction. Transfer that correction into the three profiles. On this new space ordinary pretentious projection suffices for signed averages. The sum of the individual cosets of the pretentious spectrum suffices for scalar mean square.
+
+The main issue is simultaneous control of the large primes. The concentration theorem below gives an open subgroup of good twists at each prime. A conditional Fourier bound on the probability of integrality forces their depths to define a single compact lattice at almost every state. Sections 4–8 compare idealized slopes with actual integer samples. This lets the proof in §10 replace a condition at infinitely many primes by a varying function of the initial base point alone.
+
+The projections are applied **after** extracting orbit coefficients and adjoining compact variables. Their sufficiency does not show that every nonzero projection can be detected by a pair of partners. In particular the result does not assert that projection to the pretentious factor of the initial action suffices.
+
 ## Concentration on the Pythagorean conic
 
 The [arithmetic paper](concentration.pdf) ([TeX](concentration.tex)) can be checked independently of the ergodic arguments. Write $s=2mn/(m^2+n^2)$ and $t=(m^2-n^2)/(m^2+n^2)$ with $1\le n<m\le N$. If $g$ is completely additive, when can a translate of a fixed ball catch a positive proportion of $s^2g(s)+t^2g(t)$ along a subsequence?
