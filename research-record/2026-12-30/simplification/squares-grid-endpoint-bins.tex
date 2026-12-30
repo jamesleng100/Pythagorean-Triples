@@ -1,0 +1,105 @@
+% Simplification worker, 2026-12-30 17:50 UTC.
+\section{All first residues in the short product interval}
+
+Return to Section 12 with no prescribed product class
+and assume $(\log N)^a=o(R_0)$ for every fixed $a$.
+We first allow the partition of rows to vary with the
+logarithmic bin $k(p)=\lfloor j\log p\rfloor$.
+
+\begin{proposition}\label{prop:gridbins}
+For every $\tau>0$ and arbitrary one-bounded Hilbert
+labels $\phi_{i,p}$ there is a partition $\mathcal R_k$
+of the rows for each bin, with size bounded in terms
+of $\ell,\tau$, such that, simultaneously for every
+$|f|\le1$,
+\[
+ \E_{\mathbf p,\mathbf t}
+ \left\|
+    \E_m\left(f\bigotimes_i\phi_{i,p_i}
+                   \,\middle|\,(T_{p_i})_i=\mathbf t\right)
+     -\E_m f(m)\bigotimes_i
+        b_{i,p_i,\mathcal R_{k(p_i)}(m)}(t_i)
+ \right\|^2\le\tau^2 .
+\]
+Here $b_{i,p,E}(t)=\E(\phi_{i,p}\mid m\in E,T_p=t)$
+with any norm at most one value on empty cells.
+\end{proposition}
+
+\begin{proof}
+As before take one combined label by normalized direct
+sum, keeping the desired coordinates at the end.
+Discard the two possible incomplete bins at the band
+ends. Their total harmonic weight is $o(1)$, hence
+this costs $o(1)$ by the one-position marginal bound.
+In each full bin with lower endpoint $S$ take the
+normalized law proportional to $(\log p)/p$. Its
+maximal point mass is $O(j\log S/S)$ by the prime
+number theorem on these intervals, also with the
+optional fixed congruence. This is a law as in
+Theorem~\ref{thm:gridendpoint}, with $j$ there
+changed by a bounded factor.
+
+It suffices to obtain the assertion uniformly for
+independent choices inside any list of bins meeting
+the admissible product interval, omitting coincidences.
+Indeed the actual weight is bounded by a constant
+times $jL_0$ times the product of the normalized
+harmonic laws on the entire band with weights
+$(\log p)/p$. The total mass under those product
+laws of all such bin lists is $O_\ell(1/(jL_0))$,
+since their products lie between
+$X_0\exp(-\ell/j)$ and $(1+1/j)X_0\exp(\ell/j)$.
+This follows by fixing all but one prime and summing
+its possible weights, as in Section 12.
+
+Let $B_i$ be the maximal prime of bin $i$ in a
+chosen list, reordered so $B_1\le\cdots\le B_\ell$.
+Then $M\ge H_0\prod_i B_i$ for
+$H_0=c_\ell R_0/L_0^2$ with a sufficiently small
+fixed $c_\ell>0$. For each bin the sieve \eqref{eq:gridls}
+holds on every progression of length $T\ge B_i H_0/2$
+with step coprime to the bin primes. Indeed by spacing,
+each arc of length $1/T$ has nonzero-frequency mass
+\[
+       O\big(jL_0(1/B_i+B_i/T)\big)=o(1).
+\]
+The same derivative sampling and Parseval argument
+applies to all Hilbert-valued functions on the row.
+
+For each bin separately choose its partition by
+the energy argument in Section 11, with that bin
+as the entire law. For the resulting residual $g_p$
+one has $\|L_g\|_{\mathrm{op}}^2\le\eta$, with
+$\eta>0$ arbitrarily small fixed, and the sizes
+are bounded solely in terms of $\eta$. In the
+ordered list, for the error at $i<\ell$ expose
+the residues strictly between $i$ and $\ell$
+as in \eqref{eq:gridstable}. The same Gram estimate
+holds because
+\[
+                  H_0 B_i^2\prod_{i<a<\ell} B_a\le M .
+\]
+Thus at each exposure the preceding sieve applies.
+On the resulting progression the length is at
+least $H_0 B_i B_\ell/2$. The two-position estimate
+in Theorem~\ref{thm:gridendcycle} applies to positions
+$i,\ell$ with all fixed intermediate primes omitted
+from their laws. This gives \eqref{eq:gridtensor}
+with $\epsilon=0$. The last position is handled by
+its single-bin operator estimate.
+
+Finally telescope in this order as in Section 11.
+The earlier replaced factors use possibly different
+partitions, but their common refinement still has
+bounded size. The same sieve removes those earlier
+residues, then the factors are reassembled into
+one bounded vector multiplier. After all replacements
+the common refinement of the $\ell$ partitions is
+fixed by the bin list and independent of the primes
+in it. For $f$ times each of its cell indicators the
+sieve now removes all the residues. This gives the
+stated expression with error as small as desired by
+choosing $\eta$ sufficiently small. All estimates
+were uniform in the bin list.
+\end{proof}
+

@@ -1,6 +1,6 @@
 # Files saved on 2026-12-30 UTC
 
-The 828 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
+The 846 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
 Each directory identifies the research role. The two retrospective notes concern the previous day.
 
 ## 02:00 UTC
@@ -909,5 +909,23 @@ Each directory identifies the research role. The two retrospective notes concern
 | 17:42:35 | [`lead/wd-intro.tex`](lead/wd-intro.tex) | 4379 |
 | 17:42:35 | [`lead/wd-obstruction.tex`](lead/wd-obstruction.tex) | 1776 |
 | 17:42:58 | [`simplification/squares-grid-log-rule.tex`](simplification/squares-grid-log-rule.tex) | 3248 |
-| 17:43:11 | [`simplification/README.md`](simplification/README.md) | 70199 |
+| 17:47:22 | [`simplification/squares-grid-endpoint-sieve.tex`](simplification/squares-grid-endpoint-sieve.tex) | 5327 |
+| 17:47:57 | [`simplification/squares-grid-endpoint-lines.tex`](simplification/squares-grid-endpoint-lines.tex) | 5255 |
+| 17:47:58 | [`lead/lf-characters.tex`](lead/lf-characters.tex) | 4224 |
+| 17:47:58 | [`lead/lf-intro.tex`](lead/lf-intro.tex) | 4873 |
+| 17:47:58 | [`lead/lf-inverse.tex`](lead/lf-inverse.tex) | 5232 |
+| 17:47:58 | [`lead/lf-parameters.tex`](lead/lf-parameters.tex) | 5224 |
+| 17:47:58 | [`lead/lf-return.tex`](lead/lf-return.tex) | 2150 |
+| 17:48:18 | [`simplification/squares-grid-endpoint-finish.tex`](simplification/squares-grid-endpoint-finish.tex) | 2475 |
+| 17:49:08 | [`lead/lf-finite.tex`](lead/lf-finite.tex) | 2444 |
+| 17:49:09 | [`simplification/squares-grid-endpoint-incidence.tex`](simplification/squares-grid-endpoint-incidence.tex) | 3993 |
+| 17:49:24 | [`simplification/squares-grid-endpoint-cycle.tex`](simplification/squares-grid-endpoint-cycle.tex) | 1673 |
+| 17:49:53 | [`simplification/README.md`](simplification/README.md) | 71119 |
+| 17:50:11 | [`verification/305-power-laws.tex`](verification/305-power-laws.tex) | 3946 |
+| 17:50:22 | [`simplification/squares-grid-endpoint-bins.tex`](simplification/squares-grid-endpoint-bins.tex) | 4223 |
+| 17:50:35 | [`verification/306-power-inverse.tex`](verification/306-power-inverse.tex) | 3086 |
+| 17:51:01 | [`verification/307-power-curve.tex`](verification/307-power-curve.tex) | 2964 |
+| 17:51:22 | [`simplification/squares-grid-endpoint-full.tex`](simplification/squares-grid-endpoint-full.tex) | 4204 |
+| 17:51:31 | [`verification/308-power-return.tex`](verification/308-power-return.tex) | 5003 |
+| 17:52:52 | [`verification/309-local-dilation-audit.md`](verification/309-local-dilation-audit.md) | 5201 |
 

@@ -1,0 +1,78 @@
+% Verification worker. 30 December 2026, 17:50 UTC.
+\subsection*{A test at a fixed depth}
+
+Put $\epsilon_s=1$ except that $\epsilon_1=-1$.
+Write $\lambda=m/(m+n)$ at the actual samples and
+$\lambda=U/(U+V)$ in the fixed-$j$ limit. Use
+$\lambda_s=\lambda+(\epsilon_s-1)/2$ and put
+\[
+ H^s=\lambda_s\xi^s_m+(\lambda_s-\epsilon_s)\xi^s_n,
+ \qquad W^s=u(\xi^s_m+\xi^s_n)
+            =2H^s-\epsilon_s(\xi^s_m-\xi^s_n).
+\]
+In particular $H^1=(m\xi^1_n-n\xi^1_m)/(m+n)$.
+The reversal cancels the homogeneous term at weight
+one, just as the original orientation does at weight
+minus one.
+
+Assume $Y$ ergodic. For rows $q_s\in\Q^{k_s}$
+write $\eta_s=q_s\xi^s$, $H_s=q_sH^s$, and
+$D^s_d=q_sC^s_d$. Omit rows which are zero.
+
+\begin{proposition}\label{prop:lfpowerinverse}
+Suppose for a fixed $j$ and bounded $f,g$ that
+\begin{equation}\label{eq:lfpowertest}
+ \limsup_{N\to\infty}\left|
+  \E_{m,n\in I_{N,j}}\int f\circ S_m\, g\circ S_n\,
+             e\left(\sum_s H_s(1)\right)\,d\mu\right|>0.
+\end{equation}
+Then for each $s$ there is a measurable $b_s:Y\to\loc$
+such that $D^s_d-\partial^s_d b_s$ is
+$\mathcal F$-measurable for every $d$.
+\end{proposition}
+
+\begin{proof}
+Take the joining and duplication of
+Theorem~\ref{thm:lfinverse} for all the $H_s$
+at once. With $X=Y\times_{\mathcal F}Y$ ergodic and
+independent of $U,V$, the differences $Z_s=H_s-H'_s$
+on the duplicated joining satisfy
+\[
+ \partial^s_d Z_s=\pi\big(\lambda_s K^s_d\big),
+        \qquad K^s_d(x,x')=D^s_d(x)-D^s_d(x').
+\]
+Here $\lambda_1$ has the law of $-\lambda$ by exchange
+of the independent samples, so the same prime truncation
+applies. By the conditional square in Section 4,
+\[
+ \E\left[f(x)\overline{f(x')}\,
+              e\left(\sum_s Z_s(1)\right)\right]>0 .
+\]
+Fix a multiplier $\lambda$ in a set of positive
+probability where the displayed Fourier test of the
+conditional law over $X$ is nonzero on a set of positive
+measure. For two independent draws from this law at the
+same point of $X$, the differences obey the homogeneous
+laws. The mean squared modulus of its Fourier test is
+the probability of equality of the entire two draws,
+by Lemma~\ref{lem:lfhomogeneous}. Thus the joint law
+has atoms on a positive set of points of $X$.
+
+As in Proposition~\ref{prop:lfatom}, averaging a finite
+nonempty equivariant list of heavy atoms gives a transfer
+in $L$ for each $\pi(\lambda_sK^s_d)$ with boundary
+$\partial^s_d$. Apply its multiplier argument separately
+to each $s$. In detail, the kernel in
+Lemma~\ref{lem:lfcharacters} with this boundary is
+discrete by the individual Haar law in
+Lemma~\ref{lem:lfhomogeneous}, and all subsequent
+steps there use only rational linearity. For
+$\lambda_1$ absorb the minus sign. Lemma~\ref{lem:lfparameter}
+then gives a transfer in the product of the fields,
+unique by contraction at each place using a suitable
+$d^s$. Varying the valuation list as in
+Proposition~\ref{prop:lfatom} puts that unique transfer
+in $\loc$. It is a difference $b_s(x)-b_s(x')$ by
+contraction on the relative triple. The last step of
+Theorem~\ref{thm:lfinverse} proves the claim.
+\end{proof}

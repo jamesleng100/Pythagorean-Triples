@@ -1,0 +1,96 @@
+% Simplification worker, 2026-12-30 17:48 UTC.
+\section{The four-cycle at the product threshold}
+
+Take $P^\rho\le S\le P$ for a fixed $\rho>0$ and
+$H=P^{o(1)}$ larger than every fixed power of
+$L_1=\log P$. Use the notation of Sections 7--9 with
+$I=J=1$ and $p,r\in[P,2P]$, $q,s\in[S,2S]$.
+Write $\Lambda=S/P$. Call a set of tuples negligible
+in this section if its cardinality divided by the
+product of the corresponding prime scales is smaller
+than every fixed negative power of $L_1$. Thus one can
+take unions of polynomially many sets in $L_1$ with
+uniform negligibility estimates.
+
+\begin{lemma}\label{lem:gridendinc}
+The event in Lemma~\ref{lem:gridinc} with tolerance
+$\Lambda/H$ is negligible.
+\end{lemma}
+
+\begin{proof}
+The arguments giving \eqref{eq:gridinc2} and
+\eqref{eq:gridinc3} prove negligibility at tolerances
+$1/(PH)$ and $\Lambda/H$ respectively. Indeed a
+non-negligible set gives, along a subsequence, sets
+of density at least a fixed negative power of $L_1$
+at each successive selection. In \GT, Proposition 2.3,
+the resulting multipliers and losses are only bounded
+powers of $L_1$. Alternatively, in the first inequality
+multiplication by $p$ directly confines $pv_r\bmod r$
+to an interval of length $O(r/H)$ when $v_r\ne0$.
+These arguments also work with $H^{1/2}$ in place
+of $H$, uniformly in the input residues.
+
+Suppose the event of the lemma is not negligible.
+There is a fixed $A>0$ and a set of at least
+$P^2S/L_1^A$ triples $(p,r,s)$, each with at least
+$S/L_1^A$ good values of $q$. For each such triple
+discard a small fraction of these $q$ so that each
+remaining $q_0$ has, at every dyadic radius $R$ with
+\[
+                   L_1^{2B}\le R\le S,\qquad B>A+4,
+\]
+at least $R/L_1^B$ good neighbours in
+$R/L_1^B\le|q-q_0|\le R$ before discarding.
+Indeed at scale $R$ divide the range into intervals
+of length $R$. Points failing the test belong to
+intervals with at most $4R/L_1^B$ good points,
+and summation over the scales costs $O(S L_1^{1-B})$.
+
+By pigeonholing first $q_0$ and then a neighbour $q_1$
+at the smallest radius we may fix them on a set of
+triples of non-negligible size, retaining also the
+original good sets for each triple. Write
+$d=|q_1-q_0|\le 2L_1^{2B}$. As in the proof of
+Lemma~\ref{lem:gridinc} use the signed pair difference
+with positive $d$ and call the resulting centred
+error $E$, with $|E|\le2\Lambda/H$. Its first two
+coefficients $A_p,C_r$ depend only on $p,r$ respectively.
+
+For a neighbour $q$ at scale $R$ form the analogous
+signed difference from $q_0$, writing $D=|q-q_0|$,
+$A'_p,C'_r$, and $|F|\le2\Lambda/H$. For each
+fixed $q$, except on a negligible set of triples,
+\begin{equation}\label{eq:gridforced}
+     D|E|+d|F|\le\Lambda/H^{1/2}
+       \quad\Longrightarrow\quad
+       D A_p=d A'_p,\quad D C_r=d C'_r
+\end{equation}
+in the two residue groups. This follows by applying
+the three-variable estimate above to the signed
+combination cancelling $b_{s,p},e_{s,r}$.
+At each radius the number of possible $q$ is $O(R)$.
+Averaging the exceptional counts and using the lower
+bound $R/L_1^B$ for neighbours, we may therefore
+discard a negligible set of triples so that at every
+radius some good neighbour satisfies the implication.
+This simultaneous selection avoids a loss of density
+at each successive scale.
+
+For each retained triple increase $R$ dyadically.
+At the first radius \eqref{eq:gridforced} applies,
+so $D E=d F$ exactly by smallness. Hence
+\[
+                   |E|\le 2\Lambda d L_1^B/(RH).
+\]
+This ensures the hypothesis at the next radius,
+so the bound holds all the way to $R\ge S/2$.
+In particular $|E|\le1/(P H^{1/2})$ eventually.
+The two-variable estimate at fixed $s$ now gives
+$b_{s,p}=-s A_p/d$, $e_{s,r}=-s C_r/d$ outside a
+negligible set of triples. Pigeonhole any one good
+$q$ on a non-negligible set of the remaining triples.
+Substitution into the original inequality contradicts
+the three-variable estimate and the required nonzero
+condition, just as in Lemma~\ref{lem:gridinc}.
+\end{proof}

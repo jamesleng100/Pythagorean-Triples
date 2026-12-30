@@ -1,0 +1,123 @@
+% Simplification worker, 2026-12-30 17:47 UTC.
+\subsection{From the refined step to long linear directions}
+
+Let $G$ be a finite abelian group, $u_1,\ldots,u_r\in G$
+and let $F_0,\ldots,F_r$ be one-bounded functions on $G$.
+Write $P_i=\{t u_i:|t|\le 8Z\}$ as multisets.
+Then for a constant $c_r>0$
+\begin{equation}\label{eq:gridweightedcs}
+ \left|\E_{d,q,x} F_0(x)\prod_{i=1}^r F_i(x+dq u_i)\right|
+        \ll_{r,C_0}
+              \|F_0\|_{\Box(P_1,\ldots,P_r,G)}^{c_r}
+\end{equation}
+where $x$ is uniform on $G$.
+
+Indeed write the step as $z$ with weight $\nu(z)/Z$.
+Use Cauchy--Schwarz $r$ times, each time changing
+the base point to $x+zu_i$ before discarding $F_i$
+and its previous shifted copies. The $2^r$-th power
+of the left side is bounded by a constant times
+\[
+   \frac1{Z^r}\sum_{|t_i|\le4Z}
+       \left(\frac1Z\sum_z\prod_{\omega\in\{0,1\}^r}
+                         \nu(z+\omega\cdot\mathbf t)\right)
+       \left|\E_x\Delta_{t_1 u_1}\cdots\Delta_{t_r u_r}F_0(x)\right| .
+\]
+At each step the new $t_i$ is the difference of the
+two copies of $z$ and lies in the indicated range.
+Cauchy--Schwarz in $\mathbf t$ and \eqref{eq:gridtwocubes}
+give the square root of the analogous average of the
+squared final absolute value. Dominate the uniform
+shift distributions by constant multiples of the
+difference distributions from $[-8Z,8Z]$. The square
+introduces a final uniform increment in $G$, proving
+\eqref{eq:gridweightedcs}.
+
+Suppose first that $G=X\times Y$ and
+\begin{equation}\label{eq:gridlocalmass}
+          \E_q\|F\|_{\Box(R_q^X,R_q^Y)}^4\ge\delta>0 .
+\end{equation}
+Take a small fixed $\epsilon>0$ depending on $c,\delta$,
+a large fixed integer $K$, and set $D=\epsilon H/K$.
+Then also
+\begin{equation}\label{eq:gridrefined}
+  \E_{d,q}\|F\|_{\Box(dq[-K,K]\times\{0\},
+                   \{0\}\times dq[-K,K])}^4\ge\delta/2 .
+\end{equation}
+To see this, express the original box average at the
+four points $(x+q i_a,y+q j_b)$, $a,b\in\{0,1\}$,
+with independent grid indices and uniform $(x,y)$.
+Perturb each $i_a,j_b$ by an independent multiple
+$d k$, $|k|\le K$, uniformly. The endpoint cost
+is $O(\epsilon/c)+o(1)$. For fixed original indices
+and $d,q$ the resulting average over the base point
+and perturbations is bounded in modulus by the
+refined box average by Gowers--Cauchy--Schwarz,
+since each corner function is a translate of $F$.
+This proves \eqref{eq:gridrefined}.
+
+Expanding \eqref{eq:gridrefined}, take $h,k$ independently
+with the difference law of $[-K,K]$. For each such pair
+use \eqref{eq:gridweightedcs} with
+\[
+          u_1=(h,0),\qquad u_2=(0,k),\qquad u_3=(h,k).
+\]
+We obtain
+\begin{equation}\label{eq:grid4box}
+     \E_{h,k}\|F\|_{\Box(P_1,P_2,P_3,G)}
+                                      \gg_{\delta,C_0}1 .
+\end{equation}
+In particular this bound is independent of $K$.
+
+Apply \TZ, Theorem 1.24, once to \eqref{eq:grid4box}.
+As in Section 3 the weights may be realized by repetitions.
+For two independent pairs $(h,k),(h',k')$ we obtain a
+positive average of boxes with sixteen directions, all
+pairwise sums of one direction from each list, shrunk
+by a fixed factor before summing. Both the lower bound
+and the shrinkage are independent of $K$. Except with
+probability $O(1/K)$ all four entries are nonzero
+and $hk'-h'k\ne0$, by fixing three entries and using
+the maximal point mass for the fourth. Take $K$ large
+enough to keep a positive lower bound on this event.
+For one such pair the resulting box norm is bounded
+below.
+
+There is exactly one horizontal direction and one
+vertical direction among the sixteen. All other sums
+either involve $G$ or contain two nonparallel integer
+directions. In the latter case their densities on
+$G$ are bounded by a fixed constant. Indeed the input
+parameters range over intervals of length comparable
+to $Z$, hence to $L$, with constants now allowed to
+depend on $K,\epsilon$ and the shrinkage. Each output
+in $G$ has boundedly many lifts to the resulting
+integer box, and each lift has at most one preimage.
+Likewise the horizontal and vertical sums have bounded
+densities on their respective coordinate subgroups,
+using one nonzero coefficient and the primality of
+$A,B$.
+
+It follows that the box norm with one full horizontal,
+one full vertical and fourteen whole-group directions
+is bounded below. In detail, the difference law in
+each subgroup has a density whose Fourier coefficients
+are nonnegative with bounded sum, by the preceding
+density bound and Parseval. Expand all these laws
+in characters and absorb the characters at the origin
+and the singleton vertices, using extensions to $G$
+for the coordinate characters. Modulation preserves
+a box norm of order at least two. The box inequality
+therefore gives the claim. Replace the fourteen
+whole-group directions by full vertical ones. This
+can only increase the norm since a subgroup average
+projects onto a larger invariant space when the
+other differences are fixed. We have proved
+\begin{equation}\label{eq:gridendpointpath}
+    \E_{x,x'}\|\overline{F(x,\cdot)}F(x',\cdot)\|_{U^{15}(Y)}
+                                              \gg_{\delta,c,C_0}1 .
+\end{equation}
+The symmetric statement follows by interchanging the
+coordinates. Thus Lemma~\ref{lem:gridpath} holds also
+in the present range.
+

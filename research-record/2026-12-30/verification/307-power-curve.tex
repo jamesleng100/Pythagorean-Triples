@@ -1,0 +1,78 @@
+% Verification worker. 30 December 2026, 17:51 UTC.
+\subsection*{A second cancellation for higher weights}
+
+\begin{lemma}\label{lem:lfpowercurve}
+Suppose already that $D^s_d$ is $\mathcal F$-measurable
+for all $s,d$. If \eqref{eq:lfpowertest} holds then
+$\eta_s$ is $\mathcal F$-measurable for every $|s|>1$.
+\end{lemma}
+
+\begin{proof}
+On $X=Y\times_{\mathcal F}Y$ put
+$Z_s(x,x')=\eta_s(x)-\eta_s(x')$. These variables
+are homogeneous, so after dropping the ones that
+vanish they have joint Haar law by
+Lemma~\ref{lem:lfhomogeneous}. If the claim fails,
+some $|s|>1$ remains. Conditional Cauchy--Schwarz
+bounds the square of the modulus in
+\eqref{eq:lfpowertest}, before the limit, by the
+mean squared norm of the conditional expectation
+of the integrand given $\mathcal F$. Expanding on
+$X$ and translating by $S_{1/m}$, this is
+\begin{equation}\label{eq:lfpowercorrelation}
+ \E_{t}\int_X F\,G\circ S_t\,
+                     e\left(\sum_s Z_s(P_s(t))\right),\qquad
+ P_s(t)=\frac{1-t^{s+1}}{1+t}\ (s\ne1),\qquad P_1(t)=0 ,
+\end{equation}
+where $F=f\otimes\overline f$, $G=g\otimes\overline g$
+and $t=n/m$ has the indicated grid law.
+
+Here is the conjugation argument for this rational
+curve, following \hs, Lemma 4.1. On the remaining
+coordinates put $\rho_t=\operatorname{diag}(t^s)$.
+Take the unitary representation
+\[
+ U_{(v,t)}h=e\left(\sum_s Z_s(v_s)\right)h\circ S_t,
+     \qquad (v,t)(w,r)=(v+\rho_t w,tr)
+\]
+on $L^2(X)$ and write $\omega_t=(P(t),t)$.
+For any bounded unit vector $h$ put
+$A_N=\E_{t\sim N}U_{\omega_t}^*h$, with the same
+fixed grid depth. For independent earlier ratios
+$r,r'$ at scale $M$, Jensen gives
+\[
+ \begin{split}
+ |\langle A_M,A_N\rangle|^2
+   &\le \E_{t\sim N}\left\|\E_{r\sim M}
+                    U_{\omega_r}U_{\omega_t}^*h\right\|^2\\
+   &=\E_{r,r'\sim M}\E_{t\sim N}
+       \langle U_{\omega_t\omega_{r'}^{-1}
+                         \omega_r\omega_t^{-1}}h,h\rangle .
+ \end{split}
+\]
+If $r\ne r'$, put $(A,R)=\omega_{r'}^{-1}\omega_r$.
+The conjugate is
+\[
+            \big((I-\rho_R)P(t)+\rho_t A,R\big).
+\]
+Its translation vector has a nonconstant rational
+entry. Indeed for the surviving $|s|>1$ we have
+$R^s\ne1$ and $P_s(t)$ is outside the span of
+$1,t^s$, by comparing the four distinct exponents
+$0,1,s,s+1$ after multiplication by $1+t$.
+Consequently the vector takes any fixed value
+at boundedly many $t$. Distinct vectors yield
+orthogonal characters on $X$ by the joint Haar
+law. The inner mean is therefore $o_{N\to\infty}(1)$
+by Cauchy--Schwarz against the fixed bounded
+function $(h\circ S_R)\overline h$, since every ratio
+has probability at most $1/|I_{N,j}|$.
+
+Along any weakly convergent subsequence of the $A_N$,
+send $N$ to infinity first and then $M$ along the same
+subsequence. The diagonal $r=r'$ has probability at
+most $1/|I_{M,j}|$, so every such weak limit is zero.
+Taking $h$ proportional to $\overline F$ proves
+vanishing of \eqref{eq:lfpowercorrelation}, the desired
+contradiction.
+\end{proof}

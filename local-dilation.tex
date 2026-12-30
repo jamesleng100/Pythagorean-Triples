@@ -1,0 +1,966 @@
+% 2026-12-30. A return theorem for dilation laws modulo local characters.
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype}
+\usepackage{enumitem,xcolor,hyperref}
+\definecolor{deepblue}{HTML}{184975}
+\hypersetup{colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+ pdftitle={A return theorem for dilation laws modulo local characters}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\one}{\mathbf1}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\PP}{\mathscr P}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\hs}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/e931a29c5871e5674fba208b291543d3196561d8/hyperbola.pdf}{[H]}}
+\newcommand{\du}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/6269ed23929669fd84ec47013c65dbc95c8e8e8b/two-scalings.pdf}{[D]}}
+\newcommand{\A}{\mathbb A}
+\newcommand{\whZ}{\widehat{\Z}}
+\newcommand{\loc}{\mathcal E}
+\newcommand{\obs}{\mathcal O}
+\newcommand{\pc}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/6269ed23929669fd84ec47013c65dbc95c8e8e8b/prime-coordinates.pdf}{[P]}}
+\newcommand{\cl}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/7806fccebaeaceb9a74ccc23cc24acbe51797a85/local-slope-laws.pdf}{[C]}}
+\newcommand{\di}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/7806fccebaeaceb9a74ccc23cc24acbe51797a85/diagonal-returns.pdf}{[R]}}
+\newcommand{\grid}{\mathcal W}
+\newcommand{\PPt}{\mathcal P}
+\newcommand{\wds}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/73377ae480a642efff1fb510fff3ae99f21feedc/weighted-displacements.pdf}{[W]}}
+\title{A return theorem for dilation laws modulo local characters}
+\author{Research draft prepared with OpenAI Codex}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider a label taking values in the dual of the
+rationals and transforming by reciprocal dilation
+up to a local error. We prove simultaneous return
+of two endpoints and their sum phase at small
+rational slopes. There is no assumption on the factor
+supporting the error. In a limiting joining at a
+fixed progression depth, nonvanishing forces a
+local change of coordinates placing the error on
+a tower of relative factors. The proof duplicates
+one endpoint and uses the conditional atoms of an
+affine law with a random multiplier. Varying the
+multiplier gives an adelic transfer. Its uniqueness
+gives the required summability over primes.
+\end{abstract}
+
+\section{The dilation law}
+
+Use $D=\Q_{>0}^\times$, $L=\operatorname{Hom}(\Q,\mathbb T)$
+with the topology of pointwise convergence, and
+$(d\xi)(q)=\xi(dq)$, $e(t)=\exp(2\pi i t)$. For
+the adeles $\A$ put
+\[
+ \pi(C)(q)=qC_\infty+\sum_p\{q C_p\}_p\bmod1,\qquad
+ \loc=\{C\in\A:\sum_{p:\ C_p\notin p\Z_p}1/p<\infty\},
+              \qquad E_1=\pi(\loc).
+\]
+The restriction of $\pi$ to $\loc$ is injective
+and has a Borel inverse on its image. We use the
+estimates in \hs\ for this class of characters.
+
+Let $Y$ be a standard probability space with a
+measure-preserving action $S$ of $D$ and a measurable
+$\xi:Y\to L^k$. Write $\xi_d=\xi\circ S_d$ and take
+$m,n$ independently uniform in
+$I_{N,j}=[N,(1+1/j)N]\cap(1+j!\Z)$. Set
+\[
+       H_\xi=\frac{m\xi_m-n\xi_n}{m+n},\qquad
+       W_\xi=\frac{m-n}{m+n}(\xi_m+\xi_n)
+                          =2H_\xi-\xi_m+\xi_n.
+\]
+
+\begin{theorem}\label{thm:lfmain}
+Suppose that
+\begin{equation}\label{eq:lflaw}
+         \xi_d-d^{-1}\xi\in E_1^k
+                       \quad\text{almost surely for every } d\in D.
+\end{equation}
+On any probability-preserving extension take an
+event $C$ of positive probability and a neighbourhood
+$O$ of zero in $L^k$. Then
+\[
+     \liminf_{j\to\infty}\liminf_{N\to\infty}
+        \Pr\{S_m y,S_n y\in C,\ W_\xi\in O\}>0 .
+\]
+\end{theorem}
+
+In particular the hypothesis on a limiting law in
+\wds, Theorem 1.1 can be weakened to its consequence
+\eqref{eq:lflaw} from \cl, Theorem 1.1(ii). In
+the setting of \di, Theorem 7.1, one may use any
+countable label group satisfying \eqref{eq:lflaw}
+to obtain the diagonal return. The law is a
+restriction on the class of each individual label,
+stronger than permutation of a countable family
+of classes. We do not assume the errors are
+measurable on any particular factor of $Y$.
+
+The main inverse statement is Theorem~\ref{thm:lfinverse}.
+It applies at every fixed $j$, before passing
+to small slopes. In the last step we use the return
+on the tower of \wds, Theorem 6.1.
+% 2026-12-30. Varying a multiplier over the adeles.
+\section{Lifting a positive set of multipliers}
+
+For a function $b$ on a $D$-system write
+$\partial_d b=b\circ S_d-d^{-1}b$. We use this
+notation for functions with values in $L$, in the
+adeles $\A$, or in the full product of local fields.
+For any of these targets a transfer for $(K_d)$ is
+a measurable $b$ with $\partial_d b=K_d$ for every $d$.
+
+\begin{lemma}\label{lem:lfcharacters}
+On an ergodic probability-preserving $D$-system $X$
+let $R_d:X\to\A$ be measurable, $d\in D$. Suppose
+for a set of $\lambda\in\A$ of positive Haar measure
+there exists a transfer in $L$ for the family
+$(\pi(\lambda R_d))_d$. Then $(R_d)_d$ has a
+transfer in $\A$.
+\end{lemma}
+
+\begin{proof}
+Equip $\mathcal M=L^0(X,L)$ with convergence in
+probability. The kernel
+$\mathcal J=\{h\in\mathcal M:\partial_d h=0\ \forall d\}$
+is discrete. Indeed $\{h=0\}$ is invariant. If $h$
+is nonzero it has Haar law on $L$ by ergodicity and
+the scaling argument of \wds, Section 4. To recall
+the latter, the Fourier coefficients on positive
+rationals are all equal. Averaging on
+$1/k!,\ldots,M/k!$ and sending $M$ to infinity
+identifies that coefficient with $\Pr(h(1/k!)=0)$.
+Now let $k$ tend to infinity to obtain $\Pr(h=0)$.
+In particular distinct elements of $\mathcal J$ have
+Haar distributed difference.
+
+The set of admissible $\lambda$ is a rational subspace
+of $\A$. By the difference set theorem it contains
+a neighbourhood of zero, so it is all of $\A$.
+Here every adele can be multiplied by a positive
+integer to satisfy finitely many integrality and
+divisibility requirements at the finite places, and
+the real line is connected. The resulting map
+\[
+        \A\longrightarrow \mathcal M/\mathcal J,
+        \qquad \lambda\longmapsto [b_\lambda]
+\]
+is additive and continuous. Indeed the boundary map
+from this quotient to $\mathcal M^D$ is a continuous
+injection of Polish spaces, so has a Borel inverse
+on its image. The data $\pi(\lambda R_d)$ vary
+continuously in probability. Use automatic continuity
+of Borel homomorphisms.
+
+Discreteness gives a continuous lift near zero, taking
+zero to zero. Shrinking the neighbourhood ensures
+additivity whenever the two arguments and their sum
+belong to it, since the defect lies in $\mathcal J$.
+Take an interval about zero on the real axis and a
+compact open subgroup of the finite adeles there.
+On the real axis extend by dividing an argument by
+a sufficiently large integer and multiplying the
+value back. On the finite adeles extend by multiplying
+an argument into the subgroup and dividing the value
+back. These extensions are well defined by taking a
+common multiple and using local additivity. Division
+is unique in $\mathcal M$ and in its quotient, since
+$L$ and $\mathcal J$ are rational vector spaces.
+Adding the two extended maps gives a continuous
+homomorphism $\lambda\mapsto b_\lambda$ into $\mathcal M$
+solving the equations everywhere.
+
+There is a measurable $B:X\to\A$ with
+\[
+                  b_\lambda=\pi(\lambda B).
+\]
+Indeed evaluation at $1$ gives a continuous
+homomorphism into $L^0(X,\mathbb T)$. Use a jointly
+measurable representative, obtained for example by
+approximating in mean circle distance by countably
+valued maps of $\lambda$ with summable errors.
+By Fubini, for almost every $x$ the function
+$F_x(\lambda)=e(b_\lambda(x)(1))$ obeys the character
+equation at Haar-almost every pair. It agrees almost
+everywhere with a continuous character. For a fixed
+compact set $J\subset\A$ of positive Haar measure
+a continuous version is
+\[
+ \lambda\longmapsto
+ \frac{1}{|J|}\int_J F_x(\lambda+t)\overline{F_x(t)}\,dt
+\]
+by continuity of translation in local $L^1$.
+The identity then holds everywhere by continuity.
+Adelic self-duality gives $B(x)$, measurably by
+testing on a countable dense set. This proves the
+claimed formula at evaluation $1$ first for almost
+every $\lambda$ and then every $\lambda$ by continuity
+in probability. Rational linearity gives it at all
+evaluations, using $b_\lambda(q)=b_{q\lambda}(1)$.
+
+We obtain $\pi(\lambda(\partial_d B-R_d))=0$ for
+all $\lambda$. Intersect on a countable dense set
+and use self-duality again to conclude
+$\partial_d B=R_d$ almost surely, as required.
+\end{proof}
+% 2026-12-30. The actual multiplier is not generally an adele.
+\section{The distribution of the multiplier}
+
+Fix $j$. Take $U,V$ independent with the limiting
+law of $U_m=(m/N,(m)_p)$ for uniform $m\in I_{N,j}$.
+This is normalized Lebesgue measure on $[1,1+1/j]$
+times Haar probability on $1+j!\widehat{\Z}$.
+Consider the componentwise quotient
+\[
+                \lambda=\frac{U}{U+V}.
+\]
+All its coordinates are defined almost surely.
+For a prime $p$ put
+\[
+      r_p=\max(0,-v_p(\lambda_p)),\qquad
+      t_\infty=1,\quad t_p=p^{-r_p}.
+\]
+In general $\lambda$ and $t$ do not belong to $\A$.
+
+\begin{lemma}\label{lem:lfparameter}
+For every $R\in\loc$, $tR$ and $\lambda R$ are in
+$\loc$ almost surely. Conditionally on $r=(r_p)_p$
+the law of $\lambda/t$ is absolutely continuous
+with respect to Haar measure on $\A$ almost surely.
+Conversely for a fixed element $B$ of the full product
+of the local fields, if $tB\in\A$ with positive
+probability then $B\in\loc$.
+\end{lemma}
+
+\begin{proof}
+The coordinates at distinct places are independent.
+At $p>j$ the pair $U_p,U_p+V_p$ is independent Haar
+on $\Z_p^2$. Therefore
+\[
+                 \Pr(r_p>0)=1/(p+1).
+\]
+Conditionally on $r_p=0$, the quotient is uniform on
+$\Z_p$, as is seen by conditioning further on the
+denominator. Given $r_p>0$ and its value,
+$p^{r_p}\lambda_p$ is uniform on $\Z_p^\times$.
+The exceptional set $\{p:r_p>0\}$ has finite
+reciprocal sum almost surely by expectation.
+Thus conditioning product Haar measure to be a unit
+at those primes above $j$ has positive probability.
+The real coordinate and the finitely many primes up
+to $j$ have densities, also after conditioning on the
+discrete valuations. This follows by the change
+of variables from $U,V$ to $U,U+V$ and then to
+$\lambda,U+V$ away from zero denominators.
+This proves absolute continuity.
+
+Almost surely $r_p\le1$ except at finitely many
+primes by the bound $\Pr(r_p\ge2)\le p^{-2}$
+for $p>j$. For fixed $R\in\loc$ only finitely
+many primes with $R_p\notin p\Z_p$ have $r_p>0$
+almost surely. Thus $tR$ is integral almost
+everywhere in the sense of all but finitely many
+places, and its exceptional set for divisibility
+by $p$ is still summable. Multiplication by
+$\lambda/t$, integral at the finite places,
+preserves this property. Conversely $tB\in\A$
+implies $B\in\A$ since $1/t$ is integral at all
+finite places. If the primes with $B_p\notin p\Z_p$
+have divergent reciprocal sum, independence gives
+infinitely many hits with $r_p>0$ almost surely.
+Then $tB$ fails integrality infinitely often.
+\end{proof}
+
+\begin{proposition}\label{prop:lfatom}
+On an ergodic probability-preserving $D$-system $X$
+let $K_d:X\to\loc$ be measurable. Take $\lambda$
+as above independently of $x\in X$. On an extension
+suppose that $\lambda$ is invariant and an $L$-valued
+variable $Z$ satisfies
+\[
+              Z\circ S_d=d^{-1} Z+\pi(\lambda K_d(x))
+                             \qquad(d\in D).
+\]
+If $Z$ fails to have Haar law conditionally on
+$\lambda,x$ on a set of positive probability,
+then $(K_d)$ has a transfer in $\loc$.
+\end{proposition}
+
+\begin{proof}
+Disintegrate over $\lambda,x$. For a positive set
+of $\lambda$, the conditional laws $\nu_x$ are
+not almost surely Haar, and are carried to one
+another by the indicated affine maps. Fix such
+a multiplier. The difference of two independent
+draws from $\nu_x$ at the same point has a
+distribution invariant by all rational positive
+scalings. As in Lemma~\ref{lem:lfcharacters},
+any nonzero Fourier coefficient equals the mass
+at zero. At least one is strictly positive, since
+for $q\ne0$ it is
+\[
+          \int_X\left|\int_L e(z(q))\,d\nu_x(z)\right|^2
+                                                        d\mu(x).
+\]
+Consequently $\nu_x$ has an atom on a positive set.
+For a sufficiently small fixed threshold the atoms
+of mass above it form a nonempty finite set there
+and hence almost everywhere by ergodicity. This set
+is measurable, for example by testing the measurable
+function $(x,z)\mapsto\nu_x(\{z\})$ on independent
+conditional draws, almost surely listing every such
+atom. The arithmetic mean of the distinct atoms,
+using rational division in $L$, transforms by the
+same affine law. This gives a transfer for
+$(\pi(\lambda K_d))_d$.
+
+There is now a positive set of $r$ for which these
+multipliers have positive conditional probability.
+For almost every such $r$ the $tK_d$ are adele
+valued almost everywhere by independence and
+Lemma~\ref{lem:lfparameter}. The good values of
+$\lambda/t$ have positive Haar measure. Apply
+Lemma~\ref{lem:lfcharacters} with $R_d=tK_d$ and
+divide the resulting transfer by $t$ in the
+product of fields. This gives a transfer $B$ for
+$(K_d)$ in that product, with $tB\in\A$ almost surely.
+
+Any two product transfers coincide almost surely.
+Their difference transforms by $d^{-1}$ and at
+each place one can choose $d$ giving strict
+contraction. The only invariant law there is the
+unit mass at zero. Thus fixing the transfer obtained
+for one good $r$, it has $tB\in\A$ almost surely
+for every good $r$. Fubini and the converse assertion
+of Lemma~\ref{lem:lfparameter} give $B\in\loc$ almost
+surely. This use of uniqueness requires no measurable
+selection of transfers as $r$ varies.
+\end{proof}
+% 2026-12-30. A nonzero conditional test forces descent.
+\section{Duplicating one endpoint}
+
+Write $\PPt$ for the pretentious spectral factor
+of \wds, Section 2. Recall the construction of
+$\mathcal F$ there in Section 6. Starting with
+$\PPt$, for a factor $\BB$ adjoin the images
+\[
+        x\longmapsto\int K(x,x')h(x')\,d\mu_{\BB(x)}(x')
+\]
+for bounded $h$ and bounded kernels $K$ in the
+pretentious spectral subspace of the simultaneous
+action on $Y\times_{\BB}Y$. Here $\mu_a$ denotes the
+conditional law over the factor point $a$. Take
+joins at limits and stop at the stable factor
+$\mathcal F$, reached at a countable ordinal by
+separability. We use no extra entropy steps.
+
+If $Y$ is ergodic then $X=Y\times_{\mathcal F}Y$
+is ergodic for the simultaneous action. Indeed any
+invariant indicator $K$ on this square is one of
+the allowed kernels. By stability every image
+above is $\mathcal F$-measurable. Testing against
+a countable generating family of $h$ shows that
+for almost every $a$ the rows of $K$ agree
+$\mu_a$-almost everywhere. Applying the argument to
+the transpose, $K$ depends only on $a$, hence is
+constant by ergodicity.
+
+\begin{theorem}\label{thm:lfinverse}
+Suppose $Y$ is ergodic, $k=1$ and \eqref{eq:lflaw}
+holds. Write $C_d:Y\to\loc$ for the unique lifts
+$\pi(C_d)=\partial_d\xi$. Suppose for some fixed $j$,
+some $q\in\Q\setminus\{0\}$ and bounded $f,g$ that
+\[
+ \limsup_{N\to\infty}\left|
+   \E_{m,n\in I_{N,j}}\int f(S_m y)g(S_n y)
+                            e(H_\xi(y)(q))\,d\mu(y)
+                           \right|>0 .
+\]
+Then there exists a measurable $b:Y\to\loc$ such
+that $C_d-\partial_d b$ is $\mathcal F$-measurable
+for every $d$.
+\end{theorem}
+
+\begin{proof}
+Take a subsequential joining of
+\[
+            U_m,\ U_n,\ S_m y,\ S_n y,\ H_\xi(y)
+\]
+on which the displayed pairing is nonzero. Denote
+these coordinates in the limit by $U,V,x,y',H$.
+Record the simultaneous translates by all $S_d$,
+fixing $U,V$. As in \wds, use a countable compact
+model containing all the specified tests, a
+generating family for $\mathcal F$, and compactified
+coordinates of the lifts. Each endpoint has its
+original law independently of $(U,V)$, so bounded
+measurable tests at that point can be approximated
+in $L^1$ by continuous tests uniformly in $N$.
+
+With $\lambda=U/(U+V)$ one has
+\begin{equation}\label{eq:lfpair}
+          H\circ S_d=d^{-1}H+
+                    \pi\big(\lambda C_d(x)-(1-\lambda)C_d(y')\big).
+\end{equation}
+The identity holds before taking limits with
+$m/(m+n)$ as multiplier. At each fixed evaluation
+one can truncate the primes uniformly with an error
+in probability tending to zero. For detail, condition
+on either individual endpoint's lift, independent
+of the sampled integers. Beyond the primes in the
+evaluation denominator and those of nonintegrality,
+one need exclude $p\mid m+n$ at the exceptional
+primes where the lift is outside $p\Z_p$, and
+$p^2\mid m+n$ elsewhere. For any positive integer
+$l$, the probability $l\mid m+n$ is $O_j(1/l)$
+by counting nonzero multiples. Thus the tail
+probability tends to zero for each lift and then
+in mean by dominated convergence. The truncated
+expressions pass to the limit by continuity off
+zero denominators. The limiting prime sums are
+legitimate by Lemma~\ref{lem:lfparameter}.
+
+Write $a=\mathcal F(x)$. The conditional law of
+$x$ given $U,V,y',a$ is $\mu_a$. Indeed a bounded
+test $h$ at $x$ with zero conditional mean on
+$\mathcal F$ retains that property when multiplied
+by a bounded function of $a$. For each continuous
+weight $w$ we have
+\[
+           \big\|\E_{m\in I_{N,j}}
+                    w(U_m)\, h\circ S_m\big\|_2\longrightarrow0
+\]
+by \wds, Section 2, since $\PPt\subseteq\mathcal F$.
+The same proof applies on the fixed interval and
+progression by approximation by step functions and
+residue classes. Use Cauchy--Schwarz against the
+$n$ average, testing by products in $U,V,y',a$.
+This proves the assertion.
+
+Duplicate the entire joining conditionally independently
+over $U,V,y',a$, with new coordinates $x',H'$.
+Now $(x,x')$ has the law of $X=Y\times_{\mathcal F}Y$
+independently of $U,V$, as $a$ has its original
+marginal independently of $U,V$. By \eqref{eq:lfpair}
+the variable $Z=H-H'$ satisfies
+\[
+     \partial_d Z=\pi\big(\lambda(C_d(x)-C_d(x'))\big).
+\]
+It does not have Haar law conditionally on
+$\lambda,x,x'$. Indeed
+\[
+ \E\big[f(x)\overline{f(x')} e(Z(q))\big]
+     =\E\left|\E\big(f(x)e(H(q))\mid U,V,y',a\big)\right|^2>0 ,
+\]
+where positivity follows by the original pairing
+with $g(y')$. The duplication is invariant under
+the action because the conditioning data form an
+invariant factor. Apply Proposition~\ref{prop:lfatom}
+on $X$ to obtain a transfer $B(x,x')\in\loc$ for
+$C_d(x)-C_d(x')$.
+
+On the relative triple of copies of $Y$ over
+$\mathcal F$ the expression
+\[
+              B(x,x')+B(x',x'')-B(x,x'')
+\]
+has zero boundary, hence vanishes by contraction
+at each place. Thus $B(x,x')=b(x)-b(x')$ with
+$b:Y\to\loc$ measurable. For example draw $x''$
+from $\mu_a$ by an auxiliary uniform variable and
+fix a value for which the identity holds almost
+surely. The transfer equation shows that
+$C_d-\partial_d b$ agrees on two independent copies
+over $\mathcal F$, giving the result.
+\end{proof}
+% 2026-12-30. Simultaneous frequencies.
+\section{From the scalar test to the return}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lfmain}]
+Absorb the extension into $Y$. We may assume this
+system is ergodic. Indeed the hypothesis holds on
+almost all ergodic components by countability, and
+Fatou's lemma twice gives the result by integrating
+over components on which $C$ has positive measure.
+
+Let $V$ be the subspace of $\Q^k$ consisting of
+rows $\ell$ for which the lifts of
+$\partial_d(\ell\xi)$, for all $d$, become measurable
+on $\mathcal F$ after a common change by $\partial_d b$
+with $b:Y\to\loc$. This is a rational subspace by
+linearity and injectivity on $\loc$. Change basis
+by a matrix in $\mathrm{GL}_k(\Q)$ so that the
+first $s$ rows of the matrix form a basis of $V$.
+The induced map on $L^k$ is an automorphism. We
+use these coordinates also for the neighbourhood
+and for both $H$ and $W$.
+
+By \wds, Theorem 6.1, the first $s$ coordinates
+of $W$ return to every neighbourhood of zero
+simultaneously with the two endpoints in $C$,
+with positive successive lower probability. For
+$s=0$ this follows from Cauchy--Schwarz with lower
+bound $\Pr(C)^2$. For each fixed $j$ and each
+frequency involving any of the other coordinates,
+the corresponding Fourier coefficient of $W$
+tested against any two bounded endpoint functions
+tends to zero as $N\to\infty$. Indeed
+$W=2H-\xi_m+\xi_n$ allows absorption of two
+fixed phases into the endpoint tests. Theorem
+\ref{thm:lfinverse} applied to the scalar combination
+would otherwise place the frequency in $V$ in
+the original coordinates.
+
+Take a product neighbourhood inside the transformed
+$O$ and nonnegative continuous tests bounded by one,
+one on each of the two groups of coordinates,
+supported in these neighbourhoods and equal to one
+near zero. At fixed $j$ the second test may be
+replaced by its positive Haar integral in the
+average with the first test and the two endpoint
+indicators, up to an error tending to zero.
+This follows by uniform trigonometric approximation
+of both tests and the preceding Fourier cancellation.
+The lower bound for the first group proves the
+theorem.
+\end{proof}
+% 2026-12-30. Finite families and arbitrary switching.
+\section{Labels chosen from families of classes}
+
+Here is a formulation allowing the dilations to
+permute the classes. Consider countably many
+measurable lists
+\[
+     \theta_{i,1}(y),\ldots,\theta_{i,n_i}(y)\in L,
+                       \qquad 1\le n_i<\infty .
+\]
+In each list the classes modulo $E_1$ are distinct
+almost surely. Suppose that for every $i,d$, almost
+surely
+\begin{equation}\label{eq:lfpermutation}
+ \{d\theta_{i,a}(S_d y)+E_1:1\le a\le n_i\}
+       =\{\theta_{i,a}(y)+E_1:1\le a\le n_i\}.
+\end{equation}
+
+\begin{corollary}\label{cor:lffinite}
+The return of Theorem~\ref{thm:lfmain} holds whenever
+each coordinate of $\xi(y)$ belongs modulo $E_1$
+to one of the listed classes almost surely. The
+choice of list and of class may depend measurably
+on the point, with no bound on the sizes of the lists.
+The conclusion also holds for labels in the rational
+span of the listed classes modulo $E_1$.
+\end{corollary}
+
+\begin{proof}
+On a positive subevent of $C$ fix, by countability,
+the finitely many indices and rational coefficients
+needed to express all coordinates. On a further
+probability-preserving extension put an independent
+uniform ordering on each of the finitely many lists
+used. Transport the ordering by \eqref{eq:lfpermutation}.
+The bijections are measurable by the Borel class
+test and obey the composition law by uniqueness.
+The representative in each fixed position in an
+ordered list now satisfies \eqref{eq:lflaw}.
+Requiring that the orderings are the original ones
+at the given point still leaves an event of positive
+probability. Apply Theorem~\ref{thm:lfmain} to the
+fixed combinations of the ordered lists and this
+smaller event. When both endpoints are in it the
+true labels differ from these combinations by
+local corrections. Extend each correction by zero
+off the event. Their contribution to $W$ tends
+to zero in probability in the successive limits
+by \hs, Theorem 4.3, and invariance of each endpoint
+law. Shrink the target before restoring them.
+\end{proof}
+
+In particular if the spectral hypothesis of \di,
+Theorem 7.1, holds with translation spectrum carried
+on the indicated countable union of classes on
+almost every fibre, the diagonal return follows.
+Take the countable group generated by the list
+entries, and apply the corollary to each finite
+tuple on the required extension. No finite
+permutation model for the whole group is needed.
+% Verification worker. 30 December 2026, 17:50 UTC.
+% Append to local-dilation.tex. Retain the conventions of Sections 1--5.
+\section{Simultaneous power laws for the same sum phase}
+\label{sec:lfpowers}
+
+Keep the slope $u=(m-n)/(m+n)$ and the action on $Y$.
+Fix a finite set $J$ of distinct nonzero integers. For
+$s\in J$ suppose that $\xi^s:Y\to L^{k_s}$ satisfies
+\begin{equation}\label{eq:lfpowers}
+           \xi^s_d=d^s\xi^s+\pi(C^s_d),
+             \qquad C^s_d:Y\to\loc^{k_s},\quad d\in D .
+\end{equation}
+
+\begin{theorem}\label{thm:lfpowers}
+The conclusion of Theorem~\ref{thm:lfmain} holds for
+the concatenated label $\xi=(\xi^s)_{s\in J}$. Thus
+all $u(\xi^s_m+\xi^s_n)$ return simultaneously on
+the same grids, with both endpoints in the prescribed
+event on any probability-preserving extension.
+\end{theorem}
+
+We use the stable factor $\mathcal F$ of Section 4.
+For $s\in J$ set $\partial_d^s b=b\circ S_d-d^s b$.
+Two observations extend Sections 2 and 3 to these
+operators.
+
+\begin{lemma}\label{lem:lfhomogeneous}
+On any probability-preserving $D$-system let
+$Z_s\in L$ satisfy $Z_s\circ S_d=d^sZ_s$.
+For $q_s\in\Q\setminus\{0\}$ one has
+\begin{equation}\label{eq:lfhomogeneous}
+   \E e\left(\sum_{s\in J}Z_s(q_s)\right)
+        =\Pr\{Z_s=0\text{ for all }s\in J\}.
+\end{equation}
+This also holds conditionally on any tuple of
+$\mathcal F$ points with simultaneous action and
+the prescribed individual marginals. In particular
+on an ergodic system the $Z_s$ which do not vanish
+almost surely have joint Haar law.
+\end{lemma}
+
+\begin{proof}
+First fix $s$ and $q\ne0$. The distribution of $Z_s(q)$
+is invariant by each integer multiplier $a^{|s|}$,
+$a\ge1$. Thus it has no mass on nonzero torsion
+points, since every torsion point is killed by such a
+multiplier. The event $Z_s(q)=0$ forces $Z_s=0$ almost
+surely, since all other evaluations are then torsion.
+Averaging the multiplier and applying Weyl's polynomial
+equidistribution theorem at each irrational value gives
+$\E e(Z_s(q))=\Pr(Z_s=0)$. By Fourier uniqueness its
+law in $L$ off zero is a multiple of Haar probability.
+
+The subgroup $E_1$ has Haar measure zero. For instance,
+take a real coordinate in $[0,1)$ and independent Haar
+finite coordinates in $\whZ$ for a Haar character.
+After any rational change of representative infinitely
+many finite coordinates fail divisibility by $p$ with
+divergent reciprocal sum almost surely, by finiteness
+of the expected reciprocal sum of the divisible primes.
+There are only countably many such changes.
+Average the left side of \eqref{eq:lfhomogeneous}
+after acting by $m/n$ with $m,n$ independently
+uniform on $[N]$. Outside simultaneous zero, almost
+surely some $q_sZ_s$ lies outside $E_1$, hence outside
+$E_{|s|}$ of \hs. The Laurent estimate of \hs,
+Theorem 1.1 gives pointwise cancellation there. This
+proves \eqref{eq:lfhomogeneous} by bounded convergence.
+On an ergodic system apply it to every sublist to
+get the joint Haar assertion by Fourier uniqueness.
+
+For the conditional identity use the proof of \wds,
+Lemma 6.2 with
+\[
+       v_d=\one_{\{\exists s:Z_s\ne0\}}\,
+                  e\left(\sum_s Z_s(d^s q_s)\right).
+\]
+The family is orthogonal by \eqref{eq:lfhomogeneous},
+since $d^s-d'{}^s\ne0$ for every $s$ if $d\ne d'$.
+At the initial stage translate a pairing by a fresh
+grid ratio. Products of pretentious tests change by a
+vanishing amount in mean, and averaging $v_d$ gives
+zero in the limit by orthogonality and the bound
+$1/|I_{N,j}|$ on each ratio probability. The result
+for every choice of nonzero frequencies again gives
+orthogonality conditionally on the old tuple.
+At a successor translate the individual kernel images,
+replace the translated kernels by the original ones
+by their mean square rigidity, and apply conditional
+Bessel as in that lemma. This preserves conditional
+orthogonality at the next stage by the same frequency
+difference argument. At limits use martingale convergence.
+\end{proof}
+% Verification worker. 30 December 2026, 17:50 UTC.
+\subsection*{A test at a fixed depth}
+
+Put $\epsilon_s=1$ except that $\epsilon_1=-1$.
+Write $\lambda=m/(m+n)$ at the actual samples and
+$\lambda=U/(U+V)$ in the fixed-$j$ limit. Use
+$\lambda_s=\lambda+(\epsilon_s-1)/2$ and put
+\[
+ H^s=\lambda_s\xi^s_m+(\lambda_s-\epsilon_s)\xi^s_n,
+ \qquad W^s=u(\xi^s_m+\xi^s_n)
+            =2H^s-\epsilon_s(\xi^s_m-\xi^s_n).
+\]
+In particular $H^1=(m\xi^1_n-n\xi^1_m)/(m+n)$.
+The reversal cancels the homogeneous term at weight
+one, just as the original orientation does at weight
+minus one.
+
+Assume $Y$ ergodic. For rows $q_s\in\Q^{k_s}$
+write $\eta_s=q_s\xi^s$, $H_s=q_sH^s$, and
+$D^s_d=q_sC^s_d$. Omit rows which are zero.
+
+\begin{proposition}\label{prop:lfpowerinverse}
+Suppose for a fixed $j$ and bounded $f,g$ that
+\begin{equation}\label{eq:lfpowertest}
+ \limsup_{N\to\infty}\left|
+  \E_{m,n\in I_{N,j}}\int f\circ S_m\, g\circ S_n\,
+             e\left(\sum_s H_s(1)\right)\,d\mu\right|>0.
+\end{equation}
+Then for each $s$ there is a measurable $b_s:Y\to\loc$
+such that $D^s_d-\partial^s_d b_s$ is
+$\mathcal F$-measurable for every $d$.
+\end{proposition}
+
+\begin{proof}
+Take the joining and duplication of
+Theorem~\ref{thm:lfinverse} for all the $H_s$
+at once. With $X=Y\times_{\mathcal F}Y$ ergodic and
+independent of $U,V$, the differences $Z_s=H_s-H'_s$
+on the duplicated joining satisfy
+\[
+ \partial^s_d Z_s=\pi\big(\lambda_s K^s_d\big),
+        \qquad K^s_d(x,x')=D^s_d(x)-D^s_d(x').
+\]
+Here $\lambda_1$ has the law of $-\lambda$ by exchange
+of the independent samples, so the same prime truncation
+applies. By the conditional square in Section 4,
+\[
+ \E\left[f(x)\overline{f(x')}\,
+              e\left(\sum_s Z_s(1)\right)\right]>0 .
+\]
+Fix a multiplier $\lambda$ in a set of positive
+probability where the displayed Fourier test of the
+conditional law over $X$ is nonzero on a set of positive
+measure. For two independent draws from this law at the
+same point of $X$, the differences obey the homogeneous
+laws. The mean squared modulus of its Fourier test is
+the probability of equality of the entire two draws,
+by Lemma~\ref{lem:lfhomogeneous}. Thus the joint law
+has atoms on a positive set of points of $X$.
+
+As in Proposition~\ref{prop:lfatom}, averaging a finite
+nonempty equivariant list of heavy atoms gives a transfer
+in $L$ for each $\pi(\lambda_sK^s_d)$ with boundary
+$\partial^s_d$. Apply its multiplier argument separately
+to each $s$. In detail, the kernel in
+Lemma~\ref{lem:lfcharacters} with this boundary is
+discrete by the individual Haar law in
+Lemma~\ref{lem:lfhomogeneous}, and all subsequent
+steps there use only rational linearity. For
+$\lambda_1$ absorb the minus sign. Lemma~\ref{lem:lfparameter}
+then gives a transfer in the product of the fields,
+unique by contraction at each place using a suitable
+$d^s$. Varying the valuation list as in
+Proposition~\ref{prop:lfatom} puts that unique transfer
+in $\loc$. It is a difference $b_s(x)-b_s(x')$ by
+contraction on the relative triple. The last step of
+Theorem~\ref{thm:lfinverse} proves the claim.
+\end{proof}
+% Verification worker. 30 December 2026, 17:51 UTC.
+\subsection*{A second cancellation for higher weights}
+
+\begin{lemma}\label{lem:lfpowercurve}
+Suppose already that $D^s_d$ is $\mathcal F$-measurable
+for all $s,d$. If \eqref{eq:lfpowertest} holds then
+$\eta_s$ is $\mathcal F$-measurable for every $|s|>1$.
+\end{lemma}
+
+\begin{proof}
+On $X=Y\times_{\mathcal F}Y$ put
+$Z_s(x,x')=\eta_s(x)-\eta_s(x')$. These variables
+are homogeneous, so after dropping the ones that
+vanish they have joint Haar law by
+Lemma~\ref{lem:lfhomogeneous}. If the claim fails,
+some $|s|>1$ remains. Conditional Cauchy--Schwarz
+bounds the square of the modulus in
+\eqref{eq:lfpowertest}, before the limit, by the
+mean squared norm of the conditional expectation
+of the integrand given $\mathcal F$. Expanding on
+$X$ and translating by $S_{1/m}$, this is
+\begin{equation}\label{eq:lfpowercorrelation}
+ \E_{t}\int_X F\,G\circ S_t\,
+                     e\left(\sum_s Z_s(P_s(t))\right),\qquad
+ P_s(t)=\frac{1-t^{s+1}}{1+t}\ (s\ne1),\qquad P_1(t)=0 ,
+\end{equation}
+where $F=f\otimes\overline f$, $G=g\otimes\overline g$
+and $t=n/m$ has the indicated grid law.
+
+Here is the conjugation argument for this rational
+curve, following \hs, Lemma 4.1. On the remaining
+coordinates put $\rho_t=\operatorname{diag}(t^s)$.
+Take the unitary representation
+\[
+ U_{(v,t)}h=e\left(\sum_s Z_s(v_s)\right)h\circ S_t,
+     \qquad (v,t)(w,r)=(v+\rho_t w,tr)
+\]
+on $L^2(X)$ and write $\omega_t=(P(t),t)$.
+For any bounded unit vector $h$ put
+$A_N=\E_{t\sim N}U_{\omega_t}^*h$, with the same
+fixed grid depth. For independent earlier ratios
+$r,r'$ at scale $M$, Jensen gives
+\[
+ \begin{split}
+ |\langle A_M,A_N\rangle|^2
+   &\le \E_{t\sim N}\left\|\E_{r\sim M}
+                    U_{\omega_r}U_{\omega_t}^*h\right\|^2\\
+   &=\E_{r,r'\sim M}\E_{t\sim N}
+       \langle U_{\omega_t\omega_{r'}^{-1}
+                         \omega_r\omega_t^{-1}}h,h\rangle .
+ \end{split}
+\]
+If $r\ne r'$, put $(A,R)=\omega_{r'}^{-1}\omega_r$.
+The conjugate is
+\[
+            \big((I-\rho_R)P(t)+\rho_t A,R\big).
+\]
+Its translation vector has a nonconstant rational
+entry. Indeed for the surviving $|s|>1$ we have
+$R^s\ne1$ and $P_s(t)$ is outside the span of
+$1,t^s$, by comparing the four distinct exponents
+$0,1,s,s+1$ after multiplication by $1+t$.
+Consequently the vector takes any fixed value
+at boundedly many $t$. Distinct vectors yield
+orthogonal characters on $X$ by the joint Haar
+law. The inner mean is therefore $o_{N\to\infty}(1)$
+by Cauchy--Schwarz against the fixed bounded
+function $(h\circ S_R)\overline h$, since every ratio
+has probability at most $1/|I_{N,j}|$.
+
+Along any weakly convergent subsequence of the $A_N$,
+send $N$ to infinity first and then $M$ along the same
+subsequence. The diagonal $r=r'$ has probability at
+most $1/|I_{M,j}|$, so every such weak limit is zero.
+Taking $h$ proportional to $\overline F$ proves
+vanishing of \eqref{eq:lfpowercorrelation}, the desired
+contradiction.
+\end{proof}
+% Verification worker. 30 December 2026, 17:51 UTC.
+\subsection*{Proof of the simultaneous return}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lfpowers}]
+Absorb the extension and reduce to ergodic $Y$ as in
+Section 5. For each $s$ let $V_s\subseteq\Q^{k_s}$
+consist of rows $q$ for which the conclusion of
+Proposition~\ref{prop:lfpowerinverse} holds for
+$qC^s_d$. For $s=\pm1$ put $B_s=V_s$. For $|s|>1$
+put
+\[
+ B_s=\{q:\ q\xi^s-\pi(b)
+         \text{ is }\mathcal F\text{-measurable for some }
+                           b:Y\to\loc\}.
+\]
+Then $B_s\subseteq V_s$ by the Borel inverse on
+$E_1$, and both are rational subspaces. As in Section 5
+choose rational bases respecting these flags. In each
+coordinate belonging to $V_s$ make the local correction
+in its definition, using that for $B_s$ where applicable.
+These changes leave the subspaces unchanged in the
+corresponding coordinates. Their contribution to $W$
+tends to zero in grid probability by \hs, Theorem 4.3,
+so we work with the corrected labels.
+
+For fixed $j$, every Fourier coefficient of $H$
+outside $\bigoplus_s B_s$ with any two bounded endpoint
+tests tends to zero. For frequencies outside
+$\bigoplus_s V_s$ this follows from
+Proposition~\ref{prop:lfpowerinverse}. For the others
+use Lemma~\ref{lem:lfpowercurve}, since all their
+error terms are now $\mathcal F$-measurable.
+As in Section 5 this permits replacing all discarded
+coordinates of $W$ by independent Haar variables in
+the return test. It suffices to prove return for the
+retained coordinates.
+
+In those coordinates each actual $H^s$ is
+$\mathcal F$-measurable. For $|s|>1$ this follows
+directly from measurability of the labels. For
+$s=\pm1$ the homogeneous contribution cancels
+and only the errors remain. In any successive
+grid limit write $x,y$ for the endpoints and $a,b$
+for their $\mathcal F$ points. The endpoints have
+the relatively independent law over $\PPt$.
+As in \wds, Section 6, the conditional law of $H$
+given $x,y$ depends only on $a,b$. Indeed the stable
+factor kills the averaged squared conditional
+norm of $f\circ S_m\,g\circ S_n$ given $\mathcal F$
+if one input is orthogonal to it. This follows by
+expansion on $X$, where $f\otimes\overline f$ is
+orthogonal to the pretentious spectrum if
+$f\perp\mathcal F$. Pairing with the bounded
+$\mathcal F$-measurable sample test of $H$ gives
+the assertion.
+
+Write $\nu_{ab}$ for this conditional law. It is
+reflected on interchanging $a,b$, and its covariance
+under $S_d$ acts on each block by
+\[
+          h^s\longmapsto
+             d^s h^s+\frac{\epsilon_s}{2}
+                   \pi\big(C^s_d(a)-C^s_d(b)\big).
+\]
+Indeed the omitted term is $u/2$ times the sum of
+the two local errors, which vanishes in grid
+probability. For three independent $\mathcal F$
+points $a,b,c$ over their common $\PPt$ point take
+conditionally independent edge labels of laws
+$\nu_{ab},\nu_{bc},\nu_{ca}$. Every block sum around
+the triangle is homogeneous of weight $s$ by the
+displayed covariance. Applying
+Lemma~\ref{lem:lfhomogeneous} conditionally to its
+nonzero frequency rows gives
+\[
+       \widehat\nu_{ab}(q)\widehat\nu_{bc}(q)
+                             \widehat\nu_{ca}(q)\ge0
+                  \qquad\text{almost surely}
+\]
+for every frequency $q$.
+
+The triangle argument of \wds, Section 6 now applies.
+For clarity, take a nonnegative continuous test near
+zero in the retained $H$ coordinates with nonnegative
+summable Fourier coefficients and positive constant
+term. Restrict the prescribed event to a positive
+subevent where the retained labels lie in one small
+ball. Start with a positive set of $\mathcal F$
+points where this subevent has conditional probability
+bounded below. For one frequency at a time restrict
+this set to a positive subset on whose relative square
+the Fourier coefficient has nonnegative real part.
+If it does not vanish there, choose neighbours of a
+common anchor in each fibre with the coefficient to
+the anchor nonzero in a common arc of length less
+than $\pi/2$. The triangle inequality above and
+reflection give the desired sign. Positive total
+mass and the almost sure identities hold for a choice
+of anchors by Fubini, as in \wds. Use a finite list
+with tail below half the constant term. The conditional
+mean of the test is then positive on this smaller
+relative square, which gives a positive integral
+with both endpoint indicators. The identity for $W^s$
+gives the required return by choosing both supports
+sufficiently small. A vanishing successive lower
+limit would give an extracted joining with zero
+integral, a contradiction. Restore the local
+corrections after shrinking the target.
+\end{proof}
+
+The argument of Corollary~\ref{cor:lffinite} extends
+unchanged to a countable collection of finite lists,
+each with its own nonzero weight $s$ in place of
+$-1$. Use the bijection of classes given by
+$d^{-s}\theta_{i,a}(S_d y)$ modulo $E_1$, order the
+finitely many needed lists, and apply the theorem to
+the concatenated entries before taking the fixed
+rational combinations.
+\end{document}

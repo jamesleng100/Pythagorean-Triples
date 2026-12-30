@@ -1,0 +1,107 @@
+% Simplification worker, 2026-12-30 17:50 UTC.
+\begin{theorem}\label{thm:gridfull}
+Let $\ell\ge3$ and $j\to\infty$ in this section.
+Given $\tau>0$ and arbitrary one-bounded labels, there
+are integers $A,h$ and functions
+\[
+          v_{a,d}(m),\qquad
+          b_{i,p,a}(t)\quad(1\le i\le\ell,\ 1\le a\le h)
+\]
+with the integers, absolute values and vector norms
+bounded in terms of $\ell,\tau$ only. Put
+\[
+   d=d(\mathbf p)=\sum_i\lfloor A j\log p_i\rfloor
+                            -\lfloor A j\log X_0\rfloor
+                         \quad(-\ell\le d\le A+1).
+\]
+Then for every $|f|\le1$,
+\begin{equation}\label{eq:gridfull}
+ \E_{\mathbf p,\mathbf t}
+ \left\|
+    \E_m\left(f\bigotimes_i\phi_{i,p_i}
+                   \,\middle|\,(T_{p_i})_i=\mathbf t\right)
+       -\sum_{a=1}^h\E_m(f v_{a,d})
+                     \bigotimes_i b_{i,p_i,a}(t_i)
+ \right\|^2\le\tau^2 .
+\end{equation}
+In fact the functions $v_{a,d}$ can be taken
+independent of $d$ after increasing the number of
+summands. Thus there is a bounded tensor approximation
+with no joint prime parameter. The coefficients can
+be complex and need not be conditional means from a
+partition, which distinguishes the conclusion from
+the false extension of Proposition~\ref{prop:gridshell}.
+\end{theorem}
+
+\begin{proof}
+Use Proposition~\ref{prop:gridbins} with accuracy
+$\tau/3$. Regard each of the resulting row labels
+\[
+   \widetilde\phi_{i,p}(m)
+       =\big(b_{i,p,\mathcal R_{k(p)}(m)}(t)\big)_{t\bmod p}
+\]
+as one vector with the normalized $L^2$ norm on the
+residues. The right-hand tensor in that proposition
+is now an unconditional row mean. Its squared norm
+in the new tensor space is the average of the original
+squared norms over $\mathbf t$.
+
+Use Theorem~\ref{thm:gridlog} with $C=\varnothing$
+and accuracy $\tau/3$ on these vectors. This gives
+the integer $A$ in the statement. The coefficients
+in \eqref{eq:gridlogpredict} are bounded even at each
+individual residue, since the initial vectors have
+this property and each energy step at most doubles
+any such pointwise bound. Transfer the character
+from the first label to the others as in Section 14,
+using $R=1$. For a fixed predictor summand $a$, the
+remaining labels are
+\[
+        \Psi_{i,p}(m)=
+          \widetilde\phi_{i,p}(m)
+                       e(-\lfloor A j\log p\rfloor\theta_a(m)),
+                       \qquad i>1,
+\]
+and the multiplier is
+$f z_a e((\lfloor A j\log X_0\rfloor+d)\theta_a)$.
+
+For independent harmonic prime laws a bounded partition
+of rows approximates the unconditional tensor means
+for the $\Psi_{i,p}$, with every one-bounded multiplier,
+by the corresponding products of the cell means.
+Indeed apply Theorem~\ref{thm:gridlabels} with first
+residues to the $\ell-1$ labels using a normalized
+direct sum. Restrict to distinct tuples with product
+at most $2X_0 N^{-1/(2\ell)}$, which have the required
+power margin and include the entire marginal in question.
+Average out the newly introduced residues by Jensen
+and residue counting. The resulting vectors are uniform
+averages of conditional cell means, or equivalently
+ordinary cell means up to arbitrarily small mean-square
+error by \eqref{eq:gridls} on each cell indicator.
+Every resulting vector is bounded by one at each
+original residue.
+
+The marginal on positions $2,\ldots,\ell$ is dominated
+by these independent harmonic laws up to a fixed
+factor. Apply the approximation for each of the bounded
+number of predictor summands and possible $d$ separately,
+taking the individual accuracies sufficiently small to
+keep the last total error below $\tau/3$ in root mean
+square. Incorporate the cell into the summand index,
+multiplying the corresponding row multiplier by its
+indicator. This gives exactly \eqref{eq:gridfull}.
+
+Finally take an integer $J_*>A+\ell+1$. On the support
+of the tuple law one has
+\[
+   \one_{d=d_0}
+   =\frac1{J_*}\sum_{b=0}^{J_*-1}
+       e\left(-\frac{b(\lfloor A j\log X_0\rfloor+d_0)}{J_*}\right)
+       \prod_i e\left(\frac{b\lfloor A j\log p_i\rfloor}{J_*}\right).
+\]
+Multiply the summands indexed by $d_0$ by this expression
+and absorb each local character in its individual vector.
+This removes the joint parameter as claimed.
+\end{proof}
+\end{document}

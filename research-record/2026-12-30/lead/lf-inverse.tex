@@ -1,0 +1,137 @@
+% 2026-12-30. A nonzero conditional test forces descent.
+\section{Duplicating one endpoint}
+
+Write $\PPt$ for the pretentious spectral factor
+of \wds, Section 2. Recall the construction of
+$\mathcal F$ there in Section 6. Starting with
+$\PPt$, for a factor $\BB$ adjoin the images
+\[
+        x\longmapsto\int K(x,x')h(x')\,d\mu_{\BB(x)}(x')
+\]
+for bounded $h$ and bounded kernels $K$ in the
+pretentious spectral subspace of the simultaneous
+action on $Y\times_{\BB}Y$. Here $\mu_a$ denotes the
+conditional law over the factor point $a$. Take
+joins at limits and stop at the stable factor
+$\mathcal F$, reached at a countable ordinal by
+separability. We use no extra entropy steps.
+
+If $Y$ is ergodic then $X=Y\times_{\mathcal F}Y$
+is ergodic for the simultaneous action. Indeed any
+invariant indicator $K$ on this square is one of
+the allowed kernels. By stability every image
+above is $\mathcal F$-measurable. Testing against
+a countable generating family of $h$ shows that
+for almost every $a$ the rows of $K$ agree
+$\mu_a$-almost everywhere. Applying the argument to
+the transpose, $K$ depends only on $a$, hence is
+constant by ergodicity.
+
+\begin{theorem}\label{thm:lfinverse}
+Suppose $Y$ is ergodic, $k=1$ and \eqref{eq:lflaw}
+holds. Write $C_d:Y\to\loc$ for the unique lifts
+$\pi(C_d)=\partial_d\xi$. Suppose for some fixed $j$,
+some $q\in\Q\setminus\{0\}$ and bounded $f,g$ that
+\[
+ \limsup_{N\to\infty}\left|
+   \E_{m,n\in I_{N,j}}\int f(S_m y)g(S_n y)
+                            e(H_\xi(y)(q))\,d\mu(y)
+                           \right|>0 .
+\]
+Then there exists a measurable $b:Y\to\loc$ such
+that $C_d-\partial_d b$ is $\mathcal F$-measurable
+for every $d$.
+\end{theorem}
+
+\begin{proof}
+Take a subsequential joining of
+\[
+            U_m,\ U_n,\ S_m y,\ S_n y,\ H_\xi(y)
+\]
+on which the displayed pairing is nonzero. Denote
+these coordinates in the limit by $U,V,x,y',H$.
+Record the simultaneous translates by all $S_d$,
+fixing $U,V$. As in \wds, use a countable compact
+model containing all the specified tests, a
+generating family for $\mathcal F$, and compactified
+coordinates of the lifts. Each endpoint has its
+original law independently of $(U,V)$, so bounded
+measurable tests at that point can be approximated
+in $L^1$ by continuous tests uniformly in $N$.
+
+With $\lambda=U/(U+V)$ one has
+\begin{equation}\label{eq:lfpair}
+          H\circ S_d=d^{-1}H+
+                    \pi\big(\lambda C_d(x)-(1-\lambda)C_d(y')\big).
+\end{equation}
+The identity holds before taking limits with
+$m/(m+n)$ as multiplier. At each fixed evaluation
+one can truncate the primes uniformly with an error
+in probability tending to zero. For detail, condition
+on either individual endpoint's lift, independent
+of the sampled integers. Beyond the primes in the
+evaluation denominator and those of nonintegrality,
+one need exclude $p\mid m+n$ at the exceptional
+primes where the lift is outside $p\Z_p$, and
+$p^2\mid m+n$ elsewhere. For any positive integer
+$l$, the probability $l\mid m+n$ is $O_j(1/l)$
+by counting nonzero multiples. Thus the tail
+probability tends to zero for each lift and then
+in mean by dominated convergence. The truncated
+expressions pass to the limit by continuity off
+zero denominators. The limiting prime sums are
+legitimate by Lemma~\ref{lem:lfparameter}.
+
+Write $a=\mathcal F(x)$. The conditional law of
+$x$ given $U,V,y',a$ is $\mu_a$. Indeed a bounded
+test $h$ at $x$ with zero conditional mean on
+$\mathcal F$ retains that property when multiplied
+by a bounded function of $a$. For each continuous
+weight $w$ we have
+\[
+           \big\|\E_{m\in I_{N,j}}
+                    w(U_m)\, h\circ S_m\big\|_2\longrightarrow0
+\]
+by \wds, Section 2, since $\PPt\subseteq\mathcal F$.
+The same proof applies on the fixed interval and
+progression by approximation by step functions and
+residue classes. Use Cauchy--Schwarz against the
+$n$ average, testing by products in $U,V,y',a$.
+This proves the assertion.
+
+Duplicate the entire joining conditionally independently
+over $U,V,y',a$, with new coordinates $x',H'$.
+Now $(x,x')$ has the law of $X=Y\times_{\mathcal F}Y$
+independently of $U,V$, as $a$ has its original
+marginal independently of $U,V$. By \eqref{eq:lfpair}
+the variable $Z=H-H'$ satisfies
+\[
+     \partial_d Z=\pi\big(\lambda(C_d(x)-C_d(x'))\big).
+\]
+It does not have Haar law conditionally on
+$\lambda,x,x'$. Indeed
+\[
+ \E\big[f(x)\overline{f(x')} e(Z(q))\big]
+     =\E\left|\E\big(f(x)e(H(q))\mid U,V,y',a\big)\right|^2>0 ,
+\]
+where positivity follows by the original pairing
+with $g(y')$. The duplication is invariant under
+the action because the conditioning data form an
+invariant factor. Apply Proposition~\ref{prop:lfatom}
+on $X$ to obtain a transfer $B(x,x')\in\loc$ for
+$C_d(x)-C_d(x')$.
+
+On the relative triple of copies of $Y$ over
+$\mathcal F$ the expression
+\[
+              B(x,x')+B(x',x'')-B(x,x'')
+\]
+has zero boundary, hence vanishes by contraction
+at each place. Thus $B(x,x')=b(x)-b(x')$ with
+$b:Y\to\loc$ measurable. For example draw $x''$
+from $\mu_a$ by an auxiliary uniform variable and
+fix a value for which the identity holds almost
+surely. The transfer equation shows that
+$C_d-\partial_d b$ agrees on two independent copies
+over $\mathcal F$, giving the result.
+\end{proof}

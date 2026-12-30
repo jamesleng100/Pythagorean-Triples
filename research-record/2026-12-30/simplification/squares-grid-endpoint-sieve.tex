@@ -1,0 +1,137 @@
+% Simplification worker, 2026-12-30 17:46 UTC.
+% Supplement to Sections 1--7 of the grid manuscript.
+\section{Prime grids with a subpower number of points}
+
+For this section take $J=1$ in Section 1 and replace
+the power margin by the following assumptions. For a
+fixed $C_0>0$ let
+\[
+ \begin{gathered}
+    S\le q\le (1+1/j)S,\qquad
+    1\le j\le(\log S)^{C_0},\qquad
+    \Pr(q)\le C_0 j(\log S)/S,\\
+    L=SH,\qquad H=S^{o(1)},\qquad
+          (\log S)^a=o(H)\quad\text{for every fixed }a .
+ \end{gathered}
+\]
+Here $q$ is prime and $S\to\infty$.
+\begin{theorem}\label{thm:gridendpoint}
+Theorems~\ref{thm:gridcut} and \ref{thm:gridcomparison}
+hold under these assumptions.
+\end{theorem}
+
+We refine each grid to a bounded number of points in
+each side with step $z=dq$ for an auxiliary prime $d$.
+At that scale the needed average over $z$ is a linear
+forms average. A sieve bound for two cubes permits
+Cauchy--Schwarz in $z$. A single use of the qualitative
+Bessel inequality for box norms will then suffice.
+
+\subsection{Two cubes with the same increments}
+
+Let $D=S^{o(1)}$ satisfy $(\log S)^a=o(D)$ for all
+fixed $a$, and take $d$ uniformly from the primes
+in $[D,2D]$ independently of $q$. Put $Z=DS$,
+$\nu(z)=Z\Pr(dq=z)$ on $\Z$, so $\nu$ is supported
+on $[Z,4Z]$ and bounded by $O(j\log S\log D)$ by
+uniqueness of the prime factors.
+For every fixed $r\ge1$ we have
+\begin{equation}\label{eq:gridtwocubes}
+ \frac1{Z^{r+2}}
+   \sum_{z,z',\mathbf t}
+     \prod_{\omega\in\{0,1\}^r}
+       \nu(z+\omega\cdot\mathbf t)\nu(z'+\omega\cdot\mathbf t)
+                  \ll_{r,C_0}1
+\end{equation}
+with unrestricted integer variables.
+
+\begin{proof}
+Write $w=z'-z$ and denote the $s=2^{r+1}$ shifts
+$\omega\cdot\mathbf t$ and $w+\omega\cdot\mathbf t$
+by $h_1,\ldots,h_s$. The variables $z,w,\mathbf t$
+range over $[-4Z,4Z]$. Equal shifts cost $o(1)$
+by the pointwise bound. Divide all variables into
+intervals of length comparable to $Z/j$ and fix one
+resulting box. For each $i$ the auxiliary prime $d_i$
+must lie in a fixed interval of length $O_r(D/j)$,
+since $S\le(z+h_i)/d_i\le(1+1/j)S$. Thus there are
+$O_r(D/(j\log D))$ possibilities by Brun--Titchmarsh.
+
+Fix $w,\mathbf t$ with distinct shifts and fix the
+$d_i$. Put $Q=\operatorname{lcm}(d_1,\ldots,d_s)$,
+$\Delta=\prod_{i<k}|h_i-h_k|$. The divisibility
+conditions prescribe at most one class of $z$ modulo
+$Q$, requiring $d_i\mid h_i-h_k$ if $d_i=d_k$.
+On this class the fraction of the original $z$ interval
+with all $(z+h_i)/d_i$ prime in the required range is
+at most
+\begin{equation}\label{eq:gridsieve}
+       \frac{O_s(1)}{Q(\log S)^s}
+                      \prod_{p\mid\Delta}(1+C_s/p).
+\end{equation}
+For clarity, on reindexing the class, exclude $s$ residues
+at each prime $2s<p\le Y=S^{1/20}$ with $p\nmid Q\Delta$.
+Every counted $z$ survives. We include the short proof
+of this upper bound. For squarefree $a\le Y$ supported
+on these primes put $g(a)=\prod_{p\mid a}s/p$ and
+$b(a)=\prod_{p\mid a}s/(p-s)$. Write $I_a$ for the
+indicator of lying in an excluded residue at each of
+its prime factors. For real weights $\lambda_1=1$
+the survivor indicator is at most
+$(\sum_a\lambda_a I_a)^2$. On the reindexed interval
+of length $T\asymp Z/(jQ)$ the resulting average is
+\[
+    \sum_l \frac1{b(l)}
+               \left(\sum_{l\mid a}\lambda_a g(a)\right)^2
+       + O\left(T^{-1}
+           \left(\sum_a|\lambda_a|s^{\#\{p:p\mid a\}}\right)^2\right).
+\]
+This follows by counting each intersection and using
+$1/g((a,a'))=\sum_{l\mid(a,a')}1/b(l)$.
+Choose $\sum_{l\mid a}\lambda_a g(a)=
+\mu(l)b(l)/\sum_u b(u)$ by divisor inversion,
+where $\mu$ is the M\"obius function.
+This gives $\lambda_1=1$ and $|\lambda_a|\le1/g(a)\le Y$.
+Since $s^{\#\{p:p\mid a\}}\le a$, the error is
+$O(Y^6/T)$. The main term is $1/\sum_u b(u)$.
+For a small fixed $\kappa=\kappa(s)>0$, at least half
+the mass of the unrestricted Euler product
+$\prod_{p\le Y^\kappa}(1+b(p))$ over the allowed primes
+is on $u\le Y$. Indeed its normalized mean of $\log u$
+is $\sum_{p\le Y^\kappa} g(p)\log p\le \frac12\log Y$
+by Mertens' estimate. The product is bounded below by
+a constant times $(\log S)^s\prod_{p\mid\Delta}
+(1+C_s/p)^{-1}$, since $Q$ has at most $s$ prime
+divisors. This proves \eqref{eq:gridsieve}.
+
+On our box of $w,\mathbf t$ the singular product in
+\eqref{eq:gridsieve} has bounded second moment, omitting
+zero differences. By H\"older it suffices to average
+$\prod_{p\mid n}(1+C'_s/p)$ where $n$ is one
+difference. Fix all variables except one with coefficient
+$\pm1$. Expanding into squarefree divisors $a\ll_r Z$
+gives a bound by a constant times
+\[
+       \sum_{a\ll_r Z}\frac{(C'_s)^{\#\{p:p\mid a\}}}{a}
+                    \left(\frac1a+\frac jZ\right)=O_s(1),
+\]
+by the convergent Euler product for the first term
+and Mertens' estimate for the second. If two $d_i$
+coincide, requiring their common prime to divide
+$h_i-h_k$ gains $O(D^{-1/2})$ by Cauchy--Schwarz.
+
+For a pattern of $b$ distinct primes among the $d_i$,
+one has $Q\ge D^b$. Thus its contribution on the box
+is at most a constant times
+\[
+ (j\log S\log D)^s
+     \left(\frac D{j\log D}\right)^b
+       \frac{1}{D^b(\log S)^s}
+    \begin{cases}
+        1& b=s,\\
+        D^{-1/2}& b<s .
+    \end{cases}
+\]
+This is bounded uniformly. Averaging the bounds over
+the boxes proves \eqref{eq:gridtwocubes}.
+\end{proof}

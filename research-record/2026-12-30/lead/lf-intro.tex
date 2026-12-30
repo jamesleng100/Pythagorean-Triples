@@ -1,0 +1,114 @@
+% 2026-12-30. A return theorem for dilation laws modulo local characters.
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype}
+\usepackage{enumitem,xcolor,hyperref}
+\definecolor{deepblue}{HTML}{184975}
+\hypersetup{colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+ pdftitle={A return theorem for dilation laws modulo local characters}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\one}{\mathbf1}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\PP}{\mathscr P}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\hs}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/e931a29c5871e5674fba208b291543d3196561d8/hyperbola.pdf}{[H]}}
+\newcommand{\du}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/6269ed23929669fd84ec47013c65dbc95c8e8e8b/two-scalings.pdf}{[D]}}
+\newcommand{\A}{\mathbb A}
+\newcommand{\whZ}{\widehat{\Z}}
+\newcommand{\loc}{\mathcal E}
+\newcommand{\obs}{\mathcal O}
+\newcommand{\pc}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/6269ed23929669fd84ec47013c65dbc95c8e8e8b/prime-coordinates.pdf}{[P]}}
+\newcommand{\cl}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/7806fccebaeaceb9a74ccc23cc24acbe51797a85/local-slope-laws.pdf}{[C]}}
+\newcommand{\di}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/7806fccebaeaceb9a74ccc23cc24acbe51797a85/diagonal-returns.pdf}{[R]}}
+\newcommand{\grid}{\mathcal W}
+\newcommand{\PPt}{\mathcal P}
+\newcommand{\wds}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/73377ae480a642efff1fb510fff3ae99f21feedc/weighted-displacements.pdf}{[W]}}
+\title{A return theorem for dilation laws modulo local characters}
+\author{Research draft prepared with OpenAI Codex}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider a label taking values in the dual of the
+rationals and transforming by reciprocal dilation
+up to a local error. We prove simultaneous return
+of two endpoints and their sum phase at small
+rational slopes. There is no assumption on the factor
+supporting the error. In a limiting joining at a
+fixed progression depth, nonvanishing forces a
+local change of coordinates placing the error on
+a tower of relative factors. The proof duplicates
+one endpoint and uses the conditional atoms of an
+affine law with a random multiplier. Varying the
+multiplier gives an adelic transfer. Its uniqueness
+gives the required summability over primes.
+\end{abstract}
+
+\section{The dilation law}
+
+Use $D=\Q_{>0}^\times$, $L=\operatorname{Hom}(\Q,\mathbb T)$
+with the topology of pointwise convergence, and
+$(d\xi)(q)=\xi(dq)$, $e(t)=\exp(2\pi i t)$. For
+the adeles $\A$ put
+\[
+ \pi(C)(q)=qC_\infty+\sum_p\{q C_p\}_p\bmod1,\qquad
+ \loc=\{C\in\A:\sum_{p:\ C_p\notin p\Z_p}1/p<\infty\},
+              \qquad E_1=\pi(\loc).
+\]
+The restriction of $\pi$ to $\loc$ is injective
+and has a Borel inverse on its image. We use the
+estimates in \hs\ for this class of characters.
+
+Let $Y$ be a standard probability space with a
+measure-preserving action $S$ of $D$ and a measurable
+$\xi:Y\to L^k$. Write $\xi_d=\xi\circ S_d$ and take
+$m,n$ independently uniform in
+$I_{N,j}=[N,(1+1/j)N]\cap(1+j!\Z)$. Set
+\[
+       H_\xi=\frac{m\xi_m-n\xi_n}{m+n},\qquad
+       W_\xi=\frac{m-n}{m+n}(\xi_m+\xi_n)
+                          =2H_\xi-\xi_m+\xi_n.
+\]
+
+\begin{theorem}\label{thm:lfmain}
+Suppose that
+\begin{equation}\label{eq:lflaw}
+         \xi_d-d^{-1}\xi\in E_1^k
+                       \quad\text{almost surely for every } d\in D.
+\end{equation}
+On any probability-preserving extension take an
+event $C$ of positive probability and a neighbourhood
+$O$ of zero in $L^k$. Then
+\[
+     \liminf_{j\to\infty}\liminf_{N\to\infty}
+        \Pr\{S_m y,S_n y\in C,\ W_\xi\in O\}>0 .
+\]
+\end{theorem}
+
+In particular the hypothesis on a limiting law in
+\wds, Theorem 1.1 can be weakened to its consequence
+\eqref{eq:lflaw} from \cl, Theorem 1.1(ii). In
+the setting of \di, Theorem 7.1, one may use any
+countable label group satisfying \eqref{eq:lflaw}
+to obtain the diagonal return. The law is a
+restriction on the class of each individual label,
+stronger than permutation of a countable family
+of classes. We do not assume the errors are
+measurable on any particular factor of $Y$.
+
+The main inverse statement is Theorem~\ref{thm:lfinverse}.
+It applies at every fixed $j$, before passing
+to small slopes. In the last step we use the return
+on the tower of \wds, Theorem 6.1.

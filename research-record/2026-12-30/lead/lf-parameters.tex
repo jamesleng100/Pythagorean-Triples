@@ -1,0 +1,133 @@
+% 2026-12-30. The actual multiplier is not generally an adele.
+\section{The distribution of the multiplier}
+
+Fix $j$. Take $U,V$ independent with the limiting
+law of $U_m=(m/N,(m)_p)$ for uniform $m\in I_{N,j}$.
+This is normalized Lebesgue measure on $[1,1+1/j]$
+times Haar probability on $1+j!\widehat{\Z}$.
+Consider the componentwise quotient
+\[
+                \lambda=\frac{U}{U+V}.
+\]
+All its coordinates are defined almost surely.
+For a prime $p$ put
+\[
+      r_p=\max(0,-v_p(\lambda_p)),\qquad
+      t_\infty=1,\quad t_p=p^{-r_p}.
+\]
+In general $\lambda$ and $t$ do not belong to $\A$.
+
+\begin{lemma}\label{lem:lfparameter}
+For every $R\in\loc$, $tR$ and $\lambda R$ are in
+$\loc$ almost surely. Conditionally on $r=(r_p)_p$
+the law of $\lambda/t$ is absolutely continuous
+with respect to Haar measure on $\A$ almost surely.
+Conversely for a fixed element $B$ of the full product
+of the local fields, if $tB\in\A$ with positive
+probability then $B\in\loc$.
+\end{lemma}
+
+\begin{proof}
+The coordinates at distinct places are independent.
+At $p>j$ the pair $U_p,U_p+V_p$ is independent Haar
+on $\Z_p^2$. Therefore
+\[
+                 \Pr(r_p>0)=1/(p+1).
+\]
+Conditionally on $r_p=0$, the quotient is uniform on
+$\Z_p$, as is seen by conditioning further on the
+denominator. Given $r_p>0$ and its value,
+$p^{r_p}\lambda_p$ is uniform on $\Z_p^\times$.
+The exceptional set $\{p:r_p>0\}$ has finite
+reciprocal sum almost surely by expectation.
+Thus conditioning product Haar measure to be a unit
+at those primes above $j$ has positive probability.
+The real coordinate and the finitely many primes up
+to $j$ have densities, also after conditioning on the
+discrete valuations. This follows by the change
+of variables from $U,V$ to $U,U+V$ and then to
+$\lambda,U+V$ away from zero denominators.
+This proves absolute continuity.
+
+Almost surely $r_p\le1$ except at finitely many
+primes by the bound $\Pr(r_p\ge2)\le p^{-2}$
+for $p>j$. For fixed $R\in\loc$ only finitely
+many primes with $R_p\notin p\Z_p$ have $r_p>0$
+almost surely. Thus $tR$ is integral almost
+everywhere in the sense of all but finitely many
+places, and its exceptional set for divisibility
+by $p$ is still summable. Multiplication by
+$\lambda/t$, integral at the finite places,
+preserves this property. Conversely $tB\in\A$
+implies $B\in\A$ since $1/t$ is integral at all
+finite places. If the primes with $B_p\notin p\Z_p$
+have divergent reciprocal sum, independence gives
+infinitely many hits with $r_p>0$ almost surely.
+Then $tB$ fails integrality infinitely often.
+\end{proof}
+
+\begin{proposition}\label{prop:lfatom}
+On an ergodic probability-preserving $D$-system $X$
+let $K_d:X\to\loc$ be measurable. Take $\lambda$
+as above independently of $x\in X$. On an extension
+suppose that $\lambda$ is invariant and an $L$-valued
+variable $Z$ satisfies
+\[
+              Z\circ S_d=d^{-1} Z+\pi(\lambda K_d(x))
+                             \qquad(d\in D).
+\]
+If $Z$ fails to have Haar law conditionally on
+$\lambda,x$ on a set of positive probability,
+then $(K_d)$ has a transfer in $\loc$.
+\end{proposition}
+
+\begin{proof}
+Disintegrate over $\lambda,x$. For a positive set
+of $\lambda$, the conditional laws $\nu_x$ are
+not almost surely Haar, and are carried to one
+another by the indicated affine maps. Fix such
+a multiplier. The difference of two independent
+draws from $\nu_x$ at the same point has a
+distribution invariant by all rational positive
+scalings. As in Lemma~\ref{lem:lfcharacters},
+any nonzero Fourier coefficient equals the mass
+at zero. At least one is strictly positive, since
+for $q\ne0$ it is
+\[
+          \int_X\left|\int_L e(z(q))\,d\nu_x(z)\right|^2
+                                                        d\mu(x).
+\]
+Consequently $\nu_x$ has an atom on a positive set.
+For a sufficiently small fixed threshold the atoms
+of mass above it form a nonempty finite set there
+and hence almost everywhere by ergodicity. This set
+is measurable, for example by testing the measurable
+function $(x,z)\mapsto\nu_x(\{z\})$ on independent
+conditional draws, almost surely listing every such
+atom. The arithmetic mean of the distinct atoms,
+using rational division in $L$, transforms by the
+same affine law. This gives a transfer for
+$(\pi(\lambda K_d))_d$.
+
+There is now a positive set of $r$ for which these
+multipliers have positive conditional probability.
+For almost every such $r$ the $tK_d$ are adele
+valued almost everywhere by independence and
+Lemma~\ref{lem:lfparameter}. The good values of
+$\lambda/t$ have positive Haar measure. Apply
+Lemma~\ref{lem:lfcharacters} with $R_d=tK_d$ and
+divide the resulting transfer by $t$ in the
+product of fields. This gives a transfer $B$ for
+$(K_d)$ in that product, with $tB\in\A$ almost surely.
+
+Any two product transfers coincide almost surely.
+Their difference transforms by $d^{-1}$ and at
+each place one can choose $d$ giving strict
+contraction. The only invariant law there is the
+unit mass at zero. Thus fixing the transfer obtained
+for one good $r$, it has $tB\in\A$ almost surely
+for every good $r$. Fubini and the converse assertion
+of Lemma~\ref{lem:lfparameter} give $B\in\loc$ almost
+surely. This use of uniqueness requires no measurable
+selection of transfers as $r$ varies.
+\end{proof}
