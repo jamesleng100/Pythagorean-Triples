@@ -1,0 +1,204 @@
+% Simplification worker, 2026-12-30 11:29 UTC.
+\section{Local laws and actual shifts}\label{sec:spl}
+For nonconstant $P$ as above let $\nu$ be the independent
+local law of $P(X/Y)$ on $\mathcal C=\R\times\prod_p\Q_p$.
+Use independent uniforms on $(0,1)$ and Haar uniforms on $\Z_p$
+for the respective pairs. Write $j(q)$ for diagonal embedding.
+Use a reference product probability $m_0$ with standard normal
+real law. At each prime take the coset in $D_p=\Q_p/\Z_p$
+with law $\tau_p$ of the sum of three independent $\nu$-draws,
+then take Haar probability in that coset. At finitely many
+small primes use any full-support coset law instead.
+
+\begin{lemma}\label{lem:spl}
+Every convolution of three independent $\nu$-draws with fixed
+signs is absolutely continuous relative to $m_0$. Diagonal
+translation by $\Q$ is nonsingular and ergodic for $m_0$.
+Every measurable equivariant map into a separable unitary
+representation of $\Q$ takes values almost surely in its
+$E_1$ spectral subspace.
+\end{lemma}
+\begin{proof}
+Each local law has a density by change of variables off the
+finite critical set. At large $p$ the projective input is
+uniform on the $p+1$ residue balls and Haar within each in a
+unit chart, by cancelling common powers and conditioning on
+the denominator there. On the $s$ pole balls $1/P$ is a unit
+coordinate onto $p\Z_p$, by simple poles and digit lifting.
+Thus a single output has valuation $-a$, $a\ge1$, with probability
+$s(p-1)/((p+1)p^a)$ and is then uniform on that shell.
+Consequently $\tau_p$ is symmetric, uniform within each order,
+positive everywhere, and has mass $\ge(3s-O(1/p))p^{-a}$
+on order $p^a$ by considering one nonzero summand. Nonzero
+cosets cost $O(1/p)$ and orders above $p$ cost $O(1/p^2)$.
+These facts give nonsingularity.
+
+With one nonintegral summand the conditional sum within its
+coset is Haar. If all are integral, condition on their residues.
+Unless all are critical the sum is Haar in its residue ball.
+Replace the all-critical case, of probability $O(p^{-3})$,
+by Haar on $\Z_p$. The nontrivial Fourier coefficients modulo
+$p$ of this modified conditional sum are $O(p^{-3/2})$.
+Indeed use the \href{https://msp.org/ant/2014/8-9/ant-v8-n9-p.pdf\#page=72}
+{Weil bound, Polymath, Lemma 4.2} on each summand, as a simple
+pole precludes $G^p-G+c$. Parseval gives squared density norm
+$1+O(p^{-2})$ relative to the local reference, also after mixing
+the cases. The product of the modified tail densities is an
+$L^2$-bounded martingale. Leaving any fixed prefix unchanged
+and then sending its length to infinity costs vanishing total
+variation, proving absolute continuity.
+
+Write $e(s)=\exp(2\pi i s)$. Each $\xi\in E_1$ has a unique
+representation
+\[
+ e_q(\xi)=\Phi_\xi(j(q)),\quad
+ \Phi_\xi(c)=e\left(\alpha c_\infty+\sum_p\{\beta_p c_p\}_p\right),
+\]
+with $\alpha\in\R$, $\beta_p\in\Q_p$, integral off a finite
+set and in $p\Z_p$ off a sparse set. Indeed adjust the usual
+coordinates of \hs, (1), by a rational, uniquely determined
+by the last condition. This is Borel by countable testing.
+The sum is almost surely finite for $\nu,m_0$ and finite signed
+sums of such draws, by the tail bounds.
+
+Conversely take a bounded nonzero eigenfunction for $j(\Q)$.
+Project to one nonzero Fourier mode of the commuting
+$\prod_p\Z_p$ translations and divide by its extension
+$e(\sum_p\{\beta_p^0c_p\}_p)$ with finite support. This leaves
+only the real and coset variables. Untwist the real unit shift
+by its multiplier and project to a nonzero Fourier mode on
+$\R/\Z$, using equivalence to Lebesgue measure. Thus after
+dividing also by $e(\alpha c_\infty)$ we have a nonzero
+eigenfunction on $\prod D_p$ for $\Q/\Z=\bigoplus D_p$.
+On each finite coordinate set it is the corresponding character
+times a function of the rest, by full support. These characters
+have parameters $b_p\in\Z_p$. For $b_p$ a unit the local mean
+has modulus $\le1-c/p$ by the mass at order $p$, where the mean
+is $-1/(p-1)$. A nonsparse set of such primes would annihilate
+all finite-coordinate conditional expectations. Thus
+$\beta_p=\beta_p^0+b_p$ gives the stated representation.
+For the trivial eigenvalue uniqueness forces just the constant
+compact and real modes, and invariance under finite coset changes
+gives constancy by the tail law. This proves ergodicity.
+Now an equivariant map has constant norm, and in a countable
+sum of cyclic spectral models Fubini gives scalar eigenfunctions
+for almost every frequency. Truncating by modulus proves the
+last assertion.
+\end{proof}
+
+\subsection*{Topology and the pair law}
+The multiplier $\ell_P(\xi)=\lim_N\E e_{P(t)}(\xi)$, where
+$e_q(\xi)=\xi(q)$, is zero off $E_1$ by \hs, Corollary 3.3,
+and equals $\int\Phi_\xi\,d\nu$ on $E_1$. Indeed the real
+and any fixed local coordinates converge jointly by interval
+and residue counting. The tail uses the same sparse prime
+and prime square bounds as Proposition~\ref{prop:spm}.
+
+The complete separable metric $d_1(\xi,\eta)=
+\|\Phi_\xi-\Phi_\eta\|_{L^2(m_0)}$ on $E_1$ gives convergence
+to zero precisely when
+\begin{equation}\label{eq:spl}
+ \alpha\to0,\quad \beta_p\in\Z_p\ \text{simultaneously eventually},
+ \quad\beta_p\to0\ \text{at each fixed }p,\quad
+ \sum_{p:\beta_p\notin p\Z_p}1/p\to0 .
+\end{equation}
+Also $|\ell_P|\to1$ is equivalent to eventual membership with
+these limits. For both laws use the order-$p$ bound above,
+and at fixed places use density and the fact that differences
+of the support span the local group. Indeed each $p$-adic
+support contains the exterior of a ball by a simple pole.
+At a large prime nonintegral $\beta_p$ gives mean zero for
+$m_0$ and $O(p^{-1/2})$ for $\nu$, by the same Weil bound
+at conductor $p$ and Haar cancellation on noncritical integral
+balls at larger conductors. Conversely use the summable tail
+bounds. Completeness follows by coordinate limits and Fatou,
+separability by the $L^2$ embedding. Inclusion in $\widehat\Q$
+is continuous and Borel sets agree. For each other fixed
+simple-pole function $Q$ including constants, the elementary
+tail estimates also give
+\[
+ \sup_N\E|1-e_{Q(t)}(\xi)|^2\to0\qquad(d_1(\xi,0)\to0),
+\]
+using zero in place of omitted arguments. Bounded sizes follow
+by pointwise convergence.
+
+For a representation supported on $E_1$, the operators at $P(t)$
+converge in law strongly with adjoints to the multipliers
+$\Phi_\xi(c)$ for $c\sim\nu$. Indeed partition finitely many
+test vectors spectrally into finitely many small $d_1$-balls
+up to small mass. The preceding uniform estimate allows a
+single frequency per piece, giving the assertion by joint
+scalar convergence. This also proves tightness of individual
+$E_1$-vectors under any fixed finite family of such laws.
+
+For a standard measure-preserving action whose $E_1$ spectral
+subspace has full support, this subspace is the $L^2$ space of
+a factor $\mathcal P$, also in $\sigma$-finite measure. Indeed
+it consists of the vectors whose translates at $P(t)$ are
+approximable in mean square by their means on finite cells of
+real and residue data of $m,n$. Refine dyadic partitions of
+$(m/N,n/N)$ and residues modulo successive factorials after
+taking limit superior in $N$. On $E_1$ use scalar approximation
+as above, and outside it each cell average tends to zero by
+\hs, Corollary 3.3. This property is closed under Lipschitz
+functions of finite tuples vanishing at zero. Thus bounded
+vectors form a dense self-adjoint algebra and level sets
+away from zero give a finite-measure exhaustion by full support.
+
+The limiting operators on this factor give automorphisms $S_c$,
+since preserving finite-measure indicators in both directions
+is strongly closed with adjoints. Use countable generators for
+measurable versions. The limiting pair law on rectangles of
+finite measure is
+\[
+              \iint\mu_{S_cb}\otimes\mu_b\;d\lambda(b)\,d\nu(c),
+\]
+where $\lambda$ is the factor measure and $\mu_b$ the conditional
+law, by vanishing off $E_1$. The automorphisms exist also
+$m_0$-almost surely. Products give them for the three-step sum
+by the phase identity, and existence is measurable by countable
+indicator tests and invariant by $j(\Q)$. Use Lemma~\ref{lem:spl}.
+
+\begin{lemma}\label{lem:spbridge}
+Outside arbitrarily small discarded mass $j(P(t))$ is a bounded
+sum of random differences $Y_i-X_i$ with each marginal dominated
+by $C m_0$ uniformly in $N$, allowing $C$ to depend on the loss.
+\end{lemma}
+\begin{proof}
+Split into partial fractions and use a pair of independent
+integral linear forms for each nonconstant term. Splitting signs
+and treating zero numerators separately reduces by injectivity
+and domination to independent $U,V$ uniform on $[X]$, $X\asymp N$,
+with increment $U/V$. At the real and finitely many initial
+places translate a uniform point of $[0,1]$ or $\Z_p$, truncating
+the real value and fixed denominator valuations at small cost.
+This suffices also for constants, using identical reference
+cosets with Haar initial points at the remaining integral places.
+
+On each range $p\le X^\kappa$, $X^\kappa<p\le X$ separately
+the valuation vector of $V$ is dominated by $C_\kappa$ times
+independent geometric variables $Z_p$ of tails $p^{-a}$,
+after discarding $O(\kappa)$ probability, by \nb, Lemma 95.2.
+Conditionally on $V$ the residue of $U$ modulo $V$ is dominated
+by twice uniform. Thus on either range the increments in $D_p$
+are dominated jointly by a constant times independent laws
+$\sigma_p$ drawing a uniform point of $p^{-Z_p}\Z_p/\Z_p$
+by the Chinese remainder theorem.
+
+Off the initial primes, $\tau_p$ dominates $\sigma_p/2$
+away from zero and has mass at zero at least half the nonzero
+mass of $\sigma_p$, by the shell estimates. Given a nonzero
+increment $z$ of law $\sigma_p$ take $(0,z)$ or $(-z,0)$
+equiprobably. For zero take two equal points with the normalized
+remaining common marginal. This gives both marginals $\tau_p$.
+Use one pair per range with these independent kernels on that
+range excluding initial primes, taking identical reference
+cosets elsewhere. Start Haar inside each coset, translating by
+the actual $U/V$ on the indicated range. Assign primes above $X$
+to the second pair by integral translation within its common
+coset, without using the increment kernel. Assign real and
+initial places to the first pair, unchanged with reference law
+on the other. This gives the claimed domination separately on
+each pair. Sum over the partial fractions on the common retained
+event, reversing pairs as needed.
+\end{proof}

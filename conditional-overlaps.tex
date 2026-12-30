@@ -1,0 +1,659 @@
+% 2026-12-30. Conditional overlap criterion.
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype}
+\usepackage{enumitem,xcolor,hyperref}
+\definecolor{deepblue}{HTML}{184975}
+\hypersetup{colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+ pdftitle={Conditional overlaps on the two diagonals}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\one}{\mathbf1}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\PP}{\mathscr P}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\hs}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/e931a29c5871e5674fba208b291543d3196561d8/hyperbola.pdf}{[H]}}
+\newcommand{\mx}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/f8e0eabbcb809694cc5ad85e413e6ba87ebb6194/rational-mixing.pdf}{[M]}}
+\newcommand{\ff}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/5566715c72c76ea2b8f3b352e8149f54c7c5efaf/affine-four.pdf}{[A]}}
+\newcommand{\pp}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/d9cbd5af592c399781aa554046a8a640662b1352/relative-poles.pdf}{[P]}}
+\title{Conditional overlaps on the two diagonals}
+\author{Research draft prepared with OpenAI Codex}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We reduce a four-term affine average to two conditional pair
+overlaps on a common base. This gives a recurrence theorem
+allowing translations to move that base. We assume the
+additive spectrum there is supported on $E_1$ and impose
+a compactness condition in the individual fibre spaces over
+a set of positive measure. There is also a version using a
+finite set of scales. The general overlap problem remains open.
+\end{abstract}
+
+\section{What is left by the characteristic factors}
+
+Use the notation of \ff. Thus $T_a,S_d$ are point maps of
+a probability-preserving affine action with $a\in\Q$, $d\in\Q_{>0}$,
+$S_d T_a=T_{da}S_d$. Let $\BB$ be any affine-invariant factor
+satisfying the additive relative mixing assumption (1) of \ff.
+An argument for the existence of such a base by a tower of
+additive kernels on every system is given in \pp, Corollary 11.1.
+Use $\mu_z$ for the conditional measures and $\beta$ for
+the base distribution. The factor $\KK_b$ adjoins the images
+of the kernels on $X\times_{\BB}X$ with pretentious spectrum
+for simultaneous dilation about $b$, as in \ff, Section 1.
+Write $\KK=\KK_0$. We take successive limits with $N\to\infty$
+first and $j\to\infty$ second. Use independent uniform
+\[
+ m,n\in I_{N,j}=\{d\in\Z:N\le d\le(1+1/j)N,\ d\equiv1\bmod j!\}.
+\]
+Put
+\[
+  r=m/n,\quad u=(m-n)/(m+n),\quad h=4/(1+r),\qquad
+  X_{\sigma,\tau}=T_{\tau u} S_{1+\sigma u}x .
+\]
+
+Given a measurable $k$-colouring $F$ write
+\[
+ g_{b,c}=\E(\one_{\{F=c\}}\mid\KK_b)\circ T_b,\qquad
+     b\in\{-1,1\},\quad 1\le c\le k.
+\]
+Thus $g_b$ is a probability vector on $\KK$.
+Define the conditional overlaps
+\[
+    C_b(r,z)=\int \langle g_b(x),g_b(S_r x)\rangle\,d\mu_z(x).
+\]
+The brackets denote the Euclidean inner product.
+
+\begin{theorem}\label{thm:ovformula}
+The probability of the two simultaneous matches
+\begin{equation}\label{eq:ovmatch}
+   F(X_{-,+})=F(X_{+,-}),\qquad F(X_{-,-})=F(X_{+,+})
+\end{equation}
+differs by a vanishing successive error from
+\begin{equation}\label{eq:ovoverlap}
+        \E_{m,n}\int C_1(r,z) C_{-1}(r,T_h z)\,d\beta(z).
+\end{equation}
+In fact the error vanishes in successive mean absolute value
+over $(m,n)$ after conditioning the matches on the base point
+$z$ in the coordinates used below.
+\end{theorem}
+
+
+\begin{lemma}\label{lem:ovapprox}
+For bounded $g$ on $\KK$ and any $\epsilon>0$, one can
+approximate $g\circ S_r$ in successive mean $L^2(\mu)$ norm
+within $\epsilon$ by
+\begin{equation}\label{eq:ovapprox}
+           \sum_{i=1}^D A_{i,r}(z)H_i(x)
+\end{equation}
+with fixed bounded $H_i$ and uniformly bounded coefficients.
+\end{lemma}
+\begin{proof}
+Approximate $g$ by a fixed polynomial in bounded base functions,
+bounded kernel images $Kf$ with $f$ bounded and their conjugates.
+Bounded kernels suffice since the spectral space is a factor
+on the relative square by \hs, Sections 4--5. For each such
+kernel $K$ simultaneous dilation by $r$ changes it in $L^2$
+by a quantity tending to zero in successive mean by \hs,
+Theorem 4.3 and its proof. Hence in translating $Kf$ one may
+replace it by $K(f\circ S_r)$. This uses equivariance of
+disintegration and Cauchy--Schwarz on the fibres. Approximate
+$K$ in $L^2$ by a fixed bounded finite sum of products in
+the two variables, using conditional expectations onto product
+partitions. This gives \eqref{eq:ovapprox} for the generator.
+All errors after fixing the polynomial can be made arbitrarily
+small since the generators and replacements are uniformly
+bounded. This is the approximation in \pp, Section 11.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ovformula}]
+Use the point $y=T_{-1}X_{-,+}(x)$, of law $\mu$, and let
+$z$ be its base point. Then
+\[
+ T_{-1}X_{+,-}=S_r y,\qquad
+ T_1 X_{-,-}=T_h y,\qquad T_1 X_{+,+}=S_r T_h y .
+\]
+By \ff, Theorem 1.1, applied to each pair of colours, the
+conditional probability in question is given up to vanishing
+mean absolute error by
+\[
+   \int L_1(r,y)L_{-1}(r,T_h y)\,d\mu_z(y),\qquad
+   L_b(r,y)=\langle g_b(y),g_b(S_r y)\rangle .
+\]
+The change of base coordinate preserves the conditional norm.
+Apply Lemma~\ref{lem:ovapprox} to write each $L_b$ to arbitrary
+accuracy as a finite sum \eqref{eq:ovapprox}. The product error
+is controlled by Cauchy--Schwarz since the approximants can be
+chosen with bounded successive mean squared norms. Equivalently,
+choose the tolerance in the second approximation after the
+uniform bound on the first is known. All coefficients, including
+those evaluated at $T_h z$, pass through conditional expectation.
+Apply the assumed additive mixing at $0$ and $4/(1+r)$
+to the fixed tests, for each fixed $j$ by domination.
+This replaces the conditional product integral by the product
+of the conditional integrals. Undo the approximations to obtain
+the stated formula.
+\end{proof}
+
+The same proof applies to other bounded tests, using the
+appropriate bilinear expressions. In particular for return
+of all four points to a measurable set $W$ one uses a single
+coordinate $\E(\one_W\mid\KK_b)\circ T_b$ in place of $g_b$.
+
+% 2026-12-30. A stationary law of conditional couplings.
+\section{A stationary law on the moving base}
+
+For the rest of this paper suppose the additive spectral
+measures of $\BB$ are supported on $E_1$ of \hs, (1).
+This is an additional hypothesis on the base.
+For each grid and independent base point $v$ let
+\[
+ y_1=S_n v,\qquad y_2=S_m v,\quad D=4/(m+n).
+\]
+If $x$ has law $\mu_v$, the joint law of $S_n x,S_m x$ is
+a coupling from the fibre at $y_1$ to the fibre at $y_2$.
+Use the same construction with $v$ replaced by $T_{aD}v$
+at every $a\in\Q$.
+
+\begin{proposition}\label{prop:ovlaw}
+Suppose the successive lower return in \eqref{eq:ovmatch}
+is zero. There is a stationary process indexed by $a\in\Q$
+with base $y$ of law $\beta$ and random couplings $\gamma_a$
+such that
+\begin{enumerate}[nosep]
+\item The two marginals of $\gamma_a$ are both $\mu_{T_{2a}y}$.
+The index shift by $a$ acts on $y$ by $T_{2a}$.
+\item For every fixed finite list of bounded functions $H_i$
+on $\KK$, every $\epsilon>0$ and every positive-measure
+set $V$ in the base, the event
+\begin{equation}\label{eq:ovdiag}
+    y\in V,\qquad
+    \sum_i\int |H_i(x)-H_i(x')|\,d\gamma_0(x,x')<\epsilon
+\end{equation}
+has positive probability.
+\item With $L_b(\gamma)=\int\langle g_b(x),g_b(x')\rangle
+\,d\gamma(x,x')$, almost surely
+\begin{equation}\label{eq:ovzero}
+       L_1(\gamma_0)L_{-1}(\gamma_1)=0 .
+\end{equation}
+In fact for every $l\in\Q_{>0}$ the same equation holds with
+$\gamma_l$ replacing $\gamma_1$ and both $g_b$ replaced by
+$g_b\circ S_{1/l}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We adapt the
+\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/d9cbd5af592c399781aa554046a8a640662b1352/research-record/2026-12-30/verification/169-affine-finite-frame.tex}{finite-dimensional argument}
+by retaining conditional couplings.
+
+\subsection*{Putting the base points together}
+
+The law of $y_1,y_2$ converges on bounded product tests to
+\[
+     \lambda=\int\beta_w\otimes\beta_w\,d\omega(w)
+\]
+over the absolute pretentious factor of $S$ on $\BB$, by \hs,
+Theorem 4.3. This measure is invariant under $T_{2a}\times T_{2a}$
+for every fixed rational $a$. Indeed $v\mapsto T_{aD}v$ preserves
+the original law. On the two images it acts by translations
+$2a(1-u),2a(1+u)$, which can be replaced by $2a$ in successive
+mean on each fixed test by the $E_1$ assumption and the
+strong assertion of \hs, Theorem 4.3.
+
+For an arbitrary finite base partition $\mathcal H$, finite
+$A\subset\Q$ containing zero and $\eta>0$, take a bounded
+nonnegative weight
+\[
+          W(y_1,y_2)=\sum_{\alpha} c_\alpha
+                    h_\alpha(y_1) h_\alpha(y_2),
+                  \qquad c_\alpha,h_\alpha\ge0
+\]
+with a finite sum. Require that it vanish outside common
+cells of $\mathcal H$, that $W\lambda$ have mass at least
+$1-\eta$ with marginals dominated by $\beta$, and that
+\[
+ \|W\circ(T_{2a}\times T_{2a})-W\|_{L^1(\lambda)}<\eta
+                                                \quad(a\in A).
+\]
+To get this weight choose a finite symmetric F{\o}lner set $J$ of the
+additive rationals with relative symmetric differences below
+$\eta$ for $A$. Refine the partitions $T_{2b}^{-1}\mathcal H$ for
+$b\in J$ to one partition $\mathcal H'$. First use
+\[
+         W_0(y_1,y_2)=\sum_{C\in\mathcal H'}
+             \prod_{i=1}^2\frac{\one_C(y_i)}
+                       {\sqrt{\max(\beta_{w_i}(C),\tau)}} ,
+\]
+where $w_i$ is the factor of $y_i$. Under $\lambda$ these
+factor values agree. The marginals are dominated and the
+mass loss is at most $\tau|\mathcal H'|$. Take $\tau$ sufficiently
+small and average $W_0\circ(T_{2b}\times T_{2b})$ over $J$.
+Invariance gives all the requirements.
+
+
+\subsection*{Passing to the stationary law}
+
+First fix $W$. Give $(m,n,v)$ weight $W(y_1,y_2)$. In the
+limit the mass is at least $1-\eta$. Its change in total
+variation norm under $v\mapsto T_{aD}v$ is at most $\eta$ for
+$a\in A$, in successive upper limit. Use the preceding strong
+assertion on each factor of $W$, then convergence on products,
+approximating the absolute value by polynomials on a bounded
+interval. The two marginals on base points have limiting laws
+dominated by $\beta$.
+
+Take subsequences realizing zero in Theorem~\ref{thm:ovformula},
+first passing to grid limits for fixed weights. Then let the
+partitions increase to generate the base, $A$ exhaust $\Q$,
+and $\eta$ decrease to zero, and pass to a further limit.
+Record the base points and the couplings at all indices.
+The resulting probability law is stationary by the variation
+estimate. Both base coordinates agree at zero because every
+prescribed finite partition agrees eventually. At $a$ both
+base points equal $T_{2a}y$ by the strong assertion at each
+fixed weight. The marginals of each coupling are therefore as
+claimed.
+
+For precision, take compact metric models using countable
+generating Boolean algebras and pass to weak limits on the
+product of the base models and spaces of probability measures
+on the square. Include a prescribed countable family of
+functions by adjoining all rational level sets, including
+those of their conditional expectations on the base. Close
+under the group action. All identities for marginals pass
+to limits by testing the countable determining family, which
+also ensures the spaces are the original spaces modulo null
+sets. At fixed $W$ the mean marginal measures are dominated
+by $\|W\|_\infty\mu$. In the first limit the mean marginals
+at zero, and at each fixed $a$ by the strong assertion, are
+dominated by $\mu$. Thus the second passage can be tested on
+arbitrary fixed bounded functions by $L^1$ approximation.
+This includes continuous functions of finitely many integrals
+of products against the couplings, by uniform approximation.
+All conditioning and translations can consequently be taken
+on the original standard spaces.
+
+For any $l>0$ rational the unweighted mean of the product
+in assertion 3, with the replacements stated there, is
+exactly \eqref{eq:ovoverlap} on the finite grids. Indeed change
+$v$ to $S_{1/l}v$ in the two coupling integrals, using
+$S_{1/l}T_{lD}=T_D S_{1/l}$, and then take $z=S_n S_{1/l}v$.
+The product is nonnegative, so the same mean tends to zero
+for each fixed bounded weight along the chosen limits. Passing
+through the second limit proves assertion 3.
+
+\subsection*{The identity in the support}
+
+We prove assertion 2 with a lower bound independent of the
+weight along the second limit. Write $\kappa=\beta(V)>0$.
+Approximate the $H_i$ by fixed polynomials in bounded base
+functions and bounded kernel images $Kf$ as in
+Lemma~\ref{lem:ovapprox}. Choose a set $V'\subset V$ of
+measure above $\kappa/2$ where the sum of fibre $L^1$ errors
+is below $\epsilon/16$. For each kernel choose a fixed bounded
+finite sum of products approximating it in fibre $L^2$ to
+within $\rho$ on $V'$, shrinking $V'$ if needed while keeping
+its measure above $\kappa/2$. Use conditional expectations on
+product partitions to retain the uniform bound. Here $\rho$
+is chosen small enough for the fixed polynomials and the
+bounds of their inputs, independently of the number of
+summands in the kernel approximations.
+
+The weighted probability of $y_1,y_2\in V'$ tends to
+$\beta(V')$ after the two limits, by the equality of base
+points. At fixed $W$ the weighted mean squared differences
+between $K\circ(S_n\times S_n)$ and $K\circ(S_m\times S_m)$,
+in the fibres over $v$, tend to zero in the grid limits.
+This follows from the strong assertion on each kernel and
+boundedness of $W$.
+
+To exploit this, restrict both images to $V'$, then condition
+on $v$ and a summand of $W$. With the natural mass of this
+restriction the two integers are now independent with the
+same distribution. Select a reference $d_0$ with that law,
+independently. By the preceding bound, outside vanishing
+mass, both $m$ and $n$ have every transported kernel within
+$\rho$ in the fibre norm of the kernel for $d_0$. Use the
+finite sums transported by $d_0$ in place of these kernels.
+This costs at most $2\rho$ per kernel since $S_{d_0}v\in V'$.
+Translate the inputs $f$ by the original $S_m$ or $S_n$.
+The output errors are bounded by $2\rho\|f\|_\infty$ in
+fibre $L^2$. All polynomials are evaluated on a fixed bounded
+range, so reserve total fibre $L^1$ error below $\epsilon/16$
+for each integer here.
+
+
+For fixed $v,d_0$ the two resulting lists are linear
+combinations of a fixed number of common bounded functions on
+the fibre, with bounded scalar coefficients. Indeed for a sum
+of products in a kernel only its first-coordinate functions
+survive the integration, and products from the polynomials
+are still a finite list. Partition the coefficient tuples
+into $C$ cells so that within a cell the total distance in
+fibre $L^1$ is below $\epsilon/8$. The number $C$ is independent
+of $W,v,d_0$ and the grid. Given $v$, the summand and $d_0$,
+the probability of agreement of the two cells is at least $1/C$
+by independence. Restoring the original functions and removing
+the exceptional pairs gives total distance below $\epsilon/2$
+on mass at least $\kappa/(2C)$ in lower limit. Test with the
+indicator of $V'$ on the first base coordinate and a continuous
+cutoff equal to one through $\epsilon/2$ and zero from
+$\epsilon$ on. This proves \eqref{eq:ovdiag}.
+\end{proof}
+% 2026-12-30. A recurrence criterion in the fibre spaces.
+\section{A compactness criterion in individual fibres}
+
+For a coupling $\gamma$ of $\mu_y$ with itself put
+\[
+      d_\gamma(H)=\int |H(x)-H(x')|\,d\gamma(x,x').
+\]
+Write $\|H\|_{1,y}=\int|H|\,d\mu_y$. We have
+\[
+ |d_\gamma(H)-d_\gamma(H')|\le 2\|H-H'\|_{1,y}.
+\]
+Each $g_{b,c}\circ S_{1/l}$ belongs to $\KK$ by its dilation
+invariance. By Proposition~\ref{prop:ovlaw}, assertion 2,
+conditionally on almost every $y$ the point zero is in the
+support of the simultaneous distances of any finite collection
+of these functions. Indeed otherwise some finite list and
+positive rational tolerance fail on a positive-measure set.
+All the tests are countable.
+
+\begin{theorem}\label{thm:ovcompact}
+Assume the hypotheses on $\BB$ above, including additive
+spectrum in $E_1$. Let $a_1,a_2,\ldots$ be distinct rational
+numbers and put
+\[
+          \Delta=\{|a_i-a_j|:i<j\}.
+\]
+If on a positive-measure set of $y$ the family
+\begin{equation}\label{eq:ovfamily}
+     \{g_{b,c}\circ S_{1/l}: b=\pm1,\ c\in[k],\ l\in\Delta\}
+\end{equation}
+is totally bounded in $L^1(\mu_y)$, the simultaneous matches
+\eqref{eq:ovmatch} have positive probability in successive
+lower limit. It suffices that on this set the family have a
+finite net from itself at the single tolerance $1/(8k^2)$.
+Neither a common bound on the number of points of the nets
+nor a common exceptional null set for other families of tests
+is needed.
+\end{theorem}
+
+\begin{proof}
+If the conclusion fails, take the law in
+Proposition~\ref{prop:ovlaw}. Almost every $y$ in the set of
+the hypothesis admits a finite net among the countable list.
+The conditional support assertion gives positive conditional
+probability of distance below $1/(4k^2)$ simultaneously on
+the net. Thus the event $E$ of distances below $1/(2k^2)$
+for the entire family at index zero has positive probability.
+Measurability follows from countability of the choices.
+
+Two different translates of $E$ by members of the infinite
+sequence must overlap in positive measure, since the process
+is stationary. Shifting back by the smaller index value gives
+positive probability of $E$ at $0$ and $l$ for some $l\in\Delta$.
+On this intersection, for each of the two couplings and the
+corresponding vector $G=g_b\circ S_{1/l}$,
+\[
+  \int\langle G(x),G(x')\rangle\,d\gamma
+       \ge\int\|G(x)\|_2^2\,d\gamma-\sum_c d_\gamma(G_c)
+       \ge 1/(2k).
+\]
+This contradicts assertion 3 of the proposition.
+\end{proof}
+
+In particular the theorem applies if all integer inverse
+dilates of these functions are in a fixed finite-dimensional
+space on almost every fibre. Take $a_i=i$. The dimensions
+and the spaces can depend on the point. It also applies to
+a common compact group extension by isometries when the
+functions on the compact fibre have a common modulus of
+continuity for almost all base points, by uniform boundedness
+and the Arzel\`a--Ascoli theorem. Indeed translation of the
+functions by isometries maintains that same modulus.
+
+There is a finite version. Take a list of $L$ rational
+distinct points and its set of nonzero distances. If the return
+conclusion fails, then in the stationary law
+\[
+  \Prob\left(\max_{b,c,l} d_{\gamma_0}(g_{b,c}\circ S_{1/l})
+                         <1/(2k^2)\right)\le 1/L
+\]
+for this set of distances. The corresponding $L$ events must
+be pairwise disjoint modulo null sets by the same argument.
+In particular, failure for the infinite sequence forces
+the covering numbers at tolerance $\rho=1/(8k^2)$ to be
+unbounded on almost every fibre as the finite lists increase.
+Indeed a bounded sequence of covering numbers gives a finite
+$2\rho$-net for the whole family by a maximal packing with
+mutual distances greater than $2\rho$. Even with this larger
+net radius, the infinite-sequence argument gives distances
+below $3/(4k^2)$ and both inner products at least $1/(4k)$.
+% Verification worker, 2026-12-30 11:26 UTC.
+% Can follow the affine-four paper.
+\section{Extra additive spectrum in a paired array}
+\label{sec:afpadicpair}
+
+The following example concerns a possible simplification of the
+paired law. For $m,n\in I_{N,j}$ and $x$ sampled from $\mu$,
+consider the paired array
+\[
+     X_a^{(1)}=S_m T_{4a/(m+n)}x,\qquad
+     X_a^{(2)}=S_n T_{4a/(m+n)}x,\qquad a\in\Q .
+\]
+Its laws are invariant under additive shifts of the index. One
+can take successive limiting laws on finite products of bounded
+coordinate tests. In the example below the base $\BB$ has additive
+spectrum in $E_1$ and dilation spectrum in $\PP$, and
+the additive mixing hypothesis holds. Nevertheless the additive $E_1$ factor of
+the array contains a nonzero vector orthogonal to the join of the
+base and the additive invariant factor. The vector is the value
+of a bounded relative kernel of dilation spectrum in $\PP$ on
+the two points at index zero.
+
+\subsection*{The system}
+
+Fix $p=3$, put $D=\Q_p/\Z_p$ and write $[t]$ for a class in
+$D$. For $d\in\Q_{>0}$ set $v=v_p(d)$ and
+$\epsilon_d=p^{-v}d\in\Z_p^\times$. The base consists of
+independent uniform $[0,1]$ variables $U_{h,\delta}$ indexed by
+$(h,\delta)\in\Z\times D$. Use
+\[
+ (T_t U)_{h,\delta}=U_{h,\delta+[p^h t]},\qquad
+ (S_d U)_{h,\delta}=U_{h+v,\epsilon_d^{-1}\delta}.
+\]
+These measure-preserving permutations obey the affine identities.
+Each finite-coordinate base function is fixed by all $T_t$ with
+$v_p(t)$ sufficiently large. Its additive spectrum therefore
+lies in $E_1$, since all the corresponding characters are trivial
+on $p^l/q$ for a fixed large $l$ and every prime $q\ne p$.
+Likewise it is fixed by $S_d$ when $v_p(d)=0$ and
+$d\equiv1\bmod p^l$ for $l$ large enough. The dilation
+characters then factor through the valuation and the unit residue
+modulo $p^l$, so belong to $\PP$. Density gives both spectral
+claims on the entire base.
+
+Let $\chi_u$ be the sign-valued multiplicative character of
+$\Q_{>0}$ whose values on the successive primes are the
+independent fair signs furnished by the binary digits of
+$u\in[0,1]$. Choose versions on the null set of ambiguous
+expansions. Adjoin independent fair signs $Y_{h,q}$ indexed
+by $(h,q)\in\Z\times\Q$, independent of $U$. Set
+\[
+ (T_t Y)_{h,q}=Y_{h,q+t},\qquad
+ (S_d Y)_{h,q}=
+       \chi_{(S_d U)_{h,[p^h q]}}(d)\,Y_{h+v,q/d}.
+\]
+Each map preserves the indicated conditional product law. In
+a composition of dilations the multipliers use the same base
+entry, because
+$[p^{h+v}q/d]=\epsilon_d^{-1}[p^h q]$. This proves the
+multiplicative identity. The same relation and the base formula
+give $S_dT_t=T_{dt}S_d$. The extension satisfies
+the additive mixing hypothesis, even for higher rational pole orders.
+For finite-coordinate tests distinct translated sign sets are
+disjoint outside the equalities of a nonconstant rational
+difference with one of finitely many constants. Each such
+equality costs $O(1/N)$ by bounded degree. Conditional
+independence gives the assertion there and bounded approximation
+finishes it.
+
+Put $F(x)=Y_{0,0}$. On $X\times_{\BB}X$ the kernel
+$K(x,x')=F(x)F(x')$ has $\PP$ dilation spectrum. The two
+multipliers cancel under a common $S_d$ since the base points
+agree, leaving $Y_{v,0}Y'_{v,0}$. In particular the kernel
+is fixed under all dilations of zero $p$-valuation. It is the
+conditional rank-one projection onto $F$.
+
+\subsection*{The array law}
+
+Take $m,n$ independently and uniformly on the displayed grids.
+As $j\to\infty$ the two bases at every fixed index $a$ both
+approach $T_{2a}U$. Indeed on each finite set of coordinates
+the corresponding permutations agree exactly for all large $j$,
+by $m,n\to1$ in $\Q_p$. On these grids the two sign entries at
+$(0,0)$ use the identical initial coordinate $Y_{0,4a/(m+n)}$.
+For each fixed finite list of $a$ and all sufficiently large $j$
+their product is therefore
+\[
+     Z_a=F(X_a^{(1)})F(X_a^{(2)})
+        =\chi_{U_{0,[4a/(m+n)]}}(m/n)
+        =\chi_{U_{0,[2a]}}(m/n).
+\]
+The joint limiting law of these products and the base is a
+family of independent fair signs, one per distinct class $[2a]$,
+independent of the whole base. To verify this, take the product
+of characters from any finite nonempty set of distinct indicated
+base coordinates, denoting this random character by $\psi$.
+For fixed $j$ we have
+\[
+  \E_U\left|\E_{m\in I_{N,j}}\psi(m)\right|^2
+   =\Prob_{m,n\in I_{N,j}}\{mn\text{ is a square}\}
+   \ll_j (\log(2N))/N .
+\]
+Indeed the prime signs of $\psi$ are independent and fair.
+Writing each integer as a square times its squarefree part
+bounds the number of pairs by
+$\sum_{a\le2N}\lfloor\sqrt{2N/a}\rfloor^2$.
+Averaging $\psi(m/n)$ against any bounded base test thus gives
+zero in the limit by independence of $m,n$ and the displayed
+estimate. This proves the full finite-dimensional law of the
+signs. For tests on the two base arrays use finite-coordinate
+approximation and their fixed marginals.
+
+Write $R_t$ for the additive shift of the array. The function
+$Z_0$ is fixed by $R_t$ for $t\in\Z_p\cap\Q$, so its spectrum
+lies in $E_1$. If $f$ is bounded on the base, the vectors
+$R_{t_i}(Z_0 f)$ are pairwise orthogonal for any finite
+collection with the $[2t_i]$ distinct, by the sign law.
+Their average has norm tending to zero as the size of the
+collection increases. Hence $Z_0 f$ is orthogonal to every
+invariant vector. Varying $f$ proves orthogonality of $Z_0$
+to the join of the base and the invariant factor. This is
+compatible with positive returns. For instance $[2]=[0]$
+here, so $Z_1=Z_0$.
+
+
+% 2026-12-30. Conditional coupling example from the verification worker.
+\section{A limitation of the stationary description}
+
+The three assertions in Proposition~\ref{prop:ovlaw} by
+themselves allow a zero product. In the next example even
+the full law of a single coupling is the one arising from a
+genuine affine system. Changing the dependence between the
+indices makes the two matches incompatible.
+
+Use independent uniform $[0,1]$ variables $U_j$, $j\in\Z$,
+as base $\BB$, and independent fair signs $Y_{q,j}$ for
+$q\in\Q$, $j\in\Z$, independent of the base. Take $\chi_u$
+as in Section~\ref{sec:afpadicpair}. Let $T_t$ fix the base
+and take $(T_t Y)_{q,j}=Y_{q+t,j}$. For $v=v_2(d)$ put
+\[
+    (S_dU)_j=U_{j+v},\qquad
+    (S_d Y)_{q,j}=\chi_{U_{j+v}}(d)Y_{q/d,j+v}.
+\]
+These maps obey the affine identities and the relative mixing
+hypothesis as in the previous section.
+
+Here $\KK$ is generated over $\BB$ by the signs at $q=0$.
+Their relative rank-one kernels have pretentious spectrum,
+since the signs from the character cancel and only the
+valuation shift remains. For the converse let $f$ be a bounded
+base function times a finite product of distinct signs involving
+at least one $q\ne0$. Then $f\otimes\bar f$ has pairwise
+orthogonal diagonal dilates on the relative square, since no
+nontrivial positive rational dilation preserves a finite
+nonempty set of nonzero rational coordinates. It is perpendicular
+to the pretentious space there by the grid convergence of
+\hs, Theorem 4.3, applied to this representation. To exclude
+all other terms of a kernel, the same argument applies to a
+bounded base function times any two such monomials in the two
+variables if at least one monomial involves a nonzero rational
+coordinate, allowing the other to be constant. Completeness of
+the sign monomials proves the claim.
+
+For the four-colouring $F=(Y_{-1,0},Y_{1,0})$ the vector
+$g_+$ fixes the first sign at $Y_{0,0}$ and is uniform in the
+second sign. For $g_-$ the roles are reversed. At a fixed
+index $a$ the true sampled coupling has the following limiting
+law. Over the given base the two copies share the signs at
+$q=0$ up to random flips, one independent fair flip per $j$,
+independent of the base. At all other coordinates take the two
+copies independently. To check this, $m,n$ are odd on all
+sufficiently fine grids, so for each $j$ the relative sign is
+$\chi_{U_j}(m/n)$. The squarefree estimate of the previous
+section gives the claimed limiting law of these flips.
+For any finite lists of nonzero coordinates the two original
+index lists are disjoint except at finitely many ratios $m/n$,
+of vanishing probability. This proves the assertion for the
+full coupling by testing on finite cylinders. The law is
+unchanged by diagonal base weights as in the proof of
+Proposition~\ref{prop:ovlaw} after both limits, since the two
+bases agree and the limiting marginal is the original one.
+In these true couplings the flips are the same at every $a$.
+
+Now keep the single-index law and change the process of flip
+bits as follows. For each integer $j$, partition $\Q$ into
+cosets of $2^{-j}\Z_2\cap\Q$. Each splits into two cosets at
+the next level $2^{1-j}\Z_2$. Assign opposite bits to the two
+children, the order chosen by a fair coin independently across
+parents and $j$, independently of the base. Write
+$\epsilon_{a,j}$ for the bit at $a$. At index $a$ let $\gamma_a$
+be the coupling just described with specified flips
+$(-1)^{\epsilon_{a,j}}$, using the same base at every index.
+The process is stationary by translation of the coset sets
+and symmetry of the coins.
+
+At any one index the identity is in the support on $\KK$ for
+every finite list of tests, by approximation by finite-coordinate
+functions on the fibre and agreement of all required flips
+with the identity. But for $l>0$ each rescaled vector reads
+sign $j=-v_2(l)$, and $a,a+l$ are in opposite children for
+this $j$. Thus exactly one of the two rescaled overlaps is zero,
+at every $a,l$. The flips even have $E_1$ additive spectrum,
+since each function of finitely many flip bits is unchanged
+by sufficiently $2$-adically small translations. The family
+\eqref{eq:ovfamily} at integer distances reads infinitely many
+independent signs, so the compactness criterion does not apply.
+
+In contrast, for the actual sampling with translations fixing
+the base, Theorem 4.2 of \ff{} gives fourfold return of every
+set of positive measure. The construction only obstructs a
+deduction from stationarity and the single-index law.
+
+\end{document}

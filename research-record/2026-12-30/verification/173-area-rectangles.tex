@@ -1,0 +1,152 @@
+% Verification worker, 2026-12-30 11:42 UTC.
+% May be appended to affine-four.tex.
+\section{Two obstructions and a rigidity argument}
+\label{sec:areaobs}
+
+\subsection*{Rectangles with prescribed area}
+
+Let $p,q\in\Q$ satisfy $pq=4$. There is a two-colouring of
+$\Q^2$ for which the two diagonals of
+\[
+      (a,b),\quad (a-p,b),\quad (a,b+q),\quad (a-p,b+q)
+\]
+are never both monochromatic, allowing different colours on the
+two diagonals.
+
+Indeed, write $b_j(x)$ for the coefficient of $2^j$ in the
+$2$-adic expansion of $x\in\Q$, regarded as a bit in
+$\mathbb F_2$. Use the colouring
+\[
+        C(a,b)=\sum_{j\in\Z} b_j(a)b_{-j}(b/4).
+\]
+The sum is finite since the bits of each fixed input vanish below
+a fixed level. If $t\ne0$, the sum $b_j(x+t)+b_j(x)$ vanishes
+for $j<v_2(t)$ and equals one for $j=v_2(t)$. The total of the four
+colours is
+\[
+     \sum_j (b_j(a-p)+b_j(a))
+       (b_{-j}((b+q)/4)+b_{-j}(b/4)).
+\]
+As $v_2(q/4)=-v_2(p)$, the only contribution is one from
+$j=v_2(p)$. This excludes the two coincidences.
+
+This obstruction also holds for a stationary process invariant
+under $(a,b)\mapsto(da,b/d)$ for every $d\in\Q^\times$. Take
+the orbit closure of the configuration under translations and
+these diagonal dilations. The group is solvable, so this compact
+space has an invariant probability. The constraint is closed on
+each rectangle and holds on every orbit point since the product
+of the signed side lengths is preserved. The colour observable
+at the origin is dilation invariant. One may take the same
+observable for the two diagonals.
+
+In fact the signs $X_{a,b}=(-1)^{C(a,b)}$ in this process
+are pairwise independent and fair, even conditional on the joint
+translation invariants $\mathcal I$. In the original configuration
+the mixed parity is one for all rectangles with increments
+$h,s$ satisfying $v_2(s)=2-v_2(h)$, by the same calculation.
+These constraints survive dilation, translation and passage to
+the orbit closure. Consequently, for any fixed $h\ne0$, a
+vertical translation of size $s$ as above negates the product
+$X_{0,0}X_{h,0}$. In particular
+$\E(X_{0,0}X_{h,0}\mid\mathcal I)=0$.
+Averaging over arbitrarily many horizontal translates and using
+their conditional orthogonality gives
+$\E(X_{0,0}\mid\mathcal I)=0$. The vertical case is the same.
+
+Take the relatively independent square over $\mathcal I$,
+with $Y=X_{0,0}\otimes X_{0,0}$. This square is invariant
+under the diagonal dilations since $\mathcal I$ is preserved.
+Under the simultaneous translation action $U$, the horizontal
+spectral measure of $Y$ is Haar by the conditional orthogonality.
+Consequently when $h k\ne0$
+\[
+ \|\E(X_{0,0}X_{h,k}\mid\mathcal I)\|_2^2
+  =\langle Y,U_{h,k}Y\rangle
+  =\E_{m,n\le N}\langle Y,U_{hm/n,kn/m}Y\rangle
+                      \longrightarrow0
+\]
+by the joint spectral theorem and Theorem 1.1 of \hs.
+Indeed the first marginal is Haar, giving zero mass to $E_1$.
+For each putative rational residue $r$ the expected sum of $1/p$
+over primes where a Haar residue agrees with $r$ is finite.
+Take a countable union over $r$.
+
+
+\subsection*{Special products}
+
+For an even finite colouring $f$ of $\Q$ one can instead take
+$F(a,b)=f(ab+1)$ on the first diagonal and
+$G(a,b)=f(ab-1)$ on the second. The centred rectangle
+$a=p/2,\ b=-q/2$ gives a degenerate coincidence. For arbitrary
+centres write
+\[
+         r=(a-p/2)q/2,\qquad s=(b+q/2)p/2 .
+\]
+The two diagonal tests then compare $f(rs+r-s)$ with
+$f(rs-r+s)$ and $f(rs+r+s)$ with $f(rs-r-s)$.
+For $r\ne0$ these four arguments have the form
+$(1+\sigma u)t+\tau/u$ with $t=rs,\ u=1/r$.
+The preceding example for arbitrary arrays does not have
+the required product form.
+
+\subsection*{A finite-state argument for deterministic discrepancies}
+
+Return to the probability-preserving affine action with point
+maps $T_a,S_d$ for $a\in\Q,d\in\Q^\times$, allowing negative
+dilations. Take a finite abelian group $J$ and a measurable
+$f:X\to J$. Define the $J$-valued function
+\[
+  L_u(x)=\sum_{\sigma=\pm1}\big(
+       f(T_u S_{1+\sigma u}x)-f(T_{-u} S_{1+\sigma u}x)\big)
+        \qquad (u\in\Q,\ u\ne0,\pm1).
+\]
+
+\begin{proposition}\label{prop:aredet}
+If $L_{1/3},L_{1/5},L_{1/2}$ are each almost surely constant,
+then $L_u=0$ almost surely for at least one rational $u$ with
+$u\ne0,\pm1$. In particular, if $J=\mathbb F_2$, then for every
+$f$ some such $u$ gives $L_u=0$ on a positive-measure set.
+\end{proposition}
+
+\begin{proof}
+Write $f_m=f\circ S_m$ and $D_t f=f\circ T_t-f\circ T_{-t}$.
+For $m\ne n$ from $\{1,2,3\}$ put
+\[
+      e_{mn}=\frac{m-n}{m(m+n)},\qquad D_{mn}=D_{e_{mn}} .
+\]
+Using oddness in $u$ and making the common point change
+$S_{(m+n)/2}$, the assumptions give
+\[
+      D_{mn}f_m-D_{nm}f_n=\text{constant}.
+\]
+The operators commute and kill constants. Eliminate the second
+and third rows to obtain
+\[
+     (D_{12}D_{23}D_{31}-D_{21}D_{32}D_{13})f_1=0 .
+\]
+As Laurent polynomials in the translation by $1/30$, the first
+and second products have largest exponents $10+3+5=18$ and
+$5+2+15=22$, respectively. Thus the difference has extreme
+exponents $-22,22$ with coefficients in $\{-1,1\}$. Almost
+every two-sided $J$-valued sequence
+$(f(T_{j/30}x))_{j\in\Z}$ obeys this recurrence at every index.
+It has invertible evolution on at most $|J|^{44}$ states.
+Consequently $f$ has a common period $M/30$ for a positive
+integer $M$.
+
+Choose a positive integer multiple $2u$ of this period with
+$u>1$. Then $f\circ T_u=f\circ T_{-u}$ almost surely, so the
+two differences giving $L_u$ both vanish. For the final
+assertion, if any of the three initial tests gives zero with
+positive probability we are done. Otherwise all three are
+almost surely one and the argument applies.
+\end{proof}
+
+The signed dilation convention is available for the
+correspondence of any colouring of $\Q$ by taking a mean
+invariant under the full affine group. The proof gives positive
+probability for one sign without additive mixing assumptions.
+For a vector of signs, avoiding zero no longer forces
+deterministic discrepancies.
+

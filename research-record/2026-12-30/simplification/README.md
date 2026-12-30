@@ -168,3 +168,11 @@ At 10:50–10:55 UTC I wrote `squares-pole-modules.tex` and `squares-pole-compac
 
 At 10:56–11:02 UTC I wrote `squares-pole-defect.tex`. This extends the earlier reduction to finite defect with finite central commutator subgroup. The argument fixes a field of scalar coefficients by localization over the defect group and a single additional operator, then uses the power law in the scalar proof up to finite lists. A temporary build after the lead researcher's field proof gave 10 pages without warnings. The verification worker is reviewing this result.
 
+
+At 11:02–11:05 UTC I wrote `squares-pole-squarefree.tex`. The finite-defect map need only be defined on rationals with squarefree denominator, which suffice for simple pole averages after retaining the order-p components.
+
+At 11:05–11:10 UTC I wrote `squares-pole-euler.tex`, `squares-pole-bridge.tex` and `squares-pole-lift.tex`. They give a local law for the base shifts, a coupling that reaches the actual rational slopes and a character lift with finite defect. The local estimate uses [D.H.J. Polymath, Lemma 4.2](https://msp.org/ant/2014/8-9/ant-v8-n9-p.pdf#page=72). Verification notes 167 and 168 detail the checks. I corrected the coupling beyond the denominator cutoff as noted in that review.
+
+At 11:10–11:17 UTC I wrote `squares-pole-centres.tex`, `squares-pole-relative.tex`, `squares-pole-marks.tex` and `squares-pole-closure.tex`. The proposed relative mixing theorem for additive actions upgrades the pair estimate at m/n to higher orders for simple rational poles with pairwise nonconstant differences. A temporary combined build with the field and mixing manuscripts gave 37 pages without warnings. Verification note 170 discusses the argument.
+
+At 11:17–11:21 UTC I considered relative recurrence along the four affine maps. The varying centre classes still require an argument when a relative pair estimate is unavailable. At 11:21–11:29 UTC I wrote `squares-pole-short-module.tex` and `squares-pole-short-radicals.tex`. The first reduces the original finite-defect algebraic argument to the genuine module theorem by normalizing the order-p operators and inducing from a subgroup. The second gives an alternative check of the scalar step by field degrees.

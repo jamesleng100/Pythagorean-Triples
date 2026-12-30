@@ -1,0 +1,105 @@
+% 2026-12-30. A single additive pair hypothesis.
+\section{An application at the first additive factor}
+
+For the additive action write $P$ for the spectral space on
+$E_1\subset\widehat\Q$ of \hs, (1). Let $\mathcal C_1$ be
+the first additive factor of \hs, Section 6. Its $L^2$ space
+is spanned by functions with spectrum on individual cosets
+of $E_1$. The factor is affine-invariant. Write
+\[
+     I_{N,j}=\{d\in\Z:N\le d\le(1+1/j)N,\ d\equiv1\bmod j!\}.
+\]
+
+\begin{theorem}\label{thm:hmfirst}
+Suppose that for bounded $f,g$ with $\E(f\mid\mathcal C_1)=0$
+we have
+\begin{equation}\label{eq:hmfirsttest}
+    \lim_N \E_{m,n\le N}
+    \left\|\E\big((f\circ T_{m/n})g\mid\mathcal C_1\big)\right\|_1=0 .
+\end{equation}
+Then for every finite colouring $F$,
+\begin{equation}\label{eq:hmrec}
+   \liminf_{j\to\infty}\liminf_{N\to\infty}
+                \E_{m,n\in I_{N,j}} R_F(m,n)>0.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The pair test gives the relative mixing hypothesis by \pp,
+Theorem 1.1. By Theorem~\ref{thm:hmlift} we need only treat
+a fixed finite colouring $B$ on $\mathcal C_1$.
+
+Approximate all colour indicators $B_i$ in $L^2$ by finite
+sums of single-coset functions, with the sum of errors below
+$1/32$. For the finitely many summands $f$ fix representatives
+$\xi_f$ of their supporting cosets. Choose $\epsilon>0$ with
+$\epsilon\sum_f\|f\|_2<1/32$. Take an integer $L$ such that
+for every $h\in\Q$ there is a $1\le d\le L$ with
+\[
+              |\xi_f(2d h)-1|<\epsilon\quad\text{for all }f.
+\]
+Indeed partition the finite torus into $L$ cells of sufficiently
+small diameter and take the difference of two indices among
+$0,\ldots,L$ in a common cell.
+
+For fixed $j$ sample $a,b$ independently and uniformly with
+\[
+ \begin{split}
+   1\le a\le N/(8Lj),\quad &a\equiv0\bmod j!,\\
+   N+N/(3j)\le b\le N+2N/(3j),\quad &b\equiv1\bmod j!,
+ \end{split}
+ \qquad h=a/b .
+\]
+For every fixed $d\le L$ and summand $f$,
+\[
+      \|f\circ T_{2dh}-\xi_f(2dh)f\|_2\longrightarrow0
+\]
+in successive probability. Indeed $m=b+da$, $n=b-da$
+lie on the grid with $u=dh$, and their law is dominated by
+$C_L$ times its product law by injectivity and counting,
+with $C_L$ independent of $j$. Use the strong assertion
+of \hs, Theorem 4.3 for $2u$ on $E_1$, applied after twisting
+the representation by $\bar\xi_f$.
+
+With probability tending to one the summed errors are below
+$1/32$ simultaneously for all $d\le L$. At the chosen $d$
+we then have
+\[
+             \sum_i \|B_i\circ T_{2dh}-B_i\|_1<1/4.
+\]
+For the pair $m,n$ supplied by this $d$, each row has
+mismatch probability below $1/4$ since its two entries
+differ by $T_{2dh}$. Hence $R_B(m,n)\ge1/2$. Summing over
+the $L$ choices and using domination gives the desired
+positive lower bound, uniformly in the successive limits.
+\end{proof}
+
+\begin{corollary}
+Let $g:\Q_{>0}^\times\to J$ be a homomorphism to a compact
+metrizable abelian group. Form the affine system of the
+function $c\mapsto g(|c^2-2|)$ as in \ff, Section 5.
+Under \eqref{eq:hmfirsttest} for this system there are
+distinct positive rationals $s,t$ with $s^2+t^2=2$ approaching
+one at every place and $g(s/t)\to0$. If $2J=0$ then also
+$g(st)\to0$.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{thm:hmfirst} to a finite partition into
+sets of small diameter and discard $m=n$. For the passage
+back to the affine mean one can choose cells with boundary
+of measure zero in the coordinate law, by taking a finite
+cover with balls of suitable radii and successively subtracting
+earlier balls. Thus the two matches have positive mean for
+some fixed $u\ne0$. Equivalently use a continuous function
+supported where both pair distances are small. In the identity
+of \ff, Section 5, the signed combination giving $g(s/t)$ is
+the sum of the two within-row differences. As there, choose
+$|c|_v$ arbitrarily large at finitely many places at a time.
+\end{proof}
+
+The pair test is still an assumption. In general the same
+question about \eqref{eq:hmrec} remains on the tower obtained
+by going beyond $\mathcal C_1$. The reduction in Section 1
+does not require solving the return problem for the two
+relative dilation kernels.
+

@@ -1,0 +1,265 @@
+% 2026-12-30. The two within-row matches.
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype}
+\usepackage{enumitem,xcolor,hyperref}
+\definecolor{deepblue}{HTML}{184975}
+\hypersetup{colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+ pdftitle={Matching the two translates of each dilation}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\one}{\mathbf1}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\PP}{\mathscr P}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\hs}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/e931a29c5871e5674fba208b291543d3196561d8/hyperbola.pdf}{[H]}}
+\newcommand{\mx}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/f8e0eabbcb809694cc5ad85e413e6ba87ebb6194/rational-mixing.pdf}{[M]}}
+\newcommand{\ff}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/5566715c72c76ea2b8f3b352e8149f54c7c5efaf/affine-four.pdf}{[A]}}
+\newcommand{\pp}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/d9cbd5af592c399781aa554046a8a640662b1352/relative-poles.pdf}{[P]}}
+\title{Matching the two translates of each dilation}
+\author{Research draft prepared with OpenAI Codex}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the four affine positions arising from the endpoint
+quotient of a progression of squares, the two matches within
+the rows suffice. We show that this recurrence for every
+colouring of an affine action is equivalent to the same
+recurrence on its terminal additive factor. The proof colours
+that factor by the possible supports of two conditional
+distributions. No recurrence on the relative dilation factors
+is needed for this step. We give a consequence when the additive
+tower stops at its first step. We rely on the proposed relative
+mixing and characteristic factor theorems in \pp{} and \ff.
+\end{abstract}
+
+\section{A finite colouring of the base}
+
+Let $T_a,S_d$ denote the translation and positive dilation
+point maps in a probability-preserving affine action of the
+rationals on a standard space $(X,\mu)$. Thus
+$S_dT_a=T_{da} S_d$. Put
+\[
+   u=(m-n)/(m+n),\qquad
+   X_{\sigma,\tau}=T_{\tau u}S_{1+\sigma u}x,\qquad
+                    \sigma,\tau\in\{-1,1\}.
+\]
+For a colouring $F$ in $[k]$ we want
+\begin{equation}\label{eq:hmpair}
+         F(X_{+,+})=F(X_{+,-}),\qquad
+         F(X_{-,+})=F(X_{-,-}).
+\end{equation}
+The two common values can differ. Write $R_F(m,n)$ for the
+probability of this event.
+
+The base $\BB$ has law $\beta$ and conditional measures
+$\mu_z$ on $X$. We use two factors $\KK_+,\KK_-$ over $\BB$
+and only two hypotheses.
+\begin{enumerate}
+\item The factors $\KK_+,\KK_-$ are conditionally independent
+over $\BB$.
+\item In an average of the fourfold product of any fixed
+bounded inputs at the four positions, projection of the
+individual inputs onto $\KK_{-\sigma\tau}$ changes the
+integral by a quantity tending to zero in mean absolute value
+over $1\le m,n\le N$.
+\end{enumerate}
+Theorem 1.1 of \ff{} and Corollary 11.1 of \pp{} give these
+hypotheses over the terminal additive factor. More generally
+one may use any affine factor satisfying the additive mixing
+hypothesis (1) of \ff, by the same argument for conditional
+independence in Section 11 of \pp. The two factors are the
+relative dilation kernel factors about $+1$ and $-1$ respectively.
+
+\begin{theorem}\label{thm:hmlift}
+For every $F$ there is a colouring $B$ of $\BB$ with at most
+$2^{2^k-1}$ colours such that, for each $\epsilon>0$,
+there are $c_\epsilon>0$ and a nonnegative error $e(m,n)$ with
+$\E_{m,n\le N}e(m,n)\to0$ and
+\begin{equation}\label{eq:hmbound}
+   R_F(m,n)\ \ge\ c_\epsilon(R_B(m,n)-\epsilon)-e(m,n).
+\end{equation}
+The colouring is independent of $\epsilon$. Thus positive
+lower mean of \eqref{eq:hmpair} for every finite colouring
+is equivalent on $X$ and $\BB$. The same holds for positive
+upper mean, and for successive lower or upper means on the
+grids of \ff, Section 4.
+\end{theorem}
+
+\begin{proof}
+For $b=\pm1$ put
+\[
+    p_{b,i}=\E(\one_{\{F=i\}}\mid\KK_b),\qquad
+    A_b(x)=\{i:p_{b,i}(x)>0\}.
+\]
+Almost surely both supports contain the actual colour $F(x)$,
+by the definition of conditional expectation. Colour $z$
+by the single family
+\[
+   B(z)=\{A\subseteq[k]:\mu_z\{x:A_+(x)=A\}>0\}.
+\]
+Conditionally on almost every $z$, each of the two supports
+is drawn from a finite list. Every possible minus support
+meets every possible plus support. Indeed by conditional
+independence each such pair occurs together with positive
+conditional probability, and both contain the actual colour
+when they occur together. Thus, outside a single null set of
+points, if $x,x'$ have the same base colour, then
+\[
+                        A_+(x)\cap A_-(x')\ne\varnothing .
+\]
+The points need not be drawn independently, nor even from
+the same fibre.
+
+Each of the four point maps preserves $\mu$. Choose $\delta>0$
+so that the probability that some entry of the corresponding
+four projected probability vectors lies strictly between zero
+and $\delta$ is below $\epsilon$, uniformly in $m,n$. The
+union bound and continuity of measure give this by considering
+the finitely many individual entries. Whenever the two base
+matches hold outside these exceptions, the two vectors in
+each row have a common entry at least $\delta$.
+Hence
+\[
+  \int \prod_{\sigma=\pm1}
+        \left(\sum_{i=1}^k
+        p_{-\sigma,i}(X_{\sigma,+})
+        p_{\sigma,i}(X_{\sigma,-})\right)d\mu
+                 \ \ge\ \delta^4 (R_B(m,n)-\epsilon).
+\]
+The second hypothesis identifies the left side with $R_F$
+up to the required error by expanding the two sums. Take
+$c_\epsilon=\delta^4$. On any fixed grid the error still tends
+to zero by domination. The converse recurrence implication
+just pulls a colouring back from the base.
+\end{proof}
+
+In particular the same argument proves the stronger form
+\[
+  \lim_{\rho\downarrow0}\limsup_N
+     \Prob_{m,n\le N}\{R_F(m,n)<\rho,\ R_B(m,n)>\eta\}=0
+                               \qquad(\eta>0).
+\]
+Take $\epsilon=\eta/2$ and apply Markov's inequality.
+The transfer is specific to the choice of matches. The
+\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/main/conditional-overlaps.pdf}{diagonal tests}
+instead use the same factor at the two points of each pair.
+
+% 2026-12-30. A single additive pair hypothesis.
+\section{An application at the first additive factor}
+
+For the additive action write $P$ for the spectral space on
+$E_1\subset\widehat\Q$ of \hs, (1). Let $\mathcal C_1$ be
+the first additive factor of \hs, Section 6. Its $L^2$ space
+is spanned by functions with spectrum on individual cosets
+of $E_1$. The factor is affine-invariant. Write
+\[
+     I_{N,j}=\{d\in\Z:N\le d\le(1+1/j)N,\ d\equiv1\bmod j!\}.
+\]
+
+\begin{theorem}\label{thm:hmfirst}
+Suppose that for bounded $f,g$ with $\E(f\mid\mathcal C_1)=0$
+we have
+\begin{equation}\label{eq:hmfirsttest}
+    \lim_N \E_{m,n\le N}
+    \left\|\E\big((f\circ T_{m/n})g\mid\mathcal C_1\big)\right\|_1=0 .
+\end{equation}
+Then for every finite colouring $F$,
+\begin{equation}\label{eq:hmrec}
+   \liminf_{j\to\infty}\liminf_{N\to\infty}
+                \E_{m,n\in I_{N,j}} R_F(m,n)>0.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The pair test gives the relative mixing hypothesis by \pp,
+Theorem 1.1. By Theorem~\ref{thm:hmlift} we need only treat
+a fixed finite colouring $B$ on $\mathcal C_1$.
+
+Approximate all colour indicators $B_i$ in $L^2$ by finite
+sums of single-coset functions, with the sum of errors below
+$1/32$. For the finitely many summands $f$ fix representatives
+$\xi_f$ of their supporting cosets. Choose $\epsilon>0$ with
+$\epsilon\sum_f\|f\|_2<1/32$. Take an integer $L$ such that
+for every $h\in\Q$ there is a $1\le d\le L$ with
+\[
+              |\xi_f(2d h)-1|<\epsilon\quad\text{for all }f.
+\]
+Indeed partition the finite torus into $L$ cells of sufficiently
+small diameter and take the difference of two indices among
+$0,\ldots,L$ in a common cell.
+
+For fixed $j$ sample $a,b$ independently and uniformly with
+\[
+ \begin{split}
+   1\le a\le N/(8Lj),\quad &a\equiv0\bmod j!,\\
+   N+N/(3j)\le b\le N+2N/(3j),\quad &b\equiv1\bmod j!,
+ \end{split}
+ \qquad h=a/b .
+\]
+For every fixed $d\le L$ and summand $f$,
+\[
+      \|f\circ T_{2dh}-\xi_f(2dh)f\|_2\longrightarrow0
+\]
+in successive probability. Indeed $m=b+da$, $n=b-da$
+lie on the grid with $u=dh$, and their law is dominated by
+$C_L$ times its product law by injectivity and counting,
+with $C_L$ independent of $j$. Use the strong assertion
+of \hs, Theorem 4.3 for $2u$ on $E_1$, applied after twisting
+the representation by $\bar\xi_f$.
+
+With probability tending to one the summed errors are below
+$1/32$ simultaneously for all $d\le L$. At the chosen $d$
+we then have
+\[
+             \sum_i \|B_i\circ T_{2dh}-B_i\|_1<1/4.
+\]
+For the pair $m,n$ supplied by this $d$, each row has
+mismatch probability below $1/4$ since its two entries
+differ by $T_{2dh}$. Hence $R_B(m,n)\ge1/2$. Summing over
+the $L$ choices and using domination gives the desired
+positive lower bound, uniformly in the successive limits.
+\end{proof}
+
+\begin{corollary}
+Let $g:\Q_{>0}^\times\to J$ be a homomorphism to a compact
+metrizable abelian group. Form the affine system of the
+function $c\mapsto g(|c^2-2|)$ as in \ff, Section 5.
+Under \eqref{eq:hmfirsttest} for this system there are
+distinct positive rationals $s,t$ with $s^2+t^2=2$ approaching
+one at every place and $g(s/t)\to0$. If $2J=0$ then also
+$g(st)\to0$.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{thm:hmfirst} to a finite partition into
+sets of small diameter and discard $m=n$. For the passage
+back to the affine mean one can choose cells with boundary
+of measure zero in the coordinate law, by taking a finite
+cover with balls of suitable radii and successively subtracting
+earlier balls. Thus the two matches have positive mean for
+some fixed $u\ne0$. Equivalently use a continuous function
+supported where both pair distances are small. In the identity
+of \ff, Section 5, the signed combination giving $g(s/t)$ is
+the sum of the two within-row differences. As there, choose
+$|c|_v$ arbitrarily large at finitely many places at a time.
+\end{proof}
+
+The pair test is still an assumption. In general the same
+question about \eqref{eq:hmrec} remains on the tower obtained
+by going beyond $\mathcal C_1$. The reduction in Section 1
+does not require solving the return problem for the two
+relative dilation kernels.
+
+\end{document}

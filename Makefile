@@ -4,11 +4,19 @@ THIRDS_FLAGS ?= -O3 -std=c++17
 SOURCES := main.tex $(wildcard sections/*.tex)
 
 .PHONY: all check check-thirds check-two-maps check-cover check-frequency check-energy
-all: pythagorean-triples.pdf three-colours.pdf finite-colours.pdf Pythagorean.pdf squares.pdf layouts.pdf moving-labels.pdf adelic-lift.pdf stationary-descent.pdf procyclic.pdf concentration.pdf signed-profiles.pdf individual-inputs.pdf hyperbola.pdf rational-fields.pdf rational-mixing.pdf affine-four.pdf relative-poles.pdf
+all: pythagorean-triples.pdf three-colours.pdf finite-colours.pdf Pythagorean.pdf squares.pdf layouts.pdf moving-labels.pdf adelic-lift.pdf stationary-descent.pdf procyclic.pdf concentration.pdf signed-profiles.pdf individual-inputs.pdf hyperbola.pdf rational-fields.pdf rational-mixing.pdf affine-four.pdf relative-poles.pdf conditional-overlaps.pdf matching-translates.pdf
 
 Pythagorean.pdf: Pythagorean.tex
 	$(MAKE) --no-print-directory build/Pythagorean.pdf
 	cp build/Pythagorean.pdf $@
+
+matching-translates.pdf: matching-translates.tex
+	$(MAKE) --no-print-directory build/matching-translates.pdf
+	cp build/matching-translates.pdf $@
+
+conditional-overlaps.pdf: conditional-overlaps.tex
+	$(MAKE) --no-print-directory build/conditional-overlaps.pdf
+	cp build/conditional-overlaps.pdf $@
 
 relative-poles.pdf: relative-poles.tex
 	$(MAKE) --no-print-directory build/relative-poles.pdf

@@ -232,6 +232,10 @@ These proposed results concern the successive weights of Section 5. The order of
 
 ## Three squares in arithmetic progression
 
+The [three-page reduction for matching translates](matching-translates.pdf) ([source](matching-translates.tex)) bypasses the return problem for the dilation factors. It suffices to match the two translates within each row, which lets one colour the additive base by the possible supports of one conditional distribution. Theorem 2.1 proves this under the additive pair test over the first kernel factor. Horizontal matches on the general additive tower remain open.
+
+The [seven-page paper on conditional overlaps](conditional-overlaps.pdf) ([source](conditional-overlaps.tex)) describes the alternative of matching opposite corners. Theorem 3.1 allows translations to move the base if its spectrum lies in $E_1$ and the rescaled colour probabilities admit a finite approximation in individual fibres at one fixed tolerance. Section 5 shows that the complete law of one coupling, even together with stationarity, does not suffice to remove the approximation hypothesis for these diagonal matches.
+
 The [21-page relative mixing draft](relative-poles.pdf) ([source](relative-poles.tex)) proposes that a single relative pair test suffices for all orders at rational functions with only simple rational poles. Corollary 11.1 gives the [four-term factor theorem](affine-four.pdf) on any affine system over the additive factor obtained by iterating the kernel construction. It also gives mutual conditional independence for the dilation factors at distinct centres. The simultaneous return step over the resulting base remains open.
 
 The [five-page affine argument](affine-four.pdf) ([source](affine-four.tex)) gives a proposed characteristic factor for the four terms under an additive mixing hypothesis. Theorem 4.2 gives simultaneous recurrence for a positive-measure set when translations fix the base pointwise. Corollary 5.1 then controls the endpoint quotient and, for simultaneous signs, the product. It remains open whether for general colourings the additive invariant factor alone suffices.

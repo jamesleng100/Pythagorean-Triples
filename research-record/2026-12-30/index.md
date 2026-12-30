@@ -1,6 +1,6 @@
 # Files saved on 2026-12-30 UTC
 
-The 450 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
+The 463 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
 Each directory identifies the research role. The two retrospective notes concern the previous day.
 
 ## 02:00 UTC
@@ -470,7 +470,6 @@ Each directory identifies the research role. The two retrospective notes concern
 | 11:01:41 | [`simplification/squares-pole-defect.tex`](simplification/squares-pole-defect.tex) | 16589 |
 | 11:02:13 | [`lead/fld-compact.tex`](lead/fld-compact.tex) | 5437 |
 | 11:02:13 | [`lead/fld-modules.tex`](lead/fld-modules.tex) | 11564 |
-| 11:02:18 | [`simplification/README.md`](simplification/README.md) | 39921 |
 | 11:04:11 | [`lead/mx-inverse.tex`](lead/mx-inverse.tex) | 4060 |
 | 11:04:42 | [`lead/mx-tower.tex`](lead/mx-tower.tex) | 4939 |
 | 11:04:52 | [`lead/fld-intro.tex`](lead/fld-intro.tex) | 5980 |
@@ -502,4 +501,18 @@ Each directory identifies the research role. The two retrospective notes concern
 | 11:27:01 | [`verification/172-affine-four-review.md`](verification/172-affine-four-review.md) | 3289 |
 | 11:27:27 | [`lead/rp-app.tex`](lead/rp-app.tex) | 4326 |
 | 11:28:19 | [`simplification/squares-pole-short-module.tex`](simplification/squares-pole-short-module.tex) | 6845 |
+| 11:28:56 | [`simplification/README.md`](simplification/README.md) | 41609 |
+| 11:28:56 | [`simplification/squares-pole-short-radicals.tex`](simplification/squares-pole-short-radicals.tex) | 3779 |
+| 11:30:44 | [`simplification/squares-pole-short-local.tex`](simplification/squares-pole-short-local.tex) | 10428 |
+| 11:31:52 | [`simplification/squares-pole-short-centres.tex`](simplification/squares-pole-short-centres.tex) | 8843 |
+| 11:34:42 | [`simplification/squares-pole-short-relative.tex`](simplification/squares-pole-short-relative.tex) | 17300 |
+| 11:39:08 | [`lead/ov-intro.tex`](lead/ov-intro.tex) | 6686 |
+| 11:41:18 | [`lead/ov-example.tex`](lead/ov-example.tex) | 5541 |
+| 11:43:57 | [`verification/173-area-rectangles.tex`](verification/173-area-rectangles.tex) | 6003 |
+| 11:44:50 | [`lead/ov-recurrence.tex`](lead/ov-recurrence.tex) | 3877 |
+| 11:45:18 | [`lead/ov-obstruction.tex`](lead/ov-obstruction.tex) | 4497 |
+| 11:45:18 | [`verification/174-conditional-overlaps-review.md`](verification/174-conditional-overlaps-review.md) | 6905 |
+| 11:45:40 | [`lead/ov-model.tex`](lead/ov-model.tex) | 9262 |
+| 11:47:27 | [`lead/hm-intro.tex`](lead/hm-intro.tex) | 6699 |
+| 11:48:05 | [`lead/hm-first.tex`](lead/hm-first.tex) | 4127 |
 

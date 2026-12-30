@@ -1,0 +1,201 @@
+% 2026-12-30. A stationary law of conditional couplings.
+\section{A stationary law on the moving base}
+
+For the rest of this paper suppose the additive spectral
+measures of $\BB$ are supported on $E_1$ of \hs, (1).
+This is an additional hypothesis on the base.
+For each grid and independent base point $v$ let
+\[
+ y_1=S_n v,\qquad y_2=S_m v,\quad D=4/(m+n).
+\]
+If $x$ has law $\mu_v$, the joint law of $S_n x,S_m x$ is
+a coupling from the fibre at $y_1$ to the fibre at $y_2$.
+Use the same construction with $v$ replaced by $T_{aD}v$
+at every $a\in\Q$.
+
+\begin{proposition}\label{prop:ovlaw}
+Suppose the successive lower return in \eqref{eq:ovmatch}
+is zero. There is a stationary process indexed by $a\in\Q$
+with base $y$ of law $\beta$ and random couplings $\gamma_a$
+such that
+\begin{enumerate}[nosep]
+\item The two marginals of $\gamma_a$ are both $\mu_{T_{2a}y}$.
+The index shift by $a$ acts on $y$ by $T_{2a}$.
+\item For every fixed finite list of bounded functions $H_i$
+on $\KK$, every $\epsilon>0$ and every positive-measure
+set $V$ in the base, the event
+\begin{equation}\label{eq:ovdiag}
+    y\in V,\qquad
+    \sum_i\int |H_i(x)-H_i(x')|\,d\gamma_0(x,x')<\epsilon
+\end{equation}
+has positive probability.
+\item With $L_b(\gamma)=\int\langle g_b(x),g_b(x')\rangle
+\,d\gamma(x,x')$, almost surely
+\begin{equation}\label{eq:ovzero}
+       L_1(\gamma_0)L_{-1}(\gamma_1)=0 .
+\end{equation}
+In fact for every $l\in\Q_{>0}$ the same equation holds with
+$\gamma_l$ replacing $\gamma_1$ and both $g_b$ replaced by
+$g_b\circ S_{1/l}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We adapt the
+\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/d9cbd5af592c399781aa554046a8a640662b1352/research-record/2026-12-30/verification/169-affine-finite-frame.tex}{finite-dimensional argument}
+by retaining conditional couplings.
+
+\subsection*{Putting the base points together}
+
+The law of $y_1,y_2$ converges on bounded product tests to
+\[
+     \lambda=\int\beta_w\otimes\beta_w\,d\omega(w)
+\]
+over the absolute pretentious factor of $S$ on $\BB$, by \hs,
+Theorem 4.3. This measure is invariant under $T_{2a}\times T_{2a}$
+for every fixed rational $a$. Indeed $v\mapsto T_{aD}v$ preserves
+the original law. On the two images it acts by translations
+$2a(1-u),2a(1+u)$, which can be replaced by $2a$ in successive
+mean on each fixed test by the $E_1$ assumption and the
+strong assertion of \hs, Theorem 4.3.
+
+For an arbitrary finite base partition $\mathcal H$, finite
+$A\subset\Q$ containing zero and $\eta>0$, take a bounded
+nonnegative weight
+\[
+          W(y_1,y_2)=\sum_{\alpha} c_\alpha
+                    h_\alpha(y_1) h_\alpha(y_2),
+                  \qquad c_\alpha,h_\alpha\ge0
+\]
+with a finite sum. Require that it vanish outside common
+cells of $\mathcal H$, that $W\lambda$ have mass at least
+$1-\eta$ with marginals dominated by $\beta$, and that
+\[
+ \|W\circ(T_{2a}\times T_{2a})-W\|_{L^1(\lambda)}<\eta
+                                                \quad(a\in A).
+\]
+To get this weight choose a finite symmetric F{\o}lner set $J$ of the
+additive rationals with relative symmetric differences below
+$\eta$ for $A$. Refine the partitions $T_{2b}^{-1}\mathcal H$ for
+$b\in J$ to one partition $\mathcal H'$. First use
+\[
+         W_0(y_1,y_2)=\sum_{C\in\mathcal H'}
+             \prod_{i=1}^2\frac{\one_C(y_i)}
+                       {\sqrt{\max(\beta_{w_i}(C),\tau)}} ,
+\]
+where $w_i$ is the factor of $y_i$. Under $\lambda$ these
+factor values agree. The marginals are dominated and the
+mass loss is at most $\tau|\mathcal H'|$. Take $\tau$ sufficiently
+small and average $W_0\circ(T_{2b}\times T_{2b})$ over $J$.
+Invariance gives all the requirements.
+
+
+\subsection*{Passing to the stationary law}
+
+First fix $W$. Give $(m,n,v)$ weight $W(y_1,y_2)$. In the
+limit the mass is at least $1-\eta$. Its change in total
+variation norm under $v\mapsto T_{aD}v$ is at most $\eta$ for
+$a\in A$, in successive upper limit. Use the preceding strong
+assertion on each factor of $W$, then convergence on products,
+approximating the absolute value by polynomials on a bounded
+interval. The two marginals on base points have limiting laws
+dominated by $\beta$.
+
+Take subsequences realizing zero in Theorem~\ref{thm:ovformula},
+first passing to grid limits for fixed weights. Then let the
+partitions increase to generate the base, $A$ exhaust $\Q$,
+and $\eta$ decrease to zero, and pass to a further limit.
+Record the base points and the couplings at all indices.
+The resulting probability law is stationary by the variation
+estimate. Both base coordinates agree at zero because every
+prescribed finite partition agrees eventually. At $a$ both
+base points equal $T_{2a}y$ by the strong assertion at each
+fixed weight. The marginals of each coupling are therefore as
+claimed.
+
+For precision, take compact metric models using countable
+generating Boolean algebras and pass to weak limits on the
+product of the base models and spaces of probability measures
+on the square. Include a prescribed countable family of
+functions by adjoining all rational level sets, including
+those of their conditional expectations on the base. Close
+under the group action. All identities for marginals pass
+to limits by testing the countable determining family, which
+also ensures the spaces are the original spaces modulo null
+sets. At fixed $W$ the mean marginal measures are dominated
+by $\|W\|_\infty\mu$. In the first limit the mean marginals
+at zero, and at each fixed $a$ by the strong assertion, are
+dominated by $\mu$. Thus the second passage can be tested on
+arbitrary fixed bounded functions by $L^1$ approximation.
+This includes continuous functions of finitely many integrals
+of products against the couplings, by uniform approximation.
+All conditioning and translations can consequently be taken
+on the original standard spaces.
+
+For any $l>0$ rational the unweighted mean of the product
+in assertion 3, with the replacements stated there, is
+exactly \eqref{eq:ovoverlap} on the finite grids. Indeed change
+$v$ to $S_{1/l}v$ in the two coupling integrals, using
+$S_{1/l}T_{lD}=T_D S_{1/l}$, and then take $z=S_n S_{1/l}v$.
+The product is nonnegative, so the same mean tends to zero
+for each fixed bounded weight along the chosen limits. Passing
+through the second limit proves assertion 3.
+
+\subsection*{The identity in the support}
+
+We prove assertion 2 with a lower bound independent of the
+weight along the second limit. Write $\kappa=\beta(V)>0$.
+Approximate the $H_i$ by fixed polynomials in bounded base
+functions and bounded kernel images $Kf$ as in
+Lemma~\ref{lem:ovapprox}. Choose a set $V'\subset V$ of
+measure above $\kappa/2$ where the sum of fibre $L^1$ errors
+is below $\epsilon/16$. For each kernel choose a fixed bounded
+finite sum of products approximating it in fibre $L^2$ to
+within $\rho$ on $V'$, shrinking $V'$ if needed while keeping
+its measure above $\kappa/2$. Use conditional expectations on
+product partitions to retain the uniform bound. Here $\rho$
+is chosen small enough for the fixed polynomials and the
+bounds of their inputs, independently of the number of
+summands in the kernel approximations.
+
+The weighted probability of $y_1,y_2\in V'$ tends to
+$\beta(V')$ after the two limits, by the equality of base
+points. At fixed $W$ the weighted mean squared differences
+between $K\circ(S_n\times S_n)$ and $K\circ(S_m\times S_m)$,
+in the fibres over $v$, tend to zero in the grid limits.
+This follows from the strong assertion on each kernel and
+boundedness of $W$.
+
+To exploit this, restrict both images to $V'$, then condition
+on $v$ and a summand of $W$. With the natural mass of this
+restriction the two integers are now independent with the
+same distribution. Select a reference $d_0$ with that law,
+independently. By the preceding bound, outside vanishing
+mass, both $m$ and $n$ have every transported kernel within
+$\rho$ in the fibre norm of the kernel for $d_0$. Use the
+finite sums transported by $d_0$ in place of these kernels.
+This costs at most $2\rho$ per kernel since $S_{d_0}v\in V'$.
+Translate the inputs $f$ by the original $S_m$ or $S_n$.
+The output errors are bounded by $2\rho\|f\|_\infty$ in
+fibre $L^2$. All polynomials are evaluated on a fixed bounded
+range, so reserve total fibre $L^1$ error below $\epsilon/16$
+for each integer here.
+
+
+For fixed $v,d_0$ the two resulting lists are linear
+combinations of a fixed number of common bounded functions on
+the fibre, with bounded scalar coefficients. Indeed for a sum
+of products in a kernel only its first-coordinate functions
+survive the integration, and products from the polynomials
+are still a finite list. Partition the coefficient tuples
+into $C$ cells so that within a cell the total distance in
+fibre $L^1$ is below $\epsilon/8$. The number $C$ is independent
+of $W,v,d_0$ and the grid. Given $v$, the summand and $d_0$,
+the probability of agreement of the two cells is at least $1/C$
+by independence. Restoring the original functions and removing
+the exceptional pairs gives total distance below $\epsilon/2$
+on mass at least $\kappa/(2C)$ in lower limit. Test with the
+indicator of $V'$ on the first base coordinate and a continuous
+cutoff equal to one through $\epsilon/2$ and zero from
+$\epsilon$ on. This proves \eqref{eq:ovdiag}.
+\end{proof}

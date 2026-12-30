@@ -1,0 +1,155 @@
+% 2026-12-30. Conditional overlap criterion.
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype}
+\usepackage{enumitem,xcolor,hyperref}
+\definecolor{deepblue}{HTML}{184975}
+\hypersetup{colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+ pdftitle={Conditional overlaps on the two diagonals}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\one}{\mathbf1}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\PP}{\mathscr P}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\hs}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/e931a29c5871e5674fba208b291543d3196561d8/hyperbola.pdf}{[H]}}
+\newcommand{\mx}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/f8e0eabbcb809694cc5ad85e413e6ba87ebb6194/rational-mixing.pdf}{[M]}}
+\newcommand{\ff}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/5566715c72c76ea2b8f3b352e8149f54c7c5efaf/affine-four.pdf}{[A]}}
+\newcommand{\pp}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/d9cbd5af592c399781aa554046a8a640662b1352/relative-poles.pdf}{[P]}}
+\title{Conditional overlaps on the two diagonals}
+\author{Research draft prepared with OpenAI Codex}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We reduce a four-term affine average to two conditional pair
+overlaps on a common base. This gives a recurrence theorem
+allowing translations to move that base. We assume the
+additive spectrum there is supported on $E_1$ and impose
+a compactness condition in the individual fibre spaces over
+a set of positive measure. There is also a version using a
+finite set of scales. The general overlap problem remains open.
+\end{abstract}
+
+\section{What is left by the characteristic factors}
+
+Use the notation of \ff. Thus $T_a,S_d$ are point maps of
+a probability-preserving affine action with $a\in\Q$, $d\in\Q_{>0}$,
+$S_d T_a=T_{da}S_d$. Let $\BB$ be any affine-invariant factor
+satisfying the additive relative mixing assumption (1) of \ff.
+An argument for the existence of such a base by a tower of
+additive kernels on every system is given in \pp, Corollary 11.1.
+Use $\mu_z$ for the conditional measures and $\beta$ for
+the base distribution. The factor $\KK_b$ adjoins the images
+of the kernels on $X\times_{\BB}X$ with pretentious spectrum
+for simultaneous dilation about $b$, as in \ff, Section 1.
+Write $\KK=\KK_0$. We take successive limits with $N\to\infty$
+first and $j\to\infty$ second. Use independent uniform
+\[
+ m,n\in I_{N,j}=\{d\in\Z:N\le d\le(1+1/j)N,\ d\equiv1\bmod j!\}.
+\]
+Put
+\[
+  r=m/n,\quad u=(m-n)/(m+n),\quad h=4/(1+r),\qquad
+  X_{\sigma,\tau}=T_{\tau u} S_{1+\sigma u}x .
+\]
+
+Given a measurable $k$-colouring $F$ write
+\[
+ g_{b,c}=\E(\one_{\{F=c\}}\mid\KK_b)\circ T_b,\qquad
+     b\in\{-1,1\},\quad 1\le c\le k.
+\]
+Thus $g_b$ is a probability vector on $\KK$.
+Define the conditional overlaps
+\[
+    C_b(r,z)=\int \langle g_b(x),g_b(S_r x)\rangle\,d\mu_z(x).
+\]
+The brackets denote the Euclidean inner product.
+
+\begin{theorem}\label{thm:ovformula}
+The probability of the two simultaneous matches
+\begin{equation}\label{eq:ovmatch}
+   F(X_{-,+})=F(X_{+,-}),\qquad F(X_{-,-})=F(X_{+,+})
+\end{equation}
+differs by a vanishing successive error from
+\begin{equation}\label{eq:ovoverlap}
+        \E_{m,n}\int C_1(r,z) C_{-1}(r,T_h z)\,d\beta(z).
+\end{equation}
+In fact the error vanishes in successive mean absolute value
+over $(m,n)$ after conditioning the matches on the base point
+$z$ in the coordinates used below.
+\end{theorem}
+
+
+\begin{lemma}\label{lem:ovapprox}
+For bounded $g$ on $\KK$ and any $\epsilon>0$, one can
+approximate $g\circ S_r$ in successive mean $L^2(\mu)$ norm
+within $\epsilon$ by
+\begin{equation}\label{eq:ovapprox}
+           \sum_{i=1}^D A_{i,r}(z)H_i(x)
+\end{equation}
+with fixed bounded $H_i$ and uniformly bounded coefficients.
+\end{lemma}
+\begin{proof}
+Approximate $g$ by a fixed polynomial in bounded base functions,
+bounded kernel images $Kf$ with $f$ bounded and their conjugates.
+Bounded kernels suffice since the spectral space is a factor
+on the relative square by \hs, Sections 4--5. For each such
+kernel $K$ simultaneous dilation by $r$ changes it in $L^2$
+by a quantity tending to zero in successive mean by \hs,
+Theorem 4.3 and its proof. Hence in translating $Kf$ one may
+replace it by $K(f\circ S_r)$. This uses equivariance of
+disintegration and Cauchy--Schwarz on the fibres. Approximate
+$K$ in $L^2$ by a fixed bounded finite sum of products in
+the two variables, using conditional expectations onto product
+partitions. This gives \eqref{eq:ovapprox} for the generator.
+All errors after fixing the polynomial can be made arbitrarily
+small since the generators and replacements are uniformly
+bounded. This is the approximation in \pp, Section 11.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ovformula}]
+Use the point $y=T_{-1}X_{-,+}(x)$, of law $\mu$, and let
+$z$ be its base point. Then
+\[
+ T_{-1}X_{+,-}=S_r y,\qquad
+ T_1 X_{-,-}=T_h y,\qquad T_1 X_{+,+}=S_r T_h y .
+\]
+By \ff, Theorem 1.1, applied to each pair of colours, the
+conditional probability in question is given up to vanishing
+mean absolute error by
+\[
+   \int L_1(r,y)L_{-1}(r,T_h y)\,d\mu_z(y),\qquad
+   L_b(r,y)=\langle g_b(y),g_b(S_r y)\rangle .
+\]
+The change of base coordinate preserves the conditional norm.
+Apply Lemma~\ref{lem:ovapprox} to write each $L_b$ to arbitrary
+accuracy as a finite sum \eqref{eq:ovapprox}. The product error
+is controlled by Cauchy--Schwarz since the approximants can be
+chosen with bounded successive mean squared norms. Equivalently,
+choose the tolerance in the second approximation after the
+uniform bound on the first is known. All coefficients, including
+those evaluated at $T_h z$, pass through conditional expectation.
+Apply the assumed additive mixing at $0$ and $4/(1+r)$
+to the fixed tests, for each fixed $j$ by domination.
+This replaces the conditional product integral by the product
+of the conditional integrals. Undo the approximations to obtain
+the stated formula.
+\end{proof}
+
+The same proof applies to other bounded tests, using the
+appropriate bilinear expressions. In particular for return
+of all four points to a measurable set $W$ one uses a single
+coordinate $\E(\one_W\mid\KK_b)\circ T_b$ in place of $g_b$.
+
