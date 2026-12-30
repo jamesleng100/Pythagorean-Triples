@@ -1,6 +1,6 @@
 # Files saved on 2026-12-30 UTC
 
-The 43 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
+The 51 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
 Each directory identifies the research role. The two retrospective notes concern the previous day.
 
 ## 02:00 UTC
@@ -50,9 +50,17 @@ Each directory identifies the research role. The two retrospective notes concern
 | 03:06:36 | [`simplification/spectral-uniform.tex`](simplification/spectral-uniform.tex) | 9028 |
 | 03:11:08 | [`lead/defect-target.tex`](lead/defect-target.tex) | 21252 |
 | 03:12:00 | [`lead/abelian-base.tex`](lead/abelian-base.tex) | 5529 |
-| 03:12:09 | [`simplification/euler-lifts.tex`](simplification/euler-lifts.tex) | 12825 |
 | 03:14:08 | [`verification/16-local-lift.md`](verification/16-local-lift.md) | 24738 |
-| 03:14:12 | [`simplification/vertical-quotient.tex`](simplification/vertical-quotient.tex) | 13351 |
 | 03:15:13 | [`lead/local-lift.tex`](lead/local-lift.tex) | 9310 |
 | 03:15:32 | [`verification/17-profinite-lists.tex`](verification/17-profinite-lists.tex) | 10061 |
+| 03:17:53 | [`simplification/euler-lifts.tex`](simplification/euler-lifts.tex) | 12819 |
+| 03:17:53 | [`simplification/uniform-lifts.tex`](simplification/uniform-lifts.tex) | 8791 |
+| 03:17:53 | [`simplification/vertical-quotient.tex`](simplification/vertical-quotient.tex) | 13350 |
+| 03:19:20 | [`verification/18-label-locations.tex`](verification/18-label-locations.tex) | 13744 |
+| 03:20:02 | [`simplification/central-marks.tex`](simplification/central-marks.tex) | 12743 |
+| 03:21:24 | [`simplification/matrix-arbitrary.tex`](simplification/matrix-arbitrary.tex) | 14151 |
+| 03:22:07 | [`simplification/README.md`](simplification/README.md) | 3801 |
+| 03:23:52 | [`lead/drift-test.tex`](lead/drift-test.tex) | 13696 |
+| 03:23:52 | [`lead/pair-test.tex`](lead/pair-test.tex) | 19736 |
+| 03:23:59 | [`verification/19-pair-test.md`](verification/19-pair-test.md) | 12835 |
 

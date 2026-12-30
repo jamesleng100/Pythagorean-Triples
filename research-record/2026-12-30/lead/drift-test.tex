@@ -1,0 +1,303 @@
+\section{A spectral test on the normalized labels}
+\label{sec:drifttest}
+
+We now allow the label groups and actions to vary, and express
+the test in terms of just one spectral measure. We separate
+what follows from the pair estimates alone from the extra
+input of alignment. The estimates are for conditional mean
+square before averaging.
+
+Let $X\to B$ be an affine extension with compact connected
+metrizable abelian group fibres, as in
+Proposition~\ref{prop:ordtightaffine}. We allow nonergodic
+bases. Write $M_b$ for the dual groups, $V_b=M_b\otimes\mathbb Q$,
+and $h(q,b):V_{T_q b}\to V_b$ for the linear pullback
+extended to the rationalizations. Assume \eqref{eq:ordtightnoatom}.
+Let $\mathcal H_V$ be the Hilbert space obtained by counting
+on $V_b$ over the base law. On it use the unitary action $R_q$
+induced by $q^{-2}h(q,b)$, as in Section~\ref{sec:ordtight}.
+In particular it carries graph indicators to graph indicators.
+For a bounded test $f$ on $X$ define the nonnegative vector
+\[
+       F_f(b,v)=
+       \begin{cases}
+           |f_v(b)|^2& v\in M_b,\\
+           0&v\in V_b\setminus M_b ,
+       \end{cases}
+\]
+where $f_v(b)$ is the Fourier coefficient on that fibre.
+This belongs to $\mathcal H_V$ by Parseval. Denote its
+spectral measure for $R$ by $\sigma_f^\natural$.
+
+For $\xi\in\mathscr P$ write at every prime
+$\xi(p)=p^{it}\exp(i\theta_p)\prod_\ell
+\psi_\ell(p\ell^{-v_\ell(p)})$ using the unique local
+presentation in Section~\ref{sec:dec30quasi}, with principal
+angles $-\pi<\theta_p\le\pi$. Thus
+$\sum_p\theta_p^2/p<\infty$. The data are Borel by uniqueness
+and the Borel isomorphism theorem. Put
+\begin{equation}\label{eq:driftunitary}
+      \Delta_N(\xi)=
+        \exp\left(2i\sum_{\substack{p\le N^{1/10}\\p\equiv3\bmod4}}
+                              \theta_p/p\right).
+\end{equation}
+
+\begin{theorem}\label{thm:drifttest}
+Suppose for every fixed triple of measurable sections of the
+actual duals, the probability of an unaligned solution of
+\eqref{eq:ordtighteqn} tends to zero. Then the following are
+equivalent for a bounded $f$.
+\begin{enumerate}
+\item $f$ gives vanishing conditional mean square against all
+bounded partners in any one designated position.
+\item It does so in all three positions.
+\item In $\mathcal H_V$ one has
+\begin{equation}\label{eq:weakleg}
+             \mathbb E_N R_{P_1/P_3} F_f\rightharpoonup0 .
+\end{equation}
+\item For every $q\in D$ one has
+\begin{equation}\label{eq:spectraldrift}
+       \int_{\mathscr P}\xi(q)\Delta_N(\xi)\,
+                            d\sigma_f^\natural(\xi)\to0 .
+\end{equation}
+\end{enumerate}
+In particular these tests use only the linear transport,
+the fibre coefficient moduli and the base law. They are
+independent of the affine translations.
+
+Without the extra alignment hypothesis, conditions 3 and 4
+are still equivalent and necessary for condition 1. They are
+also sufficient for condition 2 if the fibre spectrum of $f$
+lies in the tight subspaces of Theorem~\ref{thm:ordtight}.
+More generally the only remaining term uses three inputs
+supported off those subspaces.
+\end{theorem}
+
+\subsection{The spectral equivalence}
+
+Let $q_{ij}=P_i/P_j$ for $i\ne j$ and
+$A_{ij,N}=\mathbb E_N R_{q_{ij}}$.
+Use ordered pairs $(1,3),(2,3)$ with sign $\epsilon=1$,
+and $(3,1),(3,2)$ with sign $\epsilon=-1$.
+For any one of these pairs and any nonnegative vector
+$F\in\mathcal H_V$ we claim
+\begin{equation}\label{eq:driftequiv}
+ A_{ij,N}F\rightharpoonup0
+ \quad\Longleftrightarrow\quad
+ {\bf1}_{\mathscr P}(R)\Delta_N^\epsilon(R)F\rightharpoonup0 ,
+\end{equation}
+using Borel spectral multipliers and extending by zero off
+$\mathscr P$.
+
+For a fixed cell $C$ in the nested congruence and slope
+partitions of Lemma~\ref{lem:finitecells}, put
+$A^C_{ij,N}=\mathbb E_N {\bf1}_C R_{q_{ij}}$. There is a fixed
+bounded multiplier $a_C$ on $\mathscr P$ such that
+\[
+ \left\|A^C_{ij,N}F-
+    {\bf1}_{\mathscr P}(R)a_C(R)\Delta_N^\epsilon(R)F
+                                                    \right\|_2\to0 .
+\]
+Indeed for $\xi\notin\mathscr P$ the scalar cell mean
+tends to zero by \eqref{eq:sepscalar}. On $\mathscr P$,
+divide the mean by $\Delta_N(\xi)^\epsilon$.
+For each fixed cutoff above the conductor the small primes,
+unit factors and archimedean factor admit cell limits by
+residue counting and slope integration, with fixed-prime
+valuation tails truncated first. By Lemma~\ref{lem:conc}
+the remaining prime tail can be replaced by its drift, up
+to an error tending to zero as the cutoff increases. The
+difference $\rho_1-\rho_3=\rho_2-\rho_3$ equals two at the
+odd primes congruent to three modulo four and zero at the
+other odd primes. Thus removing \eqref{eq:driftunitary}
+leaves just a fixed phase depending on the cutoff. This
+gives a scalar limit $a_C(\xi)$, and the norm approximation
+follows by dominated convergence. The proof applies also
+to the single cell consisting of the whole triangle.
+
+For each $\xi\in\mathscr P$ at least one $a_C(\xi)$
+is nonzero. Otherwise at each fixed refinement the weighted
+mean of the squared conditional expectations on its cells
+would tend to zero. This contradicts the vanishing mean
+conditional variance in the proof of Lemma~\ref{lem:finitecells}.
+If the left side of \eqref{eq:driftequiv} holds, positivity
+and $0\le A^C_{ij,N}F\le A_{ij,N}F$ give weak convergence to
+zero for every cell. Any weak cluster point of the vectors
+on the right of \eqref{eq:driftequiv} is therefore killed by
+every $a_C(R)$. It lies in the pretentious spectral subspace,
+so must vanish by the countable cover just proved. Conversely
+use the full triangle multiplier. This proves the equivalence.
+
+In the spectral representation cyclically generated by $F$
+the right side is weak convergence to zero of
+$\mathbf1_{\mathscr P}\Delta_N^\epsilon$ in $L^2(\sigma_F)$.
+The assertion is unchanged by complex conjugation. Testing
+on the dense span of $\xi\mapsto\xi(q)$ proves the equivalence
+with \eqref{eq:spectraldrift} for $F=F_f$, and proves
+\eqref{eq:weakleg} simultaneously for all four indicated
+pairs if it holds for one.
+
+
+\subsection{A bound and a converse on actual frequencies}
+
+Let $W_b$ be the tight subspaces of
+Theorem~\ref{thm:ordtight}. Write $f^W$ for projection to
+frequencies $M_b\cap W_b$, an invariant factor over $B$,
+and $f^\perp=f-f^W$. This projection is conditional
+expectation on each fibre since the retained set is a subgroup.
+For a tuple of bounded tests use
+$F_i^*(b,v)=F_{f_i}(b,\epsilon_i v)$ with
+$(\epsilon_1,\epsilon_2,\epsilon_3)=(1,1,-1)$ and put
+\[
+  C(f_1,f_2,f_3)=\mathbb E\left(\prod_i T_{P_i} f_i\mid B\right).
+\]
+
+\begin{proposition}\label{prop:driftbound}
+For any of the four ordered pairs $(i,j)$ above, and $k$
+the other slot,
+\begin{align}
+ \mathbb E_N\big\| C(f_1,f_2,f_3)
+        - C(f_1^\perp,f_2^\perp,f_3^\perp)\big\|_2^2
+    &\le \|f_k\|_\infty^2
+       \langle A_{ij,N} F_i^*,F_j^*\rangle+o(1).
+                                      \label{eq:driftbound}
+\end{align}
+Under the extra alignment assumption the second conditional
+correlation tends to zero in mean square.
+\end{proposition}
+
+\begin{proof}
+For finite character sums, Theorem~\ref{thm:ordtight}
+shows that after subtraction only aligned triples remain,
+outside probability tending to zero. All mixed triples using
+both parts have negligible contribution. At the base of
+slot $j$, the aligned label corresponding to $v$ in slot
+$i$ must be
+$\epsilon_i\epsilon_j R_{q_{ij}}(b)v$, where
+$(\epsilon_1,\epsilon_2,\epsilon_3)=(1,1,-1)$. The other slot
+is determined similarly. Distinct values of $v$ give
+distinct labels in the remaining slot. Cauchy--Schwarz in
+$v$, with Parseval on that last slot, bounds the squared
+modulus by $\|f_k\|_\infty^2$ times the sum of the products
+of the two corresponding squared coefficients. Integrate
+after moving the base point to slot $j$. This gives the
+right side with $F_i^*,F_j^*$.
+
+For general functions one can approximate on each fibre by
+finite Fourier sums preserving the essential supremum. To
+see this, enumerate the dual measurably and take normalized
+squared absolute values of sums of characters over finite
+F\o lner sets in each dual. Use the first finite set in
+a measurable enumeration giving error below $1/l$ on the
+first $l$ labels, and truncate the set sizes to a fixed
+bound outside base measure below $1/l$, using just the
+zero label there. Convolution with these probability
+kernels gives bounded sums converging in $L^2$ by Parseval.
+The projected sums also converge and the residuals are
+uniformly bounded. Conditional correlations converge in
+$L^2$ uniformly in the parameters by telescoping and
+invariance. The squared coefficient arrays converge in
+$\mathcal H_V$ by the uniform bounds and Parseval.
+This proves the estimate. With the extra assumption the
+off-$W$ term tends to zero by Theorem~\ref{thm:ordtight}
+and the same approximation.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:drifttest}]
+By \eqref{eq:driftbound} the weak test suffices in the cases
+stated, since reflection of labels commutes with $R$.
+For the converse suppose the weak test fails. Choose a
+designated position $i$ and let $j=3$ for a leg and $j=1$
+for the hypotenuse. With $q=P_i/P_j$, weak convergence
+fails also for $A_{ij,N}F_f$. By positivity, truncation in
+$\mathcal H_V$ and the escape assertion of
+Section~\ref{sec:ordtight} there is a partial section
+$v(b_0)\in M_{b_0}\cap W_{b_0}$ on which $|f_v(b_0)|$
+is bounded below by a positive constant and for which
+\[
+    R_q(b)v(b_0)=w(b),\qquad b=T_{1/q}b_0
+\]
+has probability bounded below along a subsequence for some
+fixed partial rational section $w$. Indeed finite sums of
+graph indicators with scalar coefficients are dense in
+the counting bundle, and the part of $F_f$ supported off
+$W$ has no pretentious spectrum. Restrict $w$ to $W$ by
+equivariance.
+
+Use the independent sample argument of \eqref{eq:pairdouble}.
+That proof applies unchanged to measurable partial sections
+in the tight spaces of variable rational bundles, by the
+level-set argument of Section~\ref{sec:ordtight}. It permits
+imposing on the second sample the squarefree and avoidance
+conditions of Proposition~\ref{prop:ordtightaffine}, with
+the prime set now depending on $b_0$ through the actual
+label $v(b_0)$ and actual dual $M_{b_0}$. For clarity, the
+lower probability of those conditions given $b_0$ is positive
+almost everywhere on the starting domain by that proposition's
+denominator argument for this tight section. Outside a set
+of arbitrarily small measure the probabilities are bounded
+below uniformly for all large $N$, by taking the increasing
+union over $l$ of the sets with lower bound $1/l$ at every
+$N\ge l$. Thus the first hit and the extra conditions on
+the independent second sample occur together with probability
+bounded below. Apply tightness of $R_{q'/q}w$ as in
+\eqref{eq:pairdouble}, then discard the first sample.
+
+This gives an actual output label in slot $j$ from a fixed
+finite list of sections, on a set of positive upper probability.
+For $i$ a leg the remaining output belongs to a finite list
+outside arbitrarily small probability by tightness of the
+input at the leg ratio or its inverse. Tightness at the
+inverse follows from the same finite-cell proof since the
+leg ratio has no drift. For $i=3$ use leg tightness of each
+section on the first list. Both outputs are actual by the
+conditions on the second sample. Fix one pair of partners
+with the signs used in Theorem~\ref{thm:pairtest}. Partial
+sections may be extended by zero labels. Testing with these
+characters gives the absolute value of the selected coefficient
+on a set of positive upper probability. This contradicts
+vanishing and proves the converse.
+\end{proof}
+
+
+\begin{corollary}\label{cor:driftminimal}
+Under the extra hypothesis of Theorem~\ref{thm:drifttest}
+one can construct the least conditional factor from the weak
+operator cluster points of $A_{13,N}$. Take any strictly
+positive vector $\zeta\in\mathcal H_V$. Let $Y$ be the
+essential union, over all such cluster points $L$, of
+the supports of $L^*\zeta$. In each fibre take the subgroup
+of $M_b$ generated by $Y_b\cap M_b$. Its characters generate
+the least sufficient factor over the base in each position.
+\end{corollary}
+\begin{proof}
+Every cluster point is positive in the order sense. Thus
+$LF_f=0$ is equivalent to $\langle F_f,L^*\zeta\rangle=0$,
+or vanishing of the coefficients on that support.
+Weak operator sequential compactness on the unit ball
+follows from separability.
+The essential union can be taken over a countable subfamily
+by $\sigma$-finiteness. It is invariant modulo null sets
+since all cluster points commute with $R_q$, and testing
+with a different strictly positive vector gives the same
+supports. More precisely, under normalized transport
+$q^{-2}h(q,b)$ the field of subsets $Y_b$ is equivariant.
+To pass to the actual transport, observe that $Y$ is also
+invariant under multiplication of labels by any nonzero
+rational. These permutations commute with the same operators.
+Intersecting with $M_b$ now gives equivariance under $h(q,b)$.
+The criterion and the minimality argument of
+Theorem~\ref{thm:pairtest}, applied to partial character
+sections on this set, prove the assertion.
+\end{proof}
+
+If $\sum_{p\equiv3\bmod4}|\theta_p|/p$ is finite for almost
+every $\xi\in\mathscr P$ under $\sigma_f^\natural$, condition
+\eqref{eq:spectraldrift} is simply
+$\sigma_f^\natural(\mathscr P)=0$. Indeed the drift has a
+pointwise limit of modulus one there. More generally an atom
+on $\mathscr P$ prevents weak vanishing, by testing its
+singleton in the cyclic spectral representation.
+Example~\ref{ex:pairgap} illustrates the role of a drift
+without an absolute convergence assumption.
+

@@ -1,0 +1,295 @@
+% 2026-12-30 03:16 UTC. Does not assume finite rank.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\setlength{\emergencystretch}{2em}
+\title{Locations of labels in an invariant random partial matching}
+\author{Research note}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Over an independent base pair, an invariant partial matching of
+countable label spaces gives an equivariant location for each
+participating label on one of countably many pieces. The locations
+belong to products of Euclidean spaces and countable abelian groups,
+and each compact set contains boundedly many labels in each fibre.
+After rounding one obtains discrete locations with finite defects.
+The result applies to random subspaces of arbitrary rank. We give
+an example to explain the extra issue of preserving addition.
+\end{abstract}
+
+\section{A location for each participating label}
+
+Let $D$ be a countable discrete abelian group. Let $B,C$ be
+standard probability $D$-systems with laws $\beta,\eta$. Use
+countable measurable bundles of sets $V_b,W_c$ with actions
+\[
+ (b,v)\mapsto (T_q b,h(q,b)^{-1}v),\qquad
+ (c,w)\mapsto (T_q c,k(q,c)^{-1}w)
+\]
+by bijections between fibres, in the pullback convention. A
+partial matching $R\subset V_b\times W_c$ is a relation with at
+most one partner for any given entry on either side. An invariant
+probability law of $(b,c,R)$ transports the two points and every
+pair in $R$ by these rules. Suppose its base pair law $\lambda$
+has the indicated one-point marginals and
+\[
+                       \lambda\ll \beta\otimes\eta .
+\]
+Call $v\in V_b$ participating if, given $b$, the probability it has
+a partner in $R$ is positive. This is a measurable invariant subset
+of the first bundle, well defined up to null sets for the measure
+obtained by counting over $\beta$. Likewise on the other side.
+
+\begin{theorem}\label{thm:loc}
+On either side, the participating labels admit a countable
+measurable invariant partition, modulo null sets, with the
+following description on each piece $E$.
+\begin{enumerate}
+\item There are a nonnegative integer $d$, a countable discrete
+abelian group $A$ and a homomorphism
+$\varphi:D\to\R^d\times A$ with dense image. There is a measurable
+map $z:E\to\R^d\times A$ such that
+\begin{equation}\label{eq:exact}
+ z(T_q b,h(q,b)^{-1}v)=z(b,v)+\varphi(q).
+\end{equation}
+\item There is a finite bound on the number of labels at any one
+$b$ whose locations belong to a single set $(t+[0,1]^d)\times\{a\}$.
+The bound is uniform over $t\in\R^d$ and $a\in A$.
+\item Replacing the real coordinates of $z$ and $\varphi$ by their
+integer parts gives a map $z_0$ with uniformly bounded fibres over
+each $b$ and a finite-defect map $\varphi_0:D\to\Z^d\times A$.
+The resulting identity \eqref{eq:exact} holds with a finite list
+of additive errors independent of $q,b,v$.
+\end{enumerate}
+The same statements hold for a fixed number of distinct labels
+required to participate together, using ordered tuples.
+\end{theorem}
+
+\begin{proof}
+The density of $\lambda$ relative to $\beta\otimes\eta$ is invariant
+for the joint base action. Restrict the law to the invariant sets
+where the density is at most $n$ without normalizing. Their
+participating sets increase to the original participating set,
+so it suffices to work with this bounded density. For each $v,w$
+in the indicated fibres let
+\[
+      a(b,c;v,w)
+\]
+be the density of the restricted matching event $(v,w)\in R$
+against $\beta\otimes\eta$. Use measurable enumerations throughout.
+The matrix has nonnegative entries with every row and column sum at
+most $n$. It is equivariant under the two actions. Form the Hilbert
+space
+\[
+             \mathcal H=\int_C^\oplus\ell^2(W_c)\,d\eta(c)
+\]
+and the vectors $F_b(v)$ with entries $a(b,c;v,w)$. These are
+measurable fields in a fixed separable Hilbert space. On a common
+conull set their norms are at most $n$ and
+\begin{equation}\label{eq:bessel}
+     \sum_{v\in V_b}|\langle F_b(v),y\rangle|^2
+                              \le n^2\|y\|^2 \qquad(y\in\mathcal H).
+\end{equation}
+Indeed at each $c$ the matrix has norm at most $n$ by applying
+Cauchy--Schwarz first in each row and then the column sum bound.
+Integrate using Jensen's inequality. A label participates in the
+restricted law precisely when its vector is nonzero.
+With $S_q$ acting on functions by composition with the inverse
+second-bundle action we have
+\[
+                 F_{T_qb}(h(q,b)^{-1}v)=S_q F_b(v).
+\]
+These operators form a unitary representation of $D$.
+
+Let $\mu$ be the image of the counting measure over $\beta$ under
+these vectors, omitting zero. This is an invariant measure on
+$\mathcal H\setminus\{0\}$. For $x\ne0$ the ball of radius
+$\|x\|/2$ centred at $x$ has mass at most $4n^2/\|x\|^2$.
+Indeed the same bound holds at every typical $b$ for the number
+of such vectors, by testing \eqref{eq:bessel} on $x/\|x\|$.
+Thus $\mu$ is locally finite and supported on its closed support
+in the punctured space.
+
+Fix $x$ in this support. The closure of its orbit is a locally
+compact second countable abelian group $G$ with $x$ as identity.
+More explicitly, identify it with the completion of the quotient
+of $D$ in the invariant pseudometric
+\[
+                   d_x(q,t)=\|S_qx-S_tx\|.
+\]
+Addition and inversion extend by uniform continuity. Write
+$\iota:D\to G$ for the dense homomorphism and $x_g$ for the orbit
+vector at $g\in G$. The orbit closure lies on a sphere of positive
+radius and is complete. A small closed ball around $x$ is totally
+bounded. For instance take radius $\|x\|/8$, approximate its points
+by orbit points in the ball of radius $\|x\|/4$, and use that every
+ball of any fixed sufficiently small positive radius centred at an
+orbit point has the same positive $\mu$-mass. Disjoint such balls
+all fit in the larger ball of finite measure above. A finite maximal
+packing gives a finite net. This proves local compactness.
+
+
+By the structure theorem for locally compact abelian groups,
+$G=\R^d\times G'$ with $G'$ containing a compact open subgroup
+$K$.\footnote{See \href{https://www.math.uni-bonn.de/people/scholze/Condensed.pdf\#page=23}{P.~Scholze, \emph{Lectures on Condensed Mathematics}, Theorem~4.1(i)}.}
+Put $A=G'/K$, a countable discrete group by second countability.
+Let $\pi:G\to\R^d\times A$ denote the quotient and put
+$\varphi=\pi\iota$. Choose $\epsilon>0$ so small that
+$\epsilon<\|x\|/8$ and the closed $2\epsilon$-ball in $G$ about
+the identity is compact and contained in $[-1,1]^d\times K$.
+On the invariant open set of $y\in\mathcal H$ at distance less
+than $\epsilon$ from the orbit closure, consider
+\[
+              w_y(g)=(\epsilon-\|y-x_g\|)_+ .
+\]
+This continuous function has positive finite integral against
+Haar measure on $G$, since the support lies in a translate of
+the compact $2\epsilon$-ball. Its support projects onto a single
+element of $A$. Use this element as the discrete coordinate of
+$z(y)$ and the mean of the real coordinates against normalized
+$w_y$ as its Euclidean coordinates. The construction is measurable,
+and $w_{S_q y}(g)=w_y(g-\iota(q))$ gives
+$z(S_q y)=z(y)+\varphi(q)$.
+
+For any $g$ with $w_y(g)>0$, the real coordinates of $\pi(g)$
+differ from those of $z(y)$ by at most one in each coordinate.
+Consequently, if $z(y)$ is in $(t+[0,1]^d)\times\{a\}$, then
+$y$ is within $\epsilon$ of a vector $x_g$ with $g$ in a
+translate of the compact set $[-1,2]^d\times K$. Translate a
+fixed finite $\epsilon$-net of this compact set using the
+invariant metric. Each of the resulting orbit vectors has norm
+$\|x\|$, so the bound from \eqref{eq:bessel} controls the number
+of $F_b(v)$ within $2\epsilon$ of it uniformly in $b,t,a$. This
+proves the required finite bound.
+
+Use a countable subcover of the support by the invariant open
+sets so obtained and keep each nonzero $F_b(v)$ in the first
+applicable set. Apply the same disjointization to the original
+density cutoffs. The identity \eqref{eq:exact} and the bounds
+hold on each piece. Taking integer parts contributes carry zero
+or one per coordinate both for \eqref{eq:exact} and for the
+defect of $\varphi_0$. Finally, the matching induces a partial
+matching of ordered tuples by applying it to each member.
+This proves all the assertions.
+\end{proof}
+
+\section{Application to the two legs of the ordinary triangle}
+
+Take $D=\Q_{>0}^{\times}$, $P_1=2mn$, $P_2=m^2-n^2$,
+$P_3=m^2+n^2$, $r=P_1/P_2$ and the ordinary triangle
+$1\le n<m\le N$. Consider countable abelian label groups $M_b$
+with a measurable pullback cocycle $h$ of isomorphisms, acting
+over $B$. Suppose that along every ratio $s=P_i/P_j$ with
+$i\ne j$ and for all sections $v,w$,
+\begin{equation}\label{eq:escape}
+      \E_N \beta\{h(s,b)v(T_s b)=w(b)\ne0\}\longrightarrow0.
+\end{equation}
+Here $\E_N$ denotes uniform averaging on the triangle.
+
+\begin{corollary}
+Suppose the limiting pair law of $(T_{P_1}b,T_{P_2}b)$ is
+absolutely continuous relative to $\beta\otimes\beta$.
+In any subsequential joint limit of the three base points and
+the binary relation tables
+\[
+      R_{m,n,b}=\{(v_i): \sum_i h(P_i,b)v_i=0\},
+\]
+the nonzero labels participating at either leg have the
+locations in Theorem~\ref{thm:loc}. On every piece of positive
+measure in that theorem, $\varphi(r)$ escapes every compact
+set in probability, as does $\varphi(s)$ for each of the other
+ratios. Consequently for any two fixed sections and two
+distinct indices $i,j$, the event that
+$h(P_i,b)v_i(T_{P_i}b)$ and $h(P_j,b)v_j(T_{P_j}b)$ lie in
+the same piece with location difference in a prescribed
+compact set on that piece has probability tending to zero.
+The compact sets may be prescribed separately on each piece.
+\end{corollary}
+
+\begin{proof}
+Take compact metric models of the bases and enumerate labels
+measurably, as in the limiting table argument of the manuscript.
+The fixed marginals allow testing the limit with any bounded
+measurable functions in individual base variables and finitely
+many table coordinates. The relation remains a subgroup by
+the countable group-table tests. It has no nonzero member with
+a zero coordinate by \eqref{eq:escape} and countability, since
+such a member requires a hit at a ratio between the two
+other positions. Thus projection onto the first two coordinates
+gives a partial matching, discarding zero. It is equivariant under
+simultaneous transport by the cocycle identity, as follows using
+truncation of the images of any finite list in the fixed base
+marginals. The theorem applies.
+
+On a piece of positive measure choose a partial graph of positive
+measure whose location lies in a compact set $K_0$, by a countable
+exhaustion. If $\varphi(s)$ belongs to a given compact set $K_1$,
+its graph transported back by $h(s,b)$ lies in the region
+$K_0-K_1$ by \eqref{eq:exact}. This region permits only boundedly
+many labels over each $b$, covered by finitely many measurable
+partial sections. The transported graph has the same mass for every
+$s$, contradicting \eqref{eq:escape} if the indicated compact set
+is hit with positive upper probability. This proves escape of
+$\varphi(s)$ for every one of the ratios, in particular for $r$.
+For the last assertion, truncate the two original graphs to a
+fixed finite list of pieces and compact sets in them, at arbitrarily
+small cost by the fixed base marginals. On any one piece, the
+difference of their two transported locations is their original
+location difference minus $\varphi(P_i/P_j)$. Its membership
+in a fixed compact set would therefore require $\varphi(P_i/P_j)$
+to meet a fixed compact set. Apply the escape just proved and
+then let the truncation loss tend to zero.
+\end{proof}
+
+In particular the pair hypothesis holds when the pretentious
+factor of the base is trivial, by scalar cancellation and the
+spectral theorem. This includes many bases with aperiodic
+eigencharacters, outside the pair-mixing assumption in the
+companion prime-exponent argument.
+
+
+\begin{example}[An additive relation within one orbit]
+Let the base be a point. Take the additive group of the rational
+function field $k=\mathbb F_p(t,(t_l)_{l\text{ prime},\,l>3})$ on
+independent variables and use all its nonzero elements as labels.
+Let $D$ act by multiplication by $\lambda(q)$ where
+\[
+     \lambda(2)=t,\qquad \lambda(3)=1-t,\qquad
+     \lambda(l)=t_l\quad(l>3).
+\]
+This gives an injective homomorphism $D\to k^\times$ by the
+orders at the indicated irreducible polynomials. The identity
+matching on two copies is invariant. All labels participate and
+there are no atoms at the three ratios since each target fixes at
+most one ratio, of probability $O(1/N)$. Every orbit of nonzero
+labels has the location group $D$ itself, with a chosen
+representative giving the origin. In the orbit of $1$ we have
+\[
+       \lambda(2^{p^j})+\lambda(3^{p^j})=1
+                           \qquad(j\ge1)
+\]
+by Frobenius. The three locations leave every bounded relative
+range in the discrete sense, since all three pair ratios escape
+every finite set as $j\to\infty$. This example concerns individual
+additive relations. It asserts no positive probability for the
+Pythagorean samples.
+\end{example}
+
+The theorem concerns a matching over an absolutely continuous base
+pair and gives no invariance of additive relation tables under
+changing labels at the same location. Such invariance would be an
+additional step before applying the finite-defect arithmetic theorem
+for abelian actions directly to these locations.
+\end{document}
+
