@@ -1,0 +1,102 @@
+% Simplification worker, 2026-12-30 06:47 UTC.
+\section{A truncated approximation condition}
+\label{sec:sqrealvectorclipped}
+
+The quadratic hypothesis of Theorem~\ref{thm:sqrealvectors}
+can also be truncated at the scale being tested. Define
+\[
+ \mathcal H_{\rm tr}(g)=
+ \left\{\lambda:\ \inf_c\sum_{\substack{p\le e^U\\p\in S_*}}
+       \frac1p\min\left(1,\frac{|\lambda g(p)-c\log p|^2}{U^2}\right)
+                      \longrightarrow0\right\}.
+\]
+This is a subspace by the triangle inequality for the
+distance truncated at one and its weighted $L^2$ norm.
+
+\begin{corollary}\label{cor:sqrealvectorclipped}
+Theorem~\ref{thm:sqrealvectors}, including the simultaneous
+escape assertion \eqref{eq:sqvectorjoint}, holds if
+$\mathcal H_{\rm tr}(g)$ has codimension at most one.
+In particular, besides one unrestricted scalar direction,
+one may allow arbitrary values on any fixed set of primes
+with convergent reciprocal sum and the previous approximation
+condition off that set.
+\end{corollary}
+
+\begin{proof}
+Take the decomposition $g=f+v h$ using this subspace,
+so $f$ admits vectors $c_U$ with
+\begin{equation}\label{eq:sqvtr}
+        \sum_{p\le e^U,\,p\in S_*}
+                    \frac{\min(1,\|f_U(p)\|^2/U^2)}p=o(1).
+\end{equation}
+Choose these vectors bounded on bounded ranges of $U$.
+The estimates \eqref{eq:sqvc} still hold. Indeed on
+$U/4<\log p\le U/2$ the reciprocal sum of the indicated
+primes is bounded below by a positive constant.
+For $U/2\le V\le U$, outside a set of reciprocal
+sum $o(1)$ the two residuals $f_U(p),f_V(p)$ on
+this interval have norm $o(U)$, uniformly in the sense
+that the bounds work separately for every such $V$.
+Comparing at just one of the remaining primes gives
+the required variation bound.
+
+Retain the definitions $e(p)=\|f_{\log p}(p)\|$ and
+$w(p)=\log p+e(p)$. Then
+\begin{equation}\label{eq:sqvtrsum}
+          \sum_{p\le e^U,\,p\in S_*}
+                        \frac{\min(1,e(p)^2/U^2)}p=o(1).
+\end{equation}
+Indeed the change of residual is bounded by
+$\|c_U-c_{\log p}\|\log p$. Its untruncated weighted
+square sum is $o(U^2)$ by the dyadic summation used in
+\eqref{eq:sqve}. Consequently \eqref{eq:sqvdelete}
+continues to hold. On the retained primes we have
+\begin{equation}\label{eq:sqvtrfirst}
+      \sum_{w(p)\le U}\frac{e(p)^2}p=o(U^2),\qquad
+      \sum_{w(p)\le U}\frac{e(p)+\|f_U(p)\|}p=o(U).
+\end{equation}
+For the first moment of $e(p)$ sum over
+$V/2<w(p)\le V$ for $V=U,U/2,\ldots$. Each block has
+bounded reciprocal sum, since $\log p\le V/4$ there
+forces $e(p)>V/4$ and we have \eqref{eq:sqvtrsum}.
+Cauchy--Schwarz gives $o(V)$ on it. Changing slopes
+in the first moment to $c_U$ costs $o(U)$ by
+\eqref{eq:sqvc} and summation on dyadic blocks of
+$\log p$ as before.
+
+Here are the modifications in applying the three preceding
+sections. In \eqref{eq:sqvsmallestimate} always discard
+nonprescribed primes with $w(p)>U$, at cost $o(1)$
+off the large-prime events by \eqref{eq:sqvdelete} and
+\eqref{eq:sqvgrid}. Use \eqref{eq:sqvtrfirst} on the
+remaining primes. In the outward argument take the cutoff
+to be $aU=\log X$. The prescribed $q$ satisfies
+$w(q)\le U$ and \eqref{eq:sqvsmallq} is unchanged.
+In the reverse argument at $X=e^V$ first discard the
+large primes $q$ with $w(q)>V$ or
+$e(q)+\|f_V(q)\|$ above a sufficiently slowly decreasing
+multiple of $V$, at cost $o(1)$ in reciprocal sum by
+\eqref{eq:sqvtr} and \eqref{eq:sqvtrsum}. Discard the
+other nonprescribed primes with $w(p)>V$ at cost $o(1)$
+in mass as in \eqref{eq:sqvsmallestimate}. This gives
+the same two propagation estimates. At the last step of
+\eqref{eq:sqvpoly} the primes with $\log p\le U/4$
+and $e(p)>U/4$ have reciprocal sum $o(1)$ by
+\eqref{eq:sqvtrsum}.
+
+The polynomial bound for $V(U)$ only used the second
+moment on $w(p)\le U$, available in \eqref{eq:sqvtrfirst}.
+All later estimates already remove primes with $w(p)>T$
+when using the approximation of $f$ or $h$, and the
+bounded reciprocal sums on $U/2<w(p)\le U$ suffice for
+\eqref{eq:sqvhsufficient}. This gives exactly the same
+contradiction. Finally a fixed exceptional set with
+convergent reciprocal sum is allowed since each fixed
+prime contributes a term tending to zero by
+\eqref{eq:sqvc} and dominated convergence applies on
+that set. If starting with the untruncated condition
+off the set, \eqref{eq:sqvc} follows by the same comparison
+on the remaining primes, whose reciprocal sums on
+$U/4<\log p\le U/2$ are still bounded below.
+\end{proof}

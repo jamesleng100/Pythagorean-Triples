@@ -1,6 +1,6 @@
 # Files saved on 2026-12-30 UTC
 
-The 201 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
+The 210 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
 Each directory identifies the research role. The two retrospective notes concern the previous day.
 
 ## 02:00 UTC
@@ -205,7 +205,6 @@ Each directory identifies the research role. The two retrospective notes concern
 | 06:11:34 | [`verification/69-scalar-return.md`](verification/69-scalar-return.md) | 9655 |
 | 06:12:09 | [`simplification/squares-log-drift.tex`](simplification/squares-log-drift.tex) | 19302 |
 | 06:13:31 | [`verification/70-logarithmic-drift.md`](verification/70-logarithmic-drift.md) | 7807 |
-| 06:15:18 | [`lead/scalar-affine.tex`](lead/scalar-affine.tex) | 14042 |
 | 06:16:03 | [`lead/scalar-example.tex`](lead/scalar-example.tex) | 4768 |
 | 06:17:31 | [`verification/71-free-base-cocycles.tex`](verification/71-free-base-cocycles.tex) | 5216 |
 | 06:18:13 | [`verification/72-scalar-affine-audit.md`](verification/72-scalar-affine-audit.md) | 7390 |
@@ -217,15 +216,25 @@ Each directory identifies the research role. The two retrospective notes concern
 | 06:31:55 | [`simplification/squares-real-unrestricted.tex`](simplification/squares-real-unrestricted.tex) | 18349 |
 | 06:32:46 | [`verification/76-scalar-places.md`](verification/76-scalar-places.md) | 5478 |
 | 06:33:50 | [`verification/77-unrestricted-scalar-real.md`](verification/77-unrestricted-scalar-real.md) | 8212 |
-| 06:34:05 | [`lead/scalar-local-converse.tex`](lead/scalar-local-converse.tex) | 18254 |
 | 06:39:03 | [`verification/78-local-cocycles.tex`](verification/78-local-cocycles.tex) | 8892 |
-| 06:40:20 | [`simplification/README.md`](simplification/README.md) | 19458 |
 | 06:40:23 | [`verification/79-local-converse-audit.md`](verification/79-local-converse-audit.md) | 6177 |
-| 06:41:01 | [`simplification/squares-real-vectors.tex`](simplification/squares-real-vectors.tex) | 12606 |
 | 06:41:08 | [`verification/80-local-cocycles-direct.tex`](verification/80-local-cocycles-direct.tex) | 8036 |
 | 06:42:28 | [`simplification/squares-real-vector-growth.tex`](simplification/squares-real-vector-growth.tex) | 11720 |
-| 06:44:07 | [`lead/scalar-local-stationary.tex`](lead/scalar-local-stationary.tex) | 24577 |
-| 06:44:09 | [`simplification/squares-real-vector-dual.tex`](simplification/squares-real-vector-dual.tex) | 8009 |
 | 06:44:31 | [`verification/81-local-signed.tex`](verification/81-local-signed.tex) | 6283 |
 | 06:45:19 | [`verification/82-stationary-local-audit.md`](verification/82-stationary-local-audit.md) | 6462 |
+| 06:46:39 | [`simplification/squares-real-vector-dual.tex`](simplification/squares-real-vector-dual.tex) | 14462 |
+| 06:46:39 | [`simplification/squares-real-vectors.tex`](simplification/squares-real-vectors.tex) | 12676 |
+| 06:46:59 | [`verification/83-four-point.tex`](verification/83-four-point.tex) | 3000 |
+| 06:48:02 | [`simplification/squares-real-vector-clipped.tex`](simplification/squares-real-vector-clipped.tex) | 4451 |
+| 06:49:32 | [`verification/84-real-vector-audit.md`](verification/84-real-vector-audit.md) | 6805 |
+| 06:50:27 | [`lead/scalar-affine.tex`](lead/scalar-affine.tex) | 14509 |
+| 06:50:27 | [`lead/scalar-local-converse.tex`](lead/scalar-local-converse.tex) | 17022 |
+| 06:50:27 | [`lead/scalar-local-stationary.tex`](lead/scalar-local-stationary.tex) | 20208 |
+| 06:51:27 | [`verification/85-signed-local-moments.tex`](verification/85-signed-local-moments.tex) | 9718 |
+| 06:52:52 | [`lead/scalar-finite-base.tex`](lead/scalar-finite-base.tex) | 8942 |
+| 06:53:12 | [`verification/86-dyadic-classification.tex`](verification/86-dyadic-classification.tex) | 3808 |
+| 06:54:17 | [`simplification/squares-height-bridge.tex`](simplification/squares-height-bridge.tex) | 16431 |
+| 06:55:45 | [`simplification/squares-height-bridge-application.tex`](simplification/squares-height-bridge-application.tex) | 5532 |
+| 06:56:01 | [`lead/torsion-plan.md`](lead/torsion-plan.md) | 9888 |
+| 06:56:51 | [`simplification/README.md`](simplification/README.md) | 21276 |
 

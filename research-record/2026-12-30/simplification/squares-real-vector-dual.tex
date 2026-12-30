@@ -84,8 +84,7 @@ H\"older's inequality on the exceptional set in
 
 \subsection{The mixed test at nonprescribed primes}
 
-We claim that, up to an error
-$O((\beta^{1/4}+o(1))M_T^2)$,
+We claim
 \begin{equation}\label{eq:sqvmixed}
   \mathbb E_P ZH =
      2 I_j\sum_{p\in\mathcal P}\frac{h_p}{p}
@@ -194,3 +193,161 @@ $P^2$ possible classes. This proves \eqref{eq:sqvcross}.
 Both terms in the parentheses are power savings, so
 Cauchy--Schwarz and the bound for $\sup|G|$ show that
 all these blocks together contribute $o(M_T^2)$.
+
+It remains to treat $i=j$. For each $p$ and each
+$q>X^{6\delta}$, $p\mid Q_j(M_\pi w')$ is equivalent
+to $p\mid Q_j(w')$. When $pq\le X^{1-\beta/2}$,
+the line estimate on $w'\equiv b\bmod P$ just used,
+now with $\lambda_\ell\gg\sqrt p$, gives discrepancy
+for the centred indicator in normalization $P^2/(X/q)$
+at most
+\[
+          C\left(\frac{P^2}{X/q}
+                         +\frac{P}{\sqrt{p(X/q)}}\right)
+                        \ll X^{-\beta/8}/p .
+\]
+The overlap and ordinary-grid terms satisfy the same
+bound. Thus this range costs $o(M_T^2)$ after summation
+with $|h_p G(q)|/q$.
+
+In the range $pq>X^{1-\beta/2}$ with $q\le X^{1-\beta}$
+we necessarily have $p>X^{\beta/2}$. The actual
+indicator $\mathbf1_{p\mid Q_j}$ in the test costs for
+each such $p$ at most
+\[
+            C|h_p| M_T\left(\frac{\beta+o(1)}p
+                                           +\frac1{p^2}\right).
+\]
+To see this, there is at most one such prime $q$ for
+each input, since $q>X^{1-\beta/2-2\delta}>\sqrt X$.
+The case $p^2\mid Q_j$ costs $O(1/p^2)$ in mass by
+\eqref{eq:sqvgrid}. Otherwise condition on each primitive
+residue modulo $p^2$ with valuation one. The variant
+of \eqref{eq:sqvupper} with parameter $\beta/2$
+bounds the conditional cost by $O(\beta+o(1))$,
+and the total mass of those classes is $O(1/p)$.
+Since $\sum_{X^{\beta/2}<p\le X^{2\delta}}1/p
+\ll 1+|\log\beta|$, the sum of these errors is
+$O((\beta(1+|\log\beta|)+o(1))M_T^2)$.
+
+The negative term $-\omega_p$ for this same range
+is evaluated by ordinary summation in the class
+$b\bmod P$ for each generator, with integral contribution
+$I_j/q$ and error $O(P/(q\sqrt{X/q}))$ in the original
+normalization. These errors are negligible since
+$X/q\ge X^\beta$. Including both generators gives
+\[
+        -2 I_j\sum_p h_p\omega_p
+             \sum_{\substack{X^{1-\beta/2}/p<q\le X^{1-\beta}\\
+                             q\in S_j}}\frac{G(q)}q.
+\]
+For $p>X^{\beta/2}$ replacing the inner range by
+$X/p<q\le X$ changes a reciprocal sum of primes
+$O(\beta+1/t)$ for each $p$, by the prime counting bound.
+For $p\le X^{\beta/2}$ the old range is empty and the
+new range has reciprocal sum $O((\log p)/t)$.
+Using $\sum_{p\le X^{\beta/2}}(\log p)/p\ll\beta t$,
+the total cost is again
+$O((\beta(1+|\log\beta|)+o(1))M_T^2)$.
+This finishes \eqref{eq:sqvmixed}.
+
+\subsection{Conclusion of the vector argument}
+
+Use the signed scale tests $m_\psi,F_\psi$ of
+Section~\ref{sec:sqdriftscales}, now with the present
+$G$. By \eqref{eq:sqvZH} and \eqref{eq:sqvmixed},
+integration in $t$ against $\psi(t/T)\,dt/T$ gives
+\[
+ \left|\sum_{p\in\mathcal P}\frac{h_p}{p}
+           \left(m_\psi\kappa_{j,p}G(p)-
+                         p\omega_p F_\psi(\log p)\right)\right|
+                      \ll_\psi (\beta^{1/4}+o(1))M_T^2 .
+\]
+The expression inside the parentheses is an admissible
+test $h_p$ in \eqref{eq:sqvtestbounds}. Indeed $G$ has
+the required bounds and $|F_\psi(x)|\ll_\psi x V(T)/T$
+on $0\le x\le\delta T$ as before. Taking this test shows
+\[
+       \left(\sum_{p\in\mathcal P}
+              \frac{|m_\psi\kappa_{j,p}G(p)-
+                             p\omega_p F_\psi(\log p)|^2}p
+        \right)^{1/2}\ll_\psi(\beta^{1/8}+o(1)) M_T .
+\]
+Choose $\psi$ of integral one and apply this bound also
+with $\psi'$ in its place. The proof of
+\eqref{eq:sqdriftslope} and the following linearization
+then give a common slope $l_T$ for $j=1,3$ such that
+\[
+       |l_T|\ll V(T)/T,\qquad
+       \left(\sum_{\substack{p\in S_*\setminus F\\p\le e^{\delta T}}}
+               \frac{|G(p)-l_T\log p|^2}{p}\right)^{1/2}
+                    \ll (\beta^{1/8}+o(1)) M_T .
+\]
+In detail the derivative error in the weighted norm is
+$O((\beta^{1/8}+o(1))M_T/T)$ and the second derivative
+is $O(V(T)/T^2)$. Summing over unit intervals in
+$\log p$ gives an error at $x$ of
+$O((1+x)((\beta^{1/8}+o(1))M_T/T+V(T)/T^2))$.
+The weighted norm of $1+\log p$ on the test range is
+$O(T)$, so the last summand contributes $o(M_T)$.
+The omission of $F$ affects only the bounded initial
+range in the unit-interval argument. Common primes
+$1\bmod8$ outside $F$ still allow a single slope.
+
+Restrict to $w(p)\le\delta T$. There $G(p)$ is the
+actual $h(p)-d_T\log p$. Restoring the finitely many
+primes of $F$ costs $O(1+|d_T|+|l_T|)=o(M_T)$
+by \eqref{eq:sqvcoefficient}. Thus
+\[
+                 V(\delta T)\ll(\beta^{1/8}+o(1)) M_T .
+\]
+The left side and $M_T$ are independent of $\beta$,
+and the implied constant is uniform. Taking $\beta$
+arbitrarily small proves \eqref{eq:sqvscale}.
+
+It follows that $V(T)=o(T)$. In fact with $b=a/\delta$
+we have $V(U)\le\eta(U+V(bU))$ for every sufficiently
+large $U$ depending on $\eta>0$. Choose $\eta$ so that
+$\eta b<1/2$ and $\eta b^A<1$ for a polynomial growth
+exponent $A$ of $V$. Iteration gives $V(U)\le2\eta U$,
+since the terminal term tends to zero. Let $\eta$
+decrease to zero.
+
+To conclude, the same estimates as in \eqref{eq:sqvc}
+and \eqref{eq:sqve} now show that
+\begin{equation}\label{eq:sqvhsufficient}
+         |d_T|=o(\log T),\qquad
+                   \sum_{w(p)\le T}|h(p)-d_T\log p|/p=o(T).
+\end{equation}
+Indeed the norm of $\log p$ through $w(p)\le T/2$
+is $\gg T$, so the variation of $d_U$ on $[T/2,T]$
+is $o(1)$. On $U/2<w(p)\le U$ the reciprocal sum
+is bounded, since $\log p\le U/4$ here forces
+$e(p)>U/4$ and we have \eqref{eq:sqve}. Thus the
+first moment on this block with slope $d_U$ is $o(U)$
+and changing to $d_T$ has the same geometrically
+summable bound as for \eqref{eq:sqve}.
+
+Repeat the balanced construction now with the entire
+list $\Lambda$ and the original $g$, taking $F_i$
+and the sector anew if necessary. Use no extra prescribed
+prime, set $T=\log X$, and exclude the large-prime events
+by \eqref{eq:sqvupper}. As before \eqref{eq:sqvdelete}
+and \eqref{eq:sqvgrid} allow all other primes with
+$w(p)>T$ to be excluded at additional cost $o(1)$.
+The nonprescribed contributions to the displacement
+after logarithm subtraction are $o(T)$ in $L^1$ on
+the remaining set by \eqref{eq:sqvhsufficient},
+\eqref{eq:sqve} and \eqref{eq:sqvgrid}. The slopes
+$c_T+v d_T$ themselves cost $o(T)$ by
+\eqref{eq:sqvc} and \eqref{eq:sqvhsufficient}.
+All prescribed prime contributions therefore give
+\[
+             \Delta_g(z)=\epsilon T
+                 \sum_i a_i \sum_{p\in F_i}u_p g(p)+o(T)
+\]
+on a set of positive mass. The balanced choice makes
+every functional on the leading vector bounded away
+from zero. This contradicts the assumed failure of
+\eqref{eq:sqvectorjoint} and proves
+Theorem~\ref{thm:sqrealvectors}.

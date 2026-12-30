@@ -68,16 +68,26 @@ for every $f_v$ with $v\in V_0$, in the same position.
 For this step let $B_0$ be any stationary probability
 system, possibly nonergodic, $A_0=\mathcal P(B_0)$ and
 $Z$ a scalar $L$-valued cocycle as in \eqref{eq:scalaraffine}.
-Suppose for bounded $F_i$ the following fails to tend to
-zero on the ordinary triangle or a fixed grid and sector:
+For bounded $F_i$ consider
 \begin{equation}\label{eq:scalarcocycle}
- \mathbb E_N\int F_1(T_s b)F_2(T_t b)F_3(b)
-              e_1(Z_s(b)+Z_t(b))\,d\beta(b),\qquad
+ \mathbb E_N I_{m,n},\quad
+ I_{m,n}=\int F_1(T_s b)F_2(T_t b)F_3(b)
+              e_1(Z_s(b)+Z_t(b))\,d\beta(b),\quad
              s=P_1/P_3,\quad t=P_2/P_3 .
 \end{equation}
-Take a nonzero limit, recording the full local slope
-$\theta$, the three states $b_1,b_2,b_3$ of $B_0$ and
-the point $z=Z_s(b)+Z_t(b)$.
+On the ordinary triangle or a fixed grid and sector,
+suppose $\mathbb E_N|I_{m,n}|^2$ does not tend to zero.
+Take a subsequence on which it has a positive limit.
+Record the full local slope $\theta$, the three states
+$b_1,b_2,b_3$ of $B_0$, the point $z=Z_s(b)+Z_t(b)$
+and the bounded mark $M=\overline{I_{m,n}}$. Pass to a
+limiting law as in Section~\ref{sec:scalarreturn}. Then
+\[
+       \mathbb E\big[M F_1(b_1) F_2(b_2) F_3(b_3)e_1(z)\big]
+                           =\lim_N\mathbb E_N |I_{m,n}|^2>0 .
+\]
+The mark is fixed under the diagonal action, as it depends
+only on the parameter pair at each sample.
 
 Given $\theta$, the law $J_\theta$ of the three states is
 the relatively independent lift of
@@ -106,8 +116,8 @@ The extended law $\mu_\Theta(d\theta)J_\theta$ is stationary,
 being a joining of stationary systems and an invariant
 parameter. The same holds with $\nu$.
 
-The conditional law of $z$ over the slope and three states
-transforms by
+The conditional law of $z$ over the slope and three states,
+with or without the mark, transforms by
 \begin{equation}\label{eq:scalaraffinetransfer}
           z\longmapsto q^2z+Z_q(b_1)+Z_q(b_2)-Z_q(b_3).
 \end{equation}
@@ -116,26 +126,73 @@ and similarly for $t$. Use $s^2+t^2=1$. This passes to
 the limit by testing characters of $z$, since all the
 new factors use individual states with fixed marginals.
 
-The conditional first coefficient is nonzero on a set of
-positive measure. By the argument for \eqref{eq:sqdatom}
-there is a measurable point $H$ transforming by
-\eqref{eq:scalaraffinetransfer} on a positive invariant
-domain $E$. Use the part of the slope space where
+\begin{lemma}\label{lem:scalarmark}
+Let $U$ be stationary and $z$ have a conditional law on $L$
+transforming by $z\mapsto q^2z+\alpha_q(u)$, with the
+same rule after adjoining any invariant mark $M$. For
+some invariant $0\le P(u)\le1$ and a measurable transfer
+$H$ for $\alpha$ on $\{P>0\}$ one has
+\[
+           \operatorname{Law}(z\mid u)
+                      = P(u)\delta_{H(u)}+(1-P(u))m_L ,
+\]
+where $m_L$ denotes Haar probability. After adjoining
+the mark the same formula holds with a possibly different
+invariant mass $P'(u,M)$ of conditional mean $P(u)$,
+but with the same atom. In particular for $|M|\le C$,
+\[
+       \big|\mathbb E(M e_1(z)\mid u)\big|
+                 \le C\big|\mathbb E(e_1(z)\mid u)\big|.
+\]
+\end{lemma}
+\begin{proof}
+On either stationary base there is at most one atom by
+the argument of \eqref{eq:sqdatom}. Its mass is invariant
+and its location transforms by the affine rule. The
+nonatomic part has zero coefficient at every nonzero
+rational frequency by the same difference argument,
+applied after rational scaling. Thus it is proportional
+to Haar measure.
+
+If a transfer exists on an invariant domain of a stationary
+extension and the cocycle is pulled back from the base,
+the transfer descends. Indeed on the relative square of
+the extension the difference of two transfers, set to zero
+where either is absent, is homogeneous. This joining is
+stationary, so the difference vanishes by
+Section~\ref{sec:splitting}. On each base point of positive
+conditional domain probability the conditional law of the
+transfer on the domain is therefore a point mass almost
+surely. Its value gives the descent. Apply this to the
+atom on the marked space, stationary since the mark is
+invariant. Integrating off the mark gives the asserted
+common location and mass formula.
+\end{proof}
+
+Apply Lemma~\ref{lem:scalarmark} with $U$ the slope and
+the three states. The nonzero marked test implies that
+the \emph{unmarked} conditional first coefficient is nonzero
+on a positive set. We obtain a measurable $H$ transforming
+by \eqref{eq:scalaraffinetransfer} on a positive invariant
+domain $E$. Restrict to the part of the slope space where
 $d\nu/d\mu_\Theta>0$, declaring the domain empty elsewhere.
 Thus $E$ has positive probability under the extended law
 and the identity holds there as well.
 
-We recall the descent used below. If a transfer on an
-invariant domain of a stationary probability system has
-cocycle pulled back from a factor, it descends to a
-positive invariant domain there. Indeed on the relative
-square over the factor the difference of two transfers
-is homogeneous on the event where both exist. That
-system is stationary by the joining property, so the
-difference is zero by Section~\ref{sec:splitting}.
-On the factor points with positive conditional domain
-probability the conditional transfer law on the domain
-is therefore a point mass. Its value gives the descent.
+The same conclusion holds if we retain a smaller invariant
+parameter in place of the full slope, keeping the three
+states. This is because the affine rule depends only on
+the states. An additional consequence is that nonvanishing
+in mean square for some triple of coefficients implies
+nonvanishing of a signed average with the same $Z$ for
+some possibly different coefficients and a further fixed
+grid and sector restriction. Indeed products of tests of
+the three states and finite local slope tests detect the
+unmarked first coefficient. Approximate the latter slope
+tests by grid and sector restrictions as in
+Section~\ref{sec:scalardistal}. The reverse implication
+for existence of coefficients follows by Cauchy--Schwarz
+and the positive sampling proportion of a fixed restriction.
 
 \subsection{Two changes of the first leg}
 
@@ -197,9 +254,9 @@ as in \eqref{eq:scalaraffinetransfer}. Division is well
 defined on the full solenoid. By descent $Z$ has a transfer
 on a positive invariant domain of $B_0$.
 
-\subsection{The additional spectrum on the independent square}
+\subsection{The spectral cosets used below}
 
-We need the preceding conclusion also for $B_0=B\times B$.
+We record two facts about the spectral cosets for later use.
 Write $H_\gamma$ for a nonzero spectral subspace on one
 coset $\gamma\mathscr P$ in $L^2(B)$. It is an $A$-module
 of fibre dimension one. Indeed bounded members are dense
@@ -227,60 +284,15 @@ In particular if $T_d$ is trivial on $A$, it is scalar
 on each $H_\gamma$ and $T_d\times T_d$ is trivial on the
 square's pretentious factor.
 
-For the second assumption, fix one coupled change of slope
-as in \eqref{eq:scalaraffinechange}. For either leg ratio
-$l=s,t$ take $k=1,0$ respectively. There is almost surely
-a sequence of rational times $d_j$ such that
-\begin{enumerate}
-\item $T_{d_j}$ tends strongly on $A$ to $T_{p^k}$,
-\item $\overline{\gamma(d_j)}T_{d_j}$ tends strongly
-to a unitary on each $H_\gamma$,
-\item $T_{d_j}\otimes T_{d_j}$ tends strongly on
-\eqref{eq:scalaraffinesquare} to the multiplier comparing
-the two shifts at this leg.
-\end{enumerate}
-To see this, use the centred strong approximation of
-Lemma~\ref{lem:scalardrift} with one finite measure
-dominating the maximal types of $A$, the pretentious
-square and all countably many twisted modules in item 2.
-All these spectra are pretentious. Given the two slopes,
-draw approximating sequences from the conditional laws
-of the coupling over the respective limiting slopes.
-The almost sure convergences apply to both sequences by
-absolute continuity of each marginal. For $d_j$ use
-the quotient of the corresponding actual $l$ values.
-The centring cancels in each representation. This gives
-the three assertions, with item 1 following from
-\eqref{eq:scalaroneprime}.
-
-
-The limiting unitary in item 2 commutes with the action
-and covers $T_{p^k}$ on $A$. For the latter assertion
-pass to the limit in the intertwining with bounded
-base multipliers, using item 1 and their uniform bounds.
-Hence this unitary differs by a scalar from $T_{p^k}$
-on $H_\gamma$. Both this scalar and the original twist
-cancel on the summand in \eqref{eq:scalaraffinesquare}.
-By item 3 the ratio of the two shifts on the pretentious
-square is exactly $T_{p^k}\otimes T_{p^k}$. This proves
-\eqref{eq:scalaraffinechange} on $B_0=B\times B$, the
-only shift property needed in the two-prime argument.
-
 \subsection{Proof of Theorem~\ref{thm:scalaraffine}}
 
-Fix $v$ and write $Z=Z^v$. If the integral before
-averaging in \eqref{eq:scalarcocycle} has nonvanishing
-mean square on $B$, its square in modulus is an expression
-of the same type on $B\times B$, with cocycle
-\[
-                  \Delta_q(b,b')=Z_q(b)-Z_q(b').
-\]
-The preceding argument gives a transfer for $\Delta$
-on a positive invariant domain. Lemma~\ref{lem:sqduntwist}
-on the independent square gives a transfer for $Z$ on
-$B$ by ergodicity. Thus only $v\in V_0$ can contribute.
-This uses the mean square on $B$ and requires no ergodicity
-on the square.
+Fix $v$ and write $Z=Z^v$. If the integral in
+\eqref{eq:scalarcocycle} has nonvanishing mean square
+on $B$, use Lemma~\ref{lem:scalarmark} with $B_0=B$.
+Either of the two changes of the first leg gives a
+transfer for $Z$ on a positive invariant domain. This
+domain has full measure by ergodicity. Thus only
+$v\in V_0$ can contribute.
 
 For three fixed Fourier modes $v_1,v_2,v_3$ the initial
 Haar integral requires $s^2v_1+t^2v_2+v_3=0$. Unless
@@ -316,4 +328,3 @@ therefore consists of the bounded functions orthogonal
 to $\mathcal H(B)\vee\widehat{V_0}$. Testing the bounded
 functions centred over any other sufficient factor gives
 minimality.
-
