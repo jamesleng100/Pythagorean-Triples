@@ -1,0 +1,311 @@
+% 2026-12-30 04:39 UTC. Includes versions of verification notes 24, 32 and 35.
+\section{An abelian correction for a free countable group action}
+\label{sec:centrelift}
+Continue with Section~\ref{sec:relpos}. We use the metric
+$d_0$ of Section~\ref{sec:dec30uniformlifts}.
+The next observation allows a small amount of spectrum
+outside $\mathscr P$ in a tensor product.
+
+\begin{lemma}\label{lem:relpostensor}
+Suppose the unitary representations $R_n$ of $D$ on one
+separable Hilbert space converge strongly at each fixed time
+to $R_0$. Let $v$ be a unit vector with $R_0$-spectral law
+supported on $\mathscr P$. Write $L_n=R_n\otimes\overline{R_n}$
+and $w=v\otimes\overline v$. Assume
+\[
+              \sup_N\mathbb E_N\|(L_n(r)-L_0(r))w\|^2\to0 .
+\]
+On a subsequence there are characters $\gamma_n\in\widehat D$
+such that
+\[
+   \sup_{\pi\in\mathcal D}\int
+          \|R_n(q)v-\gamma_n(q)R_0(q)v\|^2\,d\pi(q)\to0 .
+\]
+\end{lemma}
+
+\begin{proof}
+Write $\sigma_n$ for the spectral law of $v$ and $\tau_n$ for
+that of $w$ in the indicated representations. Thus $\tau_n$
+is the law of $\chi\overline\lambda$ for independent samples
+from $\sigma_n$. In particular $\tau_0$ is supported on
+$\mathscr P$. The compact dual laws converge weakly by the
+fixed-time convergence. Moreover for each trigonometric
+polynomial $P$ on $\widehat D$ and $\psi\in\mathscr P$ we have
+\begin{equation}\label{eq:relposelltransfer}
+ \int |P(\chi)|^2(1-\Re\ell(\chi\overline\psi))\,d\tau_n(\chi)
+ \longrightarrow
+ \int |P(\chi)|^2(1-\Re\ell(\chi\overline\psi))\,d\tau_0(\chi).
+\end{equation}
+Indeed expand $|P|^2$ into finitely many evaluations. For the
+term at $d\in D$, the leg multiplier integral is the limit
+of the means of
+\[
+       \overline{\psi(r)}\langle L_n(r)w,L_n(d)^{-1}w\rangle,
+\]
+using the convention linear in the first variable. The
+difference from the $n=0$ version tends uniformly in $N$ to
+zero by the hypothesis and fixed-time convergence.
+
+We claim
+\begin{equation}\label{eq:relpostight}
+ \tau_n(\mathscr P^c)\to0,\qquad
+    \{\tau_n|_{\mathscr P}:n\ge1\}
+        \text{ is tight in }(\mathscr P,d_0).
+\end{equation}
+For every $\delta>0$ there is $\eta>0$ such that
+$1-\Re\ell(\chi\overline\psi)<\eta$ implies
+$\chi\in\mathscr P$ and $d_0(\chi,\psi)<\delta$.
+Indeed $\ell$ vanishes off $\mathscr P$ and the Euler metric
+comparison gives exactly this implication near the identity.
+Fix $\epsilon>0$. Partition a compact set of sufficiently
+large $\tau_0$-mass into finitely many pieces $E_i$ of small
+$d_0$-diameter, with representatives $\psi_i$. By continuity
+at the identity and by approximating $1_{E_i}$ in $L^2(\tau_0)$
+by trigonometric polynomials $P_i$, we can ensure
+\[
+ \int\left|1-\sum_i|P_i|^2\right|\,d\tau_0<\epsilon,\qquad
+ \sum_i\int|P_i(\chi)|^2(1-\Re\ell(\chi\overline{\psi_i}))
+                        \,d\tau_0(\chi)<\epsilon\eta .
+\]
+Here $d_0$ has the original Borel sets on $\mathscr P$.
+By weak convergence on $\widehat D$ and
+\eqref{eq:relposelltransfer}, both inequalities hold with twice
+the errors for all sufficiently large $n$. Hence $\tau_n$
+gives mass at most $4\epsilon$ to the complement in
+$\widehat D$ of the finitely many $d_0$-balls of radius
+$\delta$ at these $\psi_i$. This proves the first assertion
+of \eqref{eq:relpostight}. For the second, enlarge the collection
+of balls to cover the restrictions of the finitely many
+earlier laws up to the same error. Use closed balls for
+$\delta=2^{-j}$ with summable error bounds, then intersect
+the resulting finite unions. This gives a compact set by
+completeness and total boundedness.
+
+The argument of Lemma~\ref{lem:dec30recentre} now applies with
+a small modification. Choose $d_0$-compact $K_j\subset\mathscr P$
+with $\tau_n(\mathscr P\setminus K_j)<2^{-3j-1}$ for all $n$.
+By \eqref{eq:relpostight} choose $j_n\to\infty$ slowly enough that
+$\tau_n(\widehat D\setminus K_j)<2^{-3j}$ for $1\le j\le j_n$.
+By Markov's inequality and the union bound, there is
+$\lambda_n\in\widehat D$ with
+$\sigma_n(\lambda_n K_j)\ge 1-2^{-j}$ simultaneously for
+$1\le j\le j_n$. Thus $\overline{\lambda_n}\sigma_n$ has
+mass $o(1)$ off $\mathscr P$, and its restricted laws are tight
+there. Take a subsequence with $\lambda_n\to\lambda$ pointwise.
+The limit on the compact dual, $\overline\lambda\sigma_0$,
+is supported on $\mathscr P$ by the tightness and continuity
+of the inclusion. Since $\sigma_0$ is supported there too,
+$\lambda\in\mathscr P$. Put $\gamma_n=\lambda_n/\lambda$.
+
+The adjusted representations $\overline{\gamma_n}R_n$ still
+converge strongly at each fixed time. Their spectral laws for
+$v$ have mass $o(1)$ off $\mathscr P$ and on $\mathscr P$
+converge weakly in $d_0$ to $\sigma_0$ by tightness and
+uniqueness of the image limit. Cover all but arbitrarily small
+mass by finitely many small $d_0$-balls with $\sigma_0$-null
+boundaries and take disjoint differences. The projections of
+$v$ onto the resulting pieces converge in norm. Indeed
+approximate their indicators in $L^2(\sigma_0)$ by trigonometric
+polynomials. The squared approximation errors converge for the
+varying measures by the continuity-set property, since the
+mass outside $\mathscr P$ tends to zero, and the polynomial
+vectors converge by the fixed-time hypothesis. Replacing the
+phase on each piece by a representative incurs arbitrarily
+small uniform mean-square error by \eqref{eq:dec30family} and
+the Euler comparison. Comparing these finitely many projected
+vectors proves the assertion.
+\end{proof}
+
+\begin{theorem}\label{thm:centrelift}
+Assume the hypotheses of Lemma~\ref{lem:findcentre}. There
+is a subgroup $A\le G$ with finite central derived group $K$,
+and a map
+\[
+                     \gamma:D\longrightarrow A/K
+\]
+of finite defect such that for any lifts $l_q\in A$ of
+$\gamma(q)$ the family $l_q^{-1}V_q$ is tight for
+$\mathcal D$ in the sense of \eqref{eq:tightmaps}.
+\end{theorem}
+
+\subsection{Reduction to a subgroup of class at most two}
+
+Use the centres $b_q$ of Lemma~\ref{lem:findcentre}.
+Call $A\le G$ sufficient if $A b_q$ is tight in the
+countable set $A\backslash G$ over $\mathcal D$.
+For such a subgroup choose representatives $r_q$ of the
+cosets from a fixed section. Replacing $b_q$ by
+$a_q=b_q r_q^{-1}$ gives centres in $A$, with the same
+tightness conclusions for the corrected maps and their
+inverses. In particular the composition proof still gives
+tight commutators under all couplings and tight conjugates
+of every fixed element. We use this convention afresh for
+each sufficient subgroup.
+
+\begin{lemma}\label{lem:enoughcentres}
+If $A b_q$ belongs to a fixed finite list with probability
+bounded below along a subsequence of leg laws then $A$ is
+sufficient. There exists a sufficient $A$ whose derived
+group is central and finitely generated.
+\end{lemma}
+\begin{proof}
+Write $W=G\times W_0$ as before, and identify
+$A\backslash W$ with $(A\backslash G)\times W_0$.
+Take $B=\{1\}\times E$ with $0<\lambda(B)<\infty$.
+Along the given subsequence, on average a positive mass of
+the image of $B$ under $V_q$ lands above a fixed finite
+measure set in $A\backslash W$. Indeed truncate $U_q B$
+as in \eqref{eq:tightmaps} with loss smaller than half the
+lower bound times $\lambda(B)$, and multiply by $b_q$.
+The quotient map is one-to-one and measure-preserving on
+$B$ and on each $V_q B$ onto its image. By the leg multiplier
+there is a nonzero pretentious vector on $A\backslash W$.
+
+This vector implies sufficiency. Take a set of positive
+finite measure in a nonzero level set of the vector,
+restricted to one coset and lifted into one fixed copy of
+$W_0$ in $W$. The images of this set in the quotient stay
+in a fixed finite coset list up to arbitrarily small average
+loss over $\mathcal D$, by the compact approximation used in
+Lemma~\ref{lem:tightmaps}. The images under $U_q$ of the lift
+likewise stay in a finite first-coordinate list in $G$.
+With high probability in $q$ some point satisfies both
+requirements. Hence $A b_q$ belongs to a fixed finite list.
+
+We construct a subgroup with the extra algebraic property.
+Fix $B$ as above, normalized to have mass one by rescaling
+the measure. Choose $C_1,C_2$ of finite measure with
+$C_2\subset F\times W_0$, $F$ finite, so that for a set
+of $q$ of probability at least $9/10$ in every leg law,
+\[
+   \lambda(U_q^{\pm1}B\setminus C_1)<1/10,\qquad
+   \lambda(U_q^{\pm1}C_1\setminus C_2)<1/10
+\]
+for each sign. This is possible by tightness and Markov's
+inequality. Put $S=\{b_q^{\pm1}:q\text{ in this set}\}$.
+Both products of any two of the corresponding corrected
+maps send a common point of $B$ into $C_2$, by the two
+bounds. Apply the product identity of
+Lemma~\ref{lem:findcentre}, also using
+$V_{1/q}=b_q^{-1}U_q^{-1}$. The commutators of any two
+elements of $S$ therefore form a finite set.
+
+Choose a finite symmetric $S_0\subset S$ with witnesses for
+every such commutator and put $J=\langle S_0\rangle$.
+For $u\in S_0$ and $a\in S$,
+$a^{-1}ua=u[u,a]\in J$. Thus $J$ is normal in
+$\langle S\rangle$ and the quotient is abelian.
+The conjugations by $S$ restrict to only finitely many
+automorphisms of $J$, by their values on $S_0$. Choose
+a finite set of representatives in $S$ and write $r_a$
+for the representative with the action of $a$. Then
+\[
+                  A=\langle a r_a^{-1}:a\in S\rangle
+\]
+centralizes $J$, so $A'\subset A\cap J$ is central in $A$.
+The commutators of the displayed generators form a finite
+set. Expanding them gives bounded products of conjugates of
+the original commutators by words of bounded length in $S$.
+There are only finitely many possibilities for each conjugate
+by the preceding observation about $J$. Centrality shows
+that these generate $A'$. The first part now gives sufficiency
+since $S$ lies in finitely many right cosets of $A$.
+\end{proof}
+
+\subsection{Lifting the abelian part}
+
+\begin{lemma}\label{lem:twistcentres}
+For any sufficient subgroup $A$, set $\Lambda=A/A'$.
+There is a finite-defect $\gamma:D\to\Lambda$ such that
+$\bar a_q-\gamma(q)$ is tight in $\Lambda$ over $\mathcal D$,
+where the bar is the quotient map.
+\end{lemma}
+\begin{proof}
+Use the quotient $Y=A\backslash W$ and choose the section
+$p:Y\to W$ coming from fixed representatives of $A\backslash G$.
+Write $\bar V_q$ for the induced action and define $u(q,y)\in A$
+by
+\[
+                    V_q p(y)=u(q,y)p(\bar V_q y).
+\]
+This is a cocycle in the order
+$u(tq,y)=u(q,y)u(t,\bar V_q y)$ since $V_t$ commutes with $A$.
+For $\alpha\in\widehat\Lambda$ put
+\[
+               (R^\alpha_q f)(\bar V_q y)
+                      =\alpha(\overline{u(q,y)}) f(y).
+\]
+These are unitary representations on $L^2(Y)$ and converge
+strongly for each fixed time to $R^0$ as $\alpha\to0$.
+
+For each $f\in L^2(Y)$,
+\begin{equation}\label{eq:twistcentres}
+ \sup_{\pi\in\mathcal D}\int
+ \|R^\alpha_q f-\alpha(\bar a_q)R^0_q f\|^2\,d\pi(q)
+                                        \longrightarrow0 .
+\end{equation}
+Take $f$ bounded on a set of finite measure and zero elsewhere.
+Applying $a_q^{-1}V_q$ to the lift of this set gives
+first coordinates in a fixed finite list outside arbitrarily
+small mean mass. These coordinates determine
+$a_q^{-1}u(q,y)$ by the chosen section, since the first
+coordinate of the section is the chosen representative
+of its $A$-coset. This gives \eqref{eq:twistcentres} first
+on this dense set and then by approximation.
+
+Take a unit vector $v$ of pretentious $R^0$-spectrum using
+the first part of the proof of Lemma~\ref{lem:enoughcentres}.
+Tensor with the conjugate in \eqref{eq:twistcentres} to
+remove the scalar. For every sequence $\alpha_j\to0$,
+Lemma~\ref{lem:relpostensor} and another application of
+\eqref{eq:twistcentres} give, on a subsequence,
+characters $\chi_j$ of $D$ with
+\[
+ \sup_{\pi\in\mathcal D}\int
+        |\alpha_j(\bar a_q)-\chi_j(q)|^2\,d\pi(q)\to0 .
+\]
+Choose a character $\chi_\alpha$ minimizing this supremum
+for each $\alpha$. The cost is lower semicontinuous jointly
+by the finite supports and countable supremum. Its minimum
+on each compact subset of the character group is Borel
+in $\alpha$, so a Borel minimizer exists by successive
+compact restrictions of shrinking diameter. Take $\chi_0=1$.
+The minimum tends to zero as $\alpha\to0$ by the subsequence
+assertion. Hence the defects
+$\chi_\alpha\chi_\beta/\chi_{\alpha+\beta}$ tend to $1$
+in mean square uniformly on all leg laws as $\alpha,\beta\to0$.
+By Lemma~\ref{lem:dec30uniform}, taking the limiting leg
+multiplier gives the small-defect hypothesis of
+Lemma~\ref{lem:leglift}. Its map $\gamma$ has the required
+property. Indeed \eqref{eq:leglift} and
+\eqref{eq:dec30family} give uniform smallness in mean square
+of $\alpha(\bar a_q-\gamma(q))-1$ near the identity.
+Integrate over a small neighbourhood with normalized Haar
+measure and use the Riemann--Lebesgue lemma as in
+Theorem~\ref{thm:leglift}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:centrelift}]
+Take the sufficient subgroup $A$ of
+Lemma~\ref{lem:enoughcentres}. Write $K=A'$ and use
+$\Lambda=A/K$. By finite generation,
+$K/K_{\rm tor}\cong\mathbb Z^k$. Centrality makes
+\[
+    \omega(\bar a,\bar b)=[a,b]\bmod K_{\rm tor}
+\]
+an alternating biadditive pairing on $\Lambda$.
+The tightness of conjugates and coupled commutators gives
+the two hypotheses of Corollary~\ref{cor:primepairdefect}
+for the centres $\bar a_q$. They persist on replacing
+$\bar a_q$ by the map $\gamma(q)$ of
+Lemma~\ref{lem:twistcentres}, by bilinearity and truncating
+the tight corrections to finite sets before using the
+single-variable assertion. Hence the inverse image $A_1$
+of the subgroup supplied by that corollary satisfies
+$A_1'\subset K_{\rm tor}$ and $A_1 b_q$ is tight. Here
+$K_{\rm tor}$ is finite, since $K$ is finitely generated
+abelian. Apply Lemma~\ref{lem:twistcentres} again, to $A_1$.
+For any lifts of the resulting map to $A_1$, their right
+errors from the new centres are tight by finiteness of
+$A_1'$. This proves the theorem with the subgroup $A_1$.
+\end{proof}

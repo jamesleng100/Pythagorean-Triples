@@ -1,0 +1,140 @@
+% 2026-12-30 04:47 UTC. M2 and the ideal comparison with a moving target.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,hyperref}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}[lemma]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\setlength{\emergencystretch}{2em}
+\title{A moving target in the annihilator comparison}
+\author{Research note}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+
+Let $Y\mid U$ be a multiplicative system satisfying the relative
+estimate (M2) of the manuscript for
+$r=P_1/P_2$ on the ordinary triangle, and let $r'$ be an
+independent copy at the same scale. Use the scalar cancellation
+for separated pairs off $\mathscr P$, and on $\mathscr P$ the
+leg multiplier $\ell(\chi)=\lim_N\E_N\chi(r)$, continuous
+at the identity for the separable Euler metric $d_0$.
+
+\begin{lemma}\label{lem:uniform}
+For every bounded $f$ on $Y$ with $\E(f\mid U)=0$, and any
+separated ratio $d=Q_i/Q_j$,
+\[
+         \sup_{\|g\|_\infty\le1}
+          \E_N\|\E(T_d f\cdot g\mid U)\|_2^2\longrightarrow0.
+\]
+In particular the target may vary with the scale.
+\end{lemma}
+\begin{proof}
+On $Y\times_U Y$ put $F=f\otimes\bar f$. For any character
+$\chi$ the squared norm of
+$\E_N\overline{\chi(r)}T_r F$ is bounded by
+\[
+       \E_{r,r'}|\langle T_r F,T_{r'} F\rangle|
+        =\E_{r,r'}\|\E(T_r f\cdot T_{r'}\bar f\mid U)\|_2^2
+        =o(1)
+\]
+by (M2). The absolute value is redundant by nonnegativity of
+each inner product. For $\chi\in\mathscr P$, the spectral
+theorem now gives
+$\int_{\mathscr P}|\ell(\xi\overline\chi)|^2\,d\sigma_F(\xi)=0$.
+A countable $d_0$-dense family of $\chi$ suffices to cover
+$\mathscr P$ by the sets where $|\ell(\xi\overline\chi)|>1/2$.
+Thus $F$ has no pretentious spectral mass. By separated
+cancellation $\|\E_N T_dF\|_2\to0$. Testing against
+$\bar g\otimes g$ gives the claim.
+\end{proof}
+
+\begin{corollary}\label{cor:hit}
+Write $d=P_i/P_3$ with $i=1$ or $2$. Let $X\to U$ be a
+probability extension. At $x\in X$ with image $u$, let
+$v(x)$ be a measurable selection of a centred phase line on
+the fibre of $Y$ over $u$, from a countable measurable list
+depending on $u$. Partial selections are allowed. Fix $c\in D$
+and take any measurable target phase line $w(x)$ at $u$.
+For $x$ with its original law independent of the triangle,
+the probability that the pullback along $d/c$ of the line
+$v(T_{d/c}x)$ is $w(x)$ tends to zero, uniformly in $c,w$.
+The assertion applies to targets depending on an auxiliary
+sample independent of the triangle and of $x$, allowing $c$
+to depend on that sample too.
+\end{corollary}
+
+
+\begin{proof}
+Truncate the line index at the input using its fixed marginal.
+It suffices to treat one index, represented by a bounded $f$
+on $Y$ equal to zero off its centred domain and of modulus one
+on that domain. For fixed $x$, let $p(x)$ be the conditional
+success probability. Two independent triangles both succeed
+with probability $p(x)^2$, in which case the two transported
+lines agree and both are defined. Thus
+\begin{align*}
+  \left(\int p(x)\,d\mu_X(x)\right)^2
+  &\le\int p(x)^2\,d\mu_X(x)\\
+  &\le\E_{d,d'}\|\E(T_{d/c}f\cdot T_{d'/c}\bar f\mid U)\|_2^2\\
+  &=\E_{d,d'}\|\E(T_d f\cdot T_{d'}\bar f\mid U)\|_2^2
+   \longrightarrow0
+\end{align*}
+by invariance and Lemma~\ref{lem:uniform} at each fixed $d'$.
+No measurability of the target as a function of $u$ alone is
+required. Averaging in the auxiliary sample proves the last claim.
+\end{proof}
+
+\subsection*{Application to the ideal comparison}
+
+Suppose the system $X$ carries countably many type indices
+$\theta$ at each $x$, with true actual transport of the indices.
+For each $(x,\theta)$ let $M_{x,\theta}$ be a countable group
+of phase lines on the corresponding $Y$-fibre, containing
+the constant line and closed under products and inverses.
+Write this group additively. Assume all nonzero words in these
+groups are centred and belong to a single countable list
+at $u$, and that a fixed countable ring acts on the groups,
+intertwining actual transport.
+
+Let $s=P_1/P_3$, $t=P_2/P_3$ and let $s_0$ come from an
+independent triangle. Use a common $x_*$ independently sampled
+from the original probability, and put
+\[
+                x_1=T_{s/s_0}x_*,\qquad
+                x_2=T_{t/s_0}x_*,\qquad x_3=T_{1/s_0}x_* .
+\]
+Suppose a weight bounded by one is supported on solutions of
+\[
+                     y_1+y_2+y_3=0
+\]
+at $x_*$, where $y_i$ are pullbacks from $x_i$ of lines with
+tight indices in the weighted laws. Assume the two leg lines
+belong to groups with selected type indices at $x_i$ that
+are tight in the weighted laws and are carried to one common
+type $\theta_*$ at $x_*$. Assume the index of $\theta_*$
+is tight there as well. Then for every fixed ring element
+$u_0$, the weighted probability that $u_0$ kills exactly one
+of $y_1,y_2$ tends to zero.
+
+Indeed truncate the finitely many indicated indices before
+estimating the remaining probabilities. The third term belongs
+to $M_{x_*,\theta_*}$ on every solution, being the negative
+of the sum of the two legs. Hence the transformed third term
+$u_0 y_3$, when defined, is determined by $x_*,s_0$ for the
+fixed third line index and the fixed common type index.
+Its type at $x_3$ need never be truncated. If one transformed
+leg vanishes while the other is nonzero, the nonzero leg must
+equal the negative of this transformed third term. By
+intertwining it is the pullback along $s/s_0$ or $t/s_0$ of
+a fixed measurable partial section of centred lines at its
+input state. Corollary~\ref{cor:hit} with $c=s_0$ excludes
+this. The original weight can only decrease the probability.
+Now remove the truncations. Summing over the fixed ring
+elements with summable positive weights gives vanishing mean
+distance between the two annihilator ideals, as needed in
+note 36.
+\end{document}
+

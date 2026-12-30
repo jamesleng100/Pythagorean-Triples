@@ -1,0 +1,192 @@
+% 2026-12-30 04:49 UTC. A consequence of the moving-target theorem.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\setlength{\emergencystretch}{2em}
+\title{Torsion-free cyclic modules directly from moving-target alignment}
+\author{Research note}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+
+Let a countable group $A$ act on the countable abelian group $M$
+by automorphisms. Assume $K\lhd A$ is finite and $\Lambda=A/K$
+is abelian. Let $\pi:A\to\Lambda$ denote the quotient.
+Take a map $g:D\to\Lambda$ of finite defect for the positive
+rational time group $D$. Use $s=P_1/P_3$, $t=P_2/P_3$, $r=s/t$
+on the ordinary triangle, and assume
+\[
+           \PP_N\{g(r)K v=K w\}\longrightarrow0
+                     \qquad(0\ne v\in M,\ w\in M).
+\]
+Here and below $g(r)$ acts on the set of $K$-orbits.
+
+\begin{theorem}\label{thm:module}
+Suppose $v_1,v_2\in M$ and $y_N\in M$ satisfy
+\[
+ \limsup_N\PP_N\left\{\begin{array}{l}
+    h_1v_1+h_2v_2=y_N\text{ for some }h_1,h_2\in A,\\
+    \pi(h_1)\in g(s)E,\quad\pi(h_2)\in g(t)E
+ \end{array}\right\}>0
+\]
+with $E\subset\Lambda$ fixed finite. Then each cyclic
+$\Z[A]$-module $M_i=\Z[A]v_i$ is torsion-free as an additive
+group. Moreover, for arbitrary lifts $l_q\in A$ of $g(q)$,
+\[
+                         r^{-2}l_r v_i
+\]
+has tight law in $M_i\otimes\Q$ over all leg scales.
+In particular for every $\epsilon>0$ and each $i$ there
+is a finite list of pairs $(c,w)\in\mathbb N\times M_i$
+such that, for $r=a/b$ in lowest terms,
+\[
+   \PP_N\left\{ c\mid a^2,\quad
+                    b^2 l_r v_i=(a^2/c)w
+                      \text{ for some listed pair}\right\}
+                          >1-\epsilon
+\]
+at every scale.
+\end{theorem}
+
+
+\begin{proof}
+For $U\in\Z[A]$ the conjugates $hUh^{-1}$, $h\in A$, form
+a finite set. Indeed each group element appearing in $U$ has
+all its conjugates in a single coset of the finite subgroup $K$.
+
+Suppose $U v_i$ is nonzero torsion for some $i$ and $U$.
+For each witnessing pair choose $U'=h_i U h_i^{-1}$.
+Applying $U'$ to the equation gives
+\[
+        h_1 U_1 v_1+h_2 U_2 v_2=U' y_N,
+             \qquad U_j=h_j^{-1}U' h_j,\qquad U_i=U .
+\]
+The triples $U',U_1,U_2$ run over a fixed finite list.
+For each one the moving-target theorem of the manuscript
+applies with exactly the original group action, map and
+no-atom hypothesis. Its finite-order exclusion makes the
+probability tend to zero since $U_i v_i$ is nonzero torsion.
+Taking the finite union contradicts the premise. This proves
+torsion-freeness of each $M_i$.
+
+Now use the alignment assertion of that theorem on the
+original equation. On a set of solutions of positive upper
+probability we obtain in $M\otimes\Q$
+\[
+                   s^{-2}h_1 v_1=t^{-2}h_2 v_2 .
+\]
+We use the same notation for vectors and their images. Each
+$M_i\otimes\Q$ injects in $M\otimes\Q$ by exactness of
+rationalization, and each $M_i$ embeds in its rationalization
+by the first part. On $K$-orbits in the latter ambient space
+the countable abelian group
+$\Lambda\times\Q_{>0}^\times$ acts by the given automorphisms
+and rational scalars. Put
+\[
+                     G(q)=(g(q),q^{-2}) .
+\]
+It has finite defect. Passing to $K$-orbits in the last
+alignment equation and using $s/t=r$ shows that
+$G(r)K v_1$ belongs to a fixed finite list of translates
+of $K v_2$ on a set of positive upper probability.
+Indeed $G(t)^{-1}G(s)$ differs from $G(r)$ by one of
+finitely many errors and the two additional errors belong
+to $E$ in the first coordinate. Likewise $G(r)^{-1}K v_2$
+belongs to a fixed finite list.
+
+Modulo the stabilizer of $K v_1$, the finite-defect map
+$G$ therefore has a fixed atom along a subsequence of
+leg samples. The ordinary atom lemma of the manuscript
+gives tightness of this projection at $r$ on all scales.
+Apply the same argument to $G^{-1}$ and $K v_2$, then
+invert in the quotient group. The stabilizers are normal
+by commutativity. Finiteness of the $K$-orbits gives
+tightness of $r^{-2} l_r v_i$ itself. Each value belongs to
+$M_i\otimes\Q$, proving the asserted tightness there.
+
+For a possible target value $z\in M_i\otimes\Q$ let $c$
+be the least positive integer with $w=cz\in M_i$. At a hit,
+$a^2z=b^2l_r v_i$ belongs to $M_i$, so $c\mid a^2$ by
+minimality and division with remainder. This proves the
+integer equation in $M_i$, using the injectivity above.
+Apply it to the finitely many targets capturing the desired
+probability.
+\end{proof}
+
+
+\begin{remark}
+For a fixed $g$ and lifts $l_q$, write $N$ for the subgroup
+of labels passing this last finite-list test on all leg
+scales. Addition of two successes uses the least common
+multiple of their denominators, which still divides $a^2$.
+Negation is immediate. The subgroup is $A$-invariant since
+$l_r h l_r^{-1}$ belongs to the finite set $Kh$ for a
+fixed $h\in A$. Consequently the theorem places every
+translate of each input in $N$. This also applies to the
+inverse of any common translation removed before the
+moving-target step.
+\end{remark}
+
+\section*{Returning the power test to true transports}
+
+Here is a useful measure-theoretic observation about this
+conclusion. Suppose $X$ is a standard $\sigma$-finite time
+system and $M_x$ a measurable family of countable abelian
+groups with genuine transports $V_q$ acting on the bundle
+$W=\{(x,v):v\in M_x\}$ with fibre counting measure.
+Suppose $A$ acts measurably by fibre automorphisms commuting
+with $V_q$, and that the maps
+\[
+                        B_r=l_r^{-1}V_r
+\]
+are tight along the leg sample, in the sense that each fixed
+set of finite measure has images lying up to arbitrarily
+small mean measure in a fixed set of finite measure. We
+may allow $A,g,l_q$ to depend measurably on a parameter
+preserved by all maps.
+
+Let $v(x)$ be a measurable section such that at almost
+every $x$ the preceding integer finite-list test holds
+in $M_x$ for $l_r v(x)$. Then for any fixed finite
+absolutely continuous starting measure, on all but
+arbitrarily small joint mass over the initial point
+and leg sample we have
+\[
+       b^2 V_r v(x)=(a^2/c)w_j(x'),\qquad c\mid a^2,
+\]
+where $x'$ is the actual target point and the possible
+$(c,w_j)$ are in a fixed finite list of integers and
+measurable sections at the target.
+Indeed use an enumeration of $M_x$. At the source, the
+least bound covering the finite test list in both indices
+and denominators for a specified tolerance is measurable
+by the countably many probability tests over all scales.
+Truncate this bound at a fixed integer outside small
+starting measure. Apply $B_r$ to each resulting equality,
+using commutation to replace $B_r l_r$ by $V_r$. The
+images under $B_r$ of the finitely many source graphs
+have tight target indices. This follows by first truncating
+the starting measure to a bounded density on a finite-measure
+set and then applying tightness with an exhaustion of $W$
+truncating both the base and the label index. This proves
+the assertion.
+
+If the tight map estimate is initially proved on only
+a set of individual letters generating $M_x$, the same
+argument still applies whenever the transports and group
+actions preserve the letters. Each fixed word section
+can be written measurably as a finite sum with signs
+by countable search and truncated in length and input
+indices outside small measure. The actual target base
+has tight images on finite-measure sets on the part
+carrying letters, by testing the graph of the first
+letter. Thus the finitely many resulting word selections
+give the required finite list as well.
+\end{document}
+

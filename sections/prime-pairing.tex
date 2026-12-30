@@ -1,0 +1,310 @@
+\section{An alternating pairing on the primes}
+\label{sec:primepair}
+We shall need to control noncommuting transformations on countable
+sets. The point of allowing arbitrary couplings of two sampled
+times is that they detect the contribution of a collection of
+prime pairs even when the support in each single row is sparse.
+
+Use $D=\mathbb Q_{>0}^{\times}$ and write $\pi_N$ for the law of
+\[
+                  r=\frac{2mn}{m^2-n^2},
+                   \qquad 1\le n<m\le N
+\]
+with the ordinary uniform triangle law. A summable set $S$
+of primes means $\sum_{p\in S}1/p<\infty$. Tightness on
+a countable discrete group means coverage by a fixed finite
+list outside arbitrarily small probability, uniformly over
+the specified laws. All pair couplings below are allowed to
+depend on the two scales. In particular their coordinates
+need not be independent.
+
+\subsection{A pairing on the primes}
+
+\begin{theorem}\label{thm:primepairsieve}
+Let $L$ be an abelian group, $\eta:D\to L$ a homomorphism
+and $\omega:L\times L\to\mathbb Z^k$ an alternating biadditive map.
+Assume the following two conditions.
+\begin{enumerate}
+\item For each fixed $y\in L$, the values
+$\omega(\eta(r),y)$ are tight for $r\sim\pi_N$ over all $N$.
+\item The values $\omega(\eta(r),\eta(t))$ are tight uniformly
+over all couplings of $\pi_M,\pi_N$ for all $M,N$.
+\end{enumerate}
+Then there is a summable set $S$ such that
+\[
+                 \omega(\eta(p),\eta(q))=0
+                           \qquad(p,q\notin S)
+\]
+for all primes $p,q$ outside $S$.
+\end{theorem}
+
+It suffices to work in one integer coordinate, then take
+the finite union of exceptional sets. Put
+$c_{pq}=\omega(\eta(p),\eta(q))\in\mathbb Z$ in this coordinate.
+
+\subsection{Local limits}
+
+For each fixed $y\in L$, the homomorphism
+$d\mapsto\omega(\eta(d),y)$ has summable prime support by
+the finite-value conclusion of Lemma~\ref{lem:ordinatom}. Indeed tightness gives a fixed atom on a
+subsequence, the defect group is zero, and $\mathbb Z$ has no
+nonzero finite subgroup.
+
+Let $(Y_p)_p$ be independent local valuations of the leg ratio
+with the Euler law, obtained from independent Haar integer
+pairs at each prime. For $p$ odd the law is symmetric with
+\[
+                     w_p=\mathbb P(Y_p=1)=\mathbb P(Y_p=-1)
+                        =\frac{2(p-1)}{p(p+1)} .
+\]
+This follows by using the projective coordinate at the two
+simple zeros and poles. For any fixed finite set $P$ of
+primes and $t\sim\pi_N$, the joint law
+\begin{equation}\label{eq:primepairjoint}
+ \left((v_p(t))_{p\in P},
+           (\omega(\eta(p),\eta(t)))_{p\in P}\right)
+     \longrightarrow
+ \left((Y_p)_{p\in P},
+                  \left(\sum_q c_{pq}Y_q\right)_{p\in P}\right)
+\end{equation}
+converges in total variation. The sums are finite almost
+surely by summability of each row. Indeed both the actual
+and Euler probabilities of a nonzero valuation at an odd
+prime $q$ are $O(1/q)$, using the four nonzero linear factors
+in the triangle for the first bound. Thus outside a fixed
+finite set the relevant primes have arbitrarily small
+probability of contributing. On any fixed finite set use
+residue counting in the triangle and the Chinese remainder
+theorem with fixed powers first, then let the powers increase.
+The limiting local events of unbounded valuations have
+probability zero. These arguments prove total variation
+convergence by truncation to finite lists. The same reasoning
+applies jointly to any finite list of the homomorphisms
+$d\mapsto\omega(\eta(d),y)$ for fixed $y$.
+
+\begin{lemma}\label{lem:primepairfinite}
+For any finite set $P$ of odd primes let $X^+,X^-$ each have
+the product Euler valuation law on $P$. Couple them with
+one another and with the entire independent-coordinate Euler
+vector $Y$ in an arbitrary way, keeping these three marginals.
+Then the family of integer variables
+\[
+          \sum_{p\in P}(X_p^+-X_p^-)\sum_q c_{pq}Y_q
+\]
+is tight uniformly over all such sets and couplings.
+\end{lemma}
+\begin{proof}
+Fix the finite set and the coupling. For $t\sim\pi_N$
+write $C_p(t)=\omega(\eta(p),\eta(t))$. Couple $t$ to $Y$
+so that all $C_p(t)=\sum_q c_{pq}Y_q$, $p\in P$, with
+probability tending to one as $N\to\infty$, by
+\eqref{eq:primepairjoint}. This is done by matching their countable
+output laws and then sampling conditionally. Preserve the
+given joint law of $X^+,X^-,Y$.
+
+Fix $N$ for the moment. Given $t$ use a fresh independent
+Euler vector $(Z_p)_{p\notin P}$ to form the common variable
+\[
+                   W_t=\sum_{p\notin P} C_p(t) Z_p .
+\]
+This is almost surely finite, since each fixed $t$ has
+summable column support. We claim both variables
+\[
+                B^\pm=\sum_{p\in P} X_p^\pm C_p(t)+W_t
+\]
+satisfy the uniform tail bound of hypothesis 2 of
+Theorem~\ref{thm:primepairsieve}.
+
+Indeed consider one sign separately. For $M\to\infty$,
+match the Euler vector $X^\pm$ to the law of the actual
+valuations on $P$ under $\pi_M$, with probability of
+disagreement tending to zero. Use a kernel of this matching
+depending only on $X^\pm$, then sample $r$ of law $\pi_M$
+conditionally on its matched actual valuation vector. This
+gives a coupling of $r,t$ of the required two marginal laws.
+For each fixed possible $t$ and each fixed vector of positive
+Euler probability, the conditional law of
+$\omega(\eta(r),\eta(t))$ given those actual valuations
+converges in total variation to the sum of the indicated
+finite contribution and $W_t$. This is the local limit
+argument above with $y=\eta(t)$, using the independence
+of the complementary Euler variables. There are finitely
+many $t$ at fixed $N$ and a fixed countable probability law
+of $X^\pm$, so truncation or dominated convergence gives
+total variation convergence to $B^\pm$. The asserted tail
+bound follows.
+
+Take the difference of the two limiting variables with the
+same $W_t$. Its tail above twice a threshold is bounded by
+twice the common tail bound at that threshold. Letting $N$
+increase transfers this bound to the desired expression by
+the coupling of all $C_p(t)$ with their Euler values. The
+bound is independent of the initial finite set and coupling.
+\end{proof}
+
+\subsection{Selecting many prime pairs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:primepairsieve}]
+Join two distinct odd primes by an edge whenever $c_{pq}\ne0$.
+Suppose no summable vertex cover exists. Give each prime the
+capacity $w_p/16$. Enumerate the edges, assigning each the
+minimum remaining capacity of its two endpoints and then
+subtracting the assigned weight from both capacities. Every
+edge has at least one saturated endpoint after its turn.
+If the total assigned weight were finite, the saturated
+vertices would form a summable cover since $w_p\asymp1/p$.
+Thus finite graphs with these edge weights can have arbitrarily
+large total weight. Pass to a bipartite subgraph retaining
+at least half the weight by taking a random two-colouring.
+Write $P$ and $Q$ for the two finite prime sets, and orient
+the retained edges from $P$ to $Q$. Denote their weights by
+$a_e$, and set $T=\sum_e a_e$.
+
+Activate the edges independently with probabilities $a_e$.
+Call an edge selected if it is active and it is the only
+active edge at both its endpoints. The number $M_0$ of
+selected edges satisfies
+\begin{equation}\label{eq:primepairmany}
+                     \mathbb P(M_0\ge T/4)\ge1/2
+\end{equation}
+for all sufficiently large $T$. In fact the active count
+has mean $T$ and variance at most $T$. Conditional on an edge
+being active, the probability of another active edge at either
+endpoint is at most $1/8$ by the capacities. Thus the expected
+number of active unselected edges is at most $T/8$.
+Use the active count threshold $3T/4$ and the unselected
+count threshold $T/2$ with Chebyshev and Markov respectively.
+
+Take independent fair signs $\sigma_e$ on the edges,
+independently of the activations. At a vertex $p\in P$
+with exactly one active edge $e=(p,q)$ put
+$X_p^+=\sigma_e$. At a vertex $q\in Q$ with exactly one
+active edge $e=(p,q)$ put
+$Y_q=\operatorname{sgn}(c_{pq})\sigma_e$.
+On the complementary event at each vertex sample independently
+from the residual distribution making its marginal the
+required Euler law. This is possible because the unique-edge
+event there has probability at most $w_p/16$ at a vertex
+$p$, whereas both signs have available mass $w_p$.
+Use fresh independent Euler variables for the remaining
+coordinates of $Y$. Finally let $X^-$ agree with $X^+$
+except for reversing the sign at the $P$-end of every
+selected edge.
+
+Each of the three marginals is the required product law.
+Indeed on a given side the sets of incident edges for the
+different vertices are disjoint. For $X^-$ the reversals
+depend on the activations, but conditional on all activations
+the signs at the unique-edge vertices on its side are still
+independent fair signs. Thus its law is unchanged.
+
+Condition on the activations and all variables other than
+the signs of the selected edges. Half the expression of
+Lemma~\ref{lem:primepairfinite} now equals
+\[
+                   P_0=\sum_{e=(p,q)\ {\rm selected}}
+                                \sigma_e\sum_j c_{pj}Y_j .
+\]
+It is a polynomial of degree at most two in the remaining
+independent signs. Its constant term is exactly
+$\sum_{e=(p,q)\ {\rm selected}}|c_{pq}|\ge M_0$.
+Indeed the selected edges have disjoint endpoints, and the
+only other occurrence of the same sign in the inner sum
+is at the matched endpoint. Consequently
+$\mathbb E P_0^2\ge M_0^2$ conditionally.
+
+For completeness every polynomial $P_*$ of degree at most
+$d$ in independent signs satisfies
+\[
+                \mathbb E P_*^4\le9^d(\mathbb E P_*^2)^2 .
+\]
+Reduce to multilinear form and induct on the number of signs,
+writing $P_*=A+\sigma B$ at the last sign. For $d=0$ it
+is immediate. Otherwise the fourth moment is
+$\mathbb E A^4+6\mathbb E A^2B^2+\mathbb E B^4$ and the middle expectation is
+at most $(\mathbb E A^4\mathbb E B^4)^{1/2}$. Apply the induction bounds
+at degrees $d,d-1$ respectively. This gives the stated
+inequality since $\mathbb E P_*^2=\mathbb E A^2+\mathbb E B^2$.
+By Cauchy--Schwarz on the event
+$P_0^2>\mathbb E(P_0^2)/4$, its probability is at least
+$(3/4)^2/81$ whenever $M_0>0$. Together with
+\eqref{eq:primepairmany} this contradicts Lemma~\ref{lem:primepairfinite}
+as $T$ becomes large. A summable vertex cover therefore
+exists, and including the prime two proves the theorem.
+\end{proof}
+
+\subsection{The finite-defect version}
+
+Write $\mathcal D$ for the family of all ordinary leg laws together
+with the two laws of $s/s_0,t/s_0$, where
+$s=P_1/P_3$, $t=P_2/P_3$ and $s_0$ is an independent copy
+of $s$ at the same scale. Include the inverse laws as well. For any summable set of
+primes, the restrictions of the sampled rationals to those
+primes are tight uniformly over $\mathcal D$. Indeed the probability
+of a nonzero valuation at $p$ is $O(1/p)$ by the linear
+and norm divisibility bounds in Lemma~\ref{lem:conc},
+and each fixed valuation is tight by the local limits.
+
+\begin{corollary}\label{cor:primepairdefect}
+Let $\Lambda$ be a countable abelian group,
+$\omega:\Lambda^2\to\mathbb Z^k$ alternating and biadditive,
+and $\gamma:D\to\Lambda$ a map of finite defect.
+Assume $\omega(\gamma(q),y)$ is tight for every fixed $y$
+uniformly over $\mathcal D$, and $\omega(\gamma(q),\gamma(t))$
+is tight uniformly over all couplings of any two laws in
+$\mathcal D$. There is a subgroup $\Lambda_1\le\Lambda$ with
+$\omega(\Lambda_1,\Lambda_1)=0$ such that the images of
+$\gamma(q)$ in $\Lambda/\Lambda_1$ are tight over $\mathcal D$.
+\end{corollary}
+\begin{proof}
+Pass to $V=\Lambda\otimes\mathbb Q$, writing $\iota$ for the
+canonical map, and extend the pairing to $V$ by rational
+bilinearity. The torsion is killed by the integral pairing,
+so this extension recovers the original values.
+Let $E\subset V$ be the finite-dimensional span of the
+images of all defects, and choose a basis $e_1,\ldots,e_m$
+among them. Define
+\[
+             T(v)=(\omega(v,e_j))_{1\le j\le m}
+                                \in(\mathbb Q^k)^m .
+\]
+Choose a rational linear right inverse $S$ on the image of
+$T$, with $S(T(E))\subset E$. This is possible by choosing
+a basis of $T(E)$ first, lifting it in $E$, then extending
+to a basis of the full image. Put $P=I-ST$, a projection
+onto $E^\perp=\ker T$.
+
+The choice gives $P(E)\subset E\cap E^\perp$, which lies
+in the radical $R$ of the pairing on $E^\perp$. Thus
+\[
+           \eta(q)=P\iota\gamma(q)\bmod R
+\]
+is a genuine homomorphism into
+$L=(P\iota(\Lambda)+R)/R$. The values of the induced
+pairing on $L$ are integral after one common scaling.
+Indeed $T(\iota(\Lambda))$ lies in an integer lattice
+of finite rank since the $e_j$ are actual images.
+Its image by $S$ therefore lies in $d^{-1}\iota(\Lambda)$
+for a single positive integer $d$ by finite generation, so
+multiplication of the pairing by $d^2$ suffices.
+
+The corrections $ST\iota\gamma(q)$ are tight in the discrete
+group $V$ by the first hypothesis applied to the finite basis.
+Both tightness hypotheses therefore persist after projection.
+Indeed pairings with every fixed rational vector are tight
+by rational linearity. In a coupled pair, discard the event
+where either correction lies outside a fixed finite list,
+and test against the finitely many possible vectors. This
+does not require any independence of the coordinates.
+Apply Theorem~\ref{thm:primepairsieve} to the homomorphism $\eta$
+and the scaled pairing.
+
+Let $W\subset E^\perp$ be the inverse image of the subgroup
+generated by $\eta(p)$ outside the resulting summable set.
+Then $\omega(W,W)=0$. The classes of $P\iota\gamma(q)$
+modulo $W$ are tight over $\mathcal D$ by the observation on
+summable sets at the start of this section. Adding back
+the tight correction preserves this conclusion. Taking
+$\Lambda_1=\iota^{-1}(W)$ proves the corollary since
+$\Lambda/\Lambda_1$ injects into $V/W$.
+\end{proof}

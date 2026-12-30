@@ -1,6 +1,6 @@
 # Files saved on 2026-12-30 UTC
 
-The 92 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
+The 126 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
 Each directory identifies the research role. The two retrospective notes concern the previous day.
 
 ## 02:00 UTC
@@ -100,7 +100,6 @@ Each directory identifies the research role. The two retrospective notes concern
 | 04:11:26 | [`verification/30-graph-marks.tex`](verification/30-graph-marks.tex) | 9153 |
 | 04:11:48 | [`lead/partial-division.tex`](lead/partial-division.tex) | 10034 |
 | 04:12:14 | [`simplification/ordinary-finite-components.tex`](simplification/ordinary-finite-components.tex) | 14782 |
-| 04:13:35 | [`simplification/README.md`](simplification/README.md) | 10043 |
 | 04:15:09 | [`lead/orbit-test.tex`](lead/orbit-test.tex) | 18164 |
 | 04:15:28 | [`verification/31-orbit-division.md`](verification/31-orbit-division.md) | 11485 |
 | 04:18:47 | [`lead/universal-power.tex`](lead/universal-power.tex) | 10440 |
@@ -108,5 +107,40 @@ Each directory identifies the research role. The two retrospective notes concern
 | 04:20:21 | [`simplification/central-lcsc.tex`](simplification/central-lcsc.tex) | 8370 |
 | 04:20:46 | [`lead/four-power.tex`](lead/four-power.tex) | 7924 |
 | 04:21:00 | [`verification/33-universal-power.md`](verification/33-universal-power.md) | 7722 |
-| 04:21:06 | [`simplification/ordinary-affine-loops.tex`](simplification/ordinary-affine-loops.tex) | 2305 |
+| 04:21:47 | [`simplification/ordinary-affine-loops.tex`](simplification/ordinary-affine-loops.tex) | 6959 |
+| 04:22:55 | [`verification/34-component-stages.md`](verification/34-component-stages.md) | 12448 |
+| 04:27:06 | [`simplification/affine-extension.md`](simplification/affine-extension.md) | 12673 |
+| 04:27:14 | [`verification/35-pairing-sieve.tex`](verification/35-pairing-sieve.tex) | 18543 |
+| 04:28:38 | [`simplification/ordinary-affine-spaces.tex`](simplification/ordinary-affine-spaces.tex) | 10505 |
+| 04:29:50 | [`simplification/ordinary-affine-group.tex`](simplification/ordinary-affine-group.tex) | 8556 |
+| 04:31:03 | [`simplification/ordinary-affine-frames.tex`](simplification/ordinary-affine-frames.tex) | 8051 |
+| 04:32:25 | [`simplification/ordinary-affine-choice.tex`](simplification/ordinary-affine-choice.tex) | 8800 |
+| 04:33:59 | [`verification/36-annihilator-types.md`](verification/36-annihilator-types.md) | 7958 |
+| 04:34:35 | [`simplification/ordinary-affine-drift.tex`](simplification/ordinary-affine-drift.tex) | 10037 |
+| 04:38:22 | [`simplification/ordinary-affine-alignment.tex`](simplification/ordinary-affine-alignment.tex) | 15762 |
+| 04:38:41 | [`lead/prime-pairing.tex`](lead/prime-pairing.tex) | 13918 |
+| 04:39:17 | [`verification/37-affine-review.md`](verification/37-affine-review.md) | 17002 |
+| 04:39:47 | [`lead/relative-positions.tex`](lead/relative-positions.tex) | 6913 |
+| 04:40:46 | [`lead/centre-lift.tex`](lead/centre-lift.tex) | 13900 |
+| 04:41:53 | [`verification/38-polish-marks.tex`](verification/38-polish-marks.tex) | 8881 |
+| 04:42:31 | [`simplification/README.md`](simplification/README.md) | 11541 |
+| 04:42:31 | [`simplification/equivariant-loop-extension.md`](simplification/equivariant-loop-extension.md) | 2237 |
+| 04:42:56 | [`verification/39-centres-review.md`](verification/39-centres-review.md) | 7021 |
+| 04:44:41 | [`verification/40-leg-split.tex`](verification/40-leg-split.tex) | 7825 |
+| 04:46:23 | [`lead/euler-marks.tex`](lead/euler-marks.tex) | 11473 |
+| 04:46:31 | [`lead/leg-bridge.tex`](lead/leg-bridge.tex) | 7238 |
+| 04:47:04 | [`lead/leg-marks.tex`](lead/leg-marks.tex) | 5319 |
+| 04:47:58 | [`verification/41-moving-leg.tex`](verification/41-moving-leg.tex) | 5885 |
+| 04:48:42 | [`verification/42-euler-marks-review.md`](verification/42-euler-marks-review.md) | 7349 |
+| 04:50:05 | [`simplification/ordinary-formal-N.tex`](simplification/ordinary-formal-N.tex) | 4881 |
+| 04:50:05 | [`simplification/ordinary-formal-transfer.tex`](simplification/ordinary-formal-transfer.tex) | 15346 |
+| 04:50:44 | [`simplification/ordinary-characteristic.tex`](simplification/ordinary-characteristic.tex) | 5269 |
+| 04:50:49 | [`lead/ideal-return.tex`](lead/ideal-return.tex) | 5823 |
+| 04:51:15 | [`verification/43-word-torsion.tex`](verification/43-word-torsion.tex) | 7719 |
+| 04:52:14 | [`lead/ideal-centres.tex`](lead/ideal-centres.tex) | 7438 |
+| 04:52:59 | [`verification/44-ideal-review.md`](verification/44-ideal-review.md) | 7369 |
+| 04:54:44 | [`simplification/squares-hk-summary.md`](simplification/squares-hk-summary.md) | 3818 |
+| 04:54:45 | [`lead/type-alignment.tex`](lead/type-alignment.tex) | 17130 |
+| 04:56:43 | [`verification/45-types-audit.md`](verification/45-types-audit.md) | 15049 |
+| 04:57:27 | [`simplification/squares-normalized.tex`](simplification/squares-normalized.tex) | 6731 |
 

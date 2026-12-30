@@ -1,0 +1,198 @@
+% 2026-12-30 04:43 UTC. Short form of the leg portion of 29-metric-transfer.tex.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Cc}{\mathcal C}
+\setlength{\emergencystretch}{2em}
+\title{Splitting the leg ratio into five Euler differences}
+\author{Research note}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The ordinary leg ratio admits a fixed five-piece splitting.
+The argument uses one-dimensional integer counts and an exact
+coupling of valuations. It does not require a higher-dimensional
+sieve.
+\end{abstract}
+
+Use additive notation on
+\[
+ \Cc=\mathbb R\times\prod_p\Z_p^\times\times\prod_p\Z,
+ \qquad j(q)=\big(\log q,(q p^{-v_p(q)})_p,(v_p(q))_p\big)
+ \quad(q\in\Q_{>0}^\times).
+\]
+Write $\Cc_0$ for its subgroup with finitely supported valuations.
+Take the reference law $m_0$ on $\Cc$ given by independent
+standard Gaussian, unit Haar and valuation factors $\tau_p$.
+The latter come from the signed convolution of any fixed $k\ge3$
+independent Euler leg laws, so have full support as in the
+Euler estimates of the manuscript.
+
+\begin{theorem}\label{thm:split}
+For $1\le n<m\le N$ uniform and $r=2mn/(m^2-n^2)$, discard an
+event of probability at most $\epsilon$, where $\epsilon>0$
+is fixed. On the remaining subprobability space, with additional
+randomness, there exist $L_i,R_i\in\Cc$, $1\le i\le5$, with
+\[
+     j(r)=\sum_{i=1}^5(R_i-L_i),\qquad R_i-L_i\in\Cc_0 .
+\]
+Each of the ten marginal subprobabilities is uniformly absolutely
+continuous relative to $m_0$, uniformly over $N$. One may obtain
+the stronger bound by $C_{\epsilon,k}m_0$ for every marginal.
+\end{theorem}
+
+\section{Two prime ranges of one integer}
+
+For $X\ge2$ an integer let $U$ be uniform on $[X]$. Let
+$Z_p$ be independent with geometric laws
+\[
+               \PP\{Z_p=e\}=(1-1/p)p^{-e},\qquad e\ge0 .
+\]
+Choose a small constant $0<\kappa<1/4$ and put $z=X^\kappa$.
+
+\begin{lemma}\label{lem:integer}
+Each of the following two subprobability laws is dominated by
+$C_\kappa$ times the corresponding product law of the $Z_p$.
+\begin{enumerate}
+\item The vector $(v_p(U))_{p\le z}$ restricted to
+$\prod_{p\le z}p^{v_p(U)}\le\sqrt X$.
+\item The entire vector $(v_p(U))_{z<p\le X}$.
+\end{enumerate}
+The discarded probability in the first assertion is $O(\kappa)$.
+\end{lemma}
+
+
+\begin{proof}
+We may assume $z\ge2$, absorbing boundedly many $X$ in the
+constants for domination. The elementary estimate
+$\sum_{p\le x}(\log p)/p\ll\log x$ for $x\ge2$ follows by
+summing $\lfloor x/p\rfloor\log p$ and comparing with
+$\log(\lfloor x\rfloor!)$. It gives
+\[
+               \prod_{z<p\le X}(1-1/p)^{-1}\ll_\kappa 1
+\]
+by $\sum_{z<p\le X}1/p\ll\log X/\log z$. For a vector on the
+second range coding an integer $d$ with just those prime powers,
+the probability is at most $\PP\{d\mid U\}\le 1/d$. The product
+law assigns it probability $d^{-1}\prod_{z<p\le X}(1-1/p)$,
+proving the second assertion.
+
+On the first range both $\sum_{p\le z}v_p(U)\log p$ and
+$\sum_{p\le z}Z_p\log p$ have expectations at most
+$\sum_{p\le z}(\log p)/(p-1)\ll\log z$. This proves the
+discard estimate, also valid for $z<2$ since the product is
+then empty. Moreover under the product law the first-range
+integer is at most $z^A$ with probability at least $1/2$ for
+an absolute $A$. Summing the probabilities gives
+\[
+      \tfrac12\prod_{p\le z}(1-1/p)^{-1}
+                   \le \sum_{d\le z^A}1/d\ll \log z .
+\]
+
+Let $\Phi(T,z)$ count the positive integers at most $T$ with
+no prime divisor at most $z$. For $\sqrt X\le T\le X$ we have
+\[
+ \Phi(T,z)\le 1+
+   \sum_{\substack{a\le T/z\\p\mid a\ \Rightarrow\ p>z}}
+             \pi(T/a)
+ \ll 1+\frac{T}{\log z}\prod_{z<p\le X}(1-1/p)^{-1}
+ \ll_\kappa \frac{T}{\log z}.
+\]
+Here $\pi$ counts primes. Remove one prime factor of each
+integer larger than one and use $\pi(y)\ll y/\log y$.
+For completeness this last bound follows by
+$\sum_{n<p\le 2n}\log p\le\log\binom{2n}{n}\ll n$,
+summing dyadic intervals and separating primes below $\sqrt y$.
+Thus a specified first-range integer $d\le\sqrt X$ occurs with
+probability
+\[
+       \frac{\Phi(X/d,z)}{X}
+           \ll_\kappa\frac1{d\log z}
+           \ll_\kappa \frac1d\prod_{p\le z}(1-1/p).
+\]
+This proves the first assertion.
+\end{proof}
+
+\section{Coupling the valuation differences}
+
+For odd $p$ the one-leg Euler valuation law $\rho_p$ is
+symmetric and satisfies
+\[
+             \rho_p(a)=\frac{2(p-1)}{(p+1)p^{|a|}}
+                         \qquad(a\ne0).
+\]
+This follows from the two simple zeros and two simple poles
+in the projective coordinate. Thus $\tau_p=\rho_p^{*k}$ for
+these primes, for any signs. For independent copies $Z_p,Z'_p$
+the difference $V_p=Z_p-Z'_p$ has symmetric law $Q_p$, with
+\[
+              Q_p(a)=\frac{p-1}{(p+1)p^{|a|}}
+                                       \qquad(a\in\Z).
+\]
+
+
+At every sufficiently large prime, given $V_p\ne0$ choose
+$(L_p,R_p)=(-V_p,0)$ or $(0,V_p)$ with equal probabilities.
+The contribution to each marginal from this case is
+$\rho_p(a)/4$ at $a\ne0$ and $1/(p+1)$ at zero.
+It is dominated by $\tau_p$ since
+$\tau_p(a)\ge \rho_p(0)^{k-1}\rho_p(a)$ and $\rho_p(0)\to1$.
+On $V_p=0$ take $L_p=R_p$ from the normalized remaining
+common measure. Both marginals are now exactly $\tau_p$
+and $R_p-L_p=V_p$. This is a kernel conditional on $V_p$.
+Applying it independently over any finite set of such primes
+takes a vector law dominated by $C$ times $\prod Q_p$ to
+two marginal laws each dominated by $C$ times $\prod\tau_p$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:split}]
+Factor the ratio as
+\[
+                       r=2\,\frac{m}{m-n}\,\frac{n}{m+n}.
+\]
+For each fraction separately, the numerator and denominator
+have joint law dominated by an absolute constant times two
+independent uniforms on $[X]$, $X=2N$. Indeed both maps from
+the triangle to the box are injective. Apply the small-prime
+discard of Lemma~\ref{lem:integer} to all four integers, with
+$\kappa$ small enough that the total cost is at most
+$\epsilon/2$.
+
+Take $Y=Y(k)$ so that the preceding coupling works above $Y$.
+For each fraction form two pieces, the vector of valuations
+on $Y<p\le z$ and the vector on $\max(Y,z)<p\le X$, with all
+other coordinates zero. For each piece its law after the
+discard is dominated by $C_\kappa'$ times the corresponding
+product of $Q_p$ by Lemma~\ref{lem:integer} applied to two
+independent integers and passage to differences. Each piece
+is thus realized as $R_i-L_i$ by the coupling above. In all
+unused coordinates draw a common independent reference value
+for its two endpoints. Only marginal domination for each piece
+is needed. Apply the four kernels conditionally on the given
+triangle, so independence between pieces is unnecessary.
+
+The remaining piece contains the real and all the unit
+coordinates of $j(r)$ and the valuations at $p\le Y$.
+Truncate $\log r$ and those finitely many valuations to a
+bounded set at cost at most $\epsilon/2$. Indeed the
+valuations of each of the four integers are uniformly tight
+at fixed primes by domination by a uniform integer, and
+$\log r$ is bounded when $n/m$ stays away from zero and one,
+with the complementary intervals of arbitrarily small
+probability by counting. Use as $L_i$ a uniform real in
+$[-1,1]$, independent Haar units, zero at the finitely many
+valuation coordinates and independent reference values at
+the rest. Add the piece to obtain $R_i$. Each marginal is
+dominated as stated, by positivity of the Gaussian density
+on compact intervals, unit Haar invariance and full support
+of the finitely many discrete laws.
+\end{proof}
+\end{document}
+

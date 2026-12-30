@@ -1,0 +1,120 @@
+% Simplification worker, 2026-12-30 04:50 UTC.
+\section{The characteristic factor for the ordinary triangle}
+\label{sec:ordinarycharacteristic}
+
+\begin{theorem}\label{thm:ordinarycharacteristic}
+Let $M(X\mid B)$ and write $Z=Z_2(X\mid B)$ for the canonical
+factor of Theorem~\ref{thm:universalpower}. For $f_i\in L^\infty(X)$
+put $f_i^+=\mathbb E(f_i\mid Z)$. Then
+\begin{equation}\label{eq:ordinarycharacteristic}
+ \lim_{N\to\infty}\mathbb E_N
+ \left\|\mathbb E\left(
+    \prod_{i=1}^3 T_{P_i}f_i-\prod_{i=1}^3 T_{P_i}f_i^+
+                         \,\middle|\,B\right)\right\|_2^2=0 .
+\end{equation}
+In each position, vanishing in this conditional mean square
+against every pair of bounded partners is equivalent to
+\eqref{eq:orbitdrift} on the canonical model of $Z$, with
+the data of Theorem~\ref{thm:canonicalsplit}. The criterion
+is the same in the three positions.
+\end{theorem}
+
+\begin{proof}
+It suffices to prove vanishing when $f_1\perp L^2(Z)$.
+Indeed the six mixed terms already vanish by
+Theorem~\ref{thm:canonicalsplit}. The remaining term to
+be discarded has all three entries orthogonal to $Z$.
+The assertion about the individual-function criterion
+then follows from that theorem applied to the projected term.
+
+Scale the functions to have modulus at most one. Suppose the
+asserted vanishing fails and pass to a subsequence of positive
+lower conditional mean square. Write
+\[
+   C_{m,n}(b)=\mathbb E\left(\prod_i T_{P_i}f_i\,\middle|\,B\right)(b).
+\]
+Mark the ordinary procedure by $w_{m,n}(b)=\overline{C_{m,n}(b)}$
+at the initial base point, using the marked construction of
+Section~\ref{sec:descent}. Take a sated object $Y\mid U$ with
+the common orthogonal list and let $w$ denote the resulting
+parameter coordinate of the joining. The joining integral of
+$w\prod_i f_i(y_i)$ is nonzero by construction.
+
+Apply \eqref{eq:inverse} conditionally on the parameter.
+The constant term vanishes since $B\subset Z$ and the
+conditional law at $u_1$ projects to the prescribed law
+at $b_1$. Any other matched triple uses only nonconstant
+lines, by pair independence. Enumerate the three lists
+measurably and integrate the expansion term by term. This
+is justified by the bound one on the absolute sum, by
+uniqueness of matching and Bessel's inequality. For any
+fixed tuple of the listed unit phases, the conditional
+integral of their product is the matched constant on their
+match and zero otherwise, again by \eqref{eq:inverse}.
+Consequently there are fixed partial sections $\chi_i$ of
+nonconstant lines, with
+\[
+          a_i(u)=\int f_i(y)\overline{\chi_i(y)}\,d\eta_u(y),
+\]
+for which the joining integral of
+\[
+                    w\prod_i a_i(u_i)\chi_i(y_i)
+\]
+is nonzero. Take $a_i=0$ and $\chi_i=1$ off the respective
+domains.
+
+Return to the sampled averages defining this last integral.
+Writing $u_i=T_{P_i}u$ and
+\[
+           F_{m,n}(u)=\int\prod_i T_{P_i}\chi_i\,d\eta_u ,
+\]
+the sampled expression is the average over the triangle and
+$u$ of $w_{m,n}(b) F_{m,n}(u)\prod_i a_i(u_i)$.
+The contribution where $|F_{m,n}|<1$ tends to zero by
+Theorem~\ref{thm:actualphase}. Thus along a further
+subsequence the events
+\[
+            E_{m,n}=\{u: |F_{m,n}(u)|=1,\
+                              \prod_i a_i(u_i)\ne0\}
+\]
+have positive lower probability after averaging over the
+triangle. On them the actual transported phases have constant
+product $F_{m,n}(u)$ on the fibre at $u$.
+
+Mark $\mathbf1_{E_{m,n}}$ and $\mathbf1_{E_{m,n}}F_{m,n}$
+at the initial $U$-point and use the enlarged sated object
+$\widetilde Y\mid\widetilde U$ as in
+Theorem~\ref{thm:actualphase}. The conditional law of $y$
+over $\widetilde U$ is still $\eta_u$, so the coefficient
+of $\chi_1$ is still $a_1(u)$. The events give a match in
+the marked limit since the squared difference of the product
+and the marked constant, multiplied by the event indicator,
+has integral zero at every scale. The nonvanishing of the
+first coefficient on the event passes to the limit as a
+single-state test against the indicator.
+
+By Theorem~\ref{thm:typealignment}, on a set of positive
+measure in the first marked domain the line of $\chi_1$
+belongs to $\mathcal L_{2,\tilde u}$ on the enlarged object.
+On this domain the coefficient $a_1$ is nonzero. The
+restriction of $\chi_1$ to the domain, continued by the
+constant elsewhere, passes \eqref{eq:powertest} at order
+two by Theorem~\ref{thm:powercriterion}. Since the enlarged
+object is an admissible extension, Theorem~\ref{thm:universalpower}
+gives $\mathbb E(f_1\mid\mathcal F_2(\widetilde Y\mid
+\widetilde U))=0$. Multiplying the passing phase by arbitrary
+bounded functions on $\widetilde U$ supported in that domain
+therefore forces its coefficient to vanish there almost
+everywhere. This contradiction proves the theorem.
+\end{proof}
+
+Equivalently the former residual condition
+\eqref{eq:orbitresidual} is vacuous. Indeed a bounded-size
+partial old block outside $N$ is orthogonal to $Z$ by the
+projection assertion of Theorem~\ref{thm:canonicalsplit}.
+Its vanishing against all partners and
+Theorem~\ref{thm:ordactive} exclude it from each $A_i$
+almost everywhere. Countably many such sections suffice.
+The distinction between a sufficient factor and the least
+sufficient factor is retained by the drift test
+\eqref{eq:orbitdrift}.

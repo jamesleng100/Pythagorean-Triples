@@ -13,6 +13,8 @@ The [full manuscript](pythagorean-triples.pdf) also proposes a sharp density res
 - [Three squares in arithmetic progression](squares.pdf) and [LaTeX source](squares.tex) address a separate multiplicative-density question.
 - [Pairwise independence and symmetries of limiting correlations](layouts.pdf) and [LaTeX source](layouts.tex) develop an application of the ordered arrays from work on Rokhlin's problem.
 
+**New inverse theorem draft.** [Theorem 101.1 and Corollary 101.2](sections/ordinary-characteristic.tex) propose a characteristic factor for the ordinary triangle for every multiplicative action. The proof is under internal review. [The guide below](#a-quadratic-characteristic-factor-for-arbitrary-actions) explains the hypotheses and the distinction from a convergence theorem.
+
 The [research record](research-record/README.md) contains the original prompt, a [timeline by research role](research-record/timeline.md), a [mathematical guide](research-record/mathematical-guide.md), dated referee reports, alternative proofs and search programs.
 
 ## The finite-colour argument
@@ -114,15 +116,28 @@ For the ordinary average, the equation of Section 48 adds three labels after tra
 
 The remaining linear case concerns infinite rank with arbitrary operators over a moving base. Corollary 78.3 shows that any failure forces an infinite-dimensional space of relations in the limiting table.
 
-### The power factor and the remaining correlation
+### A quadratic characteristic factor for arbitrary actions
 
-[Theorem 84.2](sections/universal-power.tex) proposes a splitting of the ordinary correlation for any system satisfying the relative pair estimates over $B$. Write $f^+$ for the projection onto $Z_2(X\mid B)$ and $f^-=f-f^+$. Do the same for $g,h$. **Every mixed term tends to zero in conditional mean square.** This leaves the correlation of the three projections and the correlation of the three remainders. A spectral test using one function at a time characterizes vanishing of the first contribution against all partners. The problem of ruling out the second contribution in general remains open in this manuscript.
+First form $B=\mathsf C(X\mid\mathbf 0)$ using only the leg ratios $r=2mn/(m^2-n^2)$ in [Section 7](sections/tower.tex). One may also use any base satisfying the two relative pair estimates there. Next form $Z=Z_2(X\mid B)$ using the quadratic power test. For $P=(2mn,m^2-n^2,m^2+n^2)$ and bounded $f_i$, the proposed [Theorem 101.1](sections/ordinary-characteristic.tex) gives
+
+$$
+\lim_{N\to\infty}\mathbb E_{1\le n<m\le N}
+\left\|\mathbb E\left(\prod_i T_{P_i}f_i-
+\prod_i T_{P_i}\mathbb E(f_i\mid Z)\,\middle|\,B\right)\right\|_2^2=0.
+$$
+
+The error therefore also vanishes in the scalar average with arbitrary bounded parameter weights. The signed average itself can fail to converge. The drift test of Section 82 describes which functions on $Z$ contribute. This is a separate question from identifying a sufficient factor.
+
+[Theorem 84.2](sections/universal-power.tex) treats the six mixed terms in the expansion into projections and remainders. The new argument addresses the term with three remainders.
 
 - [Sections 79](sections/tight-haar.tex) and [80](sections/power-criterion.tex) identify the phases that can be compared with finitely many others after taking suitable powers. Over a leg ratio $r=a/b$ in lowest terms, the comparison at order $d$ is between $(T_r F)^{b^d}$ and $G_j^{a^d}$ up to a constant on each fibre. These phases give connected compact abelian groups with Haar probability. Different positive orders are relatively independent.
 - [Theorem 81.1](sections/partial-division.tex) works with arbitrary countable abelian label groups, including unbounded torsion. It adjoins fractions just to the subgroup passing the square test. If one entry of a sampled relation lies in this subgroup then, outside events of vanishing probability, all three do and their normalized images agree up to the prescribed signs.
 - [Theorem 82.2](sections/orbit-test.tex) describes the active phase orbits in that subgroup by the drift test from Section 73. Corollary 82.3 gives a complete criterion for systems whose monomial groups are torsion-free and exhausted by invariant subgroups of finite rational rank, allowing permutations of the phases of a block.
 - [Section 83](sections/four-power.tex) uses two independent parameter pairs with the same cutoff to cancel the drift in a four-position comparison. [Theorem 84.1](sections/universal-power.tex) defines the factors $Z_d$ by testing extensions that preserve the conditional law of the original point. Two independent copies over that point show that the projected functions live on the original system.
 - [Sections 85](sections/ordinary-types.tex) and [86](sections/ordinary-type-operators.tex) classify the conditional occurrences of exact matches over the pretentious factor. [Section 87](sections/ordinary-type-return.tex) transfers the comparison to the sampled legs. [Sections 88](sections/ordinary-commutation.tex), [89](sections/ordinary-vertical-spectrum.tex) and [90](sections/ordinary-homogeneous.tex) study the operators and symmetries of the resulting configurations.
+- [Sections 91](sections/prime-pairing.tex), [92](sections/relative-positions.tex) and [93](sections/centre-lift.tex) treat a free action on countable labels. They use the relative position of two independently sampled labels to find a correction by a group that is abelian modulo a finite central subgroup.
+- [Sections 94](sections/euler-marks.tex), [95](sections/leg-bridge.tex) and [96](sections/leg-marks.tex) carry isomorphisms between groups of labels from limiting pairs to paths joining actual points. [Sections 97](sections/ideal-return.tex) and [98](sections/ideal-centres.tex) sort the labels by the algebraic operations that kill them. On each resulting class the action becomes free.
+- [Lemma 99.1](sections/ordinary-formal-N.tex) removes torsion in the groups generated by the translates of each leg. [Theorem 100.1](sections/type-alignment.tex) uses an independent triangle to absorb displacement at the hypotenuse. It forces all three matched phases into the quadratic factor. [Section 101](sections/ordinary-characteristic.tex) descends the result to the original system.
 
 These proposed inverse results are undergoing internal checks. The finite-colour argument uses the earlier weighted construction and is independent of these sections.
 

@@ -1,0 +1,219 @@
+% 2026-12-30 04:40 UTC. Extension of 30-graph-marks.tex.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Q}{\mathbb Q}
+\setlength{\emergencystretch}{2em}
+\title{Invariant graph marks in arbitrary Polish groups}
+\author{Research note}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The actual graph mark theorem of \texttt{30-graph-marks.tex}
+holds in every Polish group. This allows the marked comparison
+to specify an isomorphism of entire countable configurations,
+even if point stabilizers on such a configuration fail to be
+compact. The proof uses countable metric quotients at each
+approximation and compact sublevel sets only in the limit.
+\end{abstract}
+
+Let $D=\Q_{>0}^\times$ and $B$ be a standard ergodic probability
+$D$-system with law $\beta$. Use $\xi$ for the limiting ordinary
+leg-pair law on $B$. Write $\mathcal D$ for the family of time laws
+of $r=P_1/P_2$, $s/s_0$, $t/s_0$ and their inverses on the ordinary
+triangle, where $s=P_1/P_3$, $t=P_2/P_3$ and $s_0$ is an independent
+copy of $s$ at the same scale.
+
+\begin{theorem}\label{thm:polish}
+Let $\Gamma$ be a Polish group, with a measurable pullback
+cocycle $h(q,b)$, so $h(qt,b)=h(q,b)h(t,T_q b)$. Suppose there
+is a probability on $(b,b',z)$, with $z\in\Gamma$ and pair
+marginal absolutely continuous with respect to $\xi$, invariant
+under each transformation
+\begin{equation}\label{eq:inv}
+ (b,b',z)\mapsto(T_v b,T_v b',h(v,b)^{-1}z h(v,b')) .
+\end{equation}
+There are invariant probabilities $\lambda_q$ on these triples,
+with $b\sim\beta$ and $b'=T_q b$, such that the marginal laws of
+$z$ under $\int\lambda_q\,d\pi(q)$ are uniformly tight for
+$\pi\in\mathcal D$. Each $\lambda_q$ may be taken ergodic.
+In particular, the equivariant fields conclusion of
+\texttt{32-discrete-marks.tex}, Lemma 2, applies in this
+generality.
+\end{theorem}
+
+\section{Approximating lengths}
+
+Take increasing symmetric compact sets $K_i$ for $i\ge0$ with
+$K_0=\{1\}$, $K_i^2\subset K_{i+1}$ and such that
+\[
+                 L(g)=\inf\{i:g\in K_i\}
+\]
+has finite expectation under the given mark law and each
+fixed-time law of $h(v,b)$. Use the convention $\inf\emptyset=+\infty$.
+These sets exist by tightness, taking at stage $i$ compact sets
+missing mass at most $2^{-i}$ under the first $i$ of these laws.
+The resulting extended integer length is lower semicontinuous,
+symmetric and subadditive.
+
+Let $U_j$ be a decreasing symmetric open neighbourhood basis
+at $1$. At stage $j$ give a letter in $K_i$ cost $i$ for $i\ge1$
+and a letter in $U_j$ cost one. For $g\in\Gamma$ use the least
+cost $L_j(g)$ of a finite representation of $g$ as a product of
+such letters, allowing infinity and the empty word. Thus
+$L_j\le L$ and $L_j$ is symmetric and subadditive. Its sublevels
+are Borel, being finite unions of products of compact sets
+and open sets. Each such product is either compact or open.
+
+
+For every integer $k$ and open set $V\supset K_k$,
+\begin{equation}\label{eq:levels}
+                  \{L_j\le k\}\subset V
+                        \quad\text{for all sufficiently large }j.
+\end{equation}
+Indeed a sequence of counterexamples has a subsequence with
+fixed length and fixed pattern of costs and sets. The letters in
+the fixed compact sets have convergent subsequences and those in
+$U_j$ tend to $1$. The product limit is in $K_k$ by subadditivity
+of $L$, a contradiction.
+
+\begin{lemma}\label{lem:limit}
+If probabilities $\theta_j$ on $\Gamma$ have
+$\sup_j\int L_j\,d\theta_j<\infty$, they are tight. Whenever
+$\theta_j$ converges weakly to $\theta$, one has
+\[
+                  \int L\,d\theta\le
+                    \liminf_j\int L_j\,d\theta_j .
+\]
+\end{lemma}
+\begin{proof}
+Fix a compatible complete metric. For any $\epsilon,\delta>0$,
+Markov's inequality first gives $k$ with
+$\theta_j\{L_j>k\}<\epsilon$ uniformly. By \eqref{eq:levels}
+finitely many balls of radius $\delta$ covering $K_k$ capture
+all but $\epsilon$ mass for all sufficiently large $j$. Enlarge
+the list for the remaining indices by tightness of each individual
+law. Use closed balls for $\delta=2^{-m}$ with summable small
+errors and intersect the resulting finite unions. This gives a
+compact set of arbitrarily high mass by completeness and total
+boundedness.
+
+For the second claim, \eqref{eq:levels} and weak convergence
+give
+\[
+       \limsup_j\theta_j\{L_j\le k\}
+            \le\theta\{g:\operatorname{dist}(g,K_k)\le\delta\}
+\]
+for every $\delta>0$. Let $\delta$ decrease to zero and use
+Fatou's lemma on the sum of the tail probabilities.
+\end{proof}
+
+\section{Countable metrics and actual graphs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:polish}]
+Take a Borel map $c_j:\Gamma\to\Gamma$ with countable range
+and $c_j(g)^{-1}g\in U_j$, by a countable open cover.
+For an integer $n\ge1$ and any finitely supported probability
+$\sigma$ on $D$, on tuples of members of this range take the
+pseudometric
+\[
+ d_{n,j,\sigma}(a,a')=
+  \min\left(1,\frac1n\inf_{g\in\Gamma}
+               \sum_{v\in\operatorname{supp}\sigma}
+                 \sigma(v)L_j(a_v^{-1}g a'_v)\right).
+\]
+The triangle inequality follows by multiplying witnesses.
+The space after identifying zero distances is countable, so
+all functions on it are measurable. In particular the costs
+can be used without any regularity of the infimum as a function
+of general tuples.
+
+Let $F(b)$ denote the image of $(c_j(h(v,b)))_v$ in this
+metric. Using $g=z$ and then \eqref{eq:inv}, the mean of
+$d(F(b),F(b'))$ on the initial marked pair is at most
+$(2+\E L(z))/n$. Indeed the two approximations by $c_j$
+cost at most one each, and the remaining term is bounded
+by $L$ at the transformed mark. Similarly for $b'=T_w b$
+and $g=h(w,b)$ the bound is $(2+\E L(h(w,b)))/n$.
+These estimates hold uniformly in $j,\sigma$.
+The metric transfer theorem of \texttt{29-metric-transfer.tex}
+therefore gives
+\[
+        \alpha_n=\sup_{j,\sigma,\,\pi\in\mathcal D}
+            \int d_{n,j,\sigma}(F(b),F(T_q b))\,
+                           d\beta(b)\,d\pi(q)\longrightarrow0.
+\]
+The inverse laws follow by symmetry and invariance of $\beta$.
+
+
+Fix $n,\pi$ and let $\sigma_j$ be uniform on a F{\o}lner
+sequence in $D$. Discard points $(q,b)$ where the distance
+is one and choose a witness $g_j(q,b)$ for the infimum within
+$1/j$ after normalization by $n$. This is a countable choice
+on pairs of tuples. For the retained part of $\pi\otimes\beta$
+form the subprobability $\zeta_j$ on triples
+\[
+          (q,T_v b,h(v,b)^{-1}g_j(q,b)h(v,T_q b)),
+                   \qquad v\sim\sigma_j.
+\]
+Undoing the two countable approximations costs at most
+two. Thus, with last coordinate denoted by $z$,
+\[
+  1-\|\zeta_j\|+\frac1n\int L_j(z)\,d\zeta_j
+          \le \alpha_n+1/j+2/n.
+\]
+The first two coordinates have law dominated by
+$\pi\otimes\beta$. For the last coordinate apply
+Lemma~\ref{lem:limit}, adding any missing probability at
+the identity. Pass to a weak limit $\zeta$ on a Polish model.
+It has the same domination and satisfies
+\[
+  1-\|\zeta\|+\frac1n\int L(z)\,d\zeta
+          \le \alpha_n+2/n.
+\]
+This law is invariant under \eqref{eq:inv} with $b'=T_q b$
+and $q$ unchanged. The invariance defects tend to zero
+in total variation by the F{\o}lner property. Restricting
+to compact sets in $(q,b)$ of arbitrarily high probability
+where the two cocycle entries and the action at any fixed
+time are continuous passes this assertion to the weak limit.
+Indeed use Lusin's theorem, extend the bounded continuous
+tests from the corresponding closed subset of the product
+and control the discarded part by domination.
+
+By ergodicity, the marginal is $a(q)d\pi(q)d\beta(b)$ with
+$0\le a\le1$. Write $I(q)$ for the
+cost given by the infimum of $\int L(z)$ over invariant
+graph probabilities with the prescribed base law at $q$.
+It is finite using $h(q,b)$ itself. Conditioning $\zeta$ at
+each $q$ of positive mass gives
+\[
+ \pi\{I(q)\ge n\}
+   \le \int \big(1-a(q)+a(q)I(q)/n\big)\,d\pi(q)
+   \le \alpha_n+2/n.
+\]
+Take graph laws of moment at most $I(q)+1$ for the
+countably many $q$. These can be ergodic by decomposing
+a closer approximation and using ergodicity of the base.
+For every $R$ the average mass outside $K_R$ is bounded by
+$\alpha_n+2/n+(n+1)/R$. First choose $n$ and then $R$,
+proving the theorem. The equivariant fields are given by
+taking a relatively independent product of the graph
+extensions and then an ergodic component, as in
+\texttt{32-discrete-marks.tex}.
+\end{proof}
+
+\begin{remark}
+The proof uses a genuine cocycle and a group-valued mark on
+a probability base. It does not in itself provide a marking
+of this kind for a family of partial maps on an arbitrary
+counting bundle.
+\end{remark}
+\end{document}
+

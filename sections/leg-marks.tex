@@ -1,0 +1,116 @@
+\section{Transport along a path of Euler shifts}
+\label{sec:legmarks}
+
+Take the data and hypotheses of Theorem~\ref{thm:fullmarks}.
+In particular the index groups $M_x$ may vary and we use
+isomorphisms of the full groups on each edge. We write $V_q$
+for pullback of labels, regarded as a point transformation
+on the bundle with counting measure over $\mu$:
+\[
+               (T_q x,v)\longmapsto(x,h(q,x)v).
+\]
+It preserves this measure. On extending the base by conditional
+probability measures we keep the same notation for the lifted
+action and pull back the original groups.
+
+\begin{theorem}\label{thm:legmarks}
+There is a standard extension $\widetilde X$ of $X$ by
+probability kernels, carrying an action by a single countable
+group $H$ of fibre automorphisms of $M_x$, commuting with
+all $V_q$. It has the following property. For every integer
+$k\ge1$, and each triangle of size $N$, there is a set
+of retained samples of probability at least $1-2^{-k}$.
+To each retained sample $\omega=(m,n)$ there corresponds
+an element $s_{k,N,\omega}\in H$ such that the family
+\begin{equation}\label{eq:legmarkmaps}
+                      s_{k,N,\omega}^{-1}V_{r(\omega)}
+\end{equation}
+on the lifted counting bundle is tight in the sense of
+\eqref{eq:tightmaps} over the retained subprobabilities,
+uniformly in $N$ for fixed $k$.
+\end{theorem}
+
+\begin{proof}
+Use Theorem~\ref{thm:legbridge} with $\epsilon=2^{-k}$
+and three positive Euler variables for the reference.
+Use its deterministic discards from the triangle. For each
+retained sample take the random list of ten increments
+\[
+             -L_1,R_1,\ldots,-L_5,R_5.
+\]
+The corresponding ten Euler maps on $B$ compose to
+$T_r$ by Section~\ref{sec:eulermarks}. For a negative
+increment use the inverse of the full coupling for the
+positive one. The fixed-sample conditional marginal laws
+of all the $L_i,R_i$ are absolutely continuous relative
+to $m_0$, since the triangle is finite. On averaging over
+the retained samples the densities are bounded uniformly
+in $N$.
+
+Start at $x$ of law $\mu$, independently of the increments,
+and finish at $T_r x$. At each of the nine internal
+$B$-points of this path draw a point of $X$ independently
+with its conditional probability there. Conditional on the
+increments and the initial $B$-point, each consecutive pair
+of points in $X$ has precisely the required product law.
+Here it matters that the endpoints $x,T_r x$ are separated
+by internal points. Use the conditional mark kernels for
+the ten pairs, conditionally independently given the path.
+Compose these isomorphisms and let $z$ denote the inverse
+of the result. Thus
+\[
+                     z:M_{T_r x}\longrightarrow M_x .
+\]
+All these prescriptions are equivariant under a fixed
+time $d$ acting simultaneously at every point, with the
+increments left unchanged. In particular the law of $z$
+transforms by
+\[
+               z\mapsto h(d,x)^{-1}z h(d,T_r x).
+\]
+Keep this extra mark for every retained sample, every $N$
+and every $k$, using the relatively independent product over
+$x$. This defines a measure-preserving extension
+$\widetilde X$, since the laws at every coordinate are
+equivariant. We continue writing $x$ for the full point
+where there is no ambiguity.
+
+Use a free group $H$ on one generator for each of these
+countably many coordinates, letting its generator act at
+$x$ by $h(r,x)z^{-1}$. The cocycle identity shows that
+every generator commutes with every $V_d$. Formula
+\eqref{eq:legmarkmaps} acts from the fibre over $T_r x$
+to that over $x$ by $z$.
+
+We verify tightness, including in infinite measure.
+First work on the original counting bundle. For a fixed
+edge of the inverse path the measure on the parameter and
+marked pair, integrated over the starting law and retained
+samples, is dominated by a fixed multiple depending only on
+$k$ of the measure obtained using $m_0$ and the full coupling
+in that direction. In fact, for fixed increments, the $B$-point
+at the edge has law $\lambda$ by measure preservation. The
+product law along an edge and the mark kernel use only
+that point and the relevant increment. Integrating also
+counting on the initial label of the edge gives the same
+domination for labelled edges. In the reference measure,
+the initial and terminal label marginals are both counting
+over $\mu$, by bijectivity and the point marginals.
+
+Consequently for each finite-measure truncation of the
+initial label of one edge, a finite-measure truncation at
+the other end loses arbitrarily little mass uniformly in
+$N$. This follows by integrating the indicator of the first
+truncation against the reference measure and using an
+exhaustion at the other end. Along a full path, summing over
+all possible initial labels gives counting at each successive
+edge for every realization, so these losses bound the
+losses from the initial truncation even with all dependencies
+along the path. Iterate ten times. The same bounds hold on the
+extension for the preimages of truncations. Indeed at the
+starting point $T_r x$ the successive full images are computed
+using the marks at $x$, with base measure unchanged, and all
+other coordinates of the extension integrate out. Preimages
+of a finite-measure exhaustion exhaust the extended bundle.
+This proves the assertion.
+\end{proof}
