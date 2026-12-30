@@ -34,7 +34,7 @@ private theorem abs_smul (c : ℤ) (x : M) :
 theorem embedQ_clears (x : SpanQ M) : ∃ n : ℕ, 0 < n ∧ ∃ a : M, n • x = embedQ M a := by
   obtain ⟨⟨a,c⟩,he⟩ := IsLocalizedModule.surj (nonZeroDivisors ℤ) (TensorProduct.mk ℤ ℚ M 1) x
   change c.val • x = embedQ M a at he
-  have hc : c.val ≠ 0 := nonZeroDivisors.ne_zero c
+  have hc : c.val ≠ 0 := nonZeroDivisors.ne_zero c.property
   refine ⟨c.val.natAbs,Int.natAbs_pos.mpr hc,?_⟩
   rcases abs_smul c.val x with h | h
   · exact ⟨a,h.trans he⟩
@@ -46,7 +46,7 @@ theorem embedQ_eq {x y : M} (h : embedQ M x = embedQ M y) :
     (TensorProduct.mk ℤ ℚ M 1)).mp h
   change c.val • x = c.val • y at hc
   have he : c.val • (x-y) = 0 := by rw [smul_sub,hc,sub_self]
-  refine ⟨c.val.natAbs,Int.natAbs_pos.mpr (nonZeroDivisors.ne_zero c),?_⟩
+  refine ⟨c.val.natAbs,Int.natAbs_pos.mpr (nonZeroDivisors.ne_zero c.property),?_⟩
   rcases abs_smul c.val (x-y) with h | h <;> simp [h,he]
 
 theorem spanQ_countable (M : Type) [AddCommGroup M] [Countable M] : Countable (SpanQ M) := by

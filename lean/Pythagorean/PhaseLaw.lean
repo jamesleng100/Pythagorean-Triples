@@ -96,6 +96,7 @@ theorem twist_measurable (l : LineLaw T R h F U) (n : ℕ) (z : A) :
   let _ : MeasurableSpace Y := U
   exact (measurable_lookup ha ht).mul hm
 
+omit [Countable A] [MeasurableSingletonClass A] [MeasurableMul₂ G] in
 theorem normalized_law (l : LineLaw T R h F U) (n : ℕ) (hn : 0 < n) :
     ∀ᵐ y ∂μ, ∀ z, F (arrival R h n z y) (T.T (posNat n) y) =
       l.normalizedTwist n z y * F z y ^ (n^2) := by

@@ -99,3 +99,7 @@ import Pythagorean.Cyclic
 import Pythagorean.Rationalize
 import Pythagorean.CyclicAction
 import Pythagorean.CyclicHull
+import Pythagorean.Corrections
+import Pythagorean.Core
+import Pythagorean.Atoms
+import Pythagorean.FiniteChange

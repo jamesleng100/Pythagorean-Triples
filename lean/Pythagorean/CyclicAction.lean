@@ -18,7 +18,7 @@ theorem cyclic_mem (g : H) : R g z ∈ cyclic R z :=
 
 theorem cyclic_stable (g : H) {a : A} (ha : a ∈ cyclic R z) : R g a ∈ cyclic R z := by
   have h : cyclic R z ≤ (cyclic R z).comap (R g).toAddMonoidHom := by
-    apply AddSubgroup.closure_le.mpr
+    apply (AddSubgroup.closure_le _).mpr
     rintro _ ⟨d,rfl⟩
     change (R g * R d) z ∈ cyclic R z
     rw [← map_mul]

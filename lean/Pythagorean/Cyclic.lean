@@ -22,7 +22,7 @@ def cyclic (R : H →* AddAut A) (z : A) : AddSubgroup A :=
   AddSubgroup.closure (range fun d => R d z)
 
 theorem cyclic_self (R : H →* AddAut A) (z : A) : z ∈ cyclic R z :=
-  AddSubgroup.subset_closure ⟨1,by rw [map_one]; rfl⟩
+  AddSubgroup.subset_closure ⟨1,by change R 1 z = z; rw [map_one]; rfl⟩
 
 def transferable (R : H →* AddAut A) (x z t : A) : AddSubgroup A := by
   classical
@@ -59,7 +59,7 @@ theorem SmallKernel.same_coset (hk : SmallKernel σ R) (d : H) (x : A) :
 
 theorem SmallKernel.cyclic_transfer (hk : SmallKernel σ R) (x z t : A) :
     cyclic R z ≤ transferable R x z t := by
-  apply AddSubgroup.closure_le.mpr
+  apply (AddSubgroup.closure_le _).mpr
   rintro _ ⟨d,rfl⟩
   obtain ⟨X,hX⟩ := hk.same_coset d x
   obtain ⟨W,hW⟩ := hk.same_coset d t

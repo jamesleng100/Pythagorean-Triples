@@ -246,3 +246,14 @@ run_cmd do
 #print axioms Pythagorean.Labels.intoQ_injective
 #print axioms Pythagorean.Labels.RationalFinite.hull
 #print axioms Pythagorean.Labels.KernelProblem.of_rational
+#print axioms Pythagorean.Labels.SmallKernel.rational
+#print axioms Pythagorean.Labels.SelectedFinite.exactFinite
+#print axioms Pythagorean.Labels.SelectedFinite.rational
+#print axioms Pythagorean.Labels.Aligned.cores
+#print axioms Pythagorean.Labels.stab_iff
+#print axioms Pythagorean.Labels.stab_congr
+#print axioms Pythagorean.Labels.Surviving.core_atom
+#print axioms Pythagorean.Labels.Surviving.core_finite
+#print axioms Pythagorean.Labels.FiniteChange.defect
+#print axioms Pythagorean.Labels.Escape.change
+#print axioms Pythagorean.Labels.FiniteChange.errors

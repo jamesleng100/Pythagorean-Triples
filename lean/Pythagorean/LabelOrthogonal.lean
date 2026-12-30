@@ -24,6 +24,7 @@ def Orthogonal (μ : Measure Y) (F : A → Y → G) (obs : G → ℝ) (U : Measu
     (∀ᵐ y ∂μ, |w y| ≤ 1) → Measurable[U,b] c → ∀ E, MeasurableSet[U] E →
     (∫ y in E, w y * obs (c y * F z y) ∂μ) = 0
 
+omit [IsProbabilityMeasure μ] [MeasurableMul₂ G] [MeasurableInv G] in
 theorem Orthogonal.varying (ho : Orthogonal μ F obs U) (hu : U ≤ m)
     {d : Y → A} (hd : Measurable[U,a] d) (hn : ∀ᵐ y ∂μ, d y ≠ 0)
     {w : Y → ℝ} {c : Y → G} (hw : Measurable[U,inferInstance] w)
@@ -37,7 +38,8 @@ theorem Orthogonal.varying (ho : Orthogonal μ F obs U) (hu : U ≤ m)
     intro i j hij
     exact disjoint_left.mpr fun _ h₁ h₂ => hij (h₁.symm.trans h₂)
   rw [← setIntegral_univ,← he,integral_iUnion (fun i => hu _ (hm i)) hdisj hi.integrableOn]
-  apply tsum_eq_zero
+  have hz₀ : (∑' _z : A, (0:ℝ)) = 0 := by simp
+  refine Eq.trans (tsum_congr ?_) hz₀
   intro z
   by_cases hz : z = 0
   · have hzero : μ (E z) = 0 := by
@@ -51,6 +53,7 @@ theorem Orthogonal.varying (ho : Orthogonal μ F obs U) (hu : U ≤ m)
 
 variable [CommGroup Λ] {σ : H →* Λ} {γ : D → Λ} {L : Finset H}
 
+omit [IsProbabilityMeasure μ] in
 theorem LineLaw.support (l : LineLaw T R h F U) (ho : Orthogonal μ F obs U) (hu : U ≤ m)
     (ht : ∀ q, ∀ᵐ y ∂μ, Near σ γ L q (h q y))
     {x z t : A} {p : Param} (hp : p ∉ relation σ γ R L x z t)
