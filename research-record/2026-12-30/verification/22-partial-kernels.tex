@@ -1,0 +1,187 @@
+% 2026-12-30 03:32 UTC. Uses the Euler graph, convolution and
+% eigenfunction estimates in exploration/simplification-dec30/euler-lifts.tex.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\V}{\mathcal V}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\ran}{\operatorname{ran}}
+\setlength{\emergencystretch}{2em}
+\title{A countable quotient for partial matchings over the limiting leg pair}
+\author{Research note}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A random partial matching of countable label spaces over the ordinary
+limiting leg pair induces a countable quotient over the pretentious
+factor. The quotient action on the classes of participating labels
+has entirely pretentious spectrum. The construction permits arbitrary
+standard bases, countable bundles and random domains of the matching.
+It uses positive kernels and partial bijections on the quotient.
+Under absence of leg atoms, every participating class in a given
+fibre is either absent or infinite, also after restriction by an
+invariant event. We give the statement for labels and for jointly
+participating tuples of labels.
+\end{abstract}
+
+\section{Setup and conclusion}
+
+Let $D=\Q_{>0}^{\times}$ and $B$ be a standard probability
+$D$-system with measure $\beta$. Denote by $A=\mathcal P(B)$ its
+pretentious factor, by $p:B\to A$ the factor map and by $\alpha$ its law.
+Use the conditional measures $\beta_u$ over $A$. For $1\le n<m\le N$
+uniform on this triangle, let
+\[
+           P_1=2mn,\qquad P_2=m^2-n^2,\qquad
+           P_3=m^2+n^2,\qquad r=P_1/P_2.
+\]
+Write $\xi$ for the limiting pair law of $(T_{P_1}b,T_{P_2}b)$,
+with $b\sim\beta$. A pretentious character on $D$ is one agreeing
+with $q^{it}$ times a Dirichlet character up to prime errors of
+finite weighted squared sum, with weight $1/p$ at prime $p$ and
+the conductor primes omitted. Write $\mathscr P$ for the set of
+these characters.
+
+Let $Y\to B$ be a countable measurable bundle with a $D$-action
+$U_q$ by bijections $Y_b\to Y_{T_q b}$. Integrate counting measure
+over $\beta$ to get $\mu$ and over $\beta_u$ to get $\mu_u$.
+Write $Y(u)=\coprod_{p(b)=u}Y_b$ for the fibre over $A$.
+Use measurable enumerations, which also give a countable exhaustion
+of each $Y(u)$ by sets of measure at most $j$ at stage $j$.
+All statements about these sigma-finite bundles are up to null sets.
+
+Suppose $(b,b',R)$ has an invariant probability law, where
+$R\subset Y_b\times Y_{b'}$ is a partial matching. Thus each entry
+on either side has at most one partner. Invariance means transport
+of the two points and the whole matching by each $U_q$.
+The law $\lambda$ of $(b,b')$ has both marginals $\beta$ and
+satisfies $\lambda\ll\xi$. Different bundles on the two sides
+are permitted by taking their disjoint union.
+A label participates on one side if conditional on its base point
+it has a partner with positive probability. Write $Y_{\rm act}$
+for the union of these two invariant sets of participating labels.
+
+Consider the following relation on the fibres $Y(u)$.
+Use every measurable nonnegative kernel $K(x,y)\le1$ on two copies
+over the same $u$ which is invariant under $(U_q,U_q)$ and
+satisfies
+\begin{equation}\label{eq:row}
+     \int K(x,y)\,d\mu_u(x)\le1,\qquad
+     \int K(x,y)\,d\mu_u(y)\le1
+\end{equation}
+almost everywhere in the remaining point. Take the essential union
+$\mathcal R$ of their positive sets, relative to
+$\int\mu_u\otimes\mu_u\,d\alpha(u)$. Take $Y_\star$ to consist of
+the points $y$ with positive section measure for $\mathcal R$.
+The relation on $Y_\star$ is represented by equality of a
+measurable class code $z(y)$ over $u$, as proved below.
+Write $Z(u)$ for the countably many classes of positive fibre measure
+and $\kappa$ for counting on these classes integrated against $\alpha$.
+Let $Z_{\rm act}$ be the classes meeting $Y_{\rm act}$ in positive
+$\mu_u$-measure.
+
+\begin{theorem}\label{thm:class}
+One has $Y_{\rm act}\subseteq Y_\star$ modulo $\mu$-null sets.
+The action on $Z$ induced by $U_q$ preserves $\kappa$ and
+$Z_{\rm act}$, and the spectrum on $L^2(Z_{\rm act},\kappa)$
+is supported on $\mathscr P$. Consequently the translates of a
+partial section of $Z_{\rm act}$ at $r$ can be covered up to
+arbitrarily small probability by a fixed finite list of partial
+sections over $A$.
+
+Assume further that for all measurable partial sections $v,w$ of
+$Y$ over $B$,
+\begin{equation}\label{eq:escape}
+       \E_N\beta\{U_r v(b)=w(T_r b)\}\longrightarrow0,
+\end{equation}
+where only points at which both are defined count.
+Then for every fixed invariant measurable $E\subset Y_\star$,
+for almost every $b$ and each $z\in Z_{\rm act}(p(b))$,
+\[
+         \#\{y\in E\cap Y_b:z(y)=z\}\ \in\ \{0,\infty\}.
+\]
+This holds in particular for $E=Y_{\rm act}$ and $E=Y_\star$.
+\end{theorem}
+
+\begin{corollary}\label{cor:tables}
+Suppose a bundle of countable abelian groups with an action by
+isomorphisms has no fixed nonzero hits in mean for any of the
+three separated ratios, in the sense of \eqref{eq:escape}.
+Use the nonzero labels for $Y$. In every limiting relation table
+for $\sum_i h(P_i,b)v_i=0$, both leg projections have their
+participating labels in the conclusion of Theorem~\ref{thm:class}.
+Here $h(q,b):Y_{T_q b}\to Y_b$ denotes the inverse of the
+forward action $U_q$. The same conclusion holds separately
+for ordered tuples of any fixed positive length required to
+participate in the same table. The classes in the tuple assertion
+are computed on the tuple bundle.
+\end{corollary}
+\begin{proof}
+As in the limiting-table argument, all three coordinate projections
+of the limiting subgroup are injective. Indeed a relation with a
+zero entry and another nonzero one would require a fixed ratio hit.
+This uses countability in measurable enumerations and the fixed
+marginals of the sampled base points. The projection to the two
+legs is therefore a partial matching over $\xi$, equivariant by
+the cocycle identity and finite truncation. Applying this partial
+matching to every entry of an ordered tuple gives a partial
+matching on tuples. Escape there follows from a single coordinate.
+\end{proof}
+
+\section{Partial bijections of the classes}
+
+For a measure-preserving automorphism $S$ of $A$ commuting with $D$,
+allow kernels $K(x,y)$ with
+$x\in Y(Su)$ and $y\in Y(u)$, relative to
+\[
+                 \int\mu_{Su}\otimes\mu_u\,d\alpha(u).
+\]
+As before require invariance, $0\le K\le1$ and both bounds
+\eqref{eq:row}, using $\mu_{Su}$ for $x$. The transpose $K^*$
+lies over $S^{-1}$. If $L$ lies over $T$, then
+\[
+        (LK)(w,y)=\int L(w,x)K(x,y)\,d\mu_{Su}(x)
+\]
+lies over $TS$, by Fubini and the row and column bounds.
+Convex combinations over a fixed $S$ are also allowed.
+
+Choose a kernel $K_\star$ over the identity with maximal positive
+set $\mathcal R$. This is possible by taking a countable convex
+combination on the sigma-finite reference space whose supports
+exhaust the essential union. For example, pass to an equivalent
+probability, take kernels whose support measures tend to the
+supremum and use maximality of the measure of the support of
+their mixture. The transpose and square show, respectively,
+symmetry and transitivity for almost every pair and triple in a
+common fibre. Indeed the support of $K_\star^2$ is contained in
+$\mathcal R$, which gives transitivity by positivity and Fubini.
+
+Code the sections $\mathcal R(y,\cdot)$ up to $\mu_u$-null sets
+by their integrals against a countable generating algebra with a
+strictly positive integrable density, retaining $u$. One may take
+this density at a label to be $2^{-j}$ for its first enumeration
+index $j\ge1$ in $Y_b$. For almost every pair in $Y_\star(u)$
+the sections are equal if the pair is related, and disjoint up
+to null sets otherwise. Indeed transitivity and symmetry give
+the two inclusions for a related pair and forbid a common
+neighbor on the complement. Thus the code $z$ represents
+$\mathcal R$. At almost every observed code the fibre law of
+the code using the above density has an atom of positive mass,
+since the section has positive measure. Retain these atoms.
+They form a measurable countable bundle $Z$, enumerated for
+instance by decreasing mass with ties broken by a Borel order.
+Each class has positive measure, possibly infinite, and
+$K_\star$ is positive almost everywhere on each class square.
+The equivariance of $\mathcal R$ induces measurable bijections
+$U_q^Z:Z(u)\to Z(T_q u)$ and these preserve $\kappa$.

@@ -1,0 +1,126 @@
+% 2026-12-30 03:34 UTC. Insert after ordinary-types.tex.
+\section{Transition operators in the ordinary joining}
+\label{sec:dec30operators}
+
+We continue with the notation of Section~\ref{sec:dec30types}.
+This section gives the conditional version of the operator identity
+\eqref{eq:componentidentity} and its geometric consequence.
+
+For $a\in A$ let $\eta_a$ denote counting over the occurring labels
+$l$ at $u$, integrated against $\nu_U(du\mid a)$, and put
+$\mathcal H_a=L^2(\eta_a;\mathbb R)$. The type subspaces
+$\mathcal H_{a,\theta}$ are obtained by restricting to
+$\Theta(u,l)=\theta$. They give a countable orthogonal
+decomposition. At $z\in Z$ let $P_i(z)$ be the projection
+in $\mathcal H_{a_i(z)}$ onto the union of the types exact at
+$i$ there. This is multiplication by the corresponding indicator
+from Theorem~\ref{thm:dec30types}, well-defined almost surely
+by the countability over $a_i(z)$.
+
+Disintegrate the parameter law $\pi_\tau$ over $z$.
+For $i\ne j$ lift it by counting the matches of lines at $i,j$.
+Each one-point marginal of the lift is the restriction of
+$\eta_{a_i(z)}$ or $\eta_{a_j(z)}$ to its indicated types,
+since the base marginals are the usual laws given $a_i(z)$
+or $a_j(z)$ and each exact line has a unique completion.
+The corresponding transition
+\[
+            K_{ij}(z):\mathcal H_{a_j(z)}
+                            \longrightarrow\mathcal H_{a_i(z)}
+\]
+is a contraction, extended by zero outside the exact domains.
+It is given there by conditional expectation, and
+$K_{ij}(z)^*=K_{ji}(z)$. Specifically it sends a test at $j$
+to its expectation at the partner of the specified line at $i$.
+All such kernels can be chosen measurably by countable tests
+and disintegration, as in Theorem~\ref{thm:types}.
+
+Define another contraction, for the leg pair $(a,a')$ in its
+ordinary pair law, by
+\[
+       M(a,a')=\mathbb E\big(K_{12}(z)\mid
+                                  a_1(z)=a,\ a_2(z)=a'\big).
+\]
+It admits a nonnegative density at most one relative to
+$\eta_a\otimes\eta_{a'}$. Indeed the original pair of $U$-points
+is conditionally independent over $a,a'$, and a chosen pair
+of labels is either matched or absent. Its row and column sums
+are at most one. The row sum for a given type equals its
+conditional occurrence probability at position $1$ given
+$a_1=a,a_2=a'$, and analogously for columns. This follows
+because conditional on $z$, the first base point has its
+usual law given $a_1(z)$, and membership of any line of
+that type is determined by $z$.
+
+\subsection{An identity for the square}
+
+\begin{lemma}\label{lem:dec30operators}
+Sample $z_1,z_2$ from their ordinary leg-pair law on $Z$.
+Use the abbreviations
+\[
+ P_i^l=P_i(z_l),\quad K_{ij}^l=K_{ij}(z_l),\qquad
+              M_i=M(a_i(z_1),a_i(z_2)).
+\]
+For almost every such pair,
+\begin{align}
+ P_i^1 M_i&=M_i P_i^2,\label{eq:dec30projs}\\
+ P_i^1 M_i P_i^2&= K_{ij}^1 M_j(K_{ij}^2)^*,
+                                           \label{eq:dec30sq}\\
+ M_i K_{ij}^2&= K_{ij}^1 M_j  \qquad (i\ne j).
+                                           \label{eq:dec30intertwine}
+\end{align}
+Moreover $K_{ij}^1$ maps the closed range span of $P_j^1 M_j$
+isometrically onto that of $P_i^1 M_i$, and the corresponding
+assertion holds for $K_{ij}^2$ and the adjoints of the $M$'s.
+\end{lemma}
+\begin{proof}
+Use columns 1 and 2 of the square in
+Section~\ref{sec:dec30types}. Conditioned on their two
+$Z$-coordinates, the row $i$ parameter has the original
+parameter law given its two indicated $A$-coordinates. This
+is the reverse disintegration of the conditional independence
+statement there. Consequently the counting lift of the
+matched pairs in row $i$ gives $M_i$. For each such match,
+membership in the two column exact groups agrees by the
+intertwining of active projections, proving
+\eqref{eq:dec30projs}.
+
+On this membership event the third line belongs to its column
+exact group as well. Complete the three columns. The two
+remaining rows are then exact triples. Indeed condition on the
+full square parameter of Section~\ref{sec:joining}. The
+product of all nine representatives is constant, and the
+product in row $i$ is constant. The products in the other
+two rows are conditionally independent by that section, so
+each is constant. This applies to the countable choices of
+labels simultaneously, testing exactness by the respective
+conditional laws. Starting with row $j$ gives the inverse
+procedure by uniqueness of all completions.
+
+Thus counting compatible arrays using either row gives the
+same law. Given a matched pair in row $i$ on the membership
+event and the two $Z$-coordinates, the column completions
+from this pair are independent and have the kernels
+$K_{ij}^1,K_{ij}^2$. Indeed conditional independence holds
+given the full row parameter, and each kernel depends on that
+parameter only through its own initial point and label. Count
+of a fixed match does not reweight this law, since the
+membership and compatibility decisions are already determined
+and completion is unique. Computing the pairing of two tests
+in row $j$ therefore gives \eqref{eq:dec30sq} with $i,j$
+reversed. Interchange the rows.
+
+Combining the two identities gives
+\[
+      P_i^1 M_i P_i^2 =
+           K_{ij}^1(K_{ij}^1)^* (P_i^1 M_i P_i^2)
+                                 K_{ij}^2(K_{ij}^2)^* .
+\]
+Iterate and take strong limits of powers of the two positive
+contractions. Their fixed projections contain the range on
+the left and the adjoint range on the right respectively.
+Use also the reversed identities. This gives the isometry
+statements and, multiplying \eqref{eq:dec30sq} on the right
+by $K_{ij}^2$, gives \eqref{eq:dec30intertwine}.
+\end{proof}
+

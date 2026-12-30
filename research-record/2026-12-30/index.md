@@ -1,6 +1,6 @@
 # Files saved on 2026-12-30 UTC
 
-The 51 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
+The 57 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
 Each directory identifies the research role. The two retrospective notes concern the previous day.
 
 ## 02:00 UTC
@@ -55,12 +55,18 @@ Each directory identifies the research role. The two retrospective notes concern
 | 03:15:32 | [`verification/17-profinite-lists.tex`](verification/17-profinite-lists.tex) | 10061 |
 | 03:17:53 | [`simplification/euler-lifts.tex`](simplification/euler-lifts.tex) | 12819 |
 | 03:17:53 | [`simplification/uniform-lifts.tex`](simplification/uniform-lifts.tex) | 8791 |
-| 03:17:53 | [`simplification/vertical-quotient.tex`](simplification/vertical-quotient.tex) | 13350 |
 | 03:19:20 | [`verification/18-label-locations.tex`](verification/18-label-locations.tex) | 13744 |
 | 03:20:02 | [`simplification/central-marks.tex`](simplification/central-marks.tex) | 12743 |
 | 03:21:24 | [`simplification/matrix-arbitrary.tex`](simplification/matrix-arbitrary.tex) | 14151 |
 | 03:22:07 | [`simplification/README.md`](simplification/README.md) | 3801 |
-| 03:23:52 | [`lead/drift-test.tex`](lead/drift-test.tex) | 13696 |
 | 03:23:52 | [`lead/pair-test.tex`](lead/pair-test.tex) | 19736 |
 | 03:23:59 | [`verification/19-pair-test.md`](verification/19-pair-test.md) | 12835 |
+| 03:25:27 | [`verification/20-drift-test.md`](verification/20-drift-test.md) | 9966 |
+| 03:27:27 | [`simplification/vertical-quotient.tex`](simplification/vertical-quotient.tex) | 13371 |
+| 03:29:24 | [`verification/21-unrestricted-matrix.md`](verification/21-unrestricted-matrix.md) | 26482 |
+| 03:31:12 | [`simplification/ordinary-types.tex`](simplification/ordinary-types.tex) | 13432 |
+| 03:32:57 | [`lead/drift-test.tex`](lead/drift-test.tex) | 13868 |
+| 03:32:57 | [`lead/local-finite.tex`](lead/local-finite.tex) | 1151 |
+| 03:33:28 | [`simplification/ordinary-type-operators.tex`](simplification/ordinary-type-operators.tex) | 5647 |
+| 03:33:34 | [`verification/22-partial-kernels.tex`](verification/22-partial-kernels.tex) | 8810 |
 

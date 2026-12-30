@@ -107,7 +107,10 @@ For the ordinary average, the equation of Section 48 adds three labels after tra
 - [Theorem 72.1](sections/pair-test.tex) gives a test using pairs alone for conditional mean square on affine extensions covered by Theorem 71.1 over an ergodic base. It treats mixed torsion in the dual group. For a torsion-free dual, one only tests whether a normalized label returns to some fixed label with positive upper probability at the ratio $P_1/P_3$. Example 72.4 shows that individual vanishing can occur even when the least sufficient factor is the whole system.
 - [Theorem 73.1](sections/drift-test.tex) gives a spectral test for affine extensions by connected groups with possibly varying duals. Its full conclusion assumes alignment. Even without that assumption it describes all contributions with a tight input. Only the primes congruent to 3 modulo 4 enter the scale-dependent phase in the test. Proposition 73.2 bounds the conditional mean square by a single pair average, after removal of the term with all inputs outside the tight subspace.
 
-The case of arbitrary operators over an arbitrary moving base remains open in this account. These sections concern the inverse problem. The proposed finite-colour proof does not depend on them.
+- [Theorem 78.1](sections/matrix-arbitrary.tex) removes the spectral hypothesis on the base in the finite-dimensional case. It applies to arbitrary matrix cocycles over a countable field under the pair estimates. In characteristic zero the equations align. In positive characteristic solutions with a nonzero input have vanishing probability.
+- The proof uses [Euler variables for the leg ratio](sections/euler-lifts.tex), [the quotient by vertical symmetries](sections/vertical-quotient.tex), [uniform spectral control](sections/uniform-lifts.tex) and [a central correction](sections/central-marks.tex). Corollary 78.4 gives the full spectral test of Theorem 73.1 for connected affine fibres of finite rational rank and for unions of invariant subbundles of finite rank.
+
+The remaining linear case concerns infinite rank with arbitrary operators over a moving base. Corollary 78.3 shows that any failure forces an infinite-dimensional space of relations in the limiting table. These sections concern the inverse problem. The proposed finite-colour proof does not depend on them.
 
 ## Inverse results for the weighted average
 
