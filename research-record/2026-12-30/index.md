@@ -1,6 +1,6 @@
 # Files saved on 2026-12-30 UTC
 
-The 293 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
+The 299 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
 Each directory identifies the research role. The two retrospective notes concern the previous day.
 
 ## 02:00 UTC
@@ -323,11 +323,17 @@ Each directory identifies the research role. The two retrospective notes concern
 | 08:27:08 | [`verification/121-lattice-lift.tex`](verification/121-lattice-lift.tex) | 12115 |
 | 08:27:19 | [`lead/sparse-intro.tex`](lead/sparse-intro.tex) | 5082 |
 | 08:28:09 | [`simplification/squares-real-vector-profiles.tex`](simplification/squares-real-vector-profiles.tex) | 32555 |
-| 08:28:46 | [`simplification/README.md`](simplification/README.md) | 28698 |
 | 08:29:14 | [`lead/sparse-weyl.tex`](lead/sparse-weyl.tex) | 9173 |
 | 08:29:27 | [`lead/sparse-hom.tex`](lead/sparse-hom.tex) | 7737 |
 | 08:29:42 | [`verification/122-sparse-lift-audit.md`](verification/122-sparse-lift-audit.md) | 8613 |
 | 08:30:22 | [`lead/sparse-lists.tex`](lead/sparse-lists.tex) | 9905 |
 | 08:32:29 | [`lead/sparse-factor.tex`](lead/sparse-factor.tex) | 17536 |
-| 08:32:31 | [`simplification/squares-real-vector-endpoint-profiles.tex`](simplification/squares-real-vector-endpoint-profiles.tex) | 37763 |
+| 08:33:00 | [`simplification/squares-real-vector-endpoint-profiles.tex`](simplification/squares-real-vector-endpoint-profiles.tex) | 37702 |
+| 08:34:43 | [`verification/123-squares-profiles-audit.md`](verification/123-squares-profiles-audit.md) | 10136 |
+| 08:35:52 | [`lead/lift-intro.tex`](lead/lift-intro.tex) | 7208 |
+| 08:36:55 | [`simplification/README.md`](simplification/README.md) | 29620 |
+| 08:38:10 | [`verification/124-short-character.tex`](verification/124-short-character.tex) | 2274 |
+| 08:38:24 | [`lead/lift-slopes.tex`](lead/lift-slopes.tex) | 10980 |
+| 08:40:03 | [`lead/lift-centres.tex`](lead/lift-centres.tex) | 7107 |
+| 08:40:06 | [`verification/125-lift-cover.tex`](verification/125-lift-cover.tex) | 4289 |
 

@@ -1,0 +1,174 @@
+% 2026-12-30. An adelic inverse theorem.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype}
+\usepackage{enumitem,xcolor,hyperref}
+\definecolor{deepblue}{HTML}{184975}
+\hypersetup{colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+ pdftitle={An adelic inverse theorem for the ordinary Pythagorean correlation}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\moving}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/af25bbdd9ab1e387c81cb5b555e3d4f919b7e7a4/moving-labels.pdf}{[M]}}
+\title{An adelic inverse theorem for the ordinary\\Pythagorean correlation}
+\author{Research draft prepared with OpenAI Codex}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a square cocycle over a pretentious multiplicative
+action we characterize the presence of a scalar
+correlation at some rational frequency. We allow
+infinite invariant measure and arbitrary prime and
+real heights. A nonvanishing test forces a lift to
+the adeles whose cohomology class transforms by
+square dilation up to a compact error at the arrival
+state. The only remaining test for some frequency
+is joint return of the three states and the lifted
+displacement to finite measure and a compact set.
+For a fixed frequency the law on that compact part
+also matters. We give the arguments here using
+the short companion note on moving Fourier labels.
+\end{abstract}
+
+\section{Statement and notation}
+
+Use a standard $\sigma$-finite space $(Y,\beta)$ with
+a measure-preserving action $T$ of $D=\mathbb Q_{>0}$.
+Assume the $L^2$ spectrum is carried by the pretentious
+characters $\mathscr P$, defined in equation (3) of
+\moving, \emph{Characteristic factors for Pythagorean
+correlations with moving Fourier labels}. We impose
+this on the system where the cocycle lives. In the
+affine application this is the normalized label
+bundle, and the assumption here is stronger than
+the countable union of cosets allowed in \moving.
+
+Let $L=\widehat{\mathbb Q}$, with $e_r$ denoting
+evaluation at $r\in\mathbb Q$, and take a measurable
+cocycle $Z_q:Y\to L$ with $Z_{qr}=q^2Z_r+Z_q\circ T_r$.
+We write $\partial B$ for the coboundary
+$(\partial B)_q=B\circ T_q-q^2B$. Put
+\[
+        s=\frac{2mn}{m^2+n^2},\qquad
+        t=\frac{m^2-n^2}{m^2+n^2},\qquad
+        (u_1,u_2,u_3)=(T_su,T_tu,u).
+\]
+Take uniform averages $\mathbb E_N$ on $1\le n<m\le N$.
+For $r\in\mathbb Q^\times$ and $F_i\in L^2\cap L^\infty$
+consider
+\begin{equation}\label{eq:lifttest}
+ I_{s,t,r}(F)=\int e_r(Z_s(u)+Z_t(u))
+                         \prod_{i=1}^3 F_i(u_i)\,d\beta(u).
+\end{equation}
+
+
+Use the adeles $\mathbb A$, the map $\pi:\mathbb A\to L$
+with diagonal kernel $\mathbb Q$ from \moving, and
+\[
+  \mathbb I=\mathbb R_{>0}\times\prod_p'\mathbb Q_p^\times,
+       \qquad \mathbb H=\mathbb R_{>0}\times\prod_p\mathbb Z_p^\times.
+\]
+Here the restricted product uses the unit subgroups.
+Write $S_a$ for the continuous action of $\mathbb I$
+extending $T$ constructed in Section~\ref{sec:liftslopes}.
+On each ergodic component let $F$ denote the set of
+primes admitting a height and fix integer heights
+$h_p(T_q u)=h_p(u)+v_p(q)$ there. The choices can be
+measurable, as proved below.
+
+For each $p\in F$ take a constant $c_p\in\mathbb Z
+\cup\{+\infty\}$ on the component. We allow measurable
+dependence on the component. Call $c$ admissible if
+almost surely the depths $j_p(u)=2h_p(u)+c_p$ are
+nonnegative except at finitely many primes, and the
+primes with $j_p(u)<2$ are sparse, meaning their reciprocal
+sum is finite. Use the following compact subgroup, with
+zero elsewhere including at infinity and the convention
+$p^{+\infty}\mathbb Z_p=\{0\}$,
+\[
+                 K^c_u=\prod_{p\in F}p^{j_p(u)}\mathbb Z_p .
+\]
+We call these subgroups lattices for brevity.
+A representation on an invariant part means a measurable
+$Y_0:Y\to L$ and an adelic square cocycle $W$ there with
+\begin{equation}\label{eq:liftrep}
+ \begin{split}
+        Z&=\partial Y_0+\pi(W),\\
+        W_q(S_a u)-a^2W_q(u)-(\partial C_a)_q(u)
+                &\in K^c_{T_q u}\qquad(a\in\mathbb H,\ q\in D)
+ \end{split}
+\end{equation}
+for some admissible $c$ and an adelic transfer $C_a$
+for each fixed $a$. All equalities are modulo null sets.
+The bound is measured at $T_q u$, so that
+$K^c_{T_q u}=q^2K^c_u$.
+
+\begin{theorem}\label{thm:liftmain}
+There is a largest invariant part $Y_a$ with a
+representation. On its complement all tests
+\eqref{eq:lifttest} tend to zero in scalar mean square.
+With any representation on $Y_a$, put
+$\Delta(u)=W_s(u)+W_t(u)$. The following are equivalent.
+\begin{enumerate}
+\item Some $r,F_i$ have
+$\limsup_N\mathbb E_N|I_{s,t,r}(F)|^2>0$.
+\item Some $r,F_i$ have
+$\limsup_N|\mathbb E_N I_{s,t,r}(F)|>0$.
+\item For some finite-measure $E\subset Y_a$ and
+compact $K\subset\mathbb A$,
+\begin{equation}\label{eq:liftjoint}
+        \limsup_N\mathbb E_N
+        \beta\{u:u_1,u_2,u_3\in E,\ \Delta(u)\in K\}>0 .
+\end{equation}
+\end{enumerate}
+The test is independent of the representation. Any
+two such $W$ differ by an adelic coboundary plus a
+cocycle taking values in $K^{c'}_{T_q u}$ at each $q$
+for some admissible $c'$.
+\end{theorem}
+
+
+In fact the conditional phase law in \moving\ has a
+precise decomposition. After correcting by $Y_0$, all
+mass at infinite adelic displacement is Haar in the
+solenoid coordinate, and all finite displacement is
+carried, conditionally on the states, by a single coset
+of the subgroup $\mathcal E$ of \moving. See
+Section~\ref{sec:liftescape} for the fixed-frequency
+test and its application to the rational Fourier factor.
+
+The proof takes three steps. First compare two slopes
+and derive a rational linear map from $\mathbb A$ into
+a quotient of cocycles. Second, lift that map to a
+single adelic cocycle, using uniform control of errors
+even at infinitely many prime heights. Third, average
+over small real and unit shifts to identify the escaping
+part. We will use the following facts from \moving.
+For a joining of finitely many states with dominated
+marginals and extra invariant parameters, let $F$ be the
+list of height primes present at a specified state. Put
+\[
+ A_F^{(2)}=\{y\in\mathbb A:y_p=0\ (p\notin F),\
+                    \{p:v_p(y_p)<2\}\text{ sparse}\},\quad
+ \mathcal E_F=\pi(A_F^{(2)}).
+\]
+Use $\mathcal E$ when all primes are allowed.
+By Lemma~4.1 of \moving, $\mathcal E$ is Borel and
+Haar null, and $\pi$ is injective on the displayed
+adelic group. Homogeneous kernels on $L$ are mixtures
+of Haar and probabilities carried by $\mathcal E_F$.
+On $\mathbb A$ they are supported on $A_F^{(2)}$.
+By Proposition~4.2 there, an affine kernel on $L$ is a
+mixture of Haar and a probability on one coset of
+$\mathcal E_F$. When the translation depends only
+on some of the states, a kernel supported on one coset
+retains this property on projection onto those states.
+We use the topology with marginal bounds of Section~2.2
+of \moving\ throughout.
+
