@@ -23,14 +23,17 @@ variable {V K G : Type*} {W Z : MeasurableSpace V} [m : MeasurableSpace V]
 def discrepancy (p u : Fin r → V → ℝ) (v : V) : ℝ :=
   ∑ i, |p i v - u i v|
 
+omit m in
 theorem discrepancy_nonneg (p u : Fin r → V → ℝ) (v : V) : 0 ≤ discrepancy p u v :=
   Finset.sum_nonneg fun _ _ => abs_nonneg _
 
+omit m in
 theorem le_discrepancy (p u : Fin r → V → ℝ) (i : Fin r) (v : V) :
     |p i v - u i v| ≤ discrepancy p u v :=
   Finset.single_le_sum (f := fun i => |p i v - u i v|)
     (fun _ _ => abs_nonneg _) (Finset.mem_univ i)
 
+omit [IsProbabilityMeasure ν] in
 theorem discrepancy_integrable {p u : Fin r → V → ℝ}
     (h : ∀ i, Integrable (fun v => |p i v - u i v|) ν) :
     Integrable (discrepancy p u) ν :=
@@ -61,11 +64,15 @@ theorem positive_diagonal (hW : W ≤ Z) (hZ : Z ≤ m) (hs : J.Stable W)
   let R := discrepancy p u
   have hr : Integrable R ν := discrepancy_integrable hint
   have hn : 0 ≤ᵐ[ν] R := Eventually.of_forall (discrepancy_nonneg p u)
-  have hmD : MeasurableSet[W] D := measurable_palette hd.measurable I δ
+  change (∫ v, R v ∂ν) < ε * ν.real D at hsmall
+  have hmD : MeasurableSet[W] D := by
+    letI : MeasurableSpace V := W
+    exact measurable_palette hd.measurable I δ
   have hpos : 0 < ν D := by
     by_contra! h
     have hz' : ν.real D = 0 := by rw [Measure.real, nonpos_iff_eq_zero.mp h]; simp
-    exact (integral_nonneg_of_ae hn).not_gt (by simpa only [hz', mul_zero] using hsmall)
+    rw [hz', mul_zero] at hsmall
+    exact (integral_nonneg_of_ae hn).not_gt hsmall
   obtain ⟨H,hmH,hH,hHD,herr⟩ := conditional_cell (hW.trans hZ) hmD hr hn hsmall
   obtain ⟨A,B,ha,hb,had,hbh,hAB,hclose⟩ := reference_cell (hW.trans hZ)
     (hZ _ (hW _ hmD)) hpos hmH hH hp hi hk hz hphase hQ he

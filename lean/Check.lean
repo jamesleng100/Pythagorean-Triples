@@ -58,3 +58,10 @@ import Pythagorean
 #print axioms Pythagorean.Transport.Linked.power
 #print axioms Pythagorean.Reference.continuous_approximation
 #print axioms Pythagorean.Reference.simultaneous_approximation
+#print axioms Pythagorean.HasModels.of_generated
+#print axioms Pythagorean.HasModels.of_linked
+#print axioms Pythagorean.simple_approximation
+#print axioms Pythagorean.tendsto_integral_setwise
+#print axioms Pythagorean.Joining.test_slot
+#print axioms Pythagorean.Joining.Boxes.mid_integral
+#print axioms Pythagorean.Joining.Boxes.right_integral

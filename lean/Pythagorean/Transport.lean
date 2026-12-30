@@ -70,6 +70,7 @@ theorem ratio_measurable [MeasurableSpace V] [SecondCountableTopology G]
   have hi := (measurable_pi_apply i).comp ho
   exact (he.measurable.comp (hi.prodMk hφ)).div (he.measurable.comp (hi.prodMk hψ))
 
+omit [CommGroup G] [TopologicalSpace G] [IsTopologicalGroup G] in
 theorem code_measurable [MeasurableSpace K] [MeasurableSpace G] [MeasurableSpace V]
     {c : V → K} {ψ : V → Tuple s G} {order : V → Equiv.Perm (Fin s)}
     (hc : Measurable c) (hψ : Measurable ψ) (ho : Measurable (fun v i => (order v).symm i)) :
@@ -86,6 +87,7 @@ def Linked (S : Action ν) (φ ψ : V → Tuple s G) (order : V → Equiv.Perm (
     (∀ j, φ (S.T (posNat n) v) (τ j) = c j * (φ v j)^(n^2)) ∧
     ∀ j, ψ (S.T (posNat n) v) (τ j) = c j * (ψ v j)^(n^2)
 
+omit [TopologicalSpace G] [IsTopologicalGroup G] in
 theorem Linked.power (h : Linked S φ ψ order) (n : ℕ) (hn : 0 < n) :
     ∀ᵐ v ∂ν, ratio φ ψ order (S.T (posNat n) v) = (ratio φ ψ order v)^(n^2) := by
   filter_upwards [h n hn] with v hv

@@ -21,3 +21,6 @@ import Pythagorean.Weak
 import Pythagorean.Weights
 import Pythagorean.Transport
 import Pythagorean.Approximation
+import Pythagorean.Factor
+import Pythagorean.Setwise
+import Pythagorean.Slot
