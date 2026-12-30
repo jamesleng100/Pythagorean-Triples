@@ -2,6 +2,18 @@
 
 **Research draft, 30 December 2026.** These are proposed results from short papers and the [full manuscript](pythagorean-triples.pdf). The [work log](work-log.md) records internal checks. Independent verification is still needed. The [short finite-colour proof](finite-colours.pdf) uses a different, weighted average and does not rely on these new claims.
 
+## Why one exact factor can fail
+
+In the [three-page counterexample](no-exact-factor.pdf) ([TeX](no-exact-factor.tex)), let $h$ be the hypotenuse input. Its scalar averages vanish against every pair of bounded partners exactly when
+
+$$
+    \mathbb E(h\mid X_1)=\mathbb E(h\mid X_2)=0
+$$
+
+on a product of two independent mixing flows. The same criterion works in scalar mean square. Every function of either individual coordinate belongs to the orthogonal complement of this null space. Their products can lie in the null space. Thus the orthogonal complement does not consist of all functions measurable on any one factor.
+
+The common displacement of the two legs visits each coordinate axis arbitrarily far out, and at least one coordinate always escapes. Mixing kills the products of two centred functions. In more coordinates, formula (1) realizes any nonempty family of coordinate sets closed under taking subsets. This does not preclude sufficient factors, characteristic subspaces, or exact tests using weak limits.
+
 ## Arbitrary commuting sequences
 
 The [realization theorem](commuting-sequences.pdf) ([TeX](commuting-sequences.tex)) explains one difficulty in evaluating weak operator limits. Take any commuting sequence of invertible probability transformations with Koopman operators $V_j$. Theorem 1.1 constructs a multiplicative action all of whose spectrum pretends to one. It gives fixed maps $J,K$ with

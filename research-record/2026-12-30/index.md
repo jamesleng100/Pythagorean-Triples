@@ -1,6 +1,6 @@
 # Files saved on 2026-12-30 UTC
 
-The 491 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
+The 496 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
 Each directory identifies the research role. The two retrospective notes concern the previous day.
 
 ## 02:00 UTC
@@ -548,4 +548,9 @@ Each directory identifies the research role. The two retrospective notes concern
 | 12:27:53 | [`simplification/squares-horizontal-entropy-return.tex`](simplification/squares-horizontal-entropy-return.tex) | 3585 |
 | 12:28:06 | [`lead/wk-intro.tex`](lead/wk-intro.tex) | 4359 |
 | 12:30:10 | [`lead/wk-exact.tex`](lead/wk-exact.tex) | 6512 |
+| 12:32:22 | [`lead/nf-intro.tex`](lead/nf-intro.tex) | 7170 |
+| 12:32:40 | [`verification/183-horizontal-joint.tex`](verification/183-horizontal-joint.tex) | 7990 |
+| 12:33:20 | [`lead/nf-shifts.tex`](lead/nf-shifts.tex) | 4507 |
+| 12:33:28 | [`simplification/squares-horizontal-frame.tex`](simplification/squares-horizontal-frame.tex) | 8146 |
+| 12:34:33 | [`simplification/squares-horizontal-frame-spectrum.tex`](simplification/squares-horizontal-frame-spectrum.tex) | 5067 |
 

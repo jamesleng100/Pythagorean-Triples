@@ -1,0 +1,187 @@
+% Verification worker, 2026-12-30 12:32 UTC.
+% May follow Section 2 of matching-translates.tex.
+\section{Common kernels at an arbitrary additive step}
+\label{sec:hmjoint}
+
+Here we study one step of the tower over any affine factor $Y$.
+There is no mixing or ergodicity hypothesis. On the relative
+square $X\times_Y X$ let $\Pi$ denote the additive spectral
+projection on $E_1$ and $\Lambda_b$ the pretentious spectral
+projection for the homotheties $T_{b(1-d)}S_d$ about $b\in\Q$,
+acting diagonally. By \hs, Theorem 4.3 applied to this square,
+\begin{equation}\label{eq:hmjointproj}
+       \Pi\Lambda_b=\Lambda_b\Pi=\Pi\Lambda_0,\qquad
+       \Lambda_b\Lambda_{b'}=\Pi\Lambda_0\quad (b\ne b').
+\end{equation}
+A kernel $K$ on this square acts by
+\[
+       Kf(x)=\int K(x,x') f(x')\,d\mu_y(x')
+\]
+for bounded $f$, where $\mu_y$ are the conditional laws over $Y$.
+Write $\mathcal A,\mathcal D_b,\mathcal J$ for the factors
+generated over $Y$ by outputs of the $L^2$ kernels in the ranges
+of $\Pi,\Lambda_b,\Pi\Lambda_0$, respectively. Thus
+$\mathcal A$ is one additive step. Use $P_{\mathcal F}$ for
+conditional expectation onto a factor $\mathcal F$ on $X$.
+
+\begin{theorem}\label{thm:hmjoint}
+The factor $\mathcal J$ is affine invariant. For every $b$
+and distinct $b,b'$,
+\begin{equation}\label{eq:hmjointfactors}
+   P_{\mathcal A}P_{\mathcal D_b}=P_{\mathcal J},\qquad
+   P_{\mathcal D_b}P_{\mathcal D_{b'}}=P_{\mathcal J}.
+\end{equation}
+In particular when $X=\mathcal A$, the centred dilation
+kernel factors all coincide with $\mathcal J$.
+\end{theorem}
+
+\begin{proof}
+The common kernel space in \eqref{eq:hmjointproj} is affine
+invariant because affine conjugation preserves the additive
+spectral condition and permutes the centred dilation conditions.
+Thus its output factor is affine invariant.
+
+We give details for passing from the kernel projections to the
+output factors. For each of the kernel spaces, bounded kernels
+are dense. Indeed membership in the additive spectral space
+is equivalent to mean squared invariance on the grids of
+Theorem~\ref{thm:hmfirst} under translation by $2u$, using
+\hs, Theorem 4.3 and expanding the squared norm. The analogous
+statement for $\Lambda_b$ uses the homothety about $b$ at
+$r=m/n$. Both tests allow bounded truncation. The bounded
+kernels of each space are closed under conjugation, adjoint,
+pointwise multiplication and operator composition over $Y$.
+For the last assertion use equivariance of disintegration and
+\[
+       \|KL\|_{L^2(X\times_Y X)}
+            \le\|K\|_\infty\|L\|_{L^2(X\times_Y X)}
+\]
+and the symmetric bound. Here and below $\|K\|_\infty$ denotes
+the essential supremum of the kernel.
+
+For each such space the linear span of outputs of bounded
+kernels on bounded inputs is dense in the $L^2$ space of its
+factor. To check products of two outputs $Kf,Lg$, consider the
+operator $V$ from $L^2(X\times_Y X)$ to $L^2(X)$ with fibre
+kernel $K(x,x')L(x,x'')$ acting in $(x',x'')$. Then
+$(Kf)(Lg)=V(f\otimes g)$ belongs to the closure of the range
+of $VV^*$. The latter operator has kernel given by the
+pointwise product of the kernels $KK^*$ and $LL^*$, so is
+of the given class. Iteration, using bounded multiplication
+by each successive generator, handles finite products.
+Conjugates and bounded base functions are already included,
+and approximation of kernels in $L^2$ suffices on bounded
+inputs. This proves the density claim.
+
+Let $K,L$ be bounded kernels from the first and second spaces
+of either pair in \eqref{eq:hmjointproj}. Set
+$K'=(1-P_{\mathcal J})K$ as operators. The kernel of
+$P_{\mathcal J}K$ is the conditional expectation of $K$ onto
+$\mathcal J$ in the first variable, keeping the second variable.
+This follows by conditional independence over $Y\subseteq
+\mathcal J$. The conditional expectation commutes with the
+diagonal affine action, so $K'$ is bounded and in the same
+kernel space as $K$. With inner products linear in the first
+variable, Fubini gives
+\[
+   \|L^* K'\|_{L^2(X\times_Y X)}^2
+        =\langle K'K'^*,LL^*\rangle
+        =\langle K'K'^*,\Pi\Lambda_0(LL^*)\rangle=0 .
+\]
+Indeed the second equality uses \eqref{eq:hmjointproj} on
+the two composed kernels. For the last equality the projected
+kernel has outputs in $\mathcal J$ and hence is
+$\mathcal J$-measurable in the first variable. To see this
+directly, applying the corresponding conditional expectation
+does not change the output on any bounded test, which determines
+a kernel by density of rectangle tests. The kernel $K'K'^*$
+has zero conditional expectation in that variable. The density
+claim therefore gives \eqref{eq:hmjointfactors} since both
+factors in either pair contain $\mathcal J$.
+\end{proof}
+
+\subsection*{Projecting whole rows}
+
+Write $r=m/n$, $u=(r-1)/(r+1)$ as before. For bounded
+$\mathcal A$-measurable inputs let
+\[
+       G_{\pm,u}=(f_{\pm,+}\circ T_u)
+                       (f_{\pm,-}\circ T_{-u}) .
+\]
+
+\begin{proposition}\label{prop:hmjointrows}
+In successive mean on the grids, first $N\to\infty$ then
+$j\to\infty$, we have
+\[
+   \left\|\E\!\left(
+        (G_{+,u}\circ S_r)G_{-,u}
+        -\big((P_{\mathcal J}G_{+,u})\circ S_r\big)
+                                  (P_{\mathcal J}G_{-,u})
+                              \ \middle|\ Y\right)\right\|_1
+                          \longrightarrow 0 .
+\]
+Thus if $F$ is a colouring on $\mathcal A$, we can compute
+$R_F(m,n)$ with vanishing successive mean absolute error by
+forming
+\[
+    a_u=P_{\mathcal J}\!\left(
+                \one_{\{F\circ T_u=F\circ T_{-u}\}}\right)
+\]
+and taking $\int (a_u\circ S_r)a_u\,d\mu$.
+\end{proposition}
+
+\begin{proof}
+For bounded $f,g$ with $P_{\mathcal D_0}f=0$ the relative
+pair estimate
+\[
+        \left\|\E\big((f\circ S_r)g\mid Y\big)\right\|_2^2
+                              \longrightarrow0
+              \quad\text{in successive mean}
+\]
+follows by writing the square as a matrix coefficient of
+$f\otimes\bar f$ on $X\times_Y X$. Its projection by
+$\Lambda_0$ is zero, since pairing with a kernel $K$ in that
+space is given, up to conjugation, by pairing $Kf$ with $f$.
+Use \hs, Theorem 4.3 on the square. The same estimate holds
+if the other input is perpendicular, by interchanging $m,n$.
+
+
+Every bounded $\mathcal A$-measurable $f$ gives a family
+$f\circ T_u$ approximable to arbitrary accuracy in successive
+mean square by
+\[
+             \sum_{i=1}^L h_i(x)c_{i,m,n}(y)
+\]
+with fixed bounded $h_i$ and uniformly bounded base coefficients.
+Indeed by the density proof it suffices to consider $f=Kg$
+for an additive kernel and bounded $g$. Then $(Kg)\circ T_u$
+can be replaced by $K(g\circ T_u)$ at vanishing mean square
+cost by the additive invariance of the kernel on the grids.
+Here we use the strong assertion in \hs, Theorem 4.3 for $u$
+itself. Approximate $K$ in $L^2$ by finite sums of bounded
+rectangle functions. Their outputs have the required form.
+The same proof works for $-u$. Products of two families with
+these approximations have the same property. Approximate
+the first while the second has its original bound, then
+approximate the second to an accuracy depending on the
+chosen bound for the first approximation.
+
+The relative pair estimate now allows replacement of each
+$G_{\pm,u}$ by its projection onto $\mathcal D_0$. Indeed
+on the approximants the coefficients pass through the
+projection and can be taken outside the conditional expectation
+over $Y$, after composition with the base dilation when needed.
+Telescope and use the estimate for the finitely many fixed
+functions. The errors in conditional $L^1$ are controlled by
+Cauchy--Schwarz in sample and state. Since $\mathcal A$ is
+affine invariant, Theorem~\ref{thm:hmjoint} gives the displayed
+assertion. For the colouring, change variables by $S_{1-u}$
+and sum over its finitely many colour indicators.
+\end{proof}
+
+This result leaves the dependence of $a_u$ on $u$ inside
+the conditional expectation. In particular it does not replace
+the projection of a product within a row by the product of
+the individual projections.
+
+

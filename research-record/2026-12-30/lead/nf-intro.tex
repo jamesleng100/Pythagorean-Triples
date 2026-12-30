@@ -1,0 +1,171 @@
+% 2026-12-30. The null space need not be a factor complement.
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype}
+\usepackage{enumitem,xcolor,hyperref}
+\definecolor{deepblue}{HTML}{184975}
+\hypersetup{colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+ pdftitle={An obstruction to an exact characteristic factor for the Pythagorean average}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\one}{\mathbf1}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\HH}{\mathcal H}
+\title{An obstruction to an exact characteristic factor\\for the Pythagorean average}
+\author{Research draft prepared with OpenAI Codex}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the ordinary Pythagorean correlation there need not be
+a factor such that a fixed hypotenuse input gives vanishing
+against all partners if and only if it is orthogonal to that
+factor. The least sufficient factor can even be the whole
+system when the space of vanishing inputs is infinite-dimensional.
+This holds for signed averages and scalar mean square, on
+an ergodic pretentious system. We describe a family of examples
+using products of mixing real flows. The proof is independent
+of the proposed positive inverse theorems.
+\end{abstract}
+
+\section{The obstruction}
+
+Consider a probability-preserving action $T$ of
+$D=\Q_{>0}^\times$ and bounded complex inputs. Write
+\[
+ C_{m,n}(f,g,h)
+       =\int T_{2mn}f\,T_{m^2-n^2}g\,T_{m^2+n^2}h\,d\mu .
+\]
+Use the uniform average $\E_N$ over $1\le n<m\le N$.
+The hypotenuse null space $\NN$ consists of $h\in L^2$
+giving $\E_N C_{m,n}\to0$ for every bounded $f,g$.
+Use $\NN_2$ for the analogous condition
+$\E_N |C_{m,n}|^2\to0$. Both are closed by Cauchy--Schwarz.
+A sufficient factor for this slot has its orthogonal complement
+contained in the null space. Call it exact if equality holds.
+
+\begin{theorem}\label{thm:nf}
+There is an ergodic multiplicative action on a product of
+two nonatomic probability spaces with
+\[
+ \NN=\NN_2=
+         L^2_0(X_1)\otimes L^2_0(X_2),
+\]
+where the subscript denotes integral zero. The action has
+spectrum supported on
+$\{\chi\in\widehat D:\sum_p|\chi(p)-1|^2/p<\infty\}$.
+Its only sufficient factor in the hypotenuse slot is the
+whole space. Neither problem has an exact factor, even if
+one tests only bounded inputs. In either leg both null spaces
+are zero.
+\end{theorem}
+
+
+In fact let $\FF$ be any nonempty collection of subsets of
+$[d]=\{1,\ldots,d\}$ closed under passing to subsets. On
+$X=\prod_{i=1}^d X_i$ let $\HH_S$ be the tensor product of
+$L^2_0(X_i)$ for $i\in S$ and constants elsewhere. We will
+construct such an action with
+\begin{equation}\label{eq:nfhered}
+         \NN^\perp=\NN_2^\perp=
+                         \bigoplus_{S\in\FF}\HH_S .
+\end{equation}
+Take $d=2$ and all sets of size at most one for
+Theorem~\ref{thm:nf}. Indeed a sufficient factor must contain
+all functions of either coordinate, hence the whole product.
+This argument applies also to a bounded-input test since
+bounded centred functions are dense in a factor's orthogonal
+complement, by truncation and subtraction of conditional
+expectations. Products of nonzero bounded mean-zero functions
+on the two coordinates are nonzero bounded members of
+both null spaces.
+
+\section{Two shifts with a common centre}
+
+Write $s=2mn/(m^2+n^2)$ and $t=(m^2-n^2)/(m^2+n^2)$.
+Assign to each prime a vector $a_p\in\R^d$, zero unless
+$p\equiv3\bmod4$ and $p\ge11$, such that $a_p\to0$ and
+$\sum_p\|a_p\|^2/p<\infty$. Write
+\[
+ L(q)=\sum_p a_p v_p(q),\qquad
+ z_N=\sum_{p\le N^{1/10}}a_p\lambda_p,\qquad
+                     \lambda_p=\frac{2p}{p^2-1}.
+\]
+We recall and prove the common-centre estimate used in
+\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/511b355808060bf2673c84e15fab1142e41d2350/commuting-sequences.pdf}{the realization theorem}.
+In distribution on the triangle,
+\begin{equation}\label{eq:nfnoise}
+          (L(s)-z_N,L(t)-z_N)\ \longrightarrow\ (Z_1,Z_2)
+            =\sum_p\big(a_p(A_p-\lambda_p),a_p(B_p-\lambda_p)\big).
+\end{equation}
+The pairs $(A_p,B_p)$ are independent across the indicated
+primes. Their entries are nonnegative integers, never both
+positive, with
+\[
+        \Prob(A_p\ge k)=\Prob(B_p\ge k)
+                        =\frac{2p^{1-k}}{p+1}\qquad(k\ge1).
+\]
+
+
+Indeed reduce two Haar $p$-adic integers by their common
+power of $p$. The new pair is Haar conditioned not to be
+simultaneously divisible by $p$. Its sum of squares is a unit.
+Either coordinate may be divisible by $p^k$ with the other
+a unit, giving the stated law for $v_p(s)$. Apply the same
+argument after the invertible change to sum and difference
+for $v_p(t)$. The four lines are distinct modulo $p$.
+The means are $\lambda_p$ and the variances are $O(1/p)$,
+giving $L^2$ convergence of the series. Joint convergence
+at finitely many primes follows by residue counting and the
+Chinese remainder theorem, first at bounded precision.
+
+Here are the tail estimates. Above $N^{1/10}$ at most forty
+prime factors counted with multiplicity can contribute since
+they divide $mn(m-n)(m+n)\le N^4$. This part tends uniformly
+to zero. For $P<p\le N^{1/10}$ the probability that some
+$p$ divides $m,n$ simultaneously or that $p^2$ divides one
+of $m,n,m-n,m+n$ is $O(\sum_{p>P}p^{-2})+o(1)$ by counting.
+Otherwise replace each valuation by the sum of its two
+divisibility indicators. For each of the four lines centre
+the indicator at $1/p$. The change in combined centring is
+summably small since $\lambda_p-2/p=O(p^{-3})$. The second
+moment of each vector sum of centred indicators is
+\[
+       \ll \sum_{p>P}\frac{\|a_p\|^2}{p}
+                +\frac1N\left(\sum_{p\le N^{1/10}}p\|a_p\|\right)^2 .
+\]
+To see this, residues on the triangle modulo $b$ are uniform
+up to total variation $O(b/N)$ by boundary counting. Use
+$b=p$ on the diagonal and $b=pq$ otherwise. The last term
+is $O(N^{-3/5})$. Sending $P$ to infinity proves
+\eqref{eq:nfnoise}.
+
+For any strongly continuous unitary representation $U$ of
+$\R^d$, each of
+\begin{equation}\label{eq:nfrange}
+            \E U_{Z_1},\qquad \E U_{Z_2},\qquad
+                       \E U_{Z_1-Z_2}
+\end{equation}
+has dense range, as does its adjoint. For each prime the
+operator after removing its deterministic translation is a
+convex combination of unitaries giving the identity mass at
+least $1-4/(p+1)>1/2$. It is invertible by a geometric series.
+Thus the finite products are invertible and the expectations
+on the tails converge strongly to the identity by
+\eqref{eq:nfnoise} and continuity. Each tail range lies
+in the range of the corresponding full expectation by
+independence and commutativity. Use the same argument with
+negative times for the adjoints.
+
