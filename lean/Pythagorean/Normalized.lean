@@ -20,12 +20,16 @@ variable {Y E : Type} [AddCommGroup E] [Module ℚ E]
 def forward (h : D → Y → E ≃ₗ[ℚ] E) (q : D) (y : Y) : Equiv.Perm E where
   toFun z := q.val^2 • (h q y).symm z
   invFun z := (q.val^2)⁻¹ • h q y z
-  left_inv z := by rw [map_smul,LinearEquiv.apply_symm_apply,inv_smul_smul₀ (pow_ne_zero _ q.2.ne')]
-  right_inv z := by rw [map_smul,LinearEquiv.symm_apply_apply,smul_inv_smul₀ (pow_ne_zero _ q.2.ne')]
+  left_inv z := by
+    dsimp only
+    rw [map_smul,LinearEquiv.apply_symm_apply,inv_smul_smul₀ (pow_ne_zero _ q.2.ne')]
+  right_inv z := by
+    dsimp only
+    rw [map_smul,LinearEquiv.symm_apply_apply,smul_inv_smul₀ (pow_ne_zero _ q.2.ne')]
 
 theorem forward_integer (h : D → Y → E ≃ₗ[ℚ] E) {n : ℕ} (hn : 0 < n) (y : Y) (z : E) :
     forward h (posNat n) y z = (n^2) • (h (posNat n) y).symm z := by
-  change (posNat n).val^2 • _ = _
+  change (posNat n).val^2 • (h (posNat n) y).symm z = _
   rw [posNat_val hn, ← Nat.cast_pow, Nat.cast_smul_eq_nsmul]
 
 theorem forward_mul {q r : D} {y t : Y}

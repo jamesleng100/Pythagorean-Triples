@@ -1,4 +1,5 @@
 import Pythagorean.Action
+import Pythagorean.LabelGroup
 import Pythagorean.ApproximateSets
 import Pythagorean.Rare
 

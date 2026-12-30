@@ -91,3 +91,6 @@ import Pythagorean.Escape
 import Pythagorean.PrimeReduction
 import Pythagorean.Collision
 import Pythagorean.KernelProblem
+import Pythagorean.Defect
+import Pythagorean.Representation
+import Pythagorean.LabelExtension

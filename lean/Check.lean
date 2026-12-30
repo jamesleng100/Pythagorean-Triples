@@ -227,3 +227,10 @@ run_cmd do
 #print axioms Pythagorean.Labels.Sparse.escapes
 #print axioms Pythagorean.Labels.kernel_of_prime_and_infinite
 #print axioms Pythagorean.Labels.KernelProblem.of_parts
+#print axioms Pythagorean.Labels.defect_of_near
+#print axioms Pythagorean.Labels.small_of_compact
+#print axioms Pythagorean.Labels.Mode.escape
+#print axioms Pythagorean.Labels.Mode.visible
+#print axioms Pythagorean.Labels.Represents.detects
+#print axioms Pythagorean.LabelExtension.square
+#print axioms Pythagorean.partitionRegular_of_representation
