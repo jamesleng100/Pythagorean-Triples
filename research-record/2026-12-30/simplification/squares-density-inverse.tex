@@ -1,0 +1,347 @@
+% Simplification worker, 2026-12-30 07:33 UTC.
+\section{A density inverse theorem for scalar displacements}
+\label{sec:sqdensityinverse}
+
+We strengthen the scalar argument by allowing exceptional
+inputs of small mass. This will permit simultaneous
+escape in the presence of several unrelated middle
+translations and one arbitrary additional direction.
+
+Fix a smooth nonnegative weight $W$ of integral one
+as in Section~\ref{sec:sqlogdrift}, supported in a
+compact part of the given open sector, away from zero.
+Keep $\mathbb E_m$ of Section~\ref{sec:sqrealvectors}
+with $X=N^2$. Fix a finite prime set $P$ containing 2.
+A permitted class is as in Lemma~\ref{lem:sqheightlocalgrid}
+with modulus $m$ supported exactly on $P$. In particular
+the finitely many valuations in $P$ are fixed on the
+class.
+
+\begin{theorem}\label{thm:sqdensityinverse}
+Let $h:D\to\mathbb R$ be an additive homomorphism.
+Suppose that for every $\epsilon>0$ there is a finite
+$B$ and a finite list of permitted classes such that,
+at every sufficiently large $X$, on some class of this
+list
+\begin{equation}\label{eq:sqdensitygood}
+               \mathbb E_m {\bf1}_{|\Delta_h|>B}<\epsilon .
+\end{equation}
+Then for a real number $c$ we have
+\begin{equation}\label{eq:sqdensitysquare}
+          \sum_{p\in S_*}
+                     \frac{\min(1,|h(p)-c\log p|^2)}p<\infty .
+\end{equation}
+\end{theorem}
+
+In particular tightness in probability under one fixed
+class suffices. The list in the more general hypothesis
+can change with $\epsilon$, and the choice within it
+can change with $X$. Constants below may depend on $W,P$
+but the estimates on the proportions are independent
+of $B$, the exponents in the fixed moduli and the
+valuations prescribed there. Thresholds beyond which
+estimates hold may depend on this list and $B$.
+
+\subsection{Trimming the quadratic norm}
+
+The primes outside $S_*$ can be ignored in $\Delta_h$,
+since they have zero valuation in both ratios. For
+a small fixed $\eta>0$ let
+\[
+ V(U)=\inf_{d,E}
+        \left(\sum_{\substack{p\in S_*\setminus E\\p\le e^U}}
+                     \frac{|h(p)-d\log p|^2}{p}\right)^{1/2},
+                 \qquad \sum_{p\in E}1/p\le\eta .
+\]
+Take minimizers $d_U,E_U$, with $E_U$ contained in
+the summation range before deletion. The function $V$
+is nondecreasing. If it is bounded, the $d_U$ are
+bounded for all sufficiently large $U$ by comparison
+on a fixed initial set of reciprocal mass greater than
+$\eta$. Take a convergent subsequence of these slopes
+and pointwise convergence of the indicators of $E_U$
+on primes. Fatou's lemma gives \eqref{eq:sqdensitysquare}.
+
+Suppose then $V(U)\to\infty$. We have
+\begin{equation}\label{eq:sqdensityslope}
+                         |d_U|=o(V(U)).
+\end{equation}
+Indeed on fixed initial sets of primes the norm of
+$\log p$ left after any deletion of reciprocal sum
+$\eta$ can be made arbitrarily large. Apply the
+triangle inequality there and let $U$ tend to infinity
+before enlarging the initial set.
+
+We use \eqref{eq:sqvgrid}--\eqref{eq:sqvsecond} and
+\eqref{eq:sqvtop} on the classes here. As in
+Lemma~\ref{lem:sqheightlocalgrid}, the constants are
+uniform for all sufficiently large $X$ at fixed list.
+For \eqref{eq:sqvtop} only primitive classes are used
+in the proof, the fixed prime set $P$ is omitted from
+the sieve and a bounded modulus satisfies all the
+size requirements there. For \eqref{eq:sqvgrid}
+and \eqref{eq:sqvsecond} we can also add a single
+valuation-one class modulo $q^2$ at a nonprescribed
+prime $q$ in the allowed range.
+
+\subsection{Controlling the next range of primes}
+
+We show there is a sufficiently small fixed $\eta>0$
+and a constant $C_0$ such that for all sufficiently
+small $\epsilon>0$ and sufficiently large $U$,
+\begin{equation}\label{eq:sqdensitysup}
+      |h(q)-d_{U/2}\log q|\le C_0 V(U/2)
+                    \qquad(q\le e^U,\ q\in S_*\setminus B_U)
+\end{equation}
+where the exceptional primes $B_U$ have reciprocal
+sum $O(\sqrt\epsilon)+o(1)$. This gives
+\begin{equation}\label{eq:sqdensitydyadic}
+                            V(U)\ll V(U/2)
+\end{equation}
+uniformly in these choices. Indeed for small enough
+$\epsilon$ delete just $B_U$, use the defining bound
+on the old retained primes through $e^{U/2}$, and
+restore the omitted ones outside $B_U$ at bounded
+cost in units of $V(U/2)$ by \eqref{eq:sqdensitysup}.
+The new shell has bounded reciprocal sum, so the same
+estimate applies there. The constant in
+\eqref{eq:sqdensitydyadic} is independent of $\epsilon$.
+
+Put $A=V(U/2)$, $d=d_{U/2}$ and $G(p)=h(p)-d\log p$
+on $S_*$. In all displacement calculations outside
+the exceptional inputs of \eqref{eq:sqdensitygood},
+subtraction of $d\log$ and deletion of the primes in
+$P$ leave a displacement of size $o(A)$. This uses
+\eqref{eq:sqdensityslope}, boundedness of
+$\Delta_{\log}$ and finiteness of the list for fixed
+$\epsilon$. Subtraction on $S_*$ alone is enough since
+the two ratios have their support there.
+
+Fix a sufficiently small $\beta>0$ for
+\eqref{eq:sqvtop}, put $a_0=1000/\beta$ and set
+\[
+ T_0=U/2,\qquad
+ T_{j+1}=T_j\frac{1-\beta/4}{1-\beta/2},\qquad
+ V_j=T_j/(1-\beta/2).
+\]
+Stop at the first $J$ with $T_J\ge a_0 U$, a fixed
+number of steps. We will choose constants $K$ large
+and $1=L_0<L_1<\cdots<L_J$ so that
+\[
+        b_j=\sum_{\substack{U/2<\log p\le T_j,\ p\in S_*\\
+                            |G(p)|>L_j A}}\frac1p
+\]
+stays arbitrarily small. More precisely, the following
+recursion is available as long as $b_j$ is sufficiently
+small:
+\begin{equation}\label{eq:sqdensityshell}
+        b_{j+1}\le C\big(b_j+\eta+K^{-2}+\epsilon\big)+o(1),
+\end{equation}
+where $C$ is independent of $L_j,K,\eta,\epsilon$.
+One can take $L_{j+1}=C'(K+L_j)$ with $C'$ fixed.
+
+To prove this work at $X=e^{V_j}$ on a class from
+\eqref{eq:sqdensitygood}. Call the terms from
+$p\le e^{U/2}$ outside $P\cup E_{U/2}$ the old terms.
+In each slot these have $L^2$ distance $O(A)$ from
+a constant $\mu_i$ by \eqref{eq:sqvsecond}, since
+$e^{U/2}\le X^{1-\beta/2}$. Thus their weighted sum is
+\[
+            Z=\sum_{i=1}^3 a_i\mu_i
+                     \quad\text{up to }O(K A)
+\]
+off a set of mass $O(K^{-2})$, using
+$a_1=s^2,a_2=2-s^2,a_3=-2$. The omitted old primes
+outside $P$ occur with mass $O(\eta)$ by
+\eqref{eq:sqvgrid}. Between $U/2$ and $T_j$ on the
+logarithmic scale the primes counted in $b_j$ occur
+with mass $O(b_j)$ by the same bound. The remaining
+ones cost $O(L_j A)$ in total, since they occur with
+bounded multiplicity, at most $6 V_j/U$ over the
+three forms. All these constants are uniform in $j$.
+
+First exclude also every prime beyond $e^{T_j}$
+at cost $O(\beta)+o(1)$ by \eqref{eq:sqvupper} with
+parameter $\beta/2$. The constant here is independent
+of small $\beta$. Hence $|Z|\ll(K+L_j)A$ on a set of
+mass at least $1/2$. As $Z$ is affine in $s^2$ this
+holds on the entire support of $W$ by the interpolation
+argument proving \eqref{eq:sqvsup}. The limiting law
+of $s^2$ is nonatomic on these grids.
+
+Now use the inputs counted for each prime
+$e^{T_j}<q\le e^{T_{j+1}}$, $q\in S_i$, in
+\eqref{eq:sqvtop}. There is just one new prime,
+with valuation one in just that slot. Indeed all
+other prime factors outside $P$ are at most
+$X^{1-\beta}<e^{T_j}$. The same bounds, including
+the uniform bound for $Z$, show
+$|a_i G(q)|\ll(K+L_j)A$ outside the exceptional sets
+of combined mass $O(K^{-2}+\eta+b_j+\epsilon)$.
+Since $|a_i|$ is bounded below, take $L_{j+1}$ as
+indicated. The inputs for distinct $q$ are disjoint
+at a given slot. Using the lower bound in
+\eqref{eq:sqvtop} and adding the previous exceptional
+primes gives \eqref{eq:sqdensityshell}.
+
+As $b_0=0$, we may first choose $K$ sufficiently large,
+then $\eta$ sufficiently small and then allow
+$\epsilon$ sufficiently small that every $b_j$ is
+as small as required, with these choices also working
+for every smaller $\epsilon$. This uses only the fixed
+number $J$ of steps.
+
+\subsection{Prescribing one more prime}
+
+At $X=e^{a_0 U}$ take a class from
+\eqref{eq:sqdensitygood}. For $q\in S_i\setminus P$
+with $q\le e^U$, prescribe a primitive residue modulo
+$q^2$ giving exact valuation one in slot $i$ and
+zero in the others. Outside a set of $q$ of reciprocal
+sum $O(\sqrt\epsilon)+o(1)$ we can do this with
+conditional exceptional mass in \eqref{eq:sqdensitygood}
+at most $1/8$.
+
+Indeed let $B_U$ denote the primes failing for at least
+one admissible slot and assign each a failing slot.
+Let $I_q$ indicate the union of the prescribed classes
+at that slot. Its local density is
+$2(1-1/q)^2/q$ by the two root lines and simple lifting.
+Write $H=\sum_{q\in B_U}1/q$. The elementary grid
+estimate gives
+\[
+    \mathbb E_m\bigg(\sum_{q\in B_U} I_q\bigg)^2
+                                      \ll H+H^2+o(1)
+\]
+by pairwise independence in the residue model.
+The error per pair is $O(m e^{4U}/N)$, giving $o(1)$
+even after summing over $e^{2U}$ pairs. On the other
+hand the integral of this sum on the exceptional
+inputs is $\gg H$ by the definition of failure and
+the normalization of the conditional classes.
+Cauchy--Schwarz gives $H\ll\sqrt\epsilon+o(1)$, as
+claimed.
+
+For the unconditional class the old terms still have
+the $L^2$ estimate above, with means taken at this
+new scale. Remove all prime factors above
+$X^{1-\beta}$ at cost $O(\beta)+o(1)$.
+Among smaller primes, remove the inputs involving
+$E_{U/2}$ or the primes counted in $b_J$ at cost
+$O(\eta+b_J)$. Thus as before the weighted old mean
+$Z$ is bounded uniformly by $O((K+L_J)A)$.
+
+For any $q$ with a successful conditional class repeat
+these estimates there, excluding $q$ from all lists of
+primes to remove or include in the old and new terms.
+The conditional estimates apply since
+$m q^2\le X^{\beta/10}$. Omitting $q$ from the old
+means changes them by $O(A)$ at most. In fact it
+has no effect unless $q$ is an old retained prime,
+when the cost is $O(|G(q)|/q)=O(A)$ by the old norm.
+The argument works even if $q$ was in $E_{U/2}$ or
+was counted in $b_J$. A set of positive conditional
+mass therefore has
+\[
+                    |Z+a_iG(q)|\ll(K+L_J)A.
+\]
+This proves \eqref{eq:sqdensitysup} using the uniform
+bound on $Z$. The finitely many primes in $P$ already
+satisfy the estimate by \eqref{eq:sqdensityslope}.
+
+\subsection{Applying the signed scale estimate}
+
+Set $U=T$ and use the coefficients
+\[
+          G_T(p)=(h(p)-d_{T/2}\log p)
+                    {\bf1}_{p\in S_*\setminus B_T,\ p\le e^T}.
+\]
+We have proved
+\begin{equation}\label{eq:sqdensitycoeff}
+          \max_p |G_T(p)|+
+              \left(\sum_p |G_T(p)|^2/p\right)^{1/2}
+                                                  \ll V(T).
+\end{equation}
+The essential point is that we have restored every
+prime in the old deletion set except the ones failing
+the conditional test. Thus the omitted reciprocal
+mass can tend to zero with $\epsilon$ even though
+$\eta$ is fixed in the definition of $V$.
+
+Take $\delta=10^{-4}$ and a new parameter
+$0<\gamma<\delta/100$ in place of the cutoff exponent
+$\beta$ in Section~\ref{sec:sqrealvectordual}.
+For $T/2<t<T$ let $X=e^t$ and choose the first class
+in the finite list satisfying \eqref{eq:sqdensitygood}.
+This is measurable in $t$ by the grid formula.
+Use the weighted sum
+\[
+            Z_T=\sum_i a_i\sum_{\substack{p\notin P\\
+                                         p\le X^{1-\gamma}}}
+                                   G_T(p)v_p(Q_i).
+\]
+By \eqref{eq:sqdensitygood}, \eqref{eq:sqdensityslope},
+\eqref{eq:sqvupper} and \eqref{eq:sqvgrid},
+\[
+        |Z_T|=o(V(T))
+          \quad\text{off a set of mass }
+                 O(\gamma+\sqrt\epsilon)+o(1).
+\]
+Indeed only the prescribed valuations and the logarithm
+cost $o(V(T))$ after deleting the large-prime events
+and all inputs involving primes of $B_T$ below that
+cutoff. Also $\|Z_T\|_2\ll V(T)$ by
+\eqref{eq:sqvsecond} and interpolation of the affine
+mean on a set of positive mass, exactly as for
+\eqref{eq:sqvZ}.
+
+Here are the remaining details of applying
+Section~\ref{sec:sqrealvectordual}.
+Use all the test primes $p\in S_j\setminus P$ through
+$e^{\delta T}$ for $j=1,3$, including those of $B_T$
+if present. For $H$ as in that section satisfying
+\eqref{eq:sqvtestbounds} with $M_T=V(T)$, the fourth
+moment bound and H\"older give
+\[
+            |\mathbb E_m Z_T H|
+              \ll \big((\gamma+\sqrt\epsilon)^{1/4}+o(1)\big)
+                                                       V(T)^2.
+\]
+The identity \eqref{eq:sqvmixed} holds with the same
+error, using \eqref{eq:sqdensitycoeff}. The fixed
+moduli $m$ from the list are below every positive
+fixed power of $X$ for large $X$, and only the
+prime support $P$ enters the main terms and upper
+sieve constants. Thus the error is uniform in the
+choice of class at each $t$ and its leading constant
+is independent of $\gamma,\epsilon$.
+
+Use the signed scale averages with $\psi$ and $\psi'$
+and the test equal to the expression in parentheses
+following \eqref{eq:sqvmixed}, as in that proof.
+The test is admissible by \eqref{eq:sqdensitycoeff}.
+The same linearization gives a single slope $l_T$
+and the estimate
+\[
+ \left(\sum_{\substack{p\in S_*\setminus P\\ p\le e^{\delta T}}}
+               \frac{|G_T(p)-l_T\log p|^2}{p}\right)^{1/2}
+       \ll \big((\gamma+\sqrt\epsilon)^{1/8}+o(1)\big)V(T),
+                     \qquad |l_T|\ll V(T)/T .
+\]
+There is no loss of test primes for the derivative
+estimate, since the coefficients $G_T$ were set to
+zero on $B_T$ without excluding these primes from
+the tests. Restore $P$ at cost $o(V(T))$ by
+\eqref{eq:sqdensityslope}. For small enough $\epsilon$
+and large enough $T$ the whole of $B_T$ costs less
+than $\eta$ in reciprocal sum. Delete it now in
+defining $V(\delta T)$ and take slope $d_{T/2}+l_T$.
+It follows that
+\[
+        \limsup_{T\to\infty}\frac{V(\delta T)}{V(T)}
+                                \ll(\gamma+\sqrt\epsilon)^{1/8}.
+\]
+But \eqref{eq:sqdensitydyadic} and monotonicity bound
+the left hand side below by a fixed positive number.
+Taking $\gamma,\epsilon$ arbitrarily small gives a
+contradiction and proves Theorem~\ref{thm:sqdensityinverse}.

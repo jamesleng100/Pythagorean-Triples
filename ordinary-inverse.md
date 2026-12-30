@@ -283,3 +283,27 @@ The proof uses the fact that, in almost every limiting law obtained by retaining
 
 [Theorem 131.1](sections/moving-local.tex) gives convergence and least sufficient factors for mean square in all three positions on the finite-family part when the pretentious factor of the original base has finitely many local parameters. A finite cover can gain extra spectral characters on infinitely many sparse primes. The proof uses the adelic lift to eliminate the extra coordinates of the translation before applying local detection.
 
+
+## Infinite moving families without heights
+
+[Theorem 134.2](sections/sigma-joining.tex) treats the action
+$$
+       (b,x)\mapsto (T_qb,q^2 R_q(b)^*x+\beta_q(b))
+$$
+on the product of a probability space and the dual of a countable rational vector space $V$. It allows arbitrary measurable translations giving an action. Here are its two hypotheses.
+
+- After removing both the square dilation and the translation, the action $(b,x)\mapsto(T_qb,R_q(b)^*x)$ has pretentious spectrum.
+- The counting space of pairs $j=(b,v)$, $v\in V$, with action $S_q j=(T_q b,R_q(b)^{-1}v)$, has no height. On any invariant part of positive measure this excludes a measurable function that increases by $\log q$ at time $q$, or by $v_p(q)$ for a fixed prime $p$.
+
+Evaluate the translation at the transported label, obtaining the solenoid cocycle $Z_q(j)$. On the largest invariant part admitting an adelic lift after correction, use $W_s(j)+W_t(j)$ as before. In either leg a coefficient is detectable in scalar mean square exactly when the following integral has positive upper limit for some set $E$ of finite counting measure over the base and some compact set $K$ in the adeles.
+
+$$
+ \mathbb E_N \int_{\{j,S_sj,S_tj\in E,\ W_s(j)+W_t(j)\in K\}}
+                      |\widehat f(j_i)|^2\,d\tau(j),
+           \qquad j_1=S_sj,\quad j_2=S_tj .
+$$
+
+Here $\tau$ denotes counting measure over the base probability. This tests the **joint** return of the three states and the displacement at the original scales. It gives a least sufficient factor in either leg even for infinite families. For the proof, [Section 132](sections/sigma-heights.tex) identifies the homogeneous distributions on the solenoid, [Section 133](sections/sigma-adeles.tex) treats an ergodic base of infinite measure, and [Section 134](sections/sigma-joining.tex) assembles the measurable corrections before testing the original sequence.
+
+[Proposition 135.1](sections/sigma-examples.tex) uses a recurrent random walk for the normalized labels. No nonzero label belongs to a finite invariant family, yet with zero translation the ordinary signed limit detects every nonzero input in each position. [Proposition 135.2](sections/sigma-examples.tex) gives a different example in which a common drift can prevent the three labels from returning together, even with zero translation.
+

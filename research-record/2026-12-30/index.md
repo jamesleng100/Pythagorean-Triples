@@ -1,6 +1,6 @@
 # Files saved on 2026-12-30 UTC
 
-The 230 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
+The 240 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
 Each directory identifies the research role. The two retrospective notes concern the previous day.
 
 ## 02:00 UTC
@@ -262,4 +262,14 @@ Each directory identifies the research role. The two retrospective notes concern
 | 07:21:08 | [`verification/96-adeles-escape-audit.md`](verification/96-adeles-escape-audit.md) | 8179 |
 | 07:21:35 | [`lead/scalar-separated.tex`](lead/scalar-separated.tex) | 12245 |
 | 07:22:28 | [`verification/97-height-local-audit.md`](verification/97-height-local-audit.md) | 8011 |
+| 07:26:20 | [`lead/sigma-heights.tex`](lead/sigma-heights.tex) | 10046 |
+| 07:27:30 | [`simplification/squares-real-vector-convex.tex`](simplification/squares-real-vector-convex.tex) | 11272 |
+| 07:28:28 | [`lead/sigma-adeles.tex`](lead/sigma-adeles.tex) | 13372 |
+| 07:29:00 | [`verification/98-real-bridge.tex`](verification/98-real-bridge.tex) | 11863 |
+| 07:31:35 | [`lead/sigma-joining.tex`](lead/sigma-joining.tex) | 17268 |
+| 07:32:42 | [`verification/99-real-orbits.tex`](verification/99-real-orbits.tex) | 18107 |
+| 07:33:54 | [`lead/sigma-examples.tex`](lead/sigma-examples.tex) | 10385 |
+| 07:33:59 | [`verification/100-real-factor.tex`](verification/100-real-factor.tex) | 6651 |
+| 07:34:10 | [`simplification/squares-density-inverse.tex`](simplification/squares-density-inverse.tex) | 14012 |
+| 07:34:33 | [`simplification/squares-real-vector-middle.tex`](simplification/squares-real-vector-middle.tex) | 2988 |
 

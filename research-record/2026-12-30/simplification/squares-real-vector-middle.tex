@@ -1,0 +1,82 @@
+% Simplification worker, 2026-12-30 07:34 UTC.
+\section{Many middle translations and one arbitrary direction}
+\label{sec:sqrealvectormiddle}
+
+Keep $S,S_*,S_3$ as above and write $S_5=S_3\setminus S$
+for the primes $5\bmod8$. Say a real homomorphism
+$h:D\to\mathbb R$ satisfies the square condition on
+a set of primes $S'$ if for some $c\in\mathbb R$
+\[
+             \sum_{p\in S'}\frac{\min(1,|h(p)-c\log p|^2)}p
+                                                      <\infty .
+\]
+On $S$ or $S_*$ the constant $c$ is unique.
+
+\begin{theorem}\label{thm:sqrealvectormiddle}
+Let $h_1,\ldots,h_r$ be any finite nonempty list
+of real additive homomorphisms. Suppose all but at
+most one satisfy the square condition on $S$, with
+no hypothesis on $S_5$. On any open sector and any
+permitted class on a fixed prime set $P_0$ as in
+Lemma~\ref{lem:sqheightlocalgrid}, if none of the
+$h_j$ is logarithmic on $S_*\setminus P_0$, then
+\[
+                    \sup_z\min_j|\Delta_{h_j}(z)|=\infty .
+\]
+\end{theorem}
+
+We first isolate two distribution statements. They
+are needed only on fixed classes.
+
+\subsection{An estimate for the middle norm}
+
+\begin{lemma}\label{lem:sqdensitymiddle}
+Let $f$ be a real additive homomorphism supported
+on $S_5$, with
+$\sum_{p\in S_5}\min(1,|f(p)|^2)/p=\infty$.
+Then for every fixed $B<\infty$,
+\[
+      \sup_{d\in\mathbb R} X^{-1}
+         \#\{z\in\mathbb Z[i]:0<|z|^2\le X,\
+                                  |f(|z|^2)-d|\le B\}\to0 .
+\]
+\end{lemma}
+
+\begin{proof}
+For almost every $u\in\mathbb R$ we have
+\begin{equation}\label{eq:sqdensitymiddlediv}
+              \sum_{p\in S_5}|1-e(uf(p))|^2/p=\infty .
+\end{equation}
+Otherwise on a bounded set $E$ of positive measure
+the sum would be bounded. But
+$\int_E|1-e(ux)|^2\,du\gg_E\min(1,x^2)$ by the
+quadratic expansion at zero, strict positivity away
+from zero and the Riemann--Lebesgue lemma at infinity.
+
+Fix $u$ as in \eqref{eq:sqdensitymiddlediv} and put
+\[
+       D(t)=(\pi e^t)^{-1}
+           \sum_{0<|z|^2\le e^t} e(uf(|z|^2)).
+\]
+We claim $D(t)\to0$ as $t\to\infty$. Along any
+sequence $T\to\infty$ we may extract a subsequence
+on which $D(T+t)$ converges locally uniformly to a
+bounded uniformly continuous $G(t)$. Indeed the
+lattice count in circular annuli bounds increments
+over a distance $|v|\le1$ by
+$O(|v|+e^{-(T+t)/2})$ for $T+t\ge1$, so diagonal
+extraction on a countable dense set suffices.
+
+For each $p\in S_3$ choose one Gaussian prime above
+$p$. As in Lemma~\ref{sqan:gaussian}, apply Bessel's
+inequality to the asymptotically orthogonal divisibility
+indicators centred by $1/p$, now for ordinary disk
+averages. At radius $e^{(T+t)/2}$ the contribution
+from divisibility is $e(uf(p)) D(T+t-\log p)/p$.
+The indicators have limiting squared norms
+$(1-1/p)/p$. First using any fixed finite list and
+then enlarging it gives, for each real $t$,
+\begin{equation}\label{eq:sqdensitymiddlebessel}
+           \sum_{p\in S_3}
+             \frac{|e(uf(p))G(t-\log p)-G(t)|^2}{p-1}\le1 .
+\end{equation}
