@@ -1,6 +1,6 @@
 # Files saved on 2026-12-30 UTC
 
-The 920 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
+The 934 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
 Each directory identifies the research role. The two retrospective notes concern the previous day.
 
 ## 02:00 UTC
@@ -920,7 +920,6 @@ Each directory identifies the research role. The two retrospective notes concern
 | 17:49:09 | [`simplification/squares-grid-endpoint-incidence.tex`](simplification/squares-grid-endpoint-incidence.tex) | 3993 |
 | 17:49:24 | [`simplification/squares-grid-endpoint-cycle.tex`](simplification/squares-grid-endpoint-cycle.tex) | 1673 |
 | 17:50:11 | [`verification/305-power-laws.tex`](verification/305-power-laws.tex) | 3946 |
-| 17:50:22 | [`simplification/squares-grid-endpoint-bins.tex`](simplification/squares-grid-endpoint-bins.tex) | 4223 |
 | 17:50:35 | [`verification/306-power-inverse.tex`](verification/306-power-inverse.tex) | 3086 |
 | 17:51:01 | [`verification/307-power-curve.tex`](verification/307-power-curve.tex) | 2964 |
 | 17:51:22 | [`simplification/squares-grid-endpoint-full.tex`](simplification/squares-grid-endpoint-full.tex) | 4204 |
@@ -931,7 +930,6 @@ Each directory identifies the research role. The two retrospective notes concern
 | 17:57:21 | [`simplification/squares-grid-fermat.tex`](simplification/squares-grid-fermat.tex) | 3374 |
 | 17:57:27 | [`verification/310-linear-slope.tex`](verification/310-linear-slope.tex) | 3910 |
 | 17:58:34 | [`lead/ll-powers.tex`](lead/ll-powers.tex) | 4106 |
-| 17:58:48 | [`simplification/squares-grid-classes-sieve.tex`](simplification/squares-grid-classes-sieve.tex) | 5671 |
 | 17:58:59 | [`lead/ll-inverse.tex`](lead/ll-inverse.tex) | 3158 |
 | 17:59:10 | [`simplification/squares-grid-classes-cycle.tex`](simplification/squares-grid-classes-cycle.tex) | 3001 |
 | 17:59:30 | [`simplification/squares-grid-classes-full.tex`](simplification/squares-grid-classes-full.tex) | 2337 |
@@ -960,8 +958,6 @@ Each directory identifies the research role. The two retrospective notes concern
 | 18:12:02 | [`simplification/squares-grid-critical-cycle.tex`](simplification/squares-grid-critical-cycle.tex) | 4575 |
 | 18:13:47 | [`verification/315-compact-anchor.tex`](verification/315-compact-anchor.tex) | 4902 |
 | 18:14:43 | [`verification/316-moving-slope.tex`](verification/316-moving-slope.tex) | 4010 |
-| 18:14:57 | [`simplification/squares-grid-critical-joint.tex`](simplification/squares-grid-critical-joint.tex) | 4898 |
-| 18:14:57 | [`simplification/squares-grid-critical-scalar.tex`](simplification/squares-grid-critical-scalar.tex) | 3880 |
 | 18:15:12 | [`lead/ic-plan.tex`](lead/ic-plan.tex) | 1360 |
 | 18:15:12 | [`lead/ic-recurrence.tex`](lead/ic-recurrence.tex) | 6029 |
 | 18:15:15 | [`verification/317-local-slope-graph.tex`](verification/317-local-slope-graph.tex) | 3251 |
@@ -984,7 +980,6 @@ Each directory identifies the research role. The two retrospective notes concern
 | 18:26:45 | [`lead/ic-intro.tex`](lead/ic-intro.tex) | 886 |
 | 18:29:12 | [`simplification/squares-grid-cycle-project.tex`](simplification/squares-grid-cycle-project.tex) | 4785 |
 | 18:29:50 | [`simplification/squares-grid-cycle-ordinary.tex`](simplification/squares-grid-cycle-ordinary.tex) | 5595 |
-| 18:30:20 | [`simplification/README.md`](simplification/README.md) | 77826 |
 | 18:31:16 | [`lead/kb-dimension.tex`](lead/kb-dimension.tex) | 2415 |
 | 18:32:35 | [`verification/324-list-lifts.tex`](verification/324-list-lifts.tex) | 4340 |
 | 18:33:07 | [`verification/325-pair-shapes.tex`](verification/325-pair-shapes.tex) | 4904 |
@@ -994,7 +989,6 @@ Each directory identifies the research role. The two retrospective notes concern
 | 18:34:15 | [`lead/kb-poly.tex`](lead/kb-poly.tex) | 3719 |
 | 18:34:48 | [`simplification/squares-grid-critical-matrix.tex`](simplification/squares-grid-critical-matrix.tex) | 6027 |
 | 18:34:49 | [`lead/kb-example.tex`](lead/kb-example.tex) | 4087 |
-| 18:34:49 | [`lead/kb-small.tex`](lead/kb-small.tex) | 1565 |
 | 18:35:13 | [`simplification/squares-grid-critical-operator.tex`](simplification/squares-grid-critical-operator.tex) | 3615 |
 | 18:35:55 | [`simplification/squares-grid-critical-fourier.tex`](simplification/squares-grid-critical-fourier.tex) | 3849 |
 | 18:36:03 | [`lead/ll-intro.tex`](lead/ll-intro.tex) | 5246 |
@@ -1003,8 +997,28 @@ Each directory identifies the research role. The two retrospective notes concern
 | 18:38:08 | [`lead/kb-sharp.tex`](lead/kb-sharp.tex) | 2793 |
 | 18:38:22 | [`lead/ic-density.tex`](lead/ic-density.tex) | 9635 |
 | 18:38:40 | [`lead/ic-profile.tex`](lead/ic-profile.tex) | 975 |
-| 18:38:41 | [`lead/inverse-colours.py`](lead/inverse-colours.py) | 3343 |
-| 18:39:00 | [`lead/kb-intro.tex`](lead/kb-intro.tex) | 3821 |
 | 18:39:00 | [`lead/kb-lower.tex`](lead/kb-lower.tex) | 1842 |
 | 18:40:31 | [`simplification/squares-grid-critical-projection.tex`](simplification/squares-grid-critical-projection.tex) | 6516 |
+| 18:41:50 | [`simplification/squares-grid-critical-affine.tex`](simplification/squares-grid-critical-affine.tex) | 6212 |
+| 18:42:58 | [`simplification/squares-grid-critical-derivatives.tex`](simplification/squares-grid-critical-derivatives.tex) | 3612 |
+| 18:43:17 | [`verification/329-grid-review.md`](verification/329-grid-review.md) | 6504 |
+| 18:43:26 | [`simplification/squares-grid-critical-residue.tex`](simplification/squares-grid-critical-residue.tex) | 3911 |
+| 18:45:09 | [`lead/kb-endpoint.tex`](lead/kb-endpoint.tex) | 4455 |
+| 18:45:35 | [`simplification/squares-grid-critical-split.tex`](simplification/squares-grid-critical-split.tex) | 6318 |
+| 18:45:55 | [`lead/kb-far.tex`](lead/kb-far.tex) | 5187 |
+| 18:45:59 | [`simplification/README.md`](simplification/README.md) | 80506 |
+| 18:46:05 | [`verification/330-spectral-threshold.tex`](verification/330-spectral-threshold.tex) | 2349 |
+| 18:46:35 | [`lead/kb-intro.tex`](lead/kb-intro.tex) | 3833 |
+| 18:46:35 | [`lead/kb-near.tex`](lead/kb-near.tex) | 3751 |
+| 18:46:35 | [`lead/kb-small.tex`](lead/kb-small.tex) | 1587 |
+| 18:46:44 | [`simplification/squares-grid-classes-sieve.tex`](simplification/squares-grid-classes-sieve.tex) | 5683 |
+| 18:46:44 | [`simplification/squares-grid-critical-joint.tex`](simplification/squares-grid-critical-joint.tex) | 5007 |
+| 18:46:44 | [`simplification/squares-grid-critical-scalar.tex`](simplification/squares-grid-critical-scalar.tex) | 3897 |
+| 18:46:44 | [`simplification/squares-grid-endpoint-bins.tex`](simplification/squares-grid-endpoint-bins.tex) | 4232 |
+| 18:47:11 | [`simplification/squares-grid-critical-sharp.tex`](simplification/squares-grid-critical-sharp.tex) | 3431 |
+| 18:47:43 | [`verification/331-cover-endpoint.md`](verification/331-cover-endpoint.md) | 2817 |
+| 18:48:22 | [`verification/332-grid-critical.md`](verification/332-grid-critical.md) | 3056 |
+| 18:48:35 | [`lead/ic-scaled.tex`](lead/ic-scaled.tex) | 4161 |
+| 18:48:36 | [`lead/inverse-colours.py`](lead/inverse-colours.py) | 3381 |
+| 18:51:47 | [`simplification/squares-haar-intro.tex`](simplification/squares-haar-intro.tex) | 3701 |
 

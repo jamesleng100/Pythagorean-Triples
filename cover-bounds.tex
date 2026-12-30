@@ -37,7 +37,8 @@ supremum of its Pythagorean triple intersections.
 Dependence on $k$ is necessary even at fixed $a=1/3$.
 For the specific cover by the first $k$ positive integers we obtain
 the sharp order $k^{-2}$ at this density. A polynomial lower bound holds at every fixed density above
-one sixth and fails at every fixed positive density below one sixth. The lower bounds here use
+or equal to one sixth and fails at every fixed positive density below
+one sixth. The lower bounds here use
 the companion inverse theorem, a research draft for review.
 The examples are unconditional.
 \end{abstract}
@@ -410,7 +411,322 @@ Lemma~\ref{lem:kbavoid} and the subsequent construction to this
 open sum-free set. This proves the theorem.
 \end{proof}
 
-Together the two results give the transition for existence of
-a polynomial lower bound, apart from the endpoint $a=1/6$.
+The two strict inequalities leave the endpoint $a=1/6$, where
+the smoothing argument of Section 5 loses its positive margin.
+We handle it next.
+\section{The endpoint at one sixth}
+
+\begin{theorem}\label{thm:kbend}
+There are absolute $c>0$, $C<\infty$ such that $J(A)\ge c k^{-C}$
+if $a\ge1/6$ and the first $k$ translates cover.
+\end{theorem}
+
+We prove this by contradiction. Write $k^{-\omega(1)}$ for any
+quantity tending to zero faster than every fixed inverse power of
+$k$. Failure gives a sequence $k\to\infty$ with $J(A)=k^{-\omega(1)}$,
+by the bound for fixed $k$ in Section 2. We may work on ergodic
+components with
+\[
+             a\ge1/6-k^{-\omega(1)},\qquad J(A)=k^{-\omega(1)} .
+\]
+Indeed the average of the componentwise successive lower limits
+is at most the original $J(A)$. Discard components where this
+lower limit exceeds $\sqrt{J(A)}$. The discarded proportion is
+at most $\sqrt{J(A)}$, so a remaining component has the stated
+density up to another negligible error. Use the procedure realizing
+its successive lower limit. By Section 5, $a\to1/6$.
+
+Keep the notation $g_u,f,\gamma,K$ of Section 2, allowing it
+to vary along this sequence. For every bounded number of
+characters $\lambda$ of $K$, possibly varying, and any fixed
+$D>0$, there exists $s$ with
+\begin{equation}\label{eq:kbanti}
+          \gamma(s)=k^{-\omega(1)},\qquad
+          \|\lambda(s)\|_\T\le k^{-D}\quad\text{for all chosen }\lambda .
+\end{equation}
+Indeed the Bohr neighbourhood of radius $k^{-D-2}$ has measure
+bounded below by an inverse power by Section 5. There
+$\sum_j f(j^2t)\ge1$ and the integral of
+$\sum_j f(j^2t)\gamma(j^2t)$ is at most $kJ(A)$. Take $s=j^2t$
+for one of the resulting small values. We may include any prescribed
+additional bounded list throughout.
+
+\subsection{Localization on a single circle}
+
+There is a nonzero character $\chi$ for which, writing
+$I=\{t:1/3<\chi(t)<2/3\}$ modulo one,
+\begin{equation}\label{eq:kboutside}
+           \rho=\int_{K\setminus I}f=o(1).
+\end{equation}
+Here is the argument. Take the smoothing of Section 5 with
+$\delta$ small and fixed. By \eqref{eq:kbanti} we can take a
+shift $s$ making $\|\beta(\cdot+s)-\beta\|_1=o(1)$ and
+$\gamma(s)=o(1)$. Put $G_u=g_u*\beta$ as there. We have
+\begin{equation}\label{eq:kbclip}
+ \int (2G_u(t)-1)_+\,dt\,d\nu(u)
+       \le \gamma(s)+\|\beta(\cdot+s)-\beta\|_1 .
+\end{equation}
+Indeed apply convexity after replacing one $G_u(t)$ by
+$G_u(t+s)$ and use $(x+y-1)_+\le xy$ on $[0,1]^2$.
+Let $\delta$ tend to zero sufficiently slowly along the sequence.
+For $h_u=\min(2G_u,1)$, $h=\int h_u\,d\nu$, it follows that
+\[
+ \int h\to1/3,\qquad
+ \int h(s)h_u(t)h_u(t+s)\,ds\,dt\,d\nu(u)\to0,\qquad
+              \sup_\lambda |\widehat h(\lambda)-2\widehat f(\lambda)|\to0.
+\]
+Use \eqref{eq:kbsm} for the second assertion and the construction
+of the smoothing for the last.
+
+We include the stability step from \nb, Section 43. Put
+$b_u=\int h_u$. The rearrangement inequality in Section 5,
+applied to $h_u,h_u(-\cdot),1-h$, gives for each $u$ the lower
+bound
+\[
+         (b_u-c/2)_+^2-(b_u+c/2-1)_+^2,\qquad c=1-\int h,
+\]
+for the integral of the triple with $u$ fixed. This follows by
+integrating the convolution of two intervals of length $b_u$
+off the centred interval of length $c$. Since $c\to2/3$,
+$(b_u-1/3)_+\to0$ in mean and therefore $b_u\to1/3$ in mean.
+Choose $u$ with $b_u\to1/3$ and triple integral $o(1)$.
+
+On $K\times\T^3$ with auxiliary uniform coordinates $z_i\in[0,1)$
+take
+\[
+   A_1=\{z_1<h_u(t)\},\qquad A_2=\{z_2<h_u(-t)\},\qquad
+   A_3=\{z_3<1-h(t)\}.
+\]
+The convolution of the first two indicators depends only on $t$
+and has integral $o(1)$ off $A_3$. Every fixed positive superlevel
+set has measure at most $2/3+o(1)$. By
+\href{https://arxiv.org/pdf/1711.04337\#page=4}{Tao's inverse
+theorem for Kneser's inequality, Theorem 1.5}, $A_1,A_2$ differ
+in measure by $o(1)$ from two arcs pulled back by a common nonzero
+character. Indeed choose the level supplied for any fixed target
+error, then take the sequence sufficiently far. That character must
+vanish on the three auxiliary circles since at least one of the two
+sets ignores each of them. Thus $h_u$ differs in $L^1$ by $o(1)$
+from an arc of length $1/3$ pulled back by some $\chi$ on $K$.
+Its autocorrelation is uniformly within $o(1)$ of
+$(1/3-\|\chi(t)\|_\T)_+$. Hence $h$ has mass $o(1)$ off $I$,
+by first staying a fixed distance from the boundary. The same
+holds for $f$ by the Fourier estimate above, approximating the
+interval indicator in $L^1(\T)$ by a fixed polynomial to any
+prescribed accuracy and using uniformity of $\chi(t)$.
+
+% 2026-12-30. Fourier growth on an interval of overlap.
+\subsection{Shifts away from the ends of the arc}
+
+Put $\tau=\max(\rho,k^{-6})$. For any interval $B\subset I$
+in the $\chi$ coordinate we have
+\begin{equation}\label{eq:kbbalance}
+           \int_B f=\tfrac12|B|+O(\tau).
+\end{equation}
+In fact for any $s$ from \eqref{eq:kbanti} with $\chi$ included
+and $D\ge10$, we have
+\begin{equation}\label{eq:kblone}
+   \int_I |g_u(x)+g_u(x+s)-1|\,dx\,d\nu(u)\ll\tau .
+\end{equation}
+The positive part is bounded in integral by $\gamma(s)$, and
+the signed integral is at least $2(a-\rho)-|I|-O(k^{-10})$.
+Restrict to $B$ and use the small displacement of its ends to
+get \eqref{eq:kbbalance}.
+
+\begin{lemma}\label{lem:kbfar}
+For $0<L\le1/3$ write
+\[
+ U_L=\{t:L\le1/3-\|\chi(t)\|_\T\le 2L,\quad\gamma(t)\le\tau\}.
+\]
+For all sufficiently large terms of the sequence and all $L\ge C_0\tau$
+with a sufficiently large absolute $C_0$, one has
+\[
+                    |U_L|\ll \tau (\tau/L)^2 .
+\]
+\end{lemma}
+\begin{proof}
+Split by the sign of $\chi(t)$ in $[-1/2,1/2)$, then into
+intervals of width at most $\tau$, using $O(L/\tau)$ cells.
+We show each such piece $U$ has measure at most $\tau(\tau/L)^3$
+when $L/\tau$ is sufficiently large. Otherwise pass to a subsequence
+with $L/\tau\to\infty$ and $|U|>\tau(\tau/L)^3$.
+
+Choose an interval $B\subset I$ of length $L/2$ with $B+t\subset I$
+for every $t\in U$. This is possible since all the shifts have
+the same sign and magnitude at most $1/3-L$. For any such $t$,
+\eqref{eq:kbbalance} on $B$ and $B+t$ shows
+\[
+           \int_B|g_u(x)+g_u(x+t)-1|\,dx\,d\nu(u)\ll\tau ,
+\]
+using again the positive part estimate. Put
+$R_u(x)=(2g_u(x)-1)\one_B(x)$ and integrate squared norms over
+both $x$ and $u$. Then
+\begin{equation}\label{eq:kbfarener}
+ \|R\|_2^2=|B|+O(\tau),\qquad
+     \|R(\cdot+t-t_0)-R\|_2^2\ll\tau\quad(t,t_0\in U).
+\end{equation}
+For the first assertion integrate $g_u(1-g_u)$ on $B$, bounding
+it by $g_u(x)g_u(x+t)+|1-g_u(x)-g_u(x+t)|$. For the second, on
+the overlap of $B$ and $B-t+t_0$ compare both values to
+$1-2g_u(x+t)$. The discarded symmetric difference has size
+$O(\tau)$, and all terms are bounded.
+
+Write $w_\lambda=\int|\widehat R_u(\lambda)|^2\,d\nu(u)$.
+Two consequences of \eqref{eq:kblone} will be important.
+First $w_\lambda\ll \tau L$ for every $\lambda$. Indeed take
+$s$ in \eqref{eq:kbanti} for $\chi,\lambda$ with $D=10$.
+Then $\|R(\cdot+s)+R\|_1\ll\tau$, including the cost at the
+ends of $B$. The $L^1(d\nu)$ norm of $\widehat R_u(\lambda)$
+is $O(\tau)$ since $|1+e(\lambda(s))|\ge1$, and its pointwise
+bound is $|B|$. Second, if $P$ is any arithmetic progression
+in the dual of bounded rank and size at most $k^{O(1)}$, then
+\begin{equation}\label{eq:kbprogression}
+                    \sum_{\lambda\in P}w_\lambda\ll\tau .
+\end{equation}
+Here $P$ has the form $\lambda_0+\sum_i[0,N_i]\lambda_i$
+with integer coefficients in the indicated intervals.
+Every $N_i$ with nonzero step is at most $|P|$ by torsion-freeness.
+Align $\chi$, the origin $\lambda_0$ and all steps in
+\eqref{eq:kbanti} with $D$ sufficiently large. Now
+$|1+e(\lambda(s))|\ge1$ for every $\lambda\in P$.
+Use Parseval on $R(\cdot+s)+R$ whose squared norm is $O(\tau)$.
+
+
+Fix $t_0\in U$. By averaging \eqref{eq:kbfarener} over $U$ and
+using Parseval there is a set $S$ of frequencies of total weight
+$\gg L$ such that
+\[
+     \left(\frac1{|U|}\int_U |1-e(\lambda(t-t_0))|^2\,dt\right)^{1/2}
+                            \ll(\tau/L)^{1/2}\qquad(\lambda\in S).
+\]
+By the individual weight bound $|S|\gg1/\tau$. For every
+$1\le h\le c\sqrt{L/\tau}$ with $c$ a sufficiently small absolute
+constant, the corresponding norm for any sum of $h$ elements of
+$S$ is at most $1/2$ by the triangle inequality. Hence every such
+sum gives a Fourier coefficient of $\one_U$ of modulus at least
+$|U|/2$. In particular $S$ is finite and
+\[
+       |hS|\le4/|U|\le(4/\tau)(L/\tau)^3.
+\]
+Among powers of two in this range there is an $h$ with
+$|2hS|\le 2^{10}|hS|$ for all large terms. Otherwise iteration
+would exceed the displayed bound since $|S|\gg1/\tau$.
+By the \href{https://arxiv.org/pdf/math/0505198\#page=2}{Green--Ruzsa
+theorem, Theorem 1.1}, $hS$ is contained in a progression of
+bounded rank of size $O(|hS|)$, the finite subgroup being trivial
+in a torsion-free group. This size is polynomial in $k$ by
+$\tau\ge k^{-6}$. A translate contains $S$, contradicting
+\eqref{eq:kbprogression} since $L/\tau\to\infty$.
+\end{proof}
+
+Fix a small absolute $\eta>0$, say $10^{-4}$. Summing the lemma
+over dyadic $L$ and using
+$\int_{\gamma>\tau}f\le J(A)/\tau$, take a fixed $C\ge C_0$ so large
+that
+\begin{equation}\label{eq:kbtail}
+  \int_{\{\|\chi(t)\|_\T\le1/3-C\tau\}}f(t)\,dt\le\eta\tau
+\end{equation}
+eventually. Furthermore $\tau=\rho$ eventually. Indeed,
+$\{s:\|\chi(s)\|_\T\le1/(12k^2)\}$ has measure $1/(6k^2)$.
+By the cover and $kJ(A)=k^{-\omega(1)}$, at almost all of
+these points up to an error of measure $k^{-\omega(1)}$, some
+$j\le k$ satisfies $\gamma(j^2s)\le\tau$. Each $j^2s$ then lies
+in $U_{1/6}$. Since multiplication by $j^2$ preserves measure,
+$|U_{1/6}|\gg k^{-3}$. The lemma gives $\tau\gg k^{-1}$,
+excluding the cutoff $k^{-6}$.
+
+% 2026-12-30. Smoothing at the scale of the exterior mass.
+\subsection{Shifts near the ends of the arc}
+
+By \eqref{eq:kbtail} and $f\le1$, the two regions
+\[
+      \rho/8\le b=1/3-\|\chi(s)\|_\T\le C\rho
+\]
+together have $f$-mass at least $\rho/2$. Take one side $E$ of
+mass at least $\rho/4$, reversing $\chi$ if necessary so that
+$\chi(s)=1/3-b$ there. Put $F_0=f\one_E$. We smooth only the
+two other inputs. The following details ensure that the number
+of character restrictions in \eqref{eq:kbanti} stays bounded.
+
+Fix $\delta>0$ sufficiently small depending on $C$.
+The frequencies with $|\widehat F_0(\lambda)|\ge\delta\rho$
+are contained in a bounded number (depending only on $C,\delta$)
+of strings
+\begin{equation}\label{eq:kbstrings}
+       \lambda_i+n\chi,\qquad |n|\le 2N,\qquad
+                 N=\lfloor\delta/(20C\rho)\rfloor.
+\end{equation}
+Indeed for $|n|\le N$ the value of $e(n\chi)$ on $E$
+differs from a constant of modulus one by at most $\delta/2$.
+Since $\int F_0\le\rho$, each large coefficient gives at
+least $2N+1$ coefficients of magnitude at least $\delta\rho/2$.
+Choose a maximal disjoint family of these shorter strings.
+Their number is bounded by Parseval since $\|F_0\|_2^2\le\rho$,
+and their doubles give \eqref{eq:kbstrings}.
+
+Take the normalized kernel $\beta$ of Section 5, now defined
+by the positive part of
+\[
+ 1-\max\left(\frac{\|\chi(s)\|_\T}{\delta\rho},
+                       \max_i\frac{\|\lambda_i(s)\|_\T}{\delta}\right).
+\]
+Its normalizing multiplier is $O_{C,\delta}(1/\rho)$ by the
+same partition argument with different interval lengths.
+On the strings \eqref{eq:kbstrings} its Fourier transform is
+$1+O(\delta)$ with an absolute constant. Off the strings
+$|\widehat F_0|<\delta\rho$. Thus
+\[
+        \sup_\lambda |\widehat F_0(\lambda)|
+                 (1-|\widehat\beta(\lambda)|^2)\ll\delta\rho .
+\]
+Moreover by \eqref{eq:kbanti} on the displayed characters
+with $D=10$ there is a shift $s_0$ with
+$\gamma(s_0)=k^{-\omega(1)}$ and
+$\|\beta(\cdot+s_0)-\beta\|_1\ll_{C,\delta} k^{-10}/\rho^2
+=o(\rho)$. Put $G_u=g_u*\beta$ and $H_u=\min(G_u,1/2)$.
+Equation~\eqref{eq:kbclip} implies
+\begin{equation}\label{eq:kbhmass}
+          \int H_u(t)\,dt\,d\nu(u)\ge 1/6-o(\rho).
+\end{equation}
+
+Set $R=2C\rho$. By \eqref{eq:kbtail} and the support of
+$\beta$, the mass in \eqref{eq:kbhmass} outside the arc enlarged
+by $R$ at each end is at most $\eta\rho$. Fix $s\in E$.
+Let $B_+$ be the strip
+$\chi(t)\in1/3+[-R,b+R]$. Then $B_-=B_++s$ is the strip
+$\chi(t)\in2/3+[-b-R,R]$. For large terms they are disjoint.
+The part of the enlarged arc between these strips has length
+$1/3-2(b+R)$. As $H_u\le1/2$,
+\[
+      \int_{B_+\cup B_-} H_u(t)\,dt\,d\nu(u)
+                         \ge b+R-\eta\rho-o(\rho).
+\]
+Using $xy\ge(x+y)/2-1/4$ on $[0,1/2]^2$ gives
+\begin{equation}\label{eq:kbstrip}
+   \int_{B_+} H_u(t)H_u(t+s)\,dt\,d\nu(u)
+          \ge \frac{b+R-\eta\rho}2-\frac{b+2R}4-o(\rho)
+          \ge \rho/40 .
+\end{equation}
+
+
+Finally let $g_u^+,g_u^-$ be $g_u$ restricted respectively
+to the strips of radius $4R$ about $1/3,2/3$ in the $\chi$
+coordinate. On the two strips in \eqref{eq:kbstrip} their
+respective convolutions with $\beta$ agree with $G_u$.
+Consequently
+\[
+ \int F_0(s)(g_u^+*\beta)(t)(g_u^-*\beta)(t+s)
+                    \,ds\,dt\,d\nu(u)\ge \rho^2/160 .
+\]
+Removing both smoothings costs at most
+\[
+      O(\delta\rho)\int\|g_u^+\|_2\|g_u^-\|_2\,d\nu(u)
+                              \ll C\delta\rho^2
+\]
+by the Fourier bound and Cauchy--Schwarz, with absolute implied
+constants. Without the smoothings the integral is at most $J(A)$
+by nonnegativity. Choose $\delta$ small in terms of $C$.
+This contradicts $J(A)=k^{-\omega(1)}$ since $\rho\gg k^{-1}$,
+proving Theorem~\ref{thm:kbend}.
 
 \end{document}

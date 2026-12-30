@@ -5549,6 +5549,163 @@ as in Section~\ref{sec:setbounds}, and convexity
 of $a^{k+1}$.
 \end{proof}
 
+% Verification worker, 2026-12-30 18:45 UTC.
+% For insertion after the profile identity in inverse-colours.tex.
+\subsection{A spectral threshold from the profile identity}
+
+For a measurable set of measure $a>0$ in any system,
+\begin{equation}\label{eq:specsharp}
+          J(A)\ \ge\ \frac{3}{32a}\big(2a^2-s(A)\big)_+^2.
+\end{equation}
+In particular every obstruction to a positive lower limit in the ordinary
+triangle requires absolutely continuous spectral mass at least $2a^2$.
+
+First suppose the system ergodic. Use the profile identity
+$J(A)=\int f(s)g_u(t)g_u(t+s)\,ds\,dt\,d\nu(u)$ and write
+$b_u=\int g_u$, $B=\int b_u^2\,d\nu$ and $\sigma=s(A)$. We have
+\[
+ \int f^2\le a^2+\sigma,\qquad
+ \int\|g_u\|_2^2\,d\nu(u)\le B+\sigma .
+\]
+Indeed, the nonconstant angular modes in these projections have
+absolutely continuous spectrum. Each fixed nonzero frequency with
+a bounded coefficient in $u$ has zero autocorrelation except at
+the identity, by the square action and independence of the two
+coordinates. Now take closed linear spans.
+
+Assume $\sigma<2a^2$ and put $x=2-\sigma/a^2$,
+$y_u=3-\|g_u\|_2^2/b_u^2$ when $b_u>0$. For $c>0$ use
+\[
+   \Phi_c(t)=1-(1-t/(3c))_+^2,\qquad
+   2t/(3c)-t^2/(9c^2)\le\Phi_c(t)\le 2t/(3c)
+                  \qquad(t\ge0).
+\]
+Replace the three profiles by $\Phi_a(f)$ and two copies of
+$\Phi_{b_u}(g_u)$ on components with $b_u>0$. Their means are at
+least $1/3+x/9$ and $(1/3+y_u/9)_+$, respectively.
+Both lower bounds are at most $2/3$. By the rearrangement formula
+in Section~\ref{sec:setbounds}, their triple integral at fixed $u$
+is therefore at least $(x+2y_u)_+^2/324$. Indeed $R$ is increasing
+in each argument and the subtracted square is zero at these lower
+bounds. It follows that
+\[
+ \begin{split}
+  J(A)&\ge\frac{a}{96}\int_{b_u>0} b_u^2(x+2y_u)_+^2\,d\nu(u)\\
+      &\ge\frac{aB}{96}\big(x+4-2\sigma/B\big)_+^2
+       \ge\frac{3a^3x^2}{32},
+ \end{split}
+\]
+by weighted Jensen, $\int_{b_u>0} b_u^2y_u\,d\nu\ge2B-\sigma$
+and $B\ge a^2$.
+
+On general systems use the component argument in
+Section~\ref{sec:setbounds}. If the densities and spectral masses
+on the components are $a_i,\sigma_i$, Cauchy--Schwarz gives
+\[
+ \int_{a_i>0}\frac{(2a_i^2-\sigma_i)_+^2}{a_i}\,di
+    \ge\frac1a\left(\int (2a_i^2-\sigma_i)_+\,di\right)^2
+    \ge\frac{(2a^2-\sigma)_+^2}{a} .
+\]
+This proves \eqref{eq:specsharp}.
+
+\section{A rational scaling of one leg}\label{sec:scaled}
+
+For $d\in\mathbb Q_{>0}$ consider
+\begin{equation}\label{eq:scaled}
+                  x^2+d^2 y^2=z^2.
+\end{equation}
+Write $J_d(A)$ for the weighted intersection probability at
+$(x,y,z)=(P_2,P_1/d,P_3)$, and $M_d(A)$ for the supremum
+of the intersection over distinct positive integer solutions.
+Then $M_d(A)\ge J_d(A)$ since a common dilation clears
+denominators without changing the probability and coincidences
+are confined to finitely many slopes.
+
+\begin{theorem}\label{thm:scaled}
+For every $d$ the equation \eqref{eq:scaled} is partition regular.
+For any multiplicative action and $a=\mu(A)>0$,
+\[
+ J_d(A)\ \ge\ (3a-1)_+^2/4,\qquad
+ J_d(A)\ \ge\ a^{k+1}/k
+        \quad\text{if $k$ translates of $A$ cover}.
+\]
+If $1_A$ has singular spectrum then $J_d(A)\ge a^3$ for every
+$d$. Without any cover or spectral assumption, for $0\le c<1$,
+\begin{equation}\label{eq:scaledexceptions}
+       \#\{d\in\mathbb Q_{>0}:M_d(A)\le c a^3\}
+                              \le \frac{1-a}{(1-c)^2a^3}.
+\end{equation}
+In particular outside finitely many rational $d$ the intersection
+can be made greater than $a^3-\epsilon$ for any prescribed
+$\epsilon>0$.
+\end{theorem}
+\begin{proof}
+First let the action be ergodic and use Theorem~\ref{thm:commonformula}.
+On its extension put $f(s)=\mathbb E(1_A\mid s)$,
+$g_u(t)=\mathbb E(1_A\mid u,t)$ and
+$\gamma(s)=\int g_u(t)g_u(t+s)\,dt\,d\nu(u)$. Then
+\begin{equation}\label{eq:dprofile}
+                    J_d(A)=\int f(d^{-2}s)\gamma(s)\,ds .
+\end{equation}
+Indeed the factor $s$ transforms by square dilation. Since
+$d^{-2}$ acts by a Haar automorphism, the rearrangement and
+Jensen argument of Section~\ref{sec:setbounds} applies with the
+same means. For a family $A_i$ covering the space, all of
+positive measure, the functions $f_i(d^{-2}s)$ still sum to at
+least one. Integrate against the product of the normalized
+autocorrelations $\gamma_i(s)/\mu(A_i)$ as in
+Corollary~\ref{cor:shortcover}. This gives
+\[
+               \sum_i J_d(A_i)/\mu(A_i)\ge\prod_i\mu(A_i).
+\]
+In particular $k$ translates give $J_d(A)\ge a^{k+1}/k$.
+For finite colourings discard null classes. Some colour has
+positive weighted probability, so the ordinary lower limit for
+the monochromatic probability is positive by the subsequence
+argument of Section~\ref{sec:conclusion}. The same compactness
+argument there gives the integer conclusion. If $1_A$ has singular
+spectrum then $f=a$, since nontrivial characters of $s$ have
+orthogonal translates at distinct rational times. Thus
+$J_d(A)=a\widehat\gamma(0)\ge a^3$. The general-system statements
+so far follow by the component argument of
+Section~\ref{sec:setbounds} and convexity.
+
+For the last assertion use the same weighted procedure for
+every $d$. Each nonzero frequency $\lambda$ gives distinct
+frequencies $d^2\lambda$ as $d$ varies. By the triangle inequality
+in $\ell^2(\mathbb Q_{>0})$, Parseval and nonnegativity of the
+Fourier coefficients of $\gamma$,
+\[
+ \begin{split}
+  \left(\sum_d |J_d(A)-a\widehat\gamma(0)|^2\right)^{1/2}
+    &\le\sum_{\lambda\ne0}\widehat\gamma(\lambda)
+          \left(\sum_d|\widehat f(d^2\lambda)|^2\right)^{1/2}\\
+    &\le (a-a^2)\sqrt{a-a^2}.
+ \end{split}
+\]
+We used $\gamma(0)\le a$ and $\widehat\gamma(0)\ge a^2$.
+
+For general systems take any finite nonempty set of $m$ possible
+exceptions. On components of density $b$ the mean over this
+finite set has successive lower limit at least
+$b^3-(b(1-b))^{3/2}/\sqrt m$ by the preceding estimate.
+Indeed it holds for every choice of common successive limits.
+Apply Fatou as in Section~\ref{sec:setbounds}. With
+$B=\int b^3\ge a^3$, the mean of the $m$ suprema is at least
+\[
+         B-m^{-1/2}\int (b(1-b))^{3/2}
+                  \ge B-\sqrt{B(1-a)/m}.
+\]
+If all are at most $ca^3$, then $(1-c)B\le\sqrt{B(1-a)/m}$,
+proving \eqref{eq:scaledexceptions}.
+\end{proof}
+
+This covers the Rado triples with $a=c$ and $b/a$ a rational
+square, or $b=c$ and $a/b$ a rational square, in the notation
+of~\cite{FM}. The argument does not cover all Rado triples.
+In particular the equation $x^2+y^2=2z^2$ has no coefficient
+equal to the one on the right.
+
 \addcontentsline{toc}{section}{References}
 \begin{thebibliography}{99}
 

@@ -1,0 +1,94 @@
+% 2026-12-30. Smoothing at the scale of the exterior mass.
+\subsection{Shifts near the ends of the arc}
+
+By \eqref{eq:kbtail} and $f\le1$, the two regions
+\[
+      \rho/8\le b=1/3-\|\chi(s)\|_\T\le C\rho
+\]
+together have $f$-mass at least $\rho/2$. Take one side $E$ of
+mass at least $\rho/4$, reversing $\chi$ if necessary so that
+$\chi(s)=1/3-b$ there. Put $F_0=f\one_E$. We smooth only the
+two other inputs. The following details ensure that the number
+of character restrictions in \eqref{eq:kbanti} stays bounded.
+
+Fix $\delta>0$ sufficiently small depending on $C$.
+The frequencies with $|\widehat F_0(\lambda)|\ge\delta\rho$
+are contained in a bounded number (depending only on $C,\delta$)
+of strings
+\begin{equation}\label{eq:kbstrings}
+       \lambda_i+n\chi,\qquad |n|\le 2N,\qquad
+                 N=\lfloor\delta/(20C\rho)\rfloor.
+\end{equation}
+Indeed for $|n|\le N$ the value of $e(n\chi)$ on $E$
+differs from a constant of modulus one by at most $\delta/2$.
+Since $\int F_0\le\rho$, each large coefficient gives at
+least $2N+1$ coefficients of magnitude at least $\delta\rho/2$.
+Choose a maximal disjoint family of these shorter strings.
+Their number is bounded by Parseval since $\|F_0\|_2^2\le\rho$,
+and their doubles give \eqref{eq:kbstrings}.
+
+Take the normalized kernel $\beta$ of Section 5, now defined
+by the positive part of
+\[
+ 1-\max\left(\frac{\|\chi(s)\|_\T}{\delta\rho},
+                       \max_i\frac{\|\lambda_i(s)\|_\T}{\delta}\right).
+\]
+Its normalizing multiplier is $O_{C,\delta}(1/\rho)$ by the
+same partition argument with different interval lengths.
+On the strings \eqref{eq:kbstrings} its Fourier transform is
+$1+O(\delta)$ with an absolute constant. Off the strings
+$|\widehat F_0|<\delta\rho$. Thus
+\[
+        \sup_\lambda |\widehat F_0(\lambda)|
+                 (1-|\widehat\beta(\lambda)|^2)\ll\delta\rho .
+\]
+Moreover by \eqref{eq:kbanti} on the displayed characters
+with $D=10$ there is a shift $s_0$ with
+$\gamma(s_0)=k^{-\omega(1)}$ and
+$\|\beta(\cdot+s_0)-\beta\|_1\ll_{C,\delta} k^{-10}/\rho^2
+=o(\rho)$. Put $G_u=g_u*\beta$ and $H_u=\min(G_u,1/2)$.
+Equation~\eqref{eq:kbclip} implies
+\begin{equation}\label{eq:kbhmass}
+          \int H_u(t)\,dt\,d\nu(u)\ge 1/6-o(\rho).
+\end{equation}
+
+Set $R=2C\rho$. By \eqref{eq:kbtail} and the support of
+$\beta$, the mass in \eqref{eq:kbhmass} outside the arc enlarged
+by $R$ at each end is at most $\eta\rho$. Fix $s\in E$.
+Let $B_+$ be the strip
+$\chi(t)\in1/3+[-R,b+R]$. Then $B_-=B_++s$ is the strip
+$\chi(t)\in2/3+[-b-R,R]$. For large terms they are disjoint.
+The part of the enlarged arc between these strips has length
+$1/3-2(b+R)$. As $H_u\le1/2$,
+\[
+      \int_{B_+\cup B_-} H_u(t)\,dt\,d\nu(u)
+                         \ge b+R-\eta\rho-o(\rho).
+\]
+Using $xy\ge(x+y)/2-1/4$ on $[0,1/2]^2$ gives
+\begin{equation}\label{eq:kbstrip}
+   \int_{B_+} H_u(t)H_u(t+s)\,dt\,d\nu(u)
+          \ge \frac{b+R-\eta\rho}2-\frac{b+2R}4-o(\rho)
+          \ge \rho/40 .
+\end{equation}
+
+
+Finally let $g_u^+,g_u^-$ be $g_u$ restricted respectively
+to the strips of radius $4R$ about $1/3,2/3$ in the $\chi$
+coordinate. On the two strips in \eqref{eq:kbstrip} their
+respective convolutions with $\beta$ agree with $G_u$.
+Consequently
+\[
+ \int F_0(s)(g_u^+*\beta)(t)(g_u^-*\beta)(t+s)
+                    \,ds\,dt\,d\nu(u)\ge \rho^2/160 .
+\]
+Removing both smoothings costs at most
+\[
+      O(\delta\rho)\int\|g_u^+\|_2\|g_u^-\|_2\,d\nu(u)
+                              \ll C\delta\rho^2
+\]
+by the Fourier bound and Cauchy--Schwarz, with absolute implied
+constants. Without the smoothings the integral is at most $J(A)$
+by nonnegativity. Choose $\delta$ small in terms of $C$.
+This contradicts $J(A)=k^{-\omega(1)}$ since $\rho\gg k^{-1}$,
+proving Theorem~\ref{thm:kbend}.
+

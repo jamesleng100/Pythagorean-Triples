@@ -51,7 +51,7 @@ t = t[:t.index('Here is a direct way')] + piece('profile') + '\n' + t[t.index('C
 t += '\n' + worker(325) + '\n' + worker(326) + '\n\\end{proof}\n\n' + worker(327)
 t = t.replace(r'\subsection{The shape of two finite sets}',r'\par\smallskip\noindent\emph{The shape of two finite sets.}')
 t = t.replace(r'\subsection{The resulting formula}',r'\par\smallskip\noindent\emph{The resulting formula.}')
-edit(r'\addcontentsline{toc}{section}{References}',piece('density')+'\n'+t+'\n'+r'\addcontentsline{toc}{section}{References}')
+edit(r'\addcontentsline{toc}{section}{References}',piece('density')+'\n'+t+'\n'+worker(330)+'\n'+piece('scaled')+'\n'+r'\addcontentsline{toc}{section}{References}')
 edit(r'\bibitem{EP}',r"""\bibitem{Earlier} OpenAI Codex,
 \href{https://github.com/jamesleng100/Pythagorean-Triples/blob/01969fe437a8b61303c80d0747ca5992c2872f59/finite-colours.pdf}{Partition regularity of Pythagorean triples},
 earlier research draft, December 2026. See also the version

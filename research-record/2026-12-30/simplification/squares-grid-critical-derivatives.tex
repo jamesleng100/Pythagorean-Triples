@@ -1,0 +1,98 @@
+% Simplification worker, 2026-12-30 18:42 UTC.
+\section{Determining the mixed derivatives}
+
+We now assume $\ell\ge3$. At the end of the
+calculation only a rational residue character with
+denominator dividing a bounded multiple of $R^3$
+will be needed in addition to the individual
+coordinate terms.
+
+\begin{lemma}\label{lem:gridderivatives}
+Use the independent block laws of Section 33.
+For $T_i=t/p_i$ let
+\[
+                P(\mathbf p)=G t+\sum_i H_i T_i,
+\]
+where $G,H_i$ are real constants. Suppose for
+arbitrary real single-variable functions $z_i$,
+\begin{equation}\label{eq:gridderivativeinput}
+             \left\|P(\mathbf p)+\sum_i z_i(p_i)\right\|_{\T}
+                                \ll1/R
+\end{equation}
+on a fixed positive probability of tuples.
+Then for a bounded positive integer $L$ and
+integers $g,h_i$ one has
+\begin{equation}\label{eq:gridderivativeout}
+  G=\frac{g}{LR^3}+O(1/M),\qquad
+  H_i=\frac{h_i}{LR^3}+O(P_i/M).
+\end{equation}
+Moreover there is $a_*\bmod R$ such that
+\begin{equation}\label{eq:gridderivativecompat}
+            h_i\equiv c_i a_*,\qquad
+            g\equiv-(\ell-2)a_*\pmod R .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Draw two independent copies of each prime.
+With probability bounded below every one of the
+$2^\ell$ choices of one copy per position is
+successful, by iterated Cauchy--Schwarz.
+Fix one tuple $\mathbf p$ as base, retaining a
+fixed positive probability for the second copies
+$\mathbf p'$. For $J\subseteq[\ell]$ of size $j\ge2$,
+write $P_J=\prod_{i\in J}P_i$ and
+\[
+         C_J=\left(G+\sum_{i\notin J}H_i/p_i\right)
+                                     \prod_{i\notin J} p_i.
+\]
+Taking the alternating sum over the corresponding
+face of the cube eliminates all the single-variable
+functions. Thus
+\[
+        \left\| C_J\prod_{i\in J}(p'_i-p_i)\right\|_{\T}
+                                      \ll1/R
+\]
+on a fixed positive probability of the second
+copies. By successive use of
+\eqref{eq:gridcriticalrec} in the progression indices
+of $p'_i$, there is a bounded positive integer $L$
+such that
+\begin{equation}\label{eq:gridderivativeface}
+             \|L R^j C_J\|_{\T}\ll R^{j-1}/P_J
+                              \qquad (|J|\ge2).
+\end{equation}
+Indeed applying the linear estimate at one position
+costs a bounded multiplier and divides the tolerance
+by the corresponding $P_i/R$. Retain positive
+conditional probability at each step and pigeonhole
+each multiplier. Use a common multiple at the end.
+
+For $J=[\ell]$ choose a nearest integer $g'$ to
+$LR^\ell G$. The error after division is $O(1/M)$.
+For $J=[\ell]\setminus\{i\}$ the same argument gives
+$H_i=h'_i/(LR^\ell)+O(P_i/M)$ with $h'_i$ integral,
+using the approximation for $G$ and the fact that
+$p_i$ is integral. Substitute these approximations
+throughout \eqref{eq:gridderivativeface}. The new
+errors are of the same size there. The rational
+expressions have denominators dividing $R^{\ell-j}$,
+and $R^{\ell-1}/P_J=o(1)$. Thus all the congruences
+\[
+           g'+\sum_{i\notin J} h'_i p_i^{-1}
+                                       \equiv0\bmod R^{\ell-j}
+\]
+are exact, since the base primes are units modulo $R$.
+
+For each $i$ choose two other indices $k,l$.
+Subtracting the congruences for $\{k,l\}$ and
+$\{i,k,l\}$ gives $R^{\ell-3}\mid h'_i$.
+A pair congruence gives the same divisibility for
+$g'$. Dividing all numerators by $R^{\ell-3}$
+proves \eqref{eq:gridderivativeout}. The remaining
+pair congruences say that $\sum_{i\notin J}h_i/c_i$
+is independent of the pair $J$ modulo $R$ and
+equals $-g$. Taking differences proves
+\eqref{eq:gridderivativecompat}.
+\end{proof}
+

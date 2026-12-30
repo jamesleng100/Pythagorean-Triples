@@ -1,0 +1,162 @@
+% Simplification worker, 2026-12-30 18:41 UTC.
+\section{An affine law at one position}
+
+We first isolate a single prime from its entire
+complementary product. The latter must still be
+allowed to range over different lists of blocks.
+This is what permits the sharp error below.
+
+\begin{lemma}\label{lem:gridoneaffine}
+Let $p=b+Ru$ and $q=c+Rv$ be independent in
+blocks of size $P,S$ as in Lemma~\ref{lem:gridrough},
+with the same scale and modulus hypotheses as there.
+Neither ordering of $P,S$ is required. Suppose
+$x_p,y_q\in\T$ and that on a set of pairs of
+probability at least $\delta>0$,
+\begin{equation}\label{eq:gridoneaffine}
+                        \|q x_p+p y_q\|_{\T}\le C/R .
+\end{equation}
+Then on a subset of those pairs of probability
+bounded below,
+\[
+            x_p=A p+B+\frac{j_p}{dR}+O(1/(RS))\pmod1
+\]
+for some reals $A,B$, a bounded positive integer
+$d$ and arbitrary integers $j_p$. The bounds depend
+only on $\delta$ and the fixed constants.
+\end{lemma}
+
+\begin{proof}
+Repeat the reference selection in Section 24 with
+the given set of good pairs, row lengths $T_P=P/R$
+and column lengths $T_S=S/R$. Use $\log(PS)$ for
+the logarithmic parameter of Section 24.
+We need two independent pairs of nearby reference
+columns, with positive differences $d_1,d_2$ at
+most $D_0$ and with $\gcd(d_1,d_2)$ bounded.
+Both pairs should satisfy properties 2 and 3 there,
+with $T_S$ in place of $T$. Use the same two
+well-separated reference rows throughout. Retain
+only rows having a positive fraction of all columns
+as good neighbours, by taking the common good column
+set in that argument of probability bounded below.
+
+Here are details of the modification. For each
+eligible row triple the two ordered nearby pairs
+have joint probability $\gg(D_0/T_S)^2$ before
+the gcd and growth restrictions. Failure of the
+growth restrictions for one pair costs
+$o(D_0/T_S)$ and the other pair costs
+$O(D_0/T_S)$ by \eqref{eq:gridpaird}. The joint
+probability with $\gcd(d_1,d_2)>K$ is at most
+\[
+    O\left((D_0/T_S)^2
+           \sum_{k>K}\frac1{k^2}
+                  \prod_{l\mid k,\ l\ {\rm prime}}(1+C_1/l)^2\right),
+\]
+by the sum of \eqref{eq:gridpaird} over multiples
+of $k$. Thus large fixed $K$ suffices.
+Fix both pairs and the two reference rows retaining
+a set of rows of probability bounded below, by the
+same upper bound on the pair mass.
+
+Subtracting \eqref{eq:gridoneaffine} at two common
+good columns gives
+\[
+       (v-v_0)R x_p=A_v(u)+O(1/R)\pmod1
+\]
+with $A_v$ affine, since the second term of the
+difference is $p(y_q-y_{q_0})$. Thus all interpolation
+steps of Section 24 apply to $R x_p$ for each
+reference pair, with $T_P$ used for row lengths
+and $T_S$ for the radii up to the last step.
+The bounds on discarded rows are summable for both
+pairs together. We obtain, for the same retained
+rows,
+\begin{equation}\label{eq:gridtwoaffine}
+       d_i R x_p=L_i(u)+E_{i,u}\pmod1,\qquad
+            |E_{i,u}|\ll d_i/S,\qquad i=1,2 ,
+\end{equation}
+with real affine $L_i$.
+
+The affine function $d_2 L_1-d_1 L_2$ is within
+$O(d_1d_2/S)$ of an integer on the retained rows.
+By
+\eqref{eq:gridcriticalrec} a bounded positive
+integer $l$ times that function equals an affine
+polynomial with integer coefficients plus a real
+affine polynomial bounded by $O(d_1d_2/S)$ on
+the entire row interval. Subtract the latter
+polynomial divided by $l d_2$ from $L_1$.
+The error bound in \eqref{eq:gridtwoaffine} is
+preserved. We now have
+$l(d_2 E_{1,u}-d_1 E_{2,u})\in\Z$ and this quantity
+is $o(1)$, hence zero. With $g=\gcd(d_1,d_2)$
+choose integers $a_1,a_2$ with $a_1d_1+a_2d_2=g$. Combining
+the two identities gives an affine approximation
+modulo one for $g R x_p$ with error $O(g/S)$,
+since $E_{1,u}/d_1=E_{2,u}/d_2$. This avoids any
+loss from the B\'ezout coefficients. Rewriting
+the affine function in $p$ gives the conclusion,
+and keeping all initially good columns of each
+retained row leaves positive pair probability.
+\end{proof}
+
+
+\begin{lemma}\label{lem:gridblockaffine}
+In Corollary~\ref{cor:gridproductprojection} assume
+that a set of tuples of fixed positive mass satisfies
+\eqref{eq:gridproductphase}. There is a subset of
+mass bounded below on which, simultaneously for all
+positions,
+\begin{equation}\label{eq:gridblockaffine}
+ p_i\alpha_{i,p_i}=
+       A_{i,D(p_i)}p_i+B_{i,D(p_i)}
+             +\frac{j_{i,p_i}}{dR}
+                  +O(P_i/M)\pmod1 .
+\end{equation}
+The indicated parameters depend only on the single
+prime or its own block, and $d$ is bounded.
+\end{lemma}
+
+\begin{proof}
+We can first retain a fixed positive mass of tuples
+whose individual weights are bounded below by a
+fixed positive multiple of $\varphi(R)(\log N)/X$,
+by the total weight bound in Section 32 applied at
+full weights. Process the positions one by one.
+At position $i$ use the two blocks of $p=p_i$
+and $q=t/p$ from Section 32, including a fixed
+ordering of the factors of $q$. There are
+$O(\varphi(R)\log N)$ such choices. In the
+notation of \eqref{eq:gridoneaffine}, take
+\[
+       x_p=p\alpha_{i,p},\qquad
+       y_q=q\left(\gamma+\sum_{j\ne i}\alpha_{j,p_j}\right).
+\]
+The quantity $y_q$ is indeed determined by $q$ in
+the selected blocks, because the whole list of
+blocks is then known.
+
+Discard choices carrying less than a sufficiently
+small fixed multiple of $1/(\varphi(R)\log N)$
+in the current set. For each block of $p$ retain
+one of the boundedly many remaining choices for
+$q$ and its ordering with largest surviving mass.
+The retained tuples still have mass bounded below.
+Within each such choice use the normalized measures
+of Section 32. They satisfy the required point-mass
+bounds because the retained mass gives a lower
+bound for both unnormalized measures. The good
+set has positive probability and the weights on
+it are comparable, after scaling, to the product
+weights. Thus Lemma~\ref{lem:gridoneaffine} gives
+\eqref{eq:gridblockaffine} on a subset of mass
+bounded below, after summing over these choices.
+The parameters are indexed only by the block of
+$p$ as required, and one may take the least common
+multiple of all bounded denominators. Repeat for
+the other positions retaining the parameters from
+the preceding steps. The number of steps is fixed.
+\end{proof}
+\end{document}

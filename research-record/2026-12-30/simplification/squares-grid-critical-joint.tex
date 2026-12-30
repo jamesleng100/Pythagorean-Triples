@@ -43,30 +43,32 @@ The summand over all frequencies is at most one
 by Parseval and Jensen. On averaging $m$, replace
 its law modulo $r$ by uniform at cost $o(1)$.
 Writing $w=x'-x$ for the difference of two
-independent copies, the resulting expression equals
+independent copies, put $d'=psh$, $e'=pw$ and
+$G_{b,t}(a)=W(a,b)\overline{W(a,b+t)}$. The
+resulting expression equals
 \begin{equation}\label{eq:gridrowgradient}
-        \E_{t\bmod s}\E_{h,w,a}
-            \Delta_{p s h}\Delta_{p w} G_t(a),
-        \qquad G_t(a)=\E_b W(a,b)\overline{W(a,b+t)} .
+        \E_{b,b',t\bmod s}\E_{h,w,a}
+          G_{b,t}(a)\overline{G_{b,t}(a+d')}
+          \overline{G_{b',t}(a+e')}G_{b',t}(a+d'+e').
 \end{equation}
 Indeed expand the two squared Fourier coefficients.
 Summing over the frequency sets the two shifts in
-$b$ equal with opposite signs, giving the displayed
-double difference.
+$b$ equal with opposite signs. Each pair of vertices
+sharing the shift $d'$ uses the same column.
 
 It follows that nonvanishing of the original four-cycle
 forces, for some fixed translation scale $\epsilon$
 and along a subsequence,
 \[
-         \E_{r,s,t}\|G_t\|_{U^{16}(\Z/r\Z)}\gg1 .
+         \E_{r,s,b,t}\|G_{b,t}\|_{U^{16}(\Z/r\Z)}\gg1 .
 \]
 To see this, first take $\epsilon$ small compared to
 the given failure and use Theorem~\ref{thm:gridcritical}
 by contraposition on the lifted matrices. Then take
 $\eta$ small, average \eqref{eq:gridrowgradient} also
 over $p$ and apply Lemma~\ref{lem:gridcriticalscalar}
-on a positive proportion of $r,s,t$.
-By the triangle inequality this yields
+on a positive proportion of $r,s,b,b',t$.
+Renaming $b+t$ as the second column gives
 \[
  \E_{r,s,b,b'}\|W_{rs}(\cdot,b)
                       \overline{W_{rs}(\cdot,b')}\|_{U^{16}}\gg1 .

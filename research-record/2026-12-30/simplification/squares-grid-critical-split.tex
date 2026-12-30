@@ -1,0 +1,165 @@
+% Simplification worker, 2026-12-30 18:45 UTC.
+\section{Splitting the residual numerator}
+
+Suppose $R$ is squarefree. The application to a
+squarefree modulus times a fixed integer follows
+at once by enlarging the fixed constants, since
+the weights are dominated by the corresponding
+weights for the squarefree part.
+
+\begin{theorem}\label{thm:gridcriticalsplit}
+In Theorem~\ref{thm:gridcriticalnormal} we may
+require each term to satisfy
+\begin{equation}\label{eq:gridcriticalsplit}
+         E_{\mathbf p}=E_0+R\sum_i e_{i,p_i},
+          \qquad |E_0|\ll R^2,\qquad |e_{i,p}|\ll R
+\end{equation}
+on the support of its mask, where $E_0$ and all
+$e_{i,p}$ are integers. In particular
+$E_{\mathbf p}/R^2$ is a sum of bounded real
+functions of the individual primes and a constant.
+\end{theorem}
+
+\begin{proof}
+It suffices in Proposition~\ref{prop:gridcriticalresidue}
+to retain a further mass bounded below. Use the
+block lists retained there, each carrying a set of
+good tuples of probability at least a fixed
+$\delta>0$ under its normalized independent laws.
+Their actual weights are all comparable up to a
+common list-dependent scaling to these product
+weights, by the lower cutoff used in
+Lemma~\ref{lem:gridblockaffine}.
+
+Choose a multiplicative section of the units
+modulo $R$ into those modulo $R^3$, writing $c_i^*$
+for the lift of $c_i$. Such a section exists by
+the Chinese remainder theorem. For each prime
+$l\mid R$ and unit $x\bmod l$ take the $l^2$-th
+power of any lift of $x$ modulo $l^3$. The
+binomial theorem shows independence of the lift
+and this is a section by Fermat's theorem.
+Consequently $\prod_i c_i^*=c^*$ modulo $R^3$
+independently of the block list. Use the following
+notation on each list, with $a$ the representative
+in $[0,R)$ of $a_{\mathbf D}$ from
+\eqref{eq:gridresiduecompat}:
+\[
+ \begin{split}
+     p_i&=c_i^*(1+R u_i)\pmod {R^3},\qquad
+     H_{i,p_i}=c_i^*(a+R b_{i,p_i})\pmod {R^3},\\
+     g_{\mathbf D}&=-(\ell-2)a+R b_{\mathbf D},\qquad
+     B_{\mathbf D}=b_{\mathbf D}+\sum_i b_{i,p_i}\pmod R .
+ \end{split}
+\]
+In fact $b_{i,p_i}\bmod R$ is constant on each
+single block in this list. This uses the formula
+$H_{i,p_i}=h_i+LR^2j_{i,p_i}$ in the proof of
+Proposition~\ref{prop:gridcriticalresidue}.
+Write $b_{i,D(p_i)}^0$ for a representative of
+this value and
+$b_{i,p_i}=b_{i,D(p_i)}^0+R v_{i,p_i}$ modulo $R^2$.
+Whenever $a$ is fixed the choices are functions of
+the indicated data. Put
+$\widetilde B_{\mathbf D}=b_{\mathbf D}+
+                \sum_i b_{i,D(p_i)}^0$ modulo $R^2$.
+
+Define
+$L_{\mathbf D}=c^*(a+R\widetilde B_{\mathbf D})$
+modulo $R^2$. Expanding
+\eqref{eq:gridcriticalresidue} modulo $R^3$ gives
+\begin{equation}\label{eq:gridcriticalsplitexpansion}
+  -E_{\mathbf p}\equiv
+      c^*(2a+R\widetilde B_{\mathbf D})
+       +R\sum_i Z_{i,p_i}(L_{\mathbf D})\pmod {R^3},
+\end{equation}
+where
+\[
+     Z_{i,p}(L)=
+           u_i\big(L-Rc\,b_{i,D(p)}^0\big)+Rc\,v_{i,p}
+                                                        \pmod {R^2}.
+\]
+Indeed the coefficient of a product $u_i u_j$
+vanishes after multiplication by $R^2$, since
+the bracketed coefficient is
+$-(\ell-2)a+(\ell-2)a$ modulo $R$.
+Terms of higher order vanish automatically.
+
+
+Fix one position $i$ and one of its blocks.
+The possible $a$ are determined by
+$H_{i,p}/c_i\bmod R$ on the active primes.
+Here $H_{i,p}\bmod R^2$ is fixed by this block
+alone, so $a$ is unique. Each possible $L=L_{\mathbf D}$
+thus has the same reduction modulo $R$.
+By \eqref{eq:gridcriticalsplitexpansion}, for each
+such $L$ there is an arc of length $O(R)$ modulo
+$R^2$ carrying probability at least $\delta$
+of $Z_{i,p}(L)$. Indeed fix the other primes in
+an active list by averaging.
+
+Only boundedly many distinct $L$ are possible
+for this block. To see this, take the inverse
+images of the arcs just obtained. Two such sets
+intersecting in probability $\ge\delta^2/2$
+require
+\[
+             (L-L')u_i\ \text{in an arc of length }O(R)
+                                                  \bmod R^2
+\]
+with that probability. The variable $u_i\bmod R$
+has point masses $O(1/R)$, by Brun--Titchmarsh
+in modulus $R^2$ and the block mass bound. Since
+$R\mid L-L'$, the additive order of $L-L'$ modulo
+$R^2$ must therefore be bounded. A maximal collection
+of the sets with all pairwise intersections smaller
+than $\delta^2/2$ has bounded size by Cauchy--Schwarz
+applied to the sum of their indicators. Every other
+parameter differs from a selected one by a residue
+of bounded order, proving the claim.
+
+A single value of $L$ now works on a set of
+mass bounded below. Indeed with $J=\varphi(R)\log N$
+each position has $O(J)$ blocks. Any prescribed two
+blocks have total tuple mass $O(1/J^2)$, by counting
+the $O(J^{\ell-3})$ remaining block lists and using
+the individual list bound in Section 33. Here it
+is essential that $\ell\ge3$. If $w_i(L)$ is the
+number of blocks at position $i$ allowing $L$,
+divided by $J$, then $\sum_L w_i(L)=O(1)$.
+The mass on parameters with $w_1(L)<\eta$ is
+$O(\sum_{w_1(L)<\eta} w_1(L)w_2(L))=O(\eta)$.
+Fix small $\eta$ and pigeonhole among the boundedly
+many other choices. This also fixes $a$.
+
+Finally, in each single block choose a maximal
+disjoint family of arcs of length $C_1R$ modulo
+$R^2$ each carrying probability at least $\eta'$
+for $Z_{i,p}(L)$, with $C_1$ sufficiently large
+and $\eta'$ sufficiently small. Every arc of this
+length has probability less than $\eta'$ outside
+the threefold enlargements of the selected arcs.
+For fixed other primes the allowed values of
+$Z_{i,p}(L)$ lie in such an arc by
+\eqref{eq:gridcriticalsplitexpansion}. Thus at
+cost at most $\ell\eta'$ in each product probability
+we can retain only good tuples lying in the
+enlargements at every position. The sets still
+carry mass bounded below.
+
+For each prime retained, write
+$-Z_{i,p}(L)=R d_{i,p}+e_{i,p}$ modulo $R^2$,
+where $R d_{i,p}$ is a nearest multiple of $R$
+to the centre of its first covering arc. Then
+$|e_{i,p}|\ll R$. By
+\eqref{eq:gridcriticalsplitexpansion},
+\[
+           E_{\mathbf p}-R\sum_i e_{i,p_i}
+                              \equiv -c^* a-L\pmod {R^2}.
+\]
+The left side is $O(R^2)$ and so takes boundedly
+many values. Pigeonholing gives \eqref{eq:gridcriticalsplit}.
+Iterating the mass capture as in the preceding
+theorem proves the stated approximation.
+\end{proof}
+\end{document}

@@ -1,0 +1,120 @@
+% 2026-12-30. Fourier growth on an interval of overlap.
+\subsection{Shifts away from the ends of the arc}
+
+Put $\tau=\max(\rho,k^{-6})$. For any interval $B\subset I$
+in the $\chi$ coordinate we have
+\begin{equation}\label{eq:kbbalance}
+           \int_B f=\tfrac12|B|+O(\tau).
+\end{equation}
+In fact for any $s$ from \eqref{eq:kbanti} with $\chi$ included
+and $D\ge10$, we have
+\begin{equation}\label{eq:kblone}
+   \int_I |g_u(x)+g_u(x+s)-1|\,dx\,d\nu(u)\ll\tau .
+\end{equation}
+The positive part is bounded in integral by $\gamma(s)$, and
+the signed integral is at least $2(a-\rho)-|I|-O(k^{-10})$.
+Restrict to $B$ and use the small displacement of its ends to
+get \eqref{eq:kbbalance}.
+
+\begin{lemma}\label{lem:kbfar}
+For $0<L\le1/3$ write
+\[
+ U_L=\{t:L\le1/3-\|\chi(t)\|_\T\le 2L,\quad\gamma(t)\le\tau\}.
+\]
+For all sufficiently large terms of the sequence and all $L\ge C_0\tau$
+with a sufficiently large absolute $C_0$, one has
+\[
+                    |U_L|\ll \tau (\tau/L)^2 .
+\]
+\end{lemma}
+\begin{proof}
+Split by the sign of $\chi(t)$ in $[-1/2,1/2)$, then into
+intervals of width at most $\tau$, using $O(L/\tau)$ cells.
+We show each such piece $U$ has measure at most $\tau(\tau/L)^3$
+when $L/\tau$ is sufficiently large. Otherwise pass to a subsequence
+with $L/\tau\to\infty$ and $|U|>\tau(\tau/L)^3$.
+
+Choose an interval $B\subset I$ of length $L/2$ with $B+t\subset I$
+for every $t\in U$. This is possible since all the shifts have
+the same sign and magnitude at most $1/3-L$. For any such $t$,
+\eqref{eq:kbbalance} on $B$ and $B+t$ shows
+\[
+           \int_B|g_u(x)+g_u(x+t)-1|\,dx\,d\nu(u)\ll\tau ,
+\]
+using again the positive part estimate. Put
+$R_u(x)=(2g_u(x)-1)\one_B(x)$ and integrate squared norms over
+both $x$ and $u$. Then
+\begin{equation}\label{eq:kbfarener}
+ \|R\|_2^2=|B|+O(\tau),\qquad
+     \|R(\cdot+t-t_0)-R\|_2^2\ll\tau\quad(t,t_0\in U).
+\end{equation}
+For the first assertion integrate $g_u(1-g_u)$ on $B$, bounding
+it by $g_u(x)g_u(x+t)+|1-g_u(x)-g_u(x+t)|$. For the second, on
+the overlap of $B$ and $B-t+t_0$ compare both values to
+$1-2g_u(x+t)$. The discarded symmetric difference has size
+$O(\tau)$, and all terms are bounded.
+
+Write $w_\lambda=\int|\widehat R_u(\lambda)|^2\,d\nu(u)$.
+Two consequences of \eqref{eq:kblone} will be important.
+First $w_\lambda\ll \tau L$ for every $\lambda$. Indeed take
+$s$ in \eqref{eq:kbanti} for $\chi,\lambda$ with $D=10$.
+Then $\|R(\cdot+s)+R\|_1\ll\tau$, including the cost at the
+ends of $B$. The $L^1(d\nu)$ norm of $\widehat R_u(\lambda)$
+is $O(\tau)$ since $|1+e(\lambda(s))|\ge1$, and its pointwise
+bound is $|B|$. Second, if $P$ is any arithmetic progression
+in the dual of bounded rank and size at most $k^{O(1)}$, then
+\begin{equation}\label{eq:kbprogression}
+                    \sum_{\lambda\in P}w_\lambda\ll\tau .
+\end{equation}
+Here $P$ has the form $\lambda_0+\sum_i[0,N_i]\lambda_i$
+with integer coefficients in the indicated intervals.
+Every $N_i$ with nonzero step is at most $|P|$ by torsion-freeness.
+Align $\chi$, the origin $\lambda_0$ and all steps in
+\eqref{eq:kbanti} with $D$ sufficiently large. Now
+$|1+e(\lambda(s))|\ge1$ for every $\lambda\in P$.
+Use Parseval on $R(\cdot+s)+R$ whose squared norm is $O(\tau)$.
+
+
+Fix $t_0\in U$. By averaging \eqref{eq:kbfarener} over $U$ and
+using Parseval there is a set $S$ of frequencies of total weight
+$\gg L$ such that
+\[
+     \left(\frac1{|U|}\int_U |1-e(\lambda(t-t_0))|^2\,dt\right)^{1/2}
+                            \ll(\tau/L)^{1/2}\qquad(\lambda\in S).
+\]
+By the individual weight bound $|S|\gg1/\tau$. For every
+$1\le h\le c\sqrt{L/\tau}$ with $c$ a sufficiently small absolute
+constant, the corresponding norm for any sum of $h$ elements of
+$S$ is at most $1/2$ by the triangle inequality. Hence every such
+sum gives a Fourier coefficient of $\one_U$ of modulus at least
+$|U|/2$. In particular $S$ is finite and
+\[
+       |hS|\le4/|U|\le(4/\tau)(L/\tau)^3.
+\]
+Among powers of two in this range there is an $h$ with
+$|2hS|\le 2^{10}|hS|$ for all large terms. Otherwise iteration
+would exceed the displayed bound since $|S|\gg1/\tau$.
+By the \href{https://arxiv.org/pdf/math/0505198\#page=2}{Green--Ruzsa
+theorem, Theorem 1.1}, $hS$ is contained in a progression of
+bounded rank of size $O(|hS|)$, the finite subgroup being trivial
+in a torsion-free group. This size is polynomial in $k$ by
+$\tau\ge k^{-6}$. A translate contains $S$, contradicting
+\eqref{eq:kbprogression} since $L/\tau\to\infty$.
+\end{proof}
+
+Fix a small absolute $\eta>0$, say $10^{-4}$. Summing the lemma
+over dyadic $L$ and using
+$\int_{\gamma>\tau}f\le J(A)/\tau$, take a fixed $C\ge C_0$ so large
+that
+\begin{equation}\label{eq:kbtail}
+  \int_{\{\|\chi(t)\|_\T\le1/3-C\tau\}}f(t)\,dt\le\eta\tau
+\end{equation}
+eventually. Furthermore $\tau=\rho$ eventually. Indeed,
+$\{s:\|\chi(s)\|_\T\le1/(12k^2)\}$ has measure $1/(6k^2)$.
+By the cover and $kJ(A)=k^{-\omega(1)}$, at almost all of
+these points up to an error of measure $k^{-\omega(1)}$, some
+$j\le k$ satisfies $\gamma(j^2s)\le\tau$. Each $j^2s$ then lies
+in $U_{1/6}$. Since multiplication by $j^2$ preserves measure,
+$|U_{1/6}|\gg k^{-3}$. The lemma gives $\tau\gg k^{-1}$,
+excluding the cutoff $k^{-6}$.
+

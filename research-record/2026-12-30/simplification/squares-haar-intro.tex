@@ -1,0 +1,100 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype}
+\usepackage{enumitem,xcolor,hyperref}
+\definecolor{deepblue}{HTML}{184975}
+\hypersetup{colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+ pdftitle={A conditional Haar law for the sum phase on connected compact groups}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf1}
+\title{A conditional Haar law for the sum phase on connected compact groups}
+\author{Research draft prepared with OpenAI Codex}
+\date{30 December 2026}
+\begin{document}
+% Simplification worker, 2026-12-30 18:51 UTC.
+\maketitle
+
+\section{The two outcomes}
+
+Let $D=\Q_{>0}^{\times}$ act on a compact connected
+metrizable abelian group $Y$ by continuous automorphisms
+$S_d$ preserving Haar probability. Let
+$L=\operatorname{Hom}(\Q,\T)$ with the compact topology
+of pointwise convergence, $(d x)(q)=x(dq)$, and write
+$e(t)=\exp(2\pi i t)$. First take continuous homomorphisms
+$\xi,\eta:Y\to L$. Draw $m,n$ independently uniformly
+in $[N]$, independently of $y$ with Haar law. Define
+\[
+       W_{m,n}(y)=\frac{m-n}{m+n}
+                       \big(\xi(S_m y)+\eta(S_n y)\big)\in L .
+\]
+Write $U_d\xi=\xi\circ S_d$. Call $H\le D$ large if
+$\limsup_{N\to\infty}\Pr(m/n\in H)>0$.
+
+A decomposition in the following theorem means
+continuous homomorphisms
+\[
+   \xi=\xi_-+\xi_0+\xi_+,\qquad
+   \eta=\eta_-+\eta_0+\eta_+,
+\]
+such that for every $h$ in one common large subgroup
+\[
+     U_h\xi_\sigma=h^\sigma\xi_\sigma,\qquad
+     U_h\eta_\sigma=h^\sigma\eta_\sigma
+                              \quad(\sigma=-1,0,1).
+\]
+When the decomposition exists put
+\[
+  B=\{d\in D:\ U_d\xi_0=-\eta_0,\quad
+                U_d\xi_+=d\eta_+,\quad
+                U_d\xi_-=d^{-1}\eta_-\}.
+\]
+When no decomposition exists put $B=\varnothing$.
+
+\begin{theorem}\label{thm:haarmain}
+The decomposition, whenever it exists, is unique.
+If $B$ is nonempty it is one coset of a large
+subgroup. For $m/n\in B$ one has the exact identity
+\begin{equation}\label{eq:haarbalance}
+ W_{m,n}=(\xi_+-\xi_-)\circ S_m
+                            -(\eta_+-\eta_-)\circ S_n .
+\end{equation}
+Off $B$ one has conditional Haar measure. More
+precisely, for any $q\in\Q\setminus\{0\}$ and fixed
+bounded measurable $f,g$ on $Y$,
+\begin{equation}\label{eq:haarconditional}
+ \sup_{\|b\|_\infty\le1}
+ \E_{m,n}\one_{\{m/n\notin B\}}
+ \left|\int_Y b(y)f(S_m y)g(S_n y)
+                         e\big(W_{m,n}(y)(q)\big)\,dy\right|
+                                                      \longrightarrow0.
+\end{equation}
+In particular the conditioning can include the two
+endpoint states, arbitrary observations of $m,n$
+and any compact-valued observation of $y$ allowed
+to vary with $N$. The observations of $m,n$ and
+of $y$ are taken separately.
+\end{theorem}
+
+The theorem identifies an obstruction even with
+empirically diffuse endpoints. For example take
+$Y=L$, $S_m y=m^{-1}y$ and $\xi=\eta$ the identity.
+Then $W_{m,n}=\eta(S_n y)-\xi(S_m y)$ identically.
+Nevertheless the empirical endpoint distribution
+converges in probability to Haar on $L$, by
+orthogonality of the distinct frequencies $q/m$
+for every fixed nonzero $q$. The action $S_m y=my$
+gives the opposite sign. Both obstructions are
+captured by \eqref{eq:haarbalance}.

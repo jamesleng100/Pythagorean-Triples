@@ -1,0 +1,102 @@
+% Simplification worker, 2026-12-30 18:43 UTC.
+\begin{proposition}\label{prop:gridcriticalresidue}
+Assume $\ell\ge3$ in
+Corollary~\ref{cor:gridproductprojection}. On any
+set of tuples of fixed positive mass satisfying
+\eqref{eq:gridproductphase}, there is a subset of
+mass bounded below with
+\begin{equation}\label{eq:gridcriticalresidue}
+ D R^3 k_{\mathbf p}
+    = g_{\mathbf D} t+\sum_i H_{i,p_i} T_i + E_{\mathbf p},
+                    \qquad |E_{\mathbf p}|\ll R^2 .
+\end{equation}
+All the quantities here are integers, $D$ is a
+bounded positive integer, $g_{\mathbf D}$ depends
+only on the full list of blocks $\mathbf D$, and
+$H_{i,p_i}$ only on the indicated prime and its
+position. Moreover on each such list
+\begin{equation}\label{eq:gridresiduecompat}
+ H_{i,p_i}\equiv c_i a_{\mathbf D},\qquad
+ g_{\mathbf D}\equiv-(\ell-2)a_{\mathbf D}\pmod R
+\end{equation}
+for a common $a_{\mathbf D}\bmod R$.
+\end{proposition}
+
+\begin{proof}
+Apply Lemma~\ref{lem:gridblockaffine}. Use integer
+lifts in \eqref{eq:gridblockaffine}, absorbing
+multiples of $dR$ into $j_{i,p_i}$. Then
+\[
+       d k_{\mathbf p}=G t+\sum_i H_i T_i+
+                  \frac1R\sum_i j_{i,p_i} T_i+O(1/R),
+\quad
+       G=d(\gamma+\sum_i A_{i,D(p_i)}),\qquad
+       H_i=d B_{i,D(p_i)} .
+\]
+For each fixed block list, the last sum divided by
+$R$ is a sum of single-variable functions modulo
+one, since $T_i\bmod R$ is fixed. In particular
+\eqref{eq:gridderivativeinput} holds.
+
+Discard block lists carrying less than a sufficiently
+small fixed multiple of
+$(\varphi(R)\log N)^{1-\ell}$ of the retained weight.
+As in Section 33, the remaining lists carry mass
+bounded below in total, and in each the retained
+tuples have probability bounded below under the
+corresponding normalized independent measures.
+Apply Lemma~\ref{lem:gridderivatives} on each such
+list, using a common bounded multiple $L$ of the
+denominators. The integer $h_i$ in
+\eqref{eq:gridderivativeout} depends only on the
+single block $D(p_i)$, since it approximates
+$LR^3 dB_{i,D(p_i)}$ with error $O(R^3 P_i/M)=o(1)$.
+Multiplying the last display by $LR^3$ gives
+\eqref{eq:gridcriticalresidue} with $D=dL$,
+$H_{i,p_i}=h_i+LR^2 j_{i,p_i}$ and the indicated
+error. The congruences are
+\eqref{eq:gridderivativecompat}.
+\end{proof}
+
+\begin{theorem}\label{thm:gridcriticalnormal}
+For $\ell\ge3$ in the setting of
+Theorem~\ref{thm:gridcriticalband} and each fixed
+one-bounded multiplier $f$, one obtains the
+following normal form for the full conditional
+tensor mean to arbitrary fixed root mean square
+accuracy. It is a bounded sum of terms
+\begin{equation}\label{eq:gridcriticalnormal}
+       z_{\mathbf p}\,e_t\left(\frac{E_{\mathbf p}}{D R^3}a\right)
+              \bigotimes_i V_{i,p_i}(a\bmod p_i),
+       \qquad E_{\mathbf p}\in\Z,\quad |E_{\mathbf p}|\le C R^2.
+\end{equation}
+The numbers of terms, $C$, the positive integer
+$D$ and all norms are bounded in terms of the
+fixed parameters and accuracy. Each mask may depend
+on all primes, but the vectors use their own prime
+only. The argument of $e_t$ uses the modular inverse
+of the denominator, which exists for large $N$.
+\end{theorem}
+
+\begin{proof}
+For each term of
+Corollary~\ref{cor:gridproductprojection} apply
+Proposition~\ref{prop:gridcriticalresidue} until
+the uncovered mass is sufficiently small. The
+number of applications and all bounds remain
+bounded in terms of that fixed cutoff, since
+each application on a set above it captures a
+mass bounded below. Small uncovered mass gives
+small squared error by the pointwise bounds on
+the terms. On a captured set use the exact identity
+\[
+ e_t(k_{\mathbf p}a)=
+      e_t\left(\frac{E_{\mathbf p}}{DR^3}a\right)
+                       \prod_i e_{p_i}
+                              \left(\frac{H_{i,p_i}}{DR^3}a\right)
+\]
+from \eqref{eq:gridcriticalresidue}. Absorb the
+individual phases in their vectors. This proves
+the claimed form.
+\end{proof}
+\end{document}
