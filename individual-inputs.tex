@@ -55,8 +55,10 @@ diffusely over ergodic components disappear even in scalar mean
 square. For a fixed leg and the hypotenuse we give an exact
 mean-square test with the other leg free. Individually the two
 legs use a spectral projection restricted to one common set.
-The third input uses the adjoints of the weak cluster points. We give a construction with no limiting laws of
-sample measures. The proof relies on the earlier drafts, in particular
+The third input uses the adjoints of the weak cluster points.
+We give a scalar formula on the original pretentious factor
+and optimal partner bounds for any two fixed inputs.
+The construction uses no limiting laws of sample measures. The proof relies on the earlier drafts, in particular
 \station\ and \signed, and awaits independent verification.
 \end{abstract}
 
@@ -146,7 +148,9 @@ In particular the same set works in every coset.
 The set in this theorem may be computed as the support of
 countably many vectors obtained from the operators. There is no
 claim that it is always the full space. Theorem~\ref{thm:angpair}
-gives the two-input and third-slot tests. Section~\ref{sec:anglegs}
+gives the leg--hypotenuse and third-slot tests.
+Theorem~\ref{thm:angboth} includes both legs held fixed and
+the signed tests for all pairs. Section~\ref{sec:anglegs}
 also treats individual signed vanishing.
 No part of the finite-colour argument uses this paper.
 % 2026-12-30. Combine the two compact corrections at once.
@@ -864,4 +868,248 @@ absolute average against two partners bounded by one.
 There is no assertion that this signed span is a module over
 $W$. Evaluating the weak cluster set in \eqref{eq:angref}
 for general systems also remains a separate issue.
+% 2026-12-30. All three coordinates on the same lower space.
+\section{A scalar formula on the original lower factor}
+\label{sec:anglines}
+
+Here we reduce the calculation for all three inputs to
+$W$. In particular the operators used for the third input
+have scalar values on $W$, even if the extensions above $W$
+in Section~\ref{sec:angmodel} are nontrivial. These operators
+must still be constructed using the extensions.
+
+For a measurable $E\subset W$ identify $L^2(E)$ with its
+extension by zero. For absent cosets take both sets in the proposition below
+empty, so only countably many cosets need consideration.
+We use $J=J_1=J_2$, so
+$\overline{J_3F}=J\bar F$. We call $b L^2(E)$ a line over
+$E$ if $b$ is a measurable function on $\widehat Y$ with
+$|b|=\ind_E$. A useful criterion is that any family of
+$L^2$ vectors whose pairwise products $f\bar g$ are
+$W$-measurable lies on one such line. Indeed take countably
+many vectors spanning a dense subspace of their closed linear
+span. On the support of the first nonzero one at each $w$,
+use its unit phase for $b$. Multiplying each vector by
+$\bar b$ makes it $W$-measurable, proving the criterion.
+If the family is a closed $W$-module, it fills the line by
+bounded multiplication and truncation.
+
+\begin{proposition}\label{prop:angline}
+For each coset $c$ there are sets $E_c,A_c$ on $W$ and
+unit phases $b_c,z_c$ over these sets such that
+\begin{align}
+    P_c J L^2(D_r)&=b_c L^2(E_c), \label{eq:anglinein}\\
+    M^*(b_c H)&=z_c R_{M,c}H\qquad(H\in L^2(E_c))
+                                      \label{eq:anglineout}
+\end{align}
+for contractions $R_{M,c}:L^2(E_c)\to L^2(A_c)$ also
+preserving the supremum bound. The set $A_c$ is the
+essential union of supports on the left of
+\eqref{eq:anglineout} over $M,H$. The choices of phases can
+be made once for all $M\in\MM$.
+
+For almost every $(\theta,w)$ and all $c,d$ with $w\in A_{cd}$,
+\begin{equation}\label{eq:angmate}
+        X_{1,\theta}w\in E_c
+             \quad\Longleftrightarrow\quad X_{2,\theta}w\in E_d .
+\end{equation}
+The two sides describe exactly where
+\begin{equation}\label{eq:angsigma}
+  \sigma_{c,d}(\theta,w)=
+       a_\theta\,(S^c_{1,\theta}b_c)(S^d_{2,\theta}b_d)
+                                      \overline{z_{cd}}
+\end{equation}
+has modulus one inside $A_{cd}$. Elsewhere the product
+is zero. The product is a function of $(\theta,w)$.
+\end{proposition}
+
+\begin{proof}
+Lemma~\ref{lem:anginter} gives \eqref{eq:anglinein} by the
+criterion just proved, since the left side is $J$ of the
+range of an orthogonal projection. The notation $S^c b_c$
+on infinite supports in \eqref{eq:angsigma} is defined by
+exhaustion on $W$. Indeed for any bounded $W$-multiplier $H$
+and $V\in\HHc$,
+\[
+    S^c_{i,\theta}(HV)=(H\circ X_{i,\theta})S^c_{i,\theta}V
+\]
+by the strong limits. For $H$ of finite support measure use
+local convergence in measure of the untwisted shift on $H$,
+then exhaust. Thus the images of the lines are the lines
+with phases $S^c_{i,\theta} b_c$ and supports
+$X_{i,\theta}^{-1}E_c$ by \eqref{eq:angmodulus}.
+
+
+Fix $l$ and consider $V=M^*(b_l H)$ for bounded $H\in L^2(E_l)$.
+By the missing-leg assertion \eqref{eq:angmissing}, taking
+the first leg as $F_*$ and the third as $\overline{b_l H}$,
+\[
+              \bar a_\theta\, V\,(F_*\circ X_{1,\theta})
+               \in (S^l_{2,\theta}b_l)L^2(X_{2,\theta}^{-1}E_l)
+                                    \qquad\text{a.e. }\theta .
+\]
+For any two such $V,V'$ it follows that
+$V\overline{V'}\,|F_*\circ X_{1,\theta}|^2$ is $W$-measurable.
+Integrate in $\theta$ and divide by the positive integral of
+the weight, using \eqref{eq:angcover}. Thus $V\overline{V'}$
+is $W$-measurable. This extends to all $H$ by $L^2$ approximation.
+The line criterion gives \eqref{eq:anglineout} with one $z_l$,
+and contraction follows from the bounds on $M^*$.
+
+Now take $l=cd$, and the first leg on the line of $b_c$.
+The same missing-leg assertion, exhausting $E_c$, implies
+that $\bar a_\theta V\overline{S^c_{1,\theta} b_c}$ lies
+on the line of $S^d_{2,\theta} b_d$. Taking countably many
+bounded tests whose output supports cover $A_l$ shows the
+forward implication of \eqref{eq:angmate}. It also shows
+that on this intersection
+$\bar a_\theta z_l\overline{S^c_{1,\theta} b_c}$
+divided by $S^d_{2,\theta} b_d$ is $W$-measurable. Its
+conjugate is \eqref{eq:angsigma}. Interchange the legs for
+the reverse implication. Measurability in both variables
+follows by using the measurable families of operators and
+conditional expectation onto $W$ on finite windows.
+\end{proof}
+
+For $i=1,2$ and a coset $c$, define contractions
+$L_{i,c}:L^2(X)\to L^2(E_c)$ by
+\[
+            P_cG_i(f_i)=b_c L_{i,c}f_i .
+\]
+For slot three define the \emph{linear} map $L_{3,c}$ by
+\[
+                 P_c\overline{G_3(f_3)}
+                           = b_c L_{3,c}\overline{f_3}.
+\]
+Their ranges are dense by \eqref{eq:angFi} and
+\eqref{eq:anglinein}. For $l=cd$ write
+\[
+ U_1=(L_{1,c}f_1)\circ X_{1,\theta},\qquad
+ U_2=(L_{2,d}f_2)\circ X_{2,\theta},\qquad
+ U_3=R_{M,l}L_{3,l}\overline{f_3}.
+\]
+Substitution in \eqref{eq:angK} gives the scalar formula
+\begin{equation}\label{eq:angreduced}
+    K_{c,d}(M,\theta)=\int_W
+               \sigma_{c,d}(\theta,w) U_1(w)U_2(w)
+                                    \overline{U_3(w)}\,d\beta_W(w).
+\end{equation}
+In particular the same $R_{M,l}$ is used for every splitting
+$l=cd$, independently of the slope.
+% 2026-12-30. Optimal tests when any two inputs are held fixed.
+\section{Any two inputs and the best remaining partner}
+\label{sec:angsharp}
+
+For $i=1,2,3$ fix the other two bounded inputs. With notation
+from \eqref{eq:angreduced} put $c_1=c,c_2=d,l=cd$ and set
+\begin{align}
+   B_3(c,d,\theta)&=R_{M,l}^*(\sigma_{c,d}U_1U_2),\\
+   B_i(c,d,\theta)&=
+      \big(\overline{\sigma_{c,d}U_j}\, U_3\big)
+                                  \circ X_{i,\theta}^{-1}
+             \qquad(\{i,j\}=\{1,2\}).
+\end{align}
+All $B_i$ depend on $M$. They belong to $L^2(E_l)$ in slot
+three and $L^2(E_{c_i})$ in the leg slots. For slot three
+this uses the adjoint of an operator into $L^2(A_l)$, and
+the multiplier $\sigma_{c,d}$ already vanishes off $A_l$.
+
+\begin{theorem}\label{thm:angboth}
+For the missing input $i$ define
+\[
+  \mathcal V_i^2=\sup_{M\in\MM}\sum_{c,d}
+           \int\|B_i(c,d,\theta)\|_2^2\,d\nu,\qquad
+  \mathcal D_i=\sup_{M\in\MM}
+           \left\|\int B_i(1,1,\theta)\,d\nu\right\|_2 .
+\]
+Then for every bounded partner
+\[
+  \limsup_N\E_N|C_{m,n}|^2\le \mathcal V_i^2\|f_i\|_2^2,\qquad
+  \limsup_N|\E_N C_{m,n}|\le \mathcal D_i\|f_i\|_2 .
+\]
+Each right-hand coefficient is zero exactly when the
+corresponding left side vanishes for every bounded partner.
+In particular $\mathcal V_3$ tests the two legs together.
+For $\mathcal D_3$ apply $R_{M,1}^*$ after integrating
+$\sigma_{1,1}U_1U_2$ over slopes.
+\end{theorem}
+
+\begin{proof}
+Use inner products linear in the first variable. The coefficient
+\eqref{eq:angreduced} is
+$\langle B_3,L_{3,l}\overline{f_3}\rangle$ or
+$\langle L_{i,c_i}f_i,B_i\rangle$ for $i=1,2$.
+Thus Theorem~\ref{thm:angformula} gives the bounds.
+The squared norms are summable uniformly in $M$.
+Indeed for slot three the sum is bounded by
+\[
+       \int\!\!\int
+            u_1(X_{1,\theta}w)u_2(X_{2,\theta}w)
+                                  \,d\beta_W(w)\,d\nu(\theta)
+\]
+by contraction and the square identity in the proof of
+Theorem~\ref{thm:angpair}. For either leg the sum is the
+corresponding overlap in \eqref{eq:angpair} with the other
+leg fixed. Here \eqref{eq:angmate} gives equality. These
+integrals are bounded by the squared supremum norm of either
+fixed input times the squared $L^2$ norm of the other.
+
+If every partner gives zero, test a countable dense list of
+bounded functions at any given $M$. For mean square each
+coefficient must vanish almost everywhere on the same
+full-measure set. For the signed mean its integrated value
+must vanish for $c=d=1$. Density of the indicated $L_{i,c_i}$
+or $L_{3,l}$ ranges gives the conclusions. This argument
+selects one fixed partner when a test is nonzero.
+\end{proof}
+
+
+\subsection*{Sharp bounds}
+
+One can give optimal constants using the original space.
+Write
+\[
+     w_3=L_{3,l}^* B_3,\qquad
+     w_i=\overline{L_{i,c_i}^* B_i}\quad (i=1,2).
+\]
+Thus $K_{c,d}=\langle w_i,\bar f_i\rangle$. Let
+$\Omega$ consist of the slope space with probability $\nu$
+times the two countable lists of relevant cosets with counting
+measure. Include the identity coset in the lists. Define
+\[
+ \begin{split}
+       D_{M,i}&=\int w_i(1,1,\theta)\,d\nu,\\
+       H_{M,i}a&=\int_\Omega \langle a,w_i\rangle w_i,\qquad
+       C_{M,i}b=\int_\Omega b\,w_i .
+ \end{split}
+\]
+These are Bochner integrals, the second also an integral of
+rank-one operators in trace norm. In fact $H_{M,i}$ is positive
+trace class on $L^2(X)$ and $\operatorname{tr}H_{M,i}=
+\int_\Omega\|w_i\|_2^2\le\mathcal V_i^2$.
+Then
+\begin{align}
+ \sup_{\|f_i\|_2\le1}\ \limsup_N \E_N|C_{m,n}|^2
+       &=\sup_M\|H_{M,i}\|_{\mathrm{op}}, \label{eq:angoptL}\\
+ \sup_{\|f_i\|_\infty\le1}\ \limsup_N(\E_N|C_{m,n}|^2)^{1/2}
+       &=\sup_M\|C_{M,i}\|_{L^2(\Omega)\to L^1(X)},\\
+ \sup_{\|f_i\|_p\le1}\ \limsup_N|\E_N C_{m,n}|
+       &=\sup_M\|D_{M,i}\|_{p'}\qquad(p=2,\infty).
+\end{align}
+The suprema can all be restricted to bounded partners.
+Indeed for fixed $M$ the mean-square limit is
+$\langle H_{M,i}\bar f_i,\bar f_i\rangle$ by
+\eqref{eq:angms}. The two suprema, over $M$ and over the
+partner, commute. Use the positive operator norm for the
+first equality and duality against $b$ in the unit ball
+of $L^2(\Omega)$ for the second. For the signed case use
+\eqref{eq:angsigned} directly and duality in $L^p$.
+The bounds for replacing the partner by an $L^2$ approximation
+also hold uniformly in $N$ by Cauchy--Schwarz in the original
+integral. At any $M$ with positive norm in \eqref{eq:angoptL}
+a top eigenvector gives an optimal conjugated $L^2$ partner
+for that subsequence. Truncation and rescaling give bounded
+partners approaching the same value. No attainment of the
+supremum over $M$ is needed.
+
 \end{document}

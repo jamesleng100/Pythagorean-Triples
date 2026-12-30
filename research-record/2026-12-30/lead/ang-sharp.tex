@@ -1,0 +1,116 @@
+% 2026-12-30. Optimal tests when any two inputs are held fixed.
+\section{Any two inputs and the best remaining partner}
+\label{sec:angsharp}
+
+For $i=1,2,3$ fix the other two bounded inputs. With notation
+from \eqref{eq:angreduced} put $c_1=c,c_2=d,l=cd$ and set
+\begin{align}
+   B_3(c,d,\theta)&=R_{M,l}^*(\sigma_{c,d}U_1U_2),\\
+   B_i(c,d,\theta)&=
+      \big(\overline{\sigma_{c,d}U_j}\, U_3\big)
+                                  \circ X_{i,\theta}^{-1}
+             \qquad(\{i,j\}=\{1,2\}).
+\end{align}
+All $B_i$ depend on $M$. They belong to $L^2(E_l)$ in slot
+three and $L^2(E_{c_i})$ in the leg slots. For slot three
+this uses the adjoint of an operator into $L^2(A_l)$, and
+the multiplier $\sigma_{c,d}$ already vanishes off $A_l$.
+
+\begin{theorem}\label{thm:angboth}
+For the missing input $i$ define
+\[
+  \mathcal V_i^2=\sup_{M\in\MM}\sum_{c,d}
+           \int\|B_i(c,d,\theta)\|_2^2\,d\nu,\qquad
+  \mathcal D_i=\sup_{M\in\MM}
+           \left\|\int B_i(1,1,\theta)\,d\nu\right\|_2 .
+\]
+Then for every bounded partner
+\[
+  \limsup_N\E_N|C_{m,n}|^2\le \mathcal V_i^2\|f_i\|_2^2,\qquad
+  \limsup_N|\E_N C_{m,n}|\le \mathcal D_i\|f_i\|_2 .
+\]
+Each right-hand coefficient is zero exactly when the
+corresponding left side vanishes for every bounded partner.
+In particular $\mathcal V_3$ tests the two legs together.
+For $\mathcal D_3$ apply $R_{M,1}^*$ after integrating
+$\sigma_{1,1}U_1U_2$ over slopes.
+\end{theorem}
+
+\begin{proof}
+Use inner products linear in the first variable. The coefficient
+\eqref{eq:angreduced} is
+$\langle B_3,L_{3,l}\overline{f_3}\rangle$ or
+$\langle L_{i,c_i}f_i,B_i\rangle$ for $i=1,2$.
+Thus Theorem~\ref{thm:angformula} gives the bounds.
+The squared norms are summable uniformly in $M$.
+Indeed for slot three the sum is bounded by
+\[
+       \int\!\!\int
+            u_1(X_{1,\theta}w)u_2(X_{2,\theta}w)
+                                  \,d\beta_W(w)\,d\nu(\theta)
+\]
+by contraction and the square identity in the proof of
+Theorem~\ref{thm:angpair}. For either leg the sum is the
+corresponding overlap in \eqref{eq:angpair} with the other
+leg fixed. Here \eqref{eq:angmate} gives equality. These
+integrals are bounded by the squared supremum norm of either
+fixed input times the squared $L^2$ norm of the other.
+
+If every partner gives zero, test a countable dense list of
+bounded functions at any given $M$. For mean square each
+coefficient must vanish almost everywhere on the same
+full-measure set. For the signed mean its integrated value
+must vanish for $c=d=1$. Density of the indicated $L_{i,c_i}$
+or $L_{3,l}$ ranges gives the conclusions. This argument
+selects one fixed partner when a test is nonzero.
+\end{proof}
+
+
+\subsection*{Sharp bounds}
+
+One can give optimal constants using the original space.
+Write
+\[
+     w_3=L_{3,l}^* B_3,\qquad
+     w_i=\overline{L_{i,c_i}^* B_i}\quad (i=1,2).
+\]
+Thus $K_{c,d}=\langle w_i,\bar f_i\rangle$. Let
+$\Omega$ consist of the slope space with probability $\nu$
+times the two countable lists of relevant cosets with counting
+measure. Include the identity coset in the lists. Define
+\[
+ \begin{split}
+       D_{M,i}&=\int w_i(1,1,\theta)\,d\nu,\\
+       H_{M,i}a&=\int_\Omega \langle a,w_i\rangle w_i,\qquad
+       C_{M,i}b=\int_\Omega b\,w_i .
+ \end{split}
+\]
+These are Bochner integrals, the second also an integral of
+rank-one operators in trace norm. In fact $H_{M,i}$ is positive
+trace class on $L^2(X)$ and $\operatorname{tr}H_{M,i}=
+\int_\Omega\|w_i\|_2^2\le\mathcal V_i^2$.
+Then
+\begin{align}
+ \sup_{\|f_i\|_2\le1}\ \limsup_N \E_N|C_{m,n}|^2
+       &=\sup_M\|H_{M,i}\|_{\mathrm{op}}, \label{eq:angoptL}\\
+ \sup_{\|f_i\|_\infty\le1}\ \limsup_N(\E_N|C_{m,n}|^2)^{1/2}
+       &=\sup_M\|C_{M,i}\|_{L^2(\Omega)\to L^1(X)},\\
+ \sup_{\|f_i\|_p\le1}\ \limsup_N|\E_N C_{m,n}|
+       &=\sup_M\|D_{M,i}\|_{p'}\qquad(p=2,\infty).
+\end{align}
+The suprema can all be restricted to bounded partners.
+Indeed for fixed $M$ the mean-square limit is
+$\langle H_{M,i}\bar f_i,\bar f_i\rangle$ by
+\eqref{eq:angms}. The two suprema, over $M$ and over the
+partner, commute. Use the positive operator norm for the
+first equality and duality against $b$ in the unit ball
+of $L^2(\Omega)$ for the second. For the signed case use
+\eqref{eq:angsigned} directly and duality in $L^p$.
+The bounds for replacing the partner by an $L^2$ approximation
+also hold uniformly in $N$ by Cauchy--Schwarz in the original
+integral. At any $M$ with positive norm in \eqref{eq:angoptL}
+a top eigenvector gives an optimal conjugated $L^2$ partner
+for that subsequence. Truncation and rescaling give bounded
+partners approaching the same value. No attainment of the
+supremum over $M$ is needed.
+

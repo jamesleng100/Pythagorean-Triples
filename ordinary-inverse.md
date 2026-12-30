@@ -4,7 +4,7 @@
 
 ## Individual inputs and pairs
 
-The [nine-page paper](individual-inputs.pdf) ([TeX](individual-inputs.tex)) is the most direct statement of the proposed spectral tests. The proofs depend on the earlier reductions listed below. They concern the ordinary scalar correlation $C_{m,n}$ on the triangle $1\le n<m\le N$, with the legs in slots 1 and 2. The scalar mean square is the average of $|C_{m,n}|^2$.
+The [12-page paper](individual-inputs.pdf) ([TeX](individual-inputs.tex)) is the most direct statement of the proposed spectral tests. The proofs depend on the earlier reductions listed below. They concern the ordinary scalar correlation $C_{m,n}$ on the triangle $1\le n<m\le N$, with the legs in slots 1 and 2. The scalar mean square is the average of $|C_{m,n}|^2$.
 
 **A single reference at each scale.** Extract phase-orbit coefficients as in [the descent paper](stationary-descent.pdf) and use the compact extension in §2 of the new paper. This gives three corrected profiles $G_i$. Let $P$ project onto the sum of the spectral subspaces for individual cosets of the pretentious characters. Use global cosets, even on a nonergodic space. A single reference sample $(s_N^0,t_N^0)$ for each $N$ suffices. Write $\mathcal M$ for the weak operator cluster points on the range of $P$ of
 
@@ -19,7 +19,11 @@ The references can be chosen independently of all three inputs. For two independ
 
 The converse uses an identity before taking limits. Admissibility means membership of a frequency in an additive subgroup. If $r$ and $s^2r$ are admissible at the initial orbit, then so is $t^2r=r-s^2r$. Formula (21) uses this to put the adjoint vector in the space of coefficients coming from the missing leg. A countable dense list of actual partners then detects every nonzero overlap.
 
-**Individual inputs.** For the hypotenuse the seminorm is $\sup_{M\in\mathcal M}\|M^*\overline{PG_3}\|_2$. For either leg it is $\|\mathbf1_B PG_i\|_2$ for the same set $B\subset W$ constructed on page 9. Each seminorm vanishes precisely when the corresponding input gives cancellation against all bounded partners in scalar mean square. The final paragraph gives the signed projection test. Evaluating $\mathcal M$ in general is still open. None of these statements assumes convergence of the original averages.
+**Individual inputs.** For the hypotenuse the seminorm is $\sup_{M\in\mathcal M}\|M^*\overline{PG_3}\|_2$. For either leg it is $\|\mathbf1_B PG_i\|_2$ for the same set $B\subset W$ constructed on page 9. Each seminorm vanishes precisely when the corresponding input gives cancellation against all bounded partners in scalar mean square. The end of §5 gives the signed projection test. Evaluating $\mathcal M$ in general is still open. None of these statements assumes convergence of the original averages.
+
+**Any two fixed inputs.** Proposition 6.1 gives one line of functions over $W$ for each coset in the input and one common output line for all the corresponding weak adjoints. Formula (27) writes the scalar coefficient entirely on $W$. For two fixed legs, multiply their shifted coefficients by the fixed slope phase and apply the adjoint of the operator $R_{M,cd}$ on $W$. In Theorem 7.1 sum the squared norms over coset pairs and integrate over slopes. This detects precisely when one bounded hypotenuse input can give positive upper mean square. For a signed average use the identity cosets and integrate **before** taking the norm.
+
+**Optimal size.** Page 12 pulls the vectors back to the original probability space. For a remaining input with $L^2$ norm at most one, the best upper mean square is the supremum of positive trace-class operator norms. For inputs bounded by one the corresponding root mean square uses an $L^2$ to $L^1$ operator norm. The extremal partner may depend on the selected subsequence. It is held fixed across all slopes.
 
 ## Signed averages after changing coordinates
 

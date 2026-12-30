@@ -1,0 +1,163 @@
+% Verification worker, 2026-12-30 12:17 UTC.
+% Insert after sec:hmlocal in cocycle-rigidity.tex.
+\section{Invariant residues with sparse interactions}
+\label{sec:hmcut}
+
+For a nonergodic action the preceding theorem leaves an
+arithmetic question about invariant data. We give a sufficient
+condition in terms of the first residues only. Recall the
+groups $H_{p,k}$ from Theorem~\ref{thm:hmrigid}. Take a family
+of homomorphisms
+\[
+        \chi_{p,k}:H_{p,k}\to\Z/p^k
+\]
+compatible under restriction and reduction. For $d\in D$ put
+\[
+    U(d)=\sum_{p^k\parallel\operatorname{den}(v(d))}
+               \{v(d)\chi_{p,k}(d)\}_p\quad\bmod 1 ,
+\]
+where the denominator is reduced and we only use $k\ge1$.
+Each summand uses any integral lift of the residue.
+
+For odd $p$ extend $\chi_{p,1}$ to a homomorphism
+$g_p:D\to\mathbb F_p$ as in Theorem~\ref{thm:hmrigid},
+taking value zero at $p$. Write
+\[
+  g_p(d)=a_p\psi_p(d)+\sum_{\ell}b_{p\ell}v_\ell(d),
+ \qquad
+  \psi_p(d)=\frac{(p^{-v_p(d)}d)^{p-1}-1}{p}\bmod p .
+\]
+The coefficient $a_p\in\mathbb F_p$ can be chosen freely.
+Call a prime set sparse if its reciprocal sum is finite.
+Suppose for some choices there are sparse sets $P_0,L_0$ with
+\begin{equation}\label{eq:hmcut}
+ \sum_{\substack{p\notin P_0,\ \ell\notin L_0\\
+              p>2,\ \ell\ne p,\ b_{p\ell}\ne0}}
+                  \frac1{p\ell}<\infty .
+\end{equation}
+The rows in $P_0$ and columns in $L_0$ are allowed to be
+arbitrary, as are all the higher residues subject to compatibility.
+
+\begin{theorem}\label{thm:hmcut}
+Assume \eqref{eq:hmcut}. If along a sequence $N\to\infty$
+\[
+             U(m/n)\longrightarrow0
+      \quad\text{in probability on }[N]^2,
+\]
+then every $\chi_{p,k}$ is zero.
+\end{theorem}
+
+\begin{proof}
+All limits in $N$ use this sequence. We use residue classes
+of $m,n$ separately modulo a common $Q=Q_j$, supported on
+primes at most $j$, in fixed positive subintervals of $[1,N]$
+of lengths comparable to $N$. Each has positive limiting
+density at fixed $j$. We can also use $(A m,B n)$ instead of
+$(m,n)$ for fixed positive integers $A,B$ by restricting the
+intervals so the new pair is in the original square. The
+hypothesis still holds by the injective change of variables.
+In the proof write $x,y$ for the pair being tested, $S=x+y$,
+$d=x/y$, and $u=v(d)$. Write $o(1)$ for an error tending to
+zero in successive probability, first $N\to\infty$ then
+$j\to\infty$.
+
+\subsection*{The large primes}
+
+For each $\ell$ choose a vector $B(\ell)\in\widehat\Z$ with
+$p$-coordinate reducing to $b_{p\ell}$ for all odd $p$.
+Define a circle homomorphism $\Theta_j$ on $D$ by taking
+$\Theta_j(p)=-2a_p/p$ for $p>j$ and zero at the other primes.
+On any of the indicated classes where the small-prime
+valuations $v_\ell(d)$ for $\ell\le j$ are fixed, let
+$T$ be the set of those that are nonzero. We will use only
+fixed finite $T$ independent of $j$. Then
+\begin{equation}\label{eq:hmcutlarge}
+   U(d)=U_{\le j}(d)+\Theta_j(S)
+       +\sum_{\ell\in T}v_\ell(d)
+                 \sum_{p>j}\{u B_p(\ell)\}_p+o(1),
+\end{equation}
+where $U_{\le j}$ is the part of $U$ with $p\le j$.
+
+Indeed common factors of $x,y$ and square factors of $S$ at
+primes above $j$ cost $O(\sum_{p>j}p^{-2})+o_{N\to\infty}(1)$
+for fixed $j$, by counting multiples. At $p>j$ dividing $S$
+exactly once, with $y$ a unit,
+\[
+    \psi_p(d)=\frac{S}{p y}\bmod p,\qquad
+    \{u a_p\psi_p(d)\}_p=-2a_p/p\bmod1 .
+\]
+This gives the second term. For the rest discard events
+$p\mid S$ and $\ell\mid xy$ for $p,\ell>j$, $p\ne\ell$ and
+$b_{p\ell}\ne0$. Their total probability tends to zero by
+\eqref{eq:hmcut}. To see the order of limits, the indicated
+single-prime events for the deleted rows and columns have
+limiting probabilities at most $1/p$ and $2/\ell$, and are
+bounded by $C_j/p$ and $C_j/\ell$ uniformly in $N$. For a
+pair use the independent coordinates $(S,x)$ or $(S,y)$ to
+get a bound $C_j/(p\ell)$ and limiting upper bound
+$2/(p\ell)$ by the Chinese remainder theorem. The constants
+can depend on the fixed intervals and $A,B$. Use dominated
+convergence at each $j$, followed by the tails of the three
+convergent series. This proves \eqref{eq:hmcutlarge}.
+
+\subsection*{Each fixed column}
+
+In fact for every $\ell$ the set
+$\{p>2:b_{p\ell}\ne0\}$ is sparse, including when
+$\ell\in L_0$. To prove this take $x=m,y=n$ in $[N]$ and
+prescribe at the small primes
+\[
+  v_\ell(m)=1,\quad n\equiv1\bmod\ell^2,\qquad
+  m\equiv n\equiv1\bmod q^{2}\quad(q\le j,\ q\ne\ell).
+\]
+Use one specified class for $m$ at $\ell$ and refine the
+moduli as desired. The number $u$ is integral at every small
+prime. Thus \eqref{eq:hmcutlarge} gives
+\begin{equation}\label{eq:hmcutcol}
+             \Theta_j(S)+B(\ell)(u)=o(1)
+\end{equation}
+in the circle.
+
+For brevity put $b=B(\ell)$. First there exists $a\in\Q$
+such that $b_p\equiv a\bmod p$ outside a sparse set,
+discarding denominator primes. Indeed fix any sufficiently
+large $j$ so the mean of the exponential of
+\eqref{eq:hmcutcol} has real part greater than $1/2$ for
+all sufficiently large $N$ in the sequence. Given $S$, the
+possible $m$ form an interval in a progression of step $Q$.
+The phases have constant increment $b(2Q/S)$ since
+$u=2m/S-1$. If $r_S$ is a least absolute residue of
+$2Q b\bmod S$, the corresponding geometric sum is bounded
+by $S/(2|r_S|)$ for $r_S\ne0$. If for every integer $r$
+the primes at which $2Q b_p\not\equiv r\bmod p$ have
+divergent reciprocal sum, then $r_S=r$ on a set of integers
+$S$ of density zero. Indeed such $S$ avoid all these primes.
+Summing first over $|r_S|\le L$ with the trivial bound, then
+over the rest with the geometric bound, gives a normalized
+upper limit $O_Q(1/L)$. This contradicts the choice of $j$
+and proves the claim with $a=r/(2Q)$ for some $r$.
+
+We show $a=0$. For all sufficiently large $j$ the prime
+factors of its denominator are small. Outside vanishing
+successive mass the large prime divisors of $S$ occur to
+order one and avoid the sparse exceptional set. The phase
+$b(u)$ is therefore
+\[
+               a u-\sum_{p\le j}\{a u\}_p\bmod1 ,
+\]
+by the fractional-part identity for rational numbers.
+The small-prime sum can be made constant by refining the
+residue classes, since the small valuations of $S$ are
+already fixed and $u$ is integral there. If $a\ne0$ the
+modulus of the mean of $\exp(2\pi i a u)$ conditional on
+$S$ is bounded away from one on $3N/4\le S\le N$, uniformly
+for large $N$ at each $j$. Indeed $m/S$ there approaches a
+uniform variable on $[0,1]$ by a Riemann sum, and the modulus
+of $\int_0^1\exp(2\pi i a(2z-1))\,dz$ is strictly less than
+one. The indicated range of $S$ has probability bounded below
+independently of $j$ in the first limit. No weight depending
+only on $S$ and of modulus one can then give
+\eqref{eq:hmcutcol}. This proves $a=0$, hence the column
+assertion. In particular the sum over $T$ in
+\eqref{eq:hmcutlarge} is always $o(1)$ for the grids in use.
+

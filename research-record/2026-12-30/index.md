@@ -1,6 +1,6 @@
 # Files saved on 2026-12-30 UTC
 
-The 476 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
+The 479 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
 Each directory identifies the research role. The two retrospective notes concern the previous day.
 
 ## 02:00 UTC
@@ -425,7 +425,6 @@ Each directory identifies the research role. The two retrospective notes concern
 | 10:14:53 | [`simplification/squares-affine-four.tex`](simplification/squares-affine-four.tex) | 4249 |
 | 10:15:51 | [`simplification/squares-affine-conic.tex`](simplification/squares-affine-conic.tex) | 5667 |
 | 10:18:20 | [`lead/ang-compare.tex`](lead/ang-compare.tex) | 8101 |
-| 10:18:20 | [`lead/ang-intro.tex`](lead/ang-intro.tex) | 7157 |
 | 10:18:20 | [`lead/ang-model.tex`](lead/ang-model.tex) | 9196 |
 | 10:18:20 | [`lead/ang-pair.tex`](lead/ang-pair.tex) | 10340 |
 | 10:18:58 | [`verification/152-individual-review.md`](verification/152-individual-review.md) | 13550 |
@@ -533,4 +532,8 @@ Each directory identifies the research role. The two retrospective notes concern
 | 12:10:39 | [`lead/hm-rigid.tex`](lead/hm-rigid.tex) | 7240 |
 | 12:10:48 | [`lead/hm-intro.tex`](lead/hm-intro.tex) | 7013 |
 | 12:11:12 | [`simplification/README.md`](simplification/README.md) | 43737 |
+| 12:15:14 | [`lead/ang-sharp.tex`](lead/ang-sharp.tex) | 4640 |
+| 12:15:15 | [`lead/ang-intro.tex`](lead/ang-intro.tex) | 7362 |
+| 12:18:03 | [`lead/ang-lines.tex`](lead/ang-lines.tex) | 5402 |
+| 12:18:09 | [`verification/179-cocycle-cut.tex`](verification/179-cocycle-cut.tex) | 6903 |
 
