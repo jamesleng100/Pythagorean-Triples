@@ -1,0 +1,92 @@
+% Simplification worker, 2026-12-30 10:29 UTC.
+\section{Entropy of the affine four-term obstruction}
+\label{sec:sqaffineentropy}
+
+The four-term reduction has a consequence in the opposite
+direction from additive rigidity. It uses ordinary finite
+entropies and two different spacings of the same pattern.
+For a finite-valued colouring $f$ let $X_a=f(x+a)$ under an
+affine-invariant mean $M_x$ on $\mathbb Q$. This defines a
+stationary process by its finite distributions. Put
+\[
+ h_*(X)=\inf_{\substack{E\subset\mathbb Q\\0<|E|<\infty}}
+             |E|^{-1}H((X_a)_{a\in E}),
+\]
+using natural logarithms. We say the process mixes to all
+orders on the discrete rationals if for every fixed finite
+collection of finite blocks of coordinates, their translated
+laws converge jointly to the product law whenever every
+difference of two translation parameters eventually leaves
+each finite subset of $\mathbb Q$.
+
+\begin{proposition}\label{prop:sqaffineentropy}
+Suppose $f$ takes values in a finite abelian group $J$,
+and the process mixes to all orders on the discrete rationals.
+Write $p$ for the one-coordinate law, $\widetilde X$ for an
+independent copy, $D=X-\widetilde X$, and $\rho$ for the
+one-coordinate law of $D$. Suppose the sum on the right of
+\eqref{eq:sqaffinequotient} never vanishes with $|w|_v$ large
+at a given finite list of places. Then
+\begin{equation}\label{eq:sqaffineentropy}
+  2h_*(X)\ \ge\ h_*(D)\
+   \ge \sum_{d:\rho(d)>0}\rho(d)\log\frac{1}{1-\rho(d)}
+   \ \ge\ \log\frac{|J|}{|J|-1}.
+\end{equation}
+For an arbitrary finite alphabet, if just the simultaneous
+two-pair coincidence fails, the conclusion instead is
+\[
+             2h_*(X)\ \ge\ b\log\frac1{1-b},
+                \qquad b=\sum_i p(i)^2.
+\]
+The bounds are interpreted as infinite at a point mass.
+\end{proposition}
+
+\begin{proof}
+Fix a finite nonempty $E\subset\mathbb Q$. For $n>1$ integral
+put $u=(n-1)/(n+1)$. For $a\in E$ and $\tau=\pm1$ let
+\[
+ Y_{a,\tau}=f(c(1+u)+na+\tau u),\qquad
+ Z_{a,\tau}=f(c(1-u)+a+\tau u)
+\]
+with $c$ averaged by $M$. The $a$th four-term pattern uses
+the new centre $c+a/(1-u)$ since $(1+u)/(1-u)=n$. All
+finitely many required local conditions therefore hold on a
+set of mean one for each $n$, as in
+Proposition~\ref{prop:sqaffinerigid}.
+
+By separate affine invariance for the two marginal laws,
+the $Y$ array converges to independent entries of law $p$.
+Indeed for different $a$ the differences separate already at
+the real place, and $2u$ escapes finite subsets of $\mathbb Q$.
+The $Z$ array converges to two independent copies of $X|_E$,
+by the same escape of $2u$. Take any joint subsequential
+limit. Write $Y'_a=Y_{a,+}-Y_{a,-}$ and define $Z'$ likewise.
+Then $Y'$ has product law $\rho^E$, $Z'$ has the law of $D|_E$,
+and $Y'_a\ne-Z'_a$ at every $a$ almost surely.
+
+The mutual information of $Y',Z'$ cannot exceed $H(Z')$.
+Given $Z'=z$, the conditional law of $Y'$ is supported on a
+set of $\rho^E$-measure
+$\prod_{a\in E}(1-\rho(-z_a))$. Its relative entropy with
+respect to $\rho^E$ is at least minus the logarithm of this
+number by Jensen's inequality. Average over $z$ and use
+$\rho(-d)=\rho(d)$ to obtain the second inequality in
+\eqref{eq:sqaffineentropy}. The first follows by independence
+of the two copies and the last by Jensen and Cauchy--Schwarz.
+For the other claim replace both differences by the indicators
+of equal entries in their pairs. A restriction of probability
+$1-b$ then applies precisely at the sites where $Z'_a=1$,
+of marginal probability $b$.
+\end{proof}
+
+In particular the endpoint quotient question holds for any
+finite collection of homomorphisms to finite groups if the
+combined colouring $x\mapsto g(|x^2-2|)$ admits such a mixing
+affine mean with $h_*=0$. The same applies to a compact target
+if every finite discretization admits such a mean, by using
+the two-pair version and the triangle inequality. In these
+conclusions the endpoint quotient gives the required product
+when the target has exponent two. The mixing and entropy
+hypotheses have not been established for arbitrary tuple
+colourings.
+

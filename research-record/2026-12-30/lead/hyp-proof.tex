@@ -1,0 +1,137 @@
+% 2026-12-30. Proof via high moments.
+\section{Proof}
+
+\subsection*{Removing structured powers}
+
+For $\xi\in E_j$ and any $\epsilon>0$, the phase
+$e_{(m/n)^j}(\xi)$ is approximated to within $\epsilon$ in
+upper mean absolute error by a function constant on a fixed
+finite partition into rectangles. The partition uses real
+intervals for $m/N,n/N$ and residue classes of each integer.
+To see this, at primes beyond a large fixed cutoff discard
+divisibility of $n$ by a sparse exceptional prime or by a
+square of any prime. The cost tends to zero by the union
+bound. At all other large primes the local character is now
+one. At the remaining primes bound $v_p(n)$ and keep finitely
+many digits of both variables. The real phase is uniformly
+continuous away from $n/N=0$. This proves the approximation.
+It applies also to negative powers by interchanging $m,n$.
+
+Products of the approximants, chosen bounded by one, have the
+same approximation property. If all powers are of this kind,
+choose a single product approximant $\Phi_0$ of error below
+$1/4$. Since $|\Phi|=1$, the real part of
+$\E\Phi\bar\Phi_0$ is eventually at least $1/2$.
+Expanding over the fixed finite partition proves the lower
+bound. Likewise multiplication by any of these structured
+powers preserves \eqref{eq:hycut}. For the forward estimate
+it suffices after interchanging the variables if necessary
+to assume $k\ge1$ and $\xi_k\notin E_k$.
+
+\subsection*{A one-variable estimate}
+
+If $\xi\notin E_k$, then
+\begin{equation}\label{eq:hyone}
+  \frac1N\sum_{v\le N}\sup_{\deg P<k}
+      \left|\E_{m\le N} e_{(m/v)^k}(\xi)\,e(P(m))\right|
+                         \longrightarrow0 ,
+\end{equation}
+where $P$ has real coefficients. We recall the elementary
+inverse estimate needed here, extending the quadratic argument
+in \href{https://github.com/jamesleng100/Pythagorean-Triples/blob/08dc8abd2d5e29ba8e22715ad55bd9e578575781/sections/sigma-heights.tex}{Section 132 of the research notebook}.
+If $\left|\E_{m\le N}e(\alpha m^k+P(m))\right|\ge\delta>0$,
+some $1\le l\ll_{k,\delta}1$ satisfies
+$\|l\alpha\|_{\R/\Z}\ll_{k,\delta}N^{-k}$.
+For $k=1$ use a geometric sum. Otherwise square the sum and
+group by positive differences $a$. For $\gg_\delta N$ of them
+the resulting degree $k-1$ sum has modulus $\gg_\delta N$,
+so its length is comparable to $N$. By induction and pigeonholing,
+$\|a l_0\alpha\|\ll N^{1-k}$ for a common bounded positive $l_0$
+on $\gg N$ differences. Two of them differ by bounded $b>0$.
+Thus $\eta=\|b l_0\alpha\|\ll N^{1-k}$. If $\eta>0$, on each class
+of $a$ modulo $b$ the phases move in steps of size $\eta$ and
+traverse boundedly many turns. At most $O(1+N^{1-k}/\eta)$
+can meet the indicated interval, forcing $\eta\ll N^{-k}$.
+This proves the estimate.
+
+If \eqref{eq:hyone} fails, a positive proportion of $v$ therefore
+give, with bounded $l>0$ and $t\in\Z$,
+\[
+                 l b_{v^k}\equiv t\pmod{v^k}.
+\]
+Indeed the leading coefficient is $(c+b_{v^k})/v^k$ and
+$v\le N$. For every candidate $t/l$ the primes violating
+\eqref{eq:hyE} have divergent reciprocal sum. The limiting
+proportion of $v$ avoiding any fixed finite list of such primes
+is the product of $1-1/p$ over the list. Taking long enough lists
+for the finitely many candidates gives a contradiction.
+The estimate applies in particular to every nonzero rational
+multiple of $\xi$, by rational linearity of $E_k$.
+
+\subsection*{The reciprocal moment}
+
+Let $D\ge1$ be dyadic and fix a positive integer $J$. The number
+of solutions in $[D,2D)$ of
+\begin{equation}\label{eq:hypow}
+           \sum_{j=1}^J d_j^{-k}=\sum_{j=J+1}^{2J} d_j^{-k}
+\end{equation}
+is $\ll_{J,k,\epsilon}D^{J+\epsilon}$. For each prime,
+the largest valuation among the denominators must be attained
+twice, by the nonarchimedean triangle inequality. Thus their
+least common multiple $A$ has square dividing $\prod d_j$ and is
+at most $(2D)^J$. For a fixed $A$ there are at most
+$\tau(A)^{2J}$ choices, where $\tau$ counts divisors.
+Use $\tau(A)\ll_\epsilon A^\epsilon$, which follows by treating
+the finitely many small primes separately.
+
+For a cutoff $T\ge2$ write $P_T=\prod_{p\le T}p$ and decompose
+$n=dv$ uniquely with all primes of $d$ at most $T$ and
+$(v,P_T)=1$. The mean of $\log d$ is at most
+$\sum_{p\le T}\log p/(p-1)\ll\log T$ by the prime number theorem
+or the elementary prime upper bound. Discarding $d>T^L$ costs
+$O(1/L)$. Fix $T,L$ before taking $N\to\infty$.
+
+For each $v\le N/D$ and $m\le N$ the sum on $D\le d<2D$
+with these restrictions is bounded, after removing $f(m)$,
+by
+\begin{equation}\label{eq:hymax}
+  \sup_{w\in(\R/\Z)^h}
+  \left|\sum_{D\le d<2D} c_d(v)
+        \prod_{i=1}^k e_{(m/v)^i/d^i}(\xi_i)
+                       \ e\left(\sum_{j=1}^h d^j w_j\right)\right|.
+\end{equation}
+Here $c_d(v)=g(dv)$ with zeros for excluded indices, including
+$dv>N$. The negative powers have exactly the displayed form for
+one choice of $w$.
+
+Fix $0<\tau_0<1$ and discretize $w_j$ to accuracy
+$\ll_h \tau_0 D^{-j}$. This costs at most $\tau_0 D$ in the sum
+and requires $O_{h,\tau_0}(D^H)$ grid points, $H=h(h+1)/2$.
+Average over $m\le N$ and over $v\le N/D$ coprime to $P_T$,
+independently and uniformly. For a fixed grid point expand
+the $2J$th moment. Terms failing \eqref{eq:hypow} vanish in
+the limit, uniformly in the coefficient choices, by
+\eqref{eq:hyone} applied to a nonzero rational multiple of
+$\xi_k$. The condition on $v$ has fixed positive density for
+fixed $D,T$. Lower positive powers give just lower-degree
+phases in $m$ for each $v$. All other terms have modulus at
+most one. Taking the sum of moments over the grid and then
+the $2J$th root bounds the upper mean of \eqref{eq:hymax} by
+\[
+          \tau_0 D+O_{h,k,J,\tau_0}
+                               (D^{(H+J+1/2)/(2J)}).
+\]
+Choose $J>H+1$ so the last exponent is $1-\gamma$ with
+$\gamma>0$. The constants are independent of $T,L$.
+
+The proportion of allowed $v$ among $[N]$ tends to
+$D^{-1}\prod_{p\le T}(1-1/p)\ll D^{-1}/\log T$. The upper
+limit in \eqref{eq:hycut} is therefore at most
+\[
+       O(1/L)+O(\tau_0 L)+
+       O_{h,k,J,\tau_0}\left(
+         \frac{1}{\log T}\sum_{D\ {\rm dyadic}}D^{-\gamma}\right).
+\]
+Take $L$ large, $\tau_0$ small in terms of $L$, then $T$ large.
+This proves Theorem~\ref{thm:hylaurent}.
+\hfill$\square$

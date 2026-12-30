@@ -1,0 +1,161 @@
+% Simplification worker, 2026-12-30 10:35 UTC.
+\section{Different additive ergodic components}
+\label{sec:sqaffinecomponents}
+
+The additive components in the preceding argument need not be
+the same. This is useful because an affine change of variable
+can move an additive component.
+
+\begin{theorem}\label{thm:sqaffinecomponents}
+Theorem~\ref{thm:sqaffinecube} and its corollary remain valid if
+almost every ergodic component for the additive action is mixing
+of all orders on the discrete rationals.
+\end{theorem}
+
+\begin{proof}
+Keep the notation of that theorem for the affine probability system
+$X$. Write $\mathcal I$ for the additive invariant factor, $z$
+for its points, $\nu$ for their law, and $\mu_z$ for the conditional
+probabilities. The positive dilations permute the components.
+Let $\mathcal K$ now be the relative compact factor for the
+positive dilation action over $\mathcal I$. We recall the two
+properties used below. For $H\perp L^2(\mathcal K)$ and $d$
+sampled on a multiplicative F{\o}lner sequence $\Phi_N$,
+\begin{equation}\label{eq:sqaffinerel}
+ \sup_{|B|\le1}\mathbb E_{d\in\Phi_N}
+    \|\mathbb E((H\circ S_d) B\mid\mathcal I)\|_2^2
+                              \longrightarrow0
+\end{equation}
+for bounded $H$. Also the translates of every bounded
+$\mathcal K$-measurable function can be approximated in
+$L^2(\mu_z)$ by a common finite list of functions, outside an
+exceptional set of components of arbitrarily small measure for
+each translate separately.
+
+Here are details of these standard relative compactness facts.
+Use the closed span of invariant measurable fields of subspaces
+of $L^2(\mu_z)$ of uniformly bounded finite dimension. Measurable
+orthonormal frames, allowing zeros for missing elements, give
+the asserted approximation by discretizing the coefficients
+in a bounded ball. Indeed a projection to such a field approximates
+a bounded vector in the span in mean square, has uniformly bounded
+fibre norms and commutes with dilations. Make the approximation
+error small in each fibre outside the exceptional set by Markov's
+inequality. This span gives a factor. For clarity, each frame
+can be truncated to bounded functions by multiplying its entries
+by the indicator that the sum of their squared moduli is at most
+$M$. The indicator is invariant under the dilations since the
+frame changes by a unitary matrix on every nonzero fibre.
+The entries of all such truncated frames generate the same
+closed space under linear combinations, bounded base multipliers
+and closure. Their products and conjugates belong to the span
+by taking products and conjugates of fields. This proves the
+factor assertion. To see \eqref{eq:sqaffinerel}, bound its left
+side by the norm of the F{\o}lner average of
+$H\otimes\overline H$ for simultaneous dilations on
+$X\times_{\mathcal I}X$, using the inner product against
+$\overline B\otimes B$. Every invariant kernel there gives an
+equivariant field of Hilbert--Schmidt operators. Its singular
+subspaces for singular values above $1/m$ have uniformly bounded
+rank on restricting to the invariant set where the fibre
+Hilbert--Schmidt norm is at most $m$. Thus its pairing with
+$H\otimes\overline H$ vanishes, by these finite-rank
+approximations and fibrewise orthogonality. The mean ergodic
+theorem gives \eqref{eq:sqaffinerel}.
+
+Write $p^\sigma_a=\mathbb E(\mathbf1_{F^\sigma=a}\mid\mathcal K)$
+and use $\delta=1/(100k)$ and $n,m$ as in the previous proof.
+Fix $\eta>0$ with $2\eta+k\delta<1/50$.
+There are finitely many classes $1,\ldots,L$ and an exceptional
+class zero, with a class $b_d(z)$ assigned to each positive
+dilation $d$ on each component, such that
+\[
+ \nu\{z:b_d(z)=0\}\le1/2
+\]
+and equal nonzero classes at $z$ imply
+\[
+    \sum_a \|p^\sigma_a\circ S_d-p^\sigma_a\circ S_{d'}\|_{L^1(\mu_z)}
+                   <2\eta\qquad(\sigma=\pm1)
+\]
+for those two dilations $d,d'$. Indeed assign a common approximant
+for the tuple as just described, with total error less than $\eta$.
+
+
+For labels $d_1,\ldots,d_n$ and a sign $\sigma$, consider the
+law under $\mu_z$ of the $n$ colours $F^\sigma(S_{d_i}y)$ and
+the $n$ lists of bits
+\[
+                     p^\sigma_a(S_{d_i}y)\ge\delta .
+\]
+Use as model the law from drawing $y$ under $\mu_z$, retaining
+these lists and making independent colour draws with respective
+laws $p^\sigma(S_{d_i}y)$. Denote by $D(d_1,\ldots,d_n)$ the
+integral over $z$ of the sum of the two total variation errors.
+For independently sampled $d_i\in\Phi_N$ we have
+\begin{equation}\label{eq:sqaffinedmodel}
+                         \mathbb E D(d_1,\ldots,d_n)\to0 .
+\end{equation}
+Indeed expand each finite atom of the laws. At each index the
+colour indicator times the bit condition is a dilation of a
+fixed function. The model replaces it by the dilation of its
+conditional expectation on $\mathcal K$. Telescope these
+replacements. For each index, fixing all the other dilations,
+the resulting error tends to zero in mean by
+\eqref{eq:sqaffinerel}, uniformly in the other functions.
+There are only finitely many terms at fixed $n$.
+
+We select distinct fixed labels $d_1,\ldots,d_n$ and a sequence
+$d_0$ escaping finite subsets such that the set
+\[
+       E_{d_0}=\{z:b_{d_0}(z)=b_{d_1}(z)=\cdots=b_{d_n}(z)>0\}
+\]
+has measure at least some $c>0$ and
+$D(d_1,\ldots,d_n)<c/(100m)$. Here are the details ensuring
+that the small probability of a common class causes no problem.
+Pass to a subsequence with
+$\theta_{\ell,N}=\mathbb E_{d\in\Phi_N}\mathbf1_{b_d=\ell}$
+converging weakly in $L^2(\nu)$ to $\theta_\ell$ for every
+$1\le\ell\le L$. First average the measure of $E_{d_0}$
+over $d_0$ and take this subsequential limit with the other
+labels fixed. Averaging the result over the other $n$ labels
+in $\Phi_N$ gives
+\[
+             \int\sum_{\ell=1}^L\theta_\ell\theta_{\ell,N}^n\,d\nu .
+\]
+The lower limit is at least
+$\int\sum_\ell\theta_\ell^{n+1}\,d\nu\ge 2^{-n-1}L^{-n}$,
+by the tangent inequality for the convex power and Jensen.
+Take $c$ less than a quarter of this bound. Repeated labels
+and failures of the desired bound on $D$ have probability
+tending to zero by \eqref{eq:sqaffinedmodel}. This proves
+the selection assertion.
+
+Now use the cube above with $\lambda_i=d_i$ and
+$\Lambda=1/d_0$. All points $y_{v,\sigma}$ lie on the common
+component of $S_\Lambda x$, with its coordinate denoted by $z$.
+Restrict to $z\in E_{d_0}$, normalizing the law. At a given
+$(v,\sigma)$ the probability of an incorrect bit for $X_v$,
+using now the list for index $i$, is at most $k\delta+2\eta$.
+Indeed $X_v=F^\sigma(S_{d_0}y_{v,\sigma})$ exactly and given $z$
+the single point $y_{v,\sigma}$ has law $\mu_z$. Replace
+$p^\sigma(S_{d_0}y_{v,\sigma})$ in the conditional probability
+by $p^\sigma(S_{d_i}y_{v,\sigma})$, at cost at most $2\eta$.
+There are $nm$ incidences used by the edges. By Markov's
+inequality the probability of losing more than $nm/4$ edges
+through incorrect bits is at most $4(k\delta+2\eta)$.
+
+Finally the joint law of the lists and colours from the fixed
+$d_i$ differs by at most $2mD/c+o(1)$ from the mixture of the
+independent models at the $2m$ points, given $z$. The translation
+differences still escape finite sets. Mixing on almost every
+component gives convergence of the finite joint probabilities
+in $L^1(\nu)$ before restriction, by dominated convergence.
+The moving restriction costs at most the factor $1/c$.
+The bound on $D$ then allows the replacements with the model
+laws. The same conditional count as in the preceding proof,
+given all probability vectors, bounds the probability that
+some assignment avoids every edge while losing at most $nm/4$
+edges by $k^m\exp(-\delta^2 nm/4)$. The three error bounds
+leave a positive probability of success as claimed.
+\end{proof}
+

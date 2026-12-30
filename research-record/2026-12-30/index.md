@@ -1,6 +1,6 @@
 # Files saved on 2026-12-30 UTC
 
-The 389 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
+The 405 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
 Each directory identifies the research role. The two retrospective notes concern the previous day.
 
 ## 02:00 UTC
@@ -436,4 +436,20 @@ Each directory identifies the research role. The two retrospective notes concern
 | 10:19:49 | [`lead/con-torsion.tex`](lead/con-torsion.tex) | 7543 |
 | 10:20:03 | [`verification/153-affine-conic-review.md`](verification/153-affine-conic-review.md) | 3230 |
 | 10:20:52 | [`verification/154-norm-one-review.md`](verification/154-norm-one-review.md) | 4207 |
+| 10:24:27 | [`verification/155-adelic-loss.tex`](verification/155-adelic-loss.tex) | 5553 |
+| 10:26:30 | [`verification/156-metabelian-review.md`](verification/156-metabelian-review.md) | 10907 |
+| 10:29:06 | [`simplification/squares-affine-entropy.tex`](simplification/squares-affine-entropy.tex) | 4057 |
+| 10:31:10 | [`simplification/squares-affine-cube.tex`](simplification/squares-affine-cube.tex) | 8264 |
+| 10:31:50 | [`lead/hyp-proof.tex`](lead/hyp-proof.tex) | 6264 |
+| 10:35:22 | [`verification/157-additive-tower.tex`](verification/157-additive-tower.tex) | 8178 |
+| 10:35:35 | [`simplification/squares-affine-components.tex`](simplification/squares-affine-components.tex) | 7712 |
+| 10:40:08 | [`simplification/squares-multiple-poles.tex`](simplification/squares-multiple-poles.tex) | 7663 |
+| 10:42:15 | [`lead/hyp-rational.tex`](lead/hyp-rational.tex) | 9085 |
+| 10:42:16 | [`lead/hyp-affine.tex`](lead/hyp-affine.tex) | 7411 |
+| 10:43:30 | [`verification/158-centres.tex`](verification/158-centres.tex) | 6175 |
+| 10:43:40 | [`lead/hyp-application.tex`](lead/hyp-application.tex) | 5653 |
+| 10:43:50 | [`lead/hyp-intro.tex`](lead/hyp-intro.tex) | 4415 |
+| 10:43:50 | [`lead/hyp-tower.tex`](lead/hyp-tower.tex) | 8178 |
+| 10:44:10 | [`lead/con-loss.tex`](lead/con-loss.tex) | 5553 |
+| 10:45:30 | [`verification/159-hyperbola-review.md`](verification/159-hyperbola-review.md) | 9875 |
 

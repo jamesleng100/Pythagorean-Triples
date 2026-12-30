@@ -1,0 +1,188 @@
+% 2026-12-30. Arbitrary rational poles and line weights.
+\section{Several poles and polynomial phases on lines}
+
+Here is a stronger result. This section uses a nil-polynomial
+inverse theorem and can be skipped for the pair calculation
+in Section~\ref{sec:hyaffine}. It generalizes the
+\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/main/research-record/2026-12-30/simplification/squares-multiple-poles.tex}{simple-pole argument}.
+
+\begin{theorem}\label{thm:hymany}
+Fix $j\ge1$, $\xi\notin E_j$, a finite list of integral linear
+forms $L_i$ in $m,n$ with nonzero $m$-coefficients, and
+$B<\infty$. Then
+\begin{equation}\label{eq:hymany}
+ \E_{m,n\le N} w_0(n)e_{(m/n)^j}(\xi)e(P_n(m))
+       \prod_i w_i(L_i)e(Q_{i,L_i}(m,n))\longrightarrow 0
+\end{equation}
+uniformly in all weights of modulus at most one, real polynomials
+$P_n$ of degree less than $j$ and real polynomials $Q_{i,l}$ of
+degree at most $B$. These polynomials may be chosen separately
+for every subscript and every $N$.
+\end{theorem}
+
+\begin{lemma}\label{lem:hycubes}
+Write $e(\alpha_v)=e_{1/v^j}(\xi)$, $0\le\alpha_v<1$.
+If $\xi\notin E_j$, then for fixed $k\ge2$ and $C<\infty$
+there are $o(N^{k+1})$ integer cubes in $[N]$ with
+\[
+      \|\Delta_{h_k}\cdots\Delta_{h_1}\alpha_v\|_{\R/\Z}
+                                   \le C N^{-j}.
+\]
+The increments may have either sign, all corners must be in
+$[N]$, and $\Delta_h\alpha_v=\alpha_{v+h}-\alpha_v$.
+\end{lemma}
+
+\begin{proof}
+Suppose there are $\gg N^{k+1}$ such cubes on a subsequence.
+Set $f_N(v)=\lfloor N^j\alpha_v\rfloor$. The alternating
+sum on every such cube has $O_{C,k}(1)$ possible integer values
+since it is within $C+2^k$ of $N^j$ times a bounded integer.
+Pair two cubes with equal sum and the same base and first $k-1$
+increments. Cauchy--Schwarz gives $\gg N^{k+2}$ pairs.
+Subtract the two top faces. The new last increment is the
+difference of the old ones, with $O(N)$ choices for the old
+base. Hence $\gg N^{k+1}$ cubes have alternating sum zero.
+
+We spell out the precise consequence of \Mn, Theorem 1.3.3,
+and \GT, Theorem 2.9, used below. The
+\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/08dc8abd2d5e29ba8e22715ad55bd9e578575781/concentration.pdf}{concentration paper},
+end of Section 2 and Lemma 3.1, gives the details of the
+factorization. Embed the interval into a cyclic group of prime
+order between $4kN$ and $8kN$. Manners' theorem applied to the
+partially defined $f_N$ gives agreement on $\gg N$ arguments
+with a real polynomial of bounded degree evaluated on bounded
+lifts of a polynomial orbit on a fixed filtered nilmanifold,
+after passing to a subsequence. The polynomial's coefficients
+need not be bounded. The factorization gives, on a subset
+$A_N$ still of size $\gg N$,
+\[
+    f_N(v)=B_N(v/N,y_v),\qquad
+    \exp y_v\in(\sigma_v h_N)\Lambda' .
+\]
+Here $B_N$ has bounded degree in ordinary real coordinates,
+$y_v$ lies in a fixed bounded fundamental domain in the
+logarithmic coordinates of a graded nilpotent group, and
+$\sigma_d$ acts on grade $i$ by $d^i$. On the full interval
+$(v/N,y_v)$ is equidistributed for a measure with density in
+these coordinates. The group may be trivial. To obtain this
+form from (6) of the cited paper use $d=1$ there and keep a
+single residue and a single choice of the final lattice element.
+There are only boundedly many choices. Group multiplication,
+evaluation and the coordinate changes are polynomial.
+
+For each fixed positive integer $d$, when $dv\le N$ we have
+\[
+       y_{dv}=W_{d,\lambda}(y_v)
+           :=\log((\sigma_d\exp y_v)\lambda)
+\]
+for one of finitely many constants $\lambda$ depending on $d$.
+Indeed $(\sigma_d\Lambda')\Lambda'$ lies in the original
+discrete lattice, since $\sigma_d$ maps the original lattice
+of curves taking lattice values at integers into itself.
+Boundedness of $y_{dv},y_v$ gives the finiteness. With weight
+one for $v/N$ and weight $i$ for grade $i$, the grade $i$
+component of $W_{d,\lambda}(y)$ is $d^iy_i$ plus terms of
+weight less than $i$. Every other term in the group law
+involves the constant element.
+
+There are distinct fixed primes $d,e$ with $dv,ev\in A_N$
+for $\gg N$ values of $v$ on a subsequence. For a fixed finite
+prime set $\mathcal P$, the count of its primes dividing a
+uniform integer in $[N]$ has limiting mean
+$M=\sum_{p\in\mathcal P}1/p$ and variance at most $M$. For
+$M$ sufficiently large, summing this count over $A_N$ gives
+at least $2N$. This counts pairs $(d,v)$ with $dv\in A_N$.
+Pigeonhole the collisions over the finite prime set.
+
+On these overlaps $d^j\alpha_{dv}=e^j\alpha_{ev}$ modulo one.
+Fix the two lattice choices and the bounded integer difference
+$l$ on $\gg N$ arguments. With $x=v/N$ and $y=y_v$,
+\[
+ d^j B_N(dx,W_{d,\lambda}(y))
+ -e^j B_N(ex,W_{e,\lambda'}(y))-N^jl=O_{d,e,j}(1).
+\]
+All coefficients of the left side are bounded. Otherwise
+divide by a diverging coefficient norm and pass to a nonzero
+polynomial limit. Its zero set is null, contradicting the
+equidistribution on the full interval by using closed small
+sublevel sets. On polynomials of bounded weighted degree,
+the operation on $B_N$ is triangular by weight with diagonal
+$d^{j+i}-e^{j+i}$ at weight $i$. It is invertible. Thus
+$B_N=N^jl/(d^j-e^j)+O(1)$ coefficientwise. In particular for
+all $v\in A_N$ we have
+\[
+        \|(d^j-e^j)\alpha_v\|_{\R/\Z}\ll N^{-j}.
+\]
+As in the proof of \eqref{eq:hyone}, the congruences for
+$b_{v^j}$ force $\xi\in E_j$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:hymany}]
+Increase $B$ to an integer at least one and include the
+trivial weight at $m$ if necessary. For every $L_i$ take
+$B+1$ differences in its primitive kernel direction $(a_i,b_i)$,
+where $b_i\ne0$. A difference here multiplies the shifted
+array by the conjugate unshifted one.
+
+For precision, with earlier shifts fixed, Cauchy--Schwarz over
+the $O(N)$ parallel lines through the box bounds the square of
+the sum by $O(N)$ times the sum of squares of the absolute
+line sums. Any factor constant along the line of modulus at most
+one may be removed at this step. On expansion we have one
+additional shift $h(a_i,b_i)$, $|h|\le N$, with all box
+restrictions preserved by zero extension. Use Cauchy--Schwarz
+also in earlier shifts. With normalization $N^{-2}$ for the
+original variables and $N^{-1}$ for each shift, a positive
+lower bound in modulus along a subsequence implies one after
+each step. The first $B$ differences turn all copies of the
+$i$th phase into constants on the lines, since each subscript
+is constant there. The next step removes them and the weights.
+
+After $k$ differences, for fixed $n$ and shifts the remaining
+$m$-sum is over an interval, with phase of degree at most $j$.
+Its coefficient at $m^j$ modulo one is the $k$-fold difference
+of $\alpha_n$ with increments $b_i h$ in the indicated order.
+If the initial average fails to vanish, $\gg N^{k+1}$ choices
+give sums of modulus $\gg N$. By the one-variable polynomial
+estimate, after fixing a common bounded positive multiplier,
+these differences are within $O(N^{-j})$ of zero modulo one
+after multiplication. The increment map is injective. Apply
+Lemma~\ref{lem:hycubes} to the corresponding integer multiple
+of $\xi$ for a contradiction.
+\end{proof}
+
+\begin{corollary}\label{cor:hypoles}
+Let $R_\nu\in\Q(t)$ have only rational poles, including
+possibly infinity. At $t=m/n$ consider
+$\prod_\nu e_{R_\nu(t)}(\xi_\nu)$, omitting poles.
+Combine the coefficients in $L$ in the partial fraction
+expansion, using $t^j$ at infinity and $(t-a)^{-j}$ at each
+finite pole $a$. If any resulting coefficient at order $j\ge1$
+lies outside $E_j$, the average vanishes, even with arbitrary
+bounded weights in finitely many fixed integral linear forms,
+one weight per form, and restriction to a fixed polygonal
+sector. Otherwise the phase is approximable in mean by fixed
+real and residue rectangles as in Section 2.
+\end{corollary}
+
+\begin{proof}
+Remove all structured terms by rectangle approximation. For a
+finite pole use the integral numerator and denominator of
+$1/(t-a)$ after clearing constants as new coordinates.
+The image is in a box of size $O(N)$, so the same proof of
+approximation applies. Pullbacks of rectangles have polygonal
+real boundaries and congruence conditions. For the remaining
+phase select a pole and the largest surviving order there.
+Use the corresponding numerator and denominator as coordinates,
+or the identity change at infinity. Restrict to signs and enlarge
+the box by a fixed factor, absorbing signs into the coefficients.
+Membership in the image lattice is a fixed residue condition.
+Every other pole contributes a polynomial phase with coefficients
+depending on a single linear denominator nonproportional to the
+chosen one. Indeed, for integral numerator and denominator
+$A,L$ the order $i$ phase uses $A^i$ times a real argument
+of $e_{1/L^i}(\eta)$. The lower orders at the chosen pole
+have degree less than the selected one in its numerator.
+After approximating polygonal cuts by rectangles, apply
+Theorem~\ref{thm:hymany}. The constant term is harmless.
+\end{proof}

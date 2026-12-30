@@ -1,0 +1,167 @@
+% 2026-12-30. Affine representation consequence.
+\section{Affine transformations}\label{sec:hyaffine}
+
+Let $(s,r)$ denote $x\mapsto s+rx$ with $s\in\Q$ and
+$r\in D=\Q_{>0}$. Take any unitary representation $U$ of this
+group and let $\sigma_w$ be the spectral measure of a vector
+$w$ under the translations. Use the product
+$(s,r)(a,b)=(s+ra,rb)$. We use the following inequality from
+the \href{https://github.com/jamesleng100/Pythagorean-Triples/blob/08dc8abd2d5e29ba8e22715ad55bd9e578575781/research-record/2026-12-30/simplification/squares-affine-conic.tex}{affine conic argument}.
+
+\begin{lemma}\label{lem:hyjensen}
+Let $\mu,\lambda$ be finitely supported probability measures
+on the group, and $Z_\mu,Z_\lambda$ the corresponding averages
+of $U_g$, allowing arbitrary scalar weights of modulus at most
+one on the summands. For $\|w\|=1$ we have
+\[
+ |\langle Z_\lambda^*w,Z_\mu^*w\rangle|^4
+ \le\E_{i,k\sim\mu}\int
+    \left|\E_{(s,r)\sim\lambda}
+      e_{((1-R)s+Ar)/R}(\xi)\right|^2d\sigma_w(\xi),
+                   \qquad (A,R)=i^{-1}k ,
+\]
+where $i,k$ are independent.
+\end{lemma}
+\begin{proof}
+Cauchy--Schwarz bounds the square of the absolute inner product
+by $\|Z_\mu Z_\lambda^*w\|^2$, then Jensen bounds this by
+$\E_{g\sim\lambda}\|Z_\mu U_g^*w\|^2$. Expand in $i,k$ and use
+Cauchy--Schwarz again. The fourth power is bounded by
+$\E_{i,k}\|\E_g U_{g i^{-1}k g^{-1}}w\|^2$.
+The conjugated element is $((1-R)s+Ar,R)$, so removing the
+common left dilation and using the spectral theorem proves the
+claim.
+\end{proof}
+
+\begin{proposition}\label{prop:hycurve}
+Suppose $\sigma_w(E_1)=0$. For fixed rationals $a,b,c_0$ with
+$c_0\ne0$, put $P(r)=a+br+c_0/(1+r)$. For every vector $v$,
+\begin{equation}\label{eq:hycurve}
+       \E_{m,n\le N}
+          |\langle U_{(P(r),r)}v,w\rangle|\longrightarrow0,
+                        \qquad r=m/n .
+\end{equation}
+\end{proposition}
+\begin{proof}
+We may suppose $\|w\|=1$. In Lemma~\ref{lem:hyjensen} take
+$\lambda$ to be the stated law for scale $N$, and $\mu$ the
+same law for an earlier fixed scale $M$. For $i\ne k$ the inner
+average tends to zero almost everywhere. Indeed use the variable
+$t=1+r=(m+n)/n$. If $R\ne1$ the coefficient at $1/t$ is
+nonzero. For $R=1$ the coefficient at $t$ is nonzero.
+Theorem~\ref{thm:hylaurent} applies on the transformed sector
+in $[2N]^2$. Normalize the change of scale by its fixed area.
+
+With arbitrary scalar weights, take a weakly convergent
+subsequence of $Z_\lambda^*w$. First send $N$ to infinity along
+it, then $M$ along the same subsequence. The resulting bound
+on the squared norm of the weak limit raised to the fourth
+power is zero since the diagonal probability is at most
+$1/M$. Thus the weak limit is zero. Choosing the scalar
+weights to remove arguments gives \eqref{eq:hycurve}.
+\end{proof}
+
+\subsection*{All six pairs of a four-term configuration}
+
+Take a standard probability-preserving affine action, writing
+$T_v x=x+v,\ S_r x=rx$ symbolically for the point maps,
+so $S_rT_v=T_{rv}S_r$. Let $P$ be the translation spectral
+projection to $E_1$. Let $K$ be the spectral projection for
+positive dilations to the characters $\chi$ of $D$ for which
+\[
+       \sum_p |\chi(p)-\chi_0(p)p^{it_0}|^2/p<\infty
+\]
+for some Dirichlet character $\chi_0$ and real $t_0$. These
+projections commute since $E_1$ is stable under rational scaling.
+Write $K_b$ for the analogous dilation projection using
+homotheties about $b$, namely $T_{(1-r)b}S_r$.
+Use independent uniform integers
+\[
+        N\le m,n\le(1+1/j)N,\qquad m,n\equiv1\bmod j!,
+\]
+and take $N\to\infty$ then $j\to\infty$ in the sense of
+successive upper limits of absolute errors. Put
+\[
+       r=m/n,\quad u=(r-1)/(r+1),\qquad
+       X_{\sigma,\tau}=T_{\tau u}S_{1+\sigma u}x,
+                  \qquad \sigma,\tau\in\{-1,1\}.
+\]
+
+\begin{theorem}\label{thm:hypairs}
+For two different positions the average of
+$\int f(X_{\sigma,\tau})\overline{g(X_{\sigma',\tau'})}$
+tends to $\langle f,Qg\rangle$, where
+\[
+\begin{array}{c|c}
+\text{positions} & Q\\\hline
+ \sigma=\sigma' & P\\
+ \sigma\ne\sigma',\ \tau=\tau' & PK\\
+ (-,\tau),(+,-\tau)\text{ in either order} & K_\tau .
+\end{array}
+\]
+Here $K_b$ agrees with $K$ on the range of $P$, and
+$K_bK_{b'}=PK$ for $b\ne b'$.
+\end{theorem}
+
+\begin{proof}
+We use the following facts about this sampling.
+\begin{enumerate}[nosep]
+\item Dilation by $r$ converges weakly on average to $K$.
+It converges in mean squared norm to the identity on its range.
+\item Translation by $2u$ converges weakly on average to $P$,
+with convergence in mean squared norm to the identity on its
+range. For any fixed rational multiples of $u$, $r-1$ and
+$(r-1)u$ the same strong assertion holds on this range.
+\end{enumerate}
+For the first assertion on the indicated range use the elementary
+concentration calculation in
+\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/08dc8abd2d5e29ba8e22715ad55bd9e578575781/sections/sigma-heights.tex}{Section 132 of the research notebook}.
+On its complement each nonpretentious character has mean zero
+on the fixed residue intervals by the
+\href{https://encyclopediaofmath.org/wiki/Hal\%C3\%A1sz_mean_value_theorem}{Hal\'asz mean value theorem}
+after expanding the coprime residue condition in characters.
+Use independence and spectral integration.
+For the second assertion outside $E_1$ use
+Theorem~\ref{thm:hylaurent} with
+$u=1-2n/(m+n)$ on the transformed sector and grid.
+On $E_1$ take a representative as in \eqref{eq:hyE}. At
+infinity and each fixed prime the displayed arguments tend
+uniformly to zero. At every prime at most $j$ other than two,
+$n,m+n$ are units, and at two the valuation of $m+n$ is one
+for large $j$. Beyond $j$, the arguments have at worst simple
+poles except if a square divides $n$ or $m+n$ or the same prime
+divides both. The last possibility is needed for $(r-1)u$.
+The successive upper probability of any such exception or
+divisibility by a sparse bad prime tends to zero. Indeed a
+single divisibility costs at most $1/p+O_j(1/N)$, and for a
+square use $1/p^2+O_j(1/N)$ with $p\ll\sqrt N$.
+For simultaneous divisibility use independence of $m,n$.
+Summing the errors at single primes is legitimate since
+$\#\{p\le3N\}=o(N)$. This proves the second assertion by
+bounded convergence.
+
+For equal $\sigma$ the relative transformation is translation
+by $\pm2u$. In the remaining pairs let the first position be
+$(-,\tau)$ and the second $(+,\tau')$. The relative point map
+is
+\[
+                 T_{(\tau'-r\tau)u}S_r .
+\]
+For $\tau'=-\tau$ this is homothety about $\tau$. For
+$\tau'=\tau$ its translation part is $-\tau(r-1)^2/(r+1)$.
+This has nonzero reciprocal term in Proposition~\ref{prop:hycurve}.
+Apply that proposition at each fixed $j$ on the smaller grid
+by domination, using the representation $U_g F=F\circ g^{-1}$.
+This kills the part orthogonal to $P$, since the relative map
+preserves the two spectral parts. On $P$ the translation can
+be omitted by the strong assertion above. Likewise the
+homotheties about any fixed centre give $K$ on $P$.
+
+Finally take $f,g$ in the range of $K$ with $P f=0$. For
+$h\in\Q^\times$, compare $\langle f\circ T_h,g\rangle$ to the
+average with $h$ replaced by $rh$. The error tends to zero
+by the strong dilation assertion. The last average vanishes
+by Theorem~\ref{thm:hylaurent} on the fixed grids and spectral
+integration. Conjugating $K$ by translations now gives
+$K_bK_{b'}=PK$ for distinct centres.
+\end{proof}

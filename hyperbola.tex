@@ -1,0 +1,894 @@
+% 2026-12-30. Additive characters on the rational hyperbola.
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype}
+\usepackage{enumitem,xcolor,hyperref}
+\definecolor{deepblue}{HTML}{184975}
+\hypersetup{colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+ pdftitle={Additive characters on the rational hyperbola}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Mn}{\href{https://arxiv.org/pdf/1811.00718\#page=5}{Manners}}
+\newcommand{\GT}{\href{https://arxiv.org/pdf/0709.3562\#page=13}{Green--Tao}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\title{Additive characters on the rational hyperbola}
+\author{Research draft prepared with OpenAI Codex}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $m,n$ range independently from $1$ to $N$. We propose
+an exact criterion for cancellation of a product of additive
+characters evaluated on positive and negative powers of $m/n$,
+uniformly after weighting by arbitrary bounded functions
+of $m$ and $n$ separately. Each power has its own local
+threshold. The proof uses an elementary high moment of sums
+of reciprocal powers. A nil-polynomial argument permits
+arbitrarily many rational poles and polynomial weights along
+lines. We give a conditional recurrence result for an affine
+four-term problem arising from three squares in arithmetic
+progression, and a tower of characteristic factors for additive
+progressions at one rational slope. Full recurrence remains open.
+\end{abstract}
+
+\section{A criterion for cancellation}
+
+Write $L=\widehat{(\Q,+)}$, $e(x)=\exp(2\pi i x)$ and
+$e_a(\xi)=\xi(a)$ for $a\in\Q$. Represent $\xi\in L$ by
+$c\in[0,1)$ and $b\in\widehat\Z=\prod_p\Z_p$, so that
+\[
+       e_{1/v}(\xi)=e((c+b_v)/v),\qquad
+              b_v=b\bmod v\quad(v\ge1).
+\]
+Indeed $e(c)=e_1(\xi)$ fixes $c$ and the residues are then
+unique and compatible. Call a set of primes sparse if its
+reciprocal sum is finite. Let $E_j$ for $j\ge1$ consist of
+the $\xi$ such that, for some rational $r$,
+\begin{equation}\label{eq:hyE}
+          b_{p^j}\equiv r\pmod{p^j}
+                       \quad\text{outside a sparse set}.
+\end{equation}
+Ignore the finite set of denominator primes. Equivalently,
+$\xi$ has an adelic representative whose finite coordinates
+are divisible by $p^j$ off a sparse set. Indeed evaluate
+\[
+   e_a(\xi)=e\left((c+r)a+\sum_p\{(b_p^{\rm loc}-r)a\}_p\right)
+\]
+where $b_p^{\rm loc}\in\Z_p$ is the full $p$-component of $b$
+and braces denote the $p$-adic fractional part. This follows
+from the Chinese remainder theorem and the corresponding
+formula for a rational number. Conversely one may translate
+the finite components by a common rational to make them all
+integral. Thus $E_j$ is a rational vector subspace, and
+\eqref{eq:hyE} makes it Borel.
+
+Let $k,h$ be nonnegative integers and fix $\xi_i\in L$ for
+$-h\le i\le k$, $i\ne0$. Put
+\[
+     \Phi(m,n)=\prod_{i\ne0} e_{(m/n)^i}(\xi_i).
+\]
+All averages below are on $[N]^2$ unless indicated otherwise.
+\begin{theorem}\label{thm:hylaurent}
+One has
+\begin{equation}\label{eq:hycut}
+    \lim_{N\to\infty}
+      \sup_{|f|,|g|\le1}
+       \left|\E_{m,n\le N} f(m)g(n)\Phi(m,n)\right|=0
+\end{equation}
+if and only if $\xi_i\notin E_{|i|}$ for at least one $i$.
+If all coefficients belong to the specified spaces, the lower
+limit of the suprema is strictly positive.
+\end{theorem}
+
+Thus, for example, a phase at $m/n$ outside $E_1$ cannot be
+cancelled by an arbitrary fixed additive character at $n/m$.
+The separate weights in \eqref{eq:hycut} may depend on $N$.
+The assertion of vanishing remains true with any fixed continuous
+weight of the real normalized variables and finitely many
+projective local slopes, by approximation on residue rectangles.
+At a local prime discard first the event that both entries are
+divisible by a fixed high power. Real sector indicators with
+boundary of measure zero are allowed as well.
+% 2026-12-30. Proof via high moments.
+\section{Proof}
+
+\subsection*{Removing structured powers}
+
+For $\xi\in E_j$ and any $\epsilon>0$, the phase
+$e_{(m/n)^j}(\xi)$ is approximated to within $\epsilon$ in
+upper mean absolute error by a function constant on a fixed
+finite partition into rectangles. The partition uses real
+intervals for $m/N,n/N$ and residue classes of each integer.
+To see this, at primes beyond a large fixed cutoff discard
+divisibility of $n$ by a sparse exceptional prime or by a
+square of any prime. The cost tends to zero by the union
+bound. At all other large primes the local character is now
+one. At the remaining primes bound $v_p(n)$ and keep finitely
+many digits of both variables. The real phase is uniformly
+continuous away from $n/N=0$. This proves the approximation.
+It applies also to negative powers by interchanging $m,n$.
+
+Products of the approximants, chosen bounded by one, have the
+same approximation property. If all powers are of this kind,
+choose a single product approximant $\Phi_0$ of error below
+$1/4$. Since $|\Phi|=1$, the real part of
+$\E\Phi\bar\Phi_0$ is eventually at least $1/2$.
+Expanding over the fixed finite partition proves the lower
+bound. Likewise multiplication by any of these structured
+powers preserves \eqref{eq:hycut}. For the forward estimate
+it suffices after interchanging the variables if necessary
+to assume $k\ge1$ and $\xi_k\notin E_k$.
+
+\subsection*{A one-variable estimate}
+
+If $\xi\notin E_k$, then
+\begin{equation}\label{eq:hyone}
+  \frac1N\sum_{v\le N}\sup_{\deg P<k}
+      \left|\E_{m\le N} e_{(m/v)^k}(\xi)\,e(P(m))\right|
+                         \longrightarrow0 ,
+\end{equation}
+where $P$ has real coefficients. We recall the elementary
+inverse estimate needed here, extending the quadratic argument
+in \href{https://github.com/jamesleng100/Pythagorean-Triples/blob/08dc8abd2d5e29ba8e22715ad55bd9e578575781/sections/sigma-heights.tex}{Section 132 of the research notebook}.
+If $\left|\E_{m\le N}e(\alpha m^k+P(m))\right|\ge\delta>0$,
+some $1\le l\ll_{k,\delta}1$ satisfies
+$\|l\alpha\|_{\R/\Z}\ll_{k,\delta}N^{-k}$.
+For $k=1$ use a geometric sum. Otherwise square the sum and
+group by positive differences $a$. For $\gg_\delta N$ of them
+the resulting degree $k-1$ sum has modulus $\gg_\delta N$,
+so its length is comparable to $N$. By induction and pigeonholing,
+$\|a l_0\alpha\|\ll N^{1-k}$ for a common bounded positive $l_0$
+on $\gg N$ differences. Two of them differ by bounded $b>0$.
+Thus $\eta=\|b l_0\alpha\|\ll N^{1-k}$. If $\eta>0$, on each class
+of $a$ modulo $b$ the phases move in steps of size $\eta$ and
+traverse boundedly many turns. At most $O(1+N^{1-k}/\eta)$
+can meet the indicated interval, forcing $\eta\ll N^{-k}$.
+This proves the estimate.
+
+If \eqref{eq:hyone} fails, a positive proportion of $v$ therefore
+give, with bounded $l>0$ and $t\in\Z$,
+\[
+                 l b_{v^k}\equiv t\pmod{v^k}.
+\]
+Indeed the leading coefficient is $(c+b_{v^k})/v^k$ and
+$v\le N$. For every candidate $t/l$ the primes violating
+\eqref{eq:hyE} have divergent reciprocal sum. The limiting
+proportion of $v$ avoiding any fixed finite list of such primes
+is the product of $1-1/p$ over the list. Taking long enough lists
+for the finitely many candidates gives a contradiction.
+The estimate applies in particular to every nonzero rational
+multiple of $\xi$, by rational linearity of $E_k$.
+
+\subsection*{The reciprocal moment}
+
+Let $D\ge1$ be dyadic and fix a positive integer $J$. The number
+of solutions in $[D,2D)$ of
+\begin{equation}\label{eq:hypow}
+           \sum_{j=1}^J d_j^{-k}=\sum_{j=J+1}^{2J} d_j^{-k}
+\end{equation}
+is $\ll_{J,k,\epsilon}D^{J+\epsilon}$. For each prime,
+the largest valuation among the denominators must be attained
+twice, by the nonarchimedean triangle inequality. Thus their
+least common multiple $A$ has square dividing $\prod d_j$ and is
+at most $(2D)^J$. For a fixed $A$ there are at most
+$\tau(A)^{2J}$ choices, where $\tau$ counts divisors.
+Use $\tau(A)\ll_\epsilon A^\epsilon$, which follows by treating
+the finitely many small primes separately.
+
+For a cutoff $T\ge2$ write $P_T=\prod_{p\le T}p$ and decompose
+$n=dv$ uniquely with all primes of $d$ at most $T$ and
+$(v,P_T)=1$. The mean of $\log d$ is at most
+$\sum_{p\le T}\log p/(p-1)\ll\log T$ by the prime number theorem
+or the elementary prime upper bound. Discarding $d>T^L$ costs
+$O(1/L)$. Fix $T,L$ before taking $N\to\infty$.
+
+For each $v\le N/D$ and $m\le N$ the sum on $D\le d<2D$
+with these restrictions is bounded, after removing $f(m)$,
+by
+\begin{equation}\label{eq:hymax}
+  \sup_{w\in(\R/\Z)^h}
+  \left|\sum_{D\le d<2D} c_d(v)
+        \prod_{i=1}^k e_{(m/v)^i/d^i}(\xi_i)
+                       \ e\left(\sum_{j=1}^h d^j w_j\right)\right|.
+\end{equation}
+Here $c_d(v)=g(dv)$ with zeros for excluded indices, including
+$dv>N$. The negative powers have exactly the displayed form for
+one choice of $w$.
+
+Fix $0<\tau_0<1$ and discretize $w_j$ to accuracy
+$\ll_h \tau_0 D^{-j}$. This costs at most $\tau_0 D$ in the sum
+and requires $O_{h,\tau_0}(D^H)$ grid points, $H=h(h+1)/2$.
+Average over $m\le N$ and over $v\le N/D$ coprime to $P_T$,
+independently and uniformly. For a fixed grid point expand
+the $2J$th moment. Terms failing \eqref{eq:hypow} vanish in
+the limit, uniformly in the coefficient choices, by
+\eqref{eq:hyone} applied to a nonzero rational multiple of
+$\xi_k$. The condition on $v$ has fixed positive density for
+fixed $D,T$. Lower positive powers give just lower-degree
+phases in $m$ for each $v$. All other terms have modulus at
+most one. Taking the sum of moments over the grid and then
+the $2J$th root bounds the upper mean of \eqref{eq:hymax} by
+\[
+          \tau_0 D+O_{h,k,J,\tau_0}
+                               (D^{(H+J+1/2)/(2J)}).
+\]
+Choose $J>H+1$ so the last exponent is $1-\gamma$ with
+$\gamma>0$. The constants are independent of $T,L$.
+
+The proportion of allowed $v$ among $[N]$ tends to
+$D^{-1}\prod_{p\le T}(1-1/p)\ll D^{-1}/\log T$. The upper
+limit in \eqref{eq:hycut} is therefore at most
+\[
+       O(1/L)+O(\tau_0 L)+
+       O_{h,k,J,\tau_0}\left(
+         \frac{1}{\log T}\sum_{D\ {\rm dyadic}}D^{-\gamma}\right).
+\]
+Take $L$ large, $\tau_0$ small in terms of $L$, then $T$ large.
+This proves Theorem~\ref{thm:hylaurent}.
+\hfill$\square$
+% 2026-12-30. Arbitrary rational poles and line weights.
+\section{Several poles and polynomial phases on lines}
+
+Here is a stronger result. This section uses a nil-polynomial
+inverse theorem and can be skipped for the pair calculation
+in Section~\ref{sec:hyaffine}. It generalizes the
+\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/main/research-record/2026-12-30/simplification/squares-multiple-poles.tex}{simple-pole argument}.
+
+\begin{theorem}\label{thm:hymany}
+Fix $j\ge1$, $\xi\notin E_j$, a finite list of integral linear
+forms $L_i$ in $m,n$ with nonzero $m$-coefficients, and
+$B<\infty$. Then
+\begin{equation}\label{eq:hymany}
+ \E_{m,n\le N} w_0(n)e_{(m/n)^j}(\xi)e(P_n(m))
+       \prod_i w_i(L_i)e(Q_{i,L_i}(m,n))\longrightarrow 0
+\end{equation}
+uniformly in all weights of modulus at most one, real polynomials
+$P_n$ of degree less than $j$ and real polynomials $Q_{i,l}$ of
+degree at most $B$. These polynomials may be chosen separately
+for every subscript and every $N$.
+\end{theorem}
+
+\begin{lemma}\label{lem:hycubes}
+Write $e(\alpha_v)=e_{1/v^j}(\xi)$, $0\le\alpha_v<1$.
+If $\xi\notin E_j$, then for fixed $k\ge2$ and $C<\infty$
+there are $o(N^{k+1})$ integer cubes in $[N]$ with
+\[
+      \|\Delta_{h_k}\cdots\Delta_{h_1}\alpha_v\|_{\R/\Z}
+                                   \le C N^{-j}.
+\]
+The increments may have either sign, all corners must be in
+$[N]$, and $\Delta_h\alpha_v=\alpha_{v+h}-\alpha_v$.
+\end{lemma}
+
+\begin{proof}
+Suppose there are $\gg N^{k+1}$ such cubes on a subsequence.
+Set $f_N(v)=\lfloor N^j\alpha_v\rfloor$. The alternating
+sum on every such cube has $O_{C,k}(1)$ possible integer values
+since it is within $C+2^k$ of $N^j$ times a bounded integer.
+Pair two cubes with equal sum and the same base and first $k-1$
+increments. Cauchy--Schwarz gives $\gg N^{k+2}$ pairs.
+Subtract the two top faces. The new last increment is the
+difference of the old ones, with $O(N)$ choices for the old
+base. Hence $\gg N^{k+1}$ cubes have alternating sum zero.
+
+We spell out the precise consequence of \Mn, Theorem 1.3.3,
+and \GT, Theorem 2.9, used below. The
+\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/08dc8abd2d5e29ba8e22715ad55bd9e578575781/concentration.pdf}{concentration paper},
+end of Section 2 and Lemma 3.1, gives the details of the
+factorization. Embed the interval into a cyclic group of prime
+order between $4kN$ and $8kN$. Manners' theorem applied to the
+partially defined $f_N$ gives agreement on $\gg N$ arguments
+with a real polynomial of bounded degree evaluated on bounded
+lifts of a polynomial orbit on a fixed filtered nilmanifold,
+after passing to a subsequence. The polynomial's coefficients
+need not be bounded. The factorization gives, on a subset
+$A_N$ still of size $\gg N$,
+\[
+    f_N(v)=B_N(v/N,y_v),\qquad
+    \exp y_v\in(\sigma_v h_N)\Lambda' .
+\]
+Here $B_N$ has bounded degree in ordinary real coordinates,
+$y_v$ lies in a fixed bounded fundamental domain in the
+logarithmic coordinates of a graded nilpotent group, and
+$\sigma_d$ acts on grade $i$ by $d^i$. On the full interval
+$(v/N,y_v)$ is equidistributed for a measure with density in
+these coordinates. The group may be trivial. To obtain this
+form from (6) of the cited paper use $d=1$ there and keep a
+single residue and a single choice of the final lattice element.
+There are only boundedly many choices. Group multiplication,
+evaluation and the coordinate changes are polynomial.
+
+For each fixed positive integer $d$, when $dv\le N$ we have
+\[
+       y_{dv}=W_{d,\lambda}(y_v)
+           :=\log((\sigma_d\exp y_v)\lambda)
+\]
+for one of finitely many constants $\lambda$ depending on $d$.
+Indeed $(\sigma_d\Lambda')\Lambda'$ lies in the original
+discrete lattice, since $\sigma_d$ maps the original lattice
+of curves taking lattice values at integers into itself.
+Boundedness of $y_{dv},y_v$ gives the finiteness. With weight
+one for $v/N$ and weight $i$ for grade $i$, the grade $i$
+component of $W_{d,\lambda}(y)$ is $d^iy_i$ plus terms of
+weight less than $i$. Every other term in the group law
+involves the constant element.
+
+There are distinct fixed primes $d,e$ with $dv,ev\in A_N$
+for $\gg N$ values of $v$ on a subsequence. For a fixed finite
+prime set $\mathcal P$, the count of its primes dividing a
+uniform integer in $[N]$ has limiting mean
+$M=\sum_{p\in\mathcal P}1/p$ and variance at most $M$. For
+$M$ sufficiently large, summing this count over $A_N$ gives
+at least $2N$. This counts pairs $(d,v)$ with $dv\in A_N$.
+Pigeonhole the collisions over the finite prime set.
+
+On these overlaps $d^j\alpha_{dv}=e^j\alpha_{ev}$ modulo one.
+Fix the two lattice choices and the bounded integer difference
+$l$ on $\gg N$ arguments. With $x=v/N$ and $y=y_v$,
+\[
+ d^j B_N(dx,W_{d,\lambda}(y))
+ -e^j B_N(ex,W_{e,\lambda'}(y))-N^jl=O_{d,e,j}(1).
+\]
+All coefficients of the left side are bounded. Otherwise
+divide by a diverging coefficient norm and pass to a nonzero
+polynomial limit. Its zero set is null, contradicting the
+equidistribution on the full interval by using closed small
+sublevel sets. On polynomials of bounded weighted degree,
+the operation on $B_N$ is triangular by weight with diagonal
+$d^{j+i}-e^{j+i}$ at weight $i$. It is invertible. Thus
+$B_N=N^jl/(d^j-e^j)+O(1)$ coefficientwise. In particular for
+all $v\in A_N$ we have
+\[
+        \|(d^j-e^j)\alpha_v\|_{\R/\Z}\ll N^{-j}.
+\]
+As in the proof of \eqref{eq:hyone}, the congruences for
+$b_{v^j}$ force $\xi\in E_j$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:hymany}]
+Increase $B$ to an integer at least one and include the
+trivial weight at $m$ if necessary. For every $L_i$ take
+$B+1$ differences in its primitive kernel direction $(a_i,b_i)$,
+where $b_i\ne0$. A difference here multiplies the shifted
+array by the conjugate unshifted one.
+
+For precision, with earlier shifts fixed, Cauchy--Schwarz over
+the $O(N)$ parallel lines through the box bounds the square of
+the sum by $O(N)$ times the sum of squares of the absolute
+line sums. Any factor constant along the line of modulus at most
+one may be removed at this step. On expansion we have one
+additional shift $h(a_i,b_i)$, $|h|\le N$, with all box
+restrictions preserved by zero extension. Use Cauchy--Schwarz
+also in earlier shifts. With normalization $N^{-2}$ for the
+original variables and $N^{-1}$ for each shift, a positive
+lower bound in modulus along a subsequence implies one after
+each step. The first $B$ differences turn all copies of the
+$i$th phase into constants on the lines, since each subscript
+is constant there. The next step removes them and the weights.
+
+After $k$ differences, for fixed $n$ and shifts the remaining
+$m$-sum is over an interval, with phase of degree at most $j$.
+Its coefficient at $m^j$ modulo one is the $k$-fold difference
+of $\alpha_n$ with increments $b_i h$ in the indicated order.
+If the initial average fails to vanish, $\gg N^{k+1}$ choices
+give sums of modulus $\gg N$. By the one-variable polynomial
+estimate, after fixing a common bounded positive multiplier,
+these differences are within $O(N^{-j})$ of zero modulo one
+after multiplication. The increment map is injective. Apply
+Lemma~\ref{lem:hycubes} to the corresponding integer multiple
+of $\xi$ for a contradiction.
+\end{proof}
+
+\begin{corollary}\label{cor:hypoles}
+Let $R_\nu\in\Q(t)$ have only rational poles, including
+possibly infinity. At $t=m/n$ consider
+$\prod_\nu e_{R_\nu(t)}(\xi_\nu)$, omitting poles.
+Combine the coefficients in $L$ in the partial fraction
+expansion, using $t^j$ at infinity and $(t-a)^{-j}$ at each
+finite pole $a$. If any resulting coefficient at order $j\ge1$
+lies outside $E_j$, the average vanishes, even with arbitrary
+bounded weights in finitely many fixed integral linear forms,
+one weight per form, and restriction to a fixed polygonal
+sector. Otherwise the phase is approximable in mean by fixed
+real and residue rectangles as in Section 2.
+\end{corollary}
+
+\begin{proof}
+Remove all structured terms by rectangle approximation. For a
+finite pole use the integral numerator and denominator of
+$1/(t-a)$ after clearing constants as new coordinates.
+The image is in a box of size $O(N)$, so the same proof of
+approximation applies. Pullbacks of rectangles have polygonal
+real boundaries and congruence conditions. For the remaining
+phase select a pole and the largest surviving order there.
+Use the corresponding numerator and denominator as coordinates,
+or the identity change at infinity. Restrict to signs and enlarge
+the box by a fixed factor, absorbing signs into the coefficients.
+Membership in the image lattice is a fixed residue condition.
+Every other pole contributes a polynomial phase with coefficients
+depending on a single linear denominator nonproportional to the
+chosen one. Indeed, for integral numerator and denominator
+$A,L$ the order $i$ phase uses $A^i$ times a real argument
+of $e_{1/L^i}(\eta)$. The lower orders at the chosen pole
+have degree less than the selected one in its numerator.
+After approximating polygonal cuts by rectangles, apply
+Theorem~\ref{thm:hymany}. The constant term is harmless.
+\end{proof}
+% 2026-12-30. Affine representation consequence.
+\section{Affine transformations}\label{sec:hyaffine}
+
+Let $(s,r)$ denote $x\mapsto s+rx$ with $s\in\Q$ and
+$r\in D=\Q_{>0}$. Take any unitary representation $U$ of this
+group and let $\sigma_w$ be the spectral measure of a vector
+$w$ under the translations. Use the product
+$(s,r)(a,b)=(s+ra,rb)$. We use the following inequality from
+the \href{https://github.com/jamesleng100/Pythagorean-Triples/blob/08dc8abd2d5e29ba8e22715ad55bd9e578575781/research-record/2026-12-30/simplification/squares-affine-conic.tex}{affine conic argument}.
+
+\begin{lemma}\label{lem:hyjensen}
+Let $\mu,\lambda$ be finitely supported probability measures
+on the group, and $Z_\mu,Z_\lambda$ the corresponding averages
+of $U_g$, allowing arbitrary scalar weights of modulus at most
+one on the summands. For $\|w\|=1$ we have
+\[
+ |\langle Z_\lambda^*w,Z_\mu^*w\rangle|^4
+ \le\E_{i,k\sim\mu}\int
+    \left|\E_{(s,r)\sim\lambda}
+      e_{((1-R)s+Ar)/R}(\xi)\right|^2d\sigma_w(\xi),
+                   \qquad (A,R)=i^{-1}k ,
+\]
+where $i,k$ are independent.
+\end{lemma}
+\begin{proof}
+Cauchy--Schwarz bounds the square of the absolute inner product
+by $\|Z_\mu Z_\lambda^*w\|^2$, then Jensen bounds this by
+$\E_{g\sim\lambda}\|Z_\mu U_g^*w\|^2$. Expand in $i,k$ and use
+Cauchy--Schwarz again. The fourth power is bounded by
+$\E_{i,k}\|\E_g U_{g i^{-1}k g^{-1}}w\|^2$.
+The conjugated element is $((1-R)s+Ar,R)$, so removing the
+common left dilation and using the spectral theorem proves the
+claim.
+\end{proof}
+
+\begin{proposition}\label{prop:hycurve}
+Suppose $\sigma_w(E_1)=0$. For fixed rationals $a,b,c_0$ with
+$c_0\ne0$, put $P(r)=a+br+c_0/(1+r)$. For every vector $v$,
+\begin{equation}\label{eq:hycurve}
+       \E_{m,n\le N}
+          |\langle U_{(P(r),r)}v,w\rangle|\longrightarrow0,
+                        \qquad r=m/n .
+\end{equation}
+\end{proposition}
+\begin{proof}
+We may suppose $\|w\|=1$. In Lemma~\ref{lem:hyjensen} take
+$\lambda$ to be the stated law for scale $N$, and $\mu$ the
+same law for an earlier fixed scale $M$. For $i\ne k$ the inner
+average tends to zero almost everywhere. Indeed use the variable
+$t=1+r=(m+n)/n$. If $R\ne1$ the coefficient at $1/t$ is
+nonzero. For $R=1$ the coefficient at $t$ is nonzero.
+Theorem~\ref{thm:hylaurent} applies on the transformed sector
+in $[2N]^2$. Normalize the change of scale by its fixed area.
+
+With arbitrary scalar weights, take a weakly convergent
+subsequence of $Z_\lambda^*w$. First send $N$ to infinity along
+it, then $M$ along the same subsequence. The resulting bound
+on the squared norm of the weak limit raised to the fourth
+power is zero since the diagonal probability is at most
+$1/M$. Thus the weak limit is zero. Choosing the scalar
+weights to remove arguments gives \eqref{eq:hycurve}.
+\end{proof}
+
+\subsection*{All six pairs of a four-term configuration}
+
+Take a standard probability-preserving affine action, writing
+$T_v x=x+v,\ S_r x=rx$ symbolically for the point maps,
+so $S_rT_v=T_{rv}S_r$. Let $P$ be the translation spectral
+projection to $E_1$. Let $K$ be the spectral projection for
+positive dilations to the characters $\chi$ of $D$ for which
+\[
+       \sum_p |\chi(p)-\chi_0(p)p^{it_0}|^2/p<\infty
+\]
+for some Dirichlet character $\chi_0$ and real $t_0$. These
+projections commute since $E_1$ is stable under rational scaling.
+Write $K_b$ for the analogous dilation projection using
+homotheties about $b$, namely $T_{(1-r)b}S_r$.
+Use independent uniform integers
+\[
+        N\le m,n\le(1+1/j)N,\qquad m,n\equiv1\bmod j!,
+\]
+and take $N\to\infty$ then $j\to\infty$ in the sense of
+successive upper limits of absolute errors. Put
+\[
+       r=m/n,\quad u=(r-1)/(r+1),\qquad
+       X_{\sigma,\tau}=T_{\tau u}S_{1+\sigma u}x,
+                  \qquad \sigma,\tau\in\{-1,1\}.
+\]
+
+\begin{theorem}\label{thm:hypairs}
+For two different positions the average of
+$\int f(X_{\sigma,\tau})\overline{g(X_{\sigma',\tau'})}$
+tends to $\langle f,Qg\rangle$, where
+\[
+\begin{array}{c|c}
+\text{positions} & Q\\\hline
+ \sigma=\sigma' & P\\
+ \sigma\ne\sigma',\ \tau=\tau' & PK\\
+ (-,\tau),(+,-\tau)\text{ in either order} & K_\tau .
+\end{array}
+\]
+Here $K_b$ agrees with $K$ on the range of $P$, and
+$K_bK_{b'}=PK$ for $b\ne b'$.
+\end{theorem}
+
+\begin{proof}
+We use the following facts about this sampling.
+\begin{enumerate}[nosep]
+\item Dilation by $r$ converges weakly on average to $K$.
+It converges in mean squared norm to the identity on its range.
+\item Translation by $2u$ converges weakly on average to $P$,
+with convergence in mean squared norm to the identity on its
+range. For any fixed rational multiples of $u$, $r-1$ and
+$(r-1)u$ the same strong assertion holds on this range.
+\end{enumerate}
+For the first assertion on the indicated range use the elementary
+concentration calculation in
+\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/08dc8abd2d5e29ba8e22715ad55bd9e578575781/sections/sigma-heights.tex}{Section 132 of the research notebook}.
+On its complement each nonpretentious character has mean zero
+on the fixed residue intervals by the
+\href{https://encyclopediaofmath.org/wiki/Hal\%C3\%A1sz_mean_value_theorem}{Hal\'asz mean value theorem}
+after expanding the coprime residue condition in characters.
+Use independence and spectral integration.
+For the second assertion outside $E_1$ use
+Theorem~\ref{thm:hylaurent} with
+$u=1-2n/(m+n)$ on the transformed sector and grid.
+On $E_1$ take a representative as in \eqref{eq:hyE}. At
+infinity and each fixed prime the displayed arguments tend
+uniformly to zero. At every prime at most $j$ other than two,
+$n,m+n$ are units, and at two the valuation of $m+n$ is one
+for large $j$. Beyond $j$, the arguments have at worst simple
+poles except if a square divides $n$ or $m+n$ or the same prime
+divides both. The last possibility is needed for $(r-1)u$.
+The successive upper probability of any such exception or
+divisibility by a sparse bad prime tends to zero. Indeed a
+single divisibility costs at most $1/p+O_j(1/N)$, and for a
+square use $1/p^2+O_j(1/N)$ with $p\ll\sqrt N$.
+For simultaneous divisibility use independence of $m,n$.
+Summing the errors at single primes is legitimate since
+$\#\{p\le3N\}=o(N)$. This proves the second assertion by
+bounded convergence.
+
+For equal $\sigma$ the relative transformation is translation
+by $\pm2u$. In the remaining pairs let the first position be
+$(-,\tau)$ and the second $(+,\tau')$. The relative point map
+is
+\[
+                 T_{(\tau'-r\tau)u}S_r .
+\]
+For $\tau'=-\tau$ this is homothety about $\tau$. For
+$\tau'=\tau$ its translation part is $-\tau(r-1)^2/(r+1)$.
+This has nonzero reciprocal term in Proposition~\ref{prop:hycurve}.
+Apply that proposition at each fixed $j$ on the smaller grid
+by domination, using the representation $U_g F=F\circ g^{-1}$.
+This kills the part orthogonal to $P$, since the relative map
+preserves the two spectral parts. On $P$ the translation can
+be omitted by the strong assertion above. Likewise the
+homotheties about any fixed centre give $K$ on $P$.
+
+Finally take $f,g$ in the range of $K$ with $P f=0$. For
+$h\in\Q^\times$, compare $\langle f\circ T_h,g\rangle$ to the
+average with $h$ replaced by $rh$. The error tends to zero
+by the strong dilation assertion. The last average vanishes
+by Theorem~\ref{thm:hylaurent} on the fixed grids and spectral
+integration. Conjugating $K$ by translations now gives
+$K_bK_{b'}=PK$ for distinct centres.
+\end{proof}
+% 2026-12-30. A joining for two simultaneous coincidences.
+\section{Two simultaneous coincidences}
+
+These spectral projections are conditional expectations.
+In fact each of $K,K_b,P$ is a weak limit of averages of
+probability-preserving maps and its range consists exactly of
+the vectors unchanged in mean squared norm in the corresponding
+sampling. This last assertion also follows by expanding the
+squared difference. Bounded Lipschitz functions of such vectors
+are again in the range. By approximation this gives a factor.
+We use the same symbols for the factors. Write $U=PK$ and
+$\mathcal A_\tau=P\vee K_\tau$.
+
+\begin{proposition}\label{prop:hyjoin}
+For any finite colouring $F$ on the probability space, write
+$F_i=\mathbf1_{F=i}$ and
+\[
+             c_\tau=\sum_i\E\left(
+                     \E(F_i\mid\mathcal A_\tau)^2\mid P\right).
+\]
+If $c_++c_->1$ on a set of positive measure, some rational
+$u\ne0,\pm1$ gives a positive probability of
+\begin{equation}\label{eq:hyhit}
+       F(X_{-,+})=F(X_{+,-}),\qquad
+       F(X_{-,-})=F(X_{+,+}).
+\end{equation}
+This includes $F$ measurable on either $\mathcal A_\tau$.
+The parameter $u$ can be required arbitrarily close to zero
+at any fixed finite list of places.
+\end{proposition}
+
+\begin{proof}
+Use a subsequential limiting joining of the four positions
+of Theorem~\ref{thm:hypairs}, denoting them by $A,B,C,D'$
+in the order $(-,+),(-,-),(+,+),(+,-)$. One may take diagonal
+limits on countable generating algebras and then pass to all
+bounded tests by $L^1$ approximation using the fixed marginals.
+Equivalently take weak limits in compact metric models of the
+algebras. If the claimed event always has zero probability,
+it has zero measure in this joining, since $m=n$ has negligible
+probability and the local conditions hold for large $j$.
+
+All four $U$ coordinates agree. The $P$ coordinates agree
+within each of $AB$ and $CD'$. The four pairs between the two
+rows are relatively independent over $K_+$ for $AD'$, $K_-$
+for $BC$, and $U$ for $AC,BD'$. This means that the named
+coordinate is shared and the other coordinates are conditionally
+independent given it. Also $P$ and $K_\tau$ are relatively
+independent over $U$ in a single copy since $PK_\tau=U$.
+
+For any finite partition $\mathcal H$ in $P$, weight this
+joining by
+\[
+       \sum_{H\in\mathcal H}
+        \frac{\mathbf1_H(A)\mathbf1_H(D')}{\E(\mathbf1_H\mid U)},
+                         \qquad 0/0:=0.
+\]
+One may use any cross pair in the numerator. In each cross
+pair, condition on its shared coordinate. The two cells are
+independent draws with probabilities $\E(\mathbf1_H\mid U)$.
+Thus the weight preserves each marginal and makes the two
+points relatively independent over the old shared coordinate
+joined with $\mathcal H$. Taking increasing partitions generating
+$P$ and another limit gives a joining with common $P$ and
+relative independence over $\mathcal A_+$ on $AD'$ and over
+$\mathcal A_-$ on $BC$, by martingale convergence. A null
+event specified by the four colours remains null throughout.
+In the new joining the conditional probabilities of the
+two equalities given $P$ are precisely $c_+,c_-$. The union
+bound gives the contradiction. For a colouring measurable on
+one of the two factors, the corresponding probability is one
+and the other is at least the reciprocal of the colour count.
+\end{proof}
+
+\subsection*{A compact arithmetic question}
+
+Let $g:D\to J$ be a homomorphism to a compact metrizable abelian
+group, written additively. For $Q(x)=x^2-2$ consider
+$f(x)=g(|Q(x)|)$ on $\Q$. For any finite discretization realize
+the joint laws of the colouring $F$ at all $a+bx$,
+$a\in\Q,b\in D$, under an affine-invariant mean on $\Q$.
+Such means exist by amenability of the solvable affine group.
+The coordinate shift action preserves the probability on this
+countable product by invariance of the mean and the defining
+finite-dimensional distributions. Thus every positive-probability
+finite colour event transfers to the original rationals.
+
+Suppose the condition of Proposition~\ref{prop:hyjoin} holds
+for discretizations of diameter tending to zero in a compatible
+invariant metric. The means may vary with the discretization.
+Then there exist nonconstant positive rational progressions
+$s^2+t^2=2$ with $s,t\to1$ at every place and $g(s/t)\to0$.
+Indeed, for a successful $u$ write $c$ for the original
+rational variable and set
+\[
+ w=\frac{(c^2-2)-(c^2-1)u^2}{2cu},\qquad
+ s=\frac{Q(w+1)}{w^2+1},\qquad t=\frac{Q(w-1)}{w^2+1}.
+\]
+We can take $|c|_v$, hence $|w|_v$, as large as desired at any
+finite list of places. Every bounded ball has mean zero by
+disjoint translates. For large real $|w|$ the endpoints are
+positive and distinct. Direct expansion gives $s^2+t^2=2$ and
+the \href{https://github.com/jamesleng100/Pythagorean-Triples/blob/08dc8abd2d5e29ba8e22715ad55bd9e578575781/research-record/2026-12-30/simplification/squares-affine-four.tex}{factorization}
+\[
+    4c^2u^2 Q(w+\tau)
+      =\prod_{\sigma=\pm1}Q(c(1+\sigma u)+\tau u).
+\]
+Consequently $g(s/t)$ is the sum of two differences within
+the pairs of \eqref{eq:hyhit}, up to ordering of the terms.
+Its distance to zero is at most twice the diameter.
+
+For a group of exponent two, $g(st)=g(s/t)$. This is a
+special case of the compact obstruction in
+\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/08dc8abd2d5e29ba8e22715ad55bd9e578575781/squares.pdf}{the three-squares paper, Section 16}.
+The pair laws alone give no general lower bound above one for
+$c_++c_-$. In particular the argument leaves open simultaneous
+sign tests without a hypothesis on the colouring, as well as
+the density question for three distinct squares.
+% Verification worker, 2026-12-30 10:34 UTC.
+% Proposed continuation to the scalar rational hyperbola note.
+\section{A relative tower for ordinary averages at one slope}
+\label{sec:hyadtower}
+
+Let $T$ be a probability-preserving action of $(\Q,+)$ on a
+standard probability space $(X,\mu)$, also denoting by $T_s$ its
+Koopman operator. No ergodicity or mixing is assumed. The following
+tower gives characteristic factors for arithmetic progressions
+sampled at ordinary rational slopes. Its successive steps use
+$E_1$ from \eqref{eq:hyE}.
+
+Start with the trivial factor $\mathcal C_0$. For a factor
+$\mathcal C$ write $\mu=\int\mu_z\,d\mu_{\mathcal C}(z)$ for
+its disintegration and use the relative square
+\[
+ X\times_{\mathcal C}X,\qquad
+       \mu\otimes_{\mathcal C}\mu=\int\mu_z\otimes\mu_z\,
+                                             d\mu_{\mathcal C}(z).
+\]
+A kernel $K$ in $L^2$ of this relative square acts on bounded
+functions by
+\[
+          K g(x)=\int K(x,x')g(x')\,d\mu_{\mathcal C(x)}(x').
+\]
+Here $\mathcal C(x)$ denotes the factor coordinate. The output is
+in $L^2$ by Cauchy--Schwarz. Let $\mathcal C_j$ be generated by
+$\mathcal C_{j-1}$ and the ranges on bounded functions of all
+kernels with spectrum in $E_1$ for the diagonal action on the
+square over $\mathcal C_{j-1}$. These are invariant factors by
+equivariance of disintegration and invariance of the spectral
+subspace. In particular
+\begin{equation}\label{eq:hyadorth}
+ f\perp L^2(\mathcal C_j)\quad\Longrightarrow\quad
+ \mathbf1_{E_1}(T\otimes T)(f\otimes\bar f)=0
+                \quad\text{over }\mathcal C_{j-1}
+\end{equation}
+for bounded $f$. Indeed pairing $f\otimes\bar f$ with any such
+kernel gives the pairing of $f$ with $K f$.
+
+\begin{theorem}\label{thm:hyadlinear}
+Let $a_1,\ldots,a_k$ be distinct nonzero rationals, and let the
+$f_i$ be bounded functions. If one $f_i$ is orthogonal to
+$L^2(\mathcal C_k)$, then
+\begin{equation}\label{eq:hyadrow}
+  \lim_{N\to\infty}\sup_{|b_{mn}|\le1}
+   \E_{n\le N}
+    \left\|\E_{m\le N} b_{mn}
+                    \prod_{i=1}^k T_{a_i m/n}f_i\right\|_2^2=0.
+\end{equation}
+In particular for $k+1$ bounded inputs at distinct rational
+multiples of $m/n$, replacing them all by their projections to
+$\mathcal C_k$ changes the scalar correlation by $o(1)$ in
+mean absolute value. This last assertion holds also with $m/n$
+replaced by any fixed nonconstant fractional linear function
+of $m/n$ with rational coefficients, ignoring any poles.
+\end{theorem}
+
+\begin{proof}
+Normalize all inputs to be bounded by one. We first record a
+consequence of \eqref{eq:hyE}. Fix $0<\epsilon<1$ and a cutoff
+$P\ge2$. Write $n=dv$ with $d$ the part supported on the primes
+through $P$ and $v$ coprime to them. For fixed $P$ the limiting
+probabilities of $d$ are
+\[
+     \omega_P(d)=\frac1d\prod_{p\le P}(1-1/p)
+                 \qquad(d\text{ supported on }p\le P).
+\]
+They sum to one, so limits with bounded summands can be taken
+after a finite truncation and then its removal. Put
+$J_d=\max(1,\lfloor\epsilon d\rfloor)$. For $\xi\notin E_1$ and
+$0\ne a\in\Q$ we have
+\begin{equation}\label{eq:hyadsmall}
+ \lim_{P\to\infty}\sum_d\omega_P(d)
+     \left|\E_{0\le l<J_d} e_{a l/d}(\xi)\right|^2=0 .
+\end{equation}
+In fact $a\xi\notin E_1$. Write its representative as $(c,b)$
+as in Section~1. If the inner average exceeds a fixed $\eta>0$
+in modulus, the geometric sum bound gives
+$\|(c+b_d)/d\|_{\R/\Z}\ll_\eta1/J_d$. Thus
+$b_d$ is congruent modulo $d$ to one of finitely many integers,
+depending only on $\epsilon,\eta$. For any such integer $t$,
+the primes violating $b_p\equiv t\bmod p$ have divergent
+reciprocal sum. Under $\omega_P$ the prime valuations through $P$
+are independent with probability $1/p$ of being positive, so
+the probability of avoiding every violating prime tends to zero.
+This proves \eqref{eq:hyadsmall}.
+
+Now suppose by symmetry that $f_k\perp L^2(\mathcal C_k)$.
+Put $A_{mn}=b_{mn}\prod_i T_{a_i m/n} f_i$, extending $b$ by zero
+outside $1\le m\le N$. Before taking the norm in
+\eqref{eq:hyadrow}, replace the inner sum by
+\[
+             \E_{m\le N}\E_{0\le l<J_d} A_{m+lv,n} .
+\]
+The $L^2$ error for each $n$ is at most $\epsilon$ since
+$l v\le\epsilon n$. Apply Jensen in $m$ and expand the square in
+$l,l'$. Up to the error $2\epsilon$ in the squared norm, the
+resulting upper bound is the mean over $n,m,l,l'$ of
+\begin{equation}\label{eq:hyadstep}
+ \left|\int g_k\prod_{i<k}T_{(a_i-a_k)m/n}g_i\,d\mu\right|,
+       \qquad
+       g_i=(T_{a_i l/d}f_i)(T_{a_i l'/d}\bar f_i).
+\end{equation}
+This uses translation by $-a_k m/n$ after removing the scalar
+coefficients by absolute values.
+
+For fixed $P,d,l,l'$ replace the $g_i$ for $i<k$ in
+\eqref{eq:hyadstep} by their projections onto
+$\mathcal C_{k-1}$. The mean error tends to zero by induction
+from \eqref{eq:hyadrow} at $k-1$. Indeed telescope the product,
+choose the weights to turn the scalar differences into their
+absolute values, and apply Cauchy--Schwarz in $n$ and $x$ with
+the fixed factor $g_k$. Restriction to denominators with this
+$d$ is allowed by setting weights to zero at all other $n$.
+For $k=1$ there is nothing to replace. The resulting bound
+is at most $\|\E(g_k\mid\mathcal C_{k-1})\|_2$.
+Keeping $P$ fixed, taking the upper limit in $N$ and then
+removing the finite truncation in $d$ bounds
+\eqref{eq:hyadrow} from above by
+\[
+       2\epsilon+
+       \left(\sum_d\omega_P(d)
+          \E_{0\le l,l'<J_d}
+            \|\E(g_k\mid\mathcal C_{k-1})\|_2^2\right)^{1/2}.
+\]
+If $\rho$ is the spectral measure of $f_k\otimes\bar f_k$ on
+the relative square over $\mathcal C_{k-1}$, the expression
+under the square root is exactly
+\[
+       \int_L \sum_d\omega_P(d)
+          \left|\E_{0\le l<J_d} e_{a_k l/d}(\xi)\right|^2
+                                                        d\rho(\xi).
+\]
+By \eqref{eq:hyadorth} and \eqref{eq:hyadsmall} this tends to
+zero as $P\to\infty$. Letting $\epsilon$ decrease to zero
+proves the induction with bounds independent of the weights.
+
+For the scalar assertion translate the position of an input
+other than the perpendicular one to time zero. Apply
+\eqref{eq:hyadrow} with phases removing the absolute value as
+before, and telescope. For a fractional linear function clear
+denominators of its defining matrix and use injectivity of the
+resulting integral linear change of the pair $(m,n)$. After
+splitting signs and omitting $O(N)$ pairs, the sum of absolute
+errors is bounded by a fixed sum over boxes of size $O(N)$
+at the ordinary slope with possible reversal of signs in the
+coefficients. This proves the final assertion.
+\end{proof}
+
+\subsection*{The first step and a sufficient hypothesis for independence}
+
+The first step $\mathcal C_1$ is generated by the spectral
+subspaces of single cosets of $E_1$. Indeed every bounded
+function supported spectrally in one coset gives a kernel
+$f\otimes\bar f$ with spectrum in $E_1$. For an unbounded
+$L^2$ vector the same kernel belongs to the ordinary square,
+and applying it to a bounded truncation recovers a nonzero
+multiple of the vector. Conversely, for a maximal spectral
+type $\rho$ of $T$, the joint scalar spectral type of the two
+ordinary copies is $\rho\otimes\rho$. The subspace of interest
+is concentrated on $\{\xi+\eta\in E_1\}$, hence in the first
+coordinate on the countably many cosets of positive $\rho$-mass
+by Fubini. Taking a partial inner product in the second coordinate
+gives only vectors in the sum of these subspaces.
+
+For instance, suppose in almost every ergodic component the spectrum
+on the orthogonal complement
+of the invariant functions gives measure zero to every coset of
+$E_1$. Then every $\mathcal C_j$ is the invariant factor. For
+the iteration in a nonergodic system one needs the corresponding
+hypothesis within almost every ergodic component, since the
+relative square uses two points in the same component. Under this
+componentwise hypothesis the argument for the ordinary square
+applies on each component, by disintegrating the spectral
+projections. Thus at any fixed list of distinct rational multiples
+of one fractional linear slope the scalar correlations converge
+in absolute mean to the correlations of the invariant projections.
+
+\end{document}

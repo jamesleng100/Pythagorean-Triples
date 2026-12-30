@@ -9,7 +9,7 @@ See the [work log](work-log.md) for progress and the [review record](research-re
 
 **Signed averages on the corrected system.** The [20-page draft](signed-profiles.pdf) ([source](signed-profiles.tex)) proposes that [ordinary pretentious projection suffices](ordinary-inverse.md#signed-averages-after-changing-coordinates) after a change of coordinates on an extension. For scalar mean square use the sum of its individual spectral cosets. The result concerns the transformed inputs. Its proof depends on the arithmetic and ergodic arguments below and is under review.
 
-**Concentration on the Pythagorean conic.** A [14-page standalone paper](concentration.pdf) ([source](concentration.tex)) proposes an arithmetic inverse theorem for $s^2g(s)+t^2g(t)$ with an arbitrary completely additive real or $p$-adic function $g$. It characterizes concentration in translates of fixed balls by [conditions on prime values](ordinary-inverse.md#concentration-on-the-pythagorean-conic). Section 7 gives a simultaneous criterion over the adeles.
+**Concentration on the Pythagorean conic.** A [15-page standalone paper](concentration.pdf) ([source](concentration.tex)) proposes an arithmetic inverse theorem for $s^2g(s)+t^2g(t)$ with an arbitrary completely additive real or $p$-adic function $g$. It characterizes concentration in translates of fixed balls by [conditions on prime values](ordinary-inverse.md#concentration-on-the-pythagorean-conic). Section 7 gives a simultaneous criterion over the adeles. Section 8 gives examples with a positive probability of escape to large primes even though each fixed finite set of local coordinates converges.
 
 **A smaller factor for the corrected profiles.** The [eight-page note](procyclic.pdf) and [source](procyclic.tex) give a sufficient factor for scalar mean square in Theorem 1.1. It adds one procyclic extension to the spectral coset factor after adjoining the local units. [Section 4](ordinary-inverse.md#the-procyclic-factor) gives one signed test requiring the full group of 3-adic integers for a fixed choice of coordinates.
 
@@ -231,6 +231,8 @@ These proposed results concern the successive weights of Section 5. The order of
 - Corollary 45.5 shows that maximizing each successive class in order gives measures $1/3, 1/3, 1/6, 1/12,\ldots$ and describes the choices at every step. In particular, maximizing the first two classes individually leaves a smaller total of $5/6$ for the first three.
 
 ## Three squares in arithmetic progression
+
+The [ten-page note on rational slopes](hyperbola.pdf) ([source](hyperbola.tex)) treats an affine four-term problem arising from the endpoint ratio. Theorems 1.1 and 3.1 give cancellation criteria for additive characters at rational functions with rational poles. Theorem 4.3 gives all six pair laws, and Proposition 5.1 combines them under a hypothesis on the colouring. Theorem 6.1 gives a tower of characteristic factors for additive progressions sampled at a single slope. The general four-term recurrence problem remains open.
 
 The [separate note](squares.pdf) asks whether positive upper density along a multiplicative Følner sequence forces a nonconstant solution of $x^2+y^2=2z^2$. **The unrestricted question remains unresolved here.** The note is independent of the proposed finite-colour proof.
 

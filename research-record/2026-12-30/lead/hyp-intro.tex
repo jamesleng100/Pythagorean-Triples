@@ -1,0 +1,104 @@
+% 2026-12-30. Additive characters on the rational hyperbola.
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype}
+\usepackage{enumitem,xcolor,hyperref}
+\definecolor{deepblue}{HTML}{184975}
+\hypersetup{colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+ pdftitle={Additive characters on the rational hyperbola}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Mn}{\href{https://arxiv.org/pdf/1811.00718\#page=5}{Manners}}
+\newcommand{\GT}{\href{https://arxiv.org/pdf/0709.3562\#page=13}{Green--Tao}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\title{Additive characters on the rational hyperbola}
+\author{Research draft prepared with OpenAI Codex}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $m,n$ range independently from $1$ to $N$. We propose
+an exact criterion for cancellation of a product of additive
+characters evaluated on positive and negative powers of $m/n$,
+uniformly after weighting by arbitrary bounded functions
+of $m$ and $n$ separately. Each power has its own local
+threshold. The proof uses an elementary high moment of sums
+of reciprocal powers. A nil-polynomial argument permits
+arbitrarily many rational poles and polynomial weights along
+lines. We give a conditional recurrence result for an affine
+four-term problem arising from three squares in arithmetic
+progression, and a tower of characteristic factors for additive
+progressions at one rational slope. Full recurrence remains open.
+\end{abstract}
+
+\section{A criterion for cancellation}
+
+Write $L=\widehat{(\Q,+)}$, $e(x)=\exp(2\pi i x)$ and
+$e_a(\xi)=\xi(a)$ for $a\in\Q$. Represent $\xi\in L$ by
+$c\in[0,1)$ and $b\in\widehat\Z=\prod_p\Z_p$, so that
+\[
+       e_{1/v}(\xi)=e((c+b_v)/v),\qquad
+              b_v=b\bmod v\quad(v\ge1).
+\]
+Indeed $e(c)=e_1(\xi)$ fixes $c$ and the residues are then
+unique and compatible. Call a set of primes sparse if its
+reciprocal sum is finite. Let $E_j$ for $j\ge1$ consist of
+the $\xi$ such that, for some rational $r$,
+\begin{equation}\label{eq:hyE}
+          b_{p^j}\equiv r\pmod{p^j}
+                       \quad\text{outside a sparse set}.
+\end{equation}
+Ignore the finite set of denominator primes. Equivalently,
+$\xi$ has an adelic representative whose finite coordinates
+are divisible by $p^j$ off a sparse set. Indeed evaluate
+\[
+   e_a(\xi)=e\left((c+r)a+\sum_p\{(b_p^{\rm loc}-r)a\}_p\right)
+\]
+where $b_p^{\rm loc}\in\Z_p$ is the full $p$-component of $b$
+and braces denote the $p$-adic fractional part. This follows
+from the Chinese remainder theorem and the corresponding
+formula for a rational number. Conversely one may translate
+the finite components by a common rational to make them all
+integral. Thus $E_j$ is a rational vector subspace, and
+\eqref{eq:hyE} makes it Borel.
+
+Let $k,h$ be nonnegative integers and fix $\xi_i\in L$ for
+$-h\le i\le k$, $i\ne0$. Put
+\[
+     \Phi(m,n)=\prod_{i\ne0} e_{(m/n)^i}(\xi_i).
+\]
+All averages below are on $[N]^2$ unless indicated otherwise.
+\begin{theorem}\label{thm:hylaurent}
+One has
+\begin{equation}\label{eq:hycut}
+    \lim_{N\to\infty}
+      \sup_{|f|,|g|\le1}
+       \left|\E_{m,n\le N} f(m)g(n)\Phi(m,n)\right|=0
+\end{equation}
+if and only if $\xi_i\notin E_{|i|}$ for at least one $i$.
+If all coefficients belong to the specified spaces, the lower
+limit of the suprema is strictly positive.
+\end{theorem}
+
+Thus, for example, a phase at $m/n$ outside $E_1$ cannot be
+cancelled by an arbitrary fixed additive character at $n/m$.
+The separate weights in \eqref{eq:hycut} may depend on $N$.
+The assertion of vanishing remains true with any fixed continuous
+weight of the real normalized variables and finitely many
+projective local slopes, by approximation on residue rectangles.
+At a local prime discard first the event that both entries are
+divisible by a fixed high power. Real sector indicators with
+boundary of measure zero are allowed as well.

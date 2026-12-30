@@ -1255,4 +1255,119 @@ on a positive lower proportion upon enlarging the real interval.
 Restricting to a subsequence with bounded real centre gives the
 last assertion.
 \end{proof}
+% Verification worker, 2026-12-30 10:24 UTC.
+% Proposed follow-up to concentration.tex, after the finite adelic criterion.
+\section{Escape at large primes}
+\label{sec:crloss}
+
+The distinction between a positive compact mass and tightness in
+Theorem~\ref{thm:crfull} is necessary even for homomorphisms with
+values in $\widehat\Z$. In fact one can have escape at large primes
+despite convergence at every finite set of places. The examples
+use the range $p\ell>N^2$ missing from \eqref{eq:crprimitive}.
+
+\begin{proposition}\label{prop:crloss}
+There is a completely additive $g:\Q_{>0}\to\widehat\Z$ with
+$g_p(p)=0$ for all $p$ and with
+\[
+ \sum_{p,\ell:\,g_p(\ell)\ne0}\frac1{p\ell}<\infty
+\]
+such that $Z_g$ gives positive lower mass to a fixed compact set,
+but for an absolute $c>0$ and every compact $K\subset\mathbb A_f$,
+\begin{equation}\label{eq:crupperloss}
+     \limsup_N\sup_{a\in\mathbb A_f}\Prob(Z_g\in a+K)\le 1-c .
+\end{equation}
+In a second example satisfying the same prime conditions,
+the probabilities $\Prob(Z_g\in\widehat\Z)$ fail to converge.
+In both examples the joint laws of the coordinates of $Z_g$ in
+any fixed finite set of places converge.
+\end{proposition}
+
+\begin{proof}
+For each sufficiently large dyadic $X$, sample $1\le n<m\le X$.
+For a small fixed $\delta>0$, with probability bounded below
+independently of $X$ there exist primes $p,\ell$ with
+\begin{equation}\label{eq:crgiantpair}
+ p\mid m^2+n^2,\quad p>X^{2-\delta},\qquad
+ \ell\mid m,\quad \ell>X^{2\delta},\quad\ell\nmid n .
+\end{equation}
+Indeed, the same Gaussian lattice count as in \eqref{eq:crsmooth}
+shows that the probability of such a $p$ tends to
+$\log(2/(2-\delta))$. There is at most one such $p$, and the
+two Gaussian divisibility conditions for it are disjoint.
+To bound the probability of missing $\ell$, put $z=X^{2\delta}$
+and
+\[
+              H(m)=\sum_{\ell\le z}v_\ell(m)\log\ell .
+\]
+Then $\E H(m)^2\ll(\log z)^2$ with an absolute constant.
+In fact $\Prob(d\mid m)\ll1/d$. In the expansion into prime powers
+distinct primes contribute
+$O((\sum_{\ell\le z}(\log\ell)/(\ell-1))^2)$ and equal primes
+contribute $O(\sum_{\ell\le z}(\log\ell)^2/\ell)$ by summing
+$\ell^{-\max(a,b)}$ over $a,b\ge1$. Both estimates suffice by
+partial summation. Except for probability $o(1)$ we have
+$m\ge\sqrt X$ and no common prime of $m,n$ above $z$. The absence
+of $\ell$ would then give $H(m)\ge(\log X)/2$, of probability
+$O(\delta^2)$. Choosing $\delta$ small proves the claim.
+
+Use either all sufficiently large dyadic scales or a subsequence
+to be specified. At each selected scale add the ordered pair
+$(p,\ell)$ from each witness to \eqref{eq:crgiantpair} to a graph,
+using one such pair per sample. Each scale contributes
+$O(X^{-\delta})$ to the reciprocal sum, since there are at most
+$X^2$ pairs and $p\ell>X^{2+\delta}$. Each row and column is
+finite. Choose $g_p(\ell)$ independently and uniformly in
+$\{0,\ldots,p^2-1\}$ on the graph and put zero elsewhere.
+Extend by complete additivity.
+
+On a sample witnessing a selected edge,
+$v_p(s)=v_p(t)=-1$ and $v_\ell(l)=v_\ell(m)$ is a positive integer
+less than $p$, where $l=s/t$. Thus
+$Z_{g,p}=g_p(t)+s^2g_p(l)$ is integral with probability exactly
+$1/p^2$ over the choice of coefficients, even after fixing every
+other coefficient. The expected proportion of witnessing samples
+for which the selected coordinate is integral is at most
+$X^{-4+2\delta}$. This is summable over the scales. We may fix a
+single choice of $g$ for which that proportion tends to zero.
+Consequently for some $c_0>0$ at every sufficiently large selected
+scale a proportion at least $c_0$ has a nonintegral coordinate
+at a prime above $X^{2-\delta}$.
+
+The prime conditions of Theorem~\ref{thm:crfull} hold with $M=1$,
+$S=\{2,3\}$, $b_2=2,b_3=1$ and $\alpha_p=0$, giving the asserted
+positive lower mass. Joint convergence at any finitely many places
+follows from the product slope law, since the corresponding rows
+in the graph are finite. All valuations involved are continuous
+away from a null set of local slopes.
+
+When all sufficiently large dyadic scales are selected, take the
+largest $X\le N$ among them. The witnessing samples persist as
+part of the sample at $N$, with proportion at least $c_0/5$ for
+large $N$. Choose $P$ large enough that $K$ is integral at all
+$p>P$. If $a$ is integral there too, this gives the upper bound
+$1-c_0/5$ for large $N$. If $a$ is nonintegral at some $p>P$,
+the sample must satisfy $p\mid m^2+n^2$ to belong to $a+K$.
+The probability is $O(1/p)$ uniformly, so increasing $P$ gives
+\eqref{eq:crupperloss}.
+
+For the second example choose dyadic scales $X_j$ with
+$X_{j+1}\ge X_j^5$, starting as late as desired. At $N=X_j^3$
+all target primes from subsequent scales exceed $2N^2$, and all
+earlier ones are at most $2X_j^2$. Discard $\gcd(m,n)>X_j/2$ at
+a cost $O(1/X_j)$. After dividing by the gcd $d$, the slopes and
+$Z_g$ are unchanged, and the triangle has size $\lfloor N/d\rfloor$
+at least $2X_j^2$. A nonintegral coordinate requires an edge
+$(p,\ell)$ with $p$ dividing the reduced norm and $\ell$ dividing
+the reduced product of the four linear forms, since
+$Z_{g,p}=g_p(t)+s^2g_p(l)$. By \eqref{eq:crprimitive} the cost
+for an edge and a given $d$ is $O(1/(d^2p\ell))$. Thus the
+probability of any nonintegral coordinate is bounded by
+\[
+              O(1/X_j)+O\left(\sum_{\rm edges}\frac1{p\ell}\right).
+\]
+Taking the first selected scale sufficiently large makes this less
+than $c_0/2$ for large $j$. At $N=X_j$ the probability is at least
+$c_0$, proving the claim.
+\end{proof}
 \end{document}

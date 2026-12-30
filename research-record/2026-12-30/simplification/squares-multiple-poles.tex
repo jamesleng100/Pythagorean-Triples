@@ -1,0 +1,166 @@
+% Simplification worker, 2026-12-30 10:39 UTC.
+\section{Additive cancellation at several simple poles}
+\label{sec:sqmultiplepoles}
+
+We use the notation $E_1$ of \eqref{eq:hyE} and the
+one-nilmanifold factorization of
+Proposition~\ref{prop:universalnildilations}. Only the first two
+parts of that proposition will be needed. Write
+$e(\alpha_v)=e_{1/v}(\xi)$, with $0\le\alpha_v<1$.
+
+\begin{lemma}\label{lem:sqpoledifference}
+If $\xi\notin E_1$, $k\ge2$ and $C<\infty$ are fixed, then the
+number of additive $k$-cubes in $[N]$ with
+\[
+       \left\|\Delta_{h_k}\cdots\Delta_{h_1}\alpha_v
+                                     \right\|_{\mathbb R/\mathbb Z}
+                                 \le C/N
+\]
+is $o(N^{k+1})$. The difference uses addition in the subscript.
+\end{lemma}
+
+\begin{proof}
+Suppose instead there are $\gg N^{k+1}$ such cubes on a subsequence.
+For $f_N(v)=\lfloor N\alpha_v\rfloor$, the top difference on
+these cubes belongs to a bounded number of integers, since it is
+within $C+2^k$ of $N$ times an integer of absolute value at most
+$2^k+1$. Pair good cubes with equal top difference and the
+same base and first $k-1$ increments. Cauchy--Schwarz gives
+$\gg N^{k+2}$ ordered pairs. Subtract the two top faces to
+obtain cubes with last increment the difference of the two
+last increments and top difference zero. Each resulting cube
+has $O(N)$ preimages, giving $\gg N^{k+1}$ zero cubes.
+
+Embed $[N]$ in the cyclic group of prime order between $4kN$
+and $8kN$. By \href{https://arxiv.org/pdf/1811.00718#page=5}
+{Manners, Theorem~1.3.3}, the partially defined $f_N$ agrees
+with a real nil-polynomial of bounded complexity and degree
+$k-1$ on a set $A_N$ of size $\gg N$. Use
+Proposition~\ref{prop:universalnildilations}, passing to
+a subsequence and a single dense branch. In the notation
+there, with $w=\log_K L(z)$ in graded coordinates, we have
+\[
+           f_N(v)=P_N(v/N,w_v)\qquad(v\in A'_N)
+\]
+for a real polynomial of bounded degree, with $|A'_N|\gg N$.
+The coordinates $(t,w)=(v/N,w_v)$ are bounded and equidistributed
+for a probability measure with density on a finite-dimensional
+Euclidean space. For fixed $d$ one has
+\[
+ w_{dv}=W_{d,\lambda}(w_v)
+     =\log_K\big(\exp_K(\sigma_d w_v)\lambda\big)
+\]
+for one of finitely many lattice elements. With $t$ of weight
+one and the coordinates of grade $j$ of weight $j$,
+$(dt,W_{d,\lambda}(w))$ has leading part $d^j$ times the
+corresponding variable at weight $j$. All other terms in
+that coordinate have smaller weight, by the Lie product formula.
+
+There are fixed distinct positive integers $d,e$ for which
+$dv,ev\in A'_N$ on $\gg N$ inputs on a further subsequence.
+Indeed choose a finite set of primes $\mathcal P$ with
+$\prod_{p\in\mathcal P}(1-1/p)$ smaller than one quarter of
+the lower density bound. Decompose each integer as $dv$ with
+$d$ supported on $\mathcal P$ and $v$ prime to $\mathcal P$.
+The contribution of $d>D$ is at most
+$N\sum_{d>D}1/d$ over these smooth numbers, small for fixed
+large $D$ since $\mathcal P$ is finite. There are too few
+possible $v$ for the remaining representations to be disjoint.
+Pigeonhole the finitely many pairs of distinct smooth parts.
+
+On the overlaps $d\alpha_{dv}=e\alpha_{ev}$ modulo one. Fix
+the two lattice elements and the bounded integer difference
+on a further positive-density subsequence, writing the latter
+as $l$. Then on those inputs
+\[
+ dP_N(dt,W_{d,\lambda}(w))-
+ eP_N(et,W_{e,\mu}(w))-Nl=O_{d,e}(1).
+\]
+Hence all coefficients on the left are bounded. Otherwise
+normalize by the diverging coefficient norm and take a nonzero
+polynomial limit. Its zero set has measure zero, contrary to
+equidistribution and the positive density, by considering closed
+small sublevel sets. On polynomials modulo constants the linear
+operation applied to $P_N$ here is triangular by weight, with
+nonzero diagonal entries $d^{j+1}-e^{j+1}$. Consequently every
+nonconstant coefficient of $P_N$ is bounded.
+
+It follows that on $A'_N$ all $\alpha_v$ lie within $O(1/N)$ of
+a common real number $\beta_N$. On restricting $m$ to a sufficiently
+short fixed initial proportion of $[N]$, the real part of
+$e_{m/v}(\xi)e(-m\beta_N)$ is then at least $1/2$. This contradicts
+Theorem~\ref{thm:hylaurent} with weights supported on that interval
+and on $A'_N$.
+\end{proof}
+
+\begin{theorem}\label{thm:sqmultipoles}
+Let $L_1,\ldots,L_b$ be integral linear forms in $m,n$ whose
+$m$ coefficients are nonzero, and let $B_j$ be any fixed real
+linear forms. For arbitrary weights $|w_j|\le1$ and real-valued
+functions $\beta_j$, and $\xi\notin E_1$, one has uniformly
+\begin{equation}\label{eq:sqmultipoles}
+ \mathbb E_{m,n\le N}
+    w_0(n)e_{m/n}(\xi)
+    \prod_{j=1}^b w_j(L_j)\,
+           e\big(B_j(m,n)\beta_j(L_j)\big)\longrightarrow0 .
+\end{equation}
+Consequently a product of additive phases at nonconstant
+fractional linear functions of $m/n$ with distinct poles has
+mean zero if the coefficient at any one pole is outside $E_1$.
+The same is true with bounded weights in each of the denominator
+forms and for any fixed bounded polygonal sector. Poles on the
+sample are omitted.
+\end{theorem}
+
+\begin{proof}
+Take $b\ge1$ by adding a trivial factor. Suppose
+\eqref{eq:sqmultipoles} is bounded away from zero on a subsequence.
+For each $j$ difference twice in a primitive integral direction
+$(r_j,s_j)$ in the kernel of $L_j$. Thus $s_j\ne0$.
+Here differencing an array means multiplying a shift by its
+complex conjugate. The first difference turns the $j$th phase
+into a constant on each $L_j$-line, and the line weights are
+constant there as well. In the second use Cauchy--Schwarz
+over the lines to discard this factor. Previous differences
+present no difficulty since they have only made copies at
+fixed offsets once the earlier increments are frozen.
+
+Explicitly, with earlier increments fixed, sum over the
+$O(N)$ lines passing through the initial box. A line factor
+of modulus at most one can be dropped when bounding the
+square of the sum by $O(N)$ times the sum of squared line sums.
+Expanding gives a new integer shift along that direction
+of size at most $N$, retaining the box constraints at every
+vertex by zero extension. Cauchy--Schwarz also over previously
+introduced shifts permits the iteration with normalizations
+$N^{-2}$ in the initial variables and $N^{-1}$ for each new
+shift. Thus after $k=2b$ differences the normalized sum is
+still bounded below in modulus, with possible factors
+depending only on $n$ and the shifts. Its remaining phase
+is linear in $m$, with coefficient
+\[
+              \prod_{j=1}^b
+                   \Delta_{s_j h_j}\Delta_{s_j h'_j}\alpha_n .
+\]
+Here the product means composition of difference operators.
+For fixed $n$ and shifts the allowed $m$ lie in an interval.
+The geometric sum bound forces this coefficient within
+$O(1/N)$ of an integer for $\gg N^{k+1}$ choices, with all
+$n$ vertices in $[N]$. The increments map injectively to
+ordinary cube increments. This contradicts
+Lemma~\ref{lem:sqpoledifference}.
+
+For the consequence use the numerator and denominator of
+the chosen fractional linear function as new variables,
+clearing fixed denominators. The nonzero determinant gives
+a fixed congruence restriction, handled by residue weights,
+and a polygonal region, approximable in mean by finitely
+many rectangles. Split signs and enlarge the box by a fixed
+factor, absorbing a minus sign in the distinguished character
+if needed. Every other phase has the indicated form, by
+evaluating its additive character at the reciprocal of the
+denominator after clearing the coefficients of the numerator.
+The distinctness of the poles is exactly the needed condition
+on the other denominator forms.
+\end{proof}
+
