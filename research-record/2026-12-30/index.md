@@ -1,6 +1,6 @@
 # Files saved on 2026-12-30 UTC
 
-The 996 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
+The 998 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
 Each directory identifies the research role. The two retrospective notes concern the previous day.
 
 ## 02:00 UTC
@@ -1068,7 +1068,6 @@ Each directory identifies the research role. The two retrospective notes concern
 | 19:25:35 | [`verification/347-gaussian-comparison.tex`](verification/347-gaussian-comparison.tex) | 5071 |
 | 19:26:03 | [`verification/348-gaussian-projections.tex`](verification/348-gaussian-projections.tex) | 2766 |
 | 19:26:31 | [`verification/349-gaussian-evaluation.tex`](verification/349-gaussian-evaluation.tex) | 3538 |
-| 19:27:35 | [`lead/nr-intro.tex`](lead/nr-intro.tex) | 5444 |
 | 19:28:22 | [`lead/nr-common.tex`](lead/nr-common.tex) | 7057 |
 | 19:29:05 | [`lead/nr-root.tex`](lead/nr-root.tex) | 5116 |
 | 19:29:52 | [`lead/nr-count.tex`](lead/nr-count.tex) | 5342 |
@@ -1083,9 +1082,12 @@ Each directory identifies the research role. The two retrospective notes concern
 | 19:48:23 | [`simplification/rr-short-blocks.tex`](simplification/rr-short-blocks.tex) | 7026 |
 | 19:49:14 | [`simplification/rr-short-geometry.tex`](simplification/rr-short-geometry.tex) | 6668 |
 | 19:50:45 | [`simplification/rr-short-component.tex`](simplification/rr-short-component.tex) | 6781 |
-| 19:51:50 | [`simplification/rr-short-arithmetic.tex`](simplification/rr-short-arithmetic.tex) | 10297 |
 | 19:52:51 | [`lead/local-slopes.py`](lead/local-slopes.py) | 1243 |
 | 19:53:13 | [`verification/352-norm-phases.tex`](verification/352-norm-phases.tex) | 11735 |
 | 19:53:37 | [`simplification/rr-short-lift.tex`](simplification/rr-short-lift.tex) | 7797 |
 | 19:53:37 | [`simplification/rr-short-two.tex`](simplification/rr-short-two.tex) | 9462 |
+| 19:55:16 | [`simplification/rr-short-arithmetic.tex`](simplification/rr-short-arithmetic.tex) | 10485 |
+| 19:55:51 | [`simplification/rr-short-lists.tex`](simplification/rr-short-lists.tex) | 4971 |
+| 19:56:14 | [`lead/nr-intro.tex`](lead/nr-intro.tex) | 5594 |
+| 19:56:26 | [`simplification/rr-short-homogeneous.tex`](simplification/rr-short-homogeneous.tex) | 5408 |
 
