@@ -130,3 +130,12 @@ import Pythagorean.Intertwiner
 import Pythagorean.PairModule
 import Pythagorean.DefectRange
 import Pythagorean.OperatorRestriction
+import Pythagorean.OperatorLift
+import Pythagorean.FieldProblem
+import Pythagorean.Bernoulli
+import Pythagorean.Matching
+import Pythagorean.SmallSample
+import Pythagorean.SmallRank
+import Pythagorean.TripleRecovery
+import Pythagorean.ThreeWay
+import Pythagorean.Separated
