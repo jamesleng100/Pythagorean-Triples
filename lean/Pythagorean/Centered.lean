@@ -39,7 +39,7 @@ theorem Centered.approximate (hc : Centered ν W f) (hW : W ≤ m)
     refine ⟨L+L,?_⟩
     filter_upwards [h, ae_bdd_abs_condExp_of_ae_bdd_abs (m := W) h] with v hv hw
     exact (abs_sub _ _).trans (add_le_add hv hw)
-  · have hq := (hf.sub hs).norm
+  · have hq : Integrable (fun v => ‖f v - s v‖) ν := (hf.sub hs).norm
     have hle : (∫ v, ‖p v‖ ∂ν) ≤ ∫ v, ‖f v - s v‖ ∂ν := by
       have hh : (∫ v, ‖p v‖ ∂ν) = ∫ v, ‖(ν[f - ⇑s | W]) v‖ ∂ν := by
         apply integral_congr_ae
@@ -52,7 +52,7 @@ theorem Centered.approximate (hc : Centered ν W f) (hW : W ≤ m)
       rw [show f v - (s v - p v) = f v - s v + p v by ring]
       exact norm_add_le _ _
     rw [integral_add hq hi.norm] at hb
-    simp only [Pi.sub_apply] at hb
+    simp only [Pi.sub_apply] at hb ⊢
     linarith
 
 end Pythagorean
