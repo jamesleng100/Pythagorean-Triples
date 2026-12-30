@@ -1,0 +1,273 @@
+% Verification worker, 2026-12-30 16:02 UTC.
+\section{Projection with arbitrary flags}
+\label{sec:vmproject}
+
+Consider a scalar test with local factors $f_{p,h_p}$
+coming from the prescribed digit functions on the band
+before adding the common lift. The test includes the
+entire weight $\mu^2(t)W_l(t)D(m,n)$. Use its strength
+as in Section~\ref{sec:dglifts}, that is, the independent
+list average of the supremum over the localized rectangles
+and one-bounded row products of its absolute mean divided
+by $2\Lambda_Q$ on good lists. The positive comparison
+bounds the inner quantity by $1+o_N(1)$.
+
+Fix a lower bound $\gamma>0$ for this strength. We show
+that there is a common rational slope $u=A'/B$ with
+\begin{equation}\label{eq:vmrange}
+          |u|\le j^{E+1},\qquad B\mid J_0^{E+1}.
+\end{equation}
+Write
+\[
+        H_{p,h_p}(z)=f_{p,h_p}(z)e_p(-4u z/h_p),\qquad
+        \lambda_p=\E_{z,h_p}H_{p,h_p}(z),
+\]
+where the independent law is uniform on
+$\Z/p^J\Z\times H_p$. These $\lambda_p$ are real by
+reflection. In the mean against arbitrary one-bounded
+row products the original test can be replaced by
+\begin{align}
+ \mu^2(t)W_l(t)\mathcal C_u(m,n)
+       \sum_{\substack{S\subset\{1,\ldots,l\}\\ |S|<M}}
+           (-1)^{|S|}
+           &\prod_{i\in S} C_{p_i}(m,n) H_{p_i,h_{p_i}}(m)
+              \prod_{i\notin S}\lambda_{p_i}.
+                                              \label{eq:vmproject}
+\end{align}
+The expression inside the weight is symmetric in the
+ordering. The normalized error can be made arbitrarily
+small by taking $M$ large in terms of the desired accuracy,
+then $l$ sufficiently large and $N$ sufficiently late.
+The comparisons hold on every localized rectangle after
+additional negligible list deletions.
+
+\subsection*{Obtaining local structure}
+
+We first recover \eqref{eq:dgenergy} with a constant
+depending on $\gamma,J,R_0$. In the higher-order test
+of Section~\ref{sec:dghreturn} use a distinguished block
+of $k'=\lfloor\delta l\rfloor$ positions, with
+$0<\delta<1/(10^4J^2)$ fixed sufficiently small.
+Omit the avoidance factors only at these positions.
+This costs $O(\delta R_0)+o_N(1)$ in normalized mean
+by \eqref{eq:vmfactorial} at $a=1$, summed on the two
+rows and using the symmetry of the positions. Choose
+$\delta$ so the resulting test still has strength at
+least $\gamma/2$.
+
+In the trace at fixed complementary product $v$, the
+remaining avoidance factors are products of one-bounded
+row functions depending only on $v$ and these rows.
+Absorb them in the two test weights. The higher-order
+estimate therefore applies unchanged, including the
+cofactor estimate since its upper bound uses the
+positive weights. Its leading constant now depends
+also on $\delta$ through the ratio $\sqrt{l/k'}$.
+All strict power inequalities persist on decreasing
+the block fraction. Thus with the notation of that
+estimate, $\omega^{k'/4}\gg_{\gamma,J,\delta}1$ and
+$1-\omega\ll_{\gamma,J,R_0}1/l$. This proves
+\eqref{eq:dgenergy} by Proposition~\ref{prop:dghigher}.
+In the rest of the proof use $k_1$ as originally chosen
+in Section~\ref{sec:dghreturn}.
+
+\subsection*{Taylor expansion outside the marked positions}
+
+Use \eqref{eq:vmtrunc} to replace $D$ by $D_M$. Call
+the positions of a term $S$ in this expansion marked.
+Keep their factors $C_p f_{p,h_p}$ intact. At the other
+positions write $f=g\exp(i\theta)$ with $g$ the baseline
+from Proposition~\ref{prop:dghigher}. As in the proof
+of \eqref{eq:dgtaylor}, we may use antisymmetric angles
+in $[-\pi,\pi]$ after a negligible change at the fixed
+residue of the reflection.
+
+Replace the exponential of the sum of the unmarked
+angles by its Taylor polynomial through degree $2M_1-1$.
+This has arbitrarily small cost for fixed $M$ as
+$M_1$ increases, provided $l$ is sufficiently large.
+The same holds for the independent comparison in which
+the unmarked local variables are drawn independently,
+including after multiplication by any phases of modulus
+one. To verify this let $\Theta$ be the sum of \emph{all}
+the angles, either on the actual sample or under independent
+local draws. The total error over $|S|<M$ is bounded in
+the corresponding mean by
+\[
+          \left(\sum_{a<M}\binom Ta\right)
+              \frac{(|\Theta|+\pi M)^{2M_1}}{(2M_1)!}.
+\]
+For the comparison draw independent variables also at
+the marked positions for the sole purpose of bounding
+the omitted angles. The first factor has bounded second
+moment at fixed $M$ by \eqref{eq:vmfactorial} and the
+proof of \eqref{eq:vmtrunc}. For $4M_1\le m_0$ the proof
+of \eqref{eq:dgtaylor} gives
+\[
+        \E_{\rm wt}|\Theta|^{4M_1}
+               \ll_{\gamma,J,R_0} (4M_1)!\,8^{-4M_1}
+                                          +o_N(1),
+\]
+where $\E_{\rm wt}$ includes the normalized positive
+weight on the rectangle. Indeed use the same exponential
+moment at the fixed parameter eight in place of two.
+The second factor in the error bound therefore has
+second moment tending to zero in the indicated order,
+using $\binom{4M_1}{2M_1}\le2^{4M_1}$ and
+$(x+y)^q\le2^q(x^q+y^q)$ for nonnegative inputs.
+Apply Cauchy--Schwarz.
+
+Each resulting term has at most $M+2M_1$ exceptional
+positions including the marks. Their count with
+coefficient bounds is $O_{M,M_1}(l^{M+2M_1})$.
+Take $l$ large enough that all these fixed numbers of
+positions fall within the stated bounds for exceptions.
+
+\subsection*{The trace in the presence of row flags}
+
+Apply the trace proof of \eqref{eq:dghsimple} at each
+baseline position. The ordinary exceptional positions
+can all be grouped with the distinguished prime in the
+product $d$ of $k_1$ primes as before. This time keep
+all marked positions in the complementary product $v$.
+Write $P_1$ for the product at those marks. At fixed
+$v$ and fixed ordering the factors $\prod_{p\mid P_1}C_p$
+are a sum of at most $2^M$ products of one-bounded rows,
+so can be absorbed before the trace. The remaining
+marked functions are periodic modulo $P_1^J$ in the
+free first row at fixed corner products. Therefore the
+period of the complementary factors in that row may
+be taken to be
+\[
+                     v'=v P_1^{J-1}
+\]
+instead of $v$. Indeed the other complementary factors
+are baseline functions, so the factors depending on the
+first row alone are absorbed as in
+Section~\ref{sec:dghreturn}.
+
+For clarity, in the proof of Lemma~\ref{lem:dgsecond}
+with $J$ digits write the free index as $w+v'y$.
+With $P_d=d_1d_2d_3d_4$ and the localized row length
+parameter $\widehat H$ we now use
+$M'=\widehat H/v'$. There is the same bound by
+\[
+ O_{J,l}\big(1/M'+P_d^J/v'\big)
+\]
+and the spectral sum with minimum
+\[
+    \min\left(1,
+        \frac1{(M')^2
+           \|2r\widehat Q v'\sum_{p\mid P_d}\pm\xi_p/p^J\|_{\mathbb T}^2}
+        \right).
+\]
+Its variables $\xi_p$ carry exactly the same squared
+Fourier coefficients as before, with local cofactor
+$2r(d_i/p)v$ at the appropriate corner. As usual
+common factors among the $d_i$ cost a power saving.
+
+Average this upper bound over $v$ in dyadic intervals at
+fixed $P_1$. The variable $v/P_1$ ranges over an interval
+much longer than $P_d^J$, and both $v$ and $v'$ differ
+from this variable by fixed multipliers coprime to
+$P_d$. Thus after majorizing by all allowable integers
+we may use the uniform unit law modulo $P_d^J$, up to
+a bounded factor. The change of frequency at the
+distinguished prime to $\lambda=v'\xi_p$ still gives
+averaged spectral mass $O_J(1/p)$ at each $\lambda$,
+since the fixed multiplier can be absorbed in the unit
+$c$ of Proposition~\ref{prop:dghigher}. The geometric
+minimum summed over $\lambda$ is $O(1+p^J/M')=O(1)$,
+because
+\[
+       M'\ge N^{(k_1-3(J-1)M)/(2l)-o(1)}
+\]
+and $l$ is sufficiently large in terms of $J,M$.
+Also $P_d^J/v'$ is power-saving. The normalized total
+over $P_1$ is bounded since $\sum_{P_1}1/P_1=O_M(1)$
+over ordered marked products. Explicitly a dyadic
+interval of scale $V$ for $v$ gives $O(V/P_1)$ choices
+after this majorization at fixed $P_1$. The discarded
+weights are bounded in terms of $l$. The other dyadic
+trace counts are unchanged, since the trace still has
+the same $O_l((X/v)^3)$ choices and is normalized by
+the original $\widehat H/v$. Only the inner free-index
+sum used the new period. This proves the required
+power-saving replacement by \eqref{eq:dghsimple}.
+
+\subsection*{Unchanged choice of the common rational}
+
+From now on the simple slopes are present outside
+$M+2M_1$ exceptional positions. In \eqref{eq:dghtrace}
+put all the marked primes among the exceptions, so that
+they occur in the complementary product $v$ at fixed
+ordering. The marked flags are again absorbed in row
+products depending only on this ordering. The new local
+functions at these primes have the already allowed period
+$p^J$. Thus the exclusion of tuples without one common
+rational in $\mathcal U_J$ applies unchanged. In particular
+the proof can still partition by the first unsuccessful
+omission of a \emph{baseline} position and restrict the
+distinguished variable to an arbitrary subset at fixed
+other positions.
+
+Select the rational $u=A'/B$ of maximal agreement mass
+with the baseline slopes as in Section~\ref{sec:dghreturn}.
+The exponential loss $O(2^{-\lfloor l/200\rfloor})$
+for the other rational classes dominates
+$O_{M,M_1}(l^{M+2M_1})$. As before omit a marked or
+ordinary exceptional prime dividing $B$ at a cost
+$o_N(\Lambda_Q)$ for fixed $l$. Since the original
+strength is at least $\gamma$, choose the accuracy of
+the preceding approximations small enough in comparison.
+At least one remaining term has normalized strength
+bounded below in terms of the fixed parameters and $l$.
+In the preliminary grouped trace for \eqref{eq:dghpre}
+the $k_1$ distinguished positions are all baseline
+positions. The ordered complementary primes can be fixed
+before the grouped trace. This once more permits the
+marked row factors, since only finitely many products
+of one-bounded rows occur at fixed $M$. In particular
+the bound there applies with exceptional product of
+size at most $m_0$ positions and with the localized
+lengths and steps. We obtain
+\[
+                 |u|\ll_{l,\gamma,J,R_0,a_0}j^E,\qquad
+               B/(B,(2bJ_0)^3)\ll_{l,\gamma,J,R_0,a_0}1,
+\]
+allowing also dependence on the accuracy parameters.
+
+For sufficiently late $j$ these estimates imply
+\eqref{eq:vmrange}, since $2b\mid KJ_0^{a_0}$ and
+$E=3(a_0+1)$. Here we need only a fixed power bound.
+We will apply the kernel estimate of
+Section~\ref{sec:dglifts} with exponent $E+1$ in place
+of $E$. Its polynomial and table proofs permit this
+increase, with no implicit factor depending on $l$.
+
+\subsection*{Recovery at every unmarked position}
+
+Insert $\mathcal C_u$ on the whole tuple and compensate
+all exceptional positions by the inverse local slope.
+On the fine rectangles the common phase is a product
+of rows up to $o_N(1)$, by \eqref{eq:vmrange} and the
+three-factor calculation in Section~\ref{sec:dglifts}.
+Use Lemma~\ref{lem:vmmarked} on each Taylor term. The
+complementary scalar weights are the real factors
+$c_p$ times the indicators of agreement with the slope
+at type (ii) primes, and zero elsewhere. The marked
+factors $C_p H_{p,h_p}$ remain in the test. At the
+ordinary exceptional positions the functions are now
+replaced by the independent means. Just as in
+Section~\ref{sec:dghreturn}, the complementary scalar
+weights are within $O_J(p^{-1/2})$ of the independent
+means of the compensated baseline functions. The cost
+of this difference over all Taylor terms is $o_N(\Lambda_Q)$
+for fixed $l$. Thus we have the Taylor expansion of the
+compensated independent product on the unmarked positions.
+The independent Taylor error already proved recovers
+the product of the $\lambda_p$ exactly as in
+\eqref{eq:vmproject}. Averaging the fine rectangles
+back with their actual proportions completes the proof
+of that comparison.
+

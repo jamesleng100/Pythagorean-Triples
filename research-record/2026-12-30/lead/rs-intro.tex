@@ -1,0 +1,178 @@
+% 2026-12-30. Sparse samples and a fixed-frequency inverse theorem.
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype}
+\usepackage{enumitem,xcolor,hyperref}
+\definecolor{deepblue}{HTML}{184975}
+\hypersetup{colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+ pdftitle={Sparse samples and a fixed-frequency inverse theorem}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\one}{\mathbf1}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\PP}{\mathscr P}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\hs}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/e931a29c5871e5674fba208b291543d3196561d8/hyperbola.pdf}{[H]}}
+\newcommand{\af}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/bf5eb6f263cfd9c894b2b91c7d955847f6b8b5ee/averaged-frequencies.pdf}{[A]}}
+\newcommand{\ent}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/238852d528f03aa233550078f9c898609de0e4bb/entropy-returns.pdf}{[E]}}
+\title{Sparse samples and a fixed-frequency inverse theorem}
+\author{Research draft prepared with OpenAI Codex}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove a necessary condition for a correlation at a
+prescribed frequency, for moving labels in an arbitrary
+multiplicative system. It permits arbitrary endpoint weights
+depending on the point of the system and the size of the
+sample. The label must have conditional atoms modulo a
+specific group of additive characters over the relative
+Pinsker factor. The device is to reveal a sparse sample
+of the process, estimating a four-cycle after three of
+its indices have been revealed. Uniform approximation
+of scalar row averages on the random sample keeps the
+entropy cost small. We also give a test using the past
+of any invariant order.
+\end{abstract}
+
+\section{A test over the relative Pinsker factor}
+
+Let $S$ be any probability-preserving action of
+$D=\Q_{>0}^\times$ on a standard space $(Y,\mu)$, with
+factor $\mathcal B$. Let $\mathcal P$ be its relative
+Pinsker factor over $\mathcal B$, the largest intermediate
+factor of zero entropy rate relative to $\mathcal B$
+for this countable amenable group. The trivial base is allowed.
+Use the additive character group
+$L=\operatorname{Hom}(\Q,\mathbb T)$, where
+$\mathbb T=\R/\Z$ and $e(x)=\exp(2\pi i x)$.
+As in \hs, write
+\[
+         \theta(1/s)=(c+b_s)/s\pmod1,\qquad
+         0\le c<1,\qquad b_s=b\bmod s,\quad b\in\widehat\Z .
+\]
+The Borel rational vector subgroup $E_1\le L$ consists
+of the $\theta$ for which $b\bmod p$ agrees with one
+rational outside a set of primes of finite reciprocal sum.
+This does not require forming a standard quotient by $E_1$.
+
+For a label $\eta:Y\to L$ write $\eta_m=\eta\circ S_m$.
+With $\nu_y$ its conditional law given $\mathcal P$, put
+\[
+        a_\eta(y)=\nu_y(\eta(y)+E_1),\qquad
+        A_\eta=\{a_\eta>0\}.
+\]
+Use the two ratios
+\[
+   v^-(m,n)=\frac{m-n}{m+n},\qquad
+   v^+(m,n)=\frac{m+n}{m-n}\quad(m\ne n),\qquad v^+(m,m)=0.
+\]
+Fix $t\in\Q\setminus\{0\}$, either sign and $v=v^\pm$.
+For a second arbitrary label $\zeta:Y\to L$ and events
+$C,C'\subset Y$ consider the array
+\[
+ K_{mn}=\one_C(S_m y)\one_{C'}(S_n y)w_{mn}(y)
+               e\big((\eta_m+\zeta_n)(t v(m,n))\big).
+\]
+The weights $w_{mn}$ are any $\mathcal B$-measurable
+functions bounded in modulus by one. Define the norm
+\[
+   \|K\|_N=\int\sup_{|f_m|,|g_n|\le1}
+        \left|\E_{m,n\in[N]} f_m g_n K_{mn}(y)\right|d\mu(y).
+\]
+The weights within the supremum may depend on $y$ with
+no factor condition. All conclusions hold on further
+extensions by taking the pointwise supremum.
+
+\begin{theorem}\label{thm:rspin}
+Uniformly in the weights $w$,
+\[
+          \limsup_N\|K\|_N^8\le
+            \min\left(\int_C a_\eta\,d\mu,\,
+                      \int_{C'} a_\zeta\,d\mu\right).
+\]
+In particular restricting the two cells further to
+$A_\eta$ and $A_\zeta$ changes the array by $o(1)$
+in this norm. The latter assertion holds on every fixed
+grid $I_{N,j}=[N,(1+1/j)N]\cap(1+j!\Z)$ as well.
+\end{theorem}
+
+For instance, if the norm stays above $\delta>0$, then
+on a subset of $C$ of measure at least $\delta^8/2$ the
+observed class has conditional mass at least $\delta^8/2$.
+Only $2/\delta^8$ classes per fibre can have that mass.
+For the two tests of \af\ take $\zeta=\eta$ at the
+minus sign and $\zeta=-\eta$ at the plus sign.
+The projection in \ent, Section 2, concerned correlations
+of two fixed functions evaluated at the two translated
+points. In the present norm the optimizing functions can
+use the whole finite array. The conclusion concerns
+support on conditional atoms. It does not project these
+optimizing functions onto $\mathcal P$.
+
+\subsection*{One moving scalar}
+
+\begin{lemma}\label{lem:rsmove}
+Whenever $\theta_N\to\theta$ in $L$ and $\theta\notin E_1$,
+\[
+        U_N(\theta_N):=\E_{m\le N}
+       \left|\E_{n\le N} e\big(\theta_N(t v(m,n))\big)\right|^2
+                                        \longrightarrow0 .
+\]
+\end{lemma}
+\begin{proof}
+A failure gives a correlation against a weight in $m$
+alone. Write $s=m+n$ or $s=m-n$ respectively, so that
+$v=2m/s-1$ away from $s=0$. By splitting signs and
+approximating the resulting fixed polygon by finitely
+many rectangles, we get along a subsequence an interval
+of $m$ and an interval of positive $s\le2N$ on which
+\[
+            \left|\sum_{m,s} b_m e(m\alpha_s)\right|\gg N^2,
+          \qquad \alpha_s=\theta_N(\pm2t/s),\quad |b_m|\le1 .
+\]
+Cauchy--Schwarz in $m$ and the geometric progression
+bound force $\gg N^2$ pairs $s,s'$ with
+$\|\alpha_s-\alpha_{s'}\|\ll1/N$. Thus on a set of
+$\gg N$ values of $s$, the $\alpha_s$ lie within $O(1/N)$
+of one $\beta_N$.
+
+Two members of this set have the form $du,eu$ with
+distinct bounded primes $d,e$. Indeed take a finite
+list of primes with sufficiently large reciprocal sum
+$L_0$. The count of these divisors of a uniform integer
+in $[2N]$ has mean $L_0+o(1)$ and variance at most
+$L_0+o(1)$ by residue counting. By Cauchy--Schwarz its
+sum over the set exceeds $2N$ if $L_0$ is large enough.
+Pigeonhole the cofactor. After fixing $d,e$ on a
+subsequence, $d\alpha_{du}=e\alpha_{eu}$ implies
+$\|(d-e)\beta_N\|\ll1/N$.
+
+Consequently for $\gamma_N=\pm2t(d-e)\theta_N$ we have
+$\|\gamma_N(1/s)\|\ll1/N$ on $\gg N$ values of $s$.
+Represent $\gamma_N$ by $(c_N,b_N)$ as above, passing
+to convergent coordinates, with the endpoint $1$ allowed
+for the limiting $c$. For one fixed bounded integer $a$
+we have $b_N\equiv a\bmod s$ on $\gg N$ values.
+These integers eventually avoid each fixed finite set
+of primes at which the limit of $b_N$ disagrees with $a$
+modulo the prime. The product of $1-1/p$ over any such
+set is bounded below uniformly by residue counting.
+Thus the exceptional primes have finite reciprocal sum.
+Adjusting the endpoint $1$ changes the residue by an
+integer only. This gives $\lim_N\gamma_N\in E_1$ and
+hence $\theta\in E_1$, a contradiction.
+\end{proof}
+

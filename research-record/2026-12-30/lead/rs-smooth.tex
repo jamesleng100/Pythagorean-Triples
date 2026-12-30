@@ -1,0 +1,142 @@
+% 2026-12-30. A positive-density restriction on the denominator.
+\section{Using a single subgroup on fewer indices}
+
+For a return it can suffice to have a small quotient on
+a positive proportion of the grid. We give a criterion
+allowing a fixed power of $N$ in place of $N^{o(1)}$.
+Let $H\le D$ be infinite. Assume there exist constants
+$c,\delta>0$ and, for each sufficiently large fixed $j$
+and all sufficiently large $N$ depending on $j$, sets
+$J\subset I_{N,j}$ with
+\begin{equation}\label{eq:rscover}
+    |J|\ge c|I_{N,j}|,\qquad
+    |\{(m/n)H:m,n\in J\}|\le N^{1-\delta}.
+\end{equation}
+
+\begin{theorem}\label{thm:rsreturn}
+In the simultaneous return of \af, Theorem 6.1, one
+may replace any of the successive symmetry hypotheses
+by the vanishing of the conditional class mass on the
+chosen part, using $\mathcal P_H$ relative to the
+preceding processes. One common $H$ satisfying
+\eqref{eq:rscover} serves all these replacements.
+The conclusion holds on every extension.
+\end{theorem}
+
+For instance, take $H$ containing every prime of a set
+$\mathcal S$ with
+\[
+       \liminf_N \sum_{\substack{N^{4/5}<p<N^{9/10}\\p\in\mathcal S}}
+                                                  1/p>0.
+\]
+Use members of the grid divisible by one such prime.
+For fixed $j$ the proportion differs from the displayed
+sum by $o(1)$, by counting on the progression, since
+these divisors are unique and the number of primes is
+$o(N)$. The cofactor is at most $2N^{1/5}$, giving
+\eqref{eq:rscover}. The action of the other primes is
+unrestricted.
+
+\subsection*{A weight on the sum}
+
+Fix $0<b<1$. Let $D_N(s)$ be one if every prime divisor
+of the positive integer $s$ is at most $N^b$, and zero
+otherwise. There are $c_N$ bounded below by a positive
+constant depending only on $b$ with
+\begin{equation}\label{eq:rssmooth}
+  \sup_{\alpha\in\mathbb T}
+        \left|\sum_{s\le4N}(D_N(s)-c_N)e(\alpha s)\right|=o(N).
+\end{equation}
+Consequently $D_N(m+n)$ may be replaced by $c_N$ at
+cost $o(1)$ against arbitrary row products with full-box
+normalization, by Fourier inversion and Parseval.
+
+Here are details. Expand the product excluding all prime
+divisors above $N^b$. Use $c_N$ equal to the corresponding
+sum of signed reciprocals of squarefree products $d\le4N$,
+including $1$. Their number is $O_b(N/\log N)$, since
+each product uses boundedly many primes and, with all
+but the last fixed, the prime upper bound applies to
+the last prime with logarithm at least $b\log N$.
+The other reciprocal sums are bounded by Mertens' theorem.
+Thus on every subinterval of $[1,4N]$ and every fixed
+residue class the sum of $D_N-c_N$ is $o(N)$, by counting
+multiples of $d$ there. These $d$ are eventually coprime
+to the fixed modulus.
+
+For positivity it is enough to show that a positive
+proportion of $[N]$ have no prime divisor above $N^b$.
+For $b\ge1/2$ use the upper bound $\log 2+o(1)$ for the
+proportion lost. For smaller $b$, count products $pa$
+with $N^{b/2}<p\le N^b$ and $a\le N/p$ having all
+prime factors at most $(N/p)^{b/(1-b/2)}\le N^b$.
+The reciprocal sum over these primes tends to $\log2$,
+and no integer has more than $2/b$ such distinct prime
+divisors. The bound follows by induction, since the
+reciprocal of the exponent drops by $1/2$.
+
+To verify \eqref{eq:rssmooth}, suppose a sequence of
+frequencies violates the estimate. After passage to a
+subsequence either $N\|q\alpha\|$ is bounded for some
+fixed $q\ge1$, or it tends to infinity for every such
+$q$. The former case follows by partial summation on
+the fixed residue classes. In the latter case the
+constant term has mean $o(1)$. Insert the count of prime
+divisors from a fixed finite list divided by their
+reciprocal sum $L_0$. The cost in the normalized sum is
+$O(L_0^{-1/2})+o(1)$ by the variance bound. Write $s=pu$
+and use $D_N(pu)=D_N(u)$ for large $N$. After Cauchy--Schwarz
+in $u$, the diagonal contributes $O(1/L_0)$ to the square.
+The terms at distinct primes $p,p'$ tend to zero by the
+geometric progression bound at $(p-p')\alpha$. Let
+$L_0$ increase to conclude.
+
+\begin{proof}[Proof of Theorem~\ref{thm:rsreturn}]
+Choose $0<b<\min(1,\delta)$ and multiply the return
+weight of \af, Section 6, by
+\[
+                     \one_J(m)\one_J(n)D_N(m+n).
+\]
+If needed discard pairs where a prime power exceeding
+$N^b$ divides $m+n$ with exponent at least two, at cost
+$o(1)$ for fixed $j$. For a label using $\mathcal P_H$,
+repeat Sections 2--3 with $M_N=\lfloor N^b\rfloor$
+and the mask on both rows and their sum included in
+the weight. Work on $[2N]$ with its corresponding
+selection probability. Every retained edge has denominator
+dividing $Q_N$. Only the cosets in \eqref{eq:rscover}
+need to be observed, giving relative entropy at most
+\[
+       N^{1-\delta}\big(H_{\rm bin}(p_{2N})+
+                         p_{2N}\,O(N^b\log N)\big)=o(1).
+\]
+The proof on these cosets in Section 5 thus gives
+cancellation for this weighted test at each fixed $j$.
+As before we drop all restrictions after taking the
+absolute upper bound conditional on the three observations.
+For summands with the original symmetry the new mask
+is an allowed deterministic pair weight.
+
+The constant term still contributes positive mass.
+Indeed the tuple mask of \af\ is an average of products
+of signs, so \eqref{eq:rssmooth} removes $D_N$ at fixed
+$j$ at the price of the positive multiplier $c_N$.
+On $J$ with its own normalization, the mass is at least
+$\|M_J\Pi\one_A\|_2^2$ in the notation of \af. This
+tends to $\|\Pi\one_A\|_2^2>0$ in successive limits.
+The mean squared translation difference for $\Pi\one_A$
+on $J$ is at most $c^{-2}$ times its mean on the full
+grid. Returning to grid normalization costs at most a
+factor $c^2$ in the lower bound.
+
+Finally the constant scalar phases attached to resolved
+terms can still be removed. For $\lambda\in E_1$ use
+the strong estimate on the full grid. For
+$\lambda\notin E_1$, Corollary 3.3 of \hs\ permits
+an arbitrary weight on the additional linear form $m+n$,
+so the corresponding term tends to zero. All remaining
+endpoint phases have nonnegative real part on the
+selected section as in \af. The same Fourier truncation
+argument proves the return.
+\end{proof}
+

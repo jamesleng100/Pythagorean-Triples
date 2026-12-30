@@ -1,0 +1,106 @@
+% 2026-12-30. Three observed neighbours and the conditional law of the fourth.
+\section{The four-cycle bound}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rspin}]
+It suffices to prove the bound for $\eta$. Transposing
+the matrix exchanges the labels and changes the sign of
+$t$. By Cauchy--Schwarz twice and Jensen,
+\[
+       \|K\|_N^4\le
+       \E_{m,m',n,n'}\int
+             K_{mn}\overline{K_{mn'}K_{m'n}}K_{m'n'}\,d\mu.
+\]
+Discard repeated indices and exceptional pairs from
+Section 2 at cost $o(1)$. For any remaining tuple change
+variables so the site $m$ is now the identity. Insert
+the weight
+\[
+                 Z_{n/m}Z_{n'/m}Z_{m'/m}
+\]
+and integrate also over the selection. It has expectation
+one independently of $y$ because the three ratios are
+distinct. On its support all three other sites have
+been revealed. Their cell indicators are known and their
+phase factors are known up to $O(N^{-2})$. This error
+is still $O(N^{-2})$ after integration against the weight.
+All four $w$ factors are measurable on $\mathcal B$
+after the change of variables.
+
+Given $\mathcal C_N$, let $\rho$ be the conditional
+subprobability law of $\eta(y)$ restricted by $\one_C(y)$,
+without renormalizing. The remaining unknown factor at
+the identity site has conditional expectation
+\[
+       \int e\big(z(t(v(m,n)-v(m,n')))\big)\,d\rho(z).
+\]
+Bound this by its modulus and all known factors except
+the selection weight by one. We may now include all
+tuples in this upper bound. Apply Cauchy--Schwarz in
+the positive weighted measure. Its total mass is $1+o(1)$
+by the row estimate in Lemma~\ref{lem:rsmask}, since
+the mean over the other three indices at fixed $m$ is
+the cube of the row mean. Expanding the squared modulus
+gives
+\[
+ \|K\|_N^8\le o(1)+
+  \E\iint \E_m\left(\E_{m'} Z_{m'/m}\right)
+   \left|\E_n Z_{n/m}
+            e\big((z-z')(t v(m,n))\big)\right|^2
+                               d\rho(z)d\rho(z').
+\]
+The outer expectation is on the extended system.
+The measure $\rho$ depends on the selection, which is
+why \eqref{eq:rsmasked} is uniform. The upper bound becomes
+\[
+    o(1)+\int_{C\times C}
+           U_N(\eta(y)-\eta(y'))\,d\lambda_N(y,y').
+\]
+
+By \eqref{eq:rsjoin}, the pushforwards under the difference
+map of these restricted measures converge weakly on $L$
+to the corresponding pushforward for the relatively
+independent square over $\mathcal P$. Indeed continuous
+functions on $L^2$ are uniformly approximable by finite
+sums of products. By Lemma~\ref{lem:rsmove} the upper
+limit of the last integral is at most the mass of $E_1$
+under this limiting measure. One may use the Skorokhod
+representation on the compact metric group, adjoining
+an isolated point for missing mass and extending $U_N$
+by zero there. Only the upper bound one is needed on
+the event that the limiting difference belongs to $E_1$.
+This mass is at most $\int_C a_\eta\,d\mu$, by dropping
+the second copy's cell restriction. This proves the
+estimate. Apply it to the two differences of restrictions,
+and use domination by the box $[2N]$ for each fixed
+grid parameter, to finish.
+\end{proof}
+
+\subsection*{Consequence for the small-slope problem}
+
+In the setting of \af, Theorem 6.1, one can allow, in each
+decomposition, a summand $\eta_i$ with
+$a_{\eta_i}=0$ on the indicated part in place of conditional
+scaling symmetry. Use the relative Pinsker factor over
+the processes of the preceding summands and all their
+translates. Treat $\eta_i$ as an unresolved term without
+a polynomial. If it is the last unresolved term for a
+frequency, the remaining arbitrary pair weight from the
+earlier summands is measurable on this base. Theorem
+\ref{thm:rspin} gives exactly the needed cancellation on
+the subcell. The mask requiring equality of the chosen
+polynomial tuples is an average of products of endpoint
+weights, as in \af, so this application permits all the
+additional restrictions in that proof.
+
+In particular suppose the absolute Pinsker factor is
+trivial. For each scalar combination of a finite list
+of labels, the classes of $E_1$ of positive mass form
+a countable list. On them use constant representatives
+and on the complement apply the theorem. This gives the
+simultaneous return of \af\ on every dilation extension.
+More generally the same argument works if the conditional
+atoms are supported in a \emph{fixed} countable list of
+classes, for example on an atomic Pinsker factor. If the
+entire system has zero entropy the bound of
+Theorem~\ref{thm:rspin} need not give any reduction.
+

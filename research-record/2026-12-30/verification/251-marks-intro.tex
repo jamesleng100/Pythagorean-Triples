@@ -1,0 +1,83 @@
+% Verification worker, 2026-12-30 15:58 UTC.
+% After common lifts and Sections 1--3 of the conditional row draft.
+\section{Arbitrary changes on the large prime interval}
+\label{sec:vmintro}
+
+One can tolerate a bounded expected number of arbitrary
+changes in the preceding return theorem. The bound can be
+arbitrarily large if $l$ is sufficiently large in terms of it.
+A union bound alone would require a smallness condition
+involving the unknown return probability.
+
+\begin{theorem}\label{thm:vmreturn}
+Under the hypotheses of Theorem~\ref{thm:dglifts} fix also
+$K_1<\infty$. Allow the lift identity on $C$ to fail on
+arbitrary sets $E_p$ of rows, for $p\in\mathscr B$, with
+\[
+             \sum_{p\in\mathscr B}\frac{\Pr_m(E_p\cap C)}p
+                                          \le K_1/l .
+\]
+Here $\mathscr B$ consists of the primes $3\bmod4$ with
+$N^{1/(2l)}<p<N^{3/(2l)}$. For all sufficiently large
+fixed even $l$ the same uniform positive successive lower
+bound holds, now allowing dependence on $K_1$.
+\end{theorem}
+
+We give the proof in the following sections. Use the
+notation and limits of Theorem~\ref{thm:dglifts}, including
+$(j!)^j\le L=\log N$ on the sequence of counterexamples.
+Write $a_0$ for the lift exponent called $a$ in that theorem,
+and $E=3(a_0+1)$. All exponents here are fixed before $l$.
+Set
+\[
+       x_p=l\log p/L-1,\qquad w_p=2(1+x_p),\qquad
+       \nu_p=w_p/p,\qquad R_0=6K_1/\alpha+1 .
+\]
+Thus $\sum_{\mathscr B}\nu_p=1+o_N(1)$. By Markov's
+inequality restrict $C$ to a subset of relative grid
+size at least $\alpha/2$ such that, with the indicators
+$B_p$ of the exceptional sets restricted to this subset,
+\begin{equation}\label{eq:vmbudget}
+               \sum_p\nu_p B_p(m)\le R_0/l
+\end{equation}
+on every grid row. Continue to write $C$ for the smaller
+cell. Use the prescribed digit functions and lifts on the
+whole grid. The weight inserted on a squarefree band
+product $t=p_1\cdots p_l$ will be
+
+\[
+        D(m,n)=\prod_{p\mid t}(1-C_p(m,n)),\qquad
+        C_p(m,n)=1-(1-B_p(m))(1-B_p(n)).
+\]
+In particular the original arrays agree with their
+prescribed values on the resulting rows in $C$, away
+from the negligible hits with $p\mid mn$. All tests use
+the positive band weight $\mu^2(t)W_l(t)$, and all
+comparisons on paired progressions will use the
+normalization $2\Lambda_Q$ on lists with $r=1\bmod4$.
+The other lists have zero weight.
+
+\subsection*{The effect of keeping only a few positions}
+
+We outline the argument. Under \eqref{eq:vmbudget}, the
+number of flags on the weighted sample has bounded moments
+with sufficiently rapid decay of its factorial moments.
+We truncate the inclusion--exclusion expansion of $D$
+at a bounded number of positions. In each term mark those
+positions. Their row functions can be completely arbitrary.
+The other positions will give the same rational slope and
+the same character as in the case without flags. At this
+point a simultaneous comparison on a bounded number of
+residues gives a further multiplier of the form
+\[
+                       \exp(-D_h(m,n))
+\]
+for each frequency $h$. The function $D_h$ is a bounded
+Hermitian kernel with a factorization by bounded Hilbert
+space vectors. It need not be real. We extract one
+positive-density subcell on which all these multipliers
+have almost nonnegative real part in mean, independently
+of the later restriction by small primes. This extraction
+is needed because the conditional probabilities of flags
+may depend very differently on the two rows.
+

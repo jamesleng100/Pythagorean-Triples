@@ -1,0 +1,114 @@
+% Simplification worker, 2026-12-30 16:07 UTC.
+% Follows squares-reciprocal-rows.tex.
+\section{Concentration at a diverging scale}
+
+\begin{lemma}\label{lem:rrmicro}
+Let $1\ll H=o(N)$ with $H\to\infty$, and suppose that
+$|U_x|,|V_y|\le C H$ on $A,B$ respectively. Under the
+cut hypothesis of Theorem~\ref{thm:rrinv}, along a
+subsequence some fixed real polynomial $P$ of degree
+at most two satisfies
+\[
+               |V_y-H P(y)|=o(H)
+\]
+uniformly on a subset of $B$ of density bounded below
+by a positive constant.
+\end{lemma}
+
+\begin{proof}
+Write $v_y=V_y/H$. Pass to a weak limit $\nu$ of
+\[
+              \nu_N=\E_y \one_B(y)\delta_{(y,v_y)} .
+\]
+This is a finite measure on $[1,2]\times[-C,C]$ whose
+first marginal is bounded by Lebesgue measure.
+We prove that $\nu$ charges a quadratic graph. This
+suffices by weak convergence, using successively
+smaller open tubes.
+
+Fix any $L\ge1$. Partition the first grid into intervals
+of length $L/H$, with a possibly shortened last interval.
+Apply Cauchy--Schwarz over these intervals, with weights
+equal to their grid probabilities, and in the second row.
+Expanding the square in the first row and taking absolute
+values shows that for $\gg_\gamma N^2 L/H$ pairs
+$x,x'\in A$ with $|x'-x|\le L/H$,
+\begin{equation}\label{eq:rrpair}
+ \left|\int e\!\left(\frac{U_{x'}-H v}{x'+y}
+                    -\frac{U_x-H v}{x+y}\right)
+                                      d\nu_N(y,v)\right|
+                                                     \gg_\gamma1 .
+\end{equation}
+Indeed the shortened interval may first be discarded at
+cost $o(1)$ for fixed $L$. The other intervals all have
+grid masses $(1+o(1))L/H$. In applying Cauchy--Schwarz
+absorb the second weight into the outside norm and keep
+the measure restricted to $B$ inside.
+
+Put $z=1/(x+y)$, $h=H(x'-x)$ and
+$\lambda=U_{x'}-U_x$. The exponent is
+\[
+               \lambda z+h z^2(v-U_{x'}/H)+O_C(L^2/H)
+\]
+uniformly. We first show that for fixed $L$ we may
+restrict to $|\lambda|\le C_{L,C,\gamma}$ in a fixed
+fraction of the preceding pairs. In fact the part
+with larger frequency involves a small fraction of the
+first indices $x$.
+
+Here are details. The factors
+\[
+          e\big(h(v-u)/(x+y)^2\big),\qquad
+          |h|\le L,\quad |u|\le C,\quad 1\le x\le2
+\]
+form a compact family for the uniform norm in $(y,v)$.
+Take a finite net to a sufficiently small constant
+accuracy depending on $\gamma$. For every pair in
+\eqref{eq:rrpair} one of the finitely many one-bounded
+vectors on the second grid obtained by evaluating this
+net at $(y,v_y)$ and multiplying by $\one_B$ has inner
+product of modulus at least $c_\gamma>0$ with
+$e(\lambda/(x+y))$, up to conjugation. For any fixed
+$\eta>0$, if $|\lambda|$ exceeds a sufficiently large
+constant depending on $\eta,\gamma$, the first indices
+at one net point are covered by $O_\gamma(1)$ intervals
+of length $2\eta$. Indeed select a maximal $\eta$-separated
+set, choose one witnessing frequency per selected $x$,
+and apply \eqref{eq:rrorth} and the Hilbert space
+observation. The mesh estimate is uniform since
+$|\lambda|\le 2 C H=o(N)$. Choose $\eta$ small enough
+after the net is fixed. The covered indices give a
+negligibly small fraction of the required pair count,
+since each $x$ allows at most $O(N L/H)$ choices of $x'$.
+This proves the claimed restriction.
+
+For the remaining pairs we can pass from $\nu_N$ to $\nu$
+uniformly, since now all phase parameters lie in a fixed
+compact set. The joint laws of $x,h$ on the full grid
+of possible pairs, normalized by $N^2 L/H$, converge
+to $dx\,dh/L$ on $[1,2]\times[-L,L]$ by $H/N\to0$.
+The maximum over bounded $\lambda,u$ of the absolute
+integral is continuous there. We may therefore conclude,
+enlarging the two frequency ranges only after taking
+the limit, that
+\begin{equation}\label{eq:rrlim}
+ \frac1{2L}\int_1^2\int_{-L}^{L}
+    \sup_{\alpha,\beta\in\R}
+      \left|\int e\big(\alpha z+\beta z^2+h v z^2\big)
+                                          d\nu(y,v)\right|
+                           \,dh\,dx\gg_\gamma1 .
+\end{equation}
+Here $z=1/(x+y)$ and the lower bound is independent of
+$L$. The supremum may be taken over rational frequencies.
+
+Fix $x$ and transform $\nu$ by
+$(y,v)\mapsto (z,w)=(1/(x+y),v/(x+y)^2)$. The resulting
+measure $\mu$ has first marginal bounded by $16$ times
+Lebesgue measure. If it charges a quadratic graph
+$w=a z^2+bz+c$, then $\nu$ charges
+$v=a+b(x+y)+c(x+y)^2$. We show in the next section
+that in the absence of such a graph for $\mu$, the
+inner average in \eqref{eq:rrlim} tends to zero as
+$L\to\infty$. By bounded convergence this proves the
+lemma.
+\end{proof}

@@ -1,0 +1,135 @@
+% Simplification worker, 2026-12-30 16:06 UTC.
+% Standalone draft. Follow by squares-reciprocal-{micro,limit,return}.tex.
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype}
+\usepackage{enumitem,xcolor,hyperref}
+\definecolor{deepblue}{HTML}{184975}
+\hypersetup{colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+ pdftitle={A real reciprocal inverse theorem for moving rows}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf1}
+\title{A real reciprocal inverse theorem for moving rows}
+\author{Research draft prepared with OpenAI Codex}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For real numbers $Y_i=o(N^2)$ assigned arbitrarily to
+the integers in $[N,2N]$, a positive cut norm of the
+exponential of $(Y_i-Y_j)/(i+j)$ forces a quadratic
+graph on a positive proportion of the rows, up to
+$O(N)$ ordinate error. We prove the result for independent
+assignments at the two endpoints and deduce simultaneous
+return for the alternating kernels. The proof uses
+translations at the scale of the reciprocal of the
+ordinate spread, followed by an additive equation for a
+limiting measure. The constants here are for a fixed
+real interval.
+\end{abstract}
+
+\section{A two-sided estimate}
+
+Use the uniform grid
+$\mathcal X_N=[1,2]\cap N^{-1}\Z$ and normalized row
+averages, including when using indicators. Put
+$e(t)=\exp(2\pi i t)$. For two real arrays $U_x,V_y$ on
+this grid put
+\[
+           K(x,y)=e\!\left(\frac{U_x-V_y}{x+y}\right).
+\]
+
+\begin{theorem}\label{thm:rrinv}
+Let $N\to\infty$ with $\max|U_x|+\max|V_y|=o(N)$.
+Suppose there are sets $A,B\subset\mathcal X_N$ with
+\[
+ \sup_{|f|,|g|\le1}
+        |\E_{x,y} \one_A(x)f(x)\one_B(y)g(y)K(x,y)|
+                                             \ge\gamma>0 .
+\]
+There are real polynomials $P_N$ of degree at most two
+and a constant $C=C(\gamma)$ such that, for all late $N$,
+\[
+ \Pr_x\{x\in A,\ |U_x-P_N(x)|\le C\}\ge 1/C,\qquad
+ \Pr_y\{y\in B,\ |V_y-P_N(-y)|\le C\}\ge 1/C .
+\]
+\end{theorem}
+
+Subtracting $P_N(x)$ from the first array and $P_N(-y)$
+from the second preserves all the hypotheses after changing
+the two row phases, provided the new sizes are still $o(N)$.
+Indeed for $P_N(X)=a X^2+b X+c$ the quotient subtracted is
+$a(x-y)+b$.
+
+Here are two elementary oscillatory estimates used in the
+proof. For real $a,b=o(N)$ and $x,x'\in[1,2]$,
+\begin{equation}\label{eq:rrorth}
+  \E_{y\in\mathcal X_N} e\!\left(\frac a{x+y}
+                       -\frac b{x'+y}\right)=o(1)
+    \quad\text{if}\quad
+       |a-b|+|b|\,|x-x'|\to\infty .
+\end{equation}
+The mesh error is $O((|a|+|b|)/N)$. Write the phase as
+\[
+  \frac{a-b}{x+y}
+       +\frac{b(x'-x)}{(x+y)(x'+y)}
+\]
+and divide by the sum of the absolute coefficients. After
+a subsequence the normalized functions converge in $C^2$
+to a nonconstant rational function. Indeed the numerator
+over the common denominator is a polynomial of degree at
+most one with the two normalized coefficients determining
+it injectively, also when $x=x'$ in the limit. Omit short
+intervals about the finitely many zeros of the limiting
+derivative and integrate by parts elsewhere. This proves
+\eqref{eq:rrorth}, uniformly when the parameter on its
+right tends to infinity. The same proof applies to the
+integrals over $[1,2]$ without the mesh restriction.
+
+Also, in a Hilbert space if $w,u_i$ have norm at most
+one and $|\langle w,u_i\rangle|\ge\delta$ for every $i$,
+one cannot have more than $2/\delta^2$ vectors $u_i$
+with all distinct inner products bounded in modulus by
+$\delta^2/2$. Indeed rotate them to have positive inner
+product with $w$ and apply Cauchy--Schwarz to their sum.
+
+\begin{lemma}\label{lem:rrspread}
+Suppose $1\le H=o(N)$, $|V_y|\le H$ on $B$ and $g$
+is one-bounded. For fixed $\delta>0$ and all sufficiently
+large fixed $D$, the fraction of $x$ with
+\[
+       |U_x|>D H,\qquad
+       |\E_y \one_B(y)g(y)K(x,y)|\ge\delta
+\]
+is $O_\delta(1/D)+o(1)$. The same holds reversing the two
+rows.
+\end{lemma}
+
+\begin{proof}
+Divide $[1,2]$ into $O_\delta(H)$ intervals of length at
+most $\delta/(100 H)$. In each freeze $x$ at the centre
+in the term $V_y/(x+y)$, retaining correlation at least
+$\delta/2$. By \eqref{eq:rrorth} the functions
+$e(U_x/(x+y))$ at any two of the indicated rows have
+inner product of modulus less than $\delta^2/8$ if
+their distance in $x$ is at least $C_\delta/(D H)$,
+for a sufficiently large constant $C_\delta$.
+The Hilbert space observation bounds the number of
+separated rows in each interval by $O_\delta(1)$.
+Cover by that many intervals of radius $C_\delta/(D H)$.
+Summing their grid masses gives the assertion, since
+the endpoint errors cost $O_\delta(H/N)=o(1)$.
+\end{proof}

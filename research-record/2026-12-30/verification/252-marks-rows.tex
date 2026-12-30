@@ -1,0 +1,153 @@
+% Verification worker, 2026-12-30 15:58 UTC.
+\section{Conditional probabilities of flags}
+\label{sec:vmrows}
+
+Keep the localized rectangles of Section~\ref{sec:dglifts},
+where $s_m=(m-1)/(2J_0)$ is fixed modulo $2b$ and
+$x_m=j(m/N-1)$ is in one of $j^{a_0}$ equal intervals.
+For the final comparison subdivide each grid row by
+$s_m\bmod J_0^{E+a_0+4}$ and $x_m$ in intervals of length
+$j^{-E-4}$. These are the \emph{fine parts}, chosen before
+the independent list. They refine the previous
+restrictions since $2b\mid K J_0^{a_0}$ and $K\mid J_0$
+eventually. The original paired progressions impose
+the additional residues modulo $r^2$. We call a pair
+of those further restricted to fine parts a fine
+rectangle. All individual lengths are $N^{1-o(1)}$.
+
+Here is a consequence of Theorem~\ref{thm:rmain}.
+For fixed $l$ sufficiently large there are functions
+\[
+  b_{p,m}:\Z/p^J\Z\longrightarrow [0,1],\qquad
+     \sum_p\nu_p\E_{z\bmod p^J}b_{p,m}(z)\le 2R_0/l
+                                                 \label{eq:vmb}\tag{B}
+\]
+attached to each row, chosen independently of the list.
+We may assume $J\ge3$. For any $k\le m_0$ choose
+$k$ independent band primes with probabilities proportional
+to $\nu_p$, conditioning on distinctness. At each prime
+independently take $z_p$ uniform modulo $p^J$ and $h_p$
+uniform in $H_p=(\Z/p^{J-1}\Z)^\times$, and put
+$z'_p=ph_p-z_p\bmod p^J$. Both residue tuples are
+separately uniform.
+
+On a fine rectangle compare the following averages for
+these primes and prescribed residues.
+\begin{enumerate}[label=(\roman*),nosep]
+\item Take the rows independently conditional on
+$m\equiv z_p,\ n\equiv z'_p\bmod p^J$ for all chosen
+primes and use their actual flags.
+\item Take the rows independently without these
+conditions and draw flags independently given the rows,
+with probabilities $b_{p,m}(z_p),b_{p,n}(z'_p)$.
+\end{enumerate}
+The tests can multiply any one-bounded function of the
+primes, residues and flags by an arbitrary one-bounded
+row product independent of the chosen band primes and
+residues. The average absolute error over the prime and
+residue choices is $o_N(1)$ in expectation over the
+independent list and paired low residues and the fine
+parts, using their conditional proportions. This holds
+uniformly for the row products chosen anew on each
+fine rectangle. Empty progressions or a list with
+$r>N^{1/\sqrt{s}}$ can be ignored at cost $o_N(1)$.
+
+\begin{proof}
+On each fine part before prescribing the low residues use
+the proof of Theorem~\ref{thm:rmain} with binary labels
+$B_p$, $D_p=p^J$, and $n=m_0$. The size condition
+\eqref{eq:rsmall} has ample slack. We explain why the
+same partition works after the low residues are fixed.
+
+In the proof of \eqref{eq:rstable}, append to $\mathbf q$
+the independent list of low primes, with modulus $p^2$
+there. Their product of moduli is at most $N^{2/\sqrt s}$
+off the negligible lists. The proof of \eqref{eq:rsieve}
+is unchanged because any reduced frequency involving a
+new denominator is counted with probability at most
+$O_l(\max_p\nu_p+1/j)$. Thus the mean Gram comparison
+works also with these new residues. Their marginal
+distribution in each row is uniform, and taking the fine
+part before them instead of afterwards costs $o_N(1)$ by
+progression counting. The resulting mean operator bound
+is valid even if the input function depends on all the
+prescribed low residues, since we estimate an operator
+norm on each progression.
+
+At the last step of \eqref{eq:rreg}, apply
+\eqref{eq:rsieve} just to the newly chosen band primes,
+working within the progression determined by the low
+residues. The remaining row means retain their
+conditioning on those low residues, as desired. Convert
+the Euclidean error to total variation at a cost at most
+$2^{k/2}$ on each row. The two marginal estimates suffice
+by replacing the rows separately.
+
+The functions $b_{p,m}$ are the probabilities of the flag
+one on the partition cell of $m$ at the specified residue.
+Their averaged budget on a cell differs from the average
+of the left side of \eqref{eq:vmbudget} there by $o_N(1)$
+in mean absolute value over cells at fixed regularity
+accuracy. Indeed apply \eqref{eq:rsieve} to the indicators
+of the boundedly many cells and use the uniformity of the
+individual residues. Thus setting the probabilities to
+zero on cells violating \eqref{eq:vmb} costs $o_N(1)$.
+Taking the regularity accuracy to zero sufficiently slowly
+for fixed $l$ proves the assertion.
+\end{proof}
+
+\subsection*{Factorial moments}
+
+Let $T=\sum_{p\mid t} C_p(m,n)$, always on the squarefree
+support, and $T_m=\sum_{p\mid t} B_p(m)$, with $T_n$
+defined similarly. On every localized rectangle,
+for $a\le m_0$,
+\begin{equation}\label{eq:vmfactorial}
+     \frac{\E\mu^2(t)W_l(t)\binom{T_m}{a}}{2\Lambda_Q}
+            \ll \frac{R_0^a}{a!}+o_N(1)
+\end{equation}
+with an absolute leading constant, and similarly for $T_n$.
+
+Indeed mark $a$ positions and fix their distinct prime
+product $P$. Require $P\mid t$ by fixing opposite residues
+of $m,n$ modulo $P$. Then $t/P$ has the same progression
+step $\widehat Q=2bQ$ as $t$ did before the restriction.
+The positive comparison of Section~\ref{sec:primebands}
+at the new scale $X/P$ gives an upper bound
+\[
+     O(\Lambda_Q)\E_m\left(\prod_{p\mid P}B_p(m)
+                                   \,\middle|\,m\bmod P\right)
+                      +o_N(\Lambda_Q)
+\]
+for the conditional mean of the product of these flags
+times $W_{l-a}(t/P)$. This is exactly the shortened-scale
+argument after \eqref{eq:cbother}, with the changes of
+Section~\ref{sec:dglifts}. In particular the leading
+coefficient is bounded absolutely since
+$\|\one_{I_*}^{*(l-a)}\|_\infty\ll l^{-1/2}$ and
+$c_l^*\gg l^{-1/2}$. The marginal row residues given
+$P\mid t$ are uniform up to $1+o_N(1)$. Since the event
+costs $(1+o_N(1))/P$, sum with the product weights and
+use \eqref{eq:vmbudget} and
+$\binom la(R_0/l)^a\le R_0^a/a!$. This proves
+\eqref{eq:vmfactorial}.
+
+In particular let
+\[
+       D_M=\sum_{a=0}^{M-1}(-1)^a\binom Ta .
+\]
+Then $|D-D_M|\le\binom TM$, and for $2M\le m_0$,
+\begin{equation}\label{eq:vmtrunc}
+     \frac{\E\mu^2(t)W_l(t)|D-D_M|^2}{2\Lambda_Q}
+          \ll \sum_{a=\lceil M/2\rceil}^{2M}
+                                 \frac{(15R_0)^a}{a!}+o_N(1).
+\end{equation}
+Indeed $T\le2\max(T_m,T_n)$. For the square of
+$\binom{2T_m}M$ group two subsets of size $M$ in a
+doubled set by the number $a$ of original elements they
+use. Each used element has at most $4^2-1$ membership
+patterns for its two copies. Apply \eqref{eq:vmfactorial}
+to the resulting bound and use the same estimate for $n$.
+In particular $\binom Ta$ has bounded second moment for
+each fixed $a$, uniformly as $l\to\infty$.
+

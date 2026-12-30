@@ -1,0 +1,860 @@
+% 2026-12-30. Sparse samples and a fixed-frequency inverse theorem.
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype}
+\usepackage{enumitem,xcolor,hyperref}
+\definecolor{deepblue}{HTML}{184975}
+\hypersetup{colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+ pdftitle={Sparse samples and a fixed-frequency inverse theorem}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\one}{\mathbf1}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\PP}{\mathscr P}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\hs}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/e931a29c5871e5674fba208b291543d3196561d8/hyperbola.pdf}{[H]}}
+\newcommand{\af}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/bf5eb6f263cfd9c894b2b91c7d955847f6b8b5ee/averaged-frequencies.pdf}{[A]}}
+\newcommand{\ent}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/238852d528f03aa233550078f9c898609de0e4bb/entropy-returns.pdf}{[E]}}
+\title{Sparse samples and a fixed-frequency inverse theorem}
+\author{Research draft prepared with OpenAI Codex}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove a necessary condition for a correlation at a
+prescribed frequency, for moving labels in an arbitrary
+multiplicative system. It permits arbitrary endpoint weights
+depending on the point of the system and the size of the
+sample. The label must have conditional atoms modulo a
+specific group of additive characters over the relative
+Pinsker factor. The device is to reveal a sparse sample
+of the process, estimating a four-cycle after three of
+its indices have been revealed. Uniform approximation
+of scalar row averages on the random sample keeps the
+entropy cost small. We also give a test using the past
+of any invariant order.
+\end{abstract}
+
+\section{A test over the relative Pinsker factor}
+
+Let $S$ be any probability-preserving action of
+$D=\Q_{>0}^\times$ on a standard space $(Y,\mu)$, with
+factor $\mathcal B$. Let $\mathcal P$ be its relative
+Pinsker factor over $\mathcal B$, the largest intermediate
+factor of zero entropy rate relative to $\mathcal B$
+for this countable amenable group. The trivial base is allowed.
+Use the additive character group
+$L=\operatorname{Hom}(\Q,\mathbb T)$, where
+$\mathbb T=\R/\Z$ and $e(x)=\exp(2\pi i x)$.
+As in \hs, write
+\[
+         \theta(1/s)=(c+b_s)/s\pmod1,\qquad
+         0\le c<1,\qquad b_s=b\bmod s,\quad b\in\widehat\Z .
+\]
+The Borel rational vector subgroup $E_1\le L$ consists
+of the $\theta$ for which $b\bmod p$ agrees with one
+rational outside a set of primes of finite reciprocal sum.
+This does not require forming a standard quotient by $E_1$.
+
+For a label $\eta:Y\to L$ write $\eta_m=\eta\circ S_m$.
+With $\nu_y$ its conditional law given $\mathcal P$, put
+\[
+        a_\eta(y)=\nu_y(\eta(y)+E_1),\qquad
+        A_\eta=\{a_\eta>0\}.
+\]
+Use the two ratios
+\[
+   v^-(m,n)=\frac{m-n}{m+n},\qquad
+   v^+(m,n)=\frac{m+n}{m-n}\quad(m\ne n),\qquad v^+(m,m)=0.
+\]
+Fix $t\in\Q\setminus\{0\}$, either sign and $v=v^\pm$.
+For a second arbitrary label $\zeta:Y\to L$ and events
+$C,C'\subset Y$ consider the array
+\[
+ K_{mn}=\one_C(S_m y)\one_{C'}(S_n y)w_{mn}(y)
+               e\big((\eta_m+\zeta_n)(t v(m,n))\big).
+\]
+The weights $w_{mn}$ are any $\mathcal B$-measurable
+functions bounded in modulus by one. Define the norm
+\[
+   \|K\|_N=\int\sup_{|f_m|,|g_n|\le1}
+        \left|\E_{m,n\in[N]} f_m g_n K_{mn}(y)\right|d\mu(y).
+\]
+The weights within the supremum may depend on $y$ with
+no factor condition. All conclusions hold on further
+extensions by taking the pointwise supremum.
+
+\begin{theorem}\label{thm:rspin}
+Uniformly in the weights $w$,
+\[
+          \limsup_N\|K\|_N^8\le
+            \min\left(\int_C a_\eta\,d\mu,\,
+                      \int_{C'} a_\zeta\,d\mu\right).
+\]
+In particular restricting the two cells further to
+$A_\eta$ and $A_\zeta$ changes the array by $o(1)$
+in this norm. The latter assertion holds on every fixed
+grid $I_{N,j}=[N,(1+1/j)N]\cap(1+j!\Z)$ as well.
+\end{theorem}
+
+For instance, if the norm stays above $\delta>0$, then
+on a subset of $C$ of measure at least $\delta^8/2$ the
+observed class has conditional mass at least $\delta^8/2$.
+Only $2/\delta^8$ classes per fibre can have that mass.
+For the two tests of \af\ take $\zeta=\eta$ at the
+minus sign and $\zeta=-\eta$ at the plus sign.
+The projection in \ent, Section 2, concerned correlations
+of two fixed functions evaluated at the two translated
+points. In the present norm the optimizing functions can
+use the whole finite array. The conclusion concerns
+support on conditional atoms. It does not project these
+optimizing functions onto $\mathcal P$.
+
+\subsection*{One moving scalar}
+
+\begin{lemma}\label{lem:rsmove}
+Whenever $\theta_N\to\theta$ in $L$ and $\theta\notin E_1$,
+\[
+        U_N(\theta_N):=\E_{m\le N}
+       \left|\E_{n\le N} e\big(\theta_N(t v(m,n))\big)\right|^2
+                                        \longrightarrow0 .
+\]
+\end{lemma}
+\begin{proof}
+A failure gives a correlation against a weight in $m$
+alone. Write $s=m+n$ or $s=m-n$ respectively, so that
+$v=2m/s-1$ away from $s=0$. By splitting signs and
+approximating the resulting fixed polygon by finitely
+many rectangles, we get along a subsequence an interval
+of $m$ and an interval of positive $s\le2N$ on which
+\[
+            \left|\sum_{m,s} b_m e(m\alpha_s)\right|\gg N^2,
+          \qquad \alpha_s=\theta_N(\pm2t/s),\quad |b_m|\le1 .
+\]
+Cauchy--Schwarz in $m$ and the geometric progression
+bound force $\gg N^2$ pairs $s,s'$ with
+$\|\alpha_s-\alpha_{s'}\|\ll1/N$. Thus on a set of
+$\gg N$ values of $s$, the $\alpha_s$ lie within $O(1/N)$
+of one $\beta_N$.
+
+Two members of this set have the form $du,eu$ with
+distinct bounded primes $d,e$. Indeed take a finite
+list of primes with sufficiently large reciprocal sum
+$L_0$. The count of these divisors of a uniform integer
+in $[2N]$ has mean $L_0+o(1)$ and variance at most
+$L_0+o(1)$ by residue counting. By Cauchy--Schwarz its
+sum over the set exceeds $2N$ if $L_0$ is large enough.
+Pigeonhole the cofactor. After fixing $d,e$ on a
+subsequence, $d\alpha_{du}=e\alpha_{eu}$ implies
+$\|(d-e)\beta_N\|\ll1/N$.
+
+Consequently for $\gamma_N=\pm2t(d-e)\theta_N$ we have
+$\|\gamma_N(1/s)\|\ll1/N$ on $\gg N$ values of $s$.
+Represent $\gamma_N$ by $(c_N,b_N)$ as above, passing
+to convergent coordinates, with the endpoint $1$ allowed
+for the limiting $c$. For one fixed bounded integer $a$
+we have $b_N\equiv a\bmod s$ on $\gg N$ values.
+These integers eventually avoid each fixed finite set
+of primes at which the limit of $b_N$ disagrees with $a$
+modulo the prime. The product of $1-1/p$ over any such
+set is bounded below uniformly by residue counting.
+Thus the exceptional primes have finite reciprocal sum.
+Adjusting the endpoint $1$ changes the residue by an
+integer only. This gives $\lim_N\gamma_N\in E_1$ and
+hence $\theta\in E_1$, a contradiction.
+\end{proof}
+
+% 2026-12-30. Sparse selection at a site and the relative zero-entropy limit.
+\section{A sparse observation of the process}
+
+Take $p_N=(\log N)^4/N$ for large $N$, and independent
+Bernoulli variables $R_d$ of mean $p_N$ indexed by $D$,
+independent of $Y$. Put $Z_d=R_d/p_N$. We use the following
+uniform sampling estimate.
+\begin{lemma}\label{lem:rsmask}
+In mean in the random selection,
+\begin{align*}
+       \max_{m\le N}\left|\E_{n\le N}Z_{n/m}-1\right|&=o(1),\\
+       \sup_{\theta\in L}\E_{m\le N}
+       \left|\E_{n\le N} (Z_{n/m}-1)
+                       e\big(\theta(t v(m,n))\big)\right|&=o(1).
+\end{align*}
+The first conclusion holds in every fixed finite moment.
+In particular, uniformly in $\theta$, even chosen after
+the sample, one has in mean
+\begin{equation}\label{eq:rsmasked}
+ \E_m\big(\E_{m'\le N}Z_{m'/m}\big)
+    \left|\E_n Z_{n/m}e\big(\theta(t v(m,n))\big)\right|^2
+                              =U_N(\theta)+o(1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For each fixed $m$ there are $N$ distinct ratios.
+The first assertion follows by the binomial tail bound
+and the union bound, using $Np_N=(\log N)^4$.
+For the second, insert a free complex weight $b_m$
+of modulus at most one before averaging over $m$.
+Remove pairs with $\gcd(m,n)>B=\lceil\log N\rceil$,
+at a cost in expected absolute error of $O(1/B)$,
+by summing $2/d^2$ over possible large common divisors.
+Each remaining ratio occurs at most $B$ times.
+For fixed weights and character, group the centered
+sum by the ratio. Before normalization by $N^2$ each
+independent summand is bounded by $B/p_N$, and the sum
+of variances is at most $BN^2/p_N$. Bernstein's
+inequality gives, for any fixed $\delta>0$, a probability
+at most
+\[
+               4\exp(-c_\delta N^2 p_N/B)
+\]
+of a normalized deviation exceeding $\delta$.
+
+Take a $p_N^2$-net for each weight. All character
+evaluations are determined by $\theta(t/Q)$ where
+$Q=(2N)!$, using multiples of size at most $2NQ$.
+A mesh of size $p_N^2/(2NQ)$ for this one circle
+coordinate suffices. The joint net has cardinality
+$\exp(O(N\log N))$, and the error from the mesh is
+$O(p_N)$ even using the trivial bound $1/p_N$.
+The resulting union bound beats every negative power
+of $N$, proving the second assertion in mean. The last
+display follows by expanding the difference of the
+squares on the event of bounded row means and using
+the first assertion on its complement.
+\end{proof}
+
+\subsection*{A partition of small entropy}
+
+Let $W_N$ be the one-site partition recording $C,C'$
+and quantizations of both labels as follows. Set
+\[
+       M_N=\left\lfloor N/(\log N)^8\right\rfloor,\qquad
+       Q_N=M_N! .
+\]
+Quantize $\eta(t/Q_N)$ and $\zeta(t/Q_N)$ to precision
+$1/(N^3 Q_N)$. Whenever the relevant nonzero denominator
+$|m\pm n|$ has no prime power divisor exceeding $M_N$,
+it divides $Q_N$, so these quantizations determine both
+phase evaluations to $O(N^{-2})$. The proportion of
+exceptional pairs tends to zero, since each fixed
+nonzero sum or difference occurs $O(N)$ times, and
+\[
+        \sum_{\substack{M_N<q^a\le 2N\\ q\ {\rm prime},\ a\ge1}}
+                              \frac1{q^a}=o(1).
+\]
+For $a=1$ use the prime upper bound on dyadic intervals.
+Higher powers have summable reciprocals. We have
+$H(W_N)=O(N/(\log N)^7)$.
+
+Extend $S_d$ by shifting the selection array to
+$(R_{de})_{e\in D}$. Let $\mathcal C_N$ be the factor
+generated by $\mathcal P$, the whole selection, and
+$W_N(S_d y)$ at just the selected sites $d$.
+By subadditivity and approximation by finite joins,
+\[
+    h(\mathcal C_N\mid\mathcal B)
+         \le H_{\rm bin}(p_N)+p_N H(W_N)=o(1).
+\]
+Write $\lambda_N$ for the joining on $Y^2$ from two
+conditionally independent copies given $\mathcal C_N$,
+forgetting the selection. For all fixed bounded measurable
+$f,g$,
+\begin{equation}\label{eq:rsjoin}
+    \int f\otimes g\,d\lambda_N
+        \longrightarrow
+          \int \E(f\mid\mathcal P)\E(g\mid\mathcal P)\,d\mu .
+\end{equation}
+
+For clarity we give the relative argument from
+\ent, Section 1. Use entropy rates for finite partitions
+conditioned throughout on the common $\mathcal B$.
+For a partition $\alpha$ and intermediate factor
+$\mathcal D$ use
+\[
+   h(\alpha\mid\mathcal D)=
+    \inf_{\beta\subset\mathcal D}
+       \{h(\alpha\vee\beta\mid\mathcal B)-h(\beta\mid\mathcal B)\},
+\]
+with the infimum over finite partitions. This follows
+by the finite-set entropy infimum and the chain rule as
+in \ent, conditioning also on $\mathcal B$ in the covering
+argument. Take a subsequential limit on fixed rectangles,
+available by separability and approximation in the fixed
+marginals. The copies agree on $\mathcal P$ in the limit.
+Under $\lambda_N$ the joint relative rate of two finite
+partitions, one on each copy, is at least the sum of
+their relative rates minus $2h(\mathcal C_N\mid\mathcal B)$,
+by conditioning on $\mathcal C_N$ and using independence.
+The relative rate is upper semicontinuous on rectangle
+tests, being the infimum of normalized finite-set
+entropies conditioned on finite partitions in
+$\mathcal B$. Thus the rates add in the limit.
+
+Write $\mathcal A$ for the first coordinate in that limit.
+By the infimum identity a binary partition $\beta$ of
+the second copy has
+$h(\beta\mid\mathcal A)=h(\beta\mid\mathcal B)$.
+Take $s$ independent copies conditionally on $\mathcal A$.
+Their joint partition $\beta^{(s)}$ has rate
+$s h(\beta\mid\mathcal B)$ both over $\mathcal A$ and over
+$\mathcal B$, by conditional independence and subadditivity.
+For every first-coordinate partition $\alpha$, conditioning
+the copies on $\mathcal A$ therefore gives
+\[
+   h(\alpha\mid\mathcal B)\le
+       h(\alpha\vee\beta^{(s)}\mid\mathcal B)
+                   -h(\beta^{(s)}\mid\mathcal B)
+                 \le H(\alpha\mid\beta^{(s)}).
+\]
+Take $\alpha$ by thresholding the conditional probability
+of one atom of $\beta$ given $\mathcal A$, at a continuity
+point of its law. The empirical frequency in the $s$ copies
+predicts this threshold with error tending to zero, so
+the right side tends to zero. Thus the conditional
+probability is $\mathcal P$-measurable. Since the two
+copies agree on $\mathcal P$, this proves \eqref{eq:rsjoin}.
+
+% 2026-12-30. Three observed neighbours and the conditional law of the fourth.
+\section{The four-cycle bound}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rspin}]
+It suffices to prove the bound for $\eta$. Transposing
+the matrix exchanges the labels and changes the sign of
+$t$. By Cauchy--Schwarz twice and Jensen,
+\[
+       \|K\|_N^4\le
+       \E_{m,m',n,n'}\int
+             K_{mn}\overline{K_{mn'}K_{m'n}}K_{m'n'}\,d\mu.
+\]
+Discard repeated indices and exceptional pairs from
+Section 2 at cost $o(1)$. For any remaining tuple change
+variables so the site $m$ is now the identity. Insert
+the weight
+\[
+                 Z_{n/m}Z_{n'/m}Z_{m'/m}
+\]
+and integrate also over the selection. It has expectation
+one independently of $y$ because the three ratios are
+distinct. On its support all three other sites have
+been revealed. Their cell indicators are known and their
+phase factors are known up to $O(N^{-2})$. This error
+is still $O(N^{-2})$ after integration against the weight.
+All four $w$ factors are measurable on $\mathcal B$
+after the change of variables.
+
+Given $\mathcal C_N$, let $\rho$ be the conditional
+subprobability law of $\eta(y)$ restricted by $\one_C(y)$,
+without renormalizing. The remaining unknown factor at
+the identity site has conditional expectation
+\[
+       \int e\big(z(t(v(m,n)-v(m,n')))\big)\,d\rho(z).
+\]
+Bound this by its modulus and all known factors except
+the selection weight by one. We may now include all
+tuples in this upper bound. Apply Cauchy--Schwarz in
+the positive weighted measure. Its total mass is $1+o(1)$
+by the row estimate in Lemma~\ref{lem:rsmask}, since
+the mean over the other three indices at fixed $m$ is
+the cube of the row mean. Expanding the squared modulus
+gives
+\[
+ \|K\|_N^8\le o(1)+
+  \E\iint \E_m\left(\E_{m'} Z_{m'/m}\right)
+   \left|\E_n Z_{n/m}
+            e\big((z-z')(t v(m,n))\big)\right|^2
+                               d\rho(z)d\rho(z').
+\]
+The outer expectation is on the extended system.
+The measure $\rho$ depends on the selection, which is
+why \eqref{eq:rsmasked} is uniform. The upper bound becomes
+\[
+    o(1)+\int_{C\times C}
+           U_N(\eta(y)-\eta(y'))\,d\lambda_N(y,y').
+\]
+
+By \eqref{eq:rsjoin}, the pushforwards under the difference
+map of these restricted measures converge weakly on $L$
+to the corresponding pushforward for the relatively
+independent square over $\mathcal P$. Indeed continuous
+functions on $L^2$ are uniformly approximable by finite
+sums of products. By Lemma~\ref{lem:rsmove} the upper
+limit of the last integral is at most the mass of $E_1$
+under this limiting measure. One may use the Skorokhod
+representation on the compact metric group, adjoining
+an isolated point for missing mass and extending $U_N$
+by zero there. Only the upper bound one is needed on
+the event that the limiting difference belongs to $E_1$.
+This mass is at most $\int_C a_\eta\,d\mu$, by dropping
+the second copy's cell restriction. This proves the
+estimate. Apply it to the two differences of restrictions,
+and use domination by the box $[2N]$ for each fixed
+grid parameter, to finish.
+\end{proof}
+
+\subsection*{Consequence for the small-slope problem}
+
+In the setting of \af, Theorem 6.1, one can allow, in each
+decomposition, a summand $\eta_i$ with
+$a_{\eta_i}=0$ on the indicated part in place of conditional
+scaling symmetry. Use the relative Pinsker factor over
+the processes of the preceding summands and all their
+translates. Treat $\eta_i$ as an unresolved term without
+a polynomial. If it is the last unresolved term for a
+frequency, the remaining arbitrary pair weight from the
+earlier summands is measurable on this base. Theorem
+\ref{thm:rspin} gives exactly the needed cancellation on
+the subcell. The mask requiring equality of the chosen
+polynomial tuples is an average of products of endpoint
+weights, as in \af, so this application permits all the
+additional restrictions in that proof.
+
+In particular suppose the absolute Pinsker factor is
+trivial. For each scalar combination of a finite list
+of labels, the classes of $E_1$ of positive mass form
+a countable list. On them use constant representatives
+and on the complement apply the theorem. This gives the
+simultaneous return of \af\ on every dilation extension.
+More generally the same argument works if the conditional
+atoms are supported in a \emph{fixed} countable list of
+classes, for example on an atomic Pinsker factor. If the
+entire system has zero entropy the bound of
+Theorem~\ref{thm:rspin} need not give any reduction.
+
+% Verification worker, 2026-12-30 15:56 UTC.
+% Edited for the notation of sparse-prediction.
+\section{Prediction from earlier labels}
+\label{sec:qapast}
+
+A second test is useful even at zero entropy.
+Write $D_{[N]}^\sigma(t;C,w)$ for the norm in Section 1
+with $C'=C$, the sign $\sigma$ selecting $v^\sigma$,
+and $\zeta=\eta$ at the minus sign or $\zeta=-\eta$
+at the plus sign. Choose any multiplication-invariant
+total order $\prec$ on $D$, for instance its ordinary
+order. For a scalar label $\eta:Y\to L$ let $\mathcal F_-$
+be generated by $\eta(S_d y)$ for $d\prec1$, and let
+$\mu_y^-$ be the conditional law of $\eta$ given
+$\mathcal F_-$. Put
+\[
+       p_\eta(y)=\int\one_{E_1}(\eta(y)-z)\,d\mu_y^-(z).
+\]
+All these quantities are measurable since $E_1$ is
+Borel. Thus $p_\eta$ measures the conditional mass of
+the observed class modulo $E_1$. One may also include
+in $\mathcal F_-$ the translates at $d\prec1$ of any
+fixed additional process, and any factor invariant as a
+sigma algebra under all the dilations.
+
+\begin{proposition}\label{prop:qapast}
+Fix $0\le\tau\le1$, a sign $\sigma$, and $t\in\Q\setminus\{0\}$.
+Then for every cell $C$ on any dilation extension,
+\[
+   \limsup_{N\to\infty}\ \sup_{|w|\le1} D_{[N]}^\sigma(t;C,w)
+     \ \le\ 2\mu(C\cap\{p_\eta>\tau\})+(4\sqrt{\tau})^{1/4}.
+\]
+Here the weights $w$ are deterministic or measurable
+on the additional invariant factor included in the past.
+We use
+the lifted $p_\eta$ and measure in the statement.
+In particular if $p_\eta=0$ on $C$ there is cancellation
+for both signs, also on every fixed local grid.
+\end{proposition}
+
+\begin{proof}
+Discard visits in $C\cap\{p_\eta>\tau\}$ in either row
+at the cost of the first term. We can enlarge the retained
+cell to $E=\{p_\eta\le\tau\}$, since the extra row
+indicators can be imposed in the cut norm. We may work on
+the original process since the unrestricted pointwise cut
+norm for this larger cell is a function of the base point.
+
+Use the four-cycle upper bound as in Section 1, without
+averaging the frequency. The fourth power of the integrated
+cut norm is at most the integrated four-cycle expression.
+Repeated indices cost at most $6/N$. Split the other
+quadruples according to the largest of their four indices
+in the order $\prec$. Call it $m$, and call its opposite
+two neighbours $n,n'$. In the sigma algebra pulled back
+from $\mathcal F_-$ by $S_m$, the other three labels and
+their indicators at $E$ are measurable by the choice of
+order. The conditional law of the last label restricted
+to its indicator is the translate by $S_m$ of the random
+subprobability
+\[
+     d\lambda_y(z)=
+       \one_{\{\mu_y^-(z+E_1)\le\tau\}}\,d\mu_y^-(z).
+\]
+For the minus sign set $v(m,n)=(m-n)/(m+n)$, and for
+the plus sign set $v(m,n)=(m+n)/(m-n)$ off the diagonal.
+Set the latter to zero on the diagonal. The coefficient
+of the last label in the alternating sum is, up to sign,
+$t(v(m,n)-v(m,n'))$. By conditional expectation and
+invariance of the law under $S_m$ the modulus of each
+integrated term is therefore at most
+\[
+       \int\left|\int
+            e\big(z(t(v(m,n)-v(m,n')))\big)\,d\lambda_y(z)
+               \right|d\mu(y).
+\]
+
+Drop the ordering restriction in this upper bound and
+apply Cauchy--Schwarz. The square of its mean is bounded by
+\[
+    \int\!\iint \E_{m\in[N]}
+      \left|\E_{n\in[N]}e\big((z-z')(t v(m,n))\big)\right|^2
+                d\lambda_y(z)d\lambda_y(z')\,d\mu(y).
+\]
+For $z-z'\notin E_1$ the inner average of squares tends
+to zero by Lemma~\ref{lem:rsmove}, with signs interchanged
+in the coefficient if the last index is a column. For the other pairs use the bound one. Their
+$\lambda_y\otimes\lambda_y$ mass is at most $\tau$
+by the definition of the truncation. Bounded convergence
+gives the upper bound $\sqrt{\tau}$ for each of the four
+choices of largest vertex. This proves the estimate.
+The grid consequence follows by domination in $[2N]$
+for fixed $j$.
+\end{proof}
+
+\begin{corollary}
+Theorem 6.1 of \af\ and its diagonal application
+remain true if on each part of the partition one may
+replace a symmetry condition on $\eta_i$ by
+$p_{\eta_i}=0$ there for any order as above, including
+all preceding processes in the additional factor. The choice
+between the two hypotheses, as well as the order, may
+vary with the part and the frequency.
+\end{corollary}
+
+\begin{proof}
+As in Section 3 count each such label as unresolved,
+without choosing a polynomial. Proposition~\ref{prop:qapast}
+with $\tau=0$ gives exactly the required cancellation
+on the subcell and on all extensions. No section is
+needed for these frequencies.
+\end{proof}
+% Verification worker, 2026-12-30 15:57 UTC.
+\subsection*{Random orders and sparse ties}
+
+There are two useful freedoms in the choice of order.
+Use an auxiliary probability-preserving $D$-system
+$(Z,\zeta)$ carrying an equivariant random strict total
+order $\prec_z$ on a quotient $D/H$. Thus
+\[
+       uH\prec_{S_d z}vH
+             \quad\Longleftrightarrow\quad duH\prec_z dvH .
+\]
+For example assign independent continuous uniform marks to
+the cosets and read off their order. Take $Z$ independent
+of the original process. Use any subgroup $H$ such that
+\begin{equation}\label{eq:qapastties}
+                   \Pr_{m,n\in[N]}(m/n\in H)=o(1).
+\end{equation}
+On $Y\times Z$ include the entire auxiliary coordinate in
+the conditioning sigma algebra, and include the labels
+at the indices $d$ with $dH\prec_z H$. Form the same
+$p_\eta(y,z)$ there. Then Proposition~\ref{prop:qapast}
+holds on this product and its extensions. Indeed tied
+quadruples cost $o(1)$ by \eqref{eq:qapastties}.
+Given the auxiliary coordinate, the past of every earlier
+index is contained in that of the latest one. The event
+of being latest is measurable in this conditioning, and
+can again be dropped in the upper bound after taking
+absolute values. The rest of the proof is unchanged.
+
+For example \eqref{eq:qapastties} holds if every element
+of $H$ has valuation zero on a set $S$ of primes with
+$\sum_{p\in S}1/p=\infty$. For any finite subset of $S$,
+the two rows must agree on divisibility at each of its
+primes. The limiting probability for this is the product
+of $1-2/p+2/p^2$ over the finite subset, which can be
+made arbitrarily small.
+
+Consequently the preceding corollary needs only
+$\Pr_z\{p_\eta(y,z)=0\}>0$ for almost every $y$ in
+the part using that hypothesis. For the finite Fourier
+list take independent auxiliary coordinates for these
+parts and intersect their events $p_\eta=0$. The
+intersection has positive measure over every positive
+subcell of the selected parts, by independence conditional
+on $y$. Work on this product extension, using each
+prediction test on its own random-order coordinate.
+Finally project back.
+
+As an illustration let the labels on the different cosets
+of $H$ be independent random processes. They may have
+arbitrary dependence inside each coset, subject to
+stationarity. Then the conditional law of a scalar label
+given its strict past on the quotient is its original law.
+If each nonzero integral combination is diffuse modulo
+$E_1$, the corollary applies to all frequencies. One can
+even drop this last restriction. For each combination,
+its law has at most countably many individual classes
+of positive measure. On each such class write the label
+as a fixed representative plus an $E_1$-valued error,
+so that equation (10) of \af\ holds for the fixed
+representative. On their complement use the prediction
+test. This yields the return on every extension.
+% 2026-12-30. Restricting the entropy calculation to subgroups.
+\section{Entropy after restricting the action}
+
+The Pinsker factor in Theorem~\ref{thm:rspin} can be
+smaller than the one for the whole group. This matters
+when the action has a large kernel. For a subgroup
+$H\le D$ let $\mathcal P_H$ be the Pinsker factor of
+the restricted action, relative to $\mathcal B$. Let
+$\mathscr H$ consist of the subgroups for which there
+exist $N^{o(1)}$ cosets covering all but $o(N)$ members
+of $[N]$ as $N\to\infty$. The cosets may change with $N$.
+Equivalently the entropy of $mH$ for uniform $m\in[N]$
+is $o(\log N)$. In one direction condition on belonging
+to the cover, in the other apply Markov's inequality to
+the negative logarithm of the point mass.
+
+\begin{theorem}\label{thm:rsarith}
+Theorem~\ref{thm:rspin} holds with the conditional laws
+taken over
+\[
+             \mathcal P_*=\bigcap_{H\in\mathscr H}\mathcal P_H
+\]
+in place of $\mathcal P$. So do its consequences in
+Section 3.
+\end{theorem}
+
+\begin{proof}
+Every $H\in\mathscr H$ is infinite and each $\mathcal P_H$
+is invariant under $D$ by commutation. First fix such an
+$H$, with $K_N=N^{o(1)}$ cosets covering a subset $J_N$
+of $[N]$ of density tending to one. Use
+\[
+         M_N=\left\lfloor\frac{N}
+                      {K_N^3(\log N)^8}\right\rfloor .
+\]
+The exceptional denominator estimate still holds.
+Indeed the prime sum from $M_N$ to $2N$ is
+$O((1+\log(2N/M_N))/\log M_N)=o(1)$.
+Take only indices from $J_N$ in the initial four-cycle,
+losing $o(1)$ with full normalization. After anchoring
+the first site, the three other sites lie in a union
+of at most $K_N^2$ cosets of $H$.
+
+Use as $\mathcal C_N$ the factor generated by
+$\mathcal P_H$ and the selections and revealed symbols
+on just those cosets. This is invariant under $H$ and
+\[
+    h_H(\mathcal C_N\mid\mathcal B)
+       \le K_N^2\big(H_{\rm bin}(p_N)+p_N H(W_N)\big)=o(1).
+\]
+Indeed there is one orbit of sites per coset. The
+joining limit \eqref{eq:rsjoin} thus holds over
+$\mathcal P_H$ by the proof in Section 2 applied to $H$.
+The conditioning argument of Section 3 requires no other
+invariance. Keep the unused selections as independent
+auxiliary randomness, so after discarding the restrictions
+in the absolute upper bound Lemma~\ref{lem:rsmask} applies
+on the whole square.
+
+The family $\mathscr H$ is closed under finite intersections
+by intersecting the covers. Restriction to a smaller infinite
+subgroup can only increase the entropy rate of a partition
+by the finite-set infimum. Thus the factors are directed
+downwards. By separability there is a decreasing sequence
+$\mathcal P_{H_i}$ with intersection $\mathcal P_*$ up to
+null sets. For instance take countably many vectors from
+the union of the orthogonal complements spanning its
+closed linear span, and use finite intersections of the
+corresponding groups.
+
+For each $i$ we have just constructed joinings tending
+on fixed rectangles to the relative square over
+$\mathcal P_{H_i}$. Those limiting joinings converge on
+fixed rectangles to the relative square over $\mathcal P_*$
+by reverse martingale convergence. Run the constructions
+with $i=i(N)$ tending to infinity sufficiently slowly,
+testing the joinings on a countable dense list of
+rectangles and making all errors before the final weak
+limit in Section 3 tend to zero. The resulting sequence
+converges to the relative square over $\mathcal P_*$.
+Apply Lemma~\ref{lem:rsmove} to this sequence as before.
+This order of limits avoids inferring convergence of the
+masses of the Borel subgroup $E_1$ from weak convergence.
+\end{proof}
+
+For example take $H$ generated by the primes outside
+a set $\mathcal S$ satisfying
+$\sum_{p\le N,\,p\in\mathcal S}(\log p)/p=o(\log N)$.
+The expected logarithm of the part of $m$ supported on
+$\mathcal S$ is bounded by
+$\sum_{p\le N,\,p\in\mathcal S}(\log p)/(p-1)=o(\log N)$.
+Thus that part is at most $N^{o(1)}$ outside $o(N)$
+exceptions, so $H\in\mathscr H$. Even taking
+$\mathcal S=\{2\}$ gives a strict example. Let $D$ act
+by first dropping the power of two and then using a
+nondegenerate finite-alphabet Bernoulli shift of $H$.
+The whole action has zero entropy by the infinite kernel.
+The restricted action has trivial Pinsker factor. Indeed
+a nontrivial binary event can be approximated arbitrarily
+well by a cylinder on a fixed finite set. Among its
+translates in any finite sample, a fixed positive fraction
+have disjoint cylinder supports, by greedy selection.
+On those indices the entropy of the joint event indicators
+is bounded below by the sum of the independent cylinder
+entropies less the sum of the binary error entropies.
+Choosing the approximation first gives strictly positive
+entropy rate. This also gives examples with labels depending
+on the entire Bernoulli configuration.
+
+% 2026-12-30. A positive-density restriction on the denominator.
+\section{Using a single subgroup on fewer indices}
+
+For a return it can suffice to have a small quotient on
+a positive proportion of the grid. We give a criterion
+allowing a fixed power of $N$ in place of $N^{o(1)}$.
+Let $H\le D$ be infinite. Assume there exist constants
+$c,\delta>0$ and, for each sufficiently large fixed $j$
+and all sufficiently large $N$ depending on $j$, sets
+$J\subset I_{N,j}$ with
+\begin{equation}\label{eq:rscover}
+    |J|\ge c|I_{N,j}|,\qquad
+    |\{(m/n)H:m,n\in J\}|\le N^{1-\delta}.
+\end{equation}
+
+\begin{theorem}\label{thm:rsreturn}
+In the simultaneous return of \af, Theorem 6.1, one
+may replace any of the successive symmetry hypotheses
+by the vanishing of the conditional class mass on the
+chosen part, using $\mathcal P_H$ relative to the
+preceding processes. One common $H$ satisfying
+\eqref{eq:rscover} serves all these replacements.
+The conclusion holds on every extension.
+\end{theorem}
+
+For instance, take $H$ containing every prime of a set
+$\mathcal S$ with
+\[
+       \liminf_N \sum_{\substack{N^{4/5}<p<N^{9/10}\\p\in\mathcal S}}
+                                                  1/p>0.
+\]
+Use members of the grid divisible by one such prime.
+For fixed $j$ the proportion differs from the displayed
+sum by $o(1)$, by counting on the progression, since
+these divisors are unique and the number of primes is
+$o(N)$. The cofactor is at most $2N^{1/5}$, giving
+\eqref{eq:rscover}. The action of the other primes is
+unrestricted.
+
+\subsection*{A weight on the sum}
+
+Fix $0<b<1$. Let $D_N(s)$ be one if every prime divisor
+of the positive integer $s$ is at most $N^b$, and zero
+otherwise. There are $c_N$ bounded below by a positive
+constant depending only on $b$ with
+\begin{equation}\label{eq:rssmooth}
+  \sup_{\alpha\in\mathbb T}
+        \left|\sum_{s\le4N}(D_N(s)-c_N)e(\alpha s)\right|=o(N).
+\end{equation}
+Consequently $D_N(m+n)$ may be replaced by $c_N$ at
+cost $o(1)$ against arbitrary row products with full-box
+normalization, by Fourier inversion and Parseval.
+
+Here are details. Expand the product excluding all prime
+divisors above $N^b$. Use $c_N$ equal to the corresponding
+sum of signed reciprocals of squarefree products $d\le4N$,
+including $1$. Their number is $O_b(N/\log N)$, since
+each product uses boundedly many primes and, with all
+but the last fixed, the prime upper bound applies to
+the last prime with logarithm at least $b\log N$.
+The other reciprocal sums are bounded by Mertens' theorem.
+Thus on every subinterval of $[1,4N]$ and every fixed
+residue class the sum of $D_N-c_N$ is $o(N)$, by counting
+multiples of $d$ there. These $d$ are eventually coprime
+to the fixed modulus.
+
+For positivity it is enough to show that a positive
+proportion of $[N]$ have no prime divisor above $N^b$.
+For $b\ge1/2$ use the upper bound $\log 2+o(1)$ for the
+proportion lost. For smaller $b$, count products $pa$
+with $N^{b/2}<p\le N^b$ and $a\le N/p$ having all
+prime factors at most $(N/p)^{b/(1-b/2)}\le N^b$.
+The reciprocal sum over these primes tends to $\log2$,
+and no integer has more than $2/b$ such distinct prime
+divisors. The bound follows by induction, since the
+reciprocal of the exponent drops by $1/2$.
+
+To verify \eqref{eq:rssmooth}, suppose a sequence of
+frequencies violates the estimate. After passage to a
+subsequence either $N\|q\alpha\|$ is bounded for some
+fixed $q\ge1$, or it tends to infinity for every such
+$q$. The former case follows by partial summation on
+the fixed residue classes. In the latter case the
+constant term has mean $o(1)$. Insert the count of prime
+divisors from a fixed finite list divided by their
+reciprocal sum $L_0$. The cost in the normalized sum is
+$O(L_0^{-1/2})+o(1)$ by the variance bound. Write $s=pu$
+and use $D_N(pu)=D_N(u)$ for large $N$. After Cauchy--Schwarz
+in $u$, the diagonal contributes $O(1/L_0)$ to the square.
+The terms at distinct primes $p,p'$ tend to zero by the
+geometric progression bound at $(p-p')\alpha$. Let
+$L_0$ increase to conclude.
+
+\begin{proof}[Proof of Theorem~\ref{thm:rsreturn}]
+Choose $0<b<\min(1,\delta)$ and multiply the return
+weight of \af, Section 6, by
+\[
+                     \one_J(m)\one_J(n)D_N(m+n).
+\]
+If needed discard pairs where a prime power exceeding
+$N^b$ divides $m+n$ with exponent at least two, at cost
+$o(1)$ for fixed $j$. For a label using $\mathcal P_H$,
+repeat Sections 2--3 with $M_N=\lfloor N^b\rfloor$
+and the mask on both rows and their sum included in
+the weight. Work on $[2N]$ with its corresponding
+selection probability. Every retained edge has denominator
+dividing $Q_N$. Only the cosets in \eqref{eq:rscover}
+need to be observed, giving relative entropy at most
+\[
+       N^{1-\delta}\big(H_{\rm bin}(p_{2N})+
+                         p_{2N}\,O(N^b\log N)\big)=o(1).
+\]
+The proof on these cosets in Section 5 thus gives
+cancellation for this weighted test at each fixed $j$.
+As before we drop all restrictions after taking the
+absolute upper bound conditional on the three observations.
+For summands with the original symmetry the new mask
+is an allowed deterministic pair weight.
+
+The constant term still contributes positive mass.
+Indeed the tuple mask of \af\ is an average of products
+of signs, so \eqref{eq:rssmooth} removes $D_N$ at fixed
+$j$ at the price of the positive multiplier $c_N$.
+On $J$ with its own normalization, the mass is at least
+$\|M_J\Pi\one_A\|_2^2$ in the notation of \af. This
+tends to $\|\Pi\one_A\|_2^2>0$ in successive limits.
+The mean squared translation difference for $\Pi\one_A$
+on $J$ is at most $c^{-2}$ times its mean on the full
+grid. Returning to grid normalization costs at most a
+factor $c^2$ in the lower bound.
+
+Finally the constant scalar phases attached to resolved
+terms can still be removed. For $\lambda\in E_1$ use
+the strong estimate on the full grid. For
+$\lambda\notin E_1$, Corollary 3.3 of \hs\ permits
+an arbitrary weight on the additional linear form $m+n$,
+so the corresponding term tends to zero. All remaining
+endpoint phases have nonnegative real part on the
+selected section as in \af. The same Fourier truncation
+argument proves the return.
+\end{proof}
+
+\end{document}

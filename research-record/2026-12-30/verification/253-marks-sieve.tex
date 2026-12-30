@@ -1,0 +1,157 @@
+% Verification worker, 2026-12-30 15:59 UTC.
+\section{Retaining the marked coordinates}
+\label{sec:vmsieve}
+
+We give two variants of Lemma~\ref{lem:dghfew}.
+All estimates on a paired rectangle are uniform against
+one-bounded row products. We allow both the original
+localized rectangles and the fine ones. Write $Q_0$
+for the corresponding progression step of $t$, and
+$H_0/2+O(1)$ for the common row lengths. Thus $Q_0$
+differs from $Q$ by a factor dividing $J_0^{E+a_0+4}$.
+The input estimates remain valid on these progressions
+by the localization argument in Section~\ref{sec:dglifts}.
+In particular $Q_0/\varphi(Q_0)=Q/\varphi(Q)$.
+
+\begin{lemma}\label{lem:vmmarked}
+In Lemma~\ref{lem:dghfew}, divide the specified positions
+into two sets, called marked and ordinary. Permit the
+row weights to depend also on the ordered primes and
+all the local variables at the marked positions. Replace
+only the ordinary local functions by their independent
+means. The cost is still $o_N(\Lambda_Q)$, with the same
+allowance of additional negligible list deletions.
+\end{lemma}
+
+\begin{proof}
+In the notation of that lemma put $P=P_1P_2$, separating
+the marked product $P_1$ from the ordinary product $P_2$.
+The comparison \eqref{eq:dghmodelcut} on prescribing
+both rows modulo $P^J$ holds unchanged. Indeed the
+additional dependencies are fixed on these progressions.
+The subsequent partition by index residues modulo
+$Q_0^2 D_0$ and logarithmically short real intervals
+can be done as there.
+
+Within each part first condition on the two residues
+modulo $P_1^J$. Keep $P_1$ and these residues fixed.
+The row functions now have no further dependence on the
+prime choices. Use \eqref{eq:thinls} to remove from
+the two row means the conditioning modulo $P_2^J$
+exactly as in Lemma~\ref{lem:dghfew}.
+
+The lengths after the first conditioning are at least
+$N^{1-3Jm_0/(2l)-o(1)}$, and the step is coprime to
+the primes of $P_2$. The summed weight of products
+$P_2$ containing a specified prime $p$ is still
+$O_l(1/p)$ for weights $w(P_2)/P_2$. Both marginal
+residue laws on the second group of positions are
+uniform up to relative $1+o_N(1)$ after conditioning
+on their hits. The result follows on taking their
+independent averages, summing the bounded total
+$w(P_1)/P_1$ mass and averaging the first residues.
+\end{proof}
+
+\subsection*{The signed comparison with finitely many marks}
+
+Take fixed real weights $|\lambda_p|\le1$ and fix $a\ge0$
+as $l\to\infty$. At $a$ marked positions keep their prime
+product $P$ squarefree. Write $g_\chi$ for the box
+functions of the signed comparison \eqref{eq:dgbsreal},
+using these weights. Choose the exceptional character
+pair there. If none exists or its conductor does not
+divide $J_0$, put $A=0$, $\chi=1$, $\zeta=1$.
+Otherwise let $\chi$ be one representative,
+\[
+           A=\max(0,g_\chi^{*l}(0)/c_l^*),\qquad
+           \zeta=\operatorname{sgn}\int g_\chi ,
+\]
+taking the sign of zero to be one. Thus $0\le A\le1$
+and $\chi$ is real. The choices do not depend on $P$,
+the list or $a$.
+
+\begin{lemma}\label{lem:vmsigned}
+On lists with $r=1\bmod4$ outside a further set
+of independent probability $o_N(1)$ consider the fine
+rectangles. Outside products $P$ of total $w(P)/P$
+mass $o_N(1)$, fix row residues modulo $P^J$ with
+$p\Vert m+n$ for all $p\mid P$. On these progressions
+one may replace $W_{l-a,\lambda}(t/P)$ by
+
+\[
+       2\Lambda_Q\big(A\chi(r)\zeta^a\chi(P)+e_P\big),
+                         \qquad |e_P|\ll_a l^{-1/4},
+\]
+where $e_P$ is constant in the two rows, at cost
+$\Lambda_Q(O_a(\sqrt l\, (9/10)^{l-a-2})+o_N(1))$
+against any one-bounded row product. For the weights
+$\lambda_p=1$ take $A=\zeta=1$ and $\chi=1$.
+\end{lemma}
+
+\begin{proof}
+The new progression step of $v=t/P$ is
+$Q'=Q_0P^{J-1}$. Use the box formula in the proof of
+\eqref{eq:dghmodelcut} at $(Q')^2d$, $d\le L^{24}$,
+including its deletion of the characters not induced
+from $Q_0^2d$ by the grouped large sieve, at the stated
+exceptional cost for $P$. Among the remaining characters
+all except the exceptional pair contribute
+$O((9/10)^{l-a-2})$ pointwise inside the integral, by
+the proof of \eqref{eq:dgbsreal}. The pair contributes
+twice the chosen representative since
+$v=(-1)^{l-a}\bmod4$ on the progression. If its conductor
+divides $J_0$ its value is $\chi(r)\chi(P)$, as
+$tr=1\bmod J_0$.
+
+For completeness, the additive comparison with this
+box formula works as in \eqref{eq:bscut}. In the major
+arc argument replace $Q$ by $Q'$. Every prime of $P$
+is already in the modulus, and any other prime outside
+$Q'$ exceeds $j$. Thus the uniform unit-class average
+of the additive character vanishes or is $o_N(1)$
+unless the main rational frequency is integral. For an
+exceptional conductor with a prime $p>j$ discard lists
+containing this fixed $p$ and products $P$ containing it,
+at total cost $o_N(1)$. If the character still occurs,
+the mean on the $p$-part costs $O(1/\sqrt p)$ by the
+same Gauss sum.
+
+On minor arcs use the grouped bilinear estimate in
+\eqref{eq:dghmodelcut}, splitting the $l-a$ positions
+in two nearly equal groups. Both group scales exceed
+$N^{1/5}$, and the step is at most
+$N^{3(J-1)a/(2l)+o(1)}$. The constant-weight estimate
+and Parseval are unchanged. The change in
+$Q'/\varphi(Q')$ from $Q/\varphi(Q)$ is relatively
+$o_N(1)$. This proves the assertion with
+\[
+           \frac{g_\chi^{*(l-a)}(-\sum_{p\mid P} x_p)}{c_l^*}
+\]
+in place of $A\zeta^a$ for a surviving character.
+Indeed for real $g=g_\chi$, the Fourier transform has
+modulus less than $9/10$ above frequency one in absolute
+value by the cosine estimate of \eqref{eq:bspositive}.
+Thus the $o_N(1)$ displacement of the convolution
+argument costs $o_N(1)+O((9/10)^{l-a-2})$ before
+division by $c_l^*$.
+
+Uniformly for $|y|\le a$, the last ratio with argument
+$y$ differs from $A\zeta^a$ by $O_a(l^{-1/4})$.
+Indeed the frequencies with
+$|\widehat g(\theta)|<1-l^{-3/4}$ contribute
+$O_a(\exp(-c l^{1/4}))$ before division, by
+Plancherel. On the rest, as proved in
+\eqref{eq:bspositive}, one has
+$|\theta|\ll l^{-3/8}$,
+$\|g-\zeta\one_{I_*}\|_1\ll l^{-3/4}$ and
+$|\widehat g(\theta)-\zeta|\ll l^{-3/4}$. Hence
+\[
+       \left|\widehat g(\theta)^{l-a} e(\theta y)-
+                       \zeta^a\widehat g(\theta)^l\right|
+                              \ll_a l^{-3/8}.
+\]
+Integrating gives $O_a(l^{-3/4})$, and $c_l^*\gg l^{-1/2}$.
+The clipping at zero costs an exponentially small error
+by \eqref{eq:bspositive}. This proves the lemma.
+\end{proof}
+

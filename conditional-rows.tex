@@ -1,0 +1,692 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,microtype}
+\usepackage{enumitem,xcolor,hyperref}
+\definecolor{deepblue}{HTML}{184975}
+\hypersetup{colorlinks=true,linkcolor=deepblue,citecolor=deepblue,urlcolor=deepblue,
+ pdftitle={Conditional laws of arbitrary labels on a few prime positions}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\one}{\mathbf1}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\TP}{\href{https://github.com/jamesleng100/Pythagorean-Triples/blob/main/thin-primes.pdf}{[T]}}
+% Verification worker, 2026-12-30 15:30 UTC.
+% Concatenate 232--235 and 240--242 in order.
+\title{Conditional laws of arbitrary labels on a few prime positions}
+\author{Research draft prepared with OpenAI Codex}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a regularity estimate for labels $A_p(m)$ depending
+arbitrarily on an entire row $m$. At a bounded number of
+independently sampled primes the law of the labels conditional
+on the row residues can be replaced by a bounded mixture of
+independent laws in the Euclidean norm on probability vectors.
+The approximation also allows any bounded row multiplier.
+The argument uses the stability of a Gram operator
+after conditioning on additional random residues. It applies to the phase with a reciprocal
+cofactor by Parseval in the opposite row. The estimate
+requires many more available residue coordinates than
+the number tested simultaneously.
+Combining this with a truncated inclusion--exclusion yields
+a positive absolute allowance for arbitrary errors on a
+prime interval in a return theorem of \TP.
+\end{abstract}
+
+\section{The estimate}
+
+Let $m$ be uniform on a progression of length at least
+$N^{1-o(1)}$. Use a finite set of primes $\mathcal P$
+coprime to its step, a probability $\nu$ on those primes
+with $\max_p \nu(p)=o(1)$, and prime powers
+$D_p=p^{j_p}$. Fix an integer $n\ge1$, and suppose that
+\begin{equation}\label{eq:rsmall}
+                     \max_p D_p^{n+1}\le N^{1/10}.
+\end{equation}
+Write $T_p(m)=m\bmod D_p$.
+Let $A_p(m)$ be arbitrary functions with finite, possibly
+growing, alphabets $\mathcal A_p$. Represent their values
+by the coordinate unit vectors $\phi_p(m)=e_{A_p(m)}$
+in the respective Euclidean spaces.
+
+For a fixed list $\mathbf p$ of distinct primes write
+$T_{\mathbf p}$ for the combined residues and
+$\mathbf t$ for their values, sampled uniformly on the
+product of the residue spaces. Let
+$\mathbf p=(p_1,\ldots,p_k)$ have the law of independent
+$\nu$ draws conditioned to be distinct. This conditioning
+costs $o(1)$ for every fixed $k$.
+
+
+\begin{theorem}\label{thm:rmain}
+For every $0<\delta<1$ there is a partition $\mathcal R$
+of the rows into at most $(C/\delta)^{C/\delta}$ cells
+such that for every $1\le k\le n$ and every complex
+one-bounded $f(m)$,
+\begin{align}
+ \bigg(\E_{\mathbf p,\mathbf t}
+   \bigg\|
+     &\E_m\left(f(m)\bigotimes_{i=1}^k\phi_{p_i}(m)
+                    \,\middle|\,T_{\mathbf p}=\mathbf t\right)
+       \nonumber\\
+     &{}-\sum_{R\in\mathcal R}\E_m(f\one_R)
+                    \bigotimes_{i=1}^k b_{p_i,R}(t_i)
+                \bigg\|_2^2\bigg)^{1/2}
+      \ \le\ k\sqrt\delta+o_N(1),
+                                               \label{eq:rreg}
+\end{align}
+where $b_{p,R}(t)=\E_m(\phi_p\mid m\in R,T_p=t)$,
+with any probability vector used at empty cells.
+The constant $C$ is absolute. The small error is uniform
+in the labels and the row multiplier, with $n,\delta$
+fixed.
+\end{theorem}
+
+The norm inside is the ordinary Euclidean norm of the
+vector on the product of the alphabets. Thus the error
+does not scale with their sizes. This norm gives control
+of the particular phases treated below. General tests
+of modulus one would require a different estimate.
+
+For example in the band $\mathcal P\subset
+(N^{1/(2l)},N^{3/(2l)})$ of \TP, use $D_p=p^J$ and
+$n=\lfloor l/(40J)\rfloor$. Condition \eqref{eq:rsmall}
+holds. For a fixed number of positions the error can
+be made arbitrarily small for that $l$ by first taking
+$\delta$ small, then $N$ large. This does not allow
+$k=l$.
+
+% Verification worker, 2026-12-30 15:31 UTC.
+\section{A partition for the one-coordinate operators}
+
+We use an elementary form of the large sieve. For fixed
+distinct primes $\mathbf p$ and additional random distinct
+primes $\mathbf q$ avoiding them as above, of total count
+at most $n+1$, and any Hilbert-valued $F(m)$ of norm at
+most one independent of $\mathbf q$,
+\begin{equation}\label{eq:rsieve}
+ \E_{\mathbf q}\left\|
+     \E(F\mid T_{\mathbf p},T_{\mathbf q})
+         -\E(F\mid T_{\mathbf p})\right\|_{L^2(m)}^2=o_N(1).
+\end{equation}
+Indeed for any one combined modulus $D$ here each
+residue has probability $(1+O(N^{-9/10+o(1)}))/D$.
+The squared projection norm is therefore within
+$o_N(1)$ of the sum of the squared Fourier norms of
+$\E_m F(m)\exp(2\pi i am/D)$ over $a\bmod D$, by Parseval
+applied to the unnormalized class means. The squared
+difference of the projections uses only frequencies with
+a denominator divisible by at least one of the new primes.
+Each reduced frequency occurs with probability at most
+$O_n(\max_p\nu(p))$. Over all reduced frequencies with
+denominator at most $N^{1/10}$ coprime to the progression
+step the sum of the squared norms is bounded by $1+o_N(1)$.
+Indeed after multiplication by the step these frequencies
+remain distinct, separated by at least $N^{-1/5}$, and
+number $O(N^{1/5})$. The normalized Gram matrix is the
+identity up to row sums of errors $O(N^{-3/5+o(1)})$
+by geometric summation. This proves \eqref{eq:rsieve}.
+
+Write $\pi_p$ for the exact law of $T_p$. Given a partition
+$\mathcal R$, use
+\[
+       b_p(m)=b_{p,\mathcal R(m)}(T_p(m)),
+               \qquad g_p(m)=\phi_p(m)-b_p(m).
+\]
+Thus $\|g_p(m)\|\le2$. Define an operator from real
+$L^2(m)$ to the Hilbert space of vector fields on
+$(p,t)$ with law $\nu(p)\pi_p(t)$ by
+\[
+           (Lf)(p,t)=\E_m(f(m)g_p(m)\mid T_p=t).
+\]
+We may choose $\mathcal R$ with the specified cardinality
+bound so that
+\begin{equation}\label{eq:rop}
+                        \|LL^*\|_{\op}\le\delta .
+\end{equation}
+
+
+To see this, start with the trivial partition. If
+\eqref{eq:rop} fails, choose a unit field $u$ with
+$\|L^*u\|_2>\sqrt\delta$. We have
+\[
+        |L^*u(m)|\le 2\sum_p \nu(p)\|u(p,T_p(m))\| .
+\]
+The sum on the right without the factor two has mean at
+most one and variance $o_N(1)$ uniformly in $u$, by
+the pointwise relative equidistribution of each pair of
+distinct residues, with diagonal second moments costing
+at most $\max_p\nu(p)$. Hence clipping $L^*u$ at height
+two costs $o_N(1)$ in $L^2$. Refine $\mathcal R$ by
+the values of this clipped function rounded to a mesh
+of step $\sqrt\delta/4$. Write $f$ for the rounded function normalized
+to have $L^2$ norm one. Before normalization the error from
+$L^*u$ is at most $\sqrt\delta/3$ for large $N$.
+Hence $\|f\|_\infty\le 6/\sqrt\delta$ and
+$\langle f,L^*u\rangle\ge\|L^*u\|_2/2$.
+For the fields $b'_p$ on the new partition $\mathcal R'$
+we have
+\[
+     \delta/4\le\|Lf\|^2
+       =\E_p\left\|\E_m(f(b'_p-b_p)\mid T_p)\right\|_2^2 .
+\]
+The conditional means of $|f|^2$ given $T_p$ differ
+from one by $o_N(1)$ in mean absolute value over $p,m$
+by \eqref{eq:rsieve}. Use conditional Cauchy--Schwarz and
+$\|b'_p-b_p\|\le2$ to obtain
+\[
+           \delta/4\le\E_{p,m}\|b'_p-b_p\|^2+o_N(1).
+\]
+This is an increment of at least $\delta/8$ in
+$\E_{p,m}\|b_p\|^2\le1$ for all large $N$, by conditional
+orthogonality. Each refinement uses $O(1/\sqrt\delta)$
+values. Iteration proves \eqref{eq:rop}.
+% Verification worker, 2026-12-30 15:33 UTC.
+\section{Stability after conditioning}
+
+Take $k-1$ additional random primes $\mathbf q$ with
+$1\le k\le n$ and residues $\mathbf s$. Use the conditional
+row law given $T_{\mathbf q}=\mathbf s$. Define
+$L_{\mathbf q,\mathbf s}$ as $L$ on this new row space
+with the \emph{same} fields $g_p$. Remove the primes of
+$\mathbf q$ from its target, keeping $\nu$ unnormalized
+there, and use the new residue laws. We claim that
+\begin{equation}\label{eq:rstable}
+     \E_{\mathbf q,\mathbf s}
+              \|L_{\mathbf q,\mathbf s}\|_{\op}^2
+                         \le \delta+o_N(1).
+\end{equation}
+
+For the proof consider first $LL^*$. On two distinct
+prime coordinates $(p,t),(p',t')$ its kernel is
+\[
+       \E_m\big(g_p(m)g_{p'}(m)^*\mid T_p=t,T_{p'}=t'\big)
+\]
+times the density of the joint residue law relative
+to its product of marginals. This density is uniformly
+$1+o_N(1)$ by \eqref{eq:rsmall}. The matrices have
+Hilbert--Schmidt norm at most four before this multiplier.
+The diagonal prime blocks act by multiplication at $(p,t)$
+by $\nu(p)\E(g_p g_p^*\mid T_p=t)$, hence have operator
+norm at most $4\max_p\nu(p)=o_N(1)$.
+
+The same descriptions hold for
+$L_{\mathbf q,\mathbf s}L_{\mathbf q,\mathbf s}^*$,
+with the additional condition $T_{\mathbf q}=\mathbf s$.
+Indeed at most $k+1$ distinct prime residues occur, and
+all have joint density uniformly $1+o_N(1)$ relative to
+the uniform product. Identify the target Hilbert spaces
+with those using uniform residue laws by multiplying by
+the square roots of the respective densities. This changes
+the off-diagonal kernels by $o_N(1)$ in Hilbert--Schmidt
+norm. Compare the new Gram matrix with the compression
+of the old one omitting the coordinates $\mathbf q$.
+By \eqref{eq:rsieve} with fixed $p,p'$ and matrix-valued
+function $g_p g_{p'}^*$, the mean squared Hilbert--Schmidt
+norm of the difference off the diagonal prime blocks is
+$o_N(1)$. Indeed one sums that estimate with weights
+$\nu(p)\nu(p')$, retaining only the extra primes disjoint
+from these two. The small operator norms of the diagonal
+blocks and \eqref{eq:rop} now give \eqref{eq:rstable}.
+
+
+\begin{proof}[Proof of Theorem~\ref{thm:rmain}]
+For any vector $W(m)$ of norm at most one, allowed to
+depend on $\mathbf q$ but independent of the further
+choice of $p\notin\mathbf q$, \eqref{eq:rstable} implies
+\[
+     \E_{\mathbf q,p,\mathbf s,t}\left\|
+         \E_m(g_p\otimes W\mid T_{\mathbf q}=\mathbf s,
+                                     T_p=t)\right\|_2^2
+                                    \le\delta+o_N(1).
+\]
+Apply the operator bound to all the entries of $W$ and
+sum, using complexification if needed. Conditioning all
+sampled primes to be distinct and changing from exact
+to uniform residue laws costs a relative $1+o_N(1)$.
+
+Telescope the product of the $\phi_{p_i}$ into the product
+of the $b_{p_i}$, one position at a time. Each error is a
+tensor of one $g_p$ with the product of the other factors
+and $f$, an allowed $W$ in the preceding estimate. By
+the triangle inequality in mean square the total cost
+is at most $k\sqrt\delta+o_N(1)$. In the remaining expression
+the products of $b_{p_i}$ are fixed given $\mathbf t$ and
+the cell $R$. For each cell apply \eqref{eq:rsieve} to
+$f\one_R$ with no initially fixed primes, to remove
+the conditioning on $\mathbf t$ at a further cost $o_N(1)$
+in mean square. The number of cells is bounded independently
+of $N$. This yields \eqref{eq:rreg}.
+\end{proof}
+
+% Verification worker, 2026-12-30 15:33 UTC.
+\section{The reciprocal cofactor phase}
+
+Suppose $D_p=p^J$ with $J\ge2$ fixed, and let
+$\mathcal A_p=\mathbb F_p$. Take two independent row
+variables $m,m'$ on the same progression. Use the same
+labels on both sides. For distinct sampled primes
+$\mathbf p$ take the hit event
+\[
+        \mathcal E_{\mathbf p}=
+                  \{p\Vert m+m'\text{ for all }p\in\mathbf p\}.
+\]
+On it write $\sigma_p=(m+m')/p\bmod p$,
+$e_p(a)=\exp(2\pi i a/p)$ and define
+\[
+            \Phi_p(m,m')=
+               e_p\big((A_p(m)-A_p(m'))/\sigma_p\big).
+\]
+For the sum test of \TP, use $A_p(m)=2m F_p(m)$ in
+$\mathbb F_p$ after taking any fixed scalar component.
+For a cell $R$ write
+\[
+              B_{p,R}(t;c)=\sum_a b_{p,R}(t)(a)e_p(ca).
+\]
+Define
+\[
+       K_p(R,R')=\E_{t,u}
+             B_{p,R}(t;1/(u\bmod p))
+             \overline{B_{p,R'}(pu-t;1/(u\bmod p))},
+\]
+where $t$ is uniform modulo $p^J$ and $u$ independently
+uniform on the units modulo $p^{J-1}$.
+
+\begin{corollary}\label{cor:rphase}
+Assume additionally $\min\mathcal P\to\infty$. For any
+one-bounded row multipliers $f,g$ and $1\le k\le n$ we
+have
+\begin{align*}
+  \E_{\mathbf p}\bigg|
+      &\E\left(f(m)g(m')\prod_{p\in\mathbf p}
+                                \Phi_p(m,m')
+                                  \ \middle|\ \mathcal E_{\mathbf p}\right)\\
+      &\quad-\sum_{R,R'\in\mathcal R}
+                \E(f\one_R)\E(g\one_{R'})
+                         \prod_{p\in\mathbf p}K_p(R,R')\bigg|
+                   \le 2k\sqrt\delta+o_N(1).
+\end{align*}
+In particular one may insert arbitrary bounded weights
+depending on the chosen primes after taking the difference.
+\end{corollary}
+
+
+\begin{proof}
+The residues on both sides are independently uniform
+up to a relative $1+o_N(1)$ by length. Conditioned on
+the hit event they can thus be sampled to the same
+accuracy, independently at each prime, as $(t,pu-t)$
+for the indicated law of $t,u$. Either residue is
+separately independent of $u$. At fixed residue tuples
+the rows are independent with their exact conditional
+laws.
+
+Write $D(\mathbf p,\mathbf t)$ for the vector difference
+in \eqref{eq:rreg} for the first row. Its contribution
+to the phase at these residues is the unnormalized
+Fourier transform of this vector at the frequencies
+$1/(u_p\bmod p)$ for the independent $u_p$. The second
+row factor is bounded by one, so by Cauchy--Schwarz the
+mean absolute error in replacing the first vector is
+bounded by
+\[
+       \left(\E_{\mathbf p,\mathbf t}
+                    \|D(\mathbf p,\mathbf t)\|_2^2
+                         \prod_{p\in\mathbf p}\frac p{p-1}
+                                                     \right)^{1/2}.
+\]
+Indeed extending the uniform nonzero frequencies to
+all frequencies in the mean square gives this bound
+by Parseval. It is at most $k\sqrt\delta+o_N(1)$.
+The replaced first-row factor is still one-bounded
+by the triangle inequality. The second-row replacement
+has the same cost since its own residue tuple is
+independent of the frequency tuple. The expression now
+factors over the primes, giving the result.
+\end{proof}
+
+Each $K_p$ is Hermitian by exchanging the two residues.
+For example, averaging over the unconditioned prime
+weights and taking even $k$, the diagonal terms become
+nonnegative up to $o_N(1)$, since
+$\E_{\mathbf p}\prod_{p\in\mathbf p} K_p(R,R)$ then
+differs by $o_N(1)$ from $(\E_{p\sim\nu}K_p(R,R))^k$.
+The estimate does not assert positivity of the full
+product on a band whose product is of order $N$.
+At that scale the prime residues have more information
+than a row, and the conditioning argument above does
+not apply.
+
+% Verification worker, 2026-12-30 15:41 UTC.
+\section{Avoidance with an absolute allowance}
+\label{sec:rbudget}
+
+We now use the short tests to obtain a lower bound at the
+full product scale. In the prime array problem of \TP,
+Section 8, we can allow a fixed proportion of errors,
+independent of the density, target, dimension and even
+the number of prime factors used.
+
+Fix a sufficiently large even integer $l$ and write
+$L=\log N$ and $I=[-1/2,1/2]$. Put
+\[
+ x_p=\frac{l\log p}L-1,\quad w_p=1+x_p,\quad
+ \nu_p=\frac{w_p}p,\qquad
+ \mathscr B=\{p:-1/2<x_p<1/2\}.
+\]
+Here and below sums weighted by $\nu_p$ run over
+$\mathscr B$. The measure $\sum_p\nu_p\delta_{x_p}$ tends
+weakly to Lebesgue measure on $I$ by Mertens' theorem.
+Use the functions
+\[
+      c_h=\one_I^{*h},\qquad c_l^*=c_l(0)>0,\qquad
+      W_h(t)=
+         \sum_{\substack{p_1,\ldots,p_h\in\mathscr B\\p_1\cdots p_h=t}}
+                                      w_{p_1}\cdots w_{p_h}.
+\]
+In particular $W_h(t)\le h!(3/2)^h$.
+
+We use the paired progressions of \TP, Section 8.
+Take $j\to\infty$ with $j\,j!=o(L)$ and $s\to\infty$
+with $s\le j$. Draw the independent list on $j<p\le z=N^{1/s}$
+with probabilities $1/p$ and put $r$ equal to its product.
+Keep the good lists for the positive weights in \TP,
+Sections 8--10, including $r\le N^{1/\sqrt{s}}$.
+These have total probability $1-o_N(1)$. Write
+\[
+       Q=(j!/2)r,\quad X=N/r,\quad H=X/(jQ),\quad
+       \Lambda_Q=\frac{l c_l^*Q}{\varphi(Q)L}.
+\]
+In the grid $[N,(1+1/j)N]\cap(1+j!\Z)$ fix any residues
+for $m,n$ modulo $r^2$ such that $t=(m+n)/(2r)$ is
+integral in a unit class modulo $Q$. Thus each variable
+ranges on a progression of step $2rQ$ and length
+$H/2+O(1)$. Use independent uniform averages on these
+two progressions.
+
+\begin{theorem}\label{thm:rbudget}
+Put $c=10^{-5}$. For each $p\in\mathscr B$ let
+$B_p(m),B'_p(n)\in\{0,1\}$ be arbitrary flags such that
+\[
+            \sum_p\nu_p B_p(m)\le c,\qquad
+            \sum_p\nu_p B'_p(n)\le c
+\]
+on every row. Let $F\ge0$ have an expansion
+$\sum_a \lambda_a f_a(m)g_a(n)$ with one-bounded factors
+and $\sum_a|\lambda_a|\le1$. Then uniformly in these
+choices and the paired progressions,
+\begin{align*}
+ &\E F(m,n) W_l(t)
+      \prod_{\substack{p\in\mathscr B\\p\mid t}}
+                        (1-B_p(m))(1-B'_p(n))\\
+ &\hspace{18mm}\ge \Lambda_Q
+          \left(\frac{(1-5c)^l}{l}\E F(m,n)-o_N(1)\right).
+\end{align*}
+\end{theorem}
+
+Let $k_0$ be the largest odd integer at most $l/100$.
+Write $C_p(m,n)=1-(1-B_p(m))(1-B'_p(n))$. Define $M_k$
+to be the expectation $\E F W_l(t)$ with an extra factor
+$\prod_{i=1}^k C_{p_i}$ inside the sum defining $W_l$.
+By symmetry of the positions and the lower Bonferroni
+inequality the left side in Theorem~\ref{thm:rbudget}
+is at least
+\[
+                     \sum_{k=0}^{k_0}(-1)^k\binom lk M_k.
+\]
+This holds also for repeated primes.
+
+For $k\le k_0$, fix the first $k$ primes, taken distinct,
+and put $P=p_1\cdots p_k\le N^{3/200}$. The case when
+any two of them agree contributes $o_N(\Lambda_Q)$,
+since the overall weight is bounded in terms of $l$ and
+$\sum_{p\in\mathscr B}(p^{-2}+H^{-1})=o_N(L^{-1})$.
+To impose $P\mid t$ fix residues of $m,n$ equal
+to $u,-u\bmod P$ respectively. Each residue pair
+has probability $(1+O(P/H))/P^2$ before imposing this
+condition. On the shorter progressions $t/P$ now has
+step $Q$, a unit class modulo $Q$ and scale $X/P$.
+
+The positive-weight estimate of \TP, Section 10, for a
+fixed partial product $P$ replaces $W_{l-k}(t/P)$ by
+\[
+  \frac{lQ}{\varphi(Q)L}\, c_{l-k}(l\log(X/P)/L-(l-k))
+       = \frac{\Lambda_Q}{c_l^*}\,
+             c_{l-k}(-x_{p_1}-\cdots-x_{p_k})+o_N(\Lambda_Q)
+\]
+in this conditional mean against any product of
+one-bounded row functions, at cost $o_N(\Lambda_Q)$.
+Indeed the positive-prime box estimate uses just the
+original good moduli $Q^2d$ with $d\le L^{24}$. The
+power saving needed in the minor arc proof still
+holds since each of a remaining prime and its complementary
+factor is at least a fixed positive power of $N$. The
+two shorter progression lengths are $H/(2P)+O(1)$.
+Thus the same additive Fourier bound and Parseval
+apply uniformly in $P,u$. The final shift
+$l\log r/L$ tends uniformly to zero. The multiplier
+$F\prod_{i\le k} C_{p_i}$ costs at most $2^k$ by expansion.
+
+Identifying $u$ with its tuple $(u_i\bmod p_i)$, we get
+\begin{align}
+  \frac{M_k}{\Lambda_Q}
+      =\frac1{c_l^*}\sum_{\mathbf p\ \mathrm{distinct}}
+         &\left(\prod_{i=1}^k\nu_{p_i}\right)
+                c_{l-k}\left(-\sum_{i=1}^k x_{p_i}\right)\nonumber\\
+       {}\cdot &\E_{u\bmod P}
+                     \E\left(F\prod_{i\le k} C_{p_i}\,\middle|\,
+                                  m\equiv u,\ n\equiv-u\bmod P\right)
+                +o_N(1).                                       \label{eq:rpartial}
+\end{align}
+The errors sum as claimed since $\sum_p\nu_p=1+o_N(1)$.
+This also covers $k=0$.
+% Verification worker, 2026-12-30 15:42 UTC.
+\subsection*{Conditional flags and convolution}
+
+Use Theorem~\ref{thm:rmain} separately on both rows, for
+$D_p=p$, the normalized weights $\nu_p$, the binary labels
+$B_p,B'_p$ and up to $\lfloor l/40\rfloor$ positions.
+The size condition \eqref{eq:rsmall} holds for large fixed
+$l$. Write $\mathcal R,\mathcal R'$ for the partitions.
+Use $b_{p,R}(u)$ now for the conditional probability of
+the flag one on cell $R$ given $m=u\bmod p$, and similarly
+$b'_{p,R'}(-u)$. Put
+\[
+   d_p(R,R')=1-\E_{u\bmod p}
+                    (1-b_{p,R}(u))(1-b'_{p,R'}(-u)),\qquad
+   a_{R,R'}=\E F\one_R(m)\one_{R'}(n).
+\]
+Then \eqref{eq:rpartial} becomes
+\begin{align}
+     \frac{M_k}{\Lambda_Q}
+      =\frac1{c_l^*}\sum_{R,R'} a_{R,R'}
+               \sum_{\mathbf p}
+                    &\left(\prod_{i=1}^k \nu_{p_i}d_{p_i}(R,R')\right)
+                    c_{l-k}\left(-\sum_{i=1}^k x_{p_i}\right)
+                    \nonumber\\
+                    &\hspace{6mm}+O_l(\sqrt{\delta})+o_N(1).
+                                                         \label{eq:rcell}
+\end{align}
+Indeed expand $F$ into row products and use
+\eqref{eq:rreg} first on one row, then the other.
+The two conditional laws are independent before
+replacement. For binary flags the cost of conversion to the
+sum of absolute errors on $k$ positions is at most
+$2^{k/2}$. Each approximating row measure has total
+variation at most one. The conditional tests
+$\prod C_{p_i}$ are bounded by one and the uniform residue
+average factors by the Chinese remainder theorem. We
+restored repeated primes at cost $o_N(1)$.
+
+All but $o_N(1)$ of the mass $a_{R,R'}$ lies on pairs
+with $\sum_p\nu_p d_p(R,R')\le(5/2)c$. In fact the
+conditional flag on the first row satisfies
+\[
+ \sum_R \Pr(R)\sum_p\nu_p
+ \left|\E_{u\bmod p} b_{p,R}(u)-\E(B_p\mid R)\right|
+                       =o_N(1).
+\]
+After multiplying each summand by $\Pr(R)$ the
+difference is bounded by the mean absolute deviation
+of $\Pr(R\mid m\bmod p)$ from $\Pr(R)$, plus the
+uniform error in the residue law. Use \eqref{eq:rsieve}
+on $\one_R$ and the bounded number of cells. Similarly
+for the other row. The allowance on each row, the union
+bound and $0\le a_{R,R'}\le\Pr(R)\Pr(R')$ now give the
+assertion by Markov's inequality. We may discard the
+exceptional pairs in all the terms of \eqref{eq:rcell}.
+
+For each remaining pair let $D(x)$ be a density on $I$
+taking values in $[0,1]$, with $\int D\le(5/2)c+o_N(1)$,
+approximating $\sum_p\nu_p d_p(R,R')\delta_{x_p}$ weakly
+with uniform errors. To construct it, use equal intervals
+partitioning $I$ with mesh tending to zero so slowly that
+the total absolute difference of their $\sum_p\nu_p$
+masses from their lengths tends to zero. Take the weighted
+average of $d_p$ on each interval, zero on empty ones.
+Then for all $0\le k\le k_0$ the inner sum in
+\eqref{eq:rcell} differs by $o_N(1)$ from
+\[
+                     (D^{*k}*\one_I^{*(l-k)})(0)
+\]
+by uniform continuity of $c_{l-k}$, with exponent zero
+denoting the unit point mass at zero. We extend $D$ by
+zero outside $I$.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:rbudget}]
+Complete the alternating sum of these convolution terms to
+all $l+1$ terms. The result is $(\one_I-D)^{*l}(0)$.
+Put
+\[
+          G(x)=\one_I(x)(1-D(x)-D(-x))_+.
+\]
+Then $G$ is even, $0\le G\le \one_I-D$ and
+$\int G\ge 1-5c-o_N(1)$. Since $l$ is even and the
+support of $G^{*(l/2)}$ has length at most $l/2$,
+\[
+      (\one_I-D)^{*l}(0)\ge \|G^{*(l/2)}\|_2^2
+                 \ge \frac2l(1-5c)^l-o_N(1).
+\]
+The absolute cost of the omitted terms is bounded by
+\[
+       \sum_{k=k_0+1}^{l-1}\binom lk(5c/2)^k
+                  +(5c/2)^{l-1}+o_N(1).
+\]
+Here we used $\|c_h\|_\infty\le1$ for $h\ge1$ and
+$\|D\|_\infty\le1$ for the last term. For $k>k_0$ and
+$l$ sufficiently large we have $k\ge l/101$.
+Thus $\binom lk(5c/2)^k\le(101 e\cdot5c/2)^k$.
+For $c=10^{-5}$ the total bound is less than
+$(1-5c)^l/l+o_N(1)$ for large fixed $l$.
+
+The lower bound follows upon summing against the
+nonnegative $a_{R,R'}$, using $c_l^*\le1$, then
+taking $\delta$ arbitrarily small after fixing $l$.
+All limiting estimates were uniform for fixed $l,\delta$.
+\end{proof}
+
+% Verification worker, 2026-12-30 15:42 UTC.
+\section{A return theorem with arbitrary errors}
+
+Use the finite problem of \TP, Section 1. For the grid
+$I_{N,j}=[N,(1+1/j)N]\cap(1+j!\Z)$ let $m,n$ be
+independent uniform draws, $C$ a subset of relative size
+at least $\alpha>0$, and $F_p:I_{N,j}\to\mathbb F_p^d$
+arbitrary for all odd primes. Sum in $\mathbb T^d$
+the contributions
+\[
+       \iota_p\left(
+         \frac{m-n}{(m+n)/p}(F_p(m)+F_p(n))\right)
+\]
+over $p\Vert m+n$ with $p\nmid mn$, where the quotient
+inside is taken in $\mathbb F_p$ and $\iota_p(a)=a/p\bmod1$
+coordinatewise. Denote this sum by $V$.
+
+\begin{corollary}
+For any $d\ge1$, $\alpha>0$, neighbourhood $U$ of zero
+and sufficiently large fixed even $l$, suppose
+\begin{equation}\label{eq:rbudget}
+        \sum_{p\in\mathscr B}
+             \frac{\Pr(m\in C,\ F_p(m)\ne0)}p
+                         \le \frac{10^{-5}}4\Pr(m\in C).
+\end{equation}
+Then $\Pr(m,n\in C,\ V\in U)$ has a uniform strictly
+positive lower limit as first $N$, then $j$ tend to
+infinity. The constant in \eqref{eq:rbudget} is absolute.
+The return bound can depend on $\alpha,d,U,l$.
+\end{corollary}
+
+\begin{proof}
+Since $w_p\le3/2$, by Markov's inequality a subset
+$C_0\subset C$ of relative grid size at least $\alpha/2$
+satisfies $\sum_p\nu_p\one_{F_p(m)\ne0}\le c$ on
+every row in $C_0$. Take $B_p=B'_p=\one_{C_0}\one_{F_p\ne0}$.
+Suppose there are counterexamples along $j\to\infty$,
+$j\,j!=o(L)$, and choose $s\to\infty$ so slowly that
+$s\le j$ and the return probability is $o(1/s)$.
+
+Take a nonnegative smooth bump $\rho$ supported in $U$
+and positive near zero with Fourier coefficients of
+absolute sum at most one. Use the comparison of \TP,
+Section 8, with low phase $V_z$ from $j<p\le z=N^{1/s}$.
+For each retained list and paired progressions extend
+$V_z$ using just the specified hits on this list, calling
+the extension $V_I$. On the support of $W_l(t)$ this is
+the actual low phase, since all the band primes exceed
+$z$. At each specified hit the two rows have fixed
+residues modulo $p^2$, so
+$F=\one_{C_0}(m)\one_{C_0}(n)\rho(V_I)$ has the
+required expansion. Apply Theorem~\ref{thm:rbudget}.
+
+Sum over the lists and residues with their grid
+probabilities as in that comparison. On the left the
+weight is bounded by $l!(3/2)^l$, since the low list
+is unique when the weight is nonzero. The avoidance
+factor ensures $V=V_I$ on the retained rows. On the
+right the ratio of $\Lambda_Q$ to the missing-prime
+probability $\prod_{j<p\le z,\ p\not\mid r}(1-1/p)$
+is
+\[
+            \kappa_N=\frac{lc_l^*}L
+                       \prod_{p\le z}(1-1/p)^{-1}
+                            \asymp_l 1/s.
+\]
+The discarded lists and residue pairs have probability
+$o_N(1)$ in the independent list model, including a cost
+at most $\sum_{p>j}p^{-2}$ for the pairs with $p^2\mid m+n$
+on the list. The sampling comparison of \TP, Section 1,
+converts the independent low average to the grid average
+with $o_N(1)$ error since $\log z=o(L)$. This gives
+
+\[
+  l!(3/2)^l\Pr(m,n\in C,\ V\in U)
+    \ \ge\ \kappa_N\left(\frac{(1-5c)^l}{l}
+          \E\one_{C_0}(m)\one_{C_0}(n)\rho(V_z)-o_N(1)\right).
+\]
+The low expectation has positive lower limit by the
+small-prime theorem of \TP, Sections 1--5, applied
+to a neighbourhood on which $\rho$ is bounded below
+by a positive constant. This contradicts the choice
+of $s$.
+\end{proof}
+
+The absolute allowance holds on the band in the hypothesis.
+There is no assumption on the arrays elsewhere. The proof
+does not bound the effect of unrestricted flags at all the
+prime positions of an entire band.
+\end{document}
+
