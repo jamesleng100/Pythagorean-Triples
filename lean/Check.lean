@@ -9,3 +9,9 @@ import Pythagorean
 #print axioms Pythagorean.Triple.parametrize
 #print axioms Pythagorean.Invariant.invariant_cluster
 #print axioms Pythagorean.Invariant.exists_common_invariant
+#print axioms Pythagorean.Action.rescale
+#print axioms Pythagorean.uniformShapes_of_colouring
+#print axioms Pythagorean.UniformShapes.recurrence
+#print axioms Pythagorean.colouring_of_recurrence
+#print axioms Pythagorean.uniformShapes_iff
+#print axioms Pythagorean.partitionRegular_iff_recurrence

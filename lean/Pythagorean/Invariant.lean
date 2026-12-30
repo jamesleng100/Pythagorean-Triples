@@ -34,7 +34,7 @@ def push {f : X → X} (hf : Continuous f) (μ : ProbabilityMeasure X) : Probabi
   μ.map hf.measurable.aemeasurable
 
 theorem push_commute {f g : X → X} (hf : Continuous f) (hg : Continuous g)
-    (h : Commute f g) : Commute (push hf) (push hg) := by
+    (h : Function.Commute f g) : Function.Commute (push hf) (push hg) := by
   intro μ
   apply ProbabilityMeasure.toMeasure_injective
   simp only [push, ProbabilityMeasure.toMeasure_map, Measure.map_map hf.measurable hg.measurable,
@@ -63,7 +63,7 @@ theorem test_average (g : X →ᵇ ℝ) (F : ProbabilityMeasure X → Probabilit
   change (∫ x, g x ∂(((↑(n+1) : ℝ≥0∞)⁻¹) •
     ∑ i ∈ Finset.range (n+1), (F^[i] μ : Measure X))) = _
   rw [integral_smul_measure, integral_finsetSum_measure]
-  · simp
+  · simp only [ENNReal.toReal_inv, ENNReal.toReal_natCast]
   · intro i _
     exact BoundedContinuousFunction.integrable _ g
 
@@ -96,7 +96,7 @@ theorem drift {f : X → X} (hf : Continuous f) (μ : ProbabilityMeasure X)
     intro k _
     rw [← test_push]
     change test g (F (F^[k] μ)) = test g (F^[k] (F μ))
-    rw [← iterate_succ_apply', iterate_succ_apply]
+    rw [← iterate_succ_apply' F k μ, iterate_succ_apply]
   change Tendsto (fun n => test g (push hf (average (fun k => F^[k] μ) n)) -
     test g (average (fun k => F^[k] μ) n)) atTop (𝓝 0)
   simp only [heq, test_average]
@@ -117,7 +117,7 @@ theorem invariant_cluster {f : X → X} (hf : Continuous f) (μ ν : Probability
 
 /-- Simultaneous Krylov–Bogolyubov theorem for commuting generators. -/
 theorem exists_common_invariant {ι : Type*} [Nonempty X] (T : ι → X → X)
-    (hc : ∀ i, Continuous (T i)) (hcomm : ∀ i j, Commute (T i) (T j)) :
+    (hc : ∀ i, Continuous (T i)) (hcomm : ∀ i j, Function.Commute (T i) (T j)) :
     ∃ μ : ProbabilityMeasure X, ∀ i, MeasurePreserving (T i) (μ : Measure X) μ := by
   classical
   let F := fun i => push (hc i)
@@ -130,20 +130,20 @@ theorem exists_common_invariant {ι : Type*} [Nonempty X] (T : ι → X → X)
     induction s using Finset.induction_on with
     | empty =>
       refine ⟨⟨Measure.dirac (Classical.arbitrary X), inferInstance⟩, ?_⟩
-      simp
+      exact mem_iInter₂.mpr fun j hj => absurd hj (Finset.notMem_empty j)
     | @insert i s hi ih =>
       obtain ⟨μ, hμ⟩ := ih
       let u : ℕ → ProbabilityMeasure X := fun k => (F i)^[k] μ
       have hu (j : ι) (hj : j ∈ s) (k : ℕ) : F j (u k) = u k := by
         have e : F j μ = μ := mem_iInter₂.mp hμ j hj
-        have comm : Commute (F j) (F i) := push_commute _ _ (hcomm j i)
+        have comm : Function.Commute (F j) (F i) := push_commute _ _ (hcomm j i)
         exact (comm.iterate_right k μ).trans (congrArg ((F i)^[k]) e)
       have ha (n : ℕ) : average u n ∈ ⋂ j ∈ s, K j :=
         mem_iInter₂.mpr fun j hj => push_average (hc j) u (hu j hj) n
       have hclosed : IsClosed (⋂ j ∈ s, K j) :=
         isClosed_iInter fun j => isClosed_iInter fun _ => hk j
       obtain ⟨ν, hν, hpt⟩ := hclosed.isCompact.exists_mapClusterPt
-        (u := average u) (f := atTop) (Eventually.of_forall ha)
+        (u := average u) (f := atTop) (le_principal_iff.mpr (mem_map.mpr (Eventually.of_forall ha)))
       refine ⟨ν, mem_iInter₂.mpr fun j hj => ?_⟩
       rcases Finset.mem_insert.mp hj with rfl | hj
       · exact invariant_cluster _ μ ν hpt

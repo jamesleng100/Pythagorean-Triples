@@ -31,7 +31,8 @@ theorem clear_denominators {ι : Type*} (s : Finset ι) (q : ι → ℚ)
   have hp : (0 : ℚ) < ↑((u : ℤ) * (q i).num) := he ▸ mul_pos (by exact_mod_cast hd) (hq i)
   have hz : (0 : ℤ) < (u : ℤ) * (q i).num := by exact_mod_cast hp
   refine ⟨((u : ℤ) * (q i).num).toNat, by omega, ?_⟩
-  rw [he, ← Int.cast_natCast, Int.toNat_of_nonneg hz.le]
+  rw [he]
+  exact_mod_cast (Int.toNat_of_nonneg hz.le).symm
 
 /-- A finite palette gives clopen constraints on the product space. -/
 theorem closed_avoid {α : Type*} {r : ℕ} (x y z : α) :
