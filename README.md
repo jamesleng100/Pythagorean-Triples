@@ -95,6 +95,17 @@ The hypothesis here is $M(X\mid\mathbf 0)$ in Section 7. It holds, for example, 
 - [Section 59](sections/four.tex) uses the crossing argument with four positions obtained from two independent parameter pairs. [Theorem 60.1](sections/movingatom.tex) lets the target of an equation between two transported labels change with the averaging scale.
 - [Theorem 61.1](sections/ordnorm.tex) gives strong $L^2$ convergence of the average of $T_{P_j/P_i}g\,T_{P_k/P_i}h$ over the triangle for each choice of anchor $i$. It applies under the hypotheses of Theorem 56.1, including $M(X\mid\mathbf 0)$. The estimate for projecting the two inputs onto the scalar mean-square factor is uniform over all weights of modulus at most one. The end of Section 61 also treats the scalar laws when sampling uniformly from primitive triples, or from all triples, ordered by hypotenuse.
 
+## Label equations over arbitrary bases
+
+For the ordinary average, the equation of Section 48 adds three labels after transporting them to one fibre. **Alignment** means that after dividing by the squares of the three times, the two leg labels agree and the third is their negative. When the label group can have torsion we use the identities with denominators cleared. The results below assume the pair estimates on nonzero labels.
+
+- [Theorem 62.1](sections/ordinary-tight.tex) treats arbitrary rational linear cocycles, including countably infinite rank. Outside a set of vanishing probability, an unaligned solution requires all three normalized labels to escape every fixed finite list. Proposition 62.4 gives an inverse test when all the normalized labels are tight at the leg ratio.
+- [Section 63](sections/compact-pair.tex) constructs a limiting table of equations and an invariant marking of a pair of base points. [Theorem 64.1](sections/matrix-cocycle.tex) treats finite-dimensional matrix cocycles when the limiting operator for the leg pair is compact. [Sections 65](sections/relative-pair.tex) and [66](sections/quasi-pair.tex) give relative and spectral variants. [Theorem 67.1](sections/matrix-gap.tex) only needs a gap at the trivial character after allowing a specified invariant factor.
+- [Theorem 71.1](sections/abelian-base.tex) places **no spectral restriction on the base**. Here the group acting on the countable abelian labels must be abelian modulo a normal subgroup with finite label orbits. Under these hypotheses the equations align, and solutions involving a nonzero label of finite order have vanishing probability.
+- The last result uses [uniform estimates for the leg ratio](sections/spectral-uniform.tex) and [a local character argument](sections/local-lift.tex) to approximate a cocycle by a single map whose multiplicative errors take only finitely many values. The two ratios to the hypotenuse have a common additional displacement that may depend on the scale and base point. [Theorem 70.1](sections/defect-target.tex) absorbs this displacement into a target that can change at every scale.
+
+The case of arbitrary operators over an arbitrary moving base remains open in this account. These sections concern the inverse problem. The proposed finite-colour proof does not depend on them.
+
 ## Inverse results for the weighted average
 
 These proposed results concern the successive weights of Section 5. The order of the slots is $2mn,m^2-n^2,m^2+n^2$.

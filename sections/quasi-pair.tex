@@ -1,0 +1,268 @@
+\section{Quasi-compactness and the leg multiplier}
+\label{sec:dec30quasi}
+
+We can weaken compactness to a spectral gap modulo compact operators
+in Theorem~\ref{thm:dec30compact}. This uses a property of the
+specific arithmetic distribution of the leg pair.
+
+\subsection{Two continuity properties}
+
+Put $r=P_1/P_2$ and $\ell(\chi)=\lim_N\mathbb E_N\chi(r)$.
+The topology on $\widehat D$ is pointwise convergence.
+We use
+\begin{align}
+ \overline{\{\chi:|\ell(\chi)|\ge\delta\}}&\subseteq\mathscr P
+                                  &&(\delta>0),\label{eq:dec30support}\\
+ \ell(\gamma\chi)-\ell(\gamma)\ell(\chi)&\longrightarrow0
+               &&(\chi\to1,\ \gamma\in\mathscr P\text{ fixed}).
+                                  \label{eq:dec30mult}
+\end{align}
+We give details including the local uniformity in the conductor.
+
+For $\chi\in\mathscr P$ write
+\[
+ \chi(r)=r^{it}\prod_p
+     \psi_p(rp^{-v_p(r)})\,\eta_p^{v_p(r)}
+\]
+where $\psi_p$ is a continuous character of $\mathbb Z_p^\times$,
+nontrivial for finitely many $p$, and
+$\sum_p|1-\eta_p|^2/p<\infty$. Indeed use the local factors
+of the Dirichlet character and define the residual phases at
+the primes by the resulting equality there.
+Such a presentation is unique by uniqueness of the Dirichlet
+and archimedean parameters. By the concentration estimate
+and cancellation of the two drifts,
+\[
+ \ell(\chi)=
+   \int_0^1\left(\frac{2x}{1-x^2}\right)^{it}\,dx
+          \prod_p \mathbb E_p
+       \left[\psi_p(rp^{-v_p(r)})\eta_p^{v_p(r)}\right],
+\]
+where $\mathbb E_p$ uses independent Haar $m,n\in\mathbb Z_p$.
+For odd $p$ the map $(m,n)\mapsto(m+n,m-n)$ preserves Haar
+measure and inverts $r$. The distribution of $v_p(r)$ is
+symmetric with $\mathbb E_p v_p(r)^2\ll 1/p$ and
+$\mathbb P_p(v_p(r)=1)\gg1/p$. Indeed after dividing out
+the common power of $p$, there are two simple zero directions
+and two simple poles among the $p+1$ projective directions,
+with geometric tails of the higher valuations. Thus when
+$\psi_p=1$ and $p$ is large, the local factor is positive
+and its difference from one in absolute value is comparable
+to $|1-\eta_p|^2/p$.
+
+For a nontrivial unit character the local factor tends to zero
+uniformly in $\eta_p$ as the conductor $p^a$ tends to infinity.
+Here are elementary details. For large odd $p$, outside a set of
+probability $O(1/p)$, take $x=n/m$ uniform modulo $p^a$ and
+$r=2x/(1-x^2)$ a unit. For $a\ge2$ the sum over lifts of
+$x\bmod p^{a-1}$ vanishes whenever $1+x^2\ne0\bmod p$,
+by the nonzero derivative and primitivity. For $a=1$ the
+number of preimages of $r\ne0$ is $1+(\frac{1+r^2}{p})$.
+The resulting normalized sum is $O(p^{-1/2})$. Indeed an
+odd character gives zero, and for an even character write
+$\psi_p(r)=\nu(r^2)$. Substitution of $r^2$ gives two
+Jacobi sums with the quadratic character, with first characters
+$\nu$ and $\nu(\frac{\cdot}{p})$. Each has modulus at most
+$\sqrt p$ by the Gauss sum identity, with the principal and
+inverse cases bounded by one. For each fixed $p$ the distribution
+of $r$ is absolutely continuous relative to additive Haar
+measure on $\mathbb Q_p$. To see this, condition on $m\ne0$
+and use $n/m$ as variable. Off the finitely many poles and
+critical points the rational map is a similarity on sufficiently
+small balls onto balls, by its nonzero derivative and the
+local inverse theorem. On restricting the valuation to finitely
+many values the unit-part laws are therefore absolutely
+continuous. Approximation by residue tests proves the required
+decay for increasing conductor, and then remove the valuation
+truncation.
+
+Thus $|\ell(\chi)|\ge\delta$ bounds $|t|$ by the
+Riemann--Lebesgue lemma after the logarithmic change of variable.
+It also restricts the lists of unit characters to finitely many
+possibilities and bounds $\sum_p |1-\eta_p|^2/p$.
+Since $\ell$ vanishes away from $\mathscr P$, taking pointwise
+limits and applying Fatou proves \eqref{eq:dec30support}.
+
+For \eqref{eq:dec30mult}, restrict to any sequence $\chi_j\to1$
+where one of $|\ell(\chi_j)|,|\ell(\gamma\chi_j)|$ is bounded
+below. After passage to a subsequence the preceding bounds and
+uniqueness imply that $\chi_j$ has trivial unit characters,
+archimedean parameter tending to zero, and prime errors bounded
+in the weighted square norm and tending to zero at each prime.
+For large $p$, writing $V=v_p(r)$, the covariance estimate
+\[
+ \left|\mathbb E_p (uv)^V-\mathbb E_p u^V\,\mathbb E_p v^V\right|
+             \ll |u-1|\,|v-1|/p\qquad(|u|=|v|=1)
+\]
+follows from Cauchy--Schwarz and the second moment of $V$.
+Telescoping the products and using Cauchy--Schwarz on the
+prime tail gives an arbitrarily small error there by the
+fixed square-summable errors of $\gamma$. The finitely many
+remaining factors and the integral give convergence directly.
+This proves \eqref{eq:dec30mult}.
+
+\begin{example}
+The compactness condition \eqref{eq:dec30compact} holds if
+the pretentious spectral subspace is spanned by eigenfunctions
+with parameters as above, with $t$ in a fixed discrete subgroup
+of $\mathbb R$, and the residual prime phases $\eta_p$ taken
+from a fixed finite list of sequences. Indeed only finitely many
+of those characters can have $|\ell|\ge\delta$, and each
+eigenspace is one-dimensional by ergodicity.
+This includes the full product of the local unit groups with
+action by $(qp^{-v_p(q)})_p$. Its characters use only finitely
+many local unit parts and all $\eta_p=1$. The action has dense
+image by the Chinese remainder theorem.
+\end{example}
+
+\subsection{Approximately invariant vectors}
+
+\begin{lemma}\label{lem:dec30factor}
+Let $B$ be ergodic. Suppose $F_j$ are measurable functions
+from $B$ to the unit ball of a separable Hilbert space with
+$\|T_qF_j-F_j\|_2\to0$ for each $q\in D$.
+For any probability $\lambda\ll\xi$,
+\[
+ \int\langle F_j(b_1),F_j(b_2)\rangle\,d\lambda
+                   -\langle L F_j,F_j\rangle\to0 .
+\]
+Here $L$ acts on the base variable.
+\end{lemma}
+\begin{proof}
+By approximating $d\lambda/d\xi$ in $L^1(\xi)$ it suffices
+to prove, for bounded $g,h$,
+\[
+ \langle L(gF_j),hF_j\rangle
+       =\langle Lg,h\rangle\langle LF_j,F_j\rangle+o(1).
+\]
+We may use $L^2$ tests too by approximation.
+
+If $g\perp\mathcal P(B)$, then $\|L(gF_j)\|_2\to0$.
+Indeed on any subsequence where $\|F_j\|_2^2\to c$, the
+spectral measures of $gF_j$ converge weakly to $c\sigma_g$.
+For bounded $g$ this follows by testing fixed Fourier coefficients
+and using weak star convergence of $\|F_j(b)\|^2$ to the constant
+$c$ by ergodicity. Approximation gives the general case.
+Now use \eqref{eq:dec30support} and the closed-set bound.
+
+For $g\in L^2(\mathcal P(B))$, in triangular mean square
+approximate $T_rg$ to arbitrary precision by
+$\sum_i \gamma_i(r)g_i$ with a fixed finite list
+$\gamma_i\in\mathscr P$ and $g_i\in L^2(\beta)$.
+Indeed partition the spectral measure into sets of small diameter
+for the pseudometric
+\[
+           d(\gamma,\gamma')^2=2-2\Re\ell(\gamma\overline{\gamma'})
+\]
+and retain finitely many sets up to small mass. This pseudometric
+is separable and Borel on $\mathscr P$: use the Euler formula,
+truncating the weighted square-summable errors, and take dense
+countable choices for $t$ and the remaining phases. Use spectral
+projections of $g$ as $g_i$.
+
+For each $\gamma_i$ let $L_{\gamma_i}$ denote the operator
+with multiplier $\ell(\gamma_i\chi)$. In the tested integral
+the approximation just made replaces $L(gF_j)$ by
+$\sum_i g_i L_{\gamma_i}F_j$ with arbitrarily small cost,
+uniformly in $j$, by Cauchy--Schwarz and the pointwise unit
+bound. To justify passage to the limit with $g_i$ in $L^2$,
+the weighted operator averages converge strongly and map
+the pointwise unit ball to itself. By \eqref{eq:dec30mult},
+\[
+             \|(L_{\gamma_i}-\ell(\gamma_i)L)F_j\|_2\to0
+\]
+since the spectral measures of $F_j$ concentrate at the
+identity by approximate invariance. Test this replacement
+with bounded $h$ and use $g_i\in L^2$. Finally
+$\langle LF_j(b),F_j(b)\rangle$ is bounded and approximately
+invariant, so differs weakly from its own integral by $o(1)$
+against each fixed integrable test, by ergodicity. The sum
+$\sum_i\ell(\gamma_i)g_i$ approximates $Lg$ in $L^2$.
+This proves the assertion.
+\end{proof}
+
+\subsection{A relative finite-defect description}
+
+\begin{theorem}\label{thm:dec30quasi}
+In Theorem~\ref{thm:dec30compact}, the alignment assertion
+on actual abelian labels still holds under
+\begin{equation}\label{eq:dec30quasi}
+ \|L|_{L^2(B)\ominus L^2(B^J)}\|_{\rm ess}<1
+                  \qquad\text{for some admissible }J.
+\end{equation}
+Here $\|\cdot\|_{\rm ess}$ is distance in operator norm to
+the compact operators. In the ergodic setting, for a fixed
+contributing tuple the description \eqref{eq:dec30tight} holds
+for the restricted $J$-action separately on almost every
+$J$-ergodic component, with a finite-defect map that may depend
+on the component. In the nonergodic setting the alignment
+assertion holds if \eqref{eq:dec30quasi} holds separately
+on almost every $D$-ergodic component.
+\end{theorem}
+\begin{proof}
+Use the invariant marking of Theorem~\ref{thm:dec30compact}
+over the pair marginal $\lambda\ll\xi$, with target group
+$A_0$. Write $a(q,b)$ for the projected cocycle.
+Let $Y=B^J$. We may take $J$ of finite index in $D(S^c)$
+as in Section~\ref{sec:dec30relative}, since the norm bound
+is inherited on enlarging $Y$.
+
+We first claim that $a(q,b)-a(q,b')$ is tight uniformly in $q$
+for the relatively independent pair law $\beta\otimes_Y\beta$.
+Otherwise take $q_j,E_j,F_j$ as in Lemma~\ref{lem:dec30cocycle},
+now using this pair law in the failure of tightness. We get
+\[
+    \int\langle F_j(b),F_j(b')\rangle\,d\lambda\to1,\qquad
+    \|\mathbb E(F_j\mid Y)\|_2^2\le1-\delta .
+\]
+The same commutation calculation gives approximate invariance
+of the $F_j$. By Lemma~\ref{lem:dec30factor} the first limit
+implies $\langle LF_j,F_j\rangle\to1$. This contradicts the
+second bound. Indeed on $Y$ use contractivity, and on its
+orthogonal complement write $L$ as an operator of norm
+strictly smaller than one plus a compact operator by
+\eqref{eq:dec30quasi}. The compact contribution on this
+complement tends to zero even for Hilbert-valued tests, by
+the finite-rank argument for approximately invariant vectors
+in Lemma~\ref{lem:dec30cocycle}.
+
+To pass from integrated tightness to almost every component,
+on $B\times_Y B$ lift the diagonal $J$-action by translation
+in $A_0$ by the difference cocycle
+$a(q,b)-a(q,b')$. Average the translates of the zero section
+along a F\o lner sequence in $J$. The uniform tightness just
+proved gives an invariant probability law above the prescribed
+base law by taking a weak limit in compact metric models with
+the discrete group coordinate. Indeed finite-set truncation
+and approximation in the fixed base marginal justify each
+translation test. Disintegrate over $Y$. Almost every
+conditional law is $J$-invariant and projects to
+$\beta_y\otimes\beta_y$. Its group coordinate has a fixed
+probability distribution there, so its differences with
+its translates are tight uniformly in $q\in J$. Thus the
+original difference cocycle is uniformly tight on almost
+every such component. The last paragraph of
+Lemma~\ref{lem:dec30cocycle} gives the asserted maps
+$\gamma_y:J\to A_0$ on those components.
+If the original $J$ was larger than the reduced one, the
+same argument up to this point applies to the original
+subgroup too.
+
+For the arithmetic work on one component and the induced
+system \eqref{eq:dec30induced}. The map $q\mapsto\gamma_y(j(q))$
+on $D$ has finite defect since $j$ does, and the induced
+projected cocycle is tight about this map uniformly in $q$.
+Indeed $\theta(q,u)$ differs from $j(q)$ by one of finitely
+many factors in $J$. Apply Lemma~\ref{lem:dec30fiberatom}
+for the no-atom hypothesis. The kernel on the subgroup $M_0$
+generated by the $H$-translates of the original fixed tuple
+still has finite orbits, exactly as in
+Theorem~\ref{thm:dec30compact}. Thus the last arithmetic
+paragraphs of that proof apply on the induced system to
+every fixed tuple in $M_0$. They apply to measurable tuples
+there as well by truncation. The sections introduced by
+prescribing the cosets of $P_i$ in the proof of
+Theorem~\ref{thm:dec30relative} all take values in $M_0$,
+so that argument gives the desired conclusion. Disintegrate
+over $D$ first in the nonergodic case.
+\end{proof}

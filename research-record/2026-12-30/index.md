@@ -1,6 +1,6 @@
 # Files saved on 2026-12-30 UTC
 
-The 34 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
+The 43 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
 Each directory identifies the research role. The two retrospective notes concern the previous day.
 
 ## 02:00 UTC
@@ -41,4 +41,18 @@ Each directory identifies the research role. The two retrospective notes concern
 | 02:57:52 | [`verification/14-prime-exponent.tex`](verification/14-prime-exponent.tex) | 21169 |
 | 02:58:15 | [`lead/finite-orders.md`](lead/finite-orders.md) | 3494 |
 | 02:58:41 | [`simplification/matrix-gap.tex`](simplification/matrix-gap.tex) | 20959 |
+
+## 03:00 UTC
+
+| Last save | File | Bytes |
+| --- | --- | ---: |
+| 03:05:15 | [`verification/15-relative-gap.md`](verification/15-relative-gap.md) | 18222 |
+| 03:06:36 | [`simplification/spectral-uniform.tex`](simplification/spectral-uniform.tex) | 9028 |
+| 03:11:08 | [`lead/defect-target.tex`](lead/defect-target.tex) | 21252 |
+| 03:12:00 | [`lead/abelian-base.tex`](lead/abelian-base.tex) | 5529 |
+| 03:12:09 | [`simplification/euler-lifts.tex`](simplification/euler-lifts.tex) | 12825 |
+| 03:14:08 | [`verification/16-local-lift.md`](verification/16-local-lift.md) | 24738 |
+| 03:14:12 | [`simplification/vertical-quotient.tex`](simplification/vertical-quotient.tex) | 13351 |
+| 03:15:13 | [`lead/local-lift.tex`](lead/local-lift.tex) | 9310 |
+| 03:15:32 | [`verification/17-profinite-lists.tex`](verification/17-profinite-lists.tex) | 10061 |
 

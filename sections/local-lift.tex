@@ -1,0 +1,234 @@
+\section{From nearby characters to one map with finite defect}
+\label{sec:leglift}
+
+This section uses the uniform estimates for the leg ratio to
+obtain a single map with finite defect, with errors controlled
+in probability. An additional displacement for the two ratios
+involving the hypotenuse can depend on the scale and base point.
+We keep this displacement common to both ratios.
+
+Write $X=\widehat A$ for the compact dual of a countable discrete
+abelian group $A$. We add points of $X$ and use $x(a)$ for
+their evaluations in the unit circle. Put $e(t)=\exp(2\pi i t)$.
+Use the subgroup of $\widehat D$ given by
+\[
+ \begin{aligned}
+ \mathcal L&=\{\chi:\chi(q)=q^{it}\eta(q),\
+         t\in\mathbb R,\quad
+            \sum_p |1-\eta(p)|^2/p<\infty\},\\
+ \|\chi\|_{\mathcal L}&=|t|+
+            \left(\sum_p|1-\eta(p)|^2/p\right)^{1/2}.
+ \end{aligned}
+\]
+This is an invariant distance from the identity by uniqueness
+of the archimedean parameter. The group is separable and complete
+in this metric, by coordinatewise convergence and truncation of
+tails. Its inclusion is continuous into the compact dual and
+has Borel inverse on its image, by the Borel isomorphism theorem.
+The map $\chi\mapsto t(\chi)$ is additive.
+
+\begin{lemma}\label{lem:leglift}
+Let $x\mapsto\chi_x\in\widehat D$ be Borel, with $\chi_0=1$.
+Assume that
+\[
+       \chi_x\chi_y/\chi_{x+y}\in\mathcal L,\qquad
+       \|\chi_x\chi_y/\chi_{x+y}\|_{\mathcal L}\longrightarrow0
+                \qquad(x,y\to0),
+\]
+where membership is required for all sufficiently small $x,y$.
+There is a map $\gamma:D\to A$ with finite defect such that,
+near zero in $X$,
+\begin{equation}\label{eq:leglift}
+ \chi_x(q)=x(\gamma(q))\,h_x(q)\,e(\varepsilon_x(q)),\qquad
+     \|h_x\|_{\mathcal L}+\sup_q|\varepsilon_x(q)|\longrightarrow0 .
+\end{equation}
+Here $h_x\in\mathcal L$ and $\varepsilon_x(q)$ is real.
+\end{lemma}
+
+\begin{proof}
+Choose a symmetric open neighbourhood $U$ of zero on which
+all pair defects belong to $\mathcal L$ with norm at most one.
+Take a finitely generated subgroup $F\le A$ and an open
+neighbourhood of zero in $\widehat F$ whose preimage in $X$
+is contained in $U$. Write $b_1,\ldots,b_d$ for generators
+of a free summand of $F$ complementary to its torsion and put
+$C=F^\perp$. Extend the coordinate homomorphisms on $F$ to
+$\lambda_j:A\to\mathbb R$ by divisibility. For small $\delta>0$
+put
+\[
+       \alpha(s)(a)=e\left(\delta\sum_{j=1}^d s_j\lambda_j(a)\right)
+                    \quad (s\in\mathbb R^d).
+\]
+Choose $\delta$ so that $\alpha([-4,4]^d)+C\subset U$.
+As $x\to0$, we can write $x=\alpha(s)+c$ with $s\to0$
+and $c\to0$ in $C$. Indeed $x$ annihilates the finite torsion
+part of $F$ near zero, and we can take small lifts of the
+arguments of $x(b_j)$ divided by $\delta$.
+
+\smallskip
+\emph{Passing to a compact group.}
+Use $Y=(\mathbb R/\mathbb Z)^d\times C$ with Haar probability.
+Represent $y=(s,c)$ using $0\le s_j<1$. For the coordinate
+vectors $e_j$ and each prime $p$ choose $w_j(p)\in[0,1)$ with
+$e(w_j(p))=\chi_{\alpha(e_j)}(p)$ and extend $w_j$ additively
+under multiplication to $D$. Define
+\[
+     f_y(q)=\chi_{\alpha(s)+c}(q)\,e(-s\cdot w(q)).
+\]
+Every defect $\partial f(y,z)=f_y f_z/f_{y+z}$ belongs to
+$\mathcal L$ with norm bounded in terms of $d$. Indeed first
+add the two chosen representatives, then subtract one
+$\alpha(e_j)$ at a time for the coordinates with a carry.
+The exponential cancels the corresponding factors
+$\chi_{\alpha(e_j)}$. All steps compare pairs in $U$.
+
+The real function $t(\partial f(y,z))$ is a bounded measurable
+two-cocycle. With
+\[
+      b(y)=\int_Y t(\partial f(y,z))\,dz
+\]
+the cocycle identity and translation invariance give
+$t(\partial f(y,z))=b(y)+b(z)-b(y+z)$ for all $y,z$.
+Thus $g_y(q)=f_y(q)q^{-ib(y)}$ satisfies
+\[
+                \sup_{y,z}\sum_p |1-\partial g(y,z)(p)|^2/p
+                                  <\infty .
+\]
+
+\smallskip
+\emph{Correcting at individual primes.}
+For each $p$ choose a continuous character $\omega_p$ of $Y$
+so that
+\[
+  \int |g_y(p)-\omega_p(y)|^2\,dy
+   \ \le\ \iint|1-\partial g(y,z)(p)|^2\,dy\,dz+2^{-p}.
+\]
+Indeed if $c_\omega$ are the Fourier coefficients of $g_y(p)$
+as a function of $y$, the double mean of $\partial g(y,z)(p)$
+is $\sum_\omega |c_\omega|^2c_\omega$, with weights summing
+to one. Pick a coefficient with real part at least this
+weighted real part up to $2^{-p-1}$.
+It follows by summing with weights $1/p$ that
+\[
+             \sum_p |g_y(p)-\omega_p(y)|^2/p<\infty
+\]
+for almost every $y$. It holds for every $y$ by choosing
+$z$ such that it holds for both $z$ and $y+z$, and using
+the defect bound.
+
+On $\mathbb R^d\times C$ define a continuous homomorphism
+$\psi$ into $\widehat D$ by
+\[
+ \psi(s,c)(p)=\omega_p(s\bmod1,c)\,e(s\cdot w(p)).
+\]
+We have just proved that the quotient
+\[
+             H(s,c)=\chi_{\alpha(s)+c}/\psi(s,c)
+\]
+is in $\mathcal L$ for $s\in[0,1)^d$. It is also in $\mathcal L$
+for $s\in(-1,1)^d$. Add $e_j$ at each negative coordinate,
+using the original pair defect bound and
+$\psi(e_j,0)=\chi_{\alpha(e_j)}$.
+This gives a Borel function into $\mathcal L$ on this open box.
+
+In fact $H(u)\to1$ in $\mathcal L$ as $u=(s,c)\to0$.
+For any $\epsilon>0$, choose a neighbourhood $V$ of zero
+of finite positive Haar measure so small that $V+V$ is in
+the box and $\|\partial H(u,v)\|_{\mathcal L}<\epsilon$
+for $u,v\in V$. This uses the small-defect assumption and
+multiplicativity of $\psi$. For every sufficiently small $u$
+there is $v\in V$ with
+$\|H(u+v)/H(v)\|_{\mathcal L}<\epsilon$. For instance take
+a positive finite measure subset of $V$ on which the range
+has diameter less than $\epsilon$, using separability, and
+intersect it with its translate. Translation is continuous
+in $L^1$ for its indicator. Thus $\|H(u)\|_{\mathcal L}<2\epsilon$.
+
+\smallskip
+\emph{Returning to $A$.}
+Every character of $C$ lifts to an element of $A$ by
+Pontryagin duality. Choose lifts at primes and extend
+multiplicatively on the source to a homomorphism $\nu:D\to A$.
+Since the characters of $\mathbb R^d$ are real frequencies,
+this gives
+\[
+     \psi(s,c)(q)=c(\nu(q))\, e(s\cdot v(q))
+\]
+for a homomorphism $v:D\to\mathbb R^d$. Put
+\[
+        \gamma(q)=\nu(q)+\sum_{j=1}^d b_j
+         \left\lfloor v_j(q)/\delta-\lambda_j(\nu(q))\right\rfloor .
+\]
+This has finite defect. For $x=\alpha(s)+c$ the quotient
+$\psi(s,c)(q)/x(\gamma(q))$ is $e(\varepsilon_x(q))$
+with $|\varepsilon_x(q)|\le\delta\sum_j |s_j|$. The estimate
+on $H$ proves \eqref{eq:leglift}, also when $d=0$.
+\end{proof}
+
+\begin{theorem}\label{thm:leglift}
+Let $B$ be ergodic and let $a:D\times B\to A$ and the
+invariant marking be as in Lemma~\ref{lem:dec30cocycle},
+with no compactness or spectral assumption on the base.
+There is a map $\gamma:D\to A$ with finite defect such that
+for each family $\mathcal D$ satisfying \eqref{eq:dec30family}
+the laws
+\[
+            a(q,b)-\gamma(q),\qquad
+            (q,b)\sim\pi\otimes\beta,\quad\pi\in\mathcal D
+\]
+are uniformly tight in the discrete group $A$.
+
+In particular the errors at $r=P_1/P_2$ are tight. For
+$s_1=P_1/P_3,s_2=P_2/P_3$ and each $\epsilon>0$ there
+are a finite set $F_\epsilon\subset A$ and measurable
+$D_N:B\to A$ such that, for all $N$,
+\begin{equation}\label{eq:legdrift}
+ \mathbb P_{N,\beta}\left\{
+     a(s_i,b)-\gamma(s_i)\in D_N(b)+F_\epsilon
+                  \ \text{for both }i=1,2\right\}>1-\epsilon .
+\end{equation}
+The times $s_i$ in this assertion use the same parameter pair.
+\end{theorem}
+
+\begin{proof}
+Use the characters $\chi_x$ from Lemma~\ref{lem:dec30choice}.
+For clarity, these characters may be selected using just the
+leg law. If the family in that lemma is enlarged, the same
+choice works. Indeed the integrated loss at the leg law is
+twice the mean of $1-\Re\ell(\xi/\chi_x)$ in the limit,
+where $\xi$ has the corresponding twisted spectral law.
+When this tends to zero as $x\to0$, the mean-square loss
+on every family satisfying \eqref{eq:dec30family} tends to
+zero uniformly, by first restricting to $|\ell|$ near one.
+By Lemma~\ref{lem:dec30uniform} the small-defect condition
+of Lemma~\ref{lem:leglift} holds. Take its $\gamma$.
+Using \eqref{eq:leglift}, the converse in
+Lemma~\ref{lem:dec30uniform}, \eqref{eq:dec30family} and
+\eqref{eq:dec30choice} gives
+\[
+ \sup_{\pi\in\mathcal D}
+   \int |x(a(q,b)-\gamma(q))-1|^2\,d\pi(q)\,d\beta(b)
+                       \longrightarrow0\qquad(x\to0).
+\]
+This implies uniform tightness. Integrate against normalized
+Haar measure on a small positive-measure neighbourhood of zero.
+For an element of $A$ outside a fixed finite set its integrated
+cost exceeds one, by the Riemann--Lebesgue lemma on $X$.
+The upper bound can be made arbitrarily small.
+
+Now sample $s=s_1$ and $s'=P'_1/P'_3$ independently
+at scale $N$. Apply the first part to $s/s'$ and to $r$,
+using Lemma~\ref{lem:dec30uniform}. If
+$u(q,b)=a(q,b)-\gamma(q)$, then
+\[
+  u(s,b)-u(s',b)=u(s/s',T_{s'}b)+e,\qquad
+                     e\ \text{in a fixed finite set}
+\]
+by the two multiplication rules. The same calculation works
+for $s_1,s_2$ in a single sample since their ratio is $r$.
+Thus both $u(s_1,b)-u(s',b)$ and $u(s_2,b)-u(s',b)$ are
+uniformly tight under the joint laws. For each $N$ fix one
+choice $s'_N$ with simultaneous success probability greater
+than $1-\epsilon$ by averaging, and take
+$D_N(b)=u(s'_N,b)$.
+\end{proof}

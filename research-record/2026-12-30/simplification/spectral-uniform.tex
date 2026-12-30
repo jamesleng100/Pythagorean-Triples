@@ -1,0 +1,228 @@
+% 2026-12-30 03:05 UTC. Insert after quasi-pair.tex.
+\section{Uniform transfer from the leg operator}
+\label{sec:dec30uniform}
+
+Here we dispense with all spectral gap assumptions on the base.
+We retain ergodicity, and first consider the countable abelian
+cocycle and invariant marking of Lemma~\ref{lem:dec30cocycle}.
+
+\subsection{A criterion on time distributions}
+
+For a family $\mathcal D$ of probability laws on $D$ consider
+the condition
+\begin{equation}\label{eq:dec30family}
+ \lim_{|\ell(\chi)|\to1}
+       \sup_{\pi\in\mathcal D}\int |1-\chi(q)|^2\,d\pi(q)=0 .
+\end{equation}
+We also require the supremum to be zero at $|\ell(\chi)|=1$.
+This condition persists under products of a bounded number of
+times, allowing inverses and arbitrary joint distributions with
+the specified marginals. It also persists under changes of law
+with uniformly bounded densities.
+
+\begin{lemma}\label{lem:dec30uniform}
+If $|\ell(\chi)|\to1$, then eventually
+$\chi(p)=p^{it}\exp(i\theta_p)$ with
+\begin{equation}\label{eq:dec30small}
+              |t|+\sum_p|\theta_p|^2/p\to0,\qquad
+                      -\pi<\theta_p\le\pi.
+\end{equation}
+Here the angles refer to a representation with no nontrivial
+local unit characters. In particular $\chi\to1$ pointwise, and
+$|\ell|=1$ occurs only at $1$. Conversely
+\eqref{eq:dec30small} implies $\ell(\chi)\to1$.
+
+The following families satisfy \eqref{eq:dec30family}.
+\begin{enumerate}
+\item All ordinary triangle laws of $P_1/P_2$.
+\item For each $i$, all laws of $P_i/P_i'$ with the two
+triangles of the same size, allowing arbitrary dependence.
+In particular the same is true of the laws of $s/s'$ with
+$s=P_i/P_3$ and $s'=P_i'/P_3'$.
+\item More generally, fix a finite list of slots $i_j$ with
+integer powers $e_j$ and suppose
+\[
+     \sum_{i_j=3}e_j=0,\qquad
+     \sum_{i_j\ne3}e_j=0 .
+\]
+Use the product $\prod_j P_{i_j}(m_j,n_j)^{e_j}$ from
+triangles of sizes $N_j\ge2$, with arbitrary dependence.
+For a fixed $C$ require
+\[
+  \max_j\log N_j\le C\min_j\log N_j,\qquad
+             \left|\sum_j e_j\log N_j\right|\le C.
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Use the Euler formula and the bounds in
+Section~\ref{sec:dec30quasi}. The modulus of the real-place
+factor reaches one only at $t=0$, so $t\to0$. At each finite
+place the law of $r$ has support containing
+$2p\mathbb Z_p\setminus\{0\}$. Indeed $x/(1-x^2)$ maps
+$p\mathbb Z_p$ onto itself by Hensel's lemma, and near these
+$x$ one can take $m$ a unit and $n/m$ in any small ball.
+Consequently a continuous local character constant almost
+surely is trivial, using all units at consecutive valuations.
+The lists of local unit characters are confined to finitely
+many possibilities by the conductor bounds. By compactness of
+the remaining phases at each fixed place, all unit characters
+are therefore eventually trivial and all fixed $\eta_p\to1$.
+The large-prime comparison with $|1-\eta_p|^2/p$ gives
+\eqref{eq:dec30small}. It also proves the converse together
+with continuity at each fixed place.
+
+To check the distributional assertions, take any sequence
+as in \eqref{eq:dec30small}. It suffices to work along
+arbitrary sequences of sizes tending to infinity, by pointwise
+convergence in the bounded-size case. For each slot of size
+$N$ we have
+\begin{equation}\label{eq:dec30individual}
+ \mathbb E_N\left|\chi(P_i)-
+ N^{2it}\exp\left(i\sum_{2<p\le N^{1/10}}
+                            \rho_i(p)\theta_p/p\right)\right|^2
+                         \longrightarrow0 .
+\end{equation}
+Indeed $P_i/N^2$ and its reciprocal are tight by the ordinary
+continuous triangle law, so the archimedean part follows.
+For the prime part repeat the proof of Lemma~\ref{lem:conc}
+on the original unshifted grid, with a fixed large cutoff
+$B$. Retain the large-prime error
+$O(\sum_{p>N^{1/10}}|\theta_p|^2/p)$, which still tends to
+zero by \eqref{eq:dec30small}. The small-prime variance above
+$B$ is bounded by $O(\sum_p|\theta_p|^2/p+N^{-6/10})$.
+The errors from repeated factors and the deterministic
+centering difference are $O(B^{-1})+o(1)$. These estimates
+are uniform in the angles, which have modulus at most $\pi$.
+For $p\le B$ use pointwise convergence of angles and tightness
+of each fixed valuation. Let $B$ tend to infinity.
+
+The drifts in \eqref{eq:dec30individual} cancel exactly in
+the first two cases. For the last case we can replace all
+the upper bounds in those drifts by $(\min N_j)^{1/10}$ at
+cost $o(1)$ by Cauchy--Schwarz, since the sum of $1/p$ in
+the intervening range is bounded in terms of $C$ by the
+elementary prime harmonic sum estimate. Now use the two
+zero-sum conditions, $\rho_1=\rho_2$, and the archimedean
+bound.
+\end{proof}
+
+
+\subsection{A uniform consequence of an invariant marking}
+
+\begin{lemma}\label{lem:dec30averaged}
+Let $A,a,\lambda$ be as in Lemma~\ref{lem:dec30cocycle},
+without any compactness assumption on $L$. For every family
+$\mathcal D$ satisfying \eqref{eq:dec30family}, the laws of
+\[
+                    a(q,b)-a(q,b')
+\]
+are tight uniformly over $\pi\in\mathcal D$, with $(q,b,b')$
+distributed as $\pi\otimes\beta\otimes\beta$.
+\end{lemma}
+
+\begin{proof}
+For a F\o lner sequence $E_j$ in $A$ use the unit vectors
+$\varphi_j=|E_j|^{-1/2}1_{E_j}$. For arbitrary $t_j\in D$
+put
+\[
+          F_j(b)=\tau_{a(t_j,b)}\varphi_j .
+\]
+As in Lemma~\ref{lem:dec30cocycle}, invariance of the marked
+law implies
+$\int\langle F_j(b),F_j(b')\rangle\,d\lambda\to1$.
+The cocycle identity gives approximate invariance of $F_j$
+under every fixed time in $D$. Thus
+Lemma~\ref{lem:dec30factor} gives
+$\langle LF_j,F_j\rangle\to1$. By the spectral theorem
+the spectral probabilities of $F_j$ concentrate on
+$\{\Re\ell>1-\epsilon\}$ for each $\epsilon>0$.
+By \eqref{eq:dec30family}, for any $\pi_j\in\mathcal D$,
+\[
+    \int\|F_j\circ T_q-F_j\|_{L^2(\beta)}^2\,d\pi_j(q)
+                                   \longrightarrow0 .
+\]
+The difference of the translation parameters here equals
+$a(q,T_{t_j}b)-a(q,b)$ by commutation. Disjointness of
+translates outside $E_j-E_j$ therefore implies
+\[
+ \sup_{\pi\in\mathcal D,\ t\in D}\int
+   \beta\{a(q,T_t b)-a(q,b)\notin E_j-E_j\}\,d\pi(q)
+                                   \longrightarrow0 .
+\]
+For each fixed $j,\pi$ average in $t$ along a F\o lner
+sequence of $D$. By ergodicity the limiting integral is
+the one with independent $b,b'$. Indeed first restrict $q$
+and $a(q,\cdot)$ to finite sets at arbitrarily small cost for
+that fixed law, then use the mean ergodic theorem. This proves
+the assertion.
+\end{proof}
+
+\subsection{Choosing the approximate dual phases}
+
+For $\alpha\in\widehat A$ write $\alpha(a)$ in multiplicative
+notation. The next lemma makes one choice of phases that works
+for \emph{all} families \eqref{eq:dec30family}.
+
+\begin{lemma}\label{lem:dec30choice}
+Under the hypotheses of Lemma~\ref{lem:dec30averaged}
+there exists a Borel map
+$\alpha\mapsto\chi_\alpha\in\widehat D$, $\chi_0=1$, such that
+for every family $\mathcal D$ satisfying
+\eqref{eq:dec30family},
+\begin{equation}\label{eq:dec30choice}
+ \lim_{\alpha\to0}\sup_{\pi\in\mathcal D}
+ \int|\alpha(a(q,b))-\chi_\alpha(q)|^2\,d\beta(b)\,d\pi(q)=0 .
+\end{equation}
+In particular
+$\chi_{\alpha+\alpha'}/(\chi_\alpha\chi_{\alpha'})$
+has the form \eqref{eq:dec30small} as $\alpha,\alpha'\to0$.
+\end{lemma}
+\begin{proof}
+Let $\sigma_\alpha$ be the spectral probability of $1$
+for the unitary representation
+\[
+      U^\alpha_q f(b)=\alpha(a(q,b)) f(T_qb)
+\]
+on $L^2(B)$. It depends weakly continuously on $\alpha$ by
+testing Fourier coefficients. Write
+\[
+ G(\alpha,\gamma)=\int(1-\Re\ell(\chi\overline\gamma))\,
+                                      d\sigma_\alpha(\chi),
+ \qquad
+ d(\alpha)=\int G(\alpha,\gamma)\,d\sigma_\alpha(\gamma).
+\]
+The second expression equals
+\[
+ \lim_N\mathbb E_N\left(1-
+       \left|\int\alpha(a(P_1/P_2,b))\,d\beta(b)\right|^2
+                       \right)
+\]
+by bounded convergence. Thus $d(\alpha)\to0$ at the
+identity by Lemmas~\ref{lem:dec30uniform}
+and~\ref{lem:dec30averaged}.
+
+When $d(\alpha)>0$ choose $\chi_\alpha$ with
+$G(\alpha,\chi_\alpha)<2d(\alpha)$. When $d(\alpha)=0$,
+$\sigma_\alpha$ is a point mass by
+Lemma~\ref{lem:dec30uniform}, and we take that point.
+These choices can be made Borel. Indeed $G,d$ are pointwise
+limits of continuous real functions by using the finite
+averages defining $\ell$. The strict inequality together
+with $d>0$ defines a countable union of compact sets in
+$\widehat A\times\widehat D$. Use the first compact set
+with nonempty section and in that section choose a point by
+nested finite closed covers of shrinking diameters. All the
+nonemptiness tests are projections of compact sets.
+
+The laws of $\chi\overline{\chi_\alpha}$ for
+$\chi\sim\sigma_\alpha$ concentrate on
+$\{\Re\ell>1-\epsilon\}$ for every $\epsilon>0$.
+Use \eqref{eq:dec30family} and the spectral theorem to obtain
+\eqref{eq:dec30choice}. By multiplication the displayed
+defect character tends to one in mean square uniformly over
+the leg-ratio laws. In particular its $\ell$ tends to one,
+so Lemma~\ref{lem:dec30uniform} applies.
+\end{proof}
+
