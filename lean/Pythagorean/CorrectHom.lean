@@ -39,7 +39,7 @@ theorem FiniteDefect.correct (h : FiniteDefect γ) (he : BoundedExponent Γ) :
   apply (QuotientGroup.eq_one_iff _).mp
   change π (γ q / f q) = 1
   rw [map_div,hf]
-  exact div_self _
+  exact div_self' (π (γ q))
 
 theorem FiniteDefect.factor {l : D → H} (h : FiniteDefect (fun q => σ (l q)))
     (π : H →* Γ) (hπ : ∀ k, σ k = 1 → π k = 1) : FiniteDefect (fun q => π (l q)) := by
@@ -87,7 +87,8 @@ theorem quotientMap_factor (σ : H →* Λ) (e : ℕ) (g : H) (hg : σ g = 1) :
 theorem CentralKernel.quotient_central (hc : CentralKernel σ R)
     {e : ℕ} (he : ∀ d g, Commute (R g) (R (d^e))) {k : H}
     (hk : quotientMap σ e k = 1) (g : H) : Commute (R g) (R k) := by
-  have hh : σ.rangeRestrict k ∈ powers σ e := (QuotientGroup.eq_one_iff _).mp hk
+  have hh : σ.rangeRestrict k ∈ Labels.powers σ e :=
+    (QuotientGroup.eq_one_iff (Labels.powers σ e)).mp hk
   obtain ⟨⟨a,d,rfl⟩,hd⟩ := hh
   have h₀ : σ (d^e) = σ k := by
     rw [map_pow]

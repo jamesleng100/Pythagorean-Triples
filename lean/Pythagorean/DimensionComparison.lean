@@ -64,6 +64,8 @@ theorem lower (L : Subgroup H) [Fintype L] [Fintype (S.Image L)] {ε : ℝ}
       congrArg (fun c : S.Image L => c.val d) (hb i)
     rw [h₁,h₂] at h₀
     exact h₀
+  have : Module.Finite K W := Module.Finite.span_of_finite K (Set.finite_range
+    (value (restrictFamily L (S.track x)) (restrictFamily L (S.track z)) (restrictFamily L (S.track t))))
   have hi' := large_rank v w r s χ hi hh
   rw [Fintype.card_coe] at hi'
   refine le_trans (mul_le_mul_of_nonneg_left (Nat.cast_le.mpr (S.card_image L)) hε.le)

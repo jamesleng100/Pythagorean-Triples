@@ -156,3 +156,9 @@ import Pythagorean.CorrectHom
 import Pythagorean.CentralDefect
 import Pythagorean.GeneratedLifts
 import Pythagorean.Proportional
+import Pythagorean.Bicharacter
+import Pythagorean.Radical
+import Pythagorean.ProjectiveQuotient
+import Pythagorean.ScalarExtension
+import Pythagorean.ModelFinite
+import Pythagorean.SchurScalars
