@@ -59,16 +59,19 @@ def FirstIndependent (A : Set V) : Prop :=
 theorem positive_block {A B : Set V} (hp : J.PairBound) (hi : J.FirstIndependent A)
     (ha : 0 < ν A) (hb : 0 < ν B) (hm : MeasurableSet B) : 0 < J.law (block A B) := by
   rw [hi B hm]
-  exact mul_pos ha ((pow_pos hb 2).trans_le (hp B hm))
+  have hpos : 0 < ν B ^ 2 := pos_iff_ne_zero.mpr (pow_ne_zero _ hb.ne')
+  exact pos_iff_ne_zero.mpr (mul_ne_zero ha.ne' (hpos.trans_le (hp B hm)).ne')
 
 /-- Integrated formulation of the two separate conditional-law conclusions.
     The third coordinate need not be independent of the second given the first. -/
-def Stable (W : MeasurableSpace V) : Prop :=
-  ∀ A B : Set V, MeasurableSet A → MeasurableSet[W] B →
+def StableFor (base : Set V → Prop) : Prop :=
+  ∀ A B : Set V, MeasurableSet A → base B →
   ∀ f g : V → ℝ, Integrable f ν → Integrable g ν →
-  (∀ L : Set V, MeasurableSet[W] L → (∫ v in L, f v ∂ν) = ∫ v in L, g v ∂ν) →
+  (∀ L : Set V, base L → (∫ v in L, f v ∂ν) = ∫ v in L, g v ∂ν) →
     (∫ t in block A B, f (mid t) ∂J.law) = (∫ t in block A B, g (mid t) ∂J.law) ∧
     (∫ t in block A B, f (right t) ∂J.law) = ∫ t in block A B, g (right t) ∂J.law
+
+def Stable (W : MeasurableSpace V) : Prop := J.StableFor (fun A => MeasurableSet[W] A)
 
 end Joining
 

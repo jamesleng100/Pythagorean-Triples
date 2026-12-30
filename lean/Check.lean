@@ -33,3 +33,11 @@ import Pythagorean
 #print axioms Pythagorean.Reference.fix_colour
 #print axioms Pythagorean.Joining.Supported.closed_relation
 #print axioms Pythagorean.Joining.Supported.phase
+#print axioms Pythagorean.Reference.small_cell
+#print axioms Pythagorean.Reference.conditional_cell
+#print axioms Pythagorean.Reference.block_errors
+#print axioms Pythagorean.Reference.projection_bounds
+#print axioms Pythagorean.Reference.projection_identity
+#print axioms Pythagorean.Reference.Means.palette_support
+#print axioms Pythagorean.Reference.block_moments
+#print axioms Pythagorean.Reference.block_energy

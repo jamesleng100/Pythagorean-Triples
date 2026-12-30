@@ -15,11 +15,11 @@ namespace Pythagorean.Reference
 
 open MeasureTheory Set Metric Filter
 
-variable {V K G : Type*} [m : MeasurableSpace V]
+variable {V K G : Type*} {W : MeasurableSpace V} [m : MeasurableSpace V]
   [MetricSpace K] [CompactSpace K] [MeasurableSpace K] [BorelSpace K]
   [CommGroup G] [MetricSpace G] [IsTopologicalGroup G] [CompactSpace G]
   [MeasurableSpace G] [BorelSpace G]
-  {ν : Measure V} {J : Joining ν} {W : MeasurableSpace V}
+  {ν : Measure V} {J : Joining ν}
 
 /-- One first-coordinate cell, one common base cell in the opposite pair,
     and simultaneous closeness for the whole palette. -/
@@ -67,4 +67,3 @@ theorem fix_colour {r : ℕ} {C : V → Fin r} {I : Set (Fin r)} {D A B : Set V}
   exact ⟨i.val,i.property,by rw [block_inter]; exact hi⟩
 
 end Pythagorean.Reference
-

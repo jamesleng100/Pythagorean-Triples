@@ -16,7 +16,7 @@ namespace Pythagorean
 open MeasureTheory
 
 def CompactErgodicRecurrence (r : ℕ) : Prop :=
-  ∀ {X : Type} [TopologicalSpace X] [CompactSpace X] [MetrizableSpace X]
+  ∀ {X : Type} [TopologicalSpace X] [CompactSpace X] [TopologicalSpace.MetrizableSpace X]
     [MeasurableSpace X] [BorelSpace X] (μ : Measure X) [IsProbabilityMeasure μ]
     (S : Action μ), (∀ a, Continuous (S.T a)) → Invariant.JointlyErgodic S.T μ →
     ∀ C : X → Fin r, Continuous C → ∃ p : Param, 0 < μ (S.hit C p)

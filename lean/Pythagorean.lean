@@ -11,3 +11,6 @@ import Pythagorean.Geometry
 import Pythagorean.Joining
 import Pythagorean.ReferenceCell
 import Pythagorean.Support
+import Pythagorean.Error
+import Pythagorean.Projection
+import Pythagorean.BlockEnergy
