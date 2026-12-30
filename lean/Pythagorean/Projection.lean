@@ -23,6 +23,7 @@ def flag (C : V → Fin r) (a : Fin r) : V → ℝ :=
 
 variable {C : V → Fin r}
 
+omit m in
 theorem flag_bounds (C : V → Fin r) (a : Fin r) (v : V) : flag C a v ∈ Icc (0:ℝ) 1 := by
   by_cases hv : C v = a <;> simp [flag, hv]
 

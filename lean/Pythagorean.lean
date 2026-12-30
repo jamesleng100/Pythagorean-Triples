@@ -14,3 +14,6 @@ import Pythagorean.Support
 import Pythagorean.Error
 import Pythagorean.Projection
 import Pythagorean.BlockEnergy
+import Pythagorean.Diagonal
+import Pythagorean.Reference
+import Pythagorean.Models

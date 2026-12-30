@@ -28,7 +28,7 @@ theorem block_inter (A B C : Set V) :
   simp only [block, mem_ofPred_eq, mem_inter_iff, mem_preimage]
   tauto
 
-variable [MeasurableSpace V]
+variable [m : MeasurableSpace V]
 
 theorem measurable_block {A B : Set V} (ha : MeasurableSet A) (hb : MeasurableSet B) :
     MeasurableSet (block A B) :=
@@ -71,7 +71,8 @@ def StableFor (base : Set V → Prop) : Prop :=
     (∫ t in block A B, f (mid t) ∂J.law) = (∫ t in block A B, g (mid t) ∂J.law) ∧
     (∫ t in block A B, f (right t) ∂J.law) = ∫ t in block A B, g (right t) ∂J.law
 
-def Stable (W : MeasurableSpace V) : Prop := J.StableFor (fun A => MeasurableSet[W] A)
+def Stable (W : MeasurableSpace V) : Prop :=
+  @StableFor V m ν J (fun A => MeasurableSet[W] A)
 
 end Joining
 

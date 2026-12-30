@@ -41,3 +41,9 @@ import Pythagorean
 #print axioms Pythagorean.Reference.Means.palette_support
 #print axioms Pythagorean.Reference.block_moments
 #print axioms Pythagorean.Reference.block_energy
+#print axioms Pythagorean.Projected.positive
+#print axioms Pythagorean.Joining.Supported.hit
+#print axioms Pythagorean.hit_downstairs
+#print axioms Pythagorean.Reference.positive_diagonal
+#print axioms Pythagorean.HasModels.recurrence
+#print axioms Pythagorean.partitionRegular_of_models
