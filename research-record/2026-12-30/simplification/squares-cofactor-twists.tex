@@ -1,0 +1,274 @@
+% Simplification worker, 2026-12-30 08:12 UTC.
+\section{An averaged inverse theorem with a moving Archimedean twist}
+\label{sec:sqcofactortwists}
+
+We strengthen the cofactor estimate by allowing a
+logarithmic twist chosen separately for every
+frequency. This will give a result for quite irregular
+assignments on intervals of prime sizes, without an
+ordering assumption.
+
+Use $S_i,r_i$ from Section~\ref{sec:sqcofactorconcentration}.
+For an additive homomorphism $h:D\to\mathbb R$ write
+\[
+     M_x(u,t)=\frac1{c_i(e-1)x}
+          \sum_{x\le n< e x}r_i(n)
+                              e(u h(n)-t\log n).
+\]
+\begin{theorem}\label{thm:sqcofactortwists}
+If $h$ fails the square condition on $S_i$, then
+for every bounded interval $I$ and fixed $A>0$
+\begin{equation}\label{eq:sqcofactortwists}
+       \int_I \sup_{|t|\le x^A}|M_x(u,t)|\,du\to0
+                                    \qquad(x\to\infty).
+\end{equation}
+\end{theorem}
+
+The proof proceeds in two steps. First, whenever
+a bounded list of twists with large averages has
+frequencies $u$ adding to zero, the corresponding
+$t$ must have bounded sum. Second, on a set of
+$u$ of positive measure these relations force a
+single real multiple of $u$ up to bounded errors.
+
+\subsection{Logarithmic phases on primes}
+
+We need an estimate uniform in the polynomial range
+of the twisting parameter.
+There are absolute constants $\gamma,c>0$ with
+the following property. Given any fixed
+$0<l<1$, $B>0$, for all sufficiently large $Y$,
+if $1/l\le|\tau|\le Y^B$, then every arc
+$J\subset\mathbb R/\mathbb Z$ of length $\gamma$
+satisfies
+\begin{equation}\label{eq:sqtwistprime}
+     \sum_{\substack{Y\le p<e^l Y\\p\in S_i\\
+                           \tau\log p\bmod1\notin J}}
+                                        \frac1p\ge\frac{c l}{\log Y}.
+\end{equation}
+Only the threshold for $Y$ depends on $l,B$.
+
+To see this, first let $|\tau|\le Y^{1/4}$.
+In $[Y,e^lY)$ the condition $\tau\log y\bmod1\in J$
+cuts out $O(1+l|\tau|)$ intervals of total length
+$O(\gamma lY)$, by the derivative bound. Sieve
+the integers there by all primes through $Y^\rho$,
+using \eqref{eq:sqprimeselberg} with scale $Y$,
+$\sigma=1/20$ and $\rho>0$ a sufficiently small
+absolute constant. The expected proportion at each
+sieving prime $p$ is $1/p$, and counting multiples
+of each sieve modulus costs $O(1+l|\tau|)$ in the
+error. This gives
+\[
+               O(\gamma lY/\log Y)+o(Y/\log Y)
+\]
+as an upper bound for the prime count in the arc,
+with an absolute constant in the main bound.
+
+For $|\tau|>Y^{1/4}$ majorize the arc by a nonnegative
+trigonometric polynomial of mean $O(\gamma)$.
+For example, take a continuous majorant supported
+on twice the arc, approximate uniformly to within
+$\gamma$ and add $\gamma$. Translates use a fixed
+degree. Apply the same sieve to the integers in
+the interval weighted by this polynomial at
+$\tau\log n$. For a nonzero Fourier mode $j$ of
+the polynomial and a sieve modulus $b\le Y^{2\sigma}$,
+we have for some $c_B>0$
+\begin{equation}\label{eq:sqtwistexp}
+      \sum_{Y/b\le n<e^l Y/b} e(j\tau\log(b n))
+                                      \ll (Y/b)^{1-c_B}.
+\end{equation}
+For clarity, the $k$th derivative test of van der
+Corput gives on an interval of length comparable
+to $L=Y/b$ the bound
+\[
+              \ll_k L\lambda^{1/(2^k-2)}
+                   +L^{1-2^{2-k}}\lambda^{-1/(2^k-2)}
+\]
+when the absolute $k$th derivative has size
+comparable to $\lambda$. Constants may also depend
+on $l$ and the comparison constants. See
+\href{https://people.math.harvard.edu/~elkies/M259.02/vdc.pdf}
+{Elkies, \emph{Exponential sums III}, p.~1}.
+Here take $k$ to be the larger of 2 and
+$\lceil \log|j\tau|/\log L+1/2\rceil$.
+It is bounded in terms of $B$ for large $Y$, and
+$\lambda=|j\tau| L^{-k}$ lies between $L^{-7/4}$
+and $L^{-1/2}$. This proves \eqref{eq:sqtwistexp}.
+
+Consequently in the sieve the main mass parameter
+is the length of the interval times the constant
+Fourier coefficient, and the error at $b$ is
+$O((Y/b)^{1-c_B})$, decreasing $c_B$ if necessary.
+We can use this main mass also for $b=1$, absorbing
+the error at that index as in the proof of
+\eqref{eq:sqprimeselberg}. These errors sum to a
+power saving since
+\[
+      \sum_{d,e\le Y^\sigma}\frac1{[d,e]}
+                                 \ll(\log Y)^3,
+                 \qquad Y/[d,e]\ge Y^{9/10}.
+\]
+The sum bound follows by separating the greatest
+common divisor. We obtain the same upper bound
+for the prime count as before, with absolute
+leading constant. The prime number theorem in
+progressions gives $(1+o(1))(e^l-1)Y/(2\log Y)$
+primes of $S_i$ in the interval. Choose $\gamma$
+sufficiently small and use $1/p\ge1/(eY)$ to get
+\eqref{eq:sqtwistprime}.
+
+\subsection{Relations among the large averages}
+
+\begin{lemma}\label{lem:sqtwistrelations}
+Given $K\in\mathbb N$, $A>0$ and $\eta>0$, suppose
+$k\le K$ and
+\[
+    \sum_{j=1}^k u_j=0,\qquad
+    |t_j|\le x^A,\qquad |M_x(u_j,t_j)|\ge\eta
+                             \quad (1\le j\le k).
+\]
+Then $|\sum_{j=1}^k t_j|$ is bounded in terms of
+$K,A,\eta$ for all sufficiently large $x$.
+\end{lemma}
+
+\begin{proof}
+We use a version of \eqref{eq:sqcofactorbessel}
+with a growing list of primes. For all $u,t$,
+\begin{equation}\label{eq:sqtwistbessel}
+        \sum_{\substack{p\in S_i\\p\le x^{1/4}}}
+        \frac{|e(u h(p)-t\log p)M_{x/p}(u,t)
+                                     -M_x(u,t)|^2}p
+                                             \le1+o(1).
+\end{equation}
+Indeed the Gram matrix of the same
+$\sqrt p(K_p-1/p)$ now uses measure
+$r_i(n)/(c_i(e-1)x)$ on $[x,ex)$.
+The expectation of $K_p$ is
+$1/p+O((p x)^{-1/2})$ and that of $K_pK_q$
+at distinct $p,q$ is
+$1/(p q)+O((p q x)^{-1/2})$.
+The diagonal entries are at most
+$1+O(\sqrt{p/x})$ using $K_p^2\le K_p$.
+Off-diagonal entries are $O(x^{-1/2})$, giving
+operator norm at most $1+o(1)$ by row sums.
+Testing against $e(u h(n)-t\log n)$ proves the bound.
+
+Put $\tau=\sum_j t_j$. Except for a set of primes
+of reciprocal sum at most $2K/\epsilon^2$, every
+absolute difference in \eqref{eq:sqtwistbessel}
+for the list is at most $\epsilon$.
+For $Y\le p,q<e^lY\le x^{1/4}$ the difference
+between $M_{x/p}(u,t)$ and $M_{x/q}(u,t)$ is
+$O(l+x^{-3/8})$, uniformly in $u,t$.
+This follows by bounding the total weight in
+the end intervals by the summatory formula for $r_i$.
+Thus for any two nonexceptional primes in that interval,
+\[
+       \big|e(u_j(h(p)-h(q))-t_j\log(p/q))-1\big|
+               \ll \eta^{-1}(\epsilon+l+x^{-3/8}).
+\]
+Here one may multiply $M_x(u_j,t_j)$ by the phase
+on the left and use both comparisons to that average.
+Multiplying all phases and using $\sum_j u_j=0$ gives
+\[
+           |e(-\tau\log(p/q))-1|
+                      \ll K\eta^{-1}(\epsilon+l+x^{-3/8}).
+\]
+Choose $\epsilon,l$ sufficiently small in terms
+of $K,\eta$ so that the nonexceptional phases
+$\tau\log p\bmod1$ in each interval all lie in a
+single arc of length $\gamma$ from
+\eqref{eq:sqtwistprime}.
+
+Suppose $|\tau|\ge1/l$. Take any fixed $0<a<1/4$.
+On successive intervals of logarithmic length
+$l$ in $[x^a,x^{1/4}]$, \eqref{eq:sqtwistprime}
+applies with $B=(A+1)/a$ once $x$ is large.
+Summing shows that the exceptional reciprocal
+sum is at least $c\log(1/(4a))+o(1)$.
+The constant does not depend on $a$.
+Take $a$ sufficiently small to contradict the
+upper bound. Thus $|\tau|<1/l$, as required.
+\end{proof}
+
+\subsection{Recovering a single logarithmic coefficient}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sqcofactortwists}]
+Otherwise, on a sequence of $x\to\infty$ there is
+a compact $E\subset[-R,R]$ of measure at least $d>0$
+and, for each $u\in E$, some $t(u)$ with
+$|t(u)|\le x^A$, $|M_x(u,t(u))|\ge\eta>0$.
+Here $R,d,\eta$ are fixed, while $E$ and the choices
+may vary with $x$. Compactness is possible by
+continuity of the maximum in $u$.
+
+Every $v\in[-R,R]$ is a sum of at most $K_0$
+members of $E-E$, where $K_0$ depends only on
+$R,d$. To verify this let $L=\max E-\min E$,
+so $d\le L\le2R$. Project $E$ onto
+$\mathbb R/L\mathbb Z$ and normalize its indicator
+to be a probability density with respect to Haar
+probability. Its squared $L^2$ norm is at most
+$2R/d$ and its nontrivial Fourier coefficients
+have moduli bounded by a fixed $\rho<1$.
+Indeed a short arc about any point contains at
+most half the probability after any nonzero
+integer multiplication, by the uniform bound
+on the density. The $k$-fold convolution of the
+density with its reflection taken in pairs has
+Fourier coefficients the $2k$th powers of the
+moduli. At fixed sufficiently large $k$, the
+nontrivial coefficients have sum at most
+$(2R/d)\rho^{2k-2}<1$. Thus $k(E-E)$ covers the
+circle modulo $L$. Correct a representative by
+at most $k+R/d$ signed copies of $L\in E-E$.
+This proves the assertion.
+
+For each $v\in[-R,R]$ use one such representation
+and put $T(v)$ equal to the corresponding signed
+sum of $t(u)$. By Lemma~\ref{lem:sqtwistrelations}
+and $|M_x(-u,-t)|=|M_x(u,t)|$, every relation
+involving at most four signed $v$'s with sum zero
+gives the same relation among their $T$'s up to
+$O(1)$, taking $K=8K_0+1$ in the lemma. Also
+$T(u)=t(u)+O(1)$ on $E$. Put $d_x=T(R)/R$.
+The function $T(v)-d_x v$ on $0\le v<R$ is
+therefore additive modulo the period in its argument,
+up to $O(1)$. Indeed when $v+w\ge R$ the relation
+uses $v+w-R$ and $R$ in place of the sum.
+The function is bounded at each fixed $x$ since
+all $|t(u)|\le x^A$. Applying the approximate
+additivity to $n$ copies, dividing by $n$ and
+taking $n\to\infty$ bounds it by the uniform
+additivity error. The relation at $v,-v$ handles
+negative arguments. Hence
+\[
+                    |t(u)-d_x u|\le C\qquad(u\in E)
+\]
+for a fixed $C$, with no measurability requirement
+on the choices.
+
+The modulus of $M_x(u,t)$ is uniformly Lipschitz
+in $t$, by subtracting $\log x$ from $\log n$
+in that phase. Taking a fixed finite net in
+$[-C,C]$ and using the measure of $E$, for some
+member $b$ of the net we obtain
+\begin{equation}\label{eq:sqtwistfixed}
+           \int_{-R}^R |M_x(u,d_xu+b)|^2\,du\gg1 .
+\end{equation}
+But writing $g=h-d_x\log$, the integral on the
+left is at most a constant times
+\[
+       x^{-2}\!\!\sum_{x\le n,m<ex}
+           r_i(n)r_i(m)\min(1,|g(n)-g(m)|^{-1})
+\]
+by expansion, interpreting the minimum as one
+at zero difference. For each fixed $D_0$ the
+pairs with $|g(n)-g(m)|\le D_0$ contribute $o(1)$
+by Theorem~\ref{thm:sqcofactorconcentration}
+applied in $n$, uniformly in $m$ and $d_x$.
+The remainder costs $O(1/D_0)$. This contradicts
+\eqref{eq:sqtwistfixed} and proves the theorem.
+\end{proof}

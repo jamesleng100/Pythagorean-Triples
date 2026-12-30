@@ -1,0 +1,272 @@
+% Simplification worker, 2026-12-30 08:14 UTC.
+\section{Changing the prime data on short intervals}
+\label{sec:sqrealvectoroscillation}
+
+We now allow arbitrary changes of the approximating
+profiles on a growing number of intervals, with no
+restrictions on the sizes of the coefficients. We
+will use both the angle and the radial variable in
+the cofactor model.
+
+\begin{theorem}\label{thm:sqrealvectoroscillation}
+The conclusion of Theorem~\ref{thm:sqrealvectorslopes}
+holds under the following variant of its hypothesis.
+For each fixed small $\alpha>0$ and each tested
+homomorphism $h_j$ take a partition of
+$[\alpha\log X,\log X]$ into $X^{o(1)}$ intervals.
+On each interval use a list of real polynomials of
+bounded degree and bounded cardinality. Apart from
+primes of total reciprocal sum $o(1)$ in
+$S_*\cap(X^\alpha,X]$, require $h_j(p)$ to be within
+bounded distance of a polynomial on the list for
+$\log p$, evaluated there. The three bounds on the
+degree, cardinality and distance need only be
+uniform at fixed $\alpha,j$. As before, the scales
+$X$ can be taken on a common unbounded sequence
+at fixed $\alpha$.
+\end{theorem}
+
+In fact, after fixing $W,P,\delta$ in the proof
+of Theorem~\ref{thm:sqrealvectorslopes}, it suffices
+to use one $\alpha<\delta$ and up to $X^\kappa$
+intervals at any fixed $\kappa<\delta/2$.
+For example one can assign a completely arbitrary
+bounded list of real values on short intervals
+\[
+                            [y,y+y^{1-\kappa'}]
+\]
+for $0<\kappa'<\kappa$, partitioning each prime
+range into successive such intervals, with a
+possibly shorter last interval. Indeed each
+dyadic range through $X$ costs $O(X^{\kappa'})$
+intervals. The assignments to the lists need have
+no regularity. The subpolynomial formulation avoids
+any dependence on the particular sector or fixed
+prime set.
+
+\subsection{A translated argument in the cofactor model}
+
+\begin{lemma}\label{lem:sqtwisttranslate}
+Let $h$ fail the square condition on $S_i$.
+Let $J\subset\mathbb R$ be a bounded interval and
+let $\Phi$ be real and piecewise polynomial on
+$J+[-1,0]$. Suppose the degree is bounded and both
+the number of pieces and the supremum of the
+absolute derivative on the interiors are at most
+$x^A$, for fixed $A$. The jumps are unrestricted.
+For any measurable $b:J\to\mathbb R$ and fixed $C$,
+\begin{equation}\label{eq:sqtwisttranslate}
+   \int_J\frac1x\sum_{x\le n<ex} r_i(n)
+       \mathbf1_{\{|h(n)+\Phi(v-\log(n/x))-b(v)|\le C\}}
+                                                      \,dv\to0 .
+\end{equation}
+The limit is uniform in all the choices above
+at fixed upper bound for the length of $J$ and
+fixed $A,C$.
+\end{lemma}
+
+\begin{proof}
+Majorize the indicator by a constant times a
+Gaussian in the expression tested, and use Fourier
+inversion. The tail of the frequency integral is
+uniformly small by the summatory estimate on $r_i$.
+For $u$ in a fixed bounded interval $I$ put
+\[
+     G_u(v)=\mathbf1_{J+[-1,0]}(v)e(u\Phi(v)),\qquad
+     H_u(v)=x^{-1}\!\!\sum_{x\le n<ex}
+              r_i(n)e(u h(n))G_u(v-\log(n/x)).
+\]
+It suffices to show $\int_I\|H_u\|_2\,du=o(1)$,
+by taking absolute values before integrating in
+$v$ and applying Cauchy--Schwarz on $J$.
+With the Fourier kernel $e(-t v)$,
+\[
+            |\widehat H_u(t)|=c_i(e-1)
+                           |\widehat G_u(t)|\,|M_x(u,t)|.
+\]
+The function $G_u$ has bounded $L^2$ norm and
+variation $O(1+x^A)$ uniformly on $I$, since
+each jump costs at most two. Thus the squared
+Fourier mass outside $|t|\le x^{2A+2}$ is $o(1)$
+by the bounded variation estimate $O((1+x^A)/|t|)$.
+There $M_x$ is bounded. On the remaining frequencies
+take the supremum of $|M_x(u,t)|$ in $t$ and use
+Plancherel for $G_u$. Plancherel for $H_u$ and
+Theorem~\ref{thm:sqcofactortwists} give the desired
+integrated bound.
+\end{proof}
+
+\subsection{Profiles with very large derivatives}
+
+Work on the fixed compact annular sector
+$\mathcal Y$ inside $0<n/m<1/4$ and put
+$a_1=a=s^2$, $a_2=2-a$, $a_3=-2$ as before.
+In coordinates $a$ and $r=\log Q_3(y)$ on
+$\mathcal Y$ we have
+\[
+       \log Q_i(y)=r+l_i(a),\qquad
+       (l_1,l_2,l_3)=(\tfrac12\log a,\tfrac12\log(2-a),0).
+\]
+These smooth coordinates have bounded Jacobians
+in both directions. For any fixed degree bound
+$d$ and any polynomials $P_i$ of degrees at most $d$
+consider
+\[
+               F(y)=\sum_i a_i(y)P_i(\log Q_i(y)).
+\]
+If a nonconstant coefficient of some $P_i$ exceeds
+$H\ge1$ in absolute value, then for fixed $C$
+and some $\epsilon>0$ depending on the sector and $d$,
+\begin{equation}\label{eq:sqtwistlarge}
+             |\{y\in\mathcal Y:|F(y)|\le C\}|
+                                         \ll_C H^{-\epsilon}.
+\end{equation}
+
+To verify the required linear independence, suppose
+$F=0$ identically. At the highest positive degree
+$k$, the coefficient of $r^k$ forces all three
+leading coefficients to be equal. Their common
+value $g$ contributes to the coefficient of $r^{k-1}$
+the function
+\[
+                   (kg/2)(a\log a+(2-a)\log(2-a)).
+\]
+All other terms in that coefficient are affine
+in $a$. The displayed function is not affine unless
+$g=0$, so no such $k$ is possible. At degree zero
+the only kernel is the common constant.
+
+Subtract $P_3(0)$ from all three polynomials and
+divide them by the largest absolute coefficient,
+at least $H$. This gives a compact family of
+normalized nonzero real analytic functions $F$.
+At every point of the sector some derivative in
+some unit direction, possibly of order zero,
+is nonzero. A finite cover of the product of the
+family and the sector by products of neighbourhoods
+and small disks gives fixed positive lower bounds
+on the respective derivatives there. The disks may
+be taken inside a connected open region of analyticity.
+A derivative of positive order $j$ bounded away
+from zero on an interval gives length
+$O((C/H)^{1/j})$ where the absolute function value
+is at most $C/H$. Indeed from a set of length $D$
+one can choose $j+1$ points with pairwise separation
+at least $D/(3j)$ and apply the divided difference
+formula for the $j$th derivative. An order-zero
+bound suffices by itself for large $H$. Integrating
+on parallel lines through each disk proves
+\eqref{eq:sqtwistlarge}.
+
+\subsection{The upper comparison and the radial integral}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sqrealvectoroscillation}]
+We prove \eqref{eq:sqslopesdiscard} for every
+tested $h$ failing the square condition on $S_*$.
+Start with primitive points and fixed $W,P,\delta$
+as in the proof of Theorem~\ref{thm:sqrealvectorslopes},
+and allow up to $X^\kappa$ intervals with
+$\kappa<\delta/2$. Let $L$ bound the approximation
+errors and $J_0$ the size of each list. Discard
+exceptional primes at cost $o(1)$ as there.
+For each slot $i$, index the polynomials on each
+interval from 1 to $J_0$, adding zeros to complete
+short lists. This defines $J_0$ piecewise polynomial
+functions $\Phi_i$ over the full interval of
+logarithms, which we can extend by zero. With
+a choice of one such function at each slot, write
+\[
+         u_i(y,d)=\log X-\log(e_i d)+\log Q_i(y).
+\]
+As in \eqref{eq:sqmonoevent}, actual success implies
+for some triple of the functions that
+\begin{equation}\label{eq:sqtwistmodel}
+          \left|\sum_i a_i(y)
+                  \big(h(e_i d_i)+\Phi_i(u_i(y,d_i))\big)\right|
+                                               \le B+4L .
+\end{equation}
+Here $y=z/N$. Take the regions empty for any
+$d_i>X$.
+
+For each triple of cofactors and functions the
+region in \eqref{eq:sqtwistmodel} meets every
+straight line in $O(X^\kappa)$ intervals. In
+fact each change of piece happens at a level of
+one of the quadratic polynomials $Q_i$ along the
+line, with constant restrictions causing no changes.
+On each interval between changes use
+\eqref{eq:sqcofactorzeros}, including separately
+the endpoints at changes. The argument following
+Theorem~\ref{thm:sqrealvectorpiecewise} therefore
+gives \eqref{eq:sqprimelattice} with the error
+multiplied by $O(X^\kappa)$, by the same variation
+estimates. The comparison \eqref{eq:sqslopescompare}
+still follows. Indeed its total normalized error is
+now $O_m(X^{\kappa+6\sigma-\delta/2+o(1)})$ and
+we take $\sigma$ sufficiently small. The main
+bound is unchanged.
+
+It remains to show the probability of
+\eqref{eq:sqtwistmodel} tends to zero in the
+independent model. First replace by zero any piece
+of any $\Phi_i$ on which the supremum of the
+absolute derivative exceeds $X^{A_0}$, where $A_0$
+is a large fixed constant. The cost for inputs
+using such a piece in a successful test is $o(1)$.
+Indeed fix the cofactors and any triple of pieces.
+For each $i$ translate the corresponding polynomial
+by $\log X-\log(e_i d_i)$ in its argument, and
+add $h(e_i d_i)$ to its value, obtaining $P_i$.
+All the translations have size $O(\log X)$.
+If a deleted piece was used, some nonconstant
+coefficient of some $P_i$ has size at least
+$X^{A_0/2}$ for large $X$, since the derivative
+on an interval of arguments of size $O(\log X)$
+is at most a fixed power of $1+\log X$ times
+the largest such coefficient. Now use
+\eqref{eq:sqtwistlarge} with $C=B+4L$.
+There are $O(X^{3\kappa})$ triples of pieces,
+so choosing $A_0\epsilon/2>3\kappa$ proves the
+cost bound uniformly in the cofactors.
+
+Take a slot $i$ where $h$ fails the square
+condition on $S_i$, as in
+Section~\ref{sec:sqrealvectorlocalslopes}. Fix the
+other two model cofactors and the angle $a$.
+At this angle the law $W(y)\,dy$ in coordinates
+$a,r$ has bounded density on a fixed rectangle.
+Use $x=e^k$ and restrict $\mathbf d_i=n$ to
+$[x,ex)$, with $0\le k\le\log X$.
+The remaining variable in the integration is
+\[
+             v=\log X-\log(e_i x)+r+l_i(a)
+\]
+on an interval of bounded length. Dividing by
+$a_i$, bounded away from zero, \eqref{eq:sqtwistmodel}
+forces
+\[
+             |h(n)+\Phi_i(v-\log(n/x))-b(v)|\le C'
+\]
+for a fixed bound $C'$ and a measurable centre
+independent of $n$. The weight at $n$ is at most
+$O_P(r_i(n)/(x\log X))$ by the model bound of
+Section~\ref{sec:sqrealvectorlocalslopes}.
+
+For any fixed $\xi>0$ and $x\ge X^\xi$, the
+piece count and derivative bound for $\Phi_i$
+are at most $x^A$ for a fixed $A$ depending on
+$\xi,\kappa,A_0$. Lemma~\ref{lem:sqtwisttranslate}
+gives probability $o(1/\log X)$ on this interval
+after integration, uniformly over its position
+and the other data. The total over smaller intervals
+is $O_P(\xi)+o(1)$ by the summatory bound on $r_i$.
+After summation let $\xi\to0$. This proves the
+model assertion, including the bounded choice
+of three list indices.
+
+Consequently \eqref{eq:sqslopesdiscard} holds
+on primitive inputs. The passage to arbitrary
+inputs and the simultaneous selection are those
+of Section~\ref{sec:sqrealvectorslopes}, proving
+the theorem.
+\end{proof}

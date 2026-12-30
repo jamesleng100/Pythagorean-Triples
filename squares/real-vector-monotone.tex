@@ -1,0 +1,272 @@
+\section{Arbitrary monotone choices on each interval of prime sizes}
+\label{sec:sqrealvectormonotone}
+
+The polynomial condition in the preceding section
+can in fact be replaced by monotonicity alone.
+The difficulty is that differences of monotone
+functions may have arbitrarily many crossings, so
+the geometric bound used there need no longer hold.
+We enlarge the event on a fixed fine grid, then
+use the ordering of nearby primes in the independent
+cofactor model.
+
+\begin{theorem}\label{thm:sqrealvectormonotone}
+The conclusion of Theorem~\ref{thm:sqrealvectorslopes}
+holds under the following variant of
+\eqref{eq:sqslopeslocal}. For each fixed small $\alpha$
+and each tested $h_j$, on each interval
+$[e^l,e^{l+1})$ one can choose a bounded number of
+monotone real functions of $\log p$ such that $h_j(p)$
+is within a bounded distance of at least one of them,
+apart from primes in $S_*\cap(X^\alpha,X]$ of total
+reciprocal sum $o(1)$. Both bounds are uniform in $X,l$
+at fixed $\alpha,j$. The functions, their orders of
+magnitude and the assignments of primes to functions
+are unrestricted. Increasing and decreasing choices
+may occur in the same list. The approximation is
+needed only on $S_*\cap(X^\alpha,X]$ and again a
+common unbounded sequence of $X$ suffices.
+\end{theorem}
+
+For example one may partition the primes in each
+interval into a bounded number of subsequences along
+each of which the assigned values are monotone up to
+bounded errors. Such data extend to monotone functions
+on the full interval by interpolation.
+
+\subsection{Enlargement on a fixed grid}
+
+As before take a single $h$ failing the square condition
+on $S_*$, hence failing it in some slot $i_0$ on $S_{i_0}$.
+We will prove \eqref{eq:sqslopesdiscard} for $h$.
+Use $e_i,d_i,p_i$ from Section~\ref{sec:sqrealvectorslopes}
+for primitive inputs and take $\alpha<\delta$. First
+discard the exceptional primes of the hypothesis at
+cost $o(1)$ by lattice packing. Let $\mathcal Y$ be
+a fixed closed annular sector containing the support
+of $W$, lying inside $0<n/m<1/4$. Write
+\[
+       u_i(y,d)=\log X+\log Q_i(y)-\log e_i-\log d,\qquad
+       a(y)=s(y)^2,\quad (a_1,a_2,a_3)=(a,2-a,-2).
+\]
+Then $\log p_i=u_i(y,d_i)$ at $y=z/N$.
+Write $\Phi_i$ for one of the available monotone
+functions on the unit interval containing the argument
+in slot $i$. With a fixed bound $B_1$ allowing for
+the approximation errors, the condition on actual
+inputs implies
+\begin{equation}\label{eq:sqmonoevent}
+          \left|\sum_i a_i(y)
+                 \big(h(e_i d_i)+\Phi_i(u_i(y,d_i))\big)
+          \right|\le B_1 .
+\end{equation}
+For every triple of cofactors $d_i\le X$, enlarge
+this event by allowing $y$ inside the test on the
+left to be replaced by any $y'\in\mathcal Y$ in
+the same grid cell as $y$, with the functions chosen
+at the new arguments. Use a fixed partition into
+squares of diameter at most $\epsilon$ and let
+$\mathcal R_\epsilon(d_1,d_2,d_3)$ be the union
+of the successful cells, empty if any $d_i>X$.
+For each fixed $\epsilon>0$ these regions satisfy
+the boundary condition of
+\eqref{eq:sqslopescompare}.
+
+Suppose the primitive bound \eqref{eq:sqslopesdiscard}
+fails along a sequence, with mass bounded below.
+Then for every fixed $\epsilon>0$ and all sufficiently
+large $X$ on this sequence,
+\begin{equation}\label{eq:sqmonomass}
+       \Pr\{y\in\mathcal R_\epsilon
+                       (\mathbf d_1,\mathbf d_2,\mathbf d_3)\}\ge b
+\end{equation}
+for some fixed $b>0$, where $y$ has density $W$ and
+is independent of the three model cofactors.
+Indeed the leading constant of
+\eqref{eq:sqslopescompare} is independent of the
+boundary bound, which enters only the remainder.
+
+\subsection{Multiplying cofactors by nearby primes}
+
+There is a convenient way to vary the cofactor closely
+in the model. Let $F_i$ be a finite list of primes
+in $S_i\setminus P$ with
+$H_i=\sum_{p\in F_i}1/p$ large. Draw an independent
+prime $q_i$ from $F_i$ with weights $1/(p H_i)$
+and draw $n_i$ with the law of $\mathbf d_i$. For
+$X$ beyond the list, $q_i n_i$ has density with
+respect to the law of $\mathbf d_i$ given at $d$ by
+\[
+       \frac1{H_i}\sum_{\substack{p\in F_i\\p\mid d}}
+                    2^{-\mathbf1_{\{v_p(d)=1\}}}.
+\]
+This follows by dividing the model masses at $d/p$
+and $d$. The density has mean one and variance
+$O(1/H_i)$ by independence of the prime exponents.
+We can therefore replace the three cofactors in
+\eqref{eq:sqmonomass} by independent $q_i n_i$ at
+a total variation cost less than $b/2$.
+
+We choose each list as a union over finitely many
+large integer $l$ of the primes of its support in
+$[e^l,e^{l+1})$. In addition to making $H_i$ large,
+we can make the largest atom of the conditional
+$q_i$ distribution in any such interval smaller
+than any prescribed $\zeta>0$. This follows by
+the prime number theorem in progressions. We
+specify the required $\zeta$ below.
+
+Fix $n=(n_1,n_2,n_3)$ and the three logarithmic
+intervals of the auxiliary primes. As $q,y'$ vary
+there are boundedly many possible choices of the
+three functions in \eqref{eq:sqmonoevent} for the
+arguments $u_i(y',q_i n_i)$. Indeed in each slot
+the range of arguments has length at most
+$1+\operatorname{osc}_{\mathcal Y}\log Q_i$.
+Use no choices where the argument is outside the
+available intervals. The resulting bound $J$ on
+the number of triples is independent of $n,X$,
+the lists of auxiliary primes and the grid.
+
+By averaging, for a set of $(n,\text{three intervals})$
+of probability at least $b/4$, the conditional
+probability of the enlarged event over $q,y$ is
+at least $b/4$. At each of these choices take one
+triple of functions for which this probability is
+at least $d=b/(4J)$, keeping the requirement that
+the functions be used on their own intervals.
+Fix $\zeta<d^2/32$ in the construction of the lists.
+This is possible since $d$ was independent of them.
+
+Let $\eta>0$ be the smallest separation of logarithms
+of distinct primes in any one of these fixed finite
+lists. Partition $\mathcal Y$ into finitely many
+patches on which each $\log Q_i$ has oscillation
+below $\eta/8$. At each patch of positive $W$-mass
+fix a point $y_0$ in it. We take $\epsilon$ sufficiently
+small that on the $\epsilon$-neighbourhood of such
+a patch inside $\mathcal Y$ the oscillation is below
+$\eta/4$. For the fixed $n$, intervals and functions
+above, some patch has conditional success probability
+at least $d$ over $q,y$. If $y_1,y_2$ are independent
+points in that patch with the normalized $W$ law,
+the expected probability in $q$ of success at both
+points is at least $d^2$ by Cauchy--Schwarz.
+There is a number $\tau>0$, independent of the
+choices of $n,X,\epsilon$, such that we can take
+two such points with
+\[
+           |a(y_1)-a(y_2)|\ge\tau
+\]
+and with a common successful set of $q$ of probability
+at least $d^2/2$. Indeed there are finitely many
+patches and in each positive-mass patch the law
+of $a$ is nonatomic. Choose $\tau$ making the
+probability of failure of separation below $d^2/4$.
+
+\subsection{Two ordered triples of primes}
+
+Order the possible primes in each slot by increasing
+or decreasing size so that
+\[
+             \operatorname{sgn}(a_i)\Phi_i(u_i(y,q_i n_i))
+\]
+is nondecreasing in this order at any fixed $y$.
+There are two common successful triples $q^-,q^+$
+strictly ordered in all three coordinates.
+To see this, represent each ordered finite probability
+space by consecutive intervals of its atom masses
+in $[0,1]$. A set of triples with no such ordered
+pair corresponds to a union of boxes in $[0,1]^3$
+with each line section parallel to $(1,1,1)$ having
+parameter diameter at most $\zeta$. Otherwise a
+difference larger than $\zeta$ in all three coordinates
+gives a strictly ordered pair. Integrate in the
+coordinates $(x_1,x_2-x_1,x_3-x_1)$ to get volume
+at most $4\zeta$, contrary to the common mass bound.
+
+For $r=1,2$ and each sign, choose actual points
+$y_r^\pm$ within $\epsilon$ of $y_r$ witnessing the
+successes in \eqref{eq:sqmonoevent} with
+$d_i=q_i^\pm n_i$. Use the quantities
+\[
+ \begin{aligned}
+    z_{i,r}^\pm&=h(n_i)+\Phi_i(u_i(y_r^\pm,q_i^\pm n_i)),\\
+    z_i^0&=h(n_i)+
+         \Phi_i\big(u_i(y_0,n_i)
+                         -(\log q_i^++\log q_i^-)/2\big).
+ \end{aligned}
+\]
+The argument in $z_i^0$ lies between the two
+arguments at each $r$. Indeed the logarithmic gap
+between the two primes is at least $\eta$ and
+the patch oscillation with enlargement is below
+$\eta/4$. In particular the middle argument belongs
+to the same unit interval as the other two. Thus
+$z_i^0$ lies between the two values at each $r$,
+and
+\[
+                  a_i(y_r)(z_{i,r}^+-z_{i,r}^-)\ge0 .
+\]
+
+Let $D$ be the maximum over $r,\pm,i,j$ of
+$|z_{i,r}^\pm-z_{j,r}^\pm|$. The factors $e_i$
+and the auxiliary primes have only finitely many
+values, so their $h$ terms can be included in a
+fixed bound $B_2\ge1$. Replacing $a_i(y_r^\pm)$
+by $a_i(y_r)$ in \eqref{eq:sqmonoevent} therefore
+gives
+\[
+                 \left|\sum_i a_i(y_r)z_{i,r}^\pm\right|
+                                              \le B_2+C\epsilon D ,
+\]
+since the coefficients sum to zero. Subtract the
+two inequalities in the sense of bounding the
+difference of the two sums. All terms in the
+difference have the same sign, so
+\[
+                  |z_{i,r}^\pm-z_i^0|
+                                      \ll B_2+\epsilon D
+\]
+by the lower bounds on $|a_i|$. It follows for
+$r=1,2$ that
+\[
+           |a(y_r)(z_1^0-z_2^0)+2(z_2^0-z_3^0)|
+                                      \ll B_2+\epsilon D .
+\]
+By separation of the two angular parameters all
+differences $z_i^0-z_j^0$ are $O_\tau(B_2+\epsilon D)$.
+Returning to $D$ gives $D\ll_\tau B_2+\epsilon D$
+with both terms allowed the same implied constant.
+Choose $\epsilon$ sufficiently small, after all the
+previous choices. We have obtained a fixed bound
+on every difference $|z_i^0-z_j^0|$.
+
+\subsection{Contradiction in one slot}
+
+This bound holds for some choices on a set of $n$
+of probability at least $b/4$. Only finitely many
+patches and auxiliary primes are possible, all fixed
+independently of $X$. For fixed choices of those,
+fix also the two $n_j$ outside slot $i_0$. In an
+interval $[e^k,e^{k+1})$ for $n_{i_0}$, the bounded
+difference between $z_{i_0}^0$ and one of the other
+middle values forces $h(n_{i_0})$ within a fixed
+distance of one of a bounded number of monotone
+functions of $\log n_{i_0}$. Indeed the possible
+middle arguments belong to boundedly many unit
+intervals and each $\Phi_{i_0}$ is monotone there.
+The possible centres supplied by the other middle
+value are also bounded in number. As in the proof
+of Theorem~\ref{thm:sqrealvectorlocalslopes}, use
+the upper bound $O_P(r_{i_0}(n)/(n\log X))$ on model
+probabilities and now Lemma~\ref{lem:sqcofactormonotone}.
+Sum over $0\le k\le\log X$, since successful $n_i$
+are at most $X$. The probability tends to zero,
+a contradiction.
+
+Thus \eqref{eq:sqslopesdiscard} holds on primitive
+points. The reduction by common coordinate factors
+and the simultaneous selection of inputs are exactly
+as in Section~\ref{sec:sqrealvectorslopes}. This
+proves Theorem~\ref{thm:sqrealvectormonotone}.

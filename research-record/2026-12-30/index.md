@@ -1,6 +1,6 @@
 # Files saved on 2026-12-30 UTC
 
-The 268 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
+The 280 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
 Each directory identifies the research role. The two retrospective notes concern the previous day.
 
 ## 02:00 UTC
@@ -275,7 +275,6 @@ Each directory identifies the research role. The two retrospective notes concern
 | 07:40:07 | [`verification/102-sigma-audit.md`](verification/102-sigma-audit.md) | 8771 |
 | 07:41:09 | [`simplification/squares-real-vector-endpoint.tex`](simplification/squares-real-vector-endpoint.tex) | 12044 |
 | 07:41:13 | [`verification/103-squares-density-audit.md`](verification/103-squares-density-audit.md) | 5542 |
-| 07:41:45 | [`simplification/README.md`](simplification/README.md) | 24997 |
 | 07:45:35 | [`simplification/squares-real-vector-windows.tex`](simplification/squares-real-vector-windows.tex) | 7084 |
 | 07:45:46 | [`lead/prime-bridge.tex`](lead/prime-bridge.tex) | 21778 |
 | 07:46:02 | [`verification/104-unit-bridge.tex`](verification/104-unit-bridge.tex) | 11081 |
@@ -305,4 +304,17 @@ Each directory identifies the research role. The two retrospective notes concern
 | 08:00:57 | [`simplification/squares-real-vector-piecewise.tex`](simplification/squares-real-vector-piecewise.tex) | 6452 |
 | 08:01:09 | [`lead/real-return.tex`](lead/real-return.tex) | 12827 |
 | 08:02:29 | [`verification/113-mixed-local.tex`](verification/113-mixed-local.tex) | 11778 |
+| 08:03:52 | [`verification/114-mixed-level.tex`](verification/114-mixed-level.tex) | 8714 |
+| 08:04:14 | [`simplification/squares-real-vector-monotone.tex`](simplification/squares-real-vector-monotone.tex) | 11143 |
+| 08:06:09 | [`simplification/README.md`](simplification/README.md) | 27234 |
+| 08:07:36 | [`lead/height-lattice.tex`](lead/height-lattice.tex) | 11628 |
+| 08:07:45 | [`verification/115-mixed-moving.tex`](verification/115-mixed-moving.tex) | 11725 |
+| 08:09:23 | [`verification/116-real-adelic-audit.md`](verification/116-real-adelic-audit.md) | 6189 |
+| 08:10:32 | [`lead/height-lift.tex`](lead/height-lift.tex) | 11964 |
+| 08:11:46 | [`verification/117-squares-large-primes-audit.md`](verification/117-squares-large-primes-audit.md) | 10899 |
+| 08:13:27 | [`simplification/squares-cofactor-twists.tex`](simplification/squares-cofactor-twists.tex) | 10507 |
+| 08:13:32 | [`lead/height-factors.tex`](lead/height-factors.tex) | 8919 |
+| 08:13:53 | [`lead/height-escape.tex`](lead/height-escape.tex) | 9884 |
+| 08:15:05 | [`simplification/squares-real-vector-oscillation.tex`](simplification/squares-real-vector-oscillation.tex) | 10702 |
+| 08:16:18 | [`verification/118-height-lattice-audit.md`](verification/118-height-lattice-audit.md) | 1632 |
 

@@ -1,0 +1,227 @@
+\section{From partial frequency control to cancellation at infinity}
+\label{sec:heightescape}
+
+The bounded errors left in \eqref{eq:heightlatticeform}
+may affect individual tests at the original frequency.
+We show that they cannot hide an escaping displacement.
+The proof first uses only frequencies divisible by large
+powers at the specified primes. A homogeneous law then
+recovers all the frequencies.
+
+For this section $Y$ may be nonergodic. Keep the finite
+nonempty $F$, heights $h_p$ there and exclusion of
+all prime heights outside $F$ on every positive invariant
+part. Assume the representation \eqref{eq:heightlatticeform}
+with the last assertion of Theorem~\ref{thm:heightlattice}
+on $\mathbb H$. Use the notation of
+Section~\ref{sec:realreturn}, taking all of $Y$ in place
+of $Y_a$. For each sample retain both the displacement
+and its solenoid image:
+\[
+   \widetilde\lambda_{s,t}=
+         \operatorname{law}_{\beta}
+             (T_su,T_tu,u,\Delta(u),\pi(\Delta(u)))
+        \quad\text{on }Y^3\times\mathbb A^\dagger\times L .
+\]
+Here laws mean pushforwards, allowing infinite measure.
+Use the compact topology with marginal bounds from
+Section~\ref{sec:sigmaadeles}. Write $(\mathbf u,y,z)$
+for these coordinates, $\lambda$ for the projection
+forgetting $z$, and use superscripts $0,\infty$ for
+restriction to $y\ne\infty$ and $y=\infty$ respectively.
+
+\begin{theorem}\label{thm:heightescape}
+Every measure $\widetilde\lambda$ in the closed convex
+hull of the indicated sample laws satisfies
+\begin{equation}\label{eq:heightescape}
+   \widetilde\lambda^0=(\mathbf u,y,\pi(y))_*\lambda^0,
+   \qquad
+   \widetilde\lambda^\infty=\lambda^\infty\otimes m_L .
+\end{equation}
+On $\lambda^0$ all coordinates of $y$ away from
+$F\cup\{\infty\}$ are determined by $\mathbf u$.
+In particular for every $r\in\mathbb Q^\times$ the
+functional
+\begin{equation}\label{eq:heightescapeJ}
+      J_{G,r}(\lambda)=\int\psi(ry)\prod_i G_i(u_i)\,d\lambda^0
+\end{equation}
+is continuous on the closed convex hull of the
+$\lambda_{s,t}$ for bounded $L^2$ profiles.
+\end{theorem}
+
+\begin{proof}
+On the finite part the first formula follows by testing
+with compact cutoffs in $y$. All measures in question
+are invariant under the simultaneous $T_q$ shifts of
+the states and the affine maps
+\[
+ (y,z)\longmapsto
+       (q^2 y+B_q(\mathbf u),q^2 z+\pi(B_q(\mathbf u))),
+ \qquad B_q(\mathbf u)=W_q(u_1)+W_q(u_2)-W_q(u_3).
+\]
+Here $y=\infty$ is fixed in its own coordinate.
+This follows at the samples by commutation and in the
+closure by the marginal bounds as in
+\eqref{eq:scalarescapeaction}. Thus on $\lambda^0$ two
+conditionally independent draws over the states have
+zero difference at every prime outside $F$, by the
+height argument of Theorem~\ref{thm:realreturn}.
+
+
+Fix $n\ge0$ and restrict the three profiles to finite
+measure supports on which every $h_p\ge-n$. Write $k$
+for the uniform exponent on $\mathbb H$. Let
+$v_p(r)\ge k+2n$ for all $p\in F$. Using
+\eqref{eq:heightlatticeform} we have on these supports,
+for each $a\in\mathbb H$,
+\[
+ \psi\big(r\Delta(S_a u)\big)=
+      \psi(ra^2\Delta(u))\,
+      \psi\big(r(C_a(u_1)+C_a(u_2)-C_a(u_3))\big).
+\]
+Indeed the two error terms are integral in the specified
+prime coordinates after multiplication by $r$, by the
+arrival-state bounds, and zero elsewhere. Proceed as in
+\eqref{eq:scalarescapesmooth}. The last factor tends to
+one locally in measure on the fixed supports, uniformly
+in the samples in the integrated estimate by the
+marginal bounds. The changes of the profiles cost
+arbitrarily little by strong continuity. Thus for these
+frequencies and tests,
+\[
+     \int e_r(z)\prod_i G_i(u_i)\,d\widetilde\lambda
+          =\int\psi(ry)\prod_i G_i(u_i)\,d\lambda^0 .
+\]
+In detail, approximate the left side on the samples by
+using $k_U(ry)$ in place of $e_r(z)$. Both of these
+tests are continuous as functionals of
+$\widetilde\lambda$, with $k_U(r\infty)=0$, so the
+uniform bound extends by convexity and closure. The
+pointwise limit of the smoothed functionals is the
+right side by dominated convergence. This proves the
+identity without an assumption on the behavior of
+$\pi$ at infinity.
+
+
+Subtract the finite-part identity and use product tests.
+On $\lambda^\infty$, for almost every triple of states
+meeting the height bounds, the conditional law of $z$
+projects to Haar on
+\[
+            L/\pi\big(\prod_{p\in F} p^{-k-2n}\mathbb Z_p\big)
+\]
+by Fourier uniqueness. Its conditional difference law
+therefore also projects to Haar. The projected image
+of $L_F$ is null by the same countable-real-coset
+calculation as in Section~\ref{sec:heightlattice}.
+Exhausting by $n$ shows that almost everywhere the
+difference kernel gives $L_F$ mass zero. This kernel
+is homogeneous by affine invariance, so the homogeneous
+law in Section~\ref{sec:heightlattice}, applied over
+the three states, forces it to be Haar on $L$.
+The Fourier coefficients of the difference are squared
+moduli, proving that the original conditional law is
+Haar. This proves \eqref{eq:heightescape}.
+
+Finally projection to $\lambda$ is a continuous bijection
+of the indicated compact convex hulls by
+\eqref{eq:heightescape}. It is therefore a homeomorphism.
+The integral in \eqref{eq:heightescapeJ} is integration
+against $e_r(z)$ in the unique lift, hence continuous,
+first on finite supports and then by the two-norm
+approximation.
+\end{proof}
+
+
+\subsection{Selecting representations on invariant pieces}
+
+We give the details for passing from ergodic systems to
+the counting space of an affine action. Disintegrate
+as in Section~\ref{sec:sigmajoining} with equivalent
+probability $\eta$ and invariant measures $\beta_z$,
+writing $z$ here for the component parameter. Work first
+on the part where the set of height primes on the
+components is a fixed finite nonempty $F$. This is a
+measurable condition by the median-normalized height
+selection in that section, applied separately to each
+prime. It supplies joint measurable versions of the
+$h_p$, which we take integer valued. Every prime outside
+$F$ is excluded on all positive invariant parts. Each
+fixed idele shift preserves the component and the
+formula $h_p\circ S_a=h_p+v_p(a_p)$ holds by
+disintegrating the shift. In particular all assertions
+used about $\mathbb H$ and the lattice hold globally
+there.
+
+Call a component admissible if it has the representation
+\eqref{eq:heightlatticeform}. This condition is measurable
+after completion. The admissible components can be
+partitioned into countably many invariant parts on
+each of which there is a single measurable representation
+satisfying the hypotheses of Theorem~\ref{thm:heightescape}.
+We justify both claims, including the uncountable shift
+parameter.
+
+On one ergodic component it suffices in
+\eqref{eq:heightlatticeform} to impose the last relation
+for Haar-almost every $a\in\mathbb H$ with one exponent
+$k_0$ and jointly measurable transfers. Indeed for a
+fixed $W$ the set of $a\in\mathbb H$ giving the relation
+with this exponent is a Borel subgroup by the argument
+at the end of Section~\ref{sec:heightlift}. A conull
+subgroup is the whole group. Moreover $\mathbb I=D\mathbb H$,
+and commutation gives exact transfers $C_q=W_q$ at
+rational times. Composing the identities therefore
+extends the relation to each idele since the fixed
+rational and its shift change the lattice bounds by
+at most a fixed power of $P$. Conversely, from any
+representation we can take the fixed exponent on
+$\mathbb H$ and joint versions of the Borel transfers
+by the same argument in Section~\ref{sec:heightlift}.
+
+For fixed $k_0$ encode $Y_0,W$ and jointly measurable
+$C_a(u)$ for $a\in\mathbb H$ by the first-index codes in
+Section~\ref{sec:sigmajoining}, using also product
+probabilities equivalent to Haar times the component
+probability for the data with extra arguments.
+The component relations just described give Borel
+conditions on these codes by integration of their
+joint representatives. Use the global $S_a$ in the
+tests. For almost every component it is the correct
+shift for almost every $a$, by fixed-shift disintegration
+and Fubini. One way to see measurability in this last
+statement is to test the spectral formula against a
+countable family of bounded simple functions of finite
+support on almost every component, first with spectral
+polynomials and then by bounded Borel functional
+calculus in the character and $a$.
+
+The solution relation therefore has measurable projection
+for the completed component law and admits a measurable
+choice there by the
+\href{https://pi.math.cornell.edu/~justin/Limited2Cornell/DST_lecture_notes.pdf\#page=47}{Jankov--von Neumann
+uniformization theorem, Theorem 49}. Use Borel versions
+modulo null sets and the first successful $k_0$.
+On each such part the joint data give the identity for
+almost every $a\in\mathbb H$ globally. The subgroup
+argument works again with this fixed exponent, and
+composition with rational times works on the entire
+part. Thus the relations hold for every fixed idele,
+and the continuous transfer-class argument of
+Section~\ref{sec:heightlift} gives the required choice
+near one. This proves the assertions.
+
+
+On the remaining components every test cancels in scalar
+mean square by Theorem~\ref{thm:heightlattice}.
+This holds on their union by the integrable majorant for
+component tests in Section~\ref{sec:sigmajoining}. On
+each selected part the joint limit and individual test
+formulas of Theorem~\ref{thm:realreturn} hold with the
+chosen corrections, by \eqref{eq:heightescapeJ}.
+In particular the choice of a representation does not
+change the individual vanishing criterion. In using a
+countable partition, a partner can be restricted to a
+single part, since the three states have the same
+membership in each invariant set. Conversely the discarded
+tail has arbitrarily small effect by the two-norm bound.
