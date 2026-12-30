@@ -1,0 +1,122 @@
+% 2026-12-30. From mean perfect to pointwise rigidity.
+\section{Rigidity from mean correlation}
+\label{sec:hmaverage}
+
+There is also a consequence of near equality in the mean.
+Use the \emph{whole} square $[N]^2$ here. Let
+\[
+  D_N(\alpha)=\E_{m,n\le N}
+        \left(1-\left|\int \exp(2\pi i
+             \alpha_{m/n}(y)(v(m/n)))\,d\beta(y)\right|^2\right).
+\]
+The following bound involves no limit on either side.
+
+\begin{theorem}\label{thm:hmaverage}
+For each fixed $h\in D$ there exists a finite constant $C_h$
+such that for all sufficiently large $N$ and every cocycle,
+\begin{equation}\label{eq:hmavg}
+   1-\left|\int\exp(2\pi i\alpha_h(y)(1))\,d\beta(y)\right|^2
+                           \le C_h D_N(\alpha).
+\end{equation}
+Consequently if $\liminf_N D_N(\alpha)=0$, then
+$\alpha_d(y)(1)$ is deterministic for every $d$ and
+$\alpha$ is a homomorphism plus a $\widehat\Z$-valued cocycle.
+If $\liminf_N D_N(q\alpha)=0$ for every positive rational
+$q$, the cocycle itself is a homomorphism. The subsequences
+may depend on $q$.
+\end{theorem}
+
+\begin{proof}
+Let $C_d=\alpha_d(y)-\alpha_d(y')$ as in the previous proof,
+and write $e(t)=\exp(2\pi i t)$. The mean squared error
+$|e(C_{m/n}(v(m/n)))-1|^2$ on the square of the system
+and the integer square is $2D_N(\alpha)$.
+
+We explain a finite identity. Use two variables $x,y_0$,
+and a finite list of rational linear forms positive near a
+point with positive coordinates of irrational ratio. The
+list is chosen below independently of $N$. On a small
+open rectangle there, take the variables to be positive
+integer lattice points in a dilate by $\kappa N$ of the
+rectangle. Use uniform measure on these points. For small
+enough fixed $\kappa>0$ the forms, multiplied by a single
+positive integer clearing all denominators, take values in
+$[N]$. Denote by $X_L=C_{L(x,y_0)}$ the character at a form
+and let $a_L=X_L(1)$. Write $A\simeq B$ for circle variables
+when $\|e(A-B)-1\|_2\ll D_N(\alpha)^{1/2}$ on this joint
+space, with constants depending only on the finite choices.
+This relation is preserved by addition and integer multiples.
+
+For independent forms $L,R$ on the list,
+\begin{equation}\label{eq:hmcross}
+       (X_L-X_R)\left(\frac{L-R}{L+R}\right)\simeq0.
+\end{equation}
+Indeed $X_L-X_R=C_{L/R}\circ(S_R\times S_R)$ pointwise
+in the integer parameters. After denominator clearing the
+map to the pair of integers is injective and the rectangle
+contains $\gg N^2$ lattice points.
+
+
+Take independent forms $L,\Delta$. Let
+$L_k=L+k\Delta$ and $R_c=-L+c\Delta$ for integers $k,c$.
+Whenever the four indicated forms are positive at the chosen
+point, use \eqref{eq:hmcross} on the rectangle with rows
+$k,l$ and columns $c,d$. The edge $(k,c)$ multiplied by
+$k+c$ is
+\[
+           (X_{L_k}-X_{R_c})(2L/\Delta+k-c)\simeq0.
+\]
+The multiplier is nonzero by positivity. Its use removes the
+varying denominator. The alternating sum on the four edges
+gives
+\begin{equation}\label{eq:hmrect}
+      (d-c)(a_{L_k}-a_{L_l})+
+                 (l-k)(a_{R_c}-a_{R_d})\simeq0.
+\end{equation}
+In particular, for any independent positive forms $A,B$,
+\begin{equation}\label{eq:hmmid}
+                 a_A+a_B\simeq2a_{(A+B)/2}.
+\end{equation}
+Use $L=A$, $\Delta=(B-A)/2$, $d=c+1$ and compare adjacent
+rows $(1,0),(2,1)$ in \eqref{eq:hmrect}. Choose $c$ large
+with the appropriate sign for the two column forms to be
+positive. This is possible since $\Delta$ is nonzero at
+the chosen point.
+
+Next let $L,L+\Delta$ be independent and positive. Use
+$k=1,l=0,d=c+1$ with both column forms positive as before.
+We get
+\[
+             a_{L+\Delta}-a_L+
+                 a_{R_{c+1}}-a_{R_c}\simeq0.
+\]
+But $(L+\Delta)+R_c=L+R_{c+1}$, so the two increments
+are equal up to $\simeq$ by \eqref{eq:hmmid} on both
+pairs. Thus $2(a_A-a_B)\simeq0$ for all independent
+positive forms $A,B$. Finally
+\[
+      a_A-a_B\simeq 2(a_{(A+B)/2}-a_B)\simeq0
+\]
+by \eqref{eq:hmmid} again. This step avoids any division
+of an approximate circle identity.
+
+Apply the result to the two pairs $(h x,y_0)$ and $(x,y_0)$.
+Only finitely many auxiliary forms were used and all are
+positive on a sufficiently small common rectangle. Hence
+$a_{h x}-a_x\simeq0$. The left side has the law of $C_h(1)$,
+which proves \eqref{eq:hmavg} after squaring and averaging.
+The homomorphism lift is as in Theorem~\ref{thm:hmrigid}.
+For the final assertion use the bound with $q\alpha$
+and note that the positive rationals determine a character.
+\end{proof}
+
+For $\alpha_d=\xi\circ S_d-\xi$, the first conclusion says
+that $e(\xi(y)(1))$ is a multiplicative eigenfunction.
+The last conclusion applies when the tests are available on
+the whole dilation orbit of an additive eigenfunction. Indeed
+the translated eigencharacters are $q\,\xi\circ S_q$ and the
+extra composition by $S_q$ preserves each tested integral.
+This argument still needs correlations tending to modulus
+one. It does not give a classification for correlations
+merely bounded away from zero.
+

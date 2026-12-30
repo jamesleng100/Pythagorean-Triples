@@ -1,0 +1,205 @@
+% Simplification worker, 2026-12-30 12:04 UTC.
+% Follows squares-horizontal-scales and squares-horizontal-eigen.
+\section{Real components of the moving characters}
+\label{sec:hmreal}
+
+Here is an extension of Theorem~\ref{thm:hme} with cancellation
+even against arbitrary weights in the three forms. In particular
+a homomorphism to real additive characters with bounded prime
+coefficients is allowed, with no assumption of finite variance.
+
+For $A:D\to\R$ additive on products, suppose that for some
+$C<\infty$ we have $|A(p)|\ll p^C$ and
+\begin{equation}\label{eq:hmrtop}
+ \lim_{\eta\downarrow0}\limsup_{X\to\infty}
+   \sum_{\sqrt X<p\le X}\frac{\min(1,\eta|A(p)|)}p=0 .
+\end{equation}
+Call the variance sum $\sum_p\min(1,A(p)^2)/p$.
+
+\begin{proposition}\label{prop:hmreal}
+If the variance sum is finite then $A(m/n)\to0$ in successive
+probability. Otherwise, writing $e(t)=\exp(2\pi i t)$, one has
+\begin{equation}\label{eq:hmrcancel}
+ \lim_{j\to\infty}\limsup_{N\to\infty}
+ \sup_{f,g,h,\alpha}\left|
+   \E_{m,n\in I_{N,j}}
+   f(m)g(n)h(m+n)e\big(\alpha_{m+n}m+u A(m/n)\big)
+                                  \right|=0 .
+\end{equation}
+Here $f,g,h$ are arbitrary complex weights of modulus at most one
+and $\alpha$ is an arbitrary real sequence.
+\end{proposition}
+
+\subsection*{A comparison for small prime factors}
+
+We give the elementary form of the sieve comparison used below.
+Consider a fixed list of integral linear forms $L_i$ in a fixed
+number of variables with no two proportional, on boxes of
+diameter $O(N)$ and side lengths $\ge N^{1/2}$, each variable
+in a fixed residue class modulo $j!$. Assume $j$ is larger than
+all primes at which a form vanishes identically or two are
+proportional. For fixed sufficiently small $\delta>0$, let
+$Y=N^\delta$. The law of all events
+\[
+           p\mid L_i\qquad(j<p\le Y)
+\]
+on the uniform box differs in total variation by at most
+$\epsilon(\delta)+o_j(1)$ from the law obtained by taking
+the variables uniform modulo $p$ independently over $p$.
+Here $\epsilon(\delta)\to0$ and $o_j(1)$ tends to zero with
+$N$ for fixed $j,\delta$, uniformly over the boxes.
+
+Indeed at each prime the probability $g_p$ of any hit in the
+independent model is at most $k/p$ for $k$ forms. The product
+$d$ of primes with hits exceeds $N^{1/20}$ with probability
+$O(\delta)+o_j(1)$ in either model, by the expectation of
+$\log d$ and $\sum_{p\le Y}\log p/p\ll\log Y$. We used that
+any residue event of modulus $q$ coprime to $j!$ with
+$q\le N^{1/5}$ costs its uniform probability times
+$1+O_j(q/N^{1/2})$ by counting each coordinate.
+Fix any pattern with $d\le N^{1/20}$ and impose exactly the
+specified hits and misses at these primes. At the remaining
+primes split the absence conditions into blocks
+$Y^{2^{-l-1}}<p\le Y^{2^{-l}}$, $l\ge0$.
+Each has $\sum g_p\ll_k1$.
+
+Majorize the no-hit indicator in block $l$ by
+$\sum_{r=0}^{R+2l}(-1)^r\binom{M_l}r$, where $M_l$ counts
+primes hit in that block and $R$ is an even integer of order
+$\delta^{-1/2}$. These are nonnegative by inclusion-exclusion.
+In the independent model this changes the block expectation
+by at most $C_k^{R+2l+1}/(R+2l+1)!$ by the next truncation.
+True no-hit probabilities in individual blocks are bounded
+below, enlarging the lower bound on $j$ if needed. Hence the
+product of upper bounds differs from the desired independent
+probability by a relative $o_{\delta\downarrow0}(1)$.
+In the expansion every modulus is at most
+\[
+       N^{1/20}Y^{\sum_{l\ge0} (R+2l)2^{-l}} \le N^{1/5}.
+\]
+The sum of absolute expectations is at most the specified
+$d$-pattern probability times $\prod_{p\le Y,\ p>j}(1+g_p)$.
+The ratio of this product to the no-hit product is at most
+a fixed power of $\log N$, by partial summation.
+Thus the residue-counting errors give $o_j(1)$ in relative
+terms. This upper bound on every small pattern and the large
+$d$ discard prove the comparison.
+
+\begin{proof}[Proof of Proposition~\ref{prop:hmreal}]
+In the finite case discard primes with $|A(p)|>1$, whose
+reciprocal sum is finite. They occur with vanishing successive
+probability by the grid conditions and the bound
+$1/p+O_j(1/N)$ for $p>j$. The remaining bounded coefficients
+give the same centring calculation as \eqref{eq:hmsccentre}
+for both integers. The centres cancel.
+
+Assume infinite variance sum. Fix small $\delta$ and replace
+$A(l)$ for $l=m,n$ by
+\[
+               A_0(l)=\sum_{j<p\le Y,\ p\mid l} A(p).
+\]
+The error in \eqref{eq:hmrcancel} tends to zero successively
+for fixed $\delta$. Indeed prime squares beyond $j$ cost
+$O(\sum_{p>j}p^{-2})+o_j(1)$ by residue counting.
+For $p>Y$ use $|u|\le1/j$ and sum
+$O(\min(1,|A(p)|/j))$ on prime hits. As $\#\{p\le2N\}=o(N)$,
+the mean cost tends to zero by \eqref{eq:hmrtop}, using
+a bounded number depending on $\delta$ of its ranges.
+
+Take two multiplicative differences along $(1,-1)$, one
+along $(1,0)$ and one along $(0,1)$, with shifts
+$h_1,h_2,h_3,h_4$ respectively. A difference multiplies the
+shifted array by the complex conjugate of the original.
+By Cauchy--Schwarz on the parallel lines, a factor constant
+on those lines can be omitted at each step. More explicitly,
+if $M=|I_{N,j}|$, the number of lines is at most $2M$.
+Squaring the line sums introduces an offset in $j!\Z$ with
+$|h_i|\le j!M$. Use Cauchy--Schwarz also in all previous
+offsets, with all previous domain restrictions retained.
+Consequently the sixteenth power of the original absolute
+mean is bounded by an absolute constant times the modulus
+of the resulting sum divided by $M^6$. The first two steps
+remove $h(m+n)e(\alpha_{m+n}m)$, since after one difference
+its phase depends only on the sum and the shift. The last
+two remove the copies of $g(n)$ and $f(m)$.
+
+The remaining phase in units of turns is
+\begin{equation}\label{eq:hmrlinear}
+               \sum_L c_L(\mathbf x) A_0(L),
+         \qquad \mathbf x=(m,n,h_1,h_2,h_3,h_4)/N ,
+\end{equation}
+on the domain where all shifted pairs belong to the grid.
+Here $L$ ranges over the distinct forms
+$m+\epsilon_1h_1+\epsilon_2h_2+\epsilon_3h_3$ and
+$n-\epsilon_1h_1-\epsilon_2h_2+\epsilon_4h_4$ with binary
+indices. They are pairwise nonproportional. The coefficients
+are smooth rational functions with bounded derivatives on
+this domain. In particular the coefficient of $A_0(m)$ is
+\[
+ \frac{m-n}{m+n}-\frac{m-n-h_4}{m+n+h_4}
+               =\frac{2m h_4}{(m+n)(m+n+h_4)} .
+\]
+It has a density under normalized Lebesgue measure on the
+scaled polytope by strict monotonicity in $h_4$.
+
+Use boxes of side between $N^{1/2}$ and $2N^{1/2}$, discarding
+those meeting the boundary at cost $o_j(1)$ after normalization.
+The coefficients can be frozen on each box since
+$|A_0(L)|\ll N^{C\delta}\log N$ and $\delta$ can be chosen
+arbitrarily small. Apply the comparison on each box, with
+residues one for $m,n$ and zero for shifts. Then unfreeze
+the coefficients in the independent expectation, using there
+the crude bound $O(N^{(C+1)\delta})$. We may integrate this
+expectation over the scaled real polytope instead of summing,
+by the same variation estimates. The polytope volume divided
+by $(|I_{N,j}|j!/N)^6$ is bounded by an absolute constant in
+the limit for every $j$.
+
+At each sufficiently large prime the probability of no hit
+is at least $1/2$ and the probability of hitting only $m$
+is at least $1/(2p)$ by pairwise independence. Comparing these
+two events in the squared Fourier modulus shows that the
+independent expectation in \eqref{eq:hmrlinear} has modulus at
+most
+\[
+          \exp\left(-c\sum_{j<p\le Y}
+               \|c_m(\mathbf x)A(p)\|_{\mathbb T}^2/p\right)
+\]
+for an absolute $c>0$. The series with argument $s A(p)$
+diverges for Lebesgue-almost every real $s$. Otherwise on
+a bounded set of positive measure the series would be bounded.
+Over that set the integral of $\|s t\|_{\mathbb T}^2$ is
+$\gg\min(1,t^2)$, by the elementary bound near zero, continuity
+away from zero and the Riemann--Lebesgue lemma at infinity.
+This contradicts the infinite variance sum. Thus dominated
+convergence gives zero for the displayed bound integrated over
+each fixed polytope. The upper bound for the sixteenth power
+is now $O(\epsilon(\delta))$ in successive limits. Letting
+$\delta\downarrow0$ proves the assertion.
+\end{proof}
+
+\begin{corollary}\label{cor:hmr}
+Theorem~\ref{thm:hme} still holds on adding to each right side
+in \eqref{eq:hmediff} a term $u A_i(m/n)$ modulo one, where
+$A_i$ is the sum of a real multiple of $\log$ and a real
+additive function satisfying the hypotheses of
+Proposition~\ref{prop:hmreal}. In particular in
+Corollary~\ref{cor:hmejoint} one can also add to $\Gamma(d)(q)$
+a vector $qA(d)$ of this kind, including several such actions
+simultaneously.
+\end{corollary}
+\begin{proof}
+The logarithmic contribution tends to zero uniformly on
+the grids. The remaining hypotheses are stable under finite
+linear combinations. Test each finite vector of the new
+$G$ in Lemma~\ref{lem:hmsc} by a Fourier character, and apply
+Proposition~\ref{prop:hmreal} to its real combination.
+In the infinite case the coefficient vanishes, also with
+each additive test of $\xi(2u)$, since that test has a linear
+phase in $m$ at fixed $m+n$. In the finite case the real
+term vanishes in probability. Thus one further intersects
+the old annihilator with the subgroup of tests whose real
+combination has finite variance sum. All errors in successive
+limits can again be included in the scale selection. The
+conditional Haar argument is unchanged.
+\end{proof}

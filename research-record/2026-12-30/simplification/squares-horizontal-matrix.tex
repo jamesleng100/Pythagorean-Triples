@@ -1,0 +1,196 @@
+% Simplification worker, 2026-12-30 12:07 UTC.
+% Follows squares-horizontal-real.tex.
+\section{Interaction between different primes}
+\label{sec:hmx}
+
+Every homomorphism $\Gamma:D\to\widehat\Q$ can be written
+\[
+ \Gamma(d)(q)=q A(d)+
+   \sum_p\left\{q\sum_\ell b_{p\ell}v_\ell(d)\right\}_p
+                               \quad\bmod1
+\]
+with $A$ real additive and bounded at primes, $b_{p\ell}\in\Z_p$.
+Indeed use the principal real coordinate and integral local
+coordinates on each prime generator, then extend additively.
+One may first subtract any terms of the local type in
+Corollary~\ref{cor:hmejoint}. This freedom matters since the
+matrix after a change of real representatives may be very
+different.
+
+For this section use
+\[
+ U_b(m,n)=\sum_p\left\{u\sum_\ell
+                     b_{p\ell}v_\ell(m/n)\right\}_p\quad\bmod1 .
+\]
+Make a bipartite graph $E$ on two copies of the primes, with
+edge $(p,\ell)$ when $p\ne\ell$ and $b_{p\ell}\notin p\Z_p$.
+For a finite edge set $F$ let $M(F)$ be the maximum of
+$\sum_{p,\ell}w_{p\ell}$ for nonnegative weights supported
+there satisfying
+\begin{equation}\label{eq:hmxcaps}
+   w_{p\ell}\le1/(p\ell),\qquad
+   \sum_\ell w_{p\ell}\le1/p,\qquad
+   \sum_p w_{p\ell}\le1/\ell .
+\end{equation}
+Use the supremum over finite subgraphs for infinite graphs.
+Assume, after deleting vertices of finite reciprocal sum,
+\begin{equation}\label{eq:hmxtop}
+       M\{(p,\ell)\in E:\sqrt X<\max(p,\ell)\le X\}
+                                           \longrightarrow 0 .
+\end{equation}
+This allows $M(E)=\infty$.
+
+\begin{theorem}\label{thm:hmx}
+If $M(E)<\infty$, then $U_b\to0$ in successive probability.
+If $M(E)=\infty$ and \eqref{eq:hmxtop} holds, the cancellation
+in \eqref{eq:hmrcancel} holds after adding $U_b$ to its phase,
+now with either finite or infinite variance sum for the real
+component $A$ satisfying \eqref{eq:hmrtop} and the polynomial
+bound.
+\end{theorem}
+
+\begin{proof}
+By the elementary flow and cut theorem $M(F)$ is the minimum
+of
+\[
+      \sum_{p\in P_0}1/p+\sum_{\ell\in L_0}1/\ell+
+          \sum_{\substack{(p,\ell)\in F\\
+                          p\notin P_0,\ \ell\notin L_0}}1/(p\ell).
+\]
+Indeed use the three capacities from \eqref{eq:hmxcaps} on
+the row-to-column, source-to-row and column-to-sink arcs.
+For a finite total bound on an infinite graph use a diagonal
+limit of minimizing cuts and Fatou's lemma.
+
+Discard common prime factors of $m,n$ and repeated factors
+of $m,n,m+n$ above $j$, at vanishing successive cost as before.
+The only contributions now come from edges with $p\mid m+n$
+and $\ell\mid mn$, both above $j$. At $2$ the argument is
+integral for sufficiently large $j$. The vertices occur with
+probabilities bounded by $1/p+O_j(1/N)$ or $2/\ell+O_j(1/N)$.
+For each edge the probability is at most $C_j/(p\ell)$ by
+counting multiples in the two independent coordinates
+$m+n,m$ or $m+n,n$ on their residue progressions, with both
+primes $\ll N$. The limiting upper bound at fixed primes is
+$2/(p\ell)$ by residue counting. Hence finite reciprocal vertex
+sets may be removed, and the finite $M(E)$ case follows by
+the cut and dominated convergence. Such removals change
+$M(E)$ by at most a finite amount.
+
+In the infinite case, fix $\delta$ as in the preceding section
+and $Y=N^\delta$. We may keep only edges with both endpoints
+at most $Y$, at cost $o_j(1)$ for fixed $\delta$. In fact the
+discarded graph through $4N$ is covered by a bounded number
+depending on $\delta$ of the ranges in \eqref{eq:hmxtop}.
+Apply the cut on each with the uniform $C_j$ bounds.
+Reduce the real term to its truncated version as before.
+
+Use the same four differences and the small-prime comparison
+of Proposition~\ref{prop:hmreal}. With binary indices write
+\[
+ \begin{split}
+  M_{ika}&=m+i h_1+k h_2+a h_3,\qquad
+  N_{ikb}=n-i h_1-k h_2+b h_4,\\
+  S_{ab}&=M_{ika}+N_{ikb}.
+ \end{split}
+\]
+Use all sixteen numerator forms $M,N$ and the four $S$.
+For each hit prime record also the full residue of the six
+variables modulo its square. The comparison remains valid:
+for the specified hit pattern use modulus $d^2\le N^{1/10}$
+in place of $d$, still within the stated modulus bound after
+multiplying by the truncation moduli for small $\delta$.
+
+Up to $O(\sum_{p>j}p^{-2})$ in total variation one may use the
+following independent law at each $j<p\le Y$. Choose any one
+of the twenty forms with probability $1/p$ each, and otherwise
+no hit. For a chosen form draw residues uniformly subject to
+that divisibility, and for $S$ require its valuation to be
+one. Indeed two different forms are independent modulo $p$
+at large primes, and the square cases have the same summable
+cost. At numerator primes the labels of the selected forms
+are all we need. In particular the frozen real part of the
+phase depends only on these labels.
+
+Suppose $p$ is assigned to $S_{ab}$. Put in $\mathbb F_p$
+\[
+ C_{ik}=\sum_\ell b_{p\ell}
+        (\one_{\{\ell\to M_{ika}\}}-\one_{\{\ell\to N_{ikb}\}}).
+\]
+The sum in the exponent at $p$ in units of $1/p$ is
+\[
+          \frac{2(-1)^{a+b}}{S_{ab}/p}
+                  \sum_{i,k}(-1)^{i+k} M_{ika} C_{ik}.
+\]
+This follows from $M-N\equiv2M\bmod p$ on the chosen line.
+The denominator digit is an independent uniform unit, and
+$m,h_1,h_2,h_3$ are freely uniform modulo $p$.
+Integrating these residues gives zero unless all four $C_{ik}$
+are equal. Indeed the coefficients at $h_1,h_2$ and $m$ must
+vanish. Thus the independent expectation has absolute value
+at most the probability of these equalities at every selected
+denominator prime, regardless of the real coefficients.
+
+\subsection*{The random subgraph}
+Expose just the primes selected for a denominator and those
+selected for a numerator, together with the denominator labels.
+Edges between these two classes form a random subgraph.
+With probability tending to one its maximum matching size
+exceeds any fixed bound as $N\to\infty$ for each sufficiently
+large fixed $j$. To verify this choose weights in
+\eqref{eq:hmxcaps} on the primes in $(j,Y]$ with sum
+$R\to\infty$. Give each selected edge weight $p\ell w_{p\ell}$.
+The total selected weight $Z$ has mean $64R$. Moreover
+\[
+      \operatorname{Var} Z\ll R,\qquad
+                \E\sum_v D_v^2\ll R,
+\]
+where $D_v$ is the selected weighted degree of vertex $v$.
+Indeed the diagonal terms cost $O(R)$ as each weight is
+at most one. Edges sharing a row $p$ cost in total at most
+$C\sum_p p(\sum_\ell w_{p\ell})^2\ll R$, and similarly at
+columns. Other edges are independent or mutually exclusive
+when one prime occurs in both roles. The endpoints of any
+maximal matching cover every selected edge. Thus a bounded
+matching size would give $Z^2\ll\sum_v D_v^2$, of probability
+tending to zero by the displayed estimates.
+
+The numerator labels remain independent uniform on sixteen
+choices. If a selected row has $t$ neighbours, the difference
+$C_{00}-C_{01}$ there is a sum of $t$ independent variables
+taking values $0,b_{p\ell},-b_{p\ell}$ with probabilities
+$3/4,1/8,1/8$ respectively. Its probability of zero is at most
+\[
+  \frac1p\sum_{r\bmod p}
+      \left(\frac34+\frac14\cos(2\pi r/p)\right)^t
+                   \ll t^{-1/2}+p^{-1}.
+\]
+Use Fourier inversion and H\"older, since the nonzero
+$b_{p\ell}$ permute the frequencies, then the elementary
+Gaussian bound near zero. Thus a row with at least $L$ neighbours
+gives an upper bound $O(L^{-1/2}+1/j)$.
+
+Otherwise a matching of size $R'$ has an induced submatching
+of size at least $R'/(2L+1)$. Indeed put a conflict between
+two matched edges if there is a cross-edge. Each induced
+conflict graph has average degree at most $2L$, by counting
+outward from its rows, so greedily remove a smallest-degree
+vertex and its neighbours. Condition on all numerator labels
+except those in the induced submatching. In the corresponding
+rows the tests $C_{00}=C_{01}$ are now independent, each
+of probability at most $3/4$ by the one remaining label.
+Their simultaneous probability tends to zero at fixed $L,j$.
+Taking successive limits, then $L$ large and $\delta$ small,
+proves the theorem.
+\end{proof}
+
+Consequently Corollary~\ref{cor:hmr} also permits terms $U_b$
+in the displacements when the union of their graphs for any
+finite list satisfies \eqref{eq:hmxtop}. For any one Fourier
+combination the graph can only shrink. The combinations of
+finite graph capacity form a subgroup by subadditivity over
+unions, so one intersects the previous annihilator with this
+subgroup as well. In the explicit system of
+Corollary~\ref{cor:hmejoint}, multiplication of $u$ by a fixed
+rational is harmless after discarding its finitely many
+denominator primes, where $u$ tends to zero locally.

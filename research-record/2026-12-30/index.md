@@ -1,6 +1,6 @@
 # Files saved on 2026-12-30 UTC
 
-The 467 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
+The 476 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
 Each directory identifies the research role. The two retrospective notes concern the previous day.
 
 ## 02:00 UTC
@@ -501,7 +501,6 @@ Each directory identifies the research role. The two retrospective notes concern
 | 11:27:01 | [`verification/172-affine-four-review.md`](verification/172-affine-four-review.md) | 3289 |
 | 11:27:27 | [`lead/rp-app.tex`](lead/rp-app.tex) | 4326 |
 | 11:28:19 | [`simplification/squares-pole-short-module.tex`](simplification/squares-pole-short-module.tex) | 6845 |
-| 11:28:56 | [`simplification/README.md`](simplification/README.md) | 41609 |
 | 11:28:56 | [`simplification/squares-pole-short-radicals.tex`](simplification/squares-pole-short-radicals.tex) | 3779 |
 | 11:30:44 | [`simplification/squares-pole-short-local.tex`](simplification/squares-pole-short-local.tex) | 10428 |
 | 11:31:52 | [`simplification/squares-pole-short-centres.tex`](simplification/squares-pole-short-centres.tex) | 8843 |
@@ -518,5 +517,20 @@ Each directory identifies the research role. The two retrospective notes concern
 | 11:55:07 | [`lead/hm-first.tex`](lead/hm-first.tex) | 4086 |
 | 11:56:18 | [`simplification/squares-horizontal-scales.tex`](simplification/squares-horizontal-scales.tex) | 5714 |
 | 11:57:11 | [`simplification/squares-horizontal-eigen.tex`](simplification/squares-horizontal-eigen.tex) | 6898 |
-| 11:59:11 | [`lead/hm-intro.tex`](lead/hm-intro.tex) | 6932 |
+| 11:59:56 | [`verification/176-short-poles-horizontal-review.md`](verification/176-short-poles-horizontal-review.md) | 4783 |
+
+## 12:00 UTC
+
+| Last save | File | Bytes |
+| --- | --- | ---: |
+| 12:04:31 | [`verification/177-horizontal-linear.tex`](verification/177-horizontal-linear.tex) | 9424 |
+| 12:04:34 | [`lead/hm-average.tex`](lead/hm-average.tex) | 4951 |
+| 12:05:48 | [`simplification/squares-horizontal-real.tex`](simplification/squares-horizontal-real.tex) | 9440 |
+| 12:08:16 | [`simplification/squares-horizontal-matrix.tex`](simplification/squares-horizontal-matrix.tex) | 8628 |
+| 12:09:01 | [`lead/hm-local.tex`](lead/hm-local.tex) | 8810 |
+| 12:10:34 | [`verification/178-linear-fractional-obstruction.tex`](verification/178-linear-fractional-obstruction.tex) | 5337 |
+| 12:10:38 | [`lead/hm-proof.tex`](lead/hm-proof.tex) | 1920 |
+| 12:10:39 | [`lead/hm-rigid.tex`](lead/hm-rigid.tex) | 7240 |
+| 12:10:48 | [`lead/hm-intro.tex`](lead/hm-intro.tex) | 7013 |
+| 12:11:12 | [`simplification/README.md`](simplification/README.md) | 43737 |
 

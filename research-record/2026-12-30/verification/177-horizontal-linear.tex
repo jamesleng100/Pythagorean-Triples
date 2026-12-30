@@ -1,0 +1,209 @@
+% Verification worker, 2026-12-30 12:03 UTC.
+% May follow Theorem thm:hme in matching-translates.tex.
+\section{Characters varying over group automorphisms}
+\label{sec:hmlinear}
+
+The following result uses a collision estimate in the discrete
+dual of a compact group. The group may have torsion of unbounded
+order. Use the notation $D=\Q_{>0}^\times$, $r=m/n$,
+$u=(r-1)/(r+1)$ and the grids $I_{N,j}$ of
+Theorem~\ref{thm:hmfirst}. All successive probability limits
+below take limit superior in $N$ first and then let $j$ tend
+to infinity.
+
+\begin{lemma}\label{lem:hmlinear}
+Let $R$ be an action of $D$ by automorphisms of a countable
+abelian group $M$ and let $\lambda,\nu:\Q\to M$ be additive
+homomorphisms. For each fixed nonzero $w\in M$,
+\begin{equation}\label{eq:hmlinear}
+      \Prob\{\lambda(2u)+R_r\nu(2u)=w\}
+                 \longrightarrow 0
+             \quad\text{in successive limits}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First suppose $w$ has infinite order. Pass to
+$M\otimes_{\Z}\Q$, writing $v=\nu(1)$ and $z=\lambda(1)$
+for the corresponding vectors. Every hit with $m\ne n$
+implies
+\[
+                R_rv=f(r)w-z,\qquad
+           f(r)=\frac{r+1}{2(r-1)} .
+\]
+For fixed $d\ne1$, a simultaneous hit at $r,dr$ gives
+$f(dr)w-z=R_d(f(r)w-z)$. Apply a rational linear functional
+taking value one on $w$. The resulting identity
+$f(dr)=A f(r)+B$ holds for at most two different $r$,
+by clearing denominators and comparing poles.
+
+This already precludes positive upper density in the full box.
+Indeed suppose for arbitrarily large $X$ a subset of $[X]^2$
+of density at least $\delta>0$ consists of hits. Choose a
+fixed finite prime set with reciprocal sum $L$ sufficiently
+large in terms of $\delta$. The number of its primes dividing
+$m$ has mean $L+o(1)$ and variance at most $L+o(1)$, by
+counting multiples. Thus the normalized count of hits weighted
+by that number exceeds two for large $X$, by Cauchy--Schwarz.
+Writing $m=p a$, some two distinct primes $p,p'$ from the set
+therefore give simultaneous hits at $(pa,n),(p'a,n)$ for
+$\gg X^2$ choices of $(a,n)$. The preceding bound with
+$d=p'/p$ permits only $O(X)$ such choices, a contradiction.
+Each fixed grid follows by domination.
+
+
+For torsion $w$ choose a prime $p$ dividing its order.
+Let $M_L$ for integers $L\ge0$ be the characteristic subgroup
+of torsion elements whose orders have $p$-valuation at most
+$L$. Put
+\[
+     H_L=\{d\in D:R_d\nu(1)-\nu(1)\in M_L\}.
+\]
+These are subgroups. For each $L$ the set
+\[
+     E_L=\{d\in D:\lambda(1)+R_d\nu(1)\in M_L\}
+\]
+is empty or a single coset of $H_L$. For a hit write
+$2u=A/B$ in lowest terms with $A\ne0$. Then
+\[
+         A(\lambda(1)+R_r\nu(1))=B w.
+\]
+In particular the term in parentheses is torsion. If
+$t=v_p(2u)\ge0$, its order has $p$-valuation exactly
+$t+v_p(\operatorname{ord}(w))$.
+For each fixed sufficiently large $j$, $t$ is nonnegative and
+tight in the first limit, omitting the negligible diagonal.
+Indeed $v_p(m+n)=v_p(2)$, and the probability of a large
+valuation of $m-n$ is bounded by counting a single progression
+given $n$. As $j\to\infty$, $t\ge v_p(j!)\to\infty$.
+
+We use a dichotomy for any subgroup $H\le D$. Either every
+fixed coset has limiting probability zero at each fixed $j$,
+or the law of $rH$ in successive limits is concentrated on a
+fixed finite set of cosets. To see this use Haar probability
+on $\widehat{D/H}$ and consider the subgroup of characters
+whose pullbacks to $D$ are pretentious. If this subgroup is
+null, every Fourier inversion integral for a fixed coset
+vanishes in the first limit by Hal\'asz cancellation on
+the progression. Otherwise the subgroup is open by the
+positive-measure subgroup theorem. Its annihilator is finite.
+Indeed the Fourier transform of the law of $rH$ is the
+squared modulus of the average of the character on the grid.
+By the strong assertion of \hs, Theorem 4.3, and the same
+cancellation off the subgroup, it tends in successive limits
+to the subgroup indicator. Fourier inversion and bounded
+convergence on the compact dual give convergence of each atom
+to the corresponding atom of uniform probability on the finite
+annihilator. For the successive limits one can use reverse
+Fatou on the bounded absolute errors at the first step.
+
+If the first alternative holds for every $H_L$, truncate $t$
+at any fixed large $j$ and apply it to $E_L$ with $L$ fixed
+sufficiently large. This proves vanishing at that $j$. Otherwise
+take $H_L$ in the second alternative. On a fixed finite list
+of its cosets the orders of the torsion values of
+$\lambda(1)+R_r\nu(1)$ have bounded $p$-valuation, since
+changing a representative adds an element of $M_L$.
+This is incompatible with a hit as $j\to\infty$. This proves
+\eqref{eq:hmlinear}.
+\end{proof}
+
+\begin{theorem}\label{thm:hmlinear}
+Use the hypothesis on the generating functions of
+Section~\ref{sec:hme}, with $Y$ fixed by translations.
+Suppose $Y$ has a factor $Z$ for $S$, a compact metrizable
+abelian group with Haar law on which $S_d$ acts by continuous
+group automorphisms. For every $i$ suppose that almost surely
+\begin{equation}\label{eq:hmpiecewise}
+   \xi_i(y)-\phi(z)-\eta\in E_1
+\end{equation}
+for some member $(\phi,\eta)$ of a countable list, where
+$\phi:Z\to\widehat{(\Q,+)}$ is a continuous homomorphism,
+$\eta$ a fixed additive character and $z$ the image of $y$.
+The member of the list can depend measurably on $y$.
+Then every measurable finite colouring has positive successive
+lower bound \eqref{eq:hmrec}.
+\end{theorem}
+
+\begin{proof}
+First fix any finite list of the $\phi$ and a small tolerance
+$\epsilon$. We construct bounded nonnegative weights on
+$(m,n,y)$ supported where
+\[
+         \|\phi(S_{1\pm u}z)(2u)\|_{\mathbb T}<\epsilon
+                         \qquad\text{for all these }\phi .
+\]
+Take a continuous nonnegative function $\rho$ on the finite
+torus of both lists of phases, supported inside the indicated
+region and positive at zero. Use its value divided by its mean
+over $z$ for each fixed sample. The denominator is bounded below
+uniformly since the joint law at a fixed sample is Haar on a
+closed subgroup, and a finite covering of the whole torus by
+sufficiently small balls gives a common positive lower bound
+on its mass near zero. The weight thus has mean one at every
+sample.
+
+
+Denote the weight by $W$. For each bounded test $g$ on $Y$
+and each sign,
+\[
+  \E_{m,n}\left|
+     \int (W-1)g(S_{1\pm u}y)\,d\beta(y)\right|\longrightarrow0
+                        \quad\text{in successive limits}.
+\]
+Indeed we may replace $g$ by its conditional expectation on $Z$.
+By approximation in Haar $L^1$ it suffices to test a nontrivial
+character of $Z$. Take the minus sign and change variables
+$z\mapsto S_{1-u}z$. Each Fourier term of $\rho$ then tests a
+character of the form $\lambda(2u)+R_r\nu(2u)$ on $Z$, with
+$\lambda,\nu:\Q\to M=\widehat Z$ the homomorphisms dual to
+fixed integer combinations of the $\phi$ and $R$ the pullback
+action. Haar orthogonality and Lemma~\ref{lem:hmlinear} give
+the assertion. Use uniform trigonometric approximation and the
+lower bound on the denominator. Interchanging $m,n$ gives the
+other sign.
+
+We may multiply $W$ by a bounded nonnegative weight on the
+sample alone with grid mean one and supported where
+$\|\eta(2u)\|_{\mathbb T}<\epsilon$ for any prescribed finite
+list of $\eta$. Indeed the joint law of these phases tends
+to Haar on the subgroup with annihilator consisting of the
+integer combinations in $E_1$. This follows by \hs,
+Corollary 3.3 for combinations outside $E_1$, and its
+Theorem 4.3 for combinations in $E_1$. Hence the indicated
+event has uniformly positive probability for large $j$ and
+sufficiently large $N$ at each $j$. Use its normalized
+indicator. Under the combined weight, each $S_{1\pm u}y$
+therefore retains limiting law $\beta$ on every fixed test.
+The four points have limiting law $\mu$ individually by the
+prescribed conditional laws over these two base points.
+
+
+For the given colouring approximate all indicators in total
+$L^1$ error below $1/16$ by polynomials in finitely many of
+the $f_i$ and their conjugates with bounded base coefficients.
+Choose $\epsilon$ so small that changing each phase by at
+most $3\epsilon$ changes the polynomial values in total by
+less than $1/8$ on the given bounded ranges. Fix a finite list
+of pairs from \eqref{eq:hmpiecewise} sufficient for all the
+chosen $i$ outside a base set of measure below $1/32$. On
+its complement use the first available choice for each $i$.
+The resulting $E_1$ error characters evaluated at $2u$ tend
+to zero in successive probability at either base point. This
+uses the fixed single-state laws before weighting and the strong
+assertion of \hs, Theorem 4.3, by bounded convergence.
+It still holds under the bounded weights for the chosen finite
+lists. The omitted domain costs at most $1/16+o(1)$ for the
+two base points together by the marginal assertion.
+
+On the rest the phases comparing the two points of each row
+are within $3\epsilon$ of zero outside vanishing weighted mass.
+Each row keeps the same base coefficients since $Y$ is fixed
+by translations. As in Theorem~\ref{thm:hme}, the summed
+indicator errors across the four positions cost at most
+$4/16+o(1)$ and the two polynomial comparisons at most $2/8$.
+A mismatch costs at least two. Thus the weighted match
+probability has positive successive lower bound, and the
+uniform upper bound on the weights gives the conclusion.
+\end{proof}
+

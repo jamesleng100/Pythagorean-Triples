@@ -1,0 +1,123 @@
+% Verification worker, 2026-12-30 12:10 UTC.
+% Independent supplement after sec:hmlocal of matching-translates.tex.
+\section{A limitation of finite linear fractional tests}
+\label{sec:hmlimitation}
+
+Here is a separation between the local and global problems for
+a homomorphism with values in $\widehat\Z$. As usual put
+$v(x)=(x-1)/(x+1)$, and write $\|\,\cdot\,\|$ for circle distance
+to zero. Even complete freedom to choose a fixed finite list
+of linear fractional substitutions cannot give a pointwise
+test of this kind.
+
+\begin{proposition}\label{prop:hmlimitation}
+Fix a finite set $P_0$ of primes and prescribe the values
+$\Gamma(p)\in\widehat\Z$ there. Fix a finite list of ratios
+$r_i=L_i/R_i$ of independent rational linear forms in two
+variables, each ratio positive on a common open interval of
+positive slopes. Let $m,n$ be uniform on $[N]^2$ conditioned
+to lie in a fixed compact subinterval of positive length
+there. For each $\epsilon>0$, with probability tending to
+one there is a homomorphism
+$\Gamma:D\to\widehat\Z$ taking the prescribed values and
+satisfying
+\[
+       \|\Gamma(r_i(m,n))(v(r_i(m,n)))\|<\epsilon
+                   \quad\text{for every }i.
+\]
+The homomorphism is allowed to depend on $(m,n)$.
+\end{proposition}
+
+\begin{proof}
+Choose one primitive integral linear form $A$ from each
+projective class among the $L_i,R_i$. For a finite number of
+exceptional slopes where some form vanishes we discard the
+sample. Each ratio has the form
+\[
+        r_i=d_i |A_i|/|B_i|,\qquad d_i\in D ,
+\]
+on this interval, where $A_i,B_i$ are the chosen forms.
+Enlarge $P_0$ to contain the supports of the $d_i$, choosing
+arbitrary values at any additional primes.
+
+With probability tending to one each $A(m,n)$ has a prime
+factor outside this finite set with valuation exactly one,
+dividing none of the other chosen forms. In fact at every
+sufficiently large prime $q$ all the forms have distinct
+projective zeroes modulo $q$. The indicated event for a given
+form then has probability $(q-1)^2/q^3$ modulo $q^2$.
+Use the Chinese remainder theorem on any fixed finite set of
+such primes and count points in the sector. Divergence of the
+prime reciprocal sum and a union bound over the forms give
+the assertion. Hence the quantities $\Gamma(|A(m,n)|)$
+can be set independently and arbitrarily in $\widehat\Z$,
+by the one free prime generator for each form.
+
+For integers $b_i$ put $v_i=v(r_i)$, regarded as a rational
+function of the slope. Write
+\[
+     D_A=\sum_{i:A_i=A}b_i v_i
+                         -\sum_{i:B_i=A}b_i v_i .
+\]
+We prove that if every $D_A$ is an integer constant, then
+\begin{equation}\label{eq:hmpolecancel}
+      \sum_i b_i\Gamma(d_i)(v_i(m,n))=0
+                          \quad\text{in }\mathbb T .
+\end{equation}
+Group the edges $i$ by the projective class $J$ of
+$L_i+R_i$. For a fixed $J$ choose a rational vector $x_J$
+on its zero line, and a linear form $X$ with $X(x_J)=1$.
+Write $P$ for a representative of $J$. For any incident
+form $A$ we have
+\[
+      A/A(x_J)=X+a_A P
+\]
+for a rational $a_A$, since $A(x_J)\ne0$. At an edge with
+ends $A,B$, in the orientation out of $A$, the ratio of
+the original forms equals
+$-(X+a_A P)/(X+a_B P)$. Thus the contribution, apart
+from its multiplier $b_i$, to the sum at $A$ is
+\[
+       \frac{2X+2a_A P}{(a_A-a_B)P}-1.
+\]
+This holds at either endpoint by reversing the ratio where
+necessary. At $A$ no pole at the zero of $P$ can survive,
+because the total $D_A$ is constant and the other classes
+are regular there. Hence the part of $D_A$ from this class
+alone is an integer constant, the negative sum of incident
+multipliers. Now $d_i=|B_i(x_J)|/|A_i(x_J)|$ at every edge
+of this class. Its contribution to \eqref{eq:hmpolecancel}
+therefore vanishes, by collecting the evaluations of each
+$\Gamma(|A(x_J)|)$ at integer arguments. One may temporarily
+extend the prescribed values to all prime generators in
+this calculation. This proves \eqref{eq:hmpolecancel}.
+
+Choose the free values $\Gamma(|A(m,n)|)$ independently
+with Haar probability. The Fourier coefficient at $(b_i)$
+of the joint circle law in the assertion vanishes unless
+all the $D_A(m,n)$ are integers, by the annihilator
+description of $\widehat\Z$. For fixed $(b_i)$ and all but
+finitely many slopes in the compact interval this forces
+each $D_A$ to be an integer constant, since the functions
+are rational and bounded there. In that case the coefficient
+equals one by \eqref{eq:hmpolecancel}.
+
+Finally take a nonnegative bump on the torus of the list,
+supported in the $\epsilon$-box and having nonnegative,
+absolutely summable Fourier coefficients with positive
+constant term. The convolution of the indicator of a small
+cube with its reflection suffices by Parseval. Truncate the
+Fourier series with tail smaller than half the constant term.
+Outside finitely many slopes the integral of the bump is
+then positive whenever the free prime generators exist.
+This proves the proposition.
+\end{proof}
+
+For example one may prescribe $\Gamma(2)$ so its $3$-adic
+component is a unit. Then $\Gamma(2)(v(2))$ is always
+nonzero. This rules out deducing its vanishing from any
+fixed finite family of the displayed tests applied to a
+single typical parameter pair. The assertion leaves open
+what happens if a \emph{single} homomorphism works on a
+fraction tending to one of the whole square.
+
