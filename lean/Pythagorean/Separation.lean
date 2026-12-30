@@ -41,7 +41,7 @@ theorem separated_generate (hp : Measurable π)
 
 def admissible (S : Action μ) (ρ : Measure Ω) (π : Ω → X) (H : Set (Ω → ℝ)) :
     Set (MeasurableSpace X) :=
-  {W | W ≤ m ∧ S.Invariant W ∧ Separated ρ π H W}
+  {W | W ≤ m ∧ Action.Invariant (m := m) S W ∧ Separated ρ π H W}
 
 theorem maximal_separated (S : Action μ) (hp : Measurable π)
     (hh : ∀ g ∈ H, Integrable g ρ ∧ (∫ t, g t ∂ρ) = 0) :
@@ -74,10 +74,11 @@ theorem maximal_separated (S : Action μ) (hp : Measurable π)
 
 theorem separated_least [IsProbabilityMeasure μ] (hp : Measurable π)
     (hh : ∀ g ∈ H, Integrable g ρ ∧ (∫ t, g t ∂ρ) = 0)
-    (hg : ∀ W ∈ admissible S ρ π H, ∀ A, Approximable S w W A →
+    (hg : ∀ W ∈ admissible S ρ π H, ∀ A, Approximable (m := m) S w W A →
       ∀ g ∈ H, (∫ t in π ⁻¹' A, g t ∂ρ) = 0) :
     Separated ρ π H (least S w) := by
   obtain ⟨W,hW,hmax⟩ := maximal_separated S hp hh
+  let _ : MeasurableSpace X := m
   have hinc : W ≤ enlarge S w W := le_enlarge hW.1 hW.2.1
   have he : enlarge S w W ∈ admissible S ρ π H :=
     ⟨enlarge_le S w W,enlarge_invariant hW.1 hW.2.1,

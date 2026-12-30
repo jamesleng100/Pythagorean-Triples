@@ -54,6 +54,7 @@ theorem HasModels.of_squares {s : ℕ → ℕ} (u : ι → Weights) (P : Ultrafi
     ⟨hU.trans hZ,measurePreserving_fst (μ := ρ) (ν := ordersLaw s)⟩
   let V := p.action hi e
   obtain ⟨M,hM,hpair⟩ := hp p.law V
+  let _ : MeasurableSpace ((Y × Orders s) × Y) := Prod.instMeasurableSpace
   have hd : Means μ B C (colourMeans μ B C) := colourMeans_spec hB hc
   have he (q : D) : ∀ᵐ v ∂p.law, (σ ∘ Prod.snd) (V.T q v) = S.T q ((σ ∘ Prod.snd) v) :=
     p.second.quasiMeasurePreserving.ae (heσ q)

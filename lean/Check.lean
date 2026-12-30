@@ -162,3 +162,12 @@ run_cmd do
 #print axioms Pythagorean.Relative.enlarge_invariant
 #print axioms Pythagorean.Relative.maximal_separated
 #print axioms Pythagorean.Relative.separated_least
+#print axioms Pythagorean.Weights.gram
+#print axioms Pythagorean.Weights.gram_bound
+#print axioms Pythagorean.Relative.Uncorrelated.bound
+#print axioms Pythagorean.Relative.Uncorrelated.select_bound
+#print axioms Pythagorean.Relative.integral_difference
+#print axioms Pythagorean.Relative.translated_difference
+#print axioms Pythagorean.Relative.Approximable.orthogonal
+#print axioms Pythagorean.Relative.Separated.uncorrelated
+#print axioms Pythagorean.Relative.Decomposition.separated

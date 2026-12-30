@@ -18,7 +18,7 @@ def ClosedFactor (S : Action μ) (w : ℕ → Weights) (W : MeasurableSpace X) :
   W ≤ m ∧ S.Invariant W ∧ ∀ A, Approximable S w W A → MeasurableSet[W] A
 
 def least (S : Action μ) (w : ℕ → Weights) : MeasurableSpace X :=
-  sInf {W | ClosedFactor S w W}
+  sInf {W | ClosedFactor (m := m) S w W}
 
 theorem least_le (h : ClosedFactor S w W) : least S w ≤ W := sInf_le h
 
@@ -37,16 +37,16 @@ theorem least_closed (S : Action μ) (w : ℕ → Weights) : ClosedFactor S w (l
 
 /-- A generated enlargement need not itself be closed under approximation. -/
 def enlarge (S : Action μ) (w : ℕ → Weights) (W : MeasurableSpace X) : MeasurableSpace X :=
-  generateFrom {A | Approximable S w W A}
+  generateFrom {A | Approximable (m := m) S w W A}
 
 theorem le_enlarge (hW : W ≤ m) (hi : S.Invariant W) : W ≤ enlarge S w W :=
   fun _ h => measurableSet_generateFrom (Approximable.of_base hW hi h)
 
 theorem enlarge_le (S : Action μ) (w : ℕ → Weights) (W : MeasurableSpace X) :
-    enlarge S w W ≤ m :=
-  generateFrom_le fun _ ha => (show Approximable S w W _ from ha).1
+    enlarge (m := m) S w W ≤ m :=
+  generateFrom_le fun _ ha => (show Approximable (m := m) S w W _ from ha).1
 
-theorem enlarge_invariant [IsProbabilityMeasure μ] (hW : W ≤ m) (hi : S.Invariant W) :
+theorem enlarge_invariant (hW : W ≤ m) (hi : S.Invariant W) :
     S.Invariant (enlarge S w W) := by
   intro q
   have ht : Measurable[enlarge S w W,enlarge S w W] (S.T q) := by
@@ -58,8 +58,8 @@ theorem enlarge_invariant [IsProbabilityMeasure μ] (hW : W ≤ m) (hi : S.Invar
   exact fun _ ha => ht ha
 
 theorem approximable_pi [IsProbabilityMeasure μ] (S : Action μ) (w : ℕ → Weights)
-    (W : MeasurableSpace X) : IsPiSystem {A | Approximable S w W A} := by
+    (W : MeasurableSpace X) : IsPiSystem {A | Approximable (m := m) S w W A} := by
   intro A ha B hb _
-  exact (show Approximable S w W A from ha).inter hb
+  exact (show Approximable (m := m) S w W A from ha).inter hb
 
 end Pythagorean.Relative

@@ -10,13 +10,13 @@ namespace Pythagorean
 
 open MeasureTheory Filter Set
 
-variable {V ι : Type*} [MeasurableSpace V] {ν : Measure V} {S : Action ν}
+variable {V ι : Type} [MeasurableSpace V] {ν : Measure V} {S : Action ν}
   {u : ι → Weights} {F : Filter ι} [F.NeBot] {J : Joining ν}
 
 def WeightedLimit.action (h : WeightedLimit S u F J) : Action J.law where
   T q := tripleMap (S.T q)
-  one t := by simp [tripleMap,S.one,left,mid,right]
-  mul a b t := by simp [tripleMap,S.mul,left,mid,right]
+  one t := by simp [tripleMap,S.one,left,Pythagorean.mid,right]
+  mul a b t := by simp [tripleMap,S.mul,left,Pythagorean.mid,right]
   preserves q := h.factor h (S.preserves q) (fun a =>
     Eventually.of_forall fun v => by rw [← S.mul, ← S.mul,mul_comm])
 

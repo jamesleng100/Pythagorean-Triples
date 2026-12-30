@@ -21,12 +21,13 @@ def legRatio (p : Param) : D := posNat p.first / posNat p.second
 
 namespace Relative
 
-variable {X I : Type} {W : MeasurableSpace X} [m : MeasurableSpace X]
+variable {X I : Type} {W Z : MeasurableSpace X} [m : MeasurableSpace X]
   {μ : Measure X} [IsProbabilityMeasure μ] {S : Action μ} {w : ℕ → Weights}
   {A B : Set X}
 
 def select (E : I → Set X) (b : X → I) : Set X := {x | x ∈ E (b x)}
 
+omit m in
 theorem select_union (E : I → Set X) (b : X → I) :
     select E b = ⋃ i, {x | b x = i} ∩ E i := by
   ext x
@@ -70,7 +71,7 @@ theorem Approximable.of_base (hW : W ≤ m) (hi : S.Invariant W) (ha : Measurabl
     simp [hs,he]
 
 omit [IsProbabilityMeasure μ] in
-theorem Approximable.mono {Z : MeasurableSpace X} (ha : Approximable S w W A)
+theorem Approximable.mono (ha : Approximable S w W A)
     (hle : W ≤ Z) : Approximable S w Z A := by
   refine ⟨ha.1,fun ε he => ?_⟩
   obtain ⟨I,hI,h⟩ := ha.2 ε he
@@ -100,6 +101,7 @@ theorem Approximable.inter (ha : Approximable S w W A) (hb : Approximable S w W 
     simp only [mem_symmDiff,mem_preimage,mem_inter_iff,mem_union,select,mem_ofPred_eq] at hx ⊢
     tauto
 
+omit [IsProbabilityMeasure μ] in
 theorem Approximable.translate (ha : Approximable S w W A)
     (hW : W ≤ m) (hi : S.Invariant W) (q : D) :
     Approximable S w W (S.T q ⁻¹' A) := by

@@ -59,3 +59,8 @@ import Pythagorean.JoiningAction
 import Pythagorean.ApproximateSets
 import Pythagorean.Least
 import Pythagorean.Separation
+import Pythagorean.Gram
+import Pythagorean.SelectorEstimate
+import Pythagorean.TranslateError
+import Pythagorean.Orthogonal
+import Pythagorean.TestCriterion
