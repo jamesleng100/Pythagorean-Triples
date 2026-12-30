@@ -1,0 +1,177 @@
+% Verification worker, 2026-12-30 06:35 UTC. Optional insertion after scalar-local-converse.
+\subsection{Continuous cocycles with values in the individual local fields}
+
+One can strengthen the conclusion of the lifting lemma.
+Write $\iota_\ell:\mathbb Q_\ell\to L$ for the map of
+Section~\ref{sec:scalarplaces} at finite places, and put
+$e_c(\iota_\infty(y))=e(cy)$ at the real place. Let
+\[
+   K_0=\{a\in G:R_a\text{ acts trivially on }L^2(B)\},
+   \qquad
+   \mathcal L_0=\{\ell\in\mathcal L:
+                     a_\ell=1\text{ for all }a\in K_0\}.
+\]
+
+\begin{corollary}\label{cor:scalarlocalfields}
+Under the assumptions of Theorem~\ref{thm:scalarlocalconverse},
+$v\in V_{\rm loc}$ if and only if $Z^v$ is cohomologous to
+\[
+        q\longmapsto \sum_{\ell\in\mathcal L_0}
+                          \iota_\ell(W_\ell(\tau(q)))
+\]
+where $W_\ell:G\to L^0(B,\mathbb Q_\ell)$ is continuous
+in probability, constant on cosets of $K_0$, and satisfies
+\[
+           W_\ell(ad)=W_\ell(d)\circ R_a+d_\ell W_\ell(a)
+                                \qquad(a,d\in G).
+\]
+In particular when $\mathcal L_0$ is empty, $V_{\rm loc}=V_0$.
+This includes a single local place with nontrivial kernel.
+\end{corollary}
+
+\begin{proof}
+The displayed conditions give a continuous extension directly.
+In the other direction, a surviving label gives a nonvanishing
+matched scalar mean square by the converse part of the
+theorem. Thus the proof supplies the equivariant rational
+linear map $A$ of Lemma~\ref{lem:scalarlocaladd} with
+$A(1)=[Z^v]$.
+Since $\rho(k)$ is the identity for $k\in K_0$, we have
+$A((k-1)t)=0$ for every $t\in H$. On every coordinate
+outside $\mathcal L_0$ there is a $k$ for which the
+corresponding scalar $k_\ell-1$ is nonzero. Hence $A$ is
+zero on each of those coordinate spaces. In the lifting
+lemma we may therefore replace $J_0$ by its composition
+with the projection setting those coordinates to zero.
+This is still a continuous additive lift of $A$.
+
+There is a topological group isomorphism
+\begin{equation}\label{eq:scalarlocalhom}
+  L^0(B,H)\longrightarrow
+            \operatorname{Hom}_{\rm cts}(H,L^0(B,L)),
+    \qquad
+   Y\longmapsto\left(t\mapsto
+                    \sum_\ell\iota_\ell(t_\ell Y_\ell)\right).
+\end{equation}
+For a deterministic continuous homomorphism $H\to L$,
+the first character determines the map since evaluation
+at $c\in\mathbb Q$ is evaluation at $1$ on the argument
+$ct$, by unique divisibility. By the usual self-duality
+of the additive real and $p$-adic fields its first character
+has precisely the indicated form with a unique $Y\in H$.
+For the finite place this self-duality follows also by
+restricting a continuous character to $p^{-n}\mathbb Z_p$.
+It is trivial on $p^m\mathbb Z_p$ for some $m\ge0$ since
+a small arc in the circle contains no nontrivial subgroup.
+Its restrictions give compatible coefficients in
+$p^{-m}\mathbb Z_p$ modulo $p^n\mathbb Z_p$, hence a unique
+coefficient in $\mathbb Q_p$.
+
+For a homomorphism in the target of
+\eqref{eq:scalarlocalhom}, take jointly measurable
+representatives. For almost every base point it gives an
+almost-everywhere homomorphism $H\to L$, equal almost
+everywhere to a continuous homomorphism by the correction
+argument in the lifting lemma. Its unique parameter $Y$
+depends measurably on the base point by Borel inversion
+of the continuous injective map $H\to L^0(H,L)$ given
+by the same formula. Thus the two sides agree for almost
+every $t$ by Fubini, hence at every $t$ by continuity
+into $L^0(B,L)$. This proves bijectivity.
+The map is continuous in the compact-open topology by
+integrating the supremum of the bounded metric error
+over a compact set of arguments $t$, using continuity of
+local multiplication and convergence in probability of $Y$.
+Its inverse is continuous by the open mapping argument
+for Polish abelian groups in
+Section~\ref{sec:scalarexample}.
+
+Apply this isomorphism to the continuous family
+$a\mapsto\Phi_a$ from Lemma~\ref{lem:scalarlocallift}.
+Its coordinates $W_\ell(a)$ are continuous in measure and
+satisfy the stated identity by the formula for $\Phi_{ad}$.
+The chosen lift ignores the coordinates outside
+$\mathcal L_0$, so the corresponding $W_\ell$ vanish.
+Also $\Phi_{ak}=\Phi_a$ for every $k\in K_0$ by the
+definition through $\partial^{-1}$ and $J_0$.
+Finally at $a=\tau(q)$ and $t=1$ we recover the
+corrected cocycle, proving the claim.
+\end{proof}
+
+\subsection{Transfer between local cocycles}
+
+For the following statement allow all places in
+$\mathcal L$ and retain the local notation above.
+The map
+\[
+                \iota:H\to L,\qquad
+                \iota(y)=\sum_\ell\iota_\ell(y_\ell)
+\]
+is injective. Indeed the associated continuous character
+$t\mapsto e_1(\iota(ty))$ on $H$ is known on the dense
+diagonal rationals from the evaluations of $\iota(y)$.
+These determine $y$ by self-duality.
+
+\begin{lemma}\label{lem:scalarlocaltransfer}
+If $Y\in L^0(B,L)$ and $\tau(q)\mapsto (\partial Y)_q$
+extends continuously to $G$ in probability, then
+$Y=\iota(Y_*)$ for a unique $Y_*\in L^0(B,H)$.
+\end{lemma}
+\begin{proof}
+For positive rational $h\to0$ in $H$, the rational times
+$q=1+h$ and $q=1+2h$ have $\tau(q)\to1$. Thus
+\[
+             (q^2-1)Y=Y\circ T_q-Y-(\partial Y)_q
+                                  \longrightarrow0
+\]
+in probability by strong continuity on the base and the
+assumed continuity of the coboundary. Use
+\[
+       4\big((1+h)^2-1\big)-\big((1+2h)^2-1\big)=4h
+\]
+and the continuous inverse of multiplication by four on
+$L$. We get $hY\to0$. By changing signs this holds for all
+rational $h\to0$ in $H$, also when there is no real place.
+Thus the additive map $h\mapsto hY$ on the diagonal
+rationals is continuous and extends to $H$ by completeness
+of $L^0(B,L)$. Apply \eqref{eq:scalarlocalhom} at $t=1$
+to get the claim.
+\end{proof}
+
+Consequently every scalar cocycle on the rational times
+whose values already extend continuously in the sense
+of \eqref{eq:scalarplacecontinuity} is a sum of the stated
+continuous local cocycles, with all places allowed.
+Indeed, for an ergodic base the corollary gives such a
+description after a correction, and that correction has
+the form $\iota(Y_*)$ by Lemma~\ref{lem:scalarlocaltransfer}.
+Adding the continuous local coboundaries
+$Y_{*,\ell}\circ R_a-a_\ell Y_{*,\ell}$ restores the original
+cocycle first on $\tau(D)$ and then on $G$ by density.
+The individual local cocycles are unique by injectivity.
+Similarly two such cocycles are cohomologous as rational
+solenoid cocycles if and only if the corresponding local
+cocycles are cohomologous in their own fields.
+
+\begin{proposition}\label{prop:scalarlocaltightness}
+For a continuous local cocycle $W_\ell$ as above choose
+$d=p$ at a finite place $\ell=p$, or $d=1/2$ at the
+real place. Then $W_\ell$ is a coboundary if and only if
+the laws of $W_\ell(\tau(d^n))$, $n\ge1$, are tight in
+$\mathbb Q_\ell$. Thus for $v\in V_{\rm loc}$, membership
+in $V_0$ is equivalent to these tests at all the places
+of $\mathcal L_0$ in Corollary~\ref{cor:scalarlocalfields}.
+\end{proposition}
+\begin{proof}
+A coboundary has tight laws by invariance of the base
+probability and $|d|_\ell<1$. Conversely let
+\[
+       U_n=W_\ell(\tau(d^n))\circ T_{d^{-n}}.
+\]
+The cocycle identity gives
+$U_{n+m}=U_n+d^{2n}U_m\circ T_{d^{-n}}$.
+Tightness gives the Cauchy criterion in probability,
+hence a limit $Y$ in $L^0(B,\mathbb Q_\ell)$. Using
+$U_{n+1}\circ T_d=W_\ell(\tau(d))+d^2U_n$ yields
+$W_\ell(\tau(d))=Y\circ T_d-d^2Y$.
+

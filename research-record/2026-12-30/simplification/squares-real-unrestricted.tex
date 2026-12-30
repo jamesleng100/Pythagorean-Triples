@@ -1,0 +1,442 @@
+% Simplification worker, 2026-12-30 06:29 UTC.
+\section{Arbitrary scalar translations over the real height}
+\label{sec:sqrealunrestricted}
+
+We remove the growth hypothesis for scalar translations.
+Keep the notation and open sector of
+Section~\ref{sec:sqlogdrift}. For an arbitrary additive
+homomorphism $g:D\to\mathbb R$ put
+\[
+ r(p)=|g(p)|/\log p,\qquad
+ R_g(T)=\max_{\substack{p\in S_*\\p\le e^T}}r(p).
+\]
+
+\begin{theorem}\label{thm:sqrealunrestricted}
+Boundedness of $|\Delta_g|$ on the integer points of the
+sector implies $g(p)=c\log p$ on $S_*$ for some real $c$.
+In particular the suspension \eqref{eq:sqrealaction} with
+$d=1$ has triple recurrence for every positive-measure
+event with $0<n/m<1/4$ arbitrarily small, with no
+hypothesis on $g$.
+\end{theorem}
+
+We will prove $R_g(T)\ll 1+R_g(T/2)$ by two uses of an
+upper sieve. A large value at a single prime forces large
+values on a set of positive reciprocal sum up to a fixed
+power of that prime. In the other direction, large values
+on a set of positive reciprocal sum force large values on
+a smaller scale. The latter assertion is only needed for
+sets of primes, allowing us to discard a small exceptional
+set in a conditional sieve. Only a bounded number of steps
+will be needed.
+
+\subsection{Counting the remaining large prime factors}
+
+Put $X=N^2$ and use a weight $W$ as in
+Section~\ref{sec:sqlogdrift}. In particular the values of
+the three forms in its scaled support are positive and at
+most $X$. Fix $i$ and $q\in S_i$. Choose one of the balanced
+generators $\pi$ of norm $q$, with matrix $M_\pi$ as there.
+We count vectors
+\begin{equation}\label{eq:sqrealgoodinputs}
+  z=M_\pi w,\qquad w\text{ primitive},\qquad
+  Q_i(w)\text{ odd},\qquad q\nmid Q_i(w)
+\end{equation}
+with weight $W(z/N)$. These $z$ are primitive, since
+$M_\pi$ is invertible away from $q$ and $q^2\nmid Q_i(z)$.
+All three forms are odd, and $q$ occurs precisely once in
+$Q_i$ and nowhere else. If $q$ and $X/q$ tend to infinity
+the total weight in \eqref{eq:sqrealgoodinputs} is
+\[
+                    (c_*+o(1))X/q
+\]
+for an absolute $c_*>0$, uniformly in the generator.
+Indeed $Q_i(w)$ odd means opposite parity of the two
+coordinates. The usual primitive point count follows by
+excluding common odd divisors by M\"obius inversion.
+After scaling $w$ by $\sqrt{X/q}$ the weights have bounded
+$C^1$ norm, integral one and support in a fixed compact
+annulus. The tail of common divisors $a>A$ costs
+$O((X/q)/A)$ by counting nonzero multiples, and divisibility
+of $Q_i(w)$ by $q$ costs $O((X/q)/q)$ by the norm lattice
+bound.
+
+\begin{lemma}\label{lem:sqrealtopsieve}
+There is a constant $0<\beta<10^{-3}$ such that the
+following assertions hold for large $X$. At least
+$c_*X/(2q)$ of the weight in \eqref{eq:sqrealgoodinputs}
+has all prime factors of
+\[
+                      Q_1(z)Q_2(z)Q_3(z)/q
+\]
+at most $X^{1-\beta}$ in each of the following cases.
+\begin{enumerate}
+\item $q\le X^{\beta/4}$ with $q$ sufficiently large.
+\item $X^{1-\beta/2}<q\le X^{1-\beta/4}$, except for a
+set of primes with reciprocal sum $o(1)$ as $X\to\infty$.
+\end{enumerate}
+\end{lemma}
+
+We give details of the sieve and then of the concentration
+argument for the second assertion. Temporarily let
+$0<\beta<\sigma=10^{-3}$ be arbitrary. Consider a slot
+$j$ and write $P(w)=Q_j(M_\pi w)$ for $j\ne i$,
+$P(w)=Q_i(w)$ for $j=i$. If $p>X^{1-\beta}$ divides
+$P(w)$, the cofactor $d=P(w)/p$ is at most $X^\beta$,
+supported on $S_j$, and prime to $q$ for the inputs
+\eqref{eq:sqrealgoodinputs}.
+
+For each $\ell\in S_j$ different from $q$ use the
+indicators
+\[
+ D_{\ell^a}(w)=
+ {\bf1}_{w\not\equiv0\bmod\ell}\,
+ {\bf1}_{\ell^a\mid P(w)}\quad(a\ge1),\qquad D_1=1,
+\]
+extended multiplicatively over relatively prime indices.
+For each possible $d$ the event $D_d=1$ is followed by
+the upper sieve on the indicators
+$D_{\ell^{v_\ell(d)+1}}$ for $\ell\le X^\zeta$ in
+$S_j\setminus\{q\}$. Here $\zeta>0$ is a sufficiently
+small fixed constant depending only on $\sigma$.
+The product of the even block truncations in the proof of
+Proposition~\ref{prop:apbrun} gives the majorant
+\begin{equation}\label{eq:sqrealupper}
+                B(w)=\sum_{d\le X^\beta}
+                      \sum_{e\le X^\sigma}\lambda_e D_{de}(w).
+\end{equation}
+The sum in $d$ has the restrictions just stated, and $e$
+is squarefree on the sieving primes with $|\lambda_e|\le1$.
+Indeed each truncation of even order is nonnegative for
+all assignments of the indicators and is one when there
+are no marks. On $D_d=1$ products of the marks give the
+indices $de$. The choices of the block orders growing
+linearly with the block number allow every $e\le X^\sigma$
+in the sense that no larger $e$ arises, on taking $\zeta$
+small enough. Thus $B$ is nonnegative for every $w$, even
+when $w$ is not primitive, and is at least one whenever
+the large prime occurs on the required inputs.
+
+Here are two independent residue models for this same
+upper sieve. In the first let $w$ be uniform modulo the
+relevant prime powers. For $\ell\ne q$ the split lines give
+\[
+           \mathbb P(D_{\ell^a}=1)=b_\ell\ell^{1-a},
+           \qquad b_\ell=2(\ell-1)/\ell^2.
+\]
+In the second, for $i\ne j$, keep a primitive $w$ fixed
+and replace $\pi$ independently at every prime by a
+uniform unit in the $i$th quadratic algebra. Write
+$\chi_i(\ell)=1$ or $-1$ according as that algebra is
+split or inert. Then the same formula holds with
+\begin{equation}\label{eq:sqrealmodel}
+        b_\ell=\frac2{\ell-\chi_i(\ell)}
+                                  {\bf1}_{\ell\nmid Q_i(w)} .
+\end{equation}
+In fact a singular nonzero vector modulo $\ell$ cannot
+become a root of $Q_j$. For a unit vector the image is a
+uniform unit, and the two projective roots of $Q_j$ lift
+uniquely to each prime power and are units for $Q_i$.
+There are $\ell^{a-1}(\ell-\chi_i(\ell))$ projective
+unit classes modulo $\ell^a$.
+
+In both models the expectation satisfies
+\begin{equation}\label{eq:sqrealmean}
+          \mathbb E B \ll
+              \left(\beta+\frac1{\log X}\right)
+                      \prod_{\ell\mid H_0}(1+C/\ell),
+\end{equation}
+where $H_0=1$ in the first model and $H_0=|Q_i(w)|$
+in the second. All constants are independent of $\beta$.
+To check this, condition on $D_d=1$ if it has positive
+probability. The marks are still independent over primes,
+with probabilities $1/\ell$ for $\ell\mid d$ and
+$b_\ell$ otherwise. These are bounded by $1/2$ and their
+sums in the geometric logarithmic blocks are bounded
+absolutely. As in Lemma~\ref{lem:sqlogprimes}, the expected
+upper weight is at most a constant times the product of the
+probabilities of no mark. Since $b_\ell=2/\ell+O(1/\ell^2)$
+away from $H_0$, that product is at most
+\[
+             \frac{C_1}{\log X}
+                     \prod_{\ell\mid d H_0}(1+C/\ell),
+\]
+by the prime reciprocal estimates for $S_j$. Omitting the
+one prime $q$ costs at most a constant. Multiply by
+$\mathbb P(D_d=1)$ and sum. The Euler product bound
+\[
+ \sum_{\substack{d\le X^\beta\\d\text{ supported on }S_j}}
+        \frac{2^{\omega(d)}}d\prod_{\ell\mid d}(1+C_2/\ell)
+                        \ll 1+\beta\log X
+\]
+for any fixed $C_2$ proves \eqref{eq:sqrealmean}.
+Here $\omega(d)$ counts distinct prime divisors.
+
+For $q\le X^{\beta/4}$ sum the first model over the actual
+lattice $w$ with weight $W(M_\pi w/N)$, dropping the
+restrictions in \eqref{eq:sqrealgoodinputs} for this upper
+bound. The normalized discrepancy for each $de$ is
+$O(de/\sqrt{X/q})$ by the grid estimate. The sum of these
+errors is $o(1)$ since $de\le X^{2\sigma}$. Thus each slot
+with a prime above $X^{1-\beta}$ costs
+$O((\beta+o(1))X/q)$. This gives the first assertion of
+Lemma~\ref{lem:sqrealtopsieve} for sufficiently small
+$\beta$.
+
+For the second assertion, $Q_i(w)\le X/q<X^{\beta/2}$,
+so we need only $j\ne i$. In bounding the sums we may now
+drop the weight and take all primitive $w$ in a fixed
+enlarged annulus of radius comparable to $\sqrt{X/q}$,
+multiplying by $\|W\|_\infty$. In an annulus of radius
+comparable to $\sqrt K$ we have
+\begin{equation}\label{eq:sqrealmeanannulus}
+ \sum_{w\ {\rm primitive}}\prod_{\ell\mid Q_i(w)}(1+C/\ell)
+                                                     \ll K .
+\end{equation}
+Indeed expand over squarefree divisors $d$. Each contributes
+at most $C^{\omega(d)}/d$ times $O(2^{\omega(d)}K/d)$ by
+the norm lattice bound, which applies to squarefree
+integers by the same ideal factorization and packing.
+The single prime 2 can be omitted at bounded cost.
+The resulting series converges.
+
+\subsection{Concentration with the large prime fixed}
+
+Break the range in the second assertion into blocks
+$R^2/2<q\le R^2$ and put $K=X/R^2$. We have
+$K\gg X^{\beta/4}$ and $K\ll X^{\beta/2}$.
+Choose a nonnegative smooth $F$, supported in a fixed
+compact annulus and at least one on the enlarged annulus
+in the last paragraph after rescaling by $\sqrt K$.
+Write $D_0=\lfloor X^{2\sigma}\rfloor$.
+In \eqref{eq:sqrealupper} the prime $q>D_0$ plays no role in
+the index restrictions. Collect like indices $n=de$,
+with coefficients $u_n$ of absolute value at most the
+divisor function. Use the second independent residue model
+with random unit $a$ in place of $\pi$ and put
+\[
+     B_n(a)=\frac1K\sum_{w\ {\rm primitive}}
+            F(w/\sqrt K)\,{\bf1}_{n\mid Q_j(M_a w)},
+     \qquad B_*(a)=\sum_{n\le D_0}u_n B_n(a).
+\]
+Then $\mathbb E B_*(a)\ll\beta+1/\log X$ by
+\eqref{eq:sqrealmean} and \eqref{eq:sqrealmeanannulus}.
+We claim
+\begin{equation}\label{eq:sqrealvariance}
+                    \operatorname{Var}(B_*(a))
+                               \ll X^{o(1)}K^{-1/10}.
+\end{equation}
+Here $\beta$ is fixed. The estimate will be used only
+as a power saving.
+
+Write $\mathcal O_i$ for the $i$th ring and let
+\[
+        H_n=(\mathcal O_i/n\mathcal O_i)^\times
+                              /(\mathbb Z/n\mathbb Z)^\times .
+\]
+By the unit counts above, $|H_n|=n X^{o(1)}$ uniformly
+for $n\le D_0$, including a lower bound $n X^{-o(1)}$.
+As a function on $H_n$ the indicator of $Q_j=0\bmod n$
+has support of size $2^{\omega(n)}$, so each of its
+normalized Fourier coefficients has absolute value
+$\le X^{o(1)}/n$. For a primitive $w$ the indicator
+in $B_n$ is zero unless $Q_i(w)$ is a unit modulo $n$.
+Otherwise it is this function evaluated at the product
+of $a$ and the class of $w$, identifying $w$ with its
+$i$th ring coordinates. Thus each nonconstant Fourier
+coefficient of $B_n$ is a scalar of absolute value at most
+$X^{o(1)}/n$ times
+\[
+        S_{n,\chi}=\frac1K\sum_{w\ {\rm primitive}}
+              F(w/\sqrt K)\,
+              {\bf1}_{(Q_i(w),n)=1}\,\chi(w).
+\]
+Here $\chi$ has conductor $c\mid n$, $c>1$, meaning
+the smallest modulus through which it factors. This
+description follows prime by prime from the surjective
+unit reduction maps. We regard $\chi$ as a character on
+$H_c$, extended by zero on nonunits. Distinct characters
+in the common unit model are orthogonal, and only
+multiples of $c$ can contribute to the coefficient of
+a given character of conductor $c$.
+
+For each $c\mid n$, orthogonality on $H_c$ gives
+\begin{equation}\label{eq:sqrealconductors}
+            \sum_{\chi\in\widehat H_c}|S_{n,\chi}|^2
+                            \ll X^{o(1)}(1+c/K).
+\end{equation}
+In fact equal projective classes of $w,w'$ imply
+$c\mid\det(w,w')$. There are $O(K)$ choices of $w$.
+For each such $w$ the determinant is $O(K)$, and each
+fixed value allows $O(1)$ vectors $w'$ in the support,
+since $w$ is primitive with length comparable to $\sqrt K$,
+and the solutions lie on a line with step $w$.
+There are therefore $O(K(1+K/c))$ pairs, giving
+\eqref{eq:sqrealconductors} after multiplication by
+$|H_c|/K^2$.
+
+For $1<c\le K^{1/10}$ and a character of conductor $c$
+we also have
+\begin{equation}\label{eq:sqrealsmall}
+                        |S_{n,\chi}|\ll X^{o(1)}K^{-1/10}.
+\end{equation}
+Expand the coprimality restriction by M\"obius inversion
+over squarefree $b\mid n$. The terms $b>K^{1/10}$ cost
+$O(X^{o(1)}K^{-1/10})$ by the same norm lattice bound as
+in \eqref{eq:sqrealmeanannulus}. For smaller $b$, the terms
+with $(b,c)>1$ vanish. Expand primitivity by summing over
+common divisors $k$ with M\"obius weights. The terms
+$k>K^{1/10}$ again cost $O(K^{-1/10})$ for each $b$ by
+counting nonzero multiples. If $(k,c)>1$ the summand is
+zero. Otherwise, writing $w=kv$, the periodic weight
+$\chi(kv){\bf1}_{b\mid Q_i(kv)}$ has mean zero modulo
+$bc$ by the Chinese remainder theorem and the nontrivial
+character sum on the unit group modulo $c$. The normalized
+grid error for this term is $O(bc/(k\sqrt K))$. Summation
+proves \eqref{eq:sqrealsmall}.
+
+Apply Parseval to the sum defining $B_*$. For a fixed
+conductor $c$ take the triangle inequality in the
+$\ell^2$ norm over its characters, using
+$\sum_{n\le D_0,\,c\mid n}|u_n|X^{o(1)}/n\ll X^{o(1)}/c$.
+By \eqref{eq:sqrealconductors} the contribution to the
+variance from $c>K^{1/10}$ is at most
+\[
+       X^{o(1)}\sum_{K^{1/10}<c\le D_0}
+                               \frac{1+c/K}{c^2}
+                    \ll X^{o(1)}K^{-1/10}.
+\]
+By \eqref{eq:sqrealsmall} the other conductors $c>1$
+contribute at most
+$X^{o(1)} K^{-1/5}\sum_{c\le K^{1/10}}1/c$.
+This proves \eqref{eq:sqrealvariance}.
+
+To pass to the actual prime elements it suffices to
+sum squared deviations over all integral elements $\pi$
+in a box of side $O(R)$ containing the chosen generators.
+At each relevant prime where $\pi$ fails to be a unit,
+replace its local coordinate by an independent uniform
+unit, using the same replacement at all powers. Call the
+result $a_\pi$. For the chosen generators no replacement
+is made. If $\pi$ is uniform modulo a product of relevant
+prime powers, the new coordinates modulo those powers
+have exactly the independent unit distribution.
+Expand the square
+$|B_*(a_\pi)-\mathbb E B_*(a)|^2$, averaging over the
+replacements. For a pair $n,n'$ the integrand before
+multiplication by $u_n u_{n'}$ is bounded absolutely
+and is periodic modulo $\operatorname{lcm}(n,n')\le nn'$.
+Thus the normalized lattice average differs from the
+independent model by at most
+\[
+                       O(X^{o(1)} D_0^4/R)
+\]
+after summing all pairs. This too is a power saving.
+Nonnegativity now bounds the sum of the squared deviations
+over the chosen prime elements in the block by
+$O_\beta(R^2 X^{-\epsilon_\beta})$ for some
+$\epsilon_\beta>0$. The primes with deviation exceeding
+$\beta$ have reciprocal sum $O_\beta(X^{-\epsilon_\beta})$
+in that block. There are only $O(\log X)$ blocks.
+
+For every other prime the upper sieve costs
+$O(\beta+1/\log X)$ times $X/q$ in slot $j$, with
+constant independent of $\beta$. Taking the union over
+$j\ne i$ and choosing $\beta$ sufficiently small proves
+the second assertion of Lemma~\ref{lem:sqrealtopsieve}
+and finishes its proof.
+
+\subsection{A bounded number of changes of scale}
+
+We finish the proof of Theorem~\ref{thm:sqrealunrestricted}.
+Write
+\[
+       H(U,M)=\sum_{\substack{p\in S_*,\,p\le e^U\\r(p)>M}}
+                                                       \frac1p .
+\]
+Let $a=8/\beta$. On the fixed support of $W$ the
+coefficients of $g(Q_j(z))$ in $\Delta_g(z)$ have
+absolute values between some $c_0'>0$ and two.
+Fix $0<b<\min(1,c_0'/(100a))$.
+
+On any of the inputs retained in
+Lemma~\ref{lem:sqrealtopsieve} assume in addition that
+$q\ge X^{1/(2a)}$ and $r(q)\ge1$. There is then some
+$p\in S_*$ distinct from $q$ dividing one of the three
+forms such that
+\begin{equation}\label{eq:sqrealother}
+             p\le X^{1-\beta},\qquad r(p)>b r(q).
+\end{equation}
+Indeed all primes involved belong to $S_*$ by primitivity
+and parity. If all other values are at most $b r(q)$,
+the contribution from $q$ to the displacement has
+absolute value at least $c_0' r(q)\log X/(2a)$, while
+the sum of the absolute values of the other contributions
+is at most $6b r(q)\log X$. This contradicts boundedness
+for large $X$.
+
+First suppose $e^{T/2}<q\le e^T$, $q\in S_i$ and
+$r(q)\ge1$. Set $X=e^{aT}$. Then the first part of
+Lemma~\ref{lem:sqrealtopsieve} applies. For each fixed
+$p$ in \eqref{eq:sqrealother} and each $j$, the weight
+among these inputs with $p\mid Q_j(z)$ is
+\begin{equation}\label{eq:sqrealcond}
+                         O\big(X/(qp)\big).
+\end{equation}
+For this, $p\ne q$ and a split root line for $Q_j$
+pulls back to a line modulo $p$ for $w$, with inverse
+image lattice of determinant $p$. Its shortest nonzero
+length is $\gg\sqrt{p/q}$ because $Q_j(M_\pi w)$ is
+a nonzero multiple of $p$ of absolute value
+$O(q|w|^2)$ on nonzero lattice vectors. Thus for
+$K=X/q$ the point count is
+\[
+               O(K/p+1+\sqrt{Kq/p})=O(K/p),
+\]
+by the lattice estimate \eqref{eq:sqloglattice}, since
+$p\le X^{1-\beta}\le X/q^2$. Inert primes cannot occur.
+This proves \eqref{eq:sqrealcond}, and a union bound
+over $p,j$ now gives a fixed $c_1>0$ with
+\begin{equation}\label{eq:sqrealout}
+                          H(aT,b r(q))\ge c_1.
+\end{equation}
+
+In the reverse direction put $X=e^U$, and consider the
+primes $q\in S_i$ in
+$(X^{1-\beta/2},X^{1-\beta/4}]$ with $r(q)>M\ge1$.
+Except for reciprocal sum $o(1)$ the second part of
+Lemma~\ref{lem:sqrealtopsieve} gives at least
+$c_* X/(2q)$ in weight for each such $q$. These subsets
+of the $z$ lattice are disjoint as $q$ varies for this
+$i$, since two such primes cannot divide $Q_i(z)\le X$.
+By \eqref{eq:sqrealother} their union is covered by the
+events $p\mid Q_j(z)$ for $p\le X^{1-\beta}$ with
+$r(p)>bM$. Each costs $O(X/p)$ by the norm lattice
+bound. Sum over $i$ and add in the primes
+$q\le X^{1-\beta/2}$. We get
+\[
+        H((1-\beta/4)U,M)
+           \le C H((1-\beta/2)U,bM)+o(1)
+\]
+uniformly for $M\ge1$. Equivalently with
+$\rho=(1-\beta/2)/(1-\beta/4)<1$ we have
+\begin{equation}\label{eq:sqrealin}
+                 H(V,M)\le C H(\rho V,bM)+o(1)
+                      \qquad(V\to\infty).
+\end{equation}
+
+Choose an integer $k$ with $\rho^k a\le1/2$.
+If $R_g(T)> b^{-k-1}(1+R_g(T/2))$, a maximizing prime
+$q$ lies in $(e^{T/2},e^T]$. Use \eqref{eq:sqrealout}
+and iterate \eqref{eq:sqrealin} exactly $k$ times.
+For large $T$ this gives
+\[
+       c_1\le C^k H(\rho^k aT,b^{k+1} R_g(T))+o(1)
+            =o(1),
+\]
+a contradiction. Therefore $R_g(T)\ll1+R_g(T/2)$,
+so $R_g(T)$ is bounded by a fixed power of $T$ for
+large $T$. Theorem~\ref{thm:sqdriftscales} gives
+$g(p)=c\log p$ on $S_*$. For recurrence one now uses
+the same two alternatives as in
+Corollary~\ref{cor:sqlogdrift}.

@@ -1,0 +1,233 @@
+% 2026-12-30 06:29 UTC. Local affine actions.
+\section{Full scalar detection over local square groups}
+\label{sec:scalarplaces}
+
+The spectral hypothesis in Theorem~\ref{thm:scalaraffine}
+matters. We give a different class in which even a
+translation without a transfer can leave \emph{every}
+nonzero function detectable in the signed average.
+
+Fix a nonempty finite set $\mathcal L$ of places of
+$\mathbb Q$, allowing the real place. Write
+\[
+ G=\prod_{\ell\in\mathcal L}(\mathbb Q_\ell^\times)^2,
+       \qquad \tau(q)=(q^2)_{\ell\in\mathcal L}\quad(q\in D).
+\]
+Use $\mathbb Q_\infty=\mathbb R$. Let $R$ be a measurable
+probability-preserving action of $G$ on a standard
+probability space $(B,\beta)$, strongly continuous on
+$L^2$. Suppose it is free on an invariant conull Borel
+set, with a Borel action there. On $B\times\widehat V$
+as in \eqref{eq:scalaraffine} use $T_qb=R_{\tau(q)}b$.
+Assume that for each $v\in V$ the map
+\begin{equation}\label{eq:scalarplacecontinuity}
+       \tau(q)\mapsto Z_q^v\quad\text{extends continuously to }
+                     G\longrightarrow L^0(B,L).
+\end{equation}
+Here $L^0$ has the topology of convergence in measure.
+The assumption concerns the translations only. In
+particular no action of $G$ by dilations on the solenoid
+is assumed.
+
+\begin{theorem}\label{thm:scalarplaces}
+The ordinary signed average converges for all bounded
+inputs in this system. In every slot, if a bounded $f$
+has zero limit against all pairs of bounded partners, then
+$f=0$. This also holds on each fixed grid and sector of
+positive asymptotic density. In particular the full system
+is the least sufficient factor in each position, both for
+the signed average and in scalar mean square.
+\end{theorem}
+
+\begin{proof}
+Write $s=P_1/P_3$, $t=P_2/P_3$. The local slope law of
+Section~\ref{sec:scalarlocal} gives a limiting distribution
+$\omega$ of $(\tau(s),\tau(t))$ on $G^2$. Indeed at each
+place the finitely many poles and zero directions have
+measure zero, also for the indicated restrictions. Write
+$(a,b)$ for a pair drawn from $\omega$. In the product of
+the local fields we have $a+b=1$.
+
+For fixed Fourier labels the initial Haar integral again
+forces $(v,v,-v)$ up to an error tending to zero. In this
+case, with $F_i$ the three coefficients on $B$, the limit is
+\begin{equation}\label{eq:scalarplaceslimit}
+ \int F_1(R_a u)F_2(R_b u)F_3(u)
+          e_1\big(Z^v(a,u)+Z^v(b,u)\big)
+                   \,d\beta(u)\,d\omega(a,b),
+\end{equation}
+where $Z^v$ denotes the continuous extension. The integrand
+after integration in $u$ is bounded continuous in $(a,b)$
+by strong continuity and \eqref{eq:scalarplacecontinuity}.
+One can use jointly measurable representatives, for
+example by approximating the continuous $L^0$ map by
+countably valued ones to summably small errors in the
+integrated bounded metric. This proves the limit first
+for fixed characters and then for all bounded inputs by
+the same bounded approximations as in
+Theorem~\ref{thm:scalaraffine}.
+
+Now any two of the three points $R_a u,R_b u,u$ determine
+the entire sample $(a,b,u)$ measurably. Indeed the ordered
+pair $(R_c u',u')$ determines $(c,u')$ by freeness and
+Borel inversion. Thus the first and third points give
+$a$, and the second and third give $b$. From the first
+and second we obtain $d=a/b$ and then
+$b=(1+d)^{-1}$, $a=1-b$ and $u=R_b^{-1}(R_b u)$.
+These operations are well defined on the actual samples.
+
+If $f$ is nonzero in the specified position, choose $v$
+giving a nonzero coefficient there, using $-v$ for the
+third position. Use single matched modes on the other
+two positions. This tests precisely the chosen coefficient
+even before taking limits, by integration in the initial
+Haar point. In \eqref{eq:scalarplaceslimit} this coefficient
+at its sampled point times the displayed phase is a
+nonzero bounded function of the two opposite points. It
+cannot be orthogonal to every product of bounded functions
+of those points, by the monotone class theorem. This
+proves the assertion about detection. The mean-square
+conclusion follows by Cauchy--Schwarz and the factor
+conclusions by testing functions centred over any proposed
+sufficient factor.
+\end{proof}
+
+\subsection{A single finite place}
+
+Fix a prime $p$. There is a continuous injective rational
+linear map $\iota_p:\mathbb Q_p\to L$ given by
+\[
+               e_c(\iota_p(y))=e(\{cy\}_p)\qquad(c\in\mathbb Q),
+\]
+where $\{z\}_p$ is the unique element of
+$\mathbb Z[1/p]\cap[0,1)$ congruent to $z$ modulo
+$\mathbb Z_p$. We need an elementary test for its image.
+
+\begin{lemma}\label{lem:scalarpimage}
+Let $Y$ be a random point of $L$. If
+\[
+            (n^2-1)Y\longrightarrow0
+                 \quad\text{in probability as }n\to1
+                   \text{ in }\mathbb Z_p,\quad n\in\mathbb N,
+\]
+then $Y\in\iota_p(\mathbb Q_p)$ almost surely.
+\end{lemma}
+
+\begin{proof}
+Fix $c\in\mathbb Q$ and write $e_c(Y)=e(\xi)$. Average
+$e(((1+p^k m)^2-1)\xi)$ over $1\le m\le M$ and let
+$M\to\infty$. At irrational $\xi$ the limit is zero by
+Weyl's theorem. At a rational $\xi$ of reduced denominator
+$p^a d$ with $(p,d)=1$, for $k\ge a$ the $p$-part makes
+no contribution and $1+p^k m$ runs uniformly modulo $d$.
+Thus the limit is independent of $k$ for $k\ge a$. Its
+real part is strictly below one when $d>1$, since the
+residue zero contributes a phase different from one.
+It equals one when $d=1$. By the hypothesis the
+expectations of the real parts tend to one as $k\to\infty$,
+uniformly in $M$. Bounded convergence in both steps shows
+that $e_c(Y)$ is a root of unity of $p$-power order almost
+surely, simultaneously for all $c$.
+
+For such a point the values at $c=p^{-j}$ specify compatible
+classes of a $p$-adic number $y$ modulo $p^j\mathbb Z_p$,
+$j\ge0$, and hence a unique $y\in\mathbb Q_p$. Their values
+determine all the others since raising to any power prime
+to $p$ is bijective on these roots of unity. Thus
+$Y=\iota_p(y)$, with measurable $y$ by Borel inversion.
+\end{proof}
+
+In particular if $\mathcal L=\{p\}$,
+\eqref{eq:scalarplacecontinuity} forces
+$Z_q^v\in\iota_p(\mathbb Q_p)$ almost surely at all rational
+times. In fact
+\[
+       (n^2-1) Z_q^v= Z_q^v\circ T_n-Z_q^v
+                              +q^2Z_n^v-Z_n^v\circ T_q
+\]
+by commutativity. As $n\to1$ at $p$ the right side tends
+to zero in probability because $Z_1^v=0$ and the base
+action is strongly continuous. We will not need any
+continuity of the inverse of $\iota_p$.
+
+\begin{proposition}\label{prop:scalarpnoise}
+For every prime $p$ there is an ergodic system as in
+Theorem~\ref{thm:scalarplaces} with $\mathcal L=\{p\}$,
+$V=\mathbb Q$, $B=\mathcal P(X)=\mathcal H(X)$ and
+$V_0=\{0\}$. In particular no nonzero label admits a
+transfer, yet every nonzero bounded input is detected in
+each slot of the ordinary signed average.
+\end{proposition}
+
+\begin{proof}
+Let $(Y,\nu,S)$ be a two-sided Bernoulli shift with
+independent identically distributed symbols $(M_i,\zeta_i)$,
+$i\in\mathbb Z$. Choose
+\[
+        \Pr(M_i\ge k)=1/(1+k)\qquad(k=0,1,\ldots)
+\]
+for the nonnegative integer $M_i$. Conditional on $M_i$ take
+$\zeta_i$ uniform on the additive ball $p^{-M_i}\mathbb Z_p$.
+Use the convention $\zeta_i(Sy)=\zeta_{i+1}(y)$.
+Write $C(n,y)$ for the $\mathbb Q_p$-valued cocycle with
+\[
+ C(1,y)=\zeta_0(y),\qquad
+ C(n+m,y)=p^{2n} C(m,y)+C(n,S^m y).
+\]
+This exists by iterating the invertible map
+$(y,z)\mapsto(Sy,p^2z+\zeta_0(y))$ forwards and backwards.
+
+Take $U=(\mathbb Z_p^\times)^2$ with Haar law and
+$B=Y\times U$. For $a=p^{2n}h$ with $h\in U$ set
+\[
+          R_a(y,u)=(S^ny,hu),\qquad
+          Z(a,y,u)=\iota_p\big(hu\,C(n,y)\big).
+\]
+These define the required strongly continuous free action
+and continuous translation map, after discarding periodic
+sequences, a null set. For $q\in D$ use $Z_q=Z(q^2,\cdot)$.
+Then \eqref{eq:scalaraffine} follows from the identity
+for $C$ and rational linearity of $\iota_p$. Restriction
+at $v$ gives $vZ_q$, so \eqref{eq:scalarplacecontinuity}
+holds at all labels.
+
+The base is ergodic since $p$ shifts the sequence and
+the rational units rotate a dense subgroup of $U$.
+Its spectrum is pretentious. Indeed on each character
+of $U$ the unit multiplier is a Dirichlet character away
+from $p$, by composing with the squaring map, and the
+shift contributes a spectral parameter only at $p$.
+The orthogonality of distinct translated vertical
+frequencies as in Proposition~\ref{prop:scalarexample}
+gives ergodicity of $X$ and $\mathcal H(X)=\mathcal P(X)=B$.
+
+Suppose there is a transfer $F:B\to L$ at frequency one.
+For positive integers $n$ prime to $p$,
+\[
+                 F(y,n^2u)=n^2 F(y,u)
+\]
+since the translation is zero. By strong continuity and
+Lemma~\ref{lem:scalarpimage} we have $F=\iota_p(F_0)$ with
+$F_0$ measurable into $\mathbb Q_p$. The transfer equation
+at $p$, iterated $n$ times, implies
+\[
+       F_0(S^ny,u)-p^{2n} F_0(y,u)
+           =u\sum_{j=0}^{n-1}p^{2j}\zeta_{n-1-j}(y).
+\]
+The left hand laws are tight on $\mathbb Q_p$ by
+invariance and $|p|_p<1$. Conditional on $u$ and all
+the $M_i$, the right side is uniform on
+$p^{-A_n}\mathbb Z_p$ with
+$A_n=\max_{0\le j<n}(M_{n-1-j}-2j)$, since adding
+independent Haar variables on nested balls gives Haar on
+the largest. For any fixed integer $k\ge0$,
+\[
+       \Pr(A_n\le k)=\prod_{j=0}^{n-1}
+                    (1-1/(k+2j+2))\longrightarrow0 .
+\]
+Hence the probability of lying in any fixed compact ball
+tends to zero. This contradiction excludes a transfer,
+also at any nonzero rational frequency by division.
+The final assertion now follows from
+Theorem~\ref{thm:scalarplaces}.
+\end{proof}

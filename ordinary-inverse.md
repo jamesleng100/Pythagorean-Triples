@@ -175,3 +175,29 @@ $$
 A surviving coefficient gives a transfer on a limiting joining. Two changes of a single prime coordinate, at distinct primes, then give a transfer on the original base by subtraction. For mean square the argument must account for the extra pretentious spectrum on the independent square.
 
 [Proposition 119.1](sections/scalar-example.tex) constructs a cocycle without a transfer, even in the closure of those admitting one. Every scalar mean square with $f$ in one slot and arbitrary bounded partners then vanishes. [Proposition 119.2](sections/scalar-example.tex) extends the construction to prescribe the rational subspace of frequencies admitting transfers on every essentially free ergodic stationary base. The scalar criterion itself retains the spectral hypotheses of Theorem 118.1.
+
+## An exact local inverse theorem
+
+There is a second class where measurably removing the translation is too strong. [Theorem 121.1](sections/scalar-local-converse.tex) proposes a criterion for arbitrary measurable translations over **locally parametrized bases**. Choose finitely many real or $p$-adic places. Let $H$ be the product of the corresponding fields and let $G$ be the product of their nonzero square subgroups. Write $\tau(q)$ for the diagonal element $q^2$ of $G$. Suppose $T_q$ on the ergodic base is the restriction of a strongly continuous action $R$ of $G$ along $\tau$.
+
+A Fourier label $v$ survives exactly when there is a measurable $Y_v:B\to L$ for which
+
+$$
+  \tau(q)\longmapsto Z^v_q-Y_v\circ T_q+q^2Y_v
+$$
+
+extends continuously to $G$ in the topology of convergence in probability. Here $Z^v_q$ is the translation restricted to the rational line through $v$. The labels form a rational subspace. In each of the three positions the scalar mean square vanishes against all partners precisely when all the corresponding Fourier coefficients of the input are zero, including the zero coefficient. For a free action of $G$ the same test works for the ordinary signed average. Both limits exist in this class.
+
+Three facts give the criterion.
+
+1. A surviving matched triple gives an identity on a positive-measure set of $a$ in $H$. With $[Z]$ the class of a scalar translation modulo measurable changes of coordinates, it reads
+   $$
+       R_a^*[Z]+R_{1-a}^*[Z]=[Z].
+   $$
+   Compare four nearby pairs with the same sums to show that $a\mapsto R_a^*[Z]$ has locally constant increments for each small step. This extends it to an additive map on $H$. No topology on the quotient by coboundaries enters this step.
+2. The defect of additivity of a measurable representative is a symmetric cocycle. Splitting this cocycle via [Pontryagin duality](https://guests.mpim-bonn.mpg.de/dobbendebruyn/doc/LCA.pdf#page=3) gives a continuous additive lift. Its defect of equivariance gives the continuous translations in the criterion.
+3. For a free base, any two of the three limiting points $R_a u,R_{1-a}u,u$ determine the remaining point and the parameter. With continuous translations the remaining phase is determined too. Suitable bounded partners detect every surviving coefficient.
+
+[Proposition 120.3](sections/scalar-places.tex) gives an example for every prime $p$. A Bernoulli shift controls the valuation, and the square units rotate the second base coordinate. The translation uses independent Haar variables on $p$-adic balls of random radii. Its sums escape every fixed ball, which prevents a transfer. Every coefficient nevertheless survives, even for the signed average.
+
+The local theorem uses an affine action with a fixed rational space of labels and a base parametrized by finitely many places. The general return factor permits moving labels and does not impose this local form on the base.

@@ -1,6 +1,6 @@
 # Files saved on 2026-12-30 UTC
 
-The 186 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
+The 193 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
 Each directory identifies the research role. The two retrospective notes concern the previous day.
 
 ## 02:00 UTC
@@ -213,4 +213,11 @@ Each directory identifies the research role. The two retrospective notes concern
 | 06:24:08 | [`simplification/README.md`](simplification/README.md) | 18267 |
 | 06:24:25 | [`verification/73-quadratic-supports.tex`](verification/73-quadratic-supports.tex) | 6832 |
 | 06:25:44 | [`verification/74-drift-scales.md`](verification/74-drift-scales.md) | 5799 |
+| 06:30:17 | [`verification/75-generic-endpoint-primes.tex`](verification/75-generic-endpoint-primes.tex) | 5754 |
+| 06:31:06 | [`lead/scalar-places.tex`](lead/scalar-places.tex) | 9553 |
+| 06:31:55 | [`simplification/squares-real-unrestricted.tex`](simplification/squares-real-unrestricted.tex) | 18349 |
+| 06:32:46 | [`verification/76-scalar-places.md`](verification/76-scalar-places.md) | 5478 |
+| 06:33:50 | [`verification/77-unrestricted-scalar-real.md`](verification/77-unrestricted-scalar-real.md) | 8212 |
+| 06:34:05 | [`lead/scalar-local-converse.tex`](lead/scalar-local-converse.tex) | 18254 |
+| 06:38:46 | [`verification/78-local-cocycles.tex`](verification/78-local-cocycles.tex) | 7458 |
 
