@@ -86,8 +86,7 @@ theorem HasModels.recurrence [IsProbabilityMeasure μ] {S : Action μ} {C : X �
   have heq : M.ν.real (palette (fun i => d i ∘ M.π) I δ) = μ.real (palette d I δ) :=
     congrArg ENNReal.toReal
       (M.projection.measure_preimage (measurable_palette hd I δ).nullMeasurableSet)
-  have hsmall := M.error
-  rw [← heq] at hsmall
+  have hsmall := M.error.trans_eq (congrArg (ε * ·) heq.symm)
   have hC := hc.comp M.projection.measurable
   have hp := M.supported.phase M.hz M.power
   obtain ⟨a,ha⟩ := positive_diagonal M.hW M.hZ M.stable hC M.means M.projected M.pair

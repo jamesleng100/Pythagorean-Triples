@@ -27,3 +27,6 @@ import Pythagorean.Slot
 import Pythagorean.Averages
 import Pythagorean.Mixing
 import Pythagorean.Characteristic
+import Pythagorean.Analytic
+import Pythagorean.Lists
+import Pythagorean.Relative

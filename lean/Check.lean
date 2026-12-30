@@ -73,3 +73,10 @@ import Pythagorean
 #print axioms Pythagorean.WeightedLimit.cancel
 #print axioms Pythagorean.WeightedLimit.projected
 #print axioms Pythagorean.WeightedLimit.pairBound
+#print axioms Pythagorean.WeightedLimit.firstIndependent
+#print axioms Pythagorean.HasModels.of_weighted
+#print axioms Pythagorean.Transport.assemble_eq
+#print axioms Pythagorean.Transport.power_lists
+#print axioms Pythagorean.HasModels.of_lists
+#print axioms Pythagorean.Relative.PreservesLaw.centered_joint
+#print axioms Pythagorean.Relative.PreservesLaw.projection

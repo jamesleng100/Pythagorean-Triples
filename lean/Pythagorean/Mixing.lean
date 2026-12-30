@@ -32,6 +32,7 @@ theorem embedding (S : Action ν) (q : D) : MeasurableEmbedding (S.T q) :=
   (S.equiv q).measurableEmbedding
 
 def Invariant (S : Action ν) (W : MeasurableSpace V) : Prop :=
+  letI : MeasurableSpace V := m
   ∀ q A, MeasurableSet[W] A → MeasurableSet[W] (S.T q ⁻¹' A)
 
 end Action

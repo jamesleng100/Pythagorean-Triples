@@ -58,6 +58,7 @@ theorem three_errors {a b : ℝ≥0∞} (h : a < b) :
 variable [TopologicalSpace V] [CompactSpace V] [MetrizableSpace V] [BorelSpace V]
   {ι : Type*} {F : Filter ι} [F.NeBot]
 
+omit [F.NeBot] in
 theorem tendsto_boxes [IsFiniteMeasure ν] {u : ι → Joining ν} {J : Joining ν}
     (h : Tendsto (fun i => (u i).probLaw) F (𝓝 J.probLaw))
     {A B C : Set V} (ha : MeasurableSet A) (hb : MeasurableSet B) (hc : MeasurableSet C) :
