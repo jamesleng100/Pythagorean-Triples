@@ -5,7 +5,7 @@ All times are UTC. Entries summarize work as it became available. The [research 
 ## Status
 
 * The [finite-colour manuscript](finite-colours.pdf) proposes a proof of partition regularity for Pythagorean triples. Its [three-colour counterpart](three-colours.pdf) uses the equality case of the pair estimates. Both await independent mathematical review.
-* For the ordinary Pythagorean correlation, the [full manuscript](pythagorean-triples.pdf) gives conditional inverse statements. A concrete description over every moving base is still under investigation.
+* For ordinary Pythagorean correlations, [Theorem 84.2](sections/universal-power.tex) separates the contribution of a canonical factor from the term with all three inputs perpendicular to it. Excluding that last term for arbitrary bases is still under investigation.
 * The [three-squares paper](squares.pdf) has partial results. The question for arbitrary positive multiplicative density and **distinct** $x,y,z$ with $x^2+y^2=2z^2$ is open here.
 
 ## 30 December 2026
@@ -42,6 +42,13 @@ All times are UTC. Entries summarize work as it became available. The [research 
 | 03:46–03:49 | **Lead** compared [Hexagon v2](https://hexagonmath.org/2612.11841v2) with the 66-page manuscript and located the quantifier changes on pages 20 and 51. See the [section comparison](research-record/hexagon-v2.md). |
 | 03:50–03:55 | **Lead** drafted a Haar distribution lemma for phases whose normalized transports are tight and a test using powers of individual functions. Verification started checking these arguments and their applicability to a permutation action on the phases. |
 | 03:56–04:04 | **Lead** retrieved [the source](https://hexagonmath.org/src/2612.11841v2/files), restored paragraph breaks, applied the [two clarifications](research-record/hexagon-v2.patch) and compiled [the revised paper](Pythagorean.pdf). All 19 section start pages agree with the preprint. The two local builds differ in extracted text only on pages 1, 20 and 51. |
+| 03:44–04:01 | **Verification** examined [matching types](research-record/2026-12-30/verification/25-ordinary-types.md) and [power phases](research-record/2026-12-30/verification/27-power-factors.md). The [group calculation](research-record/2026-12-30/verification/26-cocompactness.tex) treats stabilizers of individual configurations. |
+| 03:42–04:12 | **Simplification** proved a [spectral decomposition](sections/ordinary-vertical-spectrum.tex) and [homogeneity of components](sections/ordinary-homogeneous.tex). The subsequent drafts treat [groups carrying central probabilities](research-record/2026-12-30/simplification/central-tdlc.tex), [component transport](research-record/2026-12-30/simplification/ordinary-component-drift.tex) and [finite components](research-record/2026-12-30/simplification/ordinary-finite-components.tex). |
+| 04:05 | **Lead** verified all eight files from [the Hexagon revision](https://github.com/jamesleng100/Pythagorean-Triples/commit/cbf96eb2bab664cd89e404c2583cffa9d0e71067) on GitHub against their local hashes. |
+| 04:06–04:15 | **Lead** proved the proposed [orbit criterion](sections/orbit-test.tex) and a [dichotomy allowing unbounded torsion](sections/partial-division.tex). [Verification's report](research-record/2026-12-30/verification/31-orbit-division.md) checks the return of an orbit, the adjoining of fractions and the spectral test. |
+| 04:02–04:20 | **Verification** developed [metric transfer](research-record/2026-12-30/verification/29-metric-transfer.tex), [invariant graph marks](research-record/2026-12-30/verification/30-graph-marks.tex) and [a reduction for certain marked countable groups](research-record/2026-12-30/verification/32-discrete-marks.tex) as possible tools for arbitrary rank. |
+| 04:14–04:21 | **Lead** used [two independent samples](sections/four-power.tex) to test phases after the common drift cancels. [Theorems 84.1 and 84.2](sections/universal-power.tex) construct a projection on the original system and isolate the correlation with all three inputs perpendicular to its range. Integrated §§79–90, resolved a duplicate equation label, clarified the constant term after review and rebuilt the full manuscript. |
+| 04:20–04:21 | **Verification** supplied [a check of the four positions and canonical factor](research-record/2026-12-30/verification/33-universal-power.md). **Lead** checked all LaTeX references, the 338-page build and the archive links. The three-remainder problem and general recurrence for three squares remain open here. |
 
 ## 29 December 2026
 

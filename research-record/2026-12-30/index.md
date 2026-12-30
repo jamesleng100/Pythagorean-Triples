@@ -1,6 +1,6 @@
 # Files saved on 2026-12-30 UTC
 
-The 69 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
+The 92 links below are ordered by last saved time. The [inventory](inventory.tsv) records the hashes and sizes. The [timeline](../timeline.md) explains attribution and the [mathematical guide](../mathematical-guide.md) explains the main arguments.
 Each directory identifies the research role. The two retrospective notes concern the previous day.
 
 ## 02:00 UTC
@@ -70,7 +70,6 @@ Each directory identifies the research role. The two retrospective notes concern
 | 03:39:38 | [`lead/gaussian_rows.cpp`](lead/gaussian_rows.cpp) | 2186 |
 | 03:40:05 | [`simplification/ordinary-commutation.tex`](simplification/ordinary-commutation.tex) | 6488 |
 | 03:41:59 | [`simplification/ordinary-vertical-spectrum.tex`](simplification/ordinary-vertical-spectrum.tex) | 5855 |
-| 03:42:25 | [`simplification/README.md`](simplification/README.md) | 6256 |
 | 03:44:41 | [`verification/23-invariant-transfer.tex`](verification/23-invariant-transfer.tex) | 18548 |
 | 03:45:02 | [`lead/c5.py`](lead/c5.py) | 668 |
 | 03:45:02 | [`lead/fit5.py`](lead/fit5.py) | 1095 |
@@ -80,5 +79,34 @@ Each directory identifies the research role. The two retrospective notes concern
 | 03:45:02 | [`lead/torus.py`](lead/torus.py) | 938 |
 | 03:45:02 | [`lead/tsingle.cpp`](lead/tsingle.cpp) | 1620 |
 | 03:45:46 | [`lead/finite-orders.md`](lead/finite-orders.md) | 6061 |
-| 03:45:51 | [`verification/24-fc-lift.tex`](verification/24-fc-lift.tex) | 5336 |
+| 03:48:02 | [`verification/24-fc-lift.tex`](verification/24-fc-lift.tex) | 21395 |
+| 03:54:45 | [`lead/tight-haar.tex`](lead/tight-haar.tex) | 8677 |
+| 03:54:48 | [`verification/25-ordinary-types.md`](verification/25-ordinary-types.md) | 24269 |
+| 03:55:41 | [`lead/power-criterion.tex`](lead/power-criterion.tex) | 6612 |
+| 03:56:51 | [`verification/26-cocompactness.tex`](verification/26-cocompactness.tex) | 14005 |
+| 03:59:36 | [`simplification/central-tdlc.tex`](simplification/central-tdlc.tex) | 12882 |
+| 03:59:36 | [`simplification/ordinary-homogeneous.tex`](simplification/ordinary-homogeneous.tex) | 13507 |
+
+## 04:00 UTC
+
+| Last save | File | Bytes |
+| --- | --- | ---: |
+| 04:00:14 | [`verification/27-power-factors.md`](verification/27-power-factors.md) | 11348 |
+| 04:01:36 | [`verification/28-central-tdlc.md`](verification/28-central-tdlc.md) | 4715 |
+| 04:03:21 | [`simplification/central-stages.tex`](simplification/central-stages.tex) | 8032 |
+| 04:05:34 | [`simplification/ordinary-component-loops.tex`](simplification/ordinary-component-loops.tex) | 13669 |
+| 04:07:36 | [`simplification/ordinary-component-drift.tex`](simplification/ordinary-component-drift.tex) | 10625 |
+| 04:07:59 | [`verification/29-metric-transfer.tex`](verification/29-metric-transfer.tex) | 19888 |
+| 04:11:26 | [`verification/30-graph-marks.tex`](verification/30-graph-marks.tex) | 9153 |
+| 04:11:48 | [`lead/partial-division.tex`](lead/partial-division.tex) | 10034 |
+| 04:12:14 | [`simplification/ordinary-finite-components.tex`](simplification/ordinary-finite-components.tex) | 14782 |
+| 04:13:35 | [`simplification/README.md`](simplification/README.md) | 10043 |
+| 04:15:09 | [`lead/orbit-test.tex`](lead/orbit-test.tex) | 18164 |
+| 04:15:28 | [`verification/31-orbit-division.md`](verification/31-orbit-division.md) | 11485 |
+| 04:18:47 | [`lead/universal-power.tex`](lead/universal-power.tex) | 10440 |
+| 04:19:42 | [`verification/32-discrete-marks.tex`](verification/32-discrete-marks.tex) | 20723 |
+| 04:20:21 | [`simplification/central-lcsc.tex`](simplification/central-lcsc.tex) | 8370 |
+| 04:20:46 | [`lead/four-power.tex`](lead/four-power.tex) | 7924 |
+| 04:21:00 | [`verification/33-universal-power.md`](verification/33-universal-power.md) | 7722 |
+| 04:21:06 | [`simplification/ordinary-affine-loops.tex`](simplification/ordinary-affine-loops.tex) | 2305 |
 

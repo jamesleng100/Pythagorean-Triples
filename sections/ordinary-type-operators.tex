@@ -1,0 +1,383 @@
+\section{Transition operators in the ordinary joining}
+\label{sec:dec30operators}
+
+We continue with the notation of Section~\ref{sec:dec30types}.
+This section gives the conditional version of the operator identity
+\eqref{eq:componentidentity} and its geometric consequence.
+
+For $a\in A$ let $\eta_a$ denote counting over the occurring labels
+$l$ at $u$, integrated against $\nu_U(du\mid a)$, and put
+$\mathcal H_a=L^2(\eta_a;\mathbb R)$. The type subspaces
+$\mathcal H_{a,\theta}$ are obtained by restricting to
+$\Theta(u,l)=\theta$. They give a countable orthogonal
+decomposition. At $z\in Z$ let $P_i(z)$ be the projection
+in $\mathcal H_{a_i(z)}$ onto the union of the types exact at
+$i$ there. This is multiplication by the corresponding indicator
+from Theorem~\ref{thm:dec30types}, well-defined almost surely
+by the countability over $a_i(z)$.
+
+Disintegrate the parameter law $\pi_\tau$ over $z$.
+For $i\ne j$ lift it by counting the matches of lines at $i,j$.
+Each one-point marginal of the lift is the restriction of
+$\eta_{a_i(z)}$ or $\eta_{a_j(z)}$ to its indicated types,
+since the base marginals are the usual laws given $a_i(z)$
+or $a_j(z)$ and each exact line has a unique completion.
+The corresponding transition
+\[
+            K_{ij}(z):\mathcal H_{a_j(z)}
+                            \longrightarrow\mathcal H_{a_i(z)}
+\]
+is a contraction, extended by zero outside the exact domains.
+It is given there by conditional expectation, and
+$K_{ij}(z)^*=K_{ji}(z)$. Specifically it sends a test at $j$
+to its expectation at the partner of the specified line at $i$.
+All such kernels can be chosen measurably by countable tests
+and disintegration, as in Theorem~\ref{thm:types}.
+
+Define another contraction, for the leg pair $(a,a')$ in its
+ordinary pair law, by
+\[
+       M(a,a')=\mathbb E\big(K_{12}(z)\mid
+                                  a_1(z)=a,\ a_2(z)=a'\big).
+\]
+It admits a nonnegative density at most one relative to
+$\eta_a\otimes\eta_{a'}$. Indeed the original pair of $U$-points
+is conditionally independent over $a,a'$, and a chosen pair
+of labels is either matched or absent. Its row and column sums
+are at most one. The row sum for a given type equals its
+conditional occurrence probability at position $1$ given
+$a_1=a,a_2=a'$, and analogously for columns. This follows
+because conditional on $z$, the first base point has its
+usual law given $a_1(z)$, and membership of any line of
+that type is determined by $z$.
+
+\subsection{An identity for the square}
+
+\begin{lemma}\label{lem:dec30operators}
+Sample $z_1,z_2$ from their ordinary leg-pair law on $Z$.
+Use the abbreviations
+\[
+ P_i^l=P_i(z_l),\quad K_{ij}^l=K_{ij}(z_l),\qquad
+              M_i=M(a_i(z_1),a_i(z_2)).
+\]
+For almost every such pair,
+\begin{align}
+ P_i^1 M_i&=M_i P_i^2,\label{eq:dec30projs}\\
+ P_i^1 M_i P_i^2&= K_{ij}^1 M_j(K_{ij}^2)^*,
+                                           \label{eq:dec30sq}\\
+ M_i K_{ij}^2&= K_{ij}^1 M_j  \qquad (i\ne j).
+                                           \label{eq:dec30intertwine}
+\end{align}
+Moreover $K_{ij}^1$ maps the closed range span of $P_j^1 M_j$
+isometrically onto that of $P_i^1 M_i$, and the corresponding
+assertion holds for $K_{ij}^2$ and the adjoints of the $M$'s.
+\end{lemma}
+\begin{proof}
+Use columns 1 and 2 of the square in
+Section~\ref{sec:dec30types}. Conditioned on their two
+$Z$-coordinates, the row $i$ parameter has the original
+parameter law given its two indicated $A$-coordinates. This
+is the reverse disintegration of the conditional independence
+statement there. Consequently the counting lift of the
+matched pairs in row $i$ gives $M_i$. For each such match,
+membership in the two column exact groups agrees by the
+intertwining of active projections, proving
+\eqref{eq:dec30projs}.
+
+On this membership event the third line belongs to its column
+exact group as well. Complete the three columns. The two
+remaining rows are then exact triples. Indeed condition on the
+full square parameter of Section~\ref{sec:joining}. The
+product of all nine representatives is constant, and the
+product in row $i$ is constant. The products in the other
+two rows are conditionally independent by that section, so
+each is constant. This applies to the countable choices of
+labels simultaneously, testing exactness by the respective
+conditional laws. Starting with row $j$ gives the inverse
+procedure by uniqueness of all completions.
+
+Thus counting compatible arrays using either row gives the
+same law. Given a matched pair in row $i$ on the membership
+event and the two $Z$-coordinates, the column completions
+from this pair are independent and have the kernels
+$K_{ij}^1,K_{ij}^2$. Indeed conditional independence holds
+given the full row parameter, and each kernel depends on that
+parameter only through its own initial point and label. Count
+of a fixed match does not reweight this law, since the
+membership and compatibility decisions are already determined
+and completion is unique. Computing the pairing of two tests
+in row $j$ therefore gives \eqref{eq:dec30sq} with $i,j$
+reversed. Interchange the rows.
+
+Combining the two identities gives
+\[
+      P_i^1 M_i P_i^2 =
+           K_{ij}^1(K_{ij}^1)^* (P_i^1 M_i P_i^2)
+                                 K_{ij}^2(K_{ij}^2)^* .
+\]
+Iterate and take strong limits of powers of the two positive
+contractions. Their fixed projections contain the range on
+the left and the adjoint range on the right respectively.
+Use also the reversed identities. This gives the isometry
+statements and, multiplying \eqref{eq:dec30sq} on the right
+by $K_{ij}^2$, gives \eqref{eq:dec30intertwine}.
+\end{proof}
+
+
+\subsection{A positive operator on each fibre}
+
+Set
+\[
+ \begin{split}
+ D_a={}&\int M(a,S_{-c}a)M(a,S_{-c}a)^*\,d\nu(c)\\
+       &+\int M(S_c a,a)^*M(S_c a,a)\,d\nu(c),\qquad
+          \mathcal R_a=\overline{\operatorname{ran}D_a}.
+ \end{split}
+\]
+Each integral uses the conditional distribution of the other
+$A$-coordinate at a fixed leg. This operator is positive with
+norm at most two, and it has a symmetric nonnegative density
+bounded by two with row sums at most two. These bounds follow
+directly by composition from those for $M$. Its rows are
+nonzero almost everywhere. In fact each label has positive
+occurrence at a leg, so the corresponding row of $M$ or $M^*$
+is nonzero on a positive set of opposite coordinates.
+For a nonnegative kernel $M$, the row sum of $MM^*$ is
+positive at almost every point with nonzero row of $M$.
+To see this integrate the row against the column sum of $M$,
+which is positive on all but a null part of that row by Fubini.
+
+The operator $D_a$ preserves the type subspaces because
+$M(a,a')$ relates types one-to-one on the part where they
+occur, by \eqref{eq:dec30types}. The operators are equivariant
+under $D$, since the original pair laws, conditional kernels
+and matches are equivariant. For almost every $z$ and $i\ne j$,
+\begin{equation}\label{eq:dec30Dinter}
+ D_{a_i(z)} K_{ij}(z)=K_{ij}(z)D_{a_j(z)} .
+\end{equation}
+Indeed in the first integral at $a_i(z)$ put
+$(z_1,z_2)=(z,S_{-c}z)$ and use
+\eqref{eq:dec30intertwine} and the adjoint of its reversed
+version. In the second integral put
+$(z_1,z_2)=(S_c z,z)$ and use the corresponding identities.
+The range assertions of Lemma~\ref{lem:dec30operators},
+integrated in exactly these two forms, show that $K_{ij}(z)$
+is unitary from $P_j(z)\mathcal R_{a_j(z)}$ onto
+$P_i(z)\mathcal R_{a_i(z)}$. In more detail, the fixed space
+of $K_{ij}(z)K_{ij}(z)^*$ contains the ranges of the projected
+integrands on the $i$ side, hence the projected range of $D$.
+Use the same fact on the other side and
+\eqref{eq:dec30Dinter} to get the claimed unitary.
+
+Let $\psi_a(u,l)$ be the row of the density of $D_a$, as
+an element of $\mathcal H_a$. It has norm at most two,
+is nonzero, and belongs to the type subspace and to
+$\mathcal R_a$ almost surely. The last assertion follows by
+testing the kernel on a countable dense family in
+$\ker D_a$. Write $y_i=(u_i,l_i)$. On every match in almost
+every parameter with $Z$-coordinate $z$, one has
+\begin{equation}\label{eq:dec30psi}
+             \psi_{a_i(z)}(y_i)
+                         = K_{ij}(z)\psi_{a_j(z)}(y_j).
+\end{equation}
+Indeed for a test $f$ at $j$, the value of
+$P_j D_{a_j(z)} f$ is determined at its matched partner by
+equality of norms under conditional expectation, using the
+unitary property above. The value there is
+$D_{a_i(z)}K_{ij}(z)f$ by \eqref{eq:dec30Dinter}. Vary $f$
+in a countable dense family and again use unitarity.
+
+For almost every $a$, the collection of points
+$\psi_a(u,l)$ over $l$ in a typical single fibre $u$ is closed
+and discrete away from zero, including finite multiplicities.
+Indeed for a countable dense list of $f$ the sum over $l$ of
+$|\langle\psi_a(u,l),f\rangle|^2$ is finite, since its
+integral is $\|D_a f\|^2$. This implies the assertion by testing
+near each nonzero vector. The same calculation shows that
+$\lambda_a=(\psi_a)_*\eta_a$ is locally finite on the punctured
+Hilbert space. On the closed support there it satisfies
+\begin{equation}\label{eq:dec30bessel}
+          \int |\langle x,y\rangle|^2\,d\lambda_a(y)
+                                          \le4\|x\|^2
+                    \qquad(x\in\mathcal H_a).
+\end{equation}
+In particular \eqref{eq:dec30psi} restricts on any pair of
+matched types to a linear isometry between the closed spans
+of their supports, carrying the support measures to one
+another. For the assertion about measures use the two
+marginals of the counting lift at $z$.
+
+
+\subsection{The geometry of a component}
+
+On the support of $\lambda_a$ in the punctured space, join
+two points by an edge if their inner product is nonzero.
+Take the components for finite paths in this graph. These
+are countably many open and closed subsets of the support.
+Indeed each point has a neighbourhood of neighbours, and
+distinct components are orthogonal. Each component lies in a
+single type, by orthogonality of types. The components are
+measurable as a countable family in $a$. For example take
+a measurably chosen countable dense list in the support and
+use paths through these points. Nonzero inner products are
+open conditions, so all finite paths can be detected this way.
+A dense list can be chosen by successively refining balls
+meeting the support, testing positive measure on a countable
+base. All nonzero points near one fixed nonzero point stay
+away from zero if the initial ball is small.
+
+\begin{lemma}\label{lem:dec30componentmap}
+Given the two $A$-coordinates at the legs, each matched
+component determines the partner component uniquely almost
+surely. The two type classes carry their components to one
+another by the isometries \eqref{eq:dec30psi}.
+\end{lemma}
+\begin{proof}
+The latter assertion follows by preservation of inner products
+and support in the two corresponding type subspaces. To see
+uniqueness, let $P_E$ be multiplication by the indicator that
+$\psi_a(u,l)$ lies in the component $E$. This projection
+commutes with $D_a^2$, whose density is the inner product of
+the two rows. Hence it commutes with $D_a$ by the positive
+square root. In particular the kernel of $D_a$ between distinct
+components vanishes. By nonnegativity the same holds for
+almost all the individual integrands in its definition,
+simultaneously for all components.
+
+Now suppose that over a given leg pair $a,a'$ one component
+$E$ in the first position is carried at positive conditional
+probability to each of two distinct components $E',E''$ at
+the second. These events can be read from $z$ by
+\eqref{eq:dec30psi}. All labels in $E$ are active on either
+event. Given $z$ the first $U$-point has its usual law
+conditioned on $a$. Thus almost every row of $M(a,a')$
+in $E$ puts positive mass on both $E'$ and $E''$. This
+contradicts vanishing of the kernel of $M(a,a')^*M(a,a')$
+between the two latter components. Reverse the positions
+for uniqueness in the other direction.
+\end{proof}
+
+The following fact identifies an additional source of local
+compactness in this model.
+
+\begin{lemma}\label{lem:dec30proper}
+For any such component $E$ with restricted measure $\lambda$,
+let $G_E$ be the group of surjective linear isometries of
+$\overline{\operatorname{span}} E$ preserving $E$ and
+$\lambda$. With the strong operator topology, $G_E$ is a
+second countable locally compact group acting properly on
+$E$. In particular a stabilizer of a point is compact.
+\end{lemma}
+\begin{proof}
+Fix $x_0\in E$. Suppose $g_n\in G_E$ and $g_n x_0$ converges
+in $E$. Then for every $x\in E$ the sequence $g_nx$ is
+relatively compact. It suffices to propagate relative
+compactness along one edge from $x$ to $y$. Write
+$\eta=|\langle x,y\rangle|>0$. If infinitely many $g_n y$
+were separated by a fixed distance, pass to such a subsequence
+with $g_n x\to x'$. On sufficiently small disjoint balls about
+these $g_n y$ we have $|\langle x',\cdot\rangle|\ge\eta/2$
+after discarding finitely many points. The balls have equal
+positive measure by invariance and support, contradicting
+\eqref{eq:dec30bessel}. Thus the $g_n y$ form a totally
+bounded set. All limits lie in $E$ since $E$ is relatively
+closed away from zero and the norms are fixed.
+
+If $g_nx_0\to x'$, then $g_n^{-1}x'\to x_0$, giving the
+same conclusion for the inverses. Take diagonal subsequences
+on a countable dense set. The strong limits are inverse
+isometries preserving $E$. They also preserve $\lambda$.
+Indeed test with bounded continuous functions supported in
+sufficiently small balls around each fixed $y\in E$. The
+preimages of these balls under the $g_n$ lie eventually
+in a common small ball about the limiting inverse image,
+where the measure is finite by local finiteness. Dominated
+convergence gives the assertion, using a countable cover.
+
+It follows that the set of $g$ carrying a point of a compact
+subset of $E$ into a second compact subset is compact.
+Indeed pass to convergent points and images, and use isometry
+to reduce to a fixed point as above. To get a compact
+neighbourhood of the identity take all $g$ for which
+$\|gx_0-x_0\|\le\|x_0\|/4$. For such $g$ the inner product
+of $gx_0$ with $x_0$ is uniformly bounded away from zero.
+The same disjoint-ball argument gives relative compactness
+of these images and the preceding argument then gives
+compactness of the closed neighbourhood. Second countability
+follows from separability of the Hilbert space.
+\end{proof}
+
+
+\subsection{The countable configurations}
+
+At a fixed $a,\theta$ give the labels at $u$ of type $\theta$
+their points $\psi_a(u,l)$ and keep the full table of integer
+relations among the labels as phase lines modulo constants.
+This is an at most countable labelled configuration. We allow
+a simultaneous change by a linear isometry on the closed span
+of the support of this type preserving its support measure.
+When points coincide we allow permutations of the labels at
+the point. Equivalence requires that all integer relations
+and their converses be preserved. We can restrict the same
+definition to one component $E$ and use the group $G_E$.
+
+\begin{proposition}\label{prop:dec30config}
+At almost every $a$, for every $\theta$ in the list over $a$,
+only countably many equivalence classes of such configurations
+occur up to a null set in the conditional law of $u$. The same
+holds for the configurations on each component $E$.
+On a fixed component the group of symmetries of any one such
+configuration that is nonempty and discrete with finite
+multiplicities away from zero is locally compact, with compact
+open point stabilizers on its label set.
+\end{proposition}
+\begin{proof}
+Consider first a type. For almost every $a$, choose a partner
+$a'$ and partner type $\theta'$ with positive conditional
+occurrence in the leg pair. This is possible by positive
+occurrence at both legs and disintegration, taking a typical
+pair among those with this property. The event in question
+depends on $z$ by Theorem~\ref{thm:dec30types}. Given this
+event, the two base marginals are still the prescribed laws
+at $a,a'$ and the joint law is absolutely continuous with
+respect to their product. Indeed this is true before restriction
+by conditional independence over the two $A$-coordinates,
+and restricting by a positive probability preserves absolute
+continuity. The single marginals are unchanged because they
+are the prescribed ones at every typical fixed $z$.
+
+In this coupling the two entire configurations are equivalent
+under an isometry between the corresponding support spaces.
+This follows from \eqref{eq:dec30psi} for all the matched
+lines, and from the fact that the matching is an isomorphism
+of the exact groups. In particular these groups contain all
+the labels being compared and their integer combinations.
+Fix one such ambient isometry between the two support spaces
+to identify them. For almost every $u$ at $a$, the orbit of
+its configuration therefore has positive probability under
+the law at $a'$. To see this disintegrate the coupling given
+$u$. The conditional law is absolutely continuous with respect
+to that at $a'$ and concentrates on the orbit. All the orbits
+are measurable in the completed measure spaces. For example
+the isometry and the bijection between enumerated label lists
+are witnesses for a Borel set of tests, so the equivalence
+relation and its sections are analytic. The measure condition
+on an isometry is a countable test on sets of finite measure
+exhausting the punctured support. Disjoint positive measure
+orbits are countable, proving the assertion. For an individual
+component use Lemma~\ref{lem:dec30componentmap} in the same
+argument.
+
+Finally the symmetry group on a nonempty component configuration
+is the closed subgroup of $G_E$ times the permutation group of
+its labels defined by the point and word constraints. In a
+sequence fixing one label the isometry coordinates have a
+convergent subsequence by Lemma~\ref{lem:dec30proper}.
+Each other label and its inverse image then have only finitely
+many possible images along this subsequence, by discreteness
+away from zero and finite multiplicities. A diagonal subsequence
+converges in both permutation directions. The stabilizer is
+therefore compact, and is open by the topology of pointwise
+convergence of permutations.
+\end{proof}
+

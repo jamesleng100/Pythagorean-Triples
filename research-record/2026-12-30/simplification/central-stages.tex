@@ -1,0 +1,169 @@
+% 2026-12-30 04:01 UTC. Insert after central-tdlc.tex.
+\section{Intrinsic finite-rank quotients of a labelled configuration}
+\label{sec:dec30centralstages}
+
+We give a way to recover the abelian coordinates from the
+transition probabilities alone. This avoids having to select
+a conjugation-invariant probability equivariantly when the
+configuration varies.
+
+Suppose $X$ is a countable set and $p$ is a stochastic matrix
+on $X$ with $p(x,y)>0$ for all $x,y$. Give $X$ the discrete
+topology. Let $\Gamma$ be a closed group of permutations of
+$X$ preserving $p$, with the topology of pointwise convergence.
+We may preserve additional countable relations, for instance
+the integer relations on individual labels over $X$, with
+finite multiplicities allowed. In that case take the image
+on $X$ of the full group preserving the relations on labels.
+This image is closed by diagonal subsequence extraction over
+the finite multiplicities. Assume that a central probability
+on $\Gamma$ induces the transition $p$ by the action on $X$.
+
+The group $\Gamma$ is transitive and point stabilizers are
+compact open. Indeed positive transitions give transitivity,
+and a stabilizer of $x$ acts on each $y$ with finite orbit
+because $p(x,\cdot)$ is summable. Thus it is a closed subgroup
+of a product of finite permutation groups. One may symmetrize
+the central law and replace $p$ by its symmetrization. In
+doing so the reverse kernel is the transpose of $p$, since
+each permutation gives a doubly stochastic matrix. Use this
+symmetric version below.
+
+For $n\ge 1$ connect $x,y$ whenever $p(x,y)\ge 1/n$.
+Let $X_n(x)$ be the component containing $x$ in this
+locally finite graph, allowing an isolated vertex.
+These components increase to $X$. Write $\Gamma_n(x)$
+for the setwise stabilizer of $X_n(x)$.
+
+\begin{theorem}\label{thm:dec30centralstages}
+Fix $x$ and abbreviate $X_n=X_n(x)$,
+$\Gamma_n=\Gamma_n(x)$. There is a unique largest compact
+normal subgroup $K_n$ of $\Gamma_n$. Its orbits in $X_n$
+are finite, and $\Gamma_n/K_n$ acts faithfully on the set
+of these orbits. Its elements with finite conjugacy class
+form a free abelian group $L_n$ of finite rank acting simply
+transitively on that set, with finite index in $\Gamma_n/K_n$.
+
+The equivalence relations given by the $K_n$-orbits, on all
+components at level $n$, increase to a $\Gamma$-invariant
+equivalence relation $\sim$ on $X$. The quotient $X/{\sim}$
+is canonically a torsor for a countable torsion-free abelian
+group $L$. The map from each level to that quotient is an
+injection of torsors with its associated injective homomorphism
+$L_n\to L$, and $\Gamma$ acts by affine transformations with
+finite orbits for the linear parts on $L$.
+\end{theorem}
+
+
+\begin{proof}
+Use the closed support-generated subgroup $G$ from
+Corollary~\ref{cor:dec30centraltransitive}. Put
+$G_n=G\cap\Gamma_n$. The subgroup $\Gamma_n$ is open
+since it contains $\Gamma_x$. The group $G_n$ acts transitively
+on $X_n$, since any element of $G$ taking $x$ to a point of
+$X_n$ preserves the component. It is compactly generated.
+Indeed take its compact point stabilizer and finitely many
+elements carrying $x$ to all its neighbours. The subgroup
+they generate is transitive by lifting paths inductively
+and hence is $G_n$. Thus
+\[
+ C_n=C(G_n)=G_n\cap C(G)
+\]
+is compact and $G_n/C_n$ is free abelian of finite rank.
+The subgroup $C_n$ is normal in $\Gamma_n$, and $(G_n)_x$
+is contained in $C_n$. Hence the $C_n$-orbits are finite and
+their set is a torsor for $G_n/C_n$.
+
+On this torsor $\Gamma_n$ acts by affine transformations,
+since it normalizes $G_n$ and $C_n$. Its linear part is
+finite, since $\Gamma_n=G_n\Gamma_x$ and the action of
+the compact group $\Gamma_x$ on the finitely generated
+discrete quotient is continuous. Let $K_n$ be the kernel
+of the affine action. It is closed and lies in the compact
+set $C_n\Gamma_x$, hence is compact, and its orbits agree
+with the $C_n$-orbits. Any element with nonidentity linear
+part has infinitely many conjugates by translations, as the
+image of the difference of the linear part from identity
+is a nonzero subgroup of a torsion-free abelian group.
+Consequently the elements with finite conjugacy class in
+the affine image are precisely the translations. In particular
+the image has no nontrivial finite normal subgroup. This
+proves maximality of $K_n$ since the image is discrete
+(the kernel contains the stabilizer in $\Gamma_x$ of a
+finite list of representatives of a lattice basis).
+
+The embeddings $G_n/C_n\to G/C(G)$ are injective by
+the formula for $C_n$, and
+$G=\bigcup_n G_n$ since each $gx$ belongs to some $X_n$.
+Two points in $X_n$ in the same $C(G)$-orbit already belong
+to the same $C_n$-orbit since an element mapping one to the
+other preserves the component. Thus $\sim$ is the orbit
+relation of $C(G)$, and $L=G/C(G)$ acts as asserted by
+Corollary~\ref{cor:dec30centraltransitive}. This construction
+is intrinsic. On any three points of the quotient, the ternary
+operation $u-v+w$ can be computed in any one sufficiently
+large component by using its finite-conjugacy-class
+translations. The consistency just shown proves independence
+of all choices.
+\end{proof}
+
+
+\subsection{Measurability and finite tests}
+
+Assume that $\Gamma$ is defined by preserving the entries
+of $p$ and countably many given relations on individual
+labels. The relations of the theorem and the ternary operation
+on the quotient are measurable for measurable countable
+bundles of the data. Here are concrete tests. With $d_n$
+the graph distance on $X_n$, for $g\in\Gamma_n$ we have
+\begin{align*}
+ gK_n\in L_n
+   &\quad\Longleftrightarrow\quad
+             \sup_{z\in X_n} d_n(z,gz)<\infty,\\
+ g\in K_n
+   &\quad\Longleftrightarrow\quad
+       \sup_{j\in\mathbb Z,\,z\in X_n} d_n(z,g^jz)<\infty .
+\end{align*}
+Indeed transitivity identifies the first bound with
+boundedness of the images of $x$ under conjugates of $g$.
+For translations these images lie in finitely many finite
+fibres. For any other affine map, conjugating by translations
+moves the origin to infinitely many quotient points, hence
+leaves every finite ball. The second assertion uses also the
+unbounded powers of each nonzero translation.
+
+To test equality of two classes, ask for an automorphism
+taking one representative to the other and satisfying the
+second bound. To recover $u-v+w$, use the first bound
+with an automorphism taking a representative of $v$ exactly
+to one of $u$, and take the class of its image at a representative
+of $w$. The lift sending the specified points to one another
+exists since $K_n$ acts transitively in each quotient fibre.
+For each fixed bound and specified image of one point, the
+candidate maps and inverses are drawn from products of finite
+sets. Indeed all possible images of $z$ have a fixed positive
+entry of $p$ against the prescribed image of the reference
+point, and the same holds for inverses. The extra indices
+for individual labels give finite choices as well. Each test
+of a word, a table entry, an image or an iterate of fixed
+length uses only finitely many of these coordinates, by
+finite branching. Thus existence is equivalent by compactness
+to satisfiability of every finite list of tests, giving
+measurability by countable operations. Take the union over
+integer bounds and then over levels to obtain the global
+assertion.
+
+\paragraph{Enlarging the group.}
+It suffices for the matrix $p$ to be induced by an arbitrary
+probability on $\Gamma$, provided that $\Gamma$ preserves
+$p$ and the entries of $p$ are positive. Indeed the walk
+with kernel $p$ commutes with $\Gamma$. The proof of
+Theorem~\ref{thm:dec30amenable} applies verbatim on the
+discrete set $X$ and gives an invariant mean on $\Gamma$.
+Conjugates of the inducing probability all have the same
+transition and are uniformly tight by compactness of point
+stabilizers. Averaging them gives a central probability with
+the required transition. In particular enlarging the group
+to the full group preserving the tables and the transition
+does not prevent application of the theorem.
+

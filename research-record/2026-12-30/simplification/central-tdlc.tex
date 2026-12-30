@@ -1,0 +1,293 @@
+% 2026-12-30 03:57 UTC. After ordinary-homogeneous.tex.
+\section{Totally disconnected groups with a central probability}
+\label{sec:dec30centraltdlc}
+
+The following result explains a restriction imposed by the
+conjugation-invariant probabilities in the previous section
+and their analogues on a configuration stabilizer. We give a
+proof to specify both the role of compact generation and the
+conclusion available without it. All groups in this section
+are locally compact and second countable. A central probability
+means a Borel probability invariant under conjugation.
+
+\begin{theorem}\label{thm:dec30centraltdlc}
+Suppose that $G$ is totally disconnected and has a central
+probability of full support. Write
+\[
+    C(G)=\{g\in G:\overline{\langle g\rangle}
+                           \text{ is compact}\}.
+\]
+Then $C(G)$ is an open characteristic subgroup. Every compact
+subset of $C(G)$ lies in a compact subgroup of $C(G)$.
+The quotient $G/C(G)$ is discrete torsion-free abelian.
+
+If $G$ is compactly generated, $C(G)$ is compact and
+$G/C(G)$ is free abelian of finite rank. In general the
+compactly generated conclusion holds in each compactly
+generated open subgroup, with its intersection with $C(G)$
+as the compact kernel.
+\end{theorem}
+
+We first prove three ingredients. Take the probability
+$\rho$ symmetric, by symmetrizing if necessary.
+
+\begin{lemma}\label{lem:dec30cyclicad}
+For every $t\in G$ and compact $F\subset G$, the union
+$\bigcup_{j\in\mathbb Z}t^j F t^{-j}$ is relatively compact.
+\end{lemma}
+\begin{proof}
+Put $\alpha=\operatorname{Ad}t$. We use the tidy subgroup
+theorem in the following form. There exists a compact open
+subgroup $U$ with
+\[
+  U\cap\alpha^j U=\bigcap_{i=0}^j\alpha^i U
+                                      \quad(j\ge 1).
+\]
+See G.~A.~Willis,
+\href{https://doi.org/10.5802/jolt.1289}{Groups with
+flat-rank greater than 1}, \emph{J. Lie Theory}
+\textbf{33} (2023), 433--452, Section~2.1, in particular
+(1) and the characterization by minimization there.
+
+By Poincar\'e recurrence almost every point of $U$ returns
+to $U$ under both $\alpha$ and $\alpha^{-1}$. By the displayed
+identity these points lie in both $\alpha U$ and $\alpha^{-1}U$.
+All the subgroups are open and closed and the measure has
+full support, so $\alpha U=U$. Thus $\alpha$ permutes the
+countable set $G/U$ and preserves a probability positive at
+every point. Each orbit is finite. A compact set meets only
+finitely many cosets, proving the claim.
+\end{proof}
+
+\begin{lemma}\label{lem:dec30centralcocycle}
+Let $b(gh)=b(g)+\pi(g)b(h)$ be a continuous cocycle into a
+real Hilbert space for a strongly continuous orthogonal
+representation of $G$. If $G$ admits no nonzero continuous
+homomorphism to $\mathbb R$, the affine action
+$g\cdot v=\pi(g)v+b(g)$ has almost fixed points uniformly
+on compact sets.
+\end{lemma}
+\begin{proof}
+The positive operator
+\[
+                 A=I-\int\pi(g)\,d\rho(g)
+\]
+commutes with $\pi(G)$ by centrality. Its kernel is the
+invariant subspace by full support and continuity. Thus the
+projection of $b$ to this kernel vanishes, since it is an
+additive homomorphism.
+
+Let $P_\delta=1_{[\delta,2]}(A)$ for $\delta>0$ and write
+$b_\delta=P_\delta b$. For $h\in G$,
+\[
+ (I-\pi(g))b_\delta(h)
+            =b_\delta(g)-\pi(h)b_\delta(h^{-1}gh).
+\]
+Choose $R$ with $\rho\{\|b(g)\|>R\}<\delta/8$.
+The right side has norm at most $2R$ except on a set of
+measure at most $\delta/4$, uniformly in $h$. The left side
+is always bounded by $2\|b_\delta(h)\|$. Therefore
+\[
+ 2\delta\|b_\delta(h)\|^2
+ \le\int\|(I-\pi(g))b_\delta(h)\|^2\,d\rho(g)
+ \le 4R^2+\delta\|b_\delta(h)\|^2.
+\]
+The projected affine action has bounded orbits and hence a
+fixed point $v_\delta$ in the range of $P_\delta$, for
+example by taking the circumcenter of the orbit of zero.
+Its displacement in the full action at $g$ equals
+$\|(I-P_\delta)b(g)\|$. This tends to zero uniformly on
+compact sets by strong convergence of the projections and
+compactness of their test sets.
+\end{proof}
+
+
+\begin{lemma}\label{lem:dec30centralreal}
+If $G$ is compactly generated and noncompact then it has
+a nonzero continuous homomorphism to $\mathbb R$.
+\end{lemma}
+\begin{proof}
+For completeness we construct a continuous affine Hilbert
+space action without almost fixed points. This is the
+rescaling argument from the proof of the reduced cohomology
+criterion for property~$(T)$, here used on a coset space.
+The conclusion then follows from Lemma~\ref{lem:dec30centralcocycle}.
+
+Choose a compact open subgroup $K$. Let $X=G/K$, an infinite
+countable transitive set. The random walk
+$P f(x)=\int f(gx)\,d\rho(g)$ commutes with $G$ by centrality.
+As in Theorem~\ref{thm:dec30amenable}, for a bounded harmonic
+function $f$ the quantity
+$\int|f(gx)-f(x)|^2\,d\rho(g)$ is dominated by each expected
+squared martingale increment starting at $x$, so is zero.
+The measure has full support and the action on $X$ is
+continuous, hence $f$ is constant. Thus the pointwise
+ultralimit of Ces\`aro averages of $P^j f$, for each
+$f\in\ell^\infty(X)$ and a fixed free ultrafilter, is constant
+and defines a $G$-invariant mean $m$. Passing the limit under
+$P$ uses only truncation of a countable probability measure.
+Also $m(f)=m(\int_K f(k\,\cdot)\,dk)$, with normalized Haar
+measure. Indeed the averages evaluated at the point $K$
+already have this property since $P$ commutes with $K$.
+
+Take $S$ a symmetric compact generating set containing $K$,
+and choose finitely many representatives $s_i\in S$ with
+$S\subseteq\bigcup_i s_i K$. On the real Hilbert space
+$\ell^2(X)$ use the permutation representation $\lambda$
+and set $d(v)=\sup_{s\in S}\|\lambda(s)v-v\|$. There are
+$K$-fixed unit vectors of arbitrarily small $d$. In fact
+there are $K$-invariant finitely supported probabilities
+$\eta$ on $X$ with $\sum_i\|s_i\eta-\eta\|_1$ arbitrarily
+small. Otherwise separating the convex set of tuples
+$(s_i\eta-\eta)_i$ from zero in the product of $\ell^1$
+spaces gives bounded real $f_i$ and $\varepsilon>0$ with
+\[
+  \int_K \sum_i \big(f_i(s_i kx)-f_i(kx)\big)\,dk
+                                  \ge\varepsilon\quad(x\in X).
+\]
+Here we tested against the uniform probability on the finite
+orbit $Kx$. Applying $m$ gives a contradiction. Now take
+$v=\sqrt\eta$ and use the elementary square root bound.
+
+For each $n\ge1$ begin with such a unit vector of
+$d(v)<1/(4n)$. Replace it by any $K$-fixed $w$ with
+$\|w-v\|\le n d(v)$ and $d(w)<d(v)/2$ for as long as
+possible. An infinite sequence would converge to an invariant
+vector of norm at least $1/2$ since the total movement is at
+most $2nd(v)$ for the starting $v$. This is impossible on
+$X$. Dividing the final vector by its positive $d$ gives
+a $K$-fixed vector $u_n$ with
+\[
+ d(u_n)=1,\qquad d(u_n+w)\ge 1/2
+       \quad\text{for $K$-fixed $w$ with }\|w\|\le n .
+\]
+Take the Hilbert ultraproduct and the cocycle
+$b(g)=[\lambda(g)u_n-u_n]$ for the induced representation
+$\pi(g)=[\lambda(g)]$. The defining sequence is bounded
+for each $g$ by its word length in $S$. Restrict to the
+closed linear span of the $b(g)$. This subspace is invariant
+by the cocycle identity, $b$ is constant on each $gK$, and
+$\pi$ is strongly continuous there since
+$\pi(h)b(g)=b(hg)-b(h)$ is locally constant in $h$.
+
+If a point in this space has affine displacements below
+$1/10$ uniformly on $S$, we can take it in the finite
+linear span by approximation. Average it over $K$, which
+moves it by at most $1/10$ since $b|_K=0$. The new point
+has displacements at most $3/10$ on $S$. It has a representative
+sequence of $K$-fixed vectors $w_n$ of bounded norm. Indeed for
+each $b(g)$ the averages defining this sequence run over the
+finite orbit of $gK$ under $K$, simultaneously for all $n$.
+The maximum displacement on $S$ is now the maximum over
+the finitely many $s_i$, so equals the ultralimit of
+$d(u_n+w_n)$ and is at least $1/2$. This contradiction
+completes the proof.
+\end{proof}
+
+
+\begin{proof}[Proof of Theorem~\ref{thm:dec30centraltdlc}]
+Every open subgroup inherits a full-support central probability
+by normalized restriction. First assume $G$ compactly generated.
+Set
+\[
+     N(G)=\bigcap_{\phi:G\to\mathbb R}\ker\phi
+\]
+using all continuous homomorphisms. This characteristic closed
+subgroup contains each compact subgroup and is open by the
+existence of compact open subgroups. The discrete quotient
+$G/N(G)$ is a finitely generated torsion-free abelian group.
+
+The kernel $N(G)$ is itself compactly generated. To see this,
+successively take the kernels of the coordinates of a map
+onto $\mathbb Z^d$ giving the quotient just described. For
+one surjection $\varphi:L\to\mathbb Z$ of this kind in the
+iteration, choose $t\in L$ mapping to $1$. If a compact set
+$F$ generates $L$, the kernel is generated by
+\[
+    t^j\big(s t^{-\varphi(s)}\big)t^{-j},
+                          \qquad s\in F,\quad j\in\mathbb Z.
+\]
+This follows on moving powers of $t$ to the right in every
+word. The set in parentheses ranges over a compact set,
+so Lemma~\ref{lem:dec30cyclicad} makes the displayed set
+relatively compact. Its closure still lies in the kernel.
+This proves the claim by induction.
+
+Write $L=N(G)$ and $L_0=N(L)$. The subgroup $L_0$ is
+characteristic in $G$ and open. The discrete finitely
+generated quotient $G/L_0$ has finite conjugacy classes,
+since its central probability is positive at every point.
+Its center has finite index by intersecting the finite-index
+centralizers of a finite generating set. Every element of
+infinite order in this quotient is detected by a real
+homomorphism. Indeed a positive power is central of infinite
+order, and the center is finitely generated abelian since it
+has finite index. Extend a real homomorphism on the center
+which is nonzero on that power to the whole quotient by
+averaging the coset cocycle. Explicitly, if $r_i$ are
+representatives modulo the center and $g r_i=r_{\pi_g(i)}z_i(g)$,
+use the average over $i$ of the homomorphism at $z_i(g)$.
+The cocycle identity gives a homomorphism extending the
+original one.
+
+Since every real homomorphism on this quotient pulls back
+to a continuous one on $G$, it vanishes on $L/L_0$.
+Thus $L/L_0$ is torsion and also torsion-free, so $L=L_0$.
+By Lemma~\ref{lem:dec30centralreal} applied to $L$ this
+implies $L$ compact. Clearly $L=C(G)$, as every real
+homomorphism kills an element generating a relatively
+compact subgroup.
+
+Finally any compact subset of a general $G$ is contained
+in a compactly generated open subgroup, by adjoining a
+compact open subgroup to the set of generators. This
+subgroup is closed, so its elements with relatively compact
+powers are exactly its intersection with $C(G)$. The
+compactly generated case now proves all remaining assertions
+by testing finite sets of elements and compact subsets.
+\end{proof}
+
+\begin{corollary}\label{cor:dec30centraltransitive}
+Suppose $\Gamma$ acts continuously on a countable discrete
+set $X$, with compact open point stabilizers. Suppose that
+$\Gamma$ admits a symmetric central probability $\rho$ whose
+support generates a subgroup acting transitively on $X$.
+Let $G$ be the closed subgroup generated by the support.
+Then $G$ is normal and cocompact in $\Gamma$. If $\Gamma$ is
+totally disconnected, $G$ satisfies all conclusions of
+Theorem~\ref{thm:dec30centraltdlc}. In that case the orbits
+of $C(G)$ on $X$ form a torsor for the discrete torsion-free
+abelian group $G/C(G)$, and conjugation by $\Gamma$ acts
+on that group with finite orbits.
+\end{corollary}
+\begin{proof}
+Conjugation preserves the support and transitivity gives
+$\Gamma=G\Gamma_x$ for each $x\in X$. The sum
+$\sum_{j\ge1}2^{-j}\rho^{*j}$ is a central probability on
+$G$ with full support. In the totally disconnected case,
+$G_x$ is compact, hence contained in $C(G)$. This gives
+simple transitivity on the set of $C(G)$-orbits. The
+conjugation action on the quotient factors through the
+compact group $\Gamma/G$ and has finite orbits by continuity.
+\end{proof}
+
+There is no compactness conclusion for $C(G)$ in general.
+For example an infinite countable direct sum of groups of
+order two is discrete, abelian and equal to its own $C(G)$.
+
+
+The corollary applies also after quotienting by a compact
+kernel. Indeed suppose $\Gamma$ acts continuously on $X$ as
+above but may have nontrivial identity component. The kernel
+$B$ of its action is contained in every point stabilizer
+and is compact normal. The quotient $\Gamma/B$ acts faithfully
+and continuously on $X$ and is totally disconnected since
+a connected subset has constant image under evaluation at every
+point. Apply the corollary there. A quotient by a compact
+normal subgroup is proper, as one sees by covering a compact
+set in the quotient by finitely many images of relatively
+compact open sets. Thus compact containment and relative
+compactness of powers both lift, as do the conclusions on
+the subgroup generated by the support by applying this
+argument to $G/(G\cap B)$.
+

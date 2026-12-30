@@ -1,0 +1,453 @@
+% 2026-12-30 04:05 UTC. Continuation of 23-invariant-transfer.tex.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Cc}{\mathcal C}
+\setlength{\emergencystretch}{2em}
+\title{Transfer for arbitrary metric targets and simultaneous coset comparisons}
+\author{Research note}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the ordinary leg ratios and same-scale differences of norm ratios
+we extend the invariant transfer estimate to arbitrary separable
+metric spaces of diameter at most one. The proof couples each
+sampled time, split into boundedly many pieces outside an arbitrarily
+small exception, to differences of Euler variables with uniformly
+absolutely continuous marginal laws. A short upper-bound sieve
+controls the small primes and the large primes are handled singly.
+This allows one common left correction for a list of group entries
+of arbitrary length, with the error measured by the weighted
+fraction of misses.
+\end{abstract}
+
+Write $D=\Q_{>0}^{\times}$ and, for $1\le n<m\le N$, put
+\[
+ P_1=2mn,\qquad P_2=m^2-n^2,\qquad P_3=m^2+n^2,\qquad
+ r=P_1/P_2,\quad s=P_1/P_3,\quad t=P_2/P_3.
+\]
+Use the uniform probability on the triangle. Let $\mathcal D$
+be the family, for all $N\ge2$, of laws of
+\[
+                 r,\quad s/s_0,\quad t/s_0
+\]
+where $s_0$ is an independent copy of $s$ at the same scale.
+The inverses and analogous choices of the second norm ratio work
+as well.
+
+\begin{theorem}\label{thm:metric}
+Let $B$ be a standard ergodic probability $D$-system with law
+$\beta$ and limiting leg pair $\xi$, as in
+\texttt{23-invariant-transfer.tex}. Suppose $F_i:B\to X_i$ are
+measurable maps to separable metric spaces $(X_i,d_i)$ of
+diameter at most one. Assume
+\[
+   \int d_i(F_i(T_a b),F_i(b))\,d\beta(b)\to0\qquad(a\in D)
+\]
+and that some invariant probability $\lambda\ll\xi$ satisfies
+\[
+   \int d_i(F_i(b),F_i(b'))\,d\lambda(b,b')\to0 .
+\]
+Then
+\begin{equation}\label{eq:uniform}
+ \sup_{\pi\in\mathcal D}\int d_i(F_i(T_q b),F_i(b))\,
+                           d\beta(b)\,d\pi(q)\to0 .
+\end{equation}
+The same assertion holds with the positive family of signed
+Euler shifts of the remark following the transfer theorem there.
+\end{theorem}
+
+\section{Splitting the time laws}
+
+Use the Euler group and diagonal map of the manuscript,
+\[
+ \Cc=\R\times\prod_p\Z_p^\times\times\prod_p\Z,\qquad
+ j(q)=\big(\log q,(q p^{-v_p(q)})_p,(v_p(q))_p\big),
+\]
+written additively. Let $\Cc_0$ consist of points with finitely
+supported valuation sequence. Fix a list of $k\ge3$ signs
+and use the reference probability $m_0$ equal to the product
+of standard Gaussian, unit Haar and the independent valuation
+laws $\tau_p$ from the corresponding signed convolution of
+$k$ independent Euler leg variables. A family of subprobability
+measures is uniformly absolutely continuous with respect to
+$m_0$ if the supremum of their masses on a set tends to zero
+with its $m_0$-measure.
+
+\begin{lemma}\label{lem:split}
+Given $\epsilon>0$, for each of the time laws above at sufficiently
+large $N$, discard an event of probability at most $\epsilon$.
+On the remaining subprobability space there is a decomposition
+\[
+                    j(q)=d_1+\cdots+d_J,\qquad d_j\in\Cc_0
+\]
+with $J$ depending only on $\epsilon$ and $k$. For each $j$
+one can further randomize to obtain $L_j,R_j\in\Cc$ with
+$R_j-L_j=d_j$ and both marginal subprobabilities uniformly
+absolutely continuous with respect to $m_0$. The uniformity
+is over $N$, the time law and the finitely many $j$.
+\end{lemma}
+
+We give the proof in detail. For odd $p$, the valuation of a
+single Euler leg ratio has symmetric distribution $\rho_p$
+with
+\[
+       \rho_p(a)=\rho_p(-a)=
+        \frac{2(p-1)}{(p+1)p^a}\qquad(a\ge1).
+\]
+Indeed in the projective coordinate there are two simple
+zeros and two simple poles, each of whose residue balls has
+mass $1/(p+1)$. In particular
+\begin{equation}\label{eq:tau}
+     \tau_p(\pm1)=2k/p+O_k(p^{-2}),\qquad
+     \tau_p(\Z\setminus\{0,1,-1\})=O_k(p^{-2}),\qquad
+     \tau_p(a\pm1)\le C_k p\,\tau_p(a)
+\end{equation}
+for large primes and all integers $a$. The ratio estimate follows
+by applying the one-copy estimate before convolution. Every
+$\tau_p$ has full support by the Euler convolution lemma.
+
+\subsection{Divisibility estimates}
+
+For each sampled ratio $q$ list the two linear factors of each
+leg form used and the quadratic norm factors used, ignoring
+constant factors. Variables from independent samples are distinct.
+For odd $p$ the conditions for at least one factor to vanish
+modulo $p$ are the union of the hyperplanes from these linear
+factors and the following norm conditions. For $p\equiv1$
+modulo four the norm splits into two distinct lines, and for
+$p\equiv3$ modulo four the condition is that both variables vanish.
+The lines are all distinct as hyperplanes in the full set of
+variables. The number of lines from the numerator equals the
+number from the denominator, say $a_p$ on either side. For $r$
+this is $2$. For a difference of two norm ratios it is $2$
+or $4$ according to splitting. Thus in the box of $D_*$ variables
+($D_*=2$ or $4$) the forbidden residue set has relative size
+\begin{equation}\label{eq:g}
+                   g(p)=2a_p/p+O(p^{-2}).
+\end{equation}
+
+For the sampled integer points, the probability that a given
+$p$ divides any factor is $O(1/p)$. The probability that $p$
+divides two distinct factors, that $p^2$ divides one factor,
+or that an inert norm vanishes modulo $p$, is $O(1/p^2)$.
+All bounds are uniform in $N$. Here and below one may dominate
+the triangle count by the box count up to a fixed constant.
+For a nonzero linear factor of absolute value at most $2N$,
+the probability of divisibility by $p^e$ is $O(p^{-e})$
+by counting multiples, since each value occurs at most $N$
+times in the triangle. Distinct lines from the same sample
+force both variables divisible by $p$, and independent samples
+give the product bound. For a split norm and $e=1,2$, if
+$p^e$ divides the norm, either $p$ divides both coordinates
+or the point lies in one of two lattices given by a square
+root of $-1$ modulo $p^e$. The roots lift uniquely by the
+unit derivative, and every nonzero lattice vector has length
+at least $p^{e/2}$. Disjoint discs of half that radius give
+$O(N^2/p^e)$ nonzero points of the box whenever $p^{e/2}\le
+\sqrt2 N$, with none otherwise. The inert case is immediate.
+
+Consequently at primes above a fixed large $Y$ one may exclude
+all the specified double and exceptional events at a total cost
+$O(1/Y)$. Each remaining nonzero valuation at such a prime is
+$\pm1$ and records a hit on one line of the relevant sign.
+The finitely many valuations at primes $\le Y$ are uniformly
+tight. For example for norms at each fixed prime this follows
+by convergence to the local Haar law for each fixed modulus
+and the measure zero of the zero set of the norm over the local
+integers. The convergence follows by counting residue classes
+in the growing triangle, and finitely many early scales are harmless.
+Also $\log q$ is uniformly tight, since on compact subintervals of
+$0<n/m<1$ the log ratios are bounded, and the probability of
+the complementary endpoint intervals can be made arbitrarily small.
+
+\subsection{An upper-bound sieve for the joint small prime law}
+
+Choose $0<\delta<1/10$ and $0<\kappa\ll\delta$, and put
+$z=N^\kappa$, $L=N^\delta$. The expected logarithm of the
+product $D_0$ of primes $Y<p\le z$ hitting any factor is
+$O(\log z)$ by the preceding estimates and
+$\sum_{p\le z}\log p/p=O(\log z)$. For the latter elementary
+bound one may sum $\lfloor z/p\rfloor\log p$ and use the
+factorization of $\lfloor z\rfloor!$. Thus $D_0>L$ has
+probability $O(\kappa/\delta)$. Discard this event.
+
+We claim that the remaining subprobability law of the vector
+of valuations on $Y<p\le z$ is bounded by a fixed multiple
+of the product law
+\begin{equation}\label{eq:smallprime}
+             \Pr(V_p=1)=\Pr(V_p=-1)=a_p/p,\qquad
+             \Pr(V_p=0)=1-2a_p/p .
+\end{equation}
+Fix such a vector, with $D_0\le L$ the product of its nonzero
+places. Choose a line of the prescribed sign at each $p\mid D_0$.
+There are $\prod_{p\mid D_0}a_p$ choices. Each prescribes one
+hyperplane modulo each such prime. Let $P$ be the product of
+the other primes in this range. At $p\mid P$ one must avoid
+the forbidden set of \eqref{eq:g}. Use $g$ multiplicatively on
+the divisors of $P$ and put $h(p)=g(p)/(1-g(p))$, also extended
+multiplicatively. Define
+\[
+                     G=\sum_{\substack{d\mid P\\ d\le L}}h(d).
+\]
+Then $G\ge\frac12\prod_{p\mid P}(1-g(p))^{-1}$ when $\kappa$
+is small enough. Indeed after normalization the full sum is
+the product law selecting each prime independently with probability
+$g(p)$, and the expected log product is $O(\log z)$.
+
+Choose real weights $\lambda_d$ on $d\mid P$ by the invertible
+relations
+\[
+        \sum_{\substack{d\mid P\\a\mid d}}\lambda_d g(d)
+            =\frac{\mu(a)h(a)}G\,1_{a\le L}\qquad(a\mid P),
+\]
+where $\mu$ denotes the M\"obius function. Inverting gives
+$\lambda_1=1$, support on $d\le L$ and
+$|\lambda_d|\le1/g(d)\le d$, since the forbidden set contains
+a hyperplane. Also
+\[
+ \sum_{d,e\mid P}\lambda_d\lambda_e g([d,e])
+ =\sum_{a\mid P}\frac{1}{h(a)}
+       \left(\sum_{\substack{d\mid P\\a\mid d}}\lambda_d g(d)\right)^2
+ =1/G ,
+\]
+by expanding $1/g((d,e))$ over divisors of the gcd.
+
+For each point satisfying the prescribed line conditions,
+majorize avoidance by the square of the sum of the $\lambda_d$
+over divisors of its product of forbidden primes from $P$.
+For the term $d,e$, the fraction of residues modulo $D_0[d,e]$
+allowed by the conditions is $g([d,e])/D_0$ by the Chinese
+remainder theorem. Passing from residue counts to the full
+box costs relative error $O(D_0[d,e]/N)$ in each term, by
+counting each residue class separately. Hence the desired
+probability for the chosen lines is
+\[
+                 \ll D_0^{-1}\big(G^{-1}+L^7/N\big).
+\]
+The error is negligible compared with the first term.
+Indeed $G\le\prod_{p\le z,\,p>Y}(1-g(p))^{-1}\ll(\log z)^C$
+by \eqref{eq:g}, since $\sum_{p\le z}1/p=O(\log\log(3z))$
+by partial summation from the elementary logarithmic bound.
+Summing over choices of lines proves \eqref{eq:smallprime} as a
+domination of laws. The product of the ratios of $1-g(p)$
+to $1-2a_p/p$ is bounded by the summable $O(1/p^2)$ errors.
+
+\subsection{Coupling the pieces}
+
+\begin{proof}[Proof of Lemma~\ref{lem:split}]
+Take $Y$ sufficiently large, then $\kappa$ sufficiently small,
+and truncate the real coordinate and finitely many valuations
+below $Y$ so all discarded events together have probability
+at most $\epsilon$. We use the following pieces.
+
+First take the real and unit coordinates of $j(q)$ together
+with the valuation coordinates for $p\le Y$, putting zero
+elsewhere. Use $L_j$ independent of this piece with law $m_0$,
+and $R_j=L_j+d_j$. Its law is uniformly absolutely continuous
+because the unit law is Haar, the finite valuation shifts run
+over a finite list, and the Gaussian translations have bounded
+parameters. For the last assertion the Gaussian density ratios
+are bounded in $L^2$ on a bounded parameter range.
+
+Next take the entire valuation vector on $Y<p\le z$, with the
+other coordinates zero. Under the dominating product law
+\eqref{eq:smallprime}, take independent fair bits $B_p$ and
+independent variables $W_p\in\{-1,0,1\}$ of law
+\[
+                \Pr(W_p=\pm1)=(2k-a_p/2)/p
+                        \quad\text{for each sign}.
+\]
+Use
+\[
+              (L_j)_p=W_p-B_p V_p,\qquad
+              (R_j)_p=W_p+(1-B_p)V_p .
+\]
+The difference is $V_p$. Each marginal is product, and at
+each prime differs in total variation from $\tau_p$ by
+$O_k(1/p^2)$, by \eqref{eq:tau}. Elsewhere use the same
+independent reference coordinates for the two endpoints.
+These product laws are uniformly absolutely continuous with
+respect to $m_0$. Indeed the total variation cost of replacing
+all coordinates above any cutoff $Y'$ by the reference laws
+is $O_k(1/Y')$ by coupling independently, and the finitely
+many remaining product laws are absolutely continuous by
+full support. Apply the same conditional randomization given
+the actual vector of valuations. The domination proved above
+persists under the randomization and passage to marginals.
+
+Finally there are at most $C/\kappa$ primes $p>z$ with nonzero
+valuation, since all factors are positive and their product
+is at most $C N^C$. Take them individually in increasing order,
+padding by zeros. At a fixed position the probability $w_{p,e}$
+of prime $p$ and sign $e$ is $O(1/p)$ by divisibility. Again
+use $L_j$ independent with law $m_0$ and $R_j=L_j+d_j$.
+For the latter law the density is a constant for the zero
+option plus
+\[
+               \sum_{p,e} w_{p,e}
+                       \frac{\tau_p(n_p-e)}{\tau_p(n_p)},
+\]
+where $n_p$ is the valuation coordinate. The summands for
+distinct primes are independent. Each ratio has expectation
+one and second moment $O_k(p)$ by \eqref{eq:tau}. The variance
+of the sum is therefore at most
+\[
+                 C_k\sum_p p\Big(\sum_e w_{p,e}\Big)^2
+                         \ll_k\sum_{p,e}w_{p,e}\le C_k' .
+\]
+This proves the required uniform absolute continuity for all
+the pieces.
+\end{proof}
+
+\section{From the reference action to metric transfer}
+
+\begin{proof}[Proof of Theorem~\ref{thm:metric}]
+Suppose that \eqref{eq:uniform} fails along a subsequence.
+Pass further so that the given errors for $\lambda$ are summable.
+Use $A=\mathcal P(B)$ and the admissible couplings of the proof
+of the transfer theorem in \texttt{23-invariant-transfer.tex},
+with the error now the integral of the bounded distance.
+The identity-coupling part of that proof applies verbatim
+with the triangle inequality at compositions. We recall what
+it gives and where the metric is used.
+
+The family of invariant couplings with vanishing error,
+absolutely continuous over a given Euler graph on $A$,
+is closed under inverse, composition and countable mixtures
+over a common graph. It includes couplings for a positive
+measure of Euler parameters by summability. Translating one
+endpoint by a fixed time preserves membership. The maximal
+identity support gives a finite extension of $A$ inside $B$,
+with unique lifts of the admitted maps. Composing three
+independent Euler parameters and using the unitary criterion
+on the resulting lifts shows the extension is pretentious,
+hence equal to $A$. These arguments concern the couplings
+themselves and use no linear structure of the targets.
+Consequently the errors vanish on the relatively independent
+pair over $A$, by boundedness and absolute continuity with
+respect to the maximal identity coupling.
+
+We may now replace $F_i$ in mean distance by a measurable map
+on $A$. Indeed at each fibre choose the first point in a
+countable dense subset of $X_i$ with mean distance at most
+the conditional pair error plus $1/i$. The infimum is at most
+the conditional pair error by averaging over the second sample.
+The replacement is valid for all comparisons by the fixed
+marginals. Write $\alpha$ for the law on $A$ and continue using
+$F_i$ for the replaced maps. Every admitting automorphism $S$
+satisfies
+\[
+              \int d_i(F_i(Su),F_i(u))\,d\alpha(u)\to0 .
+\]
+
+For clarity the Euler automorphisms $S_c$ are available for
+$m_0$-almost every $c$. The scalar multipliers $\Phi_\chi(c)$
+of the Euler graph lemma exist there by the independent
+valuation variance bound and symmetry at large primes.
+They induce automorphisms on a positive-measure subset by
+the absolutely continuous triple convolution construction,
+with vanishing errors there. Translating that subset by
+$j(D)$ gives both assertions on its saturation, using
+$S_{c+j(a)}=T_a S_c$ and the fixed-time hypothesis. The
+saturation is conull by ergodicity of the Euler reference
+action from the manuscript. All multiplier assertions here
+use Fubini against a maximal spectral type on $A$.
+
+For every $d\in\Cc_0$ the scalar multiplier $\Phi_\chi(d)$
+is a finite product for each pretentious $\chi$. It induces
+an automorphism $S_d$ since it equals the product corresponding
+to $S_c^{-1}S_{c+d}$ for $m_0$-almost every $c$, by
+nonsingularity of translation by $d$. On $\Cc_0$ these
+automorphisms multiply exactly and $S_{j(q)}=T_q$. For the
+random differences in Lemma~\ref{lem:split}, the product
+identity $S_{d_j}=S_{L_j}^{-1}S_{R_j}$ still holds almost
+surely. Indeed both scalar products at the endpoints converge
+for almost every spectral parameter by their absolute continuity.
+Their quotient then equals the finite product for the difference.
+No independence between the endpoints is needed.
+
+Put $e_i(c)=\int d_i(F_i(S_cu),F_i(u))\,d\alpha(u)$ where
+defined. This function is bounded by one and tends to zero
+$m_0$-almost everywhere, so its integrals against any uniformly
+absolutely continuous family of marginals tend uniformly to zero.
+By the triangle inequality and measure preservation, on the
+good event of Lemma~\ref{lem:split} we have
+\[
+          e_i(j(q))\le\sum_{j=1}^J(e_i(L_j)+e_i(R_j)).
+\]
+Thus the upper limit in \eqref{eq:uniform} is at most
+$\epsilon$, using the fixed-time hypothesis at the finitely
+many small scales. Let $\epsilon$ tend to zero for the
+contradiction.
+\end{proof}
+
+\section{A common correction in a locally elliptic group}
+
+Let $\Gamma$ be a second countable locally compact group exhausted
+by increasing compact open subgroups $U_i$. Let $h(q,b)$ be a
+$\Gamma$-valued measurable pullback cocycle on $B$,
+so $h(qt,b)=h(q,b)h(t,T_q b)$. Assume an invariant probability
+on $(b,b',z)$ with $z\in\Gamma$, pair law absolutely continuous
+with respect to the limiting leg law and action
+\[
+ (b,b',z)\longmapsto(T_q b,T_q b',h(q,b)^{-1}z h(q,b')) .
+\]
+The positive-family variant in Theorem~\ref{thm:metric} works
+here as well. Use $\sigma$ for an arbitrary finitely supported
+probability on $D$.
+
+\begin{corollary}\label{cor:common}
+Uniformly in $\sigma$ and $\pi\in\mathcal D$, as $i\to\infty$,
+\[
+ \int \min_{g\in h(q,b)U_i}
+     \Pr_{v\sim\sigma}\big\{
+          h(vq,b)U_i\ne g h(v,b)U_i\big\}\,
+                    d\beta(b)\,d\pi(q)\ \longrightarrow\ 0 .
+\]
+Thus the same left correction in the prescribed coset works
+for nearly all the weighted list of times, with no bound on its
+cardinality.
+\end{corollary}
+\begin{proof}
+Given any sequence of choices of $\sigma$, take $X_i$ to be
+the quotient of $(\Gamma/U_i)^{\operatorname{supp}\sigma}$
+by the diagonal left action of $U_i$, with distance equal to
+the minimum weighted Hamming distance over such left shifts.
+Each orbit is finite by compactness and discreteness. This is a
+countable metric space of diameter at most one. Use $F_i(b)$
+equal to the orbit of $(h(v,b)U_i)_v$. On the marked joining
+the discrepancy is at most
+\[
+     1_{\{z\notin U_i\}}+
+     \Pr_{v\sim\sigma}\{h(v,b)^{-1}z h(v,b')\notin U_i\}
+\]
+by taking $z^{-1}$ as left correction when available. Its
+mean tends to zero by invariance. For each fixed $a$ the
+same argument applies with $b'=T_a b$ and $z=h(a,b)$
+by the cocycle identity. Apply Theorem~\ref{thm:metric}
+and multiply the compared tuples at $T_q b$ by $h(q,b)$
+on the left. The freedom of the sequence of choices proves
+the asserted uniformity.
+\end{proof}
+
+\begin{remark}
+For a transitive action on $\Gamma/U_1$ the quotient
+$\Gamma/U_i$ identifies points up to finite classes.
+The corollary supplies approximate simultaneous translations
+on these classes. It does not by itself produce a finite-defect
+homomorphism or a deterministic center for $h(q,b)$.
+\end{remark}
+\end{document}

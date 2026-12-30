@@ -1,0 +1,223 @@
+% 2026-12-30 04:10 UTC. Continuation of 29-metric-transfer.tex.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\setlength{\emergencystretch}{2em}
+\title{Tight invariant marks on the actual graphs}
+\author{Research note}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+From an invariant group-valued mark on the limiting leg pair
+we construct invariant marks on the actual graphs $b'=T_q b$.
+A single choice for all $q$ has uniformly tight laws over all
+ordinary leg and same-scale difference samples. The group can
+be any second countable locally compact group. This gives an
+equivariant random approximation of every sampled group element
+by a section transforming under conjugation.
+\end{abstract}
+
+Let $D=\Q_{>0}^\times$ and $B$ be a standard ergodic probability
+$D$-system with law $\beta$. Write $\xi$ for the limiting leg
+pair. Let $\mathcal D$ consist of the ordinary laws of
+\[
+ r=\frac{2mn}{m^2-n^2},\qquad s/s_0,\qquad t/s_0,\qquad
+ s=\frac{2mn}{m^2+n^2},\qquad t=\frac{m^2-n^2}{m^2+n^2}
+\]
+at all scales $N\ge2$ with $1\le n<m\le N$ uniform and $s_0$
+an independent copy at the same scale. We use the metric
+transfer theorem of \texttt{29-metric-transfer.tex}.
+
+Let $\Gamma$ be second countable locally compact and
+$h(q,b)$ a measurable pullback cocycle with values in $\Gamma$,
+so $h(qt,b)=h(q,b)h(t,T_qb)$. Suppose that there is an invariant
+probability on $(b,b',z)$ with $z\in\Gamma$ and pair law
+absolutely continuous with respect to $\xi$. The action is
+\begin{equation}\label{eq:action}
+ (b,b',z)\longmapsto
+ (T_v b,T_v b',h(v,b)^{-1}z h(v,b')) .
+\end{equation}
+One can also use the positive-family variant in the metric
+transfer theorem.
+
+\begin{theorem}\label{thm:graphs}
+For each $q\in D$ one can choose an invariant probability
+$\lambda_q$ for \eqref{eq:action} with $(b,b')=(b,T_qb)$,
+$b\sim\beta$. A single choice can be made so that the laws of
+$z$ in
+\[
+                       \int\lambda_q\,d\pi(q)
+\]
+are uniformly tight on $\Gamma$ for $\pi\in\mathcal D$.
+\end{theorem}
+
+The point is that the original choice $z=h(q,b)$ has the right
+invariance but need not be tight. Inverting the graph gives the
+same conclusion for the inverse time laws.
+
+\begin{lemma}\label{lem:length}
+For any countable family of probabilities on $\Gamma$ there
+is a nonnegative continuous symmetric subadditive length
+$\ell$ with $\ell(1)=0$, compact sublevel sets and finite
+expectation for every member of the family.
+\end{lemma}
+\begin{proof}
+Take a compact exhaustion by increasing symmetric sets $K_j$
+with $K_0=\{1\}$, $K_j^2\subseteq K_{j+1}$, whose interiors
+cover the group. Choose the $j$th set large enough to miss
+mass at most $2^{-j}$ for each of the first $j$ laws. The
+integer length $L(g)=\min\{j:g\in K_j\}$ is symmetric and
+subadditive since $\max(i,j)+1\le i+j$ for $i,j\ge1$. Its
+expectations are finite.
+
+For continuity take a nonnegative continuous compactly supported
+function $\varphi$ of integral one for a left Haar measure.
+Define
+\[
+        f(x)=\int\varphi(s)L(s^{-1}x)\,ds,\qquad
+        \ell(g)=\sup_x |f(gx)-f(x)|.
+\]
+Then $|f-L|\le C$ for a constant $C$ and hence
+$|\ell-L|\le2C$, using $x=1$ for the lower bound.
+Symmetry and subadditivity are immediate. For $g$ near the
+identity,
+\[
+ f(gx)-f(x)=
+  \int(\varphi(gs)-\varphi(s))(L(s^{-1}x)-L(x))\,ds
+\]
+tends to zero uniformly in $x$, since $L$ is bounded on the
+common compact support and bounds the second difference there.
+This proves continuity at the identity, hence everywhere.
+The sublevels are closed and included in compact sublevels
+of $L$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:graphs}]
+Choose the length of Lemma~\ref{lem:length} for the given mark
+law and the laws of $h(a,b)$ for every fixed $a\in D$. In
+the positive-family variant use the probability mixture of
+the chosen marks as the given mark law. For a finitely supported
+probability $\sigma$ on $D$ and an integer $n\ge1$, use on tuples
+$(a_v)_{v\in\operatorname{supp}\sigma}$ of $\Gamma$ the distance
+\begin{equation}\label{eq:orbit}
+  d_{n,\sigma}(a,a')
+   =\min\left(1,\ \inf_{g\in\Gamma}
+           \frac1n\sum_v \sigma(v)\ell(a_v^{-1}g a_v')\right).
+\end{equation}
+This is a pseudometric. The triangle inequality uses products
+of the two choices of $g$ and subadditivity. The metric space
+after identifying zero distances is separable by continuity
+for $g=1$. The map from the tuple space is continuous there.
+The infimum can be computed using a countable dense set.
+
+Take $F_{n,\sigma}(b)$ to be the image of $(h(v,b))_v$.
+By \eqref{eq:action}, on the given marked pair one can use
+$g=z$ in \eqref{eq:orbit}, giving mean distance at most
+$\E\ell(z)/n$. On each fixed graph $b'=T_a b$ take $g=h(a,b)$,
+giving the same bound with $\E\ell(h(a,b))$, by the cocycle
+identity. The metric transfer theorem therefore gives
+\begin{equation}\label{eq:alpha}
+ \alpha_n=\sup_{\sigma}\sup_{\pi\in\mathcal D}
+        \int d_{n,\sigma}(F_{n,\sigma}(b),F_{n,\sigma}(T_q b))
+                             \,d\beta(b)\,d\pi(q)
+         \longrightarrow0 ,
+\end{equation}
+where $\sigma$ ranges freely over finitely supported probabilities.
+Indeed a choice $\sigma_n$ violating this conclusion would give
+a sequence of counterexamples to that theorem.
+
+Fix $n,\pi$ and take $\sigma_j$ uniform on a F{\o}lner
+sequence in $D$. For $(q,b)$ of law $\pi\otimes\beta$
+discard the point if its distance in \eqref{eq:alpha} is one.
+Otherwise choose $g=g_j(q,b)$ measurably with cost in the
+inner infimum within $1/j$ of that distance. On the retained
+subprobability take the law of
+\[
+ \left(q,T_v b,\ h(v,b)^{-1} g_j(q,b) h(v,T_q b)\right),
+                         \qquad v\sim\sigma_j .
+\]
+Denote this law on $(q,b,z)$ by $\zeta_j$. Its marginal on
+$(q,b)$ is bounded by $\pi\otimes\beta$ and
+\begin{equation}\label{eq:moment}
+     1-\|\zeta_j\|+\frac1n\int\ell(z)\,d\zeta_j
+                         \le \alpha_n+1/j .
+\end{equation}
+The compact sublevels of $\ell$ give tightness. Take a weak
+limit along a subsequence, using a Polish model for $B$.
+The limit $\zeta$ satisfies \eqref{eq:moment} without $1/j$
+by lower semicontinuity. It remains dominated by
+$\pi\otimes\beta$ on the first two coordinates. It is invariant
+under the action \eqref{eq:action} with $b'=T_q b$, leaving
+$q$ fixed. In fact the defect in total variation for each
+fixed time tends to zero by the F{\o}lner property. To pass to
+the limit restrict to a compact part of the first two coordinates
+of arbitrarily large measure where the base action and two
+cocycle entries at that time are continuous, by Lusin's theorem.
+Bounded continuous tests after the action on this closed set
+extend with the same bound, and domination of the marginal
+controls the discarded part.
+
+By ergodicity the marginal now has the form
+$a(q)\,d\pi(q)\,d\beta(b)$ for $0\le a(q)\le1$. Let
+$I(q)$ be the infimum of $\int\ell(z)$ over all invariant
+probabilities on the graph of $T_q$ with base law $\beta$.
+It is finite by the original mark $h(q,b)$ and the choice of
+$\ell$. The conditional law of $\zeta$ at a $q$ with
+$a(q)>0$, normalized to mass one, qualifies. Thus
+\[
+         \int\left(1-a(q)+a(q)I(q)/n\right)\,d\pi(q)
+                                      \le\alpha_n .
+\]
+In particular $\pi\{I(q)\ge n\}\le\alpha_n$ for every $\pi$.
+For each of the countably many $q$ take an invariant
+probability $\lambda_q$ with moment at most $I(q)+1$. Then
+\[
+         \int \lambda_q\{\ell(z)>R\}\,d\pi(q)
+                      \le\alpha_n+(n+1)/R .
+\]
+First choose $n$ large, then $R$ large. This proves the claim.
+\end{proof}
+
+\begin{corollary}\label{cor:sections}
+There is a probability extension $X$ of $B$ carrying all the
+random fields $\theta_q(x)\in\Gamma$ simultaneously, with
+\[
+       \theta_q(T_v x)=h(v,b)^{-1}\theta_q(x)h(v,b)
+                     \qquad(q,v\in D).
+\]
+The errors $z_q(x)=\theta_q(x)^{-1}h(q,b)$ are uniformly tight
+in law on the samples $\pi\in\mathcal D$ with $x$ chosen
+independently.
+\end{corollary}
+\begin{proof}
+Take the relatively independent product of the graph mark
+extensions over $b$. Use $\theta_q(x)=h(q,b) z_q(x)^{-1}$.
+The conjugation rule follows from \eqref{eq:action} and the
+cocycle identity.
+\end{proof}
+
+The extension in Corollary~\ref{cor:sections} need not be
+ergodic. In particular the theorem supplies equivariance of
+each random section without an assertion that the map from
+times to sections is a homomorphism. For any two sampled times
+one does have the identity
+\[
+       h(qt,b)=\theta_t(x)\theta_q(x)
+                                z_q(x) z_t(T_qx),
+\]
+by equivariance of the $t$-section. Thus errors remain tight
+under products of bounded length for joint laws of times
+independent of $x$ with the indicated allowable marginals.
+No independence among the times is required.
+\end{document}

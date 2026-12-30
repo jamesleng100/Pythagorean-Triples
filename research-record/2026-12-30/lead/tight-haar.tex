@@ -1,0 +1,194 @@
+\section{Haar measure on the tight part of the phase group}
+\label{sec:tighthaar}
+
+We prove a fact about fibre phases that needs only the separated
+pair estimate. In particular we will be able to use the connected
+affine model on part of a general system without having to assume
+such a model at the outset.
+
+Let $Y\to U$ have conditional measures $\eta_u$, with base law
+$\nu$. Suppose \eqref{eq:M1} holds. On each fibre use the
+abelian group of measurable unit phases modulo almost surely
+constant phases, written additively. Let $M_u$ be an equivariant
+measurable field of countable torsion-free subgroups of these
+groups. This means that we have measurable enumerations by
+phases, with equality of two entries tested modulo constants.
+The test amounts to checking that the conditional integral of
+their ratio has modulus one. Let $h(q,u)$ be pullback on these
+groups, $V_u=M_u\otimes\mathbb Q$ and $U_q$ the induced action
+on sections, as in Section~\ref{sec:ordtight}. For each positive
+integer $d$ put
+\[
+   W_d=W(q^{-d}U_q),\qquad M^{(d)}_u=M_u\cap W_{d,u},
+\]
+where tightness refers to the ratio of the two legs.
+The construction of $W$ by the support of the pretentious
+spectral space applies unchanged to this representation.
+
+\begin{theorem}\label{thm:tighthaar}
+In almost every fibre, each nonzero element of
+\[
+            M_u^+=\sum_{d\ge1} M^{(d)}_u
+\]
+has Haar law on the circle for every phase representing it.
+The sum is direct. After a measurable multiplicative choice
+of representatives their joint law is Haar probability on
+$\widehat{M_u^+}$. In particular the factors for distinct
+positive powers are jointly relatively independent over $U$.
+\end{theorem}
+
+The proof uses arbitrarily long families of linear forms.
+It does not use alignment for three labels.
+
+\subsection{Uniform tightness along linear forms}
+
+For an integer $k\ge2$, take independent uniform integers
+\[
+     N/2<m\le N,\qquad 1\le n\le \lfloor N/k\rfloor
+\]
+with $N\ge 8k$. Write $L_i=m+in$, $1\le i\le k$.
+Then the family of laws of $q_i=L_i/L_1$, for all such
+$k,N,i$, satisfies \eqref{eq:dec30family}. Indeed attach
+an independent uniform $a\in[1,\lfloor N/4\rfloor]$ and write
+\[
+                 q_i=\frac{P_1(L_i,a)}{P_1(L_1,a)} .
+\]
+Each pair $(L_j,a)$ has density bounded by an absolute
+constant relative to the triangle of size $2N$. For fixed $n$
+each value of $L_j$ has probability at most $2/N$.
+For the joint law of the two pairs, divide it by a common
+upper bound for the two densities. Complete the resulting
+subprobability to a coupling of the uniform triangular
+marginals by adding the normalized product of the two
+remaining measures, with the required mass. Apply
+Lemma~\ref{lem:dec30uniform} and bounded domination.
+
+Consequently for any fixed section $v$ of $W_d$ its images
+$q_i^{-d}U_{q_i}v$ lie in a fixed finite list of sections
+up to arbitrarily small probability, uniformly in $k,N,i$.
+Indeed the mean-square spectral approximation proving
+\eqref{eq:dec30frameesc} applies to the pretentious spectral
+space of the normalized counting representation, followed
+by the level-set argument of Section~\ref{sec:ordtight}.
+The list can depend on the error and on $v,d$. In contrast
+to this uniform assertion, for every fixed $k$ we have the
+separated pair estimate for each $L_i/L_j$ with $i\ne j$
+as $N\to\infty$. Use the template $Q_i=nL_i$ and restrict
+the triangle to the above rectangle, at cost depending on $k$.
+
+\subsection{A polynomial sequence of phases}
+
+\begin{lemma}\label{lem:polyindep}
+For a fixed positive integer $d$ and $\delta>0$ there are
+no arbitrarily long finite sequences of random variables
+$Z_0,\ldots,Z_{l-1}$ on the unit circle satisfying
+\begin{enumerate}
+\item $\delta\le\mathbb E Z_i\le1-\delta$, with the means real,
+\item $|\mathbb E(Z_i\overline{Z_j})-
+                    \mathbb E Z_i\,\overline{\mathbb E Z_j}|
+             \le 1/l$ for $i\ne j$,
+\item multiplicative differences of order $d+1$ with step one
+are identically one almost surely.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Otherwise extend each sequence arbitrarily to infinite length
+and take a weak limit of the laws on the countable product of
+circles as $l\to\infty$. Conditions 1 and 3 persist and the
+distinct centred coordinates are orthogonal. The variance of
+the mean of the first $s$ entries is at most $1/s$. The means
+therefore have modulus at least $\delta/2$ almost surely for
+all sufficiently large dyadic $s$, by Chebyshev and
+Borel--Cantelli.
+
+But almost every sequence is $\exp(2\pi i p(i))$ for a real
+polynomial $p$ of degree at most $d$. Indeed interpolate lifts
+of the first $d+1$ entries and use the difference recurrence.
+By Weyl's polynomial equidistribution theorem all nonconstant
+coefficients must be rational. Thus the sequence is periodic
+almost surely, with a possibly random period. Consequently
+$Z_{j!}\to Z_0$ almost surely. Orthogonality and bounded
+convergence now give $1=|\mathbb E Z_0|^2$, contradicting
+condition 1.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:tighthaar}]
+Directness follows from Lemma~\ref{lem:dec30split}.
+It suffices to prove vanishing of the first moment of every
+nonzero section on its nonzero domain. Indeed one may also
+use all its nonzero integer multiples, and there are countable
+enumerations in the fibres.
+
+Suppose a phase $F$ representing a sum $v=\sum_{j=1}^d v_j$
+with $v_j\in M^{(j)}$ has
+\[
+     \delta\le |\mathbb E(F\mid U)|^2\le 1-\delta
+\]
+on a set $E\subset U$ of measure $c>0$, for some $\delta>0$.
+Such a restriction is possible in the case of failure, since
+modulus one would make the phase constant on the fibre.
+
+Sample the rectangle above and an independent $u$ with law
+$\nu$. Put $u_i=T_{L_i}u$. For all $i$, with combined loss
+of probability at most $c/2$ \emph{per index}, the tuple
+\[
+       \left(q_i^{-j}h(q_i,u_1)v_j(u_i)\right)_{j=1}^d
+\]
+is one of a fixed number $H$ of tuples evaluated at $u_1$.
+Here $u_1$ has law $\nu$ even for each fixed sample of times.
+The bound $H$ is independent of the length $k$. Thus the
+expected number of indices with both $u_i\in E$ and such a
+tuple is at least $ck/2$. With probability at least $c/4$
+there are at least $ck/4$ of them, so one common tuple occurs
+at least $ck/(4H)$ times among these indices.
+
+Given any length $l$, choose $k$ large enough that by
+Szemer\'edi's theorem \cite{FK} these indices for one common
+tuple contain an arithmetic progression of length $l$.
+For this fixed $k$, take $N$ sufficiently large. Draw two
+independent points $y,y'$ according to $\eta_u$ and put
+\[
+        Z_i=F(T_{L_i}y)\,\overline{F(T_{L_i}y')}.
+\]
+Their expectations given $u,m,n$ are the squared moduli of
+the corresponding conditional means. Outside a set of
+$(u,m,n)$ of probability tending to zero, the covariance
+bound in Lemma~\ref{lem:polyindep} holds simultaneously for
+all distinct indices. Indeed
+$\mathbb E(Z_i\overline{Z_j}\mid u,m,n)$ is the squared
+modulus of the conditional two-point integral of $F,\bar F$.
+That integral differs from the product of the conditional
+means by an error tending to zero in mean square, by centring,
+changing base to $u_j$ and using the separated pair estimate
+for $L_i/L_j$. Take a union bound over the fixed pairs.
+
+Fix a sample with both properties. On the selected indices
+the classes of the pulled phases, transported to $u_1$, are
+\[
+                     \sum_{j=1}^d (L_i/L_1)^j w_j
+\]
+for a common tuple $(w_j)$ in $V_{u_1}$. They are polynomial
+in $i$ of degree at most $d$. On the progression their
+differences of order $d+1$ vanish in $V_{u_1}$, hence
+also in $M_{u_1}$ by torsion-freeness. Transporting back to
+$u$, the corresponding products of phases are constant.
+Passing to the two independent points cancels these constants.
+Reindexing the progression from zero gives all three hypotheses
+of Lemma~\ref{lem:polyindep} for arbitrarily large $l$.
+This contradiction proves the moment assertion.
+
+To choose representatives, enumerate the labels measurably
+and start with any measurable phases. The correcting circle
+constants needed to make all products exact form a nonempty
+compact set in a countable product of circles. Nonemptiness
+follows by splitting the group extension by the divisible
+group of constants. For measurability impose the countable
+product identities successively and use nested closed covers
+of vanishing mesh. Feasibility on a closed cell is measurable
+by compactness, testing finite initial sets of equations by
+the minimum of the summed errors over that cell. Now the
+joint law on the dual is Haar by Fourier uniqueness.
+Directness identifies the dual with the product of the duals
+of the power groups, proving the last assertion.
+\end{proof}

@@ -1,0 +1,310 @@
+% 2026-12-30 03:55 UTC. Continuation of ordinary-homogeneous.tex.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\setlength{\emergencystretch}{2em}
+\title{Cocompactness and a return law on the symmetry group of one configuration}
+\author{Research note}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In the homogeneous-component construction for the ordinary
+matching operators, the stabilizer of a typical nonempty
+configuration is cocompact in the group of isometries preserving
+the configuration law. It has a symmetric conjugation-invariant
+probability whose induced walk on the distinct label points
+has every transition strictly positive. We obtain both conclusions
+by retaining the full configuration in the transition formula.
+No finite-rank assumption on the labels is used.
+\end{abstract}
+
+\section{The rooted kernel}
+
+Fix a typical base coordinate and a component $E$ as in the
+companion sections \emph{Transition operators in the ordinary
+joining} and \emph{Homogeneous components of the label
+coordinates}. Use their results through the proposition on
+configurations with a specified point. We recall the data.
+The component $E$ is a locally compact second countable space
+of nonzero Hilbert vectors of common norm $R>0$.
+The restricted intensity $\lambda$ has full support there.
+Inner products are nonnegative, and the graph joining two
+points if their inner product is positive is connected by
+finite paths. The group $G_E$ of surjective linear isometries
+of the closed span preserving $E$ and $\lambda$ acts properly.
+In particular the inverse image of a compact subset of $E$
+under evaluation at a point is compact in $G_E$.
+
+A configuration $X$ keeps the discrete label points in $E$,
+their finite multiplicities $n_X(x)$, and the full tables of
+integer relations on the individual labels. It is taken up
+to permutations of labels at the same point that also carry
+the tables. We use $x\in X$ for a distinct point. Write
+$p_0>0$ for the probability that the configuration is nonempty
+under the original conditional base law, and $\eta$ for its
+law conditioned on nonemptiness. Thus
+\[
+           \int\sum_{x\in X} n_X(x)\delta_x\,d\eta(X)
+                         =\lambda/p_0=:\lambda_0.
+\]
+The measure $\widehat\eta$ on rooted configurations $(X,x)$
+counts in the same fashion with multiplicity integrated
+against $\eta$.
+
+Let $H$ be the closure in $G_E$ of the subgroup preserving
+$\eta$. At almost every $X$, writing $L=H_X$ for the group
+preserving this whole configuration, $L$ acts transitively on
+its point set. Indeed the rooted transitivity argument uses
+the transformations $L_w^{-1}L_z$ in that subgroup, and two
+typical roots of this same $X$ are equivalent. Almost all
+nonempty configurations belong to the same $H$-orbit.
+
+We give some details on using configuration laws. Work with
+the uniform separation of distinct points and local bound on
+multiplicities from the rooted proposition. Enumerate the points
+measurably using a countable basis of sufficiently small balls,
+and use finitely many indices at each point. Integer relation
+tables are binary sequences in a fixed countable enumeration
+of finite words, with the validity of the indices recorded.
+To identify permutations at coincident points, retain the set
+of possible finite prefixes of the table under all such
+permutations. Each test uses only finitely many finite
+permutations. Agreement on all these tests gives equivalence
+by compactness of the product of the permutation groups.
+This gives a standard measurable coding (one may choose the
+lexicographically least possible table by successive prefixes).
+The action by isometries on the codes is Borel. Stabilizers
+of configurations are closed. In fact for a convergent sequence
+of isometries preserving a given configuration, each point
+and its inverse image eventually stabilize by discreteness and
+closedness in $E$. The choices on the individual labels then
+have a convergent subsequence by diagonal extraction in the
+finite multiplicities, and the word constraints are closed.
+The orbit map from $H/L$ to the codes is thus a Borel injection
+from a standard Borel space and has a Borel inverse onto its
+image. On this orbit the action of $H$ in the quotient model
+is continuous, so $\eta$ is invariant under the full closure
+by weak continuity of translates of a probability. Here and
+below null exceptional configurations may be discarded.
+
+Let $\mu_E$ and $m_E$ be the finite symmetric measure and its
+mass from the companion orbit formula. Put
+$\sigma=m_E^{-2}\mu_E*\mu_E$, a symmetric probability on $H$.
+The closed group $H$ acts transitively on $E$ by that formula.
+Write
+\[
+                p(x,y)=p_0 m_E^{-2}\langle x,y\rangle .
+\]
+The distribution of $gx$ for $g\sim\sigma$ is
+$p(x,y)\,d\lambda_0(y)$ at every $x\in E$ by the homogeneous
+walk formula.
+
+\begin{lemma}\label{lem:root}
+For $\widehat\eta$-almost every $(X,x)$ the law of
+$(gX,gx)$ for $g\sim\sigma$ equals
+\begin{equation}\label{eq:root}
+                    p(x,y)\,d\widehat\eta(Y,y).
+\end{equation}
+\end{lemma}
+\begin{proof}
+In the companion notation let $D_a$ be the positive operator
+on labelled points $y_0=(u,l)$ over the fixed base parameter
+$a$. A step in its first term consists of passing by the
+averaged matching to the partner over $a'$ and then returning
+through an independent choice of the matching parameter at
+the same pair $a,a'$. For a fixed incident type with conditional
+occurrence probability $p'$ at that pair, each step has mass
+$p'$. Given occurrence, the conditional parameter law does
+not depend on the initial labelled point of this type. Indeed
+at every parameter over $a,a'$ the initial base marginal is
+the usual one over $a$, and the entire type is active or
+absent by the type theorem. The same reasoning applies on
+the return through its unique partner component. The two
+isometries $L_z,L_w$ transfer the full configurations and
+their specified points. Therefore the resulting image has
+the law of
+\[
+              (L_w^{-1}L_z X,\; L_w^{-1}L_z x)
+\]
+for two independent conditional parameters with weight
+$(p')^2$. This is valid for bounded measurable tests on the
+rooted configurations by disintegrating the joint matching
+law with the specified label retained. The reversed-leg term
+has the same description with the two legs interchanged.
+
+Integrating and adding shows that the rooted pushforward of
+one row of $D_a$ uses exactly the measure $\mu_E$ on the
+group, with the same mass for every typical labelled point
+in this component. Iterating is legitimate since the
+transition kernel is absolutely continuous for the original
+label intensity. The squared kernel at two labelled points
+has density equal to the inner product of their point
+coordinates. Its rooted pushforward therefore has the density
+in \eqref{eq:root} after dividing by $m_E^2$ and accounting
+for the restriction to nonempty configurations. A countable
+determining family gives the assertion for the measures
+simultaneously.
+\end{proof}
+
+We use a single step distribution with strictly positive
+densities everywhere. Define
+\[
+        \tau=\sum_{n\ge1}2^{-n}\sigma^{*n},\qquad
+        k(x,y)=\sum_{n\ge1}2^{-n}p^{(n)}(x,y)
+\]
+with transition densities iterated against $\lambda_0$.
+The series for $k$ is bounded since $p$ is bounded and has
+row mass one. The kernel is symmetric, $H$-invariant and
+strictly positive everywhere. For positivity use a finite
+path of neighbors, continuity of the original inner product
+and full support of $\lambda_0$. Iterating the preceding
+lemma shows that for $\eta$-almost every $X$ and every $x\in X$
+the law of $(gX,gx)$ for $g\sim\tau$ is
+\begin{equation}\label{eq:positive}
+                         k(x,y)\,d\widehat\eta(Y,y).
+\end{equation}
+In particular the law of $gX$ is equivalent to $\eta$, with
+positive integrable density
+\begin{equation}\label{eq:F}
+                 F_x(Y)=\sum_{y\in Y} n_Y(y) k(x,y).
+\end{equation}
+For fixed such $X$ these densities coincide $\eta$-almost
+everywhere for all $x\in X$, because their common marginal is
+the law of $gX$. Write the common version as $F_X$.
+
+\section{Cocompactness}
+
+\begin{theorem}\label{thm:cocompact}
+For $\eta$-almost every $X$, its stabilizer $L=H_X$ is
+cocompact in $H$. It is also cocompact in $G_E$.
+\end{theorem}
+\begin{proof}
+Fix a typical $X$ as above and $x_0\in X$. Let $U\subset E$
+be a relatively compact open neighborhood of $x_0$. By
+the full support of the intensity,
+\[
+                       \delta=\eta\{Y:Y\cap U\ne\varnothing\}>0.
+\]
+By $H$-invariance the same probability holds for every $hU$.
+Since $F_X>0$ almost everywhere, choose $\epsilon>0$ so that
+$\eta\{F_X<\epsilon\}<\delta/2$. Thus for $g\sim\tau$,
+\begin{equation}\label{eq:hit}
+     \Pr\{gX\cap hU\ne\varnothing\}\ge\epsilon\delta/2
+                                           \qquad(h\in H).
+\end{equation}
+For all $h$ the distribution of $h^{-1}g^{-1}h x_0$ is the
+same. Indeed $\tau$ is symmetric and the transition kernel
+$k$ commutes with $H$ on $E$. Choose a compact subset of $E$
+of probability greater than $1-\epsilon\delta/4$ in this
+distribution. Its inverse image $C$ under evaluation at
+$x_0$ in $H$ is compact by properness. For every $h$ there
+is consequently a $g$ for which both the event of
+\eqref{eq:hit} holds and $h^{-1}g^{-1}h\in C$.
+
+It follows that $X\cap h C\overline U\ne\varnothing$ for
+every $h\in H$. Since $X=Lx_0$ by rooted transitivity, this
+means $h^{-1}l x_0\in C\overline U$ for some $l\in L$.
+The inverse image of $C\overline U$ under evaluation at $x_0$
+is compact. Hence $H=L C'$ for a compact $C'\subset H$.
+Transitivity of $H$ on $E$ gives $G_E=H(G_E)_{x_0}$ with
+compact point stabilizer, proving both assertions.
+\end{proof}
+
+\section{A central return distribution}
+
+\begin{theorem}\label{thm:central}
+For $\eta$-almost every $X$, there is a symmetric probability
+$\rho_L$ on $L=H_X$ invariant under conjugation by $L$ and
+satisfying
+\[
+                \rho_L\{l:l x=y\}>0\qquad(x,y\in X).
+\]
+Thus its support generates a subgroup acting transitively on
+the point set of $X$.
+\end{theorem}
+\begin{proof}
+Fix $X$ as before. Disintegrate the law of $g\sim\tau$ over
+$Y=gX$. Draw $Y$ with law $F_X\,d\eta$, and given $Y$ take
+two independent copies $g_1,g_2$ of this conditional law.
+The element $l=g_1^{-1}g_2$ belongs to $L$ and has a symmetric
+probability law $\omega$. For each $x\in X$ the conditional
+probability that $g x=z\in Y$ equals
+\[
+                      \frac{n_Y(z) k(x,z)}{F_X(Y)}
+\]
+by \eqref{eq:positive}. Consequently for any $x,y\in X$,
+\begin{equation}\label{eq:transition}
+   \omega\{l:l x=y\}=
+     \int\frac{\sum_{z\in Y} n_Y(z)^2 k(x,z)k(y,z)}
+                    {F_X(Y)}\,d\eta(Y)>0 .
+\end{equation}
+Indeed the tested event is $g_2 x=g_1 y$ and the conditional
+draws are independent. All expressions are valid simultaneously
+by countability of $X$. The right side is invariant under
+$(x,y)\mapsto(hx,hy)$ for $h\in L$. This follows by changing
+variables $Y\mapsto hY$, using invariance of $k,\eta$, and
+using $F_{hx}(hY)=F_x(Y)$ from \eqref{eq:F}. Here $hx\in X$
+so $F_{hx}$ is the same density almost everywhere.
+
+We recall the short argument passing from this equivariant
+transition to an invariant probability on the group. Let $P$
+be the walk on the countable set $X$ driven by $\omega$.
+It commutes with $L$. Every bounded harmonic function $f$ is
+constant. Indeed, each $f\circ h$ is harmonic, so starting
+at $x$ Jensen gives
+\[
+ \int|f(hx)-f(x)|^2\,d\omega(h)
+    \le \E_x|f(X_{n+1})-f(X_n)|^2\longrightarrow0 ,
+\]
+using the bounded martingale $f(X_n)$. All transitions in
+\eqref{eq:transition} are positive.
+
+For each bounded test on $X$ the pointwise ultralimit along
+a fixed free ultrafilter of its Ces\`aro averages under $P$
+is harmonic by telescoping and finite truncation of the
+transition probabilities at each fixed $x$. The constant
+limit gives an invariant mean on $X$. At a point $x_0\in X$
+the stabilizer in $L$ is compact by properness and open by
+discreteness of $X$. Averaging over the corresponding compact
+cosets lifts the mean to a left invariant mean on $C_b(L)$.
+The conjugates of $\omega$ by $L$ have the same law at $x_0$
+by the transition invariance, hence are uniformly tight by
+compactness of the point stabilizer. Average their integrals
+on continuous compactly supported functions by the left
+invariant mean. This is a positive functional of norm one by
+uniform tightness. Its representing measure is symmetric and
+conjugation invariant. Each set $\{l:l x=y\}$ is compact and
+open, so the measure has precisely the probabilities in
+\eqref{eq:transition}. This proves the theorem.
+\end{proof}
+
+\begin{corollary}
+If the point stabilizer in $L$ contains a compact normal open
+subgroup $K$ of $L$, the induced action of the countable group
+$L/K$ on $X$ has a transitive subgroup with finite conjugacy
+classes. In particular this holds when the point stabilizer is
+finite.
+\end{corollary}
+\begin{proof}
+Normality makes $K$ fix every point. Push $\rho_L$ to $L/K$.
+Each atom has finite conjugacy class by conjugation invariance
+and finite total mass. Elements with finite conjugacy classes
+are closed under products and inversion. The subgroup generated
+by the atoms therefore has the asserted property, and is
+transitive by the positive transition probabilities. In the
+finite-stabilizer case $L$ is discrete so one takes $K=1$.
+\end{proof}
+
+A compact open point stabilizer can in general have nonopen
+normal core. The last corollary retains its additional hypothesis
+for that reason. These statements concern the point action of a
+single typical configuration, including its word restrictions.
+They do not identify the action on individual labels with a
+specific group cocycle across different base parameters.
+\end{document}
