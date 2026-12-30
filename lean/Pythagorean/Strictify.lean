@@ -43,14 +43,15 @@ theorem Cocycle.repair {b : D → Y → H} (hb : ∀ q, Measurable (b q))
       MeasurableSet.iInter fun a => MeasurableSet.iInter fun d =>
         measurableSet_eq_fun (hb _) (((hb a).comp (T.preserves d).measurable).mul (hb d))
   have hp : ∀ᵐ y ∂μ, y ∈ A := by
-    simp only [A,mem_inter_iff,mem_setOf_eq,mem_iInter]
+    simp only [A,mem_inter_iff,mem_ofPred_eq,mem_iInter]
     exact ho.and (ae_all_iff.mpr fun a => ae_all_iff.mpr fun d => hm a d)
   obtain ⟨B,hB,hb',hp',hi⟩ := T.invariant_core ha hp
   let c := fun q => B.piecewise (b q) (fun _ => 1)
   refine ⟨c,⟨fun q => (hb q).piecewise hb' measurable_const,?_,?_⟩,?_⟩
   · intro y
     by_cases h : y ∈ B
-    · simpa only [c,Set.piecewise,if_pos h] using (hB h).1
+    · simp only [c,Set.piecewise,if_pos h]
+      exact (hB h).1
     · simp [c,h]
   · intro a d y
     by_cases h : y ∈ B

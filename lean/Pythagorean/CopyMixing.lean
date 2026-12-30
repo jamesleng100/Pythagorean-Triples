@@ -62,6 +62,7 @@ theorem Base.tensor_bound (h : Base η μ π U) (hi : T.Invariant U)
   rw [hv]
   by_cases hv' : v ∈ L
   · rw [indicator_of_mem hv',← hpv]
+    exact le_rfl
   · rw [indicator_of_notMem hv',norm_zero]
     exact norm_nonneg _
 

@@ -146,3 +146,9 @@ run_cmd do
 #print axioms Pythagorean.Ordering.transported
 #print axioms Pythagorean.Action.invariant_core
 #print axioms Pythagorean.Cocycle.repair
+#print axioms Pythagorean.Reference.colourMeans_spec
+#print axioms Pythagorean.FirstProperty.palette
+#print axioms Pythagorean.HasModels.of_squares
+#print axioms Pythagorean.SquareExtension.models
+#print axioms Pythagorean.SquareFactorProperty.models
+#print axioms Pythagorean.partitionRegular_of_squares

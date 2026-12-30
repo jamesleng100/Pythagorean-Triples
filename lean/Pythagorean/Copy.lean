@@ -48,6 +48,7 @@ instance Base.probability (h : Base η μ π U) : IsProbabilityMeasure h.law := 
 theorem Base.first (h : Base η μ π U) : MeasurePreserving Prod.fst h.law η :=
   ⟨measurable_fst,Measure.fst_compProd η h.kernel⟩
 
+omit [IsProbabilityMeasure η] in
 theorem Base.kernel_integral (h : Base η μ π U) {f : Y → ℝ} (hf : Integrable f μ) :
     (fun w => ∫ y, f y ∂h.kernel w) =ᵐ[η] (μ[f | U]) ∘ π := by
   have he : ∀ᵐ w ∂η, (μ[f | U]) (π w) = ∫ y, f y ∂condExpKernel μ U (π w) :=

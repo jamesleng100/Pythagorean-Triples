@@ -52,3 +52,6 @@ import Pythagorean.CopyStable
 import Pythagorean.CopyCriterion
 import Pythagorean.Orders
 import Pythagorean.Strictify
+import Pythagorean.Universal
+import Pythagorean.SquareCriterion
+import Pythagorean.Inverse

@@ -78,7 +78,7 @@ theorem Base.centered_fibre (h : Base η μ π U) {g : R × Y → ℝ}
   have he := hc _ (first_measurable ha)
   rw [show (Prod.fst ⁻¹' A : Set (R × Y)) = A ×ˢ univ by ext; simp] at he
   have hgi : IntegrableOn g (A ×ˢ univ) (η ⊗ₘ h.kernel) := hg.integrableOn
-  rw [Measure.setIntegral_compProd ha MeasurableSet.univ hgi] at he
+  rw [Base.law, Measure.setIntegral_compProd ha MeasurableSet.univ hgi] at he
   simpa only [setIntegral_univ] using he
 
 theorem Base.test_all (h : Base η μ π U) [IsFiniteMeasure l] (hl : l ≤ h.law)
