@@ -5,9 +5,11 @@
 ## 1. Pythagorean triples
 
 [Theorem 1.1](partition-simple.tex#L64) asserts that every finite colouring of the positive integers contains a monochromatic solution of
+
 $$
 x^2+y^2=z^2.
 $$
+
 The stronger statement concerns any probability-preserving action of the positive rationals under multiplication. For every finite measurable colouring, the probability of agreement at $2mn$, $m^2-n^2$ and $m^2+n^2$ has positive lower limit when averaged over $1\le n<m\le N$.
 
 | Version | Manuscript | Where to start |
@@ -23,9 +25,11 @@ For a **prescribed set** of measure $a$, the [companion draft](inverse-colours.p
 **[82-page PDF](square-density.pdf) · [single TeX file](square-density.tex)**
 
 For positive integers $a,b,c$ with $a^2+b^2=c^2$, [Corollary 1.2](square-density.tex#L114) asserts that every set of positive upper multiplicative density contains pairwise distinct positive integers satisfying
+
 $$
 a^2x^2+b^2y^2=c^2z^2.
 $$
+
 For example, the family includes $9x^2+16y^2=25z^2$. [Theorem 1.1](square-density.tex#L93) gives recurrence in arbitrary multiplicative actions. The proof uses the [affine inverse theorem](square-density.tex#L5951), an [energy increment](square-density.tex#L6054) and an [arithmetic progression on a torus](square-density.tex#L7062).
 
 **Three squares in arithmetic progression** remain open here for sets of arbitrary positive multiplicative density. The equation $x^2+y^2=2z^2$ falls outside this family. See the [two-norm inverse result at near-perfect correlation](norm-ratios.pdf) and [other partial results](squares.pdf).
@@ -35,5 +39,6 @@ For example, the family includes $9x^2+16y^2=25z^2$. [Theorem 1.1](square-densit
 The three simplified papers use the Hexagon layout. Each PDF builds from its own TeX file with a standard TeX Live installation. From the root run `make partition-simple.pdf three-simple.pdf square-density.pdf`. The [edition guide](research-record/editions/README.md) maps the section numbers in earlier reviews to the formatted papers.
 
 - [Review reports](research-record/reviews.md) · [work log](work-log.md) · [timeline by contributor](research-record/timeline.md)
-- [Original prompt](research-record/prompt.txt) · [research archive](research-record/README.md) · [Tao reading transcripts](transcripts/rokhlin)
+- [Conversation transcript](research-record/chat/transcript.txt) · [structured copy](research-record/chat/messages.jsonl) · [original prompt](research-record/prompt.txt)
+- [Dated notes and programs](research-record/README.md) · [inventory of local working files](research-record/supplement/README.md) · [Tao reading transcripts](transcripts/rokhlin)
 - [Full research catalogue](research-catalogue.md) · [earlier finite-colour proof](finite-colours.pdf) · [earlier three-colour proof](three-colours.pdf) · [cumulative notebook](pythagorean-triples.pdf)
