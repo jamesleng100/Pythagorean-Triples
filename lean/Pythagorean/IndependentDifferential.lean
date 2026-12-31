@@ -12,17 +12,35 @@ namespace Pythagorean.Faces
 variable {E : Type} [Field E] {k : Subfield E} [IsAlgClosed k]
     {p C : ℕ} [Fact p.Prime] [CharP E p] {f : E → E}
 
-set_option maxHeartbeats 1300000 in
+theorem kill_base (p : ℕ) [Fact p.Prime] [CharP E p]
+    {P : Subfield E} (hp : k ≤ P) (h : DifferentialOn P f) : Kills k f :=
+  (h.mono hp).kills_powered (p := p) |>.mono (powered_closed p 1 k).symm.le
+
+theorem extend_on_intermediate (p : ℕ) [Fact p.Prime] [CharP E p]
+    {U V : IntermediateField k E} (hd : U.LinearDisjoint V)
+    (h : DifferentialOn U.toSubfield f) :
+    ∃ g : E → E, DifferentialOn (sc U.toSubfield V.toSubfield) g ∧
+      (∀ x ∈ U.toSubfield, g x = f x) ∧ Kills V.toSubfield g := by
+  have hk : k ≤ U.toSubfield := fun x hx => U.algebraMap_mem ⟨x,hx⟩
+  obtain ⟨g,hg,h₁,h₂⟩ := extend_sc (U := U) (V := V) (d := f) (e := 0) p hd h
+    (kill_base p hk h) (DifferentialOn.zero _) (fun _ _ => rfl)
+  exact ⟨g,hg,fun _ hx => h₁ _ hx,fun _ hx => h₂ _ hx⟩
+
+theorem underlying_field {P : Subfield E} (hp : k ≤ P) :
+    (Subfield.extendScalars hp).toSubfield = P := rfl
+
+set_option maxHeartbeats 500000 in
 theorem extend_by_zero (p : ℕ) [Fact p.Prime] [CharP E p]
     {A H : IntermediateField k E} {P Q : Subfield E}
     (hd : A.LinearDisjoint H) (hp : k ≤ P) (hq : k ≤ Q)
     (ha : P ≤ A.toSubfield) (hb : Q ≤ H.toSubfield) (h : DifferentialOn P f) :
     ∃ g : E → E, DifferentialOn (sc P Q) g ∧ (∀ x ∈ P, g x = f x) ∧ Kills Q g := by
-  have hk : Kills k f :=
-    (h.mono hp).kills_powered (p := p) |>.mono (powered_closed p 1 k).symm.le
-  have hh : (Subfield.extendScalars hp).LinearDisjoint (Subfield.extendScalars hq) :=
-    hd.of_le (fun _ h => ha h) (fun _ h => hb h)
-  exact extend_sc p hh h hk (DifferentialOn.zero Q) (fun _ _ => rfl)
+  have hh := hd.of_le (A' := Subfield.extendScalars hp) (B' := Subfield.extendScalars hq)
+    (fun _ h => ha h) (fun _ h => hb h)
+  have he := extend_on_intermediate (U := Subfield.extendScalars hp)
+    (V := Subfield.extendScalars hq) (f := f) p hh
+  rw [underlying_field hp,underlying_field hq] at he
+  exact he h
 
 namespace AxisSystem
 

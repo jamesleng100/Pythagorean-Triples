@@ -523,3 +523,10 @@ import Pythagorean.FiniteDelay
 import Pythagorean.FieldSlopes
 import Pythagorean.StrictPowers
 import Pythagorean.SlopeObstruction
+import Pythagorean.SampleLayers
+import Pythagorean.LayerFields
+import Pythagorean.LayerTransfer
+import Pythagorean.LayerProjection
+import Pythagorean.PlaneProjection
+import Pythagorean.LayerSets
+import Pythagorean.PlaneStack
