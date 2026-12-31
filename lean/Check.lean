@@ -890,3 +890,12 @@ run_cmd do
 #print axioms Pythagorean.Gaussian.grid_cancel
 #print axioms Pythagorean.Gaussian.common_norm
 #print axioms Pythagorean.Gaussian.fixed_of_linear
+#print axioms Pythagorean.Infinitesimal.residual_lt
+#print axioms Pythagorean.Infinitesimal.fit_difference
+#print axioms Pythagorean.Gaussian.enumerate_errors
+#print axioms Pythagorean.Gaussian.Turn.expand_ratio
+#print axioms Pythagorean.Gaussian.Turn.slope_eq
+#print axioms Pythagorean.Gaussian.coupled
+#print axioms Pythagorean.Gaussian.vanishes_cover
+#print axioms Pythagorean.Gaussian.additive_of_lines
+#print axioms Pythagorean.partitionRegular_of_linear

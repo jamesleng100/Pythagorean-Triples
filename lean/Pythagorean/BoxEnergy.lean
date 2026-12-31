@@ -71,7 +71,8 @@ theorem off_diagonal (T : Family s) {F : ℕ → Lattice → ℂ} (hd : Decorrel
     exact hd _ _ (fun h => hi (Subtype.ext h))
   have hh := tendsto_finsetSum univ (fun i _ =>
     tendsto_finsetSum univ (fun j _ => he i j))
-  simpa only [off,sum_const_zero] using hh
+  simp only [sum_const_zero] at hh
+  exact hh
 
 end Pythagorean.Gaussian
 

@@ -33,7 +33,8 @@ theorem test_at (x : Grid.Square N) :
     flag (t.test N (reduction plain p x)) = t.dividesAt x := by
   rw [dividesAt,← t.divides,test]
   congr 2
-  ext <;> simp [Turn.red,point,reduction,plain,Grid.m,Grid.n] <;> ring
+  ext <;> simp [Turn.red,point,reduction,plain,Grid.m,Grid.n]
+  ring
 
 theorem line_density [NeZero p] (N : ℕ) :
     avg (fun w => flag (t.test N w)) = 1 / (p:ℝ) := by

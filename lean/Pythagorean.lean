@@ -340,3 +340,7 @@ import Pythagorean.PairedForms
 import Pythagorean.PrincipalLines
 import Pythagorean.GridEmbedding
 import Pythagorean.LinearCancellation
+import Pythagorean.FitDifference
+import Pythagorean.MovingOffsets
+import Pythagorean.PairedError
+import Pythagorean.LineCriterion

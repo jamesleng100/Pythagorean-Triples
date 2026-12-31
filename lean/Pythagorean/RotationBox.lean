@@ -63,7 +63,7 @@ theorem turn_sum (t : Turn p) {F : Lattice → ℂ} (hs : Supported N F) :
       · intro z _ hne
         exact if_neg fun h => hne (t.injective (h.trans hw.symm))
     · push Not at he
-      simp [Turn.dividesAt,flag,f,he,not_exists.mpr he]
+      simp [Turn.dividesAt,flag,f,he]
   have h₂ (z : Lattice) : (∑ x, f z x) = F (t.apply z) := by
     by_cases he : ∃ x : Grid.Square N, point x = t.apply z
     · obtain ⟨x,hx⟩ := he
