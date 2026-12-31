@@ -148,3 +148,6 @@ This log separates accepted theorems from attempts and unresolved steps.
 - **06:22–06:27.** [Compiled the induction on the downward-closed family and existence of the limiting empirical law](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52915377248). Made the integrand and the intersection test explicit in two proofs. Drafted the comparison of box scales, the linear formula for the shifted tests, and the reconstruction of a balanced tuple when one coordinate is omitted.
 
 
+- **06:27–06:31.** [Compiled the uniform approximation of restricted integrals, the implication of the freezing inequality, and its finite score limit](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52915882819). Supplied explicit membership proofs for indicators and cardinalities of subtypes. Drafted the remaining injections for the box laws and the combined criterion with the face hypothesis removed. These combined statements still need to pass Lean.
+
+

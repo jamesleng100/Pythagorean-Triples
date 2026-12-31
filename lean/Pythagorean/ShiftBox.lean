@@ -28,7 +28,7 @@ theorem volume_pos (I : Type) [Fintype I] (C : ℕ) : 0 < volume I C := by
 
 theorem box_upper (I : Type) [Fintype I] (C n : ℕ) :
     (Fintype.card (Box I C n) : ℝ) ≤ volume I C * total I n := by
-  rw [Box,Fintype.card_coe]
+  rw [show Fintype.card (Box I C n) = (cube I C n).card from Fintype.card_coe _]
   exact cube_estimate I C n
 
 theorem box_lower (I : Type) [Fintype I] (n : ℕ) (h : 1 ≤ C) :
@@ -36,7 +36,8 @@ theorem box_lower (I : Type) [Fintype I] (n : ℕ) (h : 1 ≤ C) :
   have hc : (Icc (-(↑(C*n:ℕ):ℤ)) (C*n:ℕ)).card = 2*(C*n)+1 := by
     rw [Int.card_Icc]
     omega
-  rw [Box,Fintype.card_coe,cube,Fintype.card_piFinset,prod_const,card_univ,hc,total]
+  rw [show Fintype.card (Box I C n) = (cube I C n).card from Fintype.card_coe _,
+    cube,Fintype.card_piFinset,prod_const,card_univ,hc,total]
   have hh : n + 1 ≤ 2 * (C*n) + 1 := by
     have := Nat.mul_le_mul_right n h
     omega

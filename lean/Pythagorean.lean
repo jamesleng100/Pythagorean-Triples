@@ -613,3 +613,9 @@ import Pythagorean.ShiftFrequency
 import Pythagorean.ShiftGeometry
 import Pythagorean.ShiftBounds
 import Pythagorean.ShiftScale
+import Pythagorean.ShiftSizes
+import Pythagorean.ShiftMarginal
+import Pythagorean.ShiftConfig
+import Pythagorean.ShiftTransfer
+import Pythagorean.ShiftLemma
+import Pythagorean.PrincipalCriterion

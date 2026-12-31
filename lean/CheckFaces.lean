@@ -1,8 +1,12 @@
-import Pythagorean.GridShiftCriterion
+import Pythagorean.PrincipalCriterion
 import Pythagorean.MovingSubgroups
 
 #check Pythagorean.partitionRegular_of_faces
 #check Pythagorean.partitionRegular_of_grid_shifts
+#check Pythagorean.partitionRegular_of_principal
+#print axioms Pythagorean.Faces.grid_shifts
+#print axioms Pythagorean.Faces.field_input
+#print axioms Pythagorean.partitionRegular_of_principal
 #print Pythagorean.Faces.GridShifts
 #print Pythagorean.Faces.FieldInput
 #print Pythagorean.Gaussian.DiffusePrincipal
