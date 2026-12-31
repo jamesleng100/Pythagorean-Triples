@@ -15,6 +15,7 @@ theorem wrap_eq {x y : ℝ} (h : wrap x = wrap y) (hd : |x-y| < 1) : x = y := by
   obtain ⟨n,hn⟩ := (wrap_zero (x-y)).mp (by rw [map_sub,h,sub_self])
   rw [← hn] at hd
   have hh : |n| < (1:ℤ) := by exact_mod_cast hd
+  rw [abs_lt] at hh
   have he : n = 0 := by omega
   rw [he,Int.cast_zero] at hn
   exact sub_eq_zero.mp hn.symm

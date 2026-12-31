@@ -1,4 +1,5 @@
 import Pythagorean.CompactTest
+import Pythagorean.Ergodic
 import Pythagorean.ShapeDistribution
 
 /-!

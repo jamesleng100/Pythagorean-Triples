@@ -26,9 +26,9 @@ theorem power_bound (hc : 0 ≤ C) (h : ∀ q r, |f (q*r) - f q - f r| ≤ C)
       (f (q^(n+1)) - (n+1:ℕ) * f q)).trans (add_le_add (h _ _) ih)
     rw [show (f (q^(n+1)*q) - f (q^(n+1)) - f q) + (f (q^(n+1)) - (n+1:ℕ) * f q) =
       f (q^(n+1)*q) - (n+1+1:ℕ) * f q by push_cast; ring] at hh
-    convert hh using 1
-    push_cast
-    ring
+    have e : C + ((n+1:ℕ):ℝ) * C = ((n+1+1:ℕ):ℝ) * C := by push_cast; ring
+    rw [e] at hh
+    exact hh
 
 theorem homogenize (hc : 0 ≤ C) (h : ∀ q r, |f (q*r) - f q - f r| ≤ C) :
     ∃ U : D → ℝ, (∀ q r, U (q*r) = U q + U r) ∧ ∀ q, |U q - f q| ≤ C := by
@@ -40,8 +40,8 @@ theorem homogenize (hc : 0 ≤ C) (h : ∀ q r, |f (q*r) - f q - f r| ≤ C) :
     exact ⟨(le_div_iff₀ (hp n)).mpr (by nlinarith),
       (div_le_iff₀ (hp n)).mpr (by nlinarith)⟩
   have hl (q) : ∃ x ∈ Icc (f q-C) (f q+C), Tendsto (a q) P (𝓝 x) :=
-    isCompact_Icc.ultrafilter_le_nhds (P.map (a q)) (show ∀ᶠ n in (P : Filter ℕ),
-      a q n ∈ Icc (f q-C) (f q+C) from Eventually.of_forall (hb q))
+    isCompact_Icc.ultrafilter_le_nhds (P.map (a q)) (le_principal_iff.mpr (show ∀ᶠ n in (P : Filter ℕ),
+      a q n ∈ Icc (f q-C) (f q+C) from Eventually.of_forall (hb q)))
   choose U hU ht using hl
   refine ⟨U,?_,fun q => abs_le.mpr ⟨by linarith [(hU q).1],by linarith [(hU q).2]⟩⟩
   intro q r

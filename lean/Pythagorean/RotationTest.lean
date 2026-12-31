@@ -35,7 +35,7 @@ theorem RepresentationProblem.rotation (h : RepresentationProblem w u P) :
     mul a b x := by simp [T,mul_assoc]
     preserves := hμ
   }
-  have ho := (h μ S hc he).1
+  have ho : OppositeProperty S w u P := (h (X := G) (μ : Measure G) S hc he).1
   have hca : CompactAction S := ⟨(· * ·),η,continuous_mul,fun _ => rfl⟩
   obtain ⟨J,hJ⟩ := Joining.exists_limit (fun i => (u i).joining S) P
   have hw : WeightedLimit S u P J :=

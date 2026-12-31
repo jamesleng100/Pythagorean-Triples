@@ -191,3 +191,8 @@ import Pythagorean.SeparateCharacters
 import Pythagorean.HomAtom
 import Pythagorean.WrapBound
 import Pythagorean.SeparatedReal
+import Pythagorean.BoundedOnEvent
+import Pythagorean.IntegerCoordinates
+import Pythagorean.DefectQuotient
+import Pythagorean.DefectAtoms
+import Pythagorean.SecondQuotient

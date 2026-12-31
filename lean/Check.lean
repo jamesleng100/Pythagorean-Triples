@@ -452,3 +452,15 @@ run_cmd do
 #print axioms Pythagorean.CompactCharacters.real_character
 #print axioms Pythagorean.Labels.scaled_powers
 #print axioms Pythagorean.Labels.separated_real
+#print axioms Pythagorean.CompactTest.real_hom
+#print axioms Pythagorean.CompactTest.real_defect
+#print axioms Pythagorean.Labels.finite_of_integer_coordinates
+#print axioms Pythagorean.Labels.FiniteDefect.real_bound
+#print axioms Pythagorean.Labels.finite_of_int_bound
+#print axioms Pythagorean.Labels.FiniteDefect.quotient
+#print axioms Pythagorean.Labels.FiniteDefect.restrict_range
+#print axioms Pythagorean.CompactTest.finite_defect
+#print axioms Pythagorean.RotationTest.atoms
+#print axioms Pythagorean.CompactTest.finite_atom
+#print axioms Pythagorean.Recovery.RigidSecond
+#print axioms Pythagorean.Recovery.SecondDiffuse.quotients
