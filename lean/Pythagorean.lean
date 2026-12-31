@@ -426,3 +426,8 @@ import Pythagorean.ConstantMass
 import Pythagorean.MassThreshold
 import Pythagorean.OrdinaryAtom
 import Pythagorean.MovingSubgroups
+import Pythagorean.FaceCubes
+import Pythagorean.FaceField
+import Pythagorean.FaceDirections
+import Pythagorean.FaceProjection
+import Pythagorean.FaceBounds

@@ -28,7 +28,7 @@ theorem tilt (t : ℝ) (v : ι → G) {p : ℕ} (hp : 0 < p) (i : ι) :
   refine congrArg (· / (d.length t i / p)) (sum_congr rfl fun n hn => ?_)
   have hn' : 0 < n := (mem_Icc.mp hn).1
   simp only [indicator,label,Pi.div_apply,value,posNat_mul hp hn',map_mul]
-  rw [eq_div_iff_mul_eq']
+  rw [eq_div_iff_mul_eq',mul_comm]
 
 theorem deviation_limit (t : ℝ) (v : ι → G) {p : ℕ} (hp : p.Prime) :
     Tendsto (fun i => mean (d.length t i) (fun n => centered p n * d.indicator v i n))
