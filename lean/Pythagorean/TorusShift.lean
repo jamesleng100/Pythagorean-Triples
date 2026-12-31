@@ -16,6 +16,7 @@ open scoped Topology
 
 variable {I : Type} [Fintype I] (η : D →* (I → Torus)) {P : Ultrafilter Five}
 
+omit [Fintype I] in
 theorem shift_norm (f : C(UnitAddTorus I,ℂ)) (q : D) (w : Weights) :
     ‖shift η f q w‖ ≤ ‖f‖ + ‖f‖ := by
   apply (norm_sum_le _ _).trans
@@ -27,6 +28,7 @@ theorem shift_norm (f : C(UnitAddTorus I,ℂ)) (q : D) (w : Weights) :
         (add_le_add (f.norm_coe_le_norm _) (f.norm_coe_le_norm _))) ENNReal.toReal_nonneg
     _ = _ := w.mean_const _
 
+omit [Fintype I] in
 theorem shift_sub (f g : C(UnitAddTorus I,ℂ)) (q : D) (w : Weights) :
     shift η (f-g) q w = shift η f q w - shift η g q w := by
   simp only [shift,ContinuousMap.sub_apply,← Finset.sum_sub_distrib]
@@ -61,7 +63,8 @@ theorem small_translation (hp : (P : Filter Five) ≤ five) (ha : Cancellation)
   rw [Complex.zero_re] at h
   refine h.congr' (Eventually.of_forall fun j => ?_)
   simp only [Function.comp_apply,shift,Complex.re_sum,Weights.mean,Complex.real_smul,
-    Complex.ofReal_mul_re,Complex.sub_re,g,ContinuousMap.coe_mk,Complex.ofReal_re]
+    Complex.mul_re,Complex.ofReal_im,zero_mul,sub_zero,Complex.sub_re,g,ContinuousMap.coe_mk,
+    Complex.ofReal_re]
 
 end Pythagorean.Local
 

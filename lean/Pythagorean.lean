@@ -369,3 +369,6 @@ import Pythagorean.RealClusters
 import Pythagorean.PolarLimits
 import Pythagorean.TargetLimits
 import Pythagorean.ChooseBranch
+import Pythagorean.LocalPower
+import Pythagorean.PowerDerivative
+import Pythagorean.PowerZeros

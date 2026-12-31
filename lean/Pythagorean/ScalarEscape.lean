@@ -79,7 +79,7 @@ theorem Row.target (h : Row f E a b c) (ha : a ≠ 0) (hb : b ≠ 0)
     rw [mul_sub,mul_div_cancel₀ _ hb]
     linear_combination h p hp
   refine ⟨hp,(div_le_iff₀' ha').mpr ?_⟩
-  rw [← norm_mul,← norm_neg,← heq,norm_mul]
+  rw [← norm_mul,← norm_neg (a * lhs f p),← heq,norm_mul]
   exact mul_le_mul_of_nonneg_left hp' hb'.le
 
 end Pythagorean.Commuting

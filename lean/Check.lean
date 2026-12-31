@@ -970,3 +970,13 @@ run_cmd do
 #print axioms Pythagorean.Commuting.Row.limits
 #print axioms Pythagorean.Local.Limits.normalize
 #print axioms Pythagorean.Local.law_at_one
+#print axioms Pythagorean.Local.branch_log
+#print axioms Pythagorean.Local.power_two
+#print axioms Pythagorean.Local.Limits.power_form
+#print axioms Pythagorean.Local.term_derivative
+#print axioms Pythagorean.Local.test_derivative
+#print axioms Pythagorean.Local.identify_term
+#print axioms Pythagorean.Local.identify_exponent
+#print axioms Pythagorean.Local.analytic_test
+#print axioms Pythagorean.Local.finite_zeros
+#print axioms Pythagorean.Local.first_compact
