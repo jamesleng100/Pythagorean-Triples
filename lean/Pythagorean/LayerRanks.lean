@@ -12,6 +12,7 @@ open Set Filter
 
 variable {E : Type} [Field E] {A : Subfield E} {S : Set E} {r : ℕ}
 
+omit [Field E] in
 theorem enumerate_size (h : S.encard = r) :
     ∃ x : Fin r → E, Function.Injective x ∧ range x = S := by
   let := (finite_of_encard_eq_coe h).fintype

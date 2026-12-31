@@ -79,7 +79,7 @@ theorem ProbeFamily.eliminate {E : Set (Probe d s)} (h : ProbeFamily w E) (i : F
       sampleMap Q (f ∘ Probe.places i j ∘ π) ∈ acl B T)
     (hy : ∀ j, sampleMap Q (sumValue η ∘ Probe.test i j ∘ π) ∈ acl B T) :
     sampleMap Q (sumValue η ∘ Probe.main ∘ π) ∈ acl B T := by
-  apply (h.law i).eval_acl Q π he
+  apply Determination.eval_acl (h.law i) Q π he B T
   rintro _ (⟨j,f,hh,hn,rfl⟩|⟨j,rfl⟩)
   · exact hf j f hh hn
   exact hy j

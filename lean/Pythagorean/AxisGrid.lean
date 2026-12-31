@@ -74,7 +74,7 @@ theorem line (hv : Away v i) (hadd : ∀ a b,
     have hj := h.line_rank (S := slice (block W) v i a ∪ slice (block W) v i b)
       hv ![a,b,c] hc (c := fun z : Fin 2 => z.castSucc) (by
         intro x y he
-        exact Fin.ext (congrArg Fin.val he)) (by
+        exact Fin.ext (congrArg (fun u : Fin 3 => u.val) he)) (by
         intro z
         rcases (show z = 0 ∨ z = 1 by omega) with rfl|rfl
         · exact subset_union_left

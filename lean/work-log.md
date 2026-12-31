@@ -120,3 +120,5 @@ This log separates accepted theorems from attempts and unresolved steps.
 
 - **05:30–05:34.** [Compiled the moving two-axis transfer and the uniform bound across the layers](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52909036290). The build stopped at two coercions in the cardinality and rank arguments. Wrote the extraction of nine-point and line ranks, and the elimination step using the identity between a test at the first point and a slide at the second point.
 
+- **05:34–05:39.** [Compiled the array obstruction, from the unsigned line and moving addition hypotheses to contradiction for congruent dilations](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52909526449). The check stopped independently at two elaboration errors in the one-axis grid restriction and the definition of the elimination law. Wrote the two shifted-point arguments for both a single sample and varying samples, with a common relation that changes one vector and preserves the outer parameter.
+
