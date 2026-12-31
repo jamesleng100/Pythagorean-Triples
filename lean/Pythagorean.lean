@@ -359,3 +359,8 @@ import Pythagorean.LocalWalk
 import Pythagorean.LocalSlope
 import Pythagorean.LocalContinuity
 import Pythagorean.TorusPolynomial
+import Pythagorean.TorusShift
+import Pythagorean.SmallShifts
+import Pythagorean.MovingRatio
+import Pythagorean.ClusterShifts
+import Pythagorean.ClusterBound

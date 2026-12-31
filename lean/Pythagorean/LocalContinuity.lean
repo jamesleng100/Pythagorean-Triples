@@ -57,12 +57,15 @@ theorem for_second {P : Ultrafilter Five} (hp : (P : Filter Five) ≤ five)
   by_cases he : LocalCharacter (phase (asFreq χ))
   · have ht : Tendsto (fun j : D × Five => (χ j.1:ℂ)) (near.curry (P : Filter Five)) (𝓝 1) := by
       rw [hχ] at he
-      refine fun s hs => eventually_curry_iff.mpr ?_
-      filter_upwards [continuous_character he hs] with q hq
-      exact Eventually.of_forall fun _ => hq
+      intro s hs
+      change ∀ᶠ j in near.curry (P : Filter Five), (χ j.1:ℂ) ∈ s
+      apply eventually_curry_iff.mpr
+      exact ((continuous_character he).eventually hs).mono fun q hq =>
+        Eventually.of_forall fun _ => hq
     have hs : Tendsto (fun j : D × Five => (average (weights j.2) legTwo).symbol (asFreq χ))
         (near.curry (P : Filter Five)) (𝓝 1) :=
-      fun _ h => eventually_curry_iff.mpr (Eventually.of_forall fun _ => hp (local_limit he h))
+      Tendsto.curry (f := fun (_ : D) i => (average (weights i) legTwo).symbol (asFreq χ))
+        (Eventually.of_forall fun _ => (local_limit he).mono_left hp)
     simpa only [sub_self,zero_mul] using (ht.const_sub 1).mul hs
   apply Tendsto.curry (f := fun q i =>
     (1 - (χ q:ℂ)) * (average (weights i) legTwo).symbol (asFreq χ))

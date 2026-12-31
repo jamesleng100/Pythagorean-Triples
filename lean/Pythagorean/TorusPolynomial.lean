@@ -9,7 +9,7 @@ noncomputable section
 
 namespace Pythagorean.Local
 
-open Set CompactCharacters UnitAddTorus Filter Successive Sieve Spectrum Spectrum.Polynomial
+open Set Metric CompactCharacters UnitAddTorus Filter Successive Sieve Spectrum Spectrum.Polynomial
 open scoped Topology
 
 variable {I : Type} [Fintype I] (η : D →* (I → Torus)) (n : I → ℤ)

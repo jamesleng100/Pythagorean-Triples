@@ -944,3 +944,16 @@ run_cmd do
 #print axioms Pythagorean.Local.character_norm
 #print axioms Pythagorean.Local.shift_monomial
 #print axioms Pythagorean.Local.shift_polynomial
+#print axioms Pythagorean.Local.shift_norm
+#print axioms Pythagorean.Local.shift_sub
+#print axioms Pythagorean.Local.shift_stable
+#print axioms Pythagorean.Local.small_translation
+#print axioms Pythagorean.Local.many_translations
+#print axioms Pythagorean.Local.approximate_shifts
+#print axioms Pythagorean.Bohr.moving_window
+#print axioms Pythagorean.Bohr.circle_limit
+#print axioms Pythagorean.Bohr.moving_bound
+#print axioms Pythagorean.Local.decay_test
+#print axioms Pythagorean.Local.sample_shifts
+#print axioms Pythagorean.Local.return_shifts
+#print axioms Pythagorean.Local.Hits.finite_clusters

@@ -38,9 +38,10 @@ theorem Row.limit_rule (h : Row f E a b c) (ha : a ≠ 0)
   have he := mul_pos hp (Real.exp_pos (-C))
   obtain ⟨i,hi⟩ := (hl.eventually (Metric.ball_mem_nhds _ he)).exists
   rw [dist_zero_right,norm_mul] at hi
-  have hx' : Real.exp (-C) ≤ ‖lhs f (y i)‖ :=
-    (Real.exp_le_iff_le_log (norm_pos_iff.mpr (f _).ne_zero)).mpr
-      (abs_le.mp (hc _ (hy i)).1).1
+  have hx' : Real.exp (-C) ≤ ‖lhs f (y i)‖ := by
+    have hh := Real.exp_le_exp.mpr (abs_le.mp (hc _ (hy i)).1).1
+    rw [logSize,Real.exp_log (norm_pos_iff.mpr (f _).ne_zero)] at hh
+    exact hh
   exact hi.not_ge (mul_le_mul_of_nonneg_left hx' hp.le)
 
 theorem Row.finite_of_bounded (h : Row f E a b c) (ha : a ≠ 0)
