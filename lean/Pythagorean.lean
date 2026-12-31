@@ -301,4 +301,7 @@ import Pythagorean.ResidueCriterion
 import Pythagorean.CommutingAlgebra
 import Pythagorean.FirstOrder
 import Pythagorean.LinearTest
-import Pythagorean.FiniteTests
+import Pythagorean.PerturbedTests
+import Pythagorean.AdditiveInput
+import Pythagorean.EffectiveUnit
+import Pythagorean.PinnedProfile

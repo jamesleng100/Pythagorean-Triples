@@ -49,7 +49,9 @@ theorem global_log (ℓ : R →ₗ[ℚ] ℚ) (hl : ∀ x ∈ J*J, ℓ x = 0) :
   let g : principalGroup J →+ ℝ := {
     toFun x := (ℓ ((x.val.toMul:R)-1) : ℝ)
     map_zero' := by change (ℓ ((1:R)-1) : ℝ) = 0; simp
-    map_add' x y := by rw [← Rat.cast_add,additive_on ℓ hl x y]; rfl
+    map_add' x y := by
+      rw [← Rat.cast_add]
+      exact congrArg (fun t : ℚ => (t:ℝ)) (additive_on ℓ hl x y)
   }
   obtain ⟨L,hL⟩ := (Module.Baer.of_divisible ℝ).extension_property_addMonoidHom
     (principalGroup J).subtype Subtype.val_injective g
@@ -65,6 +67,7 @@ theorem separating {a : R} (ha : a ∉ J) :
   change f (φ x) = 0
   rw [show φ x = 0 from Ideal.Quotient.eq_zero_iff_mem.mpr hx,map_zero]
 
+omit [Algebra ℚ R] in
 theorem nontrivial_square (S : Set R) (hs : S.Finite)
     (hn : ∃ a ∈ S, a ≠ 0) (hh : S ⊆ Ideal.jacobson (⊥ : Ideal R)) :
     ∃ a ∈ S, a ∉ Ideal.span S * Ideal.span S := by

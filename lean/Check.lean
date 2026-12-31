@@ -796,3 +796,15 @@ run_cmd do
 #print axioms Pythagorean.Infinitesimal.linear_test
 #print axioms Pythagorean.Infinitesimal.perturb
 #print axioms Pythagorean.Infinitesimal.finite_tests
+#print axioms Pythagorean.Infinitesimal.test_bound
+#print axioms Pythagorean.Infinitesimal.lift_area
+#print axioms Pythagorean.Infinitesimal.lifting
+#print axioms Pythagorean.Commuting.inverse_mod
+#print axioms Pythagorean.Commuting.unit_mod
+#print axioms Pythagorean.Commuting.unit_cancel_mem
+#print axioms Pythagorean.Commuting.unit_cancel_smul
+#print axioms Pythagorean.Commuting.jacobson_mod
+#print axioms Pythagorean.Commuting.Pinned.choose
+#print axioms Pythagorean.Commuting.Pinned.over
+#print axioms Pythagorean.Commuting.Pinned.distinct
+#print axioms Pythagorean.Commuting.Pinned.aligned
