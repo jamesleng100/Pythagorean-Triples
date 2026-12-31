@@ -22,7 +22,7 @@ theorem term_sum {u : Sample Axes} (hu : u ∈ lifted L (solutions η L c v)) :
     (∑ i, term η L c v i) u = 0 := by
   obtain ⟨z,⟨hz,he⟩,hh⟩ := hu
   unfold equation at he
-  rw [sum_apply]
+  rw [Finset.sum_apply]
   refine Eq.trans (b := atInteger η (index L)^2 *
       ∑ i, ((c i * label η L i z:Kˣ):K) • v i) ?_ (by rw [he,mul_zero])
   rw [mul_sum]

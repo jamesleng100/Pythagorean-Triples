@@ -441,3 +441,15 @@ import Pythagorean.ScalarWitness
 import Pythagorean.FacePullback
 import Pythagorean.GermWitness
 import Pythagorean.AbsoluteAtoms
+import Pythagorean.SignedDiffuse
+import Pythagorean.FieldRecipes
+import Pythagorean.AlgebraicTransfer
+import Pythagorean.FacePresentation
+import Pythagorean.PermuteFaces
+import Pythagorean.LeastFace
+import Pythagorean.FreezeCube
+import Pythagorean.PositiveWidth
+import Pythagorean.WidthBound
+import Pythagorean.FaceMatroid
+import Pythagorean.RankReversal
+import Pythagorean.SampleClosure

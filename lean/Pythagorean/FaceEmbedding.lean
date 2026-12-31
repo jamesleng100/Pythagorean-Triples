@@ -17,46 +17,44 @@ variable (L : Eight → Lattice)
 def domain {I : Type} (N : ℕ) (w : Lattice × (I → ℤ)) :=
   w.1 ∈ box N ∧ ∀ j, |w.2 j| ≤ (N:ℤ)
 
-set_option maxHeartbeats 480000 in
-theorem axis_bound {I : Type} [Fintype I] (f : Lattice × (I → ℤ) → Tuple (Bool ⊕ I)) (U V : Lattice)
-    (W : I → Lattice) (d : ℤ)
-    (h₁ : ∀ w, f w (.inl false) =
-      (w.1.1 - ∑ j, w.2 j * (W j).1) * V.2 - (w.1.2 - ∑ j, w.2 j * (W j).2) * V.1)
-    (h₂ : ∀ w, f w (.inl true) =
-      U.1 * (w.1.2 - ∑ j, w.2 j * (W j).2) - U.2 * (w.1.1 - ∑ j, w.2 j * (W j).1))
-    (h₃ : ∀ w j, f w (.inr j) = d * w.2 j) :
-    ∃ C : ℕ, ∀ N w, domain N w → f w ∈ cube (Bool ⊕ I) C N := by
-  have hx : Grows (domain (I := I)) (fun w => w.1.1) := by
-    refine ⟨1,fun N w hw => ?_⟩
-    rw [one_mul,abs_le]
-    exact mem_Icc.mp (mem_product.mp hw.1).1
-  have hy : Grows (domain (I := I)) (fun w => w.1.2) := by
-    refine ⟨1,fun N w hw => ?_⟩
-    rw [one_mul,abs_le]
-    exact mem_Icc.mp (mem_product.mp hw.1).2
-  have hv (j : I) : Grows (domain (I := I)) (fun w => w.2 j) :=
-    ⟨1,fun _ _ hw => by rw [one_mul]; exact hw.2 j⟩
-  have hu (π : I → ℤ) :
-      Grows (domain (I := I)) (fun w => ∑ j, w.2 j * π j) :=
-    Grows.sum (f := fun j w => w.2 j * π j)
-      (fun j => (hv j).right_mul _)
-  have ha := hx.diff (hu fun j => (W j).1)
-  have hb := hy.diff (hu fun j => (W j).2)
-  apply Grows.cube_bound (S := domain (I := I)) (f := f)
+theorem grow_x : Grows (domain (I := Fin 5)) (fun w => w.1.1) := by
+  refine ⟨1,fun N w hw => ?_⟩
+  rw [one_mul,abs_le]
+  exact mem_Icc.mp (mem_product.mp hw.1).1
+
+theorem grow_y : Grows (domain (I := Fin 5)) (fun w => w.1.2) := by
+  refine ⟨1,fun N w hw => ?_⟩
+  rw [one_mul,abs_le]
+  exact mem_Icc.mp (mem_product.mp hw.1).2
+
+theorem grow_tail (j : Fin 5) : Grows (domain (I := Fin 5)) (fun w => w.2 j) :=
+  ⟨1,fun _ _ hw => by rw [one_mul]; exact hw.2 j⟩
+
+theorem grow_linear (π : Fin 5 → ℤ) :
+    Grows (domain (I := Fin 5)) (fun w => ∑ j, w.2 j * π j) :=
+  Grows.sum (f := fun j w => w.2 j * π j) (fun j => (grow_tail j).right_mul (π j))
+
+theorem growth_split {X I : Type} [Fintype I] {S : ℕ → X → Prop} {f : X → Tuple (Bool ⊕ I)}
+    (a b : X → ℤ) (c : I → X → ℤ) (ha : Grows S a) (hb : Grows S b)
+    (hc : ∀ i, Grows S (c i)) (h₁ : ∀ w, f w (.inl false) = a w)
+    (h₂ : ∀ w, f w (.inl true) = b w) (h₃ : ∀ i w, f w (.inr i) = c i w) :
+    ∃ C : ℕ, ∀ N w, S N w → f w ∈ cube (Bool ⊕ I) C N := by
+  apply Grows.cube_bound
   rintro (b|j)
   · cases b
-    · simp only [h₁]
-      exact (ha.right_mul V.2).diff (hb.right_mul V.1)
-    simp only [h₂]
-    exact (hb.left_mul U.1).diff (ha.left_mul U.2)
-  simp only [h₃]
-  exact (hv j).left_mul d
+    · exact (funext h₁).symm ▸ ha
+    exact (funext h₂).symm ▸ hb
+  exact (funext (h₃ j)).symm ▸ hc j
 
 theorem encode_bound :
-    ∃ C : ℕ, ∀ N w, domain N w → encode L w.1 w.2 ∈ cube Axes C N :=
-  axis_bound (fun w => encode L w.1 w.2) (direction L left) (direction L right)
-    (fun j => direction L (.inr j)) (index L)
-    (fun w => rfl) (fun w => rfl) (fun w j => rfl)
+    ∃ C : ℕ, ∀ N w, domain N w → encode L w.1 w.2 ∈ cube Axes C N := by
+  have ha := grow_x.diff (grow_linear fun j => (direction L (.inr j)).1)
+  have hb := grow_y.diff (grow_linear fun j => (direction L (.inr j)).2)
+  exact growth_split (f := fun w : Lattice × Aux => encode L w.1 w.2) _ _ _
+    ((ha.right_mul (direction L right).2).diff (hb.right_mul (direction L right).1))
+    ((hb.left_mul (direction L left).1).diff (ha.left_mul (direction L left).2))
+    (fun j => (grow_tail j).left_mul (index L))
+    (fun _ => rfl) (fun _ => rfl) (fun _ _ => rfl)
 
 theorem encode_injective (h : Separate L) :
     Function.Injective (fun w : Lattice × Aux => encode L w.1 w.2) := by
