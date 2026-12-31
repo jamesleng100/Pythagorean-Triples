@@ -36,7 +36,7 @@ theorem cell_mem (hs : IsSetAlgebra S) {t : Finset (Set Ω)} (ht : ∀ U ∈ t, 
   let D := fun u : t => if w u then u.val else u.valᶜ
   have he : cell w = ⋂ u ∈ (Finset.univ : Finset t), D u := by
     ext x
-    simp only [cell,mem_setOf_eq,funext_iff,mem_iInter,Finset.mem_univ,forall_const]
+    simp only [cell,mem_ofPred_eq,funext_iff,mem_iInter,Finset.mem_univ,forall_const]
     apply forall_congr'
     intro u
     cases h : w u <;> simp [word,D,h]
@@ -62,7 +62,7 @@ theorem cell_sum {t : Finset (Set Ω)} (h : ∀ w : Words t, MeasurableSet (cell
   rw [← measureReal_iUnion_fintype hd (fun w => (h w).inter ha),he]
 
 theorem common_cells [Fintype I] (μ : Measure Ω) [IsFiniteMeasure μ]
-    (hs : IsSetAlgebra S) (W : I → MeasurableSpace Ω)
+    (_hs : IsSetAlgebra S) (W : I → MeasurableSpace Ω)
     (hm : ∀ i, W i ⊔ generateFrom S ≤ m)
     (A : I → Set Ω) (ha : ∀ i, MeasurableSet[W i ⊔ generateFrom S] (A i))
     {ε : ℝ} (he : 0 < ε) :

@@ -22,7 +22,7 @@ theorem event_integrable (hc : MeasurableSet C) : Integrable (event C) μ :=
   (integrable_const _).indicator hc
 
 theorem chance_measurable (μ : Measure Ω) (W : MeasurableSpace Ω) (C : Set Ω) :
-    Measurable[W, borel ℝ] (chance μ W C) := stronglyMeasurable_condExp.measurable
+    Measurable[W, borel ℝ] (chance (m := m) μ W C) := stronglyMeasurable_condExp.measurable
 
 theorem chance_integral (μ : Measure Ω) [IsFiniteMeasure μ]
     (hw : W ≤ m) (hc : MeasurableSet C) (hv : MeasurableSet[W] V) :
@@ -32,12 +32,14 @@ theorem chance_integral (μ : Measure Ω) [IsFiniteMeasure μ]
     setIntegral_const,smul_eq_mul,mul_one,inter_comm]
 
 def good (μ : Measure Ω) (W : MeasurableSpace Ω) (r : ℝ) (C E : Set Ω) :=
-  {x | r * chance μ W (C \ E) x < chance μ W C x}
+  {x | r * chance (m := m) μ W (C \ E) x < chance (m := m) μ W C x}
 
 theorem good_measurable (μ : Measure Ω) (W : MeasurableSpace Ω) (r : ℝ) (C E : Set Ω) :
-    MeasurableSet[W] (good μ W r C E) :=
-  measurableSet_lt (measurable_const.mul (chance_measurable _ _ _)) (chance_measurable _ _ _)
+    MeasurableSet[W] (good (m := m) μ W r C E) :=
+  measurableSet_lt (measurable_const.mul (chance_measurable (m := m) μ W _))
+    (chance_measurable (m := m) μ W _)
 
+omit [IsFiniteMeasure μ] in
 theorem strict_integral {f g : Ω → ℝ} (hf : Integrable f μ) (hg : Integrable g μ)
     (hv : MeasurableSet V) (hp : 0 < μ.real V) (h : ∀ x ∈ V, f x < g x) :
     (∫ x in V, f x ∂μ) < ∫ x in V, g x ∂μ := by
@@ -52,6 +54,7 @@ theorem strict_integral {f g : Ω → ℝ} (hf : Integrable f μ) (hg : Integrab
     have ht := measure_mono (μ := μ.restrict V) hs
     rwa [Measure.restrict_apply hv,inter_self] at ht)
 
+omit [IsFiniteMeasure μ] in
 theorem good_strict (hv : MeasurableSet V) (hp : 0 < μ.real V)
     (h : V ⊆ good μ W r C E)
     (h₁ : (∫ x in V, chance μ W C x ∂μ) = μ.real (C ∩ V))

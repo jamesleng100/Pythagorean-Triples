@@ -43,6 +43,7 @@ theorem other_thaw (D e : ℤ) (t : DirectionsAt (Fin d)) (a : ℕ → Tuple (Fr
     exact different_fixed D e t (a N) x y hi
   exact travel_fixed (atGrid t u) k (hx (some k) (fun h => he (Option.some.inj h)))
 
+omit [Field K] in
 theorem freeze_site (hq : (Q : Filter (Sample (Site d s r))) ≤ typical (Site d s r) C)
     (hD : D ≠ 0) (he : e ≠ 0) (ht : BasisDirections t)
     {S T : Set (Sample (Site d s r) → K)}

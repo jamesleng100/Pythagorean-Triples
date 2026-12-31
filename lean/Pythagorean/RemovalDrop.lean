@@ -21,7 +21,7 @@ variable {Ω I : Type} {A : MeasurableSpace Ω} [m : MeasurableSpace Ω] [Fintyp
 
 def Projects (μ : Measure Ω) (U W A : MeasurableSpace Ω) :=
   ∀ (T V : Set Ω), MeasurableSet[U] T → MeasurableSet[A] V →
-    (∫ x in V, chance μ W T x ∂μ) = μ.real (T ∩ V)
+    (∫ x in V, chance (m := m) μ W T x ∂μ) = μ.real (T ∩ V)
 
 theorem recover_intersection (μ : Measure Ω) [IsFiniteMeasure μ] (B C : Set Ω)
     (E : I → Set Ω) {V : Set Ω} (hv : V ⊆ B)

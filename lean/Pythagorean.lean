@@ -592,3 +592,11 @@ import Pythagorean.RemovalDrop
 import Pythagorean.RemovalExtend
 import Pythagorean.RemovalFactors
 import Pythagorean.RemovalInduction
+import Pythagorean.RemovalProjection
+import Pythagorean.RemovalRectangles
+import Pythagorean.RemovalTests
+import Pythagorean.RemovalStone
+import Pythagorean.RemovalLaw
+import Pythagorean.RemovalDomination
+import Pythagorean.RemovalCylinder
+import Pythagorean.RemovalSlices

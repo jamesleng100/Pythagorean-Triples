@@ -139,3 +139,6 @@ This log separates accepted theorems from attempts and unresolved steps.
 - **06:07–06:13.** [Compiled the row recentering, corner tests, dimension bookkeeping for freezing and thawing of sites](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52913359317). Corrected the dimension identity for probes and two shadowed names. Drafted the induction that transfers positivity under domination on individual coordinate factors and a conditional projection identity for each deletion.
 
 
+- **06:13–06:18.** [Lean compiled GridShiftCriterion](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52914156105). This checks the implication from simultaneous shifts to the face hypothesis of the criterion for arbitrary colours. The combined audit still awaits the removal modules. Corrected the ambient measurable space in conditional probabilities, then drafted the projection extension, two limit laws, domination and the description of frozen events on smaller coordinate factors.
+
+

@@ -12,11 +12,11 @@ namespace Pythagorean.Removal
 open Set Filter MeasureTheory MeasurableSpace
 open scoped symmDiff Classical
 
-variable {Ω : Type} {W : MeasurableSpace Ω} [m : MeasurableSpace Ω] {μ ν : Measure Ω} [IsFiniteMeasure μ]
+variable {Ω : Type} {W U : MeasurableSpace Ω} [m : MeasurableSpace Ω] {μ ν : Measure Ω} [IsFiniteMeasure μ]
     {E C V B : Set Ω} {r K : ℝ}
 
 def lost (μ : Measure Ω) (W : MeasurableSpace Ω) (r : ℝ) (C E : Set Ω) :=
-  C ∩ (E \ good μ W r C E)
+  C ∩ (E \ good (m := m) μ W r C E)
 
 theorem lost_bound (hw : W ≤ m) (hc : MeasurableSet C) (he : MeasurableSet E)
     (hr : 0 ≤ r) (hv : MeasurableSet[W] V) (h : C ∩ B = C ∩ V) :
@@ -40,7 +40,7 @@ theorem lost_bound (hw : W ≤ m) (hc : MeasurableSet C) (he : MeasurableSet E)
 def Dominates (μ ν : Measure Ω) (K : ℝ) (W : MeasurableSpace Ω) :=
   ∀ E, MeasurableSet[W] E → ν.real E ≤ K * μ.real E
 
-theorem total_loss {U : MeasurableSpace Ω} (hm : W ⊔ U ≤ m)
+theorem total_loss (hm : W ⊔ U ≤ m)
     (hd : Dominates μ ν K (W ⊔ U)) (hk : 0 ≤ K)
     (hr : 0 ≤ r) (he : MeasurableSet[W ⊔ U] E) (hb : MeasurableSet B)
     {t : Finset (Set Ω)} (hc : ∀ w : Words t, MeasurableSet[U] (cell w))

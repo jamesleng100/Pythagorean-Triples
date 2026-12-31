@@ -14,10 +14,10 @@ open scoped Classical
 variable {J Ω : Type} {F : Finset J → MeasurableSpace Ω}
     {D : Finset (Finset J)} {S T : Finset J} {U : MeasurableSpace Ω}
 
-def joined (F : Finset J → MeasurableSpace Ω) (D : Finset (Finset J)) :=
+abbrev joined (F : Finset J → MeasurableSpace Ω) (D : Finset (Finset J)) :=
   ⨆ S ∈ D, F S
 
-def part (F : Finset J → MeasurableSpace Ω) (D : Finset (Finset J)) (T : Finset J) :=
+abbrev part (F : Finset J → MeasurableSpace Ω) (D : Finset (Finset J)) (T : Finset J) :=
   joined F (D.filter (· ⊆ T))
 
 theorem member_le (hs : S ∈ D) : F S ≤ joined F D :=
