@@ -383,3 +383,14 @@ import Pythagorean.RareSupport
 import Pythagorean.PowerRigidity
 import Pythagorean.ClassifyComplex
 import Pythagorean.RationalCriterion
+import Pythagorean.MovingSecond
+import Pythagorean.BohrClusters
+import Pythagorean.DiscreteDual
+import Pythagorean.LocalSequence
+import Pythagorean.LocalAtom
+import Pythagorean.Coincidences
+import Pythagorean.ValuationCoordinates
+import Pythagorean.ValuationSeparation
+import Pythagorean.ValuationRetraction
+import Pythagorean.KillOne
+import Pythagorean.TorsionCorrection
