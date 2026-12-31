@@ -1,9 +1,14 @@
-import Pythagorean.PrincipalCriterion
+import Pythagorean.ProfileCriterion
 import Pythagorean.MovingSubgroups
 
 #check Pythagorean.partitionRegular_of_faces
 #check Pythagorean.partitionRegular_of_grid_shifts
 #check Pythagorean.partitionRegular_of_principal
+#check Pythagorean.partitionRegular_of_profiles
+#print Pythagorean.Principal.LineDetection
+#print Pythagorean.Principal.Profiles
+#print Pythagorean.Principal.Profile
+#print axioms Pythagorean.partitionRegular_of_profiles
 #print axioms Pythagorean.Faces.grid_shifts
 #print axioms Pythagorean.Faces.field_input
 #print axioms Pythagorean.partitionRegular_of_principal

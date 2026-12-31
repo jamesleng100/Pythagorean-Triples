@@ -2,7 +2,7 @@
 
 **In progress.** The goal is [`Pythagorean.PartitionRegular`](Pythagorean/Basic.lean). The arbitrary-colour theorem has no unconditional proof in this directory yet. The associated manuscript is the [simplified finite-colour draft](../partition-simple.tex).
 
-The [complete build and dependency audit at c964bd0c](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52910503291) checked 3,641 theorem declarations, including generated lemmas. The most advanced combined implication at this checkpoint is [partitionRegular_of_faces](Pythagorean/FacesCriterion.lean). Its remaining hypotheses are printed by [CheckFaces.lean](CheckFaces.lean).
+The [complete build and dependency audit at 88b6622f](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52921650096) checked 4,367 theorem declarations, including generated lemmas. The most advanced combined implication at this checkpoint is [partitionRegular_of_profiles](Pythagorean/ProfileCriterion.lean). Its remaining hypotheses are printed by [CheckFaces.lean](CheckFaces.lean).
 
 ## How to read the project
 
@@ -166,7 +166,7 @@ The checked argument for §16 differs in a few details from the draft. It uses t
 
 ## The face theorem and principal units
 
-[Lean compiled the face theorem and the next combined criterion](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52920415607) in [PrincipalCriterion](Pythagorean/PrincipalCriterion.lean). Other files in that run had errors, so this was an individual module check. The theorem `Faces.field_input` supplies the face estimate for every prime without extra assumptions. The infinitary removal argument and the passage from the balanced law to independent shifts are described in [the shift guide](shift-lemma.md).
+[PrincipalCriterion](Pythagorean/PrincipalCriterion.lean) contains the face theorem and the next combined criterion. The theorem `Faces.field_input` supplies the face estimate for every prime without extra assumptions. The infinitary removal argument and the passage from the balanced law to independent shifts are described in [the shift guide](shift-lemma.md).
 
 The combined theorem `partitionRegular_of_principal` still needs cancellation on linear forms, the diffuse principal-unit estimate over both kinds of field, the additive estimate and a representation of the surviving correlations. The weights and refining ultrafilter are explicit parameters.
 
@@ -177,8 +177,12 @@ The combined theorem `partitionRegular_of_principal` still needs cancellation on
 | From shifts to the full face theorem | [GridShiftCriterion](Pythagorean/GridShiftCriterion.lean), [PrincipalCriterion](Pythagorean/PrincipalCriterion.lean) |
 | Finite nilpotent ideal and orbit labels | [PrincipalIdeal](Pythagorean/PrincipalIdeal.lean), [PrincipalRows](Pythagorean/PrincipalRows.lean), [PrincipalModels](Pythagorean/PrincipalModels.lean) |
 | Induction on levels with a uniform threshold | [PrincipalIteration](Pythagorean/PrincipalIteration.lean), [PrincipalDiffuse](Pythagorean/PrincipalDiffuse.lean) |
+| Haar inversion and the atom estimate for a single coset | [PrincipalDetection](Pythagorean/PrincipalDetection.lean), [PrincipalCosetAtoms](Pythagorean/PrincipalCosetAtoms.lean) |
+| Uniform comparison of the two laws, independent of the height | [PrincipalCover](Pythagorean/PrincipalCover.lean), [PrincipalTolerance](Pythagorean/PrincipalTolerance.lean), [PrincipalComparison](Pythagorean/PrincipalComparison.lean) |
+| Restoring the multiplier and fixing one tuple on the actual solutions | [PrincipalMultiplier](Pythagorean/PrincipalMultiplier.lean), [PrincipalSelection](Pythagorean/PrincipalSelection.lean), [PrincipalImprove](Pythagorean/PrincipalImprove.lean) |
+| Separating one term of the local determinant | [PrincipalRemainder](Pythagorean/PrincipalRemainder.lean), [PrincipalAdjugate](Pythagorean/PrincipalAdjugate.lean), [PrincipalIsolate](Pythagorean/PrincipalIsolate.lean) |
 
-See [the principal-unit guide](principal-route.md) for the two estimates used in §15 and the quantitative comparison of laws.
+[ProfileCriterion](Pythagorean/ProfileCriterion.lean) replaces both diffuse principal-unit assumptions with [one-dimensional detection](Pythagorean/PrincipalCuts.lean) and the existence of [local profiles](Pythagorean/PrincipalProfile.lean) in the two characteristics. It still assumes cancellation on linear forms, the additive estimate and the dynamical representation. See [the principal-unit guide](principal-route.md) for the two estimates used in §15 and the quantitative comparison of laws.
 
 ## Checking the source
 
