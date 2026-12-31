@@ -42,12 +42,20 @@ def tree (J : Ideal R) (η : D →* Rˣ) (h : ∀ q, (η q:R)-1 ∈ J)
   pass k := {x | row η c v x ∈ layer M J k}
   start j := by
     rw [layer_zero]
-    exact top_unique (fun _ _ => Submodule.mem_top)
-  smaller _ := fun _ _ hkl _ hx => layer_anti hkl hx
-  down := fun _ _ hkl _ hx => layer_anti hkl hx
-  stable _ _ _ := row_stable
-  forced _ _ _ := row_forced
-  affine _ _ _ _ hx hy hz _ hs := row_affine h hx hy hz hs
+    apply top_unique
+    intro q _
+    change orbit η (v j.1) q - v j.1 ∈ (⊤ : Submodule R M)
+    simp
+  smaller j := by
+    intro k l hkl q hx
+    exact (layer_anti (M := M) (J := J) hkl) (show orbit η (v j.1) q - v j.1 ∈ layer M J l from hx)
+  down := by
+    intro k l hkl x hx
+    exact (layer_anti (M := M) (J := J) hkl) (show row η c v x ∈ layer M J l from hx)
+  stable k x y := row_stable (η := η) (c := c) (v := v) (x := x) (y := y) (W := layer M J k)
+  forced k x y := row_forced (η := η) (c := c) (v := v) (x := x) (y := y) (W := layer M J k)
+  affine k x y z hx hy hz _ hs :=
+    row_affine (c := c) (v := v) (x := x) (y := y) (z := z) (k := k) h hx hy hz hs
 
 theorem tree_end (hj : J ^ k = ⊥) (h : ∀ q, (η q:R)-1 ∈ J) :
     x ∈ (tree J η h c v).pass k ↔ row η c v x = 0 := by

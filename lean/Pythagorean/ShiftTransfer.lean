@@ -26,6 +26,7 @@ theorem tie_positive (hν : Law P (tie F C) ν) {ε : ℝ} (he : 0 < ε)
   rw [avg_first (Y := T → Small J T n) (fun x : Box I (C+1) n => flag ((n,x.val) ∈ A))]
   exact hn
 
+set_option maxHeartbeats 1200000 in
 theorem draw_positive [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
     (hf : Fits C M F) (hμ : Law P (draw M) μ) (hν : Law P (tie F C) ν)
     (hv : 0 < ν.real (stone (⋂ q, accepts F A q))) :
@@ -33,7 +34,7 @@ theorem draw_positive [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
   let b := fun (n : ℕ) (v : Box I (M+1) n) => v.val
   let z := fun (n : ℕ) (v : Big J T n) => v.val
   have h : Law P (productPoint b z) μ := hμ
-  refine product_transfer h (marginal_cost_pos I J T M) ?_ (ignores F A) hv
+  refine product_transfer (b := b) (z := z) (μ := μ) (ν := ν) (I := T) h (marginal_cost_pos I J T M) ?_ (ignores F A) hv
   intro q U hu
   exact le_of_tendsto_of_tendsto' (hν U) ((hμ U).const_mul _) (fun n => compare_marginal hf n q hu)
 

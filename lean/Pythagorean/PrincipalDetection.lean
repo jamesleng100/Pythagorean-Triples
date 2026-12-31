@@ -56,6 +56,7 @@ theorem wave_detect (hb : 0 < B) (hd : 0 < δ) (hk : 0 ≤ κ) (hs : (s.card : �
       (mul_nonneg (by positivity) hn)
   have hh := integral_mono ((wave_re_integrable s f).const_mul (κ^2))
     ((integrable_const _).add (hi.const_mul (4*B))) hbound
+  simp only [Pi.add_apply] at hh
   rw [integral_const_mul,integral_add (integrable_const _) (hi.const_mul _),
     integral_const,probReal_univ,one_smul,integral_const_mul,he,wave_re_integral] at hh
   apply le_of_mul_le_mul_right _ hb

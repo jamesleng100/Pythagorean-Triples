@@ -646,3 +646,8 @@ import Pythagorean.PrincipalStages
 import Pythagorean.PrincipalIndependent
 import Pythagorean.PrincipalCrossings
 import Pythagorean.PrincipalBins
+import Pythagorean.PrincipalRounds
+import Pythagorean.PrincipalCover
+import Pythagorean.PrincipalCosts
+import Pythagorean.PrincipalAggregate
+import Pythagorean.PrincipalTolerance

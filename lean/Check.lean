@@ -1805,3 +1805,13 @@ run_cmd do
 #print axioms Pythagorean.Principal.Tree.pair_bound
 #print axioms Pythagorean.Principal.Tree.crossing_control
 #print axioms Pythagorean.Principal.buckets
+#print axioms Pythagorean.Principal.Mass.finite_bound
+#print axioms Pythagorean.Principal.Tree.rounds
+#print axioms Pythagorean.Principal.Tree.cover_light
+#print axioms Pythagorean.Principal.Tree.endpoint_bound
+#print axioms Pythagorean.Principal.Tree.double_bound
+#print axioms Pythagorean.Principal.Tree.endpointCost_nonneg
+#print axioms Pythagorean.Principal.Tree.error_nonneg
+#print axioms Pythagorean.Principal.Tree.aggregate
+#print axioms Pythagorean.Principal.Tree.mesh
+#print axioms Pythagorean.Principal.Tree.light_comparison

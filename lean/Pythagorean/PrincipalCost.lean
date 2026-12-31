@@ -41,7 +41,9 @@ theorem Control.coset (h : Cosetal A) : Control 1 A := by
   exact hn _ (hc.inter h)
 
 theorem Control.enlarge (h : Control a A) (hab : a ≤ b) : Control b A :=
-  fun he hn C hc => (h he hn C hc).trans (mul_le_mul_of_nonneg_right hab he)
+  by
+    intro μ ν ε he hn C hc
+    exact (h he hn C hc).trans (mul_le_mul_of_nonneg_right hab he)
 
 theorem Control.compl (ha : Control a A) : Control (a+1) Aᶜ := by
   intro μ ν ε he hn C hc
