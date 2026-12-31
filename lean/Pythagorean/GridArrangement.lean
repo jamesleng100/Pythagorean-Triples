@@ -12,6 +12,7 @@ open Set Function
 
 variable {I J E : Type} [DecidableEq I] [Field E] {F : Subfield E}
 
+omit [Field E] in
 theorem nine_includes (W : Axis → Axis → Set E) (a b c u t w : Axis) (r s : Fin 3) :
     W (![a,b,c] r) (![u,t,w] s) ⊆ nine W a b c u t w := by
   have he (j : Fin 3) : j = 0 ∨ j = 1 ∨ j = 2 := by omega
@@ -60,7 +61,9 @@ theorem arrangement (hadd : ∀ v i a b, slice (block W) v i (a+b) ⊆
     Arrangement F (Fintype.card J) (block W) where
   zero := block_zero W
   axis := fun v i hv => h.line hv (hadd v i)
-  nine_rank := fun hij _ hv ha hu => h.nine_rank hij hv ha hu
+  nine_rank := by
+    intro i j hij v hv a b c u t w ha hu
+    exact h.nine_rank hij hv ha hu
 
 end GridFree
 

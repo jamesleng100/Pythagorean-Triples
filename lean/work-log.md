@@ -122,3 +122,5 @@ This log separates accepted theorems from attempts and unresolved steps.
 
 - **05:34–05:39.** [Compiled the array obstruction, from the unsigned line and moving addition hypotheses to contradiction for congruent dilations](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52909526449). The check stopped independently at two elaboration errors in the one-axis grid restriction and the definition of the elimination law. Wrote the two shifted-point arguments for both a single sample and varying samples, with a common relation that changes one vector and preserves the outer parameter.
 
+- **05:39–05:43.** [Compiled the cross-probe recovery, the one-axis rank lemma, and the nine-point rank bound](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52910093750). Fixed implicit indices in the assembly of these ranks. Wrote the reduction to two compatible samples for each congruence modulus and began the concrete coordinate construction. Reconstruction has to preserve the other projections even off the image of the lattice.
+
