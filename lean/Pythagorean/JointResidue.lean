@@ -18,7 +18,7 @@ theorem avg_independent (f : I → ℝ) (g : J → ℝ) :
     avg (fun x : I × J => f x.1 * g x.2) = avg f * avg g := by
   rw [avg_prod]
   simp only [avg_mul]
-  rw [avg,avg]
+  unfold avg
   simp only [← Finset.sum_mul]
   ring
 
@@ -43,7 +43,8 @@ theorem joint_estimate [NeZero p] [NeZero q] (g : Grid) (h : p.Coprime q)
   change |avg (fun x : Grid.Square N => f (crt h (reduction g (p*q) x))) -
     avg (fun z => f (crt h z))| ≤ _ at hh
   rw [avg_equiv] at hh
-  simp only [crt_apply,f,avg_independent] at hh
+  simp only [crt_apply,f] at hh
+  rw [← avg_independent]
   exact hh
 
 end Pythagorean.Concentration

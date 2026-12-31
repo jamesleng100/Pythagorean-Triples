@@ -31,7 +31,7 @@ theorem Scales.mean_front (s : Scales) (χ : D →* Circle)
   rw [Weights.complex_of_empirical,mean_prod]
   simp only [s.front_identity,mean_const]
   rw [mean_prod]
-  exact mean_const _
+  exact mean_const (I := J) (cmean (s.middle (primeValues χ)))
 
 def cutoff (i : Five) := (levels i.2.1 i.2.2.1 i.2.2.2.1).Y
 

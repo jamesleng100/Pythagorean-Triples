@@ -261,3 +261,8 @@ import Pythagorean.FibreCount
 import Pythagorean.GridReduction
 import Pythagorean.JointResidue
 import Pythagorean.SplitNorm
+import Pythagorean.OddSquare
+import Pythagorean.RootCount
+import Pythagorean.Covariance
+import Pythagorean.SmallPrime
+import Pythagorean.EighthRoot

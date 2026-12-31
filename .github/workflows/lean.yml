@@ -33,12 +33,12 @@ jobs:
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: lean/.lake/build
-          key: lean-linux-v10-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json') }}
-          restore-keys: lean-linux-v9-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json') }}
+          key: lean-linux-v11-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json') }}
+          restore-keys: lean-linux-v10-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json') }}
       - name: Compile the core library
         if: steps.modules.outputs.cache-hit != 'true'
         working-directory: lean
-        run: lake build Pythagorean.SpectralCriterion Pythagorean.Uniform Pythagorean.Statement Pythagorean.Empirical
+        run: lake build Pythagorean.WeightCriterion Pythagorean.Uniform Pythagorean.Statement Pythagorean.LocalChanges Pythagorean.WeightedComplex Pythagorean.GridReduction Pythagorean.AngleBound
       - name: Cache the core library
         if: steps.modules.outputs.cache-hit != 'true'
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
@@ -48,11 +48,11 @@ jobs:
       - name: Check the conditional implications and their hypotheses
         working-directory: lean
         run: |
-          lake build Pythagorean.SpectralCriterion
+          lake build Pythagorean.WeightCriterion
           {
-            echo "import Pythagorean.SpectralCriterion"
+            echo "import Pythagorean.WeightCriterion"
             echo "import Pythagorean.Stabilizer"
-            sed '/^import /d' CheckSquare.lean CheckModes.lean CheckFields.lean CheckQuotients.lean CheckRotation.lean CheckSpectral.lean
+            sed '/^import /d' CheckSquare.lean CheckModes.lean CheckFields.lean CheckQuotients.lean CheckRotation.lean CheckSpectral.lean CheckWeights.lean
           } | lake env lean --stdin
       - name: Build the Lean library
         working-directory: lean
