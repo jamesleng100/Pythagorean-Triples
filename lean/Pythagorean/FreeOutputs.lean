@@ -38,7 +38,7 @@ theorem Presentation.output_over (w : Presentation (Variables d) K η)
     (hf : ∀ f : w.topList, sampleMap P (inputs w σ f) ∈ acl B T)
     (hg : ∀ f ∈ w.S, f ∈ Sides d K → sampleMap P (f ∘ σ) ∈ acl B T) :
     sampleMap P (sumValue η ∘ σ) ∈ acl B T := by
-  refine w.law.eval_acl P σ he B T ?_
+  refine Determination.eval_acl w.law P σ he B T ?_
   intro f h
   by_cases hn : ∃ i, Omits (some i) f
   · exact hg f h hn
@@ -53,7 +53,7 @@ theorem Least.reverse_outputs [Fintype J] (hw : Least w)
     (hf : ∀ j f, inputs w (π j) f = inputs w σ f) :
     range (sampleMap P ∘ inputs w σ) ⊆
       acl (Generated P S) (range (sampleMap P ∘ outputs η π)) := by
-  letI : Fintype w.topList := w.top_finite.fintype
+  let : Fintype w.topList := w.top_finite.fintype
   have ht : Fintype.card w.topList = Fintype.card J := by
     rw [hc,← Nat.card_eq_fintype_card, Nat.card_coe_set_eq]
   apply (hw.free_outputs hc h).reverse _ ht.le

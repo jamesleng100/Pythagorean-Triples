@@ -46,7 +46,9 @@ theorem uniform_hull_degrees (hp : (P : Filter ℕ) ≤ atTop)
   · rintro n g (hg|hg)
     · exact base_le_hull (mem_generated _ (hg n))
     exact subset_hull (mem_image_of_mem _ (hg n))
-  simpa only [mem_acl,hull_generated] using h a
+  have hu := mem_acl.mp (h a)
+  rw [hull_generated] at hu
+  exact hu
 
 end Pythagorean.Faces
 

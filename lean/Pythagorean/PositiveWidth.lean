@@ -28,7 +28,8 @@ theorem merge_covers (i : Fin d) (C : ℕ) : Covers C C (C+C) (merge i) := by
     refine add_le_add (mem_cube.mp hx _) ?_
     split
     · exact mem_cube.mp hx none
-    simp
+    simp only [abs_zero]
+    positivity
   funext j
   cases j <;> simp [merge,y]
 
@@ -36,9 +37,10 @@ theorem merge_preserves (i : Fin d) (t : ℕ → Tuple Unit) :
     sumValue η ∘ unpack (merge i) t = sumValue η := by
   funext u
   apply congrArg (atInteger η)
-  simp only [unpack,Fintype.sum_option,merge,sum_sub_distrib,sum_ite_eq',mem_univ,if_true]
+  simp only [unpack,Fintype.sum_option,merge,sum_sub_distrib,sum_ite_eq',Finset.mem_univ,if_true]
   <;> abel
 
+omit [Field K] in
 theorem merge_omits (i : Fin d) (t : ℕ → Tuple Unit) {j : Fin d}
     {f : Sample (Variables d) → K} (h : Omits (some j) f) :
     Omits j (f ∘ unpack (merge i) t) := by

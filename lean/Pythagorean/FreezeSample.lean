@@ -24,6 +24,7 @@ def CanFreeze (P : Ultrafilter X) (π : X → Sample (Variables d)) (S T : Set (
     (¬ Thin C {u | ρ u ∈ A ∧ π (ρ u) = u}) ∧
     (∀ f ∈ S, f ∘ ρ ∈ Sides d K) ∧ (∀ f ∈ T, Omits none (f ∘ ρ))
 
+omit [Field K] in
 theorem CanFreeze.mono {S' T' : Set (X → K)} (h : CanFreeze P π S T)
     (hs : S' ⊆ S) (ht : T' ⊆ T) : CanFreeze P π S' T' := by
   intro A hA
@@ -51,6 +52,7 @@ theorem Least.freeze_bound {w : Presentation (Variables d) K η} (hw : Least w)
   rw [hh]
   exact he Q (ρ ∘ σ) (hσ.mono fun _ hy => hy.1) H fun g h' => hH _ ⟨g,h',rfl⟩
 
+omit [Field K] in
 theorem freeze_from_coordinates [Fintype I] [Fintype R] {C D L : ℕ}
     {Q : Ultrafilter (Sample I)} (hq : (Q : Filter (Sample I)) ≤ typical I C)
     (σ : Tuple I → Tuple (Variables d))

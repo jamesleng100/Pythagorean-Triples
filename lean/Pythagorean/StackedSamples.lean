@@ -28,6 +28,7 @@ theorem stack_eventually {p : M × X → Prop} :
 
 def sectionAt (m : M) (S : Set (M × X → K)) := (fun f => f ∘ Prod.mk m) '' S
 
+omit [Field K] in
 theorem CanFreeze.stack {π : M × X → Sample (Variables d)} {S T : Set (M × X → K)}
     (h : ∀ᶠ m in (P : Filter M),
       CanFreeze (Q m) (π ∘ Prod.mk m) (sectionAt m S) (sectionAt m T)) :

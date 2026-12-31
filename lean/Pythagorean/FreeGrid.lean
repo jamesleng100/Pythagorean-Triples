@@ -48,7 +48,7 @@ theorem Least.free_grid (hw : Least w)
       · rwa [hgf]
       exact subset_acl ⟨_,⟨g,hgf,rfl⟩,rfl⟩
     exact fun g h' hu => mem_acl_base (hB (mem_generated P (hg j g h' hu)))
-  letI := w.top_finite.fintype
+  let := w.top_finite.fintype
   have hu := hw.freeze_bound ((h j).mono Subset.rfl
     (show F ⊆ range (inputs w (π j)) from image_subset_range _ _))
     ((Set.toFinite _).image _) hy
