@@ -28,7 +28,7 @@ theorem kill_finite (hi : I ≠ ⊤) (s : Finset R) (hs : ∀ r ∈ s, r ∈ I.r
   classical
   induction s using Finset.induction_on with
   | empty =>
-    exact ⟨1,fun h => hi (I.eq_top_of_isUnit_mem isUnit_one h),by simp⟩
+    exact ⟨1,fun h => hi (I.eq_top_of_isUnit_mem h isUnit_one),by simp⟩
   | @insert a s ha ih =>
     obtain ⟨d,hd,h⟩ := ih (fun r hr => hs r (Finset.mem_insert_of_mem hr))
     obtain ⟨n,hn⟩ := Ideal.mem_radical_iff.mp (hs a (Finset.mem_insert_self _ _))

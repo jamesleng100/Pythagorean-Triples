@@ -43,7 +43,8 @@ theorem Window.bound (hw : Window f B) (ht : RotationTest u P) (he : Rich u P E 
     have eb : b x = b y := congrArg (fun t : ↥B × ↥B => t.1.val) hxy
     have ec : c x = c y := congrArg (fun t : ↥B × ↥B => t.2.val) hxy
     obtain ⟨i,ix,iy,jx,jy⟩ := ((h₁ x).and ((h₁ y).and ((h₂ x).and (h₂ y)))).exists
-    have e := hd _ ((ha x).1 i) _ ((ha y).1 i) (by rw [jx,jy,ec])
+    have e := hd _ ((ha x).1 i) _ ((ha y).1 i) (by dsimp only; rw [jx,jy,ec])
+    dsimp only at e
     rw [ix,iy,eb] at e
     exact j.injective (hi (mul_right_cancel (mul_right_cancel e)))
   have h := Fintype.card_le_of_injective code hinj

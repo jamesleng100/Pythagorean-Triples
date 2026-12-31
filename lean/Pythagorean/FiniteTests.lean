@@ -1,69 +1,50 @@
-import Pythagorean.Action
+import Pythagorean.LinearTest
 
 /-!
-# Simultaneous finite tests on parameters
+# One logarithmic test for an arbitrary finite sample
+
+Apply a first-order test. On the pairs which it misses, use induction
+and then perturb the first test by a small multiple of the second.
 -/
 
 noncomputable section
 
-namespace Pythagorean
+namespace Pythagorean.Infinitesimal
 
-open Set
+open Filter
+open scoped Topology
 
-def FiniteTest (E : D → D → Prop) : Prop :=
-  ∃ f : D → D, (range f).Finite ∧ ∀ q r, f q = f r → E q r
+variable {R I : Type} [CommRing R] [Algebra ℚ R]
+  {x y : I → Rˣ} {a b : I → ℚ} {ε : ℝ}
 
-namespace FiniteTest
-
-variable {E F : D → D → Prop}
-
-theorem of_finite {G : Type} [Finite G] (f : D → G) (h : ∀ q r, f q = f r → E q r) :
-    FiniteTest E := by
-  let j := Function.invFun f
-  refine ⟨j ∘ f,(finite_range j).subset (range_comp_subset_range _ _),?_⟩
-  intro q r he
-  apply h
-  have hh (a) : f (j (f a)) = f a := Function.invFun_eq ⟨a,rfl⟩
-  exact (hh _).symm.trans ((congrArg f he).trans (hh _))
-
-theorem trivial (h : ∀ q r, E q r) : FiniteTest E :=
-  ⟨fun _ => 1,finite_range_const,fun q r _ => h q r⟩
-
-theorem mono (h : FiniteTest E) (he : ∀ q r, E q r → F q r) : FiniteTest F := by
-  obtain ⟨f,hf,hh⟩ := h
-  exact ⟨f,hf,fun q r e => he _ _ (hh q r e)⟩
-
-theorem pair (h : FiniteTest E) (h' : FiniteTest F) :
-    FiniteTest (fun q r => E q r ∧ F q r) := by
-  obtain ⟨f,hf,hh⟩ := h
-  obtain ⟨g,hg,hh'⟩ := h'
-  have : Finite (range f) := hf.to_subtype
-  have : Finite (range g) := hg.to_subtype
-  let j : D → range f × range g := fun q => (⟨_,⟨q,rfl⟩⟩,⟨_,⟨q,rfl⟩⟩)
-  apply of_finite j
-  intro q r he
-  exact ⟨hh q r (congrArg (fun a => a.1.val) he),hh' q r (congrArg (fun a => a.2.val) he)⟩
-
-theorem all {I : Type} (s : Finset I) (A : I → D → D → Prop)
-    (h : ∀ i ∈ s, FiniteTest (A i)) : FiniteTest (fun q r => ∀ i ∈ s, A i q r) := by
+theorem finite_tests (hε : 0 < ε) (s : Finset I)
+    (hu : ∀ i ∈ s, (x i:R) - 1 ∈ Ideal.jacobson (⊥ : Ideal R) ∧
+      (y i:R) - 1 ∈ Ideal.jacobson (⊥ : Ideal R))
+    (he : ∀ i ∈ s, a i • ((x i:R)-1) + b i • ((y i:R)-1) = 0)
+    (hn : ∀ i ∈ s, x i ≠ 1 ∨ y i ≠ 1) :
+    ∃ L : Log R, ∀ i ∈ s, fit ε (a i) (b i) (test L (x i)) (test L (y i)) := by
   classical
-  induction s using Finset.induction_on with
-  | empty => exact trivial (by simp)
-  | @insert i s _ ih =>
-    have hh := (h i (Finset.mem_insert_self _ _)).pair
-      (ih (fun j hj => h j (Finset.mem_insert_of_mem hj)))
-    apply hh.mono
-    intro q r he j hj
-    rcases Finset.mem_insert.mp hj with rfl | hj'
-    · exact he.1
-    · exact he.2 j hj'
+  induction s using Finset.strongInductionOn with
+  | _ s ih =>
+    by_cases hs : s.Nonempty
+    · obtain ⟨L,hL,i,hi,hm⟩ := linear_test hs hu he hn
+      let s' := s.filter fun j => test L (x j) = 0 ∧ test L (y j) = 0
+      have hlt : s' ⊂ s := by
+        refine ⟨Finset.filter_subset _ _,fun h => ?_⟩
+        have hh := (Finset.mem_filter.mp (h hi)).2
+        exact hm.elim (fun hx => hx hh.1) (fun hy => hy hh.2)
+      obtain ⟨F,hF⟩ := ih s' hlt (fun j hj => hu j (hlt.1 hj))
+        (fun j hj => he j (hlt.1 hj)) (fun j hj => hn j (hlt.1 hj))
+      have ht : ∀ᶠ t in 𝓝[>] (0:ℝ), ∀ j : s,
+          fit ε (a j.val) (b j.val) (test L (x j.val) + t*test F (x j.val))
+            (test L (y j.val) + t*test F (y j.val)) := by
+        apply eventually_all.mpr
+        intro j
+        exact perturb hε _ _ _ _ _ _ (hL j.val j.property) fun h₁ h₂ =>
+          hF _ (Finset.mem_filter.mpr ⟨j.property,h₁,h₂⟩)
+      obtain ⟨t,ht⟩ := ht.exists
+      exact ⟨L + t • F,fun j hj => ht ⟨j,hj⟩⟩
+    · exact ⟨0,fun j hj => (hs ⟨j,hj⟩).elim⟩
 
-theorem select (h : FiniteTest E) : ∃ j : D → D, (range j).Finite ∧ ∀ q, E q (j q) := by
-  obtain ⟨f,hf,hh⟩ := h
-  refine ⟨Function.invFun f ∘ f,?_,fun q => hh _ _ (Function.invFun_eq ⟨q,rfl⟩).symm⟩
-  rw [range_comp]
-  exact hf.image _
+end Pythagorean.Infinitesimal
 
-end FiniteTest
-
-end Pythagorean

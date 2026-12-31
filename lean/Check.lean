@@ -789,3 +789,10 @@ run_cmd do
 #print axioms Pythagorean.Commuting.realize
 #print axioms Pythagorean.Commuting.Realization.intertwines
 #print axioms Pythagorean.Commuting.Realization.equivalent
+#print axioms Pythagorean.Infinitesimal.additive_on
+#print axioms Pythagorean.Infinitesimal.global_log
+#print axioms Pythagorean.Infinitesimal.separating
+#print axioms Pythagorean.Infinitesimal.nontrivial_square
+#print axioms Pythagorean.Infinitesimal.linear_test
+#print axioms Pythagorean.Infinitesimal.perturb
+#print axioms Pythagorean.Infinitesimal.finite_tests

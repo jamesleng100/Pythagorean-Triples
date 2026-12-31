@@ -30,6 +30,7 @@ theorem realize (h : CommutingOperators F u P)
   have : IsMulCommutative H := Subgroup.isMulCommutative_closure (by
     rintro _ ⟨q,rfl⟩ _ ⟨d,rfl⟩
     exact (h.commute q d).eq)
+  let _ : CommGroup H := inferInstance
   let l := fun q => (⟨F q,Subgroup.subset_closure ⟨q,rfl⟩⟩ : H)
   have hl : FiniteDefect l := h.defect.transfer fun _ _ he => Subtype.ext he
   let φ := (MonoidAlgebra.of K H).toHomUnits

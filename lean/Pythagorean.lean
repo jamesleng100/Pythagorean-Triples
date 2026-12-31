@@ -299,3 +299,6 @@ import Pythagorean.NilDifferences
 import Pythagorean.ApplyMultiple
 import Pythagorean.ResidueCriterion
 import Pythagorean.CommutingAlgebra
+import Pythagorean.FirstOrder
+import Pythagorean.LinearTest
+import Pythagorean.FiniteTests
