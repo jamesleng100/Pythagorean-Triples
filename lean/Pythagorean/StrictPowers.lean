@@ -1,4 +1,5 @@
 import Pythagorean.FiniteDelay
+import Pythagorean.FinitePowers
 import Pythagorean.AxisClosure
 
 /-!
@@ -69,7 +70,7 @@ theorem imperfect_generated (hs : S.Finite) (hr : 0 < (geom k).eRk S) :
     induction n with
     | zero => rw [powered_zero]
     | succ n ih =>
-      rw [Nat.succ_eq_add_one,powered_add]
+      rw [powered_add]
       exact ih.trans (powered_mono h)
   have hb : B ≤ sep (hull k T) := (hv _).trans hj
   have hm : t ∈ B := le_sep _ (subset_hull (hT.subset h₁))

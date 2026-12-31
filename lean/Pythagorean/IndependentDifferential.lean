@@ -12,6 +12,7 @@ namespace Pythagorean.Faces
 variable {E : Type} [Field E] {k : Subfield E} [IsAlgClosed k]
     {p C : ℕ} [Fact p.Prime] [CharP E p] {f : E → E}
 
+set_option maxHeartbeats 1300000 in
 theorem extend_by_zero (p : ℕ) [Fact p.Prime] [CharP E p]
     {A H : IntermediateField k E} {P Q : Subfield E}
     (hd : A.LinearDisjoint H) (hp : k ≤ P) (hq : k ≤ Q)

@@ -53,7 +53,7 @@ theorem power_decrease (hu : u ≠ 0) (j : ℕ) : d.P ((p^j) • u) ≤ powered 
   induction j with
   | zero => rw [pow_zero,one_smul,powered_zero]
   | succ j ih =>
-    rw [pow_succ',mul_smul,Nat.succ_eq_add_one,add_comm j,powered_add]
+    rw [pow_succ',mul_smul,add_comm j,powered_add]
     exact (d.prime_decrease (multiple_ne hu (pow_pos (NeZero.pos p) j))).trans (powered_mono ih)
 
 theorem valuation_bound (hu : u ≠ 0) (hn : 0 < n) (hp : ¬ p ∣ n)

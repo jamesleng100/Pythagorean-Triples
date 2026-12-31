@@ -14,6 +14,7 @@ open Set
 variable {E : Type} [Field E] {k L B : Subfield E} {S T : Set E}
     {p m n : ℕ} [Fact p.Prime] [CharP E p]
 
+omit [Fact p.Prime] [CharP E p] in
 theorem uniform_power (hs : S.Finite) (h : Pure p L S) : ∃ n : ℕ, ∀ x ∈ S, x^(p^n) ∈ L := by
   classical
   induction S,hs using Set.Finite.induction_on with
