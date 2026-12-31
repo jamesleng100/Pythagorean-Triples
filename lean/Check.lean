@@ -1173,3 +1173,17 @@ run_cmd do
 #print axioms Pythagorean.Faces.field_lines
 #print axioms Pythagorean.Gaussian.principal_of_diffuse
 #print axioms Pythagorean.partitionRegular_of_faces
+#print axioms Pythagorean.Faces.witness_nonzero
+#print axioms Pythagorean.Faces.witness_degree
+#print axioms Pythagorean.Faces.eval_witness
+#print axioms Pythagorean.Faces.algebraic_iff_witness
+#print axioms Pythagorean.Faces.fromCoordinate_mem
+#print axioms Pythagorean.Faces.pullback_mono
+#print axioms Pythagorean.Faces.read_surjective
+#print axioms Pythagorean.Faces.face_le
+#print axioms Pythagorean.Faces.germ_witness
+#print axioms Pythagorean.Faces.enumerate_roots
+#print axioms Pythagorean.Faces.coordinate_closed
+#print axioms Pythagorean.Faces.fiber_card
+#print axioms Pythagorean.Faces.count_absolute
+#print axioms Pythagorean.Faces.relative_card

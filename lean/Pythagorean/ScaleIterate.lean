@@ -45,7 +45,7 @@ theorem approximate (hw : u ≤ w) (v : ι → G) {ε : ℝ} (he : 0 < ε) :
     linarith [mul_le_mul_of_nonneg_left hd (half_pos he).le]
   have hv := d.distance w (u+n*a) v
   rw [abs_of_nonneg (show 0 ≤ w-(u+n*a) by linarith)] at hv
-  refine ⟨z,(abs_sub_le _ _ _).trans ?_⟩
+  refine ⟨z,(abs_sub_le _ (d.atom (u+n*a) v) _).trans ?_⟩
   exact (add_le_add hv hz).trans (by linarith)
 
 end Pythagorean.PrimeScale.Data

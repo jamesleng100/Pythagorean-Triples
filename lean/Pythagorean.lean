@@ -437,3 +437,7 @@ import Pythagorean.FaceLabels
 import Pythagorean.FaceEquation
 import Pythagorean.FieldFaces
 import Pythagorean.FacesCriterion
+import Pythagorean.ScalarWitness
+import Pythagorean.FacePullback
+import Pythagorean.GermWitness
+import Pythagorean.AbsoluteAtoms

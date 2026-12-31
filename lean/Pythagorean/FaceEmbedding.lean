@@ -17,6 +17,7 @@ variable (L : Eight → Lattice)
 def domain (N : ℕ) (w : Lattice × Aux) :=
   w.1 ∈ box N ∧ ∀ j, |w.2 j| ≤ (N:ℤ)
 
+set_option maxHeartbeats 500000 in
 theorem encode_bound :
     ∃ C : ℕ, ∀ N w, domain N w → encode L w.1 w.2 ∈ cube Axes C N := by
   have hx : Grows domain (fun w => w.1.1) := by
@@ -35,11 +36,14 @@ theorem encode_bound :
       (fun j => (hv j).right_mul _)
   have ha := hx.diff (hu Prod.fst)
   have hb := hy.diff (hu Prod.snd)
-  apply Grows.cube_bound (f := fun w => encode L w.1 w.2)
+  apply Grows.cube_bound (S := domain) (f := fun w => encode L w.1 w.2)
   rintro (b|j)
   · cases b
-    · exact (ha.right_mul (direction L right).2).diff (hb.right_mul (direction L right).1)
+    · simp only [encode,det,Prod.fst_sub,Prod.snd_sub,tailVector]
+      exact (ha.right_mul (direction L right).2).diff (hb.right_mul (direction L right).1)
+    simp only [encode,det,Prod.fst_sub,Prod.snd_sub,tailVector]
     exact (hb.left_mul (direction L left).1).diff (ha.left_mul (direction L left).2)
+  simp only [encode]
   exact (hv j).left_mul (index L)
 
 theorem encode_injective (h : Separate L) :
