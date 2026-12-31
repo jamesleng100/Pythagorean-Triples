@@ -26,3 +26,16 @@ To make the comparison independent of the height, group levels according to the 
 
 The remaining analytic step of the improvement estimate is to produce the requisite product comparison after separating the local multipliers, with control uniform in the initial atom size.
 
+
+## Restoring a local multiplier
+
+At level $k$ one must compare the laws in the correct group. Intersect the kernels of the eight prefixes at this level and quotient $D$ by their intersection. The tree truncated at $k$ descends to this quotient, with exactly the same success and agreement tests. This restricts the necessary character comparisons to the characters of the effective labels.
+
+Write the residual on the interval as $R(n)$ and the original label as $U(n)$. A heavy value of $s_i R(n)$ gives an atom of the same size for $R(n)$ in the slot quotient. If $U(n)/R(n)$ takes at most $B$ values outside a set of mass $\eta/2$, the restored atom has mass at least $(\eta/2)/(B+1)$. For this estimate $B$ must be independent of the original atom bound. In contrast the number of residue classes needed to fix the eight actual labels may depend on that bound.
+
+In positive characteristic the obstruction to a bounded list is the cyclic part of the local unit map. Condition on the independent interval draws. If the comparison gives positive success and the noncyclic factors have bounded range, one gets a large set of local samples where the equation has coefficients $g^{t_j(x)}$ times fixed units. The $t_j$ add the exponents of the two forms in a pair.
+
+For $q=\ell^b$ suppose every difference $t_i-t_j$ has small atoms modulo $q$. Choose the rows of the exponent matrix one at a time. For each new row exclude the collisions of the identity term with permutations moving this row and fixing all rows still unchosen. Each collision forbids a single difference. This separates the identity permutation from all others, which suffices even if the other terms coincide. The determinant is nonzero modulo $X^q-1=(X-1)^q$. The adjugate identity holds modulo an arbitrary submodule. Since $g-1$ is nilpotent, factors nonzero at one evaluate to units. It follows that $g^q-1$ kills the vectors modulo the submodule, bounding the order of the shift in the joint group.
+
+The local model, including the required Fourier estimates and dispersion of the differences, remains a separate input.
+

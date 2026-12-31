@@ -32,6 +32,7 @@ theorem endpoint_bound (hn : Independent ν) (he : 0 < η) (hk : 0 ≤ κ) (h : 
   have ht := (ν.mono hs).trans (T.loss_bound i hn he)
   linarith only [ht,(abs_le.mp (hc.event hk h)).2]
 
+omit [Fintype I] [Fintype B] in
 theorem double_bound (hn : Independent ν) (he : 0 < η) (hk : 0 ≤ κ) (h : Near μ ν κ)
     (hp : 0 ≤ ε) {a b : B → ℕ} (hr : ∀ r i, ν (T.crossing ν η i (a r) (b r)) ≤ ε)
     (r : B) (i j : I) :

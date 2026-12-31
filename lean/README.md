@@ -162,7 +162,23 @@ The remaining mathematical inputs to `partitionRegular_of_faces` are cancellatio
 | Congruent dilations on a product of axes | [LayerObstruction](Pythagorean/LayerObstruction.lean), [GatherDilation](Pythagorean/GatherDilation.lean), [ArrayObstruction](Pythagorean/ArrayObstruction.lean) |
 | Grid ranks and elimination using two shifted points | [GridArrangement](Pythagorean/GridArrangement.lean), [ProbeFamily](Pythagorean/ProbeFamily.lean), [CrossProbe](Pythagorean/CrossProbe.lean) |
 
-The checked argument for §16 differs in a few details from the draft. It uses three derivations to prove a qualitative obstruction for powers of the characteristic. For moving indices, rank reversal takes place on the combined ultrafilter before a degree bound is extracted. Only the last axis has to be enlarged to include both signs. The [array obstruction](Pythagorean/ArrayObstruction.lean) starts with hypotheses on ranks, addition, and simultaneous dilation. At this checkpoint the construction of the samples supplying those hypotheses is still in progress. An axiom report for a conditional theorem gives no proof of its hypotheses.
+The checked argument for §16 differs in a few details from the draft. It uses three derivations to prove a qualitative obstruction for powers of the characteristic. For moving indices, rank reversal takes place on the combined ultrafilter before a degree bound is extracted. Only the last axis has to be enlarged to include both signs. The [array obstruction](Pythagorean/ArrayObstruction.lean) starts with hypotheses on ranks, addition, and simultaneous dilation. The samples come from the simultaneous shift theorem. An axiom report for a conditional theorem gives no proof of its hypotheses.
+
+## The face theorem and principal units
+
+[Lean compiled the face theorem and the next combined criterion](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52920415607) in [PrincipalCriterion](Pythagorean/PrincipalCriterion.lean). Other files in that run had errors, so this was an individual module check. The theorem `Faces.field_input` supplies the face estimate for every prime without extra assumptions. The infinitary removal argument and the passage from the balanced law to independent shifts are described in [the shift guide](shift-lemma.md).
+
+The combined theorem `partitionRegular_of_principal` still needs cancellation on linear forms, the diffuse principal-unit estimate over both kinds of field, the additive estimate and a representation of the surviving correlations. The weights and refining ultrafilter are explicit parameters.
+
+| Step | Source |
+| --- | --- |
+| Relative independence and removal for a downward-closed family | [RemovalInduction](Pythagorean/RemovalInduction.lean), [RemovalFreeze](Pythagorean/RemovalFreeze.lean), [RemovalTheorem](Pythagorean/RemovalTheorem.lean) |
+| Comparing the two shift laws and proving simultaneous shifts | [ShiftMarginal](Pythagorean/ShiftMarginal.lean), [ShiftConfig](Pythagorean/ShiftConfig.lean), [ShiftTransfer](Pythagorean/ShiftTransfer.lean), [ShiftLemma](Pythagorean/ShiftLemma.lean) |
+| From shifts to the full face theorem | [GridShiftCriterion](Pythagorean/GridShiftCriterion.lean), [PrincipalCriterion](Pythagorean/PrincipalCriterion.lean) |
+| Finite nilpotent ideal and orbit labels | [PrincipalIdeal](Pythagorean/PrincipalIdeal.lean), [PrincipalRows](Pythagorean/PrincipalRows.lean), [PrincipalModels](Pythagorean/PrincipalModels.lean) |
+| Induction on levels with a uniform threshold | [PrincipalIteration](Pythagorean/PrincipalIteration.lean), [PrincipalDiffuse](Pythagorean/PrincipalDiffuse.lean) |
+
+See [the principal-unit guide](principal-route.md) for the two estimates used in §15 and the quantitative comparison of laws.
 
 ## Checking the source
 

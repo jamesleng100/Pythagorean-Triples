@@ -40,13 +40,13 @@ variable {L : Eight → Lattice} {N k B C : ℕ} {T : Scheme} {δ η κ : ℝ}
 def law (r : Fin C) := product (fun i n => P.shift r i * P.residual n)
 
 theorem law_independent (hn : 0 < N) (r : Fin C) : Independent (P.law r) := by
-  letI := interval_has hn
+  let := interval_has hn
   exact product_independent _
 
 theorem heavy_implies_atoms (hn : 0 < N) (he : 0 < η) (r : Fin C) (y : Eight → T.LabelsAt k)
     (h : allHeavy (P.law r) η ((T.descend k).prefixAt k) y) :
     atoms N T k ((η/2)/(B+1)) := by
-  letI := interval_has hn
+  let := interval_has hn
   intro i
   have hh := h i
   unfold Heavy law at hh

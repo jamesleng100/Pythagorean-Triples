@@ -81,8 +81,8 @@ theorem isolate_zero (he : 0 ≤ ε) (hd : Dispersed μ A t ε)
       · rwa [hij]
       exact hσ j (by simp [hij,hj])
     have h₁ := hr (u i)
-    rw [update_eq_self,hi'] at h₁
-    rw [hi'] at h₀
+    rw [update_eq_self,hi',sub_self] at h₁
+    rw [hi',sub_self] at h₀
     exact h₁.trans h₀
 
 end Pythagorean.Principal

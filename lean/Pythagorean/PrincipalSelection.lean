@@ -25,7 +25,8 @@ theorem heavy_mass (hd : 0 < δ) (hs : E ⊆ T.pass k) (hp : δ ≤ portion L N 
   let W := ⋃ r ∈ Finset.univ, {x | x ∈ E ∧ P.useful r x}
   have ha : portion L N (T.labels k ⁻¹' A) ≤ 4*(δ/16)+δ/4 :=
     P.combine A _ (by positivity) (fun r =>
-      ((P.joint r).mono fun _ hy => ⟨hy.1,hy.2 r⟩).trans (hl r))
+      ((P.joint r).mono (B := (T.descend k).lightSuccess (P.law r) η k)
+        fun _ hy => ⟨hy.1,hy.2 r⟩).trans (hl r))
   have he : E \ W ⊆ T.labels k ⁻¹' A := by
     rintro x ⟨hx,hx'⟩
     exact ⟨(T.descend_pass k x).mpr (hs hx),fun r hu =>

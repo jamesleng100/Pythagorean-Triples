@@ -27,7 +27,7 @@ theorem improvement {S : Set Scheme} (h : Profiles S) : Improvement S := by
   obtain ⟨P⟩ := hN T ht k (hp.trans (portion_mono L N hs)) hw
   have hl (r) : P.joint r ((T.descend k).lightSuccess (P.law r) η k) ≤ δ/16 := by
     refine (hcmp (T.descend k) (P.joint r) _ (P.law_independent hn r) (P.near r) k).trans ?_
-    have hh : (Fintype.card Eight : ℝ) = 8 := by simp [Eight,Four]
+    have hh : (Fintype.card Eight : ℝ) = 8 := by norm_num [Eight,Four]
     rw [hh]
     linarith only [show η ≤ δ/256 from min_le_right _ _]
   obtain ⟨h₁,h₂⟩ := P.select_part hn hd he (P.heavy_mass hd hs hp hl)

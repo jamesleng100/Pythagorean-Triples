@@ -25,10 +25,10 @@ theorem eval_det {K : Type} [Field K] [Algebra K R] (g : R) (a : I → I → ℕ
   rw [sumPower,map_sum,Matrix.det_apply']
   apply Finset.sum_congr rfl
   intro σ _
-  simp only [map_mul,aeval_C,map_pow,aeval_X,parity,map_intCast,score,Finset.prod_pow_eq_pow_sum,
+  simp only [map_mul,map_pow,aeval_X,parity,map_intCast,score,Finset.prod_pow_eq_pow_sum,
     powerMatrix]
 
-theorem det_dvd {p : ℕ} [Fact p.Prime] [Algebra (ZMod p) R] [CharP R p]
+theorem det_dvd {p : ℕ} [Fact p.Prime] [Algebra (ZMod p) R]
     {g : R} (hg : IsNilpotent (g-1)) (b : ℕ) (a : I → I → ℕ)
     (hs : ∀ σ, score a 1 % (p^b) = score a σ % (p^b) → 1 = σ) :
     (powerMatrix g a).det ∣ g^(p^b)-1 := by
@@ -39,7 +39,9 @@ theorem det_dvd {p : ℕ} [Fact p.Prime] [Algebra (ZMod p) R] [CharP R p]
     rw [sub_pow_char_pow_of_commute p b (Commute.one_right _),one_pow]
   rw [← h₂] at h₁
   have h₃ := eval_power_dvd hg _ h₁
-  rwa [eval_det,sub_pow_char_pow_of_commute p b (Commute.one_right _),one_pow] at h₃
+  have hh : (g-1)^(p^b) = g^(p^b)-1 := by
+    simpa only [map_sub,map_pow,map_one,aeval_X] using congrArg (aeval g) h₂
+  rwa [eval_det,hh] at h₃
 
 end Pythagorean.Principal
 

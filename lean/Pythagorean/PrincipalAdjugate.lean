@@ -27,7 +27,7 @@ theorem det_annihilates (A : Matrix I I R) (h : ∀ j, (∑ i, A i j • v i) �
   simp only [he,Matrix.mul_adjugate,Matrix.smul_apply,Matrix.one_apply,smul_eq_mul] at hh
   simpa using hh
 
-theorem cyclic_annihilator {p : ℕ} [Fact p.Prime] [Algebra (ZMod p) R] [CharP R p]
+theorem cyclic_annihilator {p : ℕ} [Fact p.Prime] [Algebra (ZMod p) R]
     {g : R} (hg : IsNilpotent (g-1)) (b : ℕ) (a : I → I → ℕ)
     (hs : ∀ σ, score a 1 % (p^b) = score a σ % (p^b) → 1 = σ)
     (h : ∀ j, (∑ i, g^(a i j) • v i) ∈ W) (j : I) :

@@ -30,7 +30,7 @@ theorem isolate_score (q : ℕ) (he : 0 ≤ ε) {t : X → I → ℕ}
   exact hh.symm
 
 theorem local_annihilator {R M : Type} [CommRing R] [AddCommGroup M] [Module R M]
-    {p : ℕ} [Fact p.Prime] [Algebra (ZMod p) R] [CharP R p]
+    {p : ℕ} [Fact p.Prime] [Algebra (ZMod p) R]
     {v : I → M} {W : Submodule R M}
     {g : R} (hg : IsNilpotent (g-1)) (b : ℕ)
     (he : 0 ≤ ε) {t : X → I → ℕ}
