@@ -40,7 +40,9 @@ theorem prime_product_bound (hk : k ≤ n) (hx : 0 < x)
   refine le_trans ?_ (binomial_bound hk hx)
   rw [← Real.log_prod (fun p hh => (hp p hh).ne')]
   apply Real.log_le_log (prod_pos hp)
-  exact_mod_cast Nat.le_of_dvd (Nat.choose_pos hk) hd
+  have hle := Nat.cast_le (α := ℝ) |>.mpr (Nat.le_of_dvd (Nat.choose_pos hk) hd)
+  rw [Nat.cast_prod] at hle
+  exact hle
 
 theorem close_ratio {a b : ℕ} (ha : 0 < a) (hb : 0 < b) {δ : ℝ}
     (h : log (b:ℝ) - log (a:ℝ) ≤ δ) : (b:ℝ) - a ≤ δ*b := by

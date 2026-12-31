@@ -412,3 +412,7 @@ import Pythagorean.PrimeMass
 import Pythagorean.SparseUnion
 import Pythagorean.MissingBlock
 import Pythagorean.PrimeGap
+import Pythagorean.IntervalMean
+import Pythagorean.DivisibilityMean
+import Pythagorean.ScaleLaw
+import Pythagorean.ScaleDistance

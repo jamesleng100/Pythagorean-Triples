@@ -45,8 +45,9 @@ theorem finite_values_of_lines [Algebra (ZMod p) K] [IsAlgClosed K] {P : Ultrafi
   apply Rare.curry_limits
   filter_upwards [eventually_curry_iff.mp hk] with y hy
   obtain ⟨C,hC,hc⟩ := hd l r k y hr'
-  have hh (j k : Kˣ) := negligible_row (fixed_box l r k y).respects hl hn
-    (mul_ne_zero ha j.ne_zero) (mul_ne_zero hb k.ne_zero) (portion_row (η := η) h j k)
+  have hh (j v : Kˣ) : Rare (fun n => weights (l,r,k,y,n)) atTop (portion g E j v) :=
+    negligible_row (fixed_box l r k y).respects hl hn
+      (mul_ne_zero ha j.ne_zero) (mul_ne_zero hb v.ne_zero) (portion_row (η := η) h j v)
   have hu : Rare (fun n => weights (l,r,k,y,n)) atTop
       (⋃ j ∈ hC.toFinset, ⋃ k ∈ hB.toFinset, portion g E j k) :=
     Rare.finiteUnion fun j _ => Rare.finiteUnion fun k _ => hh j k
