@@ -22,7 +22,7 @@ theorem clear_at_prime (hp : p ∈ I.minimalPrimes) (ha : a ∈ p) :
     ∃ (s : R) (n : ℕ), s ∉ p ∧ s * a^n ∈ I := by
   let S : Submonoid R := {
     carrier := {x | ∃ (s : R) (n : ℕ), s ∉ p ∧ x = s * a^n}
-    one_mem' := ⟨1,0,fun h => hp.1.1.ne_top (Ideal.eq_top_iff_one.mpr h),by simp⟩
+    one_mem' := ⟨1,0,hp.1.1.one_notMem,by simp⟩
     mul_mem' := by
       rintro _ _ ⟨u,m,hu,rfl⟩ ⟨v,n,hv,rfl⟩
       refine ⟨u*v,m+n,fun h => (hp.1.1.mem_or_mem h).elim hu hv,?_⟩
@@ -40,7 +40,7 @@ theorem clear_at_prime (hp : p ∈ I.minimalPrimes) (ha : a ∈ p) :
     exact Set.disjoint_left.mp hdis hx ⟨x,0,h,by simp⟩
   have hh : p ≤ J := hp.2 ⟨hJ,hle⟩ hj
   exact Set.disjoint_left.mp hdis (hh ha)
-    ⟨1,1,fun h => hp.1.1.ne_top (Ideal.eq_top_iff_one.mpr h),by simp⟩
+    ⟨1,1,hp.1.1.one_notMem,by simp⟩
 
 theorem same_support (hp : p ∈ I.minimalPrimes)
     (h : ∀ r, r*a ∈ I ↔ r*b ∈ I) (ha : a ∈ p) : b ∈ p := by

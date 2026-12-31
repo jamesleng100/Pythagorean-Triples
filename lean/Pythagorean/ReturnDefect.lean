@@ -49,7 +49,7 @@ theorem returns_fg [Group.FG G] (hf : FiniteDefect f) : Returns f := by
     φ.symm.toMonoidHom.comp (MonoidHom.inl _ _)
   let right : (∀ a, H a) →* G := φ.symm.toMonoidHom.comp (MonoidHom.inr _ _)
   have hg : Returns g := returns_coordinates fun b => returns_integer (hf.map (χ b))
-  have ht : Returns t := returns_finite (finite_range t)
+  have ht : Returns t := returns_finite (finite_univ.subset (subset_univ _))
   have he : (fun q => left (g q) * right (t q)) = f := by
     funext q
     change φ.symm (g q,1) * φ.symm (1,t q) = _
@@ -77,7 +77,8 @@ theorem returns_defect (hf : FiniteDefect f) : Returns f := by
     refine ⟨b,hb,?_⟩
     unfold w
     rw [he,map_mul]
-    group
+    simp only [div_eq_mul_inv,mul_inv_rev]
+    ac_rfl
   have ht := returns_fg (hd.restrict_range S hw)
   have h := (ht.map S.subtype).mul (returns_hom k)
   change Returns (fun q => f q / k q * k q) at h

@@ -291,3 +291,7 @@ import Pythagorean.TwoSamples
 import Pythagorean.SquareWeight
 import Pythagorean.FixedSlope
 import Pythagorean.PositivePart
+import Pythagorean.ScalarRow
+import Pythagorean.ResidueChoice
+import Pythagorean.OrdinaryPart
+import Pythagorean.Distinguish

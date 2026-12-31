@@ -763,3 +763,15 @@ run_cmd do
 #print axioms Pythagorean.Commuting.pick_label
 #print axioms Pythagorean.Commuting.fix_pair
 #print axioms Pythagorean.Commuting.fix_unaligned
+#print axioms Pythagorean.Commuting.Row.reduce
+#print axioms Pythagorean.Commuting.Row.determines
+#print axioms Pythagorean.Commuting.Row.alignment
+#print axioms Pythagorean.Commuting.Evidence.alternative
+#print axioms Pythagorean.Commuting.Evidence.joint
+#print axioms Pythagorean.Commuting.ann_scale
+#print axioms Pythagorean.Commuting.restrict_ann
+#print axioms Pythagorean.Commuting.scale_at
+#print axioms Pythagorean.Commuting.choose_distinct
+#print axioms Pythagorean.Commuting.forward
+#print axioms Pythagorean.Commuting.mixed_separation
+#print axioms Pythagorean.Commuting.ordinary_multiple

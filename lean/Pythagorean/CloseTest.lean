@@ -25,7 +25,8 @@ theorem close_test {X : Type} [MetricSpace X] (C : Set X) {δ : ℝ} (hd : 0 < �
   have hh : x ∈ V := by
     by_contra hn
     exact hx.ne' (h₀ hn)
-  exact mem_iUnion₂.mp hh
+  obtain ⟨y,hy,hxy⟩ := mem_iUnion₂.mp hh
+  exact ⟨y,hy,hxy⟩
 
 variable {ι : Type} {u : ι → Weights} {P : Ultrafilter ι} {E : Set Param} {ε δ : ℝ}
   {G : Type} [CommGroup G] [MetricSpace G] [CompactSpace G] [IsTopologicalGroup G] {k n : ℕ}

@@ -66,7 +66,8 @@ theorem finite_change {g : D → Rˣ} (h : FiniteDefect g) (w : D →* Kˣ) :
   refine ⟨b,hb,?_⟩
   unfold deform
   rw [he,map_mul]
-  group
+  simp only [div_eq_mul_inv,mul_inv_rev]
+  ac_rfl
 
 abbrev residue (J : Ideal R) := Units.map (Ideal.Quotient.mk J).toMonoidHom
 

@@ -52,7 +52,7 @@ theorem many_returns (ht : RotationTest u P) (he : Rich u P E ε)
   let η (i : TestIndex) : D →* (↥i.1 → Torus) := MonoidHom.pi fun c => c.val
   have h (i : TestIndex) := near_shifts ht he hn q (η i) (by positivity : 0 < 1/(i.2+1:ℝ))
   choose j p a ha using h
-  obtain ⟨σ,hσ⟩ := constant_eventually tests j (finite_range j)
+  obtain ⟨σ,hσ⟩ := constant_eventually tests j (finite_univ.subset (subset_univ _))
   have hm (χ : D →* Torus) : ∀ᶠ i in (tests : Filter TestIndex), χ ∈ i.1 := by
     apply (show (tests : Filter TestIndex) ≤ atTop from Ultrafilter.of_le _)
     filter_upwards [eventually_ge_atTop (({χ},0) : TestIndex)] with i hi
