@@ -33,7 +33,6 @@ theorem Trial.recover (P : Trial L N T k C δ ρ) (hr : ρ ≤ κ)
   refine ⟨P.toProfile hr ?_⟩
   rcases h with ⟨s,hb,hfew⟩|⟨p,b,hp,rfl,ht,⟨S⟩⟩
   · exact ⟨s,hb.trans (Nat.le_add_right _ _),hfew⟩
-  haveI : Fact p.Prime := hp
   obtain ⟨y,hy⟩ := P.positive_column hn hd hs hc
   obtain ⟨s,hb,hfew⟩ := few_of_period (pow_pos hp.out.pos b) (S.period ht hd hy) S.few
   exact ⟨s,hb.trans (Nat.le_add_left _ _),hfew⟩

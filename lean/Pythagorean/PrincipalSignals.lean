@@ -42,7 +42,7 @@ theorem signals_control {T : Scheme} {k : ℕ} (ht : ∀ [Fact p.Prime], T ∈ m
     (h : Signals E p b B η) : LocalControl (Trial.ofExperiment hd hr E) B (p^b) η := by
   rcases h with hh|⟨hp,⟨S⟩⟩
   · exact Or.inl hh
-  haveI : Fact p.Prime := ⟨hp⟩
+  have : Fact p.Prime := ⟨hp⟩
   exact Or.inr ⟨p,b,inferInstance,rfl,ht,⟨⟨S.g,S.e,S.few,S.good,S.bad,S.bases,S.size,
     S.cover,S.ε,S.nonneg,S.small,S.spread⟩⟩⟩
 

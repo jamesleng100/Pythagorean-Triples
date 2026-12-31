@@ -25,7 +25,7 @@ theorem fixed_of_fourier {p : ℕ} {S : Set Scheme} (h : FourierProfile p)
   refine ⟨C,hC,?_⟩
   filter_upwards [hc] with i hi
   obtain ⟨E,hE⟩ := hi
-  exact ⟨_,signals_control (T := T i) (k := k i) (fun _ => hs (hT i)) hd hr.le E hE⟩
+  exact ⟨_,signals_control (p := p) (T := T i) (k := k i) (by intro hprime; exact hs (hT i)) hd hr.le E hE⟩
 
 theorem rational_profiles (h : FourierProfile 1) : Profiles (models ℚ) := by
   apply profiles_of_fixed
@@ -38,7 +38,7 @@ theorem rational_profiles (h : FourierProfile 1) : Profiles (models ℚ) := by
 theorem prime_profiles {p : ℕ} [Fact p.Prime] (h : FourierProfile p) :
     Profiles (models (ZMod p)) := by
   apply profiles_of_fixed
-  refine fixed_of_fourier h (fun _ => Set.Subset.rfl) ?_
+  refine fixed_of_fourier h (by intro hp; exact Set.Subset.rfl) ?_
   intro P T k ht F _ _ f u hu x
   exact prime_limits hu ht x
 
