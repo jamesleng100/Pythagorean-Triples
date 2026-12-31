@@ -27,7 +27,8 @@ theorem finite_algebra_sum (hx : x ∈ Algebra.adjoin A (H : Set E)) :
     exact fun _ h => Submodule.subset_span (hh h)
   obtain ⟨n,f,g,hg⟩ := Submodule.mem_span_set'.mp he
   refine ⟨n,fun i => f i,fun i => g i,fun i => (f i).property,fun i => (g i).property,?_⟩
-  simpa only [Algebra.smul_def] using hg
+  simp only [Algebra.smul_def] at hg
+  exact hg
 
 def lin (s : Finset J) (c v : J → E) := ∑ i ∈ s, c i * v i
 
@@ -51,25 +52,26 @@ theorem shortest_fraction (hx : x ∈ hull A (H : Set E)) : Nonempty (Short A H 
   obtain ⟨d,hd,hn,hg⟩ := denominator hx
   obtain ⟨n,f,a,hf,ha,he⟩ := finite_algebra_sum hg
   obtain ⟨m,g,b,hg,hb,he'⟩ := finite_algebra_sum hd
-  let J := Fin n ⊕ Fin m
-  let u : J → E := Sum.elim a 0
-  let v : J → E := Sum.elim 0 b
+  let u : (Fin n ⊕ Fin m) → E := Sum.elim a 0
+  let v : (Fin n ⊕ Fin m) → E := Sum.elim 0 b
   let c := Sum.elim f g
   have hc : RepresentsFraction A x u v univ c := by
     refine ⟨?_,?_,?_⟩
     · rintro (i|i)
       · exact hf i
       exact hg i
-    · simpa [lin,c,v,Fintype.sum_sum_type,he'] using hn
-    simp only [lin,Fintype.sum_sum_type,c,u,v,Sum.elim_inl,Sum.elim_inr,Pi.zero_apply,
+    · rw [lin,Fintype.sum_sum_type]
+      simpa [c,v,he'] using hn
+    rw [lin,Fintype.sum_sum_type]
+    simp only [c,u,v,Sum.elim_inl,Sum.elim_inr,Pi.zero_apply,
       mul_zero,sub_zero,zero_sub,mul_neg,sum_neg_distrib,he]
     simp only [show ∀ i, g i * (x * b i) = x * (g i * b i) from fun i => mul_left_comm _ _ _]
     rw [← mul_sum,he']
     ring
-  have he : ∃ k : ℕ, ∃ (s : Finset J) c, RepresentsFraction A x u v s c ∧ s.card = k :=
+  have he : ∃ k : ℕ, ∃ s : Finset (Fin n ⊕ Fin m), ∃ c, RepresentsFraction A x u v s c ∧ s.card = k :=
     ⟨_,_,_,hc,rfl⟩
   obtain ⟨s,c',hs,hh⟩ := Nat.find_spec he
-  refine ⟨J,s,u,v,c',?_,?_,hs,fun t e ht => hh.le.trans (Nat.find_min' he ⟨t,e,ht,rfl⟩)⟩
+  refine ⟨⟨_,s,u,v,c',?_,?_,hs,fun t e ht => hh.le.trans (Nat.find_min' he ⟨t,e,ht,rfl⟩)⟩⟩
   · rintro (i|i)
     · exact ha i
     exact H.zero_mem

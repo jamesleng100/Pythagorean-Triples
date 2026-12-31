@@ -1295,3 +1295,9 @@ run_cmd do
 #print axioms Pythagorean.Faces.Short.ratio_in
 #print axioms Pythagorean.Faces.Short.recover
 #print axioms Pythagorean.Faces.support_of_fraction
+#print axioms Pythagorean.Faces.pure_hull
+#print axioms Pythagorean.Faces.minpoly_map_pure
+#print axioms Pythagorean.Faces.constants_pure
+#print axioms Pythagorean.Faces.finite_minCoeffs
+#print axioms Pythagorean.Faces.minCoeffs_stable
+#print axioms Pythagorean.Faces.sep_iff_minCoeffs

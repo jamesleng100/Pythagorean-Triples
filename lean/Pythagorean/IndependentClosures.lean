@@ -22,7 +22,7 @@ theorem le_constants : F ≤ constants F :=
   fun x hx => mem_constants.mpr (isAlgebraic_algebraMap (A := E) (⟨x,hx⟩ : F))
 
 theorem constants_closed [IsAlgClosed E] (F : Subfield E) : IsAlgClosed (constants F) :=
-  (IsAlgClosed.algebraicClosure_eq_bot_iff _ E).mp (algebraicClosure_eq_bot F E)
+  (IsAlgClosed.algebraicClosure_eq_bot_iff _ E).mp (algebraicClosure.algebraicClosure_eq_bot F E)
 
 def overConstants (F : Subfield E) (A : Set E) :=
   IntermediateField.adjoin (constants F) (acl F A)
@@ -33,7 +33,7 @@ theorem mem_constant_closure {x : E} : x ∈ overConstants F A ↔ x ∈ acl F A
       mem_aclField.mpr (in_acl_of_algebraic (mem_constants.mp h))
     have ht : acl F A ⊆ aclField F A := fun _ h => mem_aclField.mpr h
     exact fun h => mem_aclField.mp (hull_le hb ht h)
-  exact IntermediateField.subset_adjoin _ _
+  exact fun h => subset_hull (B := constants F) (S := acl F A) h
 
 theorem closures_disjoint [IsAlgClosed E] (ha : A.Finite) (hy : Y.Finite)
     (hr : (geom F).eRk A + (geom F).eRk Y ≤ (geom F).eRk (A ∪ Y)) :

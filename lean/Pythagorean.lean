@@ -484,3 +484,5 @@ import Pythagorean.FractionRigidity
 import Pythagorean.RelativeProjection
 import Pythagorean.DetectFraction
 import Pythagorean.FractionSupport
+import Pythagorean.PureTower
+import Pythagorean.MinpolyCoefficients
