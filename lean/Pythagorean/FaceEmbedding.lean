@@ -14,34 +14,35 @@ open Gaussian Finset
 
 variable (L : Eight → Lattice)
 
-def domain (N : ℕ) (w : Lattice × Aux) :=
+def domain {I : Type} (N : ℕ) (w : Lattice × (I → ℤ)) :=
   w.1 ∈ box N ∧ ∀ j, |w.2 j| ≤ (N:ℤ)
 
-theorem axis_bound (f : Lattice × Aux → Tuple Axes) (U V : Lattice)
-    (W : Fin 5 → Lattice) (d : ℤ)
+set_option maxHeartbeats 480000 in
+theorem axis_bound {I : Type} [Fintype I] (f : Lattice × (I → ℤ) → Tuple (Bool ⊕ I)) (U V : Lattice)
+    (W : I → Lattice) (d : ℤ)
     (h₁ : ∀ w, f w (.inl false) =
       (w.1.1 - ∑ j, w.2 j * (W j).1) * V.2 - (w.1.2 - ∑ j, w.2 j * (W j).2) * V.1)
     (h₂ : ∀ w, f w (.inl true) =
       U.1 * (w.1.2 - ∑ j, w.2 j * (W j).2) - U.2 * (w.1.1 - ∑ j, w.2 j * (W j).1))
     (h₃ : ∀ w j, f w (.inr j) = d * w.2 j) :
-    ∃ C : ℕ, ∀ N w, domain N w → f w ∈ cube Axes C N := by
-  have hx : Grows domain (fun w => w.1.1) := by
+    ∃ C : ℕ, ∀ N w, domain N w → f w ∈ cube (Bool ⊕ I) C N := by
+  have hx : Grows (domain (I := I)) (fun w => w.1.1) := by
     refine ⟨1,fun N w hw => ?_⟩
     rw [one_mul,abs_le]
     exact mem_Icc.mp (mem_product.mp hw.1).1
-  have hy : Grows domain (fun w => w.1.2) := by
+  have hy : Grows (domain (I := I)) (fun w => w.1.2) := by
     refine ⟨1,fun N w hw => ?_⟩
     rw [one_mul,abs_le]
     exact mem_Icc.mp (mem_product.mp hw.1).2
-  have hv (j : Fin 5) : Grows domain (fun w => w.2 j) :=
+  have hv (j : I) : Grows (domain (I := I)) (fun w => w.2 j) :=
     ⟨1,fun _ _ hw => by rw [one_mul]; exact hw.2 j⟩
-  have hu (π : Lattice → ℤ) :
-      Grows domain (fun w => ∑ j, w.2 j * π (W j)) :=
-    Grows.sum (f := fun j w => w.2 j * π (W j))
+  have hu (π : I → ℤ) :
+      Grows (domain (I := I)) (fun w => ∑ j, w.2 j * π j) :=
+    Grows.sum (f := fun j w => w.2 j * π j)
       (fun j => (hv j).right_mul _)
-  have ha := hx.diff (hu Prod.fst)
-  have hb := hy.diff (hu Prod.snd)
-  apply Grows.cube_bound (S := domain) (f := f)
+  have ha := hx.diff (hu fun j => (W j).1)
+  have hb := hy.diff (hu fun j => (W j).2)
+  apply Grows.cube_bound (S := domain (I := I)) (f := f)
   rintro (b|j)
   · cases b
     · simp only [h₁]
