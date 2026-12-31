@@ -72,6 +72,8 @@ The implication `partitionRegular_of_fields` reduces the kernel input further. I
 
 The implication `partitionRegular_of_quotients` proves the two projective corrections using conditional uniformity on every finite group quotient and diffuseness at the three ratios in infinite bounded-exponent quotients. The proof works over both prime fields and the rationals. Run `lake build Pythagorean.QuotientCriterion` and `lake env lean CheckQuotients.lean` to inspect these hypotheses. The compact rotation test derives conditional uniformity from the representation input.
 
+The implication [`partitionRegular_of_rigidity`](Pythagorean/RotationCriterion.lean) uses this rotation test and the countability condition [`RigidSecond`](Pythagorean/SecondQuotient.lean). For each prime, at most countably many homomorphisms to the cyclic group of that order may fail to be uniformly distributed at the second ratio. The proof uses [finite defect atoms](Pythagorean/DefectAtoms.lean), [the dual of an infinite group of bounded exponent](Pythagorean/PrimeDual.lean) and [a collision bound](Pythagorean/CollisionLimit.lean). Run `lake build Pythagorean.RotationCriterion` and `lake env lean CheckRotation.lean` to inspect the statement.
+
 An axiom report for a conditional theorem gives no proof of its hypotheses.
 
 ## Checking the source

@@ -8,7 +8,7 @@ noncomputable section
 
 namespace Pythagorean.Spectrum.Unitary
 
-open Filter Polynomial
+open Filter Pythagorean.Spectrum.Polynomial
 open scoped Topology
 
 variable {ι V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] {S : Unitary V}

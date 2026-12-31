@@ -8,7 +8,7 @@ noncomputable section
 
 namespace Pythagorean.Spectrum
 
-open MeasureTheory Filter Polynomial
+open MeasureTheory Filter Pythagorean.Spectrum.Polynomial
 open scoped Topology
 
 variable {ι : Type} {u : ι → Weights} {F : Filter ι} {r : Param → D}

@@ -9,7 +9,7 @@ noncomputable section
 
 namespace Pythagorean.Spectrum
 
-open MeasureTheory Filter Set Unitary
+open MeasureTheory Filter Set Pythagorean.Spectrum.Unitary
 open scoped Topology
 
 variable {X ι : Type} [m : MeasurableSpace X] {μ : Measure X} [IsFiniteMeasure μ]
@@ -22,7 +22,6 @@ def FixedEvent (S : Action μ) (u : ι → Weights) (F : Filter ι) (r : Param �
 theorem FixedEvent.empty : FixedEvent S u F r ∅ := by
   refine ⟨MeasurableSet.empty,fixed_of_invariant fun q => ?_⟩
   rw [S.koopman_indicator]
-  rfl
 
 theorem FixedEvent.compl (ha : FixedEvent S u F r A) : FixedEvent S u F r Aᶜ := by
   obtain ⟨ha,hf⟩ := ha
@@ -30,7 +29,8 @@ theorem FixedEvent.compl (ha : FixedEvent S u F r A) : FixedEvent S u F r Aᶜ :
     apply Lp.ext
     filter_upwards [event_apply (μ := μ) ha.compl,one_apply (μ := μ),event_apply (μ := μ) ha,
       Lp.coeFn_sub (oneVec μ) (event μ ha)] with x h₁ h₂ h₃ h₄
-    by_cases hx : x ∈ A <;> simp [h₁,h₂,h₃,h₄,hx]
+    simp only [h₁,h₄,Pi.sub_apply,h₂,h₃]
+    by_cases hx : x ∈ A <;> simp [hx]
   exact ⟨ha.compl,he.symm ▸ Fixed.one.sub hf⟩
 
 theorem FixedEvent.inter (ha : FixedEvent S u F r A) (hb : FixedEvent S u F r B) :
@@ -46,8 +46,9 @@ theorem FixedEvent.inter (ha : FixedEvent S u F r A) (hb : FixedEvent S u F r B)
 
 theorem FixedEvent.union (ha : FixedEvent S u F r A) (hb : FixedEvent S u F r B) :
     FixedEvent S u F r (A ∪ B) := by
-  simpa using (ha.compl.inter hb.compl).compl
+  simpa only [compl_inter,compl_compl] using (ha.compl.inter hb.compl).compl
 
+omit [IsFiniteMeasure μ] in
 theorem indicator_bounds (A : Set X) (x : X) :
     A.indicator (fun _ => (1:ℝ)) x ∈ Icc (0:ℝ) 1 := by
   by_cases h : x ∈ A <;> simp [h]
@@ -77,7 +78,7 @@ theorem FixedEvent.iUnion {A : ℕ → Set X} (h : ∀ n, FixedEvent S u F r (A 
       exact hx (mem_iUnion.mpr ⟨n,hn⟩)
     rw [indicator_of_notMem hy,indicator_of_notMem hx]
 
-def factor (S : Action μ) (u : ι → Weights) (F : Filter ι) (r : Param → D) :
+abbrev factor (S : Action μ) (u : ι → Weights) (F : Filter ι) (r : Param → D) :
     MeasurableSpace X where
   MeasurableSet' := FixedEvent S u F r
   measurableSet_empty := FixedEvent.empty

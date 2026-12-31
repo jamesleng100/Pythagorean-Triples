@@ -535,3 +535,16 @@ run_cmd do
 #print axioms Pythagorean.Spectrum.pair_coefficient
 #print axioms Pythagorean.Spectrum.pair_block
 #print axioms Pythagorean.Spectrum.ScalarLimit.pairs
+#print axioms Pythagorean.Spectrum.hom_ext_primes
+#print axioms Pythagorean.Spectrum.PeriodicPrimes.pullback
+#print axioms Pythagorean.Spectrum.countable_profiles
+#print axioms Pythagorean.Spectrum.finite_dual
+#print axioms Pythagorean.Spectrum.separate_circle
+#print axioms Pythagorean.Spectrum.character_sum
+#print axioms Pythagorean.Spectrum.dual_sum
+#print axioms Pythagorean.Spectrum.dual_card
+#print axioms Pythagorean.Spectrum.fourier_indicator
+#print axioms Pythagorean.Spectrum.rotate_mean
+#print axioms Pythagorean.Spectrum.uniform_of_vanishing
+#print axioms Pythagorean.Spectrum.prime_faithful
+#print axioms Pythagorean.Spectrum.TorsionLimit.rigid

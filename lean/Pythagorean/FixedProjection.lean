@@ -9,7 +9,7 @@ noncomputable section
 
 namespace Pythagorean.Spectrum
 
-open MeasureTheory Filter Set Unitary
+open MeasureTheory Filter Set Pythagorean.Spectrum.Unitary
 open scoped Topology InnerProductSpace
 
 variable {X ι : Type} [m : MeasurableSpace X] {μ : Measure X} [IsFiniteMeasure μ]

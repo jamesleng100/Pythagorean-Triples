@@ -223,3 +223,7 @@ import Pythagorean.Truncate
 import Pythagorean.PairFactor
 import Pythagorean.FixedProjection
 import Pythagorean.PairProjection
+import Pythagorean.PrimeProfile
+import Pythagorean.FiniteCircle
+import Pythagorean.FiniteUniform
+import Pythagorean.TorsionSpectrum

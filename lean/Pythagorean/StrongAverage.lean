@@ -13,7 +13,7 @@ noncomputable section
 
 namespace Pythagorean.Spectrum
 
-open Filter Polynomial
+open Filter Pythagorean.Spectrum.Polynomial
 open scoped Topology
 
 theorem tendsto_sq_norm_zero {I V : Type} [NormedAddCommGroup V]

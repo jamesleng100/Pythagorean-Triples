@@ -1,5 +1,5 @@
 import Pythagorean.Polynomial
-import Pythagorean.Spectrum
+import Pythagorean.PositiveDefinite
 
 /-!
 # Scalar symbols and their squared norms
@@ -17,23 +17,23 @@ variable (f g : Polynomial)
 def symbol (ω : Ω) := ∑ i ∈ f.s, f.a i • value (f.q i) ω
 
 theorem continuous_symbol : Continuous f.symbol :=
-  continuous_finsetSum _ fun _ _ => continuous_const.smul (continuous_value _)
+  continuous_finsetSum _ fun i _ => (continuous_value (f.q i)).const_smul (f.a i)
 
 theorem symbol_sub (ω : Ω) : (f.sub g).symbol ω = f.symbol ω - g.symbol ω := by
   simp [symbol,sub,sum_disjSum,sub_eq_add_neg]
 
 theorem symbol_mul (ω : Ω) : (f.mul g).symbol ω = f.symbol ω * g.symbol ω := by
-  simp only [symbol,mul,sum_product,sum_mul,mul_sum]
+  simp only [symbol,mul,sum_product]
+  rw [Finset.sum_mul]
+  simp only [Finset.mul_sum]
   refine sum_congr rfl fun i _ => sum_congr rfl fun j _ => ?_
-  rw [value, map_mul,Circle.coe_mul]
-  simp only [value,Complex.real_smul,Complex.ofReal_mul]
+  rw [value_mul]
+  simp only [Complex.real_smul,Complex.ofReal_mul]
   ring
 
 theorem value_inner (q r : D) (ω : Ω) :
     ⟪value q ω,value r ω⟫_ℝ = (value (q/r) ω).re := by
-  rw [real_inner_comm,Complex.inner,div_eq_mul_inv,value,map_mul,Circle.coe_mul,
-    map_inv,Circle.coe_inv_eq_conj]
-  rfl
+  rw [real_inner_comm,Complex.inner,div_eq_mul_inv,value_mul,value_inv]
 
 theorem symbol_sq (ω : Ω) :
     ‖f.symbol ω‖^2 =
@@ -47,7 +47,8 @@ theorem symbol_bound (w : Weights) (r : Param → D) (ω : Ω) :
     ‖(average w r).symbol ω‖ ≤ 1 := by
   unfold symbol
   refine (norm_sum_le _ _).trans ?_
-  simp [average,norm_smul,Real.norm_eq_abs,abs_of_nonneg ENNReal.toReal_nonneg,
-    value,Weights.sum_toReal]
+  have h (q : D) : ‖value q ω‖ = 1 := Circle.norm_coe _
+  simp only [average,norm_smul,Real.norm_eq_abs,abs_of_nonneg ENNReal.toReal_nonneg,
+    h,mul_one,Weights.sum_toReal,le_refl]
 
 end Pythagorean.Spectrum.Polynomial
