@@ -28,7 +28,7 @@ theorem box_pos {n : ℕ} (hn : 0 < n) : 0 < (box a n).card := by
 theorem box_size (n : ℕ) : (box a n).card ≤ n ^ Fintype.card I := by
   unfold box
   refine card_image_le.trans ?_
-  simp [Fintype.card_fun]
+  simp
 
 theorem box_mono (n) : box a n ⊆ box a (n+1) := by
   intro x hx

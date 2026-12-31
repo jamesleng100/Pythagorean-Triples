@@ -214,3 +214,7 @@ import Pythagorean.Polynomial
 import Pythagorean.Symbol
 import Pythagorean.VectorSpectrum
 import Pythagorean.PairSymbol
+import Pythagorean.StrongAverage
+import Pythagorean.AverageEnergy
+import Pythagorean.Koopman
+import Pythagorean.FixedSpace

@@ -45,18 +45,15 @@ jobs:
         with:
           path: lean/.lake/build
           key: ${{ steps.modules.outputs.cache-primary-key }}
-      - name: Check the conditional square-factor implication
+      - name: Check the conditional implications and their hypotheses
         working-directory: lean
-        run: lake build Pythagorean.Inverse && lake env lean CheckSquare.lean
-      - name: Check the conditional representation and arithmetic reductions
-        working-directory: lean
-        run: lake build Pythagorean.LabelExtension Pythagorean.Stabilizer && lake env lean CheckModes.lean
-      - name: Check the reduction to projective and field inputs
-        working-directory: lean
-        run: lake build Pythagorean.FieldCriterion && lake env lean CheckFields.lean
-      - name: Check the projective corrections in both characteristics
-        working-directory: lean
-        run: lake build Pythagorean.QuotientCriterion && lake env lean CheckQuotients.lean
+        run: |
+          lake build Pythagorean.QuotientCriterion
+          {
+            echo "import Pythagorean.QuotientCriterion"
+            echo "import Pythagorean.Stabilizer"
+            sed '/^import /d' CheckSquare.lean CheckModes.lean CheckFields.lean CheckQuotients.lean
+          } | lake env lean --stdin
       - name: Build the Lean library
         working-directory: lean
         run: lake build

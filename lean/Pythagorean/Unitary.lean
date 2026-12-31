@@ -35,7 +35,8 @@ theorem corr_one {v : V} (hv : v ≠ 0) : S.corr v 1 = 1 := by
 
 theorem positive (v : V) (F : Finset D) (f : D → ℝ) :
     0 ≤ ∑ a ∈ F, ∑ b ∈ F, f a * f b * S.corr v (a/b) := by
-  have hh := real_inner_self_nonneg (∑ a ∈ F, f a • S.T a v)
+  have hh : 0 ≤ ⟪∑ a ∈ F, f a • S.T a v,∑ b ∈ F, f b • S.T b v⟫_ℝ :=
+    real_inner_self_nonneg
   simp only [sum_inner,inner_sum,real_inner_smul_left,real_inner_smul_right,
     S.coefficient,← mul_assoc] at hh
   simp only [corr,← mul_div_assoc,← Finset.sum_div]

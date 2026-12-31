@@ -25,7 +25,7 @@ theorem Definite.corr_bound (h : Definite c) (q : D) : |c q| ≤ 1 := by
   have h₁ := h.positive {q,1} (fun _ => 1)
   have h₂ := h.positive {q,1} (fun x => if x = q then 1 else -1)
   simp only [Finset.sum_insert hn,Finset.sum_singleton,div_self',div_one,one_div,h.symm,
-    h.one,if_pos rfl,if_neg (Ne.symm he)] at h₁ h₂
+    h.one,if_true,if_neg (Ne.symm he)] at h₁ h₂
   rw [abs_le]
   constructor <;> linarith
 
