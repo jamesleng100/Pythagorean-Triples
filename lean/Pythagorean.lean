@@ -693,3 +693,16 @@ import Pythagorean.CubeAverage
 import Pythagorean.CubeDirection
 import Pythagorean.CubeFactors
 import Pythagorean.CubeBound
+import Pythagorean.CubePartition
+import Pythagorean.CubeKernel
+import Pythagorean.CubeSmooth
+import Pythagorean.CubeStructure
+import Pythagorean.CubeDetection
+import Pythagorean.CubePlane
+import Pythagorean.CubeBox
+import Pythagorean.CubeAxis
+import Pythagorean.CubeClip
+import Pythagorean.CubeFence
+import Pythagorean.CubeWalls
+import Pythagorean.CubeLift
+import Pythagorean.CubeTransfer

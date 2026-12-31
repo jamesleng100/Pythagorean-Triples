@@ -182,3 +182,6 @@ This log separates accepted theorems from attempts and unresolved steps.
 
 - **07:27–07:31.** [The generalized von Neumann inequality and all steps between the finite atomic laws and the scalar signals criterion compiled](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52923510007). This includes the limiting finite group and the bound on the order of the local shift. Corrected two implicit instance binders in the application to the two characteristics. Drafted kernel approximation on common intervals and residue classes, the detection inequality, and reduction of integral linear forms to a large prime plane.
 
+
+- **07:31–07:36.** [The full build and audit at f02e72b2 passed](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52924095931) for 4,536 declarations including generated lemmas. The combined conditional result is now [partitionRegular_of_fourier_profiles](Pythagorean/FourierProfileCriterion.lean). Its hypotheses include two scalar Fourier estimates and an explicit dynamical representation problem. Drafted the transfer to a cyclic plane, including the case of a designated form parallel to the boundary.
+

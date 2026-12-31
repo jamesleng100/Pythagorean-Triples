@@ -2,7 +2,7 @@
 
 **In progress.** The goal is [`Pythagorean.PartitionRegular`](Pythagorean/Basic.lean). The arbitrary-colour theorem has no unconditional proof in this directory yet. The associated manuscript is the [simplified finite-colour draft](../partition-simple.tex).
 
-The [complete build and dependency audit at 88b6622f](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52921650096) checked 4,367 theorem declarations, including generated lemmas. The most advanced combined implication at this checkpoint is [partitionRegular_of_profiles](Pythagorean/ProfileCriterion.lean). Its remaining hypotheses are printed by [CheckFaces.lean](CheckFaces.lean).
+The [complete build and dependency audit at f02e72b2](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52924095931) checked 4,536 theorem declarations, including generated lemmas. The most advanced combined implication at this checkpoint is [partitionRegular_of_fourier_profiles](Pythagorean/FourierProfileCriterion.lean). Its remaining hypotheses are printed by [CheckFaces.lean](CheckFaces.lean).
 
 ## How to read the project
 
@@ -183,6 +183,8 @@ The combined theorem `partitionRegular_of_principal` still needs cancellation on
 | Separating one term of the local determinant | [PrincipalRemainder](Pythagorean/PrincipalRemainder.lean), [PrincipalAdjugate](Pythagorean/PrincipalAdjugate.lean), [PrincipalIsolate](Pythagorean/PrincipalIsolate.lean) |
 
 [ProfileCriterion](Pythagorean/ProfileCriterion.lean) replaces both diffuse principal-unit assumptions with [one-dimensional detection](Pythagorean/PrincipalCuts.lean) and the existence of [local profiles](Pythagorean/PrincipalProfile.lean) in the two characteristics. It still assumes cancellation on linear forms, the additive estimate and the dynamical representation. See [the principal-unit guide](principal-route.md) for the two estimates used in §15 and the quantitative comparison of laws.
+
+[FourierProfileCriterion](Pythagorean/FourierProfileCriterion.lean) reduces the local profiles to [scalar estimates](Pythagorean/PrincipalSignals.lean) for homomorphisms with fixed prime data modulo a sparse set. The argument includes the [torsion bound](Pythagorean/PrincipalLocalProfile.lean) for the finite group of local shifts. The scalar estimates remain hypotheses.
 
 ## Checking the source
 
