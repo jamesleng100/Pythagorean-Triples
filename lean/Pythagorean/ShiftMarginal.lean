@@ -48,7 +48,6 @@ theorem fill (hf : Fits C M F) (q : Option T) (p : Tied I J T C n × Big J T n) 
     rw [update_self]
   change (update a q p.2 i).val = _
   rw [update_of_ne (mem_erase.mp hi).1]
-  rfl
 
 theorem encode_unique (F : T → Tuple J →+ Tuple I) (q : Option T)
     (p p' : Tied I J T C n × Big J T n) (y : Full I J T M n)

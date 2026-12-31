@@ -19,12 +19,12 @@ def differences (h : Cosetal C) (hu : u ∈ C) : Subgroup G where
   mul_mem' := by
     intro a b ha hb
     change a*b*u ∈ C
-    rw [show a*b*u = (a*u) / u * (b*u) by group]
+    rw [show a*b*u = (a*u) / u * (b*u) by rw [mul_div_cancel_right,mul_assoc]]
     exact h _ ha _ hu _ hb
   inv_mem' := by
     intro a ha
     change a⁻¹ * u ∈ C
-    rw [show a⁻¹*u = u / (a*u) * u by group]
+    rw [show a⁻¹*u = u / (a*u) * u by rw [div_eq_mul_inv,mul_inv_rev,mul_inv_cancel_left]]
     exact h _ hu _ ha _ hu
 
 theorem quotient_test (h : Cosetal C) (hu : u ∈ C) (x : G) :

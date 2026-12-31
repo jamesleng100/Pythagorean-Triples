@@ -635,3 +635,8 @@ import Pythagorean.PrincipalWave
 import Pythagorean.PrincipalDetection
 import Pythagorean.PrincipalCuts
 import Pythagorean.PrincipalCharacter
+import Pythagorean.PrincipalCosetAtoms
+import Pythagorean.PrincipalMass
+import Pythagorean.PrincipalCost
+import Pythagorean.PrincipalBoolean
+import Pythagorean.PrincipalCells

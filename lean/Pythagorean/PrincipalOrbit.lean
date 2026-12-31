@@ -40,7 +40,7 @@ def stabilizes (η : D →* Rˣ) (v : M) (W : Submodule R M) : Subgroup D where
 theorem stabilizes_iff (η : D →* Rˣ) (v : M) (W : Submodule R M) (a b : D) :
     Same (stabilizes η v W) a b ↔ orbit η v a - orbit η v b ∈ W := by
   change orbit η v (a/b) - v ∈ W ↔ _
-  rw [← use_unit W (η b),smul_sub,← orbit_mul,show b * (a/b) = a by group]
+  rw [← use_unit W (η b),smul_sub,← orbit_mul,show b * (a/b) = a by rw [mul_comm,div_mul_cancel]]
   rfl
 
 theorem orbit_affine (h : ∀ q, (η q:R)-1 ∈ J) (v : M)

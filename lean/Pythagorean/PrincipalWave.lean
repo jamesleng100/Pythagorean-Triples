@@ -35,7 +35,9 @@ theorem wave_re_integral (s : Finset X) (f : X → G) :
     (∫ ω, (wave s f ω).re ∂haar G) = ∑ x ∈ s, flag (f x = 1) := by
   have hi : Integrable (wave s f) (haar G) :=
     (wave_continuous s f).integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
-  rw [integral_re hi,wave,integral_finsetSum _ (fun x _ => integrable_value (f x)),Complex.re_sum]
+  refine (show (∫ ω, (wave s f ω).re ∂haar G) = (∫ ω, wave s f ω ∂haar G).re from
+    integral_re hi).trans ?_
+  rw [wave,integral_finsetSum _ (fun x _ => integrable_value (f x)),Complex.re_sum]
   refine sum_congr rfl fun x _ => ?_
   by_cases hx : f x = 1
   · simp [hx,value,flag,probReal_univ]
@@ -48,6 +50,7 @@ theorem wave_square (s : Finset X) (f : X → G) (ω : Ω G) :
   rw [show ‖wave s f ω‖^2 = (wave s f ω * conj (wave s f ω)).re by
     rw [Complex.mul_conj,Complex.ofReal_re,Complex.normSq_eq_norm_sq]]
   simp only [wave,map_sum,sum_mul,mul_sum,hv,Complex.re_sum]
+  exact sum_comm
 
 theorem wave_square_integral (s : Finset X) (f : X → G) :
     (∫ ω, ‖wave s f ω‖^2 ∂haar G) = ∑ x ∈ s, ∑ y ∈ s, flag (f x = f y) := by

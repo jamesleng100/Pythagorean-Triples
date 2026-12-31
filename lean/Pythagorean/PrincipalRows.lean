@@ -18,7 +18,8 @@ variable {R M : Type} [CommRing R] [AddCommGroup M] [Module R M]
 theorem pair_quotient (x y z : Eight → D) (i : Four) :
     pair (x / y * z) i = pair x i / pair y i * pair z i := by
   simp only [pair,Pi.mul_apply,Pi.div_apply]
-  group
+  simp only [div_eq_mul_inv,mul_inv_rev]
+  ac_rfl
 
 theorem row_affine (h : ∀ q, (η q:R)-1 ∈ J)
     (hx : row η c v x ∈ layer M J (k+1)) (hy : row η c v y ∈ layer M J (k+1))

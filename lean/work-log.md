@@ -160,3 +160,6 @@ This log separates accepted theorems from attempts and unresolved steps.
 - **06:39–06:43.** [Lean compiled product_transfer, the infinitary removal theorem with a common base and dominated marginals](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52917376875). Both scale comparisons compiled too. Made the sample types explicit in the injections. Drafted the principal-unit criterion and the use of Haar orthogonality on the discrete dual for a single coset. The individual character tests must still be proved.
 
 
+- **06:43–06:47.** [Lean compiled the ordered prefix constraints and uniform threshold induction](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52917899584). Corrected several group identities and the real part of the integrated character. Began the quantitative comparison of finite laws on cosets and their Boolean combinations, with an error independent of the number of levels.
+
+
