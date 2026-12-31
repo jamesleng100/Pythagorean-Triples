@@ -27,7 +27,8 @@ theorem finite_first (ht : RotationTest weights P) (hf : FiniteDefect g)
   classical
   obtain ⟨F,hF⟩ := rule_of_determines hd
   have h := hb.image F
-  apply ht.first.finite_atom hf h.toFinset
+  have ht' : CompactTest weights P legOne := ht.first
+  apply ht'.finite_atom hf h.toFinset
   intro hr
   apply he
   apply (hh.union hr).mono
@@ -43,7 +44,8 @@ theorem finite_aligned (ht : RotationTest weights P) (hf : FiniteDefect f)
     by_contra hn
     exact he ((Rare.empty _ _).mono fun p hp => (hn ⟨p,hp⟩).elim)
   obtain ⟨p,hp⟩ := hn
-  apply ht.first.finite_defect (finite_change hf square) (deform f square (legOne p))
+  have ht' : CompactTest weights P legOne := ht.first
+  apply ht'.finite_defect (finite_change hf square) (deform f square (legOne p))
   intro hr
   apply he
   refine hr.mono fun r h => Units.ext (mul_left_cancel₀ ha ?_)
