@@ -1842,3 +1842,16 @@ run_cmd do
 #print axioms Pythagorean.Principal.Profile.select_part
 #print axioms Pythagorean.Principal.improvement
 #print axioms Pythagorean.partitionRegular_of_profiles
+#print axioms Pythagorean.Principal.mod_power
+#print axioms Pythagorean.Principal.short_nonzero
+#print axioms Pythagorean.Principal.unique_power
+#print axioms Pythagorean.Principal.unit_aeval
+#print axioms Pythagorean.Principal.eval_power_dvd
+#print axioms Pythagorean.Principal.eval_det
+#print axioms Pythagorean.Principal.det_dvd
+#print axioms Pythagorean.Principal.det_annihilates
+#print axioms Pythagorean.Principal.cyclic_annihilator
+#print axioms Pythagorean.Principal.avoid_fibres
+#print axioms Pythagorean.Principal.isolate_zero
+#print axioms Pythagorean.Principal.isolate_score
+#print axioms Pythagorean.Principal.local_annihilator

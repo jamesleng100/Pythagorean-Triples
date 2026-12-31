@@ -662,3 +662,9 @@ import Pythagorean.PrincipalProfile
 import Pythagorean.PrincipalSelection
 import Pythagorean.PrincipalImprove
 import Pythagorean.ProfileCriterion
+import Pythagorean.PrincipalRemainder
+import Pythagorean.PrincipalEvaluate
+import Pythagorean.PrincipalDeterminant
+import Pythagorean.PrincipalAdjugate
+import Pythagorean.PrincipalAvoid
+import Pythagorean.PrincipalIsolate

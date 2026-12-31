@@ -57,7 +57,7 @@ theorem transfer_atom {T : Scheme} {k : ℕ} {R : Interval N → T.LabelsAt k}
       Same (T.prefixAt k i) a u := by
     change Same (T.imagePrefix k k i) _ _ ↔ _
     rw [Tree.imagePrefix,min_self,same_map (T.joint_ker k i le_rfl)]
-  simpa only [empirical,mem_setOf_eq,hh'] using hq
+  simpa only [empirical,mem_ofPred_eq,hh'] using hq
 
 end Pythagorean.Principal
 

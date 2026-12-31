@@ -18,7 +18,9 @@ theorem quotient_norm (π : (Eight → D) →* G) (u : Eight → D) (L : Eight �
     (N : ℕ) (ω : Ω G) :
     ‖wave (sample L N) (fun z => π (inputs L z) / π u) ω‖ =
       ‖∑ z ∈ sample L N, ((phase ω).comp π (inputs L z) : ℂ)‖ := by
-  simp only [wave,value,map_div,div_eq_mul_inv,Circle.coe_mul,← sum_mul,MonoidHom.comp_apply]
+  have hv (a b : G) : value (a/b) ω = (phase ω a : ℂ) * (phase ω (b⁻¹) : ℂ) := by
+    rw [value,div_eq_mul_inv,map_mul,Circle.coe_mul]
+  simp only [wave,hv,← sum_mul,MonoidHom.comp_apply]
   rw [norm_mul,Circle.norm_coe,mul_one]
 
 theorem detect_coset (hc : Cosetal C) (hu : u ∈ C) (hd : 0 < δ) (hr : 0 < ρ)

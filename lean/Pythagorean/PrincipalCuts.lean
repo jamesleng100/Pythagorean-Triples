@@ -44,6 +44,7 @@ theorem region_count (L : Eight → Lattice) (N : ℕ) (C : Set (Eight → D)) :
 
 variable {G : Type} [CommGroup G] {H : Subgroup D} {d N : ℕ} {α : ℝ}
 
+omit [CommGroup G] in
 theorem collision_bound (hN : 0 < N) (hα : 0 ≤ α) (g : ℕ → G)
     (hg : ∀ n m, g n = g m → Same H (posNat m) (posNat n))
     {t : Fin d → Finset ℕ} (ht : ∀ r, t r ⊆ interval (↑(2*N:ℕ)))

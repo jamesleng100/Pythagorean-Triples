@@ -52,7 +52,7 @@ theorem cover_light (hm : μ univ = 1) (he : η ≤ 1) {a b : B → ℕ}
   · exact Or.inl ⟨i,r,Or.inr ⟨⟨T.down (ha r) hx,ho⟩,he'⟩⟩
   rw [T.heavy_except i (b r) hm he x] at ho
   obtain ⟨j,hj⟩ := not_forall.mp ho
-  have hj' := not_imp.mp hj
+  have hj' := _root_.not_imp.mp hj
   exact Or.inr ⟨r,i,j,Ne.symm hj'.1,⟨he',fun h => h (hu i)⟩,hj'.2,fun h => h (hu j)⟩
 
 end Pythagorean.Principal.Tree

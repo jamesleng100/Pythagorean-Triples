@@ -18,6 +18,7 @@ def draws (x : I → X) (i : I) := p i (x i)
 
 def product := empirical (draws p)
 
+omit [Fintype I] [Fintype X] in
 theorem draws_update (i : I) (x : I → X) (a : X) :
     draws p (update x i a) = update (draws p x) i (p i a) := by
   ext j

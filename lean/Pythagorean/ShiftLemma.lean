@@ -9,7 +9,7 @@ noncomputable section
 namespace Pythagorean.Faces
 
 open Removal MeasureTheory
-open scoped Classical Shift
+open scoped Classical Pythagorean.Faces.Shift
 
 theorem Shift.simultaneous {I J T : Type} [Fintype I] [Fintype J] [Fintype T]
     {C : ℕ} {A : Set (Sample I)} (ha : ¬ Thin C A) (F : T → Tuple J →+ Tuple I) :
