@@ -26,6 +26,7 @@ theorem extend_on_intermediate (p : ℕ) [Fact p.Prime] [CharP E p]
     (kill_base p hk h) (DifferentialOn.zero _) (fun _ _ => rfl)
   exact ⟨g,hg,fun _ hx => h₁ _ hx,fun _ hx => h₂ _ hx⟩
 
+omit [IsAlgClosed k] in
 theorem underlying_field {P : Subfield E} (hp : k ≤ P) :
     (Subfield.extendScalars hp).toSubfield = P := rfl
 

@@ -530,3 +530,8 @@ import Pythagorean.LayerProjection
 import Pythagorean.PlaneProjection
 import Pythagorean.LayerSets
 import Pythagorean.PlaneStack
+import Pythagorean.LayerRanks
+import Pythagorean.UnsignedLine
+import Pythagorean.SignedSystem
+import Pythagorean.LayerLine
+import Pythagorean.UniformLayers

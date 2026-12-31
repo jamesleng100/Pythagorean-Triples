@@ -1429,3 +1429,17 @@ run_cmd do
 #print axioms Pythagorean.Faces.Layer.Plane.movements
 #print axioms Pythagorean.Faces.Layer.Plane.transfer
 #print axioms Pythagorean.Faces.Layer.Plane.transfer_reverse
+#print axioms Pythagorean.Faces.free_of_rank
+#print axioms Pythagorean.Faces.Layer.gather_rank
+#print axioms Pythagorean.Faces.Layer.gather_size
+#print axioms Pythagorean.Faces.sign_from_three
+#print axioms Pythagorean.Faces.UnsignedLine.sign
+#print axioms Pythagorean.Faces.UnsignedLine.sym_rank
+#print axioms Pythagorean.Faces.UnsignedLine.sub
+#print axioms Pythagorean.Faces.UnsignedLine.axis
+#print axioms Pythagorean.Faces.UnsignedLine.obstruction
+#print axioms Pythagorean.Faces.Layer.gather_congr
+#print axioms Pythagorean.Faces.Layer.line_sign
+#print axioms Pythagorean.Faces.Layer.line_sub
+#print axioms Pythagorean.Faces.Layer.uniform_on_ultra
+#print axioms Pythagorean.Faces.Layer.uniform_delay

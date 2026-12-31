@@ -49,7 +49,7 @@ theorem cut_read (f : M × X → K) :
 theorem cut_pack (P : Ultrafilter M) (a : Parts Q K) :
     ∀ᶠ m in (P : Filter M), cut (pack P a) m = a m := by
   filter_upwards [cut_read (P := P) (Q := Q) (fun u => rep (a u.1) u.2)] with m hm
-  exact hm.trans (read_rep _)
+  exact hm.trans (read_rep (a m))
 
 theorem eq_iff {x y : Whole P Q K} : x = y ↔
     ∀ᶠ m in (P : Filter M), cut x m = cut y m := by
