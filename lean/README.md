@@ -95,6 +95,8 @@ The implication [`partitionRegular_of_grid_inputs`](Pythagorean/GridAperiodic.le
 | Residue distributions, prime squares and variance | [GridReduction](Pythagorean/GridReduction.lean), [RootCount](Pythagorean/RootCount.lean), [SmallPrime](Pythagorean/SmallPrime.lean) |
 | Packing and mean square bound for large prime factors | [RootLines](Pythagorean/RootLines.lean), [LargePrime](Pythagorean/LargePrime.lean), [LargeFactors](Pythagorean/LargeFactors.lean), [LargeEnergy](Pythagorean/LargeEnergy.lean) |
 
+[TailCriterion](Pythagorean/TailCriterion.lean) proves `Sieve.tail_estimate` and removes that hypothesis. For a character with square-summable discrepancy at primes, the ratio of its two stripped values concentrates at a unit complex number independent of the choice of rectangle. The centering uses the exact residue probabilities and the integer eighth root as the cutoff. See [the compiled module](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52879009673), [the finite error bound](Pythagorean/EnergyTail.lean) and [the inner limit](Pythagorean/GridTail.lean). Run `lake build Pythagorean.TailCriterion` and `lake env lean CheckTail.lean`.
+
 An axiom report for a conditional theorem gives no proof of its hypotheses.
 
 ## Checking the source

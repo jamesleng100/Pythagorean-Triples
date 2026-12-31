@@ -47,7 +47,7 @@ theorem returns_integer {f : D → Multiplicative ℤ} (hf : FiniteDefect f) : R
   obtain ⟨C,hC,hf'⟩ := hf.real_bound
   obtain ⟨U,hU,hh⟩ := homogenize (f := fun q => Labels.toReal (f q)) hC hf'
   let d (q : D) := Labels.toReal (f q) - U q
-  have hd (q) : d q ∈ Icc (-C) C := abs_le.mp (by rw [d,abs_sub_comm]; exact hh q)
+  have hd (q) : d q ∈ Icc (-C) C := abs_le.mp (by unfold d; rw [abs_sub_comm]; exact hh q)
   obtain ⟨N,hN⟩ := exists_nat_gt C
   refine ⟨Multiplicative.ofAdd '' Icc (-(N:ℤ)) N,(finite_Icc _ _).image _,?_⟩
   intro J F q hq
@@ -56,7 +56,8 @@ theorem returns_integer {f : D → Multiplicative ℤ} (hf : FiniteDefect f) : R
       Eventually.of_forall fun _ => hd _))
   have ht : Tendsto (fun j => d (q j)) F (𝓝 b) := hl
   have hw (r : D) : wrap (d r) = -wrap (U r) := by
-    rw [d,map_sub,(wrap_zero (Labels.toReal (f r))).mpr ⟨(f r).toAdd,rfl⟩,zero_sub]
+    unfold d
+    rw [map_sub,(wrap_zero (Labels.toReal (f r))).mpr ⟨(f r).toAdd,rfl⟩,zero_sub]
   have hb' : wrap b = 0 := by
     have he := (continuous_wrap.tendsto b).comp ht
     have hz := (hq.real U hU).neg
@@ -75,7 +76,8 @@ theorem returns_integer {f : D → Multiplicative ℤ} (hf : FiniteDefect f) : R
   rw [show Labels.toReal (Multiplicative.ofAdd n) = b from hn]
   refine he.congr' (Eventually.of_forall fun i => ?_)
   dsimp only [Function.comp_apply]
-  rw [← map_add,← mul_add,d,sub_add_cancel]
+  unfold d
+  rw [← map_add,← mul_add,sub_add_cancel]
 
 end Pythagorean.Bohr
 
