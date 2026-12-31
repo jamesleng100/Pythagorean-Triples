@@ -61,7 +61,8 @@ theorem CompactTest.finite_atom (h : CompactTest u P r) (hd : FiniteDefect γ)
 
 theorem RotationTest.atoms (h : RotationTest u P) : AtomProblem u P := by
   intro G _ _ γ hd B hb
-  have he := h.first.finite_atom hd B hb
+  have h₁ : CompactTest u P legOne := h.first
+  have he := h₁.finite_atom hd B hb
   exact ⟨he.toFinset,fun q => he.mem_toFinset.mpr ⟨q,rfl⟩⟩
 
 end Pythagorean

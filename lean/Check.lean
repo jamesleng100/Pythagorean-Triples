@@ -464,3 +464,15 @@ run_cmd do
 #print axioms Pythagorean.CompactTest.finite_atom
 #print axioms Pythagorean.Recovery.RigidSecond
 #print axioms Pythagorean.Recovery.SecondDiffuse.quotients
+#print axioms Pythagorean.Recovery.dual_uncountable
+#print axioms Pythagorean.Recovery.BoundedExponent.prime_dual
+#print axioms Pythagorean.Recovery.collision_energy
+#print axioms Pythagorean.Recovery.collision_lower
+#print axioms Pythagorean.Recovery.collision_hit
+#print axioms Pythagorean.Recovery.choose_differences
+#print axioms Pythagorean.Recovery.difference_test
+#print axioms Pythagorean.Recovery.collision_limit
+#print axioms Pythagorean.Recovery.collision_rare
+#print axioms Pythagorean.Recovery.RigidSecond.diffuse
+#print axioms Pythagorean.CompactTest.infinite_quotient
+#print axioms Pythagorean.partitionRegular_of_rigidity

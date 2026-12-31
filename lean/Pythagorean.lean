@@ -196,3 +196,9 @@ import Pythagorean.IntegerCoordinates
 import Pythagorean.DefectQuotient
 import Pythagorean.DefectAtoms
 import Pythagorean.SecondQuotient
+import Pythagorean.PrimeDual
+import Pythagorean.CollisionEnergy
+import Pythagorean.IndependentCharacters
+import Pythagorean.CollisionLimit
+import Pythagorean.RigidityDiffuse
+import Pythagorean.RotationCriterion
