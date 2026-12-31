@@ -25,6 +25,7 @@ theorem specialize_ideal [Algebra L R] [Algebra R S] [IsDomain S]
   have hh : RingHom.ker (algebraMap R S) ≤ RingHom.ker f.toRingHom := by
     rw [(RingHom.injective_iff_ker_eq_bot _).mp hi]
     exact bot_le
+  have : (RingHom.ker f.toRingHom).IsPrime := RingHom.ker_isPrime _
   obtain ⟨I,hI,he⟩ := Ideal.exists_ideal_over_prime_of_isIntegral_of_isDomain
     (RingHom.ker f.toRingHom) hh
   refine ⟨I,hI,fun x => ?_⟩
@@ -36,7 +37,7 @@ theorem specialize_ideal [Algebra L R] [Algebra R S] [IsDomain S]
 
 theorem closed_root [IsDomain S] [IsAlgClosed L] (f : L →+* S) {x : S}
     (h : f.IsIntegralElem x) : ∃ a : L, f a = x := by
-  letI := f.toAlgebra
+  let := f.toAlgebra
   have hi : IsIntegral L x := h
   obtain ⟨a,ha⟩ := (IsAlgClosed.algebraMap_bijective_of_isIntegral (k := L)
     (K := integralClosure L S)).2 (⟨x,hi⟩ : integralClosure L S)

@@ -1264,3 +1264,13 @@ run_cmd do
 #print axioms Pythagorean.Faces.move_independence
 #print axioms Pythagorean.Faces.closures_disjoint
 #print axioms Pythagorean.Faces.mem_constant_closure
+#print axioms Pythagorean.Faces.witness_coeff
+#print axioms Pythagorean.Faces.sample_algebraically_closed
+#print axioms Pythagorean.Faces.projection
+#print axioms Pythagorean.Faces.project_adjoin
+#print axioms Pythagorean.Faces.common_denominator
+#print axioms Pythagorean.Faces.degree_descent
+#print axioms Pythagorean.Faces.descent_from_rank
+#print axioms Pythagorean.Faces.Bounded.algebraic
+#print axioms Pythagorean.Faces.Bounded.frobenius
+#print axioms Pythagorean.Faces.Bounded.enlarge

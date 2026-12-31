@@ -470,3 +470,8 @@ import Pythagorean.SpecializeRelation
 import Pythagorean.IndependentFields
 import Pythagorean.RankDescent
 import Pythagorean.IndependentClosures
+import Pythagorean.ClosedSamples
+import Pythagorean.FieldProjection
+import Pythagorean.ProjectionAlgebra
+import Pythagorean.DegreeDescent
+import Pythagorean.DegreeFrobenius

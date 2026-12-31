@@ -27,8 +27,8 @@ theorem relative_inter (ha : A.Finite) (hy : Y.Finite)
   have ht := M.eRk_inter_add_eRk_union_le (acl F A) (acl F (U ∪ Y))
   rw [h₃,h₄] at ht
   have hfin : M.eRk A + M.eRk Y ≠ ⊤ :=
-    ENat.add_ne_top.mpr ⟨(M.isRkFinite_of_finite ha).eRk_lt_top.ne,
-      (M.isRkFinite_of_finite hy).eRk_lt_top.ne⟩
+    (ENat.add_lt_top.mpr ⟨(M.isRkFinite_of_finite ha).eRk_lt_top,
+      (M.isRkFinite_of_finite hy).eRk_lt_top⟩).ne
   apply (ENat.add_le_add_iff_right hfin).mp
   exact (add_le_add le_rfl (hr.trans (M.eRk_mono h₂))).trans
     (ht.trans ((add_le_add le_rfl (M.eRk_union_le_eRk_add_eRk U Y)).trans_eq (by ac_rfl)))
