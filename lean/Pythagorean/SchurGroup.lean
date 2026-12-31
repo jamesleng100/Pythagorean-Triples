@@ -33,6 +33,6 @@ theorem central (g : H) (hc : ∀ j, Commute (groupAction k H N g) (groupAction 
   | smul c a ha =>
     intro v
     rw [Algebra.smul_def,mul_smul,mul_smul,← mul_smul,
-      ← (Algebra.commutes c (MonoidAlgebra.of k H g)).eq,mul_smul,ha]
+      ← Algebra.commutes c (MonoidAlgebra.of k H g),mul_smul,ha]
 
 end Pythagorean.Projective.Schur
