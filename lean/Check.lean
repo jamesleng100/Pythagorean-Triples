@@ -831,3 +831,16 @@ run_cmd do
 #print axioms Pythagorean.Concentration.first_bound
 #print axioms Pythagorean.Concentration.hit_small
 #print axioms Pythagorean.Concentration.hit_large
+#print axioms Pythagorean.Concentration.sparse_grid
+#print axioms Pythagorean.Sieve.Scales.first_order
+#print axioms Pythagorean.Sieve.Scales.low_equal
+#print axioms Pythagorean.Sieve.Scales.high_equal
+#print axioms Pythagorean.Sieve.factor_tail
+#print axioms Pythagorean.Sieve.Scales.block_remainders
+#print axioms Pythagorean.Sieve.sample_bound
+#print axioms Pythagorean.Sieve.rule_of_determines
+#print axioms Pythagorean.Sieve.Scales.exchange_bound
+#print axioms Pythagorean.Sieve.sparse_weights
+#print axioms Pythagorean.Sieve.escape_prime_values
+#print axioms Pythagorean.Commuting.module_lift
+#print axioms Pythagorean.Commuting.effective_module

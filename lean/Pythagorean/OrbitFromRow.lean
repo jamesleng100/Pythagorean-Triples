@@ -56,11 +56,12 @@ theorem Evidence.finite_orbit (h : Evidence g I E x z t) (hi : I ≠ ⊤)
     exact (eq_neg_of_add_eq_zero_left h'.1).trans (eq_neg_of_add_eq_zero_left hp'.1).symm
   have h₀ : CompactTest u P legOne := ht.first
   have hi' := h₀.finite_defect hd' _ hpos
-  let j := Function.invFun (fun q => φ (f q))
+  let ψ := fun q => φ (f q)
+  let j := Function.invFun ψ
   apply (hi'.image (fun v => (f (j v):R) • z)).subset
   rintro _ ⟨q,rfl⟩
   refine ⟨_,⟨q,rfl⟩,?_⟩
-  have heq : φ (f (j (φ (f q)))) = φ (f q) := Function.invFun_eq ⟨q,rfl⟩
+  have heq : ψ (j (ψ q)) = ψ q := Function.invFun_eq ⟨q,rfl⟩
   have hz : (f (j (φ (f q))):R) - (f q:R) ∈ I :=
     Ideal.Quotient.eq.mp (congrArg Units.val heq)
   have hw := (h.second.iff_zero _).mp hz

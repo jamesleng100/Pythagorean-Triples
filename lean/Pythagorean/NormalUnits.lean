@@ -20,6 +20,7 @@ theorem normal_product (a c x : Rˣ) :
   rw [mul_sub,mul_one,← Units.val_mul,← Units.val_mul,mul_comm c,mul_right_comm,
     div_mul_cancel]
 
+omit [Algebra ℚ R] in
 theorem normal_jacobson {x : Rˣ}
     (h : (a:R)*x - c ∈ Ideal.jacobson (⊥ : Ideal R)) :
     (↑(a/c * x):R)-1 ∈ Ideal.jacobson (⊥ : Ideal R) := by

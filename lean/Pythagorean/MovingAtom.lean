@@ -25,7 +25,7 @@ theorem small_singleton {n : ℕ} {X : Type} [CommGroup X] [MeasurableSpace X]
   let B := fun i => (fun y => η (q i) * y) ⁻¹' {x}
   have hd : Pairwise (Disjoint on B) := by
     intro i j hij
-    refine Set.disjoint_left.mpr fun z h₁ h₂ => hij (hi (mul_right_cancel ?_))
+    refine Set.disjoint_left.mpr fun z h₁ h₂ => hij (hi (mul_right_cancel (b := z) ?_))
     exact (show η (q i) * z = x from h₁).trans (show η (q j) * z = x from h₂).symm
   have hm (i) : MeasurableSet (B i) := (hμ (q i)).measurable (measurableSet_singleton _)
   have heq (i) : (μ : Measure X).real (B i) = (μ : Measure X).real {x} :=

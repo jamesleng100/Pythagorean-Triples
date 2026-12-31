@@ -314,3 +314,10 @@ import Pythagorean.CommutingCriterion
 import Pythagorean.MovingAtom
 import Pythagorean.FirstPacking
 import Pythagorean.DivisorTest
+import Pythagorean.SparsePrimes
+import Pythagorean.FirstOrderPrime
+import Pythagorean.FinitePrimeValues
+import Pythagorean.IndependentSamples
+import Pythagorean.DrawExchange
+import Pythagorean.PrimeEscape
+import Pythagorean.EffectiveModule

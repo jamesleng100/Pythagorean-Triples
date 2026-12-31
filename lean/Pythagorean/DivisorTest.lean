@@ -24,7 +24,8 @@ theorem hit_union (g : Grid) :
   apply avg_mono
   intro x
   simp only [flag,Hits,first_indicator,Form.indicator,Form.value]
-  split_ifs <;> norm_num <;> tauto
+  by_cases ha : p ∣ (g.shape x).first <;> by_cases hb : p ∣ (g.shape x).second <;>
+    by_cases hc : p ∣ (g.shape x).third <;> norm_num [ha,hb,hc]
 
 variable [Fact p.Prime] (hp : 2 < p) (g : Grid) (hu : p.Coprime g.Q)
 
