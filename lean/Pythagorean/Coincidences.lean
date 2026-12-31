@@ -13,6 +13,7 @@ open Labels Set Filter Successive Sieve
 
 variable {G H : Type} [CommGroup G] [CommGroup H] {g j : D → G} {P : Ultrafilter Five}
 
+omit [CommGroup G] in
 theorem FiniteNear.of_range (h : (range g).Finite) : FiniteNear g :=
   ⟨_,h,Eventually.of_forall fun q => ⟨q,rfl⟩⟩
 
@@ -69,8 +70,8 @@ theorem three_collisions {E : Set Param} (ht : RotationTest weights P)
   intro p h'
   rcases h p h' with hh|hh|hh
   · exact Or.inl hh
-  · right; left; rw [mem_setOf_eq,← hh,mul_comm,mul_div_cancel_right]
-  · right; right; rw [mem_setOf_eq,← hh,mul_comm,mul_div_cancel_right]
+  · right; left; rw [mem_ofPred_eq,← hh,mul_comm,mul_div_cancel_right]
+  · right; right; rw [mem_ofPred_eq,← hh,mul_comm,mul_div_cancel_right]
 
 end Pythagorean.Local
 

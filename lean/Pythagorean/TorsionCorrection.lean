@@ -38,6 +38,7 @@ theorem torsion_correction (φ : Kˣ →* Kˣ)
       rw [← hm,one_mul,mul_one]
   }
   obtain ⟨η,hη⟩ := lift_rationals π (QuotientGroup.mk'_surjective H) j
+  have hfin : Finite (H : Set Kˣ) := (inferInstance : Finite (rootsOfUnity n K))
   refine ⟨η,(Set.toFinite (H : Set Kˣ)).subset ?_⟩
   rintro _ ⟨q,rfl⟩
   apply (QuotientGroup.eq_one_iff _).mp

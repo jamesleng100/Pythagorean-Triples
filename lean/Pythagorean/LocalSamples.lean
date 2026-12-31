@@ -17,6 +17,7 @@ open Set Sieve Filter Successive Labels
 
 variable {G : Type} [CommGroup G] {g : D → G}
 
+omit [CommGroup G] in
 theorem FiniteNear.second (h : FiniteNear g) :
     ∃ B : Set G, B.Finite ∧ ∀ᶠ i in five, ∀ p ∈ (weights i).shapes, g (legTwo p) ∈ B := by
   obtain ⟨B,hB,he⟩ := h
@@ -24,6 +25,7 @@ theorem FiniteNear.second (h : FiniteNear g) :
   filter_upwards [local_on_support (A := {q | g q ∈ B}) he] with i hi p hp
   exact (hi p hp).1
 
+omit [CommGroup G] in
 theorem FiniteNear.cell_image (h : FiniteNear g) :
     ∃ d : ℕ, 0 < d ∧ ∃ δ : ℝ, 0 < δ ∧ (g '' cell d δ).Finite := by
   obtain ⟨B,hB,he⟩ := h
@@ -34,6 +36,7 @@ theorem FiniteNear.cell_image (h : FiniteNear g) :
 theorem FiniteNear.first_box (h : FiniteNear g) (hf : FiniteDefect g) :
     ∃ d : ℕ, ∀ l r k y : ℕ, d ≤ r → ∃ C : Set G, C.Finite ∧
       ∀ n p, p ∈ (weights (l,r,k,y,n)).shapes → g (legOne p) ∈ C := by
+  classical
   obtain ⟨d,hd,δ,hδ,hh⟩ := h.cell_image
   refine ⟨d,?_⟩
   intro l r k y hr
@@ -58,6 +61,7 @@ theorem local_ratio_defect (hf : FiniteDefect g) (η : D →* G) :
   refine ⟨B,fun q r => ?_⟩
   obtain ⟨b,hb,he⟩ := hB q r
   refine ⟨b,hb,?_⟩
+  dsimp only
   rw [he,map_mul]
   simp only [div_eq_mul_inv,mul_inv_rev]
   ac_rfl

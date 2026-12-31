@@ -18,6 +18,7 @@ def Heavy (P : Ultrafilter Five) (f : D → G) (ε : ℝ) :=
   ∃ v : Five → G, ¬ ∀ᶠ i in (P : Filter Five),
     (weights i).mean ({p | f (legTwo p) = v i}.indicator fun _ => (1:ℝ)) < ε
 
+omit [IsTopologicalGroup X] in
 theorem Heavy.approaches (h : Heavy P f ε) (χ : G →* X) :
     ∃ a : X, Approaches P (χ ∘ f) a ε := by
   obtain ⟨v,hv⟩ := h

@@ -42,7 +42,7 @@ theorem negligible_row {ι : Type} {w : ι → Weights} {F : Filter ι}
     (ha : a ≠ 0) (hb : b ≠ 0) (hh : Row η E a b c) : Rare w F E := by
   apply hw _ (fun _ => indicator_nonneg (fun _ _ => zero_le_one) _)
   by_contra he
-  exact hf (field_of_lines h he ha hb hh)
+  exact hf (field_of_lines (K := K) (η := η) (E := E) h he ha hb hh)
 
 end Pythagorean.Gaussian
 

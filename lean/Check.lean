@@ -1060,3 +1060,10 @@ run_cmd do
 #print axioms Pythagorean.Local.uniform_second
 #print axioms Pythagorean.Local.finite_from_local
 #print axioms Pythagorean.Local.reverse_list
+#print axioms Pythagorean.Local.reverse_exchange
+#print axioms Pythagorean.Local.eventually_cutoff
+#print axioms Pythagorean.Local.reverse_finite
+#print axioms Pythagorean.Local.reverse_rule
+#print axioms Pythagorean.Local.prime_closed
+#print axioms Pythagorean.Local.prime_scalar
+#print axioms Pythagorean.partitionRegular_of_forms

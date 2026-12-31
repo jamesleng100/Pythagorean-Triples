@@ -401,3 +401,7 @@ import Pythagorean.DrawDistance
 import Pythagorean.DrawList
 import Pythagorean.SecondAtoms
 import Pythagorean.ReverseList
+import Pythagorean.ReverseExchange
+import Pythagorean.LocalEscape
+import Pythagorean.ClassifyPrime
+import Pythagorean.FormsCriterion
