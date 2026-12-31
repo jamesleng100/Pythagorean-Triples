@@ -23,9 +23,9 @@ theorem approximate [m : MeasurableSpace Ω] (μ : Measure Ω) [IsFiniteMeasure 
   have hc : ∃ D : Set (Set Ω), D.Countable ∧ D ⊆ S ∧ μ.trim hm (⋃₀ D)ᶜ = 0 := by
     refine ⟨{univ},countable_singleton _,singleton_subset_iff.mpr hS.univ_mem,?_⟩
     simp
-  obtain ⟨B,hb,h⟩ := exists_measure_symmDiff_lt_of_generateFrom_isSetRing (μ := μ.trim hm)
+  obtain ⟨B,hb,h⟩ := exists_measure_symmDiff_lt_of_generateFrom_isSetRing (mα := generateFrom S) (μ := μ.trim hm)
     hS.isSetRing hc rfl ha (ENNReal.ofReal_pos.mpr he)
-  have hb' := measurableSet_generateFrom hb
+  have hb' : MeasurableSet[generateFrom S] B := measurableSet_generateFrom hb
   rw [trim_measurableSet_eq hm (hb'.symmDiff ha)] at h
   exact ⟨B,hb,(ENNReal.toReal_lt_toReal (measure_ne_top μ _) ENNReal.ofReal_ne_top).mpr h
     |>.trans_eq (ENNReal.toReal_ofReal he.le)⟩
@@ -47,8 +47,10 @@ theorem split_new {A : Set Ω} (ha : A ∈ S) : A ∈ splitSets W S := by
   intro C hc
   rcases hc A (Finset.mem_singleton_self _) with h|h
   · exact ⟨univ,MeasurableSet.univ,by rw [inter_eq_left.mpr h,inter_univ]⟩
-  exact ⟨∅,MeasurableSet.empty,by ext x; simp only [mem_inter_iff,notMem_empty,and_false,
-    iff_false]; exact fun ht => h ht.1 ht.2⟩
+  refine ⟨∅,MeasurableSet.empty,?_⟩
+  ext x
+  simp only [mem_inter_iff,notMem_empty,and_false,iff_false]
+  exact fun ht => h ht.1 ht.2
 
 theorem split_algebra (W : MeasurableSpace Ω) (S : Set (Set Ω)) :
     IsSetAlgebra (splitSets W S) where

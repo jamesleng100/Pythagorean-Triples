@@ -46,7 +46,8 @@ theorem dense_record {A : Set (Sample (Expanded d s))} {C : ℕ} (ha : ¬ Thin C
   obtain ⟨L,hL⟩ := Grows.cube_bound (f := record i j) (record_bound C i j)
   refine ⟨L,large_image (D := C) ha (record i j) (spare i) hL ?_ (encode_injective i j) ?_ ?_⟩
   · exact fun _ _ hx => mem_cube.mpr fun l => mem_cube.mp hx (.inl (.inr (i,l)))
-  · exact (Fintype.card_sum (Core d s) (Fin s)).trans (add_comm _ _)
+  · change Fintype.card (Core d s ⊕ Fin s) = _
+    rw [Fintype.card_sum,add_comm]
   exact fun x hx => ⟨x,hx,(decode_relabel i j x).symm⟩
 
 theorem dense_rows (h : GridShifts) (w : Presentation (Variables d) K η) (hs : s = w.S.ncard)

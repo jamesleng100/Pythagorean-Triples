@@ -10,8 +10,8 @@ namespace Pythagorean.Removal
 
 open Set Filter MeasureTheory
 
-variable {Ω : Type} [m : MeasurableSpace Ω] {μ : Measure Ω} [IsFiniteMeasure μ]
-    {W A : MeasurableSpace Ω} {E C V : Set Ω} {r : ℝ}
+variable {Ω : Type} {W : MeasurableSpace Ω} [m : MeasurableSpace Ω] {μ : Measure Ω} [IsFiniteMeasure μ]
+    {E C V : Set Ω} {r : ℝ}
 
 def event (C : Set Ω) := C.indicator (fun _ => (1 : ℝ))
 
@@ -42,7 +42,7 @@ theorem strict_integral {f g : Ω → ℝ} (hf : Integrable f μ) (hg : Integrab
     (hv : MeasurableSet V) (hp : 0 < μ.real V) (h : ∀ x ∈ V, f x < g x) :
     (∫ x in V, f x ∂μ) < ∫ x in V, g x ∂μ := by
   have hh : 0 ≤ᵐ[μ.restrict V] g - f :=
-    (ae_restrict_mem hv).mono fun x hx => sub_nonneg.mpr (h x hx).le
+    (ae_restrict_mem (μ := μ) hv).mono fun x hx => sub_nonneg.mpr (h x hx).le
   rw [← sub_pos,← integral_sub' hg.integrableOn hf.integrableOn,
     integral_pos_iff_support_of_nonneg_ae hh (hg.sub hf).integrableOn]
   have hv' : 0 < μ V := pos_of_ne_zero fun hz => hp.ne' (by simp [Measure.real,hz])

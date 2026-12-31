@@ -69,7 +69,7 @@ theorem freeze_grid (w : Presentation (Variables d) K η)
   rintro a _ ⟨f,rfl⟩
   exact top_thaw D e t a _ j f
 
-theorem freeze_output (η : D →* Kˣ)
+theorem freeze_output (η : Pythagorean.D →* Kˣ)
     (hq : (Q : Filter (Sample (Site d s r))) ≤ typical (Site d s r) C) (hD : D ≠ 0) (he : e ≠ 0)
     {v : GridIndex d} (hv : Live v) (j : Fin r) :
     CanFreeze Q (shifted (fixed e) (shifts D v) j) (Missing changes K)

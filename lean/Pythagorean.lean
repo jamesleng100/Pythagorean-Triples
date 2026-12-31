@@ -586,3 +586,9 @@ import Pythagorean.GridShiftCriterion
 import Pythagorean.RemovalAlgebra
 import Pythagorean.RemovalCells
 import Pythagorean.RemovalGood
+import Pythagorean.RemovalLoss
+import Pythagorean.RemovalChoice
+import Pythagorean.RemovalDrop
+import Pythagorean.RemovalExtend
+import Pythagorean.RemovalFactors
+import Pythagorean.RemovalInduction

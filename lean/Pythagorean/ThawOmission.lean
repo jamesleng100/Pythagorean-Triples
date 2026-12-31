@@ -54,7 +54,7 @@ theorem top_thaw (D e : ℤ) (t : DirectionsAt (Fin d)) (a : ℕ → Tuple (Froz
   exact congrArg (fun u => a N (.inl (.inl (some i))) + u)
     (travel_fixed v i (hx (some i) hi))
 
-theorem outputs_thaw (η : D →* Kˣ) (D e : ℤ) (t : DirectionsAt (Fin d))
+theorem outputs_thaw (η : Pythagorean.D →* Kˣ) (D e : ℤ) (t : DirectionsAt (Fin d))
     (a : ℕ → Tuple (Frozen s j z)) (v : GridIndex d) (l : Fin r) (hl : l ≠ j) :
     Omits none (outputs η (shifted (fixed e) (shifts D v)) l ∘ unpack (thaw D e t j z) a) := by
   intro N x y hx

@@ -136,3 +136,6 @@ This log separates accepted theorems from attempts and unresolved steps.
 
 - **06:02–06:07.** [Compiled the congruent-prime overlap and the reduction of the face assertion to compatible samples](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52912834330). This includes both varying-index addition and simultaneous dilation. Added explicit index types and the positivity of the output count in the coordinate construction. Wrote [a mathematical plan for the finite shift lemma](shift-lemma.md), together with the first modules on finite partitions and the conditional probability test.
 
+- **06:07–06:13.** [Compiled the row recentering, corner tests, dimension bookkeeping for freezing and thawing of sites](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52913359317). Corrected the dimension identity for probes and two shadowed names. Drafted the induction that transfers positivity under domination on individual coordinate factors and a conditional projection identity for each deletion.
+
+
