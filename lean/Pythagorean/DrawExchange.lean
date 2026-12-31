@@ -30,8 +30,8 @@ theorem restore (x y : s.Sample J N) :
 def exchange : s.Sample J N × s.Sample J N ≃ s.Sample J N × s.Sample J N :=
   ⟨fun z => (s.swapHigh z.1 z.2,s.swapHigh z.2 z.1),
    fun z => (s.swapHigh z.1 z.2,s.swapHigh z.2 z.1),
-   fun z => Prod.ext (s.restore _ _) (s.restore _ _),
-   fun z => Prod.ext (s.restore _ _) (s.restore _ _)⟩
+   fun z => Prod.ext (s.restore z.1 z.2) (s.restore z.2 z.1),
+   fun z => Prod.ext (s.restore z.1 z.2) (s.restore z.2 z.1)⟩
 
 variable (A : J → ℕ) (B : ℕ) (ho : ∀ j, B ≤ A j)
 

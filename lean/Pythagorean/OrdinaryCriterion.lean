@@ -66,8 +66,9 @@ theorem partitionRegular_of_ordinary {P : Ultrafilter Five} {w : ℕ → Weights
     (hu₁ : ∀ p : ℕ, ∀ [Fact p.Prime], OrdinaryProblem (ZMod p))
     (hu₂ : OrdinaryProblem ℚ) (had : AdditiveEstimate)
     (hr : RepresentationProblem w weights P) : PartitionRegular :=
-  partitionRegular_of_arithmetic hp ha hs₁ hs₂ (fun p _ => principal_of_ordinary hp hr.rotation
-    (hu₁ p)) (principal_of_ordinary hp hr.rotation hu₂) had hr
+  partitionRegular_of_arithmetic hp ha hs₁ hs₂ (fun p _ =>
+    principal_of_ordinary (K := ZMod p) hp hr.rotation (hu₁ p))
+    (principal_of_ordinary (K := ℚ) hp hr.rotation hu₂) had hr
 
 end Pythagorean
 
