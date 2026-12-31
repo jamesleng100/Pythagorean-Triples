@@ -27,7 +27,7 @@ theorem integral_torsion (R : Subring K) [Finite R] (h : IsIntegral R (x:K)) :
     intro m n he
     apply (injective_pow_iff_not_isOfFinOrder.mpr hn)
     apply Units.ext
-    rw [Units.val_pow,Units.val_pow]
+    change (x:K)^m = (x:K)^n
     have hh := congrArg A.val he
     rw [map_pow,map_pow] at hh
     exact hh

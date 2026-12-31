@@ -24,8 +24,8 @@ theorem Hits.approaches {ε : ℝ} {b : D → Circle}
   refine ((weights i).mean_mono ?_).trans_lt hi
   intro p
   by_cases hx : dist (b (legTwo p)) a < δ
-  · by_cases hp : p ∈ E <;> simp [hp,hx,hx.not_ge]
-  by_cases hp : p ∈ E <;> simp [hp,hx,le_of_not_gt hx]
+  · by_cases hp : p ∈ E <;> simp [hp,hx]
+  by_cases hp : p ∈ E <;> simp [hp,hx]
 
 theorem Hits.finite_clusters (hp : (P : Filter Five) ≤ five) (ha : Cancellation)
     (he : ¬ Rare weights P E) (hf : FiniteDefect f) (χ : G →* Circle)

@@ -48,7 +48,7 @@ theorem kill_unit (h : ValuationControl f) (x : Kˣ) (hx : ¬ IsOfFinOrder x) :
     intro he
     obtain ⟨n,hn,h₀⟩ := isOfFinOrder_iff_pow_eq_one.mp he
     have h' := congrArg Units.val h₀
-    rw [Units.val_pow,Units.val_one] at h'
+    change V.valuation (x:K) ^ n = 1 at h'
     exact (one_lt_pow₀ hV hn.ne').ne' h'
   obtain ⟨l,hl⟩ := extend_element x hn
   let k := l.comp (sizeMap V)

@@ -24,7 +24,6 @@ theorem roots_divisible (K : Type) [Field K] [IsAlgClosed K] :
     apply Additive.toMul.injective
     apply Units.ext
     change (↑((Units.mk0 z he)^n):K) = _
-    rw [Units.val_pow]
     exact hz
   exact ⟨AddGroup.divisibleByIntOfDivisibleByNat _⟩
 

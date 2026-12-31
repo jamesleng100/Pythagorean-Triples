@@ -30,7 +30,8 @@ theorem Heavy.approaches (h : Heavy P f ε) (χ : G →* X) :
   · have he' : dist ((χ ∘ f) (legTwo p)) a < δ := by rw [Function.comp_apply,he]; exact hi
     simp only [indicator_of_mem (show p ∈ {p | f (legTwo p) = v i} from he),
       indicator_of_mem (show p ∈ {p | dist ((χ ∘ f) (legTwo p)) a < δ} from he'),le_refl]
-  by_cases hh : dist ((χ ∘ f) (legTwo p)) a < δ <;> simp [he,hh]
+  rw [indicator_of_notMem (show p ∉ {p | f (legTwo p) = v i} from he)]
+  exact indicator_nonneg (fun _ _ => zero_le_one) _
 
 theorem Heavy.forbid (h : Heavy P f ε) (hp : (P : Filter Five) ≤ five) (ha : Cancellation)
     (he : 0 < ε) {B : Finset G} (hb : MovingWindow f B)
