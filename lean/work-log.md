@@ -197,3 +197,6 @@ This log separates accepted theorems from attempts and unresolved steps.
 
 - **07:49–07:52.** [Compiled the normalization of the one-dimensional test, prime-plane directions, grid masks, uniform prefixes, scalar Bessel inequality, and exact constancy for functions stable under prime logarithms](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52926282558). Corrected the projection of a scalar limit and made pointwise products explicit in the transfer. Drafted the expansion over the unit group for nonunit residues and the combined criterion.
 
+
+- **07:52–07:57.** [The full lattice-to-prime-plane transfer and common progression detection compiled](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52926742463), as did the rotated product identity and scalar Lipschitz bound. Qualified the principal-unit detection predicate, and fixed reduction of the prime covariance and a list of units. Drafted finite-order rigidity, the sparse representative construction and scalar means on invertible classes.
+

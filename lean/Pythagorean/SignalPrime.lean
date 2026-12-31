@@ -35,8 +35,7 @@ theorem deviation_limit :
     (((d.phase p hp hg).mul (d.converges (t-log p))).sub (d.converges t))).const_mul (1/(p:ℝ))
   refine h.congr' (Eventually.of_forall fun i => ?_)
   simp only [Function.comp_apply,centered,sub_mul,mean_sub,mean_mul,
-    d.tilt t L hp hg,map_sub,mul_sub]
-  rw [sample d t,project_average]
+    d.tilt t L hp hg,map_sub,mul_sub,sample,project_average]
 
 end Pythagorean.Signal.Data
 

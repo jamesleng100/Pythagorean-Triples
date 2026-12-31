@@ -731,3 +731,9 @@ import Pythagorean.SignalResidue
 import Pythagorean.SignalMoving
 import Pythagorean.SignalProgression
 import Pythagorean.CubeCriterion
+import Pythagorean.SignalPowers
+import Pythagorean.SignalAvoid
+import Pythagorean.SignalFinite
+import Pythagorean.SignalMean
+import Pythagorean.SignalClasses
+import Pythagorean.SignalRescale

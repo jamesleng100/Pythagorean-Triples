@@ -45,7 +45,7 @@ theorem sample_corr (L : Eight → Lattice) (N : ℕ) (i : Eight)
 
 theorem Structure.slot_detect (h : Structure) (hL : Separate L) (hd : 0 < δ) (i : Eight) :
     ∃ (d : ℕ) (α : ℝ), 0 < α ∧ ∀ᶠ N : ℕ in atTop,
-      ∃ t : Fin d → Finset ℕ, (∀ r, t r ⊆ interval (↑(2*N:ℕ))) ∧ Detects L N i t δ α := by
+      ∃ t : Fin d → Finset ℕ, (∀ r, t r ⊆ interval (↑(2*N:ℕ))) ∧ Principal.Detects L N i t δ α := by
   obtain ⟨u⟩ := factor_axis (Separate_nonzero hL i)
   have ht (j : Eight) (hj : j ∈ univ.erase i) : det (L i) (L j) ≠ 0 :=
     hL _ _ (Ne.symm (mem_erase.mp hj).1)

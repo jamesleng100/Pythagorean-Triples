@@ -39,7 +39,6 @@ theorem Axis.transfer (u : Axis a) (h : budget u.w s v * (N+1) < M)
     rw [u.clip_eq χ hz,pad_clip hx,project_back u.w hw hz,
       u.fence_on (by omega : 2*N < M) hz,lift_values h f hz,one_mul,mul_assoc]
   rw [he,norm_mul,Circle.norm_coe,one_mul]
-  <;> rfl
 
 theorem plane_norm (g : Plane M → ℂ) :
     ‖cmean g‖ = ‖∑ x, g x‖ / (M:ℝ)^2 := by

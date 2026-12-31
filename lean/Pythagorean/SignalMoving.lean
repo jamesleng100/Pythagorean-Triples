@@ -18,8 +18,10 @@ def Coherent (d : PrimeScale.Data ι Circle) (χ : D →* Circle) :=
   ∃ B : Set ℕ, Sparse B ∧ ∀ p : ℕ, p.Prime → p ∉ B →
     Tendsto (fun i => (d.η i (posNat p):ℂ)) d.P (𝓝 (χ (posNat p):ℂ))
 
-theorem twisted_cancel (hd : Coherent d χ) (hn : ¬ Pretends χ)
-    (ξ : (ZMod Q)ˣ →* Circle) (a : ℕ) :
+theorem cancel_test (hd : Coherent d χ)
+    (ξ : (ZMod Q)ˣ →* Circle) (a : ℕ)
+    (ht : ∀ j : D →* (ZMod Q)ˣ, UnitLift j → ∀ D' : Signal.Data ι,
+      D'.χ = χ * ξ.comp j → D'.value 0 = 0) :
     Tendsto (fun i => average (d.N i)
       (fun n => (d.η i (posNat n):ℂ) * unitWave ξ a n)) d.P (𝓝 0) := by
   obtain ⟨B,hB,hp⟩ := hd
@@ -59,12 +61,21 @@ theorem twisted_cancel (hd : Coherent d χ) (hn : ¬ Pretends χ)
       phase := fun p hpr hg => by
         simpa only [MonoidHom.mul_apply,Circle.coe_mul] using
           (hp p hpr (fun h => hg (Or.inl h))).mul_const (g (posNat p):ℂ) }
-  have he : D'.value 0 = 0 := by
-    by_contra h
-    exact hn (hj.untwist hQ ξ (D'.pretends h))
+  have he := ht j hj D' rfl
   have hl := D'.converges 0
   rw [he] at hl
   simpa only [Data.sample,PrimeScale.Data.length,Real.exp_zero,one_mul,D',v] using hl
+
+theorem twisted_cancel (hd : Coherent d χ) (hn : ¬ Pretends χ)
+    (ξ : (ZMod Q)ˣ →* Circle) (a : ℕ) :
+    Tendsto (fun i => average (d.N i)
+      (fun n => (d.η i (posNat n):ℂ) * unitWave ξ a n)) d.P (𝓝 0) := by
+  refine cancel_test hd ξ a ?_
+  intro j hj D' he
+  by_contra hh
+  have hv := D'.pretends hh
+  rw [he] at hv
+  exact hn (hj.untwist (NeZero.pos _) ξ hv)
 
 end Pythagorean.Signal
 

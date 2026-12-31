@@ -40,7 +40,8 @@ theorem exists_unit_lift (Q : ℕ) : ∃ j : D →* (ZMod Q)ˣ, UnitLift j := by
     | cons p l ih =>
       rw [List.map_cons,List.prod_cons,Units.val_mul,ih (fun q hq => hs q (by simp [hq])),
         List.prod_cons,Nat.cast_mul]
-      simp [k,hs p (by simp)]
+      unfold k
+      rw [dif_pos (hs p (by simp)),ZMod.coe_unitOfCoprime]
   rw [he]
   have ht := hl n.primeFactorsList (fun _ hp =>
     hc.of_dvd_left (Nat.dvd_of_mem_primeFactorsList hp))
