@@ -124,3 +124,5 @@ This log separates accepted theorems from attempts and unresolved steps.
 
 - **05:39–05:43.** [Compiled the cross-probe recovery, the one-axis rank lemma, and the nine-point rank bound](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52910093750). Fixed implicit indices in the assembly of these ranks. Wrote the reduction to two compatible samples for each congruence modulus and began the concrete coordinate construction. Reconstruction has to preserve the other projections even off the image of the lattice.
 
+- **05:43–05:47.** [Full build and dependency audit passed at c964bd0c](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52910503291), with 3,641 theorem declarations including generated lemmas. This includes the qualitative Frobenius and product-array obstructions, the grid ranks, and the algebra of cross-probe recovery. The arbitrary-colour theorem remains conditional. Drafted the explicit inverse on the image of the lattice, preservation of the other projections off the image, the freezing arguments, and the reduction to a generic sample with prescribed shifts.
+

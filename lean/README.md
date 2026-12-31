@@ -2,7 +2,7 @@
 
 **In progress.** The goal is [`Pythagorean.PartitionRegular`](Pythagorean/Basic.lean). The arbitrary-colour theorem has no unconditional proof in this directory yet. The associated manuscript is the [simplified finite-colour draft](../partition-simple.tex).
 
-The [complete build and dependency audit at 76562bfb](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52900346744) checked 3,053 theorem declarations, including generated lemmas. The most advanced combined implication at this checkpoint is [partitionRegular_of_faces](Pythagorean/FacesCriterion.lean). Its remaining hypotheses are printed by [CheckFaces.lean](CheckFaces.lean).
+The [complete build and dependency audit at c964bd0c](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52910503291) checked 3,641 theorem declarations, including generated lemmas. The most advanced combined implication at this checkpoint is [partitionRegular_of_faces](Pythagorean/FacesCriterion.lean). Its remaining hypotheses are printed by [CheckFaces.lean](CheckFaces.lean).
 
 ## How to read the project
 
@@ -154,8 +154,15 @@ The remaining mathematical inputs to `partitionRegular_of_faces` are cancellatio
 | Rank reversal and conditional independence on a grid | [RankReversal](Pythagorean/RankReversal.lean), [FreeOutputs](Pythagorean/FreeOutputs.lean), [FreeGrid](Pythagorean/FreeGrid.lean) |
 | Uniform degrees via a second ultrafilter | [StackedSamples](Pythagorean/StackedSamples.lean), [DegreeCompactness](Pythagorean/DegreeCompactness.lean) |
 | Submodularity for signs and integer translation for two axes | [SignSpan](Pythagorean/SignSpan.lean), [FlagTranslation](Pythagorean/FlagTranslation.lean), [FlagSpan](Pythagorean/FlagSpan.lean) |
+| Linear disjointness and descent of algebraic relations | [IndependentClosures](Pythagorean/IndependentClosures.lean), [FieldProjection](Pythagorean/FieldProjection.lean), [DegreeDescent](Pythagorean/DegreeDescent.lean) |
+| Recovering coefficient fields and intersecting separable closures | [FractionRigidity](Pythagorean/FractionRigidity.lean), [FractionSupport](Pythagorean/FractionSupport.lean), [MixedFields](Pythagorean/MixedFields.lean) |
+| Adjusting the fields attached to lattice directions | [LeastDirection](Pythagorean/LeastDirection.lean), [ChooseDirection](Pythagorean/ChooseDirection.lean), [AdditionDirection](Pythagorean/AdditionDirection.lean) |
+| Derivations, strictness of powers, and the Frobenius obstruction | [MakeFrame](Pythagorean/MakeFrame.lean), [FieldSlopes](Pythagorean/FieldSlopes.lean), [StrictPowers](Pythagorean/StrictPowers.lean), [SlopeObstruction](Pythagorean/SlopeObstruction.lean) |
+| Transfer on varying samples and two axes | [LayerTransfer](Pythagorean/LayerTransfer.lean), [UniformLayers](Pythagorean/UniformLayers.lean), [PlaneStack](Pythagorean/PlaneStack.lean) |
+| Congruent dilations on a product of axes | [LayerObstruction](Pythagorean/LayerObstruction.lean), [GatherDilation](Pythagorean/GatherDilation.lean), [ArrayObstruction](Pythagorean/ArrayObstruction.lean) |
+| Grid ranks and elimination using two shifted points | [GridArrangement](Pythagorean/GridArrangement.lean), [ProbeFamily](Pythagorean/ProbeFamily.lean), [CrossProbe](Pythagorean/CrossProbe.lean) |
 
-The lemmas on grids require explicit hypotheses about which coordinates can be frozen. They do not yet construct the gridded sample of §16 or prove the Frobenius obstruction. An axiom report for a conditional theorem gives no proof of its hypotheses.
+The checked argument for §16 differs in a few details from the draft. It uses three derivations to prove a qualitative obstruction for powers of the characteristic. For moving indices, rank reversal takes place on the combined ultrafilter before a degree bound is extracted. Only the last axis has to be enlarged to include both signs. The [array obstruction](Pythagorean/ArrayObstruction.lean) starts with hypotheses on ranks, addition, and simultaneous dilation. At this checkpoint the construction of the samples supplying those hypotheses is still in progress. An axiom report for a conditional theorem gives no proof of its hypotheses.
 
 ## Checking the source
 
