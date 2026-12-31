@@ -38,7 +38,9 @@ theorem independent_finite_after_adjoining [Fintype J] (hd : A.LinearDisjoint H)
   have hh : ∑ j, a j • x j = 0 := by
     have hu : ∑ j, φ (d*((c j:E)*x j)) = 0 := by
       rw [← map_sum,← mul_sum]
-      have hw : ∑ j, (c j:E)*x j = 0 := by simpa only [Algebra.smul_def] using he
+      have hw : ∑ j, (c j:E)*x j = 0 := by
+        simp only [Algebra.smul_def] at he
+        exact he
       rw [hw,mul_zero,map_zero]
     refine Eq.trans (sum_congr rfl (fun j _ => ?_)) hu
     rw [Algebra.smul_def]

@@ -44,7 +44,7 @@ theorem degree_descent (hd : A.LinearDisjoint H) (hk : ∀ a : k, algebraMap k E
   rw [aeval_def,eval₂_eq_sum_range] at he
   have hsum : ∑ j ∈ Finset.range (m+1), c j * x^j = 0 := he
   have h' := congrArg (fun y => φ (d*y)) hsum
-  dsimp only at h'
+  change φ (d * (∑ j ∈ Finset.range (m+1), c j * x^j)) = φ (d*0) at h'
   rw [mul_zero,map_zero,Finset.mul_sum,map_sum] at h'
   refine Eq.trans (Finset.sum_congr rfl fun j _ => ?_) h'
   change φ (d*c j) * x^j = φ (d*(c j*x^j))

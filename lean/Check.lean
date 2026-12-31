@@ -1311,3 +1311,16 @@ run_cmd do
 #print axioms Pythagorean.Faces.sep_perfect_hull
 #print axioms Pythagorean.Faces.minCoeffs_support
 #print axioms Pythagorean.Faces.detect_separability
+#print axioms Pythagorean.Faces.pure_and_separable
+#print axioms Pythagorean.Faces.recover_generators
+#print axioms Pythagorean.Faces.finite_over_powers
+#print axioms Pythagorean.Faces.FiniteAbove.below
+#print axioms Pythagorean.Faces.FiniteAbove.minimal
+#print axioms Pythagorean.Faces.FiniteAbove.least
+#print axioms Pythagorean.Faces.separable_inf
+#print axioms Pythagorean.Faces.separable_tests_inf
+#print axioms Pythagorean.Faces.FieldTests.inter
+#print axioms Pythagorean.Faces.FieldTests.exists_least
+#print axioms Pythagorean.Faces.Delay.powered
+#print axioms Pythagorean.Faces.powered_sep
+#print axioms Pythagorean.Faces.powered_add

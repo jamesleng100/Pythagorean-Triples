@@ -490,3 +490,8 @@ import Pythagorean.MixedFields
 import Pythagorean.EnlargeIndependent
 import Pythagorean.PerfectJoin
 import Pythagorean.DetectSeparability
+import Pythagorean.FinitePowers
+import Pythagorean.LeastSubfield
+import Pythagorean.DirectionList
+import Pythagorean.LeastDirection
+import Pythagorean.PowerDelay
