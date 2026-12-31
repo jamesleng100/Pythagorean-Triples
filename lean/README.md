@@ -2,7 +2,7 @@
 
 **In progress.** The goal is [`Pythagorean.PartitionRegular`](Pythagorean/Basic.lean). The arbitrary-colour theorem has no unconditional proof in this directory yet. The associated manuscript is the [simplified finite-colour draft](../partition-simple.tex).
 
-A [complete build and dependency audit at c322d30b](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52879502665) includes [the concentration estimate and the resulting conditional criterion](Pythagorean/TailCriterion.lean).
+The [complete build and dependency audit at bfebe4ac](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52884877583) checked 2,184 theorem declarations, including generated lemmas. The most advanced combined implication at this checkpoint is [partitionRegular_of_ordinary](Pythagorean/OrdinaryCriterion.lean).
 
 ## How to read the project
 
@@ -98,6 +98,27 @@ The implication [`partitionRegular_of_grid_inputs`](Pythagorean/GridAperiodic.le
 | Packing and mean square bound for large prime factors | [RootLines](Pythagorean/RootLines.lean), [LargePrime](Pythagorean/LargePrime.lean), [LargeFactors](Pythagorean/LargeFactors.lean), [LargeEnergy](Pythagorean/LargeEnergy.lean) |
 
 [TailCriterion](Pythagorean/TailCriterion.lean) proves `Sieve.tail_estimate` and removes that hypothesis. For a character with square-summable discrepancy at primes, the ratio of its two stripped values concentrates at a unit complex number independent of the choice of rectangle. The centering uses the exact residue probabilities and the integer eighth root as the cutoff. See [the compiled module](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52879009673), [the finite error bound](Pythagorean/EnergyTail.lean) and [the inner limit](Pythagorean/GridTail.lean). Run `lake build Pythagorean.TailCriterion` and `lake env lean CheckTail.lean`.
+
+## Commuting operators and remaining hypotheses
+
+[CommutingCriterion](Pythagorean/CommutingCriterion.lean) derives the two field results from scalar classification, principal-unit estimates and additive rigidity. [OrdinaryCriterion](Pythagorean/OrdinaryCriterion.lean) reduces the weighted principal-unit estimates to statements on ordinary triangles. For the argument using minimal primes and two samples, see [the operator notes](operator-route.md).
+
+| Step | Source |
+| --- | --- |
+| Uniform bound over finite sets of minimal primes | [ReturnWindow](Pythagorean/ReturnWindow.lean), [ProjectionBound](Pythagorean/ProjectionBound.lean), [JointImage](Pythagorean/JointImage.lean) |
+| Elimination in each domain and separation of the two cases | [MinimalSupport](Pythagorean/MinimalSupport.lean), [TwoSamples](Pythagorean/TwoSamples.lean), [ResidueChoice](Pythagorean/ResidueChoice.lean), [ResidueCriterion](Pythagorean/ResidueCriterion.lean) |
+| Additive tests and lifting to the original tuple | [LinearTest](Pythagorean/LinearTest.lean), [PerturbedTests](Pythagorean/PerturbedTests.lean), [AdditiveInput](Pythagorean/AdditiveInput.lean), [OrbitFromRow](Pythagorean/OrbitFromRow.lean) |
+| Exchange of high-prime coordinates and bounds on moving atoms | [SparsePrimes](Pythagorean/SparsePrimes.lean), [MovingAtom](Pythagorean/MovingAtom.lean), [DrawExchange](Pythagorean/DrawExchange.lean), [PrimeEscape](Pythagorean/PrimeEscape.lean) |
+
+At this stage one needs a refining ultrafilter, an ordinary sequence of weights and the following mathematical inputs.
+
+- Fixed-grid cancellation for a non-pretentious character.
+- Classification of scalar equations in prime and zero characteristic.
+- The finite-value property for genuine principal units in each characteristic, from positive ordinary density of a module equation.
+- A uniform additive perturbation estimate on ordinary triangles.
+- The joining decomposition and label representation in `RepresentationProblem`.
+
+The proof that a finite-value homomorphism of infinite image cannot satisfy a deterministic relation for the two ratios uses the first compact rotation test, a consequence of the representation input. The definition of the finite-value property permits exceptional primes with summable reciprocals.
 
 An axiom report for a conditional theorem gives no proof of its hypotheses.
 

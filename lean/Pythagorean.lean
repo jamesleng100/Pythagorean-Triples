@@ -323,3 +323,14 @@ import Pythagorean.PrimeEscape
 import Pythagorean.EffectiveModule
 import Pythagorean.EffectiveGenuine
 import Pythagorean.OrdinaryCriterion
+import Pythagorean.SplitPrimes
+import Pythagorean.GaussianRotation
+import Pythagorean.GaussianResidue
+import Pythagorean.RotationVariance
+import Pythagorean.RotationBox
+import Pythagorean.BoxEnergy
+import Pythagorean.TotalEnergy
+import Pythagorean.RotationError
+import Pythagorean.GaussianKatai
+import Pythagorean.RotationDensity
+import Pythagorean.EightLines

@@ -33,30 +33,25 @@ jobs:
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: lean/.lake/build
-          key: lean-linux-v14-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json') }}
-          restore-keys: lean-linux-v13-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json') }}
+          key: lean-linux-v15-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json') }}
+          restore-keys: lean-linux-v14-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json') }}
       - name: Compile the core library
         if: steps.modules.outputs.cache-hit != 'true'
         working-directory: lean
-        run: lake build Pythagorean.TailCriterion Pythagorean.Uniform Pythagorean.Statement Pythagorean.JointImage Pythagorean.EffectiveUnit Pythagorean.PerturbedTests Pythagorean.ScalarRow Pythagorean.OrdinaryPart Pythagorean.NilDifferences
+        run: lake build Pythagorean.CommutingCriterion Pythagorean.Uniform Pythagorean.Statement Pythagorean.EffectiveGenuine Pythagorean.PrimeEscape
       - name: Cache the core library
         if: steps.modules.outputs.cache-hit != 'true'
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: lean/.lake/build
           key: ${{ steps.modules.outputs.cache-primary-key }}
-      - name: Check the conditional implications and their hypotheses
-        working-directory: lean
-        run: |
-          lake build Pythagorean.CommutingCriterion
-          {
-            echo "import Pythagorean.CommutingCriterion"
-            echo "import Pythagorean.Stabilizer"
-            sed '/^import /d' CheckSquare.lean CheckModes.lean CheckFields.lean CheckQuotients.lean CheckRotation.lean CheckSpectral.lean CheckWeights.lean CheckGrid.lean CheckTail.lean CheckOperators.lean
-          } | lake env lean --stdin
       - name: Build the Lean library
         working-directory: lean
         run: lake build
-      - name: Inspect theorem dependencies
+      - name: Check theorem dependencies and inspect conditional hypotheses
         working-directory: lean
-        run: lake env lean Check.lean
+        run: |
+          {
+            cat Check.lean
+            sed '/^import /d' CheckSquare.lean CheckModes.lean CheckFields.lean CheckQuotients.lean CheckRotation.lean CheckSpectral.lean CheckWeights.lean CheckGrid.lean CheckTail.lean CheckOperators.lean CheckOrdinary.lean
+          } | lake env lean --stdin
