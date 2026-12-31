@@ -22,13 +22,13 @@ theorem linear_formula (F : Tuple J →+ Tuple I) (x : Tuple J) (i : I) :
   have he : ∑ j, x j • unitVec j = x := by
     ext k
     simp only [Finset.sum_apply,Pi.smul_apply]
-    simp [unitVec,zsmul_eq_mul]
+    simp [unitVec]
   calc
     F x i = F (∑ j, x j • unitVec j) i := by rw [he]
     _ = _ := by
       rw [map_sum,Finset.sum_apply]
       refine Finset.sum_congr rfl (fun j _ => ?_)
-      rw [map_zsmul,Pi.smul_apply,zsmul_eq_mul]
+      rw [map_zsmul,Pi.smul_apply,zsmul_eq_mul,Int.cast_id]
 
 theorem linear_growth {S : ℕ → X → Prop} {f : X → Tuple J}
     (h : ∀ j, Grows S (fun x => f x j)) (F : Tuple J →+ Tuple I) (i : I) :

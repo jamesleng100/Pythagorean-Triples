@@ -622,3 +622,9 @@ import Pythagorean.PrincipalCriterion
 import Pythagorean.PrincipalTruncate
 import Pythagorean.PrincipalIdeal
 import Pythagorean.PrincipalLayers
+import Pythagorean.PrincipalTree
+import Pythagorean.PrincipalOrbit
+import Pythagorean.PrincipalPairs
+import Pythagorean.PrincipalRows
+import Pythagorean.PrincipalInputs
+import Pythagorean.PrincipalIteration

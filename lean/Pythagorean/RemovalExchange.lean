@@ -45,7 +45,7 @@ theorem freeze_average [Fintype X] [Fintype J] [Fintype Y] [Nonempty Y] (S : Fin
   let h := fun p : (J → Y) × X × (J → Y) => f p.2 * g p.2
   have h₁ : avg h = avg (fun p => f p * g p) := by
     rw [avg_prod]
-    exact avg_const (I := J → Y) _
+    exact avg_const (I := J → Y) (avg fun p => f p * g p)
   have h₂ : avg h = avg (fun c => avg (fun p : X × (J → Y) =>
       f p * g (p.1,mix S p.2 c))) := by
     rw [← avg_equiv (exchange X Y S),avg_prod]

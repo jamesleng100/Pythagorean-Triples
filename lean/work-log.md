@@ -154,3 +154,6 @@ This log separates accepted theorems from attempts and unresolved steps.
 - **06:31–06:35.** [Compiled extension of the projection identity, the lower-coordinate interpretation of sliced tests and the algebraic shift identities](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52916385555). Fixed the pointwise sum lemma, an explicit constant average and a box filter comparison. Began §15. For a fixed sampling bound the finitely many nilpotent increments generate a nilpotent ideal in the given ring, so the full action on the interval can be kept exactly.
 
 
+- **06:35–06:39.** [Compiled the finite principal-unit model, the filtration on the original module, and transfer between box frequency and the original density normalization](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52916893819). Fixed the cast on integer scalar multiplication and supplied the value in the constant average. Drafted the proof that a successful row determines each missing prefix, affineness one level deeper, and the uniform threshold induction on arbitrary heights.
+
+
