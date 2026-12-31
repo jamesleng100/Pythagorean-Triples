@@ -21,7 +21,7 @@ theorem red_eq [NeZero p] (x : ZMod (p^2)) :
   conv_lhs => rw [← ZMod.natCast_zmod_val x,map_natCast]
 
 theorem red_unit [Fact p.Prime] {x : ZMod (p^2)} (h : red p x ≠ 0) : IsUnit x := by
-  rw [red_eq,ZMod.natCast_eq_zero_iff] at h
+  rw [red_eq,Ne,ZMod.natCast_eq_zero_iff] at h
   rw [← ZMod.natCast_zmod_val x,ZMod.isUnit_iff_coprime]
   exact (Fact.out : p.Prime).coprime_pow_of_not_dvd h
 
@@ -34,7 +34,7 @@ theorem same_square [Fact p.Prime] (hp : 2 < p) {x y : ZMod (p^2)}
     (hx : red p x ≠ 0) (h : x^2 = y^2) : x = y ∨ x = -y := by
   have hz : (x+y)*(x-y) = 0 := by rw [← sq_sub_sq,h,sub_self]
   have h₂ : (2:ZMod p) ≠ 0 := by
-    rw [← Nat.cast_two,ZMod.natCast_eq_zero_iff]
+    rw [← Nat.cast_two,Ne,ZMod.natCast_eq_zero_iff]
     exact Nat.not_dvd_of_pos_of_lt (by decide) hp
   by_cases ha : red p (x+y) = 0
   · have hh : red p (x-y) ≠ 0 := by
@@ -52,7 +52,8 @@ theorem reduction_kernel [Fact p.Prime] :
   have hp := (Fact.out : p.Prime).pos
   let b (x : ZMod (p^2)) : Fin p :=
     ⟨x.val / p,(Nat.div_lt_iff_lt_mul hp).mpr (by rw [← sq]; exact x.val_lt)⟩
-  let s := univ.filter fun x : ZMod (p^2) => red p x = 0
+  let s := @Finset.filter _ (fun x : ZMod (p^2) => red p x = 0)
+    (fun _ => Classical.propDecidable _) univ
   have hi : Set.InjOn b (s : Set (ZMod (p^2))) := by
     intro x hx y hy he
     have h₁ : p ∣ x.val := (ZMod.natCast_eq_zero_iff _ _).mp

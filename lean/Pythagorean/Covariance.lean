@@ -40,6 +40,7 @@ theorem square_flag_estimate {a ε : ℝ} {f : I → ℝ}
   rw [avg_add,avg_const] at hw
   linarith [(abs_le.mp hf).2]
 
+omit [Nonempty I] in
 theorem centered_small_bound {J : Type} [DecidableEq J] (s : Finset J) (f : J → I → ℝ)
     (c d : J → ℝ) (B ε : ℝ)
     (hc : ∀ j ∈ s, |c j| ≤ B) (he : 0 ≤ ε)
