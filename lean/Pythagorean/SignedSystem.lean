@@ -25,7 +25,8 @@ def axis (h : UnsignedLine F r Z)
   neg a := by rw [signedLine,signedLine,neg_neg,union_comm]
   finite a := (finite_of_encard_le_coe (h.size _)).union (finite_of_encard_le_coe (h.size _))
   add a b := by
-    rw [signedLine Z (a+b),neg_add]
+    unfold signedLine
+    rw [neg_add]
     exact ((hd a b).mono (hull_mono le_rfl
       (union_subset_union subset_union_left subset_union_left))).union
       ((hd (-a) (-b)).mono (hull_mono le_rfl

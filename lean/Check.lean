@@ -1443,3 +1443,17 @@ run_cmd do
 #print axioms Pythagorean.Faces.Layer.line_sub
 #print axioms Pythagorean.Faces.Layer.uniform_on_ultra
 #print axioms Pythagorean.Faces.Layer.uniform_delay
+#print axioms Pythagorean.Faces.Layer.moving_rank
+#print axioms Pythagorean.Faces.Layer.moving_reversal
+#print axioms Pythagorean.Faces.Layer.obstruction
+#print axioms Pythagorean.Faces.valid_update
+#print axioms Pythagorean.Faces.unsigned_off
+#print axioms Pythagorean.Faces.update_twice
+#print axioms Pythagorean.Faces.Arrangement.sub
+#print axioms Pythagorean.Faces.Arrangement.pairs
+#print axioms Pythagorean.Faces.Arrangement.full
+#print axioms Pythagorean.Faces.Layer.ArrayLaw.sub
+#print axioms Pythagorean.Faces.Layer.ArrayLaw.move
+#print axioms Pythagorean.Faces.Layer.dilate_insert
+#print axioms Pythagorean.Faces.Layer.dilate_comm
+#print axioms Pythagorean.Faces.Layer.dilate_power

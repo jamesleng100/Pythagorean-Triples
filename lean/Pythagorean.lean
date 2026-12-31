@@ -535,3 +535,8 @@ import Pythagorean.UnsignedLine
 import Pythagorean.SignedSystem
 import Pythagorean.LayerLine
 import Pythagorean.UniformLayers
+import Pythagorean.LayerObstruction
+import Pythagorean.ArrayIndices
+import Pythagorean.ArrayPlane
+import Pythagorean.ArrayTransfer
+import Pythagorean.ProductDilation

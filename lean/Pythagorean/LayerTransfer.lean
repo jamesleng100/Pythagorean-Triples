@@ -54,7 +54,7 @@ theorem bounded (h : IsAlgebraic (field P F) x) :
       (sampleMap (stack P Q) (rep x)) := by
     rw [← represent_field,read_rep]
     exact h
-  exact bounded_on_stack F (fun m _ ht => ht m) he
+  exact bounded_on_stack (S := admissible F) F (fun m _ ht => ht m) he
 
 theorem transfer {S : Set (Whole P Q K)} {T : ∀ m, Set (Values (Q m) K)}
     (hs : ∀ y ∈ S, ∀ᶠ m in (P : Filter M), cut y m ∈ T m)
