@@ -32,7 +32,7 @@ theorem mask_grid (g : Grid) (N : ℕ) (z : Lattice) :
       exact ⟨⟨x,congrArg Prod.snd hx⟩,⟨x,congrArg Prod.fst hx⟩⟩
     rintro ⟨⟨y,hy⟩,⟨x,hx⟩⟩
     exact ⟨(x.1,y.2),Prod.ext hx hy⟩
-  rw [he,mask,mask]
+  simp only [he,mask]
   split_ifs <;> simp_all
 
 theorem grid_factor (hN : g.size ≤ N) {z : Lattice}

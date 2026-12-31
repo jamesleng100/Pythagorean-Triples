@@ -47,7 +47,7 @@ theorem chunk_difference {N Q b : ℕ} (r : Cells Q b) (χ : D →* Circle) :
   · rcases lt_trichotomy (tag N b n) r.2.val with ht|ht|ht
     · simp [h,ht,ht.ne,ht.trans (Nat.lt_succ_self _)]
     · simp [h,ht]
-    simp [h,ht.ne',ht.not_ge,ht.not_gt,Nat.not_lt.mpr ht]
+    simp [h,ht.ne',ht.not_gt,Nat.not_lt.mpr ht]
   simp [h]
 
 theorem prefix_small {f : ℕ → ℂ}
@@ -61,7 +61,7 @@ theorem prefix_small {f : ℕ → ℂ}
   intro m hm
   by_cases hmk : k < m
   · have hs := hk m hmk.le
-    rw [Metric.mem_ball,dist_zero_right,norm_div,Complex.norm_natCast] at hs
+    rw [dist_zero_right,norm_div,Complex.norm_natCast] at hs
     exact ((div_lt_iff₀ (by exact_mod_cast (by omega : 0 < m) : (0:ℝ) < m)).mp hs).trans_le
       (mul_le_mul_of_nonneg_left (Nat.cast_le.mpr hm) he.le)
   have hb : ‖partialSum f m‖ ≤ B := single_le_sum (f := fun i => ‖partialSum f i‖)

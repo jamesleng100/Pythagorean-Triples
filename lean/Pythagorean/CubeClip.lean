@@ -33,7 +33,7 @@ theorem pad_clip (hn : 2*N < M) (χ : D →* Circle) (x : ZMod M) :
     have hv := congrArg ZMod.val hx
     rw [ZMod.val_natCast_of_lt (by omega : x.valMinAbs.toNat < M)] at hv
     omega
-  rw [pad,clip,← he]
+  simp only [pad,clip,← he]
   split
   · rename_i h
     have hh := ZMod.valMinAbs_natCast_of_le_half (n := M)
@@ -50,7 +50,7 @@ theorem clip_bound (N : ℕ) (χ : D →* Circle) (t : ℤ) : ‖clip N χ t‖ 
 theorem Axis.clip_eq (u : Axis a) (χ : D →* Circle) (hz : z ∈ Gaussian.box N) :
     clip (2*N) χ (dot a z) =
       (χ (posNat u.d) : ℂ) * clip (u.extent N) χ (dot u.w z) := by
-  rw [clip,clip,Nat.cast_mul,Nat.cast_ofNat,u.restrict hz]
+  simp only [clip,Nat.cast_mul,Nat.cast_ofNat,u.restrict hz]
   split
   · rename_i h
     have ht : positive (dot a z) = posNat u.d * positive (dot u.w z) := by

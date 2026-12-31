@@ -16,6 +16,7 @@ variable {M N : ℕ} [NeZero M]
 
 def back (x : Plane M) : Lattice := (x.1.valMinAbs,x.2.valMinAbs)
 
+omit [NeZero M] in
 theorem reduce_back (x : Plane M) : reduce M (back x) = x := by
   simp only [back,reduce,ZMod.coe_valMinAbs,Prod.mk.eta]
 

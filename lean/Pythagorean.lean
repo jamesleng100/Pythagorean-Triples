@@ -718,3 +718,11 @@ import Pythagorean.SignalLimit
 import Pythagorean.SignalDistance
 import Pythagorean.SignalPrime
 import Pythagorean.SignalEnergy
+import Pythagorean.SignalBessel
+import Pythagorean.SignalTranslation
+import Pythagorean.SignalConstant
+import Pythagorean.SignalGram
+import Pythagorean.SignalCharacter
+import Pythagorean.SignalWindow
+import Pythagorean.SignalSparse
+import Pythagorean.SignalTwist

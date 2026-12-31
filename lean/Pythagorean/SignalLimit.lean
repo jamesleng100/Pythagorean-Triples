@@ -65,7 +65,7 @@ theorem converges (t : ℝ) :
     Tendsto (d.sample t) d.P (𝓝 (d.value t)) := (d.sample_limit t).choose_spec.2
 
 theorem bound (t : ℝ) : ‖d.value t‖ ≤ 1 := by
-  simpa only [Metric.mem_closedBall,dist_zero_right] using (d.sample_limit t).choose_spec.1
+  simpa only [value,Metric.mem_closedBall,dist_zero_right] using (d.sample_limit t).choose_spec.1
 
 end Data
 

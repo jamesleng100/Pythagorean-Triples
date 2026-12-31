@@ -191,3 +191,6 @@ This log separates accepted theorems from attempts and unresolved steps.
 
 - **07:40–07:44.** [The projection and dual directions in the prime plane compiled](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52925215195). Added the import for the Gaussian box, and drafted the prefix and cancellation criteria. Began a version of the scale argument allowing the phases to vary, with a limit only at each fixed good prime.
 
+
+- **07:44–07:49.** [The full cyclic box identity and the signed-axis normalization compiled](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52925705361). Corrected rewriting under conditional expressions and the limit norm projection. Drafted a scalar proof using stability of the two-point Gram kernel under prime shifts. Its exact translation invariance would recover the character by a quotient of limiting means.
+
