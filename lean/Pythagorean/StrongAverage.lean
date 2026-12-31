@@ -36,8 +36,7 @@ theorem strong_limit [CompleteSpace V] [F.NeBot] (h : ScalarLimit u F r) (v : V)
   have hh := (h.cauchy μ).mul_const (‖v‖^2)
   rw [zero_mul] at hh
   refine hh.congr' (Eventually.of_forall fun i => ?_)
-  rw [← hμ,apply_sub]
-  rfl
+  simp only [← hμ,apply_sub,avg]
 
 theorem idempotent_limit (h : ScalarLimit u F r) (v : V) :
     Tendsto (fun i => S.avg (u i) r (S.avg (u i) r v) - S.avg (u i) r v) F (𝓝 0) := by
@@ -46,8 +45,7 @@ theorem idempotent_limit (h : ScalarLimit u F r) (v : V) :
   have hh := (h.idempotent μ).mul_const (‖v‖^2)
   rw [zero_mul] at hh
   refine hh.congr' (Eventually.of_forall fun i => ?_)
-  rw [← hμ,apply_sub,apply_mul]
-  rfl
+  simp only [← hμ,apply_sub,apply_mul,avg]
 
 theorem fixed_limit (h : ScalarLimit u F r) {v g : V}
     (hg : Tendsto (fun i => S.avg (u i) r v) F (𝓝 g)) : S.Fixed u F r g := by

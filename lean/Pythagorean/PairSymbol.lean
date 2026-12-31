@@ -54,6 +54,7 @@ theorem ScalarLimit.cauchy (h : ScalarLimit u F r) (μ : ProbabilityMeasure Ω) 
     (fun ω => by
       rw [symbol_sub]
       exact difference_estimate _ _ _)
+  simp only [Pi.add_apply] at h₀
   rw [integral_add ((hb t.1).const_mul 2) ((hb t.2).const_mul 2),
     integral_const_mul,integral_const_mul] at h₀
   exact h₀
@@ -67,6 +68,7 @@ theorem ScalarLimit.idempotent (h : ScalarLimit u F r) (μ : ProbabilityMeasure 
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hh
     (fun _ => integral_nonneg fun _ => sq_nonneg _) ?_
   intro i
+  dsimp only
   rw [← integral_const_mul]
   refine integral_mono (integrable_symbol μ _) ((hi i).const_mul 4) fun ω => ?_
   rw [symbol_sub,symbol_mul]

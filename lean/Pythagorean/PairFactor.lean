@@ -48,7 +48,7 @@ theorem FixedEvent.union (ha : FixedEvent S u F r A) (hb : FixedEvent S u F r B)
     FixedEvent S u F r (A ∪ B) := by
   simpa only [compl_inter,compl_compl] using (ha.compl.inter hb.compl).compl
 
-omit [IsFiniteMeasure μ] in
+omit m [IsFiniteMeasure μ] in
 theorem indicator_bounds (A : Set X) (x : X) :
     A.indicator (fun _ => (1:ℝ)) x ∈ Icc (0:ℝ) 1 := by
   by_cases h : x ∈ A <;> simp [h]

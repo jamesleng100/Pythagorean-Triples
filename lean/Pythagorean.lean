@@ -227,3 +227,9 @@ import Pythagorean.PrimeProfile
 import Pythagorean.FiniteCircle
 import Pythagorean.FiniteUniform
 import Pythagorean.TorsionSpectrum
+import Pythagorean.Successive
+import Pythagorean.TailEnvelope
+import Pythagorean.ReverseFatou
+import Pythagorean.Pointwise
+import Pythagorean.SpectralCriterion
+import Pythagorean.Empirical
