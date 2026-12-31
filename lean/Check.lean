@@ -440,3 +440,15 @@ run_cmd do
 #print axioms Pythagorean.Weights.closed_probability
 #print axioms Pythagorean.CompactTest.invariant
 #print axioms Pythagorean.CompactTest.closed
+#print axioms Pythagorean.CompactTest.overlap
+#print axioms Pythagorean.Labels.homogenize
+#print axioms Pythagorean.Labels.power_bound
+#print axioms Pythagorean.CompactCharacters.separate
+#print axioms Pythagorean.CompactCharacters.separate_list
+#print axioms Pythagorean.CompactTest.hom_atom
+#print axioms Pythagorean.Overlap.injection
+#print axioms Pythagorean.CompactCharacters.wrap_eq
+#print axioms Pythagorean.CompactCharacters.scale_injective
+#print axioms Pythagorean.CompactCharacters.real_character
+#print axioms Pythagorean.Labels.scaled_powers
+#print axioms Pythagorean.Labels.separated_real

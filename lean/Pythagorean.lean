@@ -185,3 +185,9 @@ import Pythagorean.RotationFinite
 import Pythagorean.CompactTest
 import Pythagorean.ShapeDistribution
 import Pythagorean.InvariantDistribution
+import Pythagorean.Packing
+import Pythagorean.Homogenize
+import Pythagorean.SeparateCharacters
+import Pythagorean.HomAtom
+import Pythagorean.WrapBound
+import Pythagorean.SeparatedReal

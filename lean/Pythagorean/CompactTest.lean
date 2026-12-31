@@ -25,7 +25,7 @@ theorem RotationTest.first (h : RotationTest u P) : CompactTest u P legOne := by
 
 theorem RotationTest.ratio (h : RotationTest u P) : CompactTest u P legRatio := by
   intro G _ _ _ _ _ η f hf q
-  have ht := h η (fun p => f (p.1 / p.2)) (hf.comp (continuous_fst.div continuous_snd)) q
+  have ht := h η (fun p => f (p.1 / p.2)) (hf.comp (show Continuous (fun p : G × G => p.1 / p.2) by fun_prop)) q
   have he (p) : η (legOne p) / η (legTwo p) = η (legRatio p) := by
     rw [← map_div,legOne_div_legTwo]; rfl
   simpa only [mul_div_assoc,he] using ht

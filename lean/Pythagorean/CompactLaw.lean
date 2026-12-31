@@ -18,6 +18,7 @@ variable {X ι : Type} [MeasurableSpace X] {μ : Measure X} [IsProbabilityMeasur
 def translateFirst (S : Action μ) (q : D) : Three X → Three X :=
   Prod.map (S.T q) id
 
+omit [IsProbabilityMeasure μ] in
 theorem Joining.translate_first (h : J.law = μ.prod J.opposite) (S : Action μ) (q : D) :
     MeasurePreserving (translateFirst S q) J.law J.law := by
   have hm : Measurable (translateFirst S q) :=
@@ -40,7 +41,7 @@ theorem Weights.integral_sample (w : Weights) (S : Action μ)
       Measure.isProbabilityMeasure_map (S.sample_measurable p).aemeasurable
     exact BoundedContinuousFunction.integrable _ G
   have hh := w.setIntegral S MeasurableSet.univ hi
-  simpa only [setIntegral_univ,preimage_univ,hf,integral_const,probReal_univ,one_smul] using hh
+  simpa only [setIntegral_univ,preimage_univ,Measure.restrict_univ,hf,integral_const,probReal_univ,one_smul] using hh
 
 theorem Joining.integral_limit
     (h : Tendsto (fun i => ((u i).joining S).probLaw) P (𝓝 J.probLaw))

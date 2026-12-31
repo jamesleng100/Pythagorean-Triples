@@ -41,9 +41,8 @@ theorem RepresentationProblem.rotation (h : RepresentationProblem w u P) :
   have hw : WeightedLimit S u P J :=
     fun _ _ _ ha hb hc => Joining.tendsto_boxes hJ ha hb hc
   let g := fun t : Three G => f (t.1 / t.2.2,t.2.1 / t.2.2)
-  have hg : Continuous g := hf.comp ((continuous_fst.div
-    (continuous_snd.comp continuous_snd)).prodMk
-    ((continuous_fst.comp continuous_snd).div (continuous_snd.comp continuous_snd)))
+  have hg : Continuous g := hf.comp (show Continuous
+    (fun t : Three G => (t.1 / t.2.2,t.2.1 / t.2.2)) by fun_prop)
   refine Joining.translate_limit hJ (hw.compact_product hca ho) q (hc q) hg
     (f := fun p => f (η (legOne p),η (legTwo p)))
     (f' := fun p => f (η q * η (legOne p),η (legTwo p))) ?_ ?_
