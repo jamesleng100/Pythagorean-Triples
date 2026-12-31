@@ -202,3 +202,8 @@ import Pythagorean.IndependentCharacters
 import Pythagorean.CollisionLimit
 import Pythagorean.RigidityDiffuse
 import Pythagorean.RotationCriterion
+import Pythagorean.Spectrum
+import Pythagorean.GroupBoxes
+import Pythagorean.OverlapCount
+import Pythagorean.PositiveDefinite
+import Pythagorean.KernelFourier

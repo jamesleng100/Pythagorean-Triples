@@ -34,7 +34,9 @@ theorem collision_energy (x : Fin n → G) :
   apply sum_congr rfl
   intro i _
   rw [sum_comm]
-  exact sum_congr rfl fun j _ => (hh _ _).symm
+  refine sum_congr rfl fun j _ => ?_
+  rw [hh]
+  simp [sameValue,eq_comm]
 
 theorem collision_lower [Nonempty G] (x : Fin n → G) :
     (n:ℝ)^2 / Fintype.card G ≤ collisions x := by
@@ -54,13 +56,13 @@ theorem collision_lower [Nonempty G] (x : Fin n → G) :
         sum_congr rfl fun _ _ => by ring
       _ = _ := by
         rw [sum_add_distrib,sum_sub_distrib,← mul_sum,← mul_sum,sum_const,card_univ,nsmul_eq_mul]
-        rfl
   rw [hs] at h₁
   rw [collision_energy,div_le_iff₀ hk]
   change (n:ℝ)^2 ≤ (∑ b, (a b)^2)*k
   apply le_of_mul_le_mul_left _ hk
   linarith
 
+omit [Fintype G] in
 theorem collision_hit (x : Fin n → G) (a : G) (h : ∀ i, x i = a) :
     collisions x = (n:ℝ)^2 := by
   simp [collisions,h,sameValue,sq]

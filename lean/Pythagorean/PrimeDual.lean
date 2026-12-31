@@ -12,13 +12,9 @@ namespace Pythagorean.Recovery
 
 variable {G H : Type} [CommGroup G] [CommGroup H]
 
-theorem dual_uncountable [Infinite G] {p : ℕ} (hp : p.Prime) (h : ∀ x : G, x^p = 1) :
+theorem module_dual [Infinite G] {p : ℕ} [Fact p.Prime] [Module (ZMod p) (Additive G)] :
     Uncountable (G →* Cyclic p) := by
   classical
-  have : Fact p.Prime := ⟨hp⟩
-  let _ : Module (ZMod p) (Additive G) :=
-    AddCommGroup.zmodModule (fun x : Additive G =>
-      show p • x = 0 from congrArg Additive.ofMul (h x.toMul))
   let I := Module.Free.ChooseBasisIndex (ZMod p) (Additive G)
   let b : Module.Basis I (ZMod p) (Additive G) := Module.Free.chooseBasis _ _
   have : Infinite I := by
@@ -49,6 +45,14 @@ theorem dual_uncountable [Infinite G] {p : ℕ} (hp : p.Prime) (h : ∀ x : G, x
       congrArg Multiplicative.toAdd (DFunLike.congr_fun he (b i).toMul)
     rwa [b.constr_basis,b.constr_basis] at hh
   exact hi.uncountable
+
+theorem dual_uncountable [Infinite G] {p : ℕ} (hp : p.Prime) (h : ∀ x : G, x^p = 1) :
+    Uncountable (G →* Cyclic p) := by
+  have : Fact p.Prime := ⟨hp⟩
+  let _ : Module (ZMod p) (Additive G) :=
+    AddCommGroup.zmodModule (fun x : Additive G =>
+      show p • x = 0 from congrArg Additive.ofMul (h x.toMul))
+  exact module_dual
 
 theorem dual_pull {p : ℕ} (η : G →* H) (h : Function.Surjective η)
     (hu : Uncountable (H →* Cyclic p)) : Uncountable (G →* Cyclic p) := by

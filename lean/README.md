@@ -41,6 +41,16 @@ The internal statement quantifies over every `r : ℕ` and every colouring `ℕ 
 | From commuting operators to actions over fields | [Intertwiner](Pythagorean/Intertwiner.lean), [PairModule](Pythagorean/PairModule.lean), [OperatorRestriction](Pythagorean/OperatorRestriction.lean), [OperatorLift](Pythagorean/OperatorLift.lean) |
 | The resulting conditional theorem | [FieldCriterion](Pythagorean/FieldCriterion.lean) |
 
+| Projective actions and compact tests | Source |
+| --- | --- |
+| Disjoint recovery pairs, random sampling and small rank | [Matching](Pythagorean/Matching.lean), [SmallSample](Pythagorean/SmallSample.lean), [LocalRank](Pythagorean/LocalRank.lean) |
+| Lower rank and the projective exclusion argument | [LargeRank](Pythagorean/LargeRank.lean), [DimensionComparison](Pythagorean/DimensionComparison.lean), [ProjectiveExclusion](Pythagorean/ProjectiveExclusion.lean) |
+| The scalar quotient and extension to an infinite field | [ProjectiveQuotient](Pythagorean/ProjectiveQuotient.lean), [ScalarExtension](Pythagorean/ScalarExtension.lean), [ModelFinite](Pythagorean/ModelFinite.lean) |
+| A simple quotient detecting a nontrivial commutator | [SimpleImage](Pythagorean/SimpleImage.lean), [SchurScalars](Pythagorean/SchurScalars.lean), [DifferenceSum](Pythagorean/DifferenceSum.lean), [ImageCorrection](Pythagorean/ImageCorrection.lean) |
+| The corrections and the partition implication | [LinearPatch](Pythagorean/LinearPatch.lean), [ProjectiveCases](Pythagorean/ProjectiveCases.lean), [QuotientCriterion](Pythagorean/QuotientCriterion.lean) |
+| Compact rotations and the first-ratio translation test | [CompactApproach](Pythagorean/CompactApproach.lean), [CompactJoining](Pythagorean/CompactJoining.lean), [RotationTest](Pythagorean/RotationTest.lean), [RotationFinite](Pythagorean/RotationFinite.lean) |
+| Uniform overlap in compact images and integer coordinates | [Packing](Pythagorean/Packing.lean), [HomAtom](Pythagorean/HomAtom.lean), [Homogenize](Pythagorean/Homogenize.lean), [BoundedOnEvent](Pythagorean/BoundedOnEvent.lean) |
+
 ## What is left to prove
 
 In [Inverse.lean](Pythagorean/Inverse.lean) the theorem `partitionRegular_of_squares` reduces the problem to finding one choice of weights and ultrafilter with the following properties.
@@ -59,6 +69,8 @@ The further implication `partitionRegular_of_representation` keeps the first two
 The representation uses the actual graphs at the ratios `legOne` and `legTwo`. These are respectively the even leg and the difference of squares divided by the hypotenuse. In this slot ordering the middle label belongs to the difference of squares.
 
 The implication `partitionRegular_of_fields` reduces the kernel input further. It needs [an atom estimate](Pythagorean/Atoms.lean), [two projective corrections](Pythagorean/ProjectiveProblem.lean) and [two commuting field results](Pythagorean/FieldProblem.lean). The weights and representation hypotheses remain. From the Lean directory run `lake build Pythagorean.FieldCriterion` and `lake env lean CheckFields.lean` to inspect this statement.
+
+The implication `partitionRegular_of_quotients` proves the two projective corrections using conditional uniformity on every finite group quotient and diffuseness at the three ratios in infinite bounded-exponent quotients. The proof works over both prime fields and the rationals. Run `lake build Pythagorean.QuotientCriterion` and `lake env lean CheckQuotients.lean` to inspect these hypotheses. The compact rotation test derives conditional uniformity from the representation input.
 
 An axiom report for a conditional theorem gives no proof of its hypotheses.
 

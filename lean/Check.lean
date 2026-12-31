@@ -476,3 +476,14 @@ run_cmd do
 #print axioms Pythagorean.Recovery.RigidSecond.diffuse
 #print axioms Pythagorean.CompactTest.infinite_quotient
 #print axioms Pythagorean.partitionRegular_of_rigidity
+#print axioms Pythagorean.Spectrum.separate
+#print axioms Pythagorean.Spectrum.orthogonal
+#print axioms Pythagorean.Spectrum.box_growth
+#print axioms Pythagorean.Spectrum.small_expansion
+#print axioms Pythagorean.Spectrum.overlap_count
+#print axioms Pythagorean.Spectrum.overlap_approx
+#print axioms Pythagorean.Spectrum.Definite.corr_bound
+#print axioms Pythagorean.Spectrum.Definite.kernel_nonneg
+#print axioms Pythagorean.Spectrum.Definite.kernel_real
+#print axioms Pythagorean.Spectrum.Definite.coefficient_formula
+#print axioms Pythagorean.Spectrum.Definite.positive_density
