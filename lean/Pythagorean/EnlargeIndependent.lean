@@ -49,6 +49,7 @@ theorem enlarge_disjoint [IsAlgClosed A] (hd : B.LinearDisjoint H)
   intro n x hx hi
   exact (independent_over_hull hd hk ha hx hi).algebraicClosure
 
+set_option maxHeartbeats 1200000 in
 theorem stable_coeffs [IsAlgClosed A] (hd : B.LinearDisjoint H)
     (hk : ∀ a : k, algebraMap k E a ∈ A) (ha : A ≤ B.toSubfield)
     {x : E} (hx : x ∈ constants (hull A (H : Set E))) :
@@ -61,10 +62,13 @@ theorem stable_coeffs [IsAlgClosed A] (hd : B.LinearDisjoint H)
   rw [he]
   have hi : IsIntegral (hull L (B : Set E)) x :=
     (algebraic_mono base_le_hull (mem_constants.mp hx)).isIntegral
-  exact minCoeffs_stable base_le_hull
-    (minpoly_descent (k := ↥A) (L := L) (enlarge_disjoint hd hk ha).symm
-      (fun a : A => base_le_hull a.property)
-      le_constants hx hi)
+  have hq : A ≤ constants L := base_le_hull.trans le_constants
+  have hr : (Subfield.extendScalars hq).LinearDisjoint (Subfield.extendScalars ha) :=
+    (enlarge_disjoint hd hk ha).symm
+  have hc : L ≤ (Subfield.extendScalars hq).toSubfield := le_constants
+  have hs := minpoly_descent (k := ↥A) (L := L) (A := Subfield.extendScalars hq)
+    (H := Subfield.extendScalars ha) hr (fun a : A => base_le_hull a.property) hc hx hi
+  exact minCoeffs_stable base_le_hull hs
 
 end Pythagorean.Faces
 

@@ -499,3 +499,9 @@ import Pythagorean.IndexIndependence
 import Pythagorean.GenericDirection
 import Pythagorean.GenericPlane
 import Pythagorean.SeparableJoin
+import Pythagorean.AxisClosure
+import Pythagorean.AxisSystem
+import Pythagorean.ChooseDirection
+import Pythagorean.ReverseDirection
+import Pythagorean.AdditionDirection
+import Pythagorean.DirectionMultiples

@@ -47,7 +47,7 @@ theorem constant_trans (h : A ≤ constants B) : constants A ≤ constants B := 
   have ht : x ∈ acl B ∅ := acl_of_algebraic_entries (mem_constants.mp hx)
     fun _ hy => in_acl_of_algebraic (mem_constants.mp (h hy))
   apply mem_constants.mpr
-  simpa only [he] using mem_acl.mp ht
+  exact algebraic_mono he.le (mem_acl.mp ht)
 
 theorem constants_idem (A : Subfield E) : constants (constants A) = constants A :=
   le_antisymm (constant_trans le_rfl) le_constants
