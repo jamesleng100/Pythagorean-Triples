@@ -505,3 +505,9 @@ import Pythagorean.ChooseDirection
 import Pythagorean.ReverseDirection
 import Pythagorean.AdditionDirection
 import Pythagorean.DirectionMultiples
+import Pythagorean.AmbientDifferential
+import Pythagorean.DifferentialKernel
+import Pythagorean.LinearDifferential
+import Pythagorean.QuotientRule
+import Pythagorean.JoinDifferential
+import Pythagorean.ExtendSeparable

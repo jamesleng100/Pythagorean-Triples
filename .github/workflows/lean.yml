@@ -33,12 +33,12 @@ jobs:
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: lean/.lake/build
-          key: lean-linux-v22-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json') }}
-          restore-keys: lean-linux-v21-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json') }}
+          key: lean-linux-v23-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json') }}
+          restore-keys: lean-linux-v22-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json') }}
       - name: Compile the core library
         if: steps.modules.outputs.cache-hit != 'true'
         working-directory: lean
-        run: lake build Pythagorean.FacesCriterion Pythagorean.Uniform Pythagorean.Statement Pythagorean.MovingSubgroups Pythagorean.FreeGrid Pythagorean.DegreeCompactness Pythagorean.SignSpan Pythagorean.FlagIndependence Pythagorean.PositiveWidth Pythagorean.FractionRigidity Pythagorean.PureTower Pythagorean.ClosedSamples
+        run: lake build Pythagorean.FacesCriterion Pythagorean.Uniform Pythagorean.Statement Pythagorean.MovingSubgroups Pythagorean.FreeGrid Pythagorean.DegreeCompactness Pythagorean.SignSpan Pythagorean.FlagIndependence Pythagorean.PositiveWidth Pythagorean.LeastDirection Pythagorean.AxisClosure Pythagorean.GenericDirection Pythagorean.ClosedSamples
       - name: Cache the core library
         if: steps.modules.outputs.cache-hit != 'true'
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830

@@ -51,7 +51,8 @@ theorem Lin2.minors (h : Lin2 a b) :
   have he : b j • a + (-a j) • b = 0 := by
     funext i
     simp only [Pi.add_apply,Pi.smul_apply,Pi.zero_apply,smul_eq_mul]
-    fin_cases i <;> fin_cases j <;> norm_num at h₀ h₁ h₂ ⊢ <;>
+    have he (t : Fin 3) : t = 0 ∨ t = 1 ∨ t = 2 := by omega
+    rcases he i with rfl|rfl|rfl <;> rcases he j with rfl|rfl|rfl <;>
       first | ring1 | linear_combination h₀ | linear_combination -h₀ |
         linear_combination h₁ | linear_combination -h₁ |
         linear_combination h₂ | linear_combination -h₂
