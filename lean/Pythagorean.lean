@@ -462,3 +462,11 @@ import Pythagorean.FlagTranslation
 import Pythagorean.SignSpan
 import Pythagorean.FourFlags
 import Pythagorean.FlagSpan
+import Pythagorean.FlagIndependence
+import Pythagorean.SpecializeIdeal
+import Pythagorean.NormalCoordinates
+import Pythagorean.EvaluationSquare
+import Pythagorean.SpecializeRelation
+import Pythagorean.IndependentFields
+import Pythagorean.RankDescent
+import Pythagorean.IndependentClosures

@@ -38,7 +38,7 @@ theorem merge_preserves (i : Fin d) (t : ℕ → Tuple Unit) :
   funext u
   apply congrArg (atInteger η)
   simp only [unpack,Fintype.sum_option,merge,sum_sub_distrib,sum_ite_eq',Finset.mem_univ,if_true]
-  <;> abel
+  abel
 
 omit [Field K] in
 theorem merge_omits (i : Fin d) (t : ℕ → Tuple Unit) {j : Fin d}
