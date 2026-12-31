@@ -37,7 +37,7 @@ theorem Row.limit_rule (h : Row f E a b c) (ha : a ≠ 0)
   have hp := norm_pos_iff.mpr (mul_ne_zero ha hd)
   have he := mul_pos hp (Real.exp_pos (-C))
   obtain ⟨i,hi⟩ := (hl.eventually (Metric.ball_mem_nhds _ he)).exists
-  rw [Metric.mem_ball,dist_zero_right,norm_mul] at hi
+  rw [dist_zero_right,norm_mul] at hi
   have hx' : Real.exp (-C) ≤ ‖lhs f (y i)‖ :=
     (Real.exp_le_iff_le_log (norm_pos_iff.mpr (f _).ne_zero)).mpr
       (abs_le.mp (hc _ (hy i)).1).1

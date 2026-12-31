@@ -29,15 +29,15 @@ theorem complex_place (F : Type) [Field F] [Algebra ℚ F] [Countable F] :
     hs.1.aevalEquiv.symm.toAlgHom
   have hi : Function.Injective φ := (algebraicIndependent_iff_injective_aeval.mp hw).comp
     hs.1.aevalEquiv.symm.injective
-  letI : Algebra A ℂ := φ.toRingHom.toAlgebra
-  letI : Module.IsTorsionFree A ℂ := Module.isTorsionFree_iff_algebraMap_injective.mpr hi
-  letI : Algebra.IsAlgebraic A F := hs.isAlgebraic
+  let : Algebra A ℂ := φ.toRingHom.toAlgebra
+  let : Module.IsTorsionFree A ℂ := Module.isTorsionFree_iff_algebraMap_injective.mpr hi
+  let : Algebra.IsAlgebraic A F := hs.isAlgebraic
   exact ⟨(IsAlgClosed.lift (R := A) (S := F) (M := ℂ)).toRingHom⟩
 
 theorem countable_algebra {S : Type} [CommRing S] [Algebra ℚ S] {s : Set S}
     (h : s.Countable) : Countable (Algebra.adjoin ℚ s) := by
-  letI : Countable s := h.to_subtype
-  haveI : Countable (MvPolynomial s ℚ) :=
+  let : Countable s := h.to_subtype
+  have : Countable (MvPolynomial s ℚ) :=
     mk_le_aleph0_iff.mp (MvPolynomial.cardinalMk_le_max.trans
       (sup_le (sup_le mk_le_aleph0 mk_le_aleph0) le_rfl))
   rw [Algebra.adjoin_eq_range]
@@ -47,8 +47,8 @@ theorem domain_place (S : Type) [CommRing S] [IsDomain S] [Algebra ℚ S] [Count
     ∃ φ : S →+* ℂ, Function.Injective φ := by
   let F := FractionRing S
   let ψ := algebraMap S F
-  letI : Algebra ℚ F := (ψ.comp (algebraMap ℚ S)).toAlgebra
-  haveI : Countable F := by
+  let : Algebra ℚ F := (ψ.comp (algebraMap ℚ S)).toAlgebra
+  have : Countable F := by
     let d : S × S → F := fun p => ψ p.1 / ψ p.2
     apply Function.Surjective.countable (f := d)
     intro x

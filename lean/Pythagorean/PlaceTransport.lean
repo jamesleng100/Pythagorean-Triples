@@ -43,16 +43,15 @@ theorem place_deform (φ : S →+* R) :
     deform (place φ ∘ f) square = place φ ∘ deform f square := by
   have hh : φ.comp (algebraMap ℚ S) = algebraMap ℚ R := Subsingleton.elim _ _
   have hm (q : D) : place φ (scalar S square q) = scalar R square q :=
-    Units.ext (DFunLike.congr_fun hh (square q))
+    Units.ext (DFunLike.congr_fun hh ((square q):ℚ))
   funext q
-  rw [Function.comp_apply,deform,map_div,hm]
-  rfl
+  simp only [Function.comp_apply,deform,map_div,hm]
 
 theorem classify_iff (hi : Function.Injective φ) :
     Classified (place φ ∘ f) ↔ Classified f := by
   have h (g : D → Sˣ) : (range (place φ ∘ g)).Finite ↔ (range g).Finite := by
     rw [range_comp]
-    exact (place_injective hi).injOn.finite_image_iff
+    exact Set.finite_image_iff (place_injective hi).injOn
   rw [Classified,Classified,place_deform,h,h]
 
 end Pythagorean.Commuting

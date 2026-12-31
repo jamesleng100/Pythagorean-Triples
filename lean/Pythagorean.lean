@@ -354,3 +354,8 @@ import Pythagorean.ScalarEscape
 import Pythagorean.ComplexPlace
 import Pythagorean.PlaceTransport
 import Pythagorean.CountableData
+import Pythagorean.LocalCells
+import Pythagorean.LocalWalk
+import Pythagorean.LocalSlope
+import Pythagorean.LocalContinuity
+import Pythagorean.TorusPolynomial
