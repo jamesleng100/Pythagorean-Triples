@@ -168,3 +168,13 @@ import Pythagorean.DifferenceSum
 import Pythagorean.FiniteTests
 import Pythagorean.Forbid
 import Pythagorean.CentralTransfer
+import Pythagorean.ForbiddenImage
+import Pythagorean.ActionModule
+import Pythagorean.ImageCorrection
+import Pythagorean.LinearPatch
+import Pythagorean.TamePower
+import Pythagorean.ChangeModule
+import Pythagorean.ProjectiveCases
+import Pythagorean.QuotientCriterion
+import Pythagorean.CompactApproach
+import Pythagorean.CompactJoining
