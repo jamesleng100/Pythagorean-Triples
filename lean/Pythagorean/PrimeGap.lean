@@ -12,6 +12,7 @@ noncomputable section
 namespace Pythagorean.PrimeScale
 
 open Real Finset Concentration
+open scoped Classical
 
 theorem disjoint_blocks (B : Set ℕ) {i j : ℕ} (h : i < j) :
     Disjoint (missing B i) (missing B j) := by

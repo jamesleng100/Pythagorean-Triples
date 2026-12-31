@@ -416,3 +416,9 @@ import Pythagorean.IntervalMean
 import Pythagorean.DivisibilityMean
 import Pythagorean.ScaleLaw
 import Pythagorean.ScaleDistance
+import Pythagorean.LabelEnergy
+import Pythagorean.ScalePrime
+import Pythagorean.ScaleBessel
+import Pythagorean.ScaleMesh
+import Pythagorean.ScaleIterate
+import Pythagorean.ScaleSupport

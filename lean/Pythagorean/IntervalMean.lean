@@ -55,7 +55,7 @@ theorem mean_multiple (hx : 0 < X) {p : ℕ} (hp : 0 < p) (f : ℕ → ℝ) :
     ext m
     simp only [interval,mem_filter,mem_Icc,mem_image]
     constructor
-    · rintro ⟨⟨hm,ht⟩,⟨n,rfl⟩⟩⟩
+    · rintro ⟨⟨hm,ht⟩,⟨n,rfl⟩⟩
       refine ⟨n,⟨Nat.pos_of_ne_zero (fun hn => by simp [hn] at hm),?_⟩,rfl⟩
       rw [Nat.le_floor_iff (by positivity),le_div_iff₀' hp']
       exact_mod_cast (Nat.le_floor_iff hx.le).mp ht

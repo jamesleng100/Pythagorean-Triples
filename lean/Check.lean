@@ -1105,3 +1105,17 @@ run_cmd do
 #print axioms Pythagorean.PrimeScale.Data.compare
 #print axioms Pythagorean.PrimeScale.Data.distance
 #print axioms Pythagorean.PrimeScale.Data.continuous_atom
+#print axioms Pythagorean.PrimeScale.label_energy
+#print axioms Pythagorean.PrimeScale.energy_mean
+#print axioms Pythagorean.PrimeScale.Data.tilt
+#print axioms Pythagorean.PrimeScale.Data.deviation_limit
+#print axioms Pythagorean.PrimeScale.Data.cross_limit
+#print axioms Pythagorean.PrimeScale.Data.scale_bessel
+#print axioms Pythagorean.PrimeScale.Data.sparse_deviation
+#print axioms Pythagorean.PrimeScale.Data.sparse_mesh
+#print axioms Pythagorean.PrimeScale.Data.translate
+#print axioms Pythagorean.PrimeScale.Data.iterate
+#print axioms Pythagorean.PrimeScale.Data.approximate
+#print axioms Pythagorean.PrimeScale.Data.atom_congr
+#print axioms Pythagorean.PrimeScale.Data.heavy_bound
+#print axioms Pythagorean.PrimeScale.Data.cover_masses
