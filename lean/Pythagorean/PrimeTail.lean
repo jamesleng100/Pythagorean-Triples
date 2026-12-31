@@ -53,8 +53,15 @@ theorem cost_small {θ : ℕ → ℝ} (h : Summable (fun p : Nat.Primes => cost 
 def band (a b : ℕ) := primes b \ primes a
 
 theorem band_member {p a b : ℕ} : p ∈ band a b ↔ Nat.Prime p ∧ a < p ∧ p ≤ b := by
-  simp only [band,mem_sdiff,primes,mem_filter,mem_range]
-  omega
+  rw [band,Finset.mem_sdiff]
+  have h (n : ℕ) : p ∈ primes n ↔ Nat.Prime p ∧ p ≤ n := by
+    rw [primes,Finset.mem_filter,Finset.mem_range,Nat.lt_succ_iff,and_comm]
+  rw [h,h]
+  constructor
+  · rintro ⟨⟨hp,hb⟩,ha⟩
+    exact ⟨hp,lt_of_not_ge fun he => ha ⟨hp,he⟩,hb⟩
+  · rintro ⟨hp,ha,hb⟩
+    exact ⟨⟨hp,hb⟩,fun hh => ha.not_ge hh.2⟩
 
 theorem band_size (a b : ℕ) : (band a b).card ≤ b := by
   have hh : band a b ⊆ Finset.Icc 1 b := by

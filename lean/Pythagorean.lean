@@ -274,3 +274,6 @@ import Pythagorean.LargeFactors
 import Pythagorean.LargeEnergy
 import Pythagorean.PhaseLog
 import Pythagorean.ChordError
+import Pythagorean.EnergyTail
+import Pythagorean.GridTail
+import Pythagorean.TailCriterion

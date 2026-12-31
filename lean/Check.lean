@@ -707,3 +707,14 @@ run_cmd do
 #print axioms Pythagorean.Concentration.amount_split
 #print axioms Pythagorean.Concentration.Form.chord_error
 #print axioms Pythagorean.Concentration.Form.center_eq
+#print axioms Pythagorean.Concentration.Form.fluctuation_bound
+#print axioms Pythagorean.Concentration.Form.repeats_bound
+#print axioms Pythagorean.Concentration.Form.error_bound
+#print axioms Pythagorean.Concentration.big_tendsto
+#print axioms Pythagorean.Concentration.edge_big
+#print axioms Pythagorean.Concentration.error_small
+#print axioms Pythagorean.Concentration.ratio_chord
+#print axioms Pythagorean.Concentration.mixture_mean
+#print axioms Pythagorean.Concentration.mixture_error
+#print axioms Pythagorean.Sieve.tail_estimate
+#print axioms Pythagorean.partitionRegular_of_grid_cancellation
