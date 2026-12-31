@@ -18,11 +18,11 @@ def corr (a : Lattice) (s : Finset I) (v : I → Lattice) (N : ℕ)
     (χ : D →* Circle) (f : I → ℤ → ℂ) :=
   ∑ z ∈ Gaussian.box N, clip (2*N) χ (dot a z) * ∏ i ∈ s, f i (dot (v i) z)
 
-theorem Axis.transfer (u : Axis a) (h : budget u.w s v * (N+1) < M)
+theorem Axis.transfer_eq (u : Axis a) (h : budget u.w s v * (N+1) < M)
     (χ : D →* Circle) (f : I → ℤ → ℂ) :
-    ‖corr a s v N χ f‖ =
-    ‖∑ x : Plane M, pad (u.extent N) M χ (project M u.w x) *
-      (u.fence N x * liftForms M s v f x)‖ := by
+    corr a s v N χ f = (χ (posNat u.d):ℂ) *
+    ∑ x : Plane M, pad (u.extent N) M χ (project M u.w x) *
+      (u.fence N x * liftForms M s v f x) := by
   obtain ⟨_,hw,hn⟩ := budget_bounds h
   let G : Plane M → ℂ := fun x =>
     pad (u.extent N) M χ (project M u.w x) * (u.fence N x * liftForms M s v f x)
@@ -38,7 +38,14 @@ theorem Axis.transfer (u : Axis a) (h : budget u.w s v * (N+1) < M)
     dsimp only [G]
     rw [u.clip_eq χ hz,pad_clip hx,project_back u.w hw hz,
       u.fence_on (by omega : 2*N < M) hz,lift_values h f hz,one_mul,mul_assoc]
-  rw [he,norm_mul,Circle.norm_coe,one_mul]
+  exact he
+
+theorem Axis.transfer (u : Axis a) (h : budget u.w s v * (N+1) < M)
+    (χ : D →* Circle) (f : I → ℤ → ℂ) :
+    ‖corr a s v N χ f‖ =
+    ‖∑ x : Plane M, pad (u.extent N) M χ (project M u.w x) *
+      (u.fence N x * liftForms M s v f x)‖ := by
+  rw [u.transfer_eq h,norm_mul,Circle.norm_coe,one_mul]
 
 theorem plane_norm (g : Plane M → ℂ) :
     ‖cmean g‖ = ‖∑ x, g x‖ / (M:ℝ)^2 := by

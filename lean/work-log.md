@@ -203,3 +203,6 @@ This log separates accepted theorems from attempts and unresolved steps.
 
 - **07:57–08:01.** [The two-point Gram identity, complex prime bound, and representation of every invertible residue by primes outside a sparse set compiled](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52927406451). Corrected application of the circle membership lemma and reductions of two explicit functions. Added the divisor induction for residue means, interpolation to arbitrary endpoints and a common-kernel estimate for centered phases.
 
+
+- **08:01–08:05.** [Lean compiled the scalar twist implication, the line detection theorem, and cancellation conditional on the ordinary progression means and cyclic structure](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52927902367). This includes the proof that a nonzero limiting mean forces a local character with summable prime discrepancy. Fixed the final limit identity for twists, a norm estimate, and the small exceptional prime bound for powers. Added the new centered detection step and began imposing arbitrary fixed lattice congruences.
+

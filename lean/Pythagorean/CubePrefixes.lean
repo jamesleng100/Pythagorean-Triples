@@ -33,22 +33,28 @@ theorem tag_prefix (N b k : ℕ) :
       lt_of_le_of_lt (Nat.div_le_div_right (Nat.mul_le_mul_right b h₂)) hm.2⟩
   exact ⟨0,Nat.zero_le _,(not_nonempty_iff_eq_empty.mp hs).trans (by simp)⟩
 
-theorem chunk_difference {N Q b : ℕ} (r : Cells Q b) (χ : D →* Circle) :
+theorem chunk_sum {N Q b : ℕ} (r : Cells Q b) (f : ℕ → ℂ) :
     ∃ m l, m ≤ N ∧ l ≤ N ∧
-      (∑ n ∈ chunk N Q b r, phaseAt χ n) =
-        partialSum (byResidue χ Q r.1.val) m - partialSum (byResidue χ Q r.1.val) l := by
+      (∑ n ∈ chunk N Q b r, f n) =
+        partialSum (fun n => if n%Q = r.1.val then f n else 0) m -
+        partialSum (fun n => if n%Q = r.1.val then f n else 0) l := by
   obtain ⟨m,hm,he⟩ := tag_prefix N b (r.2.val+1)
   obtain ⟨l,hl,he'⟩ := tag_prefix N b r.2.val
   refine ⟨m,l,hm,hl,?_⟩
   rw [chunk,partialSum,partialSum,← he,← he',sum_filter,sum_filter,sum_filter,← sum_sub_distrib]
   refine sum_congr rfl fun n _ => ?_
-  unfold byResidue
   by_cases h : n % Q = r.1.val
   · rcases lt_trichotomy (tag N b n) r.2.val with ht|ht|ht
     · simp [h,ht,ht.ne,ht.trans (Nat.lt_succ_self _)]
     · simp [h,ht]
     simp [h,ht.ne',ht.not_gt,Nat.not_lt.mpr ht]
   simp [h]
+
+theorem chunk_difference {N Q b : ℕ} (r : Cells Q b) (χ : D →* Circle) :
+    ∃ m l, m ≤ N ∧ l ≤ N ∧
+      (∑ n ∈ chunk N Q b r, phaseAt χ n) =
+        partialSum (byResidue χ Q r.1.val) m - partialSum (byResidue χ Q r.1.val) l :=
+  chunk_sum r (phaseAt χ)
 
 theorem prefix_small {f : ℕ → ℂ}
     (h : Tendsto (fun n : ℕ => partialSum f n / (n:ℂ)) atTop (𝓝 0))

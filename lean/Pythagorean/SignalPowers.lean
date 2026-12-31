@@ -17,7 +17,7 @@ theorem power_difference {x y : ℂ} (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) (
   | succ n ih =>
     rw [pow_succ,pow_succ,show x^n*x-y^n*y = x^n*(x-y)+(x^n-y^n)*y by ring]
     refine (norm_add_le _ _).trans ?_
-    rw [norm_mul,norm_mul,norm_pow,Nat.cast_succ,add_mul,one_mul,add_comm (_ * ‖x-y‖)]
+    rw [norm_mul,norm_mul,norm_pow,Nat.cast_succ,add_mul,one_mul,add_comm ((n:ℝ) * ‖x-y‖)]
     exact add_le_add (mul_le_of_le_one_left (norm_nonneg _)
       (pow_le_one₀ (norm_nonneg _) hx))
       ((mul_le_of_le_one_right (norm_nonneg _) hy).trans ih)
@@ -40,8 +40,8 @@ theorem stable_power : Stable (d.powerMean m) := by
   · intro s t
     exact (hb (d.bound s) (d.bound t)).trans ((d.distance s t).trans
       (mul_le_mul_of_nonneg_right (by norm_num : (4:ℝ) ≤ 8) (abs_nonneg _)))
-  intro t τ ht
-  obtain ⟨Y,hY⟩ := d.sparse_deviation t ht τ ht
+  intro t τ ht ε he
+  obtain ⟨Y,hY⟩ := d.sparse_deviation t ht ε he
   refine ⟨Y,fun s hs => hY s fun p hp => ?_⟩
   obtain ⟨hpr,hb',hy⟩ := hs p hp
   refine ⟨hpr,?_,hy⟩

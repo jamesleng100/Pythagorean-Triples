@@ -2045,3 +2045,15 @@ run_cmd do
 #print axioms Pythagorean.Cube.smooth_center
 #print axioms Pythagorean.Cube.transverse_error
 #print axioms Pythagorean.Cube.pair_control
+#print axioms Pythagorean.Cube.Structure.center_detect
+#print axioms Pythagorean.Cube.Axis.transfer_eq
+#print axioms Pythagorean.Cube.Axis.center_lower
+#print axioms Pythagorean.Cube.Structure.residual_detect
+#print axioms Pythagorean.Cube.chunk_sum
+#print axioms Pythagorean.Signal.Flat.chunks
+#print axioms Pythagorean.Cube.corr_bound
+#print axioms Pythagorean.Cube.Structure.replace
+#print axioms Pythagorean.Cube.frame_exists
+#print axioms Pythagorean.Cube.Frame.mask
+#print axioms Pythagorean.Cube.Frame.separated
+#print axioms Pythagorean.Cube.Frame.cell_corr

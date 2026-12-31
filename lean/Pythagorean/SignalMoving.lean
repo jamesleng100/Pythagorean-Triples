@@ -34,7 +34,7 @@ theorem cancel_test (hd : Coherent d χ)
     refine hB.union ?_
     intro ε he
     refine ⟨Q,fun s hs => ?_⟩
-    have ht : s = ∅ := eq_empty_iff_forall_notMem.mpr fun p hm =>
+    have ht : s = ∅ := Finset.eq_empty_iff_forall_notMem.mpr fun p hm =>
       (hs p hm).2.2.not_ge (hs p hm).2.1
     simpa [ht] using he
   let D' : Signal.Data ι :=
@@ -64,7 +64,8 @@ theorem cancel_test (hd : Coherent d χ)
   have he := ht j hj D' rfl
   have hl := D'.converges 0
   rw [he] at hl
-  simpa only [Data.sample,PrimeScale.Data.length,Real.exp_zero,one_mul,D',v] using hl
+  refine hl.congr' (Eventually.of_forall fun i => ?_)
+  simp only [Data.sample,PrimeScale.Data.length,Real.exp_zero,one_mul,D',v]
 
 theorem twisted_cancel (hd : Coherent d χ) (hn : ¬ Pretends χ)
     (ξ : (ZMod Q)ˣ →* Circle) (a : ℕ) :

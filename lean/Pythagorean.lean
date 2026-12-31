@@ -743,3 +743,10 @@ import Pythagorean.SignalIntervals
 import Pythagorean.SignalPrefixes
 import Pythagorean.SignalCentered
 import Pythagorean.CubeCentered
+import Pythagorean.CubeCenteredDetection
+import Pythagorean.CubeResidual
+import Pythagorean.CubeResidualDetect
+import Pythagorean.SignalChunks
+import Pythagorean.CubeReplace
+import Pythagorean.CubeFrame
+import Pythagorean.CubeCell

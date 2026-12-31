@@ -9,7 +9,7 @@ noncomputable section
 
 namespace Pythagorean.Signal
 
-open Sieve Cube Filter Concentration
+open Sieve Pythagorean.Cube Filter Concentration
 open scoped Topology
 
 variable {ι : Type} {d : PrimeScale.Data ι Circle}

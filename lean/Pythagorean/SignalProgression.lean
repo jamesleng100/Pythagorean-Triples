@@ -9,7 +9,7 @@ noncomputable section
 
 namespace Pythagorean.Signal
 
-open Sieve Filter Finset Spectrum Cube
+open Sieve Filter Finset Spectrum Pythagorean.Cube
 open scoped Topology Classical
 
 variable {ι : Type} {d : PrimeScale.Data ι Circle} {χ : D →* Circle}
