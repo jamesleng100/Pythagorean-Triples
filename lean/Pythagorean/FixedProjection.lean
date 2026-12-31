@@ -21,7 +21,7 @@ theorem fixed_measurable (hg : S.koopman.Fixed u F r g) :
   apply measurable_of_Ioi
   intro a
   let A : Set X := g ⁻¹' Ioi a
-  have ha : MeasurableSet A := g.stronglyMeasurable.measurable measurableSet_Ioi
+  have ha : MeasurableSet A := (Lp.stronglyMeasurable g).measurable measurableSet_Ioi
   refine ⟨ha,Fixed.closed (hg.truncate a)
     (bounded_lp_limit (truncate_apply g a) (event_apply ha) ?_ (indicator_bounds A) ?_)⟩
   · intro n x
@@ -48,7 +48,7 @@ theorem conditional_expectation [F.NeBot] (hg : S.koopman.Fixed u F r g)
   intro A ha _
   obtain ⟨ha,hf⟩ := (show FixedEvent S u F r A from ha)
   have hh := hf.inner ht
-  rw [real_inner_comm g,real_inner_comm v,event_integral,event_integral] at hh
+  rw [real_inner_comm (event μ ha) g,real_inner_comm (event μ ha) v,event_integral,event_integral] at hh
   exact hh.trans (integral_congr_ae (ae_restrict_of_ae hv))
 
 theorem ScalarLimit.projection [F.NeBot] (h : ScalarLimit u F r) (S : Action μ)
@@ -59,7 +59,7 @@ theorem ScalarLimit.projection [F.NeBot] (h : ScalarLimit u F r) (S : Action μ)
   have hx := S.koopman.fixed_limit h hg
   have hc := conditional_expectation hx hg hi hv
   have he : ⟪g,v⟫_ℝ = ∫ x, (μ[f | factor S u F r] x)^2 ∂μ := by
-    rw [real_inner_comm g,← hx.inner hg,real_inner_self_eq_norm_sq,sq_integral]
+    rw [real_inner_comm v g,← hx.inner hg,real_inner_self_eq_norm_sq,sq_integral]
     exact integral_congr_ae <| hc.mono fun x h => congrArg (fun t => t^2) h
   rw [← he]
   exact hg.inner tendsto_const_nhds

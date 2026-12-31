@@ -26,7 +26,7 @@ theorem fourier_indicator [Fintype G] [Fintype (G →* Circle)] (a x : G) :
   rw [← Complex.re_sum]
   by_cases h : x = a
   · subst x
-    simp [dual_card G,div_self (show (Fintype.card G:ℝ) ≠ 0 by positivity)]
+    simp [dual_card G]
   rw [dual_sum (mt div_eq_one.mp h)]
   simp [h]
 

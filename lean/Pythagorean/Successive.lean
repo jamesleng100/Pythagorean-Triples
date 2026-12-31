@@ -47,8 +47,12 @@ theorem envelope_unique {a g : X → ℝ}
     (ht : ∀ x, Tendsto (fun i => f i x) F (𝓝 (a x))) : g = a := by
   funext x
   apply le_antisymm
-  · exact le_of_forall_gt fun b hb => hu x b ((ht x).eventually (ge_mem_nhds hb))
-  · exact le_of_forall_lt fun b hb => hl x b ((ht x).eventually (le_mem_nhds hb))
+  · by_contra! hx
+    obtain ⟨b,hb,hb'⟩ := exists_between hx
+    exact (not_le.mpr hb') (hu x b ((ht x).eventually (ge_mem_nhds hb)))
+  · by_contra! hx
+    obtain ⟨b,hb,hb'⟩ := exists_between hx
+    exact (not_le.mpr hb) (hl x b ((ht x).eventually (le_mem_nhds hb')))
 
 theorem Fatou.measurable (h : Fatou F) (μ : Measure X) [IsFiniteMeasure μ] {a : X → ℝ}
     (hm : ∀ i, Measurable (f i)) (hb : ∀ i x, |f i x| ≤ B)

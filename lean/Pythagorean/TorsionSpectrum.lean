@@ -19,7 +19,8 @@ theorem prime_faithful {p : ℕ} [NeZero p] (hp : p.Prime)
   have hcard : Nat.card (Cyclic p) = p := by
     change Nat.card (Multiplicative (ZMod p)) = p
     rw [Nat.card_eq_fintype_card]
-    exact ZMod.card p
+    exact (Fintype.card_congr (show Multiplicative (ZMod p) ≃ ZMod p from
+      ⟨Multiplicative.toAdd,Multiplicative.ofAdd,fun _ => rfl,fun _ => rfl⟩)).trans (ZMod.card p)
   have : Fact (Nat.card (Cyclic p)).Prime := ⟨hcard.symm ▸ hp⟩
   rcases χ.ker.eq_bot_or_eq_top_of_prime_card with he | he
   · exact (MonoidHom.ker_eq_bot_iff _).mp he

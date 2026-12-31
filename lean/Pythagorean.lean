@@ -233,3 +233,9 @@ import Pythagorean.ReverseFatou
 import Pythagorean.Pointwise
 import Pythagorean.SpectralCriterion
 import Pythagorean.Empirical
+import Pythagorean.Grid
+import Pythagorean.GridLaw
+import Pythagorean.Chinese
+import Pythagorean.PrimeBlocks
+import Pythagorean.BoxWeights
+import Pythagorean.LocalCharacter
