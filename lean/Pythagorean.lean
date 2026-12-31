@@ -256,3 +256,8 @@ import Pythagorean.LocalRemoval
 import Pythagorean.Pretence
 import Pythagorean.GridAperiodic
 import Pythagorean.AngleBound
+import Pythagorean.FiniteMean
+import Pythagorean.FibreCount
+import Pythagorean.GridReduction
+import Pythagorean.JointResidue
+import Pythagorean.SplitNorm

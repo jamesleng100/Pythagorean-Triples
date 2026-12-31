@@ -1,5 +1,5 @@
 import Pythagorean.LocalCharacter
-import Pythagorean.MiddleMean
+import Pythagorean.Stripped
 
 /-!
 # Changing finitely many prime values preserves local continuity

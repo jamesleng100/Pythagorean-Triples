@@ -74,6 +74,18 @@ The implication `partitionRegular_of_quotients` proves the two projective correc
 
 The implication [`partitionRegular_of_rigidity`](Pythagorean/RotationCriterion.lean) uses this rotation test and the countability condition [`RigidSecond`](Pythagorean/SecondQuotient.lean). For each prime, at most countably many homomorphisms to the cyclic group of that order may fail to be uniformly distributed at the second ratio. The proof uses [finite defect atoms](Pythagorean/DefectAtoms.lean), [the dual of an infinite group of bounded exponent](Pythagorean/PrimeDual.lean) and [a collision bound](Pythagorean/CollisionLimit.lean). Run `lake build Pythagorean.RotationCriterion` and `lake env lean CheckRotation.lean` to inspect the statement.
 
+The implication [`partitionRegular_of_dichotomy`](Pythagorean/SpectralCriterion.lean) takes an additional step. It derives `PairProperty` and `RigidSecond` from one [pointwise condition](Pythagorean/Pointwise.lean) on characters of the positive rationals. This was [checked separately](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52874401462). The condition is that the symbols for the second ratio converge to either zero or one. A finite-image character with limit one must be eventually periodic at primes. The reduction also needs ordinary triangle transfer, the two field inputs and the representation input.
+
+| Spectral step | Source |
+| --- | --- |
+| Compact character group, finite kernels and probability measures | [Spectrum](Pythagorean/Spectrum.lean), [PositiveDefinite](Pythagorean/PositiveDefinite.lean), [KernelFourier](Pythagorean/KernelFourier.lean), [FourierMeasure](Pythagorean/FourierMeasure.lean) |
+| Spectral integral for polynomial norms, convergence and idempotence | [VectorSpectrum](Pythagorean/VectorSpectrum.lean), [PairSymbol](Pythagorean/PairSymbol.lean), [StrongAverage](Pythagorean/StrongAverage.lean) |
+| Fixed vectors, level sets and conditional expectation | [AverageEnergy](Pythagorean/AverageEnergy.lean), [PairFactor](Pythagorean/PairFactor.lean), [FixedProjection](Pythagorean/FixedProjection.lean), [PairProjection](Pythagorean/PairProjection.lean) |
+| Finite Fourier test and countability of prime profiles | [FiniteUniform](Pythagorean/FiniteUniform.lean), [PrimeProfile](Pythagorean/PrimeProfile.lean), [TorsionSpectrum](Pythagorean/TorsionSpectrum.lean) |
+| Interchanging limits and integrals before refining the filter | [Successive](Pythagorean/Successive.lean), [TailEnvelope](Pythagorean/TailEnvelope.lean), [ReverseFatou](Pythagorean/ReverseFatou.lean) |
+
+Run `lake build Pythagorean.SpectralCriterion` and `lake env lean CheckSpectral.lean` for the statement and dependency report. The finite rectangles in [BoxWeights](Pythagorean/BoxWeights.lean) are an alternative to the logarithmically weighted sectors used in the draft. Estimates for the manuscript’s weights would require a transfer argument to apply directly to these rectangles.
+
 An axiom report for a conditional theorem gives no proof of its hypotheses.
 
 ## Checking the source

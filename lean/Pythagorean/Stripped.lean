@@ -54,7 +54,7 @@ theorem ratio_identity :
   rw [middle_eq,residual,stripped,stripped,truncation_second,truncation_third,div_one,
     legTwo,map_div,← Circle.coe_mul]
   apply congrArg (fun t : Circle => (t:ℂ))
-  group
+  rw [← mul_div_assoc,mul_comm (∏ p, s.contribution (primeValues χ) p (z p)),div_mul_cancel]
 
 end Scales
 

@@ -59,6 +59,7 @@ namespace Sieve
 theorem shapes_local {l r d e : ℕ} (hd : 0 < d) (hr : d ≤ r) (hl : e ≤ l)
     (k y n : ℕ) (p : Param) (hp : p ∈ (weights (l,r,k,y,n)).shapes) :
     Window d e p.second p.third := by
+  classical
   obtain ⟨⟨⟨j,z⟩,x⟩,_,rfl⟩ := Finset.mem_image.mp hp
   let s := levels r k y
   let g := s.grid z (offset l j) (l+1) (ordered l j)
