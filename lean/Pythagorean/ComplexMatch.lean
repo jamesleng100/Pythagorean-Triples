@@ -56,7 +56,7 @@ theorem ratio_limit (h : Matches P (fun i => x i / y i) a)
   rw [sub_self,norm_zero,zero_mul] at h₁
   refine squeeze_zero_norm (fun i => ?_) h₁
   have he : (x i:ℂ) - (a:ℂ) * (y i:ℂ) = ((↑(x i/y i):ℂ) - (a:ℂ)) * y i := by
-    rw [sub_mul,← Units.val_mul,div_mul_cancel]
+    simp only [sub_mul,← Units.val_mul,div_mul_cancel]
   rw [he,norm_mul]
   apply mul_le_mul_of_nonneg_left _ (norm_nonneg _)
   exact (Real.log_le_iff_le_exp (norm_pos_iff.mpr (y i).ne_zero)).mp

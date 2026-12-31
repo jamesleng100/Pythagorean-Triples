@@ -27,7 +27,6 @@ theorem vanishes_cover {I : Type} [Fintype I] {E : ℕ → Lattice → Prop}
   · filter_upwards with N
     exact div_nonneg (sum_nonneg fun _ _ => (flag_bounds _).1) (scale_pos _).le
   filter_upwards [h] with N hn
-  dsimp only
   rw [← sum_div,sum_comm (s := univ)]
   refine div_le_div_of_nonneg_right (sum_le_sum fun z _ => ?_) (scale_pos _).le
   by_cases he : E N z

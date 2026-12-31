@@ -913,3 +913,13 @@ run_cmd do
 #print axioms Pythagorean.Commuting.Drift.ratio_escape
 #print axioms Pythagorean.Commuting.Row.small_first
 #print axioms Pythagorean.Commuting.Row.target
+#print axioms Pythagorean.Commuting.complex_place
+#print axioms Pythagorean.Commuting.countable_algebra
+#print axioms Pythagorean.Commuting.domain_place
+#print axioms Pythagorean.Commuting.place_injective
+#print axioms Pythagorean.Commuting.place_deform
+#print axioms Pythagorean.Commuting.classify_iff
+#print axioms Pythagorean.Commuting.place_defect
+#print axioms Pythagorean.Commuting.map_row
+#print axioms Pythagorean.Commuting.countable_data
+#print axioms Pythagorean.Commuting.complex_scalar
