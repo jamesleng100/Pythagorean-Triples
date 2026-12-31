@@ -12,7 +12,7 @@ noncomputable section
 namespace Pythagorean.Spectrum
 
 open Finset Filter
-open scoped Topology
+open scoped Topology Classical
 
 variable {I : Type} [Fintype I] (a : I → D)
 
@@ -23,7 +23,7 @@ def box (n : ℕ) : Finset D :=
 
 theorem box_pos {n : ℕ} (hn : 0 < n) : 0 < (box a n).card := by
   apply card_pos.mpr
-  exact ⟨_,mem_image.mpr ⟨fun _ => ⟨0,hn⟩,mem_univ _,rfl⟩⟩
+  exact ⟨_,mem_image.mpr ⟨fun _ : I => (⟨0,hn⟩ : Fin n),mem_univ _,rfl⟩⟩
 
 theorem box_size (n : ℕ) : (box a n).card ≤ n ^ Fintype.card I := by
   unfold box

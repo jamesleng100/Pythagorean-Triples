@@ -55,7 +55,7 @@ theorem collision_rare [Nontrivial H] (E : Set Param)
   have hn' : (0:ℝ) < n := lt_trans (by positivity) hn
   let k := (Fintype.card H:ℝ)
   let d := 1-1/k
-  have hk : 1 < k := by exact_mod_cast (Fintype.one_lt_card : 1 < Fintype.card H)
+  have hk : 1 < k := by unfold k; exact_mod_cast (Fintype.one_lt_card : 1 < Fintype.card H)
   have hd : 0 < d := sub_pos.mpr ((div_lt_one (by linarith : 0 < k)).mpr hk)
   let b := (n:ℝ)^2 / k
   have hpos : 0 < (n:ℝ)^2*d := by positivity

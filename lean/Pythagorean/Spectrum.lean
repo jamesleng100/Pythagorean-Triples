@@ -34,9 +34,12 @@ theorem closed : IsClosed (frequencies : Set (D → Circle)) := by
     simp [frequencies]
   rw [h]
   exact isClosed_iInter fun q => isClosed_iInter fun r => isClosed_eq
-    (continuous_apply _) ((continuous_apply _).mul (continuous_apply _))
+    (continuous_apply _) ((continuous_apply q).mul (continuous_apply r))
 
 instance compact : CompactSpace Ω := isCompact_iff_compactSpace.mp closed.isCompact
+
+instance : MeasurableSpace Ω := borel Ω
+instance : BorelSpace Ω := ⟨rfl⟩
 
 def phase (ω : Ω) : D →* Circle where
   toFun := ω.val
@@ -59,7 +62,9 @@ theorem separate {q : D} (hq : q ≠ 1) : ∃ ω : Ω, value q ω ≠ 1 := by
   have hg : g ∈ frequencies := by
     intro a b
     unfold g
-    rw [map_mul,Multiplicative.toAdd_mul,AddCircle.toCircle_add]
+    rw [map_mul]
+    change AddCircle.toCircle ((χ a).toAdd + (χ b).toAdd) = _
+    rw [AddCircle.toCircle_add]
   refine ⟨⟨g,hg⟩,?_⟩
   intro h
   have h₀ : g q = 1 := Subtype.ext h

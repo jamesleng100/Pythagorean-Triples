@@ -207,3 +207,10 @@ import Pythagorean.GroupBoxes
 import Pythagorean.OverlapCount
 import Pythagorean.PositiveDefinite
 import Pythagorean.KernelFourier
+import Pythagorean.MomentCompact
+import Pythagorean.FourierMeasure
+import Pythagorean.Unitary
+import Pythagorean.Polynomial
+import Pythagorean.Symbol
+import Pythagorean.VectorSpectrum
+import Pythagorean.PairSymbol
