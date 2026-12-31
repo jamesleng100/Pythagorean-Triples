@@ -23,7 +23,8 @@ theorem vector_norm (hv : v ≠ 0) (f : Polynomial) :
       (∑ i ∈ f.s, ∑ j ∈ f.s, f.a i * f.a j * S.corr v (f.q i/f.q j)) * ‖v‖^2 := by
   have hn : ‖v‖^2 ≠ 0 := by positivity
   rw [← real_inner_self_eq_norm_sq (f.apply S v)]
-  simp only [Polynomial.apply,sum_inner,inner_sum,real_inner_smul_left,real_inner_smul_right,
+  simp only [Polynomial.apply,sum_inner,real_inner_smul_left]
+  simp only [inner_sum,Finset.mul_sum,real_inner_smul_right,
     S.coefficient,corr,← mul_div_assoc,← Finset.sum_div,div_mul_cancel₀ _ hn,← mul_assoc]
 
 theorem spectral_measure (v : V) :
@@ -37,7 +38,7 @@ theorem spectral_measure (v : V) :
   rw [S.vector_norm hv]
   have hi (i j) : Integrable (fun ω => f.a i * f.a j * (value (f.q i/f.q j) ω).re)
       (μ : Measure Ω) :=
-    (continuous_const.mul (continuous_value _).re).integrable_of_hasCompactSupport
+    (continuous_const.mul (Complex.continuous_re.comp (continuous_value _))).integrable_of_hasCompactSupport
       (HasCompactSupport.of_compactSpace _)
   simp_rw [Polynomial.symbol_sq]
   rw [integral_finsetSum _ (fun i _ => integrable_finsetSum _ (fun j _ => hi i j))]

@@ -218,3 +218,8 @@ import Pythagorean.StrongAverage
 import Pythagorean.AverageEnergy
 import Pythagorean.Koopman
 import Pythagorean.FixedSpace
+import Pythagorean.BoundedLp
+import Pythagorean.Truncate
+import Pythagorean.PairFactor
+import Pythagorean.FixedProjection
+import Pythagorean.PairProjection

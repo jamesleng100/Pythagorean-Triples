@@ -39,7 +39,8 @@ theorem symbol_sq (ω : Ω) :
     ‖f.symbol ω‖^2 =
       ∑ i ∈ f.s, ∑ j ∈ f.s, f.a i * f.a j * (value (f.q i/f.q j) ω).re := by
   rw [← real_inner_self_eq_norm_sq]
-  simp only [symbol,sum_inner,inner_sum,real_inner_smul_left,real_inner_smul_right,
+  simp only [symbol,sum_inner,real_inner_smul_left]
+  simp only [inner_sum,Finset.mul_sum,real_inner_smul_right,
     value_inner,← mul_assoc]
 
 theorem symbol_bound (w : Weights) (r : Param → D) (ω : Ω) :

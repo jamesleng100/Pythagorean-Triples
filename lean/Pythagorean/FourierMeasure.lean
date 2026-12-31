@@ -47,7 +47,7 @@ theorem Definite.kernel_measure (h : Definite c) (hF : 0 < F.card) :
 
 theorem Definite.representation (h : Definite c) :
     ∃ μ : ProbabilityMeasure Ω, ∀ q, (∫ ω, (value q ω).re ∂μ) = c q := by
-  apply exact_moments (fun q ω => (value q ω).re) (fun q => (continuous_value q).re)
+  apply exact_moments (fun q ω => (value q ω).re) (fun q => Complex.continuous_re.comp (continuous_value q))
   intro s ε hε
   obtain ⟨F,hF,hf⟩ := overlap_approx s ε hε
   obtain ⟨μ,hμ⟩ := h.kernel_measure hF

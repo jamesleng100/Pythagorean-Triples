@@ -19,7 +19,7 @@ theorem Definite.single_integral (h : Definite c) (q a b : D) :
   simp only [← mul_assoc,← value_mul,integral_mul_const,← mul_div_assoc]
   by_cases he : q*a = b
   · have hh : a/b = q⁻¹ := by rw [← he,div_eq_mul_inv,mul_inv_rev,mul_inv_cancel_left]
-    simp only [if_pos he,hh,h.symm,he,div_self',value_one,integral_const,probReal_univ,
+    simp only [if_true,hh,h.symm,he,div_self',value_one,integral_const,probReal_univ,
       one_smul,one_mul]
   · rw [orthogonal (mt div_eq_one.mp he),zero_mul,if_neg he]
 
@@ -41,7 +41,7 @@ theorem Definite.coefficient_formula (h : Definite c) (F : Finset D) (q : D) :
 def density (c : D → ℝ) (F : Finset D) (ω : Ω) : ℝ := (kernel c F ω).re / F.card
 
 theorem continuous_density (c : D → ℝ) (F : Finset D) : Continuous (density c F) :=
-  (continuous_kernel c F).re.div_const _
+  (Complex.continuous_re.comp (continuous_kernel c F)).div_const _
 
 theorem Definite.positive_density (h : Definite c) (F : Finset D) (ω) : 0 ≤ density c F ω :=
   div_nonneg (h.kernel_nonneg F ω) (by positivity)

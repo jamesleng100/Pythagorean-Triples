@@ -46,7 +46,7 @@ def event (μ : Measure X) [IsFiniteMeasure μ] {A : Set X} (ha : MeasurableSet 
 
 theorem event_apply (ha : MeasurableSet A) :
     ⇑(event μ ha) =ᵐ[μ] A.indicator (fun _ => (1:ℝ)) :=
-  indicatorConstLp_coeFn _ _ _
+  indicatorConstLp_coeFn
 
 theorem event_integral (ha : MeasurableSet A) (f : Lp ℝ 2 μ) :
     ⟪event μ ha,f⟫_ℝ = ∫ x in A, f x ∂μ :=
