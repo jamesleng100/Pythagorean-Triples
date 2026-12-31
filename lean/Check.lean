@@ -1903,3 +1903,16 @@ run_cmd do
 #print axioms Pythagorean.Principal.rational_profiles
 #print axioms Pythagorean.Principal.prime_profiles
 #print axioms Pythagorean.partitionRegular_of_fourier_profiles
+#print axioms Pythagorean.Cube.exchange
+#print axioms Pythagorean.Cube.translate
+#print axioms Pythagorean.Cube.mean_sq
+#print axioms Pythagorean.Cube.norm_mean_sq
+#print axioms Pythagorean.Cube.variance
+#print axioms Pythagorean.Cube.cauchy_step
+#print axioms Pythagorean.Cube.power_step
+#print axioms Pythagorean.Cube.Factors.mul
+#print axioms Pythagorean.Cube.Factors.derivative
+#print axioms Pythagorean.Cube.Factors.pad
+#print axioms Pythagorean.Cube.Factors.prod
+#print axioms Pythagorean.Cube.mean_pull
+#print axioms Pythagorean.Cube.von_neumann

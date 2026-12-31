@@ -37,7 +37,7 @@ theorem lift_finite_group (F : Subgroup (D ⧸ limitGroup P H)) [Finite F] :
     rw [eventually_all]
     intro y
     have hh := (limit_eventually P H (u (x*y)) (u x * u y)).mp
-      (by rw [hu,map_mul,hu,hu])
+      (by rw [hu,map_mul,hu,hu]; rfl)
     exact hh.mono fun i hi => by rw [map_mul] at hi; exact hi
   have hi : ∀ᶠ i in (P : Filter ι), Function.Injective (v i) := by
     have hh : ∀ x y, ∀ᶠ i in (P : Filter ι), v i x = v i y → x = y := by

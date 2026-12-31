@@ -12,6 +12,7 @@ namespace Pythagorean.Principal
 open Gaussian Equiv
 open scoped Classical
 
+set_option maxHeartbeats 550000 in
 theorem local_order {p : ℕ} [Fact p.Prime] {T : Scheme} (ht : T ∈ models (ZMod p))
     {X : Type} {μ : Mass X} {A : Set X} {ε : ℝ} {k b : ℕ}
     {e : X → Eight → ℕ} (he : 0 ≤ ε)
@@ -33,7 +34,7 @@ theorem local_order {p : ℕ} [Fact p.Prime] {T : Scheme} (ht : T ∈ models (ZM
     rw [heq]
     exact h x hx
   obtain ⟨R,M,_,_,_,_,J,hJ,η,hη,c,v,rfl⟩ := ht
-  exact cyclic_prefix (c := c) (v := v) (p := p) hJ hη k b (e := e) he hd ha hh
+  exact cyclic_prefix (c := c) (v := v) (p := p) (q := q) (u := u) hJ hη k b (e := e) he hd ha hh
 
 end Pythagorean.Principal
 

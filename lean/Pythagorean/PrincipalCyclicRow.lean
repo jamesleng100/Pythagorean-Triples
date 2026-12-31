@@ -45,6 +45,7 @@ theorem power_stabilizes (q : D) (v : M) (d : Rˣ) (W : Submodule R M)
   rw [smul_comm,sub_smul,one_smul] at h
   exact h
 
+set_option maxHeartbeats 550000 in
 theorem cyclic_prefix {p : ℕ} [Fact p.Prime] [Algebra (ZMod p) R]
     {J : Ideal R} (hj : ∃ h : ℕ, J^h = ⊥) (hη : ∀ q, (η q:R)-1 ∈ J)
     {X : Type} {μ : Mass X} {A : Set X} {ε : ℝ} (k b : ℕ)
@@ -61,12 +62,15 @@ theorem cyclic_prefix {p : ℕ} [Fact p.Prime] [Algebra (ZMod p) R]
     exact ⟨l,hm⟩
   have hh (x : X) (hx : x ∈ A) : (∑ i, (η q:R)^(pairedTime (e x) i) •
       ((baseUnits η c u i:R) • v i)) ∈ layer M J k := by
-    rw [← cyclic_row]
+    rw [← cyclic_row η c v q (e x) u]
     exact h x hx
+  unfold Tree.joint
   apply Subgroup.mem_iInf.mpr
   intro j
-  exact power_stabilizes (η := η) q (v j.1) (baseUnits η c u j.1) (layer M J k)
-    (local_annihilator (v := fun i => (baseUnits η c u i:R) • v i)
+  change q^(p^b) ∈ stabilizes η (v j.1) (layer M J k)
+  exact power_stabilizes (η := η) (n := p^b) q (v j.1) (baseUnits η c u j.1) (layer M J k)
+    (local_annihilator (p := p) (I := Four) (g := (η q:R)) (W := layer M J k)
+      (v := fun i => (baseUnits η c u i:R) • v i)
       (t := fun x => pairedTime (e x)) hn b he hd ha hh j.1)
 
 end Pythagorean.Principal

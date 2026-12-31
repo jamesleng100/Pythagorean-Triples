@@ -47,7 +47,7 @@ theorem rate_nonneg (s : Finset X) (E : X → Prop) : 0 ≤ rate s E :=
 
 theorem rate_le (s : Finset X) (E : X → Prop) : rate s E ≤ 1 := by
   by_cases h : s.Nonempty
-  · haveI : Nonempty ↥s := ⟨⟨h.choose,h.choose_spec⟩⟩
+  · have : Nonempty ↥s := ⟨⟨h.choose,h.choose_spec⟩⟩
     exact avg_le fun _ => (flag_bounds _).2
   rw [not_nonempty_iff_eq_empty.mp h]
   simp [rate,avg]

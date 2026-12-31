@@ -1,4 +1,5 @@
 import Pythagorean.PrincipalWindows
+import Pythagorean.PrincipalKernel
 
 /-!
 # The normalization for a mixture over local data
@@ -25,7 +26,7 @@ theorem estimate (hd : 0 < δ) (E : Lattice → Prop) :
     (∑ z ∈ sample L N, flag (E z)) ≤
       (4 * avg (fun r => rate (W.points r) E) + δ/4) * scale N := by
   let a := fun r => rate (W.points r) E
-  haveI : Nonempty (Fin C) := ⟨⟨0,W.pos⟩⟩
+  have : Nonempty (Fin C) := ⟨⟨0,W.pos⟩⟩
   have ha : avg a ≤ 1 := avg_le (fun r => rate_le _ _)
   have hh : (∑ r, ∑ z ∈ W.points r, flag (E z)) ≤
       (4+δ/8)*scale N*avg a := by

@@ -29,7 +29,7 @@ theorem joint_finite (h : ∀ i, FinitePrimeValues (limitMap P (H i))) :
   · choose v hv he using fun x : J.map π => (show ∃ y ∈ J, π y = x.val from x.property)
     have hc (x : J.map π) (i : I) : U i (v x) ∈ A i := Subgroup.mem_iInf.mp (hv x) i
     let f := fun x : J.map π => fun i => (⟨_,hc x i⟩ : A i)
-    haveI : ∀ i, Finite (A i) := hA
+    have : ∀ i, Finite (A i) := hA
     apply Finite.of_injective f
     intro x y hxy
     apply Subtype.ext

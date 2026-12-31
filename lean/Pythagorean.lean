@@ -689,3 +689,7 @@ import Pythagorean.PrincipalExperiment
 import Pythagorean.PrincipalSignals
 import Pythagorean.PrincipalAnalytic
 import Pythagorean.FourierProfileCriterion
+import Pythagorean.CubeAverage
+import Pythagorean.CubeDirection
+import Pythagorean.CubeFactors
+import Pythagorean.CubeBound
