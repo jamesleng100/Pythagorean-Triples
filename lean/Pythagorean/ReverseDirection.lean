@@ -24,7 +24,7 @@ theorem powered_sc_le (ha : powered p C A ≤ Q) (hb : powered p C B ≤ Q) (hq 
       fun _ h => (Subfield.map_le_iff_le_comap.mp hb) h
   intro x hx
   obtain ⟨y,hy,rfl⟩ := Subfield.mem_map.mp hx
-  exact hq.le (map_sep (iterateFrobenius E p C) (fun _ h => hs h) hy)
+  exact hq.le (map_sep (L := Q) (iterateFrobenius E p C) (fun _ h => hs h) hy)
 
 namespace AxisSystem
 

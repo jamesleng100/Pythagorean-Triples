@@ -511,3 +511,11 @@ import Pythagorean.LinearDifferential
 import Pythagorean.QuotientRule
 import Pythagorean.JoinDifferential
 import Pythagorean.ExtendSeparable
+import Pythagorean.DirectionKernel
+import Pythagorean.LatticeDiagonals
+import Pythagorean.DifferentialFrame
+import Pythagorean.DifferentialSlopes
+import Pythagorean.IndependentDifferential
+import Pythagorean.MakeFrame
+import Pythagorean.HeightOne
+import Pythagorean.DetectDifferential

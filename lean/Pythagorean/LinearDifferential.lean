@@ -40,14 +40,15 @@ theorem extend_differential_linear (hd : A.LinearDisjoint H)
     exact c.constr_basis H (fun i => d (c i)) u
   | zero => rw [map_zero,map_zero,h.map_zero]
   | add u v _ _ h₁ h₂ =>
-    rw [map_add,map_add,h₁,h₂,h.add u.property v.property]
+    rw [map_add,map_add,h₁,h₂]
+    exact (h.add u.property v.property).symm
   | smul r u _ hu =>
     have hr : (r:E) ∈ A := A.algebraMap_mem r
     have hg : g ((r:E) * A.val u) = (r:E) * g (A.val u) :=
       g.map_smul (algebraMap k H r) (A.val u)
     rw [map_smul,Algebra.smul_def]
     change g ((r:E)*A.val u) = d ((r:E)*A.val u)
-    rw [hg,hu,h.mul hr u.property,hk _ r.property,zero_mul,zero_add]
+    rw [hg,hu,h.mul (y := A.val u) hr u.property,hk _ r.property,zero_mul,zero_add]
 
 theorem linear_product_rule_one (g : E →ₗ[H] E) {x y : E}
     (ha : ∀ t ∈ A, g (t*y) = g t*y + t*g y)
