@@ -47,9 +47,12 @@ theorem ratio_window (hf : FiniteDefect f) : ∃ B, RatioWindow f B := by
   filter_upwards [ha,hd] with i h₁ h₂
   have hx : (q * y i) * z i = x i := by unfold z; rw [mul_comm,div_mul_cancel]
   rw [hx,h₁] at h₂
-  rw [h₂,map_div,eq_div_iff_mul_eq]
+  rw [h₂,map_div,div_eq_mul_inv]
   simp only [map_mul]
-  ac_rfl
+  calc
+    _ = χ (f q) * (χ (f (z i)) * χ a * χ d) * (χ (f (y i)) * (χ (f (y i)))⁻¹) :=
+      by rw [mul_inv_cancel,mul_one]
+    _ = _ := by ac_rfl
 
 end Pythagorean.Bohr
 

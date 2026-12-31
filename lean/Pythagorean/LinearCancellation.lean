@@ -80,7 +80,7 @@ theorem fixed_of_linear (h : LinearCancellation) : FixedGridCancellation := by
     simpa only [Function.comp_def,mul_zero,Complex.zero_re] using
       (Complex.continuous_re.tendsto _).comp ht
   exact grid_cancel g (testPhase χ) (katai (envelope_support _ _)
-    (envelope_bound _ _ (fun a => by simp [testPhase])) hd)
+    (envelope_bound _ _ (fun a => (Circle.norm_coe _).le)) hd)
 
 end Pythagorean.Gaussian
 

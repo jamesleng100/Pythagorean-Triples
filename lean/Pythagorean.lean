@@ -349,3 +349,5 @@ import Pythagorean.LimitRule
 import Pythagorean.BoundedMatches
 import Pythagorean.ComplexMatch
 import Pythagorean.BoundedScalar
+import Pythagorean.RealModulus
+import Pythagorean.ScalarEscape

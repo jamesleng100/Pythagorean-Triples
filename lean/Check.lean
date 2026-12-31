@@ -908,3 +908,8 @@ run_cmd do
 #print axioms Pythagorean.Bohr.ratio_limit
 #print axioms Pythagorean.Commuting.Row.limit_rule
 #print axioms Pythagorean.Commuting.Row.finite_of_bounded
+#print axioms Pythagorean.Commuting.logarithm
+#print axioms Pythagorean.Commuting.Row.nonzero_drift
+#print axioms Pythagorean.Commuting.Drift.ratio_escape
+#print axioms Pythagorean.Commuting.Row.small_first
+#print axioms Pythagorean.Commuting.Row.target
