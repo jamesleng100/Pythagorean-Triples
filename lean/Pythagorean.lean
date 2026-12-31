@@ -651,3 +651,14 @@ import Pythagorean.PrincipalCover
 import Pythagorean.PrincipalCosts
 import Pythagorean.PrincipalAggregate
 import Pythagorean.PrincipalTolerance
+import Pythagorean.PrincipalComparison
+import Pythagorean.PrincipalKernel
+import Pythagorean.PrincipalDescend
+import Pythagorean.PrincipalSamples
+import Pythagorean.PrincipalProduct
+import Pythagorean.PrincipalPortion
+import Pythagorean.PrincipalMultiplier
+import Pythagorean.PrincipalProfile
+import Pythagorean.PrincipalSelection
+import Pythagorean.PrincipalImprove
+import Pythagorean.ProfileCriterion

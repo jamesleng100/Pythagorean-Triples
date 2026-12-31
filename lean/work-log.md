@@ -168,3 +168,5 @@ This log separates accepted theorems from attempts and unresolved steps.
 
 - **06:51–06:57.** [Lean compiled the shifted tuple comparison, the Haar integral identity and determination of the eighth label by the other seven](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52919135300). Supplied the group and module arguments in the tree construction and the law parameters for the transfer theorem. Drafted the comparison estimate for successful light labels and wrote [a guide to §15](principal-route.md).
 
+- **06:57–07:03.** [Compiled the complete implication from coset atoms and uniform improvement to the diffuse principal-unit estimate](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52919689645), including the finite model and its terminal orbit labels. The shift transfer needs the extra zero direction when specifying the index type. Wrote the comparison of success probabilities, descent to the joint group of prefixes, finite product draws, and the conditional reduction from a local profile to uniform improvement.
+

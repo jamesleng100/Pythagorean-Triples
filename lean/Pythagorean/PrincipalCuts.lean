@@ -64,7 +64,7 @@ theorem collision_bound (hN : 0 < N) (hα : 0 ≤ α) (g : ℕ → G)
     exact (flag_bounds _).1
   have hc (r : Fin d) : ((t r).card : ℝ) ≤ m := by
     refine (Nat.cast_le.mpr (card_le_card (ht r))).trans_eq ?_
-    simp [m,interval,Nat.card_Icc]
+    simp only [m,interval,Nat.card_Icc,Nat.floor_natCast,Nat.add_sub_cancel]
   refine (sum_le_sum (s := univ) (g := fun _ : Fin d => α * m^2) ?_).trans_eq ?_
   · intro r _
     refine (sum_le_sum (fun n _ => hb r n)).trans ?_

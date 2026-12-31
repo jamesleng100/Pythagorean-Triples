@@ -19,7 +19,7 @@ theorem same_top (a b : G) : Same ⊤ a b := Subgroup.mem_top _
 
 theorem heavy_top (hm : μ univ = 1) (he : η ≤ 1) (i : I) (x : I → G) :
     Heavy μ η i ⊤ x := by
-  have h : cell i ⊤ (x i) = univ := eq_univ_of_forall fun _ => same_top _ _
+  have h : cell i ⊤ (x i) = univ := eq_univ_of_forall fun y => same_top (y i) (x i)
   rwa [Heavy,h,hm]
 
 def allHeavy (μ : Mass (I → G)) (η : ℝ) (H : I → Subgroup G) (x : I → G) :=
