@@ -43,7 +43,9 @@ theorem fill (hf : Fits C M F) (q : Option T) (p : Tied I J T C n × Big J T n) 
     ∃ y : Full I J T M n, Encodes F q p y := by
   let a := fun i => (⟨balanced p.1.2 i,balanced_box p.1.2 i⟩ : Big J T n)
   have hb := hf n p.1.1.val (balanced p.1.2) ⟨p.1.1.property,fun i => full_box (a i)⟩
-  refine ⟨(⟨_,hb⟩,update a q p.2),rfl,update_self _ _ _,fun i hi => ?_⟩
+  refine ⟨(⟨_,hb⟩,update a q p.2),rfl,?_,fun i hi => ?_⟩
+  · change update a q p.2 q = p.2
+    rw [update_self]
   change (update a q p.2 i).val = _
   rw [update_of_ne (mem_erase.mp hi).1]
   rfl
@@ -59,12 +61,14 @@ theorem encode_unique (F : T → Tuple J →+ Tuple I) (q : Option T)
   rw [ha] at hx
   exact Prod.ext (Prod.ext (Subtype.ext (add_right_cancel hx)) ha) (h.2.1.symm.trans h'.2.1)
 
+set_option maxHeartbeats 800000 in
 theorem compare_marginal (hf : Fits C M F) (n : ℕ) (q : Option T) {U : Set (Point I J T)}
     (hu : Uses (exceptAt q) U) :
     avg (fun p => flag (tie F C n p ∈ U)) ≤
       marginalCost I J T M * avg (fun y => flag (draw M n y ∈ U)) := by
   rw [← avg_first (Y := Big J T n) (fun p => flag (tie F C n p ∈ U))]
-  refine compare_averages (fun p => tie F C n p.1 ∈ U) (fun y => draw M n y ∈ U)
+  refine compare_averages (X := Tied I J T C n × Big J T n) (Y := Full I J T M n)
+    (fun p => tie F C n p.1 ∈ U) (fun y => draw M n y ∈ U)
     (Encodes F q) (marginal_size I J T M C n) ?_ (encode_unique F q)
   intro p hp
   obtain ⟨y,hy⟩ := fill hf q p

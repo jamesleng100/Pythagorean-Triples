@@ -60,10 +60,11 @@ theorem record_hits (F : T → Tuple J →+ Tuple I) (A : Set (Sample I))
   intro i
   exact (he (some i)).2
 
+set_option maxHeartbeats 800000 in
 theorem compare_config (F : T → Tuple J →+ Tuple I) (A : Set (Sample I)) (M C n : ℕ) :
     avg (fun y => flag (draw M n y ∈ ⋂ q, accepts F (clipped C A) q)) ≤
       configCost I J T C * occurrence (C+1) (shifts F A) n := by
-  have he := compare_averages
+  have he := compare_averages (X := Full I J T M n) (Y := Config I J T C n)
     (fun y => draw M n y ∈ ⋂ q, accepts F (clipped C A) q)
     (fun p : Config I J T C n => (n,p.1.val) ∈ shifts F A)
     (Records F) (config_size I J T M C n)

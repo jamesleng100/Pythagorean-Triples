@@ -17,7 +17,7 @@ variable {I G : Type} [CommGroup G] {H K : Subgroup G} {a b c : G}
 def Same (H : Subgroup G) (a b : G) := a / b ∈ H
 
 theorem Same.refl (H : Subgroup G) (a : G) : Same H a a := by
-  rw [Same,div_self]
+  rw [Same,div_self']
   exact H.one_mem
 
 theorem Same.symm (h : Same H a b) : Same H b a := by

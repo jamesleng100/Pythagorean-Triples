@@ -628,3 +628,10 @@ import Pythagorean.PrincipalPairs
 import Pythagorean.PrincipalRows
 import Pythagorean.PrincipalInputs
 import Pythagorean.PrincipalIteration
+import Pythagorean.PrincipalModels
+import Pythagorean.PrincipalDiffuse
+import Pythagorean.PrincipalCoset
+import Pythagorean.PrincipalWave
+import Pythagorean.PrincipalDetection
+import Pythagorean.PrincipalCuts
+import Pythagorean.PrincipalCharacter

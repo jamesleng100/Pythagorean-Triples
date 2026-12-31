@@ -157,3 +157,6 @@ This log separates accepted theorems from attempts and unresolved steps.
 - **06:35–06:39.** [Compiled the finite principal-unit model, the filtration on the original module, and transfer between box frequency and the original density normalization](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52916893819). Fixed the cast on integer scalar multiplication and supplied the value in the constant average. Drafted the proof that a successful row determines each missing prefix, affineness one level deeper, and the uniform threshold induction on arbitrary heights.
 
 
+- **06:39–06:43.** [Lean compiled product_transfer, the infinitary removal theorem with a common base and dominated marginals](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52917376875). Both scale comparisons compiled too. Made the sample types explicit in the injections. Drafted the principal-unit criterion and the use of Haar orthogonality on the discrete dual for a single coset. The individual character tests must still be proved.
+
+
