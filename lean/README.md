@@ -2,7 +2,7 @@
 
 **In progress.** The goal is [`Pythagorean.PartitionRegular`](Pythagorean/Basic.lean). The arbitrary-colour theorem has no unconditional proof in this directory yet. The associated manuscript is the [simplified finite-colour draft](../partition-simple.tex).
 
-The [complete build and dependency audit at bfebe4ac](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52884877583) checked 2,184 theorem declarations, including generated lemmas. The most advanced combined implication at this checkpoint is [partitionRegular_of_ordinary](Pythagorean/OrdinaryCriterion.lean).
+The [complete build and dependency audit at 4386e98e](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52889975248) checked 2,546 theorem declarations, including generated lemmas. The most advanced combined implication at this checkpoint is [partitionRegular_of_linear](Pythagorean/LineCriterion.lean).
 
 ## How to read the project
 
@@ -119,6 +119,20 @@ At this stage one needs a refining ultrafilter, an ordinary sequence of weights 
 - The joining decomposition and label representation in `RepresentationProblem`.
 
 The proof that a finite-value homomorphism of infinite image cannot satisfy a deterministic relation for the two ratios uses the first compact rotation test, a consequence of the representation input. The definition of the finite-value property permits exceptional primes with summable reciprocals.
+
+## The reduction to linear forms
+
+[LineCriterion](Pythagorean/LineCriterion.lean) replaces three of the above inputs by statements on linear forms. The two rotations have distinct prime norms. Their products by a common Gaussian integer allow the common norm to be cancelled. The rotated equations now involve four or eight pairwise nonproportional lines. A geometric restriction on the variables is still present. See [CheckLinear.lean](CheckLinear.lean) for the precise remaining statements.
+
+| Step | Source |
+| --- | --- |
+| Divergence of the split-prime sum and the second-moment estimate | [SplitPrimes](Pythagorean/SplitPrimes.lean), [GaussianKatai](Pythagorean/GaussianKatai.lean), [RotationDensity](Pythagorean/RotationDensity.lean) |
+| The linear forms and the three reductions | [LineSeparation](Pythagorean/LineSeparation.lean), [LinearCancellation](Pythagorean/LinearCancellation.lean), [PrincipalLines](Pythagorean/PrincipalLines.lean), [PairedError](Pythagorean/PairedError.lean) |
+| Reduction to the complex numbers and the bounded-modulus case | [CountableData](Pythagorean/CountableData.lean), [BoundedScalar](Pythagorean/BoundedScalar.lean), [ScalarEscape](Pythagorean/ScalarEscape.lean) |
+| Finite limits at the local identity | [TorusShift](Pythagorean/TorusShift.lean), [ClusterBound](Pythagorean/ClusterBound.lean), [BaireAngle](Pythagorean/BaireAngle.lean), [TargetLimits](Pythagorean/TargetLimits.lean) |
+| Local power law and exceptional exponents | [ChooseBranch](Pythagorean/ChooseBranch.lean), [LocalWalk](Pythagorean/LocalWalk.lean), [LocalPower](Pythagorean/LocalPower.lean), [PowerZeros](Pythagorean/PowerZeros.lean) |
+
+For the scalar problem the local argument uses the circle character dichotomy at the second ratio. Baire category detects an unbounded logarithm. Finite ambiguity in each circle projection then gives only finitely many limits. Dividing by a nearest multiplier makes the finite defect trivial in a neighbourhood of one. A bounded walk determines the local exponent. This is a variant of the argument in §12.
 
 An axiom report for a conditional theorem gives no proof of its hypotheses.
 

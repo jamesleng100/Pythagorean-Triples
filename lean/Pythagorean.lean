@@ -372,3 +372,10 @@ import Pythagorean.ChooseBranch
 import Pythagorean.LocalPower
 import Pythagorean.PowerDerivative
 import Pythagorean.PowerZeros
+import Pythagorean.LocalCover
+import Pythagorean.LocalClasses
+import Pythagorean.SlopeCount
+import Pythagorean.GridSlopes
+import Pythagorean.ShapesNear
+import Pythagorean.PowerSamples
+import Pythagorean.GridExceptions
