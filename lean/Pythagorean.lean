@@ -277,3 +277,5 @@ import Pythagorean.ChordError
 import Pythagorean.EnergyTail
 import Pythagorean.GridTail
 import Pythagorean.TailCriterion
+import Pythagorean.BohrReturn
+import Pythagorean.ReturnInteger

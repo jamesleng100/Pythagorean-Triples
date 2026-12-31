@@ -718,3 +718,12 @@ run_cmd do
 #print axioms Pythagorean.Concentration.mixture_error
 #print axioms Pythagorean.Sieve.tail_estimate
 #print axioms Pythagorean.partitionRegular_of_grid_cancellation
+#print axioms Pythagorean.Bohr.constant_eventually
+#print axioms Pythagorean.Bohr.returns_hom
+#print axioms Pythagorean.Bohr.returns_finite
+#print axioms Pythagorean.Bohr.Returns.mul
+#print axioms Pythagorean.Bohr.Returns.map
+#print axioms Pythagorean.Bohr.Returns.product
+#print axioms Pythagorean.Bohr.AtOne.real
+#print axioms Pythagorean.Bohr.int_character
+#print axioms Pythagorean.Bohr.returns_integer

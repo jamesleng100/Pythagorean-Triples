@@ -59,8 +59,15 @@ theorem amount_split {Y H U : ℕ} (h : Y ≤ H) (h' : H ≤ U) (θ : ℕ → �
     amount θ (band Y U) n = amount θ (band Y H) n + amount θ (band H U) n := by
   have he : band Y U = band Y H ∪ band H U := by
     ext p
-    simp only [mem_union,band_member]
-    omega
+    rw [Finset.mem_union,band_member,band_member,band_member]
+    constructor
+    · rintro ⟨hp,ha,hb⟩
+      rcases le_or_gt p H with hh | hh
+      · exact Or.inl ⟨hp,ha,hh⟩
+      · exact Or.inr ⟨hp,hh,hb⟩
+    · rintro (⟨hp,ha,hb⟩ | ⟨hp,ha,hb⟩)
+      · exact ⟨hp,ha,hb.trans h'⟩
+      · exact ⟨hp,h.trans_lt ha,hb⟩
   have hd : Disjoint (band Y H) (band H U) := Finset.disjoint_left.mpr fun _ hp hp' =>
     (not_lt.mpr (band_member.mp hp).2.2) (band_member.mp hp').2.1
   rw [he,amount,sum_union hd]
