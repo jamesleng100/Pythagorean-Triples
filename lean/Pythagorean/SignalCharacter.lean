@@ -40,7 +40,7 @@ theorem product_eq (s t : ℝ) :
 
 def archPhase : D →* Circle where
   toFun q := ⟨d.value (arch q) / d.value 0,by
-    apply Metric.mem_sphere_zero_iff_norm.mpr
+    apply mem_sphere_zero_iff_norm.mpr
     rw [norm_div,d.norm_value,div_self (norm_ne_zero_iff.mpr h)]⟩
   map_one' := by
     apply Subtype.ext

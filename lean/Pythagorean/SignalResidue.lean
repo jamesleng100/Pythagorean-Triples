@@ -35,7 +35,7 @@ theorem unitWave_mul (ξ : (ZMod Q)ˣ →* Circle) (a n p : ℕ)
   unfold unitWave
   rw [cmean,cmean,← Equiv.sum_comp (Equiv.mulLeft y) f,← mul_div_assoc,mul_sum]
   refine congrArg (· / (Fintype.card ((ZMod Q)ˣ):ℂ)) (sum_congr rfl fun u _ => ?_)
-  simp only [f,Equiv.mulLeft_apply,Units.val_mul,Nat.cast_mul,← hy,mul_assoc,
+  simp only [f,show (Equiv.mulLeft y) u = y*u from rfl,Units.val_mul,Nat.cast_mul,← hy,mul_assoc,
     Units.mul_right_inj,map_mul,Circle.coe_mul]
   split <;> simp
 

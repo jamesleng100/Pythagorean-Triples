@@ -63,7 +63,7 @@ theorem Structure.slot_detect (h : Structure) (hL : Separate L) (hd : 0 < δ) (i
   obtain ⟨r,hr⟩ := hN (component χ i) (fun j => clip (2*N) (component χ j))
     (fun _ _ _ => clip_bound _ _ _) hχ
   refine ⟨e r,?_⟩
-  rw [e.symm_apply_apply]
+  simp only [e.symm_apply_apply]
   exact hr
 
 end Pythagorean.Cube

@@ -200,3 +200,6 @@ This log separates accepted theorems from attempts and unresolved steps.
 
 - **07:52–07:57.** [The full lattice-to-prime-plane transfer and common progression detection compiled](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52926742463), as did the rotated product identity and scalar Lipschitz bound. Qualified the principal-unit detection predicate, and fixed reduction of the prime covariance and a list of units. Drafted finite-order rigidity, the sparse representative construction and scalar means on invertible classes.
 
+
+- **07:57–08:01.** [The two-point Gram identity, complex prime bound, and representation of every invertible residue by primes outside a sparse set compiled](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52927406451). Corrected application of the circle membership lemma and reductions of two explicit functions. Added the divisor induction for residue means, interpolation to arbitrary endpoints and a common-kernel estimate for centered phases.
+

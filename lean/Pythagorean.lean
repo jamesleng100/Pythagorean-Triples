@@ -737,3 +737,9 @@ import Pythagorean.SignalFinite
 import Pythagorean.SignalMean
 import Pythagorean.SignalClasses
 import Pythagorean.SignalRescale
+import Pythagorean.SignalPartition
+import Pythagorean.SignalUniform
+import Pythagorean.SignalIntervals
+import Pythagorean.SignalPrefixes
+import Pythagorean.SignalCentered
+import Pythagorean.CubeCentered

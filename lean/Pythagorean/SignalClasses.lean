@@ -38,7 +38,7 @@ theorem principal_equal {a b : ℕ} (ha : a.Coprime Q) (hb : b.Coprime Q) (n : �
       ZMod.coe_unitOfCoprime]
   let f := fun u : (ZMod Q)ˣ => if (n:ZMod Q) = u.val * b then (1:ℂ) else 0
   have he := Equiv.sum_comp (Equiv.mulRight y) f
-  simp only [Equiv.mulRight_apply,f,Units.val_mul,mul_assoc,hy] at he
+  simp only [show ∀ u, (Equiv.mulRight y) u = u*y from fun _ => rfl,f,Units.val_mul,mul_assoc,hy] at he
   simp only [unitWave,cmean,MonoidHom.one_apply,Circle.coe_one,he]
 
 theorem TendsOne.units_equal (hd : TendsOne d) {a b : Fin Q}
