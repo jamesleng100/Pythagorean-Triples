@@ -405,3 +405,10 @@ import Pythagorean.ReverseExchange
 import Pythagorean.LocalEscape
 import Pythagorean.ClassifyPrime
 import Pythagorean.FormsCriterion
+import Pythagorean.ShortPrime
+import Pythagorean.PrimeCluster
+import Pythagorean.ThinBlocks
+import Pythagorean.PrimeMass
+import Pythagorean.SparseUnion
+import Pythagorean.MissingBlock
+import Pythagorean.PrimeGap

@@ -48,7 +48,7 @@ theorem reverse_list (η : D →* G) (H : Subgroup G) (F : G → G)
   refine ⟨((⟨_,hc⟩,⟨_,h₁⟩),(⟨_,hb x⟩,⟨_,hb (s.swapHigh y x)⟩),⟨_,ht⟩),?_⟩
   simp only [prediction,div_mul_cancel,← hf _ he]
   change f d = f c * (f d / η d / (f c / η c) * (η d / η c))
-  group
+  rw [div_div_div_comm,div_mul_cancel,mul_comm,div_mul_cancel]
 
 end Pythagorean.Local
 

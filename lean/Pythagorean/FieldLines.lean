@@ -11,7 +11,7 @@ namespace Pythagorean.Gaussian
 open Commuting Sieve Turn Filter Set
 
 def FieldLines (p : ℕ) [Fact p.Prime] : Prop :=
-  ∀ {K : Type} [Field K] [Algebra (ZMod p) K] [IsAlgClosed K] (η : D →* Kˣ),
+  ∀ (K : Type) [Field K] [Algebra (ZMod p) K] [IsAlgClosed K] (η : D →* Kˣ),
     ∀ (L : Eight → Lattice), Separate L → ∀ (c : Four → Kˣ) (v : Four → K),
     (∀ i, v i ≠ 0) → (¬ FinitePrimeValues η) →
     vanishes (fun N z => Inside L N z ∧ equation η L c v z)
@@ -32,7 +32,7 @@ theorem field_of_lines (h : FieldLines p) (he : PositiveArea E)
     apply full_equation
     simpa only [smul_eq_mul,mul_comm] using hh x hx
   apply hpos
-  refine (h η (forms t u) (independent t u hrq) (scalars r q η) _ hl hf).mono ?_
+  refine (h K η (forms t u) (independent t u hrq) (scalars r q η) _ hl hf).mono ?_
   rintro N z ⟨⟨x,hx,hE,h₁⟩,⟨y,hy,hE',h₂⟩⟩
   exact ⟨inside_forms t u (t.shape_sector hx h₁) (u.shape_sector hy h₂),
     four_terms t u η (t.cancel_radius u η h₁ h₂ (hw x hE) (hw y hE'))⟩

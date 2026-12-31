@@ -46,8 +46,7 @@ theorem FiniteNear.draw_list (hg : FiniteNear g) (hf : FiniteDefect g) :
   rw [div_mul_cancel] at he
   refine ⟨_,⟨a/b,exchange_slice hd hy A B ho x y,rfl⟩,t,ht,?_⟩
   change g (a/b) * t = g a / g b
-  rw [he]
-  group
+  rw [he,mul_right_comm (g (a/b)) (g b) t,mul_div_cancel_right]
 
 end Pythagorean.Local
 
