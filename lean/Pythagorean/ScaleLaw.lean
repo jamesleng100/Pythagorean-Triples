@@ -46,7 +46,7 @@ theorem atom_limit (t : ℝ) (v : ι → G) :
     ∃ a ∈ Icc (0:ℝ) 1, Tendsto (d.mass t v) d.P (𝓝 a) :=
   isCompact_Icc.ultrafilter_le_nhds (d.P.map (d.mass t v))
     (le_principal_iff.mpr (show ∀ᶠ i in (d.P : Filter ι), d.mass t v i ∈ Icc (0:ℝ) 1 from
-      Eventually.of_forall fun i => mean_bounds (d.pos _ _) (fun _ => flag_bounds _)))
+      Eventually.of_forall fun i => mean_bounds (d.pos t i) (fun _ => flag_bounds _)))
 
 def atom (t : ℝ) (v : ι → G) := (d.atom_limit t v).choose
 

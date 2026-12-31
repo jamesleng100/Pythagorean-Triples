@@ -1119,3 +1119,13 @@ run_cmd do
 #print axioms Pythagorean.PrimeScale.Data.atom_congr
 #print axioms Pythagorean.PrimeScale.Data.heavy_bound
 #print axioms Pythagorean.PrimeScale.Data.cover_masses
+#print axioms Pythagorean.PrimeScale.Data.finite_above
+#print axioms Pythagorean.PrimeScale.Data.later_masses
+#print axioms Pythagorean.PrimeScale.Data.constant_mass
+#print axioms Pythagorean.PrimeScale.Data.threshold
+#print axioms Pythagorean.PrimeScale.Data.sparse_shifts
+#print axioms Pythagorean.PrimeScale.Data.shift_cover
+#print axioms Pythagorean.PrimeScale.Data.fixed_atom
+#print axioms Pythagorean.PrimeScale.diffuse_of_not_finite
+#print axioms Pythagorean.PrimeScale.realize_subgroups
+#print axioms Pythagorean.PrimeScale.Data.moving_atom

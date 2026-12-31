@@ -18,7 +18,9 @@ theorem atom_congr {v w : ι → G} (he : v =ᶠ[(d.P : Filter ι)] w) (t : ℝ)
   apply tendsto_nhds_unique _ (d.converges t w)
   refine (d.converges t v).congr' ?_
   filter_upwards [he] with i hi
-  simp only [mass,indicator,hi]
+  refine congrArg (mean (d.length t i)) ?_
+  funext n
+  simp only [indicator,hi]
 
 theorem heavy_bound {n : ℕ} (v : Fin n → ι → G)
     (h : ∀ j, ε ≤ d.atom t (v j))
@@ -55,7 +57,7 @@ theorem cover_masses (t : ℝ) (he : 0 < ε) :
     ∃ s : Finset (ι → G), ∀ v, ε ≤ d.atom t v → ∃ w ∈ s, v =ᶠ[(d.P : Filter ι)] w := by
   classical
   by_contra! hn
-  let R := fun w v => ¬ v =ᶠ[(d.P : Filter ι)] w
+  let R := fun w v : ι → G => ¬ v =ᶠ[(d.P : Filter ι)] w
   obtain ⟨v,hv,hs⟩ := exists_seq_of_forall_finset_exists (fun v => ε ≤ d.atom t v) R
     (fun s _ => hn s)
   obtain ⟨n,h⟩ := exists_nat_gt (1/ε)

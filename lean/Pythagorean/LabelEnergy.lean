@@ -25,7 +25,8 @@ theorem label_energy (s : Finset ℕ) (g : ℕ → G) (a : G) (w : ℕ → ℝ) 
   refine hh.trans (le_of_eq (congrArg (1 + ·) ?_))
   have he (u : G) : (V u)^2 = ∑ p ∈ s, ∑ q ∈ s,
       (w p * w q) * (flag (u = g p) * flag (u = g q)) := by
-    rw [V,sq,sum_mul_sum]
+    unfold V
+    rw [sq,sum_mul_sum]
     exact sum_congr rfl fun p _ => sum_congr rfl fun q _ => mul_mul_mul_comm _ _ _ _
   simp only [he]
   rw [sum_comm (s := t)]
