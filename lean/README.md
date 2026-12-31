@@ -86,6 +86,15 @@ The implication [`partitionRegular_of_dichotomy`](Pythagorean/SpectralCriterion.
 
 Run `lake build Pythagorean.SpectralCriterion` and `lake env lean CheckSpectral.lean` for the statement and dependency report. The finite rectangles in [BoxWeights](Pythagorean/BoxWeights.lean) are an alternative to the logarithmically weighted sectors used in the draft. Estimates for the manuscript’s weights would require a transfer argument to apply directly to these rectangles.
 
+The implication [`partitionRegular_of_grid_inputs`](Pythagorean/GridAperiodic.lean) uses the explicit weights above. It needs two arithmetic estimates for the second ratio, the two field inputs, and the representation. [Lean checked this implication and reported its dependencies](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52878091948). Run `lake build Pythagorean.GridAperiodic` and `lake env lean CheckGrid.lean` to inspect them.
+
+| Weights and character estimates | Source |
+| --- | --- |
+| Fixed grids, empirical measures and transfer | [Grid](Pythagorean/Grid.lean), [GridLaw](Pythagorean/GridLaw.lean), [BoxWeights](Pythagorean/BoxWeights.lean) |
+| Local characters and geometric cancellation at a prime | [LocalLimit](Pythagorean/LocalLimit.lean), [BlockValues](Pythagorean/BlockValues.lean), [MiddleMean](Pythagorean/MiddleMean.lean), [Pretence](Pythagorean/Pretence.lean) |
+| Residue distributions, prime squares and variance | [GridReduction](Pythagorean/GridReduction.lean), [RootCount](Pythagorean/RootCount.lean), [SmallPrime](Pythagorean/SmallPrime.lean) |
+| Packing and mean square bound for large prime factors | [RootLines](Pythagorean/RootLines.lean), [LargePrime](Pythagorean/LargePrime.lean), [LargeFactors](Pythagorean/LargeFactors.lean), [LargeEnergy](Pythagorean/LargeEnergy.lean) |
+
 An axiom report for a conditional theorem gives no proof of its hypotheses.
 
 ## Checking the source

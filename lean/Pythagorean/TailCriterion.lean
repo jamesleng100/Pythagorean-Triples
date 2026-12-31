@@ -72,7 +72,7 @@ theorem Sieve.tail_estimate : TailEstimate := by
   filter_upwards [hm] with N hn
   change dist ((Grid.mixture g N).mean (ratioError χ s.Y N)) 0 < ε
   rw [Real.dist_eq,sub_zero,abs_of_nonneg ((Grid.mixture g N).mean_nonneg
-    (fun p => norm_nonneg _))]
+    (f := ratioError χ s.Y N) (fun p => norm_nonneg _))]
   exact hn.trans_lt (by linarith)
 
 theorem partitionRegular_of_grid_cancellation {P : Ultrafilter Five} {w : ℕ → Weights}
