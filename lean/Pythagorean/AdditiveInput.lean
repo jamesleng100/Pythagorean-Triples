@@ -65,7 +65,7 @@ theorem lift_area (h : AdditiveEstimate) (hd : FiniteDefect f) (a b : Rˣ) :
       (fun _ hp => (Finset.mem_filter.mp hp).2.2.1)
       (fun _ hp => (Finset.mem_filter.mp hp).2.2.2)
     refine ⟨L,fun p hp hE => ?_⟩
-    simpa only [x,y,test_mul,approx,Set.mem_setOf_eq] using hL p (Finset.mem_filter.mpr ⟨hp,hE⟩)
+    simpa only [x,y,test_mul,approx,Set.mem_ofPred_eq] using hL p (Finset.mem_filter.mpr ⟨hp,hE⟩)
   choose L hL using hh
   obtain ⟨l,hl⟩ := test_bound hd
   have ht := h l (fun n q => test (L n) (f q)) (fun n => test (L n) a)

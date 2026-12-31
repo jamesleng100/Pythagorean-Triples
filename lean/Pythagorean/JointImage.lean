@@ -16,6 +16,7 @@ open Labels Set
 variable {J ι : Type} {G : J → Type} [∀ j, CommGroup (G j)]
   {u : ι → Weights} {P : Ultrafilter ι} {E : Set Param} {f : D → ∀ j, G j}
 
+omit [∀ j, CommGroup (G j)] in
 theorem finite_range_of_coordinates [Finite J]
     (h : ∀ j, (range fun q => f q j).Finite) : (range f).Finite := by
   let A (j) := range fun q => f q j

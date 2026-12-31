@@ -14,6 +14,7 @@ open Set Labels Infinitesimal
 variable {R ι : Type} [CommRing R] [Algebra ℚ R] {u : ι → Weights}
   {P : Ultrafilter ι} {g : D → Rˣ} {E : Set Param} {a b c : Rˣ}
 
+omit [Algebra ℚ R] in
 theorem normal_product (a c x : Rˣ) :
     (c:R) * ((↑(a/c * x):R)-1) = (a:R)*x - c := by
   rw [mul_sub,mul_one,← Units.val_mul,← Units.val_mul,mul_comm c,mul_right_comm,

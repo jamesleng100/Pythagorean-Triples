@@ -35,7 +35,7 @@ theorem row_errors (ht : RespectsTriangles u P) (had : AdditiveEstimate) (hd : F
     refine ⟨hp.1,fun he => hp.2 ?_⟩
     change (A:R) * lhs (deform g square) p = C ∧ (B:R) * rhs (deform g square) p = C at he
     rw [hC] at he
-    exact ⟨eq_neg_of_add_eq_zero_left he.1,eq_neg_of_add_eq_zero_left he.2⟩
+    exact ⟨by rw [he.1,neg_add_cancel],by rw [he.2,neg_add_cancel]⟩
 
 theorem Prepared.recover (h : Prepared I g E x z t a b c)
     (hx : Common I x) (hz : Common I z) (hv : Common I t) (p : Param)

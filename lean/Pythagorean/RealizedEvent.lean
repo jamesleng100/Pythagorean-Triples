@@ -63,6 +63,7 @@ theorem Realization.finite_normalized {A M R : Type} [AddCommGroup A] [Module â„
     change _ * (g q:R) = _
     congr 1
     exact congrArg (algebraMap â„š R) (by rw [map_inv]; rfl)
+  dsimp only
   rw [hh]
 
 end Pythagorean.Commuting

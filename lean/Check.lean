@@ -822,3 +822,12 @@ run_cmd do
 #print axioms Pythagorean.Commuting.Realization.finite_normalized
 #print axioms Pythagorean.Commuting.alignment_active
 #print axioms Pythagorean.Commuting.Evidence.finite_orbit
+#print axioms Pythagorean.Commuting.prime_field
+#print axioms Pythagorean.Commuting.rational_field
+#print axioms Pythagorean.partitionRegular_of_arithmetic
+#print axioms Pythagorean.CompactTest.small_singleton
+#print axioms Pythagorean.CompactTest.uniform_atoms
+#print axioms Pythagorean.Concentration.first_packed
+#print axioms Pythagorean.Concentration.first_bound
+#print axioms Pythagorean.Concentration.hit_small
+#print axioms Pythagorean.Concentration.hit_large

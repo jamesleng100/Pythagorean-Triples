@@ -14,6 +14,7 @@ variable {R M ι : Type} [CommRing R] [Algebra ℚ R] [AddCommGroup M] [Module R
   {I : Ideal R} {a b c : R} {g : D → Rˣ} {E : Set Param} {x z t : M}
   {u : ι → Weights} {P : Ultrafilter ι}
 
+omit [Algebra ℚ R] in
 theorem regular_iff (v : Rˣ)
     (h : ∀ J : Ideal R, J.IsPrime → I ≤ J → a * (v:R) + c ∈ J) :
     RegularMod I a ↔ RegularMod I c := by

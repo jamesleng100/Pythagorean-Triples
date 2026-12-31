@@ -53,6 +53,7 @@ theorem Pinned.distinct (h : Pinned g I E) {p r : Param}
 def ModRow (g : D → Rˣ) (I : Ideal R) (E : Set Param) (a b c : R) :=
   ∀ p ∈ E, a * lhs g p + b * rhs g p + c ∈ I
 
+omit [Algebra ℚ R] in
 theorem ModRow.over (h : ModRow g I E a b c) (hle : I ≤ J) :
     Row (reduced J g) E (Ideal.Quotient.mk J a) (Ideal.Quotient.mk J b)
       (Ideal.Quotient.mk J c) := by

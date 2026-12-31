@@ -310,3 +310,7 @@ import Pythagorean.NormalUnits
 import Pythagorean.RecoverRow
 import Pythagorean.RealizedEvent
 import Pythagorean.OrbitFromRow
+import Pythagorean.CommutingCriterion
+import Pythagorean.MovingAtom
+import Pythagorean.FirstPacking
+import Pythagorean.DivisorTest
