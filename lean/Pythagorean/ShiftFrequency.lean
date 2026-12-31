@@ -50,11 +50,16 @@ theorem frequent (h : ¬ Thin C A) :
     have he : (∑ x ∈ cube I C n, flag ((n,x) ∈ A)) =
         ∑ x ∈ cube I (C+1) n, flag ((n,x) ∈ clipped C A) := by
       rw [fiber_card,fiber_card]
-      congr 2
-      ext x
-      simp only [mem_filter,clipped,Set.mem_ofPred_eq]
-      exact ⟨fun h => ⟨box_increase (Nat.le_succ _) h.1,h⟩,fun h => h.2⟩
-    change _ ≤ volume I (C+1) * occurrence (C+1) (clipped C A) n
+      refine congrArg (fun s : Finset (Tuple I) => (s.card : ℝ)) (Finset.ext fun x => ?_)
+      constructor
+      · intro hx
+        obtain ⟨hb,ha⟩ := mem_filter.mp hx
+        exact mem_filter.mpr ⟨box_increase (Nat.le_succ _) hb,hb,ha⟩
+      intro hx
+      have h' : (n,x) ∈ clipped C A := (mem_filter.mp hx).2
+      exact mem_filter.mpr ⟨h'.1,h'.2⟩
+    change (∑ x ∈ cube I C n, flag ((n,x) ∈ A)) / total I n ≤
+      volume I (C+1) * occurrence (C+1) (clipped C A) n
     rw [he,occurrence_ratio,← mul_div_assoc,div_le_div_iff₀ (total_pos _ _) (by positivity)]
     rw [mul_comm (volume _ _),mul_assoc]
     exact mul_le_mul_of_nonneg_left (box_upper _ _ _) (sum_nonneg fun _ _ => (flag_bounds _).1)

@@ -151,3 +151,6 @@ This log separates accepted theorems from attempts and unresolved steps.
 - **06:27–06:31.** [Compiled the uniform approximation of restricted integrals, the implication of the freezing inequality, and its finite score limit](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52915882819). Supplied explicit membership proofs for indicators and cardinalities of subtypes. Drafted the remaining injections for the box laws and the combined criterion with the face hypothesis removed. These combined statements still need to pass Lean.
 
 
+- **06:31–06:35.** [Compiled extension of the projection identity, the lower-coordinate interpretation of sliced tests and the algebraic shift identities](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52916385555). Fixed the pointwise sum lemma, an explicit constant average and a box filter comparison. Began §15. For a fixed sampling bound the finitely many nilpotent increments generate a nilpotent ideal in the given ring, so the full action on the interval can be kept exactly.
+
+

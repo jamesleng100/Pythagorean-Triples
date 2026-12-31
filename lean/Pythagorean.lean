@@ -619,3 +619,6 @@ import Pythagorean.ShiftConfig
 import Pythagorean.ShiftTransfer
 import Pythagorean.ShiftLemma
 import Pythagorean.PrincipalCriterion
+import Pythagorean.PrincipalTruncate
+import Pythagorean.PrincipalIdeal
+import Pythagorean.PrincipalLayers

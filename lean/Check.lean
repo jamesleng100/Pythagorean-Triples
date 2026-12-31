@@ -1704,3 +1704,13 @@ run_cmd do
 #print axioms Pythagorean.Faces.grid_shifts
 #print axioms Pythagorean.Faces.field_input
 #print axioms Pythagorean.partitionRegular_of_principal
+#print axioms Pythagorean.Principal.truncate_subgroup
+#print axioms Pythagorean.Principal.truncate
+#print axioms Pythagorean.Principal.nil_span
+#print axioms Pythagorean.Principal.finite_model
+#print axioms Pythagorean.Principal.layer_zero
+#print axioms Pythagorean.Principal.layer_end
+#print axioms Pythagorean.Principal.layer_step
+#print axioms Pythagorean.Principal.layer_anti
+#print axioms Pythagorean.Principal.increment_mem
+#print axioms Pythagorean.Principal.use_unit

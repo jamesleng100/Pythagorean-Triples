@@ -24,7 +24,7 @@ theorem room (T : Type) [Fintype T] (n : ℕ) :
 
 theorem sum_box {a : R → Tuple J} (ha : ∀ r, a r ∈ cube J D n) (j : J) :
     |(∑ r, a r) j| ≤ (Fintype.card R * (D*n) : ℕ) := by
-  rw [sum_apply]
+  rw [Finset.sum_apply]
   refine (abs_sum_le_sum_abs _ _).trans ((sum_le_sum (fun r _ => mem_cube.mp (ha r) j)).trans_eq ?_)
   simp only [sum_const,card_univ,nsmul_eq_mul,Nat.cast_mul]
 
