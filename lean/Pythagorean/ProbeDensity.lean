@@ -21,24 +21,24 @@ theorem value_bound (C : ℕ) (i : Fin d) (j : Option (Fin s)) :
   cases j with
   | none =>
     simpa only [valueAt,delta,Option.elim,old,decode,comp_apply,add_zero] using h
-  | some l => exact h.plus (Grows.coordinate C (.inr l))
+  | some l => exact h.plus (Grows.coordinate (I := Expanded d s) C (.inr l))
 
 theorem record_bound (C : ℕ) (i : Fin d) (j : Option (Fin s)) (k : Core d s) :
     Grows (inCube (Expanded d s) C) (fun x => record i j x k) := by
   rcases k with (_|u)|⟨u,l⟩
-  · exact Grows.coordinate C (.inl (.inl none))
+  · exact Grows.coordinate (I := Expanded d s) C (.inl (.inl none))
   · by_cases hu : u = i
     · subst u
       simp only [record,recenter,place,update_self]
       exact value_bound C i j
     simp only [record,recenter,place,update_of_ne hu]
-    exact Grows.coordinate C (.inl (.inl (some u)))
+    exact Grows.coordinate (I := Expanded d s) C (.inl (.inl (some u)))
   by_cases hu : u = i
   · subst u
     simp only [record,recenter,update_self]
     exact value_bound C i _
   simp only [record,recenter,update_of_ne hu]
-  exact Grows.coordinate C (.inl (.inr (u,l)))
+  exact Grows.coordinate (I := Expanded d s) C (.inl (.inr (u,l)))
 
 theorem dense_record {A : Set (Sample (Expanded d s))} {C : ℕ} (ha : ¬ Thin C A)
     (i : Fin d) (j : Option (Fin s)) :
@@ -46,7 +46,7 @@ theorem dense_record {A : Set (Sample (Expanded d s))} {C : ℕ} (ha : ¬ Thin C
   obtain ⟨L,hL⟩ := Grows.cube_bound (f := record i j) (record_bound C i j)
   refine ⟨L,large_image (D := C) ha (record i j) (spare i) hL ?_ (encode_injective i j) ?_ ?_⟩
   · exact fun _ _ hx => mem_cube.mpr fun l => mem_cube.mp hx (.inl (.inr (i,l)))
-  · rw [Expanded,Fintype.card_sum,add_comm]
+  · exact (Fintype.card_sum (Core d s) (Fin s)).trans (add_comm _ _)
   exact fun x hx => ⟨x,hx,(decode_relabel i j x).symm⟩
 
 theorem dense_rows (h : GridShifts) (w : Presentation (Variables d) K η) (hs : s = w.S.ncard)
@@ -62,7 +62,7 @@ theorem dense_rows (h : GridShifts) (w : Presentation (Variables d) K η) (hs : 
         · rfl
         funext k
         cases k <;> rfl
-      simpa only [preimage_setOf_eq,hx] using hh
+      simpa only [preimage_ofPred_eq,hx] using hh
     all_goals simp
   | @insert i I hi ih =>
     obtain ⟨E,C,hE,ho⟩ := ih

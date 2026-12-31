@@ -52,7 +52,7 @@ theorem probe_dependence (hs : s = w.S.ncard) (σ : Option (Fin s) → X → Sam
     (he : ∀ j, ∀ᶠ x in (Q : Filter X), σ j x ∈ w.E)
     (hi : ∀ j (f : Sample (Variables d) → K), Omits (some i) f → f ∘ σ j = f ∘ σ none) :
     ∃ j, ∃ A ∈ Q, Determination A (aside w i σ ∪ outputs η σ '' {j}ᶜ) (outputs η σ j) := by
-  letI : Fintype w.S := w.finite.fintype
+  let : Fintype w.S := w.finite.fintype
   let G := fun f : w.S => f.val ∘ σ none
   let B := Generated Q (aside w i σ)
   have hx : range (sampleMap Q ∘ outputs η σ) ⊆ acl B (range (sampleMap Q ∘ G)) := by

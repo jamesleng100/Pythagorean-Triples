@@ -53,11 +53,11 @@ theorem SamplePair.impossible (p : ℕ) [Fact p.Prime] [Algebra (ZMod p) K] [IsA
     (h : ∀ m, SamplePair w E R p m) : False := by
   let P := Ultrafilter.of (atTop : Filter ℕ)
   let Q := fun m => (h m).Q
-  letI : Fintype w.topList := w.top_finite.fintype
-  letI : Nonempty (Fin d) := ⟨⟨0,hd⟩⟩
-  letI : ∀ m, CharP (Values (Q m) K) p := fun _ => sample_characteristic _ _ _
-  letI : ∀ m, IsAlgClosed (Values (Q m) K) := fun _ => sample_algebraically_closed _
-  letI : ∀ m, IsAlgClosed (bases Q R K m) :=
+  let : Fintype w.topList := w.top_finite.fintype
+  let : Nonempty (Fin d) := ⟨⟨0,hd⟩⟩
+  let : ∀ m, CharP (Values (Q m) K) p := fun _ => sample_characteristic _ _ _
+  let : ∀ m, IsAlgClosed (Values (Q m) K) := fun _ => sample_algebraically_closed _
+  let : ∀ m, IsAlgClosed (bases Q R K m) :=
     fun m => constants_closed (E := Values (Q m) K) (Generated (Q m) (Missing R K))
   have hr := hw.width_pos hd
   have hj : 0 < Fintype.card w.topList := by

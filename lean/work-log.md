@@ -134,3 +134,5 @@ This log separates accepted theorems from attempts and unresolved steps.
 
 - **05:59–06:02.** [Compiled the rank transfer from sampled product grids, stacked recovery, and transport of previous probe eliminations](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52912363419). Fixed four mismatches in the divisor count, omission of a coordinate, the last-coordinate function, and the stack of test positions. Outlined a route to the finite shift lemma via a product probability and a second distribution with the same proper marginals.
 
+- **06:02–06:07.** [Compiled the congruent-prime overlap and the reduction of the face assertion to compatible samples](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52912834330). This includes both varying-index addition and simultaneous dilation. Added explicit index types and the positivity of the output count in the coordinate construction. Wrote [a mathematical plan for the finite shift lemma](shift-lemma.md), together with the first modules on finite partitions and the conditional probability test.
+

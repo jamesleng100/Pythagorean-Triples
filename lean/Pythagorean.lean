@@ -583,3 +583,6 @@ import Pythagorean.BoxOverlap
 import Pythagorean.TotalVariable
 import Pythagorean.SiteForm
 import Pythagorean.GridShiftCriterion
+import Pythagorean.RemovalAlgebra
+import Pythagorean.RemovalCells
+import Pythagorean.RemovalGood

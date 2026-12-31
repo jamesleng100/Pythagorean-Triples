@@ -27,6 +27,7 @@ theorem frozen_card (s : ℕ) (j : Fin r) (z : Fin d → Fin 3) :
   simp only [Site,Frozen,ExtraVars,Variables,Fintype.card_sum,Fintype.card_prod,
     Fintype.card_option,Fintype.card_fin,Fintype.card_sigma,card_others,
     Finset.sum_const,Finset.card_univ,smul_eq_mul]
+  have hr := j.isLt
   omega
 
 def freezeVars (t : DirectionsAt (Fin d)) (j : Fin r) (z : Fin d → Fin 3)
@@ -42,22 +43,22 @@ theorem frozen_bound (C : ℕ) (t : DirectionsAt (Fin d)) (j : Fin r) (z : Fin d
     ∃ L, ∀ N (x : Tuple (Site d s r)), x ∈ cube _ C N → freezeVars t j z x ∈ cube _ L N := by
   apply Grows.cube_bound (S := inCube (Site d s r) C)
   rintro (u|l|⟨i,l⟩)
-  · exact Grows.coordinate C (.inl u)
-  · exact Grows.coordinate C (.inr (.inl l.val))
+  · exact Grows.coordinate (I := Site d s r) C (.inl u)
+  · exact Grows.coordinate (I := Site d s r) C (.inr (.inl l.val))
   exact Grows.sum (f := fun k x => t i l.val k * vec x i k)
-    fun k => (Grows.coordinate C (.inr (.inr (i,k)))).left_mul _
+    fun k => (Grows.coordinate (I := Site d s r) C (.inr (.inr (i,k)))).left_mul _
 
 theorem row_bound (C : ℕ) (D e : ℤ) (v : GridIndex d) (j : Fin r) :
     ∃ L, ∀ N (x : Tuple (Site d s r)), x ∈ cube _ C N → rowVars D e v j x ∈ cube _ L N := by
   have hc (i : Fin d) : Grows (inCube (Site d s r) C) (fun x => center x i) :=
-    Grows.coordinate C (.inl (.inl (some i)))
+    Grows.coordinate (I := Site d s r) C (.inl (.inl (some i)))
   have ht (i : Fin d) : Grows (inCube (Site d s r) C) (fun x => travel D v x i) :=
     (Grows.sum (f := fun k x => v i k * vec x i k)
-      fun k => (Grows.coordinate C (.inr (.inr (i,k)))).left_mul _).left_mul _
+      fun k => (Grows.coordinate (I := Site d s r) C (.inr (.inr (i,k)))).left_mul _).left_mul _
   apply Grows.cube_bound (S := inCube (Site d s r) C)
   rintro (_|i)
-  · exact (((Grows.coordinate C (.inl (.inl none))).plus
-      (Grows.coordinate C (.inr (.inl j)))).left_mul e).diff (Grows.sum hc)
+  · exact (((Grows.coordinate (I := Site d s r) C (.inl (.inl none))).plus
+      (Grows.coordinate (I := Site d s r) C (.inr (.inl j)))).left_mul e).diff (Grows.sum hc)
   exact (hc i).plus (ht i)
 
 end Site

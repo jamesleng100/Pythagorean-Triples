@@ -1586,3 +1586,12 @@ run_cmd do
 #print axioms Pythagorean.Faces.Site.rich_pair
 #print axioms Pythagorean.Faces.field_of_grid_shifts
 #print axioms Pythagorean.partitionRegular_of_grid_shifts
+#print axioms Pythagorean.Removal.approximate
+#print axioms Pythagorean.Removal.split_algebra
+#print axioms Pythagorean.Removal.split_generates
+#print axioms Pythagorean.Removal.cell_mem
+#print axioms Pythagorean.Removal.cell_sum
+#print axioms Pythagorean.Removal.common_cells
+#print axioms Pythagorean.Removal.chance_integral
+#print axioms Pythagorean.Removal.good_strict
+#print axioms Pythagorean.Removal.bad_bound

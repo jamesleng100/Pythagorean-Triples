@@ -70,10 +70,10 @@ theorem dense_total (he : ¬ Thin C (decode ⁻¹' E)) :
   by_cases hk : k = sumPlace d s
   · subst k
     simp only [addTotal,update_self]
-    exact (Grows.coordinate C _).plus
-      (Grows.sum (f := fun i x => column x i) fun i => Grows.coordinate C (.inl (some i)))
+    exact (Grows.coordinate (I := Core d s) C _).plus
+      (Grows.sum (f := fun i x => column x i) fun i => Grows.coordinate (I := Core d s) C (.inl (some i)))
   simp only [addTotal,update_of_ne hk]
-  exact Grows.coordinate C k
+  exact Grows.coordinate (I := Core d s) C k
 
 theorem probe_overlap {p : ℕ} (hp : p.Prime) (m : ℕ) (he : ¬ Thin C (decode ⁻¹' E)) :
     ∃ l n L : ℕ, 0 < l ∧ l < n ∧ ¬ p ∣ n ∧ l ≡ n [MOD p^m] ∧
