@@ -10,20 +10,7 @@ namespace Pythagorean.Faces
 
 open Finset Function
 
-variable {d s r : ℕ} {I X : Type} [Fintype I] {S : ℕ → X → Prop} {a b : X → ℤ}
-
-theorem Grows.plus (ha : Grows S a) (hb : Grows S b) : Grows S (fun x => a x + b x) := by
-  obtain ⟨c,hc⟩ := ha
-  obtain ⟨e,he⟩ := hb
-  refine ⟨c+e,fun N x hx => ?_⟩
-  rw [add_mul]
-  exact (abs_add_le _ _).trans (add_le_add (hc N x hx) (he N x hx))
-
-def inCube (I : Type) [Fintype I] (C : ℕ) := fun N x => x ∈ cube I C N
-
-theorem Grows.coordinate (C : ℕ) (i : I) : Grows (inCube I C) (fun x => x i) := by
-  refine ⟨C,fun N x hx => ?_⟩
-  simpa only [Nat.cast_mul] using mem_cube.mp hx i
+variable {d s r : ℕ}
 
 namespace Site
 

@@ -21,7 +21,7 @@ theorem added_output (η : D →* Kˣ)
     (hc : ∀ x, c x = update (a x) i (a x i + t x i)) (j : Fin r) :
     outputs η (shifted b c) j = sumValue η ∘ Probe.main ∘ testPoint b a t i j := by
   funext x
-  simp only [outputs,shifted,Probe.main,testPoint,comp_apply,row_sum,Finset.sum_add_distrib,
+  simp only [outputs,shifted,Probe.main,testPoint,comp_apply,row_sum,Pi.add_apply,Finset.sum_add_distrib,
     hc,sum_replace]
   congr 1
   abel

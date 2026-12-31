@@ -51,8 +51,7 @@ theorem shift_corner (i : Fin d) (j k : Option (Fin s)) (x : Sample (Expanded d 
       (old x).z + delta k x - delta j x := by abel
   change (⟨x.1,fun l => (old x).x l + if l = i then delta j x else 0,
     (old x).z + (delta k x - delta j x),fun m n => (old x).a m n + 0⟩ : Probe d s) = _
-  simp only [hx,hz,add_zero]
-  rfl
+  simp only [hx,hz,add_zero] <;> rfl
 
 theorem corners (h : GridShifts) (ha : ¬ Thin C (decode ⁻¹' E)) (i : Fin d) :
     ∃ Q : Ultrafilter (Sample (Expanded d s)), (Q : Filter (Sample (Expanded d s))) ≤ typical (Expanded d s) (C+1) ∧

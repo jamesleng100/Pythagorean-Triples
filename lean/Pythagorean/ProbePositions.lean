@@ -1,5 +1,5 @@
 import Pythagorean.OldProbes
-import Pythagorean.FaceCoordinates
+import Pythagorean.ProbeCoordinates
 
 /-!
 # Recentering the new row of probes

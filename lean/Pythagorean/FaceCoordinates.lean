@@ -1,4 +1,5 @@
 import Pythagorean.Sampling
+import Pythagorean.ProbeCoordinates
 import Pythagorean.ShiftDilation
 import Pythagorean.RecoverFiber
 
@@ -13,14 +14,7 @@ noncomputable section
 
 namespace Pythagorean.Faces
 
-abbrev Core (d s : ℕ) := Variables d ⊕ (Fin d × Fin s)
-abbrev ExtraVars (d r : ℕ) := Fin r ⊕ (Fin d × Fin 3)
-abbrev Site (d s r : ℕ) := Core d s ⊕ ExtraVars d r
-
 variable {d s r : ℕ}
-
-def decode (u : Sample (Core d s)) : Probe d s :=
-  ⟨u.1,fun i => u.2 (.inl (some i)),u.2 (.inl none),fun i j => u.2 (.inr (i,j))⟩
 
 namespace Site
 

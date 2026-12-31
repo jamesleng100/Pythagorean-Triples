@@ -1554,3 +1554,17 @@ run_cmd do
 #print axioms Pythagorean.Faces.Expand.decode_relabel
 #print axioms Pythagorean.Faces.Expand.read_position
 #print axioms Pythagorean.Faces.Expand.encode_injective
+#print axioms Pythagorean.Faces.Grows.plus
+#print axioms Pythagorean.Faces.Grows.coordinate
+#print axioms Pythagorean.Faces.Expand.dense_record
+#print axioms Pythagorean.Faces.Expand.dense_rows
+#print axioms Pythagorean.Faces.dense_probes
+#print axioms Pythagorean.Faces.SieveBox.non_sparse
+#print axioms Pythagorean.Faces.SieveBox.many_congruent
+#print axioms Pythagorean.Faces.SieveBox.cost_limit
+#print axioms Pythagorean.Faces.SieveBox.cost_bound
+#print axioms Pythagorean.Faces.SieveBox.offset_bounds
+#print axioms Pythagorean.Faces.SieveBox.translated
+#print axioms Pythagorean.Faces.SieveBox.signed_cost
+#print axioms Pythagorean.Faces.SieveBox.slice_sum
+#print axioms Pythagorean.Faces.SieveBox.cube_cost

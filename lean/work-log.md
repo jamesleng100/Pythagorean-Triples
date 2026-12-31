@@ -128,3 +128,5 @@ This log separates accepted theorems from attempts and unresolved steps.
 
 - **05:47–05:51.** [Compiled inversion of independent lattice directions and the density comparison with discarded coordinates](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52911037654). Fixed a function application in the row change and made the filter types explicit. Drafted probe selection by the rank inequality, transport of old eliminations, and the coordinate swap that recenters the dependent output.
 
+- **05:51–05:55.** [Compiled the test geometry, output scaling, selection of a dependent evaluation, and the passage from finite lists to a single generic sample conditional on grid shifts](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52911489873). Fixed a missing pointwise sum expansion and a polymorphic determination in the old probes. Wrote the probe induction and variance estimate with a translation by a multiple of all the chosen primes.
+
