@@ -206,3 +206,6 @@ This log separates accepted theorems from attempts and unresolved steps.
 
 - **08:01–08:05.** [Lean compiled the scalar twist implication, the line detection theorem, and cancellation conditional on the ordinary progression means and cyclic structure](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52927902367). This includes the proof that a nonzero limiting mean forces a local character with summable prime discrepancy. Fixed the final limit identity for twists, a norm estimate, and the small exceptional prime bound for powers. Added the new centered detection step and began imposing arbitrary fixed lattice congruences.
 
+
+- **08:05–08:07 UTC.** Pushed the corrections and the centered lattice estimates at [0decc26d](https://github.com/jamesleng100/Pythagorean-Triples/commit/0decc26d2cbfb42c863e36d0028add54816329ca). Added drafts of the fixed-cell pivot, telescoping product and moving-factor comparison. Paused at the author's request and saved [restart instructions](restart.md). The newest code had no confirmed full build at the pause.
+

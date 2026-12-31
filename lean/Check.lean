@@ -2057,3 +2057,10 @@ run_cmd do
 #print axioms Pythagorean.Cube.Frame.mask
 #print axioms Pythagorean.Cube.Frame.separated
 #print axioms Pythagorean.Cube.Frame.cell_corr
+#print axioms Pythagorean.Cube.planeData
+#print axioms Pythagorean.Cube.Structure.pivot
+#print axioms Pythagorean.Cube.Structure.telescope
+#print axioms Pythagorean.Cube.Structure.product_limit
+#print axioms Pythagorean.Cube.total_one
+#print axioms Pythagorean.Cube.interval_mean
+#print axioms Pythagorean.Cube.Structure.moving

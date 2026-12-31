@@ -4,6 +4,10 @@
 
 The [complete build and dependency audit at f02e72b2](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52924095931) checked 4,536 theorem declarations, including generated lemmas. The most advanced combined implication at this checkpoint is [partitionRegular_of_fourier_profiles](Pythagorean/FourierProfileCriterion.lean). Its remaining hypotheses are printed by [CheckFaces.lean](CheckFaces.lean).
 
+## Pause checkpoint
+
+The branch includes newer work beyond the passing build above. **The latest sources are a work in progress.** Start with [the restart note](restart.md) and [the latest Lean workflow](https://github.com/jamesleng100/Pythagorean-Triples/actions/workflows/lean.yml?query=branch%3Alean-formalization).
+
 ## How to read the project
 
 The internal statement quantifies over every `r : ℕ` and every colouring `ℕ → Fin r`. The solution must have all three entries strictly positive. [Statement.lean](Pythagorean/Statement.lean) gives the version with domain `ℕ+` and an arbitrary finite palette.

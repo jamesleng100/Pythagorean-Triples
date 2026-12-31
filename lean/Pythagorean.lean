@@ -750,3 +750,6 @@ import Pythagorean.SignalChunks
 import Pythagorean.CubeReplace
 import Pythagorean.CubeFrame
 import Pythagorean.CubeCell
+import Pythagorean.CubePivot
+import Pythagorean.CubeTelescope
+import Pythagorean.CubeMoving
