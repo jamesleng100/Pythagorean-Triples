@@ -39,7 +39,7 @@ theorem simple_tests {f : Ω → ℝ} (hl : L ≤ m)
   obtain ⟨g,hg,h⟩ := @simple_approximation Ω L (μ.trim hl) f (hf.trim hl hm) ε he
   obtain ⟨t,A,ha,heq⟩ := @decompose_simple Ω L g
   have hg' := integrable_of_integrable_trim hl hg
-  have hb := (hm.sub g.stronglyMeasurable).norm
+  have hb : StronglyMeasurable[L] (fun x => ‖f x - g x‖) := (hm.sub g.stronglyMeasurable).norm
   rw [← integral_trim hl hb] at h
   refine ⟨t,A,ha,fun V => ?_⟩
   have hi := (integral_distance hf hg' (show μ.restrict V ≤ μ from Measure.restrict_le_self)).trans_lt h

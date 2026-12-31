@@ -40,7 +40,7 @@ theorem transfer_early (hF : Monotone F) (hf : ∀ S, F S ≤ m)
       have hi := ih (D.erase S) (Finset.erase_ssubset hs) (he.erase hl)
       let C := {E : Set Ω | MeasurableSet[F S] E}
       have hc : IsSetAlgebra C := by
-        letI : MeasurableSpace Ω := F S
+        let : MeasurableSpace Ω := F S
         exact ⟨MeasurableSet.empty,fun _ h => MeasurableSet.compl h,
           fun _ _ h h' => MeasurableSet.union h h'⟩
       have hg : generateFrom C = F S :=

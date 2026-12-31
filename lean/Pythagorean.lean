@@ -607,3 +607,9 @@ import Pythagorean.RemovalExchange
 import Pythagorean.RemovalScore
 import Pythagorean.RemovalProduct
 import Pythagorean.RemovalTheorem
+import Pythagorean.ShiftComparison
+import Pythagorean.ShiftBox
+import Pythagorean.ShiftFrequency
+import Pythagorean.ShiftGeometry
+import Pythagorean.ShiftBounds
+import Pythagorean.ShiftScale

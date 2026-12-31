@@ -145,3 +145,6 @@ This log separates accepted theorems from attempts and unresolved steps.
 - **06:18–06:22.** [Lean compiled approximation by a finite partition, transfer through a shared factor, conditional probability symmetry, marginal domination and the Stone event algebra](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52914869527). Corrected the unit mass of an empirical law and the remaining factor annotations. Drafted the freezing inequality by swapping complementary coordinates with an independent draw and the deduction of the full transfer theorem.
 
 
+- **06:22–06:27.** [Compiled the induction on the downward-closed family and existence of the limiting empirical law](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52915377248). Made the integrand and the intersection test explicit in two proofs. Drafted the comparison of box scales, the linear formula for the shifted tests, and the reconstruction of a balanced tuple when one coordinate is omitted.
+
+
