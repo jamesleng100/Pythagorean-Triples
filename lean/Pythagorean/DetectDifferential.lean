@@ -38,7 +38,8 @@ theorem simple_differential (hx : x ∉ K) (hp : x^p ∈ K) :
     rw [IntermediateField.adjoin_simple_toSubalgebra_of_isAlgebraic
       (height_one_integral hp).isAlgebraic,Algebra.adjoin_singleton_eq_range_aeval] at hy
     exact hy
-  choose! g hg using he
+  have representations := he
+  choose! g hg using representations
   let f := fun y => aeval x (derivative (g y))
   have hv (q : Polynomial K) : f (aeval x q) = aeval x (derivative q) := by
     have ht : aeval x q ∈ (IntermediateField.adjoin K {x}).toSubalgebra := by

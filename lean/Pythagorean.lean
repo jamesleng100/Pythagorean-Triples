@@ -519,3 +519,7 @@ import Pythagorean.IndependentDifferential
 import Pythagorean.MakeFrame
 import Pythagorean.HeightOne
 import Pythagorean.DetectDifferential
+import Pythagorean.FiniteDelay
+import Pythagorean.FieldSlopes
+import Pythagorean.StrictPowers
+import Pythagorean.SlopeObstruction

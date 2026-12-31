@@ -1393,3 +1393,15 @@ run_cmd do
 #print axioms Pythagorean.Faces.simple_differential
 #print axioms Pythagorean.Faces.detect_differential
 #print axioms Pythagorean.Faces.diff_criterion
+#print axioms Pythagorean.Faces.uniform_power
+#print axioms Pythagorean.Faces.eventual_inclusion
+#print axioms Pythagorean.Faces.powered_hull_le
+#print axioms Pythagorean.Faces.no_last_power
+#print axioms Pythagorean.Faces.AxisSystem.prime_decrease
+#print axioms Pythagorean.Faces.AxisSystem.unit_equality
+#print axioms Pythagorean.Faces.AxisSystem.valuation_bound
+#print axioms Pythagorean.Faces.no_transcendental_root
+#print axioms Pythagorean.Faces.imperfect_generated
+#print axioms Pythagorean.Faces.strict_powers
+#print axioms Pythagorean.Faces.AxisSystem.frobenius_obstruction
+#print axioms Pythagorean.Faces.AxisSystem.degree_obstruction
