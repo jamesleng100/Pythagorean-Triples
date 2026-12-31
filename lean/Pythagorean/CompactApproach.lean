@@ -31,7 +31,7 @@ theorem continuous_cut (ha : MeasurableSet A) (he : 0 < ε) :
     (measureReal_union_le _ _).trans_lt ?_,?_⟩
   · have hh := add_lt_add (ENNReal.toReal_lt_toReal (measure_ne_top μ _) ENNReal.ofReal_ne_top |>.mpr h₁)
       (ENNReal.toReal_lt_toReal (measure_ne_top μ _) ENNReal.ofReal_ne_top |>.mpr h₂)
-    rwa [show δ = ENNReal.ofReal (ε/2) from rfl,ENNReal.toReal_ofReal (by positivity),add_halves] at hh
+    rwa [ENNReal.toReal_ofReal (by positivity),add_halves] at hh
   · intro x hx
     exact ⟨fun h => hf₁ (by by_contra hn; exact hx (Or.inl ⟨h,hn⟩)),
       fun h => hf₀ (by by_contra hn; exact hx (Or.inr ⟨h,hn⟩))⟩
@@ -42,7 +42,7 @@ theorem finite_translates (τ : X → X → X) (ht : Continuous (Function.uncurr
       ∀ g, MeasurePreserving (τ g) μ μ → μ.real ((τ g ⁻¹' A) ∆ E (j g)) < ε := by
   classical
   obtain ⟨f,B,hB,hμ,hf⟩ := continuous_cut (μ := μ) ha he
-  have hc := uniformContinuous_of_compact (f.continuous.comp ht)
+  have hc := CompactSpace.uniformContinuous_of_continuous (f.continuous.comp ht)
   obtain ⟨δ,hδ,hc'⟩ := Metric.uniformContinuous_iff.mp hc (1/2) (by norm_num)
   obtain ⟨s,_,hs,hcover⟩ := finite_cover_balls_of_compact
     (show IsCompact (univ : Set X) from isCompact_univ) hδ

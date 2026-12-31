@@ -54,6 +54,9 @@ jobs:
       - name: Check the reduction to projective and field inputs
         working-directory: lean
         run: lake build Pythagorean.FieldCriterion && lake env lean CheckFields.lean
+      - name: Check the projective corrections in both characteristics
+        working-directory: lean
+        run: lake build Pythagorean.QuotientCriterion && lake env lean CheckQuotients.lean
       - name: Build the Lean library
         working-directory: lean
         run: lake build

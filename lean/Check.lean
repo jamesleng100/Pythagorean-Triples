@@ -428,3 +428,15 @@ run_cmd do
 #print axioms Pythagorean.Relative.CompactAction.all
 #print axioms Pythagorean.Joining.product_of_separated
 #print axioms Pythagorean.WeightedLimit.compact_product
+#print axioms Pythagorean.Joining.translate_first
+#print axioms Pythagorean.Joining.integral_limit
+#print axioms Pythagorean.Weights.integral_sample
+#print axioms Pythagorean.RepresentationProblem.rotation
+#print axioms Pythagorean.RotationTest.finite
+#print axioms Pythagorean.RotationTest.first
+#print axioms Pythagorean.RotationTest.ratio
+#print axioms Pythagorean.Weights.distribution_test
+#print axioms Pythagorean.Weights.distribution_real
+#print axioms Pythagorean.Weights.closed_probability
+#print axioms Pythagorean.CompactTest.invariant
+#print axioms Pythagorean.CompactTest.closed

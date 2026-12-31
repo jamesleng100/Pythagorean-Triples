@@ -178,3 +178,10 @@ import Pythagorean.ProjectiveCases
 import Pythagorean.QuotientCriterion
 import Pythagorean.CompactApproach
 import Pythagorean.CompactJoining
+import Pythagorean.CompactLaw
+import Pythagorean.RotationTest
+import Pythagorean.Rotation
+import Pythagorean.RotationFinite
+import Pythagorean.CompactTest
+import Pythagorean.ShapeDistribution
+import Pythagorean.InvariantDistribution
