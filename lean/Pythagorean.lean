@@ -334,3 +334,9 @@ import Pythagorean.RotationError
 import Pythagorean.GaussianKatai
 import Pythagorean.RotationDensity
 import Pythagorean.EightLines
+import Pythagorean.LineSeparation
+import Pythagorean.FourProducts
+import Pythagorean.PairedForms
+import Pythagorean.PrincipalLines
+import Pythagorean.GridEmbedding
+import Pythagorean.LinearCancellation

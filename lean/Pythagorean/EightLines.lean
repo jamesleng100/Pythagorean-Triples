@@ -1,4 +1,4 @@
-import Pythagorean.RotationDensity
+import Pythagorean.GaussianResidue
 import Pythagorean.ArithRelation
 
 /-!

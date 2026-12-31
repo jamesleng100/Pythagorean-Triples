@@ -18,12 +18,14 @@ def plain : Grid := ⟨1,0,by decide,0,0,le_rfl⟩
 
 def point (x : Grid.Square N) : Lattice := (x.1.val,x.2.val)
 
+def location (p : Param) : Lattice := (p.m,p.n)
+
 namespace Turn
 
 variable (t : Turn p)
 
 def test (N : ℕ) (w : Pair p) :=
-  t.onLine (w.1-((N:ZMod p)+2),w.2-1)
+  t.onLine (w.1-((N:ZMod p)+3),w.2-1)
 
 def dividesAt (x : Grid.Square N) := flag (∃ w, t.apply w = point x)
 
@@ -39,7 +41,7 @@ theorem line_density [NeZero p] (N : ℕ) :
   rw [avg_prod]
   refine (avg_congr (g := fun _ : ZMod p => 1/(p:ℝ)) ?_).trans (avg_const _)
   intro i
-  let y := ((t.b:ZMod p) * (i - ((N:ZMod p)+2))) / t.a + 1
+  let y := ((t.b:ZMod p) * (i - ((N:ZMod p)+3))) / t.a + 1
   have he (j : ZMod p) : t.test N (i,j) ↔ j = y := by
     unfold test onLine y
     dsimp only

@@ -11,8 +11,6 @@ namespace Pythagorean.Gaussian
 open Filter Finset Set Concentration
 open scoped Classical Topology
 
-def location (p : Param) : Lattice := (p.m,p.n)
-
 theorem location_inj : Function.Injective location := by
   intro p q he
   obtain ⟨h₁,h₂⟩ := Prod.mk.inj he

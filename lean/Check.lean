@@ -876,3 +876,17 @@ run_cmd do
 #print axioms Pythagorean.Gaussian.pair_of_density
 #print axioms Pythagorean.Gaussian.Turn.shape_inputs
 #print axioms Pythagorean.Gaussian.Turn.shape_product
+#print axioms Pythagorean.Gaussian.Turn.linear
+#print axioms Pythagorean.Gaussian.Turn.same_turn
+#print axioms Pythagorean.Gaussian.Turn.distinct_turns
+#print axioms Pythagorean.Gaussian.Turn.leg_relation
+#print axioms Pythagorean.Gaussian.Turn.line_bounds
+#print axioms Pythagorean.Gaussian.Turn.cancel_radius
+#print axioms Pythagorean.Gaussian.independent
+#print axioms Pythagorean.Gaussian.four_terms
+#print axioms Pythagorean.Gaussian.ordinary_of_lines
+#print axioms Pythagorean.Gaussian.grid_entry
+#print axioms Pythagorean.Gaussian.grid_total
+#print axioms Pythagorean.Gaussian.grid_cancel
+#print axioms Pythagorean.Gaussian.common_norm
+#print axioms Pythagorean.Gaussian.fixed_of_linear
