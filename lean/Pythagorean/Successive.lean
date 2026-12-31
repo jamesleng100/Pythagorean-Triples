@@ -41,6 +41,7 @@ theorem Fatou.curry (hF : Fatou F) (hG : Fatou G) : Fatou (F.curry G) := by
   · intro b hh
     exact eventually_curry_iff.mpr ((hvt b hh).mono fun i hi => hgt i b hi)
 
+omit [MeasurableSpace X] in
 theorem envelope_unique {a g : X → ℝ}
     (hu : ∀ x b, (∀ᶠ i in F, f i x ≤ b) → g x ≤ b)
     (hl : ∀ x b, (∀ᶠ i in F, b ≤ f i x) → b ≤ g x)

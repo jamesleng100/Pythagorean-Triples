@@ -239,3 +239,9 @@ import Pythagorean.Chinese
 import Pythagorean.PrimeBlocks
 import Pythagorean.BoxWeights
 import Pythagorean.LocalCharacter
+import Pythagorean.LowBlock
+import Pythagorean.ShapeWindow
+import Pythagorean.LocalLimit
+import Pythagorean.WeightCriterion
+import Pythagorean.Valuation
+import Pythagorean.PrimeUnits

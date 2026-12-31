@@ -26,7 +26,7 @@ def LocalCharacter (χ : D →* Circle) : Prop :=
 theorem finite_gap {χ : D →* Circle} (h : (range χ).Finite) :
     ∃ ε : ℝ, 0 < ε ∧ ∀ q : D, ‖(χ q:ℂ) - 1‖ < ε → χ q = 1 := by
   let A := (fun z : Circle => (z : ℂ)) '' range χ \ {1}
-  have hc : IsClosed A := ((h.image _).diff).isClosed
+  have hc : IsClosed A := ((h.image _).sdiff).isClosed
   have h₁ : (1:ℂ) ∈ Aᶜ := fun hh => hh.2 rfl
   obtain ⟨ε,hε,hb⟩ := Metric.isOpen_iff.mp hc.isOpen_compl _ h₁
   refine ⟨ε,hε,fun q hq => ?_⟩
@@ -50,7 +50,7 @@ theorem periodic_of_step {G : Type} [CommGroup G] {χ : D →* G} {d e : ℕ} (h
     (h : ∀ a b, Window d e a b → χ (posNat a) = χ (posNat b)) :
     PeriodicPrimes χ := by
   let N := (e+2)*d - 1
-  have hn : N+1 = (e+2)*d := Nat.sub_add_cancel (by positivity)
+  have hn : N+1 = (e+2)*d := Nat.sub_add_cancel (Nat.one_le_iff_ne_zero.mpr (by positivity))
   have ha : d ≤ N := by nlinarith [show N+1 = (e+2)*d from hn]
   have hb : e*d ≤ N := by nlinarith [show N+1 = (e+2)*d from hn]
   have he (p : ℕ) (hp : p.Prime) (hN : N < p) (k : ℕ) :

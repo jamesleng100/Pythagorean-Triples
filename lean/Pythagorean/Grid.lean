@@ -67,7 +67,7 @@ theorem shape_bound (x : Square N) : (g.shape x).m ≤ g.size * (N+1) := by
   have ht := Nat.mul_le_mul_left g.Q hh
   change g.m x ≤ _
   unfold m size
-  rw [Nat.add_mul,one_mul,Nat.mul_assoc]
+  rw [Nat.add_mul (g.Q * (g.A+2)),one_mul,Nat.mul_assoc]
   omega
 
 theorem first_residue (x : Square N) :

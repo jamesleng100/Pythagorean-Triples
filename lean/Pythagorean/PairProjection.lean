@@ -23,7 +23,7 @@ theorem pair_coefficient (S : Action μ) (p : Param) (hb : MeasurableSet B) :
   have he : S.sample p ⁻¹' block univ B =
       S.T (posNat p.third) ⁻¹' (S.T (legTwo p) ⁻¹' B ∩ B) := by
     ext x
-    simp only [Action.sample,block,mem_preimage,mem_setOf_eq,mem_univ,true_and,mid,right,
+    simp only [Action.sample,block,mem_preimage,mem_ofPred_eq,mem_univ,true_and,mid,right,
       mem_inter_iff,← S.mul,legTwo,div_mul_cancel]
   rw [he]
   exact congrArg ENNReal.toReal ((S.preserves _).measure_preimage
