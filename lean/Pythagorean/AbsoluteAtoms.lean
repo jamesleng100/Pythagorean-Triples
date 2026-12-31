@@ -28,15 +28,17 @@ theorem fiber_card {I : Type} (s : Finset I) (E : I → Prop) :
 theorem count_absolute (b : K) (n : ℕ) :
     (integerHits η b n).card ≤ 1 + 2 * (positiveHits η b n).card := by
   let s := positiveHits η b n
-  let A := s.image (fun i => (i:ℤ))
-  let B := s.image (fun i => -(i:ℤ))
+  let A := s.image (fun i : ℕ => (i:ℤ))
+  let B := s.image (fun i : ℕ => -(i:ℤ))
   have h : integerHits η b n ⊆ insert 0 (A ∪ B) := by
     intro i hi
     obtain ⟨hh,he⟩ := mem_filter.mp hi
     obtain ⟨hl,hu⟩ := mem_Icc.mp hh
     by_cases hz : i = 0
     · exact mem_insert.mpr (.inl hz)
-    have hb : b ≠ 0 := he ▸ atInteger_nonzero η hz
+    have hb : b ≠ 0 := by
+      rw [← he,atInteger,if_neg hz]
+      exact Units.ne_zero _
     have ht : i.natAbs ∈ s := by
       refine mem_filter.mpr ⟨mem_Icc.mpr ⟨by omega,by omega⟩,?_⟩
       rw [atInteger,if_neg hz] at he
@@ -56,7 +58,9 @@ theorem relative_card (b : K) (n : ℕ) :
     ((positiveHits η b n).card : ℝ) / n =
       mean n (fun i => flag (η (posNat i) = target b)) := by
   rw [mean,fiber_card,interval,Nat.floor_natCast]
-  rfl
+  congr 3
+  ext
+  simp only [positiveHits,mem_filter]
 
 end Pythagorean.Faces
 

@@ -21,7 +21,7 @@ theorem witness_nonzero {c : ℕ → K} {i : ℕ} (hi : i < n) (hc : c i ≠ 0) 
     rw [finsetSum_coeff,sum_eq_single_of_mem i (mem_range.mpr hi)]
     · simp
     intro j _ hj
-    simp [coeff_C_mul,coeff_X_pow,hj,hj.symm]
+    simp [coeff_C_mul,coeff_X_pow,hj.symm]
   exact fun h => hc (he.symm.trans (by simp [h]))
 
 theorem witness_degree (n : ℕ) (c : ℕ → K) : (witness n c).natDegree ≤ n := by

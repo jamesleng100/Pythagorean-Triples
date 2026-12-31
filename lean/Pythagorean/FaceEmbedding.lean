@@ -17,9 +17,14 @@ variable (L : Eight → Lattice)
 def domain (N : ℕ) (w : Lattice × Aux) :=
   w.1 ∈ box N ∧ ∀ j, |w.2 j| ≤ (N:ℤ)
 
-set_option maxHeartbeats 500000 in
-theorem encode_bound :
-    ∃ C : ℕ, ∀ N w, domain N w → encode L w.1 w.2 ∈ cube Axes C N := by
+theorem axis_bound (f : Lattice × Aux → Tuple Axes) (U V : Lattice)
+    (W : Fin 5 → Lattice) (d : ℤ)
+    (h₁ : ∀ w, f w (.inl false) =
+      (w.1.1 - ∑ j, w.2 j * (W j).1) * V.2 - (w.1.2 - ∑ j, w.2 j * (W j).2) * V.1)
+    (h₂ : ∀ w, f w (.inl true) =
+      U.1 * (w.1.2 - ∑ j, w.2 j * (W j).2) - U.2 * (w.1.1 - ∑ j, w.2 j * (W j).1))
+    (h₃ : ∀ w j, f w (.inr j) = d * w.2 j) :
+    ∃ C : ℕ, ∀ N w, domain N w → f w ∈ cube Axes C N := by
   have hx : Grows domain (fun w => w.1.1) := by
     refine ⟨1,fun N w hw => ?_⟩
     rw [one_mul,abs_le]
@@ -31,20 +36,26 @@ theorem encode_bound :
   have hv (j : Fin 5) : Grows domain (fun w => w.2 j) :=
     ⟨1,fun _ _ hw => by rw [one_mul]; exact hw.2 j⟩
   have hu (π : Lattice → ℤ) :
-      Grows domain (fun w => ∑ j, w.2 j * π (direction L (.inr j))) :=
-    Grows.sum (f := fun j w => w.2 j * π (direction L (.inr j)))
+      Grows domain (fun w => ∑ j, w.2 j * π (W j)) :=
+    Grows.sum (f := fun j w => w.2 j * π (W j))
       (fun j => (hv j).right_mul _)
   have ha := hx.diff (hu Prod.fst)
   have hb := hy.diff (hu Prod.snd)
-  apply Grows.cube_bound (S := domain) (f := fun w => encode L w.1 w.2)
+  apply Grows.cube_bound (S := domain) (f := f)
   rintro (b|j)
   · cases b
-    · simp only [encode,det,Prod.fst_sub,Prod.snd_sub,tailVector]
-      exact (ha.right_mul (direction L right).2).diff (hb.right_mul (direction L right).1)
-    simp only [encode,det,Prod.fst_sub,Prod.snd_sub,tailVector]
-    exact (hb.left_mul (direction L left).1).diff (ha.left_mul (direction L left).2)
-  simp only [encode]
-  exact (hv j).left_mul (index L)
+    · simp only [h₁]
+      exact (ha.right_mul V.2).diff (hb.right_mul V.1)
+    simp only [h₂]
+    exact (hb.left_mul U.1).diff (ha.left_mul U.2)
+  simp only [h₃]
+  exact (hv j).left_mul d
+
+theorem encode_bound :
+    ∃ C : ℕ, ∀ N w, domain N w → encode L w.1 w.2 ∈ cube Axes C N :=
+  axis_bound (fun w => encode L w.1 w.2) (direction L left) (direction L right)
+    (fun j => direction L (.inr j)) (index L)
+    (fun w => rfl) (fun w => rfl) (fun w j => rfl)
 
 theorem encode_injective (h : Separate L) :
     Function.Injective (fun w : Lattice × Aux => encode L w.1 w.2) := by

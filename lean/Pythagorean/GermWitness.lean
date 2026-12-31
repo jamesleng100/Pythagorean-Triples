@@ -39,7 +39,7 @@ theorem germ_witness {f : Sample I → K} (h : IsAlgebraic B (read P f))
   refine ⟨witness_nonzero (c := c (π u)) hi hu,?_⟩
   change (witness n (c (π u))).eval (f u) = 0
   rw [eval,eval_witness]
-  simpa only [sum_apply,Pi.mul_apply,Pi.pow_apply,Function.comp_apply,Pi.zero_apply,c,
+  simpa only [Finset.sum_apply,Pi.mul_apply,Pi.pow_apply,Function.comp_apply,Pi.zero_apply,c,
     RingHom.id_apply] using hu'
 
 theorem enumerate_roots (n : ℕ) (c : ℕ → K) :

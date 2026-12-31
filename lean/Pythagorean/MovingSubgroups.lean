@@ -40,7 +40,7 @@ theorem realize_subgroups (H : Subgroup (ι → G))
     inv_mem' := by rintro _ ⟨w,rfl⟩; exact hi w
     mul_mem' := by rintro _ _ ⟨w,rfl⟩ ⟨z,rfl⟩; exact hm w z
   }
-  have he : K i ≤ A := Subgroup.closure_le.mpr (fun _ h => h)
+  have he : K i ≤ A := (Subgroup.closure_le A).mpr (fun _ h => h)
   let u : t → K i := fun w => ⟨r i w,Subgroup.subset_closure (mem_range_self w)⟩
   have hu : Function.Surjective u := by
     intro x
