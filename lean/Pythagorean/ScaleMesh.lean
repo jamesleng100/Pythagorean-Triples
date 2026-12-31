@@ -55,6 +55,7 @@ theorem translate (u w : ℝ) {ε : ℝ} (he : 0 < ε) :
   rw [show t+a-log q = t-log p by unfold a; ring] at h₁
   rw [← mul_div_assoc,div_right_comm,mul_div_cancel_right] at h₂
   rw [abs_sub_comm] at h₁
+  rw [← mul_div_assoc]
   exact (abs_sub_le _ _ _).trans ((add_le_add h₁ h₂).trans_eq (add_halves _))
 
 end Pythagorean.PrimeScale.Data

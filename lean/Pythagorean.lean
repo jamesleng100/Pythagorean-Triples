@@ -431,3 +431,9 @@ import Pythagorean.FaceField
 import Pythagorean.FaceDirections
 import Pythagorean.FaceProjection
 import Pythagorean.FaceBounds
+import Pythagorean.FaceEmbedding
+import Pythagorean.FaceCounting
+import Pythagorean.FaceLabels
+import Pythagorean.FaceEquation
+import Pythagorean.FieldFaces
+import Pythagorean.FacesCriterion

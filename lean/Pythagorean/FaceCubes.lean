@@ -53,6 +53,7 @@ theorem Thin.union (ha : Thin C A) (hb : Thin C B) : Thin C (A ∪ B) := by
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds h ?_ ?_
   · exact fun _ => div_nonneg (sum_nonneg fun _ _ => (flag_bounds _).1) (total_pos _ _).le
   intro n
+  dsimp only
   rw [← add_div,← sum_add_distrib]
   refine div_le_div_of_nonneg_right (sum_le_sum fun x _ => ?_) (total_pos _ _).le
   by_cases h₁ : (n,x) ∈ A <;> by_cases h₂ : (n,x) ∈ B <;> simp [flag,h₁,h₂]
@@ -67,7 +68,9 @@ def typical (I : Type) [Fintype I] (C : ℕ) : Filter (Sample I) where
   univ_sets := by
     change Thin C (Set.univ : Set (Sample I))ᶜ
     simpa using Thin.empty I C
-  sets_of_superset := fun _ _ h hs => Thin.mono h (Set.compl_subset_compl.mpr hs)
+  sets_of_superset := by
+    intro A B h hs
+    exact Thin.mono h (Set.compl_subset_compl.mpr hs)
   inter_sets := by
     intro A B ha hb
     change Thin C (A ∩ B)ᶜ
