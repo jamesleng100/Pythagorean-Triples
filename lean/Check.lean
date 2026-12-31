@@ -899,3 +899,12 @@ run_cmd do
 #print axioms Pythagorean.Gaussian.vanishes_cover
 #print axioms Pythagorean.Gaussian.additive_of_lines
 #print axioms Pythagorean.partitionRegular_of_linear
+#print axioms Pythagorean.Bohr.ratio_window
+#print axioms Pythagorean.Bohr.Matches.div
+#print axioms Pythagorean.Bohr.finite_limit_rule
+#print axioms Pythagorean.Bohr.Matches.circle
+#print axioms Pythagorean.Bohr.Matches.real
+#print axioms Pythagorean.Bohr.Matches.complex
+#print axioms Pythagorean.Bohr.ratio_limit
+#print axioms Pythagorean.Commuting.Row.limit_rule
+#print axioms Pythagorean.Commuting.Row.finite_of_bounded

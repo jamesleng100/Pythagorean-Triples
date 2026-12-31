@@ -42,8 +42,8 @@ theorem inside_forms {N : ℕ} {z : Lattice} (h₁ : t.sector N z) (h₂ : u.sec
     Inside (forms t u) N z := by
   rintro ⟨⟨a,i⟩,j⟩
   cases a
-  · simpa only [t.linear] using t.line_bounds h₁ (slot i j)
-  · simpa only [u.linear] using u.line_bounds h₂ (slot i j)
+  · simpa only [forms,t.linear,Bool.false_eq_true,if_false] using t.line_bounds h₁ (slot i j)
+  · simpa only [forms,u.linear,if_true] using u.line_bounds h₂ (slot i j)
 
 variable {R M : Type} [CommRing R] [AddCommGroup M] [Module R M] (η : D →* Rˣ)
 

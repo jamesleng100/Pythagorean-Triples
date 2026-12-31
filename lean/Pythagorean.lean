@@ -344,3 +344,8 @@ import Pythagorean.FitDifference
 import Pythagorean.MovingOffsets
 import Pythagorean.PairedError
 import Pythagorean.LineCriterion
+import Pythagorean.ReturnRatio
+import Pythagorean.LimitRule
+import Pythagorean.BoundedMatches
+import Pythagorean.ComplexMatch
+import Pythagorean.BoundedScalar

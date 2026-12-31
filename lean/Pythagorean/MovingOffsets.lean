@@ -23,7 +23,7 @@ theorem enumerate_errors (h : bounded U l) : ∃ d : Fin l → ℝ, errorList U 
   let e := (Fintype.equivFin ↥B).toEmbedding.trans (Fin.castLEEmb hh)
   refine ⟨Function.extend e (fun x : ↥B => x.val) (fun _ => 0),fun q r => ?_⟩
   let a : ↥B := ⟨_,h q r⟩
-  exact ⟨e a,(e.injective.extend_apply _ _ a).symm⟩
+  exact ⟨e a,(e.injective.extend_apply (fun x : ↥B => x.val) (fun _ => (0:ℝ)) a).symm⟩
 
 abbrev Choices (l : ℕ) := Fin 6 → Fin l
 

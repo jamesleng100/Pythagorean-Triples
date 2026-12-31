@@ -77,7 +77,7 @@ theorem fixed_of_linear (h : LinearCancellation) : FixedGridCancellation := by
     intro p q t u hne
     simp only [mixed_eq]
     have ht := (h χ hn g t u hne).const_mul (χ (posNat q / posNat p):ℂ)
-    simpa only [Function.comp_apply,mul_zero,Complex.zero_re] using
+    simpa only [Function.comp_def,mul_zero,Complex.zero_re] using
       (Complex.continuous_re.tendsto _).comp ht
   exact grid_cancel g (testPhase χ) (katai (envelope_support _ _)
     (envelope_bound _ _ (fun a => by simp [testPhase])) hd)

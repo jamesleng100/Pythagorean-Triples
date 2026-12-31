@@ -49,7 +49,7 @@ theorem katai (hs : ∀ N, Supported N (F N)) (hb : ∀ N z, ‖F N z‖ ≤ 1)
 theorem katai_real (hs : ∀ N, Supported N (F N)) (hb : ∀ N z, ‖F N z‖ ≤ 1)
     (hd : Decorrelation F) :
     Tendsto (fun N => (total N (F N)).re / scale N) atTop (𝓝 0) := by
-  simpa only [Function.comp_apply,Complex.div_ofReal_re,Complex.zero_re] using
+  simpa only [Function.comp_def,Complex.div_ofReal_re,Complex.zero_re] using
     (Complex.continuous_re.tendsto _).comp (katai hs hb hd)
 
 end Pythagorean.Gaussian
