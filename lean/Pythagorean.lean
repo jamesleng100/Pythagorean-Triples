@@ -706,3 +706,9 @@ import Pythagorean.CubeFence
 import Pythagorean.CubeWalls
 import Pythagorean.CubeLift
 import Pythagorean.CubeTransfer
+import Pythagorean.CubePrime
+import Pythagorean.CubeIntegral
+import Pythagorean.CubeSlot
+import Pythagorean.CubeLines
+import Pythagorean.CubeGrid
+import Pythagorean.CubeRotated

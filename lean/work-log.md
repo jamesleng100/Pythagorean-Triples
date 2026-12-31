@@ -185,3 +185,6 @@ This log separates accepted theorems from attempts and unresolved steps.
 
 - **07:31–07:36.** [The full build and audit at f02e72b2 passed](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52924095931) for 4,536 declarations including generated lemmas. The combined conditional result is now [partitionRegular_of_fourier_profiles](Pythagorean/FourierProfileCriterion.lean). Its hypotheses include two scalar Fourier estimates and an explicit dynamical representation problem. Drafted the transfer to a cyclic plane, including the case of a designated form parallel to the boundary.
 
+
+- **07:36–07:40.** [The kernel and finite-test arguments compiled](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52924739662), through `Cube.Structure.detect`. Corrected a beta reduction in the transverse direction. Wrote the prime range and normalization estimates, common list of slot tests, and the factorization of a rotated grid into four masks and four phases.
+

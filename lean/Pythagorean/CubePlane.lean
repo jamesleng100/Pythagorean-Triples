@@ -59,7 +59,7 @@ theorem transverse_form (h : det a b ≠ 0) (hb : (det a b).natAbs < M)
     (g : ZMod M → ℂ) (hg : ∀ x, ‖g x‖ ≤ 1) :
     Transverse (project M a) (fun x => g (project M b x)) :=
   ⟨fun _ => hg _,direction M a b,direction_fst h hb,fun x t => by
-    rw [map_add,direction_snd,add_zero]⟩
+    simp only [map_add,direction_snd,add_zero]⟩
 
 end Pythagorean.Cube
 

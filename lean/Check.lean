@@ -1953,3 +1953,17 @@ run_cmd do
 #print axioms Pythagorean.Cube.lift_values
 #print axioms Pythagorean.Cube.Axis.transfer
 #print axioms Pythagorean.Cube.plane_norm
+#print axioms Pythagorean.Cube.Axis.tendsto_extent
+#print axioms Pythagorean.Cube.Axis.prime_range
+#print axioms Pythagorean.Cube.plane_lower
+#print axioms Pythagorean.Cube.Structure.integral_detect
+#print axioms Pythagorean.Cube.Separate_nonzero
+#print axioms Pythagorean.Cube.sample_corr
+#print axioms Pythagorean.Cube.Structure.slot_detect
+#print axioms Pythagorean.Cube.Structure.line_detection
+#print axioms Pythagorean.Cube.mask_grid
+#print axioms Pythagorean.Cube.grid_factor
+#print axioms Pythagorean.Cube.grid_pair
+#print axioms Pythagorean.Cube.grid_weight_bound
+#print axioms Pythagorean.Cube.grid_product
+#print axioms Pythagorean.Cube.linear_corr
