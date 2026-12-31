@@ -459,3 +459,6 @@ import Pythagorean.FreeGrid
 import Pythagorean.StackedSamples
 import Pythagorean.DegreeCompactness
 import Pythagorean.FlagTranslation
+import Pythagorean.SignSpan
+import Pythagorean.FourFlags
+import Pythagorean.FlagSpan

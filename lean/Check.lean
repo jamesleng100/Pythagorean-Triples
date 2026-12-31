@@ -1238,3 +1238,11 @@ run_cmd do
 #print axioms Pythagorean.Faces.uniform_hull_degrees
 #print axioms Pythagorean.Faces.Flags.step
 #print axioms Pythagorean.Faces.Flags.all_nat
+#print axioms Pythagorean.Faces.acl_inter
+#print axioms Pythagorean.Faces.sign_span
+#print axioms Pythagorean.Faces.recover_sign
+#print axioms Pythagorean.Faces.Flags.four
+#print axioms Pythagorean.Faces.Flags.recover_diagonal
+#print axioms Pythagorean.Faces.Pairs.marks
+#print axioms Pythagorean.Faces.Pairs.grid_over_marked
+#print axioms Pythagorean.Faces.Pairs.four_over_marked

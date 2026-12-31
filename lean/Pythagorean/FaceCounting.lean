@@ -34,7 +34,7 @@ theorem lift_sum (h : Separate L)
       ∑ w ∈ b, flag (E N w.1) := by
     rw [show b = box N ×ˢ (univ : Finset (Extra N)) from rfl,sum_product,sum_mul]
     refine sum_congr rfl fun z _ => ?_
-    simp [Extra,nsmul_eq_mul,Fintype.card_fun,mul_comm]
+    simp [Extra,nsmul_eq_mul,mul_comm]
   rw [he]
   refine sum_le_sum fun w _ => ?_
   by_cases hw : E N w.1

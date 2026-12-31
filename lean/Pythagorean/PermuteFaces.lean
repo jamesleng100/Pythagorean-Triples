@@ -25,7 +25,7 @@ theorem relabel_dense (e : I ≃ J) {C : ℕ} {A : Set (Sample I)} (h : ¬ Thin 
   apply h
   unfold Thin at hn ⊢
   refine hn.congr' (Eventually.of_forall fun N => ?_)
-  rw [total,total,Fintype.card_congr e]
+  simp only [total,Fintype.card_congr e]
   refine congrArg (· / ((N:ℝ)+1)^Fintype.card J) ?_
   refine Finset.sum_bij' (fun x _ => x ∘ e) (fun y _ => y ∘ e.symm) ?_ ?_ ?_ ?_ ?_
   · exact fun x hx => mem_cube.mpr fun i => mem_cube.mp hx (e i)
