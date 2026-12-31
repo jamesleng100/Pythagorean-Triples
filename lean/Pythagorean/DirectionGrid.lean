@@ -57,9 +57,11 @@ open Classical in
 def block (W : Position I → J → E) (v : Position I) :=
   if Live v then range (W v) else ∅
 
+omit [Field E] in
 theorem block_live {W : Position I → J → E} {v : Position I} (hv : Live v) :
     block W v = range (W v) := if_pos hv
 
+omit [Field E] in
 theorem block_zero (W : Position I → J → E) (v : Position I) (hv : ¬ Live v) :
     block W v = ∅ := if_neg hv
 
@@ -81,7 +83,8 @@ theorem minor_rank [Fintype J] [Fintype R] {t : DirectionsAt I} (ht : BasisDirec
     (↑(Fintype.card R * Fintype.card J) : ℕ∞) ≤ (geom F).eRk S := by
   let g := fun p : R × J => (c p.1,p.2)
   have hg : Injective g := fun _ _ he =>
-    Prod.ext (hc (congrArg Prod.fst he)) (congrArg Prod.snd he)
+    Prod.ext (hc (congrArg (fun x : (I → Fin 3) × J => x.1) he))
+      (congrArg (fun x : (I → Fin 3) × J => x.2) he)
   have hi := ((h t ht).comp hg).rank
   rw [Fintype.card_prod] at hi
   rw [← hi]

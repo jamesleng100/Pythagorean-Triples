@@ -22,7 +22,7 @@ theorem enumerate_size (h : S.encard = r) :
   refine ⟨fun i => (e.symm i).val,Subtype.val_injective.comp e.symm.injective,?_⟩
   ext x
   exact ⟨by rintro ⟨i,rfl⟩; exact (e.symm i).property,
-    fun hx => ⟨e ⟨x,hx⟩,by rw [e.symm_apply_apply]⟩⟩
+    fun hx => ⟨e ⟨x,hx⟩,by simp only [e.symm_apply_apply]⟩⟩
 
 theorem free_of_rank (h : (r:ℕ∞) ≤ (geom A).eRk S) :
     ∃ x : Fin r → E, FreeValues A x ∧ range x ⊆ S := by

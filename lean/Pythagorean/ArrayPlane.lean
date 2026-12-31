@@ -62,8 +62,8 @@ def pairs (h : Arrangement F r Z) (he : i ≠ j) (v : Position I) : Pairs Axis A
 
 theorem full (h : Arrangement F r Z) (he : i ≠ j) (hv : Live v) :
     (h.pairs he v).Full r where
-  finite a b := finite_of_encard_le_coe (h.size i _)
-  bound a b := ((geom F).eRk_le_encard _).trans (h.size i _)
+  finite _ _ := finite_of_encard_le_coe (h.size i _)
+  bound _ _ := ((geom F).eRk_le_encard _).trans (h.size i _)
   grid_rank := fun ha hb => h.nine_rank he v hv ha hb
 
 end Arrangement

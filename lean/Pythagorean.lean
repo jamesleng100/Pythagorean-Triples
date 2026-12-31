@@ -543,3 +543,8 @@ import Pythagorean.ProductDilation
 import Pythagorean.GatherDilation
 import Pythagorean.ArrayObstruction
 import Pythagorean.DirectionGrid
+import Pythagorean.AxisGrid
+import Pythagorean.GridArrangement
+import Pythagorean.ProbeFamily
+import Pythagorean.MissingBlocks
+import Pythagorean.CrossProbe
