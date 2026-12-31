@@ -30,8 +30,8 @@ variable {d s r : ℕ} {X K : Type} [Field K] {η : D →* Kˣ}
     {R : Changes d X} {b : X → Backdrop d s r} {A : Shifts d X}
     {E : Set (Probe d s)}
 
-def sectionField (Q : Ultrafilter X) (R : Changes d X) (K : Type) [Field K] :=
-  constants (Generated Q (Missing R K))
+def sectionField (Q : Ultrafilter X) (R : Changes d X) (K : Type) [Field K] : Subfield (Values Q K) :=
+  constants (E := Values Q K) (Generated Q (Missing R K))
 
 def gridRows (b : X → Backdrop d s r) (A : Shifts d X)
     (t : DirectionsAt (Fin d)) (j : Fin r) (z : Fin d → Fin 3) :=

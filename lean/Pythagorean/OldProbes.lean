@@ -74,7 +74,8 @@ theorem Probed.transport [Nonempty X] (h : Probed w E I) {A : Set X}
     exact h.slide i hi _ (hp hx) _
   law := by
     intro i hi
-    refine Determination.descend (Determination.pull (h.law i hi) π hp) σ (funext fun x => congrArg (sumValue η) (hm x)) ?_
+    refine Determination.descend (g := sumValue η ∘ Probe.main) (T := Probe.retained w s i)
+      (Determination.pull (h.law i hi) π hp) σ (funext fun x => congrArg (sumValue η) (hm x)) ?_
     rintro _ ⟨f,hf,rfl⟩
     exact ⟨f,hf,funext fun x => (ha i hi x).retained hf⟩
 

@@ -130,3 +130,5 @@ This log separates accepted theorems from attempts and unresolved steps.
 
 - **05:51–05:55.** [Compiled the test geometry, output scaling, selection of a dependent evaluation, and the passage from finite lists to a single generic sample conditional on grid shifts](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52911489873). Fixed a missing pointwise sum expansion and a polymorphic determination in the old probes. Wrote the probe induction and variance estimate with a translation by a multiple of all the chosen primes.
 
+- **05:55–05:59.** [Compiled the full axis-addition argument, the signed-box variance estimate, and the existence of a congruence class of unit primes of arbitrarily large reciprocal mass](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52911938670). Fixed two type inference issues. Wrote the positive-overlap argument and the integral shifts taking the joint preimage to the desired probe tests. Began the final reduction of the face assertion to the density statement on linear shifts.
+

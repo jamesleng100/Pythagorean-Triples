@@ -58,7 +58,8 @@ theorem add_row (h : Probed w E I) (hi : i ∉ I) (hh : A ⊆ conditions E i)
     exact ho.slide k h'
   intro k hk
   rcases Finset.mem_insert.mp hk with rfl|h'
-  · exact Determination.descend hd _ rfl (fun _ h' => remap h')
+  · exact Determination.descend (g := sumValue η ∘ Probe.main) hd (recenter _ j) rfl
+      (fun _ h' => remap h')
   exact ho.law k h'
 
 theorem obtain_row {Q : Ultrafilter (Sample (Expanded d s))}

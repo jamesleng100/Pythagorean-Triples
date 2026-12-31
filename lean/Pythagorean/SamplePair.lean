@@ -58,7 +58,7 @@ theorem SamplePair.impossible (p : ℕ) [Fact p.Prime] [Algebra (ZMod p) K] [IsA
   letI : ∀ m, CharP (Values (Q m) K) p := fun _ => sample_characteristic _ _ _
   letI : ∀ m, IsAlgClosed (Values (Q m) K) := fun _ => sample_algebraically_closed _
   letI : ∀ m, IsAlgClosed (bases Q R K m) :=
-    fun m => constants_closed (Generated (Q m) (Missing R K))
+    fun m => constants_closed (E := Values (Q m) K) (Generated (Q m) (Missing R K))
   have hr := hw.width_pos hd
   have hj : 0 < Fintype.card w.topList := by
     rw [← Nat.card_eq_fintype_card,Nat.card_coe_set_eq]
