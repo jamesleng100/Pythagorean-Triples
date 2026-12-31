@@ -44,7 +44,7 @@ def FiniteAbove (L B : Subfield E) :=
 
 theorem finite_above_hull (hs : S.Finite) (hi : ∀ x ∈ S, IsAlgebraic L x) :
     FiniteAbove L (hull L S) := by
-  letI := hs.fintype
+  let := hs.fintype
   exact ⟨base_le_hull,IntermediateField.finiteDimensional_adjoin (K := L) (S := S)
     (fun x h => (hi x h).isIntegral)⟩
 

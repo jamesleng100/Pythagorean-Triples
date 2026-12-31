@@ -1324,3 +1324,16 @@ run_cmd do
 #print axioms Pythagorean.Faces.Delay.powered
 #print axioms Pythagorean.Faces.powered_sep
 #print axioms Pythagorean.Faces.powered_add
+#print axioms Pythagorean.Faces.Lin2.add_right
+#print axioms Pythagorean.Faces.Lin2.mul_left
+#print axioms Pythagorean.Faces.Lin3.plus_last
+#print axioms Pythagorean.Faces.directions_nontrivial
+#print axioms Pythagorean.Faces.directions_shift
+#print axioms Pythagorean.Faces.directions_neg
+#print axioms Pythagorean.Faces.directions_linear
+#print axioms Pythagorean.Faces.generic_pair
+#print axioms Pythagorean.Faces.Lin2.generic_triple
+#print axioms Pythagorean.Faces.sc_assoc
+#print axioms Pythagorean.Faces.sc_idem
+#print axioms Pythagorean.Faces.sc_comm
+#print axioms Pythagorean.Faces.constant_trans

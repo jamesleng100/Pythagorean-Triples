@@ -24,7 +24,7 @@ theorem minCoeffs_support (hk : ∀ a : k, algebraMap k E a ∈ A)
       ∀ P : Subfield E, (∀ a : k, algebraMap k E a ∈ P) → P ≤ B.toSubfield →
       (minCoeffs (hull A (H : Set E)) x ⊆ hull P (H : Set E) ↔ T ⊆ P) := by
   let S := minCoeffs (hull A (H : Set E)) x
-  letI : Fintype S := (finite_minCoeffs _ _).fintype
+  let : Fintype S := (finite_minCoeffs _ _).fintype
   choose T ht ha hd using fun i : S => support_of_fraction (H := H) hk
     (minCoeffs_subset _ _ i.property)
   refine ⟨_,finite_iUnion ht,iUnion_subset ha,?_⟩

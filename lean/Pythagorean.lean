@@ -495,3 +495,7 @@ import Pythagorean.LeastSubfield
 import Pythagorean.DirectionList
 import Pythagorean.LeastDirection
 import Pythagorean.PowerDelay
+import Pythagorean.IndexIndependence
+import Pythagorean.GenericDirection
+import Pythagorean.GenericPlane
+import Pythagorean.SeparableJoin

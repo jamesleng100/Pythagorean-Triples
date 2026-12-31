@@ -62,7 +62,8 @@ theorem stable_coeffs [IsAlgClosed A] (hd : B.LinearDisjoint H)
   have hi : IsIntegral (hull L (B : Set E)) x :=
     (algebraic_mono base_le_hull (mem_constants.mp hx)).isIntegral
   exact minCoeffs_stable base_le_hull
-    (minpoly_descent (enlarge_disjoint hd hk ha).symm (fun a => base_le_hull a.property)
+    (minpoly_descent (k := ↥A) (L := L) (enlarge_disjoint hd hk ha).symm
+      (fun a : A => base_le_hull a.property)
       le_constants hx hi)
 
 end Pythagorean.Faces
