@@ -42,7 +42,7 @@ theorem other_thaw (D e : ℤ) (t : DirectionsAt (Fin d)) (a : ℕ → Tuple (Fr
     exact different_fixed D e t (a N) x y hi
   exact travel_fixed (atGrid t u) k (hx (some k) (fun h => he (Option.some.inj h)))
 
-theorem freeze_site (hq : (Q : Filter _) ≤ typical _ C)
+theorem freeze_site (hq : (Q : Filter (Sample (Site d s r))) ≤ typical (Site d s r) C)
     (hD : D ≠ 0) (he : e ≠ 0) (ht : BasisDirections t)
     {S T : Set (Sample (Site d s r) → K)}
     (hs : ∀ a f, f ∈ S → f ∘ unpack (thaw D e t j z) a ∈ Sides d K)
@@ -56,7 +56,7 @@ theorem freeze_site (hq : (Q : Filter _) ≤ typical _ C)
     (frozen_card s j z) hs hu
 
 theorem freeze_grid (w : Presentation (Variables d) K η)
-    (hq : (Q : Filter _) ≤ typical _ C) (hD : D ≠ 0) (he : e ≠ 0)
+    (hq : (Q : Filter (Sample (Site d s r))) ≤ typical (Site d s r) C) (hD : D ≠ 0) (he : e ≠ 0)
     (ht : BasisDirections t) (j : Fin r) (z : Fin d → Fin 3) :
     CanFreeze Q (gridRows (fixed e) (shifts D) t j z)
       (Missing changes K ∪ otherEntries w (gridRows (fixed e) (shifts D) t j) z)
@@ -69,7 +69,7 @@ theorem freeze_grid (w : Presentation (Variables d) K η)
   exact top_thaw D e t a _ j f
 
 theorem freeze_output (η : D →* Kˣ)
-    (hq : (Q : Filter _) ≤ typical _ C) (hD : D ≠ 0) (he : e ≠ 0)
+    (hq : (Q : Filter (Sample (Site d s r))) ≤ typical (Site d s r) C) (hD : D ≠ 0) (he : e ≠ 0)
     {v : GridIndex d} (hv : Live v) (j : Fin r) :
     CanFreeze Q (shifted (fixed e) (shifts D v) j) (Missing changes K)
       (outputs η (shifted (fixed e) (shifts D v)) '' {j}ᶜ) := by

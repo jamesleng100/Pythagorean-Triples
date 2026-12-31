@@ -126,3 +126,5 @@ This log separates accepted theorems from attempts and unresolved steps.
 
 - **05:43–05:47.** [Full build and dependency audit passed at c964bd0c](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52910503291), with 3,641 theorem declarations including generated lemmas. This includes the qualitative Frobenius and product-array obstructions, the grid ranks, and the algebra of cross-probe recovery. The arbitrary-colour theorem remains conditional. Drafted the explicit inverse on the image of the lattice, preservation of the other projections off the image, the freezing arguments, and the reduction to a generic sample with prescribed shifts.
 
+- **05:47–05:51.** [Compiled inversion of independent lattice directions and the density comparison with discarded coordinates](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52911037654). Fixed a function application in the row change and made the filter types explicit. Drafted probe selection by the rank inequality, transport of old eliminations, and the coordinate swap that recenters the dependent output.
+

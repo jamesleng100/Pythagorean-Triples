@@ -24,8 +24,8 @@ def GridShifts : Prop :=
     ¬ Thin (C+1) {x | ∀ f ∈ L, shiftRow f x ∈ A}
 
 theorem GridShifts.sample (h : GridShifts) (J : Type) [Fintype J] (ha : ¬ Thin C A) :
-    ∃ P : Ultrafilter (Sample (I ⊕ J)), (P : Filter _) ≤ typical _ (C+1) ∧
-      ∀ f : Tuple J →+ Tuple I, ∀ᶠ x in (P : Filter _), shiftRow f x ∈ A := by
+    ∃ P : Ultrafilter (Sample (I ⊕ J)), (P : Filter (Sample (I ⊕ J))) ≤ typical (I ⊕ J) (C+1) ∧
+      ∀ f : Tuple J →+ Tuple I, ∀ᶠ x in (P : Filter (Sample (I ⊕ J))), shiftRow f x ∈ A := by
   classical
   let L := Finset (Tuple J →+ Tuple I)
   let U := Ultrafilter.of (atTop : Filter L)
@@ -37,16 +37,16 @@ theorem GridShifts.sample (h : GridShifts) (J : Type) [Fintype J] (ha : ¬ Thin 
   intro f
   have hf : ∀ᶠ l in (U : Filter L), {f} ≤ l :=
     (eventually_ge_atTop ({f} : L)).filter_mono (Ultrafilter.of_le _)
-  change ∀ᶠ l in (U : Filter L), ∀ᶠ x in (Q l : Filter _), shiftRow f x ∈ A
+  change ∀ᶠ l in (U : Filter L), ∀ᶠ x in (Q l : Filter (Sample (I ⊕ J))), shiftRow f x ∈ A
   filter_upwards [hf] with l hl
-  exact (show ∀ᶠ x in (Q l : Filter _), ∀ g ∈ l, shiftRow g x ∈ A from he l).mono
+  exact (show ∀ᶠ x in (Q l : Filter (Sample (I ⊕ J))), ∀ g ∈ l, shiftRow g x ∈ A from he l).mono
     fun _ hh => hh f (hl (Finset.mem_singleton_self _))
 
 theorem GridShifts.enlarge (h : GridShifts) (J : Type) [Fintype J] (ha : ¬ Thin C A) :
     ¬ Thin (C+1) {x : Sample (I ⊕ J) | (x.1,x.2 ∘ Sum.inl) ∈ A} := by
-  obtain ⟨P,hp,he⟩ := h.sample J ha
+  obtain ⟨P,hp,he⟩ := GridShifts.sample h J ha
   refine not_thin_of_mem hp ?_
-  change ∀ᶠ x in (P : Filter _), (x.1,x.2 ∘ Sum.inl) ∈ A
+  change ∀ᶠ x in (P : Filter (Sample (I ⊕ J))), (x.1,x.2 ∘ Sum.inl) ∈ A
   simpa only [shiftRow,AddMonoidHom.zero_apply,add_zero] using he 0
 
 end Pythagorean.Faces

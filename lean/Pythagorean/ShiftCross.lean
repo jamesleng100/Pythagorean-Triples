@@ -23,7 +23,7 @@ theorem test_separated (hb : Clean R b) (ha : SplitShift R a) (ht : SplitShift R
     SeparatedAt R k (Probe.places i l ∘ testPoint b a t i j) := by
   intro x y h
   have he := hb k x y h
-  have hv := ht k i hk.symm x y h
+  have hv : t x i = t y i := ht k i hk.symm x y h
   cases l with
   | none =>
     refine ⟨congrArg Backdrop.N he,?_⟩
@@ -57,7 +57,8 @@ theorem shift_cross (hb : Clean R b) (ha : SplitShift R a) (ht : SplitShift R t)
     by_cases hk : k = i
     · subst k
       rw [update_self,update_self]
-    rw [update_of_ne hk, update_of_ne hk, Pi.add_apply, Pi.add_apply, ha i k hk x y he]
+    have ha' : a x k = a y k := ha i k hk x y he
+    rw [update_of_ne hk, update_of_ne hk, Pi.add_apply, Pi.add_apply,ha']
   slide := by
     intro l k x y he
     refine ⟨congrArg Backdrop.N (hb k x y he),?_⟩
@@ -80,7 +81,7 @@ theorem shift_cross (hb : Clean R b) (ha : SplitShift R a) (ht : SplitShift R t)
 
 theorem test_input (f : w.topList) (j : Fin r) :
     inputs w (Probe.main ∘ testPoint b a t i j) f = inputs w (raw b a) f :=
-  funext fun x => row_top f _ _ _ _
+  funext fun _ => row_top f _ _ _ _
 
 end Pythagorean.Faces
 

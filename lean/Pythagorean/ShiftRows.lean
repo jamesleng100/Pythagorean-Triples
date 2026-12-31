@@ -53,13 +53,13 @@ theorem clean_row (hb : Clean R b) (ha : SplitShift R a) (j : Fin r) (i : Fin d)
   · exact congrArg Backdrop.N he
   rintro (_|k) hk
   · exact congrArg (fun t => t.z j) he
-  have ht := ha i k (fun e => hk (congrArg some e)) x y h
+  have ht : a x k = a y k := ha i k (fun e => hk (congrArg some e)) x y h
   change (b x).x k + a x k = (b y).x k + a y k
   rw [he,ht]
 
 theorem inputs_shifted (f : w.topList) (j : Fin r) :
     inputs w (shifted b a j) f = inputs w (raw b a) f :=
-  funext fun x => row_top f _ _ _ _
+  funext fun _ => row_top f _ _ _ _
 
 structure RecoverRows (w : Presentation (Variables d) K η) (Q : Ultrafilter X)
     (R : Changes d X) (b : X → Backdrop d s r) (a : Shift d X) : Prop where

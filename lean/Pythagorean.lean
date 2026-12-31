@@ -566,3 +566,9 @@ import Pythagorean.FreezeSite
 import Pythagorean.SitePair
 import Pythagorean.DenseImage
 import Pythagorean.GridShifts
+import Pythagorean.ProbeDependence
+import Pythagorean.OldProbes
+import Pythagorean.ProbePositions
+import Pythagorean.Recenter
+import Pythagorean.ProbeCorners
+import Pythagorean.ProbeEncoding

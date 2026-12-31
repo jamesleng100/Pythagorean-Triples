@@ -16,10 +16,10 @@ variable {d s r C : ℕ} {K : Type} [Field K] {η : D →* Kˣ}
     {Q : Ultrafilter (Sample (Site d s r))}
 
 def Rich (Q : Ultrafilter (Sample (Site d s r))) (E : Set (Probe d s)) (D e : ℤ) :=
-  ∀ v u i j, ∀ᶠ x in (Q : Filter _), testPoint (fixed e) (shifts D v) (shifts D u) i j x ∈ E
+  ∀ v u i j, ∀ᶠ x in (Q : Filter (Sample (Site d s r))), testPoint (fixed e) (shifts D v) (shifts D u) i j x ∈ E
 
 theorem make_sampling (hd : 0 < d) (hw : ProbeFamily w E)
-    (hq : (Q : Filter _) ≤ typical _ C) (hD : D ≠ 0) (he : e ≠ 0) (h : Rich Q E D e) :
+    (hq : (Q : Filter (Sample (Site d s r))) ≤ typical (Site d s r) C) (hD : D ≠ 0) (he : e ≠ 0) (h : Rich Q E D e) :
     Sampling w E Q changes (fixed e) (shifts D) where
   clean := clean e
   split := split D
@@ -38,7 +38,7 @@ theorem make_sampling (hd : 0 < d) (hw : ProbeFamily w E)
 
 def richPair (d s r p m : ℕ) (E : Set (Probe d s)) :=
   ∃ (l n C : ℕ) (Q : Ultrafilter (Sample (Site d s r))),
-    0 < l ∧ l < n ∧ ¬ p ∣ n ∧ l ≡ n [MOD p^m] ∧ (Q : Filter _) ≤ typical _ C ∧
+    0 < l ∧ l < n ∧ ¬ p ∣ n ∧ l ≡ n [MOD p^m] ∧ (Q : Filter (Sample (Site d s r))) ≤ typical (Site d s r) C ∧
     Rich Q E ((l:ℤ)*n) l ∧ Rich Q E ((l:ℤ)*n) n
 
 theorem make_pair (hd : 0 < d) (hw : ProbeFamily w E) {p m : ℕ}
