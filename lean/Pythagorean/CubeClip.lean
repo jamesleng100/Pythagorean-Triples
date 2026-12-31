@@ -47,7 +47,7 @@ theorem clip_bound (N : ℕ) (χ : D →* Circle) (t : ℤ) : ‖clip N χ t‖ 
   unfold clip
   split <;> simp [Circle.norm_coe]
 
-theorem Axis.clip_eq (u : Axis a) (χ : D →* Circle) (hz : z ∈ box N) :
+theorem Axis.clip_eq (u : Axis a) (χ : D →* Circle) (hz : z ∈ Gaussian.box N) :
     clip (2*N) χ (dot a z) =
       (χ (posNat u.d) : ℂ) * clip (u.extent N) χ (dot u.w z) := by
   rw [clip,clip,Nat.cast_mul,Nat.cast_ofNat,u.restrict hz]

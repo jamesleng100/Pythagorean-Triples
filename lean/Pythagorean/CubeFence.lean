@@ -41,14 +41,14 @@ variable (u : Axis a)
 def fence (N : ℕ) (x : Plane M) :=
   side u.w.2 N x.1 * side u.w.1 N x.2
 
-theorem fence_on (hn : 2*N < M) {z : Lattice} (hz : z ∈ box N) :
+theorem fence_on (hn : 2*N < M) {z : Lattice} (hz : z ∈ Gaussian.box N) :
     u.fence N (reduce M z) = 1 := by
   obtain ⟨h₁,h₂⟩ := (in_box _).mp hz
   simp [fence,reduce,side,small_cast h₁ hn,small_cast h₂ hn,h₁,h₂]
 
 theorem fence_support (hM : 4*N < M) (χ : D →* Circle) (x : Plane M)
     (hf : u.fence N x ≠ 0) (hp : pad (u.extent N) M χ (project M u.w x) ≠ 0) :
-    back x ∈ box N := by
+    back x ∈ Gaussian.box N := by
   have hn : 2*u.extent N < M := by have := (u.extent_bounds N).2; omega
   have ht : (project M u.w x).valMinAbs.natAbs ≤ u.extent N := by
     rw [pad_clip hn,clip] at hp

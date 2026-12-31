@@ -16,7 +16,7 @@ variable {I : Type} {M N : ℕ} [Fact M.Prime]
 
 def corr (a : Lattice) (s : Finset I) (v : I → Lattice) (N : ℕ)
     (χ : D →* Circle) (f : I → ℤ → ℂ) :=
-  ∑ z ∈ box N, clip (2*N) χ (dot a z) * ∏ i ∈ s, f i (dot (v i) z)
+  ∑ z ∈ Gaussian.box N, clip (2*N) χ (dot a z) * ∏ i ∈ s, f i (dot (v i) z)
 
 theorem Axis.transfer (u : Axis a) (h : budget u.w s v * (N+1) < M)
     (χ : D →* Circle) (f : I → ℤ → ℂ) :
@@ -26,7 +26,7 @@ theorem Axis.transfer (u : Axis a) (h : budget u.w s v * (N+1) < M)
   obtain ⟨_,hw,hn⟩ := budget_bounds h
   let G : Plane M → ℂ := fun x =>
     pad (u.extent N) M χ (project M u.w x) * (u.fence N * liftForms M s v f) x
-  have hs (x : Plane M) (hx : back x ∉ box N) : G x = 0 := by
+  have hs (x : Plane M) (hx : back x ∉ Gaussian.box N) : G x = 0 := by
     by_contra hh
     exact hx (u.fence_support hn χ x
       (left_ne_zero_of_mul (right_ne_zero_of_mul hh)) (left_ne_zero_of_mul hh))

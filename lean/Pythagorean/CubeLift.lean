@@ -52,7 +52,7 @@ theorem lift_factors (h : budget w s v * (N+1) < M)
     (fun y => f i y.valMinAbs) (fun _ => hf i hi _)
 
 theorem lift_values (h : budget w s v * (N+1) < M) (f : I → ℤ → ℂ)
-    {z : Lattice} (hz : z ∈ box N) :
+    {z : Lattice} (hz : z ∈ Gaussian.box N) :
     liftForms M s v f (reduce M z) = ∏ i ∈ s, f i (dot (v i) z) := by
   rw [liftForms,Finset.prod_apply]
   exact prod_congr rfl fun i hi => congrArg (f i) (project_back _ (budget_form h hi).2 hz)

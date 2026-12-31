@@ -712,3 +712,9 @@ import Pythagorean.CubeSlot
 import Pythagorean.CubeLines
 import Pythagorean.CubeGrid
 import Pythagorean.CubeRotated
+import Pythagorean.CubePrefixes
+import Pythagorean.CubeCancellation
+import Pythagorean.SignalLimit
+import Pythagorean.SignalDistance
+import Pythagorean.SignalPrime
+import Pythagorean.SignalEnergy

@@ -188,3 +188,6 @@ This log separates accepted theorems from attempts and unresolved steps.
 
 - **07:36–07:40.** [The kernel and finite-test arguments compiled](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52924739662), through `Cube.Structure.detect`. Corrected a beta reduction in the transverse direction. Wrote the prime range and normalization estimates, common list of slot tests, and the factorization of a rotated grid into four masks and four phases.
 
+
+- **07:40–07:44.** [The projection and dual directions in the prime plane compiled](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52925215195). Added the import for the Gaussian box, and drafted the prefix and cancellation criteria. Began a version of the scale argument allowing the phases to vary, with a limit only at each fixed good prime.
+

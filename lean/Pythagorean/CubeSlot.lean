@@ -10,7 +10,7 @@ noncomputable section
 
 namespace Pythagorean.Cube
 
-open Gaussian Sieve Principal Finset Filter Concentration
+open Gaussian Sieve Principal Finset Filter Concentration PrimeScale
 open scoped Classical
 
 variable {L : Eight → Lattice} {δ : ℝ}

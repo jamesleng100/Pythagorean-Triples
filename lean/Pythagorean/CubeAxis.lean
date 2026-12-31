@@ -62,7 +62,7 @@ theorem extent_bounds (N : ℕ) : N/u.d ≤ u.extent N ∧ u.extent N ≤ 2*N :=
   unfold extent
   split <;> constructor <;> first | exact h | exact ht | exact le_min (Nat.div_le_self _ _) h | omega
 
-theorem restrict (hz : z ∈ box N) :
+theorem restrict (hz : z ∈ Gaussian.box N) :
     (0 < dot a z ∧ dot a z ≤ 2*(N:ℤ)) ↔
       (0 < dot u.w z ∧ dot u.w z ≤ (u.extent N : ℤ)) := by
   have hp : (0:ℤ) < u.d := by exact_mod_cast u.pos
