@@ -23,7 +23,9 @@ theorem project_adjoin (φ : E →+ E) (hl : L ≤ A)
       rw [← mul_assoc]
       exact ht _ (H.mul_mem hy ha)
     · intro a t ht y hy
-      rw [mul_left_comm,hp _ (hl a.property)]
+      rw [mul_left_comm]
+      change φ ((a:E)*(y*t)) ∈ L
+      rw [hp _ (hl a.property)]
       exact L.mul_mem a.property (ht y hy)
     · intro a b _ _ ha hb t ht y hy
       rw [add_mul,mul_add,map_add]

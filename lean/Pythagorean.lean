@@ -475,3 +475,7 @@ import Pythagorean.FieldProjection
 import Pythagorean.ProjectionAlgebra
 import Pythagorean.DegreeDescent
 import Pythagorean.DegreeFrobenius
+import Pythagorean.SeparableHull
+import Pythagorean.SeparableDescent
+import Pythagorean.FrobeniusCost
+import Pythagorean.ExtendIndependence

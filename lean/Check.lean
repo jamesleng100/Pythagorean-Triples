@@ -1274,3 +1274,14 @@ run_cmd do
 #print axioms Pythagorean.Faces.Bounded.algebraic
 #print axioms Pythagorean.Faces.Bounded.frobenius
 #print axioms Pythagorean.Faces.Bounded.enlarge
+#print axioms Pythagorean.Faces.sep_mono
+#print axioms Pythagorean.Faces.sep_trans
+#print axioms Pythagorean.Faces.sep_le_constants
+#print axioms Pythagorean.Faces.map_sep
+#print axioms Pythagorean.Faces.minpoly_descent
+#print axioms Pythagorean.Faces.sep_descent
+#print axioms Pythagorean.Faces.Delay.trans
+#print axioms Pythagorean.Faces.Delay.after_adjoining
+#print axioms Pythagorean.Faces.Delay.of_bounded
+#print axioms Pythagorean.Faces.denom_finite
+#print axioms Pythagorean.Faces.independent_after_adjoining

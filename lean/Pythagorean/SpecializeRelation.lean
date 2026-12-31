@@ -27,8 +27,9 @@ theorem specialize_relation {x : I → E} (h : AlgebraicIndependent L x)
     integral_through_map e (algebraMap U E) (RingHom.id E) f (fun p => (hf p).symm) (hz j)
   let v := fun j => (⟨z j,ht j⟩ : V)
   let a := (algebraMap U V).comp (algebraMap L U)
+  have hin : Function.Injective (algebraMap V E) := fun _ _ h => Subtype.ext h
   have hv : ∑ j, a (b j) * v j = 0 := by
-    apply V.val_injective
+    apply hin
     rw [map_sum,map_zero]
     simp only [_root_.map_mul]
     exact he
@@ -43,7 +44,7 @@ theorem specialize_relation {x : I → E} (h : AlgebraicIndependent L x)
   have hu (j) : ∃ y : k, t y = q (v j) := by
     apply closed_root
     have hh : r.IsIntegralElem (v j) :=
-      integral_in_subalgebra e (algebraMap V E) r V.val_injective
+      integral_in_subalgebra e (algebraMap V E) r hin
         (fun p => (hf p).symm) (x := v j) (hz j)
     refine integral_through_map r t q (eval (0 : I → k)) ?_ hh
     intro p

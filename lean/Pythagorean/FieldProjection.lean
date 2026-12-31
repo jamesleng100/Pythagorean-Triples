@@ -32,7 +32,7 @@ theorem projection (hd : A.LinearDisjoint H) (hk : ∀ a : k, algebraMap k E a �
     let a' : A := ⟨a,ha⟩
     change A.val (c.coord j (a' • t)) = A.val a' * A.val (c.coord j t)
     rw [map_smul,smul_eq_mul,map_mul]
-  refine ⟨φ,fun h => hj (A.val_injective (h.trans (map_zero A.val).symm)),hp,?_⟩
+  refine ⟨φ,fun h => hj (A.val.injective (h.trans (map_zero A.val).symm)),hp,?_⟩
   intro y hy
   let z : H := ⟨y,hy⟩
   have hz : z ∈ Submodule.span k (range b) := by rw [b.span_eq]; exact Submodule.mem_top

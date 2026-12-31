@@ -26,7 +26,7 @@ theorem normal_coordinates (R : Subalgebra k E) [Algebra.FiniteType k R] :
     exact aeval_X x i
   refine ⟨n,x,fun i => (g (X i)).property,?_,?_⟩
   · rw [algebraicIndependent_iff_injective_aeval,hf]
-    exact R.val_injective.comp hi
+    exact (show Function.Injective R.val from fun _ _ h => Subtype.ext h).comp hi
   intro y hy
   rw [hf]
   exact integral_through_map g.toRingHom f.toRingHom R.val.toRingHom
