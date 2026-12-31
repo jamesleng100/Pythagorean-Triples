@@ -52,14 +52,15 @@ theorem reduction_kernel [Fact p.Prime] :
   have hp := (Fact.out : p.Prime).pos
   let b (x : ZMod (p^2)) : Fin p :=
     ⟨x.val / p,(Nat.div_lt_iff_lt_mul hp).mpr (by rw [← sq]; exact x.val_lt)⟩
-  let s := @Finset.filter _ (fun x : ZMod (p^2) => red p x = 0)
-    (fun _ => Classical.propDecidable _) univ
+  let ker (P : ZMod (p^2) → Prop) := univ.filter P
+  have hmem (P : ZMod (p^2) → Prop) {x} (h : x ∈ ker P) : P x := (mem_filter.mp h).2
+  let s := ker fun x => red p x = 0
   have hi : Set.InjOn b (s : Set (ZMod (p^2))) := by
     intro x hx y hy he
     have h₁ : p ∣ x.val := (ZMod.natCast_eq_zero_iff _ _).mp
-      ((red_eq x).symm.trans (mem_filter.mp hx).2)
+      ((red_eq x).symm.trans (hmem _ hx))
     have h₂ : p ∣ y.val := (ZMod.natCast_eq_zero_iff _ _).mp
-      ((red_eq y).symm.trans (mem_filter.mp hy).2)
+      ((red_eq y).symm.trans (hmem _ hy))
     have hh : x.val / p = y.val / p := congrArg Fin.val he
     have heq := congrArg (p * ·) hh
     rw [Nat.mul_div_cancel' h₁,Nat.mul_div_cancel' h₂] at heq

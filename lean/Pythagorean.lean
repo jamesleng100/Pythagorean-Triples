@@ -266,3 +266,11 @@ import Pythagorean.RootCount
 import Pythagorean.Covariance
 import Pythagorean.SmallPrime
 import Pythagorean.EighthRoot
+import Pythagorean.Packed
+import Pythagorean.RootLines
+import Pythagorean.LargePrime
+import Pythagorean.PrimeTail
+import Pythagorean.LargeFactors
+import Pythagorean.LargeEnergy
+import Pythagorean.PhaseLog
+import Pythagorean.ChordError
