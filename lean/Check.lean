@@ -1301,3 +1301,13 @@ run_cmd do
 #print axioms Pythagorean.Faces.finite_minCoeffs
 #print axioms Pythagorean.Faces.minCoeffs_stable
 #print axioms Pythagorean.Faces.sep_iff_minCoeffs
+#print axioms Pythagorean.Faces.mixed_hull
+#print axioms Pythagorean.Faces.mixed_sep
+#print axioms Pythagorean.Faces.independent_over_hull
+#print axioms Pythagorean.Faces.enlarge_disjoint
+#print axioms Pythagorean.Faces.stable_coeffs
+#print axioms Pythagorean.Faces.powered_closed
+#print axioms Pythagorean.Faces.perfect_hull
+#print axioms Pythagorean.Faces.sep_perfect_hull
+#print axioms Pythagorean.Faces.minCoeffs_support
+#print axioms Pythagorean.Faces.detect_separability

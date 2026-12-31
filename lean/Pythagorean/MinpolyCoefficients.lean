@@ -24,7 +24,7 @@ theorem finite_minCoeffs (B : Subfield E) (x : E) : (minCoeffs B x).Finite := by
   refine (((minpoly B x).support.finite_toSet.image f).insert 0).subset ?_
   rintro _ ⟨n,rfl⟩
   by_cases hn : (minpoly B x).coeff n = 0
-  · exact Or.inl (by rw [hn]; rfl)
+  · exact Or.inl (congrArg Subtype.val hn)
   exact Or.inr (mem_image_of_mem _ (Polynomial.mem_support_iff.mpr hn))
 
 theorem minCoeffs_subset (B : Subfield E) (x : E) : minCoeffs B x ⊆ B := by

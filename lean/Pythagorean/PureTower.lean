@@ -77,7 +77,7 @@ theorem pure_hull (hb : Pure p L B) (hs : Pure p L S) : Pure p L (hull B S) := b
 theorem minpoly_map_pure (hb : L ≤ B) (hp : Pure p L B) (hs : x ∈ sep L) :
     (minpoly L x).map (Subfield.inclusion hb) = minpoly B x := by
   let W := Subfield.extendScalars hb
-  letI : IsPurelyInseparable L W := by
+  let : IsPurelyInseparable L W := by
     apply (isPurelyInseparable_iff_pow_mem L p).mpr
     intro t
     obtain ⟨n,hn⟩ := hp _ t.property

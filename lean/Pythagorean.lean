@@ -486,3 +486,7 @@ import Pythagorean.DetectFraction
 import Pythagorean.FractionSupport
 import Pythagorean.PureTower
 import Pythagorean.MinpolyCoefficients
+import Pythagorean.MixedFields
+import Pythagorean.EnlargeIndependent
+import Pythagorean.PerfectJoin
+import Pythagorean.DetectSeparability

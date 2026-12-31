@@ -37,6 +37,7 @@ theorem projection (hd : A.LinearDisjoint H) (hk : ∀ a : k, algebraMap k E a �
   let z : H := ⟨y,hy⟩
   have hz : z ∈ Submodule.span k (range b) := by rw [b.span_eq]; exact Submodule.mem_top
   change φ (H.val z) ∈ L
+  clear_value z
   induction hz using Submodule.span_induction with
   | mem v hv =>
     obtain ⟨i,rfl⟩ := hv
