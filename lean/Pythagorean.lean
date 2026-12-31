@@ -379,3 +379,7 @@ import Pythagorean.GridSlopes
 import Pythagorean.ShapesNear
 import Pythagorean.PowerSamples
 import Pythagorean.GridExceptions
+import Pythagorean.RareSupport
+import Pythagorean.PowerRigidity
+import Pythagorean.ClassifyComplex
+import Pythagorean.RationalCriterion

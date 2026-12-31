@@ -54,7 +54,7 @@ theorem prime_class (hd : 0 < d) {p : ℕ} (hp : p.Prime) (h : d < p) :
   have ht := hp.coprime_iff_not_dvd.mpr (Nat.not_dvd_of_pos_of_lt hd h)
   have he : posNat 1 = 1 := by apply Subtype.ext; simp
   exact ⟨_,⟨p,hp.pos,ht,rfl⟩,_,⟨1,Nat.zero_lt_one,Nat.coprime_one_left _,rfl⟩,
-    by rw [he,map_one,div_one]⟩
+    by simp only [he,map_one,div_one]⟩
 
 theorem grid_classes (hd : 0 < d) (s : Sieve.Scales) (h : d ≤ s.Y)
     (z : s.Draw) {A B : ℕ} (ho : B ≤ A) :
@@ -63,7 +63,7 @@ theorem grid_classes (hd : 0 < d) (s : Sieve.Scales) (h : d ≤ s.Y)
   let y := s.lowProduct z (coset d)
   refine ⟨_,(units_finite hd).image (fun c => c*y),?_⟩
   intro N x
-  have hn : ¬ Sieve.exceptional (Sieve.outside (coset d) (unitClasses d)) s.Y
+  have hn : ¬ Concentration.exceptional (Sieve.outside (coset d) (unitClasses d)) s.Y
       ((s.grid z A B ho).shape x) := by
     rintro ⟨p,hp,hh,hy,_⟩
     exact hh (prime_class hd hp (h.trans_lt hy))

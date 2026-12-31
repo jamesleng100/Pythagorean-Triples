@@ -1003,3 +1003,14 @@ run_cmd do
 #print axioms Pythagorean.Local.bad_test
 #print axioms Pythagorean.Local.finite_bad_grid
 #print axioms Pythagorean.Local.finite_bad_box
+#print axioms Pythagorean.Rare.of_support
+#print axioms Pythagorean.Rare.curry_limits
+#print axioms Pythagorean.Rare.refine
+#print axioms Pythagorean.Local.PowerForm.negligible
+#print axioms Pythagorean.Local.PowerForm.second
+#print axioms Pythagorean.Local.PowerForm.alternative
+#print axioms Pythagorean.Local.finite_first
+#print axioms Pythagorean.Local.finite_aligned
+#print axioms Pythagorean.Local.classify_complex
+#print axioms Pythagorean.Local.rational_scalar
+#print axioms Pythagorean.partitionRegular_of_prime_scalar
