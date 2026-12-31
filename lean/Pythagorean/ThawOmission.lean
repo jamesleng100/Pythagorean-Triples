@@ -47,7 +47,8 @@ theorem top_thaw (D e : ℤ) (t : DirectionsAt (Fin d)) (a : ℕ → Tuple (Froz
     (v : GridIndex d) (l : Fin r) (f : w.topList) :
     Omits none (inputs w (shifted (fixed e) (shifts D v) l) f ∘ unpack (thaw D e t j z) a) := by
   intro N x y hx
-  apply omit_row (w.top_omits f.property) rfl
+  apply omit_row (w.top_omits f.property)
+  · rfl
   rintro (_|i) hi
   · exact (hi rfl).elim
   exact congrArg (fun u => a N (.inl (.inl (some i))) + u)
@@ -58,7 +59,8 @@ theorem outputs_thaw (η : D →* Kˣ) (D e : ℤ) (t : DirectionsAt (Fin d))
     Omits none (outputs η (shifted (fixed e) (shifts D v)) l ∘ unpack (thaw D e t j z) a) := by
   intro N x y hx
   apply congrArg (sumValue η)
-  apply Prod.ext rfl
+  apply Prod.ext
+  · rfl
   funext k
   cases k with
   | none =>

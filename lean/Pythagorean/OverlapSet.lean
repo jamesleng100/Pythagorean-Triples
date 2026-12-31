@@ -54,6 +54,7 @@ theorem collisions_thin
     exact (Thin.empty I C).mono fun _ hx => (hx.1 rfl).elim
   exact (h _ hn _ hl he).mono fun _ hx => ⟨hx.2.2,hx.2.1⟩
 
+omit [Fintype I] in
 theorem hits_bound (i : I) (A : Set (Sample I)) (s : Finset ℕ) (u : Sample I) :
     (∑ p ∈ s, flag (u ∈ pre i A p)) ≤ 1 + s.card * flag (u ∈ collisions i A s) := by
   rw [fiber_card]
@@ -74,7 +75,7 @@ theorem divisor_count (i : I) (A : Set (Sample I)) (C N : ℕ) {p : ℕ} (hp : 0
   rw [fiber_card,fiber_card,Nat.cast_le]
   refine le_trans (card_le_card ?_) (card_image_le (f := timesAt i p))
   intro x hx
-  obtain ⟨hx,⟨a,ha⟩,hA⟩ := mem_filter.mp hx
+  obtain ⟨hx,⟨a,ha⟩,hA⟩ := (@Finset.mem_filter _ _ (fun _ => Classical.propDecidable _) _ _).mp hx
   let y := update x i a
   have he : timesAt i p y = x := by
     rw [timesAt,show y = update x i a from rfl,update_self,← ha,update_idem,update_eq_self]

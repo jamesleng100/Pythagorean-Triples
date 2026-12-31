@@ -48,7 +48,10 @@ theorem clean (e : ℤ) : Clean (changes (d := d) (s := s) (r := r)) (fixed e) :
   have ht : time u.2 = time v.2 := congrFun h.2.1 (.inl none)
   have ha : (fun i j => u.2 (.inl (.inr (i,j)))) = (fun i j => v.2 (.inl (.inr (i,j)))) :=
     funext fun i => funext fun j => congrFun h.2.1 (.inr (i,j))
-  simp only [fixed,last,h.1,hc,ht,h.2.2.1,ha]
+  have hz : last e u.2 = last e v.2 := by
+    funext l
+    simp only [last,hc,ht,h.2.2.1]
+  simp only [fixed,h.1,hc,hz,ha]
 
 theorem split (D : ℤ) (v : GridIndex d) :
     SplitShift (changes (s := s) (r := r)) (shifts D v) := by

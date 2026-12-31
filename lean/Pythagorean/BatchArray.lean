@@ -61,8 +61,10 @@ theorem batch_add [Finite w.topList] (P : Ultrafilter M)
         (split_stack (a := selectShift A (changeAt v i t)) fun m => (h m).split _)
         (i := i) (fun x => (h x.1).off (v x.1) i (a x.1) (t x.1) x.2)
         (fun x => (h x.1).add (v x.1) i (a x.1) (t x.1) x.2)
-        (fun j => stack_eventually.mpr (Eventually.of_forall fun m => (h m).test _ _ i j))
-        (fun j => stack_eventually.mpr (Eventually.of_forall fun m => (h m).test _ _ i j))
+        (fun j => stack_eventually.mpr (Eventually.of_forall fun m =>
+          (h m).test (changeAt v i a m) (changeAt v i t m) i j))
+        (fun j => stack_eventually.mpr (Eventually.of_forall fun m =>
+          (h m).test (changeAt v i t m) (changeAt v i t m) i j))
         base_rows hx
     have hz : ∀ᶠ m in (P : Filter M), ¬ t m ≠ 0 := Ultrafilter.compl_mem_iff_notMem.mpr ht
     refine Subset.trans ?_ (subset_union_left.trans subset_acl)

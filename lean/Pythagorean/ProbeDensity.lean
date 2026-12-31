@@ -58,7 +58,8 @@ theorem dense_rows (h : GridShifts) (w : Presentation (Variables d) K η) (hs : 
     · have hh := GridShifts.enlarge h (Fin d × Fin s) w.large
       have hx : ∀ x : Sample (Core d s), (decode x).main = (x.1,x.2 ∘ Sum.inl) := by
         intro x
-        apply Prod.ext rfl
+        apply Prod.ext
+        · rfl
         funext k
         cases k <;> rfl
       simpa only [preimage_setOf_eq,hx] using hh

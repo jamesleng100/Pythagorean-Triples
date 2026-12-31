@@ -33,7 +33,8 @@ theorem other_thaw (D e : ℤ) (t : DirectionsAt (Fin d)) (a : ℕ → Tuple (Fr
   obtain ⟨i,hi⟩ := Function.ne_iff.mp hu
   refine ⟨i,?_⟩
   intro N x y hx
-  apply omit_row (w.top_omits g.property) rfl
+  apply omit_row (w.top_omits g.property)
+  · rfl
   rintro (_|k) hk
   · exact (hk rfl).elim
   refine congrArg (fun b => a N (.inl (.inl (some k))) + b) ?_

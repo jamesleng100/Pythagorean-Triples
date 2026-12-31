@@ -132,3 +132,5 @@ This log separates accepted theorems from attempts and unresolved steps.
 
 - **05:55–05:59.** [Compiled the full axis-addition argument, the signed-box variance estimate, and the existence of a congruence class of unit primes of arbitrarily large reciprocal mass](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52911938670). Fixed two type inference issues. Wrote the positive-overlap argument and the integral shifts taking the joint preimage to the desired probe tests. Began the final reduction of the face assertion to the density statement on linear shifts.
 
+- **05:59–06:02.** [Compiled the rank transfer from sampled product grids, stacked recovery, and transport of previous probe eliminations](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52912363419). Fixed four mismatches in the divisor count, omission of a coordinate, the last-coordinate function, and the stack of test positions. Outlined a route to the finite shift lemma via a product probability and a second distribution with the same proper marginals.
+

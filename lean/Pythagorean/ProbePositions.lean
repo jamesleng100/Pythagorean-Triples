@@ -42,7 +42,8 @@ def positions (i : Fin d) (j : Option (Fin s)) := Probe.main ∘ place (s := s) 
 variable (i : Fin d) (j : Option (Fin s)) (x : Sample (Expanded d s))
 
 theorem corner_same : corner i j j x = place i j x := by
-  simp only [corner,add_sub_cancel_right] <;> rfl
+  simp only [corner,add_sub_cancel_right]
+  rfl
 
 theorem hit_main : (place i j x).main = (recenter i j x).main := rfl
 
@@ -70,7 +71,7 @@ theorem hit_slide (l : Fin s) :
 theorem independent_of_place (f : Sample (Variables d) → K) (hf : Omits (some i) f) :
     f ∘ positions (s := s) i j = f ∘ positions i none := by
   funext y
-  apply omit_row hf rfl
+  apply omit_row (u := positions i j y) (v := positions i none y) hf rfl
   rintro (_|k) hk
   · rfl
   have ht : k ≠ i := fun he => hk (congrArg some he)
