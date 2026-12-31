@@ -28,7 +28,8 @@ theorem wave_energy_integral (t : Fin d → Finset Y) (g : Y → G) :
     ((wave_continuous _ _).norm.pow 2).integrable_of_hasCompactSupport
       (HasCompactSupport.of_compactSpace _)
   refine ⟨integrable_finsetSum _ (fun i _ => hi i),?_⟩
-  rw [energy,integral_finsetSum _ (fun i _ => hi i)]
+  unfold energy
+  rw [integral_finsetSum _ (fun i _ => hi i)]
   simp only [wave_square_integral,collisions]
 
 theorem large_energy {ω : Ω G} (hk : 0 ≤ κ)

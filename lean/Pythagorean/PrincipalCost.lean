@@ -23,7 +23,7 @@ def Near (μ ν : Mass G) (ε : ℝ) :=
   ∀ A, Cosetal A → |μ A - ν A| ≤ ε
 
 def Control (a : ℝ) (E : Set G) :=
-  ∀ {μ ν : Mass G} {ε : ℝ}, 0 ≤ ε → Near μ ν ε →
+  ∀ ⦃μ ν : Mass G⦄ ⦃ε : ℝ⦄, 0 ≤ ε → Near μ ν ε →
     Near (μ.restrict E) (ν.restrict E) (a*ε)
 
 theorem Near.test (h : Near μ ν ε) : |μ univ - ν univ| ≤ ε :=

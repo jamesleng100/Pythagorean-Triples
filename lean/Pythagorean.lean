@@ -640,3 +640,9 @@ import Pythagorean.PrincipalMass
 import Pythagorean.PrincipalCost
 import Pythagorean.PrincipalBoolean
 import Pythagorean.PrincipalCells
+import Pythagorean.PrincipalHeavy
+import Pythagorean.PrincipalBoxes
+import Pythagorean.PrincipalStages
+import Pythagorean.PrincipalIndependent
+import Pythagorean.PrincipalCrossings
+import Pythagorean.PrincipalBins

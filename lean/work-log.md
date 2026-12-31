@@ -163,3 +163,6 @@ This log separates accepted theorems from attempts and unresolved steps.
 - **06:43–06:47.** [Lean compiled the ordered prefix constraints and uniform threshold induction](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52917899584). Corrected several group identities and the real part of the integrated character. Began the quantitative comparison of finite laws on cosets and their Boolean combinations, with an error independent of the number of levels.
 
 
+- **06:47–06:51.** [Compiled the injection for each proper marginal, the subgroup test for a coset, and affineness for an orbit at the next level](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52918394099). Supplied the missing product-space average in the configuration comparison. Drafted the cover by rectangles of heavy labels, the two cases at an endpoint of an interval, and the product-law bound for the first successful light label.
+
+

@@ -45,7 +45,8 @@ theorem row_forced (hx : row η c v x ∈ W) (hy : row η c v y ∈ W)
   let i := j.1
   let d := fun t => term η c v x t - term η c v y t
   have hd : (∑ t, d t) ∈ W := by
-    rw [show (∑ t, d t) = row η c v x - row η c v y from sum_sub_distrib]
+    rw [show (∑ t, d t) = row η c v x - row η c v y from
+      sum_sub_distrib (term η c v x) (term η c v y)]
     exact W.sub_mem hx hy
   have hh : (∑ t ∈ univ.erase i, d t) ∈ W := by
     refine W.sum_mem fun t ht => (term_iff t).mpr ?_

@@ -37,7 +37,8 @@ theorem wave_re_integral (s : Finset X) (f : X → G) :
     (wave_continuous s f).integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
   refine (show (∫ ω, (wave s f ω).re ∂haar G) = (∫ ω, wave s f ω ∂haar G).re from
     integral_re hi).trans ?_
-  rw [wave,integral_finsetSum _ (fun x _ => integrable_value (f x)),Complex.re_sum]
+  unfold wave
+  rw [integral_finsetSum _ (fun x _ => integrable_value (f x)),Complex.re_sum]
   refine sum_congr rfl fun x _ => ?_
   by_cases hx : f x = 1
   · simp [hx,value,flag,probReal_univ]

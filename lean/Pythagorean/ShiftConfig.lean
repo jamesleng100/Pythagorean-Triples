@@ -69,7 +69,8 @@ theorem compare_config (F : T → Tuple J →+ Tuple I) (A : Set (Sample I)) (M 
     (fun p : Config I J T C n => (n,p.1.val) ∈ shifts F A)
     (Records F) (config_size I J T M C n)
     (record_hits F A) (records_unique F)
-  rw [avg_first] at he
+  rw [avg_first (Y := T → Big J T n)
+    (fun x : Box (I ⊕ J) (C+1) n => flag ((n,x.val) ∈ shifts F A))] at he
   exact he
 
 end Pythagorean.Faces.Shift

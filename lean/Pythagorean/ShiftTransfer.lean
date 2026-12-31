@@ -23,7 +23,8 @@ theorem tie_positive (hν : Law P (tie F C) ν) {ε : ℝ} (he : 0 < ε)
   apply ge_of_tendsto (hν _)
   filter_upwards [h] with n hn
   simp only [tie_event]
-  rwa [avg_first]
+  rw [avg_first (Y := T → Small J T n) (fun x : Box I (C+1) n => flag ((n,x.val) ∈ A))]
+  exact hn
 
 theorem draw_positive [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
     (hf : Fits C M F) (hμ : Law P (draw M) μ) (hν : Law P (tie F C) ν)
