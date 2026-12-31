@@ -22,7 +22,7 @@ theorem PowerForm.negligible (hw : PowerForm f γ)
   have ha : A ∈ near := he
   obtain ⟨d,hd,δ,hδ,ht⟩ := ha
   have hh : (correction f γ '' cell d δ).Finite := hB.subset (image_subset_iff.mpr ht)
-  have ht' := local_on_support ha
+  have ht' := local_on_support (A := A) he
   apply Rare.curry_limits
   filter_upwards [eventually_curry_iff.mp ht'] with l hl
   apply Rare.curry_limits
