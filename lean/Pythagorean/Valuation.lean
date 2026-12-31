@@ -33,9 +33,9 @@ theorem ord_neg_unit (hp : p.Prime) (ha : 0 < a) (hy : e < y) (hu : ¬p ∣ u)
     (he : a + p^e*u ≡ 0 [MOD p^y]) : a.factorization p = e := by
   have hh : p^(e+1) ∣ a + p^e*u := (pow_dvd_pow p hy).trans (Nat.modEq_zero_iff_dvd.mp he)
   apply ord_of_dvd hp ha
-  · exact (Nat.dvd_add_iff_left (dvd_mul_right (p^e) u)).mp ((pow_dvd_pow p (Nat.le_succ e)).trans hh)
+  · exact (Nat.dvd_add_iff_left (dvd_mul_right (p^e) u)).mpr ((pow_dvd_pow p (Nat.le_succ e)).trans hh)
   · intro h
-    exact not_next hp hu ((Nat.dvd_add_iff_right h).mp hh)
+    exact not_next hp hu ((Nat.dvd_add_iff_right h).mpr hh)
 
 theorem second_split (z : Param) (p : ℕ) :
     z.second.factorization p = (z.m-z.n).factorization p + (z.m+z.n).factorization p := by

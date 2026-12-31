@@ -40,7 +40,7 @@ theorem mixture_mass (N : ℕ) (p : Param) :
   have hi : (Fintype.card I:ℝ) ≠ 0 := by positivity
   simp only [a,Square,Fintype.card_prod,Fintype.card_fin,Nat.cast_mul,Nat.cast_add,Nat.cast_one]
   apply le_of_eq
-  field_simp <;> ring
+  field_simp
 
 theorem grid_bound : GridBound (mixture g) atTop := by
   let C := univ.sup (fun i => (g i).size) + 1
@@ -63,6 +63,7 @@ theorem grid_bound : GridBound (mixture g) atTop := by
     have h : (C:ℝ)^2 ≠ 0 := by positivity
     apply le_of_eq
     field_simp
+    push_cast
 
 theorem respects : RespectsTriangles (mixture g) atTop := (grid_bound g).respects
 

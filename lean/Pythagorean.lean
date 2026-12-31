@@ -245,3 +245,9 @@ import Pythagorean.LocalLimit
 import Pythagorean.WeightCriterion
 import Pythagorean.Valuation
 import Pythagorean.PrimeUnits
+import Pythagorean.ComplexMean
+import Pythagorean.MiddleMean
+import Pythagorean.BlockValues
+import Pythagorean.Stripped
+import Pythagorean.WeightedComplex
+import Pythagorean.MiddleControl
