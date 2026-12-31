@@ -479,3 +479,8 @@ import Pythagorean.SeparableHull
 import Pythagorean.SeparableDescent
 import Pythagorean.FrobeniusCost
 import Pythagorean.ExtendIndependence
+import Pythagorean.ShortFraction
+import Pythagorean.FractionRigidity
+import Pythagorean.RelativeProjection
+import Pythagorean.DetectFraction
+import Pythagorean.FractionSupport

@@ -35,7 +35,8 @@ theorem specialize_relation {x : I → E} (h : AlgebraicIndependent L x)
     exact he
   have hj : Function.Injective (algebraMap U V) := by
     intro y y' hy
-    exact Subtype.ext (congrArg Subtype.val hy)
+    have he' := congrArg (algebraMap V E) hy
+    exact Subtype.ext he'
   obtain ⟨P,hP,hq⟩ := specialize_ideal (S := V) g hj
   let q := Ideal.Quotient.mk P
   let l := q.comp a

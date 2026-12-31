@@ -1285,3 +1285,13 @@ run_cmd do
 #print axioms Pythagorean.Faces.Delay.of_bounded
 #print axioms Pythagorean.Faces.denom_finite
 #print axioms Pythagorean.Faces.independent_after_adjoining
+#print axioms Pythagorean.Faces.finite_algebra_sum
+#print axioms Pythagorean.Faces.shortest_fraction
+#print axioms Pythagorean.Faces.Short.nondegenerate
+#print axioms Pythagorean.Faces.Short.rigid
+#print axioms Pythagorean.Faces.relative_disjoint
+#print axioms Pythagorean.Faces.relative_projection
+#print axioms Pythagorean.Faces.Short.rigid_over
+#print axioms Pythagorean.Faces.Short.ratio_in
+#print axioms Pythagorean.Faces.Short.recover
+#print axioms Pythagorean.Faces.support_of_fraction

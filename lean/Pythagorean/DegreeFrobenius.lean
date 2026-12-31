@@ -25,7 +25,7 @@ theorem Bounded.minimal (h : Bounded L x n) : (minpoly L x).natDegree ≤ n := b
 
 theorem separable_pow {y : E} (h : IsSeparable L y) (r : ℕ) : IsSeparable L (y^r) :=
   mem_separableClosure_iff.mp
-    ((separableClosure L E).pow_mem (mem_separableClosure_iff.mpr h) r)
+    (_root_.pow_mem (mem_separableClosure_iff.mpr h) r)
 
 theorem expand_separable {g : Polynomial L} (hg : g.Separable) {k : ℕ}
     (he : expand L k g = minpoly L x) : IsSeparable L (x^k) := by

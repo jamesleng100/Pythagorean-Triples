@@ -48,7 +48,7 @@ theorem degree_descent (hd : A.LinearDisjoint H) (hk : ∀ a : k, algebraMap k E
   rw [mul_zero,map_zero,Finset.mul_sum,map_sum] at h'
   refine Eq.trans (Finset.sum_congr rfl fun j _ => ?_) h'
   change φ (d*c j) * x^j = φ (d*(c j*x^j))
-  rw [← mul_assoc,mul_comm (d*c j),ha _ (A.pow_mem hx j),mul_comm]
+  rw [← mul_assoc,mul_comm (d*c j),ha _ (_root_.pow_mem hx j),mul_comm]
 
 theorem descent_from_rank [IsAlgClosed E] {F : Subfield E} {S T : Set E}
     (hs : S.Finite) (ht : T.Finite)
