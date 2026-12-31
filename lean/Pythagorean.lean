@@ -364,3 +364,8 @@ import Pythagorean.SmallShifts
 import Pythagorean.MovingRatio
 import Pythagorean.ClusterShifts
 import Pythagorean.ClusterBound
+import Pythagorean.BaireAngle
+import Pythagorean.RealClusters
+import Pythagorean.PolarLimits
+import Pythagorean.TargetLimits
+import Pythagorean.ChooseBranch

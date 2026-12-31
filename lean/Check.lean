@@ -957,3 +957,16 @@ run_cmd do
 #print axioms Pythagorean.Local.sample_shifts
 #print axioms Pythagorean.Local.return_shifts
 #print axioms Pythagorean.Local.Hits.finite_clusters
+#print axioms Pythagorean.Local.interval_hit
+#print axioms Pythagorean.Local.dense_approximation
+#print axioms Pythagorean.Local.dense_clusters
+#print axioms Pythagorean.Local.bounded_from_clusters
+#print axioms Pythagorean.Local.log_limits
+#print axioms Pythagorean.Local.finite_logs
+#print axioms Pythagorean.Local.abs_phase
+#print axioms Pythagorean.Local.polar_limits
+#print axioms Pythagorean.Commuting.Target.hits
+#print axioms Pythagorean.Commuting.Target.limits
+#print axioms Pythagorean.Commuting.Row.limits
+#print axioms Pythagorean.Local.Limits.normalize
+#print axioms Pythagorean.Local.law_at_one

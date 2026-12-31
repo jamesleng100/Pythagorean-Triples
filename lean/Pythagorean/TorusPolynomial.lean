@@ -18,7 +18,7 @@ def coords (q : D) : UnitAddTorus I := fun i => (η q i).toAdd
 
 theorem character_mul (q r : D) :
     mFourier n (coords η (q*r)) = mFourier n (coords η q) * mFourier n (coords η r) := by
-  have h : coords η (q*r) = coords η q + coords η r := by rw [coords,map_mul]; rfl
+  have h : coords η (q*r) = coords η q + coords η r := by unfold coords; rw [map_mul]; rfl
   simp only [h,mFourier,ContinuousMap.coe_mk,Pi.add_apply,fourier_apply,smul_add,
     AddCircle.toCircle_add,Circle.coe_mul,Finset.prod_mul_distrib]
 
@@ -30,7 +30,7 @@ def character : D →* Circle where
   toFun q := ⟨_,mem_sphere_zero_iff_norm.mpr (character_norm η n q)⟩
   map_one' := by
     apply Subtype.ext
-    have hh : coords η 1 = 0 := by rw [coords,map_one]; rfl
+    have hh : coords η 1 = 0 := by unfold coords; rw [map_one]; rfl
     change mFourier n (coords η 1) = (1:ℂ)
     simp only [hh,mFourier,ContinuousMap.coe_mk,Pi.zero_apply,fourier_eval_zero,
       Finset.prod_const_one]

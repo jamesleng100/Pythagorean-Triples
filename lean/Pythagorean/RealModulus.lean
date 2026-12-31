@@ -29,7 +29,7 @@ theorem logarithm (h : FiniteDefect f) : ∃ U C, Drift f U C := by
     rw [show logSize (f q) + logSize (f r) + logSize d - logSize (f q) - logSize (f r) =
       logSize d by ring]
     exact Finset.single_le_sum (f := fun x => |logSize x|) (fun _ _ => abs_nonneg _) hd
-  obtain ⟨U,hU,hc'⟩ := homogenize hc he
+  obtain ⟨U,hU,hc'⟩ := homogenize (f := fun q => logSize (f q)) hc he
   exact ⟨U,C,hU,hc,hc'⟩
 
 theorem Row.nonzero_drift (h : Row f E a b c) (ha : a ≠ 0)
@@ -63,7 +63,7 @@ theorem Drift.ratio_escape (h : Drift f U C) (hn : ∃ q, U q ≠ 0)
   apply (h.rare hn ht.ratio (C+C+K)).mono
   intro p hp
   have he : U (legRatio p) = U (legOne p) - U (legTwo p) := by
-    rw [eq_sub_iff_add_eq,← h.add,← legOne_div_legTwo,div_mul_cancel]
+    rw [eq_sub_iff_add_eq,← h.add,legRatio,← legOne_div_legTwo,div_mul_cancel]
   change |U (legRatio p)| ≤ _
   rw [he,abs_le]
   have h₁ := abs_le.mp (h.close (legOne p))
