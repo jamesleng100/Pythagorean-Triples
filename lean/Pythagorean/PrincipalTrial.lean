@@ -55,7 +55,7 @@ def toProfile (hr : ρ ≤ κ)
   few := h
   near r := (P.near r).weaken hr
   combine A u _ hu := by
-    haveI : Nonempty (Fin C) := ⟨⟨0,P.pos⟩⟩
+    have : Nonempty (Fin C) := ⟨⟨0,P.pos⟩⟩
     exact (P.mixture A).trans (add_le_add (mul_le_mul_of_nonneg_left
       (avg_le hu) (by norm_num)) le_rfl)
 
@@ -68,8 +68,8 @@ theorem positive_column (hn : 0 < N) (hd : 0 < δ) (hs : δ ≤ portion L N (T.p
     (hc : ∀ (μ ν : Mass (Eight → T.LabelsAt k)), Independent ν → Near μ ν ρ →
       |μ ((T.descend k).pass k) - ν ((T.descend k).pass k)| ≤ δ/32) :
     ∃ y, δ/8 < empirical (@id (Fin C)) (P.column y) := by
-  letI := interval_has hn
-  haveI : Nonempty (Fin C) := ⟨⟨0,P.pos⟩⟩
+  let := interval_has hn
+  have : Nonempty (Fin C) := ⟨⟨0,P.pos⟩⟩
   let A := (T.descend k).pass k
   have h₁ : δ ≤ 4 * avg (fun r => P.joint r A) + δ/4 := by
     have he : T.labels k ⁻¹' A = T.pass k := Set.ext (T.descend_pass k)

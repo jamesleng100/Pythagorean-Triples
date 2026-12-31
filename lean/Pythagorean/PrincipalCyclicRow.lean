@@ -1,5 +1,6 @@
 import Pythagorean.PrincipalIsolate
 import Pythagorean.PrincipalModels
+import Pythagorean.PrincipalKernel
 
 /-!
 # Applying the local determinant to the row on eight forms
@@ -32,7 +33,7 @@ theorem cyclic_row (η : D →* Rˣ) (c : Four → Rˣ) (v : Four → M)
   have hp : pair (augment q a u) i = q^(pairedTime a i)*pair u i := by
     simp only [pair,augment,pairedTime,pow_add]
     ac_rfl
-  simp only [term,orbit,hp,map_mul,map_pow,baseUnits,Units.val_mul,Units.val_pow,← mul_smul]
+  simp only [term,orbit,hp,map_mul,map_pow,baseUnits,Units.val_mul,Units.val_pow_eq_pow_val,← mul_smul]
   congr 1
   ring
 
@@ -40,7 +41,7 @@ theorem power_stabilizes (q : D) (v : M) (d : Rˣ) (W : Submodule R M)
     {n : ℕ} (h : ((η q:R)^n-1) • ((d:R) • v) ∈ W) :
     q^n ∈ stabilizes η v W := by
   change (η (q^n):R) • v - v ∈ W
-  rw [map_pow,Units.val_pow,← use_unit W d]
+  rw [map_pow,Units.val_pow_eq_pow_val,← use_unit W d]
   rw [smul_comm,sub_smul,one_smul] at h
   exact h
 

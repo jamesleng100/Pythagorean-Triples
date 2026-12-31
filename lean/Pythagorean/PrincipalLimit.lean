@@ -73,7 +73,7 @@ theorem atom_limit_group {N : ι → ℕ} (hn : ∀ i, 0 < N i)
     apply ge_of_tendsto (d.converges 0 v)
     filter_upwards with i
     simpa only [Data.mass,Data.length,Real.exp_zero,one_mul,Data.indicator,Data.label,d,v,
-      record_same,weight] using hq i
+      record_same,weight,mean] using hq i
   obtain ⟨c,hc,hu,δ,hδ,hs⟩ := d.threshold (ha.trans_le hv)
   obtain ⟨s,hcover⟩ := d.shift_cover hc hu.le
   let F := MonoidHom.pi d.η

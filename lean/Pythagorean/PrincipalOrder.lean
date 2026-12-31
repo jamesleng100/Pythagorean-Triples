@@ -37,7 +37,7 @@ theorem root_stabilizes [Algebra K R] {η : D →* Rˣ} {x : D}
     (hn : (n:K) ≠ 0) (hg : IsNilpotent ((η x:R)-1)) (v : M) (W : Submodule R M)
     (hx : x^n ∈ stabilizes η v W) : x ∈ stabilizes η v W := by
   change (η (x^n):R) • v - v ∈ W at hx
-  rw [map_pow,Units.val_pow] at hx
+  rw [map_pow,Units.val_pow_eq_pow_val] at hx
   have hh : ((η x:R)^n - 1) • v ∈ W := by rw [sub_smul,one_smul]; exact hx
   obtain ⟨u,hu⟩ := geometric_unit hg hn
   rw [← geom_sum_mul,← hu,mul_smul,use_unit,sub_smul,one_smul] at hh
@@ -75,7 +75,7 @@ theorem project_p_power {p : ℕ} [Fact p.Prime] (h : T ∈ models (ZMod p)) (x 
   apply Subgroup.mem_iInf.mpr
   intro i
   change (η (q^(p^b)):R) • v i.1 - v i.1 ∈ layer M J k
-  rw [map_pow,Units.val_pow,sub_eq_zero.mp he,one_smul,sub_self]
+  rw [map_pow,Units.val_pow_eq_pow_val,sub_eq_zero.mp he,one_smul,sub_self]
   exact Submodule.zero_mem _
 
 end Pythagorean.Principal

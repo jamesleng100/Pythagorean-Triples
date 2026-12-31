@@ -35,7 +35,7 @@ theorem few_of_period (hp : 0 < q) (hg : g^q = 1)
       g^n = g^(n%q+q*(n/q)) := by rw [Nat.mod_add_div]
       _ = g^(n%q) := by rw [pow_add,pow_mul,hg,one_pow,mul_one]
   exact Finset.mem_image.mpr ⟨(y,n%q),Finset.mem_product.mpr
-    ⟨hy,Finset.mem_range.mpr (Nat.mod_lt _ hp)⟩,by rw [hn,hq]; rfl⟩
+    ⟨hy,Finset.mem_range.mpr (Nat.mod_lt _ hp)⟩,by rw [hn,hq]⟩
 
 end Pythagorean.Principal
 

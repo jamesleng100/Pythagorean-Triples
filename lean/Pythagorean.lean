@@ -681,3 +681,11 @@ import Pythagorean.PrincipalLift
 import Pythagorean.PrincipalOrder
 import Pythagorean.PrincipalStabilize
 import Pythagorean.PrincipalPadding
+import Pythagorean.PrincipalSequence
+import Pythagorean.PrincipalTensor
+import Pythagorean.PrincipalWindows
+import Pythagorean.PrincipalMixture
+import Pythagorean.PrincipalExperiment
+import Pythagorean.PrincipalSignals
+import Pythagorean.PrincipalAnalytic
+import Pythagorean.FourierProfileCriterion
