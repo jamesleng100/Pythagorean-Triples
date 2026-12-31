@@ -279,3 +279,15 @@ import Pythagorean.GridTail
 import Pythagorean.TailCriterion
 import Pythagorean.BohrReturn
 import Pythagorean.ReturnInteger
+import Pythagorean.ReturnDefect
+import Pythagorean.RichTest
+import Pythagorean.CloseTest
+import Pythagorean.ManyReturns
+import Pythagorean.ReturnWindow
+import Pythagorean.ProjectionBound
+import Pythagorean.JointImage
+import Pythagorean.MinimalSupport
+import Pythagorean.TwoSamples
+import Pythagorean.SquareWeight
+import Pythagorean.FixedSlope
+import Pythagorean.PositivePart

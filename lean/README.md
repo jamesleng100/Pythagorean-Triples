@@ -2,6 +2,8 @@
 
 **In progress.** The goal is [`Pythagorean.PartitionRegular`](Pythagorean/Basic.lean). The arbitrary-colour theorem has no unconditional proof in this directory yet. The associated manuscript is the [simplified finite-colour draft](../partition-simple.tex).
 
+A [complete build and dependency audit at c322d30b](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52879502665) includes [the concentration estimate and the resulting conditional criterion](Pythagorean/TailCriterion.lean).
+
 ## How to read the project
 
 The internal statement quantifies over every `r : ℕ` and every colouring `ℕ → Fin r`. The solution must have all three entries strictly positive. [Statement.lean](Pythagorean/Statement.lean) gives the version with domain `ℕ+` and an arbitrary finite palette.
