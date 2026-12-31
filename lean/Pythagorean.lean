@@ -305,3 +305,8 @@ import Pythagorean.PerturbedTests
 import Pythagorean.AdditiveInput
 import Pythagorean.EffectiveUnit
 import Pythagorean.PinnedProfile
+import Pythagorean.RegularMinors
+import Pythagorean.NormalUnits
+import Pythagorean.RecoverRow
+import Pythagorean.RealizedEvent
+import Pythagorean.OrbitFromRow

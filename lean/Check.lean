@@ -808,3 +808,17 @@ run_cmd do
 #print axioms Pythagorean.Commuting.Pinned.over
 #print axioms Pythagorean.Commuting.Pinned.distinct
 #print axioms Pythagorean.Commuting.Pinned.aligned
+#print axioms Pythagorean.Commuting.regular_iff
+#print axioms Pythagorean.Commuting.Evidence.prepare
+#print axioms Pythagorean.Commuting.normal_product
+#print axioms Pythagorean.Commuting.normal_jacobson
+#print axioms Pythagorean.Commuting.normal_identity
+#print axioms Pythagorean.Commuting.normal_forces
+#print axioms Pythagorean.Commuting.row_errors
+#print axioms Pythagorean.Commuting.Prepared.recover
+#print axioms Pythagorean.Commuting.Prepared.alignment
+#print axioms Pythagorean.Commuting.Realization.escapes
+#print axioms Pythagorean.Commuting.Realization.evidence
+#print axioms Pythagorean.Commuting.Realization.finite_normalized
+#print axioms Pythagorean.Commuting.alignment_active
+#print axioms Pythagorean.Commuting.Evidence.finite_orbit

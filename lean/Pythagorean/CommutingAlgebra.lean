@@ -21,6 +21,7 @@ structure Realization (K : Type) [Field K] [Module K A] [Algebra K R] (F : D →
   lift : ∀ q v, e (F q v) = (g q : R) • e v
   linear : ∀ (c : K) v, e (c • v) = algebraMap K R c • e v
 
+open scoped IsMulCommutative in
 theorem realize (h : CommutingOperators F u P)
     (hK : ∀ a : AddAut A, ∀ (c : K) v, a (c • v) = c • a v) :
     ∃ (R : Type) (_ : CommRing R) (_ : Algebra K R)

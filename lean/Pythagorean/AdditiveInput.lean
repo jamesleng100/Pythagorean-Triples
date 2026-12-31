@@ -19,7 +19,7 @@ def bounded (U : D → ℝ) (l : ℕ) :=
   ∃ B : Finset ℝ, B.card ≤ l ∧ ∀ q r, U (q*r) - U q - U r ∈ B
 
 def approx (U : D → ℝ) (a b ε : ℝ) : Set Param :=
-  {p | fit ε (lhs square p) (rhs square p) (a + U (legOne p)) (b + U (legTwo p))}
+  {p | fit ε ((lhs square p : ℚ) : ℝ) ((rhs square p : ℚ) : ℝ) (a + U (legOne p)) (b + U (legTwo p))}
 
 def tolerance (N : ℕ) : ℝ := 1 / (N+1:ℝ)
 
@@ -39,6 +39,7 @@ theorem test_bound (hd : FiniteDefect f) :
   refine ⟨B.card,fun L => ⟨B.image (test L),Finset.card_image_le,fun q r => ?_⟩⟩
   obtain ⟨b,hb,he⟩ := hB q r
   refine Finset.mem_image.mpr ⟨b,hb,?_⟩
+  dsimp only
   rw [he,test_mul,test_mul]
   ring
 
@@ -64,7 +65,7 @@ theorem lift_area (h : AdditiveEstimate) (hd : FiniteDefect f) (a b : Rˣ) :
       (fun _ hp => (Finset.mem_filter.mp hp).2.2.1)
       (fun _ hp => (Finset.mem_filter.mp hp).2.2.2)
     refine ⟨L,fun p hp hE => ?_⟩
-    simpa only [x,y,test_mul] using hL p (Finset.mem_filter.mpr ⟨hp,hE⟩)
+    simpa only [x,y,test_mul,approx,Set.mem_setOf_eq] using hL p (Finset.mem_filter.mpr ⟨hp,hE⟩)
   choose L hL using hh
   obtain ⟨l,hl⟩ := test_bound hd
   have ht := h l (fun n q => test (L n) (f q)) (fun n => test (L n) a)

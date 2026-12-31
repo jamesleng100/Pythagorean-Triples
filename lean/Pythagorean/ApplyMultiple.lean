@@ -23,7 +23,9 @@ theorem Common.unit (h : Common I x) (a : Rˣ) : Common I ((a:R) • x) := by
   rw [h.iff_zero,smul_comm r]
   exact ⟨fun hr => by rw [hr,smul_zero],fun he => by
     have hh := congrArg (fun v : M => (↑(a⁻¹):R) • v) he
-    simpa only [← mul_smul,Units.inv_mul,one_smul,smul_zero] using hh⟩
+    change (↑(a⁻¹):R) • (a:R) • r • x = (↑(a⁻¹):R) • (0:M) at hh
+    rw [← mul_smul,Units.inv_mul,one_smul,smul_zero] at hh
+    exact hh⟩
 
 theorem Common.scale (h : Common I y) (hx : Common I x) (d : R) :
     Common (ann R (d • x)) (d • y) := by

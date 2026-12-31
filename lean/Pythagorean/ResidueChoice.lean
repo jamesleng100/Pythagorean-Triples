@@ -77,9 +77,9 @@ theorem Evidence.joint (h : Evidence g I E x z t) (ht : RotationTest u P)
     · rfl
   · intro j
     by_cases hj : b j
-    · simpa only [profile,if_pos hj] using (show Good u P E _ from (h' j hj).2)
+    · simpa only [profile,if_pos hj,Good] using (show Good u P E _ from (h' j hj).2)
     · have hh : Good u P E (reduced j.val g) := not_not.mp hj
-      simpa only [profile,if_neg hj] using hh
+      simpa only [profile,if_neg hj,Good] using hh
 
 end Pythagorean.Commuting
 
