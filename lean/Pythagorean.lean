@@ -295,3 +295,7 @@ import Pythagorean.ScalarRow
 import Pythagorean.ResidueChoice
 import Pythagorean.OrdinaryPart
 import Pythagorean.Distinguish
+import Pythagorean.NilDifferences
+import Pythagorean.ApplyMultiple
+import Pythagorean.ResidueCriterion
+import Pythagorean.CommutingAlgebra

@@ -19,7 +19,8 @@ variable {ι : Type} {u : ι → Weights} {P : Ultrafilter ι} {E : Set Param}
 theorem first_rare (ht : RotationTest u P) (q : D) :
     Rare u P {p | legOne p = q} := by
   by_contra h
-  have hf := ht.first.hom_atom (MonoidHom.id D) q h
+  have h₁ : CompactTest u P legOne := ht.first
+  have hf := h₁.hom_atom (MonoidHom.id D) q h
   have hi : (univ : Set D).Finite := by simpa using hf
   let a := fun n : ℕ => posNat (n+1)
   have ha : Function.Injective a := by

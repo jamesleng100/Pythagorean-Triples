@@ -14,10 +14,17 @@ noncomputable section
 namespace Pythagorean.Bohr
 
 open CompactCharacters Filter Set TopologicalSpace
-open scoped Topology
+open scoped Topology Classical
 
 abbrev TestIndex := Finset (D →* Torus) × ℕ
-def tests : Ultrafilter TestIndex := Ultrafilter.of atTop
+def tests : Ultrafilter TestIndex := Ultrafilter.of (atTop : Filter TestIndex)
+
+theorem tests_le : (tests : Filter TestIndex) ≤ atTop := Ultrafilter.of_le _
+
+theorem index_grows : Tendsto (fun i : TestIndex => i.2) tests atTop := by
+  refine tendsto_atTop.mpr fun n => tests_le ?_
+  filter_upwards [eventually_ge_atTop ((∅,n) : TestIndex)] with i hi
+  exact hi.2
 
 theorem close_quotient {G : Type} [Group G] [MetricSpace G] [CompactSpace G]
     [IsTopologicalGroup G] {x y : TestIndex → G}
@@ -26,8 +33,7 @@ theorem close_quotient {G : Type} [Group G] [MetricSpace G] [CompactSpace G]
   obtain ⟨a,_,ha⟩ := isCompact_univ.ultrafilter_le_nhds (tests.map x) (by simp)
   have hx : Tendsto x tests (𝓝 a) := ha
   have ht : Tendsto (fun i : TestIndex => 1/(i.2+1:ℝ)) tests (𝓝 0) :=
-    (tendsto_one_div_add_atTop_nhds_zero_nat.comp tendsto_snd_atTop).mono_left
-      (Ultrafilter.of_le atTop)
+    tendsto_one_div_add_atTop_nhds_zero_nat.comp index_grows
   have hy : Tendsto y tests (𝓝 a) := by
     rw [Metric.tendsto_nhds]
     intro ε hε
@@ -48,13 +54,12 @@ theorem many_returns (ht : RotationTest u P) (he : Rich u P E ε)
         AtOne tests (fun i => legOne (a i l) / (q (j l) * legOne (p i))) ∧
         AtOne tests (fun i => legTwo (a i l) / legTwo (p i)) := by
   classical
-  let _ : MetricSpace Torus := metrizableSpaceMetric Torus
   let η (i : TestIndex) : D →* (↥i.1 → Torus) := MonoidHom.pi fun c => c.val
   have h (i : TestIndex) := near_shifts ht he hn q (η i) (by positivity : 0 < 1/(i.2+1:ℝ))
   choose j p a ha using h
   obtain ⟨σ,hσ⟩ := constant_eventually tests j (finite_univ.subset (subset_univ _))
   have hm (χ : D →* Torus) : ∀ᶠ i in (tests : Filter TestIndex), χ ∈ i.1 := by
-    apply (show (tests : Filter TestIndex) ≤ atTop from Ultrafilter.of_le _)
+    apply tests_le
     filter_upwards [eventually_ge_atTop (({χ},0) : TestIndex)] with i hi
     exact hi.1 (Finset.mem_singleton_self _)
   refine ⟨σ,p,a,fun l => ⟨fun i => (ha i l).1,fun χ => ?_,fun χ => ?_⟩⟩

@@ -46,7 +46,8 @@ theorem Evidence.alternative (h : Evidence g I E x z t) (ht : RotationTest u P)
       exact he ((Rare.empty u P).mono fun p hp => (hn ⟨p,hp⟩).elim)
     have hpos : ¬ Rare u P {q | reduced J g (legOne q) = reduced J g (legOne p)} :=
       fun hr => he (hr.mono fun q hq => hne q hq p hp)
-    exact Or.inl ⟨ht.first.finite_defect hd _ hpos,∅,Rare.empty _ _,
+    have h₁ : CompactTest u P legOne := ht.first
+    exact Or.inl ⟨h₁.finite_defect hd _ hpos,∅,Rare.empty _ _,
       fun q hq r hr _ => hne q hq.1 r hr.1⟩
 
 abbrev Places (I : Ideal R) := ↥I.minimalPrimes
@@ -70,7 +71,10 @@ theorem Evidence.joint (h : Evidence g I E x z t) (ht : RotationTest u P)
     refine ⟨_,Finset.mem_image_of_mem d ha,?_⟩
     funext j
     simp only [profile,Pi.mul_apply,reduced,deform,d,hqr,map_mul,map_div]
-    split <;> simp only [div_eq_mul_inv,mul_inv_rev] <;> ac_rfl
+    split
+    · simp only [div_eq_mul_inv,mul_inv_rev]
+      ac_rfl
+    · rfl
   · intro j
     by_cases hj : b j
     · simpa only [profile,if_pos hj] using (show Good u P E _ from (h' j hj).2)

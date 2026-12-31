@@ -775,3 +775,17 @@ run_cmd do
 #print axioms Pythagorean.Commuting.forward
 #print axioms Pythagorean.Commuting.mixed_separation
 #print axioms Pythagorean.Commuting.ordinary_multiple
+#print axioms Pythagorean.Commuting.kill_one
+#print axioms Pythagorean.Commuting.kill_finite
+#print axioms Pythagorean.Commuting.kill_errors
+#print axioms Pythagorean.Commuting.Common.unit
+#print axioms Pythagorean.Commuting.Common.scale
+#print axioms Pythagorean.Commuting.escape_change
+#print axioms Pythagorean.Commuting.Evidence.new_vectors
+#print axioms Pythagorean.Commuting.Evidence.make_genuine
+#print axioms Pythagorean.Commuting.principal_correction
+#print axioms Pythagorean.Commuting.Evidence.exclude_ordinary
+#print axioms Pythagorean.Commuting.Evidence.normalized_residues
+#print axioms Pythagorean.Commuting.realize
+#print axioms Pythagorean.Commuting.Realization.intertwines
+#print axioms Pythagorean.Commuting.Realization.equivalent
