@@ -54,7 +54,7 @@ theorem bands_projects (hh : IsSetAlgebra H) (hm : generateFrom H ≤ m)
   have hp : chance μ W (U ∩ D) =ᵐ[μ] D.indicator (chance μ L U) := by
     have hi : event (U ∩ D) = D.indicator (event U) := by
       ext x
-      by_cases hx : x ∈ D <;> simp [event,hx]
+      by_cases hx : x ∈ D <;> simp [event,hx,indicator]
     unfold chance
     rw [hi]
     refine (condExp_indicator (event_integrable hu'') hd).trans ?_

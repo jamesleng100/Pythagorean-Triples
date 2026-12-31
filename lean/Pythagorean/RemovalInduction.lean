@@ -16,12 +16,12 @@ namespace Pythagorean.Removal
 open Set MeasureTheory MeasurableSpace
 open scoped Classical
 
-variable {Ω I J : Type} [m : MeasurableSpace Ω]
+variable {Ω I J : Type} {W U : MeasurableSpace Ω} [m : MeasurableSpace Ω]
     {μ ν : Measure Ω} [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
     {F : Finset J → MeasurableSpace Ω} {K : ℝ}
 
 omit [IsProbabilityMeasure μ] [IsProbabilityMeasure ν] in
-theorem Dominates.mono {W U : MeasurableSpace Ω} (h : Dominates μ ν K W) (hl : U ≤ W) :
+theorem Dominates.mono (h : Dominates μ ν K W) (hl : U ≤ W) :
     Dominates μ ν K U := fun _ he => h _ (hl _ he)
 
 def Deletion (μ : Measure Ω) (F : Finset J → MeasurableSpace Ω) :=
@@ -39,8 +39,10 @@ theorem transfer_early (hF : Monotone F) (hf : ∀ S, F S ≤ m)
     · obtain ⟨S,hs,hl⟩ := has_last hn
       have hi := ih (D.erase S) (Finset.erase_ssubset hs) (he.erase hl)
       let C := {E : Set Ω | MeasurableSet[F S] E}
-      have hc : IsSetAlgebra C := ⟨MeasurableSet.empty,fun _ h => MeasurableSet.compl h,
-        fun _ _ h h' => MeasurableSet.union h h'⟩
+      have hc : IsSetAlgebra C := by
+        letI : MeasurableSpace Ω := F S
+        exact ⟨MeasurableSet.empty,fun _ h => MeasurableSet.compl h,
+          fun _ _ h h' => MeasurableSet.union h h'⟩
       have hg : generateFrom C = F S :=
         le_antisymm (generateFrom_le fun _ h => h)
           (fun _ h => measurableSet_generateFrom h)

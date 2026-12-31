@@ -600,3 +600,10 @@ import Pythagorean.RemovalLaw
 import Pythagorean.RemovalDomination
 import Pythagorean.RemovalCylinder
 import Pythagorean.RemovalSlices
+import Pythagorean.RemovalSimple
+import Pythagorean.RemovalApproximation
+import Pythagorean.RemovalFreeze
+import Pythagorean.RemovalExchange
+import Pythagorean.RemovalScore
+import Pythagorean.RemovalProduct
+import Pythagorean.RemovalTheorem

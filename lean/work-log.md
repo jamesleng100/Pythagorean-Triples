@@ -142,3 +142,6 @@ This log separates accepted theorems from attempts and unresolved steps.
 - **06:13–06:18.** [Lean compiled GridShiftCriterion](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52914156105). This checks the implication from simultaneous shifts to the face hypothesis of the criterion for arbitrary colours. The combined audit still awaits the removal modules. Corrected the ambient measurable space in conditional probabilities, then drafted the projection extension, two limit laws, domination and the description of frozen events on smaller coordinate factors.
 
 
+- **06:18–06:22.** [Lean compiled approximation by a finite partition, transfer through a shared factor, conditional probability symmetry, marginal domination and the Stone event algebra](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52914869527). Corrected the unit mass of an empirical law and the remaining factor annotations. Drafted the freezing inequality by swapping complementary coordinates with an independent draw and the deduction of the full transfer theorem.
+
+

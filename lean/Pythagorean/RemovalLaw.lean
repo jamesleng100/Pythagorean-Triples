@@ -21,7 +21,7 @@ def empirical (i : Y → X) : ProbabilityMeasure (Ultrafilter X) :=
   ⟨(Fintype.card Y : ℝ≥0∞)⁻¹ • Measure.sum (fun y => Measure.dirac (pure (i y))),by
     constructor
     rw [Measure.smul_apply,Measure.sum_apply _ MeasurableSet.univ,tsum_fintype]
-    simp only [prob_univ,Finset.sum_const,Finset.card_univ,nsmul_eq_mul,mul_one,smul_eq_mul]
+    simp only [measure_univ,Finset.sum_const,Finset.card_univ,nsmul_eq_mul,mul_one,smul_eq_mul]
     exact ENNReal.inv_mul_cancel (by positivity) (by finiteness)⟩
 
 theorem empirical_mass (i : Y → X) (A : Set X) :
@@ -29,7 +29,7 @@ theorem empirical_mass (i : Y → X) (A : Set X) :
   let p := fun y => (pure (i y) : Ultrafilter X)
   have he (y : Y) : Measure.dirac (p y) (stone A) = if i y ∈ A then 1 else 0 := by
     rw [Measure.dirac_apply' _ (stone_measurable A)]
-    simp only [indicator,p,stone_pure]
+    simp only [indicator,p,stone_pure,Pi.one_apply]
   change ((Fintype.card Y : ℝ≥0∞)⁻¹ • Measure.sum (fun y => Measure.dirac (p y))).real _ = _
   rw [Measure.real,Measure.smul_apply,Measure.sum_apply _ (stone_measurable A),
     tsum_fintype,smul_eq_mul,ENNReal.toReal_mul,ENNReal.toReal_inv,ENNReal.toReal_natCast]

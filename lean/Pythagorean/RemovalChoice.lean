@@ -15,6 +15,7 @@ variable {Ω I : Type} [m : MeasurableSpace Ω] [Fintype I] {μ ν : Measure Ω}
     [IsFiniteMeasure μ] [IsFiniteMeasure ν] {B : Set Ω}
     {E : I → Set Ω} {W : I → MeasurableSpace Ω} {S : Set (Set Ω)} {K r : ℝ}
 
+omit [IsFiniteMeasure μ] in
 theorem positive_cell (hb : MeasurableSet B) (he : ∀ i, MeasurableSet (E i))
     {t : Finset (Set Ω)} (hc : ∀ w : Words t, MeasurableSet (cell w))
     (h : (∑ i, ∑ w : Words t, ν.real (lost μ (W i) r (cell w) (E i))) <
