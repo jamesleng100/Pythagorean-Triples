@@ -32,7 +32,14 @@ theorem grow_tail (j : Fin 5) : Grows (domain (I := Fin 5)) (fun w => w.2 j) :=
 
 theorem grow_linear (π : Fin 5 → ℤ) :
     Grows (domain (I := Fin 5)) (fun w => ∑ j, w.2 j * π j) :=
-  Grows.sum (f := fun j w => w.2 j * π j) (fun j => (grow_tail j).right_mul (π j))
+  by
+    refine ⟨∑ j, |π j|,fun N w hw => ?_⟩
+    rw [sum_mul]
+    apply (abs_sum_le_sum_abs _ _).trans
+    apply sum_le_sum
+    intro j _
+    rw [abs_mul,mul_comm]
+    exact mul_le_mul_of_nonneg_left (hw.2 j) (abs_nonneg _)
 
 theorem growth_split {X I : Type} [Fintype I] {S : ℕ → X → Prop} {f : X → Tuple (Bool ⊕ I)}
     (a b : X → ℤ) (c : I → X → ℤ) (ha : Grows S a) (hb : Grows S b)

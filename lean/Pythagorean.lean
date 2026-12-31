@@ -453,3 +453,9 @@ import Pythagorean.WidthBound
 import Pythagorean.FaceMatroid
 import Pythagorean.RankReversal
 import Pythagorean.SampleClosure
+import Pythagorean.FreezeSample
+import Pythagorean.FreeOutputs
+import Pythagorean.FreeGrid
+import Pythagorean.StackedSamples
+import Pythagorean.DegreeCompactness
+import Pythagorean.FlagTranslation

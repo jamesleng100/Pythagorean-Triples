@@ -25,11 +25,11 @@ theorem cube_estimate (R : Type) [Fintype R] (D N : ℕ) :
   unfold total
   push_cast
   rw [← mul_pow]
-  exact pow_le_pow_left₀ (by positivity) (by nlinarith [Nat.cast_nonneg (α := ℝ) D,
-    Nat.cast_nonneg (α := ℝ) N]) _
+  apply pow_le_pow_left₀ (by positivity)
+  nlinarith [Nat.cast_nonneg (α := ℝ) D, Nat.cast_nonneg (α := ℝ) N]
 
 theorem cube_nonempty (R : Type) [Fintype R] (D N : ℕ) : (cube R D N).Nonempty :=
-  ⟨0,mem_cube.mpr fun i => by simp⟩
+  ⟨0,mem_cube.mpr fun i => by simp only [Pi.zero_apply,abs_zero]; positivity⟩
 
 def Covers (C D L : ℕ) (ρ : Tuple R → Tuple J → Tuple I) :=
   ∀ N x, x ∈ cube I C N → ∃ r ∈ cube R D N, ∃ y ∈ cube J L N, ρ r y = x

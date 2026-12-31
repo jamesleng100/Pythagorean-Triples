@@ -54,7 +54,7 @@ theorem finite_determination (h : IsAlgebraic (Generated P S) (sampleMap P f)) :
   let b := fun j => if j < n then sampleMap Q (c j ∘ π) else 0
   apply (algebraic_iff_witness _ _).mpr
   refine ⟨n,i,b,hi,?_,?_,?_⟩
-  · rw [show b i = sampleMap Q (c i ∘ π) from if_pos hi,zero_at_sample]
+  · rw [show b i = sampleMap Q (c i ∘ π) from if_pos hi,ne_eq,zero_at_sample]
     intro hz
     obtain ⟨y,hy,hy'⟩ := (hπ.and hz).exists
     exact hy.1 hy'

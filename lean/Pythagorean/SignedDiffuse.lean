@@ -45,7 +45,6 @@ theorem absolute_limit (hd : Diffuse η) (C : ℕ) (b : ℕ → K) :
   dsimp only
   rw [show (m n:ℝ) = ((C:ℝ)+1)*(n+1) by unfold m; push_cast; rfl]
   field_simp
-  <;> ring
 
 theorem one_axis {I : Type} [Fintype I] [Unique I] {C : ℕ}
     {P : Ultrafilter (Sample I)} (hp : (P : Filter (Sample I)) ≤ typical I C)

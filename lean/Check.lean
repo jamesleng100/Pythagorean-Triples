@@ -1224,3 +1224,17 @@ run_cmd do
 #print axioms Pythagorean.Faces.determination_of_acl
 #print axioms Pythagorean.Faces.Determination.eval_acl
 #print axioms Pythagorean.Faces.Determination.pull
+#print axioms Pythagorean.Faces.Least.freeze_bound
+#print axioms Pythagorean.Faces.freeze_from_coordinates
+#print axioms Pythagorean.Faces.Least.free_outputs
+#print axioms Pythagorean.Faces.Presentation.output_over
+#print axioms Pythagorean.Faces.Least.reverse_outputs
+#print axioms Pythagorean.Faces.Least.free_grid
+#print axioms Pythagorean.Faces.stack_eventually
+#print axioms Pythagorean.Faces.CanFreeze.stack
+#print axioms Pythagorean.Faces.Bounded.of_sum
+#print axioms Pythagorean.Faces.bounded_on_stack
+#print axioms Pythagorean.Faces.uniform_degrees
+#print axioms Pythagorean.Faces.uniform_hull_degrees
+#print axioms Pythagorean.Faces.Flags.step
+#print axioms Pythagorean.Faces.Flags.all_nat
