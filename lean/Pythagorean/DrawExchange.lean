@@ -28,8 +28,10 @@ theorem restore (x y : s.Sample J N) :
   split <;> rfl
 
 def exchange : s.Sample J N × s.Sample J N ≃ s.Sample J N × s.Sample J N :=
-  Equiv.ofInvolution (fun z => (s.swapHigh z.1 z.2,s.swapHigh z.2 z.1))
-    (fun z => Prod.ext (s.restore _ _) (s.restore _ _))
+  ⟨fun z => (s.swapHigh z.1 z.2,s.swapHigh z.2 z.1),
+   fun z => (s.swapHigh z.1 z.2,s.swapHigh z.2 z.1),
+   fun z => Prod.ext (s.restore _ _) (s.restore _ _),
+   fun z => Prod.ext (s.restore _ _) (s.restore _ _)⟩
 
 variable (A : J → ℕ) (B : ℕ) (ho : ∀ j, B ≤ A j)
 
@@ -84,7 +86,7 @@ theorem exchange_bound {E : Set Param} (hd : Determines η E) (N : ℕ)
   exact sample_bound s.exchange (fun x => shape x ∈ E)
     (fun x => exceptional (outside η H) s.Y (shape x)) (fun x => η (legOne (shape x)))
     (fun y (j : H × H) => f (j.1.val * s.highProduct y.1.2 η) * j.2.val)
-    (exchange_list s A B ho η H f hf) ha
+    (exchange_list (N := N) s A B ho η H f hf) ha
 
 end Pythagorean.Sieve.Scales
 

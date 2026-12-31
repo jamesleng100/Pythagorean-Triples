@@ -321,3 +321,5 @@ import Pythagorean.IndependentSamples
 import Pythagorean.DrawExchange
 import Pythagorean.PrimeEscape
 import Pythagorean.EffectiveModule
+import Pythagorean.EffectiveGenuine
+import Pythagorean.OrdinaryCriterion

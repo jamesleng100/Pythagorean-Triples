@@ -844,3 +844,9 @@ run_cmd do
 #print axioms Pythagorean.Sieve.escape_prime_values
 #print axioms Pythagorean.Commuting.module_lift
 #print axioms Pythagorean.Commuting.effective_module
+#print axioms Pythagorean.Commuting.Genuine.nilpotent
+#print axioms Pythagorean.Commuting.Evidence.effective_data
+#print axioms Pythagorean.Commuting.Evidence.determines
+#print axioms Pythagorean.Commuting.full_equation
+#print axioms Pythagorean.Commuting.principal_of_ordinary
+#print axioms Pythagorean.partitionRegular_of_ordinary
