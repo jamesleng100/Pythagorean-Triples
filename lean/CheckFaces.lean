@@ -26,3 +26,16 @@ import Pythagorean.MovingSubgroups
 #print axioms Pythagorean.Faces.field_lines
 #print axioms Pythagorean.partitionRegular_of_faces
 
+
+#print Pythagorean.Cube.Structure
+#print Pythagorean.Cube.Kernel
+#print Pythagorean.Cube.moment
+#print axioms Pythagorean.Cube.Structure.integral_detect
+#print axioms Pythagorean.Signal.Data.pretends
+#print axioms Pythagorean.Signal.moving_cancel
+#print axioms Pythagorean.Signal.residue_means
+#print axioms Pythagorean.Cube.Structure.linear
+#print axioms Pythagorean.Cube.Structure.line_detection
+#print axioms Pythagorean.partitionRegular_of_cyclic_structure
+#check Pythagorean.partitionRegular_of_cyclic_structure
+

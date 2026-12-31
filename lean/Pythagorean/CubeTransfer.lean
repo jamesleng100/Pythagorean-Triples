@@ -22,11 +22,12 @@ theorem Axis.transfer (u : Axis a) (h : budget u.w s v * (N+1) < M)
     (χ : D →* Circle) (f : I → ℤ → ℂ) :
     ‖corr a s v N χ f‖ =
     ‖∑ x : Plane M, pad (u.extent N) M χ (project M u.w x) *
-      (u.fence N * liftForms M s v f) x‖ := by
+      (u.fence N x * liftForms M s v f x)‖ := by
   obtain ⟨_,hw,hn⟩ := budget_bounds h
   let G : Plane M → ℂ := fun x =>
-    pad (u.extent N) M χ (project M u.w x) * (u.fence N * liftForms M s v f) x
+    pad (u.extent N) M χ (project M u.w x) * (u.fence N x * liftForms M s v f x)
   have hs (x : Plane M) (hx : back x ∉ Gaussian.box N) : G x = 0 := by
+    dsimp only [G]
     by_contra hh
     exact hx (u.fence_support hn χ x
       (left_ne_zero_of_mul (right_ne_zero_of_mul hh)) (left_ne_zero_of_mul hh))
@@ -34,10 +35,11 @@ theorem Axis.transfer (u : Axis a) (h : budget u.w s v * (N+1) < M)
     rw [corr,box_sum (by omega : 2*N < M) G hs,mul_sum]
     refine sum_congr rfl fun z hz => ?_
     have hx : 2*u.extent N < M := by have := (u.extent_bounds N).2; omega
-    dsimp only [G,Pi.mul_apply]
+    dsimp only [G]
     rw [u.clip_eq χ hz,pad_clip hx,project_back u.w hw hz,
       u.fence_on (by omega : 2*N < M) hz,lift_values h f hz,one_mul,mul_assoc]
   rw [he,norm_mul,Circle.norm_coe,one_mul]
+  <;> rfl
 
 theorem plane_norm (g : Plane M → ℂ) :
     ‖cmean g‖ = ‖∑ x, g x‖ / (M:ℝ)^2 := by

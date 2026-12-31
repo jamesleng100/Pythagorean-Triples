@@ -2001,3 +2001,13 @@ run_cmd do
 #print axioms Pythagorean.Signal.Data.deviation_eq
 #print axioms Pythagorean.Signal.Data.discrepancy
 #print axioms Pythagorean.Signal.Data.pretends
+#print axioms Pythagorean.Signal.exists_unit_lift
+#print axioms Pythagorean.Signal.UnitLift.local_div
+#print axioms Pythagorean.Signal.UnitLift.untwist
+#print axioms Pythagorean.Signal.unitWave_bound
+#print axioms Pythagorean.Signal.unitWave_mul
+#print axioms Pythagorean.Signal.unitWave_sum
+#print axioms Pythagorean.Signal.twisted_cancel
+#print axioms Pythagorean.Signal.moving_cancel
+#print axioms Pythagorean.Signal.residue_means
+#print axioms Pythagorean.partitionRegular_of_cyclic_structure

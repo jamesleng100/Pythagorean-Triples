@@ -194,3 +194,6 @@ This log separates accepted theorems from attempts and unresolved steps.
 
 - **07:44–07:49.** [The full cyclic box identity and the signed-axis normalization compiled](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52925705361). Corrected rewriting under conditional expressions and the limit norm projection. Drafted a scalar proof using stability of the two-point Gram kernel under prime shifts. Its exact translation invariance would recover the character by a quotient of limiting means.
 
+
+- **07:49–07:52.** [Compiled the normalization of the one-dimensional test, prime-plane directions, grid masks, uniform prefixes, scalar Bessel inequality, and exact constancy for functions stable under prime logarithms](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52926282558). Corrected the projection of a scalar limit and made pointwise products explicit in the transfer. Drafted the expansion over the unit group for nonunit residues and the combined criterion.
+

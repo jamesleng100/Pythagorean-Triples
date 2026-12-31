@@ -726,3 +726,8 @@ import Pythagorean.SignalCharacter
 import Pythagorean.SignalWindow
 import Pythagorean.SignalSparse
 import Pythagorean.SignalTwist
+import Pythagorean.SignalUnits
+import Pythagorean.SignalResidue
+import Pythagorean.SignalMoving
+import Pythagorean.SignalProgression
+import Pythagorean.CubeCriterion

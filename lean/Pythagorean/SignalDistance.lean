@@ -23,7 +23,7 @@ variable {ι : Type} (d : Signal.Data ι) {s t : ℝ} (L : ℂ →L[ℝ] ℝ) (h
 
 theorem component_limit (t : ℝ) : Tendsto (fun i => mean (d.length t i)
     (fun n => L (d.v i n))) d.P (𝓝 (L (d.value t))) := by
-  simpa only [Function.comp_apply,sample,project_average] using
+  simpa only [Function.comp_def,sample,project_average] using
     (L.continuous.tendsto _).comp (d.converges t)
 
 include hl in
