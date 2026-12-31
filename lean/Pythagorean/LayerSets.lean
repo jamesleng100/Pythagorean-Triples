@@ -24,11 +24,14 @@ theorem gather_mono (h : ∀ᶠ m in (P : Filter M), S m ⊆ T m) :
   fun _ hx => mem_gather.mpr ((h.and (mem_gather.mp hx)).mono fun _ hh => hh.1 hh.2)
 
 theorem gather_field (h : ∀ m, S m ⊆ A m) : gather P S ⊆ field P A :=
-  fun _ hx => mem_field.mpr ((mem_gather.mp hx).mono h)
+  fun _ hx => mem_field.mpr ((mem_gather.mp hx).mono fun m hm => h m hm)
 
 theorem gather_empty (h : ∀ m, S m = ∅) : gather P S = ∅ := by
   ext x
-  simp [mem_gather,h]
+  refine iff_of_false (fun hx => ?_) (by simp)
+  obtain ⟨m,hm⟩ := (mem_gather.mp hx).exists
+  rw [h m] at hm
+  exact hm
 
 theorem gather_union (P : Ultrafilter M) (S T : ∀ m, Set (Values (Q m) K)) :
     gather P (fun m => S m ∪ T m) = gather P S ∪ gather P T := by

@@ -1457,3 +1457,10 @@ run_cmd do
 #print axioms Pythagorean.Faces.Layer.dilate_insert
 #print axioms Pythagorean.Faces.Layer.dilate_comm
 #print axioms Pythagorean.Faces.Layer.dilate_power
+#print axioms Pythagorean.Faces.Layer.ArrayLaw.accumulate
+#print axioms Pythagorean.Faces.Layer.ArrayLaw.simultaneous
+#print axioms Pythagorean.Faces.Layer.ArrayLaw.difference
+#print axioms Pythagorean.Faces.Layer.array_obstruction
+#print axioms Pythagorean.Faces.FreeValues.comp
+#print axioms Pythagorean.Faces.BasisDirections.live
+#print axioms Pythagorean.Faces.GridFree.minor_rank

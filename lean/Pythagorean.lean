@@ -540,3 +540,6 @@ import Pythagorean.ArrayIndices
 import Pythagorean.ArrayPlane
 import Pythagorean.ArrayTransfer
 import Pythagorean.ProductDilation
+import Pythagorean.GatherDilation
+import Pythagorean.ArrayObstruction
+import Pythagorean.DirectionGrid
