@@ -251,3 +251,8 @@ import Pythagorean.BlockValues
 import Pythagorean.Stripped
 import Pythagorean.WeightedComplex
 import Pythagorean.MiddleControl
+import Pythagorean.LocalChanges
+import Pythagorean.LocalRemoval
+import Pythagorean.Pretence
+import Pythagorean.GridAperiodic
+import Pythagorean.AngleBound

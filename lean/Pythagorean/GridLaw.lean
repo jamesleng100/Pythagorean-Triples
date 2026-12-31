@@ -64,6 +64,7 @@ theorem grid_bound : GridBound (mixture g) atTop := by
     apply le_of_eq
     field_simp
     push_cast
+    rfl
 
 theorem respects : RespectsTriangles (mixture g) atTop := (grid_bound g).respects
 
