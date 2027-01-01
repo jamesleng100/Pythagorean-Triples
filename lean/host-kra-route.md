@@ -8,7 +8,7 @@
 | One common smoothing kernel on a prime cycle for all prefixes | `prime_cycle`, [explicit multiplier version](Pythagorean/FHStructure.lean) |
 | The prescribed kernels from (3.8), including the canonical parameters | [theorem_3_3 and theorem_8_1](Pythagorean/FHSpecified.lean) |
 | Three parts with $Q,R$ fixed before the length | `theorem_2_1`, [fixed smoothing parameters](Pythagorean/FHFixed.lean) |
-| Error controlled simultaneously over all sufficiently large lengths | [maximal_law and maximal_plans](Pythagorean/FHMaximal.lean), [proof of the strengthening](fixed-parameters.md) |
+| Error controlled simultaneously over every prefix of every sufficiently large prime cycle | [maximal_law and maximal_plans](Pythagorean/FHMaximal.lean), [proof of the strengthening](fixed-parameters.md) |
 | Three parts with a separate choice for each prefix | `theorem_2_1_by_length`, [general measurable families](Pythagorean/FHStrong.lean) |
 | Unconditional $U^2$ cases | [structure_two](Pythagorean/FHStructure.lean) for prime cycles, `theorem_1_1_two` for all lengths and `theorem_2_1_two` for laws |
 | From $U^2$ to any fixed order for the same smoothing | [upgrade](Pythagorean/FHUpgrade.lean) |
@@ -118,7 +118,14 @@ $$
  \frac1{M_i}\sum_{n\le N_i/q} g_i(pn)\overline{g_i(qn)}\to0,
 $$
 
-then $M_i^{-1}\sum_{n\le N_i} f_i(n)g_i(n)\to0$. The proof weights by the number of prime divisors in a finite sample with large reciprocal mass. The [variance estimate](Pythagorean/FHDivisors.lean) bounds the cost of that replacement. The [coprime correction](Pythagorean/FHReplace.lean) costs at most $2/p^2$ per sampled prime, since the exceptional terms have $p^2$ dividing the original integer. After Cauchy–Schwarz, the [off-diagonal averages](Pythagorean/FHOff.lean) tend to zero, while the diagonal is at most the reciprocal mass.
+then $M_i^{-1}\sum_{n\le N_i} f_i(n)g_i(n)\to0$. The proof weights by the number of prime divisors in a finite sample with large reciprocal mass. For a finite prime sample $S$ of reciprocal mass $H$, the [finite variance estimate](Pythagorean/FHPrimeSample.lean) gives
+
+$$
+\sum_{n=1}^{M}\left(\sum_{p\in S}1_{p\mid n}-H\right)^2\le 2MH
+\quad\text{for } M\ge 2|S|.
+$$
+
+For the second moment, distinct primes give at most $M/(pq)$ multiples and equal primes at most $M/p$. The first moment is at least $MH-|S|$. Expanding the square gives the claim. This [bounds the cost](Pythagorean/FHDivisors.lean) of replacing the constant weight by the divisor count, even on a shorter prefix. The [coprime correction](Pythagorean/FHReplace.lean) costs at most $2/p^2$ per sampled prime, since the exceptional terms have $p^2$ dividing the original integer. After Cauchy–Schwarz, the [off-diagonal averages](Pythagorean/FHOff.lean) tend to zero, while the diagonal is at most the reciprocal mass.
 
 There are two applications.
 
@@ -160,9 +167,11 @@ Choose the next stage to make $u-g'$ as uniform as required by the current param
 
 ## Where this enters the Pythagorean proof
 
-[Cube.Structure](Pythagorean/CubeStructure.lean) asks only for a common slow convolution kernel for completely multiplicative phases, with a small $U^{d+1}$ remainder on prime cycles $N<M\le BN$. [FHConclusion](Pythagorean/FHConclusion.lean) specializes the two-part construction to these phases. It proves
+[Cube.Structure](Pythagorean/CubeStructure.lean) asks only for a common slow convolution kernel for completely multiplicative phases, with a small $U^{d+1}$ remainder on prime cycles $N<M\le BN$. [FHConclusion](Pythagorean/FHConclusion.lean) specializes the two-part construction to these phases. The implication can be inspected separately.
 
 ```lean
+import Pythagorean.FHConclusion
+
 #check Pythagorean.Cube.FH.fejer_of_inverse
 #check Pythagorean.Cube.FH.structure_of_inverse
 #check Pythagorean.partitionRegular_of_inverse
@@ -172,5 +181,12 @@ The final implication uses the [existing reduction](Pythagorean/CyclicOnly.lean)
 
 ## Checking the dependency
 
-From the Lean directory, run `lake build` and `lake env lean Check.lean`. The audit checks project axioms and theorem dependencies. The final printed statements expose the inverse hypothesis explicitly. The standard Lean axioms allowed by the audit do not discharge that hypothesis.
+For the structure theorem alone, [CheckFH.lean](CheckFH.lean) checks two formulations against the public interface. The first uses Mathlib's arithmetic functions. The second expands the structured estimates and uses the actual convolutions on the cycle. These checks only import the structure theorem. Run from the Lean directory with the pinned dependencies installed.
+
+```sh
+lake build Pythagorean.FrantzikinakisHost
+lake env lean CheckFH.lean
+```
+
+For the Pythagorean application and the project-wide audit, run `lake build` and `lake env lean Check.lean`. The audit checks project axioms and theorem dependencies. The final printed statements expose the inverse hypothesis explicitly. The standard Lean axioms allowed by the audit do not discharge that hypothesis.
 

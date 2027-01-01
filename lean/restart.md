@@ -14,14 +14,16 @@ Check [the latest workflow](https://github.com/jamesleng100/Pythagorean-Triples/
 
 ```sh
 lake exe cache get
-lake build Pythagorean.FrantzikinakisHost Pythagorean.HKFiniteIff
+lake build Pythagorean.FrantzikinakisHost
+lake env lean CheckFH.lean
+lake build Pythagorean.HKFiniteIff
 lake build Pythagorean.FHConclusion
 lake build
 lake env lean Check.lean
 lake env lean CheckFaces.lean
 ```
 
-The [workflow](../.github/workflows/lean.yml) runs all the specialized checks as well. After a failed build, `lake env python3 diagnose.py` collects secondary diagnostics from the unfinished files. Always verify corrections with a full build and dependency audit.
+The first three commands suffice for the standalone Frantzikinakis–Host statements. The [workflow](../.github/workflows/lean.yml) runs all the specialized checks as well. After a failed build, `lake env python3 diagnose.py` collects secondary diagnostics from the unfinished files. Always verify corrections with a full build and dependency audit.
 
 ## Paused work
 

@@ -67,7 +67,9 @@ theorem div_length (hN : N ≤ M) (hp : 0 < p) :
 theorem divisor_sum (N : ℕ) (hp : 0 < p) :
     ∑ n ∈ Icc 1 N, flag (p ∣ n) = ((N/p:ℕ):ℝ) := by
   have hi : Function.Injective (p * ·) := fun _ _ he => Nat.eq_of_mul_eq_mul_left hp he
-  unfold flag
+  have he (n : ℕ) : flag (p ∣ n) = if p ∣ n then (1:ℝ) else 0 := by
+    by_cases h : p ∣ n <;> simp [flag,h]
+  simp only [he]
   rw [← sum_filter,divisor_set _ hp,sum_const,card_image_of_injective _ hi]
   simp [Nat.card_Icc]
 

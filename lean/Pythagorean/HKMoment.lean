@@ -1,5 +1,4 @@
 import Pythagorean.HKInverse
-import Pythagorean.StrongAverage
 
 /-!
 # Moment inequalities and the bottom factor
@@ -58,7 +57,11 @@ theorem Null.prev (h : Null (d+1) f) : Null d f := by
 
 theorem null_iff : Null 0 f ↔ Silent f := by
   simp only [Null,Silent,moment]
-  refine ⟨fun h => Spectrum.tendsto_sq_norm_zero h,fun h => ?_⟩
+  constructor
+  · intro h
+    rw [tendsto_zero_iff_norm_tendsto_zero]
+    simpa only [Real.sqrt_zero,Real.sqrt_sq (norm_nonneg _)] using h.sqrt
+  intro h
   simpa only [norm_zero,zero_pow (by decide : (2:ℕ) ≠ 0)] using h.norm.pow 2
 
 theorem Null.mean (h : Null d f) : Silent f := by
