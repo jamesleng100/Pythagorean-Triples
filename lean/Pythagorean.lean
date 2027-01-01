@@ -1195,3 +1195,15 @@ import Pythagorean.LabelAdvance
 import Pythagorean.LabelShift
 import Pythagorean.LabelMatch
 import Pythagorean.LabelJoining
+import Pythagorean.LabelUnitary
+import Pythagorean.LabelOrbit
+import Pythagorean.LabelVectors
+import Pythagorean.LabelDiscrete
+import Pythagorean.FrameSelect
+import Pythagorean.FrameSource
+import Pythagorean.LabelWord
+import Pythagorean.LabelRelations
+import Pythagorean.LabelWordTime
+import Pythagorean.LabelMetric
+import Pythagorean.LabelRigid
+import Pythagorean.FrameRecord
