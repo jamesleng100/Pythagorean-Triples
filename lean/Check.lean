@@ -4009,3 +4009,12 @@ run_cmd do
 #print axioms Pythagorean.Cube.FH.Plan.band_index
 #print axioms Pythagorean.Cube.FH.Plan.spectrum_card
 #print axioms Pythagorean.Cube.FH.Plan.smooth_spectrum
+#print axioms Pythagorean.Cube.FH.Fixed.short_error
+#print axioms Pythagorean.Cube.FH.Fixed.all_prefixes
+#print axioms Pythagorean.Cube.FH.primes_after
+#print axioms Pythagorean.Cube.FH.divisor_sum
+#print axioms Pythagorean.Cube.FH.divisor_prod
+#print axioms Pythagorean.Cube.FH.divisor_mean_lower
+#print axioms Pythagorean.Cube.FH.divisor_second
+#print axioms Pythagorean.Cube.FH.divisor_variance
+#print axioms Pythagorean.Cube.FH.part_gram_identity

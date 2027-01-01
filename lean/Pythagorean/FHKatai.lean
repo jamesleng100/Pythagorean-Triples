@@ -11,16 +11,15 @@ namespace Pythagorean.Cube.FH
 open Filter Finset Sieve Concentration
 open scoped Topology ComplexConjugate
 
-open Faces.SieveBox
-
 theorem sample_primes {δ : ℝ} (hd : 0 < δ) :
     ∃ s : Finset ℕ, 1 < mass s ∧ 2 < δ^2*mass s ∧
       (∀ p ∈ s, Nat.Prime p ∧ 2/(p:ℝ) ≤ δ) := by
   obtain ⟨Y,hY⟩ := exists_nat_gt (2/δ)
-  by_contra h
-  refine non_sparse Y (Sparse.of_bound (M := max 1 (2/δ^2)) fun s hs =>
-    le_of_not_gt fun hm => h ⟨s,(max_lt_iff.mp hm).1,?_,?_⟩)
-  · exact (div_lt_iff₀' (by positivity : 0 < δ^2)).mp (max_lt_iff.mp hm).2
+  obtain ⟨j,hj⟩ := exists_nat_gt (2*max 1 (2/δ^2))
+  obtain ⟨s,hm,hs⟩ := primes_after Y j
+  have hl : max 1 (2/δ^2) < mass s := lt_of_lt_of_le (by linarith only [hj]) hm
+  refine ⟨s,(max_lt_iff.mp hl).1,(div_lt_iff₀' (by positivity : 0 < δ^2)).mp
+    (max_lt_iff.mp hl).2,?_⟩
   intro p hp
   obtain ⟨hpr,hyp⟩ := hs p hp
   have ht := hY.trans (Nat.cast_lt.mpr (show Y < p from hyp))
@@ -47,7 +46,7 @@ theorem katai {S : Scale} {N : ℕ → ℕ} {f g : ℕ → ℕ → ℂ}
   obtain ⟨s,hm,hc,hs⟩ := sample_primes hd
   have hp (p) (ha : p ∈ s) := (hs p ha).1
   have hm' : 0 < mass s := zero_lt_one.trans hm
-  have h₁ := S.grows.eventually (cost_bound hp hm')
+  have h₁ := S.grows.eventually (eventually_ge_atTop (2*s.card))
   have h₂ := h.energy hN (fun i => (hf i).bound) hg hp
   obtain ⟨i,hi,hi₁,hi₂⟩ := (he'.and (h₁.and h₂)).exists
   let u := part (S.M i) (N i) (fun n => f i n * g i n)
@@ -55,7 +54,7 @@ theorem katai {S : Scale} {N : ℕ → ℕ} {f g : ℕ → ℕ → ℂ}
   let w := part (S.M i) (S.M i) (fun n => f i n *
       ∑ p ∈ s, term (N i) (f i) (g i) p n)
   have hv : ‖(mass s:ℂ)*u-v‖ ≤ δ*mass s :=
-    small (divisor_error (S.prime i).pos (hN i) hp hi₁ ((hf i).bound.mul (hg i))) hd hm hc
+    small (divisor_error (S.prime i).pos (hN i) hp (divisor_variance hp hi₁) ((hf i).bound.mul (hg i))) hd hm hc
   have hw : ‖v-w‖ ≤ δ*mass s := prime_replacement (S.prime i).pos (hN i) hs (hf i) (hg i)
   have ht : ‖w‖ ≤ δ*mass s := small (hi₂.trans (by linarith)) hd hm hc
   have hu : ‖(mass s:ℂ)*u‖ ≤ 3 * (δ*mass s) := by

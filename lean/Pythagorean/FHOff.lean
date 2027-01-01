@@ -12,8 +12,6 @@ namespace Pythagorean.Cube.FH
 open Filter Finset Sieve Concentration
 open scoped Topology ComplexConjugate
 
-open Faces.SieveBox
-
 variable {S : Scale} {N : ℕ → ℕ} {f g : ℕ → ℕ → ℂ}
 
 def Separated (S : Scale) (N : ℕ → ℕ) (g : ℕ → ℕ → ℂ) : Prop :=

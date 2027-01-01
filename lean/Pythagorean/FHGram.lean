@@ -57,16 +57,7 @@ theorem gram_diagonal (hM : 0 < M) (hN : N ≤ M) (hp : 0 < p) (hf : Bounded f)
 theorem gram_energy (M N : ℕ) (f g : ℕ → ℂ) (s : Finset ℕ) :
     (∑ n ∈ Icc 1 M, ‖∑ p ∈ s, term N f g p n‖^2)/(M:ℝ) =
       ∑ p ∈ s, ∑ q ∈ s, (gram M N f g p q).re := by
-  let u (p n : ℕ) := term N f g p n
-  have he (n) : ‖∑ p ∈ s, u p n‖^2 =
-      ∑ p ∈ s, ∑ q ∈ s, (u p n * conj (u q n)).re := by
-    rw [← Gaussian.cross_self,Gaussian.cross,map_sum,sum_mul,Complex.re_sum]
-    simp only [mul_sum,Complex.re_sum]
-  change (∑ n ∈ Icc 1 M, ‖∑ p ∈ s, u p n‖^2)/(M:ℝ) = _
-  simp only [he,gram,part,← Complex.ofReal_natCast,Complex.div_ofReal_re,Complex.re_sum]
-  rw [sum_comm,sum_div]
-  refine sum_congr rfl fun p _ => ?_
-  rw [sum_comm,sum_div]
+  exact part_gram_identity s M (term N f g)
 
 theorem part_gram (hM : 0 < M) (N : ℕ) (hf : Bounded f) (g : ℕ → ℂ) (s : Finset ℕ) :
     ‖part M M (fun n => f n * ∑ p ∈ s, term N f g p n)‖^2 ≤

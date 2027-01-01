@@ -29,14 +29,7 @@ def inner (D : ℕ) (u v : ℕ → ℂ) := part D D (fun d => u d * conj (v d))
 theorem gram_sum (I : Finset ι) (D : ℕ) (u : ι → ℕ → ℂ) :
     (∑ d ∈ Icc 1 D, ‖∑ i ∈ I, u i d‖^2)/(D:ℝ) =
       ∑ i ∈ I, ∑ j ∈ I, (inner D (u i) (u j)).re := by
-  have he (d : ℕ) : ‖∑ i ∈ I, u i d‖^2 =
-      ∑ i ∈ I, ∑ j ∈ I, (u i d * conj (u j d)).re := by
-    rw [← Gaussian.cross_self,Gaussian.cross,map_sum,sum_mul,Complex.re_sum]
-    simp only [mul_sum,Complex.re_sum]
-  simp only [he,inner,part,← Complex.ofReal_natCast,Complex.div_ofReal_re,Complex.re_sum]
-  rw [sum_comm,sum_div]
-  refine sum_congr rfl fun i _ => ?_
-  rw [sum_comm,sum_div]
+  exact part_gram_identity I D u
 
 theorem gram_estimate (hD : 0 < D) (hf : Multiplicative f) {u : ι → ℕ → ℂ}
     (hu : ∀ i ∈ I, ∀ d : ℕ, ‖u i d‖ ≤ 2)

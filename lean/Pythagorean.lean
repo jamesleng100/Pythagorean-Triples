@@ -1368,3 +1368,5 @@ import Pythagorean.FHFixed
 import Pythagorean.FHSupremum
 import Pythagorean.FHMaximal
 import Pythagorean.FHSupport
+import Pythagorean.FHShortPrefix
+import Pythagorean.FHPrimeSample

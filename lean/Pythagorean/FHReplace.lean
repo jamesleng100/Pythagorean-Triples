@@ -11,8 +11,6 @@ namespace Pythagorean.Cube.FH
 open Filter Finset Sieve Concentration
 open scoped Topology ComplexConjugate
 
-open Faces.SieveBox
-
 variable {M N p : ℕ} {f g : ℕ → ℂ} {δ : ℝ}
 
 def Bounded (g : ℕ → ℂ) := ∀ n, 0 < n → ‖g n‖ ≤ 1
@@ -23,11 +21,6 @@ theorem Bounded.mul (hf : Bounded f) (hg : Bounded g) : Bounded (fun n => f n * 
   exact mul_le_one₀ (hf n hn) (norm_nonneg _) (hg n hn)
 
 theorem Multiplicative.bound (hf : Multiplicative f) : Bounded f := hf.disk
-
-theorem div_length (hN : N ≤ M) (hp : 0 < p) :
-    ((N/p:ℕ):ℝ) ≤ (M:ℝ)*(1/(p:ℝ)) := by
-  rw [← mul_div_assoc,mul_one,le_div_iff₀ (by positivity : (0:ℝ) < p)]
-  exact_mod_cast (Nat.div_mul_le_self N p).trans hN
 
 theorem multiplication_error (hM : 0 < M) (hN : N ≤ M)
     (hp : Nat.Prime p) (hδ : 2/(p:ℝ) ≤ δ) (hf : Multiplicative f) (hg : Bounded g) :
