@@ -49,8 +49,7 @@ theorem Structure.moving (h : Structure) (hL : Separate L) (r : Plane Q)
   have hs := h.product_limit hL r hn ht χ c hu
   have hm (j) : Tendsto (fun k => intervalMean (N k) (χ k j)) P (𝓝 (c j)) := by
     refine (hc j 0).congr' (Eventually.of_forall fun k => ?_)
-    rw [interval_mean]
-    simp only [PrimeScale.Data.length,planeData,Real.exp_zero,one_mul]
+    simp only [interval_mean,PrimeScale.Data.length,planeData,Real.exp_zero,one_mul]
   have hh := (tendsto_finsetProd univ (fun j _ => hm j)).const_sub (∏ j, c j)
   rw [sub_self] at hh
   have hz : Tendsto (fun k => ((∏ j, c j) - ∏ j, intervalMean (N k) (χ k j)) *
