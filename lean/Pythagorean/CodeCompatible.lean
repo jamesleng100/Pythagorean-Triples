@@ -20,12 +20,17 @@ variable {A : System} {P : Ultrafilter Five}
 
 open scoped InnerProductSpace InnerProduct
 
+theorem system_nonempty (A : System) : Nonempty A.X := by
+  have h : ∀ᵐ _ ∂A.μ, True := Eventually.of_forall fun _ => trivial
+  exact ⟨h.exists.choose⟩
+
 def Separated (μ : Measure A.X) (c e : Name) : Prop :=
   c = e ∨ form μ (raw c) (raw e) = 0
 
 theorem Separated.ball {μ : Measure A.X} [IsProbabilityMeasure μ] {c e : Name} {j : ℕ}
     (hs : Separated (A := A) μ c e) (hc : Valid μ c) (he : Valid μ e)
     (h₁ : Near μ j c) (h₂ : Near μ j e) : c = e := by
+  letI := system_nonempty A
   rcases hs with h|h
   · exact h
   rw [form_eq (vector_ae μ c) (vector_ae μ e)] at h
@@ -66,6 +71,7 @@ theorem compatible_meas (d a : Components.Order) :
 
 theorem compatible_of_meet {d a : Components.Order} {y z : Three A.X}
     (h : Meet A P a.i d.i y z) : F.Compatible d a y z := by
+  letI := system_nonempty A
   intro c e hc he
   obtain ⟨hc₁,hc₂⟩ := F.sound hc
   obtain ⟨he₁,he₂⟩ := F.sound he

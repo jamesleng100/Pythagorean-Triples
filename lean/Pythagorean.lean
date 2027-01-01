@@ -1140,3 +1140,9 @@ import Pythagorean.CodeCompatible
 import Pythagorean.CodeOccurs
 import Pythagorean.CodeCommon
 import Pythagorean.CodeList
+import Pythagorean.CodePosterior
+import Pythagorean.CodeDecision
+import Pythagorean.CodeVote
+import Pythagorean.CodeVary
+import Pythagorean.CodeTurn
+import Pythagorean.CodeTag

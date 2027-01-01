@@ -46,7 +46,7 @@ variable {σ : Measure (Three (Three X))} {r c : Position → Measure (Three X)}
   [∀ i, IsProbabilityMeasure (r i)] [∀ i, IsProbabilityMeasure (c i)]
   [∀ i k, IsProbabilityMeasure (b i k)]
 
-set_option maxHeartbeats 1600000 in
+set_option maxHeartbeats 800000 in
 theorem at_square (s : Crossing σ r c b) (a d : Components.Order)
     {F : ℕ → Tuple} {U V : ProbeIndex X → X → ℂ}
     (hF : ∀ t, Legal (r a.i) (b a.i) d t → ∃ n, F n = t)
@@ -54,25 +54,38 @@ theorem at_square (s : Crossing σ r c b) (a d : Components.Order)
     check (r a.i) (b a.i) d F U V := by
   have p := s.row_pairs a.i
   have q := s.col_pairs d.i
-  refine (scalar_iff (fun n => vector_ae (b a.i d.i) (F n).1) (hU p) (hV q) _).mpr ?_
-  refine (residual_test (active_filled p d) (active_filled q a)
-    (fresh_orthonormal p d F) (fun _ hn => fresh_active p d hn)).mp ?_
+  let J := fresh (r a.i) (b a.i) d F
+  let e := fun n => vector (b a.i d.i) (F n).1
+  have hr : Scalar (b a.i d.i) J (fun n => raw (F n).1) U V ↔
+      ScalarTest J e (generators p d) (generators q a) :=
+    scalar_iff (v := e) (u := generators p d) (w := generators q a)
+      (g := fun n => raw (F n).1) (f := U) (k := V)
+      (fun n => vector_ae (b a.i d.i) (F n).1) (hU p) (hV q) J
+  refine hr.mpr ?_
+  refine (residual_test (J := J) (e := e) (u := generators p d) (w := generators q a)
+    (active_filled p d) (active_filled q a)
+    (fresh_orthonormal p d F) (fun n hn => fresh_active p d (F := F) (n := n) hn)).mp ?_
   intro w hw hz
   exact orphan s a d hw fun _ _ _ e => fresh_orthogonal p hF hz e
 
 end Square
 
-set_option maxHeartbeats 1600000 in
+set_option maxHeartbeats 800000 in
 theorem total_of_scalar {π₀ : Measure (Three X)} [IsProbabilityMeasure π₀]
     {d : Position → Measure X} [∀ i, IsProbabilityMeasure (d i)] (p : Pairs π₀ d)
     (a : Components.Order) {F : ℕ → Tuple} {U : ProbeIndex X → X → ℂ}
     (hU : Reps π₀ d a U) (h : check π₀ d a F U U)
     {w : Space (d a.i)} (hw : w ∈ tested π₀ d a)
     (hz : ∀ f : X → Circle, ∀ e : Exact π₀ a f, ⟪circ (d a.i) e.meas,w⟫_ℂ = 0) : w = 0 := by
-  have ht := (scalar_iff (fun n => vector_ae (d a.i) (F n).1) (hU p) (hU p)
-    (fresh π₀ d a F)).mp h
-  exact scalar_total (active_filled p a) (fresh_orthonormal p a F)
-    (fun _ hn => fresh_active p a hn) ht hw fun n hn => hz _ hn.1.matched.exact_first
+  let J := fresh π₀ d a F
+  let e := fun n => vector (d a.i) (F n).1
+  have ht : ScalarTest J e (generators p a) (generators p a) :=
+    (scalar_iff (v := e) (u := generators p a) (w := generators p a)
+      (g := fun n => raw (F n).1) (f := U) (k := U)
+      (fun n => vector_ae (d a.i) (F n).1) (hU p) (hU p) J).mp h
+  exact scalar_total (J := J) (e := e) (u := generators p a) (active_filled p a)
+    (fresh_orthonormal p a F) (fun n hn => fresh_active p a (F := F) (n := n) hn)
+    ht hw fun n hn => hz _ hn.1.matched.exact_first
 
 end Pythagorean.Codes
 
