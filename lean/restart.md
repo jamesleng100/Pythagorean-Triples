@@ -14,7 +14,7 @@ Check [the latest workflow](https://github.com/jamesleng100/Pythagorean-Triples/
 
 ```sh
 lake exe cache get
-lake build Pythagorean.CyclicPrimeCriterion
+lake build Pythagorean.CyclicLocalCriterion
 lake build
 lake env lean Check.lean
 lake env lean CheckFaces.lean

@@ -54,7 +54,7 @@ theorem uniform_vectors (I : Type) [Fintype I] :
     split
     · exact (hB (Set.mem_range_self (j,i))).trans (le_max_left _ _)
     simpa only [Pi.zero_apply,abs_zero] using le_max_right B 0
-  simpa only [sum_apply,Pi.smul_apply,smul_eq_mul] using congrFun ha i
+  simpa only [Finset.sum_apply,Pi.smul_apply,smul_eq_mul] using congrFun ha i
 
 end Pythagorean.Deviations
 

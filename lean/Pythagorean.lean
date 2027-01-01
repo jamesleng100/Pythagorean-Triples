@@ -836,3 +836,10 @@ import Pythagorean.DefectDyadic
 import Pythagorean.DefectPattern
 import Pythagorean.DefectUniform
 import Pythagorean.DefectSplit
+import Pythagorean.BandGrowth
+import Pythagorean.BandSets
+import Pythagorean.BandSupport
+import Pythagorean.BandMajorant
+import Pythagorean.BandSpectrum
+import Pythagorean.BandDetection
+import Pythagorean.BandMass

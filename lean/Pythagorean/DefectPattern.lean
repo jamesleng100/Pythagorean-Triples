@@ -67,11 +67,11 @@ theorem in_span (d : I → ℝ) : d ∈ Submodule.span ℝ (solutions (relations
     funext i
     have ht := congrArg (fun x : V => (x:ℝ)) (b.sum_repr (a i))
     simp only [Submodule.coe_sum,Submodule.coe_smul,Rat.smul_def] at ht
-    rw [sum_apply]
+    rw [Finset.sum_apply]
     simp only [Pi.smul_apply,smul_eq_mul,v]
     refine ht.symm.trans (sum_congr rfl fun j _ => ?_)
     exact mul_comm _ _
-  nth_rw 1 [he]
+  refine Eq.mpr (congrArg (fun z => z ∈ Submodule.span ℝ (solutions (relations d))) he) ?_
   exact Submodule.sum_mem _ (fun j _ =>
     Submodule.smul_mem _ _ (rational_in_span (v j) (hs j)))
 
