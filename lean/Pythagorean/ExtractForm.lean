@@ -69,7 +69,7 @@ theorem form_average (J : Joining μ) {W : MeasurableSpace (Three X)} (hw : W �
   have hs : MeasurableSet S := J.thd.measurable hC
   have hi : Integrable (S.indicator F) J.law := (product_integrable J hf hg).indicator hs
   have he := integral_on hw (S := univ) MeasurableSet.univ hi.integrableOn
-  simp only [setIntegral_univ,integral_indicator hs] at he
+  simp only [Measure.restrict_univ,integral_indicator hs] at he
   exact he
 
 theorem disk_mem (hf : Disk m f) : MemLp f 2 μ :=

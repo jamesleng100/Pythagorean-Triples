@@ -69,7 +69,9 @@ theorem on_joining (hs : Cube.Structure) (hp : (P : Filter Five) ≤ five) (hc :
   filter_upwards [regular_fibre A hs hp,l.F.position_iff hs hp hc l.lists,
     (A.triple P).snd.quasiMeasurePreserving.ae (l.full hs hp hc)] with y hy ht hv g e
   obtain ⟨t,he,hu⟩ := legal_of_exact hy e
-  have hh : l.F.common (mid y) t.1 := ((ht middle t.1).mp ⟨he.1,he.matched.exact_first⟩).1
+  have hmid : middle.i.view y = mid y := rfl
+  have hh := ((ht middle t.1).mp ⟨he.1,he.matched.exact_first⟩).1
+  rw [hmid] at hh hu
   obtain ⟨i,hi,hv'⟩ := hv t.1 hh
   exact ⟨i,hi,by rw [hv']; exact hu.symm⟩
 
