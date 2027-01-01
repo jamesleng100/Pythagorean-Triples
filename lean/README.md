@@ -2,11 +2,11 @@
 
 **In progress.** The goal is [`Pythagorean.PartitionRegular`](Pythagorean/Basic.lean). The arbitrary-colour theorem has no unconditional proof in this directory yet. The associated manuscript is the [simplified finite-colour draft](../partition-simple.tex).
 
-The [complete build and dependency audit at f02e72b2](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52924095931) checked 4,536 theorem declarations, including generated lemmas. The most advanced combined implication at this checkpoint is [partitionRegular_of_fourier_profiles](Pythagorean/FourierProfileCriterion.lean). Its remaining hypotheses are printed by [CheckFaces.lean](CheckFaces.lean).
+The [complete build and dependency audit at 9e48ec4f](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53069530866) checked 4,939 theorem declarations, including generated lemmas. The most advanced combined implication at this checkpoint is [partitionRegular_of_cyclic_structure](Pythagorean/CubeCriterion.lean). Its hypotheses are printed by [CheckFaces.lean](CheckFaces.lean).
 
-## Pause checkpoint
+## Current work
 
-The branch includes newer work beyond the passing build above. **The latest sources are a work in progress.** Start with [the restart note](restart.md) and [the latest Lean workflow](https://github.com/jamesleng100/Pythagorean-Triples/actions/workflows/lean.yml?query=branch%3Alean-formalization).
+The [cyclic estimates](cyclic-route.md) include a comparison, conditional on cyclic structure, that is uniform over varying character tests on each fixed lattice residue class. The next target is the characteristic-zero part of §15. See [the restart note](restart.md) for the checked milestones and [the latest workflow](https://github.com/jamesleng100/Pythagorean-Triples/actions/workflows/lean.yml?query=branch%3Alean-formalization) for any changes since that checkpoint.
 
 ## How to read the project
 

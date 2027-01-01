@@ -46,8 +46,13 @@ jobs:
           path: lean/.lake/build
           key: ${{ steps.modules.outputs.cache-primary-key }}
       - name: Build the Lean library
+        id: library
         working-directory: lean
         run: lake build
+      - name: Collect secondary errors after a failed build
+        if: failure() && steps.library.outcome == 'failure'
+        working-directory: lean
+        run: lake env python3 diagnose.py
       - name: Check theorem dependencies and inspect conditional hypotheses
         working-directory: lean
         run: |

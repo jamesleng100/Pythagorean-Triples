@@ -8,7 +8,7 @@ noncomputable section
 
 namespace Pythagorean.Residues
 
-open Gaussian Principal Finset Cube Filter
+open Gaussian Principal Finset Pythagorean.Cube Filter
 open scoped Classical Topology
 
 variable {N Q : ℕ} {L : Eight → Lattice}

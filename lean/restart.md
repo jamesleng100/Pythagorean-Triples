@@ -1,28 +1,28 @@
 # Resuming the Lean formalization
 
-Paused on 31 December 2026 at the author's request. The target manuscript is [Partition regularity of Pythagorean triples via a weighted inverse theorem](../partition-simple.tex). The goal is the theorem for arbitrary finite colourings in [Basic.lean](Pythagorean/Basic.lean). **The unconditional theorem remains open in Lean.**
+The target is [Partition regularity of Pythagorean triples via a weighted inverse theorem](../partition-simple.tex). The conclusion for arbitrary finite colourings is [PartitionRegular](Pythagorean/Basic.lean). **Its unconditional proof remains open in Lean.**
 
-## Reproducible checkpoints
+## Last complete checkpoint
 
-- The last complete build and dependency audit confirmed before pausing was [f02e72b2](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52924095931). It checked 4,536 declarations including generated lemmas. [FourierProfileCriterion](Pythagorean/FourierProfileCriterion.lean) gives the combined conditional implication at that point.
-- [Run 52927902367](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52927902367) compiled the scalar twist implication in [SignalTwist](Pythagorean/SignalTwist.lean), the common eight-slot detection theorem in [CubeLines](Pythagorean/CubeLines.lean), and the conditional linear cancellation in [CubeCancellation](Pythagorean/CubeCancellation.lean). That build failed elsewhere. The next commit addressed errors in SignalPowers and SignalMoving.
-- The newer files, including [CubeCriterion](Pythagorean/CubeCriterion.lean) and [CubeMoving](Pythagorean/CubeMoving.lean), were awaiting validation when work stopped. See the [latest branch run](https://github.com/jamesleng100/Pythagorean-Triples/actions/workflows/lean.yml?query=branch%3Alean-formalization) for its result.
+[9e48ec4f](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53069530866) compiled and passed the dependency audit on 1 January 2027. The audit covered 4,939 imported theorem declarations, including generated lemmas. The checked combined implication is [partitionRegular_of_cyclic_structure](Pythagorean/CubeCriterion.lean).
 
-## Where to restart
+The proof of both linear estimates uses [Cube.Structure](Pythagorean/CubeStructure.lean), motivated by [Frantzikinakis and Host, Theorem 8.1](https://arxiv.org/pdf/1403.0945). The other mathematical hypotheses include the scalar profiles in characteristic zero and in positive characteristic, the additive estimate and the dynamical representation. The ordinary weights and a refining ultrafilter are parameters of the implication.
 
-1. Check the latest workflow log for the first failing module. With Lean and Mathlib v4.33.0, run the following from this directory.
+## What to run
+
+Check [the latest workflow](https://github.com/jamesleng100/Pythagorean-Triples/actions/workflows/lean.yml?query=branch%3Alean-formalization) for changes since the checkpoint. Use the pinned Lean and Mathlib v4.33.0, working from this directory.
 
 ```sh
 lake exe cache get
-lake build Pythagorean.CubeCriterion Pythagorean.CubeMoving
+lake build Pythagorean.CubeCriterion Pythagorean.CubeUniform Pythagorean.LocalMass
 lake build
 lake env lean Check.lean
 lake env lean CheckFaces.lean
 ```
 
-2. The main new implication is `partitionRegular_of_cyclic_structure`. The two linear estimates use the same hypothesis [Cube.Structure](Pythagorean/CubeStructure.lean) motivated by [Frantzikinakis and Host, Theorem 8.1](https://arxiv.org/pdf/1403.0945). This analytic input has no Lean proof here. The other inputs still include the scalar Fourier profiles in characteristic zero and positive characteristic, the additive estimate, and the dynamical representation. The ordinary weights and refining ultrafilter are explicit parameters. The [work log](work-log.md) distinguishes partial builds from complete audits.
-3. The moving-phase work goes from [SignalGram](Pythagorean/SignalGram.lean) and [SignalTwist](Pythagorean/SignalTwist.lean) through [SignalUniform](Pythagorean/SignalUniform.lean) to the replacement of one slot in [CubeReplace](Pythagorean/CubeReplace.lean). [CubePivot](Pythagorean/CubePivot.lean), [CubeTelescope](Pythagorean/CubeTelescope.lean) and [CubeMoving](Pythagorean/CubeMoving.lean) are the last new drafts. They target the comparison on each fixed plane residue class, weighted by its empirical mass. The statement permits empty classes.
-4. After validating that comparison, the next step in §15 is uniformity over varying character tests and the comparison of fixed local factors in [PrincipalSignals](Pythagorean/PrincipalSignals.lean). See [principal-route.md](principal-route.md) and [shift-lemma.md](shift-lemma.md) for earlier milestones.
+The [workflow](../.github/workflows/lean.yml) runs all the specialized checks as well. After a failed build, `lake env python3 diagnose.py` collects secondary diagnostics from the unfinished files. Always verify corrections with a full build and dependency audit.
 
-Do not infer a proof of a hypothesis from a passing dependency audit of an implication.
+## Next argument
+
+[CubeUniform](Pythagorean/CubeUniform.lean) gives the moving comparison uniformly over varying character tests. [LocalMass](Pythagorean/LocalMass.lean) compares the sizes of the lattice residue classes. The next target is `Principal.FourierProfile 1` under cyclic structure. The general plan is in [cyclic-route.md](cyclic-route.md), with the earlier principal-unit argument in [principal-route.md](principal-route.md). See [work-log.md](work-log.md) to distinguish individual modules checked in a partial run from complete audits.
 

@@ -9,7 +9,7 @@ noncomputable section
 
 namespace Pythagorean.Residues
 
-open Gaussian Principal Finset Cube
+open Gaussian Principal Finset Pythagorean.Cube
 open scoped Classical
 
 def strip (N : ℕ) (t : ℤ) : Side → Finset ℤ :=
@@ -52,7 +52,7 @@ theorem compare_points (hL : Separate L) (r s : Plane Q) (N : ℕ) :
       obtain ⟨hb,hr⟩ := mem_filter.mp hp
       refine mem_filter.mpr ⟨Classical.byContradiction fun h => hl (lost_mem hb h),?_⟩
       have hx : reduce Q (z+v) = reduce Q z + reduce Q v := by
-        simp [reduce,Prod.ext_iff]
+        simp [reduce]
       rw [hx,hr,show reduce Q v = s-r from reduce_back _,show r + (s-r) = s by abel]
     intro z hz w hw he
     exact add_right_cancel he
