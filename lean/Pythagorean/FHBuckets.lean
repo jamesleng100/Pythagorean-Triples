@@ -60,7 +60,7 @@ theorem bucket_limit (hd : 0 < D) (hl : D ≤ K) :
   simp_rw [bucket_identity]
   rcases hl.eq_or_lt with heq|h
   · subst K
-    have he (N : ℕ) : tail D N (D+1) = 0 := by simp [tail,flag,size,le_min_iff]
+    have he (N : ℕ) : tail D N (D+1) = 0 := by simp [tail,flag,size]
     simp only [he,sub_zero,allowance,if_true]
     simpa only [div_mul_cancel₀ _ (by positivity : (D:ℝ) ≠ 0)]
       using (tail_limit D hd le_rfl).mul_const (D:ℝ)

@@ -1352,3 +1352,8 @@ import Pythagorean.FHEnvelope
 import Pythagorean.FHRowGram
 import Pythagorean.FHShortRows
 import Pythagorean.FHCommonRows
+import Pythagorean.FHProgressions
+import Pythagorean.FHSummation
+import Pythagorean.FHResidueShift
+import Pythagorean.FHDilation
+import Pythagorean.FHPeriodicTest

@@ -18,7 +18,7 @@ namespace Sampling
 theorem enough {δ : ℝ} (he : 0 < δ) : ∃ j : ℕ, 0 < j ∧ 8 ≤ j * δ^2 := by
   obtain ⟨j,hj⟩ := exists_nat_gt (8/δ^2)
   rw [div_lt_iff₀ (by positivity : 0 < δ^2)] at hj
-  exact ⟨j,Nat.pos_of_ne_zero fun e => by simp [e] at hj,hj.le⟩
+  exact ⟨j,Nat.pos_of_ne_zero fun e => by norm_num [e] at hj,hj.le⟩
 
 /-- The tests may live on entirely different prefixes. After restriction to
 short dilates in a common length range they must be pairwise almost orthogonal. -/
@@ -51,7 +51,8 @@ theorem common {ι : Type} (I : Finset ι) {δ : ℝ} (he : 0 < δ)
     intro n hn'
     rw [norm_mul]
     exact (mul_le_of_le_one_left (norm_nonneg _) (hf.disk n hn')).trans (hv i hi n)
-  have h₃ (K) (hK : K ∈ S) :=
+  have h₃ (K) (hK : K ∈ S) :
+      ∑ i ∈ I, ‖sampled K (N i) (fun n => f n * v i n)‖ ≤ 5 * I.card * δ :=
     h' ⟨K,hK⟩ N hn v hv (hc K ((le_max_left _ _).trans (hk K hK).1)) f hf
   have ha := sum_le_sum h₂
   have hx := sum_le_sum h₃

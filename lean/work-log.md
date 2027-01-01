@@ -392,3 +392,6 @@ This log separates accepted theorems from attempts and unresolved steps.
 - **11:37–11:42 UTC.** [Lean checked](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53133035145) the periodic density calculation and the two counting identities, including the exact intersection formula. Fixed the cardinality conversion and simplified the variance proof. Drafted the comparison on a common short prefix, with separate maximizing cofactors for each test. Normalizing the increment by N/M makes the later estimate uniform over all ambient primes M ≥ N.
 
 
+- **11:42–11:47 UTC.** [Lean checked](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53133572424) the uniform lower bound 1/18, decay of the covariance, mean-square approximation by finite samples and the common bounds for the short prefix lengths. Corrected the divisor swap and finite Gram bound. Drafted the transfer of periodic tests under sampling and summation by parts. The moving Fourier estimate from the all-length theorem will also give the required cancellation for these tests.
+
+

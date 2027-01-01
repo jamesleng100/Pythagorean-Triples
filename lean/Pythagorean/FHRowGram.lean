@@ -99,8 +99,8 @@ theorem row_sum (hD : 0 < D) (hf : Multiplicative f) {u : ι → ℕ → ℂ}
     (hc : ∀ i ∈ I, ∀ j ∈ I, i ≠ j → ‖inner D (u i) (u j)‖ ≤ δ^2/2) :
     (∑ i ∈ I, ‖part D D (fun d => f d * u i d)‖) ≤ I.card * δ := by
   have h := gram_estimate hD hf hu (by positivity) hc
-  exact le_of_sq_le_sq (h.trans (by nlinarith only
-    [mul_le_mul_of_nonneg_left hl (Nat.cast_nonneg (α := ℝ) I.card)])) (by positivity)
+  refine le_of_sq_le_sq (h.trans ?_) (by positivity)
+  nlinarith only [mul_le_mul_of_nonneg_left hl (Nat.cast_nonneg (α := ℝ) I.card)]
 
 end Sampling
 

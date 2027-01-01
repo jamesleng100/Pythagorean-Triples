@@ -22,7 +22,7 @@ theorem by_divisor (K N : ℕ) (hd : 0 < d) (u : ℕ → ℂ) :
     (∑ n ∈ Icc 1 N, ((flag (d ∣ n)*clean K (n/d):ℝ):ℂ)*u n) =
       ∑ r ∈ Icc 1 (N/d), (clean K r:ℂ)*u (d*r) := by
   have hi : Function.Injective (d * ·) := fun _ _ h => Nat.eq_of_mul_eq_mul_left hd h
-  simp only [Complex.ofReal_mul,flag,apply_ite Complex.ofReal,Complex.ofReal_one,
+  simp only [flag,apply_ite Complex.ofReal,
     Complex.ofReal_zero,ite_mul,one_mul,zero_mul,← sum_filter,divisor_set N hd,
     sum_image hi.injOn,Nat.mul_div_cancel_left _ hd]
 
@@ -47,7 +47,8 @@ theorem by_cofactor (K N : ℕ) (u : ℕ → ℂ) :
     _ = _ := by
       rw [sum_comm]
       refine sum_congr rfl fun r hr => ?_
-      rw [← sum_filter,mul_sum]
+      rw [← sum_filter]
+      simp only [mul_sum]
       congr 1
       ext d
       simp only [mem_filter,mem_Icc,size,le_min_iff,Nat.le_div_iff_mul_le (mem_Icc.mp hr).1,
