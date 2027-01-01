@@ -24,7 +24,7 @@ def value : Param → ℕ := match f with
   | .quad h => h.value
 
 def zero {d : ℕ} (t : Pair d) : Prop := match f with
-  | .first => cross t
+  | .first => productRoot t
   | .quad h => h.zero t
 
 theorem value_pos (a : Param) : 0 < f.value a := by
