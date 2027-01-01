@@ -97,7 +97,7 @@ theorem Expansion.line [IsProbabilityMeasure μ] (h : FixedSquare μ F)
   obtain ⟨x,hx,h₁,h₂⟩ := (h'.injective.and (hy.and hi)).exists
   obtain ⟨z,hz⟩ := proportional hx hw h₁ h₂
   refine ⟨z,?_,hz⟩
-  have hh := congrArg norm hz
+  have hh : ‖((F y)†) u‖ = ‖z • w‖ := congrArg norm hz
   rw [norm_smul,hq,show ‖w‖ = t from he] at hh
   exact mul_right_cancel₀ ht.ne' (by rw [one_mul,← hh])
 
