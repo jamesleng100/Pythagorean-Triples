@@ -227,3 +227,5 @@ This log separates accepted theorems from attempts and unresolved steps.
 
 - **02:09–02:16 UTC.** [49ddbc70 passed the complete build and dependency audit](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53074267609), covering 5,304 declarations. [PrimeWaveDichotomy](Pythagorean/PrimeWaveDichotomy.lean) treats active and inactive primes separately. [ProfileTable](Pythagorean/ProfileTable.lean) shows why a smallness cost at an active prime is paid once. [ProfileAssemble](Pythagorean/ProfileAssemble.lean) and [ProfileBases](Pythagorean/ProfileBases.lean) check the two-period comparison and bounded list. Drafted the counting lemmas for dispersion. The combined partition theorem is still conditional.
 
+- **02:17–02:21 UTC.** [c1b5d11a passed the complete audit](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53074712247) for 5,337 declarations. The uniform bound on the fibres of paired exponent differences is checked in [SpreadFinal](Pythagorean/SpreadFinal.lean). It uses at most two hits per label along a translate sequence. The next build combines this estimate with the character estimates and the two-period comparison.
+

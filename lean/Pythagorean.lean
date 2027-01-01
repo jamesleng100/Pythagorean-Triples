@@ -830,3 +830,5 @@ import Pythagorean.SpreadCross
 import Pythagorean.SpreadVandermonde
 import Pythagorean.SpreadFibres
 import Pythagorean.SpreadFinal
+import Pythagorean.ProfilePrime
+import Pythagorean.CyclicLocalCriterion

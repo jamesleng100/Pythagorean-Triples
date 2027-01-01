@@ -44,3 +44,9 @@ import Pythagorean.MovingSubgroups
 #print axioms Pythagorean.partitionRegular_of_prime_profiles
 #check Pythagorean.partitionRegular_of_prime_profiles
 
+
+#print axioms Pythagorean.Spacing.spread_clocks
+#print axioms Pythagorean.Cube.Structure.prime_profile
+#print axioms Pythagorean.partitionRegular_of_structure_and_representation
+#check Pythagorean.partitionRegular_of_structure_and_representation
+

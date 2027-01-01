@@ -2324,3 +2324,7 @@ run_cmd do
 #print axioms Pythagorean.Spacing.disperse
 #print axioms Pythagorean.Spacing.index_mass
 #print axioms Pythagorean.Spacing.spread_clocks
+#print axioms Pythagorean.Profiles.accuracy
+#print axioms Pythagorean.Profiles.threshold
+#print axioms Pythagorean.Cube.Structure.prime_profile
+#print axioms Pythagorean.partitionRegular_of_structure_and_representation
