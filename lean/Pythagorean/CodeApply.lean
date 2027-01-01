@@ -25,7 +25,8 @@ theorem Meet.check {a : Components.Order} {y z : Three A.X}
     (h : Meet A P a.i a.i y z) {F : ℕ → Tuple}
     (hF : ∀ t, Legal (fibre A P y) (states A y) a t → ∃ n, F n = t) :
     Codes.check (fibre A P y) (states A y) a F (tests (fibre A P) a y) (tests (fibre A P) a z) := by
-  have hr := at_field (fibre A P) a y (states A y)
+  have hr : Reps (fibre A P y) (states A y) a (tests (fibre A P) a y) :=
+    at_field (fibre A P) a y (states A y)
   obtain ⟨t,σ,hσ,hs,h₁,h₂,rfl⟩ := h
   letI : IsProbabilityMeasure σ := hσ
   rw [h₁,h₂,on_row] at hr hF ⊢

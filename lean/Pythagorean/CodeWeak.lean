@@ -46,6 +46,7 @@ variable {σ : Measure (Three (Three X))} {r c : Position → Measure (Three X)}
   [∀ i, IsProbabilityMeasure (r i)] [∀ i, IsProbabilityMeasure (c i)]
   [∀ i k, IsProbabilityMeasure (b i k)]
 
+set_option maxHeartbeats 1600000 in
 theorem at_square (s : Crossing σ r c b) (a d : Components.Order)
     {F : ℕ → Tuple} {U V : ProbeIndex X → X → ℂ}
     (hF : ∀ t, Legal (r a.i) (b a.i) d t → ∃ n, F n = t)
@@ -61,6 +62,7 @@ theorem at_square (s : Crossing σ r c b) (a d : Components.Order)
 
 end Square
 
+set_option maxHeartbeats 1600000 in
 theorem total_of_scalar {π₀ : Measure (Three X)} [IsProbabilityMeasure π₀]
     {d : Position → Measure X} [∀ i, IsProbabilityMeasure (d i)] (p : Pairs π₀ d)
     (a : Components.Order) {F : ℕ → Tuple} {U : ProbeIndex X → X → ℂ}

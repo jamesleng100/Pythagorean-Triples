@@ -1135,3 +1135,8 @@ import Pythagorean.CodeCheck
 import Pythagorean.CodeSelf
 import Pythagorean.CodeApply
 import Pythagorean.CodeSpan
+import Pythagorean.CodeCatalogue
+import Pythagorean.CodeCompatible
+import Pythagorean.CodeOccurs
+import Pythagorean.CodeCommon
+import Pythagorean.CodeList

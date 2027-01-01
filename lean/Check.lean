@@ -3190,3 +3190,16 @@ run_cmd do
 #print axioms Pythagorean.Codes.diagonal_checks
 #print axioms Pythagorean.Codes.active_spanned
 #print axioms Pythagorean.Codes.exact_annihilator
+#print axioms Pythagorean.Codes.catalogue_exists
+#print axioms Pythagorean.Codes.Catalogue.available_iff
+#print axioms Pythagorean.Codes.Catalogue.available_meas
+#print axioms Pythagorean.Codes.Catalogue.compatible_meas
+#print axioms Pythagorean.Codes.Catalogue.pair_compatible
+#print axioms Pythagorean.Codes.Catalogue.occurs_meas
+#print axioms Pythagorean.Codes.Catalogue.common_meas
+#print axioms Pythagorean.Codes.Catalogue.same_state
+#print axioms Pythagorean.Codes.Catalogue.common_valid
+#print axioms Pythagorean.Codes.Catalogue.common_separated
+#print axioms Pythagorean.Codes.Catalogue.available_occurs
+#print axioms Pythagorean.Codes.Catalogue.list_common
+#print axioms Pythagorean.Codes.Catalogue.all_listed

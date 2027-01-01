@@ -22,6 +22,7 @@ open Components ProbabilityTheory
 
 variable [Nonempty X] {Y : Type} [MeasurableSpace Y] {ρ : Measure Y} [IsProbabilityMeasure ρ]
 
+set_option maxHeartbeats 1200000 in
 theorem check_meas {ν : Y → Measure (Three X)} [∀ y, IsProbabilityMeasure (ν y)]
     {d : Y → Position → Measure X} [∀ y i, IsProbabilityMeasure (d y i)]
     (hν : Measurable ν) (hd : ∀ i, Measurable (fun y => d y i)) (a : Components.Order)
@@ -33,7 +34,7 @@ theorem check_meas {ν : Y → Measure (Three X)} [∀ y, IsProbabilityMeasure (
   letI : Countable (Sample X) := (samples_countable X).to_subtype
   exact scalar_meas (μ := fun y => d y a.i) (hd a.i)
     (J := fun y => fresh (ν y) (d y) a (fun n => F n y)) (fresh_meas hν hd a hF)
-    (v := fun y n => raw (F n y).1) (u := U) (w := V) (fun n => raw_meas (hF n).fst) hU hV
+    (v := fun y n => raw (F n y).1) (u := U) (w := V) (fun n => raw_meas (X := X) (hF n).fst) hU hV
 
 variable (K : Kernel Y (Three X)) [IsMarkovKernel K]
   {d : Y → Position → Measure X} [∀ y i, IsProbabilityMeasure (d y i)]
