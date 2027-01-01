@@ -65,7 +65,7 @@ theorem image_consecutive (ha : a.1 ≠ 0) (hp : ∀ x ∈ s, 0 < dot a (x,t))
     valAt,Int.toNat_of_nonneg h₃.le] at hc
   obtain ⟨y,hy,he'⟩ := reach _ _ _ _ _ hc
   unfold valAt at h₁ h₂
-  refine mem_image.mpr ⟨y,hs _ _ _ hx hz (line_reflect ha ?_ ?_) he',?_⟩
+  refine mem_image.mpr ⟨y,hs _ _ _ hx hz (line_reflect (t := t) ha ?_ ?_) he',?_⟩
   · omega
   · omega
   rw [valAt,hy,Int.toNat_natCast]

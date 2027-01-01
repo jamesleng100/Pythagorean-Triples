@@ -75,8 +75,7 @@ theorem gap_diff (hn : Tendsto N F atTop) (R : ι → Rect) (hL : Separate L)
   have hh := (Complex.continuous_ofReal.tendsto _).comp (h₁.sub hu)
   rw [sub_zero,Complex.ofReal_zero] at hh
   refine hh.congr' (Eventually.of_forall fun k => ?_)
-  rw [gap_one,gap_one]
-  simp only [Function.comp_apply]
+  simp only [Function.comp_apply,gap_one]
   push_cast
   ring
 
@@ -86,7 +85,8 @@ theorem gap_zero [NeZero Q] (hn : Tendsto N F atTop) (R : ι → Rect) (hL : Sep
   have ht := tendsto_finsetSum univ (fun s : Plane Q => fun _ => gap_diff hn R hL r s)
   simp only [sum_const_zero,sum_sub_distrib,sum_gap,sum_const,card_univ,nsmul_eq_mul,sub_zero] at ht
   have hh := ht.div_const (Fintype.card (Plane Q):ℂ)
-  simpa only [zero_div,mul_div_cancel_left₀ _ (Nat.cast_ne_zero.mpr Fintype.card_ne_zero)] using hh
+  have hc : (Fintype.card (Plane Q):ℂ) ≠ 0 := Nat.cast_ne_zero.mpr Fintype.card_ne_zero
+  simpa only [zero_div,mul_div_cancel_left₀ _ hc] using hh
 
 end Rect
 

@@ -86,7 +86,7 @@ theorem restricted_bound {L : Eight → Lattice} {i : Eight} (ha : (L i).1 ≠ 0
     intro x y z hx hz hm he
     exact ⟨hA _ _ _ hx.1 hz.1 hm he,fun j hj =>
       (hu j hj).line (L j) t x y z (hx.2 _ hj) (hz.2 _ hj) hm he⟩
-  let g := fun t x => if P t x then error N χ c (dot (L i) (x,t)) else 0
+  let g := fun t x => @ite ℂ (P t x) (Classical.propDecidable _) (error N χ c (dot (L i) (x,t))) 0
   have he : restricted L N i u (error N χ c) (fun b => indicator (A b)) =
       ∑ t ∈ s, indicator (A true) t * ∑ x ∈ s, g t x := by
     rw [restricted,Cube.region,sum_filter,Gaussian.box,sum_product,sum_comm]

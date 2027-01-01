@@ -83,7 +83,7 @@ theorem Mode.rectangle (h : Mode P A L f) (hs : Structure) (hL : Separate L) (ho
   filter_upwards [Metric.tendsto_nhds.mp hh ε hε] with k hk
   have he' (z) : (f k z:ℂ) = (b k:ℂ) * phaseProduct L (χ k) z := by
     rw [he,Circle.coe_mul]
-    exact congrArg ((b k:ℂ) * ·) (map_prod Circle.coeHom _ _)
+    exact congrArg ((b k:ℂ) * ·) (map_prod Circle.coeHom (fun i => χ k i (inputs L z i)) univ)
   have hv : imbalance L (N k) (R k) (fun z => (f k z:ℂ)) =
       (b k:ℂ) * imbalance L (N k) (R k) (phaseProduct L (χ k)) := by
     simp only [imbalance,he',← mul_sum]
