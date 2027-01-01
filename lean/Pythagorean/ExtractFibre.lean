@@ -43,12 +43,11 @@ theorem test_zero {f g : X → ℂ} (hf : MemLp f 2 (b .first))
     simpa only [adjoint_adjoint] using hw
   let S : Events X := ⟨C,hC⟩
   have hz : ⟪v,(expansion h middle.outside).block S w⟫_ℂ = 0 := by
-    rw [(expansion h middle.outside).mean]
+    refine ((expansion h middle.outside).mean S v w).trans ?_
     apply integral_eq_zero_of_ae
     filter_upwards [ae_restrict_of_ae he] with x hx
-    rw [hx,inner_zero_right]
-    rfl
-  change ⟪v,block (h.marginal .first) (h.marginal .second) ((view_meas .third) hC) w⟫_ℂ = 0 at hz
+    erw [hx,inner_zero_right]
+  change ⟪v,Cross.block (h.marginal .first) (h.marginal .second) ((view_meas .third) hC) w⟫_ℂ = 0 at hz
   rw [block_inner] at hz
   refine Eq.trans ?_ hz
   apply integral_congr_ae
@@ -66,13 +65,13 @@ theorem match_zero {f g r : X → Circle} (hm : Match ν Components.Order.natura
   have he : ∀ᵐ y ∂ν, (g (mid y))⁻¹ = f (left y) * (r (right y) / c) := by
     filter_upwards [hc] with y hy
     change f (left y) * g (mid y) * r (right y) = c at hy
-    rw [← hy,← mul_div_assoc,eq_div_iff_mul_eq,mul_comm (f (left y)) (g (mid y)),
+    rw [← hy,← mul_div_assoc,eq_comm,div_eq_iff_eq_mul,mul_comm (f (left y)) (g (mid y)),
       ← mul_assoc,← mul_assoc,inv_mul_cancel,one_mul]
   let S : Events X := ⟨C,hC⟩
   have hz := relation_block h Components.Order.natural hf hg.inv (hr.div_const c) he w S
-  rw [hw,zero_mul] at hz
+  erw [hw,zero_mul] at hz
   change ⟪circ (b .second) hg.inv,
-    block (h.marginal .second) (h.marginal .first) ((view_meas .third) hC) w⟫_ℂ = 0 at hz
+    Cross.block (h.marginal .second) (h.marginal .first) ((view_meas .third) hC) w⟫_ℂ = 0 at hz
   rw [block_inner] at hz
   refine Eq.trans ?_ hz
   apply integral_congr_ae

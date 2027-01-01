@@ -331,3 +331,5 @@ This log separates accepted theorems from attempts and unresolved steps.
 
 - **09:18–09:23 UTC.** [Full build and audit at 4610a5cd](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53118315099) passed on 8,194 theorem declarations including generated lemmas. This checks the entire two-member transport theorem, including simultaneous retention, zero conditional means and both measurable phase laws. Started the [joining selection](projection-route.md) with masked phases and conditional coefficients. The first selection uses the orthogonal complement of a closed span and tests the discarded part of each section separately.
 
+- **09:23–09:27 UTC.** [First extraction checks](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53118854251) exposed notation conflicts, a partial definition that needed unfolding, and a rewrite through coordinate projections. Corrected these. Drafted the selection and transfer lemmas, survival on the joining, the centring test and the catalogue of paired covering families.
+

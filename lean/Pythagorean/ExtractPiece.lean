@@ -60,7 +60,8 @@ def coef (w : Space μ) (x : X) := ∫ y, s.integrand w y ∂conditional μ hu x
 theorem coef_meas (w : Space μ) : Measurable[U,inferInstance] (s.coef w) := by
   have hm : Measurable (s.integrand w) :=
     (disk_circle s.meas).star.meas.mul (Lp.stronglyMeasurable w).measurable
-  simp only [coef,Components.value]
+  unfold coef
+  simp only [Components.value]
   exact hm.stronglyMeasurable.integral_condExpKernel.measurable
 
 theorem inner_zero {w : Space μ} (h : ∀ᵐ x ∂μ, x ∈ s.S → s.coef w x = 0) :

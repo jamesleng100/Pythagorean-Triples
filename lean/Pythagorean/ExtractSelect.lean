@@ -27,7 +27,7 @@ abbrev span := hull (sections s)
 def Orth (w : Space μ) : Prop := ∀ i E hE, ⟪((s i).cut E hE).vec,w⟫_ℂ = 0
 
 theorem orth_iff {w : Space μ} : Orth s w ↔ w ∈ (span s)ᗮ := by
-  rw [span,normal_iff]
+  rw [span,Codes.normal_iff]
   exact ⟨fun h j => h _ _ _,fun h i E hE => h (i,⟨E,hE⟩)⟩
 
 theorem local_zero [StandardBorelSpace X] [Countable I] {s : I → Piece μ hu}

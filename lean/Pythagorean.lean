@@ -1246,3 +1246,9 @@ import Pythagorean.ExtractRetain
 import Pythagorean.ExtractInside
 import Pythagorean.ExtractSample
 import Pythagorean.ExtractFibre
+import Pythagorean.ExtractForm
+import Pythagorean.ExtractSurvival
+import Pythagorean.ExtractCenter
+import Pythagorean.ExtractSignal
+import Pythagorean.ExtractCover
+import Pythagorean.ExtractLibrary
