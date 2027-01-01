@@ -864,3 +864,16 @@ import Pythagorean.BandTogether
 import Pythagorean.BandAnnulus
 import Pythagorean.BandInterior
 import Pythagorean.BandNormalize
+import Pythagorean.BandLines
+import Pythagorean.AnnulusCriterion
+import Pythagorean.DriftLift
+import Pythagorean.DriftThin
+import Pythagorean.DriftProjection
+import Pythagorean.DriftClass
+import Pythagorean.DriftRegular
+import Pythagorean.DriftChain
+import Pythagorean.DriftImage
+import Pythagorean.DriftInterval
+import Pythagorean.DriftSlice
+import Pythagorean.DriftPivot
+import Pythagorean.DriftRect

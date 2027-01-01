@@ -1,5 +1,4 @@
-import Pythagorean.FourierProfileCriterion
-import Pythagorean.MovingSubgroups
+import Pythagorean
 
 #check Pythagorean.partitionRegular_of_faces
 #check Pythagorean.partitionRegular_of_grid_shifts
@@ -49,4 +48,9 @@ import Pythagorean.MovingSubgroups
 #print axioms Pythagorean.Cube.Structure.prime_profile
 #print axioms Pythagorean.partitionRegular_of_structure_and_representation
 #check Pythagorean.partitionRegular_of_structure_and_representation
+
+
+
+#print Pythagorean.Bands.OneScale
+#check Pythagorean.partitionRegular_of_structure_annulus_representation
 

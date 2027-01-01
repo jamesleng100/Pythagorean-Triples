@@ -252,3 +252,6 @@ This log separates accepted theorems from attempts and unresolved steps.
 
 - **02:59–03:02 UTC.** [Lean accepted the selection of seven heavy inputs](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53079131246), including the repeated averaging that fixes each input to a short interval. Replaced a failed rewrite in the width comparison by the explicit three differences. Drafted a compatible frequency map and the interval geometry of the single-scale estimate.
 
+
+- **03:02–03:06 UTC.** [ba07a5a9 passed the full build and dependency audit](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53079509662), covering 5,557 declarations. [BandAnnulus](Pythagorean/BandAnnulus.lean) extracts a comparable range of scales under cyclic structure. [BandInterior](Pythagorean/BandInterior.lean) and [BandNormalize](Pythagorean/BandNormalize.lean) check the slope bounds away from the eight thin strips and the normalization of the annulus. The complete arbitrary-colour theorem remains conditional. Drafted [drift-route.md](drift-route.md) and the next lemmas on logarithmic powers and residue means.
+

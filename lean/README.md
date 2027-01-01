@@ -2,11 +2,11 @@
 
 **In progress.** The goal is [`Pythagorean.PartitionRegular`](Pythagorean/Basic.lean). The arbitrary-colour theorem has no unconditional proof in this directory yet. The associated manuscript is the [simplified finite-colour draft](../partition-simple.tex).
 
-The [complete build and dependency audit at 349e3045](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53075227650) checked 5,344 theorem declarations, including generated lemmas. The most advanced combined implication at this checkpoint is [partitionRegular_of_structure_and_representation](Pythagorean/CyclicLocalCriterion.lean). Its hypotheses are printed by [CheckFaces.lean](CheckFaces.lean).
+The [complete build and dependency audit at ba07a5a9](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53079509662) checked 5,557 theorem declarations, including generated lemmas. The most advanced combined implication at this checkpoint is [partitionRegular_of_structure_and_representation](Pythagorean/CyclicLocalCriterion.lean). Its hypotheses are printed by [CheckFaces.lean](CheckFaces.lean).
 
 ## Current work
 
-Cyclic structure implies the local Fourier profiles in [characteristic zero](Pythagorean/LocalRational.lean) and [every positive characteristic](Pythagorean/ProfilePrime.lean). The remaining mathematical inputs to the combined implication are cyclic structure, [the additive estimate on eight lines](Pythagorean/LineCriterion.lean) and [the dynamical representation](Pythagorean/LabelExtension.lean). The next target is the additive estimate in §13. See [the restart note](restart.md) for the checked milestones and [the latest workflow](https://github.com/jamesleng100/Pythagorean-Triples/actions/workflows/lean.yml?query=branch%3Alean-formalization) for any changes since that checkpoint.
+Cyclic structure implies the two local Fourier profiles. Under the same hypothesis, [annulus extraction](Pythagorean/BandAnnulus.lean) now controls the passage from a single scale to all scales. The [additive argument](additive-route.md) explains why one scale is still needed. The other main tasks are proving [cyclic structure](Pythagorean/CubeStructure.lean) and establishing [the dynamical representation](Pythagorean/LabelExtension.lean). See [the restart note](restart.md) for the checked milestones and [the latest workflow](https://github.com/jamesleng100/Pythagorean-Triples/actions/workflows/lean.yml?query=branch%3Alean-formalization) for any changes since that checkpoint.
 
 ## How to read the project
 
@@ -188,7 +188,20 @@ The combined theorem `partitionRegular_of_principal` still needs cancellation on
 
 [ProfileCriterion](Pythagorean/ProfileCriterion.lean) replaces both diffuse principal-unit assumptions with [one-dimensional detection](Pythagorean/PrincipalCuts.lean) and the existence of [local profiles](Pythagorean/PrincipalProfile.lean) in the two characteristics. It still assumes cancellation on linear forms, the additive estimate and the dynamical representation. See [the principal-unit guide](principal-route.md) for the two estimates used in §15 and the quantitative comparison of laws.
 
-[FourierProfileCriterion](Pythagorean/FourierProfileCriterion.lean) reduces the local profiles to [scalar estimates](Pythagorean/PrincipalSignals.lean) for homomorphisms with fixed prime data modulo a sparse set. The argument includes the [torsion bound](Pythagorean/PrincipalLocalProfile.lean) for the finite group of local shifts. The scalar estimates remain hypotheses.
+[FourierProfileCriterion](Pythagorean/FourierProfileCriterion.lean) reduces the local profiles to [scalar estimates](Pythagorean/PrincipalSignals.lean) for homomorphisms with fixed prime data modulo a sparse set. The argument includes the [torsion bound](Pythagorean/PrincipalLocalProfile.lean) for the finite group of local shifts. The subsequent [cyclic argument](cyclic-route.md) proves those scalar estimates from cyclic structure, including the local profiles in [characteristic zero](Pythagorean/LocalRational.lean) and [every positive characteristic](Pythagorean/ProfilePrime.lean).
+
+## The additive estimate
+
+The [additive argument](additive-route.md) tracks §13. The [single-scale problem](Pythagorean/BandNormalize.lean) asks for a uniform bound when the size of the three row differences lies between one and a fixed constant.
+
+| Step | Source |
+| --- | --- |
+| Splitting maps with finite defect | [DefectPattern](Pythagorean/DefectPattern.lean), [DefectSplit](Pythagorean/DefectSplit.lean) |
+| Overlap majorant and character average | [BandMajorant](Pythagorean/BandMajorant.lean), [BandSpectrum](Pythagorean/BandSpectrum.lean) |
+| Leaving one arbitrary bounded input | [CubePeel](Pythagorean/CubePeel.lean), [CubeRemain](Pythagorean/CubeRemain.lean) |
+| Excluding light values on a narrow band | [BandFibres](Pythagorean/BandFibres.lean), [BandRare](Pythagorean/BandRare.lean) |
+| Selecting two radii and seven old heavy inputs | [BandScales](Pythagorean/BandScales.lean), [BandSelect](Pythagorean/BandSelect.lean), [BandPin](Pythagorean/BandPin.lean) |
+| Comparison and extraction of a single annulus | [BandContrast](Pythagorean/BandContrast.lean), [BandAnnulus](Pythagorean/BandAnnulus.lean) |
 
 ## Checking the source
 
@@ -204,6 +217,7 @@ lake env lean Check.lean
 To check the square-factor reduction alone, run `lake build Pythagorean.Inverse` followed by `lake env lean CheckSquare.lean` from the Lean directory. To see the representation inputs and their dependency checks, run `lake build Pythagorean.LabelExtension Pythagorean.Stabilizer` and `lake env lean CheckModes.lean`.
 
 [Check.lean](Check.lean) checks the dependencies of the project theorems and prints selected axiom lists. The permitted foundations are `propext`, `Classical.choice` and `Quot.sound`. GitHub runs the checks on the [formalization branch](https://github.com/jamesleng100/Pythagorean-Triples/actions/workflows/lean.yml?query=branch%3Alean-formalization). See the [work log](work-log.md) for checked milestones.
+
 
 
 
