@@ -12,7 +12,7 @@ namespace Pythagorean.Components
 open MeasureTheory ProbabilityTheory MeasurableSpace Filter Set
 open scoped ProbabilityTheory
 
-variable {X Y : Type} [m : MeasurableSpace X] [n : MeasurableSpace Y]
+variable {X Y : Type} {U : MeasurableSpace X} [m : MeasurableSpace X] [n : MeasurableSpace Y]
   {μ : Measure X}
 
 section Finite
@@ -44,9 +44,9 @@ theorem real_mixture (K : Kernel X Y) [IsMarkovKernel K] {A : Set Y} (ha : Measu
 
 end Finite
 
-variable [IsProbabilityMeasure μ] [StandardBorelSpace X] {U : MeasurableSpace X} (hu : U ≤ m)
+variable [IsProbabilityMeasure μ] [StandardBorelSpace X] (hu : U ≤ m)
 
-def base (μ : Measure X) (hu : U ≤ m) : Copy.Base μ μ id U :=
+def base (μ : Measure X) (hu : U ≤ m) : Copy.Base (m := m) (n := m) μ μ id U :=
   ⟨hu,MeasurePreserving.id μ⟩
 
 abbrev conditional (μ : Measure X) [IsProbabilityMeasure μ] (hu : U ≤ m) :=

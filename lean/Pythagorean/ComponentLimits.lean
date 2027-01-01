@@ -25,7 +25,7 @@ theorem bounded_average {f : X → ℝ} (hm : Measurable f) (hb : ∀ x, |f x| �
     |∫ x, f x ∂μ| ≤ 1 := by
   rw [← Real.norm_eq_abs]
   refine (norm_integral_le_integral_norm _).trans ((integral_mono (bounded_int hm hb).norm
-    (integrable_const _) ?_).trans_eq ?_)
+    (integrable_const (1:ℝ)) ?_).trans_eq ?_)
   · exact fun x => (Real.norm_eq_abs _).le.trans (hb x)
   rw [integral_const,probReal_univ,one_smul]
 

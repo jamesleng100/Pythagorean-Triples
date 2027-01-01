@@ -22,9 +22,9 @@ theorem ZeroLine.integral {φ : Y → Circle} (hz : ZeroLine μ U φ) (hu : U �
   have hr := ((hw.mono hu).re.mul hp.re).integrable (μ := μ)
   have hi := ((hw.mono hu).im.mul hp.im).integrable (μ := μ)
   have h₁ : (∫ y, (w y).re * (φ y:ℂ).re ∂μ) = 0 :=
-    (hz false).annihilates hu hp.re.integrable hw.re.meas hr
+    (hz false).annihilates hu hp.re.integrable (Disk.re (m := U) hw).meas hr
   have h₂ : (∫ y, (w y).im * (φ y:ℂ).im ∂μ) = 0 :=
-    (hz true).annihilates hu hp.im.integrable hw.im.meas hi
+    (hz true).annihilates hu hp.im.integrable (Disk.im (m := U) hw).meas hi
   simp only [Complex.mul_re]
   rw [integral_sub hr hi,h₁,h₂,sub_zero]
 
@@ -38,7 +38,7 @@ theorem support (hu : U ≤ m) (hz : ∀ x, x ≠ 0 → ZeroLine μ U (F x))
     (hn : ∀ q, ∀ᵐ y ∂μ, Near σ γ L q (h q y))
     {x z t : A} {p : Param} (hp : p ∉ relation σ γ R L x z t)
     {w : Y → ℂ} (hw : Disk U w) :
-    (∫ y, (w y * (graphWord T F x z t p y:ℂ)).re ∂μ) = 0 := by
+    (∫ y, (w y * (graphWord (G := Circle) T F x z t p y:ℂ)).re ∂μ) = 0 := by
   obtain ⟨hd,c,hc,he⟩ := l.graph x z t p
   let d := graphLabel R h x z t p
   have hn' : ∀ᵐ y ∂μ, d y ≠ 0 := by

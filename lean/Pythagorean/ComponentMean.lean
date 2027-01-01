@@ -36,7 +36,7 @@ theorem first_apply (T : Action μ) {v : Lp ℝ 2 μ} (hv : ⇑v =ᵐ[μ] f) (w 
     filter_upwards [Lp.coeFn_smul (w.mass p).toReal (T.koopman.T (legOne p) v),
       T.koopman_apply (legOne p) v,(T.preserves (legOne p)).quasiMeasurePreserving.ae hv]
       with x h₁ h₂ h₃
-    simp only [g,h₁,Pi.smul_apply,h₂,h₃,smul_eq_mul]
+    simp only [g,h₁,Pi.smul_apply,h₂,Function.comp_apply,h₃,smul_eq_mul]
   change ⇑(∑ p ∈ w.shapes, g p) =ᵐ[μ] _
   filter_upwards [Lp.coeFn_fun_finsetSum w.shapes g,ae_all_iff.mpr he] with x hx hy
   rw [hx]
@@ -59,7 +59,7 @@ theorem fixed_bound (T : Action μ) {A : Set X}
   have hi (p) : Integrable (g p) μ := (T.preserves _).integrable_comp_of_integrable hf
   have he (p) : (∫ x in A, g p x ∂μ) = ∫ x in A, f x ∂μ := by
     rw [← setIntegral_congr_set (ha (legOne p))]
-    exact (T.preserves _).setIntegral_preimage_emb (T.embedding _) _
+    exact (T.preserves (legOne p)).setIntegral_preimage_emb (T.embedding _) f A
   have hh : (∫ x in A, firstAverage T.T f w x ∂μ) = ∫ x in A, f x ∂μ := by
     refine (w.integral_mean (fun p => (hi p).integrableOn)).trans ?_
     simp only [he,Weights.mean_const]

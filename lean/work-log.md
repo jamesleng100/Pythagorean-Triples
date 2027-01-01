@@ -288,3 +288,6 @@ This log separates accepted theorems from attempts and unresolved steps.
 
 - **05:47–05:49 UTC.** The core build and cache completed. [The subsequent build](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53094376561) reported elaboration errors in the sating construction, weak testing and phase pair calculation. Added a finite-exponent instance for separability, used direct induction on the generating sets for uniqueness of the path law, and clarified the scalar integrals.
 
+
+- **05:49–05:55 UTC.** [Lean compiled](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53096754885) the complete [sating reduction](Pythagorean/SatingCriterion.lean), [phase escape](Pythagorean/LineEscape.lean), [weak testing](Pythagorean/WeakTesting.lean), the [complex test approximation](Pythagorean/LineApproximation.lean) and [localization by Fatou](Pythagorean/ComponentFatou.lean). The full build stopped on other files. Specified the ambient measurable space for kernels and the circle group for graph products. Drafted [the row projection laws](Pythagorean/CrossFields.lean) and [pair marginals of the conditional square](Pythagorean/CrossRows.lean).
+

@@ -1033,3 +1033,9 @@ import Pythagorean.ComponentErgodic
 import Pythagorean.ComponentLaw
 import Pythagorean.ComponentRefine
 import Pythagorean.ComponentJoining
+import Pythagorean.SatingKernel
+import Pythagorean.CrossFields
+import Pythagorean.CrossIndependence
+import Pythagorean.CrossProduct
+import Pythagorean.CrossRows
+import Pythagorean.ComponentRecover

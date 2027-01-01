@@ -47,7 +47,7 @@ theorem invariant_le (hs : Cube.Structure) {ι : Type} {w : Family ι}
       filter_upwards [invariant_ae hs ha (w.r p)] with x hx
       change (x ∈ T.T (w.r p) ⁻¹' A) = (x ∈ A) at hx
       simp [mem_symmDiff,hx]
-    have hz : μ ((T.T (w.r p) ⁻¹' A) ∆ A) = 0 := by simpa only [ae_iff,not_not] using he
+    have hz : μ ((T.T (w.r p) ⁻¹' A) ∆ A) = 0 := measure_eq_zero_iff_ae_notMem.mpr he
     rw [Measure.real,hz,ENNReal.toReal_zero]
   change (w.u i).mean (fun p => μ.real ((T.T (w.r p) ⁻¹' A) ∆ A)) < ε
   simpa only [h₀,Weights.mean_const] using hε
@@ -73,7 +73,7 @@ theorem preserving (hs : Cube.Structure) (T : Action μ) :
       intro E hE _
       rw [setIntegral_condExp (invariants_le T) ((T.preserves q).integrable_comp_of_integrable hg) hE,
         ← setIntegral_congr_set (invariant_ae hs hE q)]
-      exact (T.preserves q).setIntegral_preimage_emb (T.embedding q) _
+      exact (T.preserves q).setIntegral_preimage_emb (T.embedding q) (ind B) E
     have hid : ind (T.T q ⁻¹' B) = ind B ∘ T.T q := by
       funext x
       by_cases hx : T.T q x ∈ B <;> simp [ind,hx]

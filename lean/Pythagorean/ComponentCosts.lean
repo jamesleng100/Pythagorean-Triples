@@ -29,7 +29,7 @@ theorem cap_le (T : Action μ) (hu : U ≤ m) (b : Test μ) (he : ⇑b.v =ᵐ[μ
     filter_upwards [z.times_apply v.v,b.act_apply T (legTwo p),b.act_apply T (legTwo q),
       (T.preserves (legTwo p)).quasiMeasurePreserving.ae he,
       (T.preserves (legTwo q)).quasiMeasurePreserving.ae he] with x hx hp hq hp' hq'
-    simp only [hx,v,z,hp,hq,hp',hq',edge]
+    simp only [hx,v,z,hp,hq,Function.comp_apply,hp',hq',edge]
   have hm (r) := (T.preserves r).measurable
   have hi : Integrable (edge T.T f p q) μ :=
     bounded_int (edge_meas hm hf p q) (edge_bound hb T.T p q)

@@ -29,7 +29,7 @@ def tests (μ : Measure Y) (U : MeasurableSpace Y) (F : A → Y → Circle) :
 theorem test_inner {v b : Lp ℂ 2 μ} {w w' : Y → ℂ} {x z t : A} {p : Param}
     (hv : ⇑v =ᵐ[μ] fun y => conj (w' y * (F t y:ℂ)))
     (hb : ⇑b =ᵐ[μ] fun y => w y * product T F x z p y) :
-    ⟪v,b⟫_ℝ = ∫ y, ((w y * w' y) * (graphWord T F x z t p y:ℂ)).re ∂μ := by
+    ⟪v,b⟫_ℝ = ∫ y, ((w y * w' y) * (graphWord (G := Circle) T F x z t p y:ℂ)).re ∂μ := by
   rw [L2.inner_def]
   apply integral_congr_ae
   filter_upwards [hv,hb] with y h₁ h₂

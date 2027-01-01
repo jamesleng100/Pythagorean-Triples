@@ -18,7 +18,7 @@ def samples (X : Type) [MeasurableSpace X] [CountablyGenerated X] : Set (Set X) 
 
 theorem samples_countable (X : Type) [MeasurableSpace X] [CountablyGenerated X] :
     (samples X).Countable :=
-  countable_generateSetAlgebra (countable_countableGeneratingSet X)
+  countable_generateSetAlgebra countable_countableGeneratingSet
 
 theorem samples_algebra (X : Type) [MeasurableSpace X] [CountablyGenerated X] :
     IsSetAlgebra (samples X) :=

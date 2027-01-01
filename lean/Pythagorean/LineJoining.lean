@@ -35,8 +35,9 @@ theorem ConvergesOnBoxes.slot {c : Three X → ℂ} (ht : ConvergesOnBoxes u P J
   intro A B C ha hb hd
   let E := A ×ˢ (B ×ˢ C)
   have hE : MeasurableSet E := ha.prod (hb.prod hd)
-  have he (L : Joining μ) : (∫ t in E, f (j.view t) * c t ∂L.law) =
+  have he (L : Joining μ) : (∫ t in A ×ˢ (B ×ˢ C), f (j.view t) * c t ∂L.law) =
       ∫ t, f (j.view t) * E.indicator c t ∂L.law := by
+    change (∫ t in E, f (j.view t) * c t ∂L.law) = _
     rw [← integral_indicator hE]
     exact integral_congr_ae (Eventually.of_forall fun t => by
       by_cases h : t ∈ E <;> simp [h])

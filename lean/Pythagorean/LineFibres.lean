@@ -41,8 +41,9 @@ theorem cut_test (hu : U ≤ m) {x z : A} {p : Param} {w : Y → ℂ} (hw : Disk
   let d (y : Y) := c y * (l.prod 0 0 y)⁻¹
   let u := E.indicator fun y => conj (w y * (d y:ℂ))
   have hu' : Disk U u := by
+    have hd : Measurable[U,circleSpace] d := hc.mul (l.prod_meas 0 0).inv
     letI : MeasurableSpace Y := U
-    exact (hw.mul (disk_circle (hc.mul (l.prod_meas 0 0).inv))).star.cut he
+    exact (hw.mul (disk_circle hd)).star.cut he
   obtain ⟨v,hv,_⟩ := (((hu'.mono hu).mul (disk_circle (l.entry (-i)))).star).rep (μ := μ)
   refine ⟨v,⟨-i,u,hu',hv⟩,?_⟩
   filter_upwards [hb,hv,ha,zero_base l] with y h₁ h₂ h₃ h₄
@@ -52,11 +53,14 @@ theorem cut_test (hu : U ≤ m) {x z : A} {p : Param} {w : Y → ℂ} (hw : Disk
       change graphLabel R h x z 0 p y = i at hy
       simp only [graphLabel,add_zero] at hy
       rw [graphLabel,hy,add_neg_cancel]
-    have hd : d y = graphWord T F x z (-i) p y := by rw [h₃,hsum,h₄]; rfl
+    have hd : d y = graphWord T F x z (-i) p y := by rw [h₃,hsum,h₄]
     rw [h₂,indicator_of_mem hy,h₁]
-    simp only [u,indicator_of_mem hy,map_mul,starRingEnd_self_apply,hd,graphWord,
-      ← Circle.coe_inv_eq_conj,← Circle.coe_mul,mul_assoc]
-    simp [product,Circle.coe_mul,mul_assoc]
+    have hmul : d y * (F (-i) y)⁻¹ =
+        F x (T.T (legOne p) y) * F z (T.T (legTwo p) y) := by
+      rw [hd,graphWord,mul_inv_cancel_right]
+    unfold u
+    rw [indicator_of_mem hy,map_mul,starRingEnd_self_apply,mul_assoc,← Circle.coe_inv_eq_conj,
+      ← Circle.coe_mul,hmul,Circle.coe_mul,product]
   simp [h₂,u,indicator_of_notMem hy]
 
 include l in
