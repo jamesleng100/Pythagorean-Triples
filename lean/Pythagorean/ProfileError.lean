@@ -18,7 +18,8 @@ variable {N : ℕ} {τ : ℝ} {E : Finset ℕ} {G : Type} [CommGroup G]
 
 theorem interval_exception (hn : 0 < N) (he : (E.card:ℝ) ≤ τ*(2*N)) :
     avg (fun n : Interval N => flag (n.val ∈ E)) ≤ τ := by
-  let A := univ.filter (fun n : Interval N => n.val ∈ E)
+  let ker (P : Interval N → Prop) := univ.filter P
+  let A := ker (fun n : Interval N => n.val ∈ E)
   have hc : A.card ≤ E.card := by
     refine card_le_card_of_injOn (fun n : Interval N => n.val) ?_
       (Subtype.val_injective.injOn)
