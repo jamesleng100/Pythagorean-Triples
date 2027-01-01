@@ -300,3 +300,6 @@ This log separates accepted theorems from attempts and unresolved steps.
 
 - **07:58–08:04 UTC.** [12385906 compiled through CodeEvents](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53110074879). This verifies [countability](Pythagorean/CodeClassify.lean), [one event for all slots](Pythagorean/CodeMembership.lean), positivity and separation modulo null sets. Two rewrites in later modules failed, one under a lambda and one with a real-valued measure. Drafted [time transport of types](Pythagorean/CodeEquivariant.lean) and [the counting lift of a measurable enumeration](Pythagorean/CountingLift.lean).
 
+
+- **08:04–08:09 UTC.** [11f3a4b7 compiled the classification on actual weighted fibres and its equivariance under time](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53110616246). The counting modules still needed edits to the name of a sum, a measurable-event hypothesis for pushing an almost-everywhere statement through a map, and the sigma algebras of the state kernels. Drafted the three counting marginals and the [pair bound](Pythagorean/CountingBound.lean).
+

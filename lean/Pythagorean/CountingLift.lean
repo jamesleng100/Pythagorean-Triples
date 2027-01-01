@@ -55,26 +55,26 @@ theorem graph_meas (n : ℕ) : Measurable (b.graph n) := measurable_id.prodMk (b
 def lift (μ : Measure X) : Measure (X × I) :=
   Measure.sum fun n => (μ.restrict (b.domain n)).map (b.graph n)
 
-def over (f : X × I → ℝ≥0∞) (x : X) : ℝ≥0∞ :=
+def fibreSum (f : X × I → ℝ≥0∞) (x : X) : ℝ≥0∞ :=
   ∑' n, (b.domain n).indicator (fun y => f (b.graph n y)) x
 
-theorem over_meas {f : X × I → ℝ≥0∞} (hf : Measurable f) : Measurable (b.over f) :=
+theorem over_meas {f : X × I → ℝ≥0∞} (hf : Measurable f) : Measurable (b.fibreSum f) :=
   Measurable.ennreal_tsum fun n => (hf.comp (b.graph_meas n)).indicator (b.domain_meas n)
 
 variable {μ : Measure X}
 
 theorem lintegral_lift {f : X × I → ℝ≥0∞} (hf : Measurable f) :
-    (∫⁻ p, f p ∂b.lift μ) = ∫⁻ x, b.over f x ∂μ := by
-  rw [lift,lintegral_sum_measure,over,lintegral_tsum (fun n =>
+    (∫⁻ p, f p ∂b.lift μ) = ∫⁻ x, b.fibreSum f x ∂μ := by
+  rw [lift,lintegral_sum_measure,fibreSum,lintegral_tsum (fun n =>
     ((hf.comp (b.graph_meas n)).indicator (b.domain_meas n)).aemeasurable)]
   refine tsum_congr fun n => ?_
   rw [lintegral_map hf (b.graph_meas n),lintegral_indicator (b.domain_meas n)]
 
-theorem ae_lift {p : X × I → Prop} (h : ∀ᵐ x ∂μ, ∀ i, b.keep x i → p (x,i)) :
+theorem ae_lift {p : X × I → Prop} (hm : MeasurableSet {w | p w}) (h : ∀ᵐ x ∂μ, ∀ i, b.keep x i → p (x,i)) :
     ∀ᵐ w ∂b.lift μ, p w := by
   rw [lift,Measure.ae_sum_iff]
   intro n
-  refine ae_map_of_ae (b.graph_meas n).aemeasurable ?_
+  refine (ae_map_iff (b.graph_meas n).aemeasurable hm).mpr ?_
   filter_upwards [ae_restrict_of_ae h,ae_restrict_mem (b.domain_meas n)] with x hx hn
   exact hx _ hn.1
 

@@ -28,15 +28,15 @@ theorem probability_meas {κ : Y → Measure Z} [∀ y, IsProbabilityMeasure (κ
   simpa only [he] using (h S hS).ennreal_ofReal
 
 theorem state_base (A : System) : Measurable[A.U,inferInstance] (fun x => state A x) :=
-  probability_meas (fun _ h => mass_meas A.closed.1 h)
+  probability_meas (n := A.U) (κ := state A) (fun _ h => mass_meas A.closed.1 h)
 
 theorem draw_base (A : System) (P : Ultrafilter Five) (i : Position) :
     Measurable[A.U,inferInstance] (fun x => drawLaw A P i x) :=
-  probability_meas (fun _ h => slot_mass A.closed.1 (A.triple P).law i h)
+  probability_meas (n := A.U) (κ := drawLaw A P i) (fun _ h => slot_mass A.closed.1 (A.triple P).law i h)
 
 theorem fibre_base (A : System) (P : Ultrafilter Five) :
     Measurable[A.Q P,inferInstance] (fun y => fibre A P y) :=
-  probability_meas (fun _ h => mass_meas (A.Q_le P) h)
+  probability_meas (n := A.Q P) (κ := fibre A P) (fun _ h => mass_meas (A.Q_le P) h)
 
 namespace Catalogue
 variable (F : Catalogue A P)

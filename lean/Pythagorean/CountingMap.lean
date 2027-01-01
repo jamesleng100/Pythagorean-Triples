@@ -22,7 +22,7 @@ def readAt (b : Enumeration X I) (x : X) (n : b.fresh x) :
     {i // b.keep x i} := ⟨b.read n x,n.property.1⟩
 
 theorem over_eq {x : X} (hx : b.Full x) (f : X × I → ℝ≥0∞) :
-    b.over f x = ∑' i : {i // b.keep x i}, f (x,i.val) := by
+    b.fibreSum f x = ∑' i : {i // b.keep x i}, f (x,i.val) := by
   have hb : Function.Bijective (b.readAt x) := by
     constructor
     · intro n m h
@@ -32,7 +32,7 @@ theorem over_eq {x : X} (hx : b.Full x) (f : X × I → ℝ≥0∞) :
     exact ⟨⟨n,hn⟩,Subtype.ext he⟩
   let e := Equiv.ofBijective (b.readAt x) hb
   rw [← e.tsum_eq (fun i => f (x,i.val))]
-  change b.over f x = ∑' n : b.fresh x, f (b.graph n x)
+  change b.fibreSum f x = ∑' n : b.fresh x, f (b.graph n x)
   rw [tsum_subtype (b.fresh x) (fun n => f (b.graph n x))]
   apply tsum_congr
   intro n

@@ -1163,3 +1163,9 @@ import Pythagorean.CodeEquivariant
 import Pythagorean.CodeBase
 import Pythagorean.CountingLift
 import Pythagorean.CountingMap
+import Pythagorean.CountingSigma
+import Pythagorean.CountingNames
+import Pythagorean.CountingMatches
+import Pythagorean.CountingLaw
+import Pythagorean.CountingProduct
+import Pythagorean.CountingBound
