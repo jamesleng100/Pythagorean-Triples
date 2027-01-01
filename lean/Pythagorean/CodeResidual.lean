@@ -59,7 +59,7 @@ theorem residual_test {κ : Type} {u : ι → H} {w : κ → H} {J : Set ℕ} {e
     rw [inner_sub_left,V.inner_starProjection_left_eq_right,sub_eq_zero]
     exact (h i j).unique (hs i j)
   have hh := (A.mem_orthogonal' _).mp ht x hx
-  rw [inner_sub_left,(V.mem_orthogonal _).mp hn _ (V.orthogonalProjectionOnto (w j)).property,
+  rw [inner_sub_left,(V.mem_orthogonal _).mp hn (V.starProjection (w j)) (V.orthogonalProjectionOnto (w j)).property,
     sub_zero] at hh
   exact hh
 

@@ -1120,3 +1120,9 @@ import Pythagorean.CrossMembership
 import Pythagorean.CodeSeries
 import Pythagorean.CodeResidual
 import Pythagorean.CodeFill
+import Pythagorean.CodeRectangle
+import Pythagorean.CodeField
+import Pythagorean.CodeFresh
+import Pythagorean.CodeScalar
+import Pythagorean.CodeSlot
+import Pythagorean.CodeReverse

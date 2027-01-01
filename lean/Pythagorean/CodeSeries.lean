@@ -54,10 +54,9 @@ theorem basis_for (hv : Orthonormal ℂ v) :
         (Submodule.subset_span (mem_range_self i))
     have hz : (w:H) = 0 := (inner_self_eq_zero (𝕜 := ℂ)).mp
       (((hull v).mem_orthogonal _).mp he w w.property)
-    exact Submodule.mem_bot.mpr (Subtype.ext hz)
+    exact show w = 0 from Subtype.ext hz
   refine ⟨HilbertBasis.mkOfOrthogonalEqBot hu hsp,fun i => ?_⟩
   rw [HilbertBasis.coe_mkOfOrthogonalEqBot]
-  rfl
 
 theorem series (hv : Orthonormal ℂ v) (x y : H) :
     HasSum (fun i => ⟪v i,y⟫_ℂ * ⟪x,v i⟫_ℂ) ⟪x,(hull v).starProjection y⟫_ℂ := by

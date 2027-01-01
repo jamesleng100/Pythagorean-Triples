@@ -54,26 +54,31 @@ variable {π₀ : Measure (Three X)} [IsProbabilityMeasure π₀]
 def generators (p : Pairs π₀ b) (a : Components.Order) (j : ProbeIndex X) : Space (b a.i) :=
   (expansion p a.outside.swap).block ⟨j.1.val,sample_meas j.1.property⟩ (test (b a.j) j.2)
 
-theorem active_filled (p : Pairs π₀ b) (a : Components.Order) :
-    Fills (tested π₀ b a) (generators p a) := by
+theorem test_filled (p : Pairs π₀ b) (a : Components.Order) :
+    Fills (active (b a.i) (transition π₀ b a))
+      (fun j : ProbeIndex X => (expansion p a).block
+        ⟨j.1.val,sample_meas j.1.property⟩ (test (b a.k) j.2)) := by
   intro w
-  rw [tested,← transition_rev,active_orthogonal,
-    ← (expansion p a.outside.swap).block_zero_iff]
+  rw [active_orthogonal,← (expansion p a).block_zero_iff]
   constructor
   · intro h j
-    unfold generators
     rw [← adjoint_inner_right,h,inner_zero_right]
   intro h S
   apply sample_zero
   intro i
   rw [adjoint_inner_right]
   apply inner_eq_zero_symm.mp
-  let d := expansion p a.outside.swap
-  refine (d.mean S w (test (b a.j) i)).trans ?_
-  refine sample_integral (d.integrable w (test (b a.j) i)) ?_ S.val S.property
+  let d := expansion p a
+  refine (d.mean S w (test (b a.k) i)).trans ?_
+  refine sample_integral (d.integrable w (test (b a.k) i)) ?_ S.val S.property
   intro j
-  exact (d.mean ⟨j.val,sample_meas j.property⟩ w (test (b a.j) i)).symm.trans
+  exact (d.mean ⟨j.val,sample_meas j.property⟩ w (test (b a.k) i)).symm.trans
     (inner_eq_zero_symm.mp (h (j,i)))
+
+theorem active_filled (p : Pairs π₀ b) (a : Components.Order) :
+    Fills (tested π₀ b a) (generators p a) := by
+  rw [tested,← transition_rev]
+  exact test_filled p a.outside.swap
 
 end Pythagorean.Codes
 
