@@ -23,7 +23,7 @@ variable {X : Type} [m : MeasurableSpace X] [StandardBorelSpace X]
 open Lines ContinuousLinearMap
 
 
-def phases (π₀ : Measure (Three X)) (a : Components.Order) (ν : Measure X)
+def phases (π₀ : Measure (Three X)) [IsProbabilityMeasure π₀] (a : Components.Order) (ν : Measure X)
     [IsProbabilityMeasure ν] : Set (Space ν) :=
   {v | ∃ h : X → Circle, ∃ he : Exact π₀ a h, v = circ ν he.meas}
 

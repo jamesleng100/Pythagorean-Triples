@@ -30,7 +30,7 @@ theorem exchange_phase (p : Pairs π₀ b) (a : Components.Order) {u : Space (b 
   apply detect
   intro R
   rw [adjoint_inner_right ((expansion p a.outside).block S),← inner_conj_symm,← exchange p a u R S,← integral_conj,
-    inner_smul_right,event_integral,← integral_const_mul]
+    inner_smul_right,event_integral R.property (circ (b a.i) hχ),← integral_const_mul]
   apply integral_congr_ae
   filter_upwards [ae_restrict_of_ae h,ae_restrict_of_ae (circ_apply (μ := b a.i) hχ)]
     with x hx hy

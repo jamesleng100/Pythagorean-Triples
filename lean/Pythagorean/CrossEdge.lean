@@ -71,7 +71,7 @@ theorem reverse_at (π₀ : Measure (Three X)) [IsProbabilityMeasure π₀]
     (b : Position → Measure X) (a : Components.Order) (x : X) :
     transition π₀ b a.swap x = (transition π₀ b a x)† := by
   let σ := slice π₀ a.i x
-  change withLaw σ b a.k a.j = (withLaw σ b a.j a.k)†
+  change withLaw σ b a.k a.j = ContinuousLinearMap.adjoint (withLaw σ b a.j a.k)
   by_cases h : MeasurePreserving a.j.view σ (b a.j) ∧ MeasurePreserving a.k.view σ (b a.k)
   · rw [withLaw_eq h.2 h.1,withLaw_eq h.1 h.2,markov_adjoint]
   rw [withLaw_zero h,withLaw_zero (b := b) (σ := σ) (i := a.k) (j := a.j)
