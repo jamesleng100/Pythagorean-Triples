@@ -32,7 +32,7 @@ theorem closed_functions : IsClosed functions := by
       (⋂ m : ℕ, ⋂ n : ℕ, ⋂ _ : 0 < m, ⋂ _ : 0 < n, ⋂ _ : m.Coprime n, B m n) ∩
       {f : ℕ → ℂ | f 0 = 0} := by
     ext f
-    simp only [Set.mem_inter_iff,Set.mem_iInter,A,B,Set.mem_setOf_eq]
+    simp only [Set.mem_inter_iff,Set.mem_iInter,A,B,Set.mem_ofPred_eq]
     exact ⟨fun h => ⟨⟨full_bound h,h.1.mul⟩,h.2⟩,
       fun h => ⟨⟨fun n _ => h.1.1 n,h.1.2⟩,h.2⟩⟩
   rw [he]

@@ -2,11 +2,13 @@
 
 **In progress.** The goal is [`Pythagorean.PartitionRegular`](Pythagorean/Basic.lean). The arbitrary-colour theorem has no unconditional proof in this directory yet. The associated manuscript is the [simplified finite-colour draft](../partition-simple.tex).
 
-The [complete build and dependency audit at 70c1fad4](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53121675663) checked 8,357 theorem declarations, including generated lemmas. The most advanced combined implication at this checkpoint is [partitionRegular_of_structure](Pythagorean/CyclicOnly.lean). Its hypotheses are printed by [CheckFaces.lean](CheckFaces.lean).
+The [complete build and dependency audit at 1daf1e54](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53131017125) checked 8,848 theorem declarations, including generated lemmas. The most advanced combined implication at this checkpoint is [partitionRegular_of_inverse](Pythagorean/FHConclusion.lean). Its hypothesis and the Frantzikinakis–Host statements are printed by [Check.lean](Check.lean).
 
 ## Current work
 
-Lean now proves `Cube.Structure → PartitionRegular` and `Cube.Structure → PositiveForm`. There are no further dynamical hypotheses. The [projection argument](projection-route.md) completes the passage from [transported lines](transport-route.md) to an actual pair on a sated joining. [FejerInput](Pythagorean/FejerInput.lean) also derives the conclusion from the single remainder estimate in [Frantzikinakis–Host, Theorem 8.1](https://arxiv.org/pdf/1403.0945#page=47). The [finite prime approach](shift-route.md) is paused. Its [unverified drafts](drafts/) are separate from the checked project. See [the restart note](restart.md) for the checked milestones and [the latest workflow](https://github.com/jamesleng100/Pythagorean-Triples/actions/workflows/lean.yml?query=branch%3Alean-formalization) for any changes since that checkpoint.
+The main result now follows from one explicit [rank-one inverse hypothesis](Pythagorean/HKInverse.lean) for **additive** prime cycles. [FrantzikinakisHost.lean](Pythagorean/FrantzikinakisHost.lean) states the two-component theorem for arbitrary lengths, the common-kernel theorem on prime cycles and the three-component theorem for probability laws. The U² cases are unconditional. [FHConclusion](Pythagorean/FHConclusion.lean) supplies the missing cyclic structure estimate to [the previous reduction](Pythagorean/CyclicOnly.lean). The [proof guide](host-kra-route.md) explains the dilation argument, the use of Kátai’s criterion, the different cycle lengths and the exact dependency on the inverse theorem.
+
+The [module formulation](Pythagorean/HKModule.lean) and [finite testing formulation](Pythagorean/HKFiniteIff.lean) are equivalent to the additive hypothesis. These equivalences leave the hypothesis unproved. The [external library pilot](shift-route.md) remains paused. See [the restart note](restart.md) for the checked milestones and [the latest workflow](https://github.com/jamesleng100/Pythagorean-Triples/actions/workflows/lean.yml?query=branch%3Alean-formalization) for any changes since that checkpoint.
 
 ## How to read the project
 
@@ -234,6 +236,7 @@ lake env lean Check.lean
 To check the square-factor reduction alone, run `lake build Pythagorean.Inverse` followed by `lake env lean CheckSquare.lean` from the Lean directory. To see the representation inputs and their dependency checks, run `lake build Pythagorean.LabelExtension Pythagorean.Stabilizer` and `lake env lean CheckModes.lean`.
 
 [Check.lean](Check.lean) checks the dependencies of the project theorems and prints selected axiom lists. The permitted foundations are `propext`, `Classical.choice` and `Quot.sound`. GitHub runs the checks on the [formalization branch](https://github.com/jamesleng100/Pythagorean-Triples/actions/workflows/lean.yml?query=branch%3Alean-formalization). See the [work log](work-log.md) for checked milestones.
+
 
 
 

@@ -3839,3 +3839,25 @@ run_cmd do
 #print axioms Pythagorean.Cube.FH.Plan.two_enlarge
 #print axioms Pythagorean.Cube.FH.tuned_two
 #print axioms Pythagorean.Cube.FH.tuned
+#print axioms Pythagorean.Cube.FH.Cycles.exists_index
+#print axioms Pythagorean.Cube.FH.Cycles.index_spec
+#print axioms Pythagorean.Cube.FH.Cycles.index_min
+#print axioms Pythagorean.Cube.FH.Cycles.radius_spec
+#print axioms Pythagorean.Cube.FH.Cycles.radius_min
+#print axioms Pythagorean.Cube.FH.Cycles.le_band
+#print axioms Pythagorean.Cube.FH.Cycles.canonical_covers
+#print axioms Pythagorean.Cube.FH.length_mul_small
+#print axioms Pythagorean.Cube.FH.Cycles.divides
+#print axioms Pythagorean.Cube.FH.Cycles.scale_radius
+#print axioms Pythagorean.Cube.FH.Cycles.refines
+#print axioms Pythagorean.Cube.FH.Cycles.tuned_refines
+#print axioms Pythagorean.Cube.FH.Cycles.multiplier_mono
+#print axioms Pythagorean.Cube.FH.Cycles.band
+#print axioms Pythagorean.Cube.FH.Cycles.eventually_fits
+#print axioms Pythagorean.Cube.FH.Cycles.gives
+#print axioms Pythagorean.Cube.FH.theorem_3_3
+#print axioms Pythagorean.Cube.FH.theorem_8_1
+#print Pythagorean.Cube.FH.Cycles.Decomposition
+#check Pythagorean.Cube.FH.theorem_3_3
+#check Pythagorean.Cube.FH.theorem_8_1
+

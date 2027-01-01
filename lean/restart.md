@@ -4,9 +4,9 @@ The target is [Partition regularity of Pythagorean triples via a weighted invers
 
 ## Last complete checkpoint
 
-[70c1fad4](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53121675663) compiled and passed the dependency audit on 1 January 2027. The audit covered 8,357 imported theorem declarations, including generated lemmas. The checked combined implication is [partitionRegular_of_structure](Pythagorean/CyclicOnly.lean).
+[1daf1e54](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53131017125) compiled and passed the dependency audit on 1 January 2027. The audit covered 8,848 imported theorem declarations, including generated lemmas. The checked combined implication is [partitionRegular_of_inverse](Pythagorean/FHConclusion.lean).
 
-The sole remaining hypothesis [Cube.Structure](Pythagorean/CubeStructure.lean) is a cyclic structure estimate for multiplicative phases. The implication from the [specific Fejér remainder estimate](Pythagorean/FejerInput.lean) in [Frantzikinakis and Host, Theorem 8.1](https://arxiv.org/pdf/1403.0945#page=47) also passed the audit. All transport, projection and sating arguments are included in the checked reduction.
+[The structure theorems](Pythagorean/FrantzikinakisHost.lean) now require only the additive inverse hypothesis. The U² cases do not require that hypothesis. [FHConclusion](Pythagorean/FHConclusion.lean) derives both the Fejér estimate and Cube.Structure. The existing transport, projection and sating arguments then give the partition-regularity implication.
 
 ## What to run
 
@@ -14,7 +14,8 @@ Check [the latest workflow](https://github.com/jamesleng100/Pythagorean-Triples/
 
 ```sh
 lake exe cache get
-lake build Pythagorean.FejerInput
+lake build Pythagorean.FrantzikinakisHost Pythagorean.HKFiniteIff
+lake build Pythagorean.FHConclusion
 lake build
 lake env lean Check.lean
 lake env lean CheckFaces.lean
@@ -28,5 +29,5 @@ The [drafts](drafts/) have been removed from the library imports. The AffineElli
 
 ## Next argument
 
-Use [the shift argument](shift-route.md) to derive `Cube.Structure` from the interval detection result in `AffineElliott.FixedPrimeInverse`. This requires a bridge for cyclic norms and a verified common toolchain. Keep [the higher-order Fourier outline](fejer-route.md) as a separate possible approach. See [work-log.md](work-log.md) to distinguish individual modules checked in a partial run from complete audits.
+The next unproved mathematical input is [Scale.Inverse](Pythagorean/HKInverse.lean). The [module form](Pythagorean/HKModule.lean) isolates the piece of Szegedy’s higher-order Fourier decomposition which would suffice. The [finite criterion](Pythagorean/HKFinite.lean) is an alternative formulation. See [the proof guide](host-kra-route.md) for the mathematical comparison with the literature. The conditional structure theorem and its Pythagorean application are complete at this checkpoint. See [work-log.md](work-log.md) to distinguish individual modules checked in a partial run from complete audits.
 

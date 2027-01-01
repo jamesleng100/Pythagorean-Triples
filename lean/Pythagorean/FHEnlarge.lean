@@ -48,7 +48,7 @@ theorem near_gain (ht : 0 < θ) (hm : (P.enlarge ht).Fits M) (a : ZMod M)
   nlinarith only [mul_le_mul_of_nonneg_left ht' (Nat.cast_nonneg P.W)]
 
 theorem fourier_remainder {u : ZMod M → ℂ} (hu : ∀ x, ‖u x‖ ≤ 1)
-    (ht : 0 < θ) (hl : θ ≤ 1) (hm : (P.enlarge ht).Fits M) (hc : P.Covers θ u)
+    (ht : 0 < θ) (hm : (P.enlarge ht).Fits M) (hc : P.Covers θ u)
     (a : ZMod M) :
     ‖Fejer.fourier (u - conv ((P.enlarge ht).K M) u) a‖ ≤
       min (θ^2) ‖Fejer.fourier u a‖ := by
@@ -61,20 +61,22 @@ theorem fourier_remainder {u : ZMod M → ℂ} (hu : ∀ x, ‖u x‖ ≤ 1)
     refine mean_bound fun x => ?_
     rw [norm_mul,Fejer.wave_norm, mul_one]
     exact hu x
-  have hp : θ^4 ≤ θ^2 := by
-    rw [show θ^4 = θ^2 * θ^2 by ring]
-    exact mul_le_of_le_one_right (sq_nonneg _) (pow_le_one₀ ht.le hl)
-  exact (mul_le_of_le_one_right (norm_nonneg _) hb).trans ((near_gain ht hm a (hc a h)).trans hp)
+  rcases le_total θ 1 with hl|hl
+  · have hp : θ^4 ≤ θ^2 := by
+      rw [show θ^4 = θ^2 * θ^2 by ring]
+      exact mul_le_of_le_one_right (sq_nonneg _) (pow_le_one₀ ht.le hl)
+    exact (mul_le_of_le_one_right (norm_nonneg _) hb).trans ((near_gain ht hm a (hc a h)).trans hp)
+  exact h₁.trans (hb.trans (one_le_pow₀ hl))
 
 /-- The U² estimate only needs (3.4) and the disk bound.
 There is no multiplicativity or inverse assumption here. -/
-theorem two_enlarge {u : ZMod M → ℂ} (hu : ∀ x, ‖u x‖ ≤ 1) (ht : 0 < θ) (hl : θ ≤ 1)
+theorem two_enlarge {u : ZMod M → ℂ} (hu : ∀ x, ‖u x‖ ≤ 1) (ht : 0 < θ)
     (hm : (P.enlarge ht).Fits M) (hc : P.Covers θ u) :
     moment 1 (u - conv ((P.enlarge ht).K M) u) ≤ θ^4 := by
   let v := u - conv ((P.enlarge ht).K M) u
   have h (a : ZMod M) (_ : a ∈ univ) :
       (‖Fejer.fourier v a‖^2)^2 ≤ θ^4 * ‖Fejer.fourier u a‖^2 := by
-    obtain ⟨ha,hb⟩ := le_min_iff.mp (fourier_remainder hu ht hl hm hc a)
+    obtain ⟨ha,hb⟩ := le_min_iff.mp (fourier_remainder hu ht hm hc a)
     rw [sq (‖Fejer.fourier v a‖^2),show θ^4 = (θ^2)^2 by ring]
     exact mul_le_mul (pow_le_pow_left₀ (norm_nonneg _) ha 2)
       (pow_le_pow_left₀ (norm_nonneg _) hb 2) (sq_nonneg _) (sq_nonneg _)

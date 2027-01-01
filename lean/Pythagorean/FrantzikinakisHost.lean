@@ -1,7 +1,7 @@
 import Pythagorean.FHCyclic
 import Pythagorean.FHSpace
 import Pythagorean.FHGowers
-import Pythagorean.FHTuned
+import Pythagorean.FHSpecified
 
 /-!
 # Frantzikinakis–Host structure theorems in the usual Gowers norm notation

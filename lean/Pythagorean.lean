@@ -1336,3 +1336,6 @@ import Pythagorean.FHInputs
 import Pythagorean.FHCover
 import Pythagorean.FHEnlarge
 import Pythagorean.FHTuned
+import Pythagorean.FHCanonical
+import Pythagorean.FHCanonicalOrder
+import Pythagorean.FHSpecified
