@@ -22,7 +22,7 @@ theorem avoid_outside (t : Turn p) (u : Turn q) (hne : p ≠ q) (hτ : 0 < τ)
   let H := hull t u γ B K τ
   have hh : IsCompact H := hull_compact t u γ B K hτ
   let E := fun V => {r | r ∈ window t u τ ∧ 1 ≤ width (readout t u γ b V r) ∧
-    residual t u γ b V r = 0}
+    discrepancy t u γ b V r = 0}
   have hf : (⋃ V ∈ {V | V ∈ H ∧ reduction V = x}, E V).Finite :=
     (finite_lifts hh x).biUnion (fun V _ => finite_exceptions hne hτ γ b V)
   obtain ⟨O,ho,hs,hc⟩ := Cover.finite_open (forms t u) hf hδ
@@ -58,4 +58,3 @@ theorem trap (t : Turn p) (u : Turn q) (hne : p ≠ q) (hτ : 0 < τ)
     (max_lt (max_lt hd hx) (max_lt ((sub_nonpos.mpr hw).trans_lt he) (hr.trans_lt ht)))
 
 end Pythagorean.Drift
-

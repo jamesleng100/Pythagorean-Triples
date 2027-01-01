@@ -24,7 +24,7 @@ def readout (t : Turn p) (u : Turn q) (γ : Index k → ℝ) (b : Coefs k) (V : 
     (r : ℝ) (j : Four) :=
   combine b V j + linear b γ * angle t u r j
 
-def residual (t : Turn p) (u : Turn q) (γ : Index k → ℝ) (b : Coefs k) (V : Values k)
+def discrepancy (t : Turn p) (u : Turn q) (γ : Index k → ℝ) (b : Coefs k) (V : Values k)
     (r : ℝ) :=
   contrast (rate t r) (rate u r) (readout t u γ b V r)
 
@@ -50,25 +50,25 @@ theorem readout_event (s : Split U k B) (γ : Index k → ℝ)
     (hz : z ∈ sample (forms t u) N) (he : Event t u U C τ K N z) :
     let V := lift s C γ (inputs (forms t u) z)
     1 ≤ width (readout t u γ s.coef V (ray z)) ∧
-      |residual t u γ s.coef V (ray z)| ≤ 2 * tolerance N * K := by
+      |discrepancy t u γ s.coef V (ray z)| ≤ 2 * tolerance N * K := by
   have hx := readout_exact s C γ hz
   dsimp only
-  rw [residual,← delta_width,hx,delta_width,← delta_contrast,hx,delta_contrast,
+  rw [discrepancy,← delta_width,hx,delta_width,← delta_contrast,hx,delta_contrast,
     rate_eq _ (axis_pos hz),rate_eq _ (axis_pos hz)]
   exact ⟨he.2.1,he.2.2.2⟩
 
 theorem readout_zero (t : Turn p) (u : Turn q) (γ : Index k → ℝ) (b : Coefs k)
     (V : Values k) (r : ℝ) :
-    residual t u γ b V r = 0 ↔
+    discrepancy t u γ b V r = 0 ↔
       angular t (linear b γ) (combine b V (false,false)) (combine b V (false,true)) r =
       angular u (linear b γ) (combine b V (true,false)) (combine b V (true,true)) r := by
-  rw [residual,contrast,sub_eq_zero]
+  rw [discrepancy,contrast,sub_eq_zero]
   rfl
 
 theorem finite_exceptions (hne : p ≠ q) (hτ : 0 < τ) (γ : Index k → ℝ)
     (b : Coefs k) (V : Values k) :
     {r | r ∈ window t u τ ∧ 1 ≤ width (readout t u γ b V r) ∧
-      residual t u γ b V r = 0}.Finite := by
+      discrepancy t u γ b V r = 0}.Finite := by
   by_cases h : linear b γ = 0 ∧ width (combine b V) = 0
   · have he (r) : readout t u γ b V r = combine b V := by
       funext j
@@ -81,4 +81,3 @@ theorem finite_exceptions (hne : p ≠ q) (hτ : 0 < τ) (γ : Index k → ℝ)
   exact hh.subset fun r hr => ⟨hr.1,(readout_zero _ _ _ _ _ _).mp hr.2.2⟩
 
 end Pythagorean.Drift
-

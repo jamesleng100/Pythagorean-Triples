@@ -12,7 +12,7 @@ namespace Pythagorean
 open Filter Sieve Successive Labels Gaussian Principal
 
 theorem Cube.Structure.additive_lines (hs : Cube.Structure) : AdditiveLines :=
-  hs.one_scale.additive_lines hs
+  Bands.OneScale.additive_lines hs.one_scale hs
 
 theorem partitionRegular_of_structure_representation {P : Ultrafilter Five} {w : ℕ → Weights}
     (hp : (P : Filter Five) ≤ five) (hs : Cube.Structure)
