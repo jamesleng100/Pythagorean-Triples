@@ -77,3 +77,8 @@ import Pythagorean
 #print Pythagorean.Lines.ProjectionProblem
 #check Pythagorean.Lines.partitionRegular_of_projections
 
+
+#check Pythagorean.Cross.intersection_commutes
+#check Pythagorean.Cross.intersection_total
+#check Pythagorean.Cross.sampling_total
+

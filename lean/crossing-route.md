@@ -1,6 +1,6 @@
 # The crossing argument
 
-The source is [Sections 7–8 of the simplified manuscript](../partition-simple.tex). See [the restart note](restart.md) for the last complete build. The second half of this note proposes a shorter operator argument. It still needs a complete Lean verification.
+The source is [Sections 7–8 of the simplified manuscript](../partition-simple.tex). See [the restart note](restart.md) for the last complete build. The shorter operator argument in the second half of this note [passed its Lean check](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53105098689). The passage to a common list measurable over all sampled laws is a further step.
 
 ## Constructing the square
 
@@ -71,3 +71,14 @@ $$
 $$
 
 Here $y,z$ are independent. The corresponding identity for the conjugates and the spanning assertion for column contractions give the result at $z$. This argument avoids polar decomposition, topological supports of random unitaries, and a separate compact-group diagonalization.
+
+## The interface to the sampled laws
+
+[CrossRectangle](Pythagorean/CrossRectangle.lean) computes the Markov operator between opposite corners of a rectangle by conditioning first on the omitted row and column. The centred residual along a two-edge path stays centred by the extra-row and two-column projection identities. Reversing the opposite path gives the two equalities used above.
+
+[CrossBlock](Pythagorean/CrossBlock.lean) only needs indicator weights. For the compactness argument write $k$ for the indicator of the event in the joint law and take a finite orthogonal family $v$ of norms at most one. The independent pair of coordinates gives a tensor product isometry there. Subtract the sum of the tensors $T v \otimes \overline v$ from $k$. Expanding the nonnegative squared norm bounds the sum of $\|T v\|^2$ by $\|k\|^2$. A family with sum near the supremum gives a finite-dimensional approximation to $T$.
+
+[CrossExchange](Pythagorean/CrossExchange.lean) exchanges the parameter and the input test on the same triple. If $F_x^*u=\chi(x)v$, the adjoint of the operator from the $x$ space to the $a$ space averaged on an event in $b$ takes $u$ to a scalar multiple of $\chi$. Test against each event in $x$ to obtain this identity. This gives [spanning at the adjacent cell](Pythagorean/CrossSpan.lean). The passage to the [shared cell](Pythagorean/CrossFinish.lean) uses independence of $y,z$ to factor the coefficient of every event average.
+
+For [a second independent draw](Pythagorean/CrossEliminate.lean), let $B$ be the set of vectors perpendicular to almost every sampled active space. A countable dense subset of $B$ works on a single conull set, hence every vector in $B$ is perpendicular to each of those spaces. For almost every first draw, the part of its active space orthogonal to its exact lines belongs to $B$ by commutation and the spanning assertion at a crossing. This part must vanish. The argument takes place in the one fixed Hilbert space over the shared state.
+
