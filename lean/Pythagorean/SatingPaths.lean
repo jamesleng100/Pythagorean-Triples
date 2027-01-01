@@ -41,7 +41,8 @@ theorem prefix_measurable (n : ℕ) : Measurable (c.segment n) := by
     intro i
     by_cases hi : i = 0
     · subst i
-      simpa only [end_segment] using (measurable_id (α := (c.A 0).X))
+      simp only [end_segment]
+      exact measurable_id
     simp only [segment,Function.update_of_ne hi]
     exact measurable_const
   | succ n ih =>
@@ -49,7 +50,8 @@ theorem prefix_measurable (n : ℕ) : Measurable (c.segment n) := by
     intro i
     by_cases hi : i = n+1
     · subst i
-      simpa only [end_segment] using (measurable_id (α := (c.A (n+1)).X))
+      simp only [end_segment]
+      exact measurable_id
     simp only [segment,Function.update_of_ne hi]
     exact ((measurable_pi_apply i).comp ih).comp (c.f n).mp.measurable
 

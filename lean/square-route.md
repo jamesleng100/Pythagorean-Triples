@@ -1,12 +1,12 @@
 # Relative mixing for the weighted system
 
-This note is a proposed argument for §5 of the simplified manuscript. See the [work log](work-log.md) for the verification status. Throughout, $s=P_1/P_3$, $t=P_2/P_3$, and the weights are the five successive averages. Denote by $A_i^r$ the mean of the Koopman maps at $r(p)$ with weights $w_i$.
+This note describes the checked relative-square argument for §5 of the simplified manuscript. The argument assumes [cyclic structure](Pythagorean/CubeStructure.lean). See the [work log](work-log.md) for the verification status. Throughout, $s=P_1/P_3$, $t=P_2/P_3$, and the weights are the five successive averages. Denote by $A_i^r$ the mean of the Koopman maps at $r(p)$ with weights $w_i$.
 
 ## Why work directly with $t$?
 
 For every real orthogonal action the scalar dichotomy gives a strong limit of $A_i^t$ which is an orthogonal projection. Denote its range by $F$. For $s$ and $s/t$ the corresponding projections are onto the invariant vectors. In particular they are subprojections of the first one. The inverses of all three ratios give the same respective projections. One can take the strong limits before refining the filter.
 
-Form the least invariant factor $U$ closed under finite relative approximation of events along $t$. The selector argument in [the first-coordinate proof](Pythagorean/JointFirst.lean) uses exactly this family. The task here is to prove that the relatively independent square over $U$ satisfies
+Form the least invariant factor $U$ closed under finite relative approximation of events along $t$. The selector argument in [the first-coordinate proof](Pythagorean/JointFirst.lean) uses exactly this family. [SquareAnnihilation](Pythagorean/SquareAnnihilation.lean) proves that the relatively independent square over $U$ satisfies
 
 $$
 \lim_i A_i^t(f\otimes f)=0
@@ -41,9 +41,9 @@ $$
 
 It follows from the conditional independence of the square. The coefficients are uniformly bounded by $L^2$. Quantize the finitely many coefficients to a finite net in the interval. The tuple of choices is a $U$-measurable selector, and each possible tuple gives a fixed function on the original space. The number of functions may depend on the desired error and on $j$, uniformly in the averaging index $i$.
 
-To treat an event $\{h>a\}$ choose $\delta>0$ with $\mu(a<h\le a+2\delta)$ small. Use the selected function with threshold $a+\delta$. Outside the translated thin strip, any error forces the absolute approximation error to be at least $\delta$. This proves finite relative approximation without any assumption on the mass at $a$. Closure of $U$ now makes $h$ measurable in $U$. Thus $\|K\|_2^2=\langle h,f\rangle=0$.
+To treat an event $\{h>a\}$ choose $\delta>0$ with $\mu(a<h\le a+4\delta)$ small. Use the selected function with threshold $a+2\delta$ as in [SquareThreshold](Pythagorean/SquareThreshold.lean). Outside the translated thin strip, any error forces the absolute approximation error to be at least $\delta$. This proves finite relative approximation without any assumption on the mass at $a$. Closure of $U$ now makes $h$ measurable in $U$. Thus $\|K\|_2^2=\langle h,f\rangle=0$.
 
-## Further steps
+## Application to the joining
 
-This calculation would also work for any invariant factor closed under the same relative approximation. The extension argument will need conditional laws preserved under enlargement, stability on joined bases and a characteristic factor for the middle slot. The representation, transport of lines and countable mode construction still require separate proofs.
+[SquareStability](Pythagorean/SquareStability.lean) and [LawRatios](Pythagorean/LawRatios.lean) work for any invariant factor closed under the same relative approximation. [LawPreservation](Pythagorean/LawPreservation.lean) and [LawStability](Pythagorean/LawStability.lean) preserve conditional laws under enlargement, including after adjoining one coordinate. Consequently [LawJoining](Pythagorean/LawJoining.lean) identifies the conditional law in every ordered pair of positions given the enlarged base and one entire coordinate. The remaining representation argument is described in [the restart note](restart.md).
 

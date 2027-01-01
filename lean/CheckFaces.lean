@@ -67,3 +67,13 @@ import Pythagorean
 #print Pythagorean.Joint.ExtensionProblem
 #check Pythagorean.Joint.partitionRegular_of_extension
 #check Pythagorean.Joint.partitionRegular_of_all_extensions
+
+#print Pythagorean.Sating.SingleProblem
+#check Pythagorean.Sating.partitionRegular_of_single
+#print Pythagorean.Lines.PairProblem
+#check Pythagorean.Lines.partitionRegular_of_pairs
+
+
+#print Pythagorean.Lines.ProjectionProblem
+#check Pythagorean.Lines.partitionRegular_of_projections
+

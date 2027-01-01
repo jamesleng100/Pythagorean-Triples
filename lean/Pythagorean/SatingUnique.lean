@@ -42,7 +42,7 @@ theorem Valid.shifted (h : c.Valid μ) (q : D) : c.Valid (μ.map (c.shift q)) :=
   refine ⟨fun i => ⟨c.atStage_measurable i,?_⟩,fun i => ?_⟩
   · rw [Measure.map_map (c.atStage_measurable i) (c.shift_measurable q)]
     exact (((c.A i).T.preserves q).comp (h.mp i)).map_eq
-  change ∀ᵐ y ∂(μ.map (c.shift q)), c.atStage i y = (c.f i).π (c.atStage (i+1) y)
+  change ∀ᵐ y ∂(μ.map (c.shift q)), c.atStage i y = ((c.f i).π ∘ c.atStage (i+1)) y
   rw [ae_map_iff (c.shift_measurable q).aemeasurable
     (measurableSet_eq_fun (c.atStage_measurable i)
       ((c.f i).mp.measurable.comp (c.atStage_measurable (i+1))))]

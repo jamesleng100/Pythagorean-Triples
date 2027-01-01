@@ -20,7 +20,7 @@ variable {V ι : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
 def weakNull : Submodule ℝ V where
   carrier := {v | Tendsto (fun k => (u k).mean fun p => ⟪v,b p⟫_ℝ) P (𝓝 0)}
-  zero_mem' := by simp
+  zero_mem' := by simp only [Set.mem_setOf_eq,inner_zero_left,Weights.mean_const]; exact tendsto_const_nhds
   add_mem' := by
     intro v w hv hw
     change Tendsto (fun k => (u k).mean fun p => ⟪v,b p⟫_ℝ) P (𝓝 0) at hv

@@ -55,7 +55,8 @@ theorem collision_limit (hs : Cube.Structure) (hc : Family.ClosedFactor T second
     have h₂ : c p y * (F x (T.T (i.quot j p) y) * (F z y)⁻¹) = 1 := by
       rw [hy,h₁]
       simp [c,mul_assoc]
-    rw [w,indicator_of_mem hx,indicator_of_mem hx,← Circle.coe_inv_eq_conj,
+    unfold w
+    rw [indicator_of_mem hx,indicator_of_mem hx,← Circle.coe_inv_eq_conj,
       ← Circle.coe_mul,← Circle.coe_mul,h₂,Circle.coe_one,Complex.one_re]
   simp [w,indicator_of_notMem hx]
 

@@ -66,7 +66,7 @@ theorem Valid.base_invariant [IsProbabilityMeasure μ] (h : c.Valid μ) :
   intro q
   have hm : Measurable[c.base,c.base] (h.action.T q) := by
     apply Measurable.of_comap_le
-    rw [base,comap_iSup]
+    rw [base,MeasurableSpace.comap_iSup]
     refine iSup_le fun i => ?_
     have hi : Measurable[(c.A i).U,(c.A i).U] ((c.A i).T.T q) :=
       fun B hb => (c.A i).closed.2.1 q B hb

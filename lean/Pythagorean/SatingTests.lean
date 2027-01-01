@@ -1,4 +1,5 @@
 import Pythagorean.Detection
+import Pythagorean.SatingFields
 import Pythagorean.SquareStability
 
 /-!

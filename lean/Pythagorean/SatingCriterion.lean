@@ -28,6 +28,7 @@ variable {G : Type} [CommGroup G] [MetricSpace G] [IsTopologicalGroup G] [Compac
 theorem factor_property (hs : Cube.Structure) (hp : (P : Filter Five) ≤ five)
     (he : SingleProblem P G) : SquareFactorProperty weights P := by
   intro X _ _ _ n _ μ _ S _ hg
+  letI : MetricSpace X := metrizableSpaceMetric X
   let A : System := {
     X := X, U := base S, μ := μ, T := S
     closed := Family.least_closed S secondFamily, ergodic := hg }

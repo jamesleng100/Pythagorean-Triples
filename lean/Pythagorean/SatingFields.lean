@@ -15,6 +15,10 @@ namespace Pythagorean.Sating
 open Filter MeasureTheory MeasurableSpace Joint Relative Successive
 open scoped InnerProductSpace
 
+open scoped ENNReal
+
+scoped instance twoFinite : Fact ((2 : ℝ≥0∞) ≠ ∞) := ⟨by norm_num⟩
+
 instance : Fintype Position where
   elems := {.first,.second,.third}
   complete i := by cases i <;> simp
@@ -70,7 +74,7 @@ theorem Factor.info (f : Factor A B) (P : Ultrafilter Five) (d : FieldIndex) :
   rcases d with _ | ⟨b,i,j⟩
   · exact f.enlarged P
   apply Measurable.of_comap_le
-  simp only [System.info,comap_sup]
+  simp only [System.info,MeasurableSpace.comap_sup]
   refine sup_le_sup ?_ (sup_le_sup (f.slot i).comap_le (f.slot j).comap_le)
   cases b
   · simp

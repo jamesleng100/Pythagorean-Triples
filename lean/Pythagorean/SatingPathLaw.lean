@@ -36,7 +36,7 @@ theorem exists_edges : ∃ ν : ProbabilityMeasure c.Path, ∀ i,
       (eventually_ge_atTop (i+1)).filter_mono (Ultrafilter.of_le _)
     exact ht.mono fun n hn => (c.edge_law hn).symm
   exact ⟨(c.edge_continuous i).measurable,
-    congrArg (fun R : ProbabilityMeasure _ => (R : Measure _)) (tendsto_nhds_unique h₁ h₂)⟩
+    congrArg (fun R : ProbabilityMeasure ((c.A i).X × (c.A (i+1)).X) => (R : Measure ((c.A i).X × (c.A (i+1)).X))) (tendsto_nhds_unique h₁ h₂)⟩
 
 theorem exists_law : ∃ ν : ProbabilityMeasure c.Path, c.Valid (ν : Measure _) := by
   obtain ⟨ν,hν⟩ := c.exists_edges
@@ -49,8 +49,8 @@ theorem exists_law : ∃ ν : ProbabilityMeasure c.Path, c.Valid (ν : Measure _
     rw [Measure.map_map measurable_fst (c.graph_measurable i)]
     exact (c.f i).mp.map_eq
   intro i
-  have he : ∀ᵐ t ∂(c.target i : Measure _), t.1 = (c.f i).π t.2 := by
-    change ∀ᵐ t ∂((c.A (i+1)).μ.map (c.graph i)), t.1 = (c.f i).π t.2
+  have he : ∀ᵐ t ∂(c.target i : Measure ((c.A i).X × (c.A (i+1)).X)), t.1 = (c.f i).π t.2 := by
+    change ∀ᵐ t ∂((c.A (i+1)).μ.map (c.graph i)), t.1 = ((c.f i).π ∘ Prod.snd) t
     rw [ae_map_iff (c.graph_measurable i).aemeasurable
       (measurableSet_eq_fun measurable_fst ((c.f i).mp.measurable.comp measurable_snd))]
     exact Eventually.of_forall fun _ => rfl

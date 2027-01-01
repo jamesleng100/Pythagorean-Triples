@@ -66,11 +66,18 @@ theorem add_iff {f g : X → Prop} :
 theorem ext [IsProbabilityMeasure μ] [IsProbabilityMeasure ν] (h : Layers (μ + ν) W)
     (hg : m ≤ ⨆ n, W n) (he : ∀ n E, MeasurableSet[W n] E → μ E = ν E) :
     μ = ν := by
-  refine Measure.ext_of_generate_finite (pieces (μ + ν) W)
-    (le_antisymm (hg.trans h.lower) upper) h.pi ?_ (by simp)
-  rintro E ⟨_,j,A,ha,hh⟩
-  have hk := add_iff.mp hh
-  exact (measure_congr hk.1).trans ((he _ _ ha).trans (measure_congr hk.2).symm)
+  apply Measure.ext
+  refine MeasurableSpace.induction_on_inter (m := m) (C := fun A _ => μ A = ν A)
+    (le_antisymm (hg.trans h.lower) upper) h.pi (by simp) ?_ ?_ ?_
+  · rintro E ⟨_,j,A,ha,hh⟩
+    have hk := add_iff.mp hh
+    exact (measure_congr hk.1).trans ((he _ _ ha).trans (measure_congr hk.2).symm)
+  · intro A ha ih
+    rw [measure_compl ha (measure_ne_top _ _),measure_compl ha (measure_ne_top _ _),
+      measure_univ,measure_univ,ih]
+  intro s hd hs ih
+  rw [measure_iUnion hd hs,measure_iUnion hd hs]
+  exact tsum_congr ih
 
 end Layers
 end Pythagorean.Sating

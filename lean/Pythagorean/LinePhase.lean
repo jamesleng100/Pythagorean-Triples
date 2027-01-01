@@ -54,8 +54,8 @@ theorem scalar_pair (hs : Cube.Structure) (hc : Family.ClosedFactor T secondFami
   refine ht.congr' (Eventually.of_forall fun k => ?_)
   simp only [← Weights.mean_add,← Weights.mean_sub]
   refine (weights k).mean_congr fun p _ => ?_
-  rw [← integral_add (hi false false false p) (hi false true true p),
-    ← integral_add ((hi false false false p).add (hi false true true p)) (hi true false true p),
+  rw [← integral_add' (hi false false false p) (hi false true true p),
+    ← integral_add' ((hi false false false p).add (hi false true true p)) (hi true false true p),
     ← integral_sub (((hi false false false p).add (hi false true true p)).add
       (hi true false true p)) (hi true true false p)]
   exact integral_congr_ae (Eventually.of_forall fun x => (complex_pair_formula _ _ _).symm)
