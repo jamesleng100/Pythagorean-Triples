@@ -1303,3 +1303,12 @@ import Pythagorean.FHFiltered
 import Pythagorean.FHSlope
 import Pythagorean.FHWindow
 import Pythagorean.FHNull
+import Pythagorean.FHThreshold
+import Pythagorean.FHArc
+import Pythagorean.FHParameters
+import Pythagorean.FHStructure
+import Pythagorean.FHConclusion
+import Pythagorean.FHMonotone
+import Pythagorean.FHEnergy
+import Pythagorean.FHEnsemble
+import Pythagorean.FHIncrement

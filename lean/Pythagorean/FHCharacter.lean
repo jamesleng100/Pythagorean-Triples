@@ -42,7 +42,7 @@ theorem character_separated (hi : Inverse) (hp : Character (d+1) p)
   have hu := descend (hp.uncorrelated (hi.factors S) hl hab)
   have he (i : ℕ) (n : ℕ) : Scale.val (stretch a p / stretch b p) i n =
       sample p i (a*n) * conj (sample p i (b*n)) := by
-    simp only [sample,Scale.val,stretch,div_eq_mul_inv,Pi.mul_apply,Pi.inv_apply,
+    simp only [sample,Scale.val,Scale.stretch,div_eq_mul_inv,Pi.mul_apply,Pi.inv_apply,
       Circle.coe_mul,Circle.coe_inv_eq_conj,Nat.cast_mul]
   have ht := interval_cancel (disk_val _) hu (H := fun i => N i / b)
     (fun i => (Nat.div_le_self _ _).trans (hN i))

@@ -18,7 +18,7 @@ variable {S : Scale} {N : ℕ → ℕ} {f : ℕ → ℕ → ℂ}
 
 theorem pair_wave (a : S.Vec) (i H : ℕ) {p q : ℕ} (hp : p ≤ q) :
     pair (S.M i) H (sample (tone a) i) p q =
-      part (S.M i) (H/q) (fun n => Fejer.wave (-(↑(q-p:ℕ) * a i)) n) := by
+      part (S.M i) (H/q) (fun n => Fejer.wave (-((↑(q-p:ℕ):S.G i) * a i)) (n : S.G i)) := by
   unfold pair
   apply congrArg (part _ _)
   funext n

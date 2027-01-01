@@ -362,3 +362,6 @@ This log separates accepted theorems from attempts and unresolved steps.
 - **10:36–10:41 UTC.** [Lean checked](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53126573878) the full polynomiality and separation proofs, including the induction on a translated cube. The divisor, coprime exception and finite Gram bounds also compiled. Fixed local definitions in the off-diagonal sum, a reserved word and some namespace clashes. Drafted exact Fejér multipliers and the induction on Gowers norms.
 
 
+- **10:41–10:46 UTC.** [Lean checked](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53127077517) Kátai's criterion, restriction to arbitrary intervals starting at 1, the lower chord bound and geometric sums. Fixed the frequency cast and disambiguated the Fourier transform. Drafted the common threshold, rational arcs, structure theorem I and the specialization to partition regularity. Reread [§8.10](https://arxiv.org/pdf/1403.0945#page=52) and started the averaged three-component theorem with a measurable family. Its finite choice of parameters can depend on the length and law, with a uniform bound on that choice.
+
+

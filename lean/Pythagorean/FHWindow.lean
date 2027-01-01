@@ -35,7 +35,7 @@ theorem probability : Probability A.K :=
 
 theorem captures {a : S.Vec} {r C : ℕ} (hr : 0 < r)
     (ha : ∀ᶠ i in S.U, Fejer.length ((r:S.G i)*a i) ≤ C) :
-    Tendsto (fun i => 1 - fourier (A.K i) (a i)) S.U (𝓝 0) := by
+    Tendsto (fun i => 1 - Fejer.fourier (A.K i) (a i)) S.U (𝓝 0) := by
   rw [tendsto_zero_iff_norm_tendsto_zero]
   have ht := A.narrow.mul_const (C:ℝ)
   rw [zero_mul] at ht
@@ -58,7 +58,7 @@ theorem response {N : ℕ → ℕ} {f : ℕ → ℕ → ℂ} (hN : ∀ i, N i �
     Silent (half (segment S N f - filtered A.K (segment S N f)) * Scale.val (tone a)) := by
   let u := segment S N f
   have he (i : ℕ) : cmean ((half (u - filtered A.K u) * Scale.val (tone a)) i) =
-      (2:ℂ)⁻¹ * ((1-fourier (A.K i) (a i)) * fourier (u i) (a i)) := by
+      (2:ℂ)⁻¹ * ((1-Fejer.fourier (A.K i) (a i)) * Fejer.fourier (u i) (a i)) := by
     have hj (x : S.G i) : (half (u - filtered A.K u) * Scale.val (tone a)) i x =
         (2:ℂ)⁻¹ * (u i x * Fejer.wave (a i) x - conv (A.K i) (u i) x * Fejer.wave (a i) x) := by
       change (2:ℂ)⁻¹ * (u i x - conv (A.K i) (u i) x) * Fejer.wave (a i) x = _
@@ -67,10 +67,10 @@ theorem response {N : ℕ → ℕ} {f : ℕ → ℕ → ℂ} (hN : ∀ i, N i �
     rfl
   change Silent (half (u - filtered A.K u) * Scale.val (tone a))
   simp only [Silent,he]
-  suffices ht : Tendsto (fun i => (1-fourier (A.K i) (a i))*fourier (u i) (a i)) S.U (𝓝 0) by
+  suffices ht : Tendsto (fun i => (1-Fejer.fourier (A.K i) (a i))*Fejer.fourier (u i) (a i)) S.U (𝓝 0) by
     simpa only [mul_zero] using ht.const_mul (2:ℂ)⁻¹
   by_cases hu : Silent (u * Scale.val (tone a))
-  · have h₀ : Tendsto (fun i => fourier (u i) (a i)) S.U (𝓝 0) := hu
+  · have h₀ : Tendsto (fun i => Fejer.fourier (u i) (a i)) S.U (𝓝 0) := hu
     have ht := (tendsto_zero_iff_norm_tendsto_zero.mp h₀).const_mul (2:ℝ)
     rw [mul_zero] at ht
     refine squeeze_zero_norm (fun i => ?_) ht

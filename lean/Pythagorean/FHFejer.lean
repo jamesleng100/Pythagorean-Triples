@@ -19,7 +19,7 @@ variable {M : ℕ} [Fact M.Prime]
 open Sieve Concentration
 
 def dirichlet (Q W : ℕ) (x : ZMod M) :=
-  ∑ i ∈ range W, wave ((i:ZMod M)/Q) x
+  ∑ i ∈ range W, wave ((i:ZMod M)/(Q:ZMod M)) x
 
 theorem weight_square (Q W : ℕ) (x : ZMod M) :
     weight Q W x = ((‖dirichlet Q W x‖^2 / W : ℝ) : ℂ) := by

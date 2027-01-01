@@ -57,9 +57,9 @@ theorem conv_pair (K u v : ZMod M → ℂ) :
   simp only [add_sub_cancel_right,mul_assoc,Sieve.mean_mul]
 
 theorem conv_fourier (K u : ZMod M → ℂ) (a : ZMod M) :
-    fourier (conv K u) a = fourier K a * fourier u a := by
-  have h (t : ZMod M) : cmean (fun x => u x * Fejer.wave a (x+t)) = Fejer.wave a t * fourier u a := by
-    simp only [Fejer.wave_add,← mul_assoc,mean_mul_right,fourier]
+    Fejer.fourier (conv K u) a = Fejer.fourier K a * Fejer.fourier u a := by
+  have h (t : ZMod M) : cmean (fun x => u x * Fejer.wave a (x+t)) = Fejer.wave a t * Fejer.fourier u a := by
+    simp only [Fejer.wave_add,← mul_assoc,mean_mul_right,Fejer.fourier]
     rw [mul_comm]
   change cmean (conv K u * Fejer.wave a) = _
   rw [conv_pair]
