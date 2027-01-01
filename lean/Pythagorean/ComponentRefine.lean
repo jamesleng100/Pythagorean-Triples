@@ -17,7 +17,7 @@ namespace Pythagorean.Components
 open MeasureTheory ProbabilityTheory Filter Set Relative
 open scoped ProbabilityTheory
 
-variable {X Y : Type} [m : MeasurableSpace X] [StandardBorelSpace X]
+variable {X Y : Type} {V : MeasurableSpace X} {U : MeasurableSpace Y} [m : MeasurableSpace X] [StandardBorelSpace X]
   {μ : Measure X} [IsProbabilityMeasure μ] {K L : Kernel X X}
   [IsMarkovKernel K] [IsMarkovKernel L]
 
@@ -32,8 +32,9 @@ theorem fixed_mono (hk : K ∘ₘ μ = μ) (hl : L ∘ₘ μ = μ)
   apply integral_eq_zero_of_ae
   filter_upwards [ae_restrict_of_ae he] with x hx
   rw [← setIntegral_univ,test_formula L hm,Measure.restrict_univ,hx,sub_self]
+  rfl
 
-variable {V : MeasurableSpace X} [n : MeasurableSpace Y] [StandardBorelSpace Y] {σ : X → Y}
+variable [n : MeasurableSpace Y] [StandardBorelSpace Y] {σ : X → Y}
 
 theorem adjoin_coordinate (hv : V ≤ m) (hm : Measurable σ) :
     ∀ᵐ x ∂μ, ∀ᵐ y ∂conditional μ (joint_le hv le_rfl hm) x, σ y = σ x := by
@@ -54,7 +55,7 @@ theorem adjoin_coordinate (hv : V ≤ m) (hm : Measurable σ) :
     simp only [mem_iUnion,ih]
   exact (hall {σ x} (measurableSet_singleton _)).mpr rfl
 
-variable {U : MeasurableSpace Y} {ν : Measure Y} [IsProbabilityMeasure ν]
+variable {ν : Measure Y} [IsProbabilityMeasure ν]
   {π : X → Y} {T : Action μ}
 
 theorem refine_component (T : Action μ)
@@ -77,7 +78,7 @@ theorem refine_component (T : Action μ)
     filter_upwards [hy] with z hz
     simp only [mem_preimage,hz]
   exact (preserves_fixed hu hl' hpx hp').restrict_base
-    (joint_le (fixed_mono hk hl' he) le_rfl hmeas)
+    (joint_le (m := fixed (component T x) (conditional μ hV)) (fixed_mono hk hl' he) le_rfl hmeas)
 
 end Pythagorean.Components
 

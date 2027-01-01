@@ -51,6 +51,7 @@ theorem total_zero (hs : Cube.Structure) (hc : Family.ClosedFactor T secondFamil
   · exact fun i => integral_nonneg fun _ => (weights i).mean_nonneg fun _ =>
       (weights i).mean_nonneg fun _ => abs_nonneg _
   intro i
+  dsimp only
   rw [total_integral hm hf hb]
   exact (weights i).mean_mono fun p => (weights i).mean_mono fun q =>
     cap_le hf hb T hc.1 b he p q

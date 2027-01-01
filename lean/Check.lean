@@ -2908,3 +2908,12 @@ run_cmd do
 #print axioms Pythagorean.Components.Good.columns
 #print axioms Pythagorean.Components.recover
 #print axioms Pythagorean.Components.same_fibres
+#print axioms Pythagorean.Components.le_almost
+#print axioms Pythagorean.Components.measurable_almost
+#print axioms Pythagorean.Components.almost_measurable
+#print axioms Pythagorean.Components.fixed_function
+#print axioms Pythagorean.Components.identify
+#print axioms Pythagorean.Components.two_steps
+#print axioms Pythagorean.Components.fibre_law
+#print axioms Pythagorean.Components.Good.two_columns
+#print axioms Pythagorean.Components.Good.two_columns_and_row

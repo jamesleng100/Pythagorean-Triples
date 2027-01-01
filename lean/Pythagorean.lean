@@ -1039,3 +1039,7 @@ import Pythagorean.CrossIndependence
 import Pythagorean.CrossProduct
 import Pythagorean.CrossRows
 import Pythagorean.ComponentRecover
+import Pythagorean.FibreFields
+import Pythagorean.FibreCondition
+import Pythagorean.FibreLaw
+import Pythagorean.CrossFibre

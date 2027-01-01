@@ -44,7 +44,7 @@ abbrev reveal (j : Position) :=
   joint (h.system.Q P) Prod.instMeasurableSpace (row (X := A.X) j)
 
 theorem reveal_le (j : Position) : h.reveal j ≤ (h.withSlot j).Q P :=
-  joint_le (h.parameter_le j) le_rfl (h.row_revealed j)
+  joint_le (m := (h.withSlot j).Q P) (h.parameter_le j) le_rfl (h.row_revealed j)
 
 theorem row_law (hs : Cube.Structure) (hsat : A.Sated P) {i j : Position} (hij : i ≠ j) :
     PreservesLaw h.matrixLaw (A.triple P).law (row i) (h.reveal j) (A.Q P) :=

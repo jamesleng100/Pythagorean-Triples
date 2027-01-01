@@ -26,7 +26,7 @@ theorem haar_pairing (h : WeightedLimit T weights F J) (hp : F ≤ five)
   have hu : (univ ×ˢ (univ ×ˢ univ) : Set (Three X)) = univ := by simp
   rw [hu,inter_univ] at hl
   refine tendsto_nhds_unique hl ?_
-  have ht := ((ergodic_mean hr he ha).mono_left hp).inner
+  have ht := ((ergodic_mean hr he ha).mono_left hp).inner (𝕜 := ℝ)
     (tendsto_const_nhds (x := event μ hb))
   rw [inner_zero_left] at ht
   refine ht.congr' (Eventually.of_forall fun k => ?_)
@@ -56,7 +56,7 @@ theorem independent (h : WeightedLimit T weights F J) (hp : F ≤ five)
     by_cases hn : i.view x ∈ A <;> simp [h,hn]
   have hm' := (i.marginal J).measurable ha
   rw [integral_congr_ae (ae_restrict_of_ae hd),
-    integral_sub ((integrable_const _).indicator hm').integrableOn (integrable_const _),
+    integral_sub ((integrable_const (1:ℝ)).indicator hm') (integrable_const _),
     setIntegral_indicator hm',setIntegral_const,setIntegral_const,smul_eq_mul,smul_eq_mul,
     mul_one,inter_comm] at hx
   rw [Measure.map_apply hm (ha.prod hb),Measure.prod_prod]

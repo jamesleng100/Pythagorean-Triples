@@ -11,7 +11,7 @@ namespace Pythagorean.Components
 open MeasureTheory ProbabilityTheory Filter Set
 open scoped ProbabilityTheory
 
-variable {X : Type} [m : MeasurableSpace X] [StandardBorelSpace X]
+variable {X : Type} {V U : MeasurableSpace X} [m : MeasurableSpace X] [StandardBorelSpace X]
   {μ : Measure X} [IsProbabilityMeasure μ] {K : Kernel X X} [IsMarkovKernel K]
 
 theorem recover (hs : K ∘ₘ μ = μ) (he : ∀ᵐ x ∂μ, ∀ᵐ y ∂K x, K y = K x) :
@@ -38,7 +38,7 @@ theorem recover (hs : K ∘ₘ μ = μ) (he : ∀ᵐ x ∂μ, ∀ᵐ y ∂K x, K
   rw [integral_fixed hs hb (ind_integrable hm)]
   exact integral_congr_ae (Eventually.of_forall fun _ => (ind_integral hm).symm)
 
-theorem same_fibres {V U : MeasurableSpace X} (hv : V ≤ m) (hu : U ≤ m) (hle : V ≤ U) :
+theorem same_fibres (hv : V ≤ m) (hu : U ≤ m) (hle : V ≤ U) :
     ∀ᵐ x ∂μ, ∀ᵐ y ∂conditional μ hv x,
       conditional (conditional μ hv x) (fixed_le (K := conditional μ hu)) y =
         conditional μ hu y := by

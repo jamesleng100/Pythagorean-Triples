@@ -11,7 +11,8 @@ namespace Pythagorean.Components
 open MeasureTheory ProbabilityTheory Filter Set Relative
 open scoped ProbabilityTheory ENNReal
 
-variable {X Y Z : Type} [m : MeasurableSpace X] [n : MeasurableSpace Y]
+variable {X Y Z : Type} {V : MeasurableSpace X} {U : MeasurableSpace Y} {W : MeasurableSpace Z}
+  [m : MeasurableSpace X] [n : MeasurableSpace Y]
   [k : MeasurableSpace Z] {μ : Measure X} [IsProbabilityMeasure μ]
   {ν : Measure Y} [IsProbabilityMeasure ν] {ρ : Measure Z} [IsProbabilityMeasure ρ]
   {π : X → Y} {σ : X → Z}
@@ -43,7 +44,6 @@ theorem product_of_kernel {K : Kernel X X} [IsMarkovKernel K]
   exact ht
 
 variable [StandardBorelSpace X] [StandardBorelSpace Y] [StandardBorelSpace Z]
-  {V : MeasurableSpace X} {U : MeasurableSpace Y} {W : MeasurableSpace Z}
 
 theorem product_over_base (hv : V ≤ m) (hu : U ≤ n) (hw : W ≤ k)
     (hp : MeasurePreserving π μ ν) (hq : MeasurePreserving σ μ ρ)
