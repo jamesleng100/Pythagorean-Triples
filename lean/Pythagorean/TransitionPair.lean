@@ -27,13 +27,18 @@ theorem row_label (i : Position) (n : ℕ) :
     Measurable[rowBase A P i,inferInstance] ((k.rowEntries i).read n) :=
   ((k.F.covers Components.Order.natural).1 n).comp (Measurable.of_comap_le le_rfl)
 
+theorem known_fresh {X I : Type} [m : MeasurableSpace X] [MeasurableSpace I]
+    [StandardBorelSpace I] (r : ℕ → X → I) (hr : ∀ j, Measurable (r j))
+    (n : ℕ) {p : X → Prop} (ht : MeasurableSet {x | p x}) :
+    MeasurableSet {x | p x ∧ ∀ j, j < n → r j x ≠ r n x} :=
+  ht.inter (all_meas fun j => imp_meas (MeasurableSet.const (j < n))
+    (measurableSet_eq_fun (hr j) (hr n)).compl)
+
 theorem row_event (i : Position) (n : ℕ) :
     MeasurableSet[rowBase A P i] ((k.rowEntries i).domain n) := by
   have hh : Measurable[rowBase A P i,A.Q P] (row i) := Measurable.of_comap_le le_rfl
-  exact (k.match_meas hh (k.row_label i n)).inter
-    (@all_meas _ (rowBase A P i) ℕ _ (fun x m => m < n → (k.rowEntries i).read m x ≠ (k.rowEntries i).read n x)
-      fun m => imp_meas (MeasurableSet.const (m < n))
-        (measurableSet_eq_fun (k.row_label i m) (k.row_label i n)).compl)
+  exact known_fresh (m := rowBase A P i) (k.rowEntries i).read (k.row_label i) n
+    (k.match_meas (n := rowBase A P i) hh (k.row_label i n))
 
 abbrev dataPair (u v : Cross.Space k.ζ) :=
   coeff (project (A := A) .first) (project (A := A) .second) u v

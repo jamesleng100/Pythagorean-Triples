@@ -1189,3 +1189,9 @@ import Pythagorean.TransitionDensity
 import Pythagorean.TransitionRowVector
 import Pythagorean.TransitionKernel
 import Pythagorean.TransitionRead
+import Pythagorean.TransitionRepresent
+import Pythagorean.TransitionGeometry
+import Pythagorean.LabelAdvance
+import Pythagorean.LabelShift
+import Pythagorean.LabelMatch
+import Pythagorean.LabelJoining

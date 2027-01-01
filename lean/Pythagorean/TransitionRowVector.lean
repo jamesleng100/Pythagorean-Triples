@@ -22,13 +22,13 @@ theorem vector_exists {r : X → ℝ≥0∞} (hr : Measurable r) (hc : C ≠ ∞
     ∃ v : Space μ, v ≠ 0 ∧ ∀ f : Space μ, ⟪v,f⟫_ℂ = ∫ x, (r x).toReal • f x ∂μ := by
   let g : X → ℂ := fun x => (r x).toReal
   have hm : Measurable g := Complex.continuous_ofReal.measurable.comp hr.ennreal_toReal
-  have hi := integrable_toReal_of_lintegral_ne_top hr.aemeasurable (by rw [he]; exact one_ne_top)
+  have hi := integrable_toReal_of_lintegral_ne_top hr.aemeasurable (by rw [he]; exact ENNReal.one_ne_top)
   have hg : MemLp g 2 μ := by
     rw [memLp_two_iff_integrable_sq_norm hm.aestronglyMeasurable]
     refine (hi.const_mul C.toReal).mono' (hm.norm.pow_const 2).aestronglyMeasurable ?_
     filter_upwards [hb] with x hx
     simp only [g,Complex.norm_real,Real.norm_eq_abs,abs_of_nonneg ENNReal.toReal_nonneg,
-      abs_of_nonneg (sq_nonneg _),sq]
+      sq,abs_mul]
     exact mul_le_mul_of_nonneg_right (ENNReal.toReal_mono hc hx) ENNReal.toReal_nonneg
   refine ⟨hg.toLp g,?_,?_⟩
   · intro hz
@@ -40,7 +40,8 @@ theorem vector_exists {r : X → ℝ≥0∞} (hr : Measurable r) (hc : C ≠ ∞
         apply Complex.ofReal_eq_zero.mp
         exact hx.symm.trans hy
       exact ((ENNReal.toReal_eq_zero_iff _).mp ha).resolve_right (ne_top_of_le_ne_top hc h)
-    rw [lintegral_congr_ae ht,lintegral_zero] at he
+    rw [lintegral_congr_ae ht] at he
+    simp only [Pi.zero_apply,lintegral_zero] at he
     exact zero_ne_one he
   intro f
   rw [L2.inner_def]
