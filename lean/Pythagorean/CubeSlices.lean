@@ -34,7 +34,7 @@ theorem slices_cover (hQ : 0 < Q) (b : ℕ) (hv : ∀ z ∈ s, v z ∈ Icc 1 D�
   exact ⟨r,hz,hr⟩
 
 theorem slices_disjoint (s : Finset X) (v : X → ℕ) (D₀ Q b : ℕ) :
-    (↑(univ : Finset (Cells Q b)) : Set _).PairwiseDisjoint (slice s v D₀) := by
+    (↑(univ : Finset (Cells Q b)) : Set (Cells Q b)).PairwiseDisjoint (slice (Q := Q) (b := b) s v D₀) := by
   intro i hi j hj hne
   exact disjoint_left.mpr fun _ h h' => disjoint_left.mp
     (chunks_disjoint D₀ Q b hi hj hne) (mem_filter.mp h).2 (mem_filter.mp h').2

@@ -844,3 +844,8 @@ import Pythagorean.BandSpectrum
 import Pythagorean.BandDetection
 import Pythagorean.BandMass
 import Pythagorean.CubeSlices
+import Pythagorean.CubeStrip
+import Pythagorean.CubeErasure
+import Pythagorean.CubeWindow
+import Pythagorean.CubePeel
+import Pythagorean.BandFibres

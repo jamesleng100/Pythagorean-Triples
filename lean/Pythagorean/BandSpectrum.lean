@@ -27,7 +27,10 @@ def Represents (μ : Measure (DiscreteDual.Ω D)) (F : Finset D) :=
 theorem spectral (hA : 0 < A.card) : ∃ μ, IsProbabilityMeasure μ ∧ Represents μ A := by
   obtain ⟨μ,hμ⟩ := constant_definite.kernel_measure hA
   exact ⟨(μ : Measure Ω),by change IsProbabilityMeasure (μ : Measure Ω); infer_instance,
-    fun q => by simpa only [mul_one] using hμ q⟩
+    fun q => by
+      have hm := hμ q
+      rw [mul_one] at hm
+      exact hm⟩
 
 variable {μ : Measure (DiscreteDual.Ω D)} [IsProbabilityMeasure μ]
 

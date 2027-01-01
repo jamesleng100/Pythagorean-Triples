@@ -2368,3 +2368,14 @@ run_cmd do
 #print axioms Pythagorean.Bands.excess_bound
 #print axioms Pythagorean.Cube.Kernel.slice_bound
 #print axioms Pythagorean.Cube.Kernel.smooth_slice
+#print axioms Pythagorean.Cube.offset_mem
+#print axioms Pythagorean.Cube.strip_estimate
+#print axioms Pythagorean.Cube.strip_transfer
+#print axioms Pythagorean.Cube.strip_error
+#print axioms Pythagorean.Cube.Structure.strip_detect
+#print axioms Pythagorean.Cube.oblique_forms
+#print axioms Pythagorean.Cube.window_corr
+#print axioms Pythagorean.Cube.window_restrict
+#print axioms Pythagorean.Cube.Structure.peel
+#print axioms Pythagorean.Cube.Structure.remove_phases
+#print axioms Pythagorean.Bands.lattice_excess

@@ -234,3 +234,6 @@ This log separates accepted theorems from attempts and unresolved steps.
 
 - **02:26–02:36 UTC.** The [next build](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53076267718) compiled [DefectSplit](Pythagorean/DefectSplit.lean), including the uniform integer solution bound and the dyadic primitive. Drafted [additive-route.md](additive-route.md). Corrected the growth induction and the choice of dual group in the spectral estimate. Began a finite-family detection argument to allow a restriction on one of the eight inputs.
 
+
+- **02:36–02:40 UTC.** [The majorant compiled](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53076838730). Fixed a change of notation in its character measure and a type annotation for the finite partition. Drafted a successive removal argument. This retains one strip per factor and lets a distinguished input be an arbitrary bounded function. It requires the same cyclic structure hypothesis as the earlier detection lemma.
+
