@@ -13,7 +13,7 @@ open scoped Topology InnerProductSpace
 
 theorem absolute_average {I : Type} [Fintype I] (f : I → ℝ) :
     |avg f| ≤ avg fun i => |f i| := by
-  rw [avg,avg,abs_div,abs_natCast]
+  rw [avg,avg,abs_div,abs_of_nonneg (Nat.cast_nonneg (Fintype.card I) : (0:ℝ) ≤ _)]
   exact div_le_div_of_nonneg_right (Finset.abs_sum_le_sum_abs _ _) (Nat.cast_nonneg _)
 
 namespace Cut

@@ -56,8 +56,10 @@ theorem select_coefficients {ε : ℝ} (he : 0 < ε) :
     exact Finset.measurable_fun_sum _ fun p _ => measurable_const.mul
       ((Lp.stronglyMeasurable _).measurable.mul measurable_const)
   · intro q i
-    have hj : Measurable[U,inferInstance] (j q) := measurable_pi_lambda _ fun p =>
-      hk.comp (show Measurable[U,inferInstance] (d q p) from stronglyMeasurable_condExp.measurable)
+    have hg (p : w.shapes) : Measurable[U,inferInstance] (d q p) :=
+      stronglyMeasurable_condExp.measurable
+    letI : MeasurableSpace X := U
+    have hj : Measurable (j q) := measurable_pi_lambda _ fun p => hk.comp (hg p)
     exact hj (measurableSet_singleton i)
   intro q
   have hh (p : w.shapes) : ∀ᵐ x ∂μ, |(b.act T (r p)).v x| ≤ C ∧ |d q p x| ≤ C*C :=

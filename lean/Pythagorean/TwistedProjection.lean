@@ -70,8 +70,7 @@ theorem twisted_transfer [CompleteSpace V] [CompleteSpace W] (h : ScalarLimit we
   have he : ⟪z,embed g⟫_ℝ = 0 := by
     apply tendsto_nhds_unique (hz'.inner (𝕜 := ℝ) (tendsto_const_nhds (x := embed g)))
     refine hp.congr' (Eventually.of_forall fun i => ?_)
-    rw [Function.comp_apply,twisted_average,(U.twist χ).inner_avg]
-    simp only [map_sum,map_smul,sum_inner,real_inner_smul_left,Weights.mean]
+    simp only [Function.comp_apply,twisted_average,Unitary.inner_avg,map_sum,map_smul,sum_inner,real_inner_smul_left,Weights.mean]
     refine Finset.sum_congr rfl fun p _ => ?_
     have hr : ∀ y : Double W, ⟪y,embed g⟫_ℝ = ⟪y.fst,g⟫_ℝ := by
       intro y

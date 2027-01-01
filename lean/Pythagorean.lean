@@ -972,3 +972,12 @@ import Pythagorean.LawSelector
 import Pythagorean.LawAbove
 import Pythagorean.LawBound
 import Pythagorean.LawCorrelations
+import Pythagorean.LawPreservation
+import Pythagorean.LawStability
+import Pythagorean.LawPosition
+import Pythagorean.LawRatios
+import Pythagorean.LawSixMixing
+import Pythagorean.LawBoxes
+import Pythagorean.LawJoining
+import Pythagorean.SatingGame
+import Pythagorean.SatingTower
