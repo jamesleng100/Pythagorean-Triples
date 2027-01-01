@@ -28,17 +28,27 @@ theorem center_pairing (hW : W ≤ m) (hf : Integrable f μ) (hc : Centered μ W
   have hs : Disk W (fun x => conj (g x)) := by
     letI : MeasurableSpace X := W
     exact hg.star
+  have hr : Bounded W (fun x => (conj (g x)).re) := by
+    letI : MeasurableSpace X := W
+    exact hs.re
+  have hm : Bounded W (fun x => (conj (g x)).im) := by
+    letI : MeasurableSpace X := W
+    exact hs.im
   have hi := L2.integrable_inner (𝕜 := ℂ) v w
   rw [L2.inner_def]
   apply Complex.ext
-  · refine (integral_re hi).symm.trans (Eq.trans ?_ (he hs.re))
+  · refine (integral_re hi).symm.trans (Eq.trans ?_ (he hr))
     apply integral_congr_ae
     filter_upwards [hv,hw] with x hx ht
-    rw [RCLike.inner_apply',hx,ht,Complex.mul_re,Complex.ofReal_re,Complex.ofReal_im,mul_zero,sub_zero]
-  refine (integral_im hi).symm.trans (Eq.trans ?_ (he hs.im))
+    rw [RCLike.inner_apply',hx,ht]
+    change (conj (g x) * (f x:ℂ)).re = _
+    rw [Complex.mul_re,Complex.ofReal_re,Complex.ofReal_im,mul_zero,sub_zero]
+  refine (integral_im hi).symm.trans (Eq.trans ?_ (he hm))
   apply integral_congr_ae
   filter_upwards [hv,hw] with x hx ht
-  rw [RCLike.inner_apply',hx,ht,Complex.mul_im,Complex.ofReal_re,Complex.ofReal_im,mul_zero,zero_add]
+  rw [RCLike.inner_apply',hx,ht]
+  change (conj (g x) * (f x:ℂ)).im = _
+  rw [Complex.mul_im,Complex.ofReal_re,Complex.ofReal_im,mul_zero,zero_add]
 
 variable [StandardBorelSpace X]
 
@@ -48,6 +58,7 @@ theorem Piece.center_zero (s : Piece μ hu) (hf : Integrable f μ)
   apply s.coef_ae
   intro E hE
   let W := onePhase U s.φ
+  letI : MeasurableSpace X := m
   have hW : W ≤ m := sup_le hu s.meas.comap_le
   refine center_pairing hW hf hc hw ?_ (s.cut E hE).vec_ae
   have hh : Measurable[W,circleSpace] s.φ := Measurable.of_comap_le le_sup_right

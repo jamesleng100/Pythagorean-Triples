@@ -24,8 +24,8 @@ theorem rotate (J : Joining μ) (hC : MeasurableSet C) (hf : Disk m f) (hg : Dis
   have hi : Integrable (fun y => f (left y) * (g (mid y) * C.indicator (fun _ => c) (right y)))
       J.law := ((hf.comp J.fst.measurable).mul
         ((hg.comp J.snd.measurable).mul (ht.comp J.thd.measurable))).integrable
-  rw [trilinear,integral_re hi,form,← integral_mul_const,← integral_indicator (J.thd.measurable hC)]
-  congr 1
+  refine (integral_re hi).trans (congrArg Complex.re ?_)
+  rw [form,← integral_mul_const,← integral_indicator (J.thd.measurable hC)]
   apply integral_congr_ae
   exact Eventually.of_forall fun y => by
     by_cases h : right y ∈ C <;> simp [h,mul_assoc]

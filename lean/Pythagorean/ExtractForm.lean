@@ -61,7 +61,9 @@ abbrev ambient (X : Type) [MeasurableSpace X] : MeasurableSpace (Three X) := inf
 
 theorem form_average (J : Joining μ) {W : MeasurableSpace (Three X)} (hw : W ≤ ambient X)
     (hC : MeasurableSet C) (hf : MemLp f 2 μ) (hg : MemLp g 2 μ) :
+    letI : MeasurableSpace (Three X) := ambient X
     form J.law C f g = ∫ y, form (conditional J.law hw y) C f g ∂J.law := by
+  letI : MeasurableSpace (Three X) := ambient X
   let S := (right ⁻¹' C : Set (Three X))
   let F (y : Three X) := f (left y) * g (mid y)
   have hs : MeasurableSet S := J.thd.measurable hC

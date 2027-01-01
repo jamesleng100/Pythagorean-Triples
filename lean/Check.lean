@@ -3536,3 +3536,17 @@ run_cmd do
 #print axioms Pythagorean.Codes.Library.full
 #print axioms Pythagorean.Codes.Library.compatible
 #print axioms Pythagorean.Codes.Library.on_joining
+#print axioms Pythagorean.Codes.Library.middle_zero
+#print axioms Pythagorean.Codes.Library.middle_section
+#print axioms Pythagorean.Codes.Catalogue.partner_or_silent
+#print axioms Pythagorean.Codes.Section.freeze
+#print axioms Pythagorean.Codes.change_middle
+#print axioms Pythagorean.Codes.cut_zero
+#print axioms Pythagorean.Codes.Library.left_zero
+#print axioms Pythagorean.Codes.Library.partners
+#print axioms Pythagorean.Codes.Library.left_label
+#print axioms Pythagorean.Codes.Library.last_label
+#print axioms Pythagorean.Codes.Library.pair
+#print axioms Pythagorean.Lines.pair_problem
+#print axioms Pythagorean.partitionRegular_of_structure
+#print axioms Pythagorean.positiveForm_of_structure

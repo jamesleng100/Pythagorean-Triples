@@ -47,6 +47,7 @@ theorem test_zero {f g : X → ℂ} (hf : MemLp f 2 (b .first))
     apply integral_eq_zero_of_ae
     filter_upwards [ae_restrict_of_ae he] with x hx
     erw [hx,inner_zero_right]
+    rfl
   change ⟪v,Cross.block (h.marginal .first) (h.marginal .second) ((view_meas .third) hC) w⟫_ℂ = 0 at hz
   rw [block_inner] at hz
   refine Eq.trans ?_ hz
@@ -78,7 +79,7 @@ theorem match_zero {f g r : X → Circle} (hm : Match ν Components.Order.natura
   filter_upwards [ae_restrict_of_ae ((h.marginal .first).quasiMeasurePreserving.ae hu),
     ae_restrict_of_ae ((h.marginal .second).quasiMeasurePreserving.ae (circ_apply hg.inv))]
     with y hy ht
-  rw [coeff,ht,hy,Circle.coe_inv_eq_conj,starRingEnd_self_apply,mul_comm]
+  rw [coeff,ht,hy,Pi.inv_apply,Circle.coe_inv_eq_conj,starRingEnd_self_apply,mul_comm]
   rfl
 
 end Pythagorean.Extraction

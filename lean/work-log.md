@@ -333,3 +333,5 @@ This log separates accepted theorems from attempts and unresolved steps.
 
 - **09:23–09:27 UTC.** [First extraction checks](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53118854251) exposed notation conflicts, a partial definition that needed unfolding, and a rewrite through coordinate projections. Corrected these. Drafted the selection and transfer lemmas, survival on the joining, the centring test and the catalogue of paired covering families.
 
+- **09:27–09:33 UTC.** [Lean checked](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53119320638) the closed-span selection, support restriction, conditional coefficient, L² sampling and countable cover. Corrected the measurable-space instances in the test identities and the real/complex coercions. Drafted the two conditional cases, first-label and last-label selections, and their composition in CyclicOnly.lean. The composition requires a successful build before it counts as a result.
+

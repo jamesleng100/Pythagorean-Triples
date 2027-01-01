@@ -107,3 +107,10 @@ import Pythagorean
 #check Pythagorean.Codes.Kind.Book.Based.paired
 #check Pythagorean.Codes.Kind.Book.transport
 
+
+#check Pythagorean.Codes.Library.pair
+#check Pythagorean.Lines.pair_problem
+#print Pythagorean.Cube.Structure
+#check Pythagorean.partitionRegular_of_structure
+#check Pythagorean.positiveForm_of_structure
+

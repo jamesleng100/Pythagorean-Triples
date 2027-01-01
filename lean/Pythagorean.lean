@@ -1252,3 +1252,10 @@ import Pythagorean.ExtractCenter
 import Pythagorean.ExtractSignal
 import Pythagorean.ExtractCover
 import Pythagorean.ExtractLibrary
+import Pythagorean.ExtractMiddle
+import Pythagorean.ExtractCases
+import Pythagorean.ExtractFreeze
+import Pythagorean.ExtractLeft
+import Pythagorean.ExtractGroup
+import Pythagorean.ExtractPair
+import Pythagorean.CyclicOnly
