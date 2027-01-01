@@ -4,9 +4,9 @@ The target is [Partition regularity of Pythagorean triples via a weighted invers
 
 ## Last complete checkpoint
 
-[4610a5cd](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53118315099) compiled and passed the dependency audit on 1 January 2027. The audit covered 8,194 imported theorem declarations, including generated lemmas. The checked combined implication is [Lines.partitionRegular_of_projections](Pythagorean/LineProjectionCriterion.lean).
+[70c1fad4](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53121675663) compiled and passed the dependency audit on 1 January 2027. The audit covered 8,357 imported theorem declarations, including generated lemmas. The checked combined implication is [partitionRegular_of_structure](Pythagorean/CyclicOnly.lean).
 
-The arithmetic input is [Cube.Structure](Pythagorean/CubeStructure.lean), motivated by [Frantzikinakis and Host, Theorem 8.1](https://arxiv.org/pdf/1403.0945). Lean derives the two linear estimates and the full [additive estimate](Pythagorean/DriftCriterion.lean) from it. The outstanding dynamical hypothesis is [Lines.ProjectionProblem](Pythagorean/LineProjectionCriterion.lean) at an ultrafilter refining the five successive limits. The theorem `Lines.partitionRegular_of_all_projections` chooses the refinement when the projection result is available for all of them.
+The sole remaining hypothesis [Cube.Structure](Pythagorean/CubeStructure.lean) is a cyclic structure estimate for multiplicative phases. The implication from the [specific Fejér remainder estimate](Pythagorean/FejerInput.lean) in [Frantzikinakis and Host, Theorem 8.1](https://arxiv.org/pdf/1403.0945#page=47) also passed the audit. All transport, projection and sating arguments are included in the checked reduction.
 
 ## What to run
 
@@ -14,7 +14,7 @@ Check [the latest workflow](https://github.com/jamesleng100/Pythagorean-Triples/
 
 ```sh
 lake exe cache get
-lake build Pythagorean.LineProjectionCriterion
+lake build Pythagorean.FejerInput
 lake build
 lake env lean Check.lean
 lake env lean CheckFaces.lean
@@ -24,5 +24,5 @@ The [workflow](../.github/workflows/lean.yml) runs all the specialized checks as
 
 ## Next argument
 
-Use [the projection plan](projection-route.md) with `Codes.Kind.anchored` and `Codes.Kind.Book.Based.paired`. The latter supplies exactly the [transport](Pythagorean/LinePairCriterion.lean) of a pair, using a [finite return argument](transport-route.md). The goal is `Lines.PairProblem P`, since the centre and the signal tests can use separate base multipliers. This will leave cyclic structure as the separate input. See [work-log.md](work-log.md) to distinguish individual modules checked in a partial run from complete audits.
+Use [the shift argument](shift-route.md) to derive `Cube.Structure` from the interval detection result in `AffineElliott.FixedPrimeInverse`. This requires a bridge for cyclic norms and a verified common toolchain. Keep [the higher-order Fourier outline](fejer-route.md) as a separate possible approach. See [work-log.md](work-log.md) to distinguish individual modules checked in a partial run from complete audits.
 

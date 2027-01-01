@@ -1265,3 +1265,7 @@ import Pythagorean.FejerInput
 import Pythagorean.LoebScale
 import Pythagorean.LoebSets
 import Pythagorean.LoebCompact
+import Pythagorean.ShiftTest
+import Pythagorean.ShiftPool
+import Pythagorean.ShiftCoprime
+import Pythagorean.ShiftInterval

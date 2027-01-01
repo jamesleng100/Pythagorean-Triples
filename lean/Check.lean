@@ -3571,3 +3571,14 @@ run_cmd do
 #print axioms Pythagorean.Cube.Scale.ring_sets
 #print axioms Pythagorean.Cube.Scale.finite_cover
 #print axioms Pythagorean.Cube.Scale.sigma
+#print axioms Pythagorean.Cube.Shift.rule_phase
+#print axioms Pythagorean.Cube.Shift.multiplication
+#print axioms Pythagorean.Cube.Shift.telescoping
+#print axioms Pythagorean.Cube.Shift.pool_exists
+#print axioms Pythagorean.Cube.Shift.pool_bounded
+#print axioms Pythagorean.Cube.Shift.gcd_step
+#print axioms Pythagorean.Cube.Shift.repair_rule
+#print axioms Pythagorean.Cube.Shift.repair_small
+#print axioms Pythagorean.Cube.Shift.interval
+#print axioms Pythagorean.Cube.Shift.on_residue
+#print axioms Pythagorean.Cube.Shift.residue_sum
