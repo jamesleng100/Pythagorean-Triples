@@ -6,12 +6,13 @@
 | --- | --- |
 | Two parts on $\mathbb Z/N\mathbb Z$ for every sufficiently large $N$ | `theorem_1_1`, [passage to arbitrary lengths](Pythagorean/FHCyclic.lean) |
 | One common smoothing kernel on a prime cycle for all prefixes | `prime_cycle`, [explicit multiplier version](Pythagorean/FHStructure.lean) |
+| The prescribed kernels from (3.8), including the canonical parameters | [theorem_3_3 and theorem_8_1](Pythagorean/FHSpecified.lean) |
 | Three parts with an averaged error for a probability law | `theorem_2_1`, [general measurable families](Pythagorean/FHStrong.lean) |
 | Unconditional $U^2$ cases | [structure_two](Pythagorean/FHStructure.lean) for prime cycles, `theorem_1_1_two` for all lengths and `theorem_2_1_two` for laws |
 | From $U^2$ to any fixed order for the same smoothing | [upgrade](Pythagorean/FHUpgrade.lean) |
 | Composition with the Pythagorean argument | [partitionRegular_of_inverse](Pythagorean/FHConclusion.lean) and [the versions for the equivalent inputs](Pythagorean/FHInputs.lean) |
 
-The comparison is with [Frantzikinakis and Host, Theorem 1.1](https://arxiv.org/pdf/1403.0945#page=2), [Theorem 2.1](https://arxiv.org/pdf/1403.0945#page=7) and [Theorem 8.1](https://arxiv.org/pdf/1403.0945#page=47). We choose the integer parameters of the dilated Fejér kernels directly. The proof does not use the particular minimization over factorials in their (3.2). In the three-component theorem the complexity bound precedes the length and probability law. The choice within that bound comes afterwards, as in [§8.10, equations (8.19)–(8.20)](https://arxiv.org/pdf/1403.0945#page=53).
+The comparison is with [Frantzikinakis and Host, Theorem 1.1](https://arxiv.org/pdf/1403.0945#page=2), [Theorem 2.1](https://arxiv.org/pdf/1403.0945#page=7) and [Theorem 8.1](https://arxiv.org/pdf/1403.0945#page=47). The common-kernel argument chooses the integer parameters directly. The separate proof of `theorem_8_1` uses the least factorial in (3.2) and the rounded radius in (3.3). In the three-component theorem the complexity bound precedes the length and probability law. The choice within that bound comes afterwards, as in [§8.10, equations (8.19)–(8.20)](https://arxiv.org/pdf/1403.0945#page=53).
 
 The public statements can be inspected after building the corresponding modules.
 
@@ -22,6 +23,9 @@ import Pythagorean.HKFiniteIff
 open Pythagorean.Cube
 #check FH.theorem_1_1
 #check FH.prime_cycle
+#check FH.theorem_3_3
+#check FH.theorem_8_1
+#print FH.Cycles.Decomposition
 #check FH.theorem_2_1
 #check FH.theorem_1_1_two
 #check FH.theorem_2_1_two
@@ -130,6 +134,12 @@ $$
 For any kernel with normalized $L^1$ norm one, put $u=\operatorname{cut} f$ and $v=(u-K*u)/2$. The factor $1/2$ puts $v$ in the unit disk. Suppose $v$ is null at index $d\ge1$ but fails at index $d+1$. The assumed inverse theorem supplies a character $p$ at index $d$ correlating with $v$. It cannot be lower. Every translate pairs to zero in the limit with $u$. Choosing a maximizing translate on each cycle and using the kernel norm shows that [the smoothed part also pairs to zero](Pythagorean/FHFiltered.lean), a contradiction. This is why [the upgrade](Pythagorean/FHUpgrade.lean) applies to a kernel that varies with the function and the cycle.
 
 Failure of a [finite threshold](Pythagorean/FHThreshold.lean) would give counterexamples with $(i+1)!\mid Q_i$ and $(i+1)Q_i\le W_i$. These are exactly the conditions above. Hence one choice of parameters works simultaneously for all sufficiently large prime cycles, all $N\le M$ and all the multiplicative functions. There is no effective numerical value for the threshold in this argument.
+
+## The prescribed smoothing in (3.8)
+
+Fix any choice of a prime $M(N)\ge N$ for each length. The [unconditional large spectrum bound](Pythagorean/FHCover.lean) gives a factorial $q$ for which $|qa|_{M(N)}$ is eventually bounded on the union of all spectra at threshold $\theta^2$. We take $Q$ to be the least such factorial. The [integer radius](Pythagorean/FHCanonical.lean) is the least eventual upper bound on the lengths $|Qa|_{M(N)}$, the integer form of their limsup. If there are no large coefficients we take the maximum to be zero. With radius $b$, set $V=1+\lceil b/Q\rceil$ and $W=QV\lceil 1/\theta^4\rceil$.
+
+The [monotonicity proof](Pythagorean/FHCanonicalOrder.lean) uses the fact that a bounded cyclic length multiplies exactly by a fixed integer on all sufficiently long cycles. This gives divisibility of successive denominators and monotonicity of $V$ as $\theta$ decreases. The gain of the enlarged kernel therefore increases pointwise. On the covered spectrum, the distance of the multiplier to $1$ is at most $\theta^4$. On its complement the input coefficients have magnitude below $\theta^2$. [Parseval](Pythagorean/FHEnlarge.lean) gives the unconditional $U^2$ estimate. The [upgrade for a general smoothing](Pythagorean/FHTuned.lean) then works for every sufficiently small $\theta$, uniformly in the choice of the cycle sequence. The [combined statements](Pythagorean/FHSpecified.lean) give Theorems 3.3 and 8.1.
 
 ## Two further conclusions
 

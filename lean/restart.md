@@ -4,7 +4,7 @@ The target is [Partition regularity of Pythagorean triples via a weighted invers
 
 ## Last complete checkpoint
 
-[1daf1e54](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53131017125) compiled and passed the dependency audit on 1 January 2027. The audit covered 8,848 imported theorem declarations, including generated lemmas. The checked combined implication is [partitionRegular_of_inverse](Pythagorean/FHConclusion.lean).
+[35c76489](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53131804421) compiled and passed the dependency audit on 1 January 2027. The audit covered 8,881 imported theorem declarations, including generated lemmas. The checked combined implication is [partitionRegular_of_inverse](Pythagorean/FHConclusion.lean).
 
 [The structure theorems](Pythagorean/FrantzikinakisHost.lean) now require only the additive inverse hypothesis. The U² cases do not require that hypothesis. [FHConclusion](Pythagorean/FHConclusion.lean) derives both the Fejér estimate and Cube.Structure. The existing transport, projection and sating arguments then give the partition-regularity implication.
 

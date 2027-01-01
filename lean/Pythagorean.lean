@@ -1339,3 +1339,7 @@ import Pythagorean.FHTuned
 import Pythagorean.FHCanonical
 import Pythagorean.FHCanonicalOrder
 import Pythagorean.FHSpecified
+import Pythagorean.FHSmallPart
+import Pythagorean.FHSmallMass
+import Pythagorean.FHClean
+import Pythagorean.FHSample

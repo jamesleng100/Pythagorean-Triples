@@ -3861,3 +3861,28 @@ run_cmd do
 #check Pythagorean.Cube.FH.theorem_3_3
 #check Pythagorean.Cube.FH.theorem_8_1
 
+#print axioms Pythagorean.Cube.FH.Sampling.truncated_le
+#print axioms Pythagorean.Cube.FH.Sampling.small_part_dvd
+#print axioms Pythagorean.Cube.FH.Sampling.small_part_pos
+#print axioms Pythagorean.Cube.FH.Sampling.small_part_order
+#print axioms Pythagorean.Cube.FH.Sampling.small_part_coprime
+#print axioms Pythagorean.Cube.FH.Sampling.small_part_mul
+#print axioms Pythagorean.Cube.FH.Sampling.small_part_small
+#print axioms Pythagorean.Cube.FH.Sampling.order_comparison
+#print axioms Pythagorean.Cube.FH.Sampling.part_product
+#print axioms Pythagorean.Cube.FH.Sampling.tail_card
+#print axioms Pythagorean.Cube.FH.Sampling.many_small
+#print axioms Pythagorean.Cube.FH.Sampling.block_step
+#print axioms Pythagorean.Cube.FH.Sampling.blocks_add
+#print axioms Pythagorean.Cube.FH.Sampling.periodic_discrepancy
+#print axioms Pythagorean.Cube.FH.Sampling.periodic_limit
+#print axioms Pythagorean.Cube.FH.Sampling.clean_limit
+#print axioms Pythagorean.Cube.FH.Sampling.proportion_nn
+#print axioms Pythagorean.Cube.FH.Sampling.scaled_mean
+#print axioms Pythagorean.Cube.FH.Sampling.sample_bounds
+#print axioms Pythagorean.Cube.FH.Sampling.sample_exact
+#print axioms Pythagorean.Cube.FH.Sampling.sample_count
+#print axioms Pythagorean.Cube.FH.Sampling.many_count
+#print axioms Pythagorean.Cube.FH.Sampling.count_limit
+#print axioms Pythagorean.Cube.FH.Sampling.sample_limit
+#print axioms Pythagorean.Cube.FH.Sampling.joint_limit
