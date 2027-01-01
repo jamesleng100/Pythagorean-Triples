@@ -30,6 +30,7 @@ theorem choose_permutations (hu : U ≤ m) (a : L → I → I) {f z : X → I �
   have hr : Measurable[U,inferInstance] r := by
     letI : MeasurableSpace X := U
     exact (measurable_pi_lambda _ hf).prodMk (measurable_pi_lambda _ hz)
+  letI : MeasurableSpace X := m
   have hp : MeasurePreserving r μ (μ.map r) := ⟨hr.mono hu le_rfl,rfl⟩
   have hs : ∀ᵐ w ∂μ.map r, Function.Injective w.1 ∧ ∃ g, ∀ i, w.1 (a g i) = w.2 i := by
     filter_upwards [image_ae hp h] with w hw

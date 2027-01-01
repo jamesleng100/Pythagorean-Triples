@@ -50,7 +50,8 @@ theorem Close.mul (hg : p.Close g s α) (hh : p.Close h t β) :
 theorem Close.inv (hg : p.Close g s α) : p.Close g⁻¹ s⁻¹ α := by
   intro c
   have he := g.property.1.dist_time (g.val⁻¹ (p.key c)) (p.key c) s⁻¹
-  simp [Function.comp_apply] at he
+  have hg' : g.val (g.val⁻¹ (p.key c)) = p.key c := g.val.apply_symm_apply _
+  simp only [Function.comp_apply,hg'] at he
   change dist (b.v (g.val⁻¹ (p.key c))) (b.U s⁻¹ (b.v (p.key c))) < _
   rw [← he,← b.shift_distance,dist_comm]
   exact hg c

@@ -63,9 +63,8 @@ theorem bound : ∃ L : Finset p.L, ∀ (q u v : D), u ∈ range a.e → v ∈ r
   have he := hh.mul (a.near q).inv
   rw [show q⁻¹ * v * u⁻¹ * (q⁻¹ * a.e q)⁻¹ = w by
       rw [mul_inv_rev,inv_inv]
-      calc
-        _ = (q⁻¹ * q) * w := by unfold w; ac_rfl
-        _ = w := by rw [inv_mul_cancel,one_mul],
+      rw [← mul_assoc,mul_comm _ q]
+      simp only [w,← mul_assoc,mul_inv_cancel,one_mul],
     show 6*p.ε + 2*p.ε = 8*p.ε by ring] at he
   refine ⟨r w,(hF.image r).mem_toFinset.mpr ⟨w,hmem q u v hu hv,rfl⟩,?_⟩
   rw [← hr w (h * (a.g q)⁻¹) he,map_mul,map_inv,γ,inv_mul_cancel_right]

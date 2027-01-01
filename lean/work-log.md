@@ -325,3 +325,5 @@ This log separates accepted theorems from attempts and unresolved steps.
 
 - **09:02–09:08 UTC.** [Verified](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53116718496) the measurable global chart theorem, the comparison permutation between any two charts, its time pullback, and purity on the full label set. Fixed errors in the gap, inverse permutation, normalizer and quotient proofs. Added the reference-point selection and the finite return argument. For measurable pullbacks, one can simply record the two countable lists of names. A match between them, if it exists, is coordinatewise unique on a conull Borel set of pairs.
 
+- **09:08–09:12 UTC.** [The run](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53117258502) checked the separation and finite-multiplicity lemmas. Corrected the inversion formula and measurable-space instances in the next layer. Added the cocycle and finite kernel orbit arguments and the passage from phase words to zero lines and multiplication up to a base constant.
+

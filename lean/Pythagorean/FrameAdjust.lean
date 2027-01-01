@@ -43,8 +43,8 @@ theorem adjust (h : d.Based) : ∃ e : k.Book ψ b, e.Adjusted p a := by
   let F (t : D) (i : I) (x : A.X) :=
     k.advance t⁻¹ (A.T.T t x) (d.f (A.T.T t x) ((j t).val i))
   have hm (t : D) (i : I) : Measurable[A.U,inferInstance] (F t i) := by
+    have ht : Measurable[A.U,A.U] (A.T.T t) := A.closed.2.1 t
     letI : MeasurableSpace A.X := A.U
-    have ht : Measurable (A.T.T t) := A.closed.2.1 t
     exact k.advance_meas t⁻¹ ht ((d.meas _).comp ht)
   let f (x : A.X) (i : I) := F (q (n x)) i x
   have hf (i : I) : Measurable[A.U,inferInstance] (fun x => f x i) := by

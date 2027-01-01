@@ -72,7 +72,7 @@ theorem sparse : ∀ᵐ x ∂A.μ, Sparse (d.v x) := by
 
 theorem meas_vector (i : I) : StronglyMeasurable[A.U] (fun x => d.v x i) := by
   letI : MeasurableSpace A.X := A.U
-  have hh : Measurable (fun x : A.X => (⟨x⟩ : Ground A)) := fun _ h => h
+  have hh : Measurable (fun x : A.X => (⟨x⟩ : Ground A)) := Ground.wrap_base
   exact d.strong.comp_measurable (hh.prodMk (d.meas i))
 
 end Book

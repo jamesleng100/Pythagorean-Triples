@@ -1228,3 +1228,8 @@ import Pythagorean.FrameApprox
 import Pythagorean.FrameVisits
 import Pythagorean.FrameAdjust
 import Pythagorean.FrameChoice
+import Pythagorean.FrameCocycle
+import Pythagorean.FrameGroup
+import Pythagorean.FrameOrbit
+import Pythagorean.FramePhase
+import Pythagorean.FrameWords
