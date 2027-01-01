@@ -1207,3 +1207,5 @@ import Pythagorean.LabelWordTime
 import Pythagorean.LabelMetric
 import Pythagorean.LabelRigid
 import Pythagorean.FrameRecord
+import Pythagorean.FrameDistances
+import Pythagorean.FrameShape

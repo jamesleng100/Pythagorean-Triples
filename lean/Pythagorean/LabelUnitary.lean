@@ -51,7 +51,7 @@ theorem operator_invariance (ha : MeasurePreserving a σ μ) (hb : MeasurePreser
       ⟪u,markov ha hb v⟫_ℂ := by
     rw [markov_inner,← lift_comp,← lift_comp,
       lift_congr (ht.comp ha) (ha.comp hT) (funext h₁).symm,
-      lift_congr (ht.comp hb) (hb.comp hT) (funext h₂).symm,lift_comp,lift_comp,pull_inner,markov_inner]
+      lift_congr (ht.comp hb) (hb.comp hT) (funext h₂).symm,lift_comp ha hT,lift_comp hb hT,pull_inner hT,markov_inner]
   apply ext_inner_left ℂ
   intro g
   have hh := hu (lift hs g) f

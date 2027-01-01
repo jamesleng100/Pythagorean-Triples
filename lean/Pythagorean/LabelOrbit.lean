@@ -12,7 +12,7 @@ open MeasureTheory Filter Set
 
 namespace Enumeration
 
-variable {X I : Type} [MeasurableSpace X] [MeasurableSpace I] {μ : Measure X} (b : Enumeration X I)
+variable {X I : Type} [MeasurableSpace X] [MeasurableSpace I] [StandardBorelSpace I] {μ : Measure X} (b : Enumeration X I)
 
 theorem all_entries {p : X × I → Prop} (hh : ∀ᵐ x ∂μ, b.Full x) (h : ∀ᵐ w ∂b.lift μ, p w) :
     ∀ᵐ x ∂μ, ∀ c, b.keep x c → p (x,c) := by

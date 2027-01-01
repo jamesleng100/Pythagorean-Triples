@@ -1,56 +1,70 @@
-# Transport from a reference fibre
+# Transport using finitely many return times
 
-This note proposes a shorter route through §11 of the [simplified manuscript](../partition-simple.tex). It describes the mathematical argument before verification in Lean. The standing inputs are the transition identities in §9 and the Hilbert-space construction of the vectors $\psi$. All statements about a measurable family of countably many labels hold on a common conull set.
+This note gives a proposed route through §11 of the [simplified manuscript](../partition-simple.tex). It supersedes the [earlier approach via closures of isometry groups](transport-closure.md). The [transition argument](label-transitions.md) supplies the input. See [restart.md](restart.md) for the last complete Lean audit.
 
-## Data to be transported
+## The input and a common source
 
-On the ergodic base $X$ let $B_x$ be the countable set of labels of a fixed positive type. Record the integer relations between the labels and give each label a nonzero vector in a separable Hilbert space $V$. Distinct vectors on one fibre form a discrete subset, with only possible accumulation at zero, and each vector occurs with finite multiplicity. The time maps $T_q$ transport the labels, preserve the relations and act on vectors by fixed linear isometries $U_q$ onto $V$. Use the forward direction here.
+On an ergodic system $(X,\mu,T)$ with a smaller invariant sigma algebra, let $B_x$ be the set of labels of one type. Each label carries a nonzero vector in a separable Hilbert space $V$. In each typical fibre the multiset is locally finite away from zero. Write $U_q$ for the isometries of $V$ moving vectors under time $q\in D$. Every time map also preserves the integer relations among labels.
 
-Suppose we have a positive finite law of links from $x$ to $y$, with projection absolutely continuous with respect to $\mu\otimes\mu$. A link gives a bijection of the labels preserving relations in both directions and a linear isometry onto $V$ taking their vectors to the new vectors. Each such isometry commutes with all $U_q$. In §9 the links are the matches in positions one and two on the chosen component event. The domination follows from the unrestricted product marginal.
+There is a probability law of links from $x$ to $y$, with the joint distribution of $(x,y)$ absolutely continuous relative to $\mu\otimes\mu$. A typical link gives a measurable bijection between label sets preserving all integer relations and the distances between every two time translates of labelled vectors. This last assertion follows by applying the two component contractions in opposite directions, simultaneously for every label and time. It only tests countably many identities.
 
-## Measurable frames
+Let $\pi(y)$ record the conditional state, the enumerated names and membership flags, and the vectors tested against a countable dense family. It is measurable for the smaller sigma algebra. Disintegrate the link law over $(x,\pi(y))$ and use Mathlib's representation of a kernel by a uniform random variable. Fubini fixes one seed for which the chosen link is valid almost surely and has the prescribed coordinates. Take a measurable conull subset of success. Absolute continuity gives it positive product measure. Hence there is a single $x_0$ with a positive set of target records on which this choice works. Equality of records suffices for transferring all the label data.
 
-Take one source whose links reach a set of positive measure. This uses disintegration of the link law over its first marginal. At almost every source the target law is absolutely continuous with respect to $\mu$. The data of a link include a countable permutation and its inverse. A Borel choice on a positive set suffices. Restrict to a compact subset of positive conditional measure on which the recorded data and the target map are continuous, and choose a preimage on its compact image. A choice can be made by successive finite covers of decreasing mesh with a test for intersection of compact images at each step. When working on an ambient extension, use a standard Borel code of the base data as target, so the choice depends on the base alone.
-
-The countably many time translates of this positive set cover almost every base point. Use the first translate that works to obtain a measurable frame from the source to each such point. Write $s(x)$ for its isometry and keep the corresponding bijection of the labels. Every frame commutes with the $U_q$. Use pointwise convergence on the group of surjective linear isometries. It is a second countable topological group, since evaluation on a countable dense set determines the topology.
-
-Almost every $x_0$ has the property that the values $s(T_q x_0)$ are dense in the support of the distribution of $s$. Indeed for each basic open set of positive mass, its time saturation has full measure by ergodicity. Change the reference to such an $x_0$ by composing all frames on the right by $s(x_0)^{-1}$, with the analogous change of label bijections.
-
-## A group with a central dense image modulo the stabilizer
-
-Let $H$ consist of the isometries commuting with all the time maps which admit a permutation of the reference labels preserving the vectors under this isometry and preserving all relations in both directions. Put $N=\overline H$ in the isometry group and $G=\overline{U(D)H}$. Every $s(T_q x_0)$ belongs to $U_q H$. Consequently almost every $s(x)$ lies in $G$. The subgroup $N$ is normal in $G$ because it is closed and normalized by the dense subgroup $U(D)H$. Also $G/N$ is abelian. Every member of $N$ permutes the set of reference vectors, since that set is closed away from zero and inverses also converge. We need no extension of the permutations of labels from $H$ to $N$.
-
-For a reference vector $v$ let $J_v$ be its stabilizer in $N$. There is a number $\delta_v>0$ such that distinct images of $v$ under $N$ are at distance at least $\delta_v$. Normality gives the same bound for each $w\in Gv$. If $w,w'\in Gv$ are at distance less than $\delta_v/2$, their stabilizers in $N$ coincide. Indeed any isometry fixing one moves the other by less than $\delta_v$. Thus the stabilizer is locally constant on each $Gv$. There are only countably many stabilizers as $v$ runs through the reference vectors and $w$ runs through $Gv$. The associated families of labels in the moving fibres are measurable by using the initial frames and the relatively open level sets on each orbit.
-
-## Two prescribed families
-
-Fix two stabilizers $J_1,J_2$ from this countable collection. Their normalizers are open in $G$ by local constancy. Choose a symmetric open neighbourhood of the identity in both normalizers so small that all commutators of its elements belong to $J_1\cap J_2$. This uses continuity of the commutator into $N$, where the intersection is open. Let $L$ be generated by this neighbourhood and the central $U_q$. It is open and closed in $G$. Then
+The time saturation of the positive set has full measure. Use the first return and time transport to extend these bijections to measurable frames $f_x:I\to B_x$, where $I=B_{x_0}$ is countable. Write $v_x(i)$ for the vector at $f_x(i)$. All frames have the same relations and the same distance table
 \[
-J=L\cap J_1\cap J_2
+   d(U_q v_x(i),U_r v_x(j))\qquad(i,j\in I,\ q,r\in D).
 \]
-is normal in $L$, is open in $L\cap N$, and contains the commutator subgroup of $L$. Hence $(L\cap N)/J$ is countable, discrete and abelian.
+Here and below all countably many time identities hold simultaneously on an invariant conull set.
 
-Use all reference labels with vectors fixed by $J$. They are preserved by every reference permutation whose isometry belongs to $L$. Any frame taking values in $L$ includes both requested families in the image of these labels, since $J$ is normal in $L$. In particular this conclusion is independent of the choice of the adjusted frame.
+## Choosing two families
+
+Let $G$ be the group of permutations of $I$ preserving the relations and the entire distance table. There are permutations $p(q,x)\in G$ obtained by pulling back the frame at $T_q x$ to the one at $x$. Thus
+\[
+ v_{T_q x}(i)=U_q v_x(p(q,x)i).
+\]
+The pullback convention gives $p(qt,x)=p(t,x)p(q,T_t x)$.
+
+Choose a typical point $a$ whose profile $v_a\in V^I$ lies in the support of the profile law and whose time orbit visits every basic open set of positive measure. This follows from ergodicity and second countability. Write $v=v_a$. For each $i$ choose $\delta_i>0$ such that $d(v(i),v(j))<\delta_i$ forces equality. This same bound works at any image of $i$ by $G$ and in every typical frame, by equality of the distance tables.
+
+Use the countable cover indexed by $(i,t)\in I\times D$. Its member consists of $f_x(i)$ on
+\[
+  d(v_x(i),v_{T_t a}(i)) < \delta_i/8.
+\]
+The support and orbit properties give coverage. For two specified members $(i_b,t_b)$, $b=1,2$, set $k_b=p(t_b,a)i_b$, so that $v_{T_{t_b}a}(i_b)=U_{t_b}v(k_b)$. Choose $\epsilon>0$ with $100\epsilon<\min_b \delta_{i_b}$.
 
 ## A bounded change of frame
 
-The density of $U(D)H$ gives $LH=G$. The open cosets $Lh$ are countable in number. Multiply frames on the right by a fixed reference permutation and isometry for each coset to get measurable frames $s(x)\in L$. By Lusin's theorem take a compact $C\subset L$ with $\mu\{x:s(x)\in C\}>1/2$. For each $q$ choose $x_q$ such that both $s(x_q)$ and $s(T_q x_q)$ lie in $C$. The identity
-\[
-s(T_q x_q)=U_q s(x_q)h_q,\qquad h_q\in H\cap L
-\]
-includes an actual permutation of the reference labels. Put $c_q=s(x_q)^{-1}s(T_q x_q)=U_qh_q$. For almost every $x$ choose the first $q$ with $s(T_qx)\in C$ and replace the frame by
-\[
-\widetilde s(x)=s(T_qx)c_q^{-1}.
-\]
-This differs from $s(x)$ on the right by a member of $H\cap L$, since $U_q$ is central and $s(T_qx)=U_q s(x)h(q,x)$. Use the actual corresponding bijections of labels. The new frames have values in $C C^{-1} C$. This proves relative compactness of the range without a section theorem for general locally compact groups.
+The event $E$ on which $d(v_x(k_b),v(k_b))<\epsilon$ for both $b$ has positive probability. Finitely many translates cover more than half the measure. Write $F\subset D$ for a finite set such that $\bigcup_{r\in F} T_r^{-1} E$ has this property.
 
-## Finite error and finite kernel orbits
-
-The pullback on the reference labels has vector map
+For every $s\in D$ there exist $r,r'\in F$ and $x$ with $T_r x,T_{r's}x\in E$, by intersection of two events of probability greater than one half. With $y=T_r x$ and $q=r'sr^{-1}$ put $g_s=p(q,y)$. The time rule and the two visits give
 \[
-k(q,x)=\widetilde s(x)^{-1}U_q^{-1}\widetilde s(T_qx)\in H\cap L.
+ d(v(g_s k_b),U_{s^{-1} e_s}v(k_b))<2\epsilon,\qquad e_s=r(r')^{-1}\in FF^{-1}.
 \]
-Its class in $(L\cap N)/J$ is measurable. The action on the group presented by the selected reference labels and their integer relations is measurable coordinate by coordinate. Take the group of pairs of a class and an induced automorphism arising from actual reference permutations with isometry in $H\cap L$. Use its image in the discrete quotient for the target of the homomorphism. Elements of the kernel preserve the vector of each selected label, so every generator has finite orbit by finite multiplicity. This extends to every finite word.
+Indeed $v_y(g_s k_b)$ is within $\epsilon$ of $U_{q^{-1}}v(k_b)$, while $v_y(k_b)$ is within $\epsilon$ of $v(k_b)$. Compare the two vectors inside the frame at $y$ and use the common distance table.
 
-Choose one realized $k(q,x)$ for each $q$. The ratios of $k(q,x)$ to the chosen values belong to a single compact subset of $L\cap N$, by centrality of $U_q$, the compact range bound and closedness of $L\cap N$. Its image in the discrete quotient is finite. This supplies the finite set of errors required by [Lines.Transport](Pythagorean/LinePairCriterion.lean). The cocycle identity follows by cancellation of the intermediate frame, both on the discrete quotient and on the actual labels.
+For a typical $x$, choose the first $t$ with $T_t x\in E$. Replace $f_x$ by $f'_x=f_x\circ p(t,x)g_{t^{-1}}$. Denote the new profiles and pullback permutations by $v'_x,p'(q,x)$. Then for $e(x)=e_{t^{-1}}$,
+\[
+ d(v'_x(k_b),U_{e(x)}v(k_b))<3\epsilon.
+\]
+To see this, the definition gives $v'_x(k_b)=U_{t^{-1}}v_{T_t x}(g_{t^{-1}}k_b)$. Apply the $2\epsilon$ bound within the frame at $T_t x$ and use its visit to $E$. The change of frame uses countably many choices. One can measure the resulting pullbacks coordinate by coordinate, by comparing names.
+
+The adjusted pullback satisfies
+\[
+ d(v(p'(q,x) k_b), U_{q^{-1}e(T_qx)e(x)^{-1}}v(k_b))<6\epsilon .
+\]
+This follows by comparing $v'_x(p'(q,x) k_b)=U_{q^{-1}}v'_{T_q x}(k_b)$ with the same translation applied to $v'_x(k_b)$ and using the common distance table.
+
+## An abelian quotient and finite error
+
+Call $g\in G$ good if there exists a time $u$ with $d(v(g k_b),U_u v(k_b))<6\epsilon$ for both $b$. The inverse is good by the distance table. Let $L$ be the subgroup generated by these permutations, and let $J$ be the subgroup of $L$ fixing the two vectors $v(k_b)$. Fixing a vector allows permutation of the labels at that vector.
+
+Each good $g$ normalizes $J$. For $h\in J$, $v(hg k_b)$ and $v(g k_b)$ are both within $6\epsilon$ of $U_u v(k_b)$, so they coincide by the gap at $g k_b$. The same holds for $g^{-1}$. Any two good elements $g,g'$ commute modulo $J$. The vectors at $gg' k_b$ and $g'g k_b$ are each within $12\epsilon$ of $U_{uu'}v(k_b)$ by the distance table and commutativity of time. Thus $L/J$ is abelian. It is countable since a coset is determined by the two image vectors.
+
+Choose $\gamma(q)=g_q J$. For each $q,x$, the element $p'(q,x)g_q^{-1}$ takes both vectors within $8\epsilon$ of the corresponding time translates by $e(T_q x)e(x)^{-1}e_q^{-1}$. These times belong to a fixed finite set. Two such elements corresponding to the same time agree on both vectors, by the gap. Choosing one representative for each realized time gives the finite error set.
+
+## The selected label group
+
+Use all indices whose vectors are fixed by $J$. This subset is $L$-invariant by normality. It contains the preimages under $f'_x$ of the two requested labels on their respective events. For such a label let $j$ be its adjusted index. Its vector is within $\delta_{i_b}/8+3\epsilon$ of $U_{t_b e(x)^{-1}}v'_x(k_b)$. The same holds after any member of $J$ acts on $j$. Twice this bound is less than $\delta_{i_b}$, which is a valid gap at $j$ since it is a $G$-translate of $i_b$. This proves the claim.
+
+Take the free abelian group on these selected indices modulo the common flat words. The action of $L$ descends since it preserves all the relations. Each generator has finite orbit under $J$ by finite multiplicity of its vector. Every integer word therefore has finite orbit. Nonzero classes have zero conditional mean by the exact matching identity. Choosing phase representatives for the classes gives multiplication and time laws up to constants on each fibre. These constants can be chosen measurably by conditional integration. This is the input required by [Lines.Transport](Pythagorean/LinePairCriterion.lean).
 

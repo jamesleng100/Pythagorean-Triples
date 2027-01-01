@@ -8,7 +8,7 @@ noncomputable section
 
 namespace Pythagorean.Relations
 
-open MeasureTheory Filter Set Cross
+open MeasureTheory Filter Set Cross Lines
 open scoped ENNReal
 
 variable {I J X Y : Type} [MeasurableSpace X] [MeasurableSpace Y]
@@ -16,7 +16,7 @@ variable {I J X Y : Type} [MeasurableSpace X] [MeasurableSpace Y]
 
 
 theorem countable_words (I : Type) [Countable I] : Countable (FreeAbelianGroup I) :=
-  Countable.of_injective _ (FreeAbelianGroup.equivFinsupp I).injective
+  (FreeAbelianGroup.equivFinsupp I).injective.countable
 
 def word (f : I → X → Circle) (w : FreeAbelianGroup I) (x : X) : Circle :=
   (FreeAbelianGroup.lift (fun i => Additive.ofMul (f i x)) w).toMul

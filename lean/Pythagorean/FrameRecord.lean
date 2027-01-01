@@ -50,21 +50,29 @@ theorem record_exists (hm : StronglyMeasurable ψ) :
   let π (x : A.X) : Z :=
     (fun E => (state A x).real E.val,
      fun n => (k.L n x,(S n).indicator 1 x,fun m => ⟪w x n,denseSeq k.V m⟫_ℂ))
-  have hv (n : ℕ) : MeasurableSet[A.U] (S n) :=
-    k.F.layer_base k.τ (show Measurable[A.U,A.U] (id : A.X → A.X) from fun _ hs => hs) (k.lists.1 n)
   have hπ : Measurable[A.U,inferInstance] π := by
-    have ha : Measurable[A.U,inferInstance]
-        (fun x => fun E : samples A.X => (state A x).real E.val) :=
-      measurable_pi_lambda _ (fun E : samples A.X =>
-        mass_meas (μ := A.μ) A.closed.1 (sample_meas E.property))
-    letI : MeasurableSpace A.X := A.U
-    refine ha.prodMk ?_
-    refine measurable_pi_lambda _ fun n => (k.lists.1 n).prodMk
-      ((measurable_one.indicator (hv n)).prodMk ?_)
-    have ht : StronglyMeasurable (fun x => w x n) :=
-      hm.comp_measurable (Ground.wrap_base.prodMk (k.lists.1 n))
-    exact measurable_pi_lambda _ fun m => (ht.inner stronglyMeasurable_const).measurable
-  refine ⟨Z,inferInstance,inferInstance,π,hπ,?_⟩
+    have hh : Measurable (fun x : Ground A => π x.point) := by
+      have ha : Measurable (fun x : Ground A => fun E : samples A.X =>
+          (state A x.point).real E.val) :=
+        measurable_pi_lambda _ (fun E : samples A.X =>
+          (mass_meas (μ := A.μ) A.closed.1 (sample_meas E.property)).comp Ground.base_meas)
+      refine ha.prodMk ?_
+      refine measurable_pi_lambda _ fun n => ((k.lists.1 n).comp Ground.base_meas).prodMk ?_
+      have hv : MeasurableSet (Ground.point ⁻¹' S n : Set (Ground A)) :=
+        k.F.layer_base k.τ Ground.base_meas ((k.lists.1 n).comp Ground.base_meas)
+      have ht : StronglyMeasurable (fun x : Ground A => w x.point n) :=
+        hm.comp_measurable (k.ground.graph_meas n)
+      have hu : Measurable (fun x : Ground A => (S n).indicator (1 : A.X → ℕ) x.point) := by
+        have he : (fun x : Ground A => (S n).indicator (1 : A.X → ℕ) x.point) =
+            (Ground.point ⁻¹' S n).indicator 1 := by
+          funext x
+          by_cases h : x.point ∈ S n <;> simp [h]
+        rw [he]
+        exact measurable_one.indicator hv
+      exact hu.prodMk (measurable_pi_lambda _ fun m => (ht.inner stronglyMeasurable_const).measurable)
+    exact hh.comp Ground.wrap_base
+  haveI : StandardBorelSpace Z := by unfold Z; infer_instance
+  refine ⟨Z,_,this,π,hπ,?_⟩
   intro x y hx hy he
   have h₁ (n) := congrFun (congrArg Prod.snd he) n
   have hl (n) : k.L n x = k.L n y := congrArg Prod.fst (h₁ n)
@@ -81,10 +89,12 @@ theorem record_exists (hm : StronglyMeasurable ψ) :
     constructor
     · intro hc
       obtain ⟨n,rfl⟩ := hx c hc
+      change k.present y (k.L n x)
       rw [hl]
       exact (hs n).mp hc
     intro hc
     obtain ⟨n,rfl⟩ := hy c hc
+    change k.present x (k.L n y)
     rw [← hl]
     exact (hs n).mpr hc
   intro c hc

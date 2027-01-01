@@ -9,7 +9,7 @@ noncomputable section
 
 namespace Pythagorean.Relations
 
-open MeasureTheory Filter Set Cross
+open MeasureTheory Filter Set Cross Lines Components
 open scoped ENNReal
 
 variable {I J X Y : Type} [MeasurableSpace X] [MeasurableSpace Y]

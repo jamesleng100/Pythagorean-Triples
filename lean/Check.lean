@@ -3394,3 +3394,10 @@ run_cmd do
 #print axioms Pythagorean.Codes.Kind.Rigid.test
 #print axioms Pythagorean.Codes.Kind.record_exists
 #print axioms Pythagorean.Codes.Kind.Aligned.symm
+#print axioms Pythagorean.Frames.Pattern.Fits.compare
+#print axioms Pythagorean.Frames.Pattern.Fits.reindex
+#print axioms Pythagorean.Frames.Pattern.Fits.move
+#print axioms Pythagorean.Frames.Pattern.symmetries
+#print axioms Pythagorean.Codes.Kind.chart_pattern
+#print axioms Pythagorean.Codes.Kind.Regular.partners
+#print axioms Pythagorean.Codes.Kind.Regular.orthogonal
