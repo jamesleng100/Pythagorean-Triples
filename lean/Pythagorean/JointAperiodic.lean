@@ -37,7 +37,6 @@ theorem first_cancel (hs : Structure) (hne : p ≠ q) (hχ : ¬ Pretends χ) :
   rw [sub_zero] at h
   refine h.congr' ?_
   filter_upwards [eventually_ge_atTop g.size] with N hn
-  dsimp only
   rw [← sub_div,edge,edge,fullSum,← sum_sub_distrib]
   apply congrArg (· / (scale N:ℂ))
   refine sum_congr rfl fun z _ => ?_
@@ -81,7 +80,7 @@ theorem Cube.Structure.joint_aperiodic (hs : Structure) {χ ψ : D →* Circle}
     filter_upwards [eventually_ge_atTop g.size] with N hn
     exact (Joint.mixed_eq t u χ ψ hn).symm
   exact grid_cancel g (Joint.test χ ψ) (katai (envelope_support _ _)
-    (envelope_bound _ _ (fun a => by simp [Joint.test,norm_mul])) hd)
+    (envelope_bound _ _ (fun a => by simp [Joint.test,norm_mul,Circle.norm_coe])) hd)
 
 end Pythagorean
 

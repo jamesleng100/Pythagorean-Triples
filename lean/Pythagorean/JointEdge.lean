@@ -33,7 +33,7 @@ theorem walls_sum [NeZero Q] (a : Lattice) (z : Lattice) :
     simp only [Fintype.prod_bool,walls,axes,Bool.false_eq_true,if_true,if_false,dot,
       one_mul,zero_mul,add_zero,zero_add,indicator]
     change (if y = 1-x then (1:ℂ) else 0) * (if x = x then 1 else 0) = _
-    rw [hh,if_pos rfl,mul_one]
+    simp only [hh,if_pos rfl,mul_one]
   · intro r _ hr
     simp only [Fintype.prod_bool,walls,axes,Bool.false_eq_true,if_true,if_false,dot,
       one_mul,zero_mul,add_zero,zero_add,indicator,

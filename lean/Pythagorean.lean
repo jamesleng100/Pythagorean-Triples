@@ -913,3 +913,6 @@ import Pythagorean.JointBounds
 import Pythagorean.JointEdge
 import Pythagorean.JointProduct
 import Pythagorean.JointAperiodic
+import Pythagorean.ProductDensity
+import Pythagorean.ShapeForm
+import Pythagorean.JointCongruence

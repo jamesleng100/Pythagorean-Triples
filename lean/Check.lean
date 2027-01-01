@@ -2534,3 +2534,11 @@ run_cmd do
 #print axioms Pythagorean.Joint.first_cancel
 #print axioms Pythagorean.Joint.second_cancel
 #print axioms Pythagorean.Cube.Structure.joint_aperiodic
+#print axioms Pythagorean.Concentration.cross_density
+#print axioms Pythagorean.Concentration.cross_square
+#print axioms Pythagorean.Concentration.ShapeForm.prime_density
+#print axioms Pythagorean.Concentration.ShapeForm.square_density
+#print axioms Pythagorean.Concentration.ShapeForm.large_prime_bound
+#print axioms Pythagorean.Local.denominator_modulus
+#print axioms Pythagorean.Sieve.Scales.deep_congr
+#print axioms Pythagorean.Sieve.Scales.n_modulus
