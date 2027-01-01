@@ -2,13 +2,15 @@
 
 **In progress.** The goal is [`Pythagorean.PartitionRegular`](Pythagorean/Basic.lean). The arbitrary-colour theorem has no unconditional proof in this directory yet. The associated manuscript is the [simplified finite-colour draft](../partition-simple.tex).
 
-The [complete build and dependency audit at 325fe39c](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53135249542) checked 9,141 theorem declarations, including generated lemmas. The most advanced combined implication at this checkpoint is [partitionRegular_of_inverse](Pythagorean/FHConclusion.lean). Its hypothesis and the Frantzikinakis–Host statements are printed by [Check.lean](Check.lean).
+The [complete build and dependency audit at b6150d77](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53137052029) checked 9,180 theorem declarations, including generated lemmas. The most advanced combined implication at this checkpoint is [partitionRegular_of_inverse](Pythagorean/FHConclusion.lean). Its hypothesis and the Frantzikinakis–Host statements are printed by [Check.lean](Check.lean).
 
 ## Current work
 
-The main result now follows from one explicit [rank-one inverse hypothesis](Pythagorean/HKInverse.lean) for **additive** prime cycles. [FrantzikinakisHost.lean](Pythagorean/FrantzikinakisHost.lean) states the two-component theorem for arbitrary lengths, the common-kernel theorem on prime cycles and the three-component theorem for probability laws. The U² cases are unconditional. [FHConclusion](Pythagorean/FHConclusion.lean) supplies the missing cyclic structure estimate to [the previous reduction](Pythagorean/CyclicOnly.lean). The [proof guide](host-kra-route.md) explains the dilation argument, the use of Kátai’s criterion, the different cycle lengths and the exact dependency on the inverse theorem.
+The main result now follows from one explicit [rank-one inverse hypothesis](Pythagorean/HKInverse.lean) for **additive** prime cycles. [FrantzikinakisHost.lean](Pythagorean/FrantzikinakisHost.lean) states the two-component theorem for arbitrary lengths, the common-kernel theorem on prime cycles and the three-component theorem for probability laws. The U² cases are unconditional. The [proof for a fixed pair of parameters](fixed-parameters.md) selects the period and complexity before either length is known. The [maximal estimate](Pythagorean/FHMaximal.lean) bounds the error for every prefix of every sufficiently large prime cycle by one integrable function.
 
-The [module formulation](Pythagorean/HKModule.lean) and [finite testing formulation](Pythagorean/HKFiniteIff.lean) are equivalent to the additive hypothesis. These equivalences leave the hypothesis unproved. The [external library pilot](shift-route.md) remains paused. See [the restart note](restart.md) for the checked milestones and [the latest workflow](https://github.com/jamesleng100/Pythagorean-Triples/actions/workflows/lean.yml?query=branch%3Alean-formalization) for any changes since that checkpoint.
+[FHConclusion](Pythagorean/FHConclusion.lean) supplies the missing cyclic structure estimate to [the previous reduction](Pythagorean/CyclicOnly.lean). The [proof guide](host-kra-route.md) explains the dilation argument, the use of Kátai’s criterion, the different cycle lengths and the exact dependency on the inverse theorem.
+
+The [module formulation](Pythagorean/HKModule.lean) and [finite testing formulation](Pythagorean/HKFiniteIff.lean) are equivalent to the additive hypothesis, which remains unproved in Lean. [CheckFH.lean](CheckFH.lean) checks the structure statements independently of the Pythagorean application. The [external library pilot](shift-route.md) remains paused. See [the restart note](restart.md) for the checked milestones and [the latest workflow](https://github.com/jamesleng100/Pythagorean-Triples/actions/workflows/lean.yml?query=branch%3Alean-formalization) for any changes since that checkpoint.
 
 ## How to read the project
 
@@ -236,6 +238,7 @@ lake env lean Check.lean
 To check the square-factor reduction alone, run `lake build Pythagorean.Inverse` followed by `lake env lean CheckSquare.lean` from the Lean directory. To see the representation inputs and their dependency checks, run `lake build Pythagorean.LabelExtension Pythagorean.Stabilizer` and `lake env lean CheckModes.lean`.
 
 [Check.lean](Check.lean) checks the dependencies of the project theorems and prints selected axiom lists. The permitted foundations are `propext`, `Classical.choice` and `Quot.sound`. GitHub runs the checks on the [formalization branch](https://github.com/jamesleng100/Pythagorean-Triples/actions/workflows/lean.yml?query=branch%3Alean-formalization). See the [work log](work-log.md) for checked milestones.
+
 
 
 

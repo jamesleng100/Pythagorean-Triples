@@ -1370,3 +1370,6 @@ import Pythagorean.FHMaximal
 import Pythagorean.FHSupport
 import Pythagorean.FHShortPrefix
 import Pythagorean.FHPrimeSample
+import Pythagorean.FHProgressionMeans
+import Pythagorean.FHResidueInverse
+import Pythagorean.FHAperiodic

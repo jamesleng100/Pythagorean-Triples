@@ -4018,3 +4018,25 @@ run_cmd do
 #print axioms Pythagorean.Cube.FH.divisor_second
 #print axioms Pythagorean.Cube.FH.divisor_variance
 #print axioms Pythagorean.Cube.FH.part_gram_identity
+#print axioms Pythagorean.Cube.FH.Aperiodic.small
+#print axioms Pythagorean.Cube.FH.initial_class
+#print axioms Pythagorean.Cube.FH.initial_class_sum
+#print axioms Pythagorean.Cube.FH.SmallAP.residue
+#print axioms Pythagorean.Cube.FH.SmallAP.chunk_bound
+#print axioms Pythagorean.Cube.FH.SmallAP.smoothing
+#print axioms Pythagorean.Cube.FH.moment_ceiling
+#print axioms Pythagorean.Cube.FH.small_prime_cut
+#print axioms Pythagorean.Cube.FH.small_cut
+#print axioms Pythagorean.Cube.FH.progression_inverse
+#print axioms Pythagorean.Cube.FH.mean_power
+#print axioms Pythagorean.Cube.FH.mean_le_gowers
+#print axioms Pythagorean.Cube.FH.interval_mask
+#print axioms Pythagorean.Cube.FH.interval_inverse
+#print axioms Pythagorean.Cube.FH.Aperiodic.uniform
+#print axioms Pythagorean.Cube.FH.theorem_2_5
+#print axioms Pythagorean.Cube.FH.theorem_2_5_two
+#print Pythagorean.Cube.FH.Aperiodic
+#print Pythagorean.Cube.FH.intervalNorm
+#check Pythagorean.Cube.FH.interval_inverse
+#check Pythagorean.Cube.FH.theorem_2_5
+#check Pythagorean.Cube.FH.theorem_2_5_two
