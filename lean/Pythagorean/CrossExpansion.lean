@@ -24,6 +24,7 @@ theorem expectation_down {Y : Type} [MeasurableSpace Y] [StandardBorelSpace Y]
     Integrable g ν ∧ ∀ S, MeasurableSet S →
       (∫ y in S, g y ∂ν) = ∫ x in π ⁻¹' S, f x ∂μ := by
   let U := (inferInstance : MeasurableSpace Y).comap π
+  letI : MeasurableSpace X := m
   have hm : Measurable[U,inferInstance] (μ[f | U]) := stronglyMeasurable_condExp.measurable
   obtain ⟨h,hh,he⟩ := hm.exists_eq_measurable_comp
   have hh' : Integrable h ν := by

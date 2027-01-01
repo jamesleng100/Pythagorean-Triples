@@ -35,11 +35,27 @@ theorem slice_at (π₀ : Measure (Three X)) [IsProbabilityMeasure π₀] (i : P
   rw [hh,hh]
   cases i <;> rfl
 
+open Classical in
+def withLaw (σ : Measure (Three X)) (b : Position → Measure X) (i j : Position) :
+    Space (b j) →L[ℂ] Space (b i) :=
+  if h : MeasurePreserving i.view σ (b i) ∧ MeasurePreserving j.view σ (b j) then
+    markov h.1 h.2 else 0
+
+theorem withLaw_eq {σ : Measure (Three X)} {i j : Position}
+    (hi : MeasurePreserving i.view σ (b i)) (hj : MeasurePreserving j.view σ (b j)) :
+    withLaw σ b i j = markov hi hj := by
+  unfold withLaw
+  rw [dif_pos (And.intro hi hj)]
+
+theorem withLaw_zero {σ : Measure (Three X)} {i j : Position}
+    (hn : ¬ (MeasurePreserving i.view σ (b i) ∧ MeasurePreserving j.view σ (b j))) :
+    withLaw σ b i j = 0 := by
+  unfold withLaw
+  rw [dif_neg hn]
+
 def transition (π₀ : Measure (Three X)) [IsProbabilityMeasure π₀]
-    (b : Position → Measure X) (a : Components.Order) (x : X) : Space (b a.k) →L[ℂ] Space (b a.j) := by
-  classical
-  exact if h : MeasurePreserving a.j.view (slice π₀ a.i x) (b a.j) ∧
-      MeasurePreserving a.k.view (slice π₀ a.i x) (b a.k) then markov h.1 h.2 else 0
+    (b : Position → Measure X) (a : Components.Order) (x : X) : Space (b a.k) →L[ℂ] Space (b a.j) :=
+  withLaw (slice π₀ a.i x) b a.j a.k
 
 theorem actual (p : Pairs π₀ b) (a : Components.Order) :
     ∀ᵐ t ∂π₀, ∃ (h₁ : MeasurePreserving a.j.view (conditional π₀ (axis_le a.i) t) (b a.j))
@@ -48,19 +64,18 @@ theorem actual (p : Pairs π₀ b) (a : Components.Order) :
   filter_upwards [independent_conditional (p a.j a.i a.ij.symm),
     independent_conditional (p a.k a.i a.ik.symm)] with t ht hu
   refine ⟨ht,hu,?_⟩
-  unfold transition
-  simp only [slice_at,dif_pos (And.intro ht hu)]
+  rw [transition,slice_at]
+  exact withLaw_eq ht hu
 
 theorem reverse_at (π₀ : Measure (Three X)) [IsProbabilityMeasure π₀]
     (b : Position → Measure X) (a : Components.Order) (x : X) :
     transition π₀ b a.swap x = (transition π₀ b a x)† := by
-  unfold transition
-  simp only [Components.Order.swap]
-  split_ifs with h h' h'
-  · exact (markov_adjoint h.2 h.1).symm
-  · exact (h' h.symm).elim
-  · exact (h h'.symm).elim
-  exact (map_zero _).symm
+  let σ := slice π₀ a.i x
+  change withLaw σ b a.k a.j = (withLaw σ b a.j a.k)†
+  by_cases h : MeasurePreserving a.j.view σ (b a.j) ∧ MeasurePreserving a.k.view σ (b a.k)
+  · rw [withLaw_eq h.2 h.1,withLaw_eq h.1 h.2,markov_adjoint]
+  rw [withLaw_zero h,withLaw_zero (b := b) (σ := σ) (i := a.k) (j := a.j)
+    (fun he => h he.symm),map_zero]
 
 theorem edge_pairing (p : Pairs π₀ b) (a : Components.Order) (u : Space (b a.j)) (v : Space (b a.k)) :
     (fun t => ⟪u,transition π₀ b a (a.i.view t) v⟫_ℂ) =ᵐ[π₀]

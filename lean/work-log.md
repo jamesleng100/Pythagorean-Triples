@@ -277,3 +277,6 @@ This log separates accepted theorems from attempts and unresolved steps.
 
 - **06:37–06:41 UTC.** [2b9f2320 passed the full build and dependency audit](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53101655293) with 7,095 theorem declarations including generated lemmas. The abstract diagonalization now reaches [measurable phase extraction](Pythagorean/CrossRay.lean). Drafted the concrete compactness argument using finite sums of squared image norms, [the tensor estimate](Pythagorean/CrossEnergy.lean) and [the conditional operator](Pythagorean/CrossEdge.lean).
 
+
+- **06:42–06:53 UTC.** The first [integration check](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53102130175) caught a coercion in the compactness estimate, timeouts and an invalid binder. Reworked those proofs. Drafted the [two conditional paths](Pythagorean/CrossRectangle.lean), the [exchange of an event with the conditioning variable](Pythagorean/CrossExchange.lean), a [criterion](Pythagorean/CrossProduce.lean) using vectors producing compatible phases, and the [spanning and commutation statements](Pythagorean/CrossFinish.lean). These last drafts still require integration checks.
+

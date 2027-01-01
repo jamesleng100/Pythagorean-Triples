@@ -43,7 +43,26 @@ theorem common_line {r s : X → H}
   obtain ⟨k,hj',hk⟩ := (hj.and hi).exists
   exact hj'.trans hk.symm
 
-set_option maxHeartbeats 1200000 in
+theorem product_line (p : Around σ μ ν κ ρ x y c d)
+    (r s : X → H) {χ ψ : X → Circle}
+    (he : ∀ᵐ t ∂σ, (χ (x t):ℂ) • s (d t) = (ψ (c t):ℂ) • r (y t))
+    (hn : ∀ᵐ j ∂ν, r j ≠ 0) :
+    ∃ v : H, v ≠ 0 ∧ (∀ᵐ y ∂ν, UnitMultiple (r y) v) ∧
+      ∀ᵐ d ∂ρ, UnitMultiple (s d) v := by
+  have hp : ∀ᵐ z ∂ν.prod ρ, UnitMultiple (r z.1) (s z.2) := by
+    refine transfer_ae p.yd ?_
+    filter_upwards [he] with t ht
+    exact unit_proportional (a := ψ (c t)) (b := χ (x t)) (u := r (y t)) (v := s (d t)) ht.symm
+  exact common_line (r := r) (s := s) (Measure.ae_ae_of_ae_prod hp) hn
+
+theorem scalar_equal {a b e f : Circle} {r : H} (hr : r ≠ 0) {v w : H}
+    (he : (a:ℂ) • v = (b:ℂ) • w) (hv : v = (e:ℂ) • r) (hw : w = (f:ℂ) • r) :
+    a * e = b * f := by
+  rw [hv,hw,smul_smul,smul_smul] at he
+  apply Subtype.ext
+  rw [Circle.coe_mul,Circle.coe_mul]
+  exact smul_left_injective ℂ hr he
+
 theorem complete_phases (p : Around σ μ ν κ ρ x y c d)
     (ht : ∀ᵐ t ∂σ, Tile (F (x t)) (G (y t)) (K (c t)) (N (d t)))
     (g : Expansion ν G) (n : Expansion ρ N) (hg : FixedSquare ν G)
@@ -57,20 +76,16 @@ theorem complete_phases (p : Around σ μ ν κ ρ x y c d)
     filter_upwards [ht,p.xcd.first.quasiMeasurePreserving.ae hf,
       p.cxy.first.quasiMeasurePreserving.ae hk] with t hh hx hc
     simpa only [hx,hc,map_smul] using hh.opposite u
-  have hp : ∀ᵐ z ∂ν.prod ρ, UnitMultiple (((G z.1)†) w) (((N z.2)†) v) :=
-    transfer_ae p.yd (he.mono fun _ hh => unit_proportional hh.symm)
   obtain ⟨_,ha,hb⟩ := hg.positive hw
-  obtain ⟨r,hr,hr₁,hr₂⟩ := common_line (Measure.ae_ae_of_ae_prod hp)
-    (hb.mono fun _ h => norm_pos_iff.mp (h.symm ▸ ha))
+  have hn : ∀ᵐ j ∂ν, ((G j)†) w ≠ 0 := hb.mono fun _ h => norm_pos_iff.mp (h.symm ▸ ha)
+  obtain ⟨r,hr,hr₁,hr₂⟩ := product_line p (fun j => ((G j)†) w) (fun j => ((N j)†) v)
+    (χ := χ) (ψ := ψ) he hn
   obtain ⟨θ,hθ,h₁⟩ := g.ray hr hr₁
   obtain ⟨τ,hτ,h₂⟩ := n.ray hr hr₂
   refine ⟨θ,τ,hθ,hτ,?_⟩
   filter_upwards [he,p.ycd.first.quasiMeasurePreserving.ae h₁,p.dxy.first.quasiMeasurePreserving.ae h₂]
     with t hh hy hd
-  rw [hy,hd,smul_smul,smul_smul] at hh
-  apply Subtype.ext
-  rw [Circle.coe_mul,Circle.coe_mul]
-  exact smul_left_injective ℂ hr hh
+  exact scalar_equal (a := χ (x t)) (b := ψ (c t)) (e := τ (d t)) (f := θ (y t)) hr hh hd hy
 
 variable [SecondCountableTopology A] [SecondCountableTopology B] [SecondCountableTopology E]
 

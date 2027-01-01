@@ -31,7 +31,10 @@ def maskLinear (σ : Measure Ω) (hs : MeasurableSet S) : Space σ →ₗ[ℂ] S
     filter_upwards [masked_apply hs (u+v),masked_apply hs u,masked_apply hs v,Lp.coeFn_add u v,
       Lp.coeFn_add (masked hs u) (masked hs v)] with t h₁ h₂ h₃ h₄ h₅
     rw [h₁,h₅,Pi.add_apply,h₂,h₃]
-    by_cases ht : t ∈ S <;> simp only [Set.indicator_of_mem, Set.indicator_of_notMem, ht,h₄,Pi.add_apply,add_zero]
+    by_cases ht : t ∈ S
+    · rw [indicator_of_mem ht,indicator_of_mem ht,indicator_of_mem ht]
+      exact h₄
+    rw [indicator_of_notMem ht,indicator_of_notMem ht,indicator_of_notMem ht,add_zero]
   map_smul' z u := by
     change masked hs (z • u) = z • masked hs u
     apply Lp.ext

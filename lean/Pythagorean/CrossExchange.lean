@@ -42,9 +42,8 @@ theorem exchange (p : Pairs π₀ b) (a : Components.Order) (u : Space (b a.j))
     (∫ x in R.val, ⟪u,transition π₀ b a x (event (b a.k) S.property)⟫_ℂ ∂b a.i) =
       ⟪u,(expansion p a.outside).block S (event (b a.i) R.property)⟫_ℂ := by
   have h := cut_pair p a.outside u S R
-  rw [← (expansion p a.outside).mean S] at h
   rw [cut_pair p a u R S,inter_comm]
-  exact h.symm
+  exact h.symm.trans ((expansion p a.outside).mean S u (event (b a.i) R.property)).symm
 
 end Pythagorean.Cross
 

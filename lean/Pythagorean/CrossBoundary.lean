@@ -67,7 +67,7 @@ theorem col_inside (i : Position) {k l : Position} (hkl : k ≠ l) :
   have hm : Measurable[boundary X i k,axis X i] l.view := by
     apply Measurable.of_comap_le
     rw [← common_col,common_row]
-    exact (comap_mono (axis_le l)).trans (sees_row i k).comap_le
+    exact (MeasurableSpace.comap_mono (axis_le l)).trans (sees_row i k).comap_le
   exact project_kernel (boundary_le i k) (axis_le i) (s.col_mp l) hm (s.col_on_boundary i hkl)
 
 theorem row_and_column {i j : Position} (hij : i ≠ j) (k l : Position) :

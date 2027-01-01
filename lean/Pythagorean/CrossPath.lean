@@ -36,7 +36,7 @@ theorem path (hp : MeasurePreserving π σ μ) (ht : MeasurePreserving τ σ ν)
       ⟪u,markov hi hj (markov hl hk v)⟫_ℂ =
         ⟪u,markov (hi.comp hp) (hk.comp ht) v⟫_ℂ := by
     rw [markov_inner,← adjoint_inner_left (lift hj),markov_inner,markov_inner,
-      lift_comp,lift_comp,← adjoint_inner_left (lift ht),residual hp ht hj hl he h]
+      lift_comp hi hp,lift_comp hk ht,← adjoint_inner_left (lift ht),residual hp ht hj hl he h]
   apply sub_eq_zero.mp
   refine (inner_self_eq_zero (𝕜 := ℂ)).mp ?_
   rw [inner_sub_right,comp_apply,hh,sub_self]

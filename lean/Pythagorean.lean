@@ -1089,3 +1089,12 @@ import Pythagorean.CrossPath
 import Pythagorean.CrossBoundary
 import Pythagorean.CrossRectangle
 import Pythagorean.CrossExchange
+import Pythagorean.CrossEvent
+import Pythagorean.CrossOrthogonal
+import Pythagorean.CrossProduce
+import Pythagorean.CrossLink
+import Pythagorean.CrossSpan
+import Pythagorean.CrossFactor
+import Pythagorean.CrossFinish
+import Pythagorean.CrossExactMean
+import Pythagorean.CrossExact

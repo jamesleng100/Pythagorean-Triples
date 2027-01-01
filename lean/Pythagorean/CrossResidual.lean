@@ -45,7 +45,7 @@ theorem residual (hp : MeasurePreserving π σ μ) (ht : MeasurePreserving τ σ
   have hz : ((lift hj)†) (v - lift hj (((lift hj)†) v)) = 0 := by
     rw [map_sub,lift_project,sub_self]
   have hh := centred_lift hp ht hj h hz
-  rw [map_sub,← lift_comp,lift_congr (hj.comp hp) (hl.comp ht) he,lift_comp,
+  rw [map_sub,← lift_comp hj hp,lift_congr (hj.comp hp) (hl.comp ht) he,lift_comp hl ht,
     map_sub,lift_project] at hh
   exact sub_eq_zero.mp hh
 
