@@ -41,12 +41,14 @@ def withLaw (σ : Measure (Three X)) (b : Position → Measure X) (i j : Positio
   if h : MeasurePreserving i.view σ (b i) ∧ MeasurePreserving j.view σ (b j) then
     markov h.1 h.2 else 0
 
+omit [∀ i, IsProbabilityMeasure (b i)] in
 theorem withLaw_eq {σ : Measure (Three X)} {i j : Position}
     (hi : MeasurePreserving i.view σ (b i)) (hj : MeasurePreserving j.view σ (b j)) :
     withLaw σ b i j = markov hi hj := by
   unfold withLaw
   rw [dif_pos (And.intro hi hj)]
 
+omit [∀ i, IsProbabilityMeasure (b i)] in
 theorem withLaw_zero {σ : Measure (Three X)} {i j : Position}
     (hn : ¬ (MeasurePreserving i.view σ (b i) ∧ MeasurePreserving j.view σ (b j))) :
     withLaw σ b i j = 0 := by
