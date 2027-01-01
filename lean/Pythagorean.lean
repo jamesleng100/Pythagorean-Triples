@@ -1364,3 +1364,6 @@ import Pythagorean.FHChain
 import Pythagorean.FHSeparation
 import Pythagorean.FHListBound
 import Pythagorean.FHJointChoice
+import Pythagorean.FHFixed
+import Pythagorean.FHSupremum
+import Pythagorean.FHMaximal

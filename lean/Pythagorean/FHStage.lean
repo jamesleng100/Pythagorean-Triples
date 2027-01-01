@@ -39,7 +39,7 @@ theorem gap_slow (hm : s.T.Fits M) (hn : N ≤ M) (hf : Multiplicative f) :
   have hu (P : Plan) (h : P.Fits M) :
       Slow M P.Q P.R (fun n => smooth N (P.K M) f n) := by
     intro n
-    rw [Nat.cast_add]
+    simp only [Nat.cast_add]
     exact (le_div_iff₀ (Nat.cast_pos.mpr (Fact.out : M.Prime).pos : (0:ℝ) < M)).mp
       ((P.structured h hn hf).2.1 n)
   have hp := hu s.P (s.refines.fits hm)
@@ -53,7 +53,7 @@ theorem gap_slow (hm : s.T.Fits M) (hn : N ≤ M) (hf : Multiplicative f) :
   simp only [gap,Error,Pi.sub_apply]
   rw [sub_sub_sub_comm]
   refine (mul_le_mul_of_nonneg_right (norm_sub_le _ _) (Nat.cast_nonneg M)).trans ?_
-  rw [add_mul,size,Nat.cast_add,Nat.cast_mul]
+  rw [add_mul,size,Nat.cast_add (s.P.R * s.T.Q) s.T.R,Nat.cast_mul s.P.R]
   exact (add_le_add (ht n) hc).trans_eq (by ring)
 
 def test (s : Stage) (M N : ℕ) [Fact M.Prime] (f : ℕ → ℂ) :=

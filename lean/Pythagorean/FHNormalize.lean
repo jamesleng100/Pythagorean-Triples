@@ -12,8 +12,6 @@ namespace Pythagorean.Cube.FH
 open Filter Finset Sieve Concentration
 open scoped Topology ComplexConjugate
 
-open Sampling
-
 namespace Fixed
 
 variable {M N q : ℕ} {η A : ℝ} {u : ℕ → ℂ}
@@ -61,7 +59,7 @@ theorem normalize_corr (hn : 0 < N) (M : ℕ) (f u : ℕ → ℂ) :
     unfold normalize
     ring
   simp only [part,ht,← mul_sum,ratio]
-  rw [div_mul_eq_mul_div,div_right_comm,mul_div_cancel_left₀ _ (by positivity : (N:ℂ) ≠ 0)]
+  rw [div_mul_eq_mul_div,div_right_comm,mul_div_cancel_left₀ _ (Nat.cast_ne_zero.mpr hn.ne' : (N:ℂ) ≠ 0)]
 
 end Fixed
 

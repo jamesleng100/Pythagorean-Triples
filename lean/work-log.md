@@ -398,3 +398,6 @@ This log separates accepted theorems from attempts and unresolved steps.
 - **11:47–11:54 UTC.** [Lean checked](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53134110006) the reordering of a sampled sum, the maximizing cofactor bound, the finite Gram estimate, and the complete [common-interval comparison](Pythagorean/FHCommonRows.lean). It also checked the elementary residue shift. Fixed the moving Fourier expansion and a summation by parts rewrite. Drafted the normalized increment, the construction of the finite family and the argument choosing a pair before the lengths by integrating over the family.
 
 
+- **11:54–11:58 UTC.** [Lean checked](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53134815157) the periodic test estimate, summation by parts and the complete dilation estimate for different scales. Corrected casts, an unavailable namespace and the qualification of the separation predicate. Exposed both orders of quantifiers in the public theorems. Added a candidate maximal conclusion with a single integrable majorant for each law, valid over all sufficiently large lengths.
+
+

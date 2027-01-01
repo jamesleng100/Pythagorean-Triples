@@ -72,11 +72,11 @@ theorem chain (ho : AtOrder d) (hδ : ∀ Q R, 0 < Q → 0 < R → 0 < δ Q R)
       · exact hg
       exact h.good _ h'
     intro s hs u hu hne
-    rcases mem_insert.mp hs with rfl|hs
+    rcases mem_insert.mp hs with rfl|hs'
     · exact Or.inr (hl _ (mem_of_mem_insert_of_ne hu hne.symm))
-    rcases mem_insert.mp hu with rfl|hu
-    · exact Or.inl (hl _ hs)
-    exact h.ordered _ hs _ hu hne
+    rcases mem_insert.mp hu with rfl|hu'
+    · exact Or.inl (hl _ hs')
+    exact h.ordered _ hs' _ hu' hne
 
 end Fixed
 

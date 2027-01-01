@@ -2,6 +2,7 @@ import Pythagorean.FHCyclic
 import Pythagorean.FHSpace
 import Pythagorean.FHGowers
 import Pythagorean.FHSpecified
+import Pythagorean.FHMaximal
 
 /-!
 # Frantzikinakis–Host structure theorems in the usual Gowers norm notation
@@ -55,10 +56,44 @@ theorem prime_cycle (hi : Scale.Inverse) {s : ℕ} (hs : 2 ≤ s) {ε : ℝ} (he
   intro x
   exact (norm_sub_le _ _).trans ((add_le_add (cut_bound hf.disk x) (hb x)).trans_eq (by norm_num))
 
+/-- Theorem 2.1 with Q and R fixed before the length, as in the theorem statement.
+The choice depends on the probability law, but its bound does not. Both kernels on a
+given cycle are common to all sufficiently long prefixes and all functions. -/
+theorem theorem_2_1 (hi : Scale.Inverse) {s : ℕ} (hs : 2 ≤ s) {ε : ℝ} (he : 0 < ε)
+    (G : ℕ → ℕ → ℝ → ℝ) (hg : ∀ Q R, 0 < Q → 0 < R → 0 < G Q R ε) :
+    ∃ B : ℕ, 0 < B ∧ ∀ (ν : Measure functions) [IsProbabilityMeasure ν],
+      ∃ Q R : ℕ, 0 < Q ∧ Q ≤ B ∧ 0 < R ∧ R ≤ B ∧
+        ∀ M : ℕ, ∀ [Fact M.Prime], 2*B ≤ M →
+        ∃ K L : ZMod M → ℂ, PositiveKernel K ∧ PositiveKernel L ∧
+          ∀ N : ℕ, 2*B ≤ N → N ≤ M →
+          (∀ f, Multiplicative f →
+            cut N M f = smooth N K f + Noise N L f + Error N K L f ∧
+            smooth N K f + Error N K L f = smooth N L f ∧
+            Plan.Structured Q R (smooth N K f) ∧
+            gowers s (Noise N L f) ≤ 1/G Q R ε) ∧
+          avg (fun x => ∫ f : functions, ‖Error N K L f.val x‖ ∂ν) ≤ ε :=
+  fixed_gowers (of_inverse hi (s-1)) hs he G hg
+
+/-- The fixed-parameter statement for U² is unconditional. -/
+theorem theorem_2_1_two {ε : ℝ} (he : 0 < ε)
+    (G : ℕ → ℕ → ℝ → ℝ) (hg : ∀ Q R, 0 < Q → 0 < R → 0 < G Q R ε) :
+    ∃ B : ℕ, 0 < B ∧ ∀ (ν : Measure functions) [IsProbabilityMeasure ν],
+      ∃ Q R : ℕ, 0 < Q ∧ Q ≤ B ∧ 0 < R ∧ R ≤ B ∧
+        ∀ M : ℕ, ∀ [Fact M.Prime], 2*B ≤ M →
+        ∃ K L : ZMod M → ℂ, PositiveKernel K ∧ PositiveKernel L ∧
+          ∀ N : ℕ, 2*B ≤ N → N ≤ M →
+          (∀ f, Multiplicative f →
+            cut N M f = smooth N K f + Noise N L f + Error N K L f ∧
+            smooth N K f + Error N K L f = smooth N L f ∧
+            Plan.Structured Q R (smooth N K f) ∧
+            gowers 2 (Noise N L f) ≤ 1/G Q R ε) ∧
+          avg (fun x => ∫ f : functions, ‖Error N K L f.val x‖ ∂ν) ≤ ε :=
+  fixed_gowers (s := 2) order_two le_rfl he G hg
+
 /-- Theorem 2.1 with the quantifier order in the proof in §8.10.
 The bound B is chosen before the cycle length, the prefix and the law.
 The two kernels are chosen before the individual function. -/
-theorem theorem_2_1 (hi : Scale.Inverse) {s : ℕ} (hs : 2 ≤ s) {ε : ℝ} (he : 0 < ε)
+theorem theorem_2_1_by_length (hi : Scale.Inverse) {s : ℕ} (hs : 2 ≤ s) {ε : ℝ} (he : 0 < ε)
     (G : ℕ → ℕ → ℝ → ℝ) (hg : ∀ Q R, 0 < Q → 0 < R → 0 < G Q R ε) :
     ∃ B : ℕ, 0 < B ∧ ∀ M N : ℕ, ∀ [Fact M.Prime], 2*B ≤ M → N ≤ M →
       ∀ (ν : Measure functions) [IsProbabilityMeasure ν],
@@ -94,8 +129,8 @@ theorem theorem_1_1_two {ε : ℝ} (he : 0 < ε) :
   obtain ⟨g,u,ha,hb,hc,hd⟩ := ht N hn f hf
   exact ⟨g,u,ha,hb,hc,(gowers_le_iff _ _ he.le).mpr hd⟩
 
-/-- Unconditional U² case with arbitrary control and a probability law. -/
-theorem theorem_2_1_two {ε : ℝ} (he : 0 < ε)
+/-- Unconditional U² case with the prefix allowed to be arbitrarily short. -/
+theorem theorem_2_1_two_by_length {ε : ℝ} (he : 0 < ε)
     (G : ℕ → ℕ → ℝ → ℝ) (hg : ∀ Q R, 0 < Q → 0 < R → 0 < G Q R ε) :
     ∃ B : ℕ, 0 < B ∧ ∀ M N : ℕ, ∀ [Fact M.Prime], 2*B ≤ M → N ≤ M →
       ∀ (ν : Measure functions) [IsProbabilityMeasure ν],

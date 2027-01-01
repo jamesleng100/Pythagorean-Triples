@@ -3983,3 +3983,25 @@ run_cmd do
 #print axioms Pythagorean.Cube.FH.Fixed.test_list
 #print axioms Pythagorean.Cube.FH.Fixed.Cheap.select
 #print axioms Pythagorean.Cube.FH.Fixed.fixed_choice
+#print axioms Pythagorean.Cube.FH.fixed_plans
+#print axioms Pythagorean.Cube.FH.fixed_law
+#print axioms Pythagorean.Cube.FH.fixed_gowers
+#print axioms Pythagorean.Cube.FH.theorem_2_1_by_length
+#print axioms Pythagorean.Cube.FH.theorem_2_1_two_by_length
+#check Pythagorean.Cube.FH.fixed_plans
+#check Pythagorean.Cube.FH.theorem_2_1_by_length
+#check Pythagorean.Cube.FH.theorem_2_1_two_by_length
+
+#print axioms Pythagorean.Cube.FH.Fixed.sum_sup_le
+#print axioms Pythagorean.Cube.FH.Fixed.long_nonempty
+#print axioms Pythagorean.Cube.FH.Fixed.charge_bounds
+#print axioms Pythagorean.Cube.FH.Fixed.majorizes
+#print axioms Pythagorean.Cube.FH.Fixed.maximal_integrable
+#print axioms Pythagorean.Cube.FH.Fixed.Cheap.maximal
+#print axioms Pythagorean.Cube.FH.Fixed.Stage.output
+
+#print axioms Pythagorean.Cube.FH.maximal_plans
+#print axioms Pythagorean.Cube.FH.maximal_law
+#check Pythagorean.Cube.FH.maximal_plans
+#check Pythagorean.Cube.FH.maximal_law
+

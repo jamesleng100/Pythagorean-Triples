@@ -59,7 +59,7 @@ variable {I : Finset Stage} {d : ℕ} {δ : ℕ → ℕ → ℝ}
 theorem Chain.separate (h : Chain d δ τ I) :
     ∀ᶠ B in atTop, ∀ X : Stage → Prefix, (∀ s ∈ I, B ≤ (X s).N) →
       ∀ f : ℕ → ℂ, Multiplicative f → ∀ K, B ≤ K →
-        Separated I B K τ (fun s => (X s).N)
+        Sampling.Separated I B K τ (fun s => (X s).N)
           (fun s => s.test (X s).M (X s).N f) := by
   have hp (s t : I) : ∀ᶠ B in atTop, Follows τ s t → Pair B τ s t := by
     by_cases h' : Follows τ s t

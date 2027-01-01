@@ -11,8 +11,6 @@ namespace Pythagorean.Cube.FH
 open Filter Finset Sieve Concentration
 open scoped Topology ComplexConjugate
 
-open Sampling
-
 namespace Fixed
 
 variable {M N : ℕ} [Fact M.Prime]
