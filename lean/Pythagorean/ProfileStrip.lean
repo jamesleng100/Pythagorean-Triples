@@ -27,7 +27,8 @@ theorem strip_coprime (hp : p.Prime) (hn : 0 < n) : (strip p n).Coprime p := by
   intro h
   have hh : p^(n.factorization p+1) ∣ n := by
     rw [pow_succ]
-    exact (mul_dvd_mul_left (p ^ n.factorization p) h).trans_eq (strip_spec hp hn)
+    have he := mul_dvd_mul_left (p ^ n.factorization p) h
+    rwa [strip_spec hp hn] at he
   exact (Nat.not_succ_le_self _) ((hp.pow_dvd_iff_le_factorization hn.ne').mp hh)
 
 theorem strip_mul (hp : p.Prime) (hm : 0 < m) (hn : 0 < n) :

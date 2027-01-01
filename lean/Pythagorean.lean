@@ -806,3 +806,9 @@ import Pythagorean.UnitSections
 import Pythagorean.ProfileBase
 import Pythagorean.ProfileLow
 import Pythagorean.ProfileHigh
+import Pythagorean.ProfileSplit
+import Pythagorean.ProfileTest
+import Pythagorean.ProfileFit
+import Pythagorean.ProfileError
+import Pythagorean.ProfileKeep
+import Pythagorean.ProfileExperiment

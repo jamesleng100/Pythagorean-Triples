@@ -27,7 +27,7 @@ theorem baseTable_nat (ht : t ⊆ s) (hn : 0 < n)
   letI : NeZero (period t (J+2)) := ⟨(period_pos (fun p hp => C.prime p (ht hp)) _).ne'⟩
   have he (p) (hp : p ∈ t) :
       (n : ZMod (period t (J+2))).val ≡ n [MOD p^(J+2)] :=
-    sample_agrees (dvd_prod_of_mem _ hp) n
+    sample_agrees (p := p) (Q := period t (J+2)) (H := J+2) (dvd_prod_of_mem _ hp) n
   unfold baseTable piece
   refine congrArg₂ (· * ·) (prod_congr rfl fun p hp => ?_)
     (congrArg f (prod_congr rfl fun p hp => ?_))
@@ -50,7 +50,7 @@ theorem low_nat (hl : ℓ.Prime) (hh : 2 ≤ H)
       (ZMod.natCast_eq_natCast_iff _ _ _).mp (ZMod.natCast_zmod_val _)
     exact hq.of_dvd hd
   have hc := localUnit_agrees hl hn (h ℓ hl')
-    (sample_agrees (Q := period t (J+H)) (H := J+H) (dvd_prod_of_mem _ hl') n)
+    (sample_agrees (p := ℓ) (Q := period t (J+H)) (H := J+H) (dvd_prod_of_mem _ hl') n)
   have hu := C.unitProduct_low hl hh hF hξ ht hl' hn
   simp only [MonoidHom.comp_apply] at hu
   rw [low,he,C.baseTable_nat f W ht hn h,clock,hc,map_mul,map_mul,map_pow,
