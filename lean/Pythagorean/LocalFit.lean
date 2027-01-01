@@ -53,7 +53,9 @@ theorem Fit.few [NeZero Q] (hf : Fit N U S T τ) (hn : 0 < N) :
   obtain ⟨E,he,hgood⟩ := hf
   let R := univ.image S
   refine ⟨R,card_image_le.trans_eq (by rw [card_univ,ZMod.card]),?_⟩
-  let A := univ.filter (fun n : Interval N => U (posNat n.val) / T n.val ∉ R)
+  let ker (P : Interval N → Prop) := univ.filter P
+  have hmem (P : Interval N → Prop) {x} (h : x ∈ ker P) : P x := (mem_filter.mp h).2
+  let A := ker (fun n => U (posNat n.val) / T n.val ∉ R)
   have hc : A.card ≤ E.card := by
     refine card_le_card_of_injOn (fun n : Interval N => n.val) ?_
       (Subtype.val_injective.injOn)
@@ -62,13 +64,17 @@ theorem Fit.few [NeZero Q] (hf : Fit N U S T τ) (hn : 0 < N) :
     have hx := n.property
     simp only [PrimeScale.interval,mem_Icc,Nat.floor_natCast] at hx
     have hv := hgood _ hx.1 hx.2 hh
-    apply (mem_filter.mp hn').2
+    have hv' : U (posNat n.val) / T n.val ∉ R := hmem _ hn'
+    apply hv'
     rw [hv,mul_div_cancel_right]
     exact mem_image_of_mem _ (mem_univ _)
   change avg (fun n : Interval N => flag (U (posNat n.val) / T n.val ∉ R)) ≤ τ
-  rw [avg_flag,Fintype.card_coe]
-  simp only [PrimeScale.interval,Nat.card_Icc,Nat.floor_natCast,Nat.add_sub_cancel]
-  rw [Nat.cast_mul,Nat.cast_ofNat]
+  have hcard : (Fintype.card (Interval N):ℝ) = 2*(N:ℝ) := by
+    rw [Fintype.card_coe]
+    simp only [PrimeScale.interval,Nat.card_Icc,Nat.floor_natCast,Nat.add_sub_cancel]
+    rw [Nat.cast_mul,Nat.cast_ofNat]
+  rw [avg_flag,hcard]
+  change (A.card:ℝ) / (2*(N:ℝ)) ≤ τ
   exact (div_le_iff₀ (by positivity : 0 < 2*(N:ℝ))).mpr ((Nat.cast_le.mpr hc).trans he)
 
 end Pythagorean.Residues

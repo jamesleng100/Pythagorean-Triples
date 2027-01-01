@@ -15,7 +15,9 @@ variable {p M : ℕ} [NeZero M]
 
 theorem rare_multiples (hp : 0 < p) (hd : p ∣ M) :
     avg (fun x : ZMod M => flag (p ∣ x.val)) ≤ 1 / (p:ℝ) := by
-  let s := univ.filter fun x : ZMod M => p ∣ x.val
+  let ker (P : ZMod M → Prop) := univ.filter P
+  have hmem (P : ZMod M → Prop) {x} (h : x ∈ ker P) : P x := (mem_filter.mp h).2
+  let s := ker fun x => p ∣ x.val
   have hs : s.card ≤ M/p := by
     rw [← card_range (M/p)]
     refine card_le_card_of_injOn (fun x : ZMod M => x.val / p) ?_ ?_
@@ -26,7 +28,8 @@ theorem rare_multiples (hp : 0 < p) (hd : p ∣ M) :
     intro x hx y hy he
     have hh : x.val / p = y.val / p := he
     have heq := congrArg (p * ·) hh
-    rw [Nat.mul_div_cancel' (mem_filter.mp hx).2,Nat.mul_div_cancel' (mem_filter.mp hy).2] at heq
+    rw [Nat.mul_div_cancel' (show p ∣ x.val from hmem _ hx),
+      Nat.mul_div_cancel' (show p ∣ y.val from hmem _ hy)] at heq
     exact ZMod.val_injective _ heq
   rw [avg_flag,ZMod.card]
   change (s.card:ℝ) / (M:ℝ) ≤ 1/(p:ℝ)

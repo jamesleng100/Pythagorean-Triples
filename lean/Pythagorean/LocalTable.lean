@@ -63,7 +63,7 @@ theorem loss_tail {ε : ℝ} (he : 0 < ε) :
     ∃ Y : ℕ, ∀ s : Finset ℕ, (∀ p ∈ s, Y < p) → (∑ p ∈ s, loss p) < ε := by
   have hu : Summable loss := by
     have hh := (Real.summable_one_div_nat_pow.mpr (by decide : 1 < (2:ℕ))).mul_left (8:ℝ)
-    change Summable (fun p => (Fintype.card Eight:ℝ) * (Fintype.card Eight * (8 / (p:ℝ)^2)))
+    change Summable (fun p : ℕ => (Fintype.card Eight:ℝ) * (Fintype.card Eight * (8 / (p:ℝ)^2)))
     simpa only [← mul_div_assoc,mul_one] using
       (hh.mul_left (Fintype.card Eight:ℝ)).mul_left (Fintype.card Eight:ℝ)
   obtain ⟨t,ht⟩ := summable_iff_vanishing.mp hu (Set.Iio ε) (gt_mem_nhds he)
