@@ -32,7 +32,7 @@ theorem Approximable.preimage (hp : MeasurePreserving π ν μ)
   refine ⟨fun i => π ⁻¹' E i,fun p => b p ∘ π,fun i => hp.measurable (hE i),
     fun p i => hm (hb p i),lt_of_eq_of_lt ?_ herr⟩
   refine (w.u k).mean_congr fun p _ => ?_
-  let L := T.T (w.r p) ⁻¹' A ∆ select E (b p)
+  let L := (T.T (w.r p) ⁻¹' A) ∆ select E (b p)
   have hl : MeasurableSet L := ((T.preserves _).measurable ha.1).symmDiff
     (select_measurable hE (fun i => hu _ (hb p i)))
   have eq : (S.T (w.r p) ⁻¹' (π ⁻¹' A)) ∆

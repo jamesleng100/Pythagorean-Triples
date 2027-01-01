@@ -35,7 +35,7 @@ theorem event_support {s : Set X} (hs : MeasurableSet[U ⊔ V] s) : Supported U 
       exact h
     have hr : V ≤ generateFrom ∅ ⊔ V := le_sup_right
     exact ⟨∅,countable_empty,by simp,hr _ h⟩
-  · exact ⟨∅,countable_empty,by simp,.empty⟩
+  · exact ⟨∅,countable_empty,by simp,by simp⟩
   · rintro E _ ⟨D,hd,hu,hE⟩
     exact ⟨D,hd,hu,hE.compl⟩
   intro E _ hE
@@ -77,7 +77,8 @@ theorem code (D : Set (Set X)) (hd : D.Countable) :
   conv_lhs => rw [← he]
   apply generateFrom_le
   rintro _ ⟨n,rfl⟩
-  refine ⟨{a : Code | a n = true},(measurable_pi_apply n) (measurableSet_singleton true),?_⟩
+  have ht : Measurable (fun a : Code => a n) := measurable_pi_apply n
+  refine ⟨_,ht (measurableSet_singleton true),?_⟩
   ext x
   simp [mapNatBool]
 

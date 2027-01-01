@@ -9,7 +9,7 @@ noncomputable section
 
 namespace Pythagorean.Sating
 
-open MeasureTheory Filter Joint Successive Sieve Relative
+open MeasureTheory Filter Joint Successive Sieve Relative TopologicalSpace
 
 structure System where
   X : Type
