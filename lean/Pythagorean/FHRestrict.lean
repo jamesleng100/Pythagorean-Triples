@@ -39,8 +39,8 @@ theorem place_shift (x t : ZMod N) :
 theorem trim_diff (h : H ≤ N) (f : ZMod M → ℂ) (t : ZMod N) :
     diff t (trim N H f) =
       trim N (H-t.val) (diff (lift M t) f) +
-       (trim N H (diff (lift M t - N) f) -
-         trim N (min H (N-t.val)) (diff (lift M t - N) f)) := by
+       (trim N H (diff (lift M t - (N:ZMod M)) f) -
+         trim N (min H (N-t.val)) (diff (lift M t - (N:ZMod M)) f)) := by
   funext x
   obtain ⟨hp,hx⟩ := mem_Icc.mp (place_mem x)
   have ht := ZMod.val_lt t
@@ -56,9 +56,9 @@ theorem trim_diff (h : H ≤ N) (f : ZMod M → ℂ) (t : ZMod N) :
   rw [if_neg ha,if_neg (show ¬place x ≤ H-t.val by omega),
     if_neg (show ¬place x ≤ min H (N-t.val) by omega),zero_add,sub_zero]
   by_cases hb : place x ≤ H
-  · rw [if_pos hb,if_pos (show place x+t.val-N ≤ H by omega),
-      Nat.cast_sub (by omega),Nat.cast_add,add_sub_assoc]
-  rw [if_neg hb,map_zero,mul_zero]
+  · simp only [if_pos hb,if_pos (show place x+t.val-N ≤ H by omega)]
+    rw [Nat.cast_sub (by omega),Nat.cast_add,add_sub_assoc]
+  simp only [if_neg hb,map_zero,mul_zero]
 
 theorem lift_avg (h : N ≤ M) (hu : M ≤ 2*N) (b : ZMod M) (g : ZMod M → ℝ)
     (hg : ∀ x, 0 ≤ g x) : avg (fun t : ZMod N => g (lift M t - b)) ≤ 2 * avg g := by
@@ -78,3 +78,4 @@ theorem lift_avg (h : N ≤ M) (hu : M ≤ 2*N) (b : ZMod M) (g : ZMod M → ℝ
   exact (mul_le_mul hs ht hm.le (sum_nonneg fun _ _ => hg _)).trans_eq (by ring)
 
 end Pythagorean.Cube.FH
+

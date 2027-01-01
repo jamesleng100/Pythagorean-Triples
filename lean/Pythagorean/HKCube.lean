@@ -23,6 +23,7 @@ theorem cube_one (f : X → ℂ) : cube 1 f = (moment 0 f : ℂ) := by
   change cmean (fun h => cmean (diff h f)) = _
   exact diff_mean f
 
+omit [AddCommGroup X] in
 theorem mean_cast (f : X → ℝ) : cmean (fun x => (f x:ℂ)) = (avg f : ℂ) := by
   simp only [avg,cmean,Complex.ofReal_div,Complex.ofReal_sum,Complex.ofReal_natCast]
 

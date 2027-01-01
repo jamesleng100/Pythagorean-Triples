@@ -1323,3 +1323,6 @@ import Pythagorean.FHCompare
 import Pythagorean.FHTransfer
 import Pythagorean.FHCyclic
 import Pythagorean.FHUpgrade
+import Pythagorean.FHGowers
+import Pythagorean.FrantzikinakisHost
+import Pythagorean.HKModule

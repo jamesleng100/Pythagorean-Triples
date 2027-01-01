@@ -17,6 +17,7 @@ variable {N M : ℕ} [NeZero N] [NeZero M] {f : ZMod M → ℂ}
 def roll (H : ℕ) (f : ZMod M → ℂ) (a : ZMod N) (x : ZMod M) :=
   part M H (fun n => Fejer.wave a n * f (x+n))
 
+omit [NeZero M] in
 theorem roll_step (H : ℕ) (hf : ∀ x, ‖f x‖ ≤ 1) (a : ZMod N) (x : ZMod M) :
     ‖roll H f a x‖ - ‖roll H f a (x+1)‖ ≤ 2/(M:ℝ) := by
   let u (n : ℕ) := Fejer.wave a n * f (x+n)

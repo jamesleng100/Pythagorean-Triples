@@ -1,0 +1,112 @@
+# From additive higher characters to multiplicative structure
+
+[FrantzikinakisHost.lean](Pythagorean/FrantzikinakisHost.lean) gives the main statements in the namespace `Pythagorean.Cube.FH`. The single external mathematical hypothesis is [Scale.Inverse](Pythagorean/HKInverse.lean), a rank-one inverse theorem on limits of **additive prime cycles**. It is a parameter of the theorems. The work here leaves the inverse theorem itself open in Lean. The [weighted inverse theorem in the partition-regularity manuscript](../partition-simple.tex) concerns a different correlation.
+
+| Result | Lean statement or source |
+| --- | --- |
+| Two parts on $\mathbb Z/N\mathbb Z$ for every sufficiently large $N$ | `theorem_1_1`, [passage to arbitrary lengths](Pythagorean/FHCyclic.lean) |
+| One common smoothing kernel on a prime cycle for all prefixes | `prime_cycle`, [explicit multiplier version](Pythagorean/FHStructure.lean) |
+| Three parts with an averaged error for a probability law | `theorem_2_1`, [general measurable families](Pythagorean/FHStrong.lean) |
+| Unconditional $U^2$ structure on prime cycles | [structure_two](Pythagorean/FHStructure.lean) |
+| From $U^2$ to any fixed order for the same smoothing | [upgrade](Pythagorean/FHUpgrade.lean) |
+| Composition with the Pythagorean argument | [partitionRegular_of_inverse](Pythagorean/FHConclusion.lean) |
+
+The comparison is with [Frantzikinakis and Host, Theorem 1.1](https://arxiv.org/pdf/1403.0945#page=2), [Theorem 2.1](https://arxiv.org/pdf/1403.0945#page=7) and [Theorem 8.1](https://arxiv.org/pdf/1403.0945#page=47). We choose the integer parameters of the dilated Fejér kernels directly. The proof does not use the particular minimization over factorials in their (3.2). In the three-component theorem the complexity bound precedes the length and probability law. The choice within that bound comes afterwards, as in [§8.10, equations (8.19)–(8.20)](https://arxiv.org/pdf/1403.0945#page=53).
+
+## Conventions
+
+* [Multiplicative](Pythagorean/FHPrefix.lean) means $|f(n)|\le 1$ for positive $n$ and $f(mn)=f(m)f(n)$ for coprime positive $m,n$. It covers zeros and does not require complete multiplicativity. The value at zero is ignored. [The space of laws](Pythagorean/FHLaw.lean) uses the representative $f(0)=0$.
+* The representatives of a cycle of size $M$ are $1,\dots,M$. The function $\operatorname{cut}_{N,M} f$ vanishes off $[1,N]$. When $N=M$, the residue zero represents $M$. The normalization of every cyclic mean is $1/M$.
+* Write $\Delta_h u(x)=u(x+h)\overline{u(x)}$. With $s=d+1$, the [internal moment](Pythagorean/CubeBound.lean) is $\|u\|_{U^s}^{2^s}$. [FHGowers](Pythagorean/FHGowers.lean) takes the positive root, checks $U^1$ and the recursion, and proves the equivalence of the two bounds.
+* The Fourier transform uses the positive sign. The spectral statement is symmetric under changing the sign.
+
+## What is assumed
+
+Fix a sequence of primes $M_i$ tending to infinity along a free ultrafilter. An array is a sequence $f_i:\mathbb Z/M_i\mathbb Z\to\mathbb C$. Limits below are along this ultrafilter. A null array of index $d$ has $U^{d+1}$ norm tending to zero. A phase takes values in the unit circle.
+
+A phase $p$ is **lower** at index $d$ if $\mathbb E f_i p_i\to0$ for every disk-valued null array of index $d$. A character at index $d$ is a phase whose derivative $\Delta_h p$ is lower at that index for **every sequence of shifts** $h=(h_i)$. The assumed implication for $d\ge1$ is
+
+$$
+ |f_i|\le1,\quad \|f_i\|_{U^{d+1}}\to0,\quad
+ \|f_i\|_{U^{d+2}}\not\to0
+ \quad\Longrightarrow\quad
+ \exists p\text{ a character at index }d,\quad \mathbb E f_i p_i\not\to0.
+$$
+
+Here and below $\mathbb E f_i p_i$ means the average of the product. The pairing is bilinear. One can conjugate a character to use the sesquilinear convention. The hypothesis has no reference to primes acting by dilation, multiplicative functions, kernels, or Pythagorean triples.
+
+[HKModule](Pythagorean/HKModule.lean) gives two equivalent formulations. One tests against $p_i b_i$, allowing a bounded coefficient $b$ from the lower factor. The other requires that demodulation by a suitable phase leaves positive lower-order norm in the limit. [Ordinary Fourier analysis](Pythagorean/HKBase.lean) supplies the $U^2$ base case.
+
+This formulation is motivated by [Szegedy, Definition 3.5 and Theorems 15–16](https://arxiv.org/pdf/1203.2260#page=38). An implementation via that theory would need the passage between arrays and measurable representatives, including the factor characterization and the rank-one decomposition. This is not a Lean formalization of those theorems or a direct appeal to the classical Host–Kra theorem for a single transformation.
+
+### How to read the assumption against the literature
+
+The following comparison is mathematical background. The cited ultraproduct results are outside the Lean development.
+
+Take the ultraproduct of the cycles and the bounded measurable function represented by $f_i$. By [the correspondence in §§3.2–3.3](https://arxiv.org/pdf/1203.2260#page=33), its $U^{d+2}$ norm is nonzero if the finite norms fail to tend to zero. [Theorem 15(2)](https://arxiv.org/pdf/1203.2260#page=34) gives a nonzero projection onto $\mathcal F_{d+1}$. By [Theorem 16](https://arxiv.org/pdf/1203.2260#page=40), one component in a rank-one module is nonzero. Consequently there is a nonzero pairing with $\phi b$, where $\phi$ is a character of order $d+1$ and $b$ is $\mathcal F_d$-measurable. Truncate the coefficient in $L^2$ and rescale it to be disk-valued while preserving a nonzero pairing. Conjugate both factors if needed for our pairing convention.
+
+Bounded measurable representatives can be lifted to arrays, projecting to the disk and normalizing the phase to modulus one on the finite cycles. Use $1$ where the phase lift vanishes. The resulting phase still represents $\phi$ almost everywhere. For every sequence of translations, the derivative then represents the corresponding derivative of $\phi$. That derivative and $b$ are $\mathcal F_d$-measurable. Applying Theorem 15(2) to each $U^{d+1}$-null test gives the required orthogonality for both. This is the module hypothesis of [HKModule](Pythagorean/HKModule.lean). No simultaneous choice of exceptional sets for all translations is needed, since each test is an assertion about a separate integral.
+
+## Why distinct dilations separate
+
+The [factor induction](Pythagorean/HKHierarchy.lean) gives the algebra of lower phases and a dichotomy. At index $d\ge1$ a character is lower or has vanishing $U^{d+1}$ norm. For the algebra, use the derivative identity to show that multiplication by a character preserves nullity at the next index. Detection then implies stability for every lower phase there. The [descent argument](Pythagorean/HKRank.lean) uses translation averaging to show that a character with a nonvanishing mean is lower.
+
+For a character $p$ at index $d$, let $P(a)$ be the class of $t\mapsto p(at)$ modulo lower phases. Use additive notation in this quotient. Translations of $p$ leave this class unchanged, since they introduce a lower derivative. Every fixed positive dilation is eventually a permutation on the prime cycles.
+
+Here is the key averaging argument. Write the $(d+2)$-dimensional cube average of $p$ with its base point translated by $at$ and each of its independent increments translated by $t$. For fixed base point and increments, the product as a function of $t$ represents
+
+$$
+ \sum_{j=0}^{d+2}(-1)^{d+2-j}\binom{d+2}{j}P(a+j).
+$$
+
+The sign convention comes from taking $\Delta_h$ in each direction. Choose a representative $q$ of this class. Multiply by $\bar q$ and test against any null array at index $d$. The average over $t$ tends to zero for every choice of the other parameters. Choosing a maximizer separately on each finite cycle justifies averaging over those parameters. In the opposite order the translated cube is independent of $t$ and equals $\|p_i\|_{U^{d+2}}^{2^{d+2}}$. This quantity stays bounded away from zero along the ultrafilter by [Character.nonnul](Pythagorean/HKRank.lean). Therefore $\bar q$ is lower, and the displayed finite difference is zero. Lean implements the induction in [HKTable](Pythagorean/HKTable.lean) and [HKAverage](Pythagorean/HKAverage.lean).
+
+If $P(m)=P(n)$ for $m<n$, dilation gives $P(mx)=P(nx)$ for every $x$. For a polynomial sequence of degree at most $k$, taking the top difference shows that $n^k-m^k$ kills the leading difference. Lowering the degree inductively gives a single positive integer killing every value, since $P(0)=0$. A polynomial sequence with this property is periodic, by induction on the difference sequence. Thus $P(r)=0$ for some $r>0$. Pulling back by this dilation makes $p$ lower. This [finite-difference argument](Pythagorean/HKPolynomial.lean) works in an arbitrary abelian group, including groups with torsion.
+
+Consequently the ratio $p(m\,\cdot)/p(n\,\cdot)$ of distinct dilates of a genuinely higher character has vanishing lower norm, by the dichotomy. This is [Character.uncorrelated](Pythagorean/HKSeparate.lean). The proof uses polynomiality only. It does not require a formula for the action of each dilation on the quotient.
+
+
+## Where multiplicativity enters
+
+The [Kátai criterion](Pythagorean/FHKatai.lean) allows the multiplicative function and the interval length to vary along the sequence. If every pair of distinct primes $p<q$ satisfies
+
+$$
+ \frac1{M_i}\sum_{n\le N_i/q} g_i(pn)\overline{g_i(qn)}\to0,
+$$
+
+then $M_i^{-1}\sum_{n\le N_i} f_i(n)g_i(n)\to0$. The proof weights by the number of prime divisors in a finite sample with large reciprocal mass. The [variance estimate](Pythagorean/FHDivisors.lean) bounds the cost of that replacement. The [coprime correction](Pythagorean/FHReplace.lean) costs at most $2/p^2$ per sampled prime, since the exceptional terms have $p^2$ dividing the original integer. After Cauchy–Schwarz, the [off-diagonal averages](Pythagorean/FHOff.lean) tend to zero, while the diagonal is at most the reciprocal mass.
+
+There are two applications.
+
+1. For a genuinely higher character, the preceding dilation argument makes each ratio $U^2$-uniform. The [moving interval bound](Pythagorean/FHInterval.lean) supplies the required cancellation on prefixes. This gives orthogonality to the multiplicative function and [every translate of the character](Pythagorean/FHCharacter.lean).
+2. For an ordinary character of frequency $a_i$, a persistent correlation implies that some pair of prime dilates has a persistent geometric sum. The [chord estimate](Pythagorean/FHChord.lean) implies that $r a_i$ has bounded distance to zero modulo $M_i$ for a fixed $r=q-p$. This is [frequency](Pythagorean/FHMajor.lean).
+
+## Smoothing, upgrading and taking the finite statement
+
+For a period $Q$ invertible modulo $M$ and $2W\le M$, write $|b|_M$ for the distance of a residue to zero. The Fejér kernel and its multiplier are
+
+$$
+ K_{Q,W}(x)=\frac1W\left|\sum_{j=0}^{W-1} e^{2\pi i jQ^{-1}x/M}\right|^2,\qquad
+ \widehat K_{Q,W}(a)=\frac{(W-|Qa|_M)_+}{W}.
+$$
+
+[Positivity](Pythagorean/FHFejer.lean), the [exact multiplier and unit mean](Pythagorean/FHMultiplier.lean), the [rational arcs](Pythagorean/FHArc.lean) and the [translation estimate](Pythagorean/FejerKernel.lean) are proved separately. Suppose $Q_i$ is eventually divisible by every fixed integer and $Q_i/W_i\to0$. At every persistent frequency the multiplier tends to one. At all other frequencies the original coefficient tends to zero. Parseval and the fourth moment then give a $U^2$-uniform remainder.
+
+For any kernel with normalized $L^1$ norm one, put $u=\operatorname{cut} f$ and $v=(u-K*u)/2$. The factor $1/2$ puts $v$ in the unit disk. Suppose $v$ is null at index $d\ge1$ but fails at index $d+1$. The assumed inverse theorem supplies a character $p$ at index $d$ correlating with $v$. It cannot be lower. Every translate pairs to zero in the limit with $u$. Choosing a maximizing translate on each cycle and using the kernel norm shows that [the smoothed part also pairs to zero](Pythagorean/FHFiltered.lean), a contradiction. This is why [the upgrade](Pythagorean/FHUpgrade.lean) applies to a kernel that varies with the function and the cycle.
+
+Failure of a [finite threshold](Pythagorean/FHThreshold.lean) would give counterexamples with $(i+1)!\mid Q_i$ and $(i+1)Q_i\le W_i$. These are exactly the conditions above. Hence one choice of parameters works simultaneously for all sufficiently large prime cycles, all $N\le M$ and all the multiplicative functions. There is no effective numerical value for the threshold in this argument.
+
+## Two further conclusions
+
+**All lengths.** Choose a prime $N<M\le 2N$. For every positive tolerance the [comparison lemma](Pythagorean/FHCompare.lean) bounds the moment on the shorter cycle by the tolerance plus a constant times the moment on the larger cycle, uniformly after restriction to any prefix. At order two, test against the maximizing Fourier character on the shorter cycle. The [twisted moving average](Pythagorean/FHTwist.lean) on the larger cycle has mean square controlled by $U^2$ and its modulus changes by at most $2/M$ per step. This avoids identifying frequencies from different cycles. At higher orders a shift $t$ has an unwrapped part and a wrapped part. The [identity for the derivative](Pythagorean/FHRestrict.lean) is a sum of a prefix and a difference of two prefixes. An [elementary mixed-moment bound](Pythagorean/FHMixed.lean) controls the resulting sum. This yields [the full cyclic restriction estimate](Pythagorean/FHTransfer.lean) for functions bounded by two.
+
+**Averaged error.** Refine the period by divisibility and increase $W/Q$. The [multipliers are ordered](Pythagorean/FHMonotone.lean). With $g,g'$ denoting successive smoothings, Parseval implies
+
+$$\|g'-g\|_2^2\le \|g'\|_2^2-\|g\|_2^2.$$
+
+Choose the next stage to make $u-g'$ as uniform as required by the current parameters. If the average $L^1$ error exceeds $\varepsilon$, the [expected squared norm increases](Pythagorean/FHIncrement.lean) by more than $\varepsilon^2$. It cannot exceed one. The [finite induction](Pythagorean/FHIteration.lean) therefore supplies two common kernels. The three pieces are $g$, $u-g'$ and $g'-g$. The error estimate is averaged over the probability law. The uniformity and structured estimates hold for each function individually.
+
+## Checking the dependency
+
+From the Lean directory, run `lake build` and `lake env lean Check.lean`. The audit checks project axioms and theorem dependencies. The final printed statements expose the inverse hypothesis explicitly. The standard Lean axioms allowed by the audit do not discharge that hypothesis.
+

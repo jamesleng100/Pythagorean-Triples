@@ -24,6 +24,7 @@ theorem factor_ge (d : ℕ) : 1 ≤ factor d := by
 
 theorem factor_pos (d : ℕ) : 0 < factor d := zero_lt_one.trans_le (factor_ge d)
 
+omit [Fintype X] in
 theorem diff_add (h : X) (f g : X → ℂ) :
     diff h (f+g) = (diff h f + cross h f g) + (diff h g + cross h g f) := by
   funext x
@@ -59,7 +60,8 @@ theorem moment_add (d : ℕ) (f g : X → ℂ) :
 theorem moment_neg (d : ℕ) (f : X → ℂ) : moment d (-f) = moment d f := by
   cases d with
   | zero =>
-    have he : cmean (-f) = -cmean f := by simp [cmean,Finset.sum_neg_distrib]
+    have he : cmean (-f) = -cmean f := by
+      simp only [cmean,Pi.neg_apply,Finset.sum_neg_distrib,div_eq_mul_inv,neg_mul]
     rw [moment,moment,he,norm_neg]
   | succ d =>
     have he (h : X) : diff h (-f) = diff h f := by funext x; simp [diff]

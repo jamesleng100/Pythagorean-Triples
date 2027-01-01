@@ -3785,3 +3785,20 @@ run_cmd do
 #check Pythagorean.Cube.FH.structure_law
 #check Pythagorean.partitionRegular_of_inverse
 #check Pythagorean.positiveForm_of_inverse
+#print axioms Pythagorean.Cube.FH.gowers_pow
+#print axioms Pythagorean.Cube.FH.gowers_one
+#print axioms Pythagorean.Cube.FH.gowers_step
+#print axioms Pythagorean.Cube.FH.gowers_le_iff
+#print axioms Pythagorean.Cube.FH.theorem_1_1
+#print axioms Pythagorean.Cube.FH.prime_cycle
+#print axioms Pythagorean.Cube.FH.theorem_2_1
+#print axioms Pythagorean.Cube.Scale.ModuleInverse.tower
+#print axioms Pythagorean.Cube.Scale.module_iff
+#print axioms Pythagorean.Cube.Scale.rank_one_iff
+#print Pythagorean.Cube.Scale.ModuleInverse
+#print Pythagorean.Cube.Scale.RankOne
+#check Pythagorean.Cube.Scale.module_iff
+#check Pythagorean.Cube.Scale.rank_one_iff
+#check Pythagorean.Cube.FH.theorem_1_1
+#check Pythagorean.Cube.FH.prime_cycle
+#check Pythagorean.Cube.FH.theorem_2_1

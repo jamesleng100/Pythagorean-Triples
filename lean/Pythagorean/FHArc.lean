@@ -49,7 +49,7 @@ theorem arc_of_length (hQ : 0 < Q) (hW : W ≤ R) (a : ZMod M)
     by_cases hz : (Q:ZMod M)*a = 0
     · left
       simpa only [hz,neg_zero] using h
-    haveI : NeZero ((Q:ZMod M)*a) := ⟨hz⟩
+    have : NeZero ((Q:ZMod M)*a) := ⟨hz⟩
     right
     rwa [ZMod.val_neg_of_ne_zero] at h
   obtain ⟨b,hb⟩ := near_multiple _ hn

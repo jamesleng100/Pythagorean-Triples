@@ -76,7 +76,7 @@ theorem comparison (d : ℕ) {ε : ℝ} (he : 0 < ε) : Comparison (d+1) ε := b
       rw [diff,norm_mul,RCLike.norm_conj]
       exact mul_le_one₀ (hf _) (norm_nonneg _) (hf _)
     have hx (t : ZMod N) : moment (d+1) (diff t (trim N H f)) ≤ k *
-        (δ+C*m (lift M t) + (δ+C*m (lift M t - N)) + (δ+C*m (lift M t - N))) := by
+        (δ+C*m (lift M t) + (δ+C*m (lift M t - (N:ZMod M))) + (δ+C*m (lift M t - (N:ZMod M)))) := by
       rw [trim_diff hh]
       exact (three_terms _ _ _ _).trans (mul_le_mul_of_nonneg_left
         (add_le_add (add_le_add (hu _ ((Nat.sub_le H _).trans hh) _) (hu H hh _))
@@ -94,3 +94,4 @@ theorem comparison (d : ℕ) {ε : ℝ} (he : 0 < ε) : Comparison (d+1) ε := b
     linarith only [h₁,h₂,heq]
 
 end Pythagorean.Cube.FH
+

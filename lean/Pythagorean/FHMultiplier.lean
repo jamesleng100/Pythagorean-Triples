@@ -56,7 +56,7 @@ theorem multiplier (hQ : (Q:ZMod M) ≠ 0) (hw : 2*W ≤ M) (a : ZMod M) :
     fourier (weight Q W) a = ((W-length ((Q:ZMod M)*a):ℕ):ℂ) / W := by
   by_cases hz : (Q:ZMod M)*a = 0
   · rw [multiplier_half hQ hw a (by simp [hz]),length,hz,neg_zero,min_self]
-  haveI : NeZero ((Q:ZMod M)*a) := ⟨hz⟩
+  have : NeZero ((Q:ZMod M)*a) := ⟨hz⟩
   have hn := ZMod.val_neg_of_ne_zero ((Q:ZMod M)*a)
   by_cases h : 2*((Q:ZMod M)*a).val ≤ M
   · rw [multiplier_half hQ hw a h,length,min_eq_left (by omega)]

@@ -62,6 +62,7 @@ theorem telescoping (H : ℕ) (g : ℕ → ℂ) :
     fun _ _ h => Nat.add_right_cancel h).injOn]
   exact sum_range_sub (fun n => g (n+1)) H
 
+omit [NeZero M] in
 theorem moving_step {f : ZMod M → ℂ} (hf : ∀ x, ‖f x‖ ≤ 1) (H : ℕ) (x : ZMod M) :
     ‖moving H f (x+1) - moving H f x‖ ≤ 2/(M:ℝ) := by
   have he (n : ℕ) : x + 1 + n = x + (↑(n+1) : ZMod M) := by push_cast; abel

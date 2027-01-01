@@ -63,7 +63,7 @@ theorem chord (a : ZMod M) : 4 * (length a:ℝ) ≤ ‖wave a 1 - 1‖ * M := by
   by_cases h : 2*a.val ≤ M
   · exact (mul_le_mul_of_nonneg_left (Nat.cast_le.mpr (min_le_left _ _))
       (by norm_num : (0:ℝ) ≤ 4)).trans (chord_half a h)
-  haveI : NeZero a := ⟨fun he => by simp [he] at h⟩
+  have : NeZero a := ⟨fun he => by simp [he] at h⟩
   have ht : 2*(-a).val ≤ M := by rw [ZMod.val_neg_of_ne_zero]; omega
   have he := chord_half (-a) ht
   rw [wave_neg,← map_one (starRingEnd ℂ),← map_sub,Complex.norm_conj] at he

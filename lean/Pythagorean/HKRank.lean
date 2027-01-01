@@ -69,7 +69,7 @@ theorem Character.of_signal (h : Character d p) (hp : ¬ Silent (val p)) : Lower
       funext i
       apply congrArg cmean
       funext x
-      simp only [u,Pi.mul_apply,val,Pi.inv_apply,delta,inv_div,div_eq_mul_inv,Circle.coe_mul,
+      simp only [Pi.mul_apply,val,Pi.inv_apply,delta,div_eq_mul_inv,Circle.coe_mul,
         Circle.coe_inv_eq_conj,mul_assoc,map_mul,starRingEnd_self_apply]
       ring
     rw [he]

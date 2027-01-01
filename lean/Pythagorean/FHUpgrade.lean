@@ -25,7 +25,8 @@ theorem lift_uniform {S : Scale} {N : ℕ → ℕ} {f : ℕ → ℕ → ℂ} {K 
     simpa only [Null,v,segment,filtered,Pi.sub_apply,conv_cut (hN _)] using hu
   have h₂ : Null 1 (half v) := by
     unfold Null at h
-    simpa only [Null,half,moment_mul,mul_zero] using h.const_mul (‖(2:ℂ)⁻¹‖^(2^(1+1:ℕ)))
+    change Tendsto (fun i => moment 1 (fun x => (2:ℂ)⁻¹ * v i x)) S.U (𝓝 0)
+    simpa only [moment_mul,mul_zero] using h.const_mul (‖(2:ℂ)⁻¹‖^(2^(1+1:ℕ)))
   have hn := (remove_half _ _ (lift_half hi hk hN hf h₂ d)).prev
   simpa only [Null,segment,filtered,Pi.sub_apply,conv_cut (hN _)] using hn
 
@@ -54,7 +55,9 @@ theorem upgrade (hi : Inverse) (d : ℕ) {ε : ℝ} (he : 0 < ε) :
   have hu : (U : Filter ℕ) ≤ atTop := Ultrafilter.of_le _
   let S : Scale := ⟨U,hu,M,fun i => (hM i).out,
     (tendsto_atTop_mono (f := id) hm tendsto_id).mono_left hu⟩
-  have ht := (tendsto_one_div_add_atTop_nhds_zero_nat.mono_left hu).pow 4
+  have hseq : Tendsto (fun i : ℕ => 1/((i:ℝ)+1)) U (𝓝 0) :=
+    tendsto_one_div_add_atTop_nhds_zero_nat.mono_left hu
+  have ht := hseq.pow 4
   rw [zero_pow (by decide : 4 ≠ 0)] at ht
   have hs := lift_uniform (S := S) (N := N) (f := f) (K := K) hi hk hn hf
     (squeeze_zero (fun i => moment_nn _ _) h₂ ht) d

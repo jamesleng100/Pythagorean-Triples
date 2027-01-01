@@ -9,7 +9,7 @@ noncomputable section
 
 namespace Pythagorean
 
-open Filter Cube
+open Filter Pythagorean.Cube
 
 namespace Cube.FH
 

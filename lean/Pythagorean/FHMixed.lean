@@ -23,6 +23,7 @@ theorem cross_avg (f g : X → ℂ) :
     simpa only [add_comm _ x] using translate f x
   simp only [mean_mul_right,he,Sieve.mean_mul,mean_conj]
 
+omit [Fintype X] in
 theorem cross_diff (h t : X) (f g : X → ℂ) :
     diff t (cross h f g) = cross h (diff t f) (diff t g) := by
   funext x
@@ -37,6 +38,7 @@ theorem avg_cross_bound (f g : X → ℂ) :
   rw [norm_mul,RCLike.norm_conj]
   linarith [sq_nonneg (‖cmean f‖ - ‖cmean g‖)]
 
+omit [AddCommGroup X] in
 theorem avg_half (f g : X → ℝ) :
     avg (fun x => (f x + g x)/2) = (avg f + avg g)/2 := by
   simp only [avg,sum_add_distrib,← sum_div]

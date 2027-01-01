@@ -32,6 +32,7 @@ theorem place_mem (x : ZMod M) : place x ∈ Icc 1 M := by
 theorem cast_place (x : ZMod M) : (place x : ZMod M) = x := by
   rw [place,Nat.cast_add,Nat.cast_one,ZMod.natCast_zmod_val,sub_add_cancel]
 
+omit [NeZero M] in
 theorem place_cast {n : ℕ} (hn : n ∈ Icc 1 M) : place (n : ZMod M) = n := by
   obtain ⟨ha,hb⟩ := mem_Icc.mp hn
   rw [place,← Nat.cast_one (R := ZMod M),← Nat.cast_sub ha,ZMod.val_natCast_of_lt

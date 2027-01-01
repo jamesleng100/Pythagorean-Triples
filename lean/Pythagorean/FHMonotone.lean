@@ -21,6 +21,7 @@ theorem Refines.band (h : P.Refines P') {k : ℕ} (hk : P'.Q = P.Q*k) :
   rw [W,W,hk,← mul_assoc,mul_comm k]
   exact Nat.mul_le_mul_left _ h.2
 
+omit [Fact M.Prime] in
 theorem Refines.fits (h : P.Refines P') (hm : P'.Fits M) : P.Fits M := by
   have ht : P.Q ≤ P'.Q := Nat.le_of_dvd P'.period h.1
   exact (Nat.mul_le_mul_left 2 (Nat.mul_le_mul ht h.2)).trans hm
