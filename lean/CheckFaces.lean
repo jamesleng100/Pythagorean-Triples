@@ -59,3 +59,11 @@ import Pythagorean
 #print axioms Pythagorean.Cube.Structure.additive_lines
 #check Pythagorean.partitionRegular_of_structure_representation
 
+
+#check Pythagorean.Cube.Structure.rotation
+#check Pythagorean.Cube.Structure.kernel
+#check Pythagorean.Cube.Structure.first_property
+#check Pythagorean.Cube.Structure.mixing_base
+#print Pythagorean.Joint.ExtensionProblem
+#check Pythagorean.Joint.partitionRegular_of_extension
+#check Pythagorean.Joint.partitionRegular_of_all_extensions

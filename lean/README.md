@@ -2,11 +2,11 @@
 
 **In progress.** The goal is [`Pythagorean.PartitionRegular`](Pythagorean/Basic.lean). The arbitrary-colour theorem has no unconditional proof in this directory yet. The associated manuscript is the [simplified finite-colour draft](../partition-simple.tex).
 
-The [complete build and dependency audit at a526051c](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53083716701) checked 5,915 theorem declarations, including generated lemmas. The most advanced combined implication at this checkpoint is [partitionRegular_of_structure_representation](Pythagorean/DriftCriterion.lean). Its hypotheses are printed by [CheckFaces.lean](CheckFaces.lean).
+The [complete build and dependency audit at 7083f093](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53090211050) checked 6,177 theorem declarations, including generated lemmas. The most advanced combined implication at this checkpoint is [partitionRegular_of_structure_representation](Pythagorean/DriftCriterion.lean). Its hypotheses are printed by [CheckFaces.lean](CheckFaces.lean).
 
 ## Current work
 
-Lean derives the [additive estimate in §13](additive-route.md) from [cyclic structure](Pythagorean/CubeStructure.lean). The proof passes from [annuli](Pythagorean/BandAnnulus.lean) to [a continuous test of corrected phases](drift-route.md). Two substantial mathematical inputs remain, cyclic structure itself and [the dynamical representation](Pythagorean/LabelExtension.lean). The present focus is simultaneous cancellation on the two rational legs. See [the restart note](restart.md) for the checked milestones and [the latest workflow](https://github.com/jamesleng100/Pythagorean-Triples/actions/workflows/lean.yml?query=branch%3Alean-formalization) for any changes since that checkpoint.
+Lean now derives the [finite-orbit kernel and pair estimate](Pythagorean/JointKernel.lean) directly from [cyclic structure](Pythagorean/CubeStructure.lean) for the five-parameter weights. This includes the [additive argument](additive-route.md) and the [joint rotation test](Pythagorean/JointRotationTest.lean). Two substantial mathematical inputs remain, cyclic structure itself and the dynamical representation. The [dynamical route](dynamical-route.md) explains the proposed first-coordinate argument and the [relative square](square-route.md) explains the next step. See [the restart note](restart.md) for the checked milestones and [the latest workflow](https://github.com/jamesleng100/Pythagorean-Triples/actions/workflows/lean.yml?query=branch%3Alean-formalization) for any changes since that checkpoint.
 
 ## How to read the project
 
@@ -31,6 +31,8 @@ The internal statement quantifies over every `r : ℕ` and every colouring `ℕ 
 
 | Further reductions | Source |
 | --- | --- |
+| Joint character estimates under resampling, first-ratio translations and compact rotations | [JointCancellation](Pythagorean/JointCancellation.lean), [JointHaar](Pythagorean/JointHaar.lean), [JointStrong](Pythagorean/JointStrong.lean), [JointRotationTest](Pythagorean/JointRotationTest.lean) |
+| Twisted averages in a real Hilbert space and absolute correlations | [TwistedAction](Pythagorean/TwistedAction.lean), [TwistedEnergy](Pythagorean/TwistedEnergy.lean), [JointNoiseLimit](Pythagorean/JointNoiseLimit.lean) |
 | Least invariant factor closed under relative finite approximation | [ApproximateSets](Pythagorean/ApproximateSets.lean), [Least](Pythagorean/Least.lean), [Separation](Pythagorean/Separation.lean) |
 | Independence of the first coordinate from estimates on the opposite pair | [Gram](Pythagorean/Gram.lean), [Orthogonal](Pythagorean/Orthogonal.lean), [Opposite](Pythagorean/Opposite.lean), [Independence](Pythagorean/Independence.lean) |
 | Equivariant enumeration of measurable finite families of labels | [FiniteFamily](Pythagorean/FiniteFamily.lean), [Enumerate](Pythagorean/Enumerate.lean), [ExtractList](Pythagorean/ExtractList.lean) |
@@ -222,6 +224,7 @@ lake env lean Check.lean
 To check the square-factor reduction alone, run `lake build Pythagorean.Inverse` followed by `lake env lean CheckSquare.lean` from the Lean directory. To see the representation inputs and their dependency checks, run `lake build Pythagorean.LabelExtension Pythagorean.Stabilizer` and `lake env lean CheckModes.lean`.
 
 [Check.lean](Check.lean) checks the dependencies of the project theorems and prints selected axiom lists. The permitted foundations are `propext`, `Classical.choice` and `Quot.sound`. GitHub runs the checks on the [formalization branch](https://github.com/jamesleng100/Pythagorean-Triples/actions/workflows/lean.yml?query=branch%3Alean-formalization). See the [work log](work-log.md) for checked milestones.
+
 
 
 
