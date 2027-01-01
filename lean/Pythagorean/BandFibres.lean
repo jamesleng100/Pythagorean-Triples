@@ -26,7 +26,7 @@ theorem light_sum (ha : a ≠ 0)
     (∑ w ∈ t, coefficient A (positive (dot a z) / positive (dot a w))) ≤
       η*(↑(2*N:ℕ):ℝ)*(↑(2*N+1:ℕ):ℝ) := by
   let b := bucket U S R N (U (positive (dot a z)))
-  let B := b.image (fun n => (n:ℤ))
+  let B := b.image (fun n : ℕ => (n:ℤ))
   let P := fun w => dot a w ∈ B
   have hb : t.filter P ⊆ fibres N a B :=
     fun w h => mem_filter.mpr ⟨ht (mem_filter.mp h).1,(mem_filter.mp h).2⟩
@@ -41,8 +41,9 @@ theorem light_sum (ha : a ≠ 0)
     rename_i h
     refine le_of_not_gt fun hp => h ?_
     obtain ⟨⟨h₁,h₂⟩,_⟩ := hl w hw
-    exact mem_image.mpr ⟨(dot a w).toNat,mem_filter.mpr
-      ⟨mem_Icc.mpr ⟨by omega,by omega⟩,hs _ _ hp⟩,Int.toNat_of_nonneg h₁.le⟩
+    have hw' : (dot a w).toNat ∈ b := mem_filter.mpr
+      ⟨mem_Icc.mpr ⟨by omega,by omega⟩,hs _ _ hp⟩
+    exact mem_image.mpr ⟨(dot a w).toNat,hw',Int.toNat_of_nonneg h₁.le⟩
   rw [sum_const,nsmul_eq_mul,mul_one]
   have hsize : (b.card:ℝ) ≤ η*(↑(2*N:ℕ):ℝ) := (not_le.mp (hl z hz).2).le
   refine (Nat.cast_le.mpr hc).trans ?_

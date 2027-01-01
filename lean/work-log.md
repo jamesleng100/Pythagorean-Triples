@@ -240,3 +240,6 @@ This log separates accepted theorems from attempts and unresolved steps.
 
 - **02:41–02:44 UTC.** [BandSpectrum, BandDetection, BandMass and CubeSlices compiled](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53077291817). The character representation and second moment use the same dual group. Fixed elaboration in the transfer and in the lattice fibre count. Added the scale selection argument in [additive-route.md](additive-route.md) and drafted the uniform rare-value estimate.
 
+
+- **02:44–02:48 UTC.** [BandRows compiled](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53077698916), identifying the necessary row comparisons and their defect centres. Corrected an inferred image domain in the line count and a decidability mismatch in the strip transfer. Drafted the selection of two radii and the seven heavy inputs.
+

@@ -2388,3 +2388,14 @@ run_cmd do
 #print axioms Pythagorean.Bands.row_ratio_slot
 #print axioms Pythagorean.Bands.row_band
 #print axioms Pythagorean.Bands.rotated_entry
+#print axioms Pythagorean.Bands.hits_add
+#print axioms Pythagorean.Bands.hits_cover
+#print axioms Pythagorean.Bands.hits_popular
+#print axioms Pythagorean.Bands.upper_cut
+#print axioms Pythagorean.Bands.scales
+#print axioms Pythagorean.Bands.injective_lines
+#print axioms Pythagorean.Bands.pair_count
+#print axioms Pythagorean.Bands.volume_bound
+#print axioms Pythagorean.Bands.change_bound
+#print axioms Pythagorean.Bands.select_seven
+#print axioms Pythagorean.Bands.find_seven

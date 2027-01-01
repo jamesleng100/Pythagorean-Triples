@@ -53,7 +53,7 @@ theorem strip_estimate (h : Kernel Q R K) (hQ : 0 < Q) (hr : 0 ≤ R)
   have heq (r : Cells Q b) : slice (Gaussian.box N) v (diameter a N) r =
       (Gaussian.box N).filter (fun z => strip a N r (dot a z)) := by
     ext z
-    simp only [slice,v,strip,mem_filter]
+    constructor <;> intro hz <;> exact mem_filter.mpr (mem_filter.mp hz)
   have ht := h.smooth_slice (v := v) (α := α * scale N) hQ hr hb hD
     (fun z hz => (offset_mem hz a).1) hg (fun r => by rw [heq]; exact hs r)
     (x:ZMod M) hn (phaseAt χ) (fun n => (Circle.norm_coe _).le)

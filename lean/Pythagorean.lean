@@ -853,3 +853,7 @@ import Pythagorean.CubeRemain
 import Pythagorean.BandTest
 import Pythagorean.BandRare
 import Pythagorean.BandRows
+import Pythagorean.BandCount
+import Pythagorean.BandScales
+import Pythagorean.BandTransition
+import Pythagorean.BandSelect
