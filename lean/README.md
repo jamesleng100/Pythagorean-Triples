@@ -2,11 +2,11 @@
 
 **In progress.** The goal is [`Pythagorean.PartitionRegular`](Pythagorean/Basic.lean). The arbitrary-colour theorem has no unconditional proof in this directory yet. The associated manuscript is the [simplified finite-colour draft](../partition-simple.tex).
 
-The [complete build and dependency audit at 49ddbc70](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53074267609) checked 5,304 theorem declarations, including generated lemmas. The most advanced combined implication at this checkpoint is [partitionRegular_of_prime_profiles](Pythagorean/CyclicPrimeCriterion.lean). Its hypotheses are printed by [CheckFaces.lean](CheckFaces.lean).
+The [complete build and dependency audit at 349e3045](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53075227650) checked 5,344 theorem declarations, including generated lemmas. The most advanced combined implication at this checkpoint is [partitionRegular_of_structure_and_representation](Pythagorean/CyclicLocalCriterion.lean). Its hypotheses are printed by [CheckFaces.lean](CheckFaces.lean).
 
 ## Current work
 
-The [two-period comparison](Pythagorean/ProfileAssemble.lean) is checked. For the positive-characteristic profile, it remains to show that a single varying exponent has the required dispersion. [The counting argument](prime-route.md) uses short lists of translates and a quadratic identity. See [the restart note](restart.md) for the checked milestones and [the latest workflow](https://github.com/jamesleng100/Pythagorean-Triples/actions/workflows/lean.yml?query=branch%3Alean-formalization) for any changes since that checkpoint.
+Cyclic structure implies the local Fourier profiles in [characteristic zero](Pythagorean/LocalRational.lean) and [every positive characteristic](Pythagorean/ProfilePrime.lean). The remaining mathematical inputs to the combined implication are cyclic structure, [the additive estimate on eight lines](Pythagorean/LineCriterion.lean) and [the dynamical representation](Pythagorean/LabelExtension.lean). The next target is the additive estimate in §13. See [the restart note](restart.md) for the checked milestones and [the latest workflow](https://github.com/jamesleng100/Pythagorean-Triples/actions/workflows/lean.yml?query=branch%3Alean-formalization) for any changes since that checkpoint.
 
 ## How to read the project
 
@@ -204,5 +204,6 @@ lake env lean Check.lean
 To check the square-factor reduction alone, run `lake build Pythagorean.Inverse` followed by `lake env lean CheckSquare.lean` from the Lean directory. To see the representation inputs and their dependency checks, run `lake build Pythagorean.LabelExtension Pythagorean.Stabilizer` and `lake env lean CheckModes.lean`.
 
 [Check.lean](Check.lean) checks the dependencies of the project theorems and prints selected axiom lists. The permitted foundations are `propext`, `Classical.choice` and `Quot.sound`. GitHub runs the checks on the [formalization branch](https://github.com/jamesleng100/Pythagorean-Triples/actions/workflows/lean.yml?query=branch%3Alean-formalization). See the [work log](work-log.md) for checked milestones.
+
 
 

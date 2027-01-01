@@ -2328,3 +2328,15 @@ run_cmd do
 #print axioms Pythagorean.Profiles.threshold
 #print axioms Pythagorean.Cube.Structure.prime_profile
 #print axioms Pythagorean.partitionRegular_of_structure_and_representation
+#print axioms Pythagorean.Deviations.doubling
+#print axioms Pythagorean.Deviations.iterate_bound
+#print axioms Pythagorean.Deviations.iterate_error
+#print axioms Pythagorean.Deviations.bounded_primitive
+#print axioms Pythagorean.Deviations.denominators
+#print axioms Pythagorean.Deviations.rational_in_span
+#print axioms Pythagorean.Deviations.in_span
+#print axioms Pythagorean.Deviations.spanning
+#print axioms Pythagorean.Deviations.zero_solution
+#print axioms Pythagorean.Deviations.uniform_vectors
+#print axioms Pythagorean.Deviations.selected_law
+#print axioms Pythagorean.Deviations.decomposition

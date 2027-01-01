@@ -229,3 +229,5 @@ This log separates accepted theorems from attempts and unresolved steps.
 
 - **02:17–02:21 UTC.** [c1b5d11a passed the complete audit](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53074712247) for 5,337 declarations. The uniform bound on the fibres of paired exponent differences is checked in [SpreadFinal](Pythagorean/SpreadFinal.lean). It uses at most two hits per label along a translate sequence. The next build combines this estimate with the character estimates and the two-period comparison.
 
+- **02:21–02:26 UTC.** [349e3045 passed the full build and dependency audit](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53075227650), covering 5,344 declarations. [ProfilePrime](Pythagorean/ProfilePrime.lean) proves the Fourier profile for every prime, including two, from cyclic structure. [CyclicLocalCriterion](Pythagorean/CyclicLocalCriterion.lean) reduces the partition problem to cyclic structure, the additive estimate and the dynamical representation for suitable weights and a refining ultrafilter. Began the bounded-coordinate decomposition for §13.
+

@@ -832,3 +832,7 @@ import Pythagorean.SpreadFibres
 import Pythagorean.SpreadFinal
 import Pythagorean.ProfilePrime
 import Pythagorean.CyclicLocalCriterion
+import Pythagorean.DefectDyadic
+import Pythagorean.DefectPattern
+import Pythagorean.DefectUniform
+import Pythagorean.DefectSplit

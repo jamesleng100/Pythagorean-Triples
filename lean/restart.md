@@ -4,9 +4,9 @@ The target is [Partition regularity of Pythagorean triples via a weighted invers
 
 ## Last complete checkpoint
 
-[49ddbc70](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53074267609) compiled and passed the dependency audit on 1 January 2027. The audit covered 5,304 imported theorem declarations, including generated lemmas. The checked combined implication is [partitionRegular_of_prime_profiles](Pythagorean/CyclicPrimeCriterion.lean).
+[349e3045](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53075227650) compiled and passed the dependency audit on 1 January 2027. The audit covered 5,344 imported theorem declarations, including generated lemmas. The checked combined implication is [partitionRegular_of_structure_and_representation](Pythagorean/CyclicLocalCriterion.lean).
 
-The proof of both linear estimates uses [Cube.Structure](Pythagorean/CubeStructure.lean), motivated by [Frantzikinakis and Host, Theorem 8.1](https://arxiv.org/pdf/1403.0945). The other mathematical hypotheses include the scalar profiles in positive characteristic, the additive estimate and the dynamical representation. The ordinary weights and a refining ultrafilter are parameters of the implication.
+The proof of both linear estimates uses [Cube.Structure](Pythagorean/CubeStructure.lean), motivated by [Frantzikinakis and Host, Theorem 8.1](https://arxiv.org/pdf/1403.0945). The two other mathematical hypotheses are the additive estimate and the dynamical representation. The ordinary weights and a refining ultrafilter are parameters of the implication.
 
 ## What to run
 
@@ -24,5 +24,5 @@ The [workflow](../.github/workflows/lean.yml) runs all the specialized checks as
 
 ## Next argument
 
-[LocalRational](Pythagorean/LocalRational.lean) proves the characteristic-zero profile from cyclic structure. [ProfileAssemble](Pythagorean/ProfileAssemble.lean) and [ProfileBases](Pythagorean/ProfileBases.lean) establish the analytic and bounded-list steps of the [positive-characteristic profile](prime-route.md). The next step is the uniform difference count in that note, followed by the choice of parameters before the finite group. See [work-log.md](work-log.md) to distinguish individual modules checked in a partial run from complete audits.
+[ProfilePrime](Pythagorean/ProfilePrime.lean) completes the [prime-characteristic argument](prime-route.md). The next target is `Gaussian.AdditiveLines` in [LineCriterion](Pythagorean/LineCriterion.lean). The paired-rotation reduction is checked. Work on §13 starts by splitting a real map of finite defect into a homomorphism and bounded coordinates of integral defect. See [work-log.md](work-log.md) to distinguish individual modules checked in a partial run from complete audits.
 
