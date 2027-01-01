@@ -998,3 +998,12 @@ import Pythagorean.SatingErgodic
 import Pythagorean.SatingBase
 import Pythagorean.SatingCone
 import Pythagorean.SatingJoin
+import Pythagorean.SatingDensity
+import Pythagorean.SatingExists
+import Pythagorean.SatingTests
+import Pythagorean.SatingCriterion
+import Pythagorean.LineMixing
+import Pythagorean.LineCoefficients
+import Pythagorean.LinePhase
+import Pythagorean.LineEscape
+import Pythagorean.WeakTesting

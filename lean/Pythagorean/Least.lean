@@ -43,6 +43,8 @@ theorem enlarge_invariant (hW : W ≤ m) (hi : S.Invariant W) :
 
 theorem approximable_pi [IsProbabilityMeasure μ] (S : Action μ) (w : ℕ → Weights)
     (W : MeasurableSpace X) : IsPiSystem {A | Approximable (m := m) S w W A} :=
-  Family.approximable_pi S (ordinaryFamily w) W
+  by
+    letI : MeasurableSpace X := m
+    exact Family.approximable_pi (m := m) S (ordinaryFamily w) W
 
 end Pythagorean.Relative
