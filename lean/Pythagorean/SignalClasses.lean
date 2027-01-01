@@ -60,6 +60,7 @@ theorem TendsOne.units_equal (hd : TendsOne d) {a b : Fin Q}
   have hs := tendsto_finsetSum univ fun ξ _ => hh ξ
   rw [sum_const_zero] at hs
   refine hs.congr' (Eventually.of_forall fun i => ?_)
+  dsimp only
   rw [classSum_expansion a,classSum_expansion b,sum_sub_distrib]
 
 end Pythagorean.Signal

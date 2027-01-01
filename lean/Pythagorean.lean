@@ -753,3 +753,8 @@ import Pythagorean.CubeCell
 import Pythagorean.CubePivot
 import Pythagorean.CubeTelescope
 import Pythagorean.CubeMoving
+import Pythagorean.CubeUniform
+import Pythagorean.LocalFibre
+import Pythagorean.LocalSides
+import Pythagorean.LocalBoundary
+import Pythagorean.LocalMass
