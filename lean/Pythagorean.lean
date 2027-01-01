@@ -1259,3 +1259,9 @@ import Pythagorean.ExtractLeft
 import Pythagorean.ExtractGroup
 import Pythagorean.ExtractPair
 import Pythagorean.CyclicOnly
+import Pythagorean.FejerWave
+import Pythagorean.FejerKernel
+import Pythagorean.FejerInput
+import Pythagorean.LoebScale
+import Pythagorean.LoebSets
+import Pythagorean.LoebCompact

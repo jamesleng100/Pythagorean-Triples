@@ -335,3 +335,6 @@ This log separates accepted theorems from attempts and unresolved steps.
 
 - **09:27–09:33 UTC.** [Lean checked](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53119320638) the closed-span selection, support restriction, conditional coefficient, L² sampling and countable cover. Corrected the measurable-space instances in the test identities and the real/complex coercions. Drafted the two conditional cases, first-label and last-label selections, and their composition in CyclicOnly.lean. The composition requires a successful build before it counts as a result.
 
+- **09:33–09:45 UTC.** [First run](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53119967880) checked both conditional vanishing arguments. [Second run](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53120566786) checked the unrestricted form identity. Made the middle coordinate reduction explicit. Drafted [the Fejér remainder formulation and an analytic plan](fejer-route.md). Started a countable saturation and internal set construction for a limit of prime cycles. These latter modules still require checking.
+
+
