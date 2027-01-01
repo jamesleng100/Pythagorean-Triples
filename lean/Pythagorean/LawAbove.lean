@@ -14,16 +14,16 @@ variable {ι X Ω : Type} {U W : MeasurableSpace X} [m : MeasurableSpace X]
   [MeasurableSpace Ω] {μ : Measure X} {ρ : Measure Ω} {S : Action μ}
   {w : Family ι} {π : Ω → X} {H : Set (Ω → ℝ)}
 
-abbrev over (S : Action μ) (w : Family ι) (U : MeasurableSpace X) :=
+abbrev above (S : Action μ) (w : Family ι) (U : MeasurableSpace X) :=
   sInf {V | U ≤ V ∧ ClosedFactor (m := m) S w V}
 
-theorem le_over : U ≤ over S w U := le_sInf fun _ h => h.1
+theorem le_over : U ≤ above S w U := le_sInf fun _ h => h.1
 
-theorem over_le (h : U ≤ W) (hc : ClosedFactor S w W) : over S w U ≤ W :=
+theorem over_le (h : U ≤ W) (hc : ClosedFactor S w W) : above S w U ≤ W :=
   sInf_le ⟨h,hc⟩
 
 theorem over_closed (hu : U ≤ m) (S : Action μ) (w : Family ι) :
-    ClosedFactor S w (over S w U) := by
+    ClosedFactor S w (above S w U) := by
   refine ⟨over_le hu ⟨le_rfl,fun q _ ha => (S.preserves q).measurable ha,fun _ ha => ha.1⟩,?_,?_⟩
   · intro q A ha
     apply measurableSet_sInf.mpr
@@ -44,6 +44,7 @@ theorem maximal_above (hp : Measurable π)
     ∃ W, U ≤ W ∧ Maximal (· ∈ admissible S ρ π H) W := by
   refine zorn_le_nonempty₀ _ ?_ U hu
   intro c hc hchain _ _
+  let _ : MeasurableSpace X := m
   let D := {A : Set X | ∃ W ∈ c, MeasurableSet[W] A}
   have hd : IsPiSystem D := by
     rintro A ⟨W,hW,ha⟩ B ⟨Z,hZ,hb⟩ _
@@ -74,7 +75,7 @@ theorem separated_over [IsProbabilityMeasure μ] (hp : Measurable π)
     (hu : U ∈ admissible S ρ π H)
     (hg : ∀ W ∈ admissible S ρ π H, U ≤ W → ∀ A, Approximable (m := m) S w W A →
       ∀ g ∈ H, (∫ t in π ⁻¹' A, g t ∂ρ) = 0) :
-    Separated ρ π H (over S w U) := by
+    Separated ρ π H (above S w U) := by
   obtain ⟨W,hU,hW,hmax⟩ := maximal_above hp hh hu
   let _ : MeasurableSpace X := m
   have hinc : W ≤ enlarge S w W := le_enlarge hW.1 hW.2.1

@@ -43,7 +43,7 @@ theorem mask_event (hb : MeasurableSet B) (hc : MeasurableSet C) :
   change ⇑(mask hc (event μ hb)) =ᵐ[μ] _
   filter_upwards [mask_apply hc (event μ hb),event_apply (μ := μ) hb,
     event_apply (μ := μ) (hb.inter hc)] with x h₁ h₂ h₃
-  by_cases hx : x ∈ C <;> simp [h₁,h₂,h₃,hx]
+  by_cases hx : x ∈ C <;> by_cases hy : x ∈ B <;> simp [h₁,h₂,h₃,hx,hy]
 
 theorem sample_pairing (S : Action μ) (p : Param) (f : Lp ℝ 2 μ)
     (hb : MeasurableSet B) (hc : MeasurableSet C) :

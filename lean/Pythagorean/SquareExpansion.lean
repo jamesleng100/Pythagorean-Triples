@@ -18,7 +18,8 @@ open scoped InnerProductSpace Topology
 variable {X : Type} {U : MeasurableSpace X} [m : MeasurableSpace X]
   {μ : Measure X} [IsProbabilityMeasure μ] {T : Action μ}
 
-theorem coeff_bound (U : MeasurableSpace X) (b c : Test μ) :
+theorem coeff_bound (U : MeasurableSpace X) (b c : @Test X m μ) :
+    letI : MeasurableSpace X := m
     ∀ᵐ x ∂μ, |coeff μ U b.v c.v x| ≤ b.bound * c.bound := by
   letI : MeasurableSpace X := m
   apply ae_bdd_abs_condExp_of_ae_bdd_abs
@@ -31,7 +32,7 @@ variable [StandardBorelSpace X] (d : Copy.Base μ μ id U) (hi : T.Invariant U)
 
 def meanTensor := (diagonal d hi).koopman.avg w r (tensor d b b.v)
 
-def expansion (T : Action μ) (U : MeasurableSpace X) (b : Test μ)
+def expansion (T : Action μ) (U : MeasurableSpace X) (b : @Test X m μ)
     (w : Weights) (r : Param → D) (q : D) (x : X) :=
   letI : MeasurableSpace X := m
   w.mean fun p => (b.act T (r p)).v x * coeff μ U (b.act T (r p)).v (b.act T q).v x

@@ -47,7 +47,7 @@ theorem diffuse_base (hp : F ≤ five) (hs : Cube.Structure)
     {A : Set X} (ha : MeasurableSet A) :
     h.action.koopman.DiffuseAlong weights five legTwo
       (project J.pairSpace_le (centre J.law (J.fst.measurable (hm.measurable ha)))) := by
-  rw [← pull_centre J.fst,← pull_centre hm]
+  rw [← pull_centre J.fst (hm.measurable ha),← pull_centre hm ha]
   exact h.diffuse_centre hp hs (pull_mean hm hq (ergodic_mean (first_haar hs) he ha))
 
 end Pythagorean.WeightedLimit

@@ -17,7 +17,7 @@ open scoped InnerProductSpace Topology
 
 variable {ι X Ω : Type} {U : MeasurableSpace Ω} [n : MeasurableSpace Ω]
   [m : MeasurableSpace X] {μ : Measure X} {ρ : Measure Ω} [IsProbabilityMeasure ρ]
-  {T : Action ρ} {S : Action μ} {π : Ω → X} {W : MeasurableSpace X} {w : Family ι}
+  {T : Action ρ} {S : Action μ} {π : Ω → X} {w : Family ι}
 
 def Decays (T : Action ρ) (w : Family ι) (f : Lp ℝ 2 ρ) : Prop :=
   Tendsto (fun i => (w.u i).mean fun p => (w.u i).mean fun q =>
@@ -71,6 +71,7 @@ theorem projection_separation [IsProbabilityMeasure μ]
     Separated ρ π (probes ρ U) (least S w) := by
   refine separated_least hp.measurable (fun _ h => h.2) ?_
   intro W hW A ha g hg
+  let _ : MeasurableSpace X := m
   have h₁ := projection_mixing _ (hd A ha.1)
   have h₂ := separated_product hW.2.2 hi stronglyMeasurable_condExp.measurable h₁
   have hz := ha.orthogonal hW.1 hp he h₁ h₂

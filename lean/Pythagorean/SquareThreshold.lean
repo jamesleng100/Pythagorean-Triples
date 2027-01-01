@@ -47,7 +47,8 @@ theorem thin_strip (μ : Measure X) [IsProbabilityMeasure μ] {f : X → ℝ}
 theorem integral_le_norm (v : Lp ℝ 2 μ) : (∫ x, |v x| ∂μ) ≤ ‖v‖ := by
   have hi := ((Lp.memLp v).integrable fact_one_le_two_ennreal.elim).abs
   have hi' : Integrable (fun x => |v x|^2) μ := by
-    simpa only [sq_abs,sq] using integrable_product v v
+    simp only [sq_abs]
+    simpa only [sq] using integrable_product v v
   have hh := Reference.second_moment (p := fun x => |v x|) (δ := ∫ x, |v x| ∂μ)
     (integral_nonneg fun _ => abs_nonneg _) hi hi' (by rw [probReal_univ,mul_one])
   simp only [probReal_univ,mul_one,sq_abs,← Spectrum.sq_integral] at hh
@@ -65,7 +66,7 @@ theorem threshold_error {f g : X → ℝ} (hf : Measurable f)
     intro he'
     rw [hz,Pi.sub_apply,hx]
     obtain ⟨h₁,h₂⟩ := abs_le.mp hy
-    simp only [E,strip,mem_sdiff,mem_symmDiff,mem_preimage,mem_Ioi,mem_Ioc,he] at he'
+    simp only [E,strip,Set.mem_sdiff,mem_symmDiff,mem_preimage,mem_Ioi,mem_Ioc,he] at he'
     rcases he' with ⟨⟨ha,hb'⟩|⟨ha,hb'⟩,hs⟩
     · have ht := not_le.mp fun h => hs ⟨ha,h⟩
       exact le_trans (by linarith) (le_abs_self _)

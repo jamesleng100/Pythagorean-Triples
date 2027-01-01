@@ -13,7 +13,7 @@ open scoped Topology InnerProductSpace
 
 theorem absolute_average {I : Type} [Fintype I] (f : I → ℝ) :
     |avg f| ≤ avg fun i => |f i| := by
-  rw [avg,avg,abs_div,abs_of_nonneg (Nat.cast_nonneg _)]
+  rw [avg,avg,abs_div,abs_natCast]
   exact div_le_div_of_nonneg_right (Finset.abs_sum_le_sum_abs _ _) (Nat.cast_nonneg _)
 
 namespace Cut
@@ -34,9 +34,9 @@ theorem inside (w : Double V) :
   rw [avg_add,add_mul]
   refine (abs_add_le _ _).trans (add_le_add ?_ ?_)
   · exact (R.one_component S γ v w.fst false i x).trans
-      (mul_le_mul_of_nonneg_left (WithLp.norm_fst_le w) (norm_nonneg _))
+      (mul_le_mul_of_nonneg_left (WithLp.norm_fst_le V w) (norm_nonneg _))
   exact (R.one_component S γ v w.snd true i x).trans
-    (mul_le_mul_of_nonneg_left (WithLp.norm_snd_le w) (norm_nonneg _))
+    (mul_le_mul_of_nonneg_left (WithLp.norm_snd_le V w) (norm_nonneg _))
 
 theorem refresh_bound :
     |avg (fun y => R.variation S u v i (refresh i x y))| ≤

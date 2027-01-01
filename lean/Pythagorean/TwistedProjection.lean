@@ -51,7 +51,7 @@ theorem twisted_orthogonal [CompleteSpace V] (hs : Cube.Structure)
     calc
       _ = ⟪S.T q v,S.T q w⟫_ℝ := by rw [hw]
       _ = 0 := ((S.T q).inner_map_map v w).trans he.symm
-  have hh := (twisted_real_limit hu).inner (tendsto_const_nhds (x := w))
+  have hh := (twisted_real_limit hu).inner (𝕜 := ℝ) (tendsto_const_nhds (x := w))
   refine tendsto_nhds_unique hh ?_
   simp only [twisted_average,sum_inner,real_inner_smul_left,ht,mul_zero,Finset.sum_const_zero]
   exact tendsto_const_nhds
@@ -64,11 +64,11 @@ theorem twisted_transfer [CompleteSpace V] [CompleteSpace W] (h : ScalarLimit we
   intro χ
   obtain ⟨u,hu⟩ := (S.twist χ).strong_limit h (embed v)
   obtain ⟨z,hz'⟩ := (U.twist χ).strong_limit h (embed g)
-  have hp := ((P.continuous.tendsto _).comp (twisted_real_limit hu)).inner
+  have hp := ((P.continuous.tendsto _).comp (twisted_real_limit hu)).inner (𝕜 := ℝ)
     (tendsto_const_nhds (x := g))
   rw [hz χ u hu] at hp
   have he : ⟪z,embed g⟫_ℝ = 0 := by
-    apply tendsto_nhds_unique (hz'.inner (tendsto_const_nhds (x := embed g)))
+    apply tendsto_nhds_unique (hz'.inner (𝕜 := ℝ) (tendsto_const_nhds (x := embed g)))
     refine hp.congr' (Eventually.of_forall fun i => ?_)
     rw [Function.comp_apply,twisted_average,(U.twist χ).inner_avg]
     simp only [map_sum,map_smul,sum_inner,real_inner_smul_left,Weights.mean]

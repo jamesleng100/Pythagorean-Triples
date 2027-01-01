@@ -40,8 +40,8 @@ theorem combine_error (z : Circle) (u v : Double V) (w : V) :
     |R.combine z u w - R.combine z v w| ≤ 2 * ‖u-v‖ * ‖w‖ := by
   have h₁ := R.component_error (component_bound false z) u.fst v.fst w
   have h₂ := R.component_error (component_bound true z) u.snd v.snd w
-  have hh := WithLp.norm_fst_le (u-v)
-  have ht := WithLp.norm_snd_le (u-v)
+  have hh := WithLp.norm_fst_le V (u-v)
+  have ht := WithLp.norm_snd_le V (u-v)
   rw [WithLp.sub_fst] at hh
   rw [WithLp.sub_snd] at ht
   unfold combine

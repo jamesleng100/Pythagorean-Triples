@@ -28,8 +28,10 @@ theorem HaarLimit.inv {r : Param → D} (h : HaarLimit r) :
 theorem haar_outside (hs : Cube.Structure) (j : Param → ℕ)
     (hj : j = Param.second ∨ j = Param.third) : HaarLimit (ratio j) := by
   rcases hj with rfl | rfl
-  · simpa only [legRatio,inv_div,ratio] using (ratio_haar hs).inv
-  simpa only [legOne,inv_div,ratio] using (first_haar hs).inv
+  · change HaarLimit (fun p => posNat p.second / posNat p.first)
+    simpa only [legRatio,inv_div] using (ratio_haar hs).inv
+  change HaarLimit (fun p => posNat p.third / posNat p.first)
+  simpa only [legOne,inv_div] using (first_haar hs).inv
 
 end Joint
 
@@ -65,7 +67,8 @@ variable [StandardBorelSpace X] (d : Copy.Base μ μ id U) (hi : T.Invariant U)
 theorem energy_tensor {f : X → ℝ} (hb : ⇑b.v =ᵐ[μ] f) (ha : MeasurableSet A) (q : D) :
     ⟪(diagonal d hi).koopman.T q (tensor d b b.v),
       tensor d (flag ha) (flag (μ := μ) ha).v⟫_ℝ = pairEnergy T A f q U := by
-  rw [tensor_act,diagonal_pair d (b.act T q) (flag ha)]
+  rw [tensor_act]
+  refine (diagonal_pair d (b.act T q) (flag ha)).trans ?_
   have ht : (fun x => (b.act T q).v x * (flag (μ := μ) ha).v x) =ᵐ[μ] pairTest T A f q := by
     filter_upwards [b.act_apply T q,(T.preserves q).quasiMeasurePreserving.ae hb,
       event_apply (μ := μ) ha] with x h₁ h₂ h₃

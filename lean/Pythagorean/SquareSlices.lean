@@ -53,10 +53,11 @@ theorem tensor_pair (b c : Test μ) (v w : Lp ℝ 2 μ) :
     ring
   have hi : Integrable g d.law :=
     (integrable_product (tensor d b v) (tensor d c w)).congr he
-  rw [inner_product,integral_congr_ae he,Measure.integral_compProd hi]
+  rw [inner_product,integral_congr_ae he,Copy.Base.law,Measure.integral_compProd hi]
   apply integral_congr_ae
   filter_upwards [d.kernel_integral (integrable_product b.v c.v)] with x hx
   unfold g
+  dsimp only [Function.comp_apply,id_eq] at hx
   rw [integral_const_mul,hx]
   rfl
 
