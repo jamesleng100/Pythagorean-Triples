@@ -1159,3 +1159,7 @@ import Pythagorean.CodePartition
 import Pythagorean.CodeMove
 import Pythagorean.CodeMoveLaw
 import Pythagorean.CodeMoveTypes
+import Pythagorean.CodeEquivariant
+import Pythagorean.CodeBase
+import Pythagorean.CountingLift
+import Pythagorean.CountingMap

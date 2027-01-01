@@ -88,3 +88,10 @@ import Pythagorean
 #check Pythagorean.Codes.Catalogue.all_listed
 #check Pythagorean.Codes.Catalogue.verdict_on_matches
 
+
+#check Pythagorean.Codes.Catalogue.classification
+#check Pythagorean.Codes.Catalogue.events_separate
+#check Pythagorean.Codes.Catalogue.active_positive
+#check Pythagorean.Codes.Catalogue.for_component
+#check Pythagorean.Codes.Catalogue.moves_preserve_tags
+

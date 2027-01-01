@@ -3258,3 +3258,16 @@ run_cmd do
 #print axioms Pythagorean.Codes.Catalogue.common_pull
 #print axioms Pythagorean.Codes.Catalogue.common_move
 #print axioms Pythagorean.Codes.Catalogue.compare_events
+#print axioms Pythagorean.Codes.Catalogue.moves_preserve_tags
+#print axioms Pythagorean.Codes.Catalogue.moves_preserve_layers
+#print axioms Pythagorean.Codes.state_base
+#print axioms Pythagorean.Codes.draw_base
+#print axioms Pythagorean.Codes.Catalogue.layer_base
+#print axioms Pythagorean.Codes.Catalogue.entry_base
+#print axioms Pythagorean.Enumeration.unique
+#print axioms Pythagorean.Enumeration.fresh_cover
+#print axioms Pythagorean.Enumeration.lintegral_lift
+#print axioms Pythagorean.Enumeration.ae_lift
+#print axioms Pythagorean.Enumeration.over_eq
+#print axioms Pythagorean.Enumeration.lift_map
+#print axioms Pythagorean.Enumeration.lift_preserving

@@ -73,7 +73,7 @@ theorem Moved.trans (h : Moved A q x c e) (h' : Moved A r (A.T.T q x) e f)
   rw [A.T.mul,← hv,← hv',div_mul_div_cancel]
 
 theorem move_id (A : System) (x : A.X) (c : Name) : Moved A 1 x c c := by
-  exact ⟨1,Eventually.of_forall fun v => by rw [A.T.one,div_self']⟩
+  exact ⟨1,Eventually.of_forall fun v => by simp only [A.T.one,div_self']⟩
 
 end Pythagorean.Codes
 

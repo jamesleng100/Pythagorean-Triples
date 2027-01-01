@@ -27,7 +27,8 @@ theorem active_invariant (τ : Tag A P) :
   let S := {y | F.carries τ y}
   have he : {d | F.active τ d} = {d | (column A P d).real S ≠ 0} := by
     ext d
-    simp only [Set.mem_setOf_eq,active,ae_iff,not_not,ne_eq,measureReal_eq_zero_iff,S]
+    simp only [Set.mem_setOf_eq,active,ae_iff,not_not,ne_eq,S]
+    rw [measureReal_eq_zero_iff]
   rw [he]
   have hm : Measurable[invariants (Components.action A P),inferInstance]
       (fun d => (column A P d).real S) :=
