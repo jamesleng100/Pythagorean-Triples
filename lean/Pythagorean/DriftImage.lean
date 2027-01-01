@@ -61,7 +61,7 @@ theorem image_consecutive (ha : a.1 ≠ 0) (hp : ∀ x ∈ s, 0 < dot a (x,t))
   have h₃ := hp x hx
   have h₄ := hp z hz
   have hc := (ZMod.natCast_eq_natCast_iff' _ _ _).mpr he
-  rw [← Int.cast_natCast,← Int.cast_natCast,ZMod.intCast_eq_intCast_iff_dvd_sub,
+  rw [← Int.cast_natCast w,← Int.cast_natCast (valAt a t x),ZMod.intCast_eq_intCast_iff_dvd_sub,
     valAt,Int.toNat_of_nonneg h₃.le] at hc
   obtain ⟨y,hy,he'⟩ := reach _ _ _ _ _ hc
   unfold valAt at h₁ h₂

@@ -877,3 +877,9 @@ import Pythagorean.DriftInterval
 import Pythagorean.DriftSlice
 import Pythagorean.DriftPivot
 import Pythagorean.DriftRect
+import Pythagorean.DriftMass
+import Pythagorean.DriftTrial
+import Pythagorean.DriftRefine
+import Pythagorean.DriftFactor
+import Pythagorean.DriftMode
+import Pythagorean.DriftApprox

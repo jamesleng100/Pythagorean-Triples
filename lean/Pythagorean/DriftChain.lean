@@ -72,7 +72,7 @@ theorem strip_chain (a : Lattice) (N : ℕ) (r : Cells Q b) : Chain Q (strip a N
   apply (ZMod.natCast_eq_natCast_iff' _ _ _).mp
   have h₁ : (offset a N x:ℤ) = (size a:ℤ)*N+1-x := by unfold offset at *; omega
   have h₂ : (offset a N y:ℤ) = (size a:ℤ)*N+1-y := by unfold offset at *; omega
-  rw [← Int.cast_natCast,← Int.cast_natCast,h₁,h₂,Int.cast_sub,Int.cast_sub,he]
+  rw [← Int.cast_natCast (offset a N x),← Int.cast_natCast (offset a N y),h₁,h₂,Int.cast_sub,Int.cast_sub,he]
 
 theorem narrow_chain (hu : Narrow a N H P) : Chain H P := by
   obtain ⟨_,_,r,hq,rfl⟩ := hu

@@ -114,7 +114,7 @@ theorem rect_diff {ι : Type} {F : Filter ι} {N : ι → ℕ} (hn : Tendsto N F
   simp only [mul_zero,neg_zero] at h₁ h₂
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le h₁ h₂ (fun k => ?_)
     (fun k => (R k).count_sub hL r s (N k))
-  simpa only [neg_sub] using neg_le_neg ((R k).count_sub hL s r (N k))
+  simpa only [neg_sub] using! neg_le_neg ((R k).count_sub hL s r (N k))
 
 end Pythagorean.Drift
 

@@ -37,7 +37,8 @@ def thin : Subgroup Phase where
     refine ⟨B,hb,fun p hp hh => ?_⟩
     have ht := hx p hp hh
     rw [MonoidHom.inv_apply,Circle.coe_inv_eq_conj]
-    simpa using (show ‖starRingEnd ℂ ((χ (posNat p):ℂ)-1)‖ < ε by simpa using ht)
+    rw [← map_one (starRingEnd ℂ),← map_sub,Complex.norm_conj]
+    exact ht
 
 variable {ι : Type}
 

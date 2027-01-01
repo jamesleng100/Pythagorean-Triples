@@ -33,6 +33,7 @@ theorem residue_norm (d : PrimeScale.Data ι Circle) (a : Fin Q) (t : ℝ) (i : 
   simp only [classSum,average,norm_div,unit,byResidue,← sum_filter]
   refine div_le_div_of_nonneg_right ((norm_sum_le _ _).trans ?_) (norm_nonneg _)
   simp [phaseAt,Circle.norm_coe]
+  exact le_rfl
 
 theorem Projection.regular (A : Projection) (hd : Coherent d χ) (hχ : A.get χ = 0) :
     Regular d := by

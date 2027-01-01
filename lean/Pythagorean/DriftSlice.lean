@@ -89,7 +89,7 @@ theorem restricted_bound {L : Eight → Lattice} {i : Eight} (ha : (L i).1 ≠ 0
   let g := fun t x => if P t x then error N χ c (dot (L i) (x,t)) else 0
   have he : restricted L N i u (error N χ c) (fun b => indicator (A b)) =
       ∑ t ∈ s, indicator (A true) t * ∑ x ∈ s, g t x := by
-    rw [restricted,region,sum_filter,Gaussian.box,sum_product,sum_comm]
+    rw [restricted,Cube.region,sum_filter,Gaussian.box,sum_product,sum_comm]
     refine sum_congr rfl fun t _ => ?_
     rw [mul_sum]
     refine sum_congr rfl fun x _ => ?_
@@ -102,8 +102,8 @@ theorem restricted_bound {L : Eight → Lattice} {i : Eight} (ha : (L i).1 ≠ 0
     (g := fun _ => (↑((L i).1.natAbs*H:ℕ):ℝ)*α) ?_).trans_eq ?_)
   · intro t _
     rw [norm_mul]
-    exact (mul_le_of_le_one_left (norm_nonneg _) (indicator_bound _ _)).trans
-      (horizontal ha hH t (hP t) χ c hb)
+    refine (mul_le_of_le_one_left (norm_nonneg _) (indicator_bound _ _)).trans ?_
+    simpa only [g,s] using! horizontal ha hH t (hP t) χ c hb
   have hc : s.card = 2*N+1 := by rw [show s = Icc (-(N:ℤ)) N from rfl,Int.card_Icc]; omega
   rw [sum_const,nsmul_eq_mul,hc]
 
