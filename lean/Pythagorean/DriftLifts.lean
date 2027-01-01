@@ -27,7 +27,7 @@ theorem lift_unique {V W : I → ℝ} (he : reduction V = reduction W) (hd : dis
   have hh := (dist_le_pi_dist V W i).trans_lt hd
   rw [Real.dist_eq,← hn] at hh
   have h₀ : |n| < 1 := by exact_mod_cast hh
-  have h₁ : n = 0 := by omega
+  have h₁ : n = 0 := by rw [abs_lt] at h₀; omega
   rw [h₁,Int.cast_zero] at hn
   exact sub_eq_zero.mp hn.symm
 

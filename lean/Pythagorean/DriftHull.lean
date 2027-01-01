@@ -74,6 +74,7 @@ theorem lift_mem (s : Split U k B) (γ : Index k → ℝ) (hb : 0 ≤ B)
   refine ⟨(_,ray z),⟨original_mem s _ hb hk he.2.2.1,sample_ray hz hτ he.1⟩,?_⟩
   funext i
   simp only [adjust,lift,corrected,logs_eq hz]
+  rfl
 
 end Pythagorean.Drift
 

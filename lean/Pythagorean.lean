@@ -901,3 +901,10 @@ import Pythagorean.DriftAsymptotic
 import Pythagorean.DriftCover
 import Pythagorean.DriftSide
 import Pythagorean.DriftPanels
+import Pythagorean.DriftRecover
+import Pythagorean.DriftPenalty
+import Pythagorean.DriftAvoid
+import Pythagorean.DriftPartition
+import Pythagorean.DriftCombine
+import Pythagorean.DriftUniform
+import Pythagorean.DriftCriterion

@@ -54,3 +54,8 @@ import Pythagorean
 #print Pythagorean.Bands.OneScale
 #check Pythagorean.partitionRegular_of_structure_annulus_representation
 
+
+#print axioms Pythagorean.Cube.Structure.one_scale
+#print axioms Pythagorean.Cube.Structure.additive_lines
+#check Pythagorean.partitionRegular_of_structure_representation
+

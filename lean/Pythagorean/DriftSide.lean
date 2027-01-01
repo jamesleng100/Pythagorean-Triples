@@ -9,6 +9,7 @@ noncomputable section
 namespace Pythagorean.Drift.Rect
 
 open Gaussian Principal Finset
+open scoped Classical
 
 def box (a b c d : ℝ) : Rect := ⟨(⌈a⌉,⌈c⌉),(⌊b⌋,⌊d⌋)⟩
 

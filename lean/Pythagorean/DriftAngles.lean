@@ -11,6 +11,7 @@ noncomputable section
 namespace Pythagorean.Drift
 
 open Gaussian Principal Residues Bands Real
+open scoped Classical
 
 variable {p q N : ℕ} {t : Turn p} {u : Turn q} {τ : ℝ} {z : Lattice}
 
@@ -59,7 +60,7 @@ theorem line_log (hz : z ∈ sample (forms t u) N) (i : Eight) :
 theorem angle_eq (hz : z ∈ sample (forms t u) N) (j : Four) :
     entry Local.arch 0 (inputs (forms t u) z) j = angle t u (ray z) j + 2*log z.1 := by
   rcases j with ⟨a,b⟩
-  cases a <;> cases b <;> simp only [entry,Pi.zero_apply,line_log hz,aff_forms,angle,
+  cases a <;> cases b <;> simp only [Bands.entry,Pi.zero_apply,line_log hz,aff_forms,angle,
     firstLog,secondLog,Bool.false_eq_true,if_false,if_true] <;> ring
 
 theorem logs_eq (hz : z ∈ sample (forms t u) N) :

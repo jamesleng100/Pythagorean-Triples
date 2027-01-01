@@ -38,7 +38,7 @@ theorem Rect.find_panel (hM : 0 < M) (hn : M ≤ N) (hp : 0 < (z.1:ℝ))
     rw [mem_ball,Real.dist_eq] at hr
     have h₁ := mul_le_mul hr.le hz hp.le (by positivity)
     have h₂ := mul_le_mul_of_nonneg_left (show (z.1:ℝ)-j*d ≤ d by linarith) (abs_nonneg r)
-    unfold d at *
+    rw [show (1:ℝ)/M*N = d by unfold d; ring] at h₁
     linarith only [h₁,h₂]
   rw [Rect.panel,Rect.member]
   exact ⟨⟨hx,hy.le⟩,by linarith [(abs_le.mp he).1],by linarith [(abs_le.mp he).2]⟩
@@ -65,7 +65,7 @@ theorem Cover.ray_open (L : Eight → Lattice) (r : ℝ) (hδ : 0 < δ) :
   obtain ⟨M,hM⟩ := exists_nat_gt (4*(2*(|r|+1)+1)/δ)
   have hm : 0 < M := by exact_mod_cast (show 0 < (M:ℝ) from lt_trans (by positivity) hM)
   have hc : 4*(2*(|r|+1)+1) ≤ δ*M := by
-    rw [mul_comm]
+    rw [mul_comm δ]
     exact ((div_lt_iff₀ hδ).mp hM).le
   refine ⟨ball r (1/M),isOpen_ball,mem_ball_self (by positivity),Fin (M+1),
     inferInstance,fun j N => Rect.panel r ((N:ℝ)/M) j.val,?_⟩
