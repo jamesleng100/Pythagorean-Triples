@@ -303,3 +303,6 @@ This log separates accepted theorems from attempts and unresolved steps.
 
 - **08:04–08:09 UTC.** [11f3a4b7 compiled the classification on actual weighted fibres and its equivariance under time](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53110616246). The counting modules still needed edits to the name of a sum, a measurable-event hypothesis for pushing an almost-everywhere statement through a map, and the sigma algebras of the state kernels. Drafted the three counting marginals and the [pair bound](Pythagorean/CountingBound.lean).
 
+
+- **08:09–08:20 UTC.** [1b5bde09](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53111225523) compiled the base measurability lemmas. [f7eae299](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53111757187) caught rewrite, summation and order-of-positions errors in the counting proofs. Drafted the [unique measurable completion](Pythagorean/CountingPartner.lean), [moving labels through the square](Pythagorean/CountingFollow.lean) and finite-measure tests for the transition operator. These tests avoid assuming a finite total number of labels. 
+

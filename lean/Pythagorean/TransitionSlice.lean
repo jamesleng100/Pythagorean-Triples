@@ -85,7 +85,9 @@ theorem CompatibleLaw.slice_projection (i : Position) (n : ℕ) {S : Set (Ground
       refine ⟨⟨hd,hb⟩,?_⟩
       change k.source i n y = i.view t at hc
       rw [fillGraph,hc,hy.returns ht]
-    rintro ⟨⟨hd,hb⟩,rfl⟩
+    rintro ⟨⟨hd,hb⟩,hval⟩
+    change k.fillGraph i n y = t at hval
+    subst t
     exact ⟨⟨hd,(hy.chosen (i := i) (c := k.source i n y) hd.1.1).2.symm⟩,hb⟩
   rwa [Measure.restrict_congr_set ht]
 

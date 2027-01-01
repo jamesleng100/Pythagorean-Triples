@@ -3312,3 +3312,16 @@ run_cmd do
 #print axioms Pythagorean.Cross.markov_exact
 #print axioms Pythagorean.Codes.Kind.CompatibleLaw.slice_projection
 #print axioms Pythagorean.Codes.Kind.CompatibleLaw.section_finite
+#print axioms Pythagorean.Components.mean_on
+#print axioms Pythagorean.Components.integral_on
+#print axioms Pythagorean.Components.known_event
+#print axioms Pythagorean.Codes.Kind.CompatibleLaw.graph_integrable
+#print axioms Pythagorean.Codes.Kind.CompatibleLaw.test
+#print axioms Pythagorean.Codes.Kind.CompatibleLaw.project_mean
+#print axioms Pythagorean.Codes.Kind.CompatibleLaw.op_average
+#print axioms Pythagorean.Codes.Kind.CompatibleLaw.op_slot
+#print axioms Pythagorean.Codes.Kind.row_label
+#print axioms Pythagorean.Codes.Kind.row_event
+#print axioms Pythagorean.Codes.Kind.row_average
+#print axioms Pythagorean.Codes.Kind.compare_lifts
+#print axioms Pythagorean.Codes.Kind.row_conditional

@@ -1178,3 +1178,8 @@ import Pythagorean.CountingRows
 import Pythagorean.CountingIntegral
 import Pythagorean.TransitionTest
 import Pythagorean.TransitionSlice
+import Pythagorean.TransitionMean
+import Pythagorean.TransitionSection
+import Pythagorean.TransitionFormula
+import Pythagorean.TransitionPair
+import Pythagorean.TransitionChange
