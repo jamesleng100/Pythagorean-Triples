@@ -68,7 +68,7 @@ theorem large_count {n N : ℕ} (hn : 0 < n) (hu : n ≤ upper N) :
   by_contra! h
   exact (not_le.mpr hh) ((Nat.pow_le_pow_right (Nat.succ_pos _) h.le).trans (he.trans hu))
 
-theorem Form.within_cutoff (f : Form) (g : Grid) {N : ℕ}
+theorem ShapeForm.within_cutoff (f : ShapeForm) (g : Grid) {N : ℕ}
     (hg : 2*g.size^2 ≤ N+1) (x : Grid.Square N) :
     f.value (g.shape x) ≤ upper N := by
   refine (f.value_le _).trans ?_

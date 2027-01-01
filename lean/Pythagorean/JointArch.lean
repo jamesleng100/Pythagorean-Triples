@@ -65,7 +65,7 @@ theorem first_arch (g : Grid) {e N : ℕ} (he : 0 < e) (hb : 3*e ≤ g.B)
     rw [← mul_assoc (g.A+3),mul_comm (g.A+3)]
     apply Nat.mul_le_mul_right
     unfold Grid.size
-    rw [show g.A + 3 = g.A + 2 + 1 from rfl,Nat.mul_add g.Q _ 1,mul_one]
+    rw [show g.A + 3 = g.A + 2 + 1 from rfl,Nat.mul_add g.Q (g.A+2) 1,mul_one]
     have := g.pos
     omega
   have hn : g.B*L ≤ (g.shape x).n := by

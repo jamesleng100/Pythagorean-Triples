@@ -32,7 +32,7 @@ theorem edge_big (h : SmallDiscrepancy χ) (g : Grid) :
 
 theorem error_small (h : SmallDiscrepancy χ) {ε : ℝ} (hε : 0 < ε) :
     ∃ B : ℕ, ∀ Y ≥ B, ∀ g : Grid, g.Q = modulus Y → ∀ᶠ N in atTop,
-      ∀ f : Form, avg (fun x : Grid.Square N => f.error χ g Y x) ≤ ε := by
+      ∀ f : ShapeForm, avg (fun x : Grid.Square N => f.error χ g Y x) ≤ ε := by
   have hp : 0 < ε^2 / 40 := by positivity
   obtain ⟨b,hb⟩ := cost_small (angle_summable h) hp
   refine ⟨max b 2,fun Y hY g hg => ?_⟩

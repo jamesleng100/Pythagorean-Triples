@@ -9,11 +9,11 @@ rectangle. A prime square costs at most four in squared chord length.
 
 noncomputable section
 
-namespace Pythagorean.Concentration.Form
+namespace Pythagorean.Concentration.ShapeForm
 
 open Sieve Finset
 
-variable (f : Form)
+variable (f : ShapeForm)
 
 def center (θ : ℕ → ℝ) (Y N : ℕ) := ∑ p ∈ band Y (root N), θ p * f.prob p
 
@@ -72,5 +72,5 @@ theorem chord_error (χ : D →* Circle) (hy : Y ≤ root N) (hu : 2*g.size^2 �
     nlinarith [sq_nonneg (f.fluctuation (angle χ) g Y x),
       sq_nonneg (amount (angle χ) (big N) (f.value (g.shape x)))]
 
-end Pythagorean.Concentration.Form
+end Pythagorean.Concentration.ShapeForm
 

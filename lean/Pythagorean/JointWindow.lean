@@ -29,6 +29,7 @@ theorem first_local_shift (hc : LocalCharacter χ) (he : 0 < ε) :
   have he₀ : 0 < (e:ℝ) := lt_trans (by positivity) he'
   have hh : 6 * (1/(e:ℝ)) < δ := by
     rw [← mul_div_assoc,mul_one,div_lt_iff₀ he₀]
+    rw [mul_comm δ]
     exact (div_lt_iff₀ hδ).mp he'
   apply eventually_curry_iff.mpr
   filter_upwards [eventually_ge_atTop (3*e)] with l hl

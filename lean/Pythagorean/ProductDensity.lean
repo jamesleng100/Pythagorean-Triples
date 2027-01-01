@@ -60,7 +60,8 @@ theorem cross_square (hp : 2 < p) :
     have hy := (flag_bounds (t.2 = 0)).1
     by_cases ht : cross t
     · have h₂ : IsUnit (2:ZMod (p^2)) := red_unit (p := p) (by
-        rw [← Nat.cast_two,map_natCast,Nat.cast_two]
+        have he : red p 2 = 2 := by simpa only [Nat.cast_two] using map_natCast (red p) 2
+        rw [he]
         exact two_nonzero hp)
       have hh : t.1 * t.2 = 0 := cancel_unit h₂ (by rw [← mul_assoc]; exact ht)
       rw [show flag (cross t) = 1 from if_pos ht]

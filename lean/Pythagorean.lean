@@ -921,3 +921,6 @@ import Pythagorean.JointConditional
 import Pythagorean.JointArch
 import Pythagorean.JointNear
 import Pythagorean.JointWindow
+import Pythagorean.JointModels
+import Pythagorean.JointComparison
+import Pythagorean.JointCancellation

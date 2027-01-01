@@ -1,4 +1,4 @@
-import Pythagorean.RootCount
+import Pythagorean.ShapeForm
 import Pythagorean.Covariance
 
 /-!
@@ -20,11 +20,11 @@ structure Range (g : Grid) (N H : ℕ) (s : Finset ℕ) : Prop where
   units : ∀ p ∈ s, Nat.Coprime p g.Q
   size : ∀ p ∈ s, p ≤ H
 
-namespace Form
+namespace ShapeForm
 
-variable {g : Grid} {N H : ℕ} {s : Finset ℕ} (f : Form)
+variable {g : Grid} {N H : ℕ} {s : Finset ℕ} (f : ShapeForm)
 
-def prob (f : Form) (p : ℕ) := if h : p = 0 then (0:ℝ) else
+def prob (f : ShapeForm) (p : ℕ) := if h : p = 0 then (0:ℝ) else
   let _ : NeZero p := ⟨h⟩
   f.density p
 
@@ -84,6 +84,6 @@ theorem square_error (h : Range g N H s) {p : ℕ} (hp : p ∈ s) :
     exact_mod_cast hs
   exact (sub_le_iff_le_add'.mp hh).trans (add_le_add (f.square_density (h.odd _ hp)) hb)
 
-end Form
+end ShapeForm
 
 end Pythagorean.Concentration

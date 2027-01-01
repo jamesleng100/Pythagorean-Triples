@@ -38,7 +38,7 @@ theorem count_cauchy {n N : ℕ} (hn : 0 < n) (hu : n ≤ upper N) (θ : ℕ →
   exact (mul_le_mul hh ht (sum_nonneg fun _ _ => mul_nonneg (sq_nonneg _) (hw _))
     (by norm_num)).trans_eq (by ring)
 
-theorem Form.large_energy (f : Form) (g : Grid) {Y N : ℕ}
+theorem ShapeForm.large_energy (f : ShapeForm) (g : Grid) {Y N : ℕ}
     (hg : g.Q = modulus Y) (hu : 2*g.size^2 ≤ N+1) (hy : Y ≤ root N)
     (θ : ℕ → ℝ) :
     avg (fun x : Grid.Square N => (amount θ (big N) (f.value (g.shape x)))^2) ≤

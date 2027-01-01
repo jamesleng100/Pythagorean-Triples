@@ -41,7 +41,8 @@ theorem refresh_avg (f : Sample i → ℝ) :
     avg (fun x => avg (fun y => f (refresh i x y))) = avg f := by
   have h := avg_equiv (turn i) (fun x => f x.1)
   rw [avg_prod (I := Sample i) (J := Sample i),avg_prod (I := Sample i) (J := Sample i)] at h
-  simpa only [avg_const] using h
+  simp only [avg_const] at h
+  exact h
 
 theorem refresh_cmean (f : Sample i → ℂ) :
     cmean (fun x => cmean (fun y => f (refresh i x y))) = cmean f := by
@@ -51,7 +52,8 @@ theorem refresh_cmean (f : Sample i → ℂ) :
     exact congrArg (· / (Fintype.card (Sample i × Sample i) : ℂ))
       (Equiv.sum_comp (turn i) (fun x => f x.1))
   rw [mean_prod (I := Sample i) (J := Sample i),mean_prod (I := Sample i) (J := Sample i)] at h
-  simpa only [mean_const] using h
+  simp only [mean_const] at h
+  exact h
 
 theorem refresh_low (x y : Sample i) (χ : D →* Circle) :
     (pool i).lowProduct (refresh i x y).1.2 χ = (pool i).lowProduct x.1.2 χ :=

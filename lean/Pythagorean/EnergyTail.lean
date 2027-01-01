@@ -17,9 +17,9 @@ def expense (θ : ℕ → ℝ) (s : Finset ℕ) := ∑ p ∈ s, cost θ p
 
 def edge (N : ℕ) := (root N:ℝ)^2 * boundary (root N) N
 
-namespace Form
+namespace ShapeForm
 
-variable (f : Form) {g : Grid} {Y N : ℕ}
+variable (f : ShapeForm) {g : Grid} {Y N : ℕ}
 
 theorem fluctuation_bound (χ : D →* Circle) (h : Range g N (root N) (band Y (root N))) :
     avg (fun x : Grid.Square N => f.fluctuation (angle χ) g Y x ^ 2) ≤
@@ -68,7 +68,7 @@ theorem error_bound (χ : D →* Circle) (hg : g.Q = modulus Y) (hy : 2 ≤ Y)
   unfold expense at *
   linarith
 
-end Form
+end ShapeForm
 
 end Pythagorean.Concentration
 
