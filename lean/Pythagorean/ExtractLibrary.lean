@@ -1,4 +1,5 @@
 import Pythagorean.ExtractCover
+import Pythagorean.ExtractFibre
 import Pythagorean.ExtractSample
 import Pythagorean.CodeSpan
 

@@ -29,9 +29,9 @@ theorem bounded (Q : ℕ) (hW : 0 < W) (x : ZMod M) : ‖weight Q W x‖ ≤ W :
   exact (sum_le_sum (fun i _ => h i)).trans_eq (by simp)
 
 theorem slow (hQ : (Q:ZMod M) ≠ 0) (hW : 0 < W) (x : ZMod M) :
-    ‖weight Q W (x+Q) - weight Q W x‖ * M ≤ 2 * Real.pi * W^2 := by
-  let a (i j : ℕ) := wave (freq Q i j) (x+Q) - wave (freq Q i j) x
-  have he : weight Q W (x+Q) - weight Q W x =
+    ‖weight Q W (x+(Q:ZMod M)) - weight Q W x‖ * M ≤ 2 * Real.pi * W^2 := by
+  let a (i j : ℕ) := wave (freq Q i j) (x+(Q:ZMod M)) - wave (freq Q i j) x
+  have he : weight Q W (x+(Q:ZMod M)) - weight Q W x =
       (∑ i ∈ range W, ∑ j ∈ range W, a i j) / (W:ℂ) := by
     simp only [weight,a,sum_sub_distrib,sub_div]
   rw [he,norm_div,Complex.norm_natCast,div_mul_eq_mul_div,

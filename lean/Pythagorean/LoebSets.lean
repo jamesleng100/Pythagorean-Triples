@@ -24,7 +24,7 @@ def basic (S : Scale) := Set.range (@box S)
 variable (S) in
 theorem box_empty : S.box (fun _ => ∅) = ∅ := by
   ext x
-  simp [box]
+  simp [box,Filter.NeBot.ne (inferInstance : (S.U : Filter ℕ).NeBot)]
 
 variable (S) in
 theorem box_univ : S.box (fun _ => univ) = univ := by
@@ -39,7 +39,7 @@ theorem box_union (A B : S.Sets) :
 theorem box_diff (A B : S.Sets) :
     S.box (fun i => A i \ B i) = S.box A \ S.box B := by
   ext x
-  simp only [box,mem_setOf_eq,mem_sdiff,eventually_and,Ultrafilter.eventually_not]
+  simp only [box,mem_setOf_eq,Set.mem_sdiff,eventually_and,Ultrafilter.eventually_not]
 
 theorem box_le {A B : S.Sets} : S.box A ⊆ S.box B ↔ ∀ᶠ i in S.U, A i ⊆ B i := by
   classical
@@ -56,7 +56,7 @@ theorem box_le {A B : S.Sets} : S.box A ⊆ S.box B ↔ ∀ᶠ i in S.U, A i ⊆
   have hv : (⟨x⟩ : S.Point) ∈ S.box B := h (show (⟨x⟩ : S.Point) ∈ S.box A from hf.mono fun _ hi => hi.1)
   exact (Ultrafilter.eventually_not.mp (hf.mono fun _ hi => hi.2)) hv
 
-theorem box_eq {A B : S.Sets} : S.box A = S.box B ↔ A =ᶠ[S.U] B := by
+theorem box_eq {A B : S.Sets} : S.box A = S.box B ↔ ∀ᶠ i in S.U, A i = B i := by
   constructor
   · intro h
     filter_upwards [box_le.mp h.subset,box_le.mp h.symm.subset] with _ hx hy
