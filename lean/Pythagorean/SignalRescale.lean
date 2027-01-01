@@ -27,7 +27,7 @@ theorem average_rescale {X : ℝ} (hx : 0 < X) (hp : 0 < p) (Q a : ℕ) (χ : D 
           Nat.mul_mod_right]
       obtain ⟨j,rfl⟩ := hd
       have hj : 0 < j := Nat.pos_of_ne_zero fun h => by simp [h] at hn
-      rw [Nat.mul_mod_mul_left,Nat.mul_right_inj hp] at hm
+      rw [Nat.mul_mod_mul_left,Nat.mul_right_inj hp.ne'] at hm
       refine ⟨j,⟨⟨hj,?_⟩,hm⟩,rfl⟩
       rw [Nat.le_floor_iff (by positivity),le_div_iff₀' (by positivity : 0 < (p:ℝ))]
       exact_mod_cast (Nat.le_floor_iff hx.le).mp hN
@@ -67,7 +67,7 @@ theorem reduce_nonunit (hQ : 0 < Q) (a : Fin Q) (h : ¬ a.val.Coprime Q) :
     rw [hr]
     exact lt_mul_of_one_lt_left hr' hp.one_lt
   have ha := a.isLt
-  rw [hr,hb] at ha
+  rw [hb,hr] at ha
   exact ⟨p,r,b,hp.pos,hr',hl,lt_of_mul_lt_mul_left ha (Nat.zero_le _),hr,hb⟩
 
 end Pythagorean.Signal

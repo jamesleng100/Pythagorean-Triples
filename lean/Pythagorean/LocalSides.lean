@@ -10,6 +10,7 @@ noncomputable section
 namespace Pythagorean.Residues
 
 open Gaussian Principal Finset
+open scoped Classical
 
 abbrev Side := Eight ⊕ Bool
 
@@ -49,12 +50,14 @@ theorem boundary_bound (A B t : ℤ) :
     (boundary A B t).card ≤ 2*(t.natAbs+1) := by
   rw [boundary]
   refine (card_union_le _ _).trans ?_
-  rw [Int.card_Icc,Int.card_Icc]
+  rw [Int.card_Icc,Int.card_Icc,← Int.natCast_natAbs]
   omega
 
 theorem boundary_mem {A B t x : ℤ} (h : x ∈ Icc A B) (he : x+t ∉ Icc A B) :
     x ∈ boundary A B t := by
   simp only [boundary,mem_union,mem_Icc] at *
+  have := le_abs_self t
+  have := neg_le_abs t
   omega
 
 end Pythagorean.Residues
