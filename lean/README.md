@@ -2,11 +2,13 @@
 
 **In progress.** The goal is [`Pythagorean.PartitionRegular`](Pythagorean/Basic.lean). The arbitrary-colour theorem has no unconditional proof in this directory yet. The associated manuscript is the [simplified finite-colour draft](../partition-simple.tex).
 
-The [complete build and dependency audit at b6150d77](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53137052029) checked 9,180 theorem declarations, including generated lemmas. The most advanced combined implication at this checkpoint is [partitionRegular_of_inverse](Pythagorean/FHConclusion.lean). Its hypothesis and the Frantzikinakis–Host statements are printed by [Check.lean](Check.lean).
+The [complete build and dependency audit at bb04ad80](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53138265888) checked 9,241 theorem declarations, including generated lemmas. The most advanced combined implication at this checkpoint is [partitionRegular_of_inverse](Pythagorean/FHConclusion.lean). Its hypothesis and the Frantzikinakis–Host statements are printed by [Check.lean](Check.lean).
 
 ## Current work
 
 The main result now follows from one explicit [rank-one inverse hypothesis](Pythagorean/HKInverse.lean) for **additive** prime cycles. [FrantzikinakisHost.lean](Pythagorean/FrantzikinakisHost.lean) states the two-component theorem for arbitrary lengths, the common-kernel theorem on prime cycles and the three-component theorem for probability laws. The U² cases are unconditional. The [proof for a fixed pair of parameters](fixed-parameters.md) selects the period and complexity before either length is known. The [maximal estimate](Pythagorean/FHMaximal.lean) bounds the error for every prefix of every sufficiently large prime cycle by one integrable function.
+
+[Theorem 2.5](Pythagorean/FHAperiodic.lean) gives vanishing interval norms for aperiodic multiplicative functions. The [converse and interval upgrade](Pythagorean/FHUniformity.lean) identify the same obstruction at order two and every fixed higher order. The [finite inverse statement](Pythagorean/FHAperiodic.lean) uses a single common difference for all sufficiently long intervals.
 
 [FHConclusion](Pythagorean/FHConclusion.lean) supplies the missing cyclic structure estimate to [the previous reduction](Pythagorean/CyclicOnly.lean). The [proof guide](host-kra-route.md) explains the dilation argument, the use of Kátai’s criterion, the different cycle lengths and the exact dependency on the inverse theorem.
 
@@ -226,11 +228,18 @@ The [additive argument](additive-route.md) tracks §13. The [single-scale proble
 
 ## Checking the source
 
-The project uses Lean and Mathlib v4.33.0. With Elan installed, run these commands from the repository root.
+The project uses Lean and Mathlib v4.33.0. With Elan installed, start in the repository root. For the Frantzikinakis–Host statements alone, the following commands use [CheckFH.lean](CheckFH.lean) and 116 project modules.
 
 ```sh
 cd lean
 lake exe cache get
+lake build Pythagorean.FrantzikinakisHost
+lake env lean CheckFH.lean
+```
+
+To include the Pythagorean result and audit the whole project, continue in the Lean directory.
+
+```sh
 lake build
 lake env lean Check.lean
 ```
@@ -238,13 +247,3 @@ lake env lean Check.lean
 To check the square-factor reduction alone, run `lake build Pythagorean.Inverse` followed by `lake env lean CheckSquare.lean` from the Lean directory. To see the representation inputs and their dependency checks, run `lake build Pythagorean.LabelExtension Pythagorean.Stabilizer` and `lake env lean CheckModes.lean`.
 
 [Check.lean](Check.lean) checks the dependencies of the project theorems and prints selected axiom lists. The permitted foundations are `propext`, `Classical.choice` and `Quot.sound`. GitHub runs the checks on the [formalization branch](https://github.com/jamesleng100/Pythagorean-Triples/actions/workflows/lean.yml?query=branch%3Alean-formalization). See the [work log](work-log.md) for checked milestones.
-
-
-
-
-
-
-
-
-
-

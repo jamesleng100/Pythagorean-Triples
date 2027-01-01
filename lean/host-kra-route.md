@@ -221,4 +221,3 @@ lake env lean CheckFH.lean
 ```
 
 For the interval corollary, build `Pythagorean.FHUniformity` separately. For the Pythagorean application and the project-wide audit, run `lake build` and `lake env lean Check.lean`. The audit checks project axioms and theorem dependencies. The final printed statements expose the inverse hypothesis explicitly. The standard Lean axioms allowed by the audit do not discharge that hypothesis.
-

@@ -2,7 +2,7 @@
 
 [The reduction through Cube.Structure](Pythagorean/CyclicOnly.lean) requires a kernel with a common change of variables and a uniform remainder estimate. This note describes how to supply it. For what has been checked see the [work log](work-log.md).
 
-**Paused.** The [drafts](drafts/) are excluded from the verified library. The external dependency was inventoried only.
+**Paused.** The [drafts](drafts/) are excluded from the verified library. The external dependency was inventoried only. The [checked conditional proof](host-kra-route.md) uses a rank-one additive inverse hypothesis and does not need this external library.
 
 ## External result to connect
 
@@ -30,4 +30,3 @@ Compare the cyclic convolution with the zero extension of $s$. Only the ends of 
 ## Build boundary
 
 The fixed-prime source is pinned to Lean and Mathlib 4.37.0. The first complete conditional reduction uses 4.33.0. A result checked in just one of these environments cannot be silently inserted in the other. Before a combined check, inspect the transitive import closure and the runner resources. Limit concurrency and build only the dependencies of the two specified modules. The other results and entry points of AffineElliott are unnecessary here.
-
