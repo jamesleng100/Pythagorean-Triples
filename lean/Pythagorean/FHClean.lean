@@ -83,7 +83,7 @@ theorem clean_limit (K : ℕ) :
 
 theorem proportion_nn (K : ℕ) : 0 ≤ proportion K :=
   (mean_bounds (Nat.cast_pos.mpr (Nat.factorial_pos K))
-    (f := clean K) fun n => flag_bounds _).1
+    (f := clean K) fun _ => flag_bounds _).1
 
 theorem scaled_mean (K : ℕ) {d : ℕ} (hd : 0 < d) :
     Tendsto (fun X : ℝ => mean (X/d) (clean K)) atTop (𝓝 (proportion K)) := by

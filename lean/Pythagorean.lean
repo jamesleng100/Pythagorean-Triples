@@ -1347,3 +1347,8 @@ import Pythagorean.FHRates
 import Pythagorean.FHMix
 import Pythagorean.FHSampleVariance
 import Pythagorean.FHBuckets
+import Pythagorean.FHRows
+import Pythagorean.FHEnvelope
+import Pythagorean.FHRowGram
+import Pythagorean.FHShortRows
+import Pythagorean.FHCommonRows

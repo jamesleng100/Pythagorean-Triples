@@ -19,7 +19,7 @@ variable {K : ℕ}
 
 theorem H_pos (hk : 0 < K) : 1 ≤ H K := by
   have h : (1:ℕ) ∈ Icc 1 K := mem_Icc.mpr ⟨le_rfl,hk⟩
-  simpa only [Nat.cast_one,div_one] using
+  simpa only [H,Nat.cast_one,div_one] using
     (single_le_sum (f := fun d : ℕ => 1/(d:ℝ)) (fun _ _ => by positivity) h)
 
 theorem H_harmonic (K : ℕ) : H K = (harmonic K:ℝ) := by
@@ -49,7 +49,12 @@ theorem count_many (hk : 1 < K) : (1:ℝ)/2 ≤ proportion K * H (K^8) := by
   rw [le_div_iff₀ (by positivity : (0:ℝ) < N)]
   refine le_trans ?_ (sum_le_sum (s := Icc 1 N) (fun n hn => many_count K (K^8)
     (mem_Icc.mp hn).1))
-  simp only [flag,← sum_filter,sum_const,nsmul_eq_mul,mul_one]
+  have hs : (∑ n ∈ Icc 1 N, flag (smallPart K n ≤ K^8)) =
+      ∑ _ ∈ (Icc 1 N).filter (fun n => smallPart K n ≤ K^8), (1:ℝ) := by
+    rw [sum_filter]
+    refine sum_congr rfl fun n _ => ?_
+    by_cases h : smallPart K n ≤ K^8 <;> simp [flag,h]
+  rw [hs,sum_const,nsmul_eq_mul,mul_one]
   have ht : (N:ℝ) ≤ 2 * (((Icc 1 N).filter fun n => smallPart K n ≤ K^8).card:ℝ) :=
     by exact_mod_cast many_small hk N
   linarith

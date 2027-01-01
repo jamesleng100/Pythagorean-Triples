@@ -84,7 +84,7 @@ theorem budget_sum (K : ℕ) : (∑ D ∈ Icc 1 K, budget K D) ≤ 4 := by
     unfold budget
     split
     · exact le_add_of_nonneg_right (by positivity)
-    ring
+    exact le_of_eq (by ring)
   refine (sum_le_sum h).trans ?_
   rw [sum_add_distrib,← mul_sum,← mul_sum,sum_ite_eq']
   have hi : (if K ∈ Icc 1 K then proportion K else 0) ≤ 1 := by

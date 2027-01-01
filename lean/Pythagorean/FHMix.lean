@@ -62,7 +62,7 @@ theorem overlap_upper (K : ℕ) {η : ℝ} (he : 0 < η) :
   filter_upwards [h.eventually (gt_mem_nhds (half_pos he))] with L hl
   have hu := mul_le_mul_of_nonneg_left (hC L) (proportion_nn L)
   have hb := mul_le_mul_of_nonneg_right (rate_le L) (half_pos he).le
-  unfold rate at hb ⊢
+  unfold rate at hu hb ⊢
   linarith only [hu,hb,show proportion L*C < η/2 from hl]
 
 def center (K n : ℕ) := sample K n - rate K

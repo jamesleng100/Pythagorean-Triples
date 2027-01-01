@@ -389,3 +389,6 @@ This log separates accepted theorems from attempts and unresolved steps.
 - **11:31–11:37 UTC.** [Lean checked](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53132412770) the smooth-part factorization and the uniform tail estimate using only integer inequalities for factorial valuations. Corrected a limit lemma and the counting identities. Drafted the proof of the lower density bound, decorrelation for separated cutoffs, and the finite weights that compare distinct lengths on one short interval.
 
 
+- **11:37–11:42 UTC.** [Lean checked](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53133035145) the periodic density calculation and the two counting identities, including the exact intersection formula. Fixed the cardinality conversion and simplified the variance proof. Drafted the comparison on a common short prefix, with separate maximizing cofactors for each test. Normalizing the increment by N/M makes the later estimate uniform over all ambient primes M ≥ N.
+
+

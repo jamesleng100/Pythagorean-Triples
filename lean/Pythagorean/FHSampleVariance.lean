@@ -77,7 +77,7 @@ theorem sample_test {S : Finset ℕ} (hs : GoodAverage S)
     rw [part_sum,part_mul,part_sub]
     have hh (n : ℕ) : ∑ K ∈ S, (sample K n:ℂ) * u n =
         (deviation S n:ℂ)*u n + (↑(∑ K ∈ S, rate K) : ℂ)*u n := by
-      simp only [deviation,center,sum_sub_distrib,Complex.ofReal_sub,Complex.ofReal_sum,sum_mul]
+      simp only [deviation,center,sum_sub_distrib,Complex.ofReal_sub,Complex.ofReal_sum,← sum_mul]
       ring
     simp only [hh,add_sub_cancel_right]
   have hv : ‖part N N (fun n => (deviation S n:ℂ)*u n)‖ ≤ Real.sqrt (8*S.card) := by
@@ -96,6 +96,7 @@ theorem sample_test {S : Finset ℕ} (hs : GoodAverage S)
   have hp : (0:ℝ) ≤ ∑ K ∈ S, rate K := le_trans (by positivity) he
   have h := norm_sub_le (∑ K ∈ S, sampled K N u) (part N N (fun n => (deviation S n:ℂ)*u n))
   rw [← ht,sub_sub_cancel,norm_mul,Complex.norm_real,Real.norm_eq_abs,abs_of_nonneg hp] at h
+  rw [← ht] at hv
   exact (mul_le_mul_of_nonneg_right he (norm_nonneg _)).trans
     (h.trans ((add_le_add (norm_sum_le _ _) hv).trans_eq (add_comm _ _)))
 
