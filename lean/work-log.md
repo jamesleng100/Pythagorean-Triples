@@ -347,3 +347,6 @@ This log separates accepted theorems from attempts and unresolved steps.
 - **10:13–10:17 UTC.** Resumed on the requested conditional Frantzikinakis–Host proof. The [inverse hypothesis](Pythagorean/HKInverse.lean) concerns arbitrary disk-valued arrays on prime cycles and a single higher-order phase. It specifies no arithmetic input. Plan to derive prime-dilation separation by averaging a translated full cube and applying finite differences in the dilation index. Started the moment inequalities and derivative-selection argument. Kept the external checkout and pilot compilation out of the build.
 
 
+- **10:17–10:21 UTC.** [Lean checked the inverse statement](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53124586255), catching a recursive rewrite and the simplification of an ultrafilter negation in the first estimates. Drafted the factor algebra, the dichotomy for a higher character and a finite-difference lemma on dilation collisions. The estimate names are conditional on the additive inverse theorem where indicated.
+
+

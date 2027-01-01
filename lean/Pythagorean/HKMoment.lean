@@ -46,7 +46,7 @@ theorem moment_next (d : ℕ) (f : X → ℂ) : moment d f ^ 2 ≤ moment (d+1) 
     rw [diff_mean,Complex.norm_real,Real.norm_eq_abs,abs_of_nonneg (sq_nonneg _)] at he
     simpa only [moment] using he
   | succ n ih =>
-    rw [moment (n+1),moment (n+1+1)]
+    change (avg fun h => moment n (diff h f))^2 ≤ avg fun h => moment (n+1) (diff h f)
     exact (avg_sq _).trans (avg_mono fun h => ih _)
 
 variable {f : S.Arr} {d : ℕ}
@@ -54,7 +54,7 @@ variable {f : S.Arr} {d : ℕ}
 theorem Null.prev (h : Null (d+1) f) : Null d f := by
   have he : Tendsto (fun i => (moment d (f i))^2) S.U (𝓝 0) :=
     squeeze_zero (fun _ => sq_nonneg _) (fun _ => moment_next _ _) h
-  simpa only [Real.sqrt_zero,Real.sqrt_sq (moment_nn _ _)] using he.sqrt
+  simpa only [Null,Real.sqrt_zero,Real.sqrt_sq (moment_nn _ _)] using he.sqrt
 
 theorem null_iff : Null 0 f ↔ Silent f := by
   simp only [Null,Silent,moment]

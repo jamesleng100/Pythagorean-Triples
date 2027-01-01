@@ -20,8 +20,8 @@ theorem persistent {a : ι → ℝ} (ha : ∀ i, 0 ≤ a i)
   by_contra! hh
   apply h
   refine Metric.tendsto_nhds.mpr fun ε he => ?_
-  filter_upwards [Ultrafilter.eventually_not.mpr (hh ε he)] with i hi
-  rwa [dist_zero_right,Real.norm_eq_abs,abs_of_nonneg (ha _),← not_le]
+  filter_upwards [hh ε he] with i hi
+  rwa [dist_zero_right,Real.norm_eq_abs,abs_of_nonneg (ha _)]
 
 variable {X : Type} [Fintype X] [Nonempty X]
 

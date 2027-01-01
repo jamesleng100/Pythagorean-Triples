@@ -1268,3 +1268,10 @@ import Pythagorean.LoebCompact
 import Pythagorean.HKInverse
 import Pythagorean.HKMoment
 import Pythagorean.HKChoose
+import Pythagorean.HKConjugate
+import Pythagorean.HKStable
+import Pythagorean.HKRank
+import Pythagorean.HKHierarchy
+import Pythagorean.HKDifference
+import Pythagorean.HKPolynomial
+import Pythagorean.HKAutomorphism
