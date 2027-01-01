@@ -386,3 +386,6 @@ This log separates accepted theorems from attempts and unresolved steps.
 - **11:25–11:31 UTC.** [The complete build and audit passed at 35c76489](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53131804421), covering 8,881 declarations. This includes [Theorem 3.3 unconditionally and Theorem 8.1 from the additive inverse](Pythagorean/FHSpecified.lean) for the prescribed θ-kernel with the least factorial and rounded radius. Added a [working note on parameters fixed across lengths](fixed-parameters.md). Began formalizing the elementary small-prime sampling argument for that strengthening.
 
 
+- **11:31–11:37 UTC.** [Lean checked](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53132412770) the smooth-part factorization and the uniform tail estimate using only integer inequalities for factorial valuations. Corrected a limit lemma and the counting identities. Drafted the proof of the lower density bound, decorrelation for separated cutoffs, and the finite weights that compare distinct lengths on one short interval.
+
+

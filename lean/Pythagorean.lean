@@ -1343,3 +1343,7 @@ import Pythagorean.FHSmallPart
 import Pythagorean.FHSmallMass
 import Pythagorean.FHClean
 import Pythagorean.FHSample
+import Pythagorean.FHRates
+import Pythagorean.FHMix
+import Pythagorean.FHSampleVariance
+import Pythagorean.FHBuckets

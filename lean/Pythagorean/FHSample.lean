@@ -43,7 +43,16 @@ theorem sample_count (K : ℕ) {n : ℕ} (hn : 0 < n) : sample K n = count K K n
   unfold count
   rw [sum_congr rfl fun d hd => sample_exact hn hd]
   have hp := small_part_pos K hn
-  simp [sample,flag,mem_Icc,hp]
+  by_cases h : smallPart K n ≤ K
+  · rw [sum_eq_single_of_mem _ (mem_Icc.mpr ⟨hp,h⟩)]
+    · simp [sample,flag,h]
+    intro d _ hd
+    simp [flag,Ne.symm hd]
+  rw [sum_eq_zero]
+  · simp [sample,flag,h]
+  intro d hd
+  have he : smallPart K n ≠ d := fun e => h (e.le.trans (mem_Icc.mp hd).2)
+  simp [flag,he]
 
 theorem many_count (K T : ℕ) {n : ℕ} (hn : 0 < n) :
     flag (smallPart K n ≤ T) ≤ count K T n := by
@@ -52,7 +61,7 @@ theorem many_count (K T : ℕ) {n : ℕ} (hn : 0 < n) :
     mul_nonneg (flag_bounds _).1 (flag_bounds _).1
   by_cases h : smallPart K n ≤ T
   · refine le_trans ?_ (single_le_sum hb (mem_Icc.mpr ⟨small_part_pos K hn,h⟩))
-    simp [clean,flag,small_part_dvd,small_part_coprime K hn]
+    rw [clean,flag,flag,flag,if_pos h,if_pos (small_part_dvd K n),if_pos (small_part_coprime K hn),one_mul]
   simp only [flag,if_neg h]
   exact sum_nonneg hb
 
@@ -68,11 +77,11 @@ theorem count_limit (K T : ℕ) (u : ℕ → ℝ)
     refine sum_congr rfl fun d hd => ?_
     have hp := (mem_Icc.mp hd).1
     rw [mean_multiple hx hp,show mean (X/d) (clean K) * (u d/d) =
-      (1/(d:ℝ)) * (u d * mean (X/d) (clean K)) by ring,← PrimeScale.mean_mul]
+      (1/(d:ℝ)) * (u d * mean (X/d) (clean K)) by ring,← PrimeScale.mean_mul (X/d) (u d)]
     apply congrArg (fun b : ℝ => (1/(d:ℝ))*b)
     unfold mean
     refine congrArg (· / (X/d)) (sum_congr rfl fun r hr => ?_)
-    rw [Nat.mul_div_cancel_left _ hp]
+    simp only [Nat.mul_div_cancel_left _ hp]
     by_cases hc : r.Coprime K.factorial
     · rw [hu d r hp (mem_Icc.mp hr).1 hc,mul_comm]
     simp [clean,flag,hc]
@@ -85,7 +94,7 @@ theorem sample_limit (K : ℕ) : Tendsto (fun X => mean X (sample K)) atTop (�
   refine ht.congr fun X => ?_
   unfold mean
   exact congrArg (· / X) (sum_congr rfl fun n hn => by
-    rw [mul_one,sample_count K (mem_Icc.mp hn).1])
+    simp only [mul_one,sample_count K (mem_Icc.mp hn).1])
 
 theorem joint_limit {K L : ℕ} (hl : K ≤ L) :
     Tendsto (fun X => mean X (fun n => sample L n * sample K n)) atTop
@@ -94,7 +103,7 @@ theorem joint_limit {K L : ℕ} (hl : K ≤ L) :
     simp only [sample,small_part_mul hd hr (Nat.Coprime.of_dvd_right (Nat.factorial_dvd_factorial hl) hc)])
   refine h.congr fun X => ?_
   unfold mean
-  exact congrArg (· / X) (sum_congr rfl fun n hn => by rw [sample_count L (mem_Icc.mp hn).1])
+  exact congrArg (· / X) (sum_congr rfl fun n hn => by simp only [sample_count L (mem_Icc.mp hn).1])
 
 end Sampling
 

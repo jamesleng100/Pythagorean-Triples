@@ -65,7 +65,8 @@ theorem periodic_limit {q : ℕ} (hq : 0 < q) {f : ℕ → ℝ}
   have ht := (tendsto_const_nhds (x := (q:ℝ))).div_atTop
     (show Tendsto (fun X : ℝ => X) atTop atTop from tendsto_id)
   have he : Tendsto (fun X => mean X f - mean X (fun _ => 1) * mean q f) atTop (𝓝 0) := by
-    apply tendsto_zero_iff_abs_tendsto_zero.mpr
+    rw [tendsto_zero_iff_norm_tendsto_zero]
+    simp only [Real.norm_eq_abs]
     refine squeeze_zero' (Eventually.of_forall fun X => abs_nonneg _) ?_ ht
     filter_upwards [eventually_gt_atTop 0] with X hx
     rw [mean_const,mul_one,mean,interval,div_mul_eq_mul_div,← sub_div,abs_div,abs_of_pos hx]
