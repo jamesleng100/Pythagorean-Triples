@@ -54,7 +54,8 @@ theorem kernel_powers (hp : p.Prime) (hh : 2 ≤ H)
   have hs : Function.Surjective (Subgroup.inclusion hg) :=
     (Finite.injective_iff_surjective_of_equiv e).mp (Subgroup.inclusion_injective hg)
   obtain ⟨y,hy⟩ := hs ⟨x,hx⟩
-  have hmem : x ∈ Subgroup.zpowers g := (congrArg Subtype.val hy : y.val = x) ▸ y.property
+  have hv : y.val = x := congrArg Subtype.val hy
+  have hmem : x ∈ Subgroup.zpowers g := by rw [← hv]; exact y.property
   obtain ⟨k,_,hk⟩ := mem_image.mp (mem_zpowers_iff_mem_range_orderOf.mp hmem)
   exact ⟨k,hk⟩
 

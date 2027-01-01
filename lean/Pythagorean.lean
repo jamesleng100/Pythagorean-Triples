@@ -799,3 +799,10 @@ import Pythagorean.ProfileChart
 import Pythagorean.ProfileEvaluate
 import Pythagorean.UnitKernel
 import Pythagorean.UnitGenerator
+import Pythagorean.ProfileStrip
+import Pythagorean.ProfileTruncate
+import Pythagorean.ProfileCorrection
+import Pythagorean.UnitSections
+import Pythagorean.ProfileBase
+import Pythagorean.ProfileLow
+import Pythagorean.ProfileHigh

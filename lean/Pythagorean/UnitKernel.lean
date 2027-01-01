@@ -42,8 +42,10 @@ theorem units_trivial (hp : p.Prime) (hl : ℓ.Prime) (hne : p ≠ ℓ) (hh : 0 
   have hf : Nat.card f.ker = p^(H-1) := units_kernel hp one_pos hh
   have hx' : x ∈ f.ker := by
     rw [MonoidHom.mem_ker]
-    unfold f
-    simpa only [pow_one] using hx
+    have hz (d : ℕ) (hd : d ∣ p^H) (he : d = p) : ZMod.unitsMap hd x = 1 := by
+      subst d
+      exact hx
+    exact hz _ _ (pow_one _)
   have hu : x^(p^(H-1)) = 1 := by
     rw [← hf]
     exact orderOf_dvd_iff_pow_eq_one.mp (f.ker.orderOf_dvd_natCard hx')
