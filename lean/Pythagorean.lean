@@ -857,3 +857,10 @@ import Pythagorean.BandCount
 import Pythagorean.BandScales
 import Pythagorean.BandTransition
 import Pythagorean.BandSelect
+import Pythagorean.BandHeavy
+import Pythagorean.BandPin
+import Pythagorean.BandContrast
+import Pythagorean.BandTogether
+import Pythagorean.BandAnnulus
+import Pythagorean.BandInterior
+import Pythagorean.BandNormalize

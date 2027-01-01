@@ -32,7 +32,7 @@ theorem line_mem {z : Lattice} (h : Inside L N z) (i : Eight) :
 theorem pair_count (hL : Separate L) (hne : i ≠ j) (hE : E ⊆ sample L N) (p q : D → Prop) :
     hits E (fun z => p (inputs L z i) ∧ q (inputs L z j)) ≤
       hits (segment N) (fun n => p (posNat n)) * hits (segment N) (fun n => q (posNat n)) := by
-  rw [hits,hits,hits,← Nat.cast_mul,← card_product]
+  rw [hits_filter,hits_filter,hits_filter,← Nat.cast_mul,← card_product]
   apply Nat.cast_le.mpr
   refine card_le_card_of_injOn (fun z => ((dot (L i) z).toNat,(dot (L j) z).toNat)) ?_ ?_
   · intro z hz

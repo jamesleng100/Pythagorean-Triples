@@ -12,7 +12,7 @@ open Gaussian Principal Finset
 open scoped Classical
 
 variable {L : Eight → Lattice} {N : ℕ} {E : Finset Lattice}
-    {T : Status} {r b δ κ λ₀ : ℝ}
+    {T : Status} {r b δ κ τ : ℝ}
 
 def seven (L : Eight → Lattice) (T : Status) (r : ℝ) (i : Eight) (z : Lattice) :=
   ∀ j, j ≠ i → T r j (inputs L z j)
@@ -28,16 +28,16 @@ theorem hits_eight {X : Type} (s : Finset X) (f : Eight → X → Prop)
   norm_num
 
 theorem select_seven (hL : Separate L) (hE : E ⊆ sample L N)
-    (hp : λ₀ * scale N ≤ E.card) (hk : 0 ≤ κ) (hk' : 64*κ^2 ≤ λ₀/4)
-    (hl : ∀ i, hits E (fun z => ¬ T b i (inputs L z i)) ≤ λ₀/32 * scale N)
+    (hp : τ * scale N ≤ E.card) (hk : 0 ≤ κ) (hk' : 64*κ^2 ≤ τ/4)
+    (hl : ∀ i, hits E (fun z => ¬ T b i (inputs L z i)) ≤ τ/32 * scale N)
     (hc : ∀ i, hits (segment N) (fun n => changed T r b i (posNat n)) ≤ κ*((N:ℝ)+1)) :
-    ∃ i, λ₀/16 * scale N ≤ hits E (seven L T r i) := by
+    ∃ i, τ/16 * scale N ≤ hits E (seven L T r i) := by
   let A := fun i z => ¬ T b i (inputs L z i)
   let F := fun i z => changed T r b i (inputs L z i)
   let D := fun i j z => i ≠ j ∧ F i z ∧ F j z
   have hd (i j) : hits E (D i j) ≤ κ^2 * scale N := by
     by_cases h : i = j
-    · have hz : hits E (D i j) = 0 := by simp [hits,D,h]
+    · have hz : hits E (D i j) = 0 := by simp [hits_eq,Concentration.flag,D,h]
       rw [hz]
       exact mul_nonneg (sq_nonneg _) (scale_pos _).le
     refine (hits_mono (Subset.refl E) (fun _ _ hx => hx.2)).trans
@@ -83,25 +83,26 @@ def RarelyLight (L : Eight → Lattice) (N : ℕ) (T : Status) (ρ : Lattice →
 
 theorem find_seven (hL : Separate L) (hT : Nested T) (hE : E ⊆ sample L N)
     (hδ : 0 < δ) (hbig : δ * scale N ≤ E.card)
-    (hk : 0 < κ) (hk' : 64*κ^2 ≤ λ₀/4) (hk'' : 64*λ₀ ≤ δ*κ)
-    (hλ : 0 < λ₀) (hλ' : λ₀ ≤ δ/2)
+    (hk : 0 < κ) (hk' : 64*κ^2 ≤ τ/4) (hk'' : 64*τ ≤ δ*κ)
+    (hλ : 0 < τ) (hλ' : τ ≤ δ/2)
     {ρ : Lattice → ℝ} (hp : ∀ z ∈ E, 0 < ρ z)
-    (ha : ∀ b, 0 < b → hits E (fun z => ρ z = b) ≤ λ₀ * scale N)
-    (hl : RarelyLight L N T ρ (λ₀/32)) :
+    (ha : ∀ b, 0 < b → hits E (fun z => ρ z = b) ≤ τ * scale N)
+    (hl : RarelyLight L N T ρ (τ/32)) :
     ∃ (r : ℝ) (i : Eight) (S : Finset Lattice), 0 ≤ r ∧ S ⊆ E ∧
-      λ₀/16 * scale N ≤ S.card ∧ ∀ z ∈ S, r < ρ z ∧ seven L T r i z := by
+      τ/16 * scale N ≤ S.card ∧ ∀ z ∈ S, r < ρ z ∧ seven L T r i z := by
   have hn := scale_pos N
   obtain ⟨r,b,hr,hrb,hsize,hv⟩ := scales hn hδ (mul_pos hλ hn)
     (by linarith only [mul_le_mul_of_nonneg_right hλ' hn.le]) hp hbig ha
     (volume T N) (volume_bound T N)
   let s := betweenSet E ρ r b
   have hs : s ⊆ E := filter_subset _ _
-  have hl' (i) : hits s (fun z => ¬ T b i (inputs L z i)) ≤ λ₀/32 * scale N :=
+  have hl' (i) : hits s (fun z => ¬ T b i (inputs L z i)) ≤ τ/32 * scale N :=
     le_trans (hits_mono (hs.trans hE) (fun z hz h => ⟨(mem_filter.mp hz).2.2,h⟩))
       (hl b (hr.trans hrb.le) i)
   have hc := change_bound hT hrb.le hδ (N := N) (κ := κ)
     (by linarith only [hv,mul_le_mul_of_nonneg_right hk'' hn.le])
   obtain ⟨i,hi⟩ := select_seven hL (hs.trans hE) hsize hk.le hk' hl' hc
+  rw [hits_filter] at hi
   exact ⟨r,i,s.filter (seven L T r i),hr,(filter_subset _ _).trans hs,hi,
     fun _ hz => ⟨(mem_filter.mp (mem_filter.mp hz).1).2.1,(mem_filter.mp hz).2⟩⟩
 

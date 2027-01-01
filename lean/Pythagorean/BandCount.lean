@@ -20,6 +20,12 @@ theorem hits_eq (s : Finset X) (p : X → Prop) :
   rw [hits,← show (∑ _ ∈ s.filter p, (1:ℝ)) = ((s.filter p).card:ℝ) by simp,sum_filter]
   rfl
 
+theorem hits_filter (s : Finset X) (p : X → Prop) [d : DecidablePred p] :
+    hits s p = ((s.filter p).card:ℝ) := by
+  have he : d = (fun x => Classical.propDecidable (p x)) := Subsingleton.elim _ _
+  rw [he]
+  rfl
+
 theorem hits_nonneg (s : Finset X) (p : X → Prop) : 0 ≤ hits s p := Nat.cast_nonneg _
 
 theorem hits_size (s : Finset X) (p : X → Prop) : hits s p ≤ s.card :=

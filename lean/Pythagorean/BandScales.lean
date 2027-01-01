@@ -27,7 +27,9 @@ theorem between_count {b : ℝ} (h : r ≤ b) :
     ((betweenSet E ρ r b).card:ℝ) = upto E ρ b - upto E ρ r := by
   unfold upto
   rw [← hits_diff (fun _ _ hx => hx.trans h)]
-  exact hits_congr (p := fun z => r < ρ z ∧ ρ z ≤ b) (fun _ _ => by simp only [not_le,and_comm])
+  unfold betweenSet
+  rw [← hits_filter]
+  exact hits_congr (fun _ _ => by simp only [not_le,and_comm])
 
 theorem upper_cut (ha : 0 < a) (ht : upto E ρ r + a ≤ E.card)
     (hatom : ∀ b, 0 < b → hits E (fun z => ρ z = b) ≤ a) (hr : 0 ≤ r) :
@@ -38,7 +40,8 @@ theorem upper_cut (ha : 0 < a) (ht : upto E ρ r + a ≤ E.card)
     (add_pos_of_nonneg_of_pos (hits_nonneg _ _) ha) ht
   obtain ⟨x,hx,hmax⟩ := exists_max_image E ρ (card_pos.mp (Nat.cast_pos.mp hp))
   have hx' : ρ x ∈ s := mem_filter.mpr ⟨mem_image_of_mem ρ hx,by
-    rw [upto E ρ (ρ x),hits_full hmax]
+    have hm : upto E ρ (ρ x) = E.card := hits_full (p := fun y => ρ y ≤ ρ x) hmax
+    rw [hm]
     exact ht⟩
   obtain ⟨b,hb,hmin⟩ := exists_min_image s id ⟨_,hx'⟩
   obtain ⟨hmem,hsize⟩ := mem_filter.mp hb

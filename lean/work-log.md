@@ -243,3 +243,6 @@ This log separates accepted theorems from attempts and unresolved steps.
 
 - **02:44–02:48 UTC.** [BandRows compiled](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53077698916), identifying the necessary row comparisons and their defect centres. Corrected an inferred image domain in the line count and a decidability mismatch in the strip transfer. Drafted the selection of two radii and the seven heavy inputs.
 
+
+- **02:48–02:53 UTC.** [The build compiled the complete rare-value implication](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53078082449), including [CubeErasure](Pythagorean/CubeErasure.lean), [CubePeel](Pythagorean/CubePeel.lean), [CubeRemain](Pythagorean/CubeRemain.lean), [BandTest](Pythagorean/BandTest.lean) and [BandRare](Pythagorean/BandRare.lean). This proof assumes cyclic structure. The scale selection still needs repairs to the conversions between real-valued counts and finite cardinalities. Drafted the remainder of the annulus extraction.
+
