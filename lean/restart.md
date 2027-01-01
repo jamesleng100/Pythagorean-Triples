@@ -16,7 +16,7 @@ Check [the latest workflow](https://github.com/jamesleng100/Pythagorean-Triples/
 lake exe cache get
 lake build Pythagorean.FrantzikinakisHost
 lake env lean CheckFH.lean
-lake build Pythagorean.HKFiniteIff
+lake build Pythagorean.HKFiniteIff Pythagorean.FHUniformity
 lake build Pythagorean.FHConclusion
 lake build
 lake env lean Check.lean

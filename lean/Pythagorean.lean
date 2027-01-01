@@ -1373,3 +1373,4 @@ import Pythagorean.FHPrimeSample
 import Pythagorean.FHProgressionMeans
 import Pythagorean.FHResidueInverse
 import Pythagorean.FHAperiodic
+import Pythagorean.FHUniformity

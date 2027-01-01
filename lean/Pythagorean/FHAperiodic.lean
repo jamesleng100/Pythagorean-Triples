@@ -32,7 +32,7 @@ theorem mean_le_gowers {G : Type} [AddCommGroup G] [Fintype G] (hs : 0 < s)
   have hn : 0 ≤ gowers (d+1) u := Real.rpow_nonneg (Scale.moment_nn _ _) _
   by_contra! h
   have he := pow_lt_pow_left₀ h hn (by positivity : (2:ℕ)^(d+1) ≠ 0)
-  rw [gowers_pow,Nat.add_sub_cancel] at he
+  rw [gowers_pow] at he
   exact he.not_ge (mean_power d u)
 
 theorem interval_mask (hs : 0 < s) (hn : 0 < N) :

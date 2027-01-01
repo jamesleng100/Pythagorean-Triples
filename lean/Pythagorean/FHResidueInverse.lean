@@ -71,7 +71,7 @@ theorem small_cut {s : ℕ} (ho : AtOrder (s-1)) (hs : 2 ≤ s) {ε : ℝ} (he :
   refine ⟨q,max L L',hq,δ,hd,?_⟩
   intro N D hD hl hn f hf hp
   obtain ⟨M,hM,hm,hm'⟩ := Nat.exists_prime_lt_and_le_two_mul D (NeZero.ne _)
-  letI : Fact M.Prime := ⟨hM⟩
+  let : Fact M.Prime := ⟨hM⟩
   have hh := h N M (max_le_iff.mp hl).2 (hn.trans_lt hm) f hf hp
   have hu := ht D M ((max_le_iff.mp hl).1.trans hn) hm.le hm' _ (cut_bound hf.disk) hh
   have ht' : trim D D (cut N M f) = cut N D f := by

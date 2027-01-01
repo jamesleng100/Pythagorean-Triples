@@ -12,6 +12,7 @@
 | Three parts with a separate choice for each prefix | `theorem_2_1_by_length`, [general measurable families](Pythagorean/FHStrong.lean) |
 | Unconditional $U^2$ cases | [structure_two](Pythagorean/FHStructure.lean) for prime cycles, `theorem_1_1_two` for all lengths and `theorem_2_1_two` for laws |
 | From $U^2$ to any fixed order for the same smoothing | [upgrade](Pythagorean/FHUpgrade.lean) |
+| Aperiodicity and the normalized interval norm | [theorem_2_5 and interval_inverse](Pythagorean/FHAperiodic.lean), [aperiodic_iff and interval_upgrade](Pythagorean/FHUniformity.lean) |
 | Composition with the Pythagorean argument | [partitionRegular_of_inverse](Pythagorean/FHConclusion.lean) and [the versions for the equivalent inputs](Pythagorean/FHInputs.lean) |
 
 The comparison is with [Frantzikinakis and Host, Theorem 1.1](https://arxiv.org/pdf/1403.0945#page=2), [Theorem 2.1](https://arxiv.org/pdf/1403.0945#page=7) and [Theorem 8.1](https://arxiv.org/pdf/1403.0945#page=47). The common-kernel argument chooses the integer parameters directly. The separate proof of `theorem_8_1` uses the least factorial in (3.2) and the rounded radius in (3.3). In the three-component theorem the complexity bound precedes both the probability law and the lengths. The proof of `theorem_2_1` selects $Q,R$ for each law before the lengths. The shorter proof of `theorem_2_1_by_length` permits a length-dependent selection as in [§8.10, equations (8.19)–(8.20)](https://arxiv.org/pdf/1403.0945#page=53).
@@ -21,6 +22,7 @@ The public statements can be inspected after building the corresponding modules.
 ```lean
 import Pythagorean.FrantzikinakisHost
 import Pythagorean.HKFiniteIff
+import Pythagorean.FHUniformity
 
 open Pythagorean.Cube
 #check FH.theorem_1_1
@@ -34,6 +36,10 @@ open Pythagorean.Cube
 #check FH.Plan.spectrum_card
 #check FH.theorem_1_1_two
 #check FH.theorem_2_1_two
+#check FH.theorem_2_5
+#check FH.interval_inverse
+#check FH.aperiodic_iff_two
+#check FH.interval_upgrade
 #check Scale.module_iff
 #check Scale.finite_iff
 ```
@@ -165,6 +171,32 @@ Choose the next stage to make $u-g'$ as uniform as required by the current param
 
 **One choice over all lengths.** The energy increment just described compares successive kernels on a single cycle. To choose the same parameters on different cycles, take a finite list of kernel pairs and allow a different length for every pair. Split $n=dr$ where $d$ contains exactly the prime powers of $n$ with primes up to a cutoff $K$. Sampling several cutoffs and using $f(dr)=f(d)f(r)$ reduces the different lengths to a common short interval in $d$. A Gram estimate there bounds the sum of the errors for every assignment of lengths. Taking a separate supremum for each pair and integrating over the law gives a pair with small error simultaneously over the whole tail. See the [proof with the order of choices and constants](fixed-parameters.md).
 
+## Testing the structure theorem on arithmetic progressions
+
+[Frantzikinakis and Host, Theorem 2.5](https://arxiv.org/pdf/1403.0945#page=10) gives a useful test of both the decomposition and the choice of norm. A bounded multiplicative function $f$ is aperiodic if
+
+$$
+ \lim_{X\to\infty} \frac{1}{X}\sum_{n=1}^X f(qn+b)=0
+ \qquad\text{for every }q,b\ge1.
+$$
+
+For the [normalized interval norm](Pythagorean/FHAperiodic.lean), Lean takes the admissible ambient length $D=2N+1$ in [§2.1](https://arxiv.org/pdf/1403.0945#page=5). It divides the cyclic $U^s$ norm of the extension by zero by the cyclic $U^s$ norm of $1_{[1,N]}$ on that same group. The denominator lies between $1/3$ and $1$ for $N>0$. The lower bound follows by comparing with $N/(2N+1)$, the mean of the indicator.
+
+**Finite inverse statement.** Given $s\ge2$ and $\varepsilon>0$, there are $q,L\ge1$ and $\delta>0$ so that every $N\ge L$ and every bounded multiplicative $f$ with $\|f\|_{U^s[N]}\ge\varepsilon$ admit $1\le b\le q$ and $X$ satisfying
+
+$$
+ qX+b\le N,\qquad
+ \left|\sum_{n=1}^X f(qn+b)\right|>\delta N.
+$$
+
+The **same** $q$ works for all the functions and lengths. The progression has more than $\delta N$ terms by boundedness. No numerical rate for $q,L,\delta$ is claimed.
+
+To see this, take a prime $D<M\le2D$ and the two-part decomposition on that cycle. Suppose the progression tests are all small. [Converting progressions into residue classes](Pythagorean/FHProgressionMeans.lean) loses at most one initial term per class. Each interval in a residue class is a difference of two initial sums. Partition $[1,N]$ into short intervals intersected with classes modulo the common period $q$. The slow variation of the kernel then makes the entire smoothing small in supremum norm, by the [kernel estimate](Pythagorean/CubeSmooth.lean). The [powered triangle bound](Pythagorean/FHTriangle.lean) gives a small moment for the input on the prime cycle. [Restriction](Pythagorean/FHResidueInverse.lean) brings it back to $D$. This argument applies to any $D\ge N$ for the unnormalized cyclic statement.
+
+For an aperiodic function, the finitely many progression averages give small partial sums uniformly in the endpoint after dividing by $N$. This proves Theorem 2.5. For the converse, the [periodic test estimate](Pythagorean/FHPeriodicTest.lean) bounds the partial sums directly by $U^2$ uniformity. The converse holds for all disk-valued functions. [FHUniformity](Pythagorean/FHUniformity.lean) combines these statements to prove the equivalence, and to show that for multiplicative functions, sufficiently small $U^2[N]$ implies small $U^s[N]$, uniformly for all large $N$.
+
+The $U^2$ equivalence is unconditional. The higher-order direction from progression means to Gowers uniformity takes the same additive inverse input as the structure theorem. This application uses ordinary one-variable progression means. It makes no assertion about a three-point correlation for a multiplicative action.
+
 ## Where this enters the Pythagorean proof
 
 [Cube.Structure](Pythagorean/CubeStructure.lean) asks only for a common slow convolution kernel for completely multiplicative phases, with a small $U^{d+1}$ remainder on prime cycles $N<M\le BN$. [FHConclusion](Pythagorean/FHConclusion.lean) specializes the two-part construction to these phases. The implication can be inspected separately.
@@ -188,5 +220,5 @@ lake build Pythagorean.FrantzikinakisHost
 lake env lean CheckFH.lean
 ```
 
-For the Pythagorean application and the project-wide audit, run `lake build` and `lake env lean Check.lean`. The audit checks project axioms and theorem dependencies. The final printed statements expose the inverse hypothesis explicitly. The standard Lean axioms allowed by the audit do not discharge that hypothesis.
+For the interval corollary, build `Pythagorean.FHUniformity` separately. For the Pythagorean application and the project-wide audit, run `lake build` and `lake env lean Check.lean`. The audit checks project axioms and theorem dependencies. The final printed statements expose the inverse hypothesis explicitly. The standard Lean axioms allowed by the audit do not discharge that hypothesis.
 

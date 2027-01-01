@@ -4040,3 +4040,14 @@ run_cmd do
 #check Pythagorean.Cube.FH.interval_inverse
 #check Pythagorean.Cube.FH.theorem_2_5
 #check Pythagorean.Cube.FH.theorem_2_5_two
+#print axioms Pythagorean.Cube.FH.moment_down
+#print axioms Pythagorean.Cube.FH.two_of_interval
+#print axioms Pythagorean.Cube.FH.weighted_progression
+#print axioms Pythagorean.Cube.FH.small_progressions
+#print axioms Pythagorean.Cube.FH.aperiodic_of_uniform
+#print axioms Pythagorean.Cube.FH.aperiodic_iff
+#print axioms Pythagorean.Cube.FH.aperiodic_iff_two
+#print axioms Pythagorean.Cube.FH.interval_upgrade
+#check Pythagorean.Cube.FH.aperiodic_iff
+#check Pythagorean.Cube.FH.aperiodic_iff_two
+#check Pythagorean.Cube.FH.interval_upgrade
