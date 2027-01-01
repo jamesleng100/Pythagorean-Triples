@@ -87,15 +87,19 @@ theorem time_preserves (q : D) : MeasurePreserving (k.time q) k.ζ k.ζ := by
         exact (k.ground_preserving.comp hl).map_eq
 
 theorem time_inverse (q : D) : ∀ᵐ w ∂k.ζ, k.time q⁻¹ (k.time q w) = w := by
-  have hm := measurableSet_eq_fun ((k.time_meas q⁻¹).comp (k.time_meas q)) measurable_id
-  rw [← k.ground_preserving.map_eq]
-  refine (ae_map_iff k.ground_preserving.measurable.aemeasurable hm).mpr ?_
-  refine k.lines.ae_lift (k.ground_preserving.measurable hm) ?_
-  filter_upwards [k.advances hs hp hc q,
-    (A.T.preserves q).quasiMeasurePreserving.ae (k.advances hs hp hc q⁻¹)] with x hx ht c hc'
-  change (Ground.mk (A.T.T q⁻¹ (A.T.T q x)),k.advance q⁻¹ (A.T.T q x) (k.advance q x c)) =
-    (Ground.mk x,c)
-  rw [hx.left_inverse ht hc',← A.T.mul,inv_mul_cancel,A.T.one]
+  have hm : MeasurableSet {w | (k.time q⁻¹ (k.time q w)).2 = w.2} :=
+    measurableSet_eq_fun ((k.time_meas q⁻¹).comp (k.time_meas q)).snd measurable_snd
+  have he : ∀ᵐ w ∂k.ζ, (k.time q⁻¹ (k.time q w)).2 = w.2 := by
+    rw [← k.ground_preserving.map_eq]
+    refine (ae_map_iff k.ground_preserving.measurable.aemeasurable hm).mpr ?_
+    refine k.lines.ae_lift (k.ground_preserving.measurable hm) ?_
+    filter_upwards [k.advances hs hp hc q,
+      (A.T.preserves q).quasiMeasurePreserving.ae (k.advances hs hp hc q⁻¹)] with x hx ht c hc'
+    exact hx.left_inverse ht hc'
+  filter_upwards [he] with w hw
+  refine Prod.ext ?_ hw
+  change Ground.mk (A.T.T q⁻¹ (A.T.T q w.1.point)) = w.1
+  rw [← A.T.mul,inv_mul_cancel,A.T.one]
 
 end Kind
 end Pythagorean.Codes

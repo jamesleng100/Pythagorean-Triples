@@ -309,3 +309,9 @@ This log separates accepted theorems from attempts and unresolved steps.
 
 - **08:20–08:29 UTC.** [76e7ab23](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53112297369) compiled the grid and finite tests. [3f3dac97](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53112734713) compiled the counting lift and projection lemmas through [pair domination](Pythagorean/CountingBound.lean). Pending modules had an omitted import and competing measurable spaces. Wrote a finite summation proof of [operator rigidity](Pythagorean/TransitionRigidity.lean) and began the Radon–Nikodym construction of the vectors in §11.
 
+
+- **08:29–08:35 UTC.** [c6fc1e4c](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53113326262) compiled [changing rows](Pythagorean/CountingRows.lean), [conditional partner averages](Pythagorean/TransitionFormula.lean), [operator rigidity](Pythagorean/TransitionRigidity.lean) and [the Radon–Nikodym formula](Pythagorean/TransitionKernel.lean). Corrected the sigma algebra for freshness of a row and the real absolute values in the norm bound. Drafted the [time action on a type](Pythagorean/LabelShift.lean) and [motion on triples](Pythagorean/LabelJoining.lean).
+
+
+- **08:35–08:41 UTC.** [fe641484](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53113920593) compiled the [component identity](Pythagorean/TransitionIdentity.lean) and [simultaneous motion of all matched vectors](Pythagorean/TransitionGeometry.lean), as well as the measurable forward map on labels. The last error involved the diagonal of the base with its smaller sigma algebra. Compare only the names measurably and use the ambient action law for the other coordinate. A simplified selection argument for §11 uses a fixed random seed in a representation of a conditional probability kernel.
+
