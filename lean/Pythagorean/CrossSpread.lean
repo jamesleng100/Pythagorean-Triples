@@ -51,7 +51,7 @@ def IndependentPairs (μ ν κ ρ : Measure X) (F : X → B →L[ℂ] A) (G : X 
 
 def SharedPair (μ κ : Measure X) (F : X → B →L[ℂ] A) (G : X → H →L[ℂ] E)
     (K : X → E →L[ℂ] A) (N : X → H →L[ℂ] B) : Prop :=
-  ∃ y d (s : Coupling μ κ), ∀ᵐ p ∂s.law, Tile (F p.1) (G y) (K p.2) (N d)
+  ∃ (y d : X) (s : Coupling μ κ), ∀ᵐ p ∂s.law, Tile (F p.1) (G y) (K p.2) (N d)
 
 theorem IndependentPairs.transpose (h : IndependentPairs μ ν κ ρ F G K N) : IndependentPairs κ ρ μ ν K N F G := by
   obtain ⟨r,s,he⟩ := h

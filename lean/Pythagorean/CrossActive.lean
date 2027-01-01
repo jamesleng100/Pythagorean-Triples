@@ -21,7 +21,7 @@ variable {X : Type} [MeasurableSpace X] {μ : Measure X}
   [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
 
 def silent (μ : Measure X) (F : X → B →L[ℂ] A) : Submodule ℂ A where
-  carrier := {v | ∀ᵐ x ∂μ, (F x)† v = 0}
+  carrier := {v | ∀ᵐ x ∂μ, ((F x)†) v = 0}
   zero_mem' := Eventually.of_forall fun _ => map_zero _
   add_mem' := by
     intro u v hu hv
@@ -46,8 +46,8 @@ theorem simultaneous {V : Submodule ℂ A} {p : X → A → Prop}
   exact closure_minimal he ((hc x).preimage continuous_subtype_val) (denseRange_denseSeq V ⟨v,hv⟩)
 
 theorem silent_all (μ : Measure X) (F : X → B →L[ℂ] A) :
-    ∀ᵐ x ∂μ, ∀ v ∈ silent μ F, (F x)† v = 0 :=
-  simultaneous (fun x => isClosed_eq ((F x)†).continuous continuous_const) (fun _ h => h)
+    ∀ᵐ x ∂μ, ∀ v ∈ silent μ F, ((F x)†) v = 0 :=
+  simultaneous (fun x => isClosed_eq (((F x)†)).continuous continuous_const) (fun _ h => h)
 
 theorem range_active (μ : Measure X) (F : X → B →L[ℂ] A) :
     ∀ᵐ x ∂μ, ∀ v, F x v ∈ active μ F := by
@@ -59,7 +59,7 @@ theorem active_orthogonal (μ : Measure X) (F : X → B →L[ℂ] A) :
     (active μ F)ᗮ = silent μ F := by
   refine le_antisymm ?_ (Submodule.le_orthogonal_orthogonal _)
   intro v hv
-  change ∀ᵐ x ∂μ, (F x)† v = 0
+  change ∀ᵐ x ∂μ, ((F x)†) v = 0
   filter_upwards [range_active μ F] with x hx
   refine (inner_self_eq_zero (𝕜 := ℂ)).mp ?_
   rw [adjoint_inner_right]
@@ -69,8 +69,8 @@ theorem agree_active {L M : A →L[ℂ] E}
     (h : ∀ᵐ x ∂μ, ∀ v, L (F x v) = M (F x v)) :
     ∀ u ∈ active μ F, L u = M u := by
   intro u hu
-  have hh (w : E) : (L-M)† w ∈ silent μ F := by
-    change ∀ᵐ x ∂μ, (F x)† ((L-M)† w) = 0
+  have hh (w : E) : ((L-M)†) w ∈ silent μ F := by
+    change ∀ᵐ x ∂μ, ((F x)†) (((L-M)†) w) = 0
     filter_upwards [h] with x hx
     refine (inner_self_eq_zero (𝕜 := ℂ)).mp ?_
     rw [adjoint_inner_right,adjoint_inner_right,sub_apply,hx,sub_self,inner_zero_left]
@@ -88,7 +88,7 @@ theorem map_active {L : A →L[ℂ] E} {W : Submodule ℂ E} [W.HasOrthogonalPro
   refine ((Wᗮ).mem_orthogonal _).mpr fun w hw => ?_
   rw [← adjoint_inner_left]
   apply ((silent μ F).mem_orthogonal _).mp hu
-  change ∀ᵐ x ∂μ, (F x)† (L† w) = 0
+  change ∀ᵐ x ∂μ, ((F x)†) ((L†) w) = 0
   filter_upwards [h] with x hx
   refine (inner_self_eq_zero (𝕜 := ℂ)).mp ?_
   rw [adjoint_inner_right,adjoint_inner_right]

@@ -38,7 +38,7 @@ theorem raw_columns (hsat : A.Sated P) (i k l : Position) :
     PreservesLaw h.matrixLaw (A.triple P).law (row i)
       (acrossTwo (Three A.X) k l) (acrossTwo A.X k l) := by
   have hh := hsat.law (h.project i) (some (false,k,l))
-  simp only [System.info,Bool.false_eq_true,↓reduceIte,bot_sup] at hh
+  simp [System.info] at hh
   exact hh
 
 theorem raw_slot (hsat : A.Sated P) (i k : Position) :

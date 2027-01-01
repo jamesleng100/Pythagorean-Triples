@@ -34,7 +34,7 @@ theorem image_ae (hp : MeasurePreserving π μ ν) {p : X → Prop} (h : ∀ᵐ 
       (measurableSet_eq_fun (hp.measurable.comp measurable_snd) measurable_fst)).mpr
         (Eventually.of_forall fun _ => rfl)
   have hh : ∀ᵐ z ∂ρ.fst ⊗ₘ ρ.condKernel, π z.2 = z.1 ∧ p z.2 := by
-    rw [Measure.compProd_fst_condKernel]
+    rw [ρ.disintegrate ρ.condKernel]
     exact he.and (hs.quasiMeasurePreserving.ae h)
   rw [← hf]
   filter_upwards [Measure.ae_ae_of_ae_compProd hh] with y hy

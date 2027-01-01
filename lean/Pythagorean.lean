@@ -1056,3 +1056,8 @@ import Pythagorean.CrossActive
 import Pythagorean.CrossTile
 import Pythagorean.CrossSpread
 import Pythagorean.CrossCommuting
+import Pythagorean.CrossRestrict
+import Pythagorean.CrossMaps
+import Pythagorean.CrossFixed
+import Pythagorean.CrossAround
+import Pythagorean.CrossSample
