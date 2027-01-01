@@ -39,6 +39,7 @@ theorem roll_step (H : ℕ) (hf : ∀ x, ‖f x‖ ≤ 1) (a : ZMod N) (x : ZMod
   exact h.trans (div_le_div_of_nonneg_right ((norm_sub_le _ _).trans
     ((add_le_add (hu _) (hu _)).trans_eq (by norm_num))) (by positivity))
 
+omit [NeZero M] in
 theorem roll_shift (H : ℕ) (hf : ∀ x, ‖f x‖ ≤ 1) (a : ZMod N) (n : ℕ) :
     ‖roll H f a 0‖ - (n:ℝ) * (2/(M:ℝ)) ≤ ‖roll H f a n‖ := by
   induction n with

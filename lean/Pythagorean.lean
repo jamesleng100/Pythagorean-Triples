@@ -1326,3 +1326,9 @@ import Pythagorean.FHUpgrade
 import Pythagorean.FHGowers
 import Pythagorean.FrantzikinakisHost
 import Pythagorean.HKModule
+import Pythagorean.FHOrder
+import Pythagorean.FHSpace
+import Pythagorean.HKFinite
+import Pythagorean.HKControl
+import Pythagorean.HKExtract
+import Pythagorean.HKFiniteIff

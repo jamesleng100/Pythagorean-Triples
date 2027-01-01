@@ -1,4 +1,6 @@
-# The remaining cyclic theorem
+# Original plan for the cyclic theorem
+
+**Historical note.** The [implemented proof](host-kra-route.md) assumes a rank-one additive inverse theorem and proves separation by a translated cube and finite differences. The operator argument below is an earlier proposal for deriving that inverse input.
 
 This note separates a published input, the Lean target, and a proposed route to proving the input in Lean. The last part is a research plan. See [work-log.md](work-log.md) for the checked modules.
 

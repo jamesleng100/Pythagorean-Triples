@@ -25,7 +25,7 @@ def canonical : Ensemble functions where
 /-- A probability law on the functions themselves. The arbitrary positive
 function G prescribes the uniformity target 1/G(Q,R,ε). See Theorem 2.1
 and the parameter choice in §8.10 of Frantzikinakis and Host. -/
-theorem structure_law (hi : Scale.Inverse) (d : ℕ) {ε : ℝ} (he : 0 < ε)
+theorem structure_law {d : ℕ} (ho : AtOrder d) {ε : ℝ} (he : 0 < ε)
     (G : ℕ → ℕ → ℝ → ℝ) (hg : ∀ Q R, 0 < G Q R ε) :
     ∃ B : ℕ, 0 < B ∧ ∀ M N : ℕ, ∀ [Fact M.Prime], 2*B ≤ M → N ≤ M →
       ∀ (ν : Measure functions) [IsProbabilityMeasure ν],
@@ -33,8 +33,9 @@ theorem structure_law (hi : Scale.Inverse) (d : ℕ) {ε : ℝ} (he : 0 < ε)
         ∃ K L : ZMod M → ℂ, PositiveKernel K ∧ PositiveKernel L ∧
           (∀ f, Multiplicative f → Three d Q R N (fun q r => 1/G q r ε) K L f) ∧
           avg (fun x => ∫ f : functions, ‖Error N K L f.val x‖ ∂ν) ≤ ε := by
-  obtain ⟨B,hb,ht⟩ := structure_II.{0} hi d he (δ := fun q r => 1/G q r ε)
+  obtain ⟨B,hb,ht⟩ := structure_II.{0} ho he (δ := fun q r => 1/G q r ε)
     (fun q r => one_div_pos.mpr (hg q r))
   exact ⟨B,hb,fun M N _ hm hn ν _ => ht M N hm hn ν canonical⟩
 
 end Pythagorean.Cube.FH
+

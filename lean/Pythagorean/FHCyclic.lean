@@ -1,3 +1,4 @@
+import Pythagorean.FHOrder
 import Pythagorean.FHTransfer
 import Pythagorean.FHStructure
 
@@ -15,14 +16,14 @@ open scoped Topology ComplexConjugate
 /-- On the original cycle of length N, with N representing zero, the
 remainder has small Gowers norm. The slowly changing part is defined on all
 natural numbers. Here d+1 is the Gowers order. -/
-theorem structure_cyclic (hi : Scale.Inverse) {d : ℕ} (hd : 0 < d) {ε : ℝ} (he : 0 < ε) :
+theorem structure_cyclic {d : ℕ} (ho : AtOrder d) (hd : 0 < d) {ε : ℝ} (he : 0 < ε) :
     ∃ Q R L : ℕ, 0 < Q ∧ 0 < R ∧ 0 < L ∧ ∀ N : ℕ, ∀ [NeZero N], L ≤ N →
       ∀ f : ℕ → ℂ, Multiplicative f → ∃ g : ℕ → ℂ,
         (∀ n, ‖g n‖ ≤ 1) ∧ (∀ n, ‖g (n+Q) - g n‖ ≤ (R:ℝ)/N) ∧
         moment d (cut N N (fun n => f n - g n)) ≤ ε^(2^(d+1)) := by
   obtain ⟨s,rfl⟩ := Nat.exists_eq_succ_of_ne_zero hd.ne'
   obtain ⟨L,δ,hδ,ht⟩ := transfer s he
-  obtain ⟨Q,R,hq,hr,hu⟩ := structure_I hi (s+1) hδ
+  obtain ⟨Q,R,hq,hr,hu⟩ := structure_of_available (ho δ hδ)
   refine ⟨Q,R,max L (2*R),hq,hr,lt_of_lt_of_le (by omega : 0 < 2*R) (le_max_right _ _),?_⟩
   intro N hN hn f hf
   obtain ⟨M,hp,ha,hb⟩ := Nat.exists_prime_lt_and_le_two_mul N (NeZero.ne _)
@@ -49,14 +50,14 @@ theorem structure_cyclic (hi : Scale.Inverse) {d : ℕ} (hd : 0 < d) {ε : ℝ} 
 
 /-- A formulation indexed by the usual Gowers order s, with the two
 summands displayed explicitly on the first N integers. -/
-theorem structure_all_lengths (hi : Scale.Inverse) {s : ℕ} (hs : 2 ≤ s)
+theorem structure_all_lengths {s : ℕ} (ho : AtOrder (s-1)) (hs : 2 ≤ s)
     {ε : ℝ} (he : 0 < ε) :
     ∃ Q R L : ℕ, 0 < Q ∧ 0 < R ∧ 0 < L ∧ ∀ N : ℕ, ∀ [NeZero N], L ≤ N →
       ∀ f : ℕ → ℂ, Multiplicative f → ∃ g : ℕ → ℂ, ∃ u : ZMod N → ℂ,
         (∀ n ∈ Icc 1 N, f n = g n + u n) ∧ (∀ n, ‖g n‖ ≤ 1) ∧
         (∀ n, ‖g (n+Q) - g n‖ ≤ (R:ℝ)/N) ∧
         moment (s-1) u ≤ ε^(2^s) := by
-  obtain ⟨Q,R,L,hq,hr,hl,ht⟩ := structure_cyclic hi (d := s-1) (by omega) he
+  obtain ⟨Q,R,L,hq,hr,hl,ht⟩ := structure_cyclic ho (by omega) he
   refine ⟨Q,R,L,hq,hr,hl,?_⟩
   intro N hN hn f hf
   obtain ⟨g,hg,hg',hu⟩ := ht N hn f hf
@@ -67,3 +68,4 @@ theorem structure_all_lengths (hi : Scale.Inverse) {s : ℕ} (hs : 2 ≤ s)
   abel
 
 end Pythagorean.Cube.FH
+

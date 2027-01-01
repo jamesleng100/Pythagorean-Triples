@@ -44,7 +44,7 @@ universe u
 /-- The selected period, complexity and the two kernels can depend on the
 cycle, the prefix length and the distribution. Their bounds are uniform
 in all those choices. Each pair of kernels works for every individual f. -/
-theorem structure_II (hi : Scale.Inverse) (d : ℕ) {ε : ℝ} (he : 0 < ε)
+theorem structure_II {d : ℕ} (ho : AtOrder d) {ε : ℝ} (he : 0 < ε)
     {δ : ℕ → ℕ → ℝ} (hδ : ∀ Q R, 0 < δ Q R) :
     ∃ B : ℕ, 0 < B ∧ ∀ M N : ℕ, ∀ [Fact M.Prime], 2*B ≤ M → N ≤ M →
       ∀ {Ω : Type u} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ] (F : Ensemble Ω),
@@ -52,7 +52,7 @@ theorem structure_II (hi : Scale.Inverse) (d : ℕ) {ε : ℝ} (he : 0 < ε)
         ∃ K L : ZMod M → ℂ, PositiveKernel K ∧ PositiveKernel L ∧
           (∀ f, Multiplicative f → Three d Q R N δ K L f) ∧
           avg (fun x => ∫ ω, ‖Error N K L (F.value ω) x‖ ∂μ) ≤ ε := by
-  obtain ⟨B,hb,ht⟩ := choose_plans.{u} hi d he hδ
+  obtain ⟨B,hb,ht⟩ := choose_plans.{u} ho he hδ
   refine ⟨B,hb,?_⟩
   intro M N hM hm hn Ω m μ hμ F
   obtain ⟨P,P',hb₁,hb₂,_,hg,ha⟩ := ht M N hm hn μ F
@@ -71,3 +71,4 @@ theorem structure_II (hi : Scale.Inverse) (d : ℕ) {ε : ℝ} (he : 0 < ε)
   exact (norm_sub_le _ _).trans ((add_le_add (hl x) (hs.1 x)).trans_eq (by norm_num))
 
 end Pythagorean.Cube.FH
+

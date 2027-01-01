@@ -7,7 +7,7 @@
 | Two parts on $\mathbb Z/N\mathbb Z$ for every sufficiently large $N$ | `theorem_1_1`, [passage to arbitrary lengths](Pythagorean/FHCyclic.lean) |
 | One common smoothing kernel on a prime cycle for all prefixes | `prime_cycle`, [explicit multiplier version](Pythagorean/FHStructure.lean) |
 | Three parts with an averaged error for a probability law | `theorem_2_1`, [general measurable families](Pythagorean/FHStrong.lean) |
-| Unconditional $U^2$ structure on prime cycles | [structure_two](Pythagorean/FHStructure.lean) |
+| Unconditional $U^2$ cases | [structure_two](Pythagorean/FHStructure.lean) for prime cycles, `theorem_1_1_two` for all lengths and `theorem_2_1_two` for laws |
 | From $U^2$ to any fixed order for the same smoothing | [upgrade](Pythagorean/FHUpgrade.lean) |
 | Composition with the Pythagorean argument | [partitionRegular_of_inverse](Pythagorean/FHConclusion.lean) |
 
@@ -15,7 +15,7 @@ The comparison is with [Frantzikinakis and Host, Theorem 1.1](https://arxiv.org/
 
 ## Conventions
 
-* [Multiplicative](Pythagorean/FHPrefix.lean) means $|f(n)|\le 1$ for positive $n$ and $f(mn)=f(m)f(n)$ for coprime positive $m,n$. It covers zeros and does not require complete multiplicativity. The value at zero is ignored. [The space of laws](Pythagorean/FHLaw.lean) uses the representative $f(0)=0$.
+* [Multiplicative](Pythagorean/FHPrefix.lean) means $|f(n)|\le 1$ for positive $n$ and $f(mn)=f(m)f(n)$ for coprime positive $m,n$. It covers zeros and does not require complete multiplicativity. The value at zero is ignored. [The space of laws](Pythagorean/FHLaw.lean) uses the representative $f(0)=0$. [FHSpace](Pythagorean/FHSpace.lean) shows compactness for pointwise convergence and provides a map from bounded multiplicative `ArithmeticFunction ℂ` values.
 * The representatives of a cycle of size $M$ are $1,\dots,M$. The function $\operatorname{cut}_{N,M} f$ vanishes off $[1,N]$. When $N=M$, the residue zero represents $M$. The normalization of every cyclic mean is $1/M$.
 * Write $\Delta_h u(x)=u(x+h)\overline{u(x)}$. With $s=d+1$, the [internal moment](Pythagorean/CubeBound.lean) is $\|u\|_{U^s}^{2^s}$. [FHGowers](Pythagorean/FHGowers.lean) takes the positive root, checks $U^1$ and the recursion, and proves the equivalence of the two bounds.
 * The Fourier transform uses the positive sign. The spectral statement is symmetric under changing the sign.

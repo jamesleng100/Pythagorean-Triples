@@ -374,3 +374,6 @@ This log separates accepted theorems from attempts and unresolved steps.
 - **10:58–11:04 UTC.** [Lean checked](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53128783908) the unconditional U² structure theorem, the abstract threshold argument, the higher-order induction for general normalized smoothings, and the interval test against a frequency on a different cycle. Corrected the signed mean, the wraparound casts and a scalar limit, and removed several unused section assumptions. Added [public statements in the usual Uˢ normalization](Pythagorean/FrantzikinakisHost.lean), an alternative [rank-one module assumption](Pythagorean/HKModule.lean) and [a mathematical guide](host-kra-route.md).
 
 
+- **11:04–11:11 UTC.** [Lean checked](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53129553371) the equivalence to the rank-one module inverse, the U²-to-higher-order upgrade for an arbitrary kernel of normalized L¹ norm one, the triangle bound and the usual Gowers norm normalization. Corrected a repeated conditional in the unwrapped part of the derivative. Routed the downstream theorems through a single-order assumption to expose the unconditional U² cases. Added the coordinate-space and arithmetic-function interface and drafted an equivalent finite testing formulation of the additive hypothesis.
+
+

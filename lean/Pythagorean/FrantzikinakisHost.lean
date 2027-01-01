@@ -1,5 +1,5 @@
 import Pythagorean.FHCyclic
-import Pythagorean.FHLaw
+import Pythagorean.FHSpace
 import Pythagorean.FHGowers
 import Pythagorean.FHUpgrade
 
@@ -26,7 +26,7 @@ theorem theorem_1_1 (hi : Scale.Inverse) {s : ℕ} (hs : 2 ≤ s)
         (∀ n, ‖g n‖ ≤ 1) ∧
         (∀ n, ‖g (n+Q) - g n‖ ≤ (R:ℝ)/N) ∧
         gowers s u ≤ ε := by
-  obtain ⟨Q,R,L,hq,hr,hl,ht⟩ := structure_all_lengths hi hs he
+  obtain ⟨Q,R,L,hq,hr,hl,ht⟩ := structure_all_lengths (of_inverse hi (s-1)) hs he
   refine ⟨Q,R,L,hq,hr,hl,?_⟩
   intro N hN hn f hf
   obtain ⟨g,u,ha,hb,hc,hd⟩ := ht N hn f hf
@@ -70,7 +70,7 @@ theorem theorem_2_1 (hi : Scale.Inverse) {s : ℕ} (hs : 2 ≤ s) {ε : ℝ} (he
             Plan.Structured Q R (smooth N K f) ∧
             gowers s (Noise N L f) ≤ 1/G Q R ε) ∧
           avg (fun x => ∫ f : functions, ‖Error N K L f.val x‖ ∂ν) ≤ ε := by
-  obtain ⟨B,hb,ht⟩ := structure_law hi (s-1) he G hg
+  obtain ⟨B,hb,ht⟩ := structure_law (of_inverse hi (s-1)) he G hg
   refine ⟨B,hb,?_⟩
   intro M N hM hm hn ν hν
   obtain ⟨Q,R,hq,hq',hr,hr',K,L,hk,hl,h,ha⟩ := ht M N hm hn ν
@@ -80,4 +80,41 @@ theorem theorem_2_1 (hi : Scale.Inverse) {s : ℕ} (hs : 2 ≤ s) {ε : ℝ} (he
   rw [Nat.sub_add_cancel (by omega : 1 ≤ s)] at hu
   exact ⟨h₁,h₂,hst,(gowers_le_iff _ _ (one_div_pos.mpr (hg Q R)).le).mpr hu⟩
 
+/-- Unconditional U² case on the original cycle. -/
+theorem theorem_1_1_two {ε : ℝ} (he : 0 < ε) :
+    ∃ Q R L : ℕ, 0 < Q ∧ 0 < R ∧ 0 < L ∧ ∀ N : ℕ, ∀ [NeZero N], L ≤ N →
+      ∀ f : ℕ → ℂ, Multiplicative f → ∃ g : ℕ → ℂ, ∃ u : ZMod N → ℂ,
+        (∀ n ∈ Icc 1 N, f n = g n + u n) ∧
+        (∀ n, ‖g n‖ ≤ 1) ∧
+        (∀ n, ‖g (n+Q) - g n‖ ≤ (R:ℝ)/N) ∧
+        gowers 2 u ≤ ε := by
+  obtain ⟨Q,R,L,hq,hr,hl,ht⟩ := structure_all_lengths (s := 2) order_two le_rfl he
+  refine ⟨Q,R,L,hq,hr,hl,?_⟩
+  intro N hN hn f hf
+  obtain ⟨g,u,ha,hb,hc,hd⟩ := ht N hn f hf
+  exact ⟨g,u,ha,hb,hc,(gowers_le_iff _ _ he.le).mpr hd⟩
+
+/-- Unconditional U² case with arbitrary control and a probability law. -/
+theorem theorem_2_1_two {ε : ℝ} (he : 0 < ε)
+    (G : ℕ → ℕ → ℝ → ℝ) (hg : ∀ Q R, 0 < G Q R ε) :
+    ∃ B : ℕ, 0 < B ∧ ∀ M N : ℕ, ∀ [Fact M.Prime], 2*B ≤ M → N ≤ M →
+      ∀ (ν : Measure functions) [IsProbabilityMeasure ν],
+        ∃ Q R : ℕ, 0 < Q ∧ Q ≤ B ∧ 0 < R ∧ R ≤ B ∧
+        ∃ K L : ZMod M → ℂ, PositiveKernel K ∧ PositiveKernel L ∧
+          (∀ f, Multiplicative f →
+            cut N M f = smooth N K f + Noise N L f + Error N K L f ∧
+            smooth N K f + Error N K L f = smooth N L f ∧
+            Plan.Structured Q R (smooth N K f) ∧
+            gowers 2 (Noise N L f) ≤ 1/G Q R ε) ∧
+          avg (fun x => ∫ f : functions, ‖Error N K L f.val x‖ ∂ν) ≤ ε := by
+  obtain ⟨B,hb,ht⟩ := structure_law order_two he G hg
+  refine ⟨B,hb,?_⟩
+  intro M N hM hm hn ν hν
+  obtain ⟨Q,R,hq,hq',hr,hr',K,L,hk,hl,h,ha⟩ := ht M N hm hn ν
+  refine ⟨Q,R,hq,hq',hr,hr',K,L,hk,hl,?_,ha⟩
+  intro f hf
+  obtain ⟨⟨h₁,h₂⟩,hst,_,_,_,hu⟩ := h f hf
+  exact ⟨h₁,h₂,hst,(gowers_le_iff _ _ (one_div_pos.mpr (hg Q R)).le).mpr hu⟩
+
 end Pythagorean.Cube.FH
+

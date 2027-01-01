@@ -1,6 +1,6 @@
 # From a fixed-prime test to cyclic structure
 
-[The last complete reduction](Pythagorean/CyclicOnly.lean) requires a kernel with a common change of variables and a uniform remainder estimate. This note describes how to supply it. For what has been checked see the [work log](work-log.md).
+[The reduction through Cube.Structure](Pythagorean/CyclicOnly.lean) requires a kernel with a common change of variables and a uniform remainder estimate. This note describes how to supply it. For what has been checked see the [work log](work-log.md).
 
 **Paused.** The [drafts](drafts/) are excluded from the verified library. The external dependency was inventoried only.
 

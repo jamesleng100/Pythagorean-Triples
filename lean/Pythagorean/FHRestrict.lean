@@ -17,6 +17,7 @@ variable {N M H : ℕ} [NeZero N] [NeZero M]
 def trim (N H : ℕ) [NeZero N] (f : ZMod M → ℂ) : ZMod N → ℂ :=
   cut H N (fun n => f n)
 
+omit [NeZero M] in
 theorem trim_disk {f : ZMod M → ℂ} (hf : ∀ x, ‖f x‖ ≤ 1) (x : ZMod N) :
     ‖trim N H f x‖ ≤ 1 := cut_bound (fun n _ => hf n) x
 
@@ -48,7 +49,7 @@ theorem trim_diff (h : H ≤ N) (f : ZMod M → ℂ) (t : ZMod N) :
   by_cases ha : place x + t.val ≤ N
   · rw [if_pos ha,Nat.cast_add]
     by_cases hb : place x + t.val ≤ H
-    · rw [if_pos hb,if_pos (show place x ≤ H by omega),if_pos (show place x ≤ H-t.val by omega),
+    · simp only [if_pos hb,if_pos (show place x ≤ H by omega),if_pos (show place x ≤ H-t.val by omega),
         if_pos (show place x ≤ min H (N-t.val) by omega),sub_self,add_zero]
     rw [if_neg hb,if_neg (show ¬place x ≤ H-t.val by omega),zero_mul,zero_add]
     have he : place x ≤ min H (N-t.val) ↔ place x ≤ H := by omega

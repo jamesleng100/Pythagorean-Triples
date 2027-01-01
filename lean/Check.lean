@@ -3802,3 +3802,25 @@ run_cmd do
 #check Pythagorean.Cube.FH.theorem_1_1
 #check Pythagorean.Cube.FH.prime_cycle
 #check Pythagorean.Cube.FH.theorem_2_1
+#print axioms Pythagorean.Cube.FH.of_inverse
+#print axioms Pythagorean.Cube.FH.order_two
+#print axioms Pythagorean.Cube.FH.theorem_1_1_two
+#print axioms Pythagorean.Cube.FH.theorem_2_1_two
+#check Pythagorean.Cube.FH.theorem_1_1_two
+#check Pythagorean.Cube.FH.theorem_2_1_two
+#print axioms Pythagorean.Cube.FH.of_arithmetic
+#print axioms Pythagorean.Cube.FH.closed_functions
+#print axioms Pythagorean.Cube.FH.compact_functions
+#print axioms Pythagorean.Cube.FH.continuous_smooth
+#print axioms Pythagorean.Cube.Scale.testLevel_pos
+#print axioms Pythagorean.Cube.Scale.testLevel_small
+#print axioms Pythagorean.Cube.Scale.meets_path
+#print axioms Pythagorean.Cube.Scale.Character.control
+#print axioms Pythagorean.Cube.Scale.character_of_tests
+#print axioms Pythagorean.Cube.Scale.eventual_test
+#print axioms Pythagorean.Cube.Scale.Inverse.finite
+#print axioms Pythagorean.Cube.Scale.detect_from_path
+#print axioms Pythagorean.Cube.Scale.FiniteInverse.inverse
+#print axioms Pythagorean.Cube.Scale.finite_iff
+#print Pythagorean.Cube.Scale.FiniteInverse
+#check Pythagorean.Cube.Scale.finite_iff

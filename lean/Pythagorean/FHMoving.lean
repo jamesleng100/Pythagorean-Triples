@@ -72,6 +72,7 @@ theorem moving_step {f : ZMod M → ℂ} (hf : ∀ x, ‖f x‖ ≤ 1) (H : ℕ)
   exact div_le_div_of_nonneg_right ((norm_sub_le _ _).trans
     ((add_le_add (hf _) (hf _)).trans_eq (by norm_num))) (by positivity)
 
+omit [NeZero M] in
 theorem moving_shift {f : ZMod M → ℂ} (hf : ∀ x, ‖f x‖ ≤ 1) (H n : ℕ) :
     ‖moving H f 0‖ - (n:ℝ) * (2/(M:ℝ)) ≤ ‖moving H f n‖ := by
   induction n with
