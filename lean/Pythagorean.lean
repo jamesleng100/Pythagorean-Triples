@@ -1175,3 +1175,6 @@ import Pythagorean.CountingPartner
 import Pythagorean.CountingGrid
 import Pythagorean.CountingFollow
 import Pythagorean.CountingRows
+import Pythagorean.CountingIntegral
+import Pythagorean.TransitionTest
+import Pythagorean.TransitionSlice

@@ -3304,3 +3304,11 @@ run_cmd do
 #print axioms Pythagorean.Codes.Kind.all_matches
 #print axioms Pythagorean.Codes.Kind.project_row
 #print axioms Pythagorean.Codes.Kind.change_rows
+#print axioms Pythagorean.Enumeration.transfer_integral
+#print axioms Pythagorean.Enumeration.split_integral
+#print axioms Pythagorean.Cross.markov_mass
+#print axioms Pythagorean.Cross.markov_deviation
+#print axioms Pythagorean.Cross.markov_bound
+#print axioms Pythagorean.Cross.markov_exact
+#print axioms Pythagorean.Codes.Kind.CompatibleLaw.slice_projection
+#print axioms Pythagorean.Codes.Kind.CompatibleLaw.section_finite

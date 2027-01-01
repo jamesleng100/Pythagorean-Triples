@@ -62,7 +62,7 @@ variable {d : Three A.X} (h : Good A P d)
 abbrev matrixScale := k.weight⁻¹ • h.matrixLaw
 
 theorem row_full (i : Position) : ∀ᵐ v ∂k.matrixScale h, (k.rowEntries i).Full v := by
-  refine ae_smul_measure ?_ _
+  refine Measure.ae_smul_measure ?_ _
   have hr : MeasurePreserving (row i) h.matrixLaw (A.triple P).law := (h.project i).joining P
   filter_upwards [hr.quasiMeasurePreserving.ae (k.F.covers Components.Order.natural).2] with v hv
   exact fun t ht => hv t ht.1
@@ -74,7 +74,7 @@ theorem project_row (hs : Cube.Structure) (hp : (P : Filter Five) ≤ five) (hc 
   rw [← k.all_matches hs hp hc]
   have hr : MeasurePreserving (row i) h.matrixLaw (A.triple P).law := (h.project i).joining P
   refine Enumeration.lift_preserving (hr.smul_measure k.weight⁻¹) measurable_id (k.row_full h i) ?_ ?_
-  · refine ae_smul_measure ?_ _
+  · refine Measure.ae_smul_measure ?_ _
     filter_upwards [(k.F.covers Components.Order.natural).2] with y hy
     exact fun t ht => hy t ht.1
   exact Eventually.of_forall fun _ => ⟨fun _ ht => ht,fun _ _ _ _ he => he,fun t ht => ⟨t,ht,rfl⟩⟩
@@ -83,7 +83,7 @@ theorem change_rows (hs : ∀ᵐ v ∂h.matrixLaw, k.Square v) (i j : Position) 
     MeasurePreserving (fun p => (p.1,k.follow i j p.1 p.2)) ((k.rowEntries i).lift (k.matrixScale h))
       ((k.rowEntries j).lift (k.matrixScale h)) :=
   Enumeration.lift_map (MeasurePreserving.id _) (k.follow_meas i j)
-    (k.row_full h i) (k.row_full h j) (ae_smul_measure (hs.mono fun _ s => k.row_corresponds i j s) _)
+    (k.row_full h i) (k.row_full h j) (Measure.ae_smul_measure (hs.mono fun _ s => k.row_corresponds i j s) _)
 
 end Kind
 end Pythagorean.Codes

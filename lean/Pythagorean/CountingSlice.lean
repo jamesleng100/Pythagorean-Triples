@@ -38,14 +38,14 @@ theorem slice_sum {x : X} (hx : b.Full x) (he : x ∈ S → b.keep x (g x))
     intro hm
     exact hj (Subtype.ext hm.2.2.symm)
   rw [indicator_of_notMem h]
-  apply tsum_eq_zero
+  apply ENNReal.tsum_eq_zero.mpr
   intro i
   exact indicator_of_notMem (fun ht => h ht.2.1) _
 
 theorem slice_preserving (hS : MeasurableSet S) (hg : Measurable g)
     (hh : ∀ᵐ x ∂μ, b.Full x) (he : ∀ᵐ x ∂μ, x ∈ S → b.keep x (g x)) :
     MeasurePreserving (fun x => (x,g x)) (μ.restrict S) ((b.lift μ).restrict (slice S g)) := by
-  have hu := measurable_id.prodMk hg
+  have hu : Measurable (fun x => (x,g x)) := measurable_id.prodMk hg
   refine ⟨hu,Measure.ext fun T hT => ?_⟩
   have hm := hT.inter (slice_meas hS hg)
   rw [Measure.restrict_apply hT,← lintegral_indicator_one hm,

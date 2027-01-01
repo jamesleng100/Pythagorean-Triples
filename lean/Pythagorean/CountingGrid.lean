@@ -29,7 +29,7 @@ theorem ordered_product (a : Components.Order) (f : Position → Circle) :
     f a.i * f a.j * f a.k = f .first * f .second * f .third := by
   obtain ⟨i,j,k,ij,ik,jk⟩ := a
   cases i <;> cases j <;> cases k <;> try contradiction
-  all_goals ac_rfl
+  all_goals dsimp only <;> ac_rfl
 
 theorem product_grid {X : Type} [MetricSpace X] [CompactSpace X] (a : Components.Order)
     (w : Three Tuple) (v : Three (Three X)) :
@@ -73,8 +73,11 @@ theorem complete_row (s : SquareLaws A P σ v) {i : Position}
   by_cases he : i = j
   · exact he ▸ hi
   obtain ⟨k,hk,hl⟩ : ∃ k : Position, i ≠ k ∧ j ≠ k := by
-    cases i <;> cases j <;> first | contradiction | exact ⟨.first,by decide⟩ |
-      exact ⟨.second,by decide⟩ | exact ⟨.third,by decide⟩
+    cases i <;> cases j <;> first
+      | contradiction
+      | refine ⟨.first,?_⟩ <;> decide
+      | refine ⟨.second,?_⟩ <;> decide
+      | refine ⟨.third,?_⟩ <;> decide
   have hv (l : Position) : Valid (states A (row j v) l) (l.view (row j w)) := by
     unfold states
     rw [cell,cell]

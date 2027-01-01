@@ -56,7 +56,7 @@ def lift (μ : Measure X) : Measure (X × I) :=
   Measure.sum fun n => (μ.restrict (b.domain n)).map (b.graph n)
 
 def fibreSum (f : X × I → ℝ≥0∞) (x : X) : ℝ≥0∞ :=
-  ∑' n, (b.domain n).indicator (fun y => f (b.graph n y)) x
+  ∑' n, (b.domain n).indicator (f ∘ b.graph n) x
 
 theorem over_meas {f : X × I → ℝ≥0∞} (hf : Measurable f) : Measurable (b.fibreSum f) :=
   Measurable.ennreal_tsum fun n => (hf.comp (b.graph_meas n)).indicator (b.domain_meas n)

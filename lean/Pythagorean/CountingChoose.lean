@@ -58,7 +58,7 @@ theorem select_meas {r : ℕ → X → I} {p : X → ℕ → Prop}
     (hr : ∀ n, Measurable (r n)) (hp : ∀ n, MeasurableSet {x | p x n}) :
     Measurable (fun x => select (fun n => r n x) (p x)) := by
   have hh : Measurable (fun v : X × ℕ => r v.2 v.1) :=
-    measurable_from_prod_countable_right hr
+    measurable_from_prod_countable_left hr
   exact hh.comp (measurable_id.prodMk (firstHit_meas hp))
 
 end Enumeration

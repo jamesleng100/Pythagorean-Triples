@@ -51,7 +51,7 @@ theorem Regular.over_pair_le {k : Kind A P} {y : Three A.X} (h : k.Regular y)
   have ht := (h.corresponds .second).into t.val t.property
   change f (firstPair (y,t.val)) ≤ k.ground.fibreSum (fun w => f ((u,Position.first.view t.val),w)) v
   rw [Enumeration.over_eq (k.ground_full v)]
-  exact ENNReal.le_tsum (fun c : {c // k.ground.keep v c} =>
+  exact ENNReal.le_tsum (f := fun c : {c // k.ground.keep v c} =>
     f ((u,Position.first.view t.val),(v,c.val))) ⟨_,ht⟩
 
 def pairLaw := (k.tuples.lift k.weighted).map firstPair
