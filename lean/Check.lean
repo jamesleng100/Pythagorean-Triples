@@ -2522,3 +2522,15 @@ run_cmd do
 #print axioms Pythagorean.Cube.Structure.one_scale
 #print axioms Pythagorean.Cube.Structure.additive_lines
 #print axioms Pythagorean.partitionRegular_of_structure_representation
+#print axioms Pythagorean.Cube.Structure.variable_clip
+#print axioms Pythagorean.Joint.edges
+#print axioms Pythagorean.Joint.coordinate
+#print axioms Pythagorean.Joint.mask_clip
+#print axioms Pythagorean.Joint.edge_sum
+#print axioms Pythagorean.Joint.edge_cancel
+#print axioms Pythagorean.Joint.common_first
+#print axioms Pythagorean.Joint.product
+#print axioms Pythagorean.Joint.mixed_eq
+#print axioms Pythagorean.Joint.first_cancel
+#print axioms Pythagorean.Joint.second_cancel
+#print axioms Pythagorean.Cube.Structure.joint_aperiodic

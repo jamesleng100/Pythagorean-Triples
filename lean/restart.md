@@ -4,9 +4,9 @@ The target is [Partition regularity of Pythagorean triples via a weighted invers
 
 ## Last complete checkpoint
 
-[84809db6](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53081232881) compiled and passed the dependency audit on 1 January 2027. The audit covered 5,720 imported theorem declarations, including generated lemmas. The checked combined implication is [partitionRegular_of_structure_annulus_representation](Pythagorean/AnnulusCriterion.lean).
+[a526051c](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53083716701) compiled and passed the dependency audit on 1 January 2027. The audit covered 5,915 imported theorem declarations, including generated lemmas. The checked combined implication is [partitionRegular_of_structure_representation](Pythagorean/DriftCriterion.lean).
 
-The proof of both linear estimates uses [Cube.Structure](Pythagorean/CubeStructure.lean), motivated by [Frantzikinakis and Host, Theorem 8.1](https://arxiv.org/pdf/1403.0945). The other two mathematical hypotheses are the normalized [one-scale estimate](Pythagorean/BandNormalize.lean) and the dynamical representation. The ordinary weights and a refining ultrafilter are parameters of the implication.
+The proof of both linear estimates uses [Cube.Structure](Pythagorean/CubeStructure.lean), motivated by [Frantzikinakis and Host, Theorem 8.1](https://arxiv.org/pdf/1403.0945). The same hypothesis implies the full [additive estimate](Pythagorean/DriftCriterion.lean). The remaining dynamical hypothesis is [the representation problem](Pythagorean/LabelExtension.lean). The ordinary weights and a refining ultrafilter are parameters of the implication.
 
 ## What to run
 
@@ -14,7 +14,7 @@ Check [the latest workflow](https://github.com/jamesleng100/Pythagorean-Triples/
 
 ```sh
 lake exe cache get
-lake build Pythagorean.AnnulusCriterion
+lake build Pythagorean.DriftCriterion
 lake build
 lake env lean Check.lean
 lake env lean CheckFaces.lean
@@ -24,5 +24,5 @@ The [workflow](../.github/workflows/lean.yml) runs all the specialized checks as
 
 ## Next argument
 
-Apply [the rectangle tests](Pythagorean/DriftApprox.lean) to the corrected differences on the annulus. [The drift argument](drift-route.md) describes the logarithmic coefficient and the remaining finite set of exceptional rays. See [work-log.md](work-log.md) to distinguish individual modules checked in a partial run from complete audits.
+Establish the joint character tests on the ratios 2mn/(m²+n²) and (m²−n²)/(m²+n²). First treat the case of an aperiodic character on a fixed grid. For the remaining characters, the concentration estimate has to cover both linear coordinates as well as the two quadratic forms. See [work-log.md](work-log.md) to distinguish individual modules checked in a partial run from complete audits.
 

@@ -908,3 +908,8 @@ import Pythagorean.DriftPartition
 import Pythagorean.DriftCombine
 import Pythagorean.DriftUniform
 import Pythagorean.DriftCriterion
+import Pythagorean.JointClip
+import Pythagorean.JointBounds
+import Pythagorean.JointEdge
+import Pythagorean.JointProduct
+import Pythagorean.JointAperiodic

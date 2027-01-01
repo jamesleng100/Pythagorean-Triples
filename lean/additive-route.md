@@ -1,6 +1,6 @@
 # The additive estimate in §13
 
-This note records the argument being formalized. The [work log](work-log.md) distinguishes complete checks and drafts. [LineCriterion](Pythagorean/LineCriterion.lean) asks for the vanishing of [closeRows](Pythagorean/PairedError.lean). The two Gaussian rotations and the removal of the common term have already been formalized. The analytic input used here is [cyclic structure](Pythagorean/CubeStructure.lean).
+The checked theorem [Cube.Structure.additive_lines](Pythagorean/DriftCriterion.lean) derives the full estimate from cyclic structure. See [the drift argument](drift-route.md) for the normalized estimate. The [work log](work-log.md) distinguishes complete checks and drafts. [LineCriterion](Pythagorean/LineCriterion.lean) asks for the vanishing of [closeRows](Pythagorean/PairedError.lean). The two Gaussian rotations and the removal of the common term have already been formalized. The analytic input used here is [cyclic structure](Pythagorean/CubeStructure.lean).
 
 ## The three differences
 
