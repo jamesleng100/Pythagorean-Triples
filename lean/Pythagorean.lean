@@ -1312,3 +1312,7 @@ import Pythagorean.FHMonotone
 import Pythagorean.FHEnergy
 import Pythagorean.FHEnsemble
 import Pythagorean.FHIncrement
+import Pythagorean.FHIteration
+import Pythagorean.FHStrong
+import Pythagorean.FHLaw
+import Pythagorean.FHMixed

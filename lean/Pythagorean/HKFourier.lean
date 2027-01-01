@@ -2,7 +2,7 @@ import Pythagorean.FejerWave
 import Pythagorean.HKMoment
 
 /-!
-# Normalized Fourier coefficients on a prime cycle
+# Normalized Fourier coefficients on a finite cycle
 -/
 
 noncomputable section
@@ -14,7 +14,7 @@ open scoped ComplexConjugate
 
 namespace Fejer
 
-variable {M : ℕ} [Fact M.Prime]
+variable {M : ℕ} [NeZero M]
 
 open Sieve
 
@@ -27,12 +27,11 @@ theorem wave_sum (a : ZMod M) : ∑ x, wave a x = if a = 0 then (M:ℂ) else 0 :
 theorem wave_avg (a : ZMod M) : cmean (wave a) = if a = 0 then (1:ℂ) else 0 := by
   rw [cmean,wave_sum,ZMod.card]
   split
-  · exact div_self (Nat.cast_ne_zero.mpr (Fact.out : M.Prime).ne_zero)
+  · exact div_self (Nat.cast_ne_zero.mpr (NeZero.ne M))
   exact zero_div _
 
 theorem wave_sub (a x y : ZMod M) : wave a (x-y) = wave a x * conj (wave a y) := by
-  simp only [wave,mul_sub,ZMod.stdAddChar_apply,AddChar.map_sub_eq_div,div_eq_mul_inv,
-    Circle.coe_mul,Circle.coe_inv_eq_conj]
+  simp only [wave,mul_sub,ZMod.stdAddChar_apply,AddChar.map_sub_eq_div,div_eq_mul_inv]
   rw [← Circle.coe_inv_eq_conj,Circle.coe_inv]
 
 theorem wave_plus (a b x : ZMod M) : wave (a+b) x = wave a x * wave b x := by
@@ -63,7 +62,8 @@ theorem fourier_sum (f : ZMod M → ℂ) : ∑ a, fourier f a = f 0 := by
   simp only [fourier,cmean,← sum_div]
   rw [sum_comm]
   simp only [← mul_sum,he,mul_ite,mul_zero,sum_ite_eq',mem_univ,ite_true,ZMod.card]
-  exact mul_div_cancel_right₀ _ (Nat.cast_ne_zero.mpr (Fact.out : M.Prime).ne_zero)
+  exact mul_div_cancel_right₀ _ (Nat.cast_ne_zero.mpr (NeZero.ne M))
 
 end Fejer
 end Pythagorean.Cube
+

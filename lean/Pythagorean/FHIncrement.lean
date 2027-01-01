@@ -39,6 +39,7 @@ theorem increment (h : P.Refines P') (hm : P'.Fits M) (hn : N ≤ M)
   have hp' := F.power_integrable μ hm hn
   have ht := integral_mono ((hi.const_mul (2*ε)).add hp)
     ((integrable_const (ε^2)).add hp') (fun ω => h.error_control hm hn (F.value ω) ε)
+  simp only [Pi.add_apply] at ht
   rw [integral_add (hi.const_mul _) hp,integral_add (integrable_const _) hp',
     integral_const_mul,F.error_swap μ (h.fits hm) hm hn,integral_const,
     probReal_univ,one_smul] at ht

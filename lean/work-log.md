@@ -365,3 +365,6 @@ This log separates accepted theorems from attempts and unresolved steps.
 - **10:41–10:46 UTC.** [Lean checked](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53127077517) Kátai's criterion, restriction to arbitrary intervals starting at 1, the lower chord bound and geometric sums. Fixed the frequency cast and disambiguated the Fourier transform. Drafted the common threshold, rational arcs, structure theorem I and the specialization to partition regularity. Reread [§8.10](https://arxiv.org/pdf/1403.0945#page=52) and started the averaged three-component theorem with a measurable family. Its finite choice of parameters can depend on the length and law, with a uniform bound on that choice.
 
 
+- **10:46–10:51 UTC.** [Lean checked](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53127650254) higher-character orthogonality, the exact positive Fejér multiplier and contraction, convolution identities and the normalized remainder. Drafted the rest of theorem II for measurable families and for a law on the functions. [Theorem 1.1](https://arxiv.org/pdf/1403.0945#page=2) also asks for every length on its own cycle. Started a direct comparison of Gowers moments after restriction from a prime between N and 2N. Only the Fourier base case needs extending from prime cycles to arbitrary finite cycles.
+
+

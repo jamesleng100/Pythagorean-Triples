@@ -3740,3 +3740,10 @@ run_cmd do
 #print axioms Pythagorean.Cube.FH.Ensemble.error_swap
 #print axioms Pythagorean.Cube.FH.Ensemble.score_bounds
 #print axioms Pythagorean.Cube.FH.Ensemble.increment
+#print axioms Pythagorean.Cube.FH.iterate
+#print axioms Pythagorean.Cube.FH.choose_plans
+#print axioms Pythagorean.Cube.FH.split_three
+#print axioms Pythagorean.Cube.FH.structure_II
+#print axioms Pythagorean.Cube.FH.structure_law
+#print axioms Pythagorean.Cube.FH.cross_avg
+#print axioms Pythagorean.Cube.FH.mixed

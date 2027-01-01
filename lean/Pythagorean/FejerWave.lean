@@ -13,7 +13,8 @@ open scoped ComplexConjugate
 
 namespace Fejer
 
-variable {M : ℕ} [Fact M.Prime]
+section
+variable {M : ℕ} [NeZero M]
 
 def wave (a x : ZMod M) := ZMod.stdAddChar (a*x)
 
@@ -27,6 +28,10 @@ theorem wave_add (a x y : ZMod M) : wave a (x+y) = wave a x * wave a y := by
 theorem wave_shift (a x y : ZMod M) :
     ‖wave a (x+y) - wave a x‖ = ‖wave a y - 1‖ := by
   rw [wave_add,← mul_sub_one,norm_mul,wave_norm,one_mul]
+
+end
+
+variable {M : ℕ} [Fact M.Prime]
 
 theorem small_angle (k : ℤ) :
     ‖ZMod.stdAddChar (k : ZMod M) - 1‖ * M ≤ 2 * Real.pi * |(k:ℝ)| := by

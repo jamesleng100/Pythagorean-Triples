@@ -13,7 +13,7 @@ open scoped ComplexConjugate
 
 namespace Fejer
 
-variable {M : ℕ} [Fact M.Prime]
+variable {M : ℕ} [NeZero M]
 
 open Sieve Concentration
 

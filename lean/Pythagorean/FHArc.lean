@@ -57,8 +57,7 @@ theorem arc_of_length (hQ : 0 < Q) (hW : W ≤ R) (a : ZMod M)
   have ht : ((b%Q:ℕ):ℝ) + Q*((b/Q:ℕ):ℝ) = (b:ℝ) := by exact_mod_cast Nat.mod_add_div b Q
   have hr : (a.val:ℝ)/M - ((b%Q:ℕ):ℝ)/Q - (↑((b/Q:ℕ):ℤ):ℝ) =
       (((Q*a.val:ℕ):ℝ) - M*(b:ℝ)) / (M*Q) := by
-    rw [← ht]
-    push_cast
+    rw [Int.cast_natCast,Nat.cast_mul,← ht]
     field_simp
     ring
   rw [hr,abs_div,abs_of_pos (by positivity : (0:ℝ) < M*Q),mul_comm (M:ℝ) (Q:ℝ),← div_div]

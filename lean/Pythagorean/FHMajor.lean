@@ -24,8 +24,7 @@ theorem pair_wave (a : S.Vec) (i H : ℕ) {p q : ℕ} (hp : p ≤ q) :
   funext n
   change Fejer.wave (a i) (↑(p*n)) * conj (Fejer.wave (a i) (↑(q*n))) = _
   rw [← Fejer.wave_sub,Fejer.wave,Fejer.wave,Nat.cast_sub hp,Nat.cast_mul,Nat.cast_mul]
-  apply congrArg (ZMod.stdAddChar _)
-  ring
+  exact congrArg (fun z : S.G i => ZMod.stdAddChar z) (by ring)
 
 /-- A persistent Fourier coefficient is contained in a rational arc of
 width O(1/M), with denominator and implicit constant fixed along the scale. -/
@@ -37,7 +36,8 @@ theorem frequency (hN : ∀ i, N i ≤ S.M i) (hf : ∀ i, Multiplicative (f i))
   unfold Separated at hn
   push Not at hn
   obtain ⟨p,q,_,_,hp,hh⟩ := hn
-  simp only [pair_wave a _ _ hp.le,tendsto_zero_iff_norm_tendsto_zero] at hh
+  simp only [pair_wave a _ _ hp.le] at hh
+  rw [tendsto_zero_iff_norm_tendsto_zero] at hh
   obtain ⟨ε,he,ht⟩ := persistent (fun _ => norm_nonneg _) hh
   obtain ⟨C,hC⟩ := exists_nat_gt (2/ε)
   refine ⟨q-p,C,Nat.sub_pos_of_lt hp,?_⟩
