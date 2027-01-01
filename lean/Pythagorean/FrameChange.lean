@@ -21,7 +21,7 @@ theorem change (hf : b.Fits f) (hg : b.Fits g) {p : Equiv.Perm I} (he : ∀ i, f
     b.Fits (b.v ∘ p) := by
   intro q r i j
   change dist (b.U q (b.v (p i))) (b.U r (b.v (p j))) = _
-  rw [← hf q t (p i) (p j),he,he,hg q t i j]
+  rw [← hf q r (p i) (p j),he,he,hg q r i j]
 
 end Pattern
 end Pythagorean.Frames

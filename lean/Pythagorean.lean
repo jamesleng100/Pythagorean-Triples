@@ -1216,3 +1216,9 @@ import Pythagorean.FrameMove
 import Pythagorean.FrameGlobal
 import Pythagorean.FrameChange
 import Pythagorean.FrameSupport
+import Pythagorean.FrameGaps
+import Pythagorean.FramePins
+import Pythagorean.FrameStabilizer
+import Pythagorean.FrameQuotient
+import Pythagorean.FrameSite
+import Pythagorean.FrameSelected

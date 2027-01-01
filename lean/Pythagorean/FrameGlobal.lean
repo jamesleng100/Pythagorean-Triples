@@ -39,8 +39,9 @@ theorem extend_charts {B : Set A.X} {b : Pattern I k.V} (hB : MeasurableSet[A.U]
   let g (i : I) (j : ℕ) (x : A.X) := k.advance (q j)⁻¹ (A.T.T (q j) x) (f i (A.T.T (q j) x))
   have hg (i : I) (j : ℕ) : Measurable[A.U,inferInstance] (g i j) := by
     have ht : Measurable[A.U,A.U] (A.T.T (q j)) := A.closed.2.1 (q j)
+    letI : MeasurableSpace A.X := A.U
     exact k.advance_meas (q j)⁻¹ ht ((hf i).comp ht)
-  refine ⟨fun i x => g i (n x) x,fun i => choose_time (hg i) hn,?_⟩
+  refine ⟨fun i x => g i (n x) x,fun i => by letI : MeasurableSpace A.X := A.U; exact choose_time (hg i) hn,?_⟩
   have hw (t : D) := (A.T.preserves t).quasiMeasurePreserving.ae ((hh.and hv).and (ha t⁻¹))
   filter_upwards [he,ae_all_iff.mpr hw,ae_all_iff.mpr ha] with x hx ht hu
   let t := q (n x)

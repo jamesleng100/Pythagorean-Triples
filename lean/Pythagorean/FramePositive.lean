@@ -58,7 +58,8 @@ theorem positive_charts (r : Represents k.ζ (k.M hs hp hc) ψ) :
     rwa [he] at hh
   let f (i : k.Labels a) (x : A.X) := k.partner .first .second (F (π x)) i.val
   refine ⟨a,π ⁻¹' S,f,hf,hπ hS,hpos,fun i => ?_,?_⟩
-  · exact k.partner_meas .first .second (hF.comp hπ) measurable_const
+  · letI : MeasurableSpace A.X := A.U
+    exact k.partner_meas .first .second (hF.comp hπ) measurable_const
   filter_upwards [k.line_cover] with x hx hb
   obtain ⟨he,ht,_,hg,hc'⟩ := hgood (π x) hb
   have hw := hc'.aligned (hrec _ _ hg hx ht)
