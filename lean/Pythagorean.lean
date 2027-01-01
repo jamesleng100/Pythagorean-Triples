@@ -1265,3 +1265,6 @@ import Pythagorean.FejerInput
 import Pythagorean.LoebScale
 import Pythagorean.LoebSets
 import Pythagorean.LoebCompact
+import Pythagorean.HKInverse
+import Pythagorean.HKMoment
+import Pythagorean.HKChoose
