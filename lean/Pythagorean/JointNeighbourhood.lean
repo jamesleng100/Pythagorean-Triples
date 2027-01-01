@@ -52,18 +52,20 @@ theorem local_average_error (f : C(H,ℝ)) {ε : ℝ} (he : 0 < ε) :
   rw [mul_one,dist_eq_norm] at ht
   exact ht.le
 
-set_option maxHeartbeats 1000000 in
+theorem event_pairing {X : Type} [MeasurableSpace X] {μ : Measure X} [IsFiniteMeasure μ]
+    (T : Action μ) {g : X → ℝ} (hg : MemLp g 2 μ) {B : Set X} (hB : MeasurableSet B) (q : D) :
+    ⟪T.koopman.T q (hg.toLp g),event μ hB⟫_ℝ = ∫ x in B, g (T.T q x) ∂μ := by
+  rw [real_inner_comm,event_integral]
+  refine integral_congr_ae (ae_restrict_of_ae ?_)
+  exact (T.koopman_apply q _).trans ((T.preserves q).quasiMeasurePreserving.ae hg.coeFn_toLp)
+
+set_option maxHeartbeats 1200000 in
 theorem rotation_inner (ρ : D →* H) (f : C(H,ℝ)) :
     ∃ v : Lp ℝ 2 (uniform (H := H)), ∀ {B : Set H} (hB : MeasurableSet B) (q : D),
       ⟪(rotation ρ).koopman.T q v,event uniform hB⟫_ℝ = ∫ x in B, f (ρ q * x) ∂uniform := by
-  have hf : MemLp f 2 uniform := MemLp.of_bound f.continuous.aestronglyMeasurable ‖f‖
+  have hf : MemLp (⇑f) 2 uniform := MemLp.of_bound f.continuous.aestronglyMeasurable ‖f‖
     (Eventually.of_forall f.norm_coe_le_norm)
-  refine ⟨hf.toLp f,?_⟩
-  intro B hB q
-  rw [real_inner_comm,event_integral]
-  refine integral_congr_ae (ae_restrict_of_ae ?_)
-  exact ((rotation ρ).koopman_apply q _).trans
-    (((rotation ρ).preserves q).quasiMeasurePreserving.ae hf.coeFn_toLp)
+  exact ⟨hf.toLp f,fun hB q => event_pairing (rotation ρ) hf hB q⟩
 
 end Pythagorean.Joint
 

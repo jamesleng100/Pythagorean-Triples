@@ -40,7 +40,9 @@ theorem middle_size (x : Sample i) (a : Circle) (δ : D →* Circle) (w : Five �
   simp only [middle_refresh,mean_mul,norm_mul,Circle.norm_coe,one_mul]
   rw [mean_prod]
   simp only [mean_const]
-  rw [mean_prod (I := Angle i.1) (J := (pool i).Draw),mean_const]
+  rw [mean_prod (I := Angle i.1) (J := (pool i).Draw)]
+  change ‖cmean (fun _ : Angle i.1 => cmean ((pool i).middle (primeValues δ)))‖ = _
+  rw [mean_const]
 
 theorem conditional_comparison (χ ψ δ : D →* Circle) (a : Phase) (w : Five → Circle)
     {ε : ℝ} (ho : ∀ x y, ‖(a i (refresh i x y):ℂ) - a i x‖ ≤ ε) :

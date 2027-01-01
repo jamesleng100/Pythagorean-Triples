@@ -54,7 +54,8 @@ theorem Unitary.avg_sub_avg (S : Unitary V) (v : V) (f g : Param → D)
 theorem joint_symbol (w : Weights) (a b : D →* D) (ω : Ω) :
     (average w (fun p => a (legOne p) * b (legTwo p))).symbol ω =
       w.complex (Joint.test ((phase ω).comp a) ((phase ω).comp b)) := by
-  simp only [Polynomial.average,symbol,Weights.complex,value_mul,value,Joint.test,MonoidHom.comp_apply]
+  simp only [Polynomial.average,symbol,Weights.complex,value,Joint.test,MonoidHom.comp_apply,
+    map_mul,Circle.coe_mul]
 
 theorem translate_symbol (w : Weights) (s : Param → D) (q : D) (ω : Ω) :
     (average w (fun p => q * s p)).symbol ω = value q ω * (average w s).symbol ω := by
