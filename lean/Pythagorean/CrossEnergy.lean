@@ -28,8 +28,10 @@ theorem compact_of_kernel (T : B →L[ℂ] A) (R : A → B → E) (k : E)
   intro s hs
   let r (v : B) := R (T v) v
   let a := ∑ v ∈ s, r v
+  have hA (x : A) : ⟪x,x⟫_ℂ = (↑‖x‖:ℂ)^2 := inner_self_eq_norm_sq_to_K x
+  have hB (x : B) : ⟪x,x⟫_ℂ = (↑‖x‖:ℂ)^2 := inner_self_eq_norm_sq_to_K x
   have hp : Complex.re ⟪a,k⟫_ℂ = ∑ v ∈ s, ‖T v‖ ^ 2 := by
-    simp only [a,r,sum_inner,Complex.re_sum,hk,inner_self_eq_norm_sq_to_K,
+    simp only [a,r,sum_inner,Complex.re_sum,hk,hA,
       ← Complex.ofReal_pow,Complex.ofReal_re]
   have hq : ‖a‖^2 ≤ ∑ v ∈ s, ‖T v‖ ^ 2 := by
     rw [← inner_self_eq_norm_sq (𝕜 := ℂ)]
@@ -39,7 +41,7 @@ theorem compact_of_kernel (T : B →L[ℂ] A) (R : A → B → E) (k : E)
     refine Finset.sum_le_sum fun v hv => ?_
     rw [inner_sum,Finset.sum_eq_single_of_mem v hv]
     · have hv' : ‖v‖ ^ 2 ≤ 1 := by nlinarith [hs.1 v hv,norm_nonneg v]
-      simp only [r,hr,inner_self_eq_norm_sq_to_K,← Complex.ofReal_pow,← Complex.ofReal_mul,
+      simp only [r,hr,hA,hB,← Complex.ofReal_pow,← Complex.ofReal_mul,
         Complex.ofReal_re]
       exact mul_le_of_le_one_right (sq_nonneg _) hv'
     intro w hw hne

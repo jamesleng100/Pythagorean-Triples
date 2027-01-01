@@ -43,6 +43,7 @@ theorem common_line {r s : X → H}
   obtain ⟨k,hj',hk⟩ := (hj.and hi).exists
   exact hj'.trans hk.symm
 
+set_option maxHeartbeats 1200000 in
 theorem complete_phases (p : Around σ μ ν κ ρ x y c d)
     (ht : ∀ᵐ t ∂σ, Tile (F (x t)) (G (y t)) (K (c t)) (N (d t)))
     (g : Expansion ν G) (n : Expansion ρ N) (hg : FixedSquare ν G)

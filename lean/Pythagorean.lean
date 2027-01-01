@@ -1083,3 +1083,9 @@ import Pythagorean.CrossMask
 import Pythagorean.CrossBlock
 import Pythagorean.CrossEdge
 import Pythagorean.CrossExpansion
+import Pythagorean.CrossProjection
+import Pythagorean.CrossResidual
+import Pythagorean.CrossPath
+import Pythagorean.CrossBoundary
+import Pythagorean.CrossRectangle
+import Pythagorean.CrossExchange

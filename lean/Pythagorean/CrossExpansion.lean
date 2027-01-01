@@ -14,7 +14,7 @@ open MeasureTheory ProbabilityTheory Filter Set Components MeasurableSpace
 open scoped InnerProductSpace InnerProduct ComplexConjugate ProbabilityTheory
 
 variable {X : Type} [m : MeasurableSpace X] [StandardBorelSpace X]
-  {λ₀ : Measure (Three X)} [IsProbabilityMeasure λ₀]
+  {π₀ : Measure (Three X)} [IsProbabilityMeasure π₀]
   {b : Position → Measure X} [∀ i, IsProbabilityMeasure (b i)]
 
 theorem expectation_down {Y : Type} [MeasurableSpace Y] [StandardBorelSpace Y]
@@ -39,18 +39,18 @@ theorem expectation_down {Y : Type} [MeasurableSpace Y] [StandardBorelSpace Y]
   rw [← he]
   exact setIntegral_condExp hp.measurable.comap_le hi ⟨S,hs,rfl⟩
 
-def expansion (p : Pairs λ₀ b) (a : Components.Order) :
-    Expansion (b a.i) (transition λ₀ b a) where
+def expansion (p : Pairs π₀ b) (a : Components.Order) :
+    Expansion (b a.i) (transition π₀ b a) where
   block S := block (p.marginal a.j) (p.marginal a.k) ((view_meas a.i) S.property)
   compact S := block_compact (p.marginal a.j) (p.marginal a.k) (p a.j a.k a.jk)
     ((view_meas a.i) S.property)
   mean S u v := by
     rw [block_inner]
-    exact ((expectation_down (g := fun x => ⟪u,transition λ₀ b a x v⟫_ℂ) (p.marginal a.i)
+    exact ((expectation_down (g := fun x => ⟪u,transition π₀ b a x v⟫_ℂ) (p.marginal a.i)
       (coeff_integrable (p.marginal a.j) (p.marginal a.k) u v) (edge_pairing p a u v)).2
       S.val S.property).symm
   integrable u v :=
-    (expectation_down (g := fun x => ⟪u,transition λ₀ b a x v⟫_ℂ) (p.marginal a.i)
+    (expectation_down (g := fun x => ⟪u,transition π₀ b a x v⟫_ℂ) (p.marginal a.i)
       (coeff_integrable (p.marginal a.j) (p.marginal a.k) u v) (edge_pairing p a u v)).1
 
 end Pythagorean.Cross

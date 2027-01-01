@@ -30,9 +30,10 @@ def markov (ha : MeasurePreserving a σ μ) (hb : MeasurePreserving b σ ν) :
     Space ν →L[ℂ] Space μ :=
   (lift ha)† ∘L lift hb
 
+set_option maxHeartbeats 900000 in
 theorem markov_inner (ha : MeasurePreserving a σ μ) (hb : MeasurePreserving b σ ν)
     (u : Space μ) (v : Space ν) : ⟪u,markov ha hb v⟫_ℂ = ⟪lift ha u,lift hb v⟫_ℂ :=
-  adjoint_inner_right _ _ _
+  adjoint_inner_right (lift ha) u (lift hb v)
 
 theorem markov_adjoint (ha : MeasurePreserving a σ μ) (hb : MeasurePreserving b σ ν) :
     (markov ha hb)† = markov hb ha := by
