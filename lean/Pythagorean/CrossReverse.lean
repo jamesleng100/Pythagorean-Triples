@@ -49,7 +49,7 @@ theorem reverse_test (hv : V ≤ m) (hu : U ≤ n) (hp : MeasurePreserving π μ
   have he : (π ⁻¹' A).indicator g = g * d + r * g := by
     funext x
     by_cases hx : π x ∈ A <;> simp [d,r,difference,ind,hx] <;> ring
-  rw [← integral_indicator (hp.measurable ha),he,integral_add hdi hri]
+  rw [← integral_indicator (hp.measurable ha),he,integral_add' hdi hri]
   exact (congrArg₂ (· + ·) (hc.annihilates hv hd hg hdi)
     (hz.annihilates hU hi hr hri)).trans (zero_add _)
 
@@ -77,8 +77,9 @@ theorem reverse_with (hv : V ≤ m) (hu : U ≤ n) (hp : MeasurePreserving π μ
     intro D hD
     rw [setIntegral_indicator (hs' hB)]
     exact hc _ hi hg _ (measurableSet_generateFrom ⟨D,B,hD,hB,rfl⟩)
+  have he₁ : f ∘ τ =ᵐ[μ] g ∘ τ := ht.quasiMeasurePreserving.ae he
   exact fun A hA =>
-    (integral_congr_ae (ae_restrict_of_ae (ht.quasiMeasurePreserving.ae he))).trans (ha A hA)
+    (integral_congr_ae (ae_restrict_of_ae he₁)).trans (ha A hA)
 
 end Pythagorean.Components
 
