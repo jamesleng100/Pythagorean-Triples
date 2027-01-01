@@ -4,7 +4,7 @@ The target is [Partition regularity of Pythagorean triples via a weighted invers
 
 ## Last complete checkpoint
 
-[a8e067bf](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53105098689) compiled and passed the dependency audit on 1 January 2027. The audit covered 7,272 imported theorem declarations, including generated lemmas. The checked combined implication is [Lines.partitionRegular_of_projections](Pythagorean/LineProjectionCriterion.lean).
+[cfcbcc2a](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53109347927) compiled and passed the dependency audit on 1 January 2027. The audit covered 7,545 imported theorem declarations, including generated lemmas. The checked combined implication is [Lines.partitionRegular_of_projections](Pythagorean/LineProjectionCriterion.lean).
 
 The arithmetic input is [Cube.Structure](Pythagorean/CubeStructure.lean), motivated by [Frantzikinakis and Host, Theorem 8.1](https://arxiv.org/pdf/1403.0945). Lean derives the two linear estimates and the full [additive estimate](Pythagorean/DriftCriterion.lean) from it. The outstanding dynamical hypothesis is [Lines.ProjectionProblem](Pythagorean/LineProjectionCriterion.lean) at an ultrafilter refining the five successive limits. The theorem `Lines.partitionRegular_of_all_projections` chooses the refinement when the projection result is available for all of them.
 
@@ -24,5 +24,5 @@ The [workflow](../.github/workflows/lean.yml) runs all the specialized checks as
 
 ## Next argument
 
-[CrossFinish](Pythagorean/CrossFinish.lean) proves the two key conclusions of the operator square from the actual conditional laws. [CrossAlternative](Pythagorean/CrossAlternative.lean) proves the dichotomy for a line of the row and the active space of the column. [CrossEliminate](Pythagorean/CrossEliminate.lean) reduces single-law spanning to a statement about two independent samples. Next construct measurable lists for these laws, pass from single crossings to conditional samples at one state, and establish component membership and transport. The [crossing notes](crossing-route.md) describe the operator proof. See [work-log.md](work-log.md) to distinguish individual modules checked in a partial run from complete audits.
+The proof through §8 is described in [line-lists.md](line-lists.md). In §9 [CodeVary](Pythagorean/CodeVary.lean) establishes the component decisions and [CodeTag](Pythagorean/CodeTag.lean) provides a measurable comparison of the resulting types. Next show countability of realized types, agreement across positions, and transport invariance. Then prove the transition identities for matches of a fixed type. [The transport plan](transport-route.md) describes an approach to §11 using a reference fibre and stabilizers. See [work-log.md](work-log.md) to distinguish individual modules checked in a partial run from complete audits.
 
