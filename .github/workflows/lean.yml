@@ -33,29 +33,18 @@ jobs:
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: lean/.lake/build
-          key: lean-linux-v66-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json') }}
-          restore-keys: lean-linux-v65-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json') }}
+          key: lean-linux-v65-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json') }}
+          restore-keys: lean-linux-v64-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json') }}
       - name: Compile the core library
         if: steps.modules.outputs.cache-hit != 'true'
         working-directory: lean
-        run: lake build Pythagorean.MovingSubgroups Pythagorean.DegreeCompactness Pythagorean.Uniform Pythagorean.Statement Pythagorean.CyclicPrimeCriterion Pythagorean.DriftUniform Pythagorean.JointAperiodic Pythagorean.JointCongruence Pythagorean.DriftCriterion Pythagorean.JointRotation Pythagorean.JointVectorMean Pythagorean.JointConditional Pythagorean.JointWindow Pythagorean.JointNoiseLimit Pythagorean.TwistedEnergy Pythagorean.JointCriterion Pythagorean.SquareStability Pythagorean.LawPreservation Pythagorean.LawBoxes Pythagorean.SatingObject Pythagorean.SatingTower Pythagorean.BaseLists Pythagorean.SatingProjection Pythagorean.SatingCriterion Pythagorean.LineEscape Pythagorean.LineApproximation Pythagorean.ComponentFatou Pythagorean.ComponentErgodic Pythagorean.SatingKernel Pythagorean.CrossProduct Pythagorean.CrossIndependence Pythagorean.LineProjectionCriterion Pythagorean.CrossInstantiate Pythagorean.CrossDouble Pythagorean.CrossCommuting Pythagorean.CrossRestrict Pythagorean.CrossAround Pythagorean.CrossIntegrated Pythagorean.CrossDraw Pythagorean.CrossRay Pythagorean.CrossCompact Pythagorean.CrossCommon Pythagorean.CrossProduce Pythagorean.CrossPath Pythagorean.CrossBoundary Pythagorean.CrossAlternative Pythagorean.CodeJoining Pythagorean.CrossMembership Pythagorean.CodeStation Pythagorean.CodeOccurs Pythagorean.CodeSpan Pythagorean.CodeList Pythagorean.CodeTurn Pythagorean.CodeEquivariant Pythagorean.CountingBound Pythagorean.CountingRows Pythagorean.TransitionFormula Pythagorean.TransitionRigidity Pythagorean.TransitionRead Pythagorean.TransitionKernel Pythagorean.FrameMove Pythagorean.FrameSupport Pythagorean.FrameSelect Pythagorean.FrameReturns Pythagorean.FrameGroup Pythagorean.FrameCocycle Pythagorean.FramePaired Pythagorean.ExtractRetain Pythagorean.ExtractSample Pythagorean.ExtractCover Pythagorean.ExtractInside Pythagorean.ExtractFreeze Pythagorean.ExtractCenter Pythagorean.FejerInput Pythagorean.LoebCompact
+        run: lake build Pythagorean.MovingSubgroups Pythagorean.DegreeCompactness Pythagorean.Uniform Pythagorean.Statement Pythagorean.CyclicPrimeCriterion Pythagorean.DriftUniform Pythagorean.JointAperiodic Pythagorean.JointCongruence Pythagorean.DriftCriterion Pythagorean.JointRotation Pythagorean.JointVectorMean Pythagorean.JointConditional Pythagorean.JointWindow Pythagorean.JointNoiseLimit Pythagorean.TwistedEnergy Pythagorean.JointCriterion Pythagorean.SquareStability Pythagorean.LawPreservation Pythagorean.LawBoxes Pythagorean.SatingObject Pythagorean.SatingTower Pythagorean.BaseLists Pythagorean.SatingProjection Pythagorean.SatingCriterion Pythagorean.LineEscape Pythagorean.LineApproximation Pythagorean.ComponentFatou Pythagorean.ComponentErgodic Pythagorean.SatingKernel Pythagorean.CrossProduct Pythagorean.CrossIndependence Pythagorean.LineProjectionCriterion Pythagorean.CrossInstantiate Pythagorean.CrossDouble Pythagorean.CrossCommuting Pythagorean.CrossRestrict Pythagorean.CrossAround Pythagorean.CrossIntegrated Pythagorean.CrossDraw Pythagorean.CrossRay Pythagorean.CrossCompact Pythagorean.CrossCommon Pythagorean.CrossProduce Pythagorean.CrossPath Pythagorean.CrossBoundary Pythagorean.CrossAlternative Pythagorean.CodeJoining Pythagorean.CrossMembership Pythagorean.CodeStation Pythagorean.CodeOccurs Pythagorean.CodeSpan Pythagorean.CodeList Pythagorean.CodeTurn Pythagorean.CodeEquivariant Pythagorean.CountingBound Pythagorean.CountingRows Pythagorean.TransitionFormula Pythagorean.TransitionRigidity Pythagorean.TransitionRead Pythagorean.TransitionKernel Pythagorean.FrameMove Pythagorean.FrameSupport Pythagorean.FrameSelect Pythagorean.FrameReturns Pythagorean.FrameGroup Pythagorean.FrameCocycle Pythagorean.FramePaired Pythagorean.ExtractRetain Pythagorean.ExtractSample Pythagorean.ExtractCover Pythagorean.ExtractInside Pythagorean.ExtractFreeze Pythagorean.ExtractCenter
       - name: Cache the core library
         if: steps.modules.outputs.cache-hit != 'true'
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: lean/.lake/build
           key: ${{ steps.modules.outputs.cache-primary-key }}
-      - name: Read the fixed-prime library sources
-        if: startsWith(github.event.head_commit.message, 'Inspect imports')
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          repository: Vulkin-prog/affine-elliott-lean
-          ref: 0ab1014590b54c25ad1ccee5bb29ad43281ac785
-          path: analytic-source
-          persist-credentials: false
-      - name: List dependencies and resources without compiling external code
-        if: startsWith(github.event.head_commit.message, 'Inspect imports')
-        run: python3 -I lean/imports.py analytic-source
       - name: Build the Lean library
         id: library
         working-directory: lean

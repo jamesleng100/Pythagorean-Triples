@@ -22,6 +22,10 @@ lake env lean CheckFaces.lean
 
 The [workflow](../.github/workflows/lean.yml) runs all the specialized checks as well. After a failed build, `lake env python3 diagnose.py` collects secondary diagnostics from the unfinished files. Always verify corrections with a full build and dependency audit.
 
+## Paused work
+
+The [drafts](drafts/) have been removed from the library imports. The AffineElliott sources were inventoried without starting the external build. No toolchain migration has been made.
+
 ## Next argument
 
 Use [the shift argument](shift-route.md) to derive `Cube.Structure` from the interval detection result in `AffineElliott.FixedPrimeInverse`. This requires a bridge for cyclic norms and a verified common toolchain. Keep [the higher-order Fourier outline](fejer-route.md) as a separate possible approach. See [work-log.md](work-log.md) to distinguish individual modules checked in a partial run from complete audits.

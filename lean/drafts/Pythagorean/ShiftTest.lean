@@ -48,7 +48,10 @@ theorem rule_phase (χ : D →* Circle) {p : ℕ} (hp : p.Prime) : Rule (raw χ)
   ⟨phaseAt χ p,(Circle.norm_coe _).le,fun n _ _ => multiplication χ hp.pos n⟩
 
 theorem raw_bound (χ : D →* Circle) (n : ℕ) : ‖raw χ n‖ ≤ 1 := by
-  by_cases hn : 0 < n <;> simp [raw,hn,phaseAt]
+  by_cases hn : 0 < n
+  · rw [raw,if_pos hn]
+    exact (Circle.norm_coe _).le
+  simp [raw,hn]
 
 end Shift
 end Pythagorean.Cube

@@ -2,11 +2,13 @@
 
 [The last complete reduction](Pythagorean/CyclicOnly.lean) requires a kernel with a common change of variables and a uniform remainder estimate. This note describes how to supply it. For what has been checked see the [work log](work-log.md).
 
+**Paused.** The [drafts](drafts/) are excluded from the verified library. The external dependency was inventoried only.
+
 ## External result to connect
 
 The target source is [AffineElliott.FH.finite](https://github.com/Vulkin-prog/affine-elliott-lean/blob/0ab1014590b54c25ad1ccee5bb29ad43281ac785/AffineElliott/FixedPrimeInverse.lean), part of the formalization of [Brice Pouly's paper](https://doi.org/10.5281/zenodo.25210647). Its proof uses [Vojdanovski's formalization](https://github.com/Vlado-V/ordinary-chowla) and the [OpenAI progressions library](https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/Combinatorics/Progressions) via their port in that project. Use the two modules FixedPrimeInverse and [CyclicCut](https://github.com/Vulkin-prog/affine-elliott-lean/blob/0ab1014590b54c25ad1ccee5bb29ad43281ac785/AffineElliott/CyclicCut.lean). The upper bound in the latter compares the cyclic and interval norms if twice the length is strictly smaller than the ambient modulus.
 
-Take the progression of primes to be all primes by setting the modulus to one and the lower cutoff to zero. The required identity at $p$ tests $f(pn)=w_p f(n)$ for $p\nmid n$. Contrapositively, for a fixed order and accuracy the interval norm is small if every residue sum on every subinterval is small up to the bounded modulus provided by the theorem. To obtain [Shift.Test](Pythagorean/ShiftTest.lean) split $[1,N]$ into three consecutive blocks of almost equal size. Apply the upper bound to each translated block and the cyclic triangle inequality. A common larger integer can absorb the change from the block length to $N$ in the quietness threshold.
+Take the progression of primes to be all primes by setting the modulus to one and the lower cutoff to zero. The required identity at $p$ tests $f(pn)=w_p f(n)$ for $p\nmid n$. Contrapositively, for a fixed order and accuracy the interval norm is small if every residue sum on every subinterval is small up to the bounded modulus provided by the theorem. To obtain [Shift.Test](drafts/Pythagorean/ShiftTest.lean) split $[1,N]$ into three consecutive blocks of almost equal size. Apply the upper bound to each translated block and the cyclic triangle inequality. A common larger integer can absorb the change from the block length to $N$ in the quietness threshold.
 
 ## Producing a remainder with the exact prime tests
 
