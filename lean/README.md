@@ -2,11 +2,11 @@
 
 **In progress.** The goal is [`Pythagorean.PartitionRegular`](Pythagorean/Basic.lean). The arbitrary-colour theorem has no unconditional proof in this directory yet. The associated manuscript is the [simplified finite-colour draft](../partition-simple.tex).
 
-The [complete build and dependency audit at 9e48ec4f](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53069530866) checked 4,939 theorem declarations, including generated lemmas. The most advanced combined implication at this checkpoint is [partitionRegular_of_cyclic_structure](Pythagorean/CubeCriterion.lean). Its hypotheses are printed by [CheckFaces.lean](CheckFaces.lean).
+The [complete build and dependency audit at 2894eb7c](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53070967047) checked 5,091 theorem declarations, including generated lemmas. The most advanced combined implication at this checkpoint is [partitionRegular_of_prime_profiles](Pythagorean/CyclicPrimeCriterion.lean). Its hypotheses are printed by [CheckFaces.lean](CheckFaces.lean).
 
 ## Current work
 
-The [cyclic estimates](cyclic-route.md) include a comparison, conditional on cyclic structure, that is uniform over varying character tests on each fixed lattice residue class. The next target is the characteristic-zero part of §15. See [the restart note](restart.md) for the checked milestones and [the latest workflow](https://github.com/jamesleng100/Pythagorean-Triples/actions/workflows/lean.yml?query=branch%3Alean-formalization) for any changes since that checkpoint.
+The [cyclic estimates](cyclic-route.md) now give the [characteristic-zero Fourier profile](Pythagorean/LocalRational.lean) under the cyclic structure hypothesis. The [prime-characteristic argument](prime-route.md) is in progress. See [the restart note](restart.md) for the checked milestones and [the latest workflow](https://github.com/jamesleng100/Pythagorean-Triples/actions/workflows/lean.yml?query=branch%3Alean-formalization) for any changes since that checkpoint.
 
 ## How to read the project
 
@@ -204,3 +204,4 @@ lake env lean Check.lean
 To check the square-factor reduction alone, run `lake build Pythagorean.Inverse` followed by `lake env lean CheckSquare.lean` from the Lean directory. To see the representation inputs and their dependency checks, run `lake build Pythagorean.LabelExtension Pythagorean.Stabilizer` and `lake env lean CheckModes.lean`.
 
 [Check.lean](Check.lean) checks the dependencies of the project theorems and prints selected axiom lists. The permitted foundations are `propext`, `Classical.choice` and `Quot.sound`. GitHub runs the checks on the [formalization branch](https://github.com/jamesleng100/Pythagorean-Triples/actions/workflows/lean.yml?query=branch%3Alean-formalization). See the [work log](work-log.md) for checked milestones.
+

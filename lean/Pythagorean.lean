@@ -785,3 +785,11 @@ import Pythagorean.LocalExperiment
 import Pythagorean.LocalAssemble
 import Pythagorean.LocalRational
 import Pythagorean.CyclicPrimeCriterion
+import Pythagorean.PrimeWave
+import Pythagorean.PrimeWaveEnergy
+import Pythagorean.PrimeWavePad
+import Pythagorean.PrimeWaveBound
+import Pythagorean.PrimeWavePlane
+import Pythagorean.ProfilePredict
+import Pythagorean.ProfileCancel
+import Pythagorean.ProfileVanish
