@@ -1043,3 +1043,6 @@ import Pythagorean.FibreFields
 import Pythagorean.FibreCondition
 import Pythagorean.FibreLaw
 import Pythagorean.CrossFibre
+import Pythagorean.CrossReverse
+import Pythagorean.CrossBayes
+import Pythagorean.CrossSquare

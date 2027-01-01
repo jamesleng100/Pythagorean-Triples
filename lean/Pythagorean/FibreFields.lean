@@ -18,7 +18,7 @@ variable {X Y Z : Type} [MeasurableSpace X] {μ : Measure X}
 
 def almost (μ : Measure X) (W : X → MeasurableSpace Y) : MeasurableSpace Y where
   MeasurableSet' A := ∀ᵐ x ∂μ, MeasurableSet[W x] A
-  measurableSet_empty := Eventually.of_forall fun _ => .empty
+  measurableSet_empty := Eventually.of_forall fun x => @MeasurableSet.empty Y (W x)
   measurableSet_compl _ h := h.mono fun _ hx => hx.compl
   measurableSet_iUnion _ h := (ae_all_iff.mpr h).mono fun _ hx => MeasurableSet.iUnion hx
 

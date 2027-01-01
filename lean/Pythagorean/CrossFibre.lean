@@ -62,7 +62,7 @@ theorem two_columns_and_row (hs : Cube.Structure) (hsat : A.Sated P)
   have hw : h.system.Q P ⊔ (rowField A j ⊔ two h.system k l) ≤ h.plus j k l := by
     refine sup_le ((base_le _ _ _).trans le_sup_left) ?_
     exact sup_le (hr.trans le_sup_left) le_sup_right
-  exact fibre_law (h.system.Q_le P) (A.Q_le P)
+  exact fibre_law (W := rowField A j ⊔ two h.system k l) (h.system.Q_le P) (A.Q_le P)
     (sup_le ((h.project j).joining P).measurable.comap_le (two_le h.system P k l))
     (two_le A P k l) (f.joining P) (f.enlarged P)
     ((h.row_cells i k l).mono le_sup_right le_rfl) (hsat.law f none)

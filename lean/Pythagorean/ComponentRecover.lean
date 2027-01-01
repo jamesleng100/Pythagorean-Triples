@@ -40,7 +40,7 @@ theorem recover (hs : K ∘ₘ μ = μ) (he : ∀ᵐ x ∂μ, ∀ᵐ y ∂K x, K
 
 theorem same_fibres (hv : V ≤ m) (hu : U ≤ m) (hle : V ≤ U) :
     ∀ᵐ x ∂μ, ∀ᵐ y ∂conditional μ hv x,
-      conditional (conditional μ hv x) (fixed_le (K := conditional μ hu)) y =
+      conditional (conditional μ hv x) (fixed_le (μ := conditional μ hv x) (K := conditional μ hu)) y =
         conditional μ hu y := by
   filter_upwards [tower (μ := μ) hv hu hle,passes hv (same_kernel (μ := μ) hu)] with x hx hh
   exact recover hx hh

@@ -55,7 +55,7 @@ theorem good_components (hs : Cube.Structure) (hp : (P : Filter Five) ≤ five) 
     · exact Eventually.of_forall fun _ hh => (hh h).elim
     have hz := (A.lim P).coordinate_enlarged hp hs A.closed h
     exact (refine_component T (A.Q_le P) hle A.closed.1 (i.marginal _)
-      (slot_meas A P i) (j.marginal _).measurable hz).mono fun _ hh _ => hh
+      (slot_meas A P i) (j.marginal (A.triple P)).measurable hz).mono fun _ hh _ => hh
   have hm (i : Position) : ∀ᵐ x ∂(A.triple P).law,
       MeasurePreserving i.view (column A P x) A.μ →
         Measurable[parameter A P x,A.U] i.view := by
@@ -74,7 +74,7 @@ theorem good_components (hs : Cube.Structure) (hp : (P : Filter Five) ≤ five) 
 
 variable {A} {x : Three A.X} (h : Good A P x)
 
-def Good.system : System where
+abbrev Good.system : System where
   X := Three A.X
   U := parameter A P x
   μ := column A P x
@@ -82,7 +82,7 @@ def Good.system : System where
   ergodic := h.erg
   closed := h.closed
 
-def Good.project (i : Position) : Factor A h.system where
+abbrev Good.project (i : Position) : Factor A h.system where
   π := i.view
   mp := h.marginal i
   eqv := i.equivariant (A.lim P)

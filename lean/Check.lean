@@ -2917,3 +2917,10 @@ run_cmd do
 #print axioms Pythagorean.Components.fibre_law
 #print axioms Pythagorean.Components.Good.two_columns
 #print axioms Pythagorean.Components.Good.two_columns_and_row
+#print axioms Pythagorean.Components.reverse_test
+#print axioms Pythagorean.Components.reverse_with
+#print axioms Pythagorean.Components.independent_law
+#print axioms Pythagorean.Components.posterior_pair
+#print axioms Pythagorean.Components.cell_comap
+#print axioms Pythagorean.Components.across
+#print axioms Pythagorean.Components.Crossing.given_row
