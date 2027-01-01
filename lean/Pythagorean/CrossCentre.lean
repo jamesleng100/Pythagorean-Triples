@@ -23,7 +23,6 @@ abbrev common (X : Type) [MeasurableSpace X] (i k : Position) :=
 theorem common_row (i k : Position) :
     common X i k = (axis X k).comap (row i) := by
   rw [axis,comap_comp,← entry_row]
-  rfl
 
 theorem common_col (i k : Position) :
     common X i k = (axis X i).comap k.view := by

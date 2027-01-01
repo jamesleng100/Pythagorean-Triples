@@ -47,7 +47,7 @@ theorem finite_slice (i : I) {z : ℂ} (hz : z ≠ 0) {u : A}
     refine iSup_le fun χ w hw => ?_
     apply LinearMap.mem_ker.mpr
     refine hv (w : A) fun j => ⟨χ j,?_⟩
-    have he : S j w = χ j • w := mem_eigenspace_iff.mp ((Submodule.mem_iInf.mp hw) j)
+    have he : S j w = χ j • w := mem_eigenspace_iff.mp ((Submodule.mem_iInf (fun j => eigenspace (S j) (χ j))).mp hw j)
     exact congrArg Subtype.val he
   exact LinearMap.mem_ker.mp (htop (show (⟨u,hu⟩ : W) ∈ (⊤ : Submodule ℂ W) from trivial))
 
@@ -56,7 +56,7 @@ theorem joint_total (h0 : ∀ w, (∀ i, T i w = 0) → w = 0) : v = 0 := by
   intro i
   have h : T i v ∈ (⨆ z, eigenspace (T i).toLinearMap z)ᗮ := by
     rw [← Submodule.iInf_orthogonal]
-    refine Submodule.mem_iInf.mpr fun z => (Submodule.mem_orthogonal' _ _).mpr fun u hu => ?_
+    refine (Submodule.mem_iInf _).mpr fun z => (Submodule.mem_orthogonal' _ _).mpr fun u hu => ?_
     have he : T i u = z • u := mem_eigenspace_iff.mp hu
     change ⟪T i v,u⟫_ℂ = 0
     rw [show ⟪T i v,u⟫_ℂ = ⟪v,T i u⟫_ℂ from hs i v u,he,inner_smul_right]

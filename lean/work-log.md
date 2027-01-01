@@ -268,3 +268,6 @@ This log separates accepted theorems from attempts and unresolved steps.
 
 - **06:22–06:27 UTC.** [Verified the first two posteriors and the commutation identities](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53100081086). In [CrossDouble](Pythagorean/CrossDouble.lean), given the parameter of a row, both full columns have the product of their laws given the corresponding base states. [CrossCommuting](Pythagorean/CrossCommuting.lean) establishes commutation in one direction assuming the two couplings, constancy of squares and injectivity. The remaining diagnostics concern a submodule carrier and ambient measurable spaces. Drafted the [couplings](Pythagorean/CrossDraw.lean) and [simultaneous spectral argument](Pythagorean/CrossSpectrum.lean).
 
+
+- **06:27–06:33 UTC.** [Lean verified](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53100603336) the product law of any three surrounding cells, [active projection commutation and intertwining](Pythagorean/CrossMaps.lean), [constancy and injectivity of the positive squares](Pythagorean/CrossFixed.lean), and the [second coupling](Pythagorean/CrossShared.lean). Corrected explicit family arguments for intersections of submodules and made the compressed adjoints explicit. Drafted the reduction from commuting compact averages to measurable phases using scalar coefficients.
+

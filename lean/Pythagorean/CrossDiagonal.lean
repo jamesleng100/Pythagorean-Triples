@@ -60,14 +60,20 @@ variable [SecondCountableTopology A] [SecondCountableTopology B]
 include p h
 
 theorem fixed_reverse_row : FixedSquare μ (rev (edge μ κ ρ F K N)) := by
-  simp only [edge,rev,compress_adjoint]
+  have he : rev (edge μ κ ρ F K N) =
+      fun i => compress (overlap μ κ F K) (overlap μ ρ (rev F) N) ((F i)†) :=
+    funext fun i => compress_adjoint (F i)
+  rw [he]
   exact compress_fixed (F := rev F) (G := rev G)
     (show overlap μ ρ (rev F) N ≤ active μ (rev F) from inf_le_left)
     (show overlap μ ρ (rev F) N ≤ active ρ N from inf_le_right)
     ((reduce_row p h).mono fun _ ht => ht.adjoint) p.dxy.front (h.mono fun _ ht => ht.reverse)
 
 theorem fixed_reverse_column : FixedSquare κ (rev (columnEdge κ μ ν K F G)) := by
-  simp only [columnEdge,rev,compress_adjoint]
+  have he : rev (columnEdge κ μ ν K F G) =
+      fun i => compress (overlap μ κ F K) (overlap ν κ G (rev K)) ((K i)†) :=
+    funext fun i => compress_adjoint (K i)
+  rw [he]
   exact compress_fixed (F := rev K) (G := rev N)
     (show overlap ν κ G (rev K) ≤ active κ (rev K) from inf_le_right)
     (show overlap ν κ G (rev K) ≤ active ν G from inf_le_left)

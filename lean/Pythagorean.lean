@@ -1068,3 +1068,8 @@ import Pythagorean.CrossDraw
 import Pythagorean.CrossOverlap
 import Pythagorean.CrossDiagonal
 import Pythagorean.CrossSpectrum
+import Pythagorean.CrossHermitian
+import Pythagorean.CrossAverages
+import Pythagorean.CrossIntegrated
+import Pythagorean.CrossPoint
+import Pythagorean.CrossRay

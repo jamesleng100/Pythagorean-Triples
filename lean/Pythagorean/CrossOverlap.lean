@@ -27,7 +27,7 @@ def overlap (μ κ : Measure X) (F : X → B →L[ℂ] A) (K : X → E →L[ℂ]
 instance overlapComplete : CompleteSpace (overlap μ κ F K) :=
   ((silent μ F).isClosed_orthogonal.inter (silent κ K).isClosed_orthogonal).completeSpace_coe
 
-theorem overlap_swap : overlap μ κ F K = overlap κ μ K F := inf_comm
+theorem overlap_swap : overlap μ κ F K = overlap κ μ K F := inf_comm _ _
 
 abbrev edge (μ κ ρ : Measure X) (F : X → B →L[ℂ] A)
     (K : X → E →L[ℂ] A) (N : X → H →L[ℂ] B) :=
