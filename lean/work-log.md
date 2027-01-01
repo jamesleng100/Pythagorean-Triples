@@ -249,3 +249,6 @@ This log separates accepted theorems from attempts and unresolved steps.
 
 - **02:53–02:58 UTC.** [The scale selection and pair count compiled](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53078650966). Fixed a variable name in the selection of seven coordinates and restricted unfolding in the comparison of two widths. Added the implication from the normalized annulus to the full additive estimate. Began the frequency argument on a quotient by phases with sparse prime errors.
 
+
+- **02:59–03:02 UTC.** [Lean accepted the selection of seven heavy inputs](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53079131246), including the repeated averaging that fixes each input to a short interval. Replaced a failed rewrite in the width comparison by the explicit three differences. Drafted a compatible frequency map and the interval geometry of the single-scale estimate.
+
