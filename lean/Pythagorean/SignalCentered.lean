@@ -39,7 +39,7 @@ theorem unit_common (d : PrimeScale.Data ι Circle) : CommonMean (unit d) 1 := b
   intro t
   have he := (Complex.continuous_ofReal.tendsto _).comp
     (PrimeScale.one_limit.comp (d.large t))
-  simpa only [Function.comp_def,unit,average,phaseAt,MonoidHom.one_apply,Circle.coe_one,
+  simpa only [Function.comp_def,PrimeScale.Data.length,unit,average,phaseAt,MonoidHom.one_apply,Circle.coe_one,
     PrimeScale.mean,Complex.ofReal_div,Complex.ofReal_sum,Complex.ofReal_one] using he
 
 def centeredClass (χ : D →* Circle) (c : ℂ) (Q a n : ℕ) :=
@@ -56,7 +56,7 @@ theorem Flat.residue_zero (h : Flat d c) (Q : ℕ) (a : Fin Q) (t : ℝ) :
   rw [← mul_div_assoc,mul_one,sub_self] at hh
   refine hh.congr' (Eventually.of_forall fun i => ?_)
   simp only [classSum,average,centeredClass,sum_sub_distrib,← mul_sum,sub_div,
-    mul_div_assoc,unit]
+    mul_div_assoc,PrimeScale.Data.length,unit]
 
 theorem Flat.prefix (h : Flat d c) (Q : ℕ) (a : Fin Q) {ε : ℝ} (he : 0 < ε) :
     ∀ᶠ i in (d.P : Filter ι), ∀ m ≤ ⌊d.N i⌋₊,
