@@ -17,7 +17,7 @@ variable {M : ℕ} [NeZero M] {ε : ℝ}
 theorem moving_large (H : ℕ) {f : ZMod M → ℂ} (hf : ∀ x, ‖f x‖ ≤ 1)
     (he : 0 < ε) (he' : ε ≤ 1) (hm : 8/ε ≤ (M:ℝ)) (hh : ε ≤ ‖moving H f 0‖) :
     ε/8 * (ε/2)^2 ≤ avg (fun x => ‖moving H f x‖^2) := by
-  have hp : 0 < (M:ℝ) := by positivity
+  have hp : 0 < (M:ℝ) := Nat.cast_pos.mpr (NeZero.pos M)
   let J := ⌊ε*M/4⌋₊
   have hu : (J:ℝ) ≤ ε*M/4 := Nat.floor_le (by positivity)
   have hl : ε/8*M ≤ (J:ℝ) := by

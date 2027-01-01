@@ -38,7 +38,8 @@ theorem Separated.energy (h : Separated S N g) (hN : ∀ i, N i ≤ S.M i)
     · simp only [off,if_true]
       exact tendsto_const_nhds
     refine (ha q p (hs _ hq) (hs _ hp) hl).congr' (Eventually.of_forall fun i => ?_)
-    rw [off,if_neg hl.ne',A,A,gram_symm,RCLike.norm_conj]
+    simp only [off,if_neg hl.ne',A]
+    rw [gram_symm,RCLike.norm_conj]
   have ht := tendsto_finsetSum s (fun p hp => tendsto_finsetSum s (ho p hp))
   simp only [sum_const_zero] at ht
   filter_upwards [ht.eventually (gt_mem_nhds zero_lt_one)] with i hi
@@ -51,8 +52,8 @@ theorem Separated.energy (h : Separated S N g) (hN : ∀ i, N i ≤ S.M i)
   refine sum_le_sum fun q hq => ?_
   by_cases heq : p = q
   · subst q
-    rw [if_pos rfl,off,if_pos rfl,add_zero]
+    simp only [off,if_true,add_zero]
     exact gram_diagonal (S.prime i).pos (hN i) (hs _ hp).pos (hf i) (hg i)
-  rw [if_neg heq,off,if_neg heq,zero_add]
+  simp only [off,if_neg heq,zero_add,A,le_refl]
 
 end Pythagorean.Cube.FH

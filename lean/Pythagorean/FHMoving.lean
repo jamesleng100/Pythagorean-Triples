@@ -85,6 +85,7 @@ theorem moving_variance (h : H ≤ M) (f : ZMod M → ℂ) :
     (avg fun x => ‖moving H f x‖^2)^2 ≤ moment 1 f := by
   let w := cut H M (fun _ => 1)
   have he (x : ZMod M) : moving H f x = cmean (fun t => w t * f (x+t)) := by
+    change moving H f x = cmean (w * (fun t => f (x+t)))
     simpa only [one_mul,moving,part,w,Pi.mul_apply] using
       (cut_sum h (fun _ => 1) (fun t => f (x+t))).symm
   simp_rw [he]

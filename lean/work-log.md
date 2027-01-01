@@ -359,3 +359,6 @@ This log separates accepted theorems from attempts and unresolved steps.
 - **10:31–10:36 UTC.** [Lean checked](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53126074672) Fourier inversion at zero, Parseval, the fourth moment and the U² inverse step, as well as the prefix convention, including the full cycle. The next check covers the prime sample, the Gram matrix, the interval estimate and the higher-character argument. Corrected a dependent cast and the order of the words in the subtraction lemma.
 
 
+- **10:36–10:41 UTC.** [Lean checked](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53126573878) the full polynomiality and separation proofs, including the induction on a translated cube. The divisor, coprime exception and finite Gram bounds also compiled. Fixed local definitions in the off-diagonal sum, a reserved word and some namespace clashes. Drafted exact Fejér multipliers and the induction on Gowers norms.
+
+

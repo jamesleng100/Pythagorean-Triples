@@ -20,7 +20,7 @@ def length (a : ZMod M) := min a.val (-a).val
 theorem length_neg (a : ZMod M) : length (-a) = length a := by
   rw [length,length,neg_neg,min_comm]
 
-theorem length_mul (k : ℕ) (a : ZMod M) : length (k*a) ≤ k * length a := by
+theorem length_mul (k : ℕ) (a : ZMod M) : length ((k:ZMod M)*a) ≤ k * length a := by
   have hk : (k:ZMod M).val ≤ k := by rw [ZMod.val_natCast]; exact Nat.mod_le _ _
   have he (b : ZMod M) : ((k:ZMod M)*b).val ≤ k*b.val :=
     (ZMod.val_mul_le _ _).trans (Nat.mul_le_mul_right _ hk)

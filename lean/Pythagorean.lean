@@ -1295,3 +1295,11 @@ import Pythagorean.FHInterval
 import Pythagorean.FHCharacter
 import Pythagorean.FHChord
 import Pythagorean.FHGeometric
+import Pythagorean.FHMajor
+import Pythagorean.FHFejer
+import Pythagorean.FHMultiplier
+import Pythagorean.FHConvolution
+import Pythagorean.FHFiltered
+import Pythagorean.FHSlope
+import Pythagorean.FHWindow
+import Pythagorean.FHNull
