@@ -1239,3 +1239,10 @@ import Pythagorean.FrameTransport
 import Pythagorean.FrameInclude
 import Pythagorean.FrameRegion
 import Pythagorean.FramePaired
+import Pythagorean.ExtractPiece
+import Pythagorean.ExtractSelect
+import Pythagorean.ExtractOrthogonal
+import Pythagorean.ExtractRetain
+import Pythagorean.ExtractInside
+import Pythagorean.ExtractSample
+import Pythagorean.ExtractFibre

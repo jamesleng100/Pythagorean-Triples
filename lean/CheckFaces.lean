@@ -101,3 +101,9 @@ import Pythagorean
 #check Pythagorean.Codes.Kind.component_identity
 #check Pythagorean.Codes.Kind.exact_transition
 
+
+#check Pythagorean.Codes.Kind.global_charts
+#check Pythagorean.Codes.Kind.anchored
+#check Pythagorean.Codes.Kind.Book.Based.paired
+#check Pythagorean.Codes.Kind.Book.transport
+

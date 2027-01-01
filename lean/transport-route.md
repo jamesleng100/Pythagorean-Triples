@@ -1,6 +1,6 @@
 # Transport using finitely many return times
 
-This note gives a proposed route through §11 of the [simplified manuscript](../partition-simple.tex). It supersedes the [earlier approach via closures of isometry groups](transport-closure.md). The [transition argument](label-transitions.md) supplies the input. See [restart.md](restart.md) for the last complete Lean audit.
+This note describes the Lean proof through §11 of the [simplified manuscript](../partition-simple.tex). It supersedes the [earlier approach via closures of isometry groups](transport-closure.md). The [transition argument](label-transitions.md) supplies the input. The checked conclusions are [anchored](Pythagorean/FrameBase.lean) and [paired](Pythagorean/FramePaired.lean). See [restart.md](restart.md) for the last complete Lean audit.
 
 ## The input and a common source
 

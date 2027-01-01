@@ -2,11 +2,11 @@
 
 **In progress.** The goal is [`Pythagorean.PartitionRegular`](Pythagorean/Basic.lean). The arbitrary-colour theorem has no unconditional proof in this directory yet. The associated manuscript is the [simplified finite-colour draft](../partition-simple.tex).
 
-The [complete build and dependency audit at 263d8e0a](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53114545016) checked 7,883 theorem declarations, including generated lemmas. The most advanced combined implication at this checkpoint is [Lines.partitionRegular_of_projections](Pythagorean/LineProjectionCriterion.lean). Its hypotheses are printed by [CheckFaces.lean](CheckFaces.lean).
+The [complete build and dependency audit at 4610a5cd](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53118315099) checked 8,194 theorem declarations, including generated lemmas. The most advanced combined implication at this checkpoint is [Lines.partitionRegular_of_projections](Pythagorean/LineProjectionCriterion.lean). Its hypotheses are printed by [CheckFaces.lean](CheckFaces.lean).
 
 ## Current work
 
-The [combined theorem](Pythagorean/LineProjectionCriterion.lean) assumes [cyclic structure](Pythagorean/CubeStructure.lean) and a projection problem for two transported lines on a sated system. Under cyclic structure Lean verifies [relative mixing](square-route.md), [sating](sating-route.md), [the crossing square](crossing-route.md) and [the measurable line lists](line-lists.md). The [type and transition argument](label-transitions.md) now gives [the component identity](Pythagorean/TransitionIdentity.lean) and [the Hilbert vectors for each type](Pythagorean/TransitionGeometry.lean). The outstanding dynamical work is to put two required families of labels in a single group with transport and extract the two nonzero projections. See [the restart note](restart.md) for the checked milestones and [the latest workflow](https://github.com/jamesleng100/Pythagorean-Triples/actions/workflows/lean.yml?query=branch%3Alean-formalization) for any changes since that checkpoint.
+The [combined theorem](Pythagorean/LineProjectionCriterion.lean) assumes [cyclic structure](Pythagorean/CubeStructure.lean) and a projection problem for two transported lines on a sated system. Under cyclic structure Lean verifies [relative mixing](square-route.md), [sating](sating-route.md), [the crossing square](crossing-route.md), [measurable line lists](line-lists.md) and [the type and transition argument](label-transitions.md). The [finite return argument](transport-route.md) now gives [a single transport for any two members of a countable cover](Pythagorean/FramePaired.lean). The remaining dynamical step is [selecting the two labels on the joining](projection-route.md). See [the restart note](restart.md) for the checked milestones and [the latest workflow](https://github.com/jamesleng100/Pythagorean-Triples/actions/workflows/lean.yml?query=branch%3Alean-formalization) for any changes since that checkpoint.
 
 ## How to read the project
 
@@ -234,6 +234,7 @@ lake env lean Check.lean
 To check the square-factor reduction alone, run `lake build Pythagorean.Inverse` followed by `lake env lean CheckSquare.lean` from the Lean directory. To see the representation inputs and their dependency checks, run `lake build Pythagorean.LabelExtension Pythagorean.Stabilizer` and `lake env lean CheckModes.lean`.
 
 [Check.lean](Check.lean) checks the dependencies of the project theorems and prints selected axiom lists. The permitted foundations are `propext`, `Classical.choice` and `Quot.sound`. GitHub runs the checks on the [formalization branch](https://github.com/jamesleng100/Pythagorean-Triples/actions/workflows/lean.yml?query=branch%3Alean-formalization). See the [work log](work-log.md) for checked milestones.
+
 
 
 

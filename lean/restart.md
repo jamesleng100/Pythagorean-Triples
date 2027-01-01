@@ -4,7 +4,7 @@ The target is [Partition regularity of Pythagorean triples via a weighted invers
 
 ## Last complete checkpoint
 
-[263d8e0a](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53114545016) compiled and passed the dependency audit on 1 January 2027. The audit covered 7,883 imported theorem declarations, including generated lemmas. The checked combined implication is [Lines.partitionRegular_of_projections](Pythagorean/LineProjectionCriterion.lean).
+[4610a5cd](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53118315099) compiled and passed the dependency audit on 1 January 2027. The audit covered 8,194 imported theorem declarations, including generated lemmas. The checked combined implication is [Lines.partitionRegular_of_projections](Pythagorean/LineProjectionCriterion.lean).
 
 The arithmetic input is [Cube.Structure](Pythagorean/CubeStructure.lean), motivated by [Frantzikinakis and Host, Theorem 8.1](https://arxiv.org/pdf/1403.0945). Lean derives the two linear estimates and the full [additive estimate](Pythagorean/DriftCriterion.lean) from it. The outstanding dynamical hypothesis is [Lines.ProjectionProblem](Pythagorean/LineProjectionCriterion.lean) at an ultrafilter refining the five successive limits. The theorem `Lines.partitionRegular_of_all_projections` chooses the refinement when the projection result is available for all of them.
 
@@ -24,5 +24,5 @@ The [workflow](../.github/workflows/lean.yml) runs all the specialized checks as
 
 ## Next argument
 
-The proof through §8 is described in [line-lists.md](line-lists.md). The [transition notes](label-transitions.md) cover §9 and the representing vectors at the start of §11. The next steps are time equivariance of the vectors, discreteness away from zero, and the geometry of frames in [the transport plan](transport-route.md). Then extract the two projections from the spanning theorem and complete the remaining dynamical implication. See [work-log.md](work-log.md) to distinguish individual modules checked in a partial run from complete audits.
+Use [the projection plan](projection-route.md) with `Codes.Kind.anchored` and `Codes.Kind.Book.Based.paired`. The latter supplies exactly the [transport](Pythagorean/LinePairCriterion.lean) of a pair, using a [finite return argument](transport-route.md). The goal is `Lines.PairProblem P`, since the centre and the signal tests can use separate base multipliers. This will leave cyclic structure as the separate input. See [work-log.md](work-log.md) to distinguish individual modules checked in a partial run from complete audits.
 
