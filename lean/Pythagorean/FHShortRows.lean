@@ -41,9 +41,11 @@ theorem probe_sum (hD : 0 < D) (hl : B ≤ D) (hu : D < K)
   apply row_sum hD hf _ he ht
   · intro i hi j hj hij
     by_cases h : R i = 0
-    · simp [inner,column,h,part] <;> positivity
+    · simp [inner,column,h,part]
+      positivity
     by_cases h' : R j = 0
-    · simp [inner,column,h',part] <;> positivity
+    · simp [inner,column,h',part]
+      positivity
     simp only [inner,part,column,if_neg h,if_neg h']
     exact hc D hD hl hu i hi j hj hij _ _ (eligible_approx (hr i) hu h)
       (eligible_approx (hr j) hu h')

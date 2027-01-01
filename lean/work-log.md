@@ -395,3 +395,6 @@ This log separates accepted theorems from attempts and unresolved steps.
 - **11:42–11:47 UTC.** [Lean checked](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53133572424) the uniform lower bound 1/18, decay of the covariance, mean-square approximation by finite samples and the common bounds for the short prefix lengths. Corrected the divisor swap and finite Gram bound. Drafted the transfer of periodic tests under sampling and summation by parts. The moving Fourier estimate from the all-length theorem will also give the required cancellation for these tests.
 
 
+- **11:47–11:54 UTC.** [Lean checked](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53134110006) the reordering of a sampled sum, the maximizing cofactor bound, the finite Gram estimate, and the complete [common-interval comparison](Pythagorean/FHCommonRows.lean). It also checked the elementary residue shift. Fixed the moving Fourier expansion and a summation by parts rewrite. Drafted the normalized increment, the construction of the finite family and the argument choosing a pair before the lengths by integrating over the family.
+
+

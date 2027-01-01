@@ -77,11 +77,12 @@ theorem partial_summation (D : ℕ) (hq : 0 < q) (v u : ℕ → ℂ) :
     rw [show F (D+i) = remSum D q v (D+i) * u (D+i) from rfl,rem_zero _ _ (by omega),zero_mul]
   rw [hz,add_zero] at h
   simp only [F,add_comm q] at h
-  simp only [mul_sub,sum_sub_distrib,← add_sub_assoc,h,← sum_sub_distrib]
+  simp only [mul_sub]
+  rw [sum_sub_distrib,← add_sub_assoc,h,← sum_sub_distrib]
   refine sum_congr rfl fun n hn => ?_
   rw [rem_step hq v hn,add_mul,add_sub_cancel_right]
 
-theorem slow_test (hD : 0 < D) (hq : 0 < q) (ha : 0 ≤ A) (hu : ∀ n, ‖u n‖ ≤ 2)
+theorem slow_test (hD : 0 < D) (hq : 0 < q) (_ha : 0 ≤ A) (hu : ∀ n, ‖u n‖ ≤ 2)
     (hs : Slow D q A u) (he : 0 ≤ η) (hc : Cancels D q η v) :
     ‖Sampling.inner D v u‖ ≤ 2*η*(2*q + A) := by
   rw [Sampling.inner,part,norm_div,Complex.norm_natCast,div_le_iff₀ (by positivity : 0 < (D:ℝ)),

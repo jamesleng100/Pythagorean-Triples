@@ -1357,3 +1357,10 @@ import Pythagorean.FHSummation
 import Pythagorean.FHResidueShift
 import Pythagorean.FHDilation
 import Pythagorean.FHPeriodicTest
+import Pythagorean.FHGain
+import Pythagorean.FHNormalize
+import Pythagorean.FHStage
+import Pythagorean.FHChain
+import Pythagorean.FHSeparation
+import Pythagorean.FHListBound
+import Pythagorean.FHJointChoice

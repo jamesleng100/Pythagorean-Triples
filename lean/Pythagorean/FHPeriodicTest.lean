@@ -23,11 +23,13 @@ theorem expand_weight (w : ZMod q → ℂ) (x : ZMod q) :
     w x = ∑ a, Fejer.fourier w a * Fejer.wave a (-x) := by
   have he (a : ZMod q) :
       Fejer.fourier (fun y => w (y+x)) a = Fejer.fourier w a * Fejer.wave a (-x) := by
-    rw [Fejer.fourier,Fejer.fourier,← Sieve.mean_mul_right]
-    rw [← Sieve.translate (fun y => w y * Fejer.wave a y * Fejer.wave a (-x)) x]
+    rw [Fejer.fourier,Fejer.fourier,← mean_mul_right]
+    rw [← translate (fun y => w y * Fejer.wave a y * Fejer.wave a (-x)) x]
     simp only [mul_assoc,← Fejer.wave_add,add_neg_cancel_right]
-  simpa only [he,zero_add] using (Fejer.fourier_sum (fun y => w (y+x))).symm
+  rw [← sum_congr rfl (fun a _ => he a),Fejer.fourier_sum]
+  simp
 
+omit [NeZero M] in
 theorem roll_periodic {X : ℕ} (u : ZMod M → ℂ) (w : ZMod q → ℂ) (hw : ∀ x, ‖w x‖ ≤ 1)
     {δ : ℝ} (hδ : ∀ a : ZMod q, ‖roll X u a 0‖ ≤ δ) :
     ‖part M X (fun n => u n * w n)‖ ≤ q * δ := by
@@ -77,7 +79,8 @@ theorem two_periodic (B : ℕ) {η : ℝ} (he : 0 < η) :
   have hu (x) : ‖u x‖ ≤ 1 := by
     unfold u
     rw [norm_mul,norm_inv]
-    norm_num <;> linarith [hv x]
+    norm_num
+    linarith [hv x]
   have h₁ : moment 1 u < c := by
     unfold u
     rw [moment_mul]
