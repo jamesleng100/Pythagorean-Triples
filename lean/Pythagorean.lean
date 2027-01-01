@@ -1209,3 +1209,10 @@ import Pythagorean.LabelRigid
 import Pythagorean.FrameRecord
 import Pythagorean.FrameDistances
 import Pythagorean.FrameShape
+import Pythagorean.FrameLink
+import Pythagorean.FramePositive
+import Pythagorean.FrameReturns
+import Pythagorean.FrameMove
+import Pythagorean.FrameGlobal
+import Pythagorean.FrameChange
+import Pythagorean.FrameSupport

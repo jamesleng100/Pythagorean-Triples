@@ -71,7 +71,13 @@ theorem record_exists (hm : StronglyMeasurable ψ) :
         exact measurable_one.indicator hv
       exact hu.prodMk (measurable_pi_lambda _ fun m => (ht.inner stronglyMeasurable_const).measurable)
     exact hh.comp Ground.wrap_base
-  haveI : StandardBorelSpace Z := by unfold Z; infer_instance
+  haveI hs : StandardBorelSpace (samples A.X → ℝ) :=
+    StandardBorelSpace.pi_countable
+  haveI hv : StandardBorelSpace (ℕ → ℂ) := inferInstance
+  haveI hu : StandardBorelSpace (ℕ × (ℕ → ℂ)) := StandardBorelSpace.prod
+  haveI hn : StandardBorelSpace (Name × ℕ × (ℕ → ℂ)) := StandardBorelSpace.prod
+  haveI hb : StandardBorelSpace (ℕ → Name × ℕ × (ℕ → ℂ)) := StandardBorelSpace.pi_countable
+  haveI : StandardBorelSpace Z := StandardBorelSpace.prod
   refine ⟨Z,_,this,π,hπ,?_⟩
   intro x y hx hy he
   have h₁ (n) := congrFun (congrArg Prod.snd he) n

@@ -65,7 +65,7 @@ def symmetries (b : Pattern I V) : Subgroup (Equiv.Perm I) where
     · intro q t i j
       simpa [Function.comp] using (hp q t (p⁻¹ i) (p⁻¹ j)).symm
     intro w
-    rw [← hr (FreeAbelianGroup.map p⁻¹ w),← AddMonoidHom.comp_apply,← FreeAbelianGroup.map_comp,
+    rw [← hr (FreeAbelianGroup.map ⇑(p⁻¹) w),← AddMonoidHom.comp_apply,← FreeAbelianGroup.map_comp,
       show (p ∘ ⇑(p⁻¹)) = id by funext i; simp,FreeAbelianGroup.map_id_apply]
 
 end Pattern
