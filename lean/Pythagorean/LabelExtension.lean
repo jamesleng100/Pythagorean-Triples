@@ -35,16 +35,8 @@ structure LabelExtension (B : MeasurableSpace X) [m : MeasurableSpace X]
   base : Measurable[U,B] σ
   law : Relative.PreservesLaw ρ μ σ U B
   invariant : T.Invariant U
-  mixes : OrdinaryMixing T U
+  mixes : RatioMixing T u P U
   ergodic : Invariant.JointlyErgodic T.T ρ
-  K : Type
-  [metricK : MetricSpace K]
-  [compactK : CompactSpace K]
-  [measK : MeasurableSpace K]
-  [borelK : BorelSpace K]
-  k : Y → K
-  code : Measurable[U,measK] k
-  full : U ≤ measK.comap k
   G : Type
   [comm : CommGroup G]
   [metricG : MetricSpace G]
@@ -52,12 +44,11 @@ structure LabelExtension (B : MeasurableSpace X) [m : MeasurableSpace X]
   [compactG : CompactSpace G]
   [measG : MeasurableSpace G]
   [borelG : BorelSpace G]
-  d : ℕ → Labels.Mode U T G
+  d : ℕ → Labels.Mode U T G u P
   represents : Labels.Represents u P d
 
 attribute [instance] LabelExtension.n LabelExtension.top LabelExtension.compact
   LabelExtension.metr LabelExtension.borel LabelExtension.standard LabelExtension.prob
-  LabelExtension.metricK LabelExtension.compactK LabelExtension.measK LabelExtension.borelK
   LabelExtension.comm LabelExtension.metricG LabelExtension.topGroup LabelExtension.compactG
   LabelExtension.measG LabelExtension.borelG
 
@@ -65,11 +56,11 @@ variable {B : MeasurableSpace X} [m : MeasurableSpace X]
   {μ : Measure X} {S : Action μ} {u : ι → Weights} {P : Ultrafilter ι}
 
 theorem LabelExtension.square (e : LabelExtension B S u P)
-    (hu : RespectsTriangles u P) (hk : KernelProblem u P) : Nonempty (SquareExtension B S u P) := by
-  have hd := e.represents.detects hu hk e.ambient e.invariant e.ergodic
+    (hk : KernelProblem u P) : Nonempty (SquareExtension B S u P) := by
+  have hd := e.represents.detects hk e.ambient e.invariant e.ergodic
   obtain ⟨Φ,hv,hs⟩ := hd.cancels
   exact SquareExtension.of_visible e.ambient e.projects e.equivariant e.base e.law e.invariant
-    e.mixes e.code e.full hv hs
+    e.mixes hv hs
 
 def RepresentationProblem (w : ℕ → Weights) (u : ι → Weights) (P : Ultrafilter ι) : Prop :=
   ∀ {X : Type} [TopologicalSpace X] [CompactSpace X] [MetrizableSpace X]
@@ -78,15 +69,15 @@ def RepresentationProblem (w : ℕ → Weights) (u : ι → Weights) (P : Ultraf
     OppositeProperty S w u P ∧ Nonempty (LabelExtension (least S w) S u P)
 
 theorem RepresentationProblem.least_square {w : ℕ → Weights} (h : RepresentationProblem w u P)
-    (hu : RespectsTriangles u P) (hk : KernelProblem u P) :
+    (hk : KernelProblem u P) :
     LeastSquareProperty w u P := by
   intro X _ _ _ _ _ μ _ S hc he
   obtain ⟨ho,⟨e⟩⟩ := h μ S hc he
-  exact ⟨ho, e.square hu hk⟩
+  exact ⟨ho, e.square hk⟩
 
 theorem partitionRegular_of_representation {w : ℕ → Weights}
-    (hu : RespectsTriangles u P) (hp : PairProperty u P) (hk : KernelProblem u P)
+    (_hu : RespectsTriangles u P) (hp : PairProperty u P) (hk : KernelProblem u P)
     (h : RepresentationProblem w u P) : PartitionRegular :=
-  partitionRegular_of_least hu hp (h.least_square hu hk)
+  partitionRegular_of_least hp (h.least_square hk)
 
 end Pythagorean

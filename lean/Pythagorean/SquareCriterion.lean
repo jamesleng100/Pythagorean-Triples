@@ -19,25 +19,22 @@ namespace Pythagorean
 open Set MeasureTheory Reference Transport Filter TopologicalSpace
 open Pythagorean.Ordering
 
-variable {X Y K G ι : Type} {B : MeasurableSpace X} [m : MeasurableSpace X]
+variable {X Y G ι : Type} {B : MeasurableSpace X} [m : MeasurableSpace X]
   {μ : Measure X} [IsProbabilityMeasure μ] {r : ℕ} {S : Action μ} {C : X → Fin r}
   {U Z : MeasurableSpace Y} [n : MeasurableSpace Y] {ρ : Measure Y}
   [IsProbabilityMeasure ρ] {T : Action ρ} {σ : Y → X}
   [TopologicalSpace Y] [CompactSpace Y] [MetrizableSpace Y] [BorelSpace Y]
   [StandardBorelSpace Y]
-  [MetricSpace K] [CompactSpace K] [MeasurableSpace K] [BorelSpace K]
   [CommGroup G] [MetricSpace G] [IsTopologicalGroup G] [CompactSpace G]
   [MeasurableSpace G] [BorelSpace G]
 
 set_option maxHeartbeats 1200000 in
 theorem HasModels.of_squares {s : ℕ → ℕ} (u : ι → Weights) (P : Ultrafilter ι)
-    (hu : RespectsTriangles u P) (hp : PairProperty u P) (hb : FirstProperty S u P B)
+    (hp : PairProperty u P) (hb : FirstProperty S u P B)
     (hc : Measurable C) (hB : B ≤ m) (hU : U ≤ Z) (hZ : Z ≤ n)
     (hσ : MeasurePreserving σ ρ μ) (heσ : ∀ q, ∀ᵐ y ∂ρ, σ (T.T q y) = S.T q (σ y))
     (hσB : Measurable[U,B] σ) (hlaw : Relative.PreservesLaw ρ μ σ U B)
-    (hi : T.Invariant U) (hm : OrdinaryMixing T U) (hslot : SlotCancellation T u P Z)
-    {k : Y → K} (hk : Measurable[U, ‹MeasurableSpace K›] k)
-    (hfull : U ≤ (inferInstance : MeasurableSpace K).comap k)
+    (hi : T.Invariant U) (hm : RatioMixing T u P U) (hslot : SlotCancellation T u P Z)
     {φ : ∀ i, Y → Tuple (s i) G} {τ : D → Y → Orders s}
     {c : ∀ i, ℕ → Y → Tuple (s i) G}
     (hφ : ∀ i, Measurable (φ i)) (hl : ∀ i, SquareList T (φ i)
@@ -66,8 +63,8 @@ theorem HasModels.of_squares {s : ℕ → ℕ} (u : ι → Weights) (P : Ultrafi
     rfl
   exact HasModels.of_copy (o := fun i w => w.2 i) (L := L) (T := T) (M := M)
     u P (fun i => (hd.measurable i).mono hB le_rfl) (colourMeans_nonneg hB hc)
-    hc hU hZ hM hσ heσ (hlaw.means hσ hσB hc hd) p hi e ((hm.weighted hu).ratio p.le)
-    hpair hfirst hslot hk hfull hφ hl
+    hc hU hZ hM hσ heσ (hlaw.means hσ hσB hc hd) p hi e hm
+    hpair hfirst hslot hφ hl
     (fun i => (measurable_order (s := s) i).comp measurable_snd)
     (fun i => (measurable_inverse (s := s) i).comp measurable_snd) horder hgen
 

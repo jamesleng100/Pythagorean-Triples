@@ -1,4 +1,5 @@
-import Pythagorean.ApproximateSets
+import Pythagorean.Mean
+import Pythagorean.Mixing
 
 /-!
 # Relative finite approximation along a filtered family of ratios
@@ -11,10 +12,36 @@ of the legs.
 
 noncomputable section
 
-namespace Pythagorean.Relative
+namespace Pythagorean
 
 open Filter Set MeasureTheory MeasurableSpace
 open scoped symmDiff
+
+def legRatio (p : Param) : D := posNat p.first / posNat p.second
+
+namespace Relative
+
+section Selectors
+
+variable {X I : Type} {W Z : MeasurableSpace X} [m : MeasurableSpace X]
+  {μ : Measure X} [IsProbabilityMeasure μ] {S : Action μ} {w : ℕ → Weights}
+  {A B : Set X}
+
+def select (E : I → Set X) (b : X → I) : Set X := {x | x ∈ E (b x)}
+
+omit m in
+theorem select_union (E : I → Set X) (b : X → I) :
+    select E b = ⋃ i, {x | b x = i} ∩ E i := by
+  ext x
+  simp [select]
+
+theorem select_measurable [Finite I] {E : I → Set X} {b : X → I}
+    (he : ∀ i, MeasurableSet (E i)) (hb : ∀ i, MeasurableSet {x | b x = i}) :
+    MeasurableSet (select E b) := by
+  rw [select_union]
+  exact MeasurableSet.iUnion fun i => (hb i).inter (he i)
+
+end Selectors
 
 structure Family (ι : Type) where
   u : ι → Weights
@@ -119,5 +146,6 @@ theorem Approximable.translate (ha : Approximable S w W A)
 
 end Family
 
-end Pythagorean.Relative
+end Relative
 
+end Pythagorean

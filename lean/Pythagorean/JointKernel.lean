@@ -62,7 +62,6 @@ end Cube.Structure
 
 theorem partitionRegular_of_structure_squares (hp : (P : Filter Five) ≤ five)
     (hs : Cube.Structure) (h : SquareFactorProperty weights P) : PartitionRegular :=
-  partitionRegular_of_squares (transfer.mono hp) (hs.pair_property hp) h
+  partitionRegular_of_squares (hs.pair_property hp) h
 
 end Pythagorean
-

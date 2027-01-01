@@ -2,7 +2,7 @@ import Pythagorean.Escape
 import Pythagorean.Gram
 
 /-!
-# Ordinary label collisions control the escape hypothesis
+# Weighted label collisions control the escape hypothesis
 
 If some exact lift sends x to z, every actual transport sends x into
 a fixed finite set formed from the kernel orbit of z and the error list.
@@ -24,6 +24,15 @@ def Sparse (μ : Measure Y) (R : H →* AddAut A) (h : D → Y → H) (r : Param
   ∀ x : A, x ≠ 0 → ∀ z : A,
     Tendsto (area fun p => μ.real {y | R (h (r p) y) x = z}) atTop (𝓝 0)
 
+def SparseAlong (μ : Measure Y) (R : H →* AddAut A) (h : D → Y → H) (u : ι → Weights) (P : Ultrafilter ι)
+    (r : Param → D) : Prop :=
+  ∀ x : A, x ≠ 0 → ∀ z : A,
+    Tendsto (fun i => (u i).mean fun p => μ.real {y | R (h (r p) y) x = z}) (P : Filter ι) (𝓝 0)
+
+theorem Sparse.along (hs : Sparse μ R h r) (hu : RespectsTriangles u P) :
+    SparseAlong μ R h u P r :=
+  fun x hx z => hu _ (fun _ => measureReal_nonneg) (hs x hx z)
+
 theorem SmallKernel.images (hk : SmallKernel σ R) (z : A) (L : Finset H) :
     ∃ B : Finset A, ∀ q g x k, σ g = γ q → R g x = z → Near σ γ L q k → R k x ∈ B := by
   classical
@@ -41,7 +50,7 @@ theorem SmallKernel.images (hk : SmallKernel σ R) (z : A) (L : Finset H) :
   rw [← map_mul, ← map_mul]
   simp [d,mul_assoc]
 
-theorem Sparse.escapes (hs : Sparse μ R h r) (hu : RespectsTriangles u P)
+theorem SparseAlong.escapes (hs : SparseAlong μ R h u P r)
     (ht : ∀ q, ∀ᵐ y ∂μ, Near σ γ L q (h q y)) (hk : SmallKernel σ R) :
     escapes σ γ R u P r := by
   intro x hx z
@@ -63,12 +72,16 @@ theorem Sparse.escapes (hs : Sparse μ R h r) (hu : RespectsTriangles u P)
       exact Finset.sum_nonneg fun _ _ => measureReal_nonneg
   have hsum : Tendsto (fun i => ∑ a ∈ B, (u i).mean (fun p => μ.real (D p a))) (P : Filter ι)
       (𝓝 (∑ _a ∈ B, (0:ℝ))) :=
-    tendsto_finsetSum _ fun a _ => hu _ (fun _ => measureReal_nonneg) (hs x hx a)
+    tendsto_finsetSum _ fun a _ => hs x hx a
   rw [Finset.sum_const_zero] at hsum
   refine squeeze_zero_norm (fun i => ?_) hsum
   have hn (p) : 0 ≤ E.indicator (fun _ => (1:ℝ)) p := by
     by_cases he : p ∈ E <;> simp [he]
   rw [Real.norm_eq_abs,abs_of_nonneg ((u i).mean_nonneg hn)]
   exact ((u i).mean_mono hle).trans_eq ((u i).mean_sum B (fun a p => μ.real (D p a)))
+
+theorem Sparse.escapes (hs : Sparse μ R h r) (hu : RespectsTriangles u P)
+    (ht : ∀ q, ∀ᵐ y ∂μ, Near σ γ L q (h q y)) (hk : SmallKernel σ R) :
+    escapes σ γ R u P r := (hs.along hu).escapes ht hk
 
 end Pythagorean.Labels

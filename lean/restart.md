@@ -4,9 +4,9 @@ The target is [Partition regularity of Pythagorean triples via a weighted invers
 
 ## Last complete checkpoint
 
-[7083f093](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53090211050) compiled and passed the dependency audit on 1 January 2027. The audit covered 6,177 imported theorem declarations, including generated lemmas. The checked combined implication is [partitionRegular_of_structure_representation](Pythagorean/DriftCriterion.lean).
+[744dd890](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53092912122) compiled and passed the dependency audit on 1 January 2027. The audit covered 6,520 imported theorem declarations, including generated lemmas. The checked combined implication is [Joint.partitionRegular_of_extension](Pythagorean/JointCriterion.lean).
 
-The proof of both linear estimates uses [Cube.Structure](Pythagorean/CubeStructure.lean), motivated by [Frantzikinakis and Host, Theorem 8.1](https://arxiv.org/pdf/1403.0945). The same hypothesis implies the full [additive estimate](Pythagorean/DriftCriterion.lean). The remaining dynamical hypothesis is [the representation problem](Pythagorean/LabelExtension.lean). The ordinary weights and a refining ultrafilter are parameters of the implication.
+The proof of both linear estimates uses [Cube.Structure](Pythagorean/CubeStructure.lean), motivated by [Frantzikinakis and Host, Theorem 8.1](https://arxiv.org/pdf/1403.0945). The same hypothesis implies the full [additive estimate](Pythagorean/DriftCriterion.lean). The dynamical hypothesis is the [extension problem](Pythagorean/JointCriterion.lean), which uses the least relatively closed factor for the second-leg ratio. The filter in this implication is an ultrafilter refining the five successive limits. The theorem `Joint.partitionRegular_of_all_extensions` chooses the refinement.
 
 ## What to run
 
@@ -14,7 +14,7 @@ Check [the latest workflow](https://github.com/jamesleng100/Pythagorean-Triples/
 
 ```sh
 lake exe cache get
-lake build Pythagorean.DriftCriterion
+lake build Pythagorean.JointCriterion
 lake build
 lake env lean Check.lean
 lake env lean CheckFaces.lean
@@ -24,5 +24,5 @@ The [workflow](../.github/workflows/lean.yml) runs all the specialized checks as
 
 ## Next argument
 
-[JointKernel](Pythagorean/JointKernel.lean) supplies the pair and kernel estimates. [TwistedEnergy](Pythagorean/TwistedEnergy.lean) turns vanishing twisted averages into decay of correlations. Check the first-coordinate theorem for the least factor under the weighted second ratio, then verify the [relative-square estimates](square-route.md) and preservation of conditional laws when the base is enlarged. See [work-log.md](work-log.md) to distinguish individual modules checked in a partial run from complete audits.
+[LawJoining](Pythagorean/LawJoining.lean) gives conditional pair independence after taking the least relatively closed enlargement. [SatingTower](Pythagorean/SatingTower.lean) verifies the abstract scheduling argument. Connect it to the [weighted systems](Pythagorean/SatingObject.lean) by constructing an inverse limit, projecting to each level and verifying density of the old tests. The crossing, line representation and transport arguments remain to be proved. See [work-log.md](work-log.md) to distinguish individual modules checked in a partial run from complete audits.
 

@@ -28,7 +28,7 @@ theorem factor_property (hs : Cube.Structure) (hp : (P : Filter Five) ≤ five)
   intro X _ _ _ n _ μ _ S hc hg
   obtain ⟨e⟩ := he μ S hc hg
   exact ⟨base S,(Family.least_closed S secondFamily).1,hs.first_property hp hg,
-    e.square (transfer.mono hp) (hs.kernel hp)⟩
+    e.square (hs.kernel hp)⟩
 
 theorem partitionRegular_of_extension (hs : Cube.Structure) (hp : (P : Filter Five) ≤ five)
     (he : ExtensionProblem P) : PartitionRegular :=
@@ -41,4 +41,3 @@ theorem partitionRegular_of_all_extensions (hs : Cube.Structure)
     (he (Ultrafilter.of five) (Ultrafilter.of_le five))
 
 end Pythagorean.Joint
-

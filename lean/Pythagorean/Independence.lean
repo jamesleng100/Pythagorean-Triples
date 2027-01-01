@@ -43,8 +43,8 @@ theorem LeastSquareProperty.square (h : LeastSquareProperty w u P) :
   obtain ⟨ho,hs⟩ := h μ S hc he
   exact ⟨least S w,(least_closed S w).1,ho.first,hs⟩
 
-theorem partitionRegular_of_least (hu : RespectsTriangles u P) (hp : PairProperty u P)
+theorem partitionRegular_of_least (hp : PairProperty u P)
     (h : LeastSquareProperty w u P) : PartitionRegular :=
-  partitionRegular_of_squares hu hp h.square
+  partitionRegular_of_squares hp h.square
 
 end Pythagorean
