@@ -60,7 +60,7 @@ theorem linked_total (a b : Components.Order) {v : Space (u a.j b.i)}
     exact h₂
   have p := s.surrounding a b.outside
   have ht := intertwines p.xc p.xd (rectangle s a b.outside)
-  apply active_kill h₁
+  refine active_kill (F := horizontal r u a.j b.outside) h₁ ?_
   filter_upwards [first_vanish s a b hv,ht,
     range_active (u a.j b.k) (horizontal r u a.j b.outside)] with z hz ht' hr
   refine producer_test s a b ?_ (ht'.forward v hc) hz

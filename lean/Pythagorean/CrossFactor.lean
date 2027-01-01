@@ -54,12 +54,12 @@ theorem relation_orthogonal (p : Pairs π₀ b) (a : Components.Order)
   apply (expansion p a.outside).zero
   intro S
   obtain ⟨θ,hθ,h₁⟩ := he.2.2
-  rw [relation_block p a he.1 he.2.1 hθ h₁,hv,zero_mul]
+  exact (relation_block p a he.1 he.2.1 hθ h₁ v S).trans (by rw [hv,zero_mul])
 
 theorem relation_active (p : Pairs π₀ b) (a : Components.Order)
     {h χ : X → Circle} (he : RelationAt π₀ a h χ) :
     circ (b a.i) he.1 ∈ active (b a.k) (rev (transition π₀ b a.outside)) := by
-  apply (Submodule.mem_orthogonal' _ _).mpr
+  refine ((silent (b a.k) (rev (transition π₀ b a.outside))).mem_orthogonal' _).mpr ?_
   intro v hv
   change ∀ᵐ y ∂b a.k, (((transition π₀ b a.outside y)†)†) v = 0 at hv
   simp only [adjoint_adjoint] at hv
@@ -76,10 +76,11 @@ theorem relation_active (p : Pairs π₀ b) (a : Components.Order)
   intro S
   rw [inner_zero_right]
   have hn : ⟪circ (b a.i) he.1,v⟫_ℂ * ⟪w,event (b a.k) S.property⟫_ℂ = 0 := by
-    rw [← relation_block p a he.1 he.2.1 hθ h₁,(expansion p a.outside).mean]
+    refine (relation_block p a he.1 he.2.1 hθ h₁ v S).symm.trans ?_
+    refine ((expansion p a.outside).mean S (circ (b a.j) he.2.1) v).trans ?_
     apply integral_eq_zero_of_ae
     filter_upwards [ae_restrict_of_ae hv] with y hy
-    rw [hy,inner_zero_right]
+    rw [hy,inner_zero_right,Pi.zero_apply]
   exact inner_eq_zero_symm.mp ((mul_eq_zero.mp hn).resolve_left hne)
 
 end Pythagorean.Cross

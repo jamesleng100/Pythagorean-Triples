@@ -38,7 +38,6 @@ theorem circ_inner (hh : Measurable h) (hg : Measurable g) :
   apply integral_congr_ae
   filter_upwards [circ_apply (μ := μ) hh,circ_apply (μ := μ) hg] with x hx hy
   rw [hx,hy,RCLike.inner_apply',div_eq_mul_inv,Circle.coe_mul,Circle.coe_inv_eq_conj,mul_comm]
-  rfl
 
 theorem multiple_iff (hh : Measurable h) (hg : Measurable g) :
     UnitMultiple (circ μ hh) (circ μ hg) ↔ Flat μ (fun x => h x / g x) := by

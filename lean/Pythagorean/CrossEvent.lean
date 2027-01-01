@@ -15,6 +15,10 @@ open scoped InnerProductSpace InnerProduct ComplexConjugate
 
 variable {X : Type} [MeasurableSpace X] {μ : Measure X} [IsProbabilityMeasure μ]
 
+open scoped ENNReal
+
+scoped instance twoFinite : Fact ((2 : ℝ≥0∞) ≠ ∞) := ⟨by norm_num⟩
+
 theorem detect {u v : Space μ}
     (h : ∀ R : Events X, ⟪event μ R.property,u⟫_ℂ = ⟪event μ R.property,v⟫_ℂ) : u = v := by
   have hi := (Lp.memLp (u-v)).integrable fact_one_le_two_ennreal.elim
@@ -62,7 +66,7 @@ theorem Expansion.block_zero_iff (d : Expansion μ F) [SecondCountableTopology B
   apply integral_eq_zero_of_ae
   change ∀ᵐ x ∂μ, ((F x)†) u = 0 at h
   filter_upwards [ae_restrict_of_ae h] with x hx
-  rw [← adjoint_inner_left,hx,inner_zero_left]
+  rw [← adjoint_inner_left,hx,inner_zero_left,Pi.zero_apply]
 
 theorem simultaneous_on [SecondCountableTopology A] {V : Set A} {p : X → A → Prop}
     (hc : ∀ x, IsClosed {v | p x v}) (h : ∀ v ∈ V, ∀ᵐ x ∂μ, p x v) :

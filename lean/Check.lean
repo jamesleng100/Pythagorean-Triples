@@ -3081,3 +3081,12 @@ run_cmd do
 #print axioms Pythagorean.Cross.circ_inner
 #print axioms Pythagorean.Cross.multiple_iff
 #print axioms Pythagorean.Cross.exact_dichotomy
+#print axioms Pythagorean.Cross.eliminate
+#print axioms Pythagorean.Cross.cull
+#print axioms Pythagorean.Cross.own_space
+#print axioms Pythagorean.Cross.sampling_total
+#print axioms Pythagorean.Cross.Exact.change
+#print axioms Pythagorean.Cross.Exact.in_active
+#print axioms Pythagorean.Cross.orphan
+#print axioms Pythagorean.Cross.exact_or_orthogonal
+#print axioms Pythagorean.Cross.two_exact

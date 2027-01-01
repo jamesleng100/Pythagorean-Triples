@@ -63,7 +63,7 @@ theorem intersection_total (a b : Components.Order) {w : Space (u a.i b.i)}
   unfold horizontal at ht
   rw [transition_rev,transition_rev] at ht
   unfold tested at h₂
-  apply active_kill h₂
+  refine active_kill (F := vertical c u b.i a.outside) h₂ ?_
   filter_upwards [ht,linked_vanish (π₁ := r a.i) (s.col_pairs b.i) a b hw] with z hz hv
   have hg := hz.forward w ⟨h₁,h₂⟩
   exact linked_total s a b hg.1 hg.2 hv

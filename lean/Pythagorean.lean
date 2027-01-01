@@ -1098,3 +1098,5 @@ import Pythagorean.CrossFactor
 import Pythagorean.CrossFinish
 import Pythagorean.CrossExactMean
 import Pythagorean.CrossExact
+import Pythagorean.CrossEliminate
+import Pythagorean.CrossAlternative

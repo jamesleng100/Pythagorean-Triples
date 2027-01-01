@@ -29,7 +29,7 @@ theorem exchange_phase (p : Pairs π₀ b) (a : Components.Order) {u : Space (b 
       ⟪event (b a.k) S.property,w⟫_ℂ • circ (b a.i) hχ := by
   apply detect
   intro R
-  rw [adjoint_inner_right,← inner_conj_symm,← exchange p a u R S,← integral_conj,
+  rw [adjoint_inner_right ((expansion p a.outside).block S),← inner_conj_symm,← exchange p a u R S,← integral_conj,
     inner_smul_right,event_integral,← integral_const_mul]
   apply integral_congr_ae
   filter_upwards [ae_restrict_of_ae h,ae_restrict_of_ae (circ_apply (μ := b a.i) hχ)]
@@ -43,7 +43,7 @@ theorem exchange_orthogonal (p : Pairs π₀ b) (a : Components.Order) {u : Spac
     ∀ᵐ y ∂b a.k, ⟪u,transition π₀ b a.outside y v⟫_ℂ = 0 := by
   apply (expansion p a.outside).zero
   intro S
-  rw [← adjoint_inner_left,exchange_phase p a hχ h,inner_smul_left,hv,mul_zero]
+  rw [← adjoint_inner_left ((expansion p a.outside).block S),exchange_phase p a hχ h S,inner_smul_left,hv,mul_zero]
 
 theorem silent_exchange (p : Pairs π₀ b) (a : Components.Order)
     {u : Space (b a.j)} (h : u ∈ silent (b a.i) (transition π₀ b a)) :
@@ -52,14 +52,14 @@ theorem silent_exchange (p : Pairs π₀ b) (a : Components.Order)
   intro S
   apply detect
   intro R
-  rw [adjoint_inner_right,← inner_conj_symm,← exchange p a u R S,
+  rw [adjoint_inner_right ((expansion p a.outside).block S),← inner_conj_symm,← exchange p a u R S,
     inner_zero_right]
   change ∀ᵐ x ∂b a.i, ((transition π₀ b a x)†) u = 0 at h
   suffices (∫ x in R.val, ⟪u,transition π₀ b a x (event (b a.k) S.property)⟫_ℂ ∂b a.i)
       = 0 by rw [this,map_zero]
   apply integral_eq_zero_of_ae
   filter_upwards [ae_restrict_of_ae h] with x hx
-  rw [← adjoint_inner_left,hx,inner_zero_left]
+  rw [← adjoint_inner_left,hx,inner_zero_left,Pi.zero_apply]
 
 theorem active_exchange (p : Pairs π₀ b) (a : Components.Order) :
     active (b a.i) (transition π₀ b a) =
@@ -67,8 +67,7 @@ theorem active_exchange (p : Pairs π₀ b) (a : Components.Order) :
   have he : silent (b a.i) (transition π₀ b a) =
       silent (b a.k) (transition π₀ b a.outside) :=
     le_antisymm (fun _ => silent_exchange p a) (fun _ => silent_exchange p a.outside)
-  unfold active
-  rw [he]
+  exact congrArg (fun V : Submodule ℂ (Space (b a.j)) => Vᗮ) he
 
 end Pythagorean.Cross
 

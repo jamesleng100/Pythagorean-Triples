@@ -12,7 +12,7 @@ noncomputable section
 
 namespace Pythagorean.Components.Order
 
-def outside (a : Order) : Order := ⟨a.k,a.j,a.i,a.jk.symm,a.ik.symm,a.ij.symm⟩
+abbrev outside (a : Order) : Order := ⟨a.k,a.j,a.i,a.jk.symm,a.ik.symm,a.ij.symm⟩
 
 end Pythagorean.Components.Order
 

@@ -15,7 +15,7 @@ noncomputable section
 namespace Pythagorean.Cross
 
 open MeasureTheory ProbabilityTheory Filter Set Components MeasurableSpace
-open scoped InnerProductSpace InnerProduct ComplexConjugate ProbabilityTheory
+open scoped InnerProductSpace InnerProduct ComplexConjugate
 
 variable {X : Type} [m : MeasurableSpace X] [StandardBorelSpace X]
   {π₀ : Measure (Three X)} [IsProbabilityMeasure π₀]

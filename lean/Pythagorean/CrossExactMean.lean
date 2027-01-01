@@ -28,7 +28,8 @@ theorem phaseMean_map {Y : Type} [MeasurableSpace Y] {μ : Measure X} {ν : Meas
     {f : Y → X} (hp : MeasurePreserving f ν μ) {h : X → Circle} (hh : Measurable h) :
     phaseMean μ h = ∫ y, (h (f y):ℂ) ∂ν := by
   have hm := (show Continuous (fun z : Circle => (z:ℂ)) from continuous_subtype_val).measurable.comp hh
-  rw [phaseMean,← hp.map_eq,integral_map hp.measurable.aemeasurable hm.aestronglyMeasurable]
+  rw [phaseMean,← hp.map_eq]
+  exact integral_map hp.measurable.aemeasurable hm.aestronglyMeasurable
 
 theorem relation_mean (p : Pairs π₀ b) (a : Components.Order)
     {h χ θ : X → Circle} (hh : Measurable h) (hχ : Measurable χ)
