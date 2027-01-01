@@ -3,6 +3,7 @@ import Pythagorean.FHSpace
 import Pythagorean.FHGowers
 import Pythagorean.FHSpecified
 import Pythagorean.FHMaximal
+import Pythagorean.FHSupport
 
 /-!
 # Frantzikinakis–Host structure theorems in the usual Gowers norm notation

@@ -2,7 +2,7 @@
 
 **In progress.** The goal is [`Pythagorean.PartitionRegular`](Pythagorean/Basic.lean). The arbitrary-colour theorem has no unconditional proof in this directory yet. The associated manuscript is the [simplified finite-colour draft](../partition-simple.tex).
 
-The [complete build and dependency audit at 35c76489](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53131804421) checked 8,881 theorem declarations, including generated lemmas. The most advanced combined implication at this checkpoint is [partitionRegular_of_inverse](Pythagorean/FHConclusion.lean). Its hypothesis and the Frantzikinakis–Host statements are printed by [Check.lean](Check.lean).
+The [complete build and dependency audit at 325fe39c](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53135249542) checked 9,141 theorem declarations, including generated lemmas. The most advanced combined implication at this checkpoint is [partitionRegular_of_inverse](Pythagorean/FHConclusion.lean). Its hypothesis and the Frantzikinakis–Host statements are printed by [Check.lean](Check.lean).
 
 ## Current work
 
@@ -236,6 +236,7 @@ lake env lean Check.lean
 To check the square-factor reduction alone, run `lake build Pythagorean.Inverse` followed by `lake env lean CheckSquare.lean` from the Lean directory. To see the representation inputs and their dependency checks, run `lake build Pythagorean.LabelExtension Pythagorean.Stabilizer` and `lake env lean CheckModes.lean`.
 
 [Check.lean](Check.lean) checks the dependencies of the project theorems and prints selected axiom lists. The permitted foundations are `propext`, `Classical.choice` and `Quot.sound`. GitHub runs the checks on the [formalization branch](https://github.com/jamesleng100/Pythagorean-Triples/actions/workflows/lean.yml?query=branch%3Alean-formalization). See the [work log](work-log.md) for checked milestones.
+
 
 
 

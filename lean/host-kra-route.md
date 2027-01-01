@@ -7,12 +7,14 @@
 | Two parts on $\mathbb Z/N\mathbb Z$ for every sufficiently large $N$ | `theorem_1_1`, [passage to arbitrary lengths](Pythagorean/FHCyclic.lean) |
 | One common smoothing kernel on a prime cycle for all prefixes | `prime_cycle`, [explicit multiplier version](Pythagorean/FHStructure.lean) |
 | The prescribed kernels from (3.8), including the canonical parameters | [theorem_3_3 and theorem_8_1](Pythagorean/FHSpecified.lean) |
-| Three parts with an averaged error for a probability law | `theorem_2_1`, [general measurable families](Pythagorean/FHStrong.lean) |
+| Three parts with $Q,R$ fixed before the length | `theorem_2_1`, [fixed smoothing parameters](Pythagorean/FHFixed.lean) |
+| Error controlled simultaneously over all sufficiently large lengths | [maximal_law and maximal_plans](Pythagorean/FHMaximal.lean), [proof of the strengthening](fixed-parameters.md) |
+| Three parts with a separate choice for each prefix | `theorem_2_1_by_length`, [general measurable families](Pythagorean/FHStrong.lean) |
 | Unconditional $U^2$ cases | [structure_two](Pythagorean/FHStructure.lean) for prime cycles, `theorem_1_1_two` for all lengths and `theorem_2_1_two` for laws |
 | From $U^2$ to any fixed order for the same smoothing | [upgrade](Pythagorean/FHUpgrade.lean) |
 | Composition with the Pythagorean argument | [partitionRegular_of_inverse](Pythagorean/FHConclusion.lean) and [the versions for the equivalent inputs](Pythagorean/FHInputs.lean) |
 
-The comparison is with [Frantzikinakis and Host, Theorem 1.1](https://arxiv.org/pdf/1403.0945#page=2), [Theorem 2.1](https://arxiv.org/pdf/1403.0945#page=7) and [Theorem 8.1](https://arxiv.org/pdf/1403.0945#page=47). The common-kernel argument chooses the integer parameters directly. The separate proof of `theorem_8_1` uses the least factorial in (3.2) and the rounded radius in (3.3). In the three-component theorem the complexity bound precedes the length and probability law. The choice within that bound comes afterwards, as in [§8.10, equations (8.19)–(8.20)](https://arxiv.org/pdf/1403.0945#page=53).
+The comparison is with [Frantzikinakis and Host, Theorem 1.1](https://arxiv.org/pdf/1403.0945#page=2), [Theorem 2.1](https://arxiv.org/pdf/1403.0945#page=7) and [Theorem 8.1](https://arxiv.org/pdf/1403.0945#page=47). The common-kernel argument chooses the integer parameters directly. The separate proof of `theorem_8_1` uses the least factorial in (3.2) and the rounded radius in (3.3). In the three-component theorem the complexity bound precedes both the probability law and the lengths. The proof of `theorem_2_1` selects $Q,R$ for each law before the lengths. The shorter proof of `theorem_2_1_by_length` permits a length-dependent selection as in [§8.10, equations (8.19)–(8.20)](https://arxiv.org/pdf/1403.0945#page=53).
 
 The public statements can be inspected after building the corresponding modules.
 
@@ -27,6 +29,9 @@ open Pythagorean.Cube
 #check FH.theorem_8_1
 #print FH.Cycles.Decomposition
 #check FH.theorem_2_1
+#check FH.maximal_law
+#check FH.theorem_2_1_by_length
+#check FH.Plan.spectrum_card
 #check FH.theorem_1_1_two
 #check FH.theorem_2_1_two
 #check Scale.module_iff
@@ -129,7 +134,7 @@ $$
  \widehat K_{Q,W}(a)=\frac{(W-|Qa|_M)_+}{W}.
 $$
 
-[Positivity](Pythagorean/FHFejer.lean), the [exact multiplier and unit mean](Pythagorean/FHMultiplier.lean), the [rational arcs](Pythagorean/FHArc.lean) and the [translation estimate](Pythagorean/FejerKernel.lean) are proved separately. Suppose $Q_i$ is eventually divisible by every fixed integer and $Q_i/W_i\to0$. At every persistent frequency the multiplier tends to one. At all other frequencies the original coefficient tends to zero. Parseval and the fourth moment then give a $U^2$-uniform remainder.
+[Positivity](Pythagorean/FHFejer.lean), the [exact multiplier and unit mean](Pythagorean/FHMultiplier.lean), the [rational arcs](Pythagorean/FHArc.lean) and the [translation estimate](Pythagorean/FejerKernel.lean) are proved separately. The kernel has [exactly $2W-1$ Fourier frequencies](Pythagorean/FHSupport.lean), and smoothing uses at most this many. Suppose $Q_i$ is eventually divisible by every fixed integer and $Q_i/W_i\to0$. At every persistent frequency the multiplier tends to one. At all other frequencies the original coefficient tends to zero. Parseval and the fourth moment then give a $U^2$-uniform remainder.
 
 For any kernel with normalized $L^1$ norm one, put $u=\operatorname{cut} f$ and $v=(u-K*u)/2$. The factor $1/2$ puts $v$ in the unit disk. Suppose $v$ is null at index $d\ge1$ but fails at index $d+1$. The assumed inverse theorem supplies a character $p$ at index $d$ correlating with $v$. It cannot be lower. Every translate pairs to zero in the limit with $u$. Choosing a maximizing translate on each cycle and using the kernel norm shows that [the smoothed part also pairs to zero](Pythagorean/FHFiltered.lean), a contradiction. This is why [the upgrade](Pythagorean/FHUpgrade.lean) applies to a kernel that varies with the function and the cycle.
 
@@ -145,11 +150,25 @@ The [monotonicity proof](Pythagorean/FHCanonicalOrder.lean) uses the fact that a
 
 **All lengths.** Choose a prime $N<M\le 2N$. For every positive tolerance the [comparison lemma](Pythagorean/FHCompare.lean) bounds the moment on the shorter cycle by the tolerance plus a constant times the moment on the larger cycle, uniformly after restriction to any prefix. At order two, test against the maximizing Fourier character on the shorter cycle. The [twisted moving average](Pythagorean/FHTwist.lean) on the larger cycle has mean square controlled by $U^2$ and its modulus changes by at most $2/M$ per step. This avoids identifying frequencies from different cycles. At higher orders a shift $t$ has an unwrapped part and a wrapped part. The [identity for the derivative](Pythagorean/FHRestrict.lean) is a sum of a prefix and a difference of two prefixes. An [elementary mixed-moment bound](Pythagorean/FHMixed.lean) controls the resulting sum. This yields [the full cyclic restriction estimate](Pythagorean/FHTransfer.lean) for functions bounded by two.
 
-**Averaged error.** Refine the period by divisibility and increase $W/Q$. The [multipliers are ordered](Pythagorean/FHMonotone.lean). With $g,g'$ denoting successive smoothings, Parseval implies
+**Averaged error at one length.** Refine the period by divisibility and increase $W/Q$. The [multipliers are ordered](Pythagorean/FHMonotone.lean). With $g,g'$ denoting successive smoothings, Parseval implies
 
 $$\|g'-g\|_2^2\le \|g'\|_2^2-\|g\|_2^2.$$
 
 Choose the next stage to make $u-g'$ as uniform as required by the current parameters. If the average $L^1$ error exceeds $\varepsilon$, the [expected squared norm increases](Pythagorean/FHIncrement.lean) by more than $\varepsilon^2$. It cannot exceed one. The [finite induction](Pythagorean/FHIteration.lean) therefore supplies two common kernels. The three pieces are $g$, $u-g'$ and $g'-g$. The error estimate is averaged over the probability law. The uniformity and structured estimates hold for each function individually.
+
+**One choice over all lengths.** The energy increment just described compares successive kernels on a single cycle. To choose the same parameters on different cycles, take a finite list of kernel pairs and allow a different length for every pair. Split $n=dr$ where $d$ contains exactly the prime powers of $n$ with primes up to a cutoff $K$. Sampling several cutoffs and using $f(dr)=f(d)f(r)$ reduces the different lengths to a common short interval in $d$. A Gram estimate there bounds the sum of the errors for every assignment of lengths. Taking a separate supremum for each pair and integrating over the law gives a pair with small error simultaneously over the whole tail. See the [proof with the order of choices and constants](fixed-parameters.md).
+
+## Where this enters the Pythagorean proof
+
+[Cube.Structure](Pythagorean/CubeStructure.lean) asks only for a common slow convolution kernel for completely multiplicative phases, with a small $U^{d+1}$ remainder on prime cycles $N<M\le BN$. [FHConclusion](Pythagorean/FHConclusion.lean) specializes the two-part construction to these phases. It proves
+
+```lean
+#check Pythagorean.Cube.FH.fejer_of_inverse
+#check Pythagorean.Cube.FH.structure_of_inverse
+#check Pythagorean.partitionRegular_of_inverse
+```
+
+The final implication uses the [existing reduction](Pythagorean/CyclicOnly.lean). It does not use the three-component theorem, the fixed-parameter argument or transfer to composite cycles.
 
 ## Checking the dependency
 

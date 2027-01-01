@@ -4005,3 +4005,7 @@ run_cmd do
 #check Pythagorean.Cube.FH.maximal_plans
 #check Pythagorean.Cube.FH.maximal_law
 
+#print axioms Pythagorean.Cube.FH.Plan.spectrum_mem
+#print axioms Pythagorean.Cube.FH.Plan.band_index
+#print axioms Pythagorean.Cube.FH.Plan.spectrum_card
+#print axioms Pythagorean.Cube.FH.Plan.smooth_spectrum
