@@ -25,6 +25,7 @@ namespace Family
 theorem over_mono (h : V ≤ W) : above S w V ≤ above S w W := by
   apply le_sInf
   intro M hM
+  let _ : MeasurableSpace Y := n
   exact over_le (h.trans hM.1) hM.2
 
 theorem joint_over_le (σ : Y → Z) :

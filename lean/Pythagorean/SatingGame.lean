@@ -36,8 +36,8 @@ def Near (v : G.Test X) (ε : ℝ) (f : G.Arrow X Y) :=
   ∀ (Z) (g : G.Arrow X Z), G.score (G.pull g v) ≤ G.score (G.pull f v) + ε
 
 theorem approach (v : G.Test X) {ε : ℝ} (hε : 0 < ε) :
-    ∃ (Y) (f : G.Arrow X Y), G.Near v ε f := by
-  let s := {a : ℝ | ∃ (Y) (f : G.Arrow X Y), G.score (G.pull f v) = a}
+    ∃ (Y : G.Obj) (f : G.Arrow X Y), G.Near v ε f := by
+  let s := {a : ℝ | ∃ (Y : G.Obj) (f : G.Arrow X Y), G.score (G.pull f v) = a}
   have hn : s.Nonempty := ⟨_,X,G.unit X,rfl⟩
   obtain ⟨b,hb⟩ := G.bounded v
   have hu : BddAbove s := by

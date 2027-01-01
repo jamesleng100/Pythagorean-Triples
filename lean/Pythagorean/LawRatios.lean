@@ -28,8 +28,8 @@ theorem avg_inv_sq (S : Unitary V) (w : Weights) (r : Param → D) (v : V) :
   conv_lhs => rw [real_inner_comm,inner_avg]
   conv_rhs => rw [real_inner_comm,inner_avg]
   refine w.mean_congr fun q _ => ?_
-  rw [S.coefficient,real_inner_comm (S.T (r q) v),S.coefficient]
-  rw [inv_div_inv]
+  conv_rhs => rw [real_inner_comm]
+  rw [S.coefficient,S.coefficient,inv_div_inv]
 
 theorem zero_inverse {I : Type} {u : I → Weights} {F : Filter I}
     (h : Tendsto (fun k => S.avg (u k) r v) F (𝓝 0)) :
@@ -56,14 +56,26 @@ theorem six_ratios (d : Copy.Base μ μ id U) (hi : T.Invariant U) (b : Test μ)
   · exact (hij rfl).elim
   · exact h₃
   · exact h₁
-  · simpa only [legRatio,inv_div,Position.quot,Position.scale,meanTensor] using
-      Unitary.zero_inverse (r := legRatio) h₃
+  · rw [show Position.second.quot .first = fun p => (legRatio p)⁻¹ by
+        funext p
+        unfold legRatio
+        rw [inv_div]
+        rfl]
+    exact Unitary.zero_inverse (u := weights) (F := five) (r := legRatio) h₃
   · exact (hij rfl).elim
   · exact h₂
-  · simpa only [legOne,inv_div,Position.quot,Position.scale,meanTensor] using
-      Unitary.zero_inverse (r := legOne) h₁
-  · simpa only [secondFamily,legTwo,inv_div,Position.quot,Position.scale,meanTensor] using
-      Unitary.zero_inverse (u := weights) (F := five) (r := legTwo) h₂
+  · rw [show Position.third.quot .first = fun p => (legOne p)⁻¹ by
+        funext p
+        unfold legOne
+        rw [inv_div]
+        rfl]
+    exact Unitary.zero_inverse (u := weights) (F := five) (r := legOne) h₁
+  · rw [show Position.third.quot .second = fun p => (legTwo p)⁻¹ by
+        funext p
+        unfold legTwo
+        rw [inv_div]
+        rfl]
+    exact Unitary.zero_inverse (u := weights) (F := five) (r := legTwo) h₂
   · exact (hij rfl).elim
 
 theorem six_energies (hs : Cube.Structure) (hc : Family.ClosedFactor T secondFamily U)

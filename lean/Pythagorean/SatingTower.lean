@@ -32,9 +32,8 @@ def advance (n : ℕ) (s : G.Register) : G.Register where
 
 variable (X : G.Obj)
 
-def run : ℕ → G.Register
-  | 0 => ⟨X,fun _ => G.list X⟩
-  | n+1 => G.advance n (G.run X n)
+def run : ℕ → G.Register :=
+  Nat.rec (motive := fun _ => G.Register) ⟨X,fun _ => G.list X⟩ (fun n s => G.advance n s)
 
 def stage (n : ℕ) := (G.run X n).obj
 
@@ -53,9 +52,8 @@ theorem step_near {i k n : ℕ} (h : request n = (i,k)) :
 
 theorem track {n i : ℕ} (hi : i ≤ n) (k : ℕ) :
     G.read X (n+1) i k = G.pull (G.step X n) (G.read X n i k) := by
-  change (if i < n+1 then (G.run X (n+1)).old i k else G.list (G.stage X (n+1)) k) = _
-  rw [if_pos (Nat.lt_succ_of_le hi)]
-  rfl
+  exact (if_pos (show i < n+1 from Nat.lt_succ_of_le hi) :
+    (G.run X (n+1)).read G (n+1) i k = (G.run X (n+1)).old i k)
 
 variable {Y : G.Obj} (p : ∀ n, G.Arrow (G.stage X n) Y)
   (hp : ∀ n v, G.pull (p n) v = G.pull (p (n+1)) (G.pull (G.step X n) v))

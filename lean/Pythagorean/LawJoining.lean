@@ -50,7 +50,8 @@ theorem pair_enlarged (h : WeightedLimit T weights F J) (hp : F ≤ five)
     {f : X → ℝ} (hf : Integrable f μ) :
     (μ[f | U]) ∘ i.view =ᵐ[J.law] J.law[f ∘ i.view | joint (h.enlarged U) m j.view] := by
   let W := joint (h.enlarged U) m j.view
-  have hw : W ≤ inferInstance :=
+  let _ : MeasurableSpace (Three X) := Prod.instMeasurableSpace
+  have hw : W ≤ Prod.instMeasurableSpace :=
     joint_le (Family.over_closed (box_le hu.1) h.action secondFamily).1 le_rfl
       (j.marginal J).measurable
   have hm : Measurable[W,U] i.view :=
