@@ -1275,3 +1275,12 @@ import Pythagorean.HKHierarchy
 import Pythagorean.HKDifference
 import Pythagorean.HKPolynomial
 import Pythagorean.HKAutomorphism
+import Pythagorean.HKStretch
+import Pythagorean.HKSymbol
+import Pythagorean.HKCube
+import Pythagorean.HKTable
+import Pythagorean.HKAverage
+import Pythagorean.HKSeparate
+import Pythagorean.HKFourier
+import Pythagorean.HKParseval
+import Pythagorean.HKBase

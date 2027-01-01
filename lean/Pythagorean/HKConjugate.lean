@@ -34,11 +34,14 @@ theorem Disk.conjugate (h : Disk f) : Disk (bar f) := by
   exact h _ _
 
 theorem Null.conjugate (h : Null d f) : Null d (bar f) := by
-  simpa only [Null,bar,conjugate_moment] using h
+  exact (show Tendsto _ _ _ from h).congr' (Eventually.of_forall fun i =>
+    (conjugate_moment d (f i)).symm)
 
 theorem Silent.conjugate (h : Silent f) : Silent (bar f) := by
   rw [Silent,tendsto_zero_iff_norm_tendsto_zero] at *
-  simpa only [bar,mean_conj,RCLike.norm_conj] using h
+  exact h.congr' (Eventually.of_forall fun i => by
+    change ‖cmean (f i)‖ = ‖cmean (fun x => conj (f i x))‖
+    rw [mean_conj,RCLike.norm_conj])
 
 theorem Lower.inv (h : Lower d p) : Lower d p⁻¹ := by
   intro f hf hn
@@ -51,14 +54,15 @@ theorem Lower.inv (h : Lower d p) : Lower d p⁻¹ := by
 theorem Lower.constant (z : ℕ → Circle) : Lower d (S := S) (fun i _ => z i) := by
   intro f hf hn
   refine squeeze_zero_norm (fun i => ?_) (tendsto_zero_iff_norm_tendsto_zero.mp hn.mean)
-  simp only [Pi.mul_apply,val,mean_mul_right,norm_mul,Circle.norm_coe,mul_one,le_refl]
+  change ‖cmean (fun x => f i x * (z i:ℂ))‖ ≤ ‖cmean (f i)‖
+  rw [mean_mul_right,norm_mul,Circle.norm_coe,mul_one]
 
 theorem Lower.one : Lower d (1 : S.Ph) :=
   Lower.constant (fun _ => 1)
 
 theorem Silent.one_false : ¬ Silent (1 : S.Arr) := by
   intro h
-  have ht : Tendsto (fun _ => (1:ℂ)) S.U (𝓝 0) := by
+  have ht : Tendsto (fun _ : ℕ => (1:ℂ)) S.U (𝓝 0) := by
     simpa only [Silent,Pi.one_def,Sieve.mean_const] using h
   exact one_ne_zero (tendsto_nhds_unique tendsto_const_nhds ht)
 

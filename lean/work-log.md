@@ -350,3 +350,6 @@ This log separates accepted theorems from attempts and unresolved steps.
 - **10:17–10:21 UTC.** [Lean checked the inverse statement](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53124586255), catching a recursive rewrite and the simplification of an ultrafilter negation in the first estimates. Drafted the factor algebra, the dichotomy for a higher character and a finite-difference lemma on dilation collisions. The estimate names are conditional on the additive inverse theorem where indicated.
 
 
+- **10:21–10:26 UTC.** [Lean checked](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53125004427) the moment descent, sampling lemma and leading finite difference formula. Corrected unfolding of arrays and a scalar multiplication rewrite. Drafted the ordinary Fourier inverse argument, the quotient by lower phases, and the translated cube argument to give polynomiality of dilation in that quotient.
+
+

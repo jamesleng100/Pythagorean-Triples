@@ -39,7 +39,7 @@ theorem annihilator (n : ℕ) (f : ℕ → H) (hz : f 0 = 0)
       exact add_right_cancel (hu.trans (zero_add _).symm)
     obtain ⟨s,hs,he'⟩ := ih (fun x => r • f x) (by rw [hz,smul_zero])
       (fun x => by rw [rescale,diff_top h x,ha]) (fun x => by rw [he x])
-    exact ⟨s*r,mul_pos hs hr,fun x => by rw [← mul_smul]; exact he' x⟩
+    exact ⟨s*r,mul_pos hs hr,fun x => by rw [mul_smul]; exact he' x⟩
 
 theorem period (n : ℕ) (f : ℕ → H) (h : ∀ x, diff (n+1) f x = 0)
     {r : ℕ} (hr : ∀ x, r • f x = 0) (x : ℕ) :

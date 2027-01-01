@@ -17,7 +17,7 @@ variable {X : Type} [AddCommGroup X] [Fintype X]
 
 theorem pull_mean (e : X ≃+ X) (f : X → ℂ) :
     cmean (fun x => f (e x)) = cmean f := by
-  rw [cmean,cmean,e.toEquiv.sum_comp]
+  exact congrArg (· / (Fintype.card X : ℂ)) (e.toEquiv.sum_comp f)
 
 theorem pull_moment (e : X ≃+ X) (d : ℕ) (f : X → ℂ) :
     moment d (fun x => f (e x)) = moment d f := by
@@ -37,27 +37,31 @@ abbrev Sym (S : Scale) := (i : ℕ) → S.G i ≃+ S.G i
 
 def pull (e : S.Sym) (p : S.Ph) : S.Ph := fun i x => p i (e i x)
 
-theorem Lower.pull (hp : Lower d p) (e : S.Sym) : Lower d (pull e p) := by
+theorem Lower.pullback (hp : Lower d p) (e : S.Sym) : Lower d (pull e p) := by
   intro f hf hn
   let g : S.Arr := fun i x => f i ((e i).symm x)
   have hg : Null d g := by simpa only [Null,g,pull_moment] using hn
   have hs := hp g (fun i x => hf _ _) hg
   have he (i : ℕ) : cmean ((f * val (pull e p)) i) = cmean ((g * val p) i) := by
     rw [← pull_mean (e i) ((g * val p) i)]
+    apply congrArg cmean
+    funext x
     simp only [g,pull,val,Pi.mul_apply,AddEquiv.symm_apply_apply]
   exact (show Tendsto _ _ _ from hs).congr' (Eventually.of_forall fun i => (he i).symm)
 
 theorem lower_iff_pull (e : S.Sym) : Lower d (pull e p) ↔ Lower d p := by
-  refine ⟨fun h => ?_,fun h => h.pull e⟩
+  refine ⟨fun h => ?_,fun h => h.pullback e⟩
   have he : pull (fun i => (e i).symm) (pull e p) = p := by
     funext i x
     rw [pull,pull,AddEquiv.apply_symm_apply]
-  exact he ▸ h.pull (fun i => (e i).symm)
+  exact he ▸ h.pullback (fun i => (e i).symm)
 
 theorem lower_iff_equal (h : ∀ᶠ i in S.U, p i = q i) : Lower d p ↔ Lower d q := by
   have he (f : S.Arr) : Silent (f * val p) ↔ Silent (f * val q) := by
     apply tendsto_congr'
     filter_upwards [h] with i hi
+    apply congrArg cmean
+    funext x
     simp only [val,Pi.mul_apply,hi]
   exact ⟨fun hp f hf hn => (he f).mp (hp f hf hn),fun hq f hf hn => (he f).mpr (hq f hf hn)⟩
 
