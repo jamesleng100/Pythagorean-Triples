@@ -286,3 +286,6 @@ This log separates accepted theorems from attempts and unresolved steps.
 
 - **07:06–07:14 UTC.** [a8e067bf passed the full build and audit](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53105098689), with 7,272 imported theorem declarations including generated lemmas. This verifies [commutation and spanning](Pythagorean/CrossFinish.lean) for a single crossing, [the exact-line dichotomy](Pythagorean/CrossAlternative.lean) and [the sampling criterion](Pythagorean/CrossEliminate.lean). Drafted the measurable selectors for exact triples using a choice of phase, small balls and the injective Borel image theorem. These selectors still need checking.
 
+
+- **07:14–07:30 UTC.** [Individual modules through CodeJoining and CrossMembership compiled](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53106148652). Measurable exact triples can be listed over the enlarged parameter. The [next run](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53106665667) compiled the scalar criterion, countable generating rectangles and their jointly measurable disintegrations. It found errors in the definition of the posterior given a slot. Drafted [the sampling argument](Pythagorean/CodeSample.lean) and [spanning for individual laws of the joining](Pythagorean/CodeSpan.lean). These last steps still need verification.
+

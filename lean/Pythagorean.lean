@@ -1126,3 +1126,12 @@ import Pythagorean.CodeFresh
 import Pythagorean.CodeScalar
 import Pythagorean.CodeSlot
 import Pythagorean.CodeReverse
+import Pythagorean.CodeMeet
+import Pythagorean.CodeSample
+import Pythagorean.CodeDiagonal
+import Pythagorean.CodeStation
+import Pythagorean.CodeWeak
+import Pythagorean.CodeCheck
+import Pythagorean.CodeSelf
+import Pythagorean.CodeApply
+import Pythagorean.CodeSpan

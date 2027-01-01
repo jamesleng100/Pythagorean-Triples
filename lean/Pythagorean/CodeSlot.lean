@@ -1,5 +1,6 @@
 import Pythagorean.CodeLower
 import Pythagorean.CrossSquare
+import Pythagorean.CrossLift
 
 /-!
 # Drawing a triple conditional on the base of a prescribed coordinate
@@ -32,7 +33,11 @@ theorem slot_at (ν : Measure (Three X)) [IsProbabilityMeasure ν] (i : Position
     slotLaw hu ν i (i.view t) = conditional ν (observed hu i) t := by
   apply Components.ext
   intro S hS
-  obtain ⟨f,_,hf⟩ := (mass_meas (μ := ν) (observed hu i) (sample_meas hS)).exists_eq_measurable_comp
+  have hm : Measurable[axis X i,inferInstance]
+      (fun y => (conditional ν (observed hu i) y).real S) :=
+    (mass_meas (μ := ν) (observed hu i) (sample_meas hS)).mono
+      (MeasurableSpace.comap_mono hu) le_rfl
+  obtain ⟨f,_,hf⟩ := hm.exists_eq_measurable_comp
   apply (ENNReal.toReal_eq_toReal_iff' (measure_ne_top _ _) (measure_ne_top _ _)).mp
   have hh (y : Three X) : (conditional ν (observed hu i) y).real S = f (i.view y) := congrFun hf y
   change (conditional ν (observed hu i) (diag (i.view t))).real S =
@@ -45,7 +50,7 @@ theorem slot_mass (ν : Measure (Three X)) [IsProbabilityMeasure ν] (i : Positi
     Measurable[U,inferInstance] (fun x => (slotLaw hu ν i x).real S) := by
   have he : i.view ∘ (diag (X := X)) = id := by cases i <;> rfl
   have h : Measurable[U,U.comap (i.view (X := X))] diag :=
-    Measurable.of_comap_le (by rw [comap_comp,he,comap_id])
+    Measurable.of_comap_le (by rw [comap_comp,he,MeasurableSpace.comap_id])
   exact (mass_meas (μ := ν) (observed hu i) hs).comp h
 
 theorem draw (hi : MeasurePreserving i.view ν μ) {p : Three X → Prop} (h : ∀ᵐ y ∂ν, p y) :
