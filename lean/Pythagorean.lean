@@ -1222,3 +1222,9 @@ import Pythagorean.FrameStabilizer
 import Pythagorean.FrameQuotient
 import Pythagorean.FrameSite
 import Pythagorean.FrameSelected
+import Pythagorean.FrameBook
+import Pythagorean.FrameBase
+import Pythagorean.FrameApprox
+import Pythagorean.FrameVisits
+import Pythagorean.FrameAdjust
+import Pythagorean.FrameChoice

@@ -32,7 +32,7 @@ def stabilizer : Subgroup b.symmetries where
     intro g hg c
     apply g.property.1.equal_iff.mp
     change b.v (g.val (g.val⁻¹ (p.key c))) = b.v (g.val (p.key c))
-    rw [Equiv.Perm.apply_inv_self]
+    rw [show g.val (g.val⁻¹ (p.key c)) = p.key c from g.val.apply_symm_apply _]
     exact (hg c).symm
 
 def L := Subgroup.closure p.good
@@ -56,7 +56,7 @@ theorem normalizes_good (hg : g ∈ p.good) (hh : h ∈ p.stabilizer) :
   exact hv
 
 theorem normalizes : p.L ≤ Subgroup.normalizer p.stabilizer := by
-  apply Subgroup.closure_le.mpr
+  apply (Subgroup.closure_le _).mpr
   intro g hg
   refine Subgroup.mem_normalizer_iff''.mpr fun h => ⟨p.normalizes_good hg,?_⟩
   intro ht

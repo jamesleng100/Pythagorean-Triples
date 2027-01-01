@@ -323,3 +323,5 @@ This log separates accepted theorems from attempts and unresolved steps.
 
 - **08:57–09:02 UTC.** [Checked](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53116121135) the countable record, common distance table, source to target link, chart change by a prescribed symmetry or a time, and the support and return lemmas. Corrected the choice of sigma algebra in two chart-selection steps and a bound variable in comparing frames. Drafted the two-label stabilizer, the abelian quotient and the finite-multiplicity argument for selected labels.
 
+- **09:02–09:08 UTC.** [Verified](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53116718496) the measurable global chart theorem, the comparison permutation between any two charts, its time pullback, and purity on the full label set. Fixed errors in the gap, inverse permutation, normalizer and quotient proofs. Added the reference-point selection and the finite return argument. For measurable pullbacks, one can simply record the two countable lists of names. A match between them, if it exists, is coordinatewise unique on a conull Borel set of pairs.
+

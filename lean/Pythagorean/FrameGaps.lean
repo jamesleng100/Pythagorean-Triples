@@ -25,7 +25,7 @@ def Gap (b : Pattern I V) (i : I) (δ : ℝ) : Prop :=
 theorem gaps [Zero V] (h : Cross.Sparse b.v) (i : I) : ∃ δ > 0, b.Gap i δ := by
   obtain ⟨ε,hε,hs⟩ := h.2 (b.v i) (h.1 i)
   let F := b.v '' {j | dist (b.v j) (b.v i) < ε} \ {b.v i}
-  have hc : IsClosed F := ((hs.image b.v).diff _).isClosed
+  have hc : IsClosed F := (show F.Finite from (hs.image b.v).diff).isClosed
   have hm : b.v i ∈ Fᶜ := fun h => h.2 rfl
   obtain ⟨η,hη,hb⟩ := Metric.isOpen_iff.mp hc.isOpen_compl _ hm
   refine ⟨min ε η,lt_min hε hη,?_⟩
@@ -47,7 +47,7 @@ theorem Fits.dist_time {f : I → V} (hf : b.Fits f) (i j : I) (q : D) :
 
 theorem Fits.equal_iff {f : I → V} (hf : b.Fits f) {i j : I} :
     f i = f j ↔ b.v i = b.v j := by
-  rw [← dist_eq_zero,← dist_eq_zero,hf.dist_eq]
+  rw [← dist_eq_zero,hf.dist_eq,dist_eq_zero]
 
 theorem Fits.gap_iff {f : I → V} (hf : b.Fits f) {i : I} {δ : ℝ} :
     (∀ j, dist (f i) (f j) < δ → f i = f j) ↔ b.Gap i δ := by

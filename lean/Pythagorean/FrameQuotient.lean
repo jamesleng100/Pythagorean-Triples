@@ -57,7 +57,7 @@ theorem project_commute (x y : p.L) : Commute (p.proj x) (p.proj y) := by
 theorem onto : Function.Surjective p.proj := QuotientGroup.mk'_surjective p.J
 
 def comm : CommGroup p.Q where
-  __ := inferInstanceAs (Group p.Q)
+  __ := (inferInstance : Group p.Q)
   mul_comm := by
     intro a b
     obtain ⟨x,rfl⟩ := p.onto a
