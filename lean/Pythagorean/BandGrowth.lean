@@ -57,8 +57,9 @@ theorem peak_step {I : Type} [Fintype I] (a : I → D) (U : D → ℝ) (hr : 0 �
     | succ n ih =>
       by_cases h : n = 0
       · subst n
-        have := hp 1 one_pos
-        omega
+        change 2^1 ≤ 2 * m 1
+        rw [pow_one]
+        exact Nat.le_mul_of_pos_right _ (hp 1 one_pos)
       rw [pow_succ']
       exact Nat.mul_le_mul_left _ ((ih (by omega)).trans (hg n (hp n (by omega))).le)
   have ht := tendsto_pow_const_div_const_pow_of_one_lt (Fintype.card I)

@@ -231,3 +231,6 @@ This log separates accepted theorems from attempts and unresolved steps.
 
 - **02:21–02:26 UTC.** [349e3045 passed the full build and dependency audit](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53075227650), covering 5,344 declarations. [ProfilePrime](Pythagorean/ProfilePrime.lean) proves the Fourier profile for every prime, including two, from cyclic structure. [CyclicLocalCriterion](Pythagorean/CyclicLocalCriterion.lean) reduces the partition problem to cyclic structure, the additive estimate and the dynamical representation for suitable weights and a refining ultrafilter. Began the bounded-coordinate decomposition for §13.
 
+
+- **02:26–02:36 UTC.** The [next build](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53076267718) compiled [DefectSplit](Pythagorean/DefectSplit.lean), including the uniform integer solution bound and the dyadic primitive. Drafted [additive-route.md](additive-route.md). Corrected the growth induction and the choice of dual group in the spectral estimate. Began a finite-family detection argument to allow a restriction on one of the eight inputs.
+

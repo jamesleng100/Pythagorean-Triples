@@ -15,9 +15,9 @@ variable {X Y : Type} {s : Finset X} {f : X → D} {A : Finset D}
     {d : ℕ} {t : Fin d → Finset Y} {g : Y → D} {B δ κ : ℝ}
 
 def excess (A : Finset D) (t : Fin d → Finset Y) (g : Y → D) :=
-  ∑ r, ∑ x ∈ t r, ∑ y ∈ t r, coefficient A (g x / g y)
+  ∑ r, ∑ x ∈ t r, ∑ y ∈ t r, Spectrum.coefficient A (g x / g y)
 
-theorem energy_average {μ : ProbabilityMeasure Ω} (h : Represents μ A)
+theorem energy_average {μ : Measure (DiscreteDual.Ω D)} [IsProbabilityMeasure μ] (h : Represents μ A)
     (t : Fin d → Finset Y) (g : Y → D) :
     Integrable (energy t g) μ ∧ (∫ ω, energy t g ω ∂μ) = excess A t g := by
   have hi (r : Fin d) : Integrable (fun ω => ‖wave (t r) g ω‖^2) μ :=
@@ -29,15 +29,16 @@ theorem energy_average {μ : ProbabilityMeasure Ω} (h : Represents μ A)
   exact sum_congr rfl fun i _ => wave_second h _ _
 
 theorem detect (hA : 0 < A.card) (hb : 0 < B) (hd : 0 < δ) (hk : 0 ≤ κ) (hs : (s.card : ℝ) ≤ 4*B)
-    (hf : δ*B ≤ ∑ x ∈ s, coefficient A (f x))
-    (h : ∀ ω : Ω, δ/2*B ≤ ‖wave s f ω‖ → ∃ r, κ ≤ ‖wave (t r) g ω‖) :
+    (hf : δ*B ≤ ∑ x ∈ s, Spectrum.coefficient A (f x))
+    (h : ∀ ω : DiscreteDual.Ω D, δ/2*B ≤ ‖wave s f ω‖ → ∃ r, κ ≤ ‖wave (t r) g ω‖) :
     κ^2 * (δ/2) ≤ 4 * excess A t g := by
-  obtain ⟨μ,hμ⟩ := spectral hA
+  obtain ⟨μ,hp,hμ⟩ := spectral hA
+  letI := hp
   obtain ⟨hi,he⟩ := energy_average hμ t g
   have hi' : Integrable (fun ω => (wave s f ω).re) μ :=
     (Complex.continuous_re.comp (wave_continuous _ _)).integrable_of_hasCompactSupport
       (HasCompactSupport.of_compactSpace _)
-  have hbound (ω : Ω) : κ^2 * (wave s f ω).re ≤
+  have hbound (ω : DiscreteDual.Ω D) : κ^2 * (wave s f ω).re ≤
       κ^2 * (δ/2*B) + 4*B * energy t g ω := by
     have hr := Complex.re_le_norm (wave s f ω)
     by_cases hh : δ/2*B ≤ ‖wave s f ω‖

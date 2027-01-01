@@ -27,7 +27,7 @@ theorem double_size (U : D → ℝ) (A : Finset D) (R a : ℝ) :
     rcases le_total (U x) a with he|he
     · exact mem_union_left _ (mem_filter.mpr ⟨ha,abs_le.mpr ⟨by linarith,by linarith⟩⟩)
     exact mem_union_right _ (mem_filter.mpr ⟨ha,abs_le.mpr ⟨by linarith,by linarith⟩⟩)
-  rw [two_mul]
+  rw [two_mul (peak U A R)]
   exact (card_le_card h).trans ((card_union_le _ _).trans
     (Nat.add_le_add (peak_dominates _ _ _ _) (peak_dominates _ _ _ _)))
 

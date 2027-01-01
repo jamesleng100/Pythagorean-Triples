@@ -843,3 +843,4 @@ import Pythagorean.BandMajorant
 import Pythagorean.BandSpectrum
 import Pythagorean.BandDetection
 import Pythagorean.BandMass
+import Pythagorean.CubeSlices

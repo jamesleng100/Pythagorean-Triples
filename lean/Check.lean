@@ -2366,3 +2366,5 @@ run_cmd do
 #print axioms Pythagorean.Bands.heavy_mono
 #print axioms Pythagorean.Bands.interval_size
 #print axioms Pythagorean.Bands.excess_bound
+#print axioms Pythagorean.Cube.Kernel.slice_bound
+#print axioms Pythagorean.Cube.Kernel.smooth_slice
