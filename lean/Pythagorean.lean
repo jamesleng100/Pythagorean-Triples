@@ -894,3 +894,10 @@ import Pythagorean.DriftAnalytic
 import Pythagorean.DriftEndpoint
 import Pythagorean.DriftZeros
 import Pythagorean.DriftWindow
+import Pythagorean.DriftLifts
+import Pythagorean.DriftAngles
+import Pythagorean.DriftHull
+import Pythagorean.DriftAsymptotic
+import Pythagorean.DriftCover
+import Pythagorean.DriftSide
+import Pythagorean.DriftPanels

@@ -1,4 +1,5 @@
 import Pythagorean.PairedError
+import Pythagorean.LineSeparation
 
 /-!
 # The angular coordinate and the two squared slopes
@@ -68,14 +69,14 @@ theorem velocity_lower : velocity t (lower t) = 0 := by simp [velocity,Y_lower]
 theorem rate_derivative {r : ℝ} (hx : 0 < X t r) :
     HasDerivAt (rate t) (velocity t r) r := by
   have h₁ : HasDerivAt (X t) (-(t.b:ℝ)) r := by
-    simpa only [mul_one] using ((hasDerivAt_id' r).const_mul (t.b:ℝ)).const_sub (t.a:ℝ)
+    simpa only [mul_one] using! ((hasDerivAt_id' r).const_mul (t.b:ℝ)).const_sub (t.a:ℝ)
   have h₂ : HasDerivAt (Y t) (t.a:ℝ) r := by
-    simpa only [mul_one] using ((hasDerivAt_id' r).const_mul (t.a:ℝ)).const_add (t.b:ℝ)
+    simpa only [mul_one] using! ((hasDerivAt_id' r).const_mul (t.a:ℝ)).const_add (t.b:ℝ)
   have h₃ : X t r ^ 2 + Y t r ^ 2 ≠ 0 := by positivity
   have h := ((((h₁.const_mul 2).mul h₂).div ((h₁.pow 2).add (h₂.pow 2)) h₃).pow 2)
-  convert h using 1
+  convert h using 1 <;> try rfl
   unfold velocity
-  push_cast
+  norm_num
   field_simp
   ring
 

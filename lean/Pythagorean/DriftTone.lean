@@ -77,7 +77,7 @@ theorem Mode.slot (P : Ultrafilter ι) (A : Projection) (L : Eight → Lattice)
     simp only [if_neg hj]
     exact tendsto_const_nhds
   · intro j
-    split <;> [exact ha; exact A.one]
+    by_cases hj : j = i <;> simp [hj,ha]
   intro k z
   rw [one_mul,prod_eq_single i]
   · simp
@@ -104,7 +104,7 @@ theorem remove_power (P : Ultrafilter ι) (A : Projection) (L : Eight → Lattic
     rw [mul_div_cancel₀ _ (by positivity),sub_self]
   refine ⟨γ,fun i => ?_⟩
   simp only [RealMode,tone_sub,log_tone]
-  exact Mode.slot P A L (fun k => χ k / ψ) (ξ / ψ) (fun q => (ht q).div tendsto_const_nhds) ha i
+  exact Mode.slot P A L (fun k => χ k / ψ) (ξ / ψ) (fun q => (ht q).div' tendsto_const_nhds) ha i
 
 end Pythagorean.Drift
 

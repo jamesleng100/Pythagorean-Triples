@@ -50,7 +50,7 @@ open Drift
 
 variable {U : D → ℝ} {C : ℝ} (s : Split U k C)
 
-def coord : Index k → D → ℝ
+def coord : Drift.Index k → D → ℝ
   | none => fun q => s.h q + ∑ j, (⌊s.a j⌋:ℝ) * s.w j q
   | some j => s.w j
 
@@ -59,7 +59,7 @@ def coef (j : Fin k) := Int.fract (s.a j)
 theorem coef_mem (j : Fin k) : s.coef j ∈ Set.Icc (0:ℝ) 1 :=
   ⟨Int.fract_nonneg _, (Int.fract_lt_one _).le⟩
 
-theorem integral_coord (i : Index k) : Integral (s.coord i) := by
+theorem integral_coord (i : Drift.Index k) : Integral (s.coord i) := by
   cases i with
   | some j => exact s.integral j
   | none =>
@@ -77,7 +77,9 @@ theorem integral_coord (i : Index k) : Integral (s.coord i) := by
 theorem recover (q : D) : linear s.coef (fun j => s.coord j q) = U q := by
   rw [s.total q]
   simp only [linear,coord,coef,add_assoc,← sum_add_distrib]
-  exact congrArg (s.h q + ·) (sum_congr rfl fun j _ => by rw [← add_mul,Int.floor_add_fract])
+  apply congrArg (s.h q + ·)
+  refine sum_congr rfl fun j _ => ?_
+  rw [← add_mul,Int.floor_add_fract]
 
 end Deviations.Split
 

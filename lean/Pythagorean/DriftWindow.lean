@@ -10,6 +10,7 @@ noncomputable section
 namespace Pythagorean.Drift
 
 open Gaussian Principal Bands Finset
+open scoped Classical
 
 variable {p q N : ℕ} {t : Turn p} {u : Turn q} {τ : ℝ} {z : Lattice}
 
@@ -37,7 +38,6 @@ theorem dot_scaled (a : Lattice) (hz : 0 < (z.1:ℝ)) :
     (dot a z:ℝ) = aff a (ray z) * z.1 := by
   simp only [dot,Int.cast_add,Int.cast_mul,aff,ray]
   field_simp
-  ring
 
 theorem axis_pos (hz : z ∈ sample (forms t u) N) : 0 < (z.1:ℝ) := by
   have hi := (mem_filter.mp hz).2

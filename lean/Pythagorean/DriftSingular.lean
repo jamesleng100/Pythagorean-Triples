@@ -25,7 +25,7 @@ theorem drop_factor {f g : ℝ → ℝ} (hf : AnalyticAt ℝ f 0)
   have hh : Tendsto f (𝓝[>] 0) (𝓝 0) := by
     have ht := (continuousAt_id.mul hg).continuousWithinAt (s := Ioi 0)
     simpa only [id_eq,zero_mul] using (show Tendsto (fun x => x*g x) (𝓝[>] 0) (𝓝 (0*g 0))
-      from ht).congr' he.symm
+      from ht).congr' (he.mono fun _ h => h.symm)
   have h₀ : f 0 = 0 := tendsto_nhds_unique hf.continuousAt.continuousWithinAt hh
   filter_upwards [he,self_mem_nhdsWithin] with x hx (hx' : 0 < x)
   rw [dslope_of_ne _ hx'.ne',slope_def_field,h₀,hx,sub_zero,sub_zero,
@@ -40,7 +40,7 @@ theorem no_log_square {f : ℝ → ℝ} (hf : AnalyticAt ℝ f 0)
   have h₀ : dslope f 0 0 = 0 := by
     have ht : Tendsto (dslope f 0) (𝓝[>] 0) (𝓝 (0*log 0)) :=
       (show Tendsto (fun x => x*log x) (𝓝[>] 0) (𝓝 (0*log 0)) from
-        continuous_mul_log.continuousWithinAt).congr' h₁.symm
+        continuous_mul_log.continuousWithinAt).congr' (h₁.mono fun _ h => h.symm)
     simpa using tendsto_nhds_unique hc.continuousWithinAt ht
   let g := dslope (dslope f 0) 0
   have hg : Tendsto g (𝓝[>] 0) (𝓝 (g 0)) := (divided hd).continuousAt.continuousWithinAt

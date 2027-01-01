@@ -65,7 +65,7 @@ theorem original_small (s : Split U k B) (C : Four → ℝ) (x : Eight → D) (j
     exact (abs_add_le _ _).trans ((add_le_add (s.small _ _) (s.small _ _)).trans_eq
       (by ring))
   simp only [original,delta,entry,offset,reduceCtorEq,if_false,zero_add,Split.coord]
-  exact (abs_sub _ _).trans ((add_le_add (h j) (h base)).trans_eq (by ring))
+  exact (abs_sub _ _).trans ((add_le_add (h j) (h base)).trans_eq (show 2*B+2*B = 4*B by ring))
 
 end Pythagorean.Drift
 
