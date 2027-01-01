@@ -33,14 +33,14 @@ theorem two_errors {f g : Param → Circle} {a b : Phase} {ε : ℝ}
   exact add_le_add ((norm_sub_le_norm_sub_add_norm_sub _ (a i (refresh i x y):ℂ) _).trans
     (add_le_add le_rfl (ho x y))) le_rfl
 
+set_option maxHeartbeats 800000 in
 theorem middle_size (x : Sample i) (a : Circle) (δ : D →* Circle) (w : Five → Circle) :
     ‖cmean (fun y => (a:ℂ) * high δ w i (refresh i x y))‖ =
       ‖cmean ((pool i).middle (primeValues δ))‖ := by
   simp only [middle_refresh,mean_mul,norm_mul,Circle.norm_coe,one_mul]
   rw [mean_prod]
   simp only [mean_const]
-  rw [mean_prod]
-  exact congrArg norm (mean_const _)
+  rw [mean_prod (I := Angle i.1) (J := (pool i).Draw),mean_const]
 
 theorem conditional_comparison (χ ψ δ : D →* Circle) (a : Phase) (w : Five → Circle)
     {ε : ℝ} (ho : ∀ x y, ‖(a i (refresh i x y):ℂ) - a i x‖ ≤ ε) :

@@ -32,7 +32,9 @@ theorem rotation_limit (ρ : D →* H) (f : C(H,ℝ)) (r s : Param → D)
   have hc : 0 < C := ball_positive hδ
   let u := event uniform hA
   let g (q) := ∫ x in A, f (ρ q*x) ∂uniform
-  have ht := (h v).inner (tendsto_const_nhds (x := u))
+  have ht : Tendsto (fun i => ⟪(rotation ρ).koopman.avg (weights i) r v -
+      (rotation ρ).koopman.avg (weights i) s v,u⟫_ℝ) five (𝓝 ⟪(0 : Lp ℝ 2 uniform),u⟫_ℝ) :=
+    (h v).inner (tendsto_const_nhds (x := u))
   rw [inner_zero_left] at ht
   have hs : Tendsto (fun i => (weights i).mean (fun p => g (r p) - g (s p))) five (𝓝 0) := by
     refine ht.congr' (Eventually.of_forall fun i => ?_)
@@ -73,9 +75,11 @@ theorem Cube.Structure.rotation (hs : Cube.Structure)
   let r (p : Param) := a (legOne p) * b (legTwo p)
   let s (p : Param) := a q * r p
   have hu (p : Param) : ρ (r p) = (η (legOne p),η (legTwo p)) := by
-    rw [r,map_mul,ha,hb,Prod.mk_mul_mk,mul_one,one_mul]
+    unfold r
+    rw [map_mul,ha,hb,Prod.mk_mul_mk,mul_one,one_mul]
   have hv (p : Param) : ρ (s p) = (η q * η (legOne p),η (legTwo p)) := by
-    rw [s,map_mul,ha,hu,Prod.mk_mul_mk,one_mul]
+    unfold s
+    rw [map_mul,ha,hu,Prod.mk_mul_mk,one_mul]
   have ht := Joint.rotation_limit ρ ⟨f,hf⟩ r s
     (fun v => hs.joint_strong (Joint.rotation ρ).koopman v a b q)
   refine (ht.mono_left hp).congr' (Eventually.of_forall fun i => ?_)

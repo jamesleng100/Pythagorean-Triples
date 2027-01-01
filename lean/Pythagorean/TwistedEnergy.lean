@@ -50,7 +50,8 @@ theorem energy_integral {μ : ProbabilityMeasure Ω}
   refine w.mean_congr fun p _ => ?_
   rw [w.integral_mean (hi p),← w.mean_mul]
   refine w.mean_congr fun q _ => ?_
-  rw [g,integral_mul_const,hμ,corr,S.coefficient,← mul_assoc,mul_div_cancel₀ _ (by positivity),sq]
+  unfold g
+  rw [integral_mul_const,hμ,corr,S.coefficient,← mul_assoc,mul_div_cancel₀ _ (by positivity),sq]
 
 variable {ι : Type} {w : ι → Weights} {F : Filter ι}
 

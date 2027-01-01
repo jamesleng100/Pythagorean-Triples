@@ -48,7 +48,8 @@ theorem raise_unit (q : AtPrime s.Y) :
     ZMod.natCast_zmod_val,ZMod.natCast_zmod_val,Units.val_mul]
   by_cases he : q = P
   · rw [multiplier,dif_pos he,if_pos he,Units.val_one,Nat.cast_one]
-  rw [multiplier,dif_neg he,if_neg he,ZMod.coe_unitOfCoprime]
+  rw [multiplier,dif_neg he,if_neg he]
+  rfl
 
 theorem raise_residue (hz : ¬s.wraps P z) (q : AtPrime s.Y) (hq : q.val ≤ s.R) :
     P.val * s.residue z q ≡ s.residue (s.raiseBy P z) q [MOD power q] := by
@@ -70,7 +71,7 @@ theorem raise_low (hl : P.val ≤ s.R) (hz : ¬s.wraps P z) (δ : D →* Circle)
     rw [s.raise_exponent P z hz]
     by_cases he : q = P
     · subst q
-      simp only [r,if_pos hl,if_pos rfl,← add_assoc,pow_succ']
+      simp only [r,if_pos hl,ite_true,eq_self,← add_assoc,pow_succ']
     simp only [r,if_neg he,add_zero,one_mul]
   unfold lowProduct
   rw [prod_congr rfl (fun q _ => hh q),prod_mul_distrib]

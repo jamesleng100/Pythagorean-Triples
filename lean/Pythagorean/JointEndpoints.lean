@@ -68,6 +68,7 @@ theorem block_mean :
     avg (fun z : (pool i).Draw => flag ((pool i).wraps h.v z)) = 1 / ((pool i).R:ℝ) := by
   let s := pool i
   let a : Fin (s.width h.v) := (finRotate (s.width h.v)).symm 0
+  change avg (fun z : s.Draw => flag ((z h.v).1 = a)) = 1 / (s.R:ℝ)
   rw [marginal (X := s.LocalDraw) h.v (fun b => flag (b.1 = a)),avg_prod]
   simp only [avg_const,boundary_probability,Fintype.card_fin]
   rw [Scales.width,if_pos (show h.v.val ≤ (pool i).R from h.block)]

@@ -49,7 +49,7 @@ theorem rational_field (hp : (P : Filter Five) ≤ five) : RationalFieldProblem 
     (transfer.mono hp) (additive_of_lines hs.additive_lines)
 
 theorem kernel (hp : (P : Filter Five) ≤ five) : KernelProblem weights P := by
-  have h := hs.rotation hp
+  have h : RotationTest weights P := hs.rotation hp
   have hd := ((dichotomy_of_cancellation hs.scalar_cancellation).torsion hp).rigid.diffuse
   have hv := hd.quotients h CompactTest.infinite_quotient
   have ho := OperatorPrime.of_field (hs.prime_field hp)

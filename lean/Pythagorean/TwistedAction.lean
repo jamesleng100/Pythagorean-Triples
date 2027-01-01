@@ -29,8 +29,7 @@ def turn (z : Circle) (v : Double V) : Double V := WithLp.toLp 2
   ((z:ℂ).re • v.fst - (z:ℂ).im • v.snd, (z:ℂ).im • v.fst + (z:ℂ).re • v.snd)
 
 theorem unit_circle (z : Circle) : (z:ℂ).re^2 + (z:ℂ).im^2 = 1 := by
-  simpa only [Complex.sq_norm,Complex.normSq_apply,sq,one_mul] using
-    congrArg (fun x : ℝ => x^2) (Circle.norm_coe z)
+  rw [sq,sq,← Complex.normSq_apply,← Complex.sq_norm,Circle.norm_coe,one_pow]
 
 theorem turn_inner (z : Circle) (v w : Double V) :
     ⟪turn z v,turn z w⟫_ℝ = ⟪v,w⟫_ℝ := by

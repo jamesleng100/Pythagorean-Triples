@@ -58,6 +58,7 @@ theorem first_model (h : SmallDiscrepancy (χ/η)) :
 
 theorem local_second (h : LocalCharacter η) :
     Tendsto (fun i => avg fun x => ‖(η (legTwo (shape i x)):ℂ) - 1‖) five (𝓝 0) := by
+  classical
   refine Metric.tendsto_nhds.mpr fun ε he => ?_
   obtain ⟨d,e,hd,hh⟩ := h _ (half_pos he)
   apply eventually_curry_iff.mpr

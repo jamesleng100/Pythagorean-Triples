@@ -43,7 +43,8 @@ theorem Unitary.avg_sub_avg (S : Unitary V) (v : V) (f g : Param → D)
     Tendsto (fun i => S.avg (weights i) f v - S.avg (weights i) g v) five (𝓝 0) := by
   let h := fun i => (average (weights i) f).sub (average (weights i) g)
   have hu (i ω) : ‖(h i).symbol ω‖ ≤ 2 := by
-    rw [h,symbol_sub]
+    unfold h
+    rw [symbol_sub]
     exact (norm_sub_le _ _).trans ((add_le_add (symbol_bound _ _ _)
       (symbol_bound _ _ _)).trans_eq (by norm_num))
   have hh := polynomial_zero S v h hu (fun ω => by simp only [h,symbol_sub]; exact ht ω)
@@ -53,11 +54,11 @@ theorem Unitary.avg_sub_avg (S : Unitary V) (v : V) (f g : Param → D)
 theorem joint_symbol (w : Weights) (a b : D →* D) (ω : Ω) :
     (average w (fun p => a (legOne p) * b (legTwo p))).symbol ω =
       w.complex (Joint.test ((phase ω).comp a) ((phase ω).comp b)) := by
-  simp only [average,symbol,Weights.complex,value_mul,value,Joint.test,MonoidHom.comp_apply]
+  simp only [Polynomial.average,symbol,Weights.complex,value_mul,value,Joint.test,MonoidHom.comp_apply]
 
 theorem translate_symbol (w : Weights) (s : Param → D) (q : D) (ω : Ω) :
     (average w (fun p => q * s p)).symbol ω = value q ω * (average w s).symbol ω := by
-  simp only [average,symbol,value_mul,Finset.mul_sum,mul_smul_comm]
+  simp only [Polynomial.average,symbol,value_mul,Finset.mul_sum,mul_smul_comm]
 
 end Spectrum
 

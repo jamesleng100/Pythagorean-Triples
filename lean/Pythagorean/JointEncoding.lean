@@ -22,7 +22,9 @@ theorem rational_surjection (A : Type) [CommGroup A] [Countable A] :
   refine ⟨r,fun x => ?_⟩
   obtain ⟨n,rfl⟩ := hb x
   refine ⟨posNat (e n).val,?_⟩
-  rw [hr _ (e n).property,a,dif_pos (e n).property]
+  rw [hr _ (e n).property]
+  unfold a
+  rw [dif_pos (e n).property]
   exact congrArg b (Function.leftInverse_invFun e.injective n)
 
 theorem encoding :

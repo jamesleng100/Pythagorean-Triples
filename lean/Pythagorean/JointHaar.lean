@@ -65,8 +65,10 @@ theorem Cube.Structure.first_zero (hs : Cube.Structure) (hχ : χ ≠ 1) :
   · exact Joint.pretentious_first hχ h
   have ht := Joint.aperiodic_conditional (χ := χ) (ψ := 1) hs (Or.inl h)
   refine squeeze_zero_norm (fun i => ?_) ht
-  simpa only [Joint.test,MonoidHom.one_apply,Circle.coe_one,mul_one] using
-    Joint.coarse_bound i (Joint.test χ 1)
+  have he : Joint.test χ 1 = fun p => (χ (legOne p):ℂ) := by
+    funext p
+    simp [Joint.test]
+  simpa only [he] using Joint.coarse_bound i (Joint.test χ 1)
 
 theorem Cube.Structure.joint_zero (hs : Cube.Structure) (hχ : χ ≠ 1) (ψ : D →* Circle) :
     Tendsto (fun i => (weights i).complex (Joint.test χ ψ)) five (𝓝 0) := by

@@ -52,6 +52,7 @@ theorem local_average_error (f : C(H,ℝ)) {ε : ℝ} (he : 0 < ε) :
   rw [mul_one,dist_eq_norm] at ht
   exact ht.le
 
+set_option maxHeartbeats 1000000 in
 theorem rotation_inner (ρ : D →* H) (f : C(H,ℝ)) :
     ∃ v : Lp ℝ 2 (uniform (H := H)), ∀ {B : Set H} (hB : MeasurableSet B) (q : D),
       ⟪(rotation ρ).koopman.T q v,event uniform hB⟫_ℝ = ∫ x in B, f (ρ q * x) ∂uniform := by
