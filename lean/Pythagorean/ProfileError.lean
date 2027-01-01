@@ -19,11 +19,12 @@ variable {N : ℕ} {τ : ℝ} {E : Finset ℕ} {G : Type} [CommGroup G]
 theorem interval_exception (hn : 0 < N) (he : (E.card:ℝ) ≤ τ*(2*N)) :
     avg (fun n : Interval N => flag (n.val ∈ E)) ≤ τ := by
   let ker (P : Interval N → Prop) := univ.filter P
+  have hmem (P : Interval N → Prop) {x} (h : x ∈ ker P) : P x := (mem_filter.mp h).2
   let A := ker (fun n : Interval N => n.val ∈ E)
   have hc : A.card ≤ E.card := by
     refine card_le_card_of_injOn (fun n : Interval N => n.val) ?_
       (Subtype.val_injective.injOn)
-    exact fun n h => (mem_filter.mp h).2
+    exact fun n h => hmem _ h
   have hcard : (Fintype.card (Interval N):ℝ) = 2*(N:ℝ) := by
     rw [Fintype.card_coe]
     simp only [PrimeScale.interval,Nat.card_Icc,Nat.floor_natCast,Nat.add_sub_cancel]

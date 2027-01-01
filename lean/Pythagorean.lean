@@ -812,3 +812,14 @@ import Pythagorean.ProfileFit
 import Pythagorean.ProfileError
 import Pythagorean.ProfileKeep
 import Pythagorean.ProfileExperiment
+import Pythagorean.PrimeWaveLift
+import Pythagorean.PrimeWaveApprox
+import Pythagorean.PrimeWaveDichotomy
+import Pythagorean.PrimeWaveMerge
+import Pythagorean.ProfileDescend
+import Pythagorean.ProfileTable
+import Pythagorean.ProfileCompare
+import Pythagorean.ProfileFrame
+import Pythagorean.ProfileAssemble
+import Pythagorean.ProfileBases
+import Pythagorean.SpreadCount
