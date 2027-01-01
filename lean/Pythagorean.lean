@@ -1061,3 +1061,10 @@ import Pythagorean.CrossMaps
 import Pythagorean.CrossFixed
 import Pythagorean.CrossAround
 import Pythagorean.CrossSample
+import Pythagorean.CrossShared
+import Pythagorean.CrossOrder
+import Pythagorean.CrossCentre
+import Pythagorean.CrossDraw
+import Pythagorean.CrossOverlap
+import Pythagorean.CrossDiagonal
+import Pythagorean.CrossSpectrum

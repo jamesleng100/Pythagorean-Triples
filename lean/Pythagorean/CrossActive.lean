@@ -22,13 +22,17 @@ variable {X : Type} [MeasurableSpace X] {μ : Measure X}
 
 def silent (μ : Measure X) (F : X → B →L[ℂ] A) : Submodule ℂ A where
   carrier := {v | ∀ᵐ x ∂μ, ((F x)†) v = 0}
-  zero_mem' := Eventually.of_forall fun _ => map_zero _
+  zero_mem' := by
+    simp only [Set.mem_setOf_eq]
+    exact Eventually.of_forall fun _ => map_zero _
   add_mem' := by
     intro u v hu hv
+    simp only [Set.mem_setOf_eq] at hu hv ⊢
     filter_upwards [hu,hv] with x hx hy
     rw [map_add,hx,hy,zero_add]
   smul_mem' := by
     intro r v hv
+    simp only [Set.mem_setOf_eq] at hv ⊢
     filter_upwards [hv] with x hx
     rw [map_smul,hx,smul_zero]
 

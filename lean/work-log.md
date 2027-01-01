@@ -265,3 +265,6 @@ This log separates accepted theorems from attempts and unresolved steps.
 
 - **06:19–06:22 UTC.** [Lean compiled the instantiation of the crossing](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53099631897), including [Components.crossings](Pythagorean/CrossInstantiate.lean). The first pass through the operator modules reported notation and disintegration errors. Made adjoint applications explicit and switched to the kernel disintegration identity. Added the argument for fixed positive squares on reducing subspaces.
 
+
+- **06:22–06:27 UTC.** [Verified the first two posteriors and the commutation identities](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53100081086). In [CrossDouble](Pythagorean/CrossDouble.lean), given the parameter of a row, both full columns have the product of their laws given the corresponding base states. [CrossCommuting](Pythagorean/CrossCommuting.lean) establishes commutation in one direction assuming the two couplings, constancy of squares and injectivity. The remaining diagnostics concern a submodule carrier and ambient measurable spaces. Drafted the [couplings](Pythagorean/CrossDraw.lean) and [simultaneous spectral argument](Pythagorean/CrossSpectrum.lean).
+

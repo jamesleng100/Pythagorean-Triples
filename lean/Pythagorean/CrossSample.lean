@@ -26,7 +26,7 @@ theorem known (hu : U ≤ m) (hp : Measurable[U,n] π) :
   have he : joint U n π = U := le_antisymm
     (joint_le (m := U) le_rfl le_rfl hp) (base_le _ _ _)
   have hh := adjoin_coordinate (μ := μ) hu (hp.mono hu le_rfl)
-  have ht : ∀ (V : MeasurableSpace X) (hv : V ≤ m), V = U →
+  have ht : ∀ (V : MeasurableSpace X) (hv : V ≤ m), letI : MeasurableSpace X := m; V = U →
       (∀ᵐ x ∂μ, ∀ᵐ y ∂conditional μ hv x, π y = π x) →
       ∀ᵐ x ∂μ, ∀ᵐ y ∂conditional μ hu x, π y = π x := by
     rintro _ _ rfl h
