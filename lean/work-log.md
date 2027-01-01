@@ -306,3 +306,6 @@ This log separates accepted theorems from attempts and unresolved steps.
 
 - **08:09–08:20 UTC.** [1b5bde09](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53111225523) compiled the base measurability lemmas. [f7eae299](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53111757187) caught rewrite, summation and order-of-positions errors in the counting proofs. Drafted the [unique measurable completion](Pythagorean/CountingPartner.lean), [moving labels through the square](Pythagorean/CountingFollow.lean) and finite-measure tests for the transition operator. These tests avoid assuming a finite total number of labels. 
 
+
+- **08:20–08:29 UTC.** [76e7ab23](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53112297369) compiled the grid and finite tests. [3f3dac97](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53112734713) compiled the counting lift and projection lemmas through [pair domination](Pythagorean/CountingBound.lean). Pending modules had an omitted import and competing measurable spaces. Wrote a finite summation proof of [operator rigidity](Pythagorean/TransitionRigidity.lean) and began the Radon–Nikodym construction of the vectors in §11.
+

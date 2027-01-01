@@ -1183,3 +1183,9 @@ import Pythagorean.TransitionSection
 import Pythagorean.TransitionFormula
 import Pythagorean.TransitionPair
 import Pythagorean.TransitionChange
+import Pythagorean.TransitionRigidity
+import Pythagorean.TransitionIdentity
+import Pythagorean.TransitionDensity
+import Pythagorean.TransitionRowVector
+import Pythagorean.TransitionKernel
+import Pythagorean.TransitionRead

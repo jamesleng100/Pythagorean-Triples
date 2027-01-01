@@ -95,3 +95,9 @@ import Pythagorean
 #check Pythagorean.Codes.Catalogue.for_component
 #check Pythagorean.Codes.Catalogue.moves_preserve_tags
 
+
+#check Pythagorean.Codes.Kind.CompatibleLaw.preserves
+#check Pythagorean.Codes.Kind.pair_dominated
+#check Pythagorean.Codes.Kind.component_identity
+#check Pythagorean.Codes.Kind.exact_transition
+

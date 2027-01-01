@@ -29,10 +29,9 @@ theorem row_label (i : Position) (n : ℕ) :
 
 theorem row_event (i : Position) (n : ℕ) :
     MeasurableSet[rowBase A P i] ((k.rowEntries i).domain n) := by
-  letI : MeasurableSpace (Three (Three A.X)) := rowBase A P i
   have hh : Measurable[rowBase A P i,A.Q P] (row i) := Measurable.of_comap_le le_rfl
   exact (k.match_meas hh (k.row_label i n)).inter
-    (all_meas (p := fun x m => m < n → (k.rowEntries i).read m x ≠ (k.rowEntries i).read n x)
+    (@all_meas _ (rowBase A P i) ℕ _ (fun x m => m < n → (k.rowEntries i).read m x ≠ (k.rowEntries i).read n x)
       fun m => imp_meas (MeasurableSet.const (m < n))
         (measurableSet_eq_fun (k.row_label i m) (k.row_label i n)).compl)
 
@@ -43,7 +42,7 @@ abbrev initial (i : Position) (u v : Cross.Space k.ζ) :=
   k.dataPair u v ∘ Prod.map (row i) id
 
 abbrev transported (i j : Position) (u v : Cross.Space k.ζ) :=
-  k.initial j u v ∘ (fun w => (w.1,k.follow i j w.1 w.2))
+  k.initial j u v ∘ (fun w : Three (Three A.X) × Tuple => (w.1,k.follow i j w.1 w.2))
 
 variable {d : Three A.X} (h : Good A P d) (b : k.CompatibleLaw (column A P d))
   (i j : Position) (u v : Cross.Space k.ζ)

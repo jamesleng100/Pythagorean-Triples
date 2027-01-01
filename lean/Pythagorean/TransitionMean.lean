@@ -11,8 +11,8 @@ namespace Pythagorean.Components
 open MeasureTheory ProbabilityTheory Filter Set
 open scoped ProbabilityTheory
 
-variable {X : Type} [m : MeasurableSpace X] [StandardBorelSpace X]
-  {μ : Measure X} [IsProbabilityMeasure μ] {U : MeasurableSpace X} (hu : U ≤ m)
+variable {X : Type} {U : MeasurableSpace X} [m : MeasurableSpace X] [StandardBorelSpace X]
+  {μ : Measure X} [IsProbabilityMeasure μ] (hu : U ≤ m)
   {S : Set X} (hS : MeasurableSet[U] S)
 
 include hu hS
