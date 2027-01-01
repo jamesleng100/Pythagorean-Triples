@@ -377,3 +377,6 @@ This log separates accepted theorems from attempts and unresolved steps.
 - **11:04–11:11 UTC.** [Lean checked](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53129553371) the equivalence to the rank-one module inverse, the U²-to-higher-order upgrade for an arbitrary kernel of normalized L¹ norm one, the triangle bound and the usual Gowers norm normalization. Corrected a repeated conditional in the unwrapped part of the derivative. Routed the downstream theorems through a single-order assumption to expose the unconditional U² cases. Added the coordinate-space and arithmetic-function interface and drafted an equivalent finite testing formulation of the additive hypothesis.
 
 
+- **11:11–11:18 UTC.** [Lean checked](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53130267351) the transfer to every cycle length and both directions of the equivalence with the finite testing formulation of the additive inverse input. The compactness proof for the space of functions had a syntax error in an indexed intersection. Split the binders, improved the growth-function hypotheses and drafted the spectral cover, the prescribed bandwidth in (3.8) and the higher-order estimate for every admissible choice of its parameters.
+
+

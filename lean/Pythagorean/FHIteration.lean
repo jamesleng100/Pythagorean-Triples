@@ -35,7 +35,7 @@ universe u
 /-- After j refinements, either two plans work or the last one has
 expected squared L² norm at least j ε². -/
 theorem iterate {d : ℕ} (ho : AtOrder d) {ε : ℝ} (he : 0 < ε)
-    {δ : ℕ → ℕ → ℝ} (hδ : ∀ Q R, 0 < δ Q R) (j : ℕ) :
+    {δ : ℕ → ℕ → ℝ} (hδ : ∀ Q R, 0 < Q → 0 < R → 0 < δ Q R) (j : ℕ) :
     ∃ B : ℕ, ∃ P : Plan, P.R ≤ B ∧
     ∀ M N : ℕ, ∀ [Fact M.Prime], 2*B ≤ M → N ≤ M →
     ∀ {Ω : Type u} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ] (F : Ensemble Ω),
@@ -49,7 +49,7 @@ theorem iterate {d : ℕ} (ho : AtOrder d) {ε : ℝ} (he : 0 < ε)
     exact (F.score_bounds μ (Plan.fit_of (le_refl Plan.first.R) hm) hn).1
   | succ j ih =>
     obtain ⟨B,P,hb,hy⟩ := ih
-    obtain ⟨P',hr,hg⟩ := P.ofAvailable (ho _ (hδ P.Q P.R))
+    obtain ⟨P',hr,hg⟩ := P.ofAvailable (ho _ (hδ P.Q P.R P.period P.R_pos))
     refine ⟨max B P'.R,P',le_max_right _ _,?_⟩
     intro M N hM hm hn Ω m μ hμ F
     have hb' : B ≤ max B P'.R := le_max_left _ _
@@ -64,7 +64,7 @@ theorem iterate {d : ℕ} (ho : AtOrder d) {ε : ℝ} (he : 0 < ε)
     exact (add_le_add_left h _).trans ht.le
 
 theorem choose_plans {d : ℕ} (ho : AtOrder d) {ε : ℝ} (he : 0 < ε)
-    {δ : ℕ → ℕ → ℝ} (hδ : ∀ Q R, 0 < δ Q R) :
+    {δ : ℕ → ℕ → ℝ} (hδ : ∀ Q R, 0 < Q → 0 < R → 0 < δ Q R) :
     ∃ B : ℕ, 0 < B ∧ ∀ M N : ℕ, ∀ [Fact M.Prime], 2*B ≤ M → N ≤ M →
       ∀ {Ω : Type u} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ] (F : Ensemble Ω),
         Selected d ε δ B M N μ F := by

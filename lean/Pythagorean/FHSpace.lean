@@ -29,7 +29,7 @@ theorem closed_functions : IsClosed functions := by
   let A (n : ℕ) := {f : ℕ → ℂ | ‖f n‖ ≤ 1}
   let B (m n : ℕ) := {f : ℕ → ℂ | f (m*n) = f m * f n}
   have he : functions = (⋂ n, A n) ∩
-      (⋂ (m n : ℕ) (_ : 0 < m) (_ : 0 < n) (_ : m.Coprime n), B m n) ∩
+      (⋂ m : ℕ, ⋂ n : ℕ, ⋂ _ : 0 < m, ⋂ _ : 0 < n, ⋂ _ : m.Coprime n, B m n) ∩
       {f : ℕ → ℂ | f 0 = 0} := by
     ext f
     simp only [Set.mem_inter_iff,Set.mem_iInter,A,B,Set.mem_setOf_eq]

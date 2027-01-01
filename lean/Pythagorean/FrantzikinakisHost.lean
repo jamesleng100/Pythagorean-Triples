@@ -1,7 +1,7 @@
 import Pythagorean.FHCyclic
 import Pythagorean.FHSpace
 import Pythagorean.FHGowers
-import Pythagorean.FHUpgrade
+import Pythagorean.FHTuned
 
 /-!
 # Frantzikinakis–Host structure theorems in the usual Gowers norm notation
@@ -59,7 +59,7 @@ theorem prime_cycle (hi : Scale.Inverse) {s : ℕ} (hs : 2 ≤ s) {ε : ℝ} (he
 The bound B is chosen before the cycle length, the prefix and the law.
 The two kernels are chosen before the individual function. -/
 theorem theorem_2_1 (hi : Scale.Inverse) {s : ℕ} (hs : 2 ≤ s) {ε : ℝ} (he : 0 < ε)
-    (G : ℕ → ℕ → ℝ → ℝ) (hg : ∀ Q R, 0 < G Q R ε) :
+    (G : ℕ → ℕ → ℝ → ℝ) (hg : ∀ Q R, 0 < Q → 0 < R → 0 < G Q R ε) :
     ∃ B : ℕ, 0 < B ∧ ∀ M N : ℕ, ∀ [Fact M.Prime], 2*B ≤ M → N ≤ M →
       ∀ (ν : Measure functions) [IsProbabilityMeasure ν],
         ∃ Q R : ℕ, 0 < Q ∧ Q ≤ B ∧ 0 < R ∧ R ≤ B ∧
@@ -78,7 +78,7 @@ theorem theorem_2_1 (hi : Scale.Inverse) {s : ℕ} (hs : 2 ≤ s) {ε : ℝ} (he
   intro f hf
   obtain ⟨⟨h₁,h₂⟩,hst,_,_,_,hu⟩ := h f hf
   rw [Nat.sub_add_cancel (by omega : 1 ≤ s)] at hu
-  exact ⟨h₁,h₂,hst,(gowers_le_iff _ _ (one_div_pos.mpr (hg Q R)).le).mpr hu⟩
+  exact ⟨h₁,h₂,hst,(gowers_le_iff _ _ (one_div_pos.mpr (hg Q R hq hr)).le).mpr hu⟩
 
 /-- Unconditional U² case on the original cycle. -/
 theorem theorem_1_1_two {ε : ℝ} (he : 0 < ε) :
@@ -96,7 +96,7 @@ theorem theorem_1_1_two {ε : ℝ} (he : 0 < ε) :
 
 /-- Unconditional U² case with arbitrary control and a probability law. -/
 theorem theorem_2_1_two {ε : ℝ} (he : 0 < ε)
-    (G : ℕ → ℕ → ℝ → ℝ) (hg : ∀ Q R, 0 < G Q R ε) :
+    (G : ℕ → ℕ → ℝ → ℝ) (hg : ∀ Q R, 0 < Q → 0 < R → 0 < G Q R ε) :
     ∃ B : ℕ, 0 < B ∧ ∀ M N : ℕ, ∀ [Fact M.Prime], 2*B ≤ M → N ≤ M →
       ∀ (ν : Measure functions) [IsProbabilityMeasure ν],
         ∃ Q R : ℕ, 0 < Q ∧ Q ≤ B ∧ 0 < R ∧ R ≤ B ∧
@@ -114,7 +114,7 @@ theorem theorem_2_1_two {ε : ℝ} (he : 0 < ε)
   refine ⟨Q,R,hq,hq',hr,hr',K,L,hk,hl,?_,ha⟩
   intro f hf
   obtain ⟨⟨h₁,h₂⟩,hst,_,_,_,hu⟩ := h f hf
-  exact ⟨h₁,h₂,hst,(gowers_le_iff _ _ (one_div_pos.mpr (hg Q R)).le).mpr hu⟩
+  exact ⟨h₁,h₂,hst,(gowers_le_iff _ _ (one_div_pos.mpr (hg Q R hq hr)).le).mpr hu⟩
 
 end Pythagorean.Cube.FH
 

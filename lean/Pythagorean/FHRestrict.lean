@@ -36,6 +36,7 @@ theorem place_shift (x t : ZMod N) :
     rw [Nat.cast_sub (by omega),ZMod.natCast_self,sub_zero,he]
   exact he' ▸ place_cast (M := N) (n := place x + t.val - N) (mem_Icc.mpr ⟨by omega,by omega⟩)
 
+omit [NeZero M] in
 /-- The wrapped interval is a difference of two prefixes. -/
 theorem trim_diff (h : H ≤ N) (f : ZMod M → ℂ) (t : ZMod N) :
     diff t (trim N H f) =

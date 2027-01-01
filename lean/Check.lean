@@ -3824,3 +3824,18 @@ run_cmd do
 #print axioms Pythagorean.Cube.Scale.finite_iff
 #print Pythagorean.Cube.Scale.FiniteInverse
 #check Pythagorean.Cube.Scale.finite_iff
+#print axioms Pythagorean.partitionRegular_of_module_inverse
+#print axioms Pythagorean.partitionRegular_of_finite_inverse
+#print axioms Pythagorean.positiveForm_of_finite_inverse
+#check Pythagorean.partitionRegular_of_module_inverse
+#check Pythagorean.partitionRegular_of_finite_inverse
+#check Pythagorean.positiveForm_of_finite_inverse
+#print axioms Pythagorean.Cube.FH.Plan.covers_of_two
+#print axioms Pythagorean.Cube.FH.factorial_cover
+#print axioms Pythagorean.Cube.FH.Plan.band_enlarge
+#print axioms Pythagorean.Cube.FH.Plan.error_gain
+#print axioms Pythagorean.Cube.FH.Plan.near_gain
+#print axioms Pythagorean.Cube.FH.Plan.fourier_remainder
+#print axioms Pythagorean.Cube.FH.Plan.two_enlarge
+#print axioms Pythagorean.Cube.FH.tuned_two
+#print axioms Pythagorean.Cube.FH.tuned

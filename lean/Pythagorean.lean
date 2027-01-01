@@ -1332,3 +1332,7 @@ import Pythagorean.HKFinite
 import Pythagorean.HKControl
 import Pythagorean.HKExtract
 import Pythagorean.HKFiniteIff
+import Pythagorean.FHInputs
+import Pythagorean.FHCover
+import Pythagorean.FHEnlarge
+import Pythagorean.FHTuned

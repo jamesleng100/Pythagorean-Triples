@@ -9,9 +9,25 @@
 | Three parts with an averaged error for a probability law | `theorem_2_1`, [general measurable families](Pythagorean/FHStrong.lean) |
 | Unconditional $U^2$ cases | [structure_two](Pythagorean/FHStructure.lean) for prime cycles, `theorem_1_1_two` for all lengths and `theorem_2_1_two` for laws |
 | From $U^2$ to any fixed order for the same smoothing | [upgrade](Pythagorean/FHUpgrade.lean) |
-| Composition with the Pythagorean argument | [partitionRegular_of_inverse](Pythagorean/FHConclusion.lean) |
+| Composition with the Pythagorean argument | [partitionRegular_of_inverse](Pythagorean/FHConclusion.lean) and [the versions for the equivalent inputs](Pythagorean/FHInputs.lean) |
 
 The comparison is with [Frantzikinakis and Host, Theorem 1.1](https://arxiv.org/pdf/1403.0945#page=2), [Theorem 2.1](https://arxiv.org/pdf/1403.0945#page=7) and [Theorem 8.1](https://arxiv.org/pdf/1403.0945#page=47). We choose the integer parameters of the dilated Fejér kernels directly. The proof does not use the particular minimization over factorials in their (3.2). In the three-component theorem the complexity bound precedes the length and probability law. The choice within that bound comes afterwards, as in [§8.10, equations (8.19)–(8.20)](https://arxiv.org/pdf/1403.0945#page=53).
+
+The public statements can be inspected after building the corresponding modules.
+
+```lean
+import Pythagorean.FrantzikinakisHost
+import Pythagorean.HKFiniteIff
+
+open Pythagorean.Cube
+#check FH.theorem_1_1
+#check FH.prime_cycle
+#check FH.theorem_2_1
+#check FH.theorem_1_1_two
+#check FH.theorem_2_1_two
+#check Scale.module_iff
+#check Scale.finite_iff
+```
 
 ## Conventions
 
@@ -38,6 +54,25 @@ Here and below $\mathbb E f_i p_i$ means the average of the product. The pairing
 [HKModule](Pythagorean/HKModule.lean) gives two equivalent formulations. One tests against $p_i b_i$, allowing a bounded coefficient $b$ from the lower factor. The other requires that demodulation by a suitable phase leaves positive lower-order norm in the limit. [Ordinary Fourier analysis](Pythagorean/HKBase.lean) supplies the $U^2$ base case.
 
 This formulation is motivated by [Szegedy, Definition 3.5 and Theorems 15–16](https://arxiv.org/pdf/1203.2260#page=38). An implementation via that theory would need the passage between arrays and measurable representatives, including the factor characterization and the rank-one decomposition. This is not a Lean formalization of those theorems or a direct appeal to the classical Host–Kra theorem for a single transformation.
+
+### An equivalent finite testing formulation
+
+[HKFinite](Pythagorean/HKFinite.lean) states an alternative additive input. It is a schema of finite tests, with no ultrafilter in its statement. It does not give numerical bounds. Set $\tau_j=1/(j+1)$ and write $D_d(g)=\|g\|_{U^{d+1}}^{2^{d+1}}$.
+
+A test list consists of an integer $r$ and finitely many pairs $(k,l)$. For a disk-valued $f$, passing it means finding one phase $p$ with $|\mathbb E fp|\ge\tau_r$ and, for every listed pair,
+
+$$
+ \forall h,\ \forall |g|\le1,\qquad
+ D_d(g)\le\tau_l \quad\Longrightarrow\quad
+ |\mathbb E g\Delta_h p|\le\tau_k .
+$$
+
+Let $B$ be any set of permitted lists with the following stopping property. For every proposed $r$ and every sequence $a(0),a(1),\ldots$ of input thresholds, some list $(r,\{(k,a(k)):k<m\})$ belongs to $B$. The finite inverse statement asks, for each $d\ge1$, positive $\varepsilon$ and such $B$, for a finite collection of permitted lists. On every sufficiently large prime cycle, every disk-valued $f$ with $D_{d+1}(f)\ge\varepsilon$ must pass at least one of them. Thus the dependence of the input thresholds on the character can be kept in the statement without choosing a universal rate in advance.
+
+* [From the limit to finite lists](Pythagorean/HKExtract.lean), enumerate the countable set of test lists. Failure would give a sequence of functions defeating successively longer initial segments. A correlating character in the limit has, for each output tolerance, an input tolerance that works eventually and uniformly in all shifts and tests. Otherwise [diagonal selection](Pythagorean/HKControl.lean) produces a null test violating the lower-factor condition. The stopping property now gives a single permitted list that is eventually passed.
+* [From finite lists to the limit](Pythagorean/HKFiniteIff.lean), take $B$ to be the lists that eventually fail. If $B$ misses all finite prefixes of some proposed thresholds, every prefix is eventually passed, by the ultrafilter property. Simultaneous selection gives one correlating phase array whose derivatives satisfy all the required tests. If $B$ satisfies the stopping property, the finite inverse statement instead gives a finite collection whose members all eventually fail, a contradiction.
+
+The equivalence concerns an additive Fourier inverse theorem. It leaves the inverse assumption in place. It does not supply an inverse theorem for a three-point multiplicative action.
 
 ### How to read the assumption against the literature
 

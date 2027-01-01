@@ -27,7 +27,7 @@ theorem structure_cyclic {d : ℕ} (ho : AtOrder d) (hd : 0 < d) {ε : ℝ} (he 
   refine ⟨Q,R,max L (2*R),hq,hr,lt_of_lt_of_le (by omega : 0 < 2*R) (le_max_right _ _),?_⟩
   intro N hN hn f hf
   obtain ⟨M,hp,ha,hb⟩ := Nat.exists_prime_lt_and_le_two_mul N (NeZero.ne _)
-  letI : Fact M.Prime := ⟨hp⟩
+  let : Fact M.Prime := ⟨hp⟩
   obtain ⟨K,_,_,_,hk⟩ := hu M (((max_le_iff.mp hn).2).trans ha.le)
   obtain ⟨hs,he'⟩ := hk N ha.le f hf
   let g (n : ℕ) := smooth N K f n

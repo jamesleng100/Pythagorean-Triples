@@ -45,7 +45,7 @@ universe u
 cycle, the prefix length and the distribution. Their bounds are uniform
 in all those choices. Each pair of kernels works for every individual f. -/
 theorem structure_II {d : ℕ} (ho : AtOrder d) {ε : ℝ} (he : 0 < ε)
-    {δ : ℕ → ℕ → ℝ} (hδ : ∀ Q R, 0 < δ Q R) :
+    {δ : ℕ → ℕ → ℝ} (hδ : ∀ Q R, 0 < Q → 0 < R → 0 < δ Q R) :
     ∃ B : ℕ, 0 < B ∧ ∀ M N : ℕ, ∀ [Fact M.Prime], 2*B ≤ M → N ≤ M →
       ∀ {Ω : Type u} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ] (F : Ensemble Ω),
         ∃ Q R : ℕ, 0 < Q ∧ Q ≤ B ∧ 0 < R ∧ R ≤ B ∧
