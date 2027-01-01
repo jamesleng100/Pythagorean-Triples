@@ -209,3 +209,8 @@ This log separates accepted theorems from attempts and unresolved steps.
 
 - **08:05–08:07 UTC.** Pushed the corrections and the centered lattice estimates at [0decc26d](https://github.com/jamesleng100/Pythagorean-Triples/commit/0decc26d2cbfb42c863e36d0028add54816329ca). Added drafts of the fixed-cell pivot, telescoping product and moving-factor comparison. Paused at the author's request and saved [restart instructions](restart.md). The newest code had no confirmed full build at the pause.
 
+
+## 1 January 2027
+
+- **01:12 UTC.** Resumed from [df6b676b](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52928745193). The checkpoint compiled `CubeCriterion`, including the reduction of both linear estimates to cyclic structure and the proof of cancellation on fixed progressions. The overall build stopped in `SignalFinite` at the conversion between the two cardinality functions. Added the explicit conversion and included the checked modules in the next cache.
+

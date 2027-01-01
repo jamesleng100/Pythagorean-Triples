@@ -20,7 +20,7 @@ theorem Data.trivial_twist (d : Signal.Data ι) (h : d.value 0 ≠ 0)
     (he : d.χ = ξ.comp j) : ξ = 1 := by
   have hpow (p : ℕ) (_ : p.Prime) (_ : p ∉ d.bad) :
       (d.χ (posNat p))^(Fintype.card ((ZMod Q)ˣ)) = 1 := by
-    rw [he,MonoidHom.comp_apply,← map_pow,pow_card_eq_one',map_one]
+    rw [he,MonoidHom.comp_apply,← map_pow,← Nat.card_eq_fintype_card,pow_card_eq_one',map_one]
   have ht := d.constant_of_power Fintype.card_pos hpow
   have hf : (Set.range d.χ).Finite := by
     rw [he]
