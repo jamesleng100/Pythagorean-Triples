@@ -1169,3 +1169,9 @@ import Pythagorean.CountingMatches
 import Pythagorean.CountingLaw
 import Pythagorean.CountingProduct
 import Pythagorean.CountingBound
+import Pythagorean.CountingSlice
+import Pythagorean.CountingChoose
+import Pythagorean.CountingPartner
+import Pythagorean.CountingGrid
+import Pythagorean.CountingFollow
+import Pythagorean.CountingRows

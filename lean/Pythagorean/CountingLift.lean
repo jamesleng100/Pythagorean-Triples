@@ -65,7 +65,8 @@ variable {μ : Measure X}
 
 theorem lintegral_lift {f : X × I → ℝ≥0∞} (hf : Measurable f) :
     (∫⁻ p, f p ∂b.lift μ) = ∫⁻ x, b.fibreSum f x ∂μ := by
-  rw [lift,lintegral_sum_measure,fibreSum,lintegral_tsum (fun n =>
+  unfold fibreSum
+  rw [lift,lintegral_sum_measure,lintegral_tsum (fun n =>
     ((hf.comp (b.graph_meas n)).indicator (b.domain_meas n)).aemeasurable)]
   refine tsum_congr fun n => ?_
   rw [lintegral_map hf (b.graph_meas n),lintegral_indicator (b.domain_meas n)]

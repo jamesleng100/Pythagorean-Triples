@@ -31,7 +31,7 @@ theorem match_meas {Y : Type} [n : MeasurableSpace Y] {y : Y → Three A.X} {t :
   (entry_base Components.Order.natural hy ht).inter
     (k.F.tag_base k.τ ((slot_meas A P .first).comp hy) ht.fst)
 
-def matches : Enumeration (Three A.X) Tuple where
+def tuples : Enumeration (Three A.X) Tuple where
   read := k.F.read Components.Order.natural
   keep := k.matched
   meas := k.F.measurable Components.Order.natural
@@ -49,7 +49,7 @@ structure Regular (y : Three A.X) : Prop where
   test : ∀ a, k.F.memberTest k.τ a y True
 
 theorem Regular.complete {k : Kind A P} {y : Three A.X} (h : k.Regular y) :
-    k.matches.Full y := fun t ht => h.typical.covers t ht.1
+    k.tuples.Full y := fun t ht => h.typical.covers t ht.1
 
 theorem Regular.fill {k : Kind A P} {y : Three A.X} (h : k.Regular y)
     (i : Position) {c : Name} (hc : k.present (i.view y) c) :
@@ -62,7 +62,7 @@ theorem Regular.fill {k : Kind A P} {y : Three A.X} (h : k.Regular y)
   exact ⟨t,⟨ht,((h.typical.preserves t ht).2 .first i).trans hc.2⟩,rfl⟩
 
 theorem Regular.corresponds {k : Kind A P} {y : Three A.X} (h : k.Regular y) (i : Position) :
-    Enumeration.Corresponds k.matches k.ground y (Ground.mk (i.view y)) i.view := by
+    Enumeration.Corresponds k.tuples k.ground y (Ground.mk (i.view y)) i.view := by
   constructor
   · intro t ht
     have he := k.matched_view h.typical ht i
@@ -78,7 +78,7 @@ abbrev project (i : Position) (p : Three A.X × Tuple) : Space A := (⟨i.view p
 
 theorem CompatibleLaw.preserves {k : Kind A P} {ν : Measure (Three A.X)}
     (h : k.CompatibleLaw ν) (i : Position) :
-    MeasurePreserving (project i) (k.matches.lift ν) k.ζ :=
+    MeasurePreserving (project i) (k.tuples.lift ν) k.ζ :=
   Enumeration.lift_preserving (Ground.wrap.comp (h.marginal i)) (view_meas i)
     (h.regular.mono fun _ hy => hy.complete) (Eventually.of_forall k.ground_full)
     (h.regular.mono fun _ hy => hy.corresponds i)

@@ -37,8 +37,8 @@ theorem over_eq {x : X} (hx : b.Full x) (f : X × I → ℝ≥0∞) :
   apply tsum_congr
   intro n
   by_cases h : n ∈ b.fresh x
-  · exact (indicator_of_mem (show x ∈ b.domain n from h) _).trans (indicator_of_mem h _).symm
-  exact (indicator_of_notMem (show x ∉ b.domain n from h) _).trans (indicator_of_notMem h _).symm
+  · rw [indicator_of_mem (show x ∈ b.domain n from h),indicator_of_mem h]
+  rw [indicator_of_notMem (show x ∉ b.domain n from h),indicator_of_notMem h]
 
 structure Corresponds (b : Enumeration X I) (d : Enumeration Y J) (x : X) (y : Y) (φ : I → J) : Prop where
   into : ∀ i, b.keep x i → d.keep y (φ i)

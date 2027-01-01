@@ -71,7 +71,7 @@ def ground : Enumeration (Ground A) Name where
     have hm (m) : Measurable (fun x : Ground A => k.L m x.point) :=
       (k.lists.1 m).comp Ground.base_meas
     exact (k.F.layer_base k.τ Ground.base_meas (hm n)).inter
-      (some_meas (p := fun x m => k.L m x.point = k.L n x.point)
+      (some_meas (p := fun (x : Ground A) m => k.L m x.point = k.L n x.point)
         (fun m => measurableSet_eq_fun (hm m) (hm n)))
 
 theorem ground_full (x : Ground A) : k.ground.Full x :=

@@ -37,7 +37,7 @@ theorem firstPair_meas : Measurable (firstPair (A := A)) :=
 
 theorem Regular.over_pair_le {k : Kind A P} {y : Three A.X} (h : k.Regular y)
     (f : Space A × Space A → ℝ≥0∞) :
-    k.matches.fibreSum (f ∘ firstPair) y ≤ k.ground.double k.ground f (basePair y) := by
+    k.tuples.fibreSum (f ∘ firstPair) y ≤ k.ground.double k.ground f (basePair y) := by
   let u := (basePair y).1
   let v := (basePair y).2
   let g (c : Name) := k.ground.sumOver f (u,c) v
@@ -54,7 +54,7 @@ theorem Regular.over_pair_le {k : Kind A P} {y : Three A.X} (h : k.Regular y)
   exact ENNReal.le_tsum (fun c : {c // k.ground.keep v c} =>
     f ((u,Position.first.view t.val),(v,c.val))) ⟨_,ht⟩
 
-def pairLaw := (k.matches.lift k.weighted).map firstPair
+def pairLaw := (k.tuples.lift k.weighted).map firstPair
 
 theorem base_product (A : System) (hs : Cube.Structure) (hp : (P : Filter Five) ≤ five) :
     MeasurePreserving basePair (A.triple P).law ((Ground.law A).prod (Ground.law A)) :=
@@ -66,8 +66,8 @@ theorem pair_integral (hs : Cube.Structure) (hp : (P : Filter Five) ≤ five)
   have hg := k.ground.double_meas k.ground hf
   have hp' := base_product A hs hp
   rw [pairLaw,lintegral_map hf firstPair_meas]
-  change (∫⁻ p, (f ∘ firstPair) p ∂k.matches.lift k.weighted) ≤ _
-  rw [k.matches.lintegral_lift (hf.comp firstPair_meas),ζ,
+  change (∫⁻ p, (f ∘ firstPair) p ∂k.tuples.lift k.weighted) ≤ _
+  rw [k.tuples.lintegral_lift (hf.comp firstPair_meas),ζ,
     k.ground.lintegral_double k.ground hf,← hp'.map_eq,lintegral_map hg hp'.measurable]
   refine le_trans (b := ∫⁻ y, k.ground.double k.ground f (basePair y) ∂k.weighted) ?_ ?_
   · exact lintegral_mono_ae ((k.weighted_compatible hs hp hc).regular.mono fun _ h => h.over_pair_le f)
