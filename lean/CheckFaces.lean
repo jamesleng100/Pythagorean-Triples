@@ -82,3 +82,9 @@ import Pythagorean
 #check Pythagorean.Cross.intersection_total
 #check Pythagorean.Cross.sampling_total
 
+
+#check Pythagorean.Codes.active_spanned
+#check Pythagorean.Codes.Catalogue.list_common
+#check Pythagorean.Codes.Catalogue.all_listed
+#check Pythagorean.Codes.Catalogue.verdict_on_matches
+

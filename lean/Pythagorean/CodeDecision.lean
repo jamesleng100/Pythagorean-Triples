@@ -23,6 +23,7 @@ def Decision (ν ρ σ : Measure Y) (p q r : Y → Prop) : Prop :=
 
 theorem independent_decision [StandardBorelSpace X] [StandardBorelSpace Y]
     {μ : Measure X} [IsProbabilityMeasure μ] {ν ρ σ : Measure Y} [IsProbabilityMeasure ν]
+    [IsProbabilityMeasure ρ]
     {f g h : X → Y} {p q r : Y → Prop}
     (hf : MeasurePreserving f μ ν) (hg : MeasurePreserving g μ ρ) (hh : MeasurePreserving h μ σ)
     (hfg : MeasurePreserving (fun x => (f x,g x)) μ (ν.prod ρ))

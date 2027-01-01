@@ -75,7 +75,6 @@ theorem row_vote (hs : Cube.Structure) (hp : (P : Filter Five) ≤ five) (hc : A
   have hcell (k : Position) : slotLaw A.closed.1 (column A P d) a.i (k.view (row a.i v)) =
       conditional h.system.μ (observed A.closed.1 a.i) (k.view v) := by
     rw [cell,slot_at]
-    rfl
   rw [show left (row a.i v) = Position.first.view (row a.i v) from rfl,
     show mid (row a.i v) = Position.second.view (row a.i v) from rfl,
     show right (row a.i v) = Position.third.view (row a.i v) from rfl,

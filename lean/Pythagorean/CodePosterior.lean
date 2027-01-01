@@ -32,7 +32,6 @@ theorem posterior_value (d : Y) (x : X) {R : Set (Three X)} (hr : MeasurableSet 
   have he : posterior K μ hu i (d,x) =
       sliceLaw K i ∘ₘ ((Measure.dirac d).prod (conditional μ hu x)) := by
     rw [posterior,Kernel.comp_apply,Kernel.parallelComp_apply,Kernel.id_apply]
-    rfl
   rw [he,real_mixture _ hr,Measure.dirac_prod]
   exact integral_map measurable_prodMk_left.aemeasurable
     ((sliceLaw K i).measurable_coe hr).ennreal_toReal.aestronglyMeasurable
