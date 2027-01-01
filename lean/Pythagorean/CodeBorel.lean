@@ -29,7 +29,8 @@ theorem some_meas {ι : Type} [Countable ι] {p : Y → ι → Prop}
 theorem score_meas (hν : Measurable ν) (hc : Measurable c) (j : ℕ) :
     Measurable (fun y => score (ν y) (decode (c y)) j) := by
   exact expectation hν (f := fun y x => conj (probes X j x) * raw (c y) x)
-    (((probes X j).continuous.measurable.comp measurable_snd).star.mul (raw_meas hc))
+    ((Complex.continuous_conj.measurable.comp ((probes X j).continuous.measurable.comp
+      measurable_snd)).mul (raw_meas hc))
 
 theorem valid_meas (hν : Measurable ν) (hc : Measurable c) :
     MeasurableSet {y | Valid (ν y) (c y)} := by

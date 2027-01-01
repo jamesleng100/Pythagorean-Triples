@@ -76,9 +76,14 @@ theorem expectation {Z E : Type} [MeasurableSpace Z] [NormedAddCommGroup E]
   letI : IsMarkovKernel K := ⟨fun y => inferInstanceAs (IsProbabilityMeasure (ν y))⟩
   exact (StronglyMeasurable.integral_kernel_prod_right (κ := K) (f := f) hf.stronglyMeasurable).measurable
 
+theorem compose_two {L M N : Type} [MeasurableSpace L] [MeasurableSpace M] [MeasurableSpace N]
+    (f : L → M → N) (hf : Measurable (fun p : L × M => f p.1 p.2)) {u : Y → L} {v : Y → M}
+    (hu : Measurable u) (hv : Measurable v) : Measurable (fun y => f (u y) (v y)) :=
+  hf.comp (hu.prodMk hv)
+
 theorem phase_meas {c : Y → Name} (hc : Measurable c) :
     Measurable (fun p : Y × X => decode (c p.1) p.2) :=
-  (decode_meas X).comp ((hc.comp measurable_fst).prodMk measurable_snd)
+  compose_two (decode (X := X)) (decode_meas X) (hc.comp measurable_fst) measurable_snd
 
 theorem raw_meas {c : Y → Name} (hc : Measurable c) :
     Measurable (fun p : Y × X => raw (c p.1) p.2) :=

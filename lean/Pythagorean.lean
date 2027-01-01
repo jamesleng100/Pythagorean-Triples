@@ -1115,3 +1115,8 @@ import Pythagorean.CodePartner
 import Pythagorean.CodeSelect
 import Pythagorean.CodeLower
 import Pythagorean.CodeJoining
+import Pythagorean.CrossSignal
+import Pythagorean.CrossMembership
+import Pythagorean.CodeSeries
+import Pythagorean.CodeResidual
+import Pythagorean.CodeFill

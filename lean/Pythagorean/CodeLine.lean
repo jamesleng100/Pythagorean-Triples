@@ -27,7 +27,7 @@ def Valid (μ : Measure X) (c : Name) : Prop :=
 def Near (μ : Measure X) (j : ℕ) (c : Name) : Prop := errorSq μ (decode c) j < 1/4
 
 theorem decode_single (c : Name) : Measurable (decode c (X := X)) :=
-  (decode_meas X).comp (measurable_const.prodMk measurable_id)
+  compose_two (decode (X := X)) (decode_meas X) (u := fun _ => c) measurable_const measurable_id
 
 abbrev vector (μ : Measure X) [IsProbabilityMeasure μ] (c : Name) : Space μ :=
   circ μ (decode_single c)

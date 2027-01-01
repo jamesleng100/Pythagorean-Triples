@@ -35,7 +35,8 @@ theorem Match.flat_second (p : Pairs π₀ b) (e : Match π₀ a f g h) (hf : Fl
   obtain ⟨z,hz⟩ := e.2.2.2
   have he : ∀ᵐ t ∂π₀, g (a.j.view t) = z / (w * h (a.k.view t)) := by
     filter_upwards [hz,(p.marginal a.i).quasiMeasurePreserving.ae hw] with t ht hu
-    rw [← ht,productAt,hu,eq_div_iff_mul_eq]
+    symm
+    rw [← ht,productAt,hu,div_eq_iff_eq_mul]
     ac_rfl
   obtain ⟨v,hv⟩ := const_equal (p a.j a.k a.jk) (f := g) (g := fun x => z / (w * h x)) he
   exact ⟨v,transfer_ae (p.marginal a.j) hv⟩

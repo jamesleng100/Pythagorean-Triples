@@ -76,7 +76,8 @@ theorem on_law_meas {ν : Y → Measure (Three X)} [∀ y, IsProbabilityMeasure 
     MeasurableSet {y | OnLaw (ν y) a (t y)} := by
   have hv {c : Y → Name} (hc : Measurable c) (i : Position) :
       Measurable (fun p : Y × Three X => decode (c p.1) (i.view p.2)) :=
-    (decode_meas X).comp ((hc.comp measurable_fst).prodMk ((view_meas i).comp measurable_snd))
+    compose_two (decode (X := X)) (decode_meas X) (hc.comp measurable_fst)
+      ((view_meas i).comp measurable_snd)
   simp only [OnLaw,Match,decode_single,true_and]
   exact flat_meas hν (f := fun y => productAt a (decode (t y).1) (decode (t y).2.1)
     (decode (t y).2.2)) (((hv ht.fst a.i).mul (hv ht.snd.fst a.j)).mul (hv ht.snd.snd a.k))

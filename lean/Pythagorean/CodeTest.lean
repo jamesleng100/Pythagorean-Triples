@@ -27,7 +27,7 @@ def probe (μ : Measure X) [IsProbabilityMeasure μ] (j : ℕ) : Space μ :=
 
 theorem probe_ae (μ : Measure X) [IsProbabilityMeasure μ] (j : ℕ) :
     ⇑(probe μ j) =ᵐ[μ] probes X j :=
-  ContinuousMap.coeFn_toLp (𝕜 := ℂ) 2 μ (probes X j)
+  ContinuousMap.coeFn_toLp (𝕜 := ℂ) (p := 2) μ (probes X j)
 
 def score (μ : Measure X) (h : X → Circle) (j : ℕ) :=
   ∫ x, conj (probes X j x) * (h x:ℂ) ∂μ
@@ -58,7 +58,7 @@ theorem score_inner (hh : Measurable h) (j : ℕ) :
 theorem norm_sq (v : Space μ) : ‖v‖ ^ 2 = ∫ x, ‖v x‖^2 ∂μ := by
   rw [← inner_self_eq_norm_sq (𝕜 := ℂ),L2.inner_def]
   change Complex.re (∫ x, ⟪v x,v x⟫_ℂ ∂μ) = _
-  rw [← integral_re (L2.integrable_inner (𝕜 := ℂ) v v)]
+  refine (integral_re (L2.integrable_inner (𝕜 := ℂ) v v)).symm.trans ?_
   exact integral_congr_ae (Eventually.of_forall fun _ => inner_self_eq_norm_sq (𝕜 := ℂ) _)
 
 theorem distance_sq (hh : Measurable h) (j : ℕ) :

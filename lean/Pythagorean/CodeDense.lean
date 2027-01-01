@@ -38,7 +38,7 @@ theorem probes_approx {u : X → ℂ} (hu : Integrable u μ) {ε : ℝ} (he : 0 
   rw [dist_eq_norm,L1.norm_eq_integral_norm] at hn
   refine ⟨n,lt_of_eq_of_lt ?_ hn⟩
   apply integral_congr_ae
-  filter_upwards [hm.coeFn_toLp,ContinuousMap.coeFn_toLp (𝕜 := ℂ) 1 μ (probes X n),
+  filter_upwards [hm.coeFn_toLp,ContinuousMap.coeFn_toLp (𝕜 := ℂ) (p := 1) μ (probes X n),
     Lp.coeFn_sub (hm.toLp u) (ContinuousMap.toLp 1 μ ℂ (probes X n))] with x hx hy hz
   rw [hz,Pi.sub_apply,hx,hy]
 
