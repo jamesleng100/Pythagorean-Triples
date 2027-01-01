@@ -53,9 +53,10 @@ theorem kernel (hp : (P : Filter Five) ≤ five) : KernelProblem weights P := by
   have hd : SecondDiffuse weights P := ((dichotomy_of_cancellation hs.scalar_cancellation).torsion hp).rigid.diffuse
   have hv : DiffuseQuotients weights P := hd.quotients h CompactTest.infinite_quotient
   have ho : OperatorPrime weights P := OperatorPrime.of_field (hs.prime_field hp)
+  intro A H Λ _ _ _ _ _ σ γ R hk he
   exact KernelProblem.of_projective h.atoms (ProjectivePrime.of_quotients hv h.finite)
     (ProjectiveRational.of_quotients hv h.finite) ho
-    (OperatorRational.of_field ho (hs.rational_field hp))
+    (OperatorRational.of_field ho (hs.rational_field hp)) σ γ R hk he
 
 end Cube.Structure
 
