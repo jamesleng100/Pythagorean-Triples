@@ -4,7 +4,7 @@ The target is [Partition regularity of Pythagorean triples via a weighted invers
 
 ## Last complete checkpoint
 
-[2894eb7c](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53070967047) compiled and passed the dependency audit on 1 January 2027. The audit covered 5,091 imported theorem declarations, including generated lemmas. The checked combined implication is [partitionRegular_of_prime_profiles](Pythagorean/CyclicPrimeCriterion.lean).
+[49ddbc70](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53074267609) compiled and passed the dependency audit on 1 January 2027. The audit covered 5,304 imported theorem declarations, including generated lemmas. The checked combined implication is [partitionRegular_of_prime_profiles](Pythagorean/CyclicPrimeCriterion.lean).
 
 The proof of both linear estimates uses [Cube.Structure](Pythagorean/CubeStructure.lean), motivated by [Frantzikinakis and Host, Theorem 8.1](https://arxiv.org/pdf/1403.0945). The other mathematical hypotheses include the scalar profiles in positive characteristic, the additive estimate and the dynamical representation. The ordinary weights and a refining ultrafilter are parameters of the implication.
 
@@ -24,5 +24,5 @@ The [workflow](../.github/workflows/lean.yml) runs all the specialized checks as
 
 ## Next argument
 
-[LocalRational](Pythagorean/LocalRational.lean) proves `Cube.Structure.rational_profile`. [CyclicPrimeCriterion](Pythagorean/CyclicPrimeCriterion.lean) removes the characteristic-zero Fourier profile from the remaining hypotheses. The next target is the [positive-characteristic profile](prime-route.md). The [cyclic estimates](cyclic-route.md) and [principal-unit argument](principal-route.md) give the earlier steps. See [work-log.md](work-log.md) to distinguish individual modules checked in a partial run from complete audits.
+[LocalRational](Pythagorean/LocalRational.lean) proves the characteristic-zero profile from cyclic structure. [ProfileAssemble](Pythagorean/ProfileAssemble.lean) and [ProfileBases](Pythagorean/ProfileBases.lean) establish the analytic and bounded-list steps of the [positive-characteristic profile](prime-route.md). The next step is the uniform difference count in that note, followed by the choice of parameters before the finite group. See [work-log.md](work-log.md) to distinguish individual modules checked in a partial run from complete audits.
 
