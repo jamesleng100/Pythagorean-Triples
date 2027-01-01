@@ -78,7 +78,7 @@ theorem divisor_error (hM : 0 < M) (hN : N ≤ M) (hs : ∀ p ∈ s, Nat.Prime p
     (fun n _ _ => sq_nonneg (Faces.SieveBox.count s n - mass s)))
   refine sum_le_sum fun n hn => ?_
   rw [← sub_mul,← Complex.ofReal_sub,norm_mul,Complex.norm_real,Real.norm_eq_abs,
-    mul_pow,sq_abs,sq_sub_comm]
+    mul_pow,sq_abs,sub_sq_comm]
   exact mul_le_of_le_one_right (sq_nonneg _)
     (pow_le_one₀ (norm_nonneg _) (hg n (mem_Icc.mp hn).1))
 

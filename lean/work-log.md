@@ -356,3 +356,6 @@ This log separates accepted theorems from attempts and unresolved steps.
 - **10:26–10:31 UTC.** [Lean checked](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53125460975) the tower of factors, lower-or-uniform dichotomy, automorphism invariance and finite-difference argument for collisions. Fixed name shadowing in the dilation lemma and made the averaging identity pointwise. Started the Kátai criterion, allowing multiplicative functions that vary by scale, are only multiplicative on coprime inputs and may vanish. The prime-square error is kept explicit.
 
 
+- **10:31–10:36 UTC.** [Lean checked](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53126074672) Fourier inversion at zero, Parseval, the fourth moment and the U² inverse step, as well as the prefix convention, including the full cycle. The next check covers the prime sample, the Gram matrix, the interval estimate and the higher-character argument. Corrected a dependent cast and the order of the words in the subtraction lemma.
+
+

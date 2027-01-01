@@ -1287,3 +1287,11 @@ import Pythagorean.HKBase
 import Pythagorean.FHPrefix
 import Pythagorean.FHDivisors
 import Pythagorean.FHReplace
+import Pythagorean.FHGram
+import Pythagorean.FHOff
+import Pythagorean.FHKatai
+import Pythagorean.FHMoving
+import Pythagorean.FHInterval
+import Pythagorean.FHCharacter
+import Pythagorean.FHChord
+import Pythagorean.FHGeometric
