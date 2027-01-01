@@ -3481,3 +3481,16 @@ run_cmd do
 #print axioms Pythagorean.Codes.Kind.Book.flat_on
 #print axioms Pythagorean.Codes.Kind.Book.zero
 #print axioms Pythagorean.Codes.Kind.Book.product_phase
+#print axioms Pythagorean.Codes.Kind.Book.Lift.carries
+#print axioms Pythagorean.Codes.Kind.Book.Lift.word_pull
+#print axioms Pythagorean.Codes.Kind.Book.Lift.phase_pull
+#print axioms Pythagorean.Codes.Kind.Book.Lift.image_meas
+#print axioms Pythagorean.Codes.Kind.Book.Lift.twist_phase
+#print axioms Pythagorean.Codes.Kind.Book.Lift.law
+#print axioms Pythagorean.Codes.Kind.Book.transport
+#print axioms Pythagorean.Frames.Pattern.Pins.included_at
+#print axioms Pythagorean.Codes.Kind.Book.Based.region_meas
+#print axioms Pythagorean.Codes.Kind.Book.Based.cover_all
+#print axioms Pythagorean.Codes.Kind.Book.Based.retained
+#print axioms Pythagorean.Codes.Kind.Book.generator_line
+#print axioms Pythagorean.Codes.Kind.Book.Based.paired

@@ -10,10 +10,10 @@ noncomputable section
 
 namespace Pythagorean.Frames
 
-open MeasureTheory ProbabilityTheory Filter Components Cross Lines Joint
+open MeasureTheory ProbabilityTheory Filter Components Cross Lines
 
-variable {X : Type} [m : MeasurableSpace X] [StandardBorelSpace X]
-  {U : MeasurableSpace X} {μ : Measure X} [IsProbabilityMeasure μ] (hu : U ≤ m)
+variable {X : Type} {U : MeasurableSpace X} [m : MeasurableSpace X] [StandardBorelSpace X]
+  {μ : Measure X} [IsProbabilityMeasure μ] (hu : U ≤ m)
   {f : X → Circle}
 
 theorem mean_phase_meas (hf : Measurable f) :

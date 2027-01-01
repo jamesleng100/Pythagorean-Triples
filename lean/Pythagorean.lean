@@ -1233,3 +1233,9 @@ import Pythagorean.FrameGroup
 import Pythagorean.FrameOrbit
 import Pythagorean.FramePhase
 import Pythagorean.FrameWords
+import Pythagorean.FramePull
+import Pythagorean.FrameLaws
+import Pythagorean.FrameTransport
+import Pythagorean.FrameInclude
+import Pythagorean.FrameRegion
+import Pythagorean.FramePaired

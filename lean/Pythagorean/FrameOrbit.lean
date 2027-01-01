@@ -31,7 +31,7 @@ theorem finite_words [Zero V] (hs : Cross.Sparse b.v) (w : p.W) :
   | of i =>
     refine ⟨_,(p.orbit_finite hs i).image FreeAbelianGroup.of,?_⟩
     intro g hg
-    exact ⟨p.perm g i,⟨g,hg,rfl⟩,(FreeAbelianGroup.map_of_apply _ _).symm⟩
+    exact ⟨p.perm g i,⟨g,hg,rfl⟩,(FreeAbelianGroup.map_of_apply i).symm⟩
   | neg _ ih =>
     obtain ⟨S,hS,h⟩ := ih
     refine ⟨_,hS.image Neg.neg,fun g hg => ⟨_,h g hg,?_⟩⟩

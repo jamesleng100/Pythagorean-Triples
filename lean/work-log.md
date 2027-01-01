@@ -327,3 +327,5 @@ This log separates accepted theorems from attempts and unresolved steps.
 
 - **09:08–09:12 UTC.** [The run](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53117258502) checked the separation and finite-multiplicity lemmas. Corrected the inversion formula and measurable-space instances in the next layer. Added the cocycle and finite kernel orbit arguments and the passage from phase words to zero lines and multiplication up to a base constant.
 
+- **09:12–09:18 UTC.** [Lean checked](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53117692176) the reference-point selection, normality, countable abelian quotient, selected label group and action, uniform finite return errors, adjusted frames and measurable pullback cocycle with its multiplication and approximation laws. Fixed a measurable-space instance and the arguments to a free abelian group lemma. Wrote the time law and the two-member covering theorem. The [projection plan](projection-route.md) uses three closed-span selections to keep the detected middle test while passing to one group.
+
