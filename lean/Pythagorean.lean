@@ -1284,3 +1284,6 @@ import Pythagorean.HKSeparate
 import Pythagorean.HKFourier
 import Pythagorean.HKParseval
 import Pythagorean.HKBase
+import Pythagorean.FHPrefix
+import Pythagorean.FHDivisors
+import Pythagorean.FHReplace

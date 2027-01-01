@@ -32,7 +32,11 @@ theorem Profile.average (hf : Profile ha F P) (n a : ℕ)
     have hr : Lower d (r/q) := (symbol_eq ha _ _).mp ((hf a x).trans hq.symm)
     have h := hr f hb hz
     rw [div_eq_mul_inv,mul_comm r,val_mul,← mul_assoc] at h
-    simpa only [Silent,Pi.mul_apply,R,row,r,val,add_comm (x _)] using h
+    unfold Silent at h
+    refine h.congr' (Eventually.of_forall fun i => ?_)
+    apply congrArg cmean
+    funext t
+    simp only [Pi.mul_apply,R,row,r,val,add_comm (x i)]
   | succ n ih =>
     let R (i : ℕ) (t x : S.G i) := cube n (diff (x+t) (row F i t))
     have he (i : ℕ) (t : S.G i) : cube (n+1) (row F i t) = cmean (R i t) :=

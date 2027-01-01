@@ -3657,3 +3657,16 @@ run_cmd do
 #print axioms Pythagorean.Cube.Scale.base_frequency
 #print axioms Pythagorean.Cube.Scale.base
 #print axioms Pythagorean.Cube.Scale.Inverse.factors
+#print axioms Pythagorean.Cube.FH.phase
+#print axioms Pythagorean.Cube.FH.place_mem
+#print axioms Pythagorean.Cube.FH.cast_place
+#print axioms Pythagorean.Cube.FH.place_cast
+#print axioms Pythagorean.Cube.FH.sum_place
+#print axioms Pythagorean.Cube.FH.cut_sum
+#print axioms Pythagorean.Cube.FH.cut_eq
+#print axioms Pythagorean.Cube.FH.cut_bound
+#print axioms Pythagorean.Cube.FH.part_cauchy
+#print axioms Pythagorean.Cube.FH.divisor_identity
+#print axioms Pythagorean.Cube.FH.divisor_error
+#print axioms Pythagorean.Cube.FH.multiplication_error
+#print axioms Pythagorean.Cube.FH.prime_replacement

@@ -33,6 +33,7 @@ theorem wave_avg (a : ZMod M) : cmean (wave a) = if a = 0 then (1:ℂ) else 0 :=
 theorem wave_sub (a x y : ZMod M) : wave a (x-y) = wave a x * conj (wave a y) := by
   simp only [wave,mul_sub,ZMod.stdAddChar_apply,AddChar.map_sub_eq_div,div_eq_mul_inv,
     Circle.coe_mul,Circle.coe_inv_eq_conj]
+  rw [← Circle.coe_inv_eq_conj,Circle.coe_inv]
 
 theorem wave_plus (a b x : ZMod M) : wave (a+b) x = wave a x * wave b x := by
   rw [wave,add_mul,AddChar.map_add_eq_mul]

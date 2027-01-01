@@ -26,7 +26,7 @@ theorem energy (f : ZMod M → ℂ) :
 theorem fourth (f : ZMod M → ℂ) :
     ∑ a, (‖fourier f a‖^2)^2 = moment 1 f := by
   have h := energy (corr f)
-  simp only [fourier_corr,Complex.norm_real,Real.norm_eq_abs,abs_of_nonneg (sq_nonneg _)] at h
+  simp only [fourier_corr,Complex.norm_real,Real.norm_eq_abs,sq_abs] at h
   exact h
 
 theorem large_frequency {f : ZMod M → ℂ} (hf : ∀ x, ‖f x‖ ≤ 1) :

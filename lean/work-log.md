@@ -353,3 +353,6 @@ This log separates accepted theorems from attempts and unresolved steps.
 - **10:21–10:26 UTC.** [Lean checked](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53125004427) the moment descent, sampling lemma and leading finite difference formula. Corrected unfolding of arrays and a scalar multiplication rewrite. Drafted the ordinary Fourier inverse argument, the quotient by lower phases, and the translated cube argument to give polynomiality of dilation in that quotient.
 
 
+- **10:26–10:31 UTC.** [Lean checked](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53125460975) the tower of factors, lower-or-uniform dichotomy, automorphism invariance and finite-difference argument for collisions. Fixed name shadowing in the dilation lemma and made the averaging identity pointwise. Started the Kátai criterion, allowing multiplicative functions that vary by scale, are only multiplicative on coprime inputs and may vanish. The prime-square error is kept explicit.
+
+

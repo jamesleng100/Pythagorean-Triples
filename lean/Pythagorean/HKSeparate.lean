@@ -32,7 +32,7 @@ theorem Character.uncorrelated (hp : Character (d+1) p)
     {m n : ℕ} (hm : m < n) : Null (d+1) (val (stretch m p / stretch n p)) := by
   have h : Character (d+1) (stretch m p / stretch n p) := by
     rw [div_eq_mul_inv]
-    exact (hp.stretch m).mul (hp.stretch n).inv (ht _).1
+    exact (hp.dilate m).mul (hp.dilate n).inv (ht _).1
   exact (h.low_or_null ht).resolve_left (hp.separate (ht _).1 hn hm)
 
 end Pythagorean.Cube.Scale

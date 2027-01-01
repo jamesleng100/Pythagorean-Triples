@@ -49,7 +49,7 @@ theorem Lower.stretch (hp : Lower d p) (a : ℕ) : Lower d (stretch a p) := by
     exact Lower.constant _
   exact (lower_iff_stretch h).mpr hp
 
-theorem Character.stretch (hp : Character d p) (a : ℕ) : Character d (stretch a p) := by
+theorem Character.dilate (hp : Character d p) (a : ℕ) : Character d (stretch a p) := by
   intro t
   have he : delta t (stretch a p) = stretch a (delta (fun i => a * t i) p) := by
     funext i x
