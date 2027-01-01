@@ -31,7 +31,7 @@ theorem fixed_test (P : Ultrafilter ι) (f : ∀ k, F →* G k)
   letI := Fintype.ofFinite F
   have : Finite (F →* Circle) := Spectrum.finite_dual _
   obtain ⟨ξ,hξ⟩ := Bohr.constant_eventually P (fun k i => (ψ k i).comp (f k))
-    (Set.finite_range _)
+    (Set.finite_univ.subset (Set.subset_univ _))
   exact ⟨ξ,hξ.mono fun k hk i => congrFun hk i⟩
 
 theorem coherent_test (hn : ∀ k, 0 < N k) (hg : Tendsto N P atTop)

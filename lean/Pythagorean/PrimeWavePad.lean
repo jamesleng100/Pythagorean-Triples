@@ -88,7 +88,6 @@ theorem smoothed (hj : Signal.UnitLift j) (ξ : (ZMod p)ˣ →* Circle)
   · exact fun a _ => ZMod.natCast_zmod_val _
   intro n hn
   rw [residue_phase hj ξ hn]
-  rfl
 
 end Pythagorean.PrimeWave
 

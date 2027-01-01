@@ -793,3 +793,7 @@ import Pythagorean.PrimeWavePlane
 import Pythagorean.ProfilePredict
 import Pythagorean.ProfileCancel
 import Pythagorean.ProfileVanish
+import Pythagorean.ProfileAgreement
+import Pythagorean.ProfileCoordinates
+import Pythagorean.ProfileChart
+import Pythagorean.ProfileEvaluate

@@ -26,7 +26,8 @@ theorem test_energy (hw : ∀ t, L (w t) = t) (hg : ∀ x, ‖g x‖ ≤ 1) (f :
   rw [test,← pull_real hw]
   refine (norm_mean_sq _).trans (avg_mono fun x => ?_)
   rw [norm_mul]
-  exact pow_le_pow_left₀ (norm_nonneg _) (mul_le_of_le_one_right (norm_nonneg _) (hg x)) 2
+  exact pow_le_pow_left₀ (mul_nonneg (norm_nonneg _) (norm_nonneg _))
+    (mul_le_of_le_one_right (norm_nonneg _) (hg x)) 2
 
 theorem prime_bound (hs : Structure) {d : ℕ} (hd : 0 < d) (he : 0 < ε) :
     ∃ Y : ℕ, ∀ p > Y, ∀ [Fact p.Prime] (ξ : (ZMod p)ˣ →* Circle), ξ ≠ 1 →

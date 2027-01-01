@@ -28,7 +28,9 @@ theorem cross_terms (hχ : χ ≠ 1) (K : ZMod p → ℂ) (a b : ZMod p) :
     ring
   simp only [cross,← Complex.re_sum,he,sub_mul,one_mul,Complex.sub_re]
   by_cases h : a = b
-  · simp [h,Complex.mul_conj,Complex.normSq_eq_norm_sq]
+  · subst b
+    rw [if_pos rfl,if_pos rfl,Complex.mul_conj,Complex.normSq_eq_norm_sq,
+      ← Complex.ofReal_natCast,← Complex.ofReal_mul,Complex.ofReal_re]
   simp [h]
 
 theorem energy_identity (hχ : χ ≠ 1) (K : ZMod p → ℂ) :
@@ -36,6 +38,7 @@ theorem energy_identity (hχ : χ ≠ 1) (K : ZMod p → ℂ) :
   have hx : (∑ a, ∑ b, cross (K a) (K b)) = ‖∑ a, K a‖^2 := by
     rw [← cross_self]
     simp only [cross,map_sum,Finset.sum_mul,Finset.mul_sum,Complex.re_sum]
+    exact sum_comm
   unfold raw
   rw [sum_energy univ (fun a x => χ (x-a)*K a)]
   simp only [cross_terms hχ,sum_sub_distrib,sum_ite_eq,mem_univ,if_true,← mul_sum,hx]

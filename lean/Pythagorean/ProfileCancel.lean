@@ -27,7 +27,7 @@ theorem quotient_law (U : D →* G) (S : ZMod Q → G) (ψ : G →* Circle) (n :
 theorem quotient_bound (L : Eight → Lattice) (r : Plane Q) (n : ℕ)
     (U : D →* G) (S : ZMod Q → G) (ψ : Eight → G →* Circle) :
     ‖corrLaw L r n (quotient U S) ψ‖ = ‖Pythagorean.Cube.total L r n (fun i => (ψ i).comp U)‖ := by
-  let a := ∏ i, (ψ i (S (project Q (L i) r)⁻¹):ℂ)
+  let a := ∏ i, (ψ i ((S (project Q (L i) r))⁻¹):ℂ)
   have he : corrLaw L r n (quotient U S) ψ =
       a * Pythagorean.Cube.total L r n (fun i => (ψ i).comp U) := by
     rw [corrLaw,Pythagorean.Cube.total,cellSum,← mul_div_assoc,mul_sum]
@@ -48,8 +48,9 @@ theorem flat_interval [NeZero Q] (hn : ∀ k, 0 < N k) (ht : Tendsto N P atTop)
     Tendsto (fun k => weightedInt (N k) (χ k) (w k)) P (𝓝 0) := by
   have he (a : ZMod Q) : Tendsto (fun k => Signal.average (↑(2*N k:ℕ))
       (byResidue (χ k) Q a.val)) P (𝓝 0) := by
-    simpa only [Signal.classSum,PrimeScale.Data.length,planeData,Real.exp_zero,one_mul,
-      zero_div] using hf.classes Q ⟨a.val,ZMod.val_lt _⟩ 0
+    have hu := hf.classes Q ⟨a.val,ZMod.val_lt _⟩ 0
+    unfold Signal.classSum at hu
+    simpa only [PrimeScale.Data.length,planeData,Real.exp_zero,one_mul,zero_div] using hu
   have hh := tendsto_finsetSum univ fun a _ => bounded_mul_zero (fun k => hw k a) (he a)
   simpa only [weighted_int_sum,sum_const_zero] using hh
 
