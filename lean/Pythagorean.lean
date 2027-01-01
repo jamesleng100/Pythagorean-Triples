@@ -797,3 +797,5 @@ import Pythagorean.ProfileAgreement
 import Pythagorean.ProfileCoordinates
 import Pythagorean.ProfileChart
 import Pythagorean.ProfileEvaluate
+import Pythagorean.UnitKernel
+import Pythagorean.UnitGenerator

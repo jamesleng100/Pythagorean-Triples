@@ -2214,3 +2214,13 @@ run_cmd do
 #print axioms Pythagorean.Profiles.pos_prod
 #print axioms Pythagorean.Profiles.Chart.evaluate
 #print axioms Pythagorean.Profiles.Chart.evaluate_prime
+#print axioms Pythagorean.Profiles.card_kernel
+#print axioms Pythagorean.Profiles.units_kernel
+#print axioms Pythagorean.Profiles.units_trivial
+#print axioms Pythagorean.Profiles.unit_descends
+#print axioms Pythagorean.Profiles.generator_order
+#print axioms Pythagorean.Profiles.reduce_generator
+#print axioms Pythagorean.Profiles.kernel_powers
+#print axioms Pythagorean.Profiles.unit_split
+#print axioms Pythagorean.Profiles.generator_two
+

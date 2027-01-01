@@ -30,7 +30,7 @@ theorem dvd_period (hq : 0 < q) (hb : q ≤ b) (hh : q ≤ H) :
 theorem agree_period (hs : ∀ p ∈ s, Nat.Prime p) (h : ∀ p ∈ s, m ≡ n [MOD p^H]) :
     m ≡ n [MOD period s H] := by
   induction s using Finset.induction_on with
-  | empty => simp [period]
+  | empty => simp [period,Nat.ModEq]
   | @insert p s hp ih =>
     have hr := fun q hq => hs q (mem_insert_of_mem hq)
     have hc := period_coprime (hs _ (mem_insert_self _ _)) hr hp H H
