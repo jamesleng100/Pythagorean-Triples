@@ -47,7 +47,7 @@ theorem table_independent (hL : Separate L) (U : D →* G) (hh : 0 < H)
       intro a ha
       rw [entry,Nat.factorization_eq_zero_of_not_dvd ha,pow_zero]
     have h₂ := ih ht (period s H) rfl
-    have he' : M = p^H * period s H := by rw [he,period,prod_insert hi]; rfl
+    have he' : M = p^H * period s H := by simp only [he,period,prod_insert hi]
     rw [he'] at he
     subst M
     have hx : tableAt U (insert p s) H (p^H * period s H) =
@@ -63,7 +63,8 @@ theorem loss_tail {ε : ℝ} (he : 0 < ε) :
     ∃ Y : ℕ, ∀ s : Finset ℕ, (∀ p ∈ s, Y < p) → (∑ p ∈ s, loss p) < ε := by
   have hu : Summable loss := by
     have hh := (Real.summable_one_div_nat_pow.mpr (by decide : 1 < (2:ℕ))).mul_left (8:ℝ)
-    simpa only [loss,← mul_div_assoc,mul_one] using
+    change Summable (fun p => (Fintype.card Eight:ℝ) * (Fintype.card Eight * (8 / (p:ℝ)^2)))
+    simpa only [← mul_div_assoc,mul_one] using
       (hh.mul_left (Fintype.card Eight:ℝ)).mul_left (Fintype.card Eight:ℝ)
   obtain ⟨t,ht⟩ := summable_iff_vanishing.mp hu (Set.Iio ε) (gt_mem_nhds he)
   refine ⟨t.sup id,fun s hs => ht s (Finset.disjoint_left.mpr fun p hp hp' => ?_)⟩

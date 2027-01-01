@@ -36,7 +36,13 @@ theorem combine (hu : Independent L U α) (hw : Independent L W β) (h : Q.Copri
 theorem one (L : Eight → Lattice) (G : Type) [CommGroup G] :
     Independent L (fun _ : ZMod 1 => (1:G)) 0 := by
   intro ψ
-  simp [defect,weightAt,scalar,mean_const]
+  have hs (i : Eight) : scalar (fun _ : ZMod 1 => (1:G)) (ψ i) = fun _ => (1:ℂ) := by
+    funext x
+    simp [scalar]
+  have hw : weightAt L (fun i => scalar (fun _ : ZMod 1 => (1:G)) (ψ i)) =
+      fun _ => (1:ℂ) := by funext x; simp [weightAt,hs]
+  rw [defect,hw]
+  simp [hs,mean_const]
 
 theorem mono (hw : Independent L W α) (h : α ≤ β) : Independent L W β :=
   fun ψ => (hw ψ).trans h

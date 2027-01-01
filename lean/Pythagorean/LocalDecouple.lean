@@ -55,8 +55,9 @@ theorem decouple [Fintype I] (hB : 0 ≤ B) (hf : ∀ i x, ‖f i x‖ ≤ 1)
     (s : Finset I) :
     ‖cmean (jointOn f s) - ∏ j ∈ s, μ j‖ ≤ s.card * (Fintype.card I * B) := by
   induction s using Finset.induction_on with
-  | empty => simp only [jointOn,prod_empty,mean_const,sub_self,norm_zero,card_empty,
-      Nat.cast_zero,zero_mul,le_refl]
+  | empty =>
+    have hx : jointOn f ∅ = fun _ => 1 := by funext x; simp [jointOn]
+    simp [hx,mean_const]
   | @insert i s hi ih =>
     have hu : ‖μ i‖ ≤ 1 := (hm i) ▸ mean_bound (hf i)
     rw [prod_insert hi,card_insert_of_notMem hi,Nat.cast_add,Nat.cast_one,add_mul,

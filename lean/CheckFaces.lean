@@ -39,3 +39,8 @@ import Pythagorean.MovingSubgroups
 #print axioms Pythagorean.partitionRegular_of_cyclic_structure
 #check Pythagorean.partitionRegular_of_cyclic_structure
 
+
+#print axioms Pythagorean.Cube.Structure.rational_profile
+#print axioms Pythagorean.partitionRegular_of_prime_profiles
+#check Pythagorean.partitionRegular_of_prime_profiles
+

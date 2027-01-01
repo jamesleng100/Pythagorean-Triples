@@ -67,8 +67,8 @@ theorem Fit.few [NeZero Q] (hf : Fit N U S T τ) (hn : 0 < N) :
     exact mem_image_of_mem _ (mem_univ _)
   change avg (fun n : Interval N => flag (U (posNat n.val) / T n.val ∉ R)) ≤ τ
   rw [avg_flag,Fintype.card_coe]
-  simp only [PrimeScale.interval,Nat.card_Icc,Nat.floor_natCast,Nat.add_sub_cancel,
-    Nat.cast_mul,Nat.cast_ofNat]
+  simp only [PrimeScale.interval,Nat.card_Icc,Nat.floor_natCast,Nat.add_sub_cancel]
+  rw [Nat.cast_mul,Nat.cast_ofNat]
   exact (div_le_iff₀ (by positivity : 0 < 2*(N:ℝ))).mpr ((Nat.cast_le.mpr hc).trans he)
 
 end Pythagorean.Residues

@@ -41,7 +41,7 @@ def weighted (L : Eight → Lattice) (r : Plane Q) (N : ℕ)
 theorem weighted_sum [NeZero R] (h : Q.Coprime R) (L : Eight → Lattice)
     (r : Plane Q) (N : ℕ) (χ : Eight → D →* Circle) (w : Plane R → ℂ) :
     weighted L r N χ w = ∑ t, w t * total L (fine h r t) N χ := by
-  simp only [weighted,total,cellSum,← mul_div_assoc,← Finset.sum_div,fine_points,mul_sum]
+  simp only [weighted,Pythagorean.Cube.total,cellSum,← mul_div_assoc,← Finset.sum_div,fine_points,mul_sum]
   congr 1
   rw [← sum_classes (points L r N) (reduce R)
     (fun z => w (reduce R z) * ∏ j, (χ j (inputs L z j):ℂ))]

@@ -54,7 +54,9 @@ theorem prime_discrepancy [NeZero (p^H)] (hL : Separate L)
     refine (mul_le_mul hc (hr j) (avg_nonneg (fun _ => norm_nonneg _))
       (by positivity)).trans_eq ?_
     ring
-  simpa only [card_univ] using decouple (by positivity : 0 ≤ 8/(p:ℝ)^2) hf hm hb univ
+  have hh' := decouple (by positivity : 0 ≤ 8/(p:ℝ)^2) hf hm hb univ
+  rw [card_univ] at hh'
+  exact hh'
 
 end Pythagorean.Residues
 

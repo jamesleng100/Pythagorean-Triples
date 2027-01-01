@@ -25,7 +25,7 @@ theorem flag_count {X : Type} (A : Finset X) (F : X → Prop) :
 
 theorem hit_count (hL : Separate L) (E : Finset ℕ) (N : ℕ) :
     ((sample L N).filter (bad L E)).card ≤ Fintype.card Eight * (E.card * (2*N+1)) := by
-  let F := E.image (fun n => (n:ℤ))
+  let F := E.image (fun n : ℕ => (n:ℤ))
   let A := fun i => fibres N (L i) F
   have he : (sample L N).filter (bad L E) ⊆ univ.biUnion A := by
     intro z hz
@@ -45,8 +45,10 @@ theorem bad_bound (hL : Separate L) (ht : 0 ≤ τ) (he : (E.card:ℝ) ≤ τ * 
   rw [mul_assoc (Fintype.card Eight:ℝ)]
   refine mul_le_mul_of_nonneg_left ((mul_le_mul_of_nonneg_right he (by positivity)).trans ?_)
     (Nat.cast_nonneg _)
-  rw [mul_assoc,show (4:ℝ)*τ = τ*4 from mul_comm _ _,mul_assoc]
-  exact mul_le_mul_of_nonneg_left (by unfold scale; nlinarith [Nat.cast_nonneg (α := ℝ) N]) ht
+  have hx : 2*(N:ℝ)*(2*N+1) ≤ 4*scale N := by
+    unfold scale
+    nlinarith [Nat.cast_nonneg (α := ℝ) N]
+  exact (le_of_eq (mul_assoc τ _ _)).trans ((mul_le_mul_of_nonneg_left hx ht).trans_eq (by ring))
 
 theorem bad_sum [NeZero Q] (L : Eight → Lattice) (E : Finset ℕ) (N : ℕ) :
     ∑ r : Plane Q, charge L E r N = ∑ z ∈ sample L N, flag (bad L E z) :=

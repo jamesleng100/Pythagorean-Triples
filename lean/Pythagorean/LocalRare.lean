@@ -20,6 +20,7 @@ theorem rare_multiples (hp : 0 < p) (hd : p ∣ M) :
     rw [← card_range (M/p)]
     refine card_le_card_of_injOn (fun x : ZMod M => x.val / p) ?_ ?_
     · intro x _
+      change x.val / p ∈ range (M / p)
       rw [mem_range,Nat.div_lt_iff_lt_mul hp,Nat.div_mul_cancel hd]
       exact x.val_lt
     intro x hx y hy he
@@ -27,7 +28,9 @@ theorem rare_multiples (hp : 0 < p) (hd : p ∣ M) :
     have heq := congrArg (p * ·) hh
     rw [Nat.mul_div_cancel' (mem_filter.mp hx).2,Nat.mul_div_cancel' (mem_filter.mp hy).2] at heq
     exact ZMod.val_injective _ heq
-  rw [avg_flag,ZMod.card,div_le_div_iff₀ (by positivity) (by positivity),one_mul]
+  rw [avg_flag,ZMod.card]
+  change (s.card:ℝ) / (M:ℝ) ≤ 1/(p:ℝ)
+  rw [div_le_div_iff₀ (Nat.cast_pos.mpr (NeZero.pos M)) (by positivity),one_mul]
   exact_mod_cast (Nat.mul_le_mul_right p hs).trans (Nat.div_mul_le_self M p)
 
 theorem rare_mean (hp : 0 < p) (hd : p ∣ M) {f : ZMod M → ℂ}

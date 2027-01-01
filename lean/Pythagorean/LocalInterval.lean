@@ -20,7 +20,7 @@ def weightedInt (n : ℕ) (χ : D →* Circle) (w : ZMod R → ℂ) :=
 theorem weighted_int_sum (n : ℕ) (χ : D →* Circle) (w : ZMod R → ℂ) :
     weightedInt n χ w =
       ∑ a, w a * Signal.average (↑(2*n:ℕ)) (byResidue χ R a.val) := by
-  rw [weightedInt,cmean,Finset.sum_coe_sort _ (fun m => w (m:ZMod R) * (χ (posNat m):ℂ)),
+  rw [weightedInt,cmean,Finset.sum_coe_sort _ (fun m : ℕ => w (m:ZMod R) * (χ (posNat m):ℂ)),
     Fintype.card_coe]
   simp only [Signal.average,PrimeScale.interval,Nat.card_Icc,Nat.floor_natCast,
     Nat.add_sub_cancel,Complex.ofReal_natCast,← mul_div_assoc,← sum_div,mul_sum]

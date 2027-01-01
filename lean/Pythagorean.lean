@@ -779,3 +779,9 @@ import Pythagorean.LocalExceptions
 import Pythagorean.LocalArithmetic
 import Pythagorean.LocalFit
 import Pythagorean.LocalBad
+import Pythagorean.LocalKeep
+import Pythagorean.LocalCellError
+import Pythagorean.LocalExperiment
+import Pythagorean.LocalAssemble
+import Pythagorean.LocalRational
+import Pythagorean.CyclicPrimeCriterion
