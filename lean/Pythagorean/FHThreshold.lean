@@ -18,11 +18,19 @@ def Small (d : ℕ) (ε : ℝ) (Q W M N : ℕ) [Fact M.Prime] (f : ℕ → ℂ) 
 
 /-- A choice in a cofinal family of Fejér kernels works simultaneously for
 all functions, all prefix lengths and all primes of sufficient size. -/
-theorem threshold (hi : Inverse) (d : ℕ) {ε : ℝ} (he : 0 < ε) :
+def Available (d : ℕ) (ε : ℝ) : Prop :=
     ∃ r : ℕ, 0 < r ∧ ∀ Q W M : ℕ, ∀ [Fact M.Prime], r.factorial ∣ Q → 0 < Q →
       r*Q ≤ W → 2*W ≤ M → ∀ N : ℕ, N ≤ M → ∀ f : ℕ → ℂ, Multiplicative f →
-        Small d ε Q W M N f := by
+        Small d ε Q W M N f
+
+theorem available_of_limit (d : ℕ) {ε : ℝ} (he : 0 < ε)
+    (hseq : ∀ (S : Scale) (A : Window S) (N : ℕ → ℕ) (f : ℕ → ℕ → ℂ),
+      (∀ i, N i ≤ S.M i) → (∀ i, Multiplicative (f i)) →
+      Tendsto (fun i => moment d (cut (N i) (S.M i) (f i) -
+        smooth (N i) (A.K i) (f i))) S.U (𝓝 0)) :
+    Available d ε := by
   classical
+  unfold Available
   by_contra h
   have bad (i : ℕ) : ∃ Q W M : ℕ, ∃ hM : Fact M.Prime, (i+1).factorial ∣ Q ∧ 0 < Q ∧
       (i+1)*Q ≤ W ∧ 2*W ≤ M ∧ ∃ N : ℕ, N ≤ M ∧ ∃ f : ℕ → ℂ, Multiplicative f ∧
@@ -53,8 +61,16 @@ theorem threshold (hi : Inverse) (d : ℕ) {ε : ℝ} (he : 0 < ε) :
     rw [div_le_div_iff₀ (by positivity) (by positivity),one_mul,mul_comm]
     exact_mod_cast hw i
   let A : Window S := ⟨Q,W,hnz,hm,hp,hd,ht⟩
-  have hlim := A.uniform hi (N := N) (f := f) hN hf d
+  have hlim := hseq S A N f hN hf
   obtain ⟨i,hi'⟩ := (hlim.eventually (gt_mem_nhds (pow_pos he (2^(d+1))))).exists
   exact hb i hi'.le
+
+theorem threshold (hi : Inverse) (d : ℕ) {ε : ℝ} (he : 0 < ε) :
+    Available d ε :=
+  available_of_limit d he fun _ A _ _ hn hf => A.uniform hi hn hf d
+
+/-- The U² threshold does not require an inverse assumption. -/
+theorem threshold_two {ε : ℝ} (he : 0 < ε) : Available 1 ε :=
+  available_of_limit 1 he fun _ A _ _ hn hf => A.uniform_two hn hf
 
 end Pythagorean.Cube.FH

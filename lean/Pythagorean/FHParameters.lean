@@ -74,15 +74,19 @@ theorem structured (hm : P.Fits M) {N : ℕ} (hN : N ≤ M) {f : ℕ → ℂ} (h
   rw [conv_fourier] at ha
   exact left_ne_zero_of_mul ha
 
-theorem stronger (hi : Scale.Inverse) (d : ℕ) {ε : ℝ} (he : 0 < ε) :
+theorem ofAvailable {d : ℕ} {ε : ℝ} (ha : Available d ε) :
     ∃ P' : Plan, P.Refines P' ∧ P'.Good d ε := by
-  obtain ⟨r,hr,hs⟩ := threshold hi d he
+  obtain ⟨r,hr,hs⟩ := ha
   let B : Plan := ⟨P.Q*r.factorial,r+P.L,Nat.mul_pos P.period (Nat.factorial_pos _),by omega⟩
   refine ⟨B,⟨dvd_mul_right _ _,Nat.le_add_left _ _⟩,?_⟩
   intro M hM hm
   apply hs _ _ M (dvd_mul_left _ _) B.period _ hm
   rw [W,mul_comm r]
   exact Nat.mul_le_mul_left _ (Nat.le_add_right _ _)
+
+theorem stronger (hi : Scale.Inverse) (d : ℕ) {ε : ℝ} (he : 0 < ε) :
+    ∃ P' : Plan, P.Refines P' ∧ P'.Good d ε :=
+  P.ofAvailable (threshold hi d he)
 
 def first : Plan := ⟨1,1,one_pos,one_pos⟩
 

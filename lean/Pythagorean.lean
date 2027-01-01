@@ -1316,3 +1316,10 @@ import Pythagorean.FHIteration
 import Pythagorean.FHStrong
 import Pythagorean.FHLaw
 import Pythagorean.FHMixed
+import Pythagorean.FHTriangle
+import Pythagorean.FHTwist
+import Pythagorean.FHRestrict
+import Pythagorean.FHCompare
+import Pythagorean.FHTransfer
+import Pythagorean.FHCyclic
+import Pythagorean.FHUpgrade

@@ -3619,14 +3619,14 @@ run_cmd do
 #print axioms Pythagorean.Cube.Scale.Poly.repetition
 #print axioms Pythagorean.Cube.Scale.pull_mean
 #print axioms Pythagorean.Cube.Scale.pull_moment
-#print axioms Pythagorean.Cube.Scale.Lower.pull
+#print axioms Pythagorean.Cube.Scale.Lower.pullback
 #print axioms Pythagorean.Cube.Scale.lower_iff_pull
 #print axioms Pythagorean.Cube.Scale.lower_iff_equal
 #print axioms Pythagorean.Cube.Scale.stretch_zero
 #print axioms Pythagorean.Cube.Scale.stretch_mul
 #print axioms Pythagorean.Cube.Scale.lower_iff_stretch
 #print axioms Pythagorean.Cube.Scale.Lower.stretch
-#print axioms Pythagorean.Cube.Scale.Character.stretch
+#print axioms Pythagorean.Cube.Scale.Character.dilate
 #print axioms Pythagorean.Cube.Scale.symbol_mul
 #print axioms Pythagorean.Cube.Scale.symbol_div
 #print axioms Pythagorean.Cube.Scale.symbol_zero
@@ -3747,3 +3747,41 @@ run_cmd do
 #print axioms Pythagorean.Cube.FH.structure_law
 #print axioms Pythagorean.Cube.FH.cross_avg
 #print axioms Pythagorean.Cube.FH.mixed
+#print axioms Pythagorean.Cube.FH.moment_add
+#print axioms Pythagorean.Cube.FH.three_terms
+#print axioms Pythagorean.Cube.FH.roll_shift
+#print axioms Pythagorean.Cube.FH.roll_variance
+#print axioms Pythagorean.Cube.FH.roll_inverse
+#print axioms Pythagorean.Cube.FH.trim_diff
+#print axioms Pythagorean.Cube.FH.lift_avg
+#print axioms Pythagorean.Cube.FH.trim_frequency
+#print axioms Pythagorean.Cube.FH.first_comparison
+#print axioms Pythagorean.Cube.FH.comparison
+#print axioms Pythagorean.Cube.FH.disk_transfer
+#print axioms Pythagorean.Cube.FH.transfer
+#print axioms Pythagorean.Cube.FH.structure_cyclic
+#print axioms Pythagorean.Cube.FH.structure_all_lengths
+#print axioms Pythagorean.Cube.FH.lift_half
+#print axioms Pythagorean.Cube.FH.Window.null_one
+#print axioms Pythagorean.Cube.FH.Window.uniform_two
+#print axioms Pythagorean.Cube.FH.available_of_limit
+#print axioms Pythagorean.Cube.FH.threshold_two
+#print axioms Pythagorean.Cube.FH.lift_uniform
+#print axioms Pythagorean.Cube.FH.upgrade
+#print axioms Pythagorean.Cube.FH.Plan.ofAvailable
+#print axioms Pythagorean.Cube.FH.structure_of_available
+#print axioms Pythagorean.Cube.FH.structure_two
+#print Pythagorean.Cube.Scale.Inverse
+#print Pythagorean.Cube.Scale.Character
+#print Pythagorean.Cube.Scale.Lower
+#print Pythagorean.Cube.FH.Multiplicative
+#print Pythagorean.Cube.FH.Plan.Structured
+#print Pythagorean.Cube.FH.Three
+#check Pythagorean.Cube.FH.structure_two
+#check Pythagorean.Cube.FH.upgrade
+#check Pythagorean.Cube.FH.structure_I
+#check Pythagorean.Cube.FH.structure_all_lengths
+#check Pythagorean.Cube.FH.structure_II
+#check Pythagorean.Cube.FH.structure_law
+#check Pythagorean.partitionRegular_of_inverse
+#check Pythagorean.positiveForm_of_inverse
