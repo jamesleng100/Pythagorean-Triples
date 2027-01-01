@@ -1073,3 +1073,13 @@ import Pythagorean.CrossAverages
 import Pythagorean.CrossIntegrated
 import Pythagorean.CrossPoint
 import Pythagorean.CrossRay
+import Pythagorean.CrossPhases
+import Pythagorean.CrossCommon
+import Pythagorean.CrossL2
+import Pythagorean.CrossCompact
+import Pythagorean.CrossEnergy
+import Pythagorean.CrossTensor
+import Pythagorean.CrossMask
+import Pythagorean.CrossBlock
+import Pythagorean.CrossEdge
+import Pythagorean.CrossExpansion

@@ -271,3 +271,9 @@ This log separates accepted theorems from attempts and unresolved steps.
 
 - **06:27–06:33 UTC.** [Lean verified](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53100603336) the product law of any three surrounding cells, [active projection commutation and intertwining](Pythagorean/CrossMaps.lean), [constancy and injectivity of the positive squares](Pythagorean/CrossFixed.lean), and the [second coupling](Pythagorean/CrossShared.lean). Corrected explicit family arguments for intersections of submodules and made the compressed adjoints explicit. Drafted the reduction from commuting compact averages to measurable phases using scalar coefficients.
 
+
+- **06:33–06:37 UTC.** [The operator reduction compiled](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53101237125) through [CrossDiagonal](Pythagorean/CrossDiagonal.lean), [CrossSpectrum](Pythagorean/CrossSpectrum.lean) and [CrossIntegrated](Pythagorean/CrossIntegrated.lean). The new proof uses the finite-dimensional simultaneous eigenspace theorem separately on each nonzero eigenspace of a compact self-adjoint operator. Corrected a coercion in the final norm computation in [CrossPoint](Pythagorean/CrossPoint.lean). The operator argument still requires the concrete Markov family, compactness of its averages and a connection to exact lines.
+
+
+- **06:37–06:41 UTC.** [2b9f2320 passed the full build and dependency audit](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53101655293) with 7,095 theorem declarations including generated lemmas. The abstract diagonalization now reaches [measurable phase extraction](Pythagorean/CrossRay.lean). Drafted the concrete compactness argument using finite sums of squared image norms, [the tensor estimate](Pythagorean/CrossEnergy.lean) and [the conditional operator](Pythagorean/CrossEdge.lean).
+

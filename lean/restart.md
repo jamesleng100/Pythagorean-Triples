@@ -4,7 +4,7 @@ The target is [Partition regularity of Pythagorean triples via a weighted invers
 
 ## Last complete checkpoint
 
-[3c9613fe](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53099101414) compiled and passed the dependency audit on 1 January 2027. The audit covered 6,883 imported theorem declarations, including generated lemmas. The checked combined implication is [Lines.partitionRegular_of_projections](Pythagorean/LineProjectionCriterion.lean).
+[2b9f2320](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53101655293) compiled and passed the dependency audit on 1 January 2027. The audit covered 7,095 imported theorem declarations, including generated lemmas. The checked combined implication is [Lines.partitionRegular_of_projections](Pythagorean/LineProjectionCriterion.lean).
 
 The arithmetic input is [Cube.Structure](Pythagorean/CubeStructure.lean), motivated by [Frantzikinakis and Host, Theorem 8.1](https://arxiv.org/pdf/1403.0945). Lean derives the two linear estimates and the full [additive estimate](Pythagorean/DriftCriterion.lean) from it. The outstanding dynamical hypothesis is [Lines.ProjectionProblem](Pythagorean/LineProjectionCriterion.lean) at an ultrafilter refining the five successive limits. The theorem `Lines.partitionRegular_of_all_projections` chooses the refinement when the projection result is available for all of them.
 
@@ -24,4 +24,5 @@ The [workflow](../.github/workflows/lean.yml) runs all the specialized checks as
 
 ## Next argument
 
-Use [the crossing notes](crossing-route.md) for the plan. [CrossFibre](Pythagorean/CrossFibre.lean) has the two conditional row laws and [CrossSquare](Pythagorean/CrossSquare.lean) recovers the product of the column posteriors from the row projection. Instantiate the crossing on almost every matrix fibre, derive the parameter posteriors, and verify the operator and line arguments. See [work-log.md](work-log.md) to distinguish individual modules checked in a partial run from complete audits.
+[CrossInstantiate](Pythagorean/CrossInstantiate.lean) gives the required square almost everywhere and [CrossDouble](Pythagorean/CrossDouble.lean) gives independence of the first two columns over a row parameter. The abstract [crossing argument](crossing-route.md) now reaches measurable phases. Build the Markov operators from the square, prove their two rectangle identities and compactness of their averages, and prove that the extracted common exact lines span each active intersection. See [work-log.md](work-log.md) to distinguish individual modules checked in a partial run from complete audits.
+
