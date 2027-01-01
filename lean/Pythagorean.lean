@@ -883,3 +883,14 @@ import Pythagorean.DriftRefine
 import Pythagorean.DriftFactor
 import Pythagorean.DriftMode
 import Pythagorean.DriftApprox
+import Pythagorean.DriftCoordinates
+import Pythagorean.DriftTone
+import Pythagorean.DriftEntries
+import Pythagorean.DriftTable
+import Pythagorean.DriftSingular
+import Pythagorean.DriftRay
+import Pythagorean.DriftRigidity
+import Pythagorean.DriftAnalytic
+import Pythagorean.DriftEndpoint
+import Pythagorean.DriftZeros
+import Pythagorean.DriftWindow

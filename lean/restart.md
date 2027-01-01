@@ -4,9 +4,9 @@ The target is [Partition regularity of Pythagorean triples via a weighted invers
 
 ## Last complete checkpoint
 
-[ba07a5a9](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53079509662) compiled and passed the dependency audit on 1 January 2027. The audit covered 5,557 imported theorem declarations, including generated lemmas. The checked combined implication is [partitionRegular_of_structure_and_representation](Pythagorean/CyclicLocalCriterion.lean).
+[84809db6](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53081232881) compiled and passed the dependency audit on 1 January 2027. The audit covered 5,720 imported theorem declarations, including generated lemmas. The checked combined implication is [partitionRegular_of_structure_annulus_representation](Pythagorean/AnnulusCriterion.lean).
 
-The proof of both linear estimates uses [Cube.Structure](Pythagorean/CubeStructure.lean), motivated by [Frantzikinakis and Host, Theorem 8.1](https://arxiv.org/pdf/1403.0945). The two other mathematical hypotheses are the additive estimate and the dynamical representation. The ordinary weights and a refining ultrafilter are parameters of the implication.
+The proof of both linear estimates uses [Cube.Structure](Pythagorean/CubeStructure.lean), motivated by [Frantzikinakis and Host, Theorem 8.1](https://arxiv.org/pdf/1403.0945). The other two mathematical hypotheses are the normalized [one-scale estimate](Pythagorean/BandNormalize.lean) and the dynamical representation. The ordinary weights and a refining ultrafilter are parameters of the implication.
 
 ## What to run
 
@@ -14,7 +14,7 @@ Check [the latest workflow](https://github.com/jamesleng100/Pythagorean-Triples/
 
 ```sh
 lake exe cache get
-lake build Pythagorean.CyclicLocalCriterion
+lake build Pythagorean.AnnulusCriterion
 lake build
 lake env lean Check.lean
 lake env lean CheckFaces.lean
@@ -24,5 +24,5 @@ The [workflow](../.github/workflows/lean.yml) runs all the specialized checks as
 
 ## Next argument
 
-[BandNormalize](Pythagorean/BandNormalize.lean) formulates the normalized one-scale estimate in §13. [BandAnnulus](Pythagorean/BandAnnulus.lean) gives the extraction under cyclic structure. Check the next combined implication and continue with [logarithmic drift](drift-route.md). See [work-log.md](work-log.md) to distinguish individual modules checked in a partial run from complete audits.
+Apply [the rectangle tests](Pythagorean/DriftApprox.lean) to the corrected differences on the annulus. [The drift argument](drift-route.md) describes the logarithmic coefficient and the remaining finite set of exceptional rays. See [work-log.md](work-log.md) to distinguish individual modules checked in a partial run from complete audits.
 

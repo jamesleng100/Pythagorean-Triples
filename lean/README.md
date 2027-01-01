@@ -2,11 +2,11 @@
 
 **In progress.** The goal is [`Pythagorean.PartitionRegular`](Pythagorean/Basic.lean). The arbitrary-colour theorem has no unconditional proof in this directory yet. The associated manuscript is the [simplified finite-colour draft](../partition-simple.tex).
 
-The [complete build and dependency audit at ba07a5a9](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53079509662) checked 5,557 theorem declarations, including generated lemmas. The most advanced combined implication at this checkpoint is [partitionRegular_of_structure_and_representation](Pythagorean/CyclicLocalCriterion.lean). Its hypotheses are printed by [CheckFaces.lean](CheckFaces.lean).
+The [complete build and dependency audit at 84809db6](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53081232881) checked 5,720 theorem declarations, including generated lemmas. The most advanced combined implication at this checkpoint is [partitionRegular_of_structure_annulus_representation](Pythagorean/AnnulusCriterion.lean). Its hypotheses are printed by [CheckFaces.lean](CheckFaces.lean).
 
 ## Current work
 
-Cyclic structure implies the two local Fourier profiles. Under the same hypothesis, [annulus extraction](Pythagorean/BandAnnulus.lean) now controls the passage from a single scale to all scales. The [additive argument](additive-route.md) explains why one scale is still needed. The other main tasks are proving [cyclic structure](Pythagorean/CubeStructure.lean) and establishing [the dynamical representation](Pythagorean/LabelExtension.lean). See [the restart note](restart.md) for the checked milestones and [the latest workflow](https://github.com/jamesleng100/Pythagorean-Triples/actions/workflows/lean.yml?query=branch%3Alean-formalization) for any changes since that checkpoint.
+Under the cyclic structure hypothesis, [annulus extraction](Pythagorean/BandAnnulus.lean) reduces the [additive argument](additive-route.md) to a normalized one-scale estimate. [Rectangle tests](Pythagorean/DriftApprox.lean) now control continuous functions of torus coordinates after removing logarithmic drift. The next step is to apply this to the normalized equation. The other main tasks are proving [cyclic structure](Pythagorean/CubeStructure.lean) and establishing [the dynamical representation](Pythagorean/LabelExtension.lean). See [the restart note](restart.md) for the checked milestones and [the latest workflow](https://github.com/jamesleng100/Pythagorean-Triples/actions/workflows/lean.yml?query=branch%3Alean-formalization) for any changes since that checkpoint.
 
 ## How to read the project
 
@@ -202,6 +202,8 @@ The [additive argument](additive-route.md) tracks §13. The [single-scale proble
 | Excluding light values on a narrow band | [BandFibres](Pythagorean/BandFibres.lean), [BandRare](Pythagorean/BandRare.lean) |
 | Selecting two radii and seven old heavy inputs | [BandScales](Pythagorean/BandScales.lean), [BandSelect](Pythagorean/BandSelect.lean), [BandPin](Pythagorean/BandPin.lean) |
 | Comparison and extraction of a single annulus | [BandContrast](Pythagorean/BandContrast.lean), [BandAnnulus](Pythagorean/BandAnnulus.lean) |
+| Normalized additive input and combined implication | [BandNormalize](Pythagorean/BandNormalize.lean), [AnnulusCriterion](Pythagorean/AnnulusCriterion.lean) |
+| Removing powers and testing the remaining phases | [DriftProjection](Pythagorean/DriftProjection.lean), [DriftRegular](Pythagorean/DriftRegular.lean), [DriftFactor](Pythagorean/DriftFactor.lean), [DriftApprox](Pythagorean/DriftApprox.lean) |
 
 ## Checking the source
 
@@ -217,6 +219,7 @@ lake env lean Check.lean
 To check the square-factor reduction alone, run `lake build Pythagorean.Inverse` followed by `lake env lean CheckSquare.lean` from the Lean directory. To see the representation inputs and their dependency checks, run `lake build Pythagorean.LabelExtension Pythagorean.Stabilizer` and `lake env lean CheckModes.lean`.
 
 [Check.lean](Check.lean) checks the dependencies of the project theorems and prints selected axiom lists. The permitted foundations are `propext`, `Classical.choice` and `Quot.sound`. GitHub runs the checks on the [formalization branch](https://github.com/jamesleng100/Pythagorean-Triples/actions/workflows/lean.yml?query=branch%3Alean-formalization). See the [work log](work-log.md) for checked milestones.
+
 
 
 
