@@ -2,11 +2,11 @@
 
 **In progress.** The goal is [`Pythagorean.PartitionRegular`](Pythagorean/Basic.lean). The arbitrary-colour theorem has no unconditional proof in this directory yet. The associated manuscript is the [simplified finite-colour draft](../partition-simple.tex).
 
-The [complete build and dependency audit at 744dd890](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53092912122) checked 6,520 theorem declarations, including generated lemmas. The most advanced combined implication at this checkpoint is [Joint.partitionRegular_of_extension](Pythagorean/JointCriterion.lean). Its hypotheses are printed by [CheckFaces.lean](CheckFaces.lean).
+The [complete build and dependency audit at 3c9613fe](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53099101414) checked 6,883 theorem declarations, including generated lemmas. The most advanced combined implication at this checkpoint is [Lines.partitionRegular_of_projections](Pythagorean/LineProjectionCriterion.lean). Its hypotheses are printed by [CheckFaces.lean](CheckFaces.lean).
 
 ## Current work
 
-The [combined theorem](Pythagorean/JointCriterion.lean) reduces the arbitrary-colour statement to [cyclic structure](Pythagorean/CubeStructure.lean) and a dynamical extension with countably many transported families of phases. Under cyclic structure, Lean proves [first-coordinate independence](Pythagorean/JointFirst.lean), [weighted relative mixing](Pythagorean/SquareStability.lean), and [the two-coordinate law over the enlarged base](Pythagorean/LawJoining.lean). The [dynamical argument](dynamical-route.md) and [relative square argument](square-route.md) describe these results. The extension construction in §8 is in progress. See [the restart note](restart.md) for the checked milestones and [the latest workflow](https://github.com/jamesleng100/Pythagorean-Triples/actions/workflows/lean.yml?query=branch%3Alean-formalization) for any changes since that checkpoint.
+The [combined theorem](Pythagorean/LineProjectionCriterion.lean) has two main inputs. [Cyclic structure](Pythagorean/CubeStructure.lean) is an analytic hypothesis on multiplicative functions. [The projection problem](Pythagorean/LineProjectionCriterion.lean) asks for two transported lines retaining a nonzero joining correlation on a sated system, with one line detecting the given middle test. Lean verifies the [weighted estimates](dynamical-route.md) and [relative mixing](square-route.md) under cyclic structure, the [construction of the sated extension](sating-route.md), and the [two column laws on a fibre](Pythagorean/CrossFibre.lean). The crossing, identification of lines and transport arguments are in progress. See [the restart note](restart.md) for the checked milestones and [the latest workflow](https://github.com/jamesleng100/Pythagorean-Triples/actions/workflows/lean.yml?query=branch%3Alean-formalization) for any changes since that checkpoint.
 
 ## How to read the project
 
@@ -35,6 +35,9 @@ The internal statement quantifies over every `r : ℕ` and every colouring `ℕ 
 | Weighted projection and independence of the first base | [JointDiffuse](Pythagorean/JointDiffuse.lean), [LawProjection](Pythagorean/LawProjection.lean), [JointFirst](Pythagorean/JointFirst.lean) |
 | Relative squares, finite approximations and vanishing tensors | [SquareSlices](Pythagorean/SquareSlices.lean), [SquareApproximation](Pythagorean/SquareApproximation.lean), [SquareAnnihilation](Pythagorean/SquareAnnihilation.lean) |
 | Preservation under relative closure and all six ordered pair estimates | [LawPreservation](Pythagorean/LawPreservation.lean), [LawRatios](Pythagorean/LawRatios.lean), [LawJoining](Pythagorean/LawJoining.lean) |
+| From a pair of lines to the partition conclusion | [LineProjectionCriterion](Pythagorean/LineProjectionCriterion.lean), [LineSignal](Pythagorean/LineSignal.lean), [LineEscape](Pythagorean/LineEscape.lean) |
+| Component laws and the crossing square | [ComponentJoining](Pythagorean/ComponentJoining.lean), [CrossFibre](Pythagorean/CrossFibre.lean), [CrossSquare](Pythagorean/CrossSquare.lean), [notes](crossing-route.md) |
+| Sated systems and detection by one phase | [SatingExists](Pythagorean/SatingExists.lean), [SatingCriterion](Pythagorean/SatingCriterion.lean) |
 | Towers of extensions and tests for simultaneous maximization | [SatingObject](Pythagorean/SatingObject.lean), [SatingTower](Pythagorean/SatingTower.lean), [SatingProjection](Pythagorean/SatingProjection.lean) |
 | Joint character estimates under resampling, first-ratio translations and compact rotations | [JointCancellation](Pythagorean/JointCancellation.lean), [JointHaar](Pythagorean/JointHaar.lean), [JointStrong](Pythagorean/JointStrong.lean), [JointRotationTest](Pythagorean/JointRotationTest.lean) |
 | Twisted averages in a real Hilbert space and absolute correlations | [TwistedAction](Pythagorean/TwistedAction.lean), [TwistedEnergy](Pythagorean/TwistedEnergy.lean), [JointNoiseLimit](Pythagorean/JointNoiseLimit.lean) |
@@ -64,7 +67,9 @@ The internal statement quantifies over every `r : ℕ` and every colouring `ℕ 
 | Compact rotations and the first-ratio translation test | [CompactApproach](Pythagorean/CompactApproach.lean), [CompactJoining](Pythagorean/CompactJoining.lean), [RotationTest](Pythagorean/RotationTest.lean), [RotationFinite](Pythagorean/RotationFinite.lean) |
 | Uniform overlap in compact images and integer coordinates | [Packing](Pythagorean/Packing.lean), [HomAtom](Pythagorean/HomAtom.lean), [Homogenize](Pythagorean/Homogenize.lean), [BoundedOnEvent](Pythagorean/BoundedOnEvent.lean) |
 
-## What is left to prove
+## Earlier conditional statements
+
+The following reductions record intermediate stages of the proof. See [Current work](#current-work) for the remaining hypotheses in the strongest implication.
 
 In [Inverse.lean](Pythagorean/Inverse.lean) the theorem `partitionRegular_of_squares` reduces the problem to finding one choice of weights and ultrafilter with the following properties.
 
@@ -110,7 +115,7 @@ The implication [`partitionRegular_of_grid_inputs`](Pythagorean/GridAperiodic.le
 
 [TailCriterion](Pythagorean/TailCriterion.lean) proves `Sieve.tail_estimate` and removes that hypothesis. For a character with square-summable discrepancy at primes, the ratio of its two stripped values concentrates at a unit complex number independent of the choice of rectangle. The centering uses the exact residue probabilities and the integer eighth root as the cutoff. See [the compiled module](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52879009673), [the finite error bound](Pythagorean/EnergyTail.lean) and [the inner limit](Pythagorean/GridTail.lean). Run `lake build Pythagorean.TailCriterion` and `lake env lean CheckTail.lean`.
 
-## Commuting operators and remaining hypotheses
+## Commuting operators and the arithmetic reduction
 
 [CommutingCriterion](Pythagorean/CommutingCriterion.lean) derives the two field results from scalar classification, principal-unit estimates and additive rigidity. [OrdinaryCriterion](Pythagorean/OrdinaryCriterion.lean) reduces the weighted principal-unit estimates to statements on ordinary triangles. For the argument using minimal primes and two samples, see [the operator notes](operator-route.md).
 
@@ -229,11 +234,3 @@ lake env lean Check.lean
 To check the square-factor reduction alone, run `lake build Pythagorean.Inverse` followed by `lake env lean CheckSquare.lean` from the Lean directory. To see the representation inputs and their dependency checks, run `lake build Pythagorean.LabelExtension Pythagorean.Stabilizer` and `lake env lean CheckModes.lean`.
 
 [Check.lean](Check.lean) checks the dependencies of the project theorems and prints selected axiom lists. The permitted foundations are `propext`, `Classical.choice` and `Quot.sound`. GitHub runs the checks on the [formalization branch](https://github.com/jamesleng100/Pythagorean-Triples/actions/workflows/lean.yml?query=branch%3Alean-formalization). See the [work log](work-log.md) for checked milestones.
-
-
-
-
-
-
-
-

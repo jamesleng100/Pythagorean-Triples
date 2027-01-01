@@ -51,7 +51,6 @@ This log separates accepted theorems from attempts and unresolved steps.
 
 - **01:37–01:48.** [Compiled the minimal-prime comparison, two-sample elimination and finite return window](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52880609100). [Compiled simultaneous returns and the fixed-slope lemma](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52881087653). The next steps use those facts to control all residue projections jointly. See [operator-route.md](operator-route.md). Began reducing the lifting step to additive perturbations by taking a first-order test on finitely many unit differences, extending it by divisibility and perturbing on the pairs it misses.
 
-
 - **01:48–01:57.** [Compiled the joint-image lemma and the simultaneous additive tests](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52881914094). A first nonzero linear test detects some pair. Extend it from a subgroup of the units to a real homomorphism, then perturb it by another test on the missed pairs. A filename collision during drafting was corrected by restoring the checked finite-test module and placing the new argument in `PerturbedTests.lean`.
 - **01:57–02:02.** [Compiled the group-algebra realization, additive lifting and normalized residue criterion](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52882638898). The residue argument reduces the ordinary case to genuine principal units on a nonzero multiple. The additive lifting implication takes a uniform estimate on ordinary parameter triangles as input. Two errors remained in transferring the conclusions back to the original variables.
 - **02:02–02:07.** [Compiled recovery of alignment and the first-leg packing bound](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52883226241). Began a separate proof that a homomorphism of infinite image with the finite-value property cannot have its first value determined by its second on a positive event. It uses a uniform bound on moving atoms and an exchange of the high-prime inputs between two independent draws.
@@ -67,27 +66,22 @@ This log separates accepted theorems from attempts and unresolved steps.
 - **02:28–02:32.** [Compiled the energy estimates, rotation errors and the eight-line separation proof](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52886514984). The additive estimate uses subtraction of two rows to eliminate a common offset. Began a second application of simultaneous Bohr returns to equations over the complex numbers.
 - **02:32–02:36.** [Compiled Gaussian cancellation and the ordinary density implication](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52887011756). This included the principal-unit reduction, the moving errors for additive equations, and the embedding of fixed rectangular grids. An inequality for a circle value and a group cancellation remained. Started formalizing the two cases for the logarithm of the modulus of a complex scalar.
 
-
 - **02:36–02:41.** [Compiled finite ambiguity for ratio tests, the resulting finite-image criterion and the reduction of fixed-grid cancellation to four linear forms](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52887603418). For the characteristic-zero argument, wrote the embedding by extending an injection of transcendence bases and taking the fraction field of a countable subalgebra.
 - **02:41–02:45.** [Compiled the combined conditional implication and the complex embedding](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52888200403). A candidate simplification of §12 uses the possible limits at one for local tests. After choosing a nearest multiplier, the discrepancy tends to one, so the finite defect must be trivial locally.
 - **02:45–02:48.** [Compiled the countable-data reduction and the local slope argument](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52888691900). The latter subtracts the slope at one nonzero log step and tests the remainder by a walk inside the original interval.
 - **02:48–02:52.** [Compiled the bounded-modulus classification, moving Bohr return bound and small shifts for a single character](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52889122224). Wrote the extension to compact tori, selection of many translates at once, and the Baire category step for detecting an unbounded real coordinate at the local identity.
 
-
 - **02:52–02:55.** [Compiled the real and angular cluster arguments, the local branch construction and the escape estimates](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52889550281). The remaining errors were in the real part of a complex sum and a norm equality involving a minus sign.
 - **02:55–03:00.** [Full build and dependency audit at 4386e98e](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52889975248) passed for 2,546 imported theorem declarations including generated lemmas. The local power law, limiting target, compact translation test for the second ratio, and analytic classification of the exceptional exponents compiled. The implication to partition regularity still requires the hypotheses of `partitionRegular_of_linear`. Wrote the fixed-grid counting and local compactness arguments to apply the analytic classification to the actual weights.
-
 
 - **03:00–03:04.** [Compiled the slope count, real bounds and uniform approach of the second ratio to one](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52890561227). On each fixed rectangle, the first ratio stays away from zero. The finite-exception argument can therefore be applied on a compact interval.
 - **03:04–03:11.** [Compiled the finite set of congruence classes on each grid](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52891119106) and [the weighted classification of the exceptional powers](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52891525430). The zero exponent gives a finite list for the second value. At exponent two, the normalized first value has an atom.
 - **03:11–03:16.** [Full build and audit at 83ae7538](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52891995758) passed with 2,597 imported theorem declarations including generated lemmas. The result `Local.rational_scalar` uses only the cancellation estimate, a refining ultrafilter and the rotation test. In the partition implication the rotation test follows from representation.
 - **03:16–03:23.** Began the positive-characteristic classification, using a moving-atom version of the second-ratio lemma. Wrote the reduction of a genuine equation to four products of linear forms, removal of the locally finite correction on fixed boxes, and an exchange of the high inputs to test a prediction of the second value by the first. The first build flagged powers of units and an indicator inequality.
 
-
 - **03:23–03:28.** [Compiled the moving-atom theorem and valuation step](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52893052206) and [the torsion correction](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52893557991). An infinite-order error is detected by a valuation. Divisibility of the units of the algebraic closure extends a map from the subgroup generated by that value. Composing retractions leaves only torsion errors. Lifting through a quotient by roots of unity supplies a genuine homomorphism.
 - **03:28–03:32.** [Compiled the complementary exchange](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52894151841). Changing the high draw moves the real first ratio by a factor between 1/4 and 4, and changes its fixed congruence class by a unit. Hence the correction changes by an element of a fixed finite list. The switched equation predicts the second value of one sample up to a finite list from an independent sample.
 - **03:32–03:36.** [Compiled the positive-characteristic reduction and the combined implication](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52894560283). The build stopped independently on two auxiliary files in the ordinary interval argument, before the audit. The compiled theorem `partitionRegular_of_forms` requires the hypotheses in `CheckLines.lean`, including representation. Began a direct proof of the prime gap observation using the binomial expansion on short intervals and Chebyshev bounds on blocks of ratio 16.
-
 
 - **03:36–03:39.** [Compiled the log-gap lemma, the covariance of two divisibility indicators and the continuity of moving atom masses](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52895057925). The interval mean is divided by the real length so divisibility by a prime gives an exact rescaling. The gap lemma permits deletion of an arbitrary set of primes of finite reciprocal sum.
 - **03:39–03:43.** The pointwise quadratic bound on the translated labels and the finiteness of the large masses modulo eventual equality [compiled](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52895529016). Wrote a complementary proof using shifts preserving the limiting superlevel set. Began §16 by defining the field of germs at a generic sample.
@@ -138,33 +132,23 @@ This log separates accepted theorems from attempts and unresolved steps.
 
 - **06:07–06:13.** [Compiled the row recentering, corner tests, dimension bookkeeping for freezing and thawing of sites](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52913359317). Corrected the dimension identity for probes and two shadowed names. Drafted the induction that transfers positivity under domination on individual coordinate factors and a conditional projection identity for each deletion.
 
-
 - **06:13–06:18.** [Lean compiled GridShiftCriterion](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52914156105). This checks the implication from simultaneous shifts to the face hypothesis of the criterion for arbitrary colours. The combined audit still awaits the removal modules. Corrected the ambient measurable space in conditional probabilities, then drafted the projection extension, two limit laws, domination and the description of frozen events on smaller coordinate factors.
-
 
 - **06:18–06:22.** [Lean compiled approximation by a finite partition, transfer through a shared factor, conditional probability symmetry, marginal domination and the Stone event algebra](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52914869527). Corrected the unit mass of an empirical law and the remaining factor annotations. Drafted the freezing inequality by swapping complementary coordinates with an independent draw and the deduction of the full transfer theorem.
 
-
 - **06:22–06:27.** [Compiled the induction on the downward-closed family and existence of the limiting empirical law](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52915377248). Made the integrand and the intersection test explicit in two proofs. Drafted the comparison of box scales, the linear formula for the shifted tests, and the reconstruction of a balanced tuple when one coordinate is omitted.
-
 
 - **06:27–06:31.** [Compiled the uniform approximation of restricted integrals, the implication of the freezing inequality, and its finite score limit](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52915882819). Supplied explicit membership proofs for indicators and cardinalities of subtypes. Drafted the remaining injections for the box laws and the combined criterion with the face hypothesis removed. These combined statements still need to pass Lean.
 
-
 - **06:31–06:35.** [Compiled extension of the projection identity, the lower-coordinate interpretation of sliced tests and the algebraic shift identities](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52916385555). Fixed the pointwise sum lemma, an explicit constant average and a box filter comparison. Began §15. For a fixed sampling bound the finitely many nilpotent increments generate a nilpotent ideal in the given ring, so the full action on the interval can be kept exactly.
-
 
 - **06:35–06:39.** [Compiled the finite principal-unit model, the filtration on the original module, and transfer between box frequency and the original density normalization](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52916893819). Fixed the cast on integer scalar multiplication and supplied the value in the constant average. Drafted the proof that a successful row determines each missing prefix, affineness one level deeper, and the uniform threshold induction on arbitrary heights.
 
-
 - **06:39–06:43.** [Lean compiled product_transfer, the infinitary removal theorem with a common base and dominated marginals](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52917376875). Both scale comparisons compiled too. Made the sample types explicit in the injections. Drafted the principal-unit criterion and the use of Haar orthogonality on the discrete dual for a single coset. The individual character tests must still be proved.
-
 
 - **06:43–06:47.** [Lean compiled the ordered prefix constraints and uniform threshold induction](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52917899584). Corrected several group identities and the real part of the integrated character. Began the quantitative comparison of finite laws on cosets and their Boolean combinations, with an error independent of the number of levels.
 
-
 - **06:47–06:51.** [Compiled the injection for each proper marginal, the subgroup test for a coset, and affineness for an orbit at the next level](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52918394099). Supplied the missing product-space average in the configuration comparison. Drafted the cover by rectangles of heavy labels, the two cases at an endpoint of an interval, and the product-law bound for the first successful light label.
-
 
 - **06:51–06:57.** [Lean compiled the shifted tuple comparison, the Haar integral identity and determination of the eighth label by the other seven](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52919135300). Supplied the group and module arguments in the tree construction and the law parameters for the transfer theorem. Drafted the comparison estimate for successful light labels and wrote [a guide to §15](principal-route.md).
 
@@ -182,33 +166,23 @@ This log separates accepted theorems from attempts and unresolved steps.
 
 - **07:27–07:31.** [The generalized von Neumann inequality and all steps between the finite atomic laws and the scalar signals criterion compiled](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52923510007). This includes the limiting finite group and the bound on the order of the local shift. Corrected two implicit instance binders in the application to the two characteristics. Drafted kernel approximation on common intervals and residue classes, the detection inequality, and reduction of integral linear forms to a large prime plane.
 
-
 - **07:31–07:36.** [The full build and audit at f02e72b2 passed](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52924095931) for 4,536 declarations including generated lemmas. The combined conditional result is now [partitionRegular_of_fourier_profiles](Pythagorean/FourierProfileCriterion.lean). Its hypotheses include two scalar Fourier estimates and an explicit dynamical representation problem. Drafted the transfer to a cyclic plane, including the case of a designated form parallel to the boundary.
-
 
 - **07:36–07:40.** [The kernel and finite-test arguments compiled](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52924739662), through `Cube.Structure.detect`. Corrected a beta reduction in the transverse direction. Wrote the prime range and normalization estimates, common list of slot tests, and the factorization of a rotated grid into four masks and four phases.
 
-
 - **07:40–07:44.** [The projection and dual directions in the prime plane compiled](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52925215195). Added the import for the Gaussian box, and drafted the prefix and cancellation criteria. Began a version of the scale argument allowing the phases to vary, with a limit only at each fixed good prime.
-
 
 - **07:44–07:49.** [The full cyclic box identity and the signed-axis normalization compiled](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52925705361). Corrected rewriting under conditional expressions and the limit norm projection. Drafted a scalar proof using stability of the two-point Gram kernel under prime shifts. Its exact translation invariance would recover the character by a quotient of limiting means.
 
-
 - **07:49–07:52.** [Compiled the normalization of the one-dimensional test, prime-plane directions, grid masks, uniform prefixes, scalar Bessel inequality, and exact constancy for functions stable under prime logarithms](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52926282558). Corrected the projection of a scalar limit and made pointwise products explicit in the transfer. Drafted the expansion over the unit group for nonunit residues and the combined criterion.
-
 
 - **07:52–07:57.** [The full lattice-to-prime-plane transfer and common progression detection compiled](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52926742463), as did the rotated product identity and scalar Lipschitz bound. Qualified the principal-unit detection predicate, and fixed reduction of the prime covariance and a list of units. Drafted finite-order rigidity, the sparse representative construction and scalar means on invertible classes.
 
-
 - **07:57–08:01.** [The two-point Gram identity, complex prime bound, and representation of every invertible residue by primes outside a sparse set compiled](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52927406451). Corrected application of the circle membership lemma and reductions of two explicit functions. Added the divisor induction for residue means, interpolation to arbitrary endpoints and a common-kernel estimate for centered phases.
-
 
 - **08:01–08:05.** [Lean compiled the scalar twist implication, the line detection theorem, and cancellation conditional on the ordinary progression means and cyclic structure](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/52927902367). This includes the proof that a nonzero limiting mean forces a local character with summable prime discrepancy. Fixed the final limit identity for twists, a norm estimate, and the small exceptional prime bound for powers. Added the new centered detection step and began imposing arbitrary fixed lattice congruences.
 
-
 - **08:05–08:07 UTC.** Pushed the corrections and the centered lattice estimates at [0decc26d](https://github.com/jamesleng100/Pythagorean-Triples/commit/0decc26d2cbfb42c863e36d0028add54816329ca). Added drafts of the fixed-cell pivot, telescoping product and moving-factor comparison. Paused at the author's request and saved [restart instructions](restart.md). The newest code had no confirmed full build at the pause.
-
 
 ## 1 January 2027
 
@@ -231,27 +205,19 @@ This log separates accepted theorems from attempts and unresolved steps.
 
 - **02:21–02:26 UTC.** [349e3045 passed the full build and dependency audit](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53075227650), covering 5,344 declarations. [ProfilePrime](Pythagorean/ProfilePrime.lean) proves the Fourier profile for every prime, including two, from cyclic structure. [CyclicLocalCriterion](Pythagorean/CyclicLocalCriterion.lean) reduces the partition problem to cyclic structure, the additive estimate and the dynamical representation for suitable weights and a refining ultrafilter. Began the bounded-coordinate decomposition for §13.
 
-
 - **02:26–02:36 UTC.** The [next build](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53076267718) compiled [DefectSplit](Pythagorean/DefectSplit.lean), including the uniform integer solution bound and the dyadic primitive. Drafted [additive-route.md](additive-route.md). Corrected the growth induction and the choice of dual group in the spectral estimate. Began a finite-family detection argument to allow a restriction on one of the eight inputs.
-
 
 - **02:36–02:40 UTC.** [The majorant compiled](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53076838730). Fixed a change of notation in its character measure and a type annotation for the finite partition. Drafted a successive removal argument. This retains one strip per factor and lets a distinguished input be an arbitrary bounded function. It requires the same cyclic structure hypothesis as the earlier detection lemma.
 
-
 - **02:41–02:44 UTC.** [BandSpectrum, BandDetection, BandMass and CubeSlices compiled](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53077291817). The character representation and second moment use the same dual group. Fixed elaboration in the transfer and in the lattice fibre count. Added the scale selection argument in [additive-route.md](additive-route.md) and drafted the uniform rare-value estimate.
-
 
 - **02:44–02:48 UTC.** [BandRows compiled](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53077698916), identifying the necessary row comparisons and their defect centres. Corrected an inferred image domain in the line count and a decidability mismatch in the strip transfer. Drafted the selection of two radii and the seven heavy inputs.
 
-
 - **02:48–02:53 UTC.** [The build compiled the complete rare-value implication](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53078082449), including [CubeErasure](Pythagorean/CubeErasure.lean), [CubePeel](Pythagorean/CubePeel.lean), [CubeRemain](Pythagorean/CubeRemain.lean), [BandTest](Pythagorean/BandTest.lean) and [BandRare](Pythagorean/BandRare.lean). This proof assumes cyclic structure. The scale selection still needs repairs to the conversions between real-valued counts and finite cardinalities. Drafted the remainder of the annulus extraction.
-
 
 - **02:53–02:58 UTC.** [The scale selection and pair count compiled](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53078650966). Fixed a variable name in the selection of seven coordinates and restricted unfolding in the comparison of two widths. Added the implication from the normalized annulus to the full additive estimate. Began the frequency argument on a quotient by phases with sparse prime errors.
 
-
 - **02:59–03:02 UTC.** [Lean accepted the selection of seven heavy inputs](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53079131246), including the repeated averaging that fixes each input to a short interval. Replaced a failed rewrite in the width comparison by the explicit three differences. Drafted a compatible frequency map and the interval geometry of the single-scale estimate.
-
 
 - **03:02–03:06 UTC.** [ba07a5a9 passed the full build and dependency audit](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53079509662), covering 5,557 declarations. [BandAnnulus](Pythagorean/BandAnnulus.lean) extracts a comparable range of scales under cyclic structure. [BandInterior](Pythagorean/BandInterior.lean) and [BandNormalize](Pythagorean/BandNormalize.lean) check the slope bounds away from the eight thin strips and the normalization of the annulus. The complete arbitrary-colour theorem remains conditional. Drafted [drift-route.md](drift-route.md) and the next lemmas on logarithmic powers and residue means.
 
@@ -281,17 +247,15 @@ This log separates accepted theorems from attempts and unresolved steps.
 - **05:07–05:12 UTC.** [Verified all six ratio estimates](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53092372355), including inverses, and [the enlarged pair law](Pythagorean/LawJoining.lean). [SatingTower](Pythagorean/SatingTower.lean) and [SatingProjection](Pythagorean/SatingProjection.lean) verified the scheduling and Hilbert space steps. Addressed an event precedence issue in the pullback argument and made the coding space explicit.
 - **05:12–05:16 UTC.** [744dd890 passed the full build and audit](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53092912122) with 6,520 theorem declarations including generated lemmas. The combined implication is [Joint.partitionRegular_of_extension](Pythagorean/JointCriterion.lean). [BaseLists](Pythagorean/BaseLists.lean) verifies the reference argument with a compact code chosen just for the projected palette. Prepared the inverse limit via adjacent marginal laws, ergodicity by first-ratio projection, and preservation of the old bases under closure. The next build integrates the new coding proof into the criterion and uses the weighted family throughout the extension and escape tests.
 
-
 - **05:16–05:26 UTC.** [The first rebuild](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53093418531) identified a measurable-space mismatch in [Least](Pythagorean/Least.lean). Made the ambient space explicit. Replaced the ordinary mixing and sparse-collision requirements by estimates on the same weighted law as the joining. The compact coding now only requires the base events used by the projected palette.
 - **05:26–05:47 UTC.** [The revised core compiled](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53094376561). This includes the weighted conversion and the reductions to a countable code. Drafted the extraction of a third label using [weak cancellation](Pythagorean/WeakTesting.lean) and [countably many label fibres](Pythagorean/LineFibres.lean), and the limiting-joining criterion [LineProjectionCriterion](Pythagorean/LineProjectionCriterion.lean). Drafted a disintegration over invariant events using [the kernel base](Pythagorean/ComponentBase.lean) and [a componentwise cluster value](Pythagorean/ComponentFatou.lean) to obtain [the two extensions](Pythagorean/ComponentJoining.lean). These new modules still need verification.
 
-
 - **05:47–05:49 UTC.** The core build and cache completed. [The subsequent build](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53094376561) reported elaboration errors in the sating construction, weak testing and phase pair calculation. Added a finite-exponent instance for separability, used direct induction on the generating sets for uniqueness of the path law, and clarified the scalar integrals.
 
-
 - **05:49–05:55 UTC.** [Lean compiled](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53096754885) the complete [sating reduction](Pythagorean/SatingCriterion.lean), [phase escape](Pythagorean/LineEscape.lean), [weak testing](Pythagorean/WeakTesting.lean), the [complex test approximation](Pythagorean/LineApproximation.lean) and [localization by Fatou](Pythagorean/ComponentFatou.lean). The full build stopped on other files. Specified the ambient measurable space for kernels and the circle group for graph products. Drafted [the row projection laws](Pythagorean/CrossFields.lean) and [pair marginals of the conditional square](Pythagorean/CrossRows.lean).
-
 
 - **05:55–06:03 UTC.** [The build at 94fcf160](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53097303583) verified [LineProjectionCriterion](Pythagorean/LineProjectionCriterion.lean). Corrected the ambient measurable spaces in the component argument and drafted [successive conditioning](Pythagorean/FibreCondition.lean).
 - **06:03–06:07 UTC.** [Lean checked](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53098135706) [component ergodicity](Pythagorean/ComponentErgodic.lean), [relative closure](Pythagorean/ComponentClosed.lean), [independence of the first two coordinates](Pythagorean/CrossIndependence.lean) and [product laws on the fibres](Pythagorean/CrossProduct.lean). Addressed remaining implicit argument errors. Wrote [the reverse conditional law](Pythagorean/CrossReverse.lean) and [the product posterior given a row](Pythagorean/CrossBayes.lean).
 
+- **06:08–06:13 UTC.** [Lean compiled the two extensions and successive conditioning](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53098569549), including the row projections with two columns and possibly a further row. The reversal argument needed the integral identity for the sum of two functions and a type annotation for the pulled-back equality.
+- **06:13–06:17 UTC.** [3c9613fe passed the complete build and dependency audit](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53099101414) covering 6,883 theorem declarations including generated lemmas. [CrossSquare](Pythagorean/CrossSquare.lean) verifies the product of the column posteriors given a row. The leading conditional implication is now [Lines.partitionRegular_of_projections](Pythagorean/LineProjectionCriterion.lean). Wrote [a shorter proposed operator argument](crossing-route.md), replacing polar decomposition by two different couplings, and drafted the application to the component square and the posteriors given a row parameter.

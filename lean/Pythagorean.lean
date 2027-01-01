@@ -1046,3 +1046,13 @@ import Pythagorean.CrossFibre
 import Pythagorean.CrossReverse
 import Pythagorean.CrossBayes
 import Pythagorean.CrossSquare
+import Pythagorean.CrossInstantiate
+import Pythagorean.CrossReduce
+import Pythagorean.CrossSlot
+import Pythagorean.CrossSingle
+import Pythagorean.CrossDouble
+import Pythagorean.CrossLift
+import Pythagorean.CrossActive
+import Pythagorean.CrossTile
+import Pythagorean.CrossSpread
+import Pythagorean.CrossCommuting

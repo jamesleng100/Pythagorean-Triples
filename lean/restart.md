@@ -4,9 +4,9 @@ The target is [Partition regularity of Pythagorean triples via a weighted invers
 
 ## Last complete checkpoint
 
-[744dd890](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53092912122) compiled and passed the dependency audit on 1 January 2027. The audit covered 6,520 imported theorem declarations, including generated lemmas. The checked combined implication is [Joint.partitionRegular_of_extension](Pythagorean/JointCriterion.lean).
+[3c9613fe](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53099101414) compiled and passed the dependency audit on 1 January 2027. The audit covered 6,883 imported theorem declarations, including generated lemmas. The checked combined implication is [Lines.partitionRegular_of_projections](Pythagorean/LineProjectionCriterion.lean).
 
-The proof of both linear estimates uses [Cube.Structure](Pythagorean/CubeStructure.lean), motivated by [Frantzikinakis and Host, Theorem 8.1](https://arxiv.org/pdf/1403.0945). The same hypothesis implies the full [additive estimate](Pythagorean/DriftCriterion.lean). The dynamical hypothesis is the [extension problem](Pythagorean/JointCriterion.lean), which uses the least relatively closed factor for the second-leg ratio. The filter in this implication is an ultrafilter refining the five successive limits. The theorem `Joint.partitionRegular_of_all_extensions` chooses the refinement.
+The arithmetic input is [Cube.Structure](Pythagorean/CubeStructure.lean), motivated by [Frantzikinakis and Host, Theorem 8.1](https://arxiv.org/pdf/1403.0945). Lean derives the two linear estimates and the full [additive estimate](Pythagorean/DriftCriterion.lean) from it. The outstanding dynamical hypothesis is [Lines.ProjectionProblem](Pythagorean/LineProjectionCriterion.lean) at an ultrafilter refining the five successive limits. The theorem `Lines.partitionRegular_of_all_projections` chooses the refinement when the projection result is available for all of them.
 
 ## What to run
 
@@ -14,7 +14,7 @@ Check [the latest workflow](https://github.com/jamesleng100/Pythagorean-Triples/
 
 ```sh
 lake exe cache get
-lake build Pythagorean.JointCriterion
+lake build Pythagorean.LineProjectionCriterion
 lake build
 lake env lean Check.lean
 lake env lean CheckFaces.lean
@@ -24,5 +24,4 @@ The [workflow](../.github/workflows/lean.yml) runs all the specialized checks as
 
 ## Next argument
 
-[LawJoining](Pythagorean/LawJoining.lean) gives conditional pair independence after taking the least relatively closed enlargement. [SatingTower](Pythagorean/SatingTower.lean) verifies the abstract scheduling argument. Connect it to the [weighted systems](Pythagorean/SatingObject.lean) by constructing an inverse limit, projecting to each level and verifying density of the old tests. The crossing, line representation and transport arguments remain to be proved. See [work-log.md](work-log.md) to distinguish individual modules checked in a partial run from complete audits.
-
+Use [the crossing notes](crossing-route.md) for the plan. [CrossFibre](Pythagorean/CrossFibre.lean) has the two conditional row laws and [CrossSquare](Pythagorean/CrossSquare.lean) recovers the product of the column posteriors from the row projection. Instantiate the crossing on almost every matrix fibre, derive the parameter posteriors, and verify the operator and line arguments. See [work-log.md](work-log.md) to distinguish individual modules checked in a partial run from complete audits.
