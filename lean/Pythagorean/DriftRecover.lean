@@ -73,7 +73,11 @@ theorem finite_exceptions (hne : p ≠ q) (hτ : 0 < τ) (γ : Index k → ℝ)
   · have he (r) : readout t u γ b V r = combine b V := by
       funext j
       rw [readout,h.1,zero_mul,add_zero]
-    simp [he,h.2]
+    apply (Set.finite_empty (α := ℝ)).subset
+    intro r hr
+    have hh := hr.2.1
+    rw [he,h.2] at hh
+    exact (not_le.mpr one_pos hh).elim
   have hh := finite_rays (t := t) (u := u) (β := linear b γ)
     (a := combine b V (false,false)) (b := combine b V (false,true))
     (c := combine b V (true,false)) (d := combine b V (true,true))
