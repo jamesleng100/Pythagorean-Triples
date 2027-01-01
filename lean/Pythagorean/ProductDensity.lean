@@ -21,7 +21,9 @@ theorem axes_avg {d : ℕ} [NeZero d] :
     avg (fun t : Pair d => flag (t.1 = 0) + flag (t.2 = 0)) = 2 / (d:ℝ) := by
   have hf : avg (fun x : ZMod d => flag (x = 0)) = 1 / (d:ℝ) := by
     rw [avg_flag,ZMod.card]
-    simp
+    congr 1
+    norm_cast
+    exact card_eq_one.mpr ⟨0,by ext; simp⟩
   rw [avg_add,avg_prod,avg_prod]
   simp only [avg_const,hf]
   ring
@@ -57,7 +59,9 @@ theorem cross_square (hp : 2 < p) :
     have hx := (flag_bounds (t.1 = 0)).1
     have hy := (flag_bounds (t.2 = 0)).1
     by_cases ht : cross t
-    · have h₂ : IsUnit (2:ZMod (p^2)) := red_unit (p := p) (by simpa using two_nonzero hp)
+    · have h₂ : IsUnit (2:ZMod (p^2)) := red_unit (p := p) (by
+        rw [← Nat.cast_two,map_natCast,Nat.cast_two]
+        exact two_nonzero hp)
       have hh : t.1 * t.2 = 0 := cancel_unit h₂ (by rw [← mul_assoc]; exact ht)
       rw [show flag (cross t) = 1 from if_pos ht]
       by_cases h₁ : red p t.1 = 0

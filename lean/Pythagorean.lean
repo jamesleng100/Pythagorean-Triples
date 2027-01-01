@@ -916,3 +916,8 @@ import Pythagorean.JointAperiodic
 import Pythagorean.ProductDensity
 import Pythagorean.ShapeForm
 import Pythagorean.JointCongruence
+import Pythagorean.JointResample
+import Pythagorean.JointConditional
+import Pythagorean.JointArch
+import Pythagorean.JointNear
+import Pythagorean.JointWindow

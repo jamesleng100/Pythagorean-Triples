@@ -20,7 +20,7 @@ theorem Local.denominator_modulus {a b d k : ℕ} (ha : 0 < a) (hb : 0 < b)
   have hc : c ∣ b := Nat.gcd_dvd_left _ _
   have hd : c ∣ d^k := Nat.gcd_dvd_right _ _
   have h₀ := Nat.pos_of_dvd_of_pos hc hb
-  have ht : a ≡ b [MOD c*d] := h.of_dvd (by rw [pow_succ]; exact Nat.mul_dvd_mul_right _ hd)
+  have ht : a ≡ b [MOD c*d] := h.of_dvd (by rw [pow_succ]; exact Nat.mul_dvd_mul hd (dvd_refl d))
   have he : c ∣ a := (ht.dvd_iff (dvd_mul_right _ _)).mpr hc
   have hy := Nat.mul_div_cancel' hc
   have hx := Nat.mul_div_cancel' he
@@ -39,7 +39,6 @@ theorem Local.denominator_modulus {a b d k : ℕ} (ha : 0 < a) (hb : 0 < b)
   · rwa [hx,hy]
   · have hh := congrArg (fun n => posNat n) hx
     have hh' := congrArg (fun n => posNat n) hy
-    dsimp only at hh hh'
     rw [posNat_mul h₀ ha'] at hh
     rw [posNat_mul h₀ hb'] at hh'
     rw [← hh,← hh',mul_div_mul_left_eq_div]
