@@ -237,3 +237,6 @@ This log separates accepted theorems from attempts and unresolved steps.
 
 - **02:36–02:40 UTC.** [The majorant compiled](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53076838730). Fixed a change of notation in its character measure and a type annotation for the finite partition. Drafted a successive removal argument. This retains one strip per factor and lets a distinguished input be an arbitrary bounded function. It requires the same cyclic structure hypothesis as the earlier detection lemma.
 
+
+- **02:41–02:44 UTC.** [BandSpectrum, BandDetection, BandMass and CubeSlices compiled](https://github.com/jamesleng100/Pythagorean-Triples/actions/runs/53077291817). The character representation and second moment use the same dual group. Fixed elaboration in the transfer and in the lattice fibre count. Added the scale selection argument in [additive-route.md](additive-route.md) and drafted the uniform rare-value estimate.
+

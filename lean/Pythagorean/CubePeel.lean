@@ -56,7 +56,9 @@ theorem Structure.remove_phases (h : Structure) (hL : Separate L) (ha : Oblique 
   | empty =>
     refine ⟨1,1,δ,one_pos,hd,Eventually.of_forall fun N =>
       ⟨fun _ _ _ => True,by simp,fun f w _ _ _ hh => ⟨0,?_⟩⟩⟩
-    simpa [applyMasks] using hh
+    have he : applyMasks ∅ (fun _ _ => True) f = f := by funext j; simp [applyMasks]
+    rw [he]
+    exact hh
   | @insert i s hi ih =>
     obtain ⟨Q,b,β,hQ,hβ,h₁⟩ := h.peel hL ha hd i
     obtain ⟨d,H,α,hH,hα,h₂⟩ := ih hβ
@@ -86,7 +88,7 @@ theorem Structure.remove_phases (h : Structure) (hL : Separate L) (ha : Oblique 
       exact hχ _ (mem_insert_of_mem hj)
     obtain ⟨t,ht'⟩ := ht g w hg hw hψ hr
     refine ⟨e (r,t),?_⟩
-    rw [e.symm_apply_apply]
+    simp only [e.symm_apply_apply]
     have he : applyMasks (insert i s) (U (r,t)) f = applyMasks s (u t) g := by
       funext j
       by_cases hj : j = i

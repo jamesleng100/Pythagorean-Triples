@@ -2379,3 +2379,12 @@ run_cmd do
 #print axioms Pythagorean.Cube.Structure.peel
 #print axioms Pythagorean.Cube.Structure.remove_phases
 #print axioms Pythagorean.Bands.lattice_excess
+#print axioms Pythagorean.Cube.remaining
+#print axioms Pythagorean.Cube.Structure.bounded_pivot
+#print axioms Pythagorean.Bands.masked_window
+#print axioms Pythagorean.Bands.masked_detect
+#print axioms Pythagorean.Bands.weighted_marked
+#print axioms Pythagorean.Bands.rare
+#print axioms Pythagorean.Bands.row_ratio_slot
+#print axioms Pythagorean.Bands.row_band
+#print axioms Pythagorean.Bands.rotated_entry

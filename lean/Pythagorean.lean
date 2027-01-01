@@ -849,3 +849,7 @@ import Pythagorean.CubeErasure
 import Pythagorean.CubeWindow
 import Pythagorean.CubePeel
 import Pythagorean.BandFibres
+import Pythagorean.CubeRemain
+import Pythagorean.BandTest
+import Pythagorean.BandRare
+import Pythagorean.BandRows

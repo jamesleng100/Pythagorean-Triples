@@ -33,7 +33,7 @@ theorem offset_mem {z : Lattice} (hz : z ∈ Gaussian.box N) (a : Lattice) :
     (offset a N (dot a z):ℤ) = (size a:ℤ)*N+1-dot a z := by
   have h := bound_dot a hz
   rw [mem_Icc,offset,diameter]
-  have he := Nat.cast_mul (R := ℤ) (size a) N
+  rw [← Nat.cast_mul]
   omega
 
 theorem box_scale (N : ℕ) : ((Gaussian.box N).card:ℝ) ≤ 4 * scale N := by
@@ -49,8 +49,15 @@ theorem strip_estimate (h : Kernel Q R K) (hQ : 0 < Q) (hr : 0 ≤ R)
     ‖∑ z ∈ Gaussian.box N, smooth (2*N) K (phaseAt χ) (project M a (reduce M z)) * g z‖ ≤
       (Fintype.card (Cells Q b) * R * α + 4*(R/b)) * scale N := by
   let x := ((size a:ℤ)*N+1:ℤ)
-  have ht := h.smooth_slice (v := fun z => offset a N (dot a z)) hQ hr hb hD (fun z hz => (offset_mem hz a).1) hg hs
+  let v := fun z => offset a N (dot a z)
+  have heq (r : Cells Q b) : slice (Gaussian.box N) v (diameter a N) r =
+      (Gaussian.box N).filter (fun z => strip a N r (dot a z)) := by
+    ext z
+    simp only [slice,v,strip,mem_filter]
+  have ht := h.smooth_slice (v := v) (α := α * scale N) hQ hr hb hD
+    (fun z hz => (offset_mem hz a).1) hg (fun r => by rw [heq]; exact hs r)
     (x:ZMod M) hn (phaseAt χ) (fun n => (Circle.norm_coe _).le)
+  unfold v at ht
   have he (z : Lattice) (hz : z ∈ Gaussian.box N) :
       project M a (reduce M z) = (x:ZMod M) - offset a N (dot a z) := by
     rw [project_reduce,← Int.cast_natCast,(offset_mem hz a).2,Int.cast_sub]
@@ -65,14 +72,15 @@ def direct {a : Lattice} (ha : ¬ axial a) : Axis a :=
 
 theorem strip_transfer [Fact M.Prime] (ha : ¬ axial a)
     (h : budget a s v * (N+1) < M) (f : I → ℤ → ℂ) (φ : ZMod M → ℂ) :
-    (∑ x : Plane M, φ (project M a x) * (((direct ha).fence N * liftForms M s v f) x)) =
+    (∑ x : Plane M, φ (project M a x) * (((direct ha).fence (M := M) N * liftForms M s v f) x)) =
     ∑ z ∈ Gaussian.box N, φ (project M a (reduce M z)) * ∏ j ∈ s, f j (dot (v j) z) := by
   obtain ⟨_,_,hn⟩ := budget_bounds h
-  let G := fun x : Plane M => φ (project M a x) * (((direct ha).fence N * liftForms M s v f) x)
+  let G := fun x : Plane M => φ (project M a x) * (((direct ha).fence (M := M) N * liftForms M s v f) x)
   have hs (x : Plane M) (hx : back x ∉ Gaussian.box N) : G x = 0 := by
     by_contra hh
-    have he : (direct ha).fence N x ≠ 0 :=
-      left_ne_zero_of_mul (right_ne_zero_of_mul hh)
+    change φ (project M a x) * ((direct ha).fence N x * liftForms M s v f x) ≠ 0 at hh
+    have hg : (direct ha).fence N x * liftForms M s v f x ≠ 0 := right_ne_zero_of_mul hh
+    have he : (direct ha).fence N x ≠ 0 := left_ne_zero_of_mul hg
     unfold Axis.fence at he
     exact hx ((in_box _).mpr
       ⟨(side_nonzero (left_ne_zero_of_mul he)).resolve_left (fun h => ha (Or.inr h)),

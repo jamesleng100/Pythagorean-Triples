@@ -30,8 +30,9 @@ theorem light_sum (ha : a ≠ 0)
   let P := fun w => dot a w ∈ B
   have hb : t.filter P ⊆ fibres N a B :=
     fun w h => mem_filter.mpr ⟨ht (mem_filter.mp h).1,(mem_filter.mp h).2⟩
+  have hB : B.card ≤ b.card := by unfold B; exact card_image_le
   have hc : (t.filter P).card ≤ b.card * (2*N+1) :=
-    (card_le_card hb).trans ((fibre_bound ha N B).trans (Nat.mul_le_mul_right _ card_image_le))
+    (card_le_card hb).trans ((fibre_bound ha N B).trans (Nat.mul_le_mul_right _ hB))
   refine le_trans (b := ∑ w ∈ t.filter P, (1:ℝ)) ?_ ?_
   · rw [sum_filter]
     refine sum_le_sum fun w hw => ?_

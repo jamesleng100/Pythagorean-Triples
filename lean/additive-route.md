@@ -37,3 +37,24 @@ For the one-scale argument, preserve the four-term additive relations among the 
 
 The remaining steps are to remove logarithmic drift from the torus coordinates, prove independence of the corrected phases from continuous shape tests, exclude the limiting angular identities, and use the nested rare-value estimates to pass from a single annulus to arbitrary positive scales. The [manuscript](../partition-simple.tex) gives the argument. Neither the decomposition alone nor the rare-value majorant proves the full estimate.
 
+
+## Removing seven factors
+
+In a product of eight functions on the box, allow one factor to be an arbitrary bounded function. The other seven factors are clipped multiplicative phases. Two additional bounded functions of the coordinates can be included. All eight forms from the rotations are transverse to both axes.
+
+Suppose the correlation has modulus at least $\delta(N+1)^2$. For one of the seven phases apply cyclic structure, transferring the remainder estimate by the generalized von Neumann inequality. The smoothed term is allowed to spill outside the original positive interval. The two coordinate cutoffs still confine the sum to the box. Partition the *whole* range of the form on the box into short intervals in residue classes. On one piece the correlation with that phase deleted is still large. Its place is now occupied by the indicator of the piece. The remaining six phases are unchanged. Repeat. The point of retaining a single piece at a time is that the other factors always have modulus at most one.
+
+There are now only a bounded number of possible intersections of strips, all fixed independently of the characters. If the distinguished factor also restricts to light values, its correlation on each intersection has small second moment under the probability representing $K$. Indeed there are at most $2N+1$ points over any one value of a nonzero form. This proves the desired estimate uniformly in $R$.
+
+## Selecting the scales
+
+There is a short way to implement the last paragraph of the manuscript argument. Suppose a finite event $E$ has size at least $\delta(N+1)^2$, with $\rho>0$ throughout it. Let $W(t)$ be the number of its points with $\rho\le t$. Let $\Phi(t)$ be $N+1$ times the sum, over the eight slots, of the counts of heavy inputs in $[1,2N]$ at radius $t$. Then $0\le \Phi(t)\le 16(N+1)^2$.
+
+Choose $r$ from zero and the values of $\rho$ to maximize
+$$
+  \delta\Phi(r)-32W(r).
+$$
+Comparison with zero gives $W(r)\le\delta(N+1)^2/2$. Choose the first $b>r$ for which $W(b)-W(r)\ge\lambda(N+1)^2$. If the largest atom has size at most $\lambda(N+1)^2$, this difference is at most $2\lambda(N+1)^2$. Maximality then gives $\Phi(b)-\Phi(r)\le(64\lambda/\delta)(N+1)^2$. The pairwise injectivity of the forms bounds the number of points at which at least two slots change by $64(64\lambda/\delta)^2(N+1)^2$. Choose $\lambda$ small in terms of $\delta$ and apply the rare-value estimate just at $b$. On a positive fraction of the interval all but one fixed slot were already heavy at $r$.
+
+To fix an old heavy slot up to $O(r)$, count pairs of a point and an input in its bucket. Some common input works for a fraction at least $\eta$ of the points. Fix its gap centre by pigeonholing. Repeat for the other old heavy slots. Three of the four row entries are now fixed up to $O(r)$. Away from the vanishing of any slope coefficient the test bounds the fourth after subtracting the same constant from all four entries. Consequently every two values of $\rho$ in the resulting set are comparable. This contradicts the single-annulus estimate. The argument also allows $r=0$.
+
