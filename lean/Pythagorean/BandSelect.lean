@@ -84,15 +84,15 @@ def RarelyLight (L : Eight → Lattice) (N : ℕ) (T : Status) (ρ : Lattice →
 theorem find_seven (hL : Separate L) (hT : Nested T) (hE : E ⊆ sample L N)
     (hδ : 0 < δ) (hbig : δ * scale N ≤ E.card)
     (hk : 0 < κ) (hk' : 64*κ^2 ≤ τ/4) (hk'' : 64*τ ≤ δ*κ)
-    (hλ : 0 < τ) (hλ' : τ ≤ δ/2)
+    (hτ : 0 < τ) (hτ' : τ ≤ δ/2)
     {ρ : Lattice → ℝ} (hp : ∀ z ∈ E, 0 < ρ z)
     (ha : ∀ b, 0 < b → hits E (fun z => ρ z = b) ≤ τ * scale N)
     (hl : RarelyLight L N T ρ (τ/32)) :
     ∃ (r : ℝ) (i : Eight) (S : Finset Lattice), 0 ≤ r ∧ S ⊆ E ∧
       τ/16 * scale N ≤ S.card ∧ ∀ z ∈ S, r < ρ z ∧ seven L T r i z := by
   have hn := scale_pos N
-  obtain ⟨r,b,hr,hrb,hsize,hv⟩ := scales hn hδ (mul_pos hλ hn)
-    (by linarith only [mul_le_mul_of_nonneg_right hλ' hn.le]) hp hbig ha
+  obtain ⟨r,b,hr,hrb,hsize,hv⟩ := scales hn hδ (mul_pos hτ hn)
+    (by linarith only [mul_le_mul_of_nonneg_right hτ' hn.le]) hp hbig ha
     (volume T N) (volume_bound T N)
   let s := betweenSet E ρ r b
   have hs : s ⊆ E := filter_subset _ _

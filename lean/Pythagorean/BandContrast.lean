@@ -89,7 +89,7 @@ theorem compare_widths (hc : 0 < c) (h : Safe c s t) (he : 12 * ε ≤ c)
     rw [abs_sub_comm a (v j),mul_add,two_mul]
     exact add_le_add (hp i) (hp j)
   have hu : c * width v ≤ 6*(|contrast s t v| + 3*(17*width w)) := by
-    unfold width rowSize
+    rw [width v,rowSize]
     linarith only [hh (false,false) (false,true),hh (true,false) (true,true),hh (false,true) (true,true)]
   rw [div_mul_eq_mul_div,le_div_iff₀ hc]
   linarith only [hu,hfit,mul_le_mul_of_nonneg_right he (width_nonneg v)]
